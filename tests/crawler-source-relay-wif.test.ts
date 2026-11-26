@@ -136,7 +136,9 @@ describe('crawler groups: WIF auth for the jobs source relay', () => {
         // The token lives one hour: the member never queues on shared slots.
         const slug = step.id.replace(/^crawler-launch-/u, '');
         expect(step.run, `${file} ${step.id}`).toContain('max_parallel=1');
-        expect(step.run, `${file} ${step.id}`).toContain(`slots/relay-${slug}.lock`);
+        const hasSlugScopedRelaySlot = step.run.includes(`slots/relay-${slug}.lock`)
+          || (step.run.includes('slots/relay-$s.lock') && step.run.includes(`s='${slug}'`));
+        expect(hasSlugScopedRelaySlot, `${file} ${step.id}`).toBe(true);
         expect(step.run, `${file} ${step.id}`).not.toContain('slots/slot-${slot_index}.lock');
       }
       for (const step of launches.filter((launch) => !relays.includes(launch))) {
