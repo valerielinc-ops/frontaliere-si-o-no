@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-11-28T21:39:22.123Z",
+  "generatedAt": "2026-11-28T22:40:17.555Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -2609,6 +2609,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T13:07:46.338Z"
+    },
+    "ge-agenda:andromaque::33d17a5a0763f41bb23b6a66373f7ab5540aa6d1f54b76ea63714d7b7bf0b586": {
+      "id": "ge-agenda:andromaque",
+      "sourceDescriptionHash": "33d17a5a0763f41bb23b6a66373f7ab5540aa6d1f54b76ea63714d7b7bf0b586",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Spectacle - Théâtre; data: 2026-12-09. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Spectacle - Théâtre; data: 2026-12-09. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Genève; canton: GE; category: Spectacle - Théâtre; date: 2026-12-09. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Genève; kanton: GE; kategorie: Spectacle - Théâtre; datum: 2026-12-09. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Genève; canton: GE; catégorie: Spectacle - Théâtre; date: 2026-12-09. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:15.240Z"
     },
     "ge-agenda:anima-sana::10a653539f6cedc355cce61a0119781f7caf106fc60e3bffb6e7724bb78e54aa": {
       "id": "ge-agenda:anima-sana",
@@ -6418,6 +6432,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T01:16:19.104Z"
     },
+    "ge-agenda:choeur-chants-leman::5d8334ed4014728a7cd03ab8788f043996382de991454d9aee5250966f41233f": {
+      "id": "ge-agenda:choeur-chants-leman",
+      "sourceDescriptionHash": "5d8334ed4014728a7cd03ab8788f043996382de991454d9aee5250966f41233f",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Atelier; data: 2026-11-28. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Atelier; data: 2026-11-28. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Genève; canton: GE; category: Atelier; date: 2026-11-28. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Genève; kanton: GE; kategorie: Atelier; datum: 2026-11-28. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Genève; canton: GE; catégorie: Atelier; date: 2026-11-28. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:10.373Z"
+    },
     "ge-agenda:choisir-renoncer::c9c574246687acaee52b316b8e90c7f2269987fd9103be56bf4c121e30bd8ab7": {
       "id": "ge-agenda:choisir-renoncer",
       "sourceDescriptionHash": "c9c574246687acaee52b316b8e90c7f2269987fd9103be56bf4c121e30bd8ab7",
@@ -7061,6 +7089,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T00:03:54.660Z"
+    },
+    "ge-agenda:classiques-noel-casse-noisette-cygnes-belle-bois-dormant::6edce6809d008c422ebf0889ea7b0d7693859904cbda0c6f08acdc32abee80b3": {
+      "id": "ge-agenda:classiques-noel-casse-noisette-cygnes-belle-bois-dormant",
+      "sourceDescriptionHash": "6edce6809d008c422ebf0889ea7b0d7693859904cbda0c6f08acdc32abee80b3",
+      "description": "Questo concerto è annunciato a Ginevra ed è legato al periodo natalizio. Il programma riunisce opere classiche.",
+      "descriptionByLocale": {
+        "it": "Questo concerto è annunciato a Ginevra ed è legato al periodo natalizio. Il programma riunisce opere classiche.",
+        "en": "This concert is listed in Geneva and is associated with Christmas. The program brings together classical works.",
+        "de": "Das Konzert ist in Genf angekündigt und steht im Zusammenhang mit Weihnachten. Auf dem Programm stehen klassische Werke.",
+        "fr": "Ce concert est annoncé à Genève et associé à Noël. Il propose un programme d’œuvres classiques."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:31:59.143Z"
     },
     "ge-agenda:cledat-petitpierre-funny-game-3::cb6b0960ab8e5f7f4c02f636628d19153f39da180f44d0776f60af4b5a403fd8": {
       "id": "ge-agenda:cledat-petitpierre-funny-game-3",
@@ -14299,6 +14341,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T13:27:46.507Z"
+    },
+    "ge-agenda:images-survivantes::5f1ab2de4b5a7aed3b91a1f1ab5605c266b138c7a33a99d8c2cab6cd50b3a4d7": {
+      "id": "ge-agenda:images-survivantes",
+      "sourceDescriptionHash": "5f1ab2de4b5a7aed3b91a1f1ab5605c266b138c7a33a99d8c2cab6cd50b3a4d7",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Projection; data: 2026-12-02. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Projection; data: 2026-12-02. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Genève; canton: GE; category: Projection; date: 2026-12-02. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Genève; kanton: GE; kategorie: Projection; datum: 2026-12-02. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Genève; canton: GE; catégorie: Projection; date: 2026-12-02. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:31.334Z"
     },
     "ge-agenda:imagine-0::cdcfae2da239d403f102d7e765455aaa9a84f5455aa3a0a1eecf775dc9e8b168": {
       "id": "ge-agenda:imagine-0",
@@ -22629,6 +22685,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-15T14:22:11.327Z"
+    },
+    "ge-agenda:seniors-rencontrer-club-lecture::093505026484e2afdcb2a9542c6bb4ffd81199c240801bf9366f4da0e844a640": {
+      "id": "ge-agenda:seniors-rencontrer-club-lecture",
+      "sourceDescriptionHash": "093505026484e2afdcb2a9542c6bb4ffd81199c240801bf9366f4da0e844a640",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Animation; data: 2026-11-28. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Animation; data: 2026-11-28. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Genève; canton: GE; category: Animation; date: 2026-11-28. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Genève; kanton: GE; kategorie: Animation; datum: 2026-11-28. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Genève; canton: GE; catégorie: Animation; date: 2026-11-28. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:31.324Z"
     },
     "ge-agenda:seniors-rencontrer-tricots-coeur::c3383ef3627b677087c7074878e640cd752922c9101b3af9c057dc8da7755013": {
       "id": "ge-agenda:seniors-rencontrer-tricots-coeur",
@@ -31072,6 +31142,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T12:16:13.243Z"
     },
+    "guidle:A6MDvyf::213ddab84d0800aaa42000a42fb534076a852936f47ebd66a041e43f2efbb5ab": {
+      "id": "guidle:A6MDvyf",
+      "sourceDescriptionHash": "213ddab84d0800aaa42000a42fb534076a852936f47ebd66a041e43f2efbb5ab",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Embarcadère CGN de Lausanne-Ouchy; comune: Lausanne; cantone: VD; categoria: Altri eventi; partecipante: Musik; data: 2026-12-31; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Embarcadère CGN de Lausanne-Ouchy; comune: Lausanne; cantone: VD; categoria: Altri eventi; partecipante: Musik; data: 2026-12-31; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Embarcadère CGN de Lausanne-Ouchy; municipality: Lausanne; canton: VD; category: Altri eventi; participant: Musik; date: 2026-12-31; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Embarcadère CGN de Lausanne-Ouchy; gemeinde: Lausanne; kanton: VD; kategorie: Altri eventi; mitwirkender: Musik; datum: 2026-12-31; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Embarcadère CGN de Lausanne-Ouchy; commune: Lausanne; canton: VD; catégorie: Altri eventi; participant: Musik; date: 2026-12-31; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:15.274Z"
+    },
     "guidle:A6mJsJW::e37884a5a530929d519df7980381c8e2f481fc89524593753b1b0626135c0bae": {
       "id": "guidle:A6mJsJW",
       "sourceDescriptionHash": "e37884a5a530929d519df7980381c8e2f481fc89524593753b1b0626135c0bae",
@@ -33059,6 +33143,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T22:19:49.758Z"
+    },
+    "guidle:A8YEDVj::be07e5cd12b9c8fd8647d3208e89360804cfdc139db3dc430eb84e9d0ae12d04": {
+      "id": "guidle:A8YEDVj",
+      "sourceDescriptionHash": "be07e5cd12b9c8fd8647d3208e89360804cfdc139db3dc430eb84e9d0ae12d04",
+      "description": "L’appuntamento ha come tema un cacciatore e comprende un’attività con racchette da neve. Si svolge presso l’Office du Tourisme de Champex-Lac.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento ha come tema un cacciatore e comprende un’attività con racchette da neve. Si svolge presso l’Office du Tourisme de Champex-Lac.",
+        "en": "The event centers on a trapper and includes a snowshoe activity. It takes place at the Office du Tourisme de Champex-Lac.",
+        "de": "Die Veranstaltung greift das Thema eines Trappers auf und umfasst eine Aktivität mit Schneeschuhen. Sie findet im Office du Tourisme de Champex-Lac statt.",
+        "fr": "L’événement évoque la figure d’un trappeur et comprend une activité en raquettes à neige. Il se déroule à l’Office du Tourisme de Champex-Lac."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:23:10.769Z"
     },
     "guidle:A8yZafa::dfae63a74c0161e8fd90fe186c233d4cc6fbf05bb8597c7b3268fc63eee2890b": {
       "id": "guidle:A8yZafa",
@@ -39345,6 +39443,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-28T14:19:40.543Z"
+    },
+    "guidle:Ad15dpT::72dfc3cca70009a6721b30454391e3ef1aed8ebadbbe766e6bf97be213549b8b": {
+      "id": "guidle:Ad15dpT",
+      "sourceDescriptionHash": "72dfc3cca70009a6721b30454391e3ef1aed8ebadbbe766e6bf97be213549b8b",
+      "description": "L’incontro propone uno spazio conviviale per persone di provenienze diverse. È previsto un servizio di custodia dei bambini.",
+      "descriptionByLocale": {
+        "it": "L’incontro propone uno spazio conviviale per persone di provenienze diverse. È previsto un servizio di custodia dei bambini.",
+        "en": "The gathering offers an informal setting for people from different backgrounds to meet. Childcare is available.",
+        "de": "Das Café bietet einen ungezwungenen Rahmen für Begegnungen zwischen Menschen unterschiedlicher Herkunft. Eine Kinderbetreuung ist vorgesehen.",
+        "fr": "Cette rencontre offre un cadre informel où des personnes d’origines diverses peuvent échanger. Une garde d’enfants est prévue."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:35:24.315Z"
     },
     "guidle:Ad1Kg91::7ae89589f96ab289d8211836b396ad1b565a36d8f243ad73782570af3c8f2c0e": {
       "id": "guidle:Ad1Kg91",
@@ -60388,6 +60500,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-20T18:54:28.057Z"
     },
+    "guidle:ARBbSuc::a5fc01226c6d171d2c753edb229f7a70a5aa3d8a4ce0910637ade5d77e09a8ac": {
+      "id": "guidle:ARBbSuc",
+      "sourceDescriptionHash": "a5fc01226c6d171d2c753edb229f7a70a5aa3d8a4ce0910637ade5d77e09a8ac",
+      "description": "La messa di Natale è rivolta a bambini, famiglie e persone di ogni età. È prevista una raccolta di fondi per l’ospedale pediatrico di Betlemme.",
+      "descriptionByLocale": {
+        "it": "La messa di Natale è rivolta a bambini, famiglie e persone di ogni età. È prevista una raccolta di fondi per l’ospedale pediatrico di Betlemme.",
+        "en": "The Christmas Mass is intended for children, families and people of all ages. A collection is planned to benefit the children's hospital in Bethlehem.",
+        "de": "Die Weihnachtsmesse richtet sich an Kinder, Familien und Menschen jeden Alters. Eine Sammlung ist für das Kinderkrankenhaus in Bethlehem vorgesehen.",
+        "fr": "La messe de Noël s’adresse aux enfants, aux familles et aux personnes de tout âge. Une collecte est prévue au profit de l’hôpital pour enfants de Bethléem."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:18:14.273Z"
+    },
     "guidle:ArbcmvP::cd96e9d55df7f7da41feee5916bd2a4a304a264efdd37ba4009bde8779f9c35d": {
       "id": "guidle:ArbcmvP",
       "sourceDescriptionHash": "cd96e9d55df7f7da41feee5916bd2a4a304a264efdd37ba4009bde8779f9c35d",
@@ -73170,6 +73296,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T20:37:37.751Z"
     },
+    "guidle:AYMNiKN::1b3d31dbdaca311b786a058743204ff428c78f05e41a465b34bc7a885e031ceb": {
+      "id": "guidle:AYMNiKN",
+      "sourceDescriptionHash": "1b3d31dbdaca311b786a058743204ff428c78f05e41a465b34bc7a885e031ceb",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: GL; categoria: Giri di sci; data: 2027-01-02; ora: 10:50. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: GL; categoria: Giri di sci; data: 2027-01-02; ora: 10:50. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: canton: GL; category: Giri di sci; date: 2027-01-02; time: 10:50. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: kanton: GL; kategorie: Giri di sci; datum: 2027-01-02; uhrzeit: 10:50. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : canton: GL; catégorie: Giri di sci; date: 2027-01-02; heure: 10:50. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:15.284Z"
+    },
     "guidle:AymqMf5::499779737d83b495be6172ed2fdfbaefc458ba573716edb2cdab0261b48798cb": {
       "id": "guidle:AymqMf5",
       "sourceDescriptionHash": "499779737d83b495be6172ed2fdfbaefc458ba573716edb2cdab0261b48798cb",
@@ -75018,6 +75158,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-27T18:19:44.525Z"
     },
+    "lu-stadt-agenda:6363325::7a35bbc923c150dade1a7e9d52c4c393f0a431ad10dc3086c4d154f11fbcf129": {
+      "id": "lu-stadt-agenda:6363325",
+      "sourceDescriptionHash": "7a35bbc923c150dade1a7e9d52c4c393f0a431ad10dc3086c4d154f11fbcf129",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Luzern; cantone: LU; data: 2026-12-10; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Luzern; cantone: LU; data: 2026-12-10; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Luzern; canton: LU; date: 2026-12-10; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Luzern; kanton: LU; datum: 2026-12-10; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Luzern; canton: LU; date: 2026-12-10; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:15.250Z"
+    },
     "lu-stadt-agenda:6773767::4818067e1d52c756eadaaa78da14d3494a2e7a4f99f9f7789c7b90c68a092c76": {
       "id": "lu-stadt-agenda:6773767",
       "sourceDescriptionHash": "4818067e1d52c756eadaaa78da14d3494a2e7a4f99f9f7789c7b90c68a092c76",
@@ -75773,6 +75927,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T23:17:20.367Z"
+    },
+    "lu-stadt-agenda:7694128::a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6": {
+      "id": "lu-stadt-agenda:7694128",
+      "sourceDescriptionHash": "a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Ebikon; cantone: LU; data: 2026-12-08; ora: 09:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Ebikon; cantone: LU; data: 2026-12-08; ora: 09:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Ebikon; canton: LU; date: 2026-12-08; time: 09:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Ebikon; kanton: LU; datum: 2026-12-08; uhrzeit: 09:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Ebikon; canton: LU; date: 2026-12-08; heure: 09:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:31.364Z"
     },
     "lu-stadt-agenda:7694293::efca251af211407c73e0e88da6d745f986c0a36f72f7b6b385566b692983b299": {
       "id": "lu-stadt-agenda:7694293",
@@ -206044,6 +206212,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-17T22:17:13.769Z"
     },
+    "tio-agenda:65086::c72d7936b33e59599f2ecfce2093f6c0ca79dfaf5ee5fd444e813547056bc34e": {
+      "id": "tio-agenda:65086",
+      "sourceDescriptionHash": "c72d7936b33e59599f2ecfce2093f6c0ca79dfaf5ee5fd444e813547056bc34e",
+      "description": "Il concerto alla Biblioteca cantonale di Locarno riunisce Lea Lu e Juan Medina, con voce e chitarra al centro del progetto. Il repertorio combina elementi folk, chanson, flamenco e jazz, con brani in inglese, francese e spagnolo.",
+      "descriptionByLocale": {
+        "it": "Il concerto alla Biblioteca cantonale di Locarno riunisce Lea Lu e Juan Medina, con voce e chitarra al centro del progetto. Il repertorio combina elementi folk, chanson, flamenco e jazz, con brani in inglese, francese e spagnolo.",
+        "en": "The concert at Biblioteca cantonale in Locarno features Lea Lu and Juan Medina, with voice and guitar at the heart of the performance. The repertoire draws on folk, chanson, flamenco and jazz, and includes songs in English, French and Spanish.",
+        "de": "Das Konzert in der Biblioteca cantonale in Locarno bringt Lea Lu und Juan Medina zusammen; Gesang und Gitarre prägen die Darbietung. Das Repertoire verbindet Elemente aus Folk, Chanson, Flamenco und Jazz und umfasst Lieder auf Englisch, Französisch und Spanisch.",
+        "fr": "Le concert à la Biblioteca cantonale de Locarno réunit Lea Lu et Juan Medina, avec la voix et la guitare au cœur de la prestation. Le répertoire mêle des influences folk, chanson, flamenco et jazz, et comprend des morceaux en anglais, français et espagnol."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:32:49.765Z"
+    },
     "tio-agenda:65087::b5649471ba862ea7538556bcee10d74d85033962da831ce052cfc997ee20cbda": {
       "id": "tio-agenda:65087",
       "sourceDescriptionHash": "b5649471ba862ea7538556bcee10d74d85033962da831ce052cfc997ee20cbda",
@@ -207612,6 +207794,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-25T18:24:30.750Z"
     },
+    "tio-agenda:65222::a0816464bbfab17e0a3cd46d8598615178458d2ab92d36b5b55d9cbf3c4e54fd": {
+      "id": "tio-agenda:65222",
+      "sourceDescriptionHash": "a0816464bbfab17e0a3cd46d8598615178458d2ab92d36b5b55d9cbf3c4e54fd",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ospedale Regionale di Locarno, La Carità; comune: Locarno; cantone: TI; categoria: appuntamenti; data: 2026-12-10; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ospedale Regionale di Locarno, La Carità; comune: Locarno; cantone: TI; categoria: appuntamenti; data: 2026-12-10; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Ospedale Regionale di Locarno, La Carità; municipality: Locarno; canton: TI; category: appuntamenti; date: 2026-12-10; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Ospedale Regionale di Locarno, La Carità; gemeinde: Locarno; kanton: TI; kategorie: appuntamenti; datum: 2026-12-10; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Ospedale Regionale di Locarno, La Carità; commune: Locarno; canton: TI; catégorie: appuntamenti; date: 2026-12-10; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:31.394Z"
+    },
     "tio-agenda:65224::69c977b879fef41f3148f77745f47b3d821114a3f7e5c3591109af9cad7a1aea": {
       "id": "tio-agenda:65224",
       "sourceDescriptionHash": "69c977b879fef41f3148f77745f47b3d821114a3f7e5c3591109af9cad7a1aea",
@@ -207723,6 +207919,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T16:42:06.902Z"
+    },
+    "tio-agenda:65233::5949df438a5af54f205eac7e2d68841bffb4afa7d6d989c6c48c44e90c405a72": {
+      "id": "tio-agenda:65233",
+      "sourceDescriptionHash": "5949df438a5af54f205eac7e2d68841bffb4afa7d6d989c6c48c44e90c405a72",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sala Parrocchiale; comune: Locarno; cantone: TI; categoria: conferenze; data: 2026-12-10; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Sala Parrocchiale; comune: Locarno; cantone: TI; categoria: conferenze; data: 2026-12-10; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Sala Parrocchiale; municipality: Locarno; canton: TI; category: conferenze; date: 2026-12-10; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Sala Parrocchiale; gemeinde: Locarno; kanton: TI; kategorie: conferenze; datum: 2026-12-10; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Sala Parrocchiale; commune: Locarno; canton: TI; catégorie: conferenze; date: 2026-12-10; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:31.409Z"
     },
     "tio-agenda:65234::7502a243482acf2099b883dbf924f49e89e8f8e5742fb3fb05e09e7355d4450b": {
       "id": "tio-agenda:65234",
@@ -207863,6 +208073,34 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T18:38:49.982Z"
+    },
+    "tio-agenda:65247::5f38bd2968b21e854f5770ba9b486b33669cce6df4f37d87f23bf16c99994df5": {
+      "id": "tio-agenda:65247",
+      "sourceDescriptionHash": "5f38bd2968b21e854f5770ba9b486b33669cce6df4f37d87f23bf16c99994df5",
+      "description": "Al Teatro Tan, Christian Pezzatti propone una vicenda scenica che ruota attorno ad Andrea e a una presenza chiamata Sogno. La narrazione alterna immaginazione e realtà e affronta amicizia, esclusione, diversità e accettazione di sé.",
+      "descriptionByLocale": {
+        "it": "Al Teatro Tan, Christian Pezzatti propone una vicenda scenica che ruota attorno ad Andrea e a una presenza chiamata Sogno. La narrazione alterna immaginazione e realtà e affronta amicizia, esclusione, diversità e accettazione di sé.",
+        "en": "At Teatro Tan, Christian Pezzatti presents a stage story centered on Andrea and a figure named Sogno. The narrative moves between imagination and reality and explores friendship, exclusion, difference, and self-acceptance.",
+        "de": "Im Teatro Tan zeigt Christian Pezzatti ein Theaterstück über Andrea und eine Figur namens Sogno. Die Handlung bewegt sich zwischen Vorstellung und Wirklichkeit und behandelt Freundschaft, Ausgrenzung, Anderssein und Selbstakzeptanz.",
+        "fr": "Au Teatro Tan, Christian Pezzatti présente une pièce centrée sur Andrea et un personnage nommé Sogno. L’histoire passe entre imagination et réalité et aborde l’amitié, l’exclusion, la différence et l’acceptation de soi."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:26:53.130Z"
+    },
+    "tio-agenda:65250::6bfb7435d2e35a838b2fd322768a71da6c02439c6f9d9f5d443499e364421ad6": {
+      "id": "tio-agenda:65250",
+      "sourceDescriptionHash": "6bfb7435d2e35a838b2fd322768a71da6c02439c6f9d9f5d443499e364421ad6",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Centro Culturale di Circolo; cantone: TI; categoria: conferenze; data: 2026-12-09; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Centro Culturale di Circolo; cantone: TI; categoria: conferenze; data: 2026-12-09; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Centro Culturale di Circolo; canton: TI; category: conferenze; date: 2026-12-09; time: 20:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Centro Culturale di Circolo; kanton: TI; kategorie: conferenze; datum: 2026-12-09; uhrzeit: 20:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Centro Culturale di Circolo; canton: TI; catégorie: conferenze; date: 2026-12-09; heure: 20:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-28T22:17:31.377Z"
     },
     "tio-agenda:65256::b5fd67a5564929f0f10f6742f4d1498f5c6a13617def9991a915f00f07200fc4": {
       "id": "tio-agenda:65256",
@@ -208276,15 +208514,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:andromaque::33d17a5a0763f41bb23b6a66373f7ab5540aa6d1f54b76ea63714d7b7bf0b586": {
-      "id": "ge-agenda:andromaque",
-      "sourceDescriptionHash": "33d17a5a0763f41bb23b6a66373f7ab5540aa6d1f54b76ea63714d7b7bf0b586",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:20:57.828Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:barbara-forever::8657ab4ca0ff24f508eac963fbdb5a38d3ca6ef0b63a0f4c41d3642558003840": {
       "id": "ge-agenda:barbara-forever",
       "sourceDescriptionHash": "8657ab4ca0ff24f508eac963fbdb5a38d3ca6ef0b63a0f4c41d3642558003840",
@@ -208375,15 +208604,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:choeur-chants-leman::5d8334ed4014728a7cd03ab8788f043996382de991454d9aee5250966f41233f": {
-      "id": "ge-agenda:choeur-chants-leman",
-      "sourceDescriptionHash": "5d8334ed4014728a7cd03ab8788f043996382de991454d9aee5250966f41233f",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:18:45.972Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:cine-gouter-paddington-2014-duree-1h35::1c858f114a69ae72f6a7604965c80860b7707a1737ca6f163be5615aa0bb9467": {
       "id": "ge-agenda:cine-gouter-paddington-2014-duree-1h35",
       "sourceDescriptionHash": "1c858f114a69ae72f6a7604965c80860b7707a1737ca6f163be5615aa0bb9467",
@@ -208408,15 +208628,6 @@
       "code": "source-ngram-8",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-13T18:32:23.143Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "ge-agenda:classiques-noel-casse-noisette-cygnes-belle-bois-dormant::6edce6809d008c422ebf0889ea7b0d7693859904cbda0c6f08acdc32abee80b3": {
-      "id": "ge-agenda:classiques-noel-casse-noisette-cygnes-belle-bois-dormant",
-      "sourceDescriptionHash": "6edce6809d008c422ebf0889ea7b0d7693859904cbda0c6f08acdc32abee80b3",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:40:37.227Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -208513,9 +208724,9 @@
     "ge-agenda:fondation-presente-exposition-lignes-traverse-artiste-genevoise-olivia-malena-vidal::4c3cbba181e664d68d6d74b5919cfa28a78377177e73121514dc572083b3f65b": {
       "id": "ge-agenda:fondation-presente-exposition-lignes-traverse-artiste-genevoise-olivia-malena-vidal",
       "sourceDescriptionHash": "4c3cbba181e664d68d6d74b5919cfa28a78377177e73121514dc572083b3f65b",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:21:05.611Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-28T22:23:19.086Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -208570,15 +208781,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-15T14:58:06.942Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "ge-agenda:images-survivantes::5f1ab2de4b5a7aed3b91a1f1ab5605c266b138c7a33a99d8c2cab6cd50b3a4d7": {
-      "id": "ge-agenda:images-survivantes",
-      "sourceDescriptionHash": "5f1ab2de4b5a7aed3b91a1f1ab5605c266b138c7a33a99d8c2cab6cd50b3a4d7",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:22:24.143Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -208852,15 +209054,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:seniors-rencontrer-club-lecture::093505026484e2afdcb2a9542c6bb4ffd81199c240801bf9366f4da0e844a640": {
-      "id": "ge-agenda:seniors-rencontrer-club-lecture",
-      "sourceDescriptionHash": "093505026484e2afdcb2a9542c6bb4ffd81199c240801bf9366f4da0e844a640",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:23:07.574Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:simulation-assemblee-citoyenne-habitantes-habitants-deliberaient::2f9d45cd5d201b2c55a2e81ceea90f369f5da26dd3bd754c8a9f19a6b95c5005": {
       "id": "ge-agenda:simulation-assemblee-citoyenne-habitantes-habitants-deliberaient",
       "sourceDescriptionHash": "2f9d45cd5d201b2c55a2e81ceea90f369f5da26dd3bd754c8a9f19a6b95c5005",
@@ -209072,8 +209265,8 @@
       "id": "guidle:A32Bk1F",
       "sourceDescriptionHash": "32a99b64242665fef43370df5590c2f93e550028b6b52ad10fccd510a6c57d24",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-28T20:25:01.056Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-11-28T22:22:44.515Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -209209,15 +209402,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-29T20:20:58.641Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A6MDvyf::213ddab84d0800aaa42000a42fb534076a852936f47ebd66a041e43f2efbb5ab": {
-      "id": "guidle:A6MDvyf",
-      "sourceDescriptionHash": "213ddab84d0800aaa42000a42fb534076a852936f47ebd66a041e43f2efbb5ab",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:25:41.851Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -209362,15 +209546,6 @@
       "code": "new-number",
       "rejectedRuns": 2,
       "lastAttemptAt": "2026-11-28T20:18:28.403Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A8YEDVj::be07e5cd12b9c8fd8647d3208e89360804cfdc139db3dc430eb84e9d0ae12d04": {
-      "id": "guidle:A8YEDVj",
-      "sourceDescriptionHash": "be07e5cd12b9c8fd8647d3208e89360804cfdc139db3dc430eb84e9d0ae12d04",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-28T20:25:56.806Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -209614,15 +209789,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T13:46:15.823Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:Ad15dpT::72dfc3cca70009a6721b30454391e3ef1aed8ebadbbe766e6bf97be213549b8b": {
-      "id": "guidle:Ad15dpT",
-      "sourceDescriptionHash": "72dfc3cca70009a6721b30454391e3ef1aed8ebadbbe766e6bf97be213549b8b",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:39:31.236Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -210832,15 +210998,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ARBbSuc::a5fc01226c6d171d2c753edb229f7a70a5aa3d8a4ce0910637ade5d77e09a8ac": {
-      "id": "guidle:ARBbSuc",
-      "sourceDescriptionHash": "a5fc01226c6d171d2c753edb229f7a70a5aa3d8a4ce0910637ade5d77e09a8ac",
-      "code": "source-ngram-8",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:19:22.631Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ArbnuWC::e70c497a6a1d1e0c5ea9ceeaded6c83afcc0cc46cb90cc2ea9954557afecbc5b": {
       "id": "guidle:ArbnuWC",
       "sourceDescriptionHash": "e70c497a6a1d1e0c5ea9ceeaded6c83afcc0cc46cb90cc2ea9954557afecbc5b",
@@ -211696,15 +211853,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AYMNiKN::1b3d31dbdaca311b786a058743204ff428c78f05e41a465b34bc7a885e031ceb": {
-      "id": "guidle:AYMNiKN",
-      "sourceDescriptionHash": "1b3d31dbdaca311b786a058743204ff428c78f05e41a465b34bc7a885e031ceb",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:24:00.490Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AypZZqh::df673a876fbfb31b7ee9047d7573ccdabe0a9974921db9d5fb50b58f37bb312b": {
       "id": "guidle:AypZZqh",
       "sourceDescriptionHash": "df673a876fbfb31b7ee9047d7573ccdabe0a9974921db9d5fb50b58f37bb312b",
@@ -211795,15 +211943,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "lu-stadt-agenda:6363325::7a35bbc923c150dade1a7e9d52c4c393f0a431ad10dc3086c4d154f11fbcf129": {
-      "id": "lu-stadt-agenda:6363325",
-      "sourceDescriptionHash": "7a35bbc923c150dade1a7e9d52c4c393f0a431ad10dc3086c4d154f11fbcf129",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:20:02.839Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "lu-stadt-agenda:7463704::e9114c271150d97011935be93c055c7c173cb46e8754b04de9239dbe7ad50d22": {
       "id": "lu-stadt-agenda:7463704",
       "sourceDescriptionHash": "e9114c271150d97011935be93c055c7c173cb46e8754b04de9239dbe7ad50d22",
@@ -211828,15 +211967,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-13T18:19:26.397Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "lu-stadt-agenda:7694128::a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6": {
-      "id": "lu-stadt-agenda:7694128",
-      "sourceDescriptionHash": "a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:20:07.104Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216515,8 +216645,8 @@
       "id": "tio-agenda:63982",
       "sourceDescriptionHash": "41c4ddf37fdf0e758d01c49a73e5ed2a45d2aa925e5f534c39bafaa56edc1d4a",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:37:41.918Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-28T22:34:52.615Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217063,18 +217193,9 @@
     "tio-agenda:65065::1632899a6706528e219a8fac51f789c981f3e6e4cd73fb80d060e58a9f290142": {
       "id": "tio-agenda:65065",
       "sourceDescriptionHash": "1632899a6706528e219a8fac51f789c981f3e6e4cd73fb80d060e58a9f290142",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:36:49.963Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65086::c72d7936b33e59599f2ecfce2093f6c0ca79dfaf5ee5fd444e813547056bc34e": {
-      "id": "tio-agenda:65086",
-      "sourceDescriptionHash": "c72d7936b33e59599f2ecfce2093f6c0ca79dfaf5ee5fd444e813547056bc34e",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:35:53.709Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-28T22:33:49.390Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217091,8 +217212,8 @@
       "id": "tio-agenda:65184",
       "sourceDescriptionHash": "41f5d53f2f7bef16228df1176c4ef95c25099c3f9c7371c1006da92c0b178006",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:29:25.467Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-28T22:26:31.513Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217100,8 +217221,8 @@
       "id": "tio-agenda:65204",
       "sourceDescriptionHash": "2a45677bbd7411d3ca6efa31ac6dfc9ea29e476511e541b40b342c87c7e9e4e6",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:23:57.337Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-28T22:29:31.114Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217117,45 +217238,9 @@
     "tio-agenda:65221::bda4a14dc56682f72bb56b81c69001f32715ff63aa3a3553ee64cfb6a1d910cb": {
       "id": "tio-agenda:65221",
       "sourceDescriptionHash": "bda4a14dc56682f72bb56b81c69001f32715ff63aa3a3553ee64cfb6a1d910cb",
-      "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:25:55.534Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65222::a0816464bbfab17e0a3cd46d8598615178458d2ab92d36b5b55d9cbf3c4e54fd": {
-      "id": "tio-agenda:65222",
-      "sourceDescriptionHash": "a0816464bbfab17e0a3cd46d8598615178458d2ab92d36b5b55d9cbf3c4e54fd",
       "code": "new-name",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:27:47.716Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65233::5949df438a5af54f205eac7e2d68841bffb4afa7d6d989c6c48c44e90c405a72": {
-      "id": "tio-agenda:65233",
-      "sourceDescriptionHash": "5949df438a5af54f205eac7e2d68841bffb4afa7d6d989c6c48c44e90c405a72",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:26:41.019Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65247::5f38bd2968b21e854f5770ba9b486b33669cce6df4f37d87f23bf16c99994df5": {
-      "id": "tio-agenda:65247",
-      "sourceDescriptionHash": "5f38bd2968b21e854f5770ba9b486b33669cce6df4f37d87f23bf16c99994df5",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:30:23.767Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65250::6bfb7435d2e35a838b2fd322768a71da6c02439c6f9d9f5d443499e364421ad6": {
-      "id": "tio-agenda:65250",
-      "sourceDescriptionHash": "6bfb7435d2e35a838b2fd322768a71da6c02439c6f9d9f5d443499e364421ad6",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-28T21:29:04.286Z",
+      "lastAttemptAt": "2026-11-28T22:20:38.577Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217163,8 +217248,8 @@
       "id": "tio-agenda:65255",
       "sourceDescriptionHash": "fa44fa7a6bc09535b36b44d5dbc9f3d84408140b3714a0492d9a647da20aefd7",
       "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:24:48.770Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-28T22:19:17.022Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217172,8 +217257,8 @@
       "id": "tio-agenda:65268",
       "sourceDescriptionHash": "bda2ed4cc084c4b34ea4ace0ad344e75c880fc84d194357f1d80b378aa7a388d",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:32:34.107Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-28T22:28:35.305Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217181,8 +217266,8 @@
       "id": "tio-agenda:65269",
       "sourceDescriptionHash": "9d5fb37f9bdb43204bf065dab983fdb0f53e18efb19cd6ae8361b62dbc6ddd0c",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-28T19:20:06.955Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-28T22:22:37.971Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
