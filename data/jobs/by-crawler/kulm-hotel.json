@@ -7,7 +7,7 @@
       "id": "kulm-hotel-8e54a99acc67",
       "slug": "terapia-di-massaggio-avviare-immediatamente-m-f-d-kulm-hotel-st-moritz-st-moritz",
       "slugByLocale": {
-        "it": "terapia-di-massaggio-avviare-immediatamente-m-f-d-kulm-hotel-st-moritz-st-moritz",
+        "it": "terapia-di-massaggio-avviare-immediatamente-m-f-d-kulm-hotel-st-moritz-st-moritz-6a6114d623",
         "en": "massage-therapist-start-immediately-m-w-d-kulm-hotel-st-moritz",
         "de": "massagetherapeut-starten-sie-sofort-m-w-d-kulm-hotel-st-moritz-st-moritz",
         "fr": "massotherapeute-commencer-immediatement-h-f-d-kulm-hotel-st-moritz-st-moritz"
@@ -57,9 +57,7 @@
       "requirementsByLocale": {},
       "department": "Kulm Hotel",
       "pensum": "100%",
-      "previousSlugs": [
-        "massage-therapist-start-immediately-m-w-d-kulm-hotel-st-moritz"
-      ],
+      "firstSeenAt": "2026-11-27T21:19:51.379Z",
       "previousSlugsByLocale": {
         "it": [
           "massage-therapist-start-immediately-m-w-d-kulm-hotel-st-moritz"
@@ -71,7 +69,9 @@
           "massage-therapist-start-immediately-m-w-d-kulm-hotel-st-moritz"
         ]
       },
-      "firstSeenAt": "2026-11-27T21:19:51.379Z",
+      "previousSlugs": [
+        "massage-therapist-start-immediately-m-w-d-kulm-hotel-st-moritz"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",

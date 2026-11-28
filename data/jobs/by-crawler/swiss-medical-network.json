@@ -1691,10 +1691,9 @@
         "location": "Chiasso"
       },
       "sourceLang": "it",
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3530,
-      "retranslationAttempts": 32,
+      "retranslationAttempts": 33,
       "firstSeenAt": "2026-11-19T21:25:53.861Z",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
@@ -1713,7 +1712,8 @@
           "maxValue": 103000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162488479-team-lead-hr-administration-payroll-it",
@@ -4820,7 +4820,7 @@
       "slugByLocale": {
         "it": "specialista-in-medicina-interna-50-100-swiss-medical-network-basel",
         "en": "specialist-in-internal-medicine-50-100-swiss-medical-network-basel",
-        "de": "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network",
+        "de": "specialista-in-medicina-interna-50-100-swiss-medical-network-basel",
         "fr": "specialiste-en-medecine-interne-50-100-swiss-medical-network-basel"
       },
       "slug": "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network",
@@ -4838,14 +4838,14 @@
         "location": "Basel"
       },
       "sourceLang": "de",
-      "previousSlugs": [
-        "specialista-in-medicina-interna-50-100-swiss-medical-network-basel"
-      ],
       "previousSlugsByLocale": {
         "de": [
-          "specialista-in-medicina-interna-50-100-swiss-medical-network-basel"
+          "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network"
         ]
       },
+      "previousSlugs": [
+        "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network"
+      ],
       "firstSeenAt": "2026-07-02T23:06:28.617Z",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",

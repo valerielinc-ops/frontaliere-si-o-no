@@ -18097,7 +18097,7 @@
       "slugByLocale": {
         "it": "verkaufer-in-denner-aeschi-bei-spiez",
         "en": "verkaufer-in-denner-aeschi-bei-spiez",
-        "de": "verkaufer-in-denner",
+        "de": "verkaufer-in-denner-br49lo",
         "fr": "verkaufer-in-denner-aeschi-bei-spiez"
       },
       "company": "Denner",
@@ -18151,24 +18151,23 @@
       "crawledAt": "2026-11-28T21:41:03.081Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "previousSlugs": [
-        "verkaufer-in-denner",
-        "verkaufer-in-denner-4",
-        "verkaufer-in-denner-3",
-        "verkaufer-in-denner-2",
-        "verkaufer-in-denner-br49lo"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "verkaufer-in-denner"
+        ],
         "it": [
           "verkaufer-in-denner",
           "verkaufer-in-denner-4",
           "verkaufer-in-denner-3",
           "verkaufer-in-denner-2"
-        ],
-        "de": [
-          "verkaufer-in-denner-br49lo"
         ]
       },
+      "previousSlugs": [
+        "verkaufer-in-denner",
+        "verkaufer-in-denner-4",
+        "verkaufer-in-denner-3",
+        "verkaufer-in-denner-2"
+      ],
       "firstSeenAt": "2026-07-10T23:02:40.827Z",
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -22703,7 +22702,7 @@
       "slugByLocale": {
         "it": "venditore-venditrice-denner-worb",
         "en": "salesperson-denner-worb",
-        "de": "verkaufer-in-denner",
+        "de": "verkaufer-in-denner-9d0cuj",
         "fr": "vendeur-euse-denner-worb"
       },
       "company": "Denner",
@@ -22757,25 +22756,11 @@
       "crawledAt": "2026-11-28T21:40:58.122Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "previousSlugs": [
-        "verkaufer-in-denner",
-        "verkaufer-in-denner-12",
-        "verkaufer-in-denner-worb",
-        "verkaufer-in-denner-worb-bcab585387",
-        "verkaufer-in-denner-10",
-        "verkaufer-in-denner-9",
-        "verkaufer-in-denner-8",
-        "verkaufer-in-denner-7",
-        "verkaufer-in-denner-6",
-        "verkaufer-in-denner-5",
-        "verkaufer-in-denner-2",
-        "venditore-trice-denner-worb",
-        "shop-assistant-denner-worb",
-        "salesperson-denner-worb-675a07",
-        "vendeur-euse-denner-worb-675a07",
-        "verkaufer-in-denner-9d0cuj"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "verkaufer-in-denner-worb",
+          "verkaufer-in-denner"
+        ],
         "it": [
           "verkaufer-in-denner",
           "verkaufer-in-denner-12",
@@ -22795,15 +22780,28 @@
           "shop-assistant-denner-worb",
           "salesperson-denner-worb-675a07"
         ],
-        "de": [
-          "verkaufer-in-denner-worb",
-          "verkaufer-in-denner-9d0cuj"
-        ],
         "fr": [
           "verkaufer-in-denner-worb",
           "vendeur-euse-denner-worb-675a07"
         ]
       },
+      "previousSlugs": [
+        "verkaufer-in-denner",
+        "verkaufer-in-denner-12",
+        "verkaufer-in-denner-worb",
+        "verkaufer-in-denner-worb-bcab585387",
+        "verkaufer-in-denner-10",
+        "verkaufer-in-denner-9",
+        "verkaufer-in-denner-8",
+        "verkaufer-in-denner-7",
+        "verkaufer-in-denner-6",
+        "verkaufer-in-denner-5",
+        "verkaufer-in-denner-2",
+        "venditore-trice-denner-worb",
+        "shop-assistant-denner-worb",
+        "salesperson-denner-worb-675a07",
+        "vendeur-euse-denner-worb-675a07"
+      ],
       "firstSeenAt": "2026-07-10T23:02:40.827Z",
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -22834,7 +22832,7 @@
       "slugByLocale": {
         "it": "venditore-trice-denner-worb",
         "en": "salesperson-denner-worb-675a07",
-        "de": "verkaufer-in-denner",
+        "de": "verkaufer-in-denner-k5mgo5",
         "fr": "vendeur-euse-denner-worb-675a07"
       },
       "company": "Denner",
@@ -22888,18 +22886,17 @@
       "crawledAt": "2026-11-28T21:40:58.118Z",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "previousSlugs": [
-        "verkaufer-in-denner",
-        "verkaufer-in-denner-k5mgo5"
-      ],
       "previousSlugsByLocale": {
-        "it": [
+        "de": [
           "verkaufer-in-denner"
         ],
-        "de": [
-          "verkaufer-in-denner-k5mgo5"
+        "it": [
+          "verkaufer-in-denner"
         ]
       },
+      "previousSlugs": [
+        "verkaufer-in-denner"
+      ],
       "firstSeenAt": "2026-07-10T23:02:40.827Z",
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -22930,7 +22927,7 @@
       "slugByLocale": {
         "it": "vice-responsabile-di-filiale-denner-nidau",
         "en": "deputy-branch-manager-denner-nidau",
-        "de": "stv-filialleiter-in-denner",
+        "de": "stv-filialleiter-in-denner-ci8hvj",
         "fr": "responsable-adjoint-e-de-filiale-denner-nidau"
       },
       "company": "Denner",
@@ -22988,8 +22985,7 @@
         "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-4",
         "stv-filialleiter-in-denner-nidau",
-        "stv-filialleiter-in-denner-3",
-        "stv-filialleiter-in-denner-ci8hvj"
+        "stv-filialleiter-in-denner-3"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -23003,7 +22999,7 @@
         ],
         "de": [
           "stv-filialleiter-in-denner-nidau",
-          "stv-filialleiter-in-denner-ci8hvj"
+          "stv-filialleiter-in-denner"
         ],
         "fr": [
           "stv-filialleiter-in-denner-nidau"
