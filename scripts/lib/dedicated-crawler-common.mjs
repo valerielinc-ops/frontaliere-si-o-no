@@ -8950,6 +8950,34 @@ export function promotePreviousSlugToLegacy(
 }
 
 /**
+ * Put `slug` back in the flat-only form, which serves it under every locale
+ * (`getPreviousSlugsForLocale`): out of every locale bucket, into the flat
+ * array. For a writer that holds proof the route was served that way. Unlike
+ * `promotePreviousSlugToLegacy` it has no cap: it can neither throw nor evict
+ * another served route.
+ *
+ * @param {object} job mutated in place
+ * @param {string} slug
+ * @param {string} [source] caller tag for the journal
+ */
+export function restoreFlatOnlyRoute(job, slug, source = 'restoreFlatOnlyRoute') {
+  if (!job || !slug) return;
+  for (const locale of LOCALES) {
+    const bucket = job.previousSlugsByLocale?.[locale];
+    if (!Array.isArray(bucket) || !bucket.includes(slug)) continue;
+    job.previousSlugsByLocale[locale] = bucket.filter((entry) => entry !== slug);
+  }
+  pruneEmptyPreviousSlugLocaleBuckets(job);
+  if (!Array.isArray(job.previousSlugs)) job.previousSlugs = [];
+  if (!job.previousSlugs.includes(slug)) job.previousSlugs.push(slug);
+  recordSlugMutation({
+    jobId: job.id || '<unkeyed>', locale: null, slug, action: 'restore',
+    source: `dedicated-crawler-common.${source}`,
+    reason: 'flat-only-route-served-on-every-locale',
+  });
+}
+
+/**
  * Re-instate `slug` as the ACTIVE slug for `locale`, journaling the move.
  *
  * The authorized way to write `job.slugByLocale[locale]` from outside this
