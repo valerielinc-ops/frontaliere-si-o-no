@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gzo-wetzikon",
-  "assembledAt": "2026-11-28T09:22:44.049Z",
-  "runId": "46129649169",
+  "assembledAt": "2026-11-28T21:55:39.691Z",
+  "runId": "46190696588",
   "jobs": [
     {
       "id": "gzo-wetzikon-16504eb6c042",
@@ -35,7 +35,7 @@
       "url": "https://www.publicjobs.ch/jobs/pflegefachpersonen-mit-zusatzausbildung-%28ips/~job168228?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:54.075Z",
+      "crawledAt": "2026-11-28T21:54:56.069Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -97,7 +97,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:21:54.075Z",
+      "validThrough": "2027-02-19T21:54:56.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://www.publicjobs.ch/jobs/med.-technische-berufe-med.-therapeutische-berufe/~job168247?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:53.368Z",
+      "crawledAt": "2026-11-28T21:54:55.315Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -183,7 +183,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T09:21:53.368Z",
+      "validThrough": "2027-01-28T21:54:55.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://www.publicjobs.ch/jobs/%C3%84rzte-fach%C3%A4rzte/~job162810?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:52.685Z",
+      "crawledAt": "2026-11-28T21:54:54.711Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -266,7 +266,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:52.685Z",
+      "validThrough": "2026-12-28T21:54:54.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -301,7 +301,7 @@
       "url": "https://www.publicjobs.ch/jobs/pflegefachpersonen-mit-zusatzausbildung-%28ips/~job164116?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:52.007Z",
+      "crawledAt": "2026-11-28T21:54:54.078Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -353,7 +353,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:52.007Z",
+      "validThrough": "2026-12-28T21:54:54.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -388,7 +388,7 @@
       "url": "https://www.publicjobs.ch/jobs/%C3%84rzte-fach%C3%A4rzte/~job168457?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:51.333Z",
+      "crawledAt": "2026-11-28T21:54:53.485Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -468,7 +468,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-df4a5b10",
           "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-c8b75756",
           "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-b2d84909",
           "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-d4fa6dde",
@@ -487,7 +486,8 @@
           "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-a14bef02",
           "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-dab5b9b5",
           "senior-physician-internal-medicine-50-100-design-the-medicine-of-tomorrow-with-us-gzo-spital-wetzikon-wetzikon-49c1b3b3",
-          "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-c398b103"
+          "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-c398b103",
+          "oberarztin-oberarzt-innere-medizin-50-100-gestalten-sie-mit-uns-die-medizin-von-morgen-gzo-df4a5b10"
         ],
         "en": [
           "senior-physician-internal-medicine-50-100-jobsharing-possible-gzo-spital-wetzikon-wetzikon",
@@ -518,7 +518,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:51.333Z",
+      "validThrough": "2026-12-28T21:54:53.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -552,7 +552,7 @@
       "url": "https://www.publicjobs.ch/jobs/gastronomie-hauswirtschaft-hotellerie/~job159865?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:50.662Z",
+      "crawledAt": "2026-11-28T21:54:52.870Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -607,7 +607,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:50.662Z",
+      "validThrough": "2026-12-28T21:54:52.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -641,7 +641,7 @@
       "url": "https://www.publicjobs.ch/jobs/%C3%84rzte-fach%C3%A4rzte/~job168750?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:49.983Z",
+      "crawledAt": "2026-11-28T21:54:52.191Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -700,7 +700,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:21:49.983Z",
+      "validThrough": "2027-02-03T21:54:52.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -734,7 +734,7 @@
       "url": "https://www.publicjobs.ch/jobs/gastronomie-hauswirtschaft-hotellerie/~job166538?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:49.288Z",
+      "crawledAt": "2026-11-28T21:54:51.412Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -780,7 +780,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:21:49.288Z",
+      "validThrough": "2027-01-06T21:54:51.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -814,7 +814,7 @@
       "url": "https://www.publicjobs.ch/jobs/med.-technische-berufe-med.-therapeutische-berufe/~job160183?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:48.605Z",
+      "crawledAt": "2026-11-28T21:54:50.641Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -860,7 +860,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:48.605Z",
+      "validThrough": "2026-12-28T21:54:50.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -895,7 +895,7 @@
       "url": "https://www.publicjobs.ch/jobs/%C3%84rzte-fach%C3%A4rzte/~job164837?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:47.929Z",
+      "crawledAt": "2026-11-28T21:54:50.030Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -941,7 +941,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:47.929Z",
+      "validThrough": "2026-12-28T21:54:50.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,7 +976,7 @@
       "url": "https://www.publicjobs.ch/jobs/pflegefachpersonen-mit-zusatzausbildung-%28ips/~job164976?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:47.239Z",
+      "crawledAt": "2026-11-28T21:54:49.433Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -1022,7 +1022,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:47.239Z",
+      "validThrough": "2026-12-28T21:54:49.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1057,7 +1057,7 @@
       "url": "https://www.publicjobs.ch/jobs/klinische-sekretariate-mpa/~job167205?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:46.538Z",
+      "crawledAt": "2026-11-28T21:54:48.825Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -1113,7 +1113,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-15T09:21:46.538Z",
+      "validThrough": "2027-01-14T21:54:48.825Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1147,7 +1147,7 @@
       "url": "https://www.publicjobs.ch/jobs/gastronomie-hauswirtschaft-hotellerie/~job167206?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:45.852Z",
+      "crawledAt": "2026-11-28T21:54:48.224Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -1199,7 +1199,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-15T09:21:45.852Z",
+      "validThrough": "2027-01-14T21:54:48.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1234,7 +1234,7 @@
       "url": "https://www.publicjobs.ch/jobs/%C3%84rzte-fach%C3%A4rzte/~job165067?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:45.180Z",
+      "crawledAt": "2026-11-28T21:54:47.617Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -1280,7 +1280,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:45.180Z",
+      "validThrough": "2026-12-28T21:54:47.617Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1315,7 +1315,7 @@
       "url": "https://www.publicjobs.ch/jobs/pflegefachpersonen/~job165200?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:44.472Z",
+      "crawledAt": "2026-11-28T21:54:47.017Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -1361,7 +1361,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:44.472Z",
+      "validThrough": "2026-12-28T21:54:47.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1396,7 +1396,7 @@
       "url": "https://www.publicjobs.ch/jobs/pflegefachpersonen/~job169728?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:43.786Z",
+      "crawledAt": "2026-11-28T21:54:46.254Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -1448,7 +1448,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:21:43.786Z",
+      "validThrough": "2027-02-15T21:54:46.254Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1483,7 +1483,7 @@
       "url": "https://www.publicjobs.ch/jobs/finanzen-buchhaltung-lohnbuchhaltung/~job162522?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:43.097Z",
+      "crawledAt": "2026-11-28T21:54:45.657Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -1529,7 +1529,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:21:43.097Z",
+      "validThrough": "2026-12-28T21:54:45.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1563,7 +1563,7 @@
       "url": "https://www.publicjobs.ch/jobs/klinische-sekretariate-mpa/~job167675?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:41.719Z",
+      "crawledAt": "2026-11-28T21:54:44.449Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -1612,7 +1612,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:21:41.719Z",
+      "validThrough": "2027-02-03T21:54:44.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1647,7 +1647,7 @@
       "url": "https://www.publicjobs.ch/jobs/med.-technische-berufe-med.-therapeutische-berufe/~job165562?ext",
       "source": "GZO Spital Wetzikon Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:21:41.041Z",
+      "crawledAt": "2026-11-28T21:54:43.831Z",
       "addressLocality": "Wetzikon",
       "postalCode": "8620",
       "addressCountry": "CH",
@@ -1706,7 +1706,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:21:41.041Z",
+      "validThrough": "2027-02-19T21:54:43.831Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1797,7 +1797,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:57:16.380Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "gzo-wetzikon-7ec0f0f8bfbd",
@@ -1897,7 +1897,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-27T21:57:14.242Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "gzo-wetzikon-ace844b94515",
@@ -1995,7 +1995,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-27T21:57:13.638Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }

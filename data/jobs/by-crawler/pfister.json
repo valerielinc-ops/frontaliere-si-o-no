@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pfister",
-  "assembledAt": "2026-11-28T09:28:09.917Z",
-  "runId": "46129649169",
+  "assembledAt": "2026-11-28T21:55:23.682Z",
+  "runId": "46190696588",
   "jobs": [
     {
       "id": "pfister-67e988bb4f32",
@@ -35,7 +35,7 @@
       "url": "https://apply.refline.ch/424626/3485/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:28:02.092Z",
+      "crawledAt": "2026-11-28T21:55:12.852Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       },
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T09:28:02.092Z",
+      "validThrough": "2027-01-28T21:55:12.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://apply.refline.ch/424626/3448/pub/3/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:28:01.655Z",
+      "crawledAt": "2026-11-28T21:55:12.368Z",
       "addressLocality": "Etoy",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -176,7 +176,7 @@
       },
       "streetAddress": "Etoy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:28:01.655Z",
+      "validThrough": "2026-12-28T21:55:12.368Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +210,7 @@
       "url": "https://apply.refline.ch/424626/3438/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:28:01.214Z",
+      "crawledAt": "2026-11-28T21:55:11.883Z",
       "addressLocality": "Thörishaus",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -257,7 +257,7 @@
       },
       "streetAddress": "Thörishaus",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:28:01.214Z",
+      "validThrough": "2026-12-28T21:55:11.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +291,7 @@
       "url": "https://apply.refline.ch/424626/3437/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:28:00.778Z",
+      "crawledAt": "2026-11-28T21:55:11.404Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -338,7 +338,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:28:00.778Z",
+      "validThrough": "2026-12-28T21:55:11.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -372,7 +372,7 @@
       "url": "https://apply.refline.ch/424626/2883/pub/4/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:28:00.342Z",
+      "crawledAt": "2026-11-28T21:55:10.922Z",
       "addressLocality": "Thörishaus",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -434,7 +434,7 @@
       },
       "streetAddress": "Thörishaus",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:28:00.342Z",
+      "validThrough": "2026-12-28T21:55:10.922Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -469,7 +469,7 @@
       "url": "https://apply.refline.ch/424626/3393/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:59.904Z",
+      "crawledAt": "2026-11-28T21:55:10.442Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -516,7 +516,7 @@
       },
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:59.904Z",
+      "validThrough": "2026-12-28T21:55:10.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -551,7 +551,7 @@
       "url": "https://apply.refline.ch/424626/3391/pub/5/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:59.465Z",
+      "crawledAt": "2026-11-28T21:55:09.959Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -604,7 +604,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:59.465Z",
+      "validThrough": "2026-12-28T21:55:09.959Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +639,7 @@
       "url": "https://apply.refline.ch/424626/3442/pub/4/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:57.772Z",
+      "crawledAt": "2026-11-28T21:55:09.477Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -688,7 +688,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:57.772Z",
+      "validThrough": "2026-12-28T21:55:09.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -723,7 +723,7 @@
       "url": "https://apply.refline.ch/424626/3493/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:57.336Z",
+      "crawledAt": "2026-11-28T21:55:08.993Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -780,7 +780,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:27:57.336Z",
+      "validThrough": "2027-02-17T21:55:08.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -814,7 +814,7 @@
       "url": "https://apply.refline.ch/424626/3492/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:27:56.888Z",
+      "crawledAt": "2026-11-28T21:55:07.756Z",
       "addressLocality": "Villeneuve",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -867,7 +867,7 @@
       },
       "streetAddress": "Villeneuve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:27:56.888Z",
+      "validThrough": "2027-02-14T21:55:07.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -902,7 +902,7 @@
       "url": "https://apply.refline.ch/424626/3490/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:56.452Z",
+      "crawledAt": "2026-11-28T21:55:07.273Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -959,7 +959,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:27:56.452Z",
+      "validThrough": "2027-02-10T21:55:07.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -994,7 +994,7 @@
       "url": "https://apply.refline.ch/424626/3491/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:56.012Z",
+      "crawledAt": "2026-11-28T21:55:06.792Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1047,7 +1047,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T09:27:56.012Z",
+      "validThrough": "2027-02-10T21:55:06.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1081,7 +1081,7 @@
       "url": "https://apply.refline.ch/424626/1262/pub/15/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:27:55.576Z",
+      "crawledAt": "2026-11-28T21:55:06.309Z",
       "addressLocality": "Villeneuve",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1136,7 +1136,7 @@
       },
       "streetAddress": "Villeneuve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:55.576Z",
+      "validThrough": "2026-12-28T21:55:06.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1171,7 +1171,7 @@
       "url": "https://apply.refline.ch/424626/3483/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:55.138Z",
+      "crawledAt": "2026-11-28T21:55:05.828Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1221,7 +1221,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-28T09:27:55.138Z",
+      "validThrough": "2027-01-27T21:55:05.828Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1256,7 +1256,7 @@
       "url": "https://apply.refline.ch/424626/3482/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:54.702Z",
+      "crawledAt": "2026-11-28T21:55:05.347Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1306,7 +1306,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-26T09:27:54.702Z",
+      "validThrough": "2027-01-25T21:55:05.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1341,7 +1341,7 @@
       "url": "https://apply.refline.ch/424626/3489/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:54.264Z",
+      "crawledAt": "2026-11-28T21:55:04.865Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1394,7 +1394,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-04T09:27:54.264Z",
+      "validThrough": "2027-02-03T21:55:04.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1429,7 +1429,7 @@
       "url": "https://apply.refline.ch/424626/3488/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:53.829Z",
+      "crawledAt": "2026-11-28T21:55:04.383Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1484,7 +1484,7 @@
       },
       "streetAddress": "Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:27:53.829Z",
+      "validThrough": "2027-02-03T21:55:04.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1519,7 +1519,7 @@
       "url": "https://apply.refline.ch/424626/0338/pub/31/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:53.391Z",
+      "crawledAt": "2026-11-28T21:55:03.898Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1574,7 +1574,7 @@
       },
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:53.391Z",
+      "validThrough": "2026-12-28T21:55:03.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1609,7 +1609,7 @@
       "url": "https://apply.refline.ch/424626/3486/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:52.953Z",
+      "crawledAt": "2026-11-28T21:55:03.412Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1664,7 +1664,7 @@
       },
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:27:52.953Z",
+      "validThrough": "2027-02-01T21:55:03.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1699,7 +1699,7 @@
       "url": "https://apply.refline.ch/424626/3487/pub/4/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T09:27:52.516Z",
+      "crawledAt": "2026-11-28T21:55:02.931Z",
       "addressLocality": "Contone",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1738,7 +1738,7 @@
       },
       "streetAddress": "Contone",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:27:52.516Z",
+      "validThrough": "2027-02-01T21:55:02.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1773,7 +1773,7 @@
       "url": "https://apply.refline.ch/424626/3464/pub/6/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:52.079Z",
+      "crawledAt": "2026-11-28T21:55:02.449Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1847,7 +1847,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:52.079Z",
+      "validThrough": "2026-12-28T21:55:02.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1882,7 +1882,7 @@
       "url": "https://apply.refline.ch/424626/3484/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:51.642Z",
+      "crawledAt": "2026-11-28T21:55:01.969Z",
       "addressLocality": "Alchenflüh-Lyssach",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1935,7 +1935,7 @@
       },
       "streetAddress": "Alchenflüh-Lyssach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:27:51.642Z",
+      "validThrough": "2027-01-27T21:55:01.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1970,7 +1970,7 @@
       "url": "https://apply.refline.ch/424626/3474/pub/4/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:51.207Z",
+      "crawledAt": "2026-11-28T21:55:01.489Z",
       "addressLocality": "Alchenflüh-Lyssach",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2023,7 +2023,7 @@
       },
       "streetAddress": "Alchenflüh-Lyssach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:27:51.207Z",
+      "validThrough": "2027-01-03T21:55:01.489Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2057,7 +2057,7 @@
       "url": "https://apply.refline.ch/424626/3476/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:50.770Z",
+      "crawledAt": "2026-11-28T21:55:00.966Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2110,7 +2110,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-14T09:27:50.770Z",
+      "validThrough": "2027-01-14T21:55:00.966Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2145,7 +2145,7 @@
       "url": "https://apply.refline.ch/424626/3477/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:50.334Z",
+      "crawledAt": "2026-11-28T21:55:00.485Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2204,7 +2204,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-14T09:27:50.334Z",
+      "validThrough": "2027-01-14T21:55:00.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2239,7 +2239,7 @@
       "url": "https://apply.refline.ch/424626/3475/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:49.876Z",
+      "crawledAt": "2026-11-28T21:55:00.003Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2292,7 +2292,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-11T09:27:49.876Z",
+      "validThrough": "2027-01-10T21:55:00.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2327,7 +2327,7 @@
       "url": "https://apply.refline.ch/424626/3472/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:49.439Z",
+      "crawledAt": "2026-11-28T21:54:59.521Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2374,7 +2374,7 @@
       },
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-30T09:27:49.439Z",
+      "validThrough": "2026-12-30T21:54:59.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2408,7 +2408,7 @@
       "url": "https://apply.refline.ch/424626/3468/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:47.706Z",
+      "crawledAt": "2026-11-28T21:54:59.017Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2463,7 +2463,7 @@
       },
       "streetAddress": "Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:47.706Z",
+      "validThrough": "2026-12-28T21:54:59.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2498,7 +2498,7 @@
       "url": "https://apply.refline.ch/424626/3466/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:47.270Z",
+      "crawledAt": "2026-11-28T21:54:57.816Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2553,7 +2553,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:47.270Z",
+      "validThrough": "2026-12-28T21:54:57.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2587,7 +2587,7 @@
       "url": "https://apply.refline.ch/424626/0521/pub/7/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:27:46.832Z",
+      "crawledAt": "2026-11-28T21:54:57.335Z",
       "addressLocality": "Marin",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2638,7 +2638,7 @@
       },
       "streetAddress": "Marin",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:46.832Z",
+      "validThrough": "2026-12-28T21:54:57.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2672,7 +2672,7 @@
       "url": "https://apply.refline.ch/424626/3460/pub/5/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:46.394Z",
+      "crawledAt": "2026-11-28T21:54:56.853Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2719,7 +2719,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:46.394Z",
+      "validThrough": "2026-12-28T21:54:56.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2754,7 +2754,7 @@
       "url": "https://apply.refline.ch/424626/3453/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:27:45.956Z",
+      "crawledAt": "2026-11-28T21:54:56.369Z",
       "addressLocality": "Avry",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2801,7 +2801,7 @@
       },
       "streetAddress": "Avry",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:45.956Z",
+      "validThrough": "2026-12-28T21:54:56.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2836,7 +2836,7 @@
       "url": "https://apply.refline.ch/424626/3447/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:45.519Z",
+      "crawledAt": "2026-11-28T21:54:55.886Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2883,7 +2883,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:45.519Z",
+      "validThrough": "2026-12-28T21:54:55.886Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2918,7 +2918,7 @@
       "url": "https://apply.refline.ch/424626/3444/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:45.089Z",
+      "crawledAt": "2026-11-28T21:54:55.405Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2965,7 +2965,7 @@
       },
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:45.089Z",
+      "validThrough": "2026-12-28T21:54:55.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2999,7 +2999,7 @@
       "url": "https://apply.refline.ch/424626/3445/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:44.650Z",
+      "crawledAt": "2026-11-28T21:54:54.917Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3046,7 +3046,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:44.650Z",
+      "validThrough": "2026-12-28T21:54:54.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3080,7 +3080,7 @@
       "url": "https://apply.refline.ch/424626/2166/pub/22/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:44.212Z",
+      "crawledAt": "2026-11-28T21:54:54.435Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3127,7 +3127,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:44.212Z",
+      "validThrough": "2026-12-28T21:54:54.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3161,7 +3161,7 @@
       "url": "https://apply.refline.ch/424626/3435/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:27:43.774Z",
+      "crawledAt": "2026-11-28T21:54:53.953Z",
       "addressLocality": "Genf",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3210,7 +3210,7 @@
       },
       "streetAddress": "Genf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:43.774Z",
+      "validThrough": "2026-12-28T21:54:53.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3245,7 +3245,7 @@
       "url": "https://apply.refline.ch/424626/3432/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:43.336Z",
+      "crawledAt": "2026-11-28T21:54:53.472Z",
       "addressLocality": "Alchenflüh-Lyssach",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3292,7 +3292,7 @@
       },
       "streetAddress": "Alchenflüh-Lyssach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:43.336Z",
+      "validThrough": "2026-12-28T21:54:53.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3326,7 +3326,7 @@
       "url": "https://apply.refline.ch/424626/3430/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:42.901Z",
+      "crawledAt": "2026-11-28T21:54:52.987Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3373,7 +3373,7 @@
       },
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:42.901Z",
+      "validThrough": "2026-12-28T21:54:52.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3408,7 +3408,7 @@
       "url": "https://apply.refline.ch/424626/1300/pub/14/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:42.461Z",
+      "crawledAt": "2026-11-28T21:54:52.501Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3455,7 +3455,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:42.461Z",
+      "validThrough": "2026-12-28T21:54:52.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3490,7 +3490,7 @@
       "url": "https://apply.refline.ch/424626/0383/pub/35/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:42.025Z",
+      "crawledAt": "2026-11-28T21:54:52.018Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3537,7 +3537,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:42.025Z",
+      "validThrough": "2026-12-28T21:54:52.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3572,7 +3572,7 @@
       "url": "https://apply.refline.ch/424626/0340/pub/20/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:41.573Z",
+      "crawledAt": "2026-11-28T21:54:51.537Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3619,7 +3619,7 @@
       },
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:41.573Z",
+      "validThrough": "2026-12-28T21:54:51.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3654,7 +3654,7 @@
       "url": "https://apply.refline.ch/424626/2360/pub/12/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:41.118Z",
+      "crawledAt": "2026-11-28T21:54:51.055Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3701,7 +3701,7 @@
       },
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:41.118Z",
+      "validThrough": "2026-12-28T21:54:51.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3736,7 +3736,7 @@
       "url": "https://apply.refline.ch/424626/1634/pub/12/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:40.603Z",
+      "crawledAt": "2026-11-28T21:54:50.564Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3783,7 +3783,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:40.603Z",
+      "validThrough": "2026-12-28T21:54:50.564Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3818,7 +3818,7 @@
       "url": "https://apply.refline.ch/424626/0382/pub/33/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:40.078Z",
+      "crawledAt": "2026-11-28T21:54:50.061Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3865,7 +3865,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:40.078Z",
+      "validThrough": "2026-12-28T21:54:50.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3900,7 +3900,7 @@
       "url": "https://apply.refline.ch/424626/1074/pub/17/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:39.638Z",
+      "crawledAt": "2026-11-28T21:54:49.576Z",
       "addressLocality": "Mels",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3947,7 +3947,7 @@
       },
       "streetAddress": "Mels",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:39.638Z",
+      "validThrough": "2026-12-28T21:54:49.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3982,7 +3982,7 @@
       "url": "https://apply.refline.ch/424626/2361/pub/10/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:37.972Z",
+      "crawledAt": "2026-11-28T21:54:48.074Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4029,7 +4029,7 @@
       },
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:37.972Z",
+      "validThrough": "2026-12-28T21:54:48.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4064,7 +4064,7 @@
       "url": "https://apply.refline.ch/424626/0530/pub/18/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:37.507Z",
+      "crawledAt": "2026-11-28T21:54:47.537Z",
       "addressLocality": "Mels",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4111,7 +4111,7 @@
       },
       "streetAddress": "Mels",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:37.507Z",
+      "validThrough": "2026-12-28T21:54:47.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4146,7 +4146,7 @@
       "url": "https://apply.refline.ch/424626/0814/pub/35/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:37.067Z",
+      "crawledAt": "2026-11-28T21:54:47.036Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4193,7 +4193,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:37.067Z",
+      "validThrough": "2026-12-28T21:54:47.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4228,7 +4228,7 @@
       "url": "https://apply.refline.ch/424626/0920/pub/29/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:36.631Z",
+      "crawledAt": "2026-11-28T21:54:46.553Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4275,7 +4275,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:36.631Z",
+      "validThrough": "2026-12-28T21:54:46.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4310,7 +4310,7 @@
       "url": "https://apply.refline.ch/424626/2877/pub/7/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:36.193Z",
+      "crawledAt": "2026-11-28T21:54:46.069Z",
       "addressLocality": "Mels",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4357,7 +4357,7 @@
       },
       "streetAddress": "Mels",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:36.193Z",
+      "validThrough": "2026-12-28T21:54:46.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4392,7 +4392,7 @@
       "url": "https://apply.refline.ch/424626/2874/pub/10/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:35.708Z",
+      "crawledAt": "2026-11-28T21:54:45.586Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4439,7 +4439,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:35.708Z",
+      "validThrough": "2026-12-28T21:54:45.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4473,7 +4473,7 @@
       "url": "https://apply.refline.ch/424626/3427/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:27:35.266Z",
+      "crawledAt": "2026-11-28T21:54:45.102Z",
       "addressLocality": "Genf",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4522,7 +4522,7 @@
       },
       "streetAddress": "Genf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:35.266Z",
+      "validThrough": "2026-12-28T21:54:45.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4556,7 +4556,7 @@
       "url": "https://apply.refline.ch/424626/0344/pub/39/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:34.813Z",
+      "crawledAt": "2026-11-28T21:54:44.621Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4603,7 +4603,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:34.813Z",
+      "validThrough": "2026-12-28T21:54:44.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4638,7 +4638,7 @@
       "url": "https://apply.refline.ch/424626/0349/pub/33/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:34.366Z",
+      "crawledAt": "2026-11-28T21:54:44.134Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4685,7 +4685,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:34.366Z",
+      "validThrough": "2026-12-28T21:54:44.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4719,7 +4719,7 @@
       "url": "https://apply.refline.ch/424626/3114/pub/4/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:27:33.925Z",
+      "crawledAt": "2026-11-28T21:54:43.649Z",
       "addressLocality": "Etoy",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4772,7 +4772,7 @@
       },
       "streetAddress": "Etoy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:33.925Z",
+      "validThrough": "2026-12-28T21:54:43.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4806,7 +4806,7 @@
       "url": "https://apply.refline.ch/424626/1259/pub/14/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:27:33.467Z",
+      "crawledAt": "2026-11-28T21:54:43.146Z",
       "addressLocality": "Genf",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4864,7 +4864,7 @@
       },
       "streetAddress": "Genf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:33.467Z",
+      "validThrough": "2026-12-28T21:54:43.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4898,7 +4898,7 @@
       "url": "https://apply.refline.ch/424626/0701/pub/14/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:27:32.994Z",
+      "crawledAt": "2026-11-28T21:54:42.658Z",
       "addressLocality": "Etoy",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4951,7 +4951,7 @@
       },
       "streetAddress": "Etoy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:32.994Z",
+      "validThrough": "2026-12-28T21:54:42.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4986,7 +4986,7 @@
       "url": "https://apply.refline.ch/424626/1135/pub/27/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:32.521Z",
+      "crawledAt": "2026-11-28T21:54:42.148Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5033,7 +5033,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:32.521Z",
+      "validThrough": "2026-12-28T21:54:42.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5068,7 +5068,7 @@
       "url": "https://apply.refline.ch/424626/1275/pub/33/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:32.083Z",
+      "crawledAt": "2026-11-28T21:54:41.664Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5115,7 +5115,7 @@
       },
       "streetAddress": "Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:32.083Z",
+      "validThrough": "2026-12-28T21:54:41.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5150,7 +5150,7 @@
       "url": "https://apply.refline.ch/424626/1427/pub/62/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:31.638Z",
+      "crawledAt": "2026-11-28T21:54:41.177Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5201,7 +5201,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:31.638Z",
+      "validThrough": "2026-12-28T21:54:41.177Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5236,7 +5236,7 @@
       "url": "https://apply.refline.ch/424626/3384/pub/1/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:31.197Z",
+      "crawledAt": "2026-11-28T21:54:40.695Z",
       "addressLocality": "Alchenflüh-Lyssach",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5287,7 +5287,7 @@
       },
       "streetAddress": "Alchenflüh-Lyssach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:27:31.197Z",
+      "validThrough": "2026-12-28T21:54:40.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5321,7 +5321,7 @@
       "url": "https://apply.refline.ch/424626/3320/pub/8/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:30.760Z",
+      "crawledAt": "2026-11-28T21:54:40.211Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5368,7 +5368,7 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:30.760Z",
+      "validThrough": "2026-12-28T21:54:40.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5403,7 +5403,7 @@
       "url": "https://apply.refline.ch/424626/1374/pub/74/index.html",
       "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:27:30.317Z",
+      "crawledAt": "2026-11-28T21:54:39.712Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5453,118 +5453,8 @@
       },
       "streetAddress": "Bernstrasse Ost 49",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-28T09:27:30.317Z",
+      "validThrough": "2026-12-28T21:54:39.712Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "pfister-11e15b4bc800",
-      "slug": "gestione-immobiliare-business-mobel-pfister-ag-suhr",
-      "slugByLocale": {
-        "it": "gestione-immobiliare-business-mobel-pfister-ag-suhr",
-        "en": "real-estate-management-business-mobel-pfister-ag-suhr",
-        "de": "sachbearbeiterin-immobilienbewirtschaftung-gewerbe-pfister-suhr",
-        "fr": "gestion-immobiliere-mobel-pfister-ag-suhr"
-      },
-      "company": "Möbel Pfister AG",
-      "companyKey": "pfister",
-      "companyDomain": "pfister.ch",
-      "title": "SachbearbeiterIn Immobilienbewirtschaftung Gewerbe",
-      "titleByLocale": {
-        "it": "Assistente Immobiliare",
-        "en": "Immobilien Administrator",
-        "de": "SachbearbeiterIn Immobilienbewirtschaftung Gewerbe",
-        "fr": "Administrateur Immobilier"
-      },
-      "description": "• -->\n\nSachbearbeiterIn Immobilienbewirtschaftung Gewerbe\n\n80% - 100%\n\nSuhr\n\nnach Vereinbarung\n\nShare\n\nWir bei pfister verfolgen eine Vision: Wir möchten mit unseren Produkten in jedes Schweizer Zuhause einziehen. Dafür suchen wir tatkräftige Unterstützung. Hilf uns, die rund 100'000 Produkte unseres Sortiments ins Zuhause unserer Kundinnen und Kunden zu bringen. Ob in einer der 18 Filialen oder in der Zentrale in Suhr: Dich erwartet ein einmaliges Umfeld, die Arbeit mit ansprechenden Produkten und nicht zuletzt Wertschätzung und Respekt für deinen Einsatz. Bei pfister arbeiten heute schon rund 1'400 Personen - kommst du bald dazu?\n\nDeine neuen Aufgaben\n\n• Aktive Mitarbeit am Aufbau der zentralen Immobilienverwaltung sowie Mitgestaltung der künftigen Strukturen und Abläufe\n• Sicherstellen einer effizienten und korrekten administrativen Verwaltung der Immobilien; das breite Aufgabengebiet erstreckt sich vom Vertragswesen, über die Korrespondenz mit Mietpartnern, bis hin zur Rechnungsstellung und dem Inkassowesen\n• Mitarbeit beim Führen der Immobilienbuchhaltung unserer Geschäftsliegenschaften\n• Beziehungspflege und enger Austausch mit unserem externen Partner im Bereich Facility Management (technischer Gebäudeunterhalt, Baumanagement, Reinigung etc.)\n• Du verfügst über eine kaufmännische Grundausbildung und bringst bereits eine Weiterbildung und/oder Erfahrung in der administrativen Immobilienbewirtschaftung mit\n• Du beherrschst die deutsche Sprache in Wort und Schrift sehr gut\n• Du beherrschst die französische Sprache in Wort und Schrift gut\n• Du verfügst über sehr gute Kenntnisse in der Anwendung von Microsoft Excel\n• Du verfügst über ein ausgeprägtes Zahlenflair und sind stilsicher in der kaufmännischen Korrespondenz\n• Wenn du zudem eine offene und interessierte Persönlichkeit bist, die sich ehrgeizig weiterentwickeln und in ihrer Aufgabe wachsen möchte, dann sind bist du bei uns genau richtig",
-      "descriptionByLocale": {
-        "it": "• -->\n\nGestione immobiliare business\n\n80% - 100%\n\nSuhr\n\nAccordo\n\nCondividi\n\nA pfister, perseguiamo una visione: Vogliamo trasferire i nostri prodotti in ogni casa svizzera. Stiamo cercando un supporto attivo per questo. Aiutaci a portare i circa 100.000 prodotti nella nostra gamma nelle case dei nostri clienti. Che si tratti di uno dei 18 rami o presso la sede di Suhr: Ci si può aspettare un ambiente unico, lavorando con prodotti attraenti e, ultimo ma non meno importante, apprezzamento e rispetto per il vostro impegno. Ci sono già circa 1.400 persone che lavorano a pfister oggi – vi unirete presto?\n\nLe nuove attività\n\n• Partecipazione attiva allo sviluppo della gestione immobiliare centrale e partecipazione alle future strutture e processi\n• garantire una gestione amministrativa efficiente e corretta dei beni immobili; l'ampio campo di responsabilità si estende dalla contrazione, alla corrispondenza con i partner inquilini, alla fatturazione e alla raccolta dei debiti\n• Cooperazione nella gestione della contabilità immobiliare delle nostre proprietà aziendali\n• Mantenere relazioni e uno scambio ravvicinato con il nostro partner esterno nel settore della gestione degli impianti (manutenzione di edifici tecnici, gestione delle costruzioni, pulizia, ecc.)\n• Si dispone di una formazione commerciale di base e già hanno ulteriore formazione e/o esperienza nella gestione amministrativa immobiliare\n• Si padroneggia la lingua tedesca molto bene nella parola e nella scrittura\n• Padroneggiare bene la lingua francese in parola e scrivere\n• Hai una buona conoscenza dell'applicazione di Microsoft Excel\n• Hai un tocco numerico pronunciato e sono alla moda in corrispondenza commerciale\n• Se sei anche una persona aperta e interessata che vuole sviluppare ambiziosamente e crescere nel loro compito, allora sei esattamente con noi",
-        "en": "• -->\n\nReal estate management business\n\n80% - 100%\n\nSuhr\n\nBy agreement\n\nShare\n\nAt pfister, we pursue a vision: We want to move our products into every Swiss home. We are seeking active support for this. Help us bring the approximately 100,000 products in our range into the homes of our customers. Whether in one of the 18 branches or at the headquarters in Suhr: You can expect a unique environment, working with attractive products and, last but not least, appreciation and respect for your commitment. There are already around 1,400 people working at pfister today – will you join soon?\n\nYour new tasks\n\n• Active participation in the development of central real estate management and participation in the future structures and processes\n• ensuring efficient and correct administrative management of real estate; the broad field of responsibility extends from contracting, to correspondence with tenant partners, to billing and debt collection\n• Cooperation in managing the real estate accounting of our business properties\n• Maintaining relationships and close exchange with our external partner in the area of facility management (technical building maintenance, construction management, cleaning, etc.)\n• You have a basic commercial training and already have further training and/or experience in administrative real estate management\n• You master the German language very well in word and writing\n• You master the French language well in word and writing\n• You have very good knowledge of the application of Microsoft Excel\n• You have a pronounced numerical flair and are stylish in commercial correspondence\n• If you are also an open and interested person who wants to develop ambitiously and grow in their task, then you are exactly right with us",
-        "de": "• -->\n\nSachbearbeiterIn Immobilienbewirtschaftung Gewerbe\n\n80% - 100%\n\nSuhr\n\nnach Vereinbarung\n\nShare\n\nWir bei pfister verfolgen eine Vision: Wir möchten mit unseren Produkten in jedes Schweizer Zuhause einziehen. Dafür suchen wir tatkräftige Unterstützung. Hilf uns, die rund 100'000 Produkte unseres Sortiments ins Zuhause unserer Kundinnen und Kunden zu bringen. Ob in einer der 18 Filialen oder in der Zentrale in Suhr: Dich erwartet ein einmaliges Umfeld, die Arbeit mit ansprechenden Produkten und nicht zuletzt Wertschätzung und Respekt für deinen Einsatz. Bei pfister arbeiten heute schon rund 1'400 Personen - kommst du bald dazu?\n\nDeine neuen Aufgaben\n\n• Aktive Mitarbeit am Aufbau der zentralen Immobilienverwaltung sowie Mitgestaltung der künftigen Strukturen und Abläufe\n• Sicherstellen einer effizienten und korrekten administrativen Verwaltung der Immobilien; das breite Aufgabengebiet erstreckt sich vom Vertragswesen, über die Korrespondenz mit Mietpartnern, bis hin zur Rechnungsstellung und dem Inkassowesen\n• Mitarbeit beim Führen der Immobilienbuchhaltung unserer Geschäftsliegenschaften\n• Beziehungspflege und enger Austausch mit unserem externen Partner im Bereich Facility Management (technischer Gebäudeunterhalt, Baumanagement, Reinigung etc.)\n• Du verfügst über eine kaufmännische Grundausbildung und bringst bereits eine Weiterbildung und/oder Erfahrung in der administrativen Immobilienbewirtschaftung mit\n• Du beherrschst die deutsche Sprache in Wort und Schrift sehr gut\n• Du beherrschst die französische Sprache in Wort und Schrift gut\n• Du verfügst über sehr gute Kenntnisse in der Anwendung von Microsoft Excel\n• Du verfügst über ein ausgeprägtes Zahlenflair und sind stilsicher in der kaufmännischen Korrespondenz\n• Wenn du zudem eine offene und interessierte Persönlichkeit bist, die sich ehrgeizig weiterentwickeln und in ihrer Aufgabe wachsen möchte, dann sind bist du bei uns genau richtig",
-        "fr": "• -->\n\nGestion immobilière\n\n80% - 100%\n\nSuhr\n\nPar accord\n\nPartager\n\nChez Pfister, nous poursuivons une vision : Nous voulons transférer nos produits dans chaque maison suisse. Nous recherchons un soutien actif à cet égard. Aidez-nous à apporter les quelque 100 000 produits de notre gamme dans les maisons de nos clients. Que ce soit dans l'une des 18 succursales ou au siège social de Suhr: Vous pouvez vous attendre à un environnement unique, en travaillant avec des produits attrayants et, enfin, l'appréciation et le respect de votre engagement. Il y a déjà environ 1 400 personnes qui travaillent chez Pfister aujourd'hui – allez-vous rejoindre bientôt?\n\nVos nouvelles tâches\n\n• Participation active au développement de la gestion centrale de l'immobilier et participation aux structures et processus futurs\n• assurer une gestion administrative efficace et correcte de l'immobilier; le vaste domaine de responsabilité s'étend de la passation de marchés, à la correspondance avec les locataires, à la facturation et au recouvrement des créances\n• Coopération dans la gestion de la comptabilité immobilière de nos biens immobiliers\n• Maintenir des relations et des échanges étroits avec notre partenaire externe dans le domaine de la gestion des installations (entretien technique des bâtiments, gestion de la construction, nettoyage, etc.)\n• Vous avez une formation commerciale de base et avez déjà une formation et/ou une expérience en gestion immobilière administrative\n• Vous maîtrisez très bien l'allemand en paroles et en écriture\n• Vous maîtrisez bien la langue française dans la parole et l'écriture\n• Vous avez une très bonne connaissance de l'application de Microsoft Excel\n• Vous avez un style numérique prononcé et sont élégants dans la correspondance commerciale\n• Si vous êtes aussi une personne ouverte et intéressée qui veut se développer de façon ambitieuse et grandir dans leur tâche, alors vous avez exactement raison avec nous"
-      },
-      "location": "Suhr",
-      "canton": "AG",
-      "url": "https://apply.refline.ch/424626/3414/pub/1/index.html",
-      "source": "Möbel Pfister AG Dedicated Parser (Refline 424626)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-27T09:30:56.141Z",
-      "addressLocality": "Suhr",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "5034",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Retail / Furniture",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-06-17T05:51:55.764096+00:00",
-      "postedDate": "2026-06-17T05:51:55.764096+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/424626/3414/pub/1/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "3414",
-      "pensumMin": 80,
-      "pensumMax": 80,
-      "pensum": "80%",
-      "previousSlugs": [
-        "assistente-immobilien-contabilita-mobel-pfister-ag-suhr",
-        "personale-regione-immobiliare-mobel-pfister-ag-suhr",
-        "personnel-real-estate-accountants-mobel-pfister-ag-suhr",
-        "sachbearbeiter-in-immobilienbuchhaltung-pfister-suhr",
-        "comptables-du-personnel-et-des-biens-immobiliers-mobel-pfister-ag-suhr",
-        "immobilien-accountant-mobel-pfister-ag-suhr",
-        "comptable-immobilier-mobel-pfister-ag-suhr",
-        "sachbearbeiterin-immobilienbewirtschaftung-gewerbe-pfister-suhr",
-        "immobilien-administrator-mobel-pfister-ag-suhr",
-        "administrateur-immobilier-mobel-pfister-ag-suhr"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assistente-immobilien-contabilita-mobel-pfister-ag-suhr",
-          "personale-regione-immobiliare-mobel-pfister-ag-suhr",
-          "personnel-real-estate-accountants-mobel-pfister-ag-suhr",
-          "sachbearbeiter-in-immobilienbuchhaltung-pfister-suhr",
-          "comptables-du-personnel-et-des-biens-immobiliers-mobel-pfister-ag-suhr",
-          "immobilien-accountant-mobel-pfister-ag-suhr",
-          "comptable-immobilier-mobel-pfister-ag-suhr",
-          "sachbearbeiterin-immobilienbewirtschaftung-gewerbe-pfister-suhr"
-        ],
-        "en": [
-          "personnel-real-estate-accountants-mobel-pfister-ag-suhr",
-          "immobilien-administrator-mobel-pfister-ag-suhr"
-        ],
-        "de": [
-          "sachbearbeiter-in-immobilienbuchhaltung-pfister-suhr"
-        ],
-        "fr": [
-          "comptables-du-personnel-et-des-biens-immobiliers-mobel-pfister-ag-suhr",
-          "administrateur-immobilier-mobel-pfister-ag-suhr"
-        ]
-      },
-      "firstSeenAt": "2026-07-04T12:18:21.817Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Bernstrasse Ost 49",
-      "streetAddressSource": "curated-company-city",
-      "validThrough": "2026-12-27T09:30:56.141Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://apply.refline.ch/424626/3414/pub/1/index.html",
-      "crawlerMissStreak": 2
     }
   ]
 }
