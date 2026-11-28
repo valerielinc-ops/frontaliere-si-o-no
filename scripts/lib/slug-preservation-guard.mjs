@@ -573,6 +573,32 @@ export function preserveSlugHistory(filePath, nextValue, opts = {}) {
         capTrimmed++;
       }
     }
+
+    // A prior flat-only entry served all four locales, and one bucket entry
+    // ends that fallback. The payload's attribution stays; the other locales
+    // get the entry too. Additive and past the cap, so nothing served leaves.
+    for (const slug of flatOnlySlugs(before)) {
+      if (denylist.has(denylistKey(base, slug))) continue;
+      if (!LOCALES.some((locale) => priorBucket(job, locale).includes(slug))) continue;
+      for (const locale of LOCALES) {
+        if (priorBucket(job, locale).includes(slug)) continue;
+        if (normalize(job.slugByLocale?.[locale]) === slug) continue;
+        if (locale === 'it' && normalize(job.slug) === slug) continue;
+        const bucket = job.previousSlugsByLocale[locale];
+        job.previousSlugsByLocale[locale] = [slug, ...(Array.isArray(bucket) ? bucket : [])];
+        restored++;
+        touched.add(key);
+        restoredSlugs.push(slug);
+        recordSlugMutation({
+          jobId: job.id || key,
+          locale,
+          slug,
+          action: 'restore',
+          source: 'slug-preservation-guard',
+          reason: `flat-only-route-narrowed-by-write:${base}`,
+        });
+      }
+    }
   }
 
   return { restored, capTrimmed, jobsTouched: touched.size, slugs: restoredSlugs };
