@@ -4613,10 +4613,11 @@ export function stripStaleAssetIntegrity(request, response) {
 // article pages are emptied when that fetch fails. With the switch on, the
 // Worker puts a one-line inline script as the FIRST child of <head> of the
 // apex HTML it already rewrites; the script only sets the global when nothing
-// defined it before, so a second injection is harmless. Off by default: with
-// the switch off nothing here runs and the pipeline is byte-identical to the
-// one above. The CDN must serve the files BEFORE the switch is turned on.
-export const ARTICLES_API_BASE_INJECTION_ENABLED = false;
+// defined it before, so a second injection is harmless. With
+// the switch off (setArticlesApiBaseInjectionForTests(false)) nothing here
+// runs and the pipeline is byte-identical to the one above. The CDN must serve
+// edge/articles-api/ before this ships.
+export const ARTICLES_API_BASE_INJECTION_ENABLED = true;
 export const ARTICLES_API_BASE_INJECTED_URL = 'https://cdn.frontaliereticino.ch/edge/articles-api';
 const ARTICLES_API_BASE_APEX_HOST = 'frontaliereticino.ch';
 

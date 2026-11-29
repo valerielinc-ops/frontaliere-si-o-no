@@ -6,7 +6,7 @@
  * test pins which responses get the extra selector, what the handler emits,
  * and that with the switch off the pipeline is exactly the previous one.
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
@@ -16,6 +16,7 @@ const {
   ARTICLES_API_BASE_INJECTION_ENABLED,
   createArticlesApiBaseHeadHandler,
   articlesApiBaseScriptTag,
+  isArticlesApiBaseInjectionActive,
   setArticlesApiBaseInjectionForTests,
   staleAssetIntegrityHandler,
   stripStaleAssetIntegrity,
@@ -48,9 +49,13 @@ afterEach(() => {
   setArticlesApiBaseInjectionForTests();
 });
 
-describe('switch off (production value)', () => {
-  it('ships disabled', () => {
-    expect(ARTICLES_API_BASE_INJECTION_ENABLED).toBe(false);
+describe('switch off', () => {
+  beforeEach(() => setArticlesApiBaseInjectionForTests(false));
+  it('ships enabled; the seam restores the production value', () => {
+    expect(ARTICLES_API_BASE_INJECTION_ENABLED).toBe(true);
+    setArticlesApiBaseInjectionForTests(false);
+    setArticlesApiBaseInjectionForTests();
+    expect(isArticlesApiBaseInjectionActive()).toBe(true);
   });
 
   it('is the previous pipeline: one selector, same response headers, validators kept, request untouched', () => {
@@ -112,6 +117,7 @@ describe('validators: only the article sections lose them', () => {
   });
 
   it.each([...KEEP, ...DROP])('switch OFF, %s: nothing changes', (path) => {
+    setArticlesApiBaseInjectionForTests(false);
     g.HTMLRewriter = FakeRewriter;
     const out = stripStaleAssetIntegrity(new Request(`https://frontaliereticino.ch${path}`), html());
     expect(calls.map((c) => c.selector)).toEqual(['script[integrity], link[integrity]']);
