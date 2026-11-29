@@ -58,6 +58,12 @@ function mockOrigin({ current = 404, target = 200, api = 200, payload = JSON.str
 }
 
 describe('article aliases from the public corpus registry', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-30T12:00:00Z'));
+  });
+  afterEach(() => vi.useRealTimers());
+
   it.each([
     ['/de/grenzgaenger-artikel/articolo/', '/de/grenzgaenger-artikel/artikel/'],
     ['/en/cross-border-articles/article-id/', '/en/cross-border-articles/article/'],
@@ -95,113 +101,25 @@ describe('article aliases from the public corpus registry', () => {
     }
   });
 
-  it.each([[404, 'GET'], [404, 'HEAD'], [410, 'GET'], [410, 'HEAD']] as const)
-  ('returns a real 301 only after origin %s and a verified destination: %s', async (current, method) => {
-    mockOrigin({ current });
-    const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/?utm_source=gsc`, { method }), {}, ctx);
-    expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe('/de/grenzgaenger-artikel/artikel/?utm_source=gsc');
-  });
-
-  it.each(reportedNestedArticleCases.flatMap(([from, target]) => ['GET', 'HEAD'].map((method) => [from, target, method])))
-  ('redirects an exact reported nested URL only after a live registry target check: %s (%s)', async (from, target, method) => {
-    mockOrigin({ payload: JSON.stringify(reportedNestedArticleRegistry), targetPaths: reportedNestedArticleTargets });
-    const response = await worker.fetch(new Request(`${APEX}${from}?utm_source=gsc`, { method }), {}, ctx);
-    expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe(`${target}?utm_source=gsc`);
-  });
-
-  it('keeps a nested article path at 404 when its canonical target is missing', async () => {
-    mockOrigin({ target: 404, payload: JSON.stringify(reportedNestedArticleRegistry), targetPaths: reportedNestedArticleTargets });
-    const [from] = reportedNestedArticleCases[0];
-    expect((await worker.fetch(new Request(`${APEX}${from}`), {}, ctx)).status).toBe(404);
-  });
-
-  it.each(['GET', 'HEAD'])('preserves an unknown national 410: %s', async (method) => {
-    mockOrigin({ current: 410 });
-    const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/unknown/`, { method }), {}, ctx);
-    expect(response.status).toBe(410);
-    expect(response.headers.get('Location')).toBeNull();
-  });
-
-  it.each([404, 410])('preserves the original 410 when an alias destination is missing: %s', async (target) => {
-    mockOrigin({ current: 410, target });
-    const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx);
-    expect(response.status).toBe(410);
-    expect(response.headers.get('Location')).toBeNull();
-  });
-
-  it.each([404, 410])('keeps 404 when the registered destination is actually missing: %s', async (target) => {
-    mockOrigin({ target });
-    expect((await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx)).status).toBe(404);
-  });
-
-  it.each([{ target: 503 }, { target: 429 }, { api: 503 }])('reports temporary verification failure, not a missing article: %j', async (options) => {
-    mockOrigin(options);
-    const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx);
+  it.each([
+    ['/de/grenzgaenger-artikel/articolo/', 'GET'],
+    ['/de/grenzgaenger-artikel/articolo/', 'HEAD'],
+    ...reportedNestedArticleCases.slice(0, 2).flatMap(([from]) => ['GET', 'HEAD'].map((method) => [from, method])),
+  ] as const)('does not read the suspended article registry or recover an alias: %s (%s)', async (pathname, method) => {
+    const fetchMock = mockOrigin({ current: 200, payload: JSON.stringify(reportedNestedArticleRegistry), targetPaths: reportedNestedArticleTargets });
+    const response = await worker.fetch(new Request(`${APEX}${pathname}?utm_source=gsc`, { method }), {}, ctx);
     expect(response.status).toBe(503);
     expect(response.headers.get('Location')).toBeNull();
-    expect(response.headers.get('Retry-After')).toBe('60');
-    expect(response.headers.get('Cache-Control')).toBe('no-store');
-  });
-
-  it.each(['{', 'null', '[]', '{}', '{"blog":[]}'])('does not claim absence from an unreadable registry: %s', async (payload) => {
-    mockOrigin({ payload });
-    const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx);
-    expect(response.status).toBe(503);
-    expect(response.headers.get('Location')).toBeNull();
-  });
-
-  it.each(['registry', 'target'])('keeps a %s network failure temporary', async (phase) => {
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
-      const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
-      if (url.pathname.endsWith('/slugs.json')) {
-        if (phase === 'registry') throw new TypeError('Network unavailable');
-        return Response.json(registry);
-      }
-      if (url.pathname === '/de/grenzgaenger-artikel/artikel/') throw new TypeError('Network unavailable');
-      return new Response('missing', { status: 404 });
-    });
-    const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx);
-    expect(response.status).toBe(503);
-    expect(response.headers.get('Location')).toBeNull();
-    expect(response.headers.get('Cache-Control')).toBe('no-store');
-  });
-
-  it('treats an actual target-probe abort as temporary without relaxing the timeout', async () => {
-    vi.useFakeTimers();
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
-      const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
-      if (url.pathname.endsWith('/slugs.json')) return Response.json(registry);
-      if (url.pathname === '/de/grenzgaenger-artikel/artikel/') {
-        return new Promise<Response>((_resolve, reject) => {
-          init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
-        });
-      }
-      return new Response('missing', { status: 404 });
-    });
-    const pending = worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx);
-    await vi.advanceTimersByTimeAsync(2500);
-    const response = await pending;
-    expect(response.status).toBe(503);
-    expect(response.headers.get('Location')).toBeNull();
-  });
-
-  it('keeps healthy-catalog misses as 404, and recovers after a temporary failure', async () => {
-    const fetchMock = mockOrigin();
-    expect((await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/unknown/`), {}, ctx)).status).toBe(404);
-    fetchMock.mockRestore();
-    const unavailable = mockOrigin({ target: 503 });
-    expect((await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx)).status).toBe(503);
-    unavailable.mockRestore();
-    mockOrigin();
-    expect((await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx)).status).toBe(301);
-  });
-
-  it('leaves a live page untouched without fetching the registry', async () => {
-    const fetchMock = mockOrigin({ current: 200 });
-    expect((await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx)).status).toBe(200);
+    expect(response.headers.get('x-frontaliere-offline-section')).toBe('1');
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/slugs.json'))).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each([200, 301, 410])('does not serve a fake national article origin status %i', async (current) => {
+    const fetchMock = mockOrigin({ current });
+    const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/unknown/`), {}, ctx);
+    expect(response.status).toBe(503);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('keeps an explicit withdrawal ahead of alias recovery', async () => {

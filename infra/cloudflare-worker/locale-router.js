@@ -989,6 +989,11 @@ const CANTON_ROOT_GUARD_TIMEOUT_MS = 2000;
 // deploy without inventing a parallel TTL knob.
 // `probe`, when given, receives why the answer was 'unavailable' (log only).
 async function redirectTargetAvailability(pathname, origin, probe = null) {
+  if (OFFLINE_SECTION_ORIGIN_CUTOFF && isOfflineSectionOrigin(origin)) {
+    // The suspended shard is known absent for the duration of the cutoff. Do
+    // not turn a recovery probe into a new request to the suspended account.
+    return 'missing';
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), CANTON_ROOT_GUARD_TIMEOUT_MS);
   try {
@@ -1209,6 +1214,10 @@ export function articleAliasTarget(pathname, registry) {
 }
 
 async function recoverArticleAlias(url, origin, corpusEntry = null) {
+  // The suspended Pages account owns only the five section families below.
+  // Keep the same registry recovery for canton article sections served from
+  // R2: those are a different source and must keep their existing contract.
+  if (OFFLINE_SECTION_ORIGIN_CUTOFF && isOfflineSectionPath(url.pathname)) return null;
   const route = corpusEntry ? matchCorpusSection(url.pathname) : matchSection(url.pathname);
   if (corpusEntry ? corpusEntry.status !== 'live'
     : !['articolifrontaliere', 'articolisvizzera'].includes(route?.section)) return null;
@@ -3978,18 +3987,22 @@ async function lookupExpiredJobEdgePage(request, url, sectionRoute, { allowInact
 }
 
 // ── Offline section bridge: data and provenance ─────────────────────────────
-// Temporary bridge (2026-11-29): the GitHub account that hosts these shard
-// repositories is suspended, so GitHub Pages answers every URL of their origins
-// with its own «Site not found» 404. While that exact page comes back, the
-// Worker answers 503 + Retry-After instead, so crawlers keep the URLs.
+// Temporary 503 bridge plus a permanent origin-fetch cutoff (2026-11-29): the
+// GitHub account that hosts these shard repositories is suspended, so GitHub
+// Pages answers every URL of their origins with its own «Site not found» 404.
+// The Worker synthesizes that marked 404 and never contacts those origins while
+// the cutoff is true; before the deadline it answers 503 + Retry-After so
+// crawlers keep the URLs.
 //
 // The bridge ends by itself at OFFLINE_SECTIONS_503_UNTIL_MS: a long 503 leads
-// to deindexing too, so from then on the previous 404 is served again. A section
-// whose origin comes back needs no deploy: the «Site not found» page is gone.
+// to deindexing too, so from then on the previous 404 is served again. The
+// origin-fetch cutoff does not expire with that deadline: re-enabling origin
+// fetches requires changing the single switch below in a PR and deploying it.
 //
 // PROVENANCE CONTRACT. Only a 404 marked with markGithubOriginAbsent() may
-// become a 503, and only the shard pipeline marks one, after reading GitHub's
-// «Site not found» page as the origin answer of that same request. Every other
+// become a 503. The shard pipeline marks one after reading GitHub's «Site not
+// found» page from an allowed origin, or when the single cutoff synthesizes
+// that exact response for one of the declared suspended origins. Every other
 // 404 (R2, a Worker route, a published site's own 404.html) is unmarked and
 // stays a 404. A branch serving these sections from another source therefore
 // needs to do nothing, and must never call markGithubOriginAbsent(). The mark
@@ -4001,6 +4014,13 @@ async function lookupExpiredJobEdgePage(request, url, sectionRoute, { allowInact
 // scripts/lib/section-shard-slugs.json and section-shard-owners.json.
 
 export const OFFLINE_SECTIONS_503_UNTIL_MS = Date.parse('2026-12-06T00:00:00Z');
+/**
+ * Single permanent cutoff for the suspended GitHub Pages origins. To restore
+ * origin fetches, change this value in a PR and deploy it; do not add a date
+ * or an environment fallback. The 503 deadline above is intentionally
+ * separate and may expire while this cutoff remains active.
+ */
+export const OFFLINE_SECTION_ORIGIN_CUTOFF = true;
 const OFFLINE_SECTION_RETRY_AFTER_SECONDS = 3600;
 export const OFFLINE_SECTION_HEADER = 'x-frontaliere-offline-section';
 
@@ -4037,6 +4057,14 @@ export const OFFLINE_SECTION_PREFIXES = Object.freeze({
   ]),
 });
 
+const OFFLINE_SECTION_ORIGINS = new Set(
+  Object.keys(OFFLINE_SECTION_PREFIXES).flatMap((section) => Object.values(SECTION_ORIGIN[section] || {})),
+);
+
+function isOfflineSectionOrigin(origin) {
+  return OFFLINE_SECTION_ORIGINS.has(String(origin || '').toLowerCase());
+}
+
 function isOfflineSectionBridgeActive(now = Date.now()) {
   return now < OFFLINE_SECTIONS_503_UNTIL_MS;
 }
@@ -4064,6 +4092,84 @@ function isGithubOriginAbsent(response) {
 function isGithubPagesSiteNotFound(body) {
   return body.includes('<title>Site not found &middot; GitHub Pages</title>')
     && body.includes("There isn't a GitHub Pages site here.");
+}
+
+const GITHUB_SITE_NOT_FOUND_HTML = '<html><head><title>Site not found &middot; GitHub Pages</title></head>'
+  + "<body><p><strong>There isn't a GitHub Pages site here.</strong></p></body></html>";
+
+function syntheticGithubOriginAbsentResponse(request) {
+  const response = new Response(request.method === 'HEAD' ? null : GITHUB_SITE_NOT_FOUND_HTML, {
+    status: 404,
+    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  });
+  return markGithubOriginAbsent(response);
+}
+
+const OFFLINE_SECTION_COPY = {
+  it: {
+    title: 'Sezione temporaneamente non disponibile',
+    message: 'Questa sezione è temporaneamente non disponibile e tornerà presto.',
+    home: 'Torna alla home',
+    otherSections: 'Esplora altre sezioni',
+  },
+  en: {
+    title: 'Section temporarily unavailable',
+    message: 'This section is temporarily unavailable and will be back soon.',
+    home: 'Back to the home page',
+    otherSections: 'Explore other sections',
+  },
+  de: {
+    title: 'Bereich vorübergehend nicht verfügbar',
+    message: 'Dieser Bereich ist vorübergehend nicht verfügbar und bald wieder da.',
+    home: 'Zur Startseite',
+    otherSections: 'Andere Bereiche entdecken',
+  },
+  fr: {
+    title: 'Section temporairement indisponible',
+    message: 'Cette section est temporairement indisponible et sera bientôt de retour.',
+    home: "Retour à l'accueil",
+    otherSections: "Découvrir d'autres sections",
+  },
+};
+
+const OFFLINE_SECTION_LABELS = {
+  it: { ticino: 'Ticino', svizzera: 'Svizzera', zurigo: 'Zurigo', argovia: 'Argovia' },
+  en: { ticino: 'Ticino', svizzera: 'Switzerland', zurigo: 'Zurich', argovia: 'Aargau' },
+  de: { ticino: 'Tessin', svizzera: 'Schweiz', zurigo: 'Zürich', argovia: 'Aargau' },
+  fr: { ticino: 'Tessin', svizzera: 'Suisse', zurigo: 'Zurich', argovia: 'Argovie' },
+};
+
+function offlineSectionLinks(locale) {
+  const seen = new Set();
+  return [...SECTION_ROUTES, ...CORPUS_SECTION_ROUTES]
+    .filter((route) => route.locale === locale && !isOfflineSectionPath(route.prefix))
+    .map((route) => ({
+      href: `${route.prefix}/`,
+      label: OFFLINE_SECTION_LABELS[locale]?.[route.section.replace(/^canton-/, '')]
+        || route.section.replace(/^canton-/, '').replace(/-/g, ' '),
+    }))
+    .filter(({ href }) => {
+      if (seen.has(href)) return false;
+      seen.add(href);
+      return true;
+    })
+    .slice(0, 4);
+}
+
+function renderOfflineSectionPage(locale) {
+  const copy = OFFLINE_SECTION_COPY[locale] || OFFLINE_SECTION_COPY.it;
+  const links = offlineSectionLinks(locale)
+    .map(({ href, label }) => `<li><a href="${escapeHtmlText(href)}">${escapeHtmlText(label)}</a></li>`)
+    .join('');
+  const home = NOT_FOUND_COPY[locale]?.links.home || '/';
+  return '<!doctype html>'
+    + `<html lang="${escapeHtmlText(locale)}"><head><meta charset="utf-8">`
+    + `<title>${escapeHtmlText(copy.title)}</title></head><body><main>`
+    + `<h1>${escapeHtmlText(copy.title)}</h1>`
+    + `<p>${escapeHtmlText(copy.message)}</p>`
+    + `<p><a href="${escapeHtmlText(home)}">${escapeHtmlText(copy.home)}</a></p>`
+    + `<h2>${escapeHtmlText(copy.otherSections)}</h2><ul>${links}</ul>`
+    + '</main></body></html>';
 }
 
 const OFFLINE_ORIGIN_HEAD_PROBE_TIMEOUT_MS = 2000;
@@ -4144,28 +4250,34 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   const bridged = isOfflineSectionBridgeActive() && isOfflineSectionPath(url.pathname);
   const shortNegativeTtl = articleSection || bridged;
   const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
+  const offlineOriginCutoff = OFFLINE_SECTION_ORIGIN_CUTOFF && isOfflineSectionOrigin(origin);
 
   let resp;
-  try {
-    for (let index = 0; index < storagePaths.length; index += 1) {
-      upstream.pathname = storagePaths[index];
-      resp = await fetchOriginWithRetry(upstream, request, {
-        ...originCacheOptions,
+  if (offlineOriginCutoff) {
+    resp = syntheticGithubOriginAbsentResponse(request);
+    evidence.githubOriginAbsent = isGithubOriginAbsent(resp);
+  } else {
+    try {
+      for (let index = 0; index < storagePaths.length; index += 1) {
+        upstream.pathname = storagePaths[index];
+        resp = await fetchOriginWithRetry(upstream, request, {
+          ...originCacheOptions,
+        });
+        if (resp.status !== 404 || index === storagePaths.length - 1) break;
+      }
+    } catch {
+      // Every attempt timed out / threw — no origin response. Prefer a last-good
+      // stale copy (stale-if-error) over an error page.
+      if (request.method === 'GET') {
+        const stale = await serveStaleOnError(url, 'origin-timeout');
+        if (stale) return stale;
+      }
+      if (request.method !== 'GET') logEdgeFailure('origin-timeout', url);
+      return new Response('Shard origin unavailable', {
+        status: 503,
+        headers: { 'Retry-After': '30' },
       });
-      if (resp.status !== 404 || index === storagePaths.length - 1) break;
     }
-  } catch {
-    // Every attempt timed out / threw — no origin response. Prefer a last-good
-    // stale copy (stale-if-error) over an error page.
-    if (request.method === 'GET') {
-      const stale = await serveStaleOnError(url, 'origin-timeout');
-      if (stale) return stale;
-    }
-    if (request.method !== 'GET') logEdgeFailure('origin-timeout', url);
-    return new Response('Shard origin unavailable', {
-      status: 503,
-      headers: { 'Retry-After': '30' },
-    });
   }
 
   // Stale-if-error: origin answered but with a 5xx after retries. Serve the
@@ -4177,7 +4289,8 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     logUpstreamFailure(`origin-${resp.status}`, url, resp);
   }
 
-  if (bridged && resp.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
+  if (!offlineOriginCutoff && bridged && resp.status === 404
+    && (request.method === 'GET' || request.method === 'HEAD')) {
     const inspected = await inspectBridgedOrigin404(request, resp, upstream, originCacheOptions);
     resp = inspected.resp;
     evidence.githubOriginAbsent = inspected.githubOriginAbsent;
@@ -4776,13 +4889,19 @@ export const router = {
  * No subrequest here.
  */
 export function bridgeOfflineSection(request, url, response) {
-  if (response.status !== 404 || !isGithubOriginAbsent(response)) return response;
+  if (!isOfflineSectionBridgeActive()
+    || !isOfflineSectionPath(url.pathname)
+    || (request.method !== 'GET' && request.method !== 'HEAD')
+    || response.status !== 404
+    || !isGithubOriginAbsent(response)) return response;
+  const locale = matchSection(url.pathname)?.locale || 'it';
   return edgeFailureResponse(
     url,
     'origin-offline-section',
-    request.method === 'HEAD' ? null : 'Temporarily unavailable',
+    request.method === 'HEAD' ? null : renderOfflineSectionPage(locale),
     {
-      'Content-Type': 'text/plain; charset=utf-8',
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Language': locale,
       'Cache-Control': 'no-store',
       'Retry-After': String(OFFLINE_SECTION_RETRY_AFTER_SECONDS),
       [OFFLINE_SECTION_HEADER]: '1',

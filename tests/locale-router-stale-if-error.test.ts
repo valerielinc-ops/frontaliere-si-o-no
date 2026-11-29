@@ -177,7 +177,7 @@ describe('locale-router stale-if-error', () => {
     });
 
     const res = await worker.fetch(
-      new Request(`${APEX}/articoli-frontaliere/tutti/retry-body/`),
+      new Request(`${APEX}/en/jobs/retry-body/`),
       {},
       ctx,
     );
@@ -189,7 +189,7 @@ describe('locale-router stale-if-error', () => {
   });
 
   it('serves stale when the retried shard body is still unreadable', async () => {
-    const path = `${APEX}/articoli-frontaliere/tutti/body-error/`;
+    const path = `${APEX}/en/jobs/body-error/`;
     seedCache(path, '<html>last-good body</html>');
     const unreadable = new Response(null, { status: 200 });
     vi.spyOn(unreadable, 'arrayBuffer').mockRejectedValue(new Error('gzip truncated'));
