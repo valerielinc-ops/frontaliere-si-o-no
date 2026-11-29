@@ -71262,3 +71262,5 @@
 {"eventType":"candidate_transition","key":"safeguard-global@luzern","from":"synthesized","to":"validated","at":"2026-11-29T14:57:39.488Z","runId":"46260261143","runAttempt":1,"phase":"validate","eventId":"b1493b03a5fb79b851fff3a0"}
 {"eventType":"candidate_transition","key":"agrimpuls@brugg-ag","from":"synthesized","to":"validated","at":"2026-11-29T14:57:55.759Z","runId":"46260261143","runAttempt":1,"phase":"validate","eventId":"d548b5774d1535028de69f23"}
 {"eventType":"phase_finished","at":"2026-11-29T14:57:56.276Z","outcome":"complete","durationMs":1396413,"inputCount":64,"successCount":21,"retryCount":43,"runId":"46260261143","runAttempt":1,"phase":"validate","eventId":"ee00ae6d9e9efaf6a14716ff"}
+{"eventType":"phase_started","at":"2026-11-29T14:58:42.910Z","runId":"46260261143","runAttempt":1,"phase":"promote","eventId":"ece3208451c5d8af524d52c6"}
+{"eventType":"candidate_attempt","key":"sintio.ch","status":"awaiting_first_crawl","outcome":"updated","at":"2026-11-29T14:58:46.043Z","runId":"46260261143","runAttempt":1,"phase":"promote","eventId":"753541d4edec35978e488587"}
