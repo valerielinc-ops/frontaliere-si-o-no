@@ -1,6 +1,6 @@
 {
   "crawlerKey": "jumbo",
-  "assembledAt": "2026-11-28T21:35:46.379Z",
+  "assembledAt": "2026-11-29T14:29:25.407Z",
   "runId": "46190231644",
   "jobs": [
     {
@@ -96,7 +96,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.106Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-374aa2c9-13f",
@@ -201,7 +202,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.105Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-4492f2d8-ead",
@@ -296,7 +298,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.105Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-59655bc3-455",
@@ -391,7 +394,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.105Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-19b93b64-6eb",
@@ -498,7 +502,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.104Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-6df596c9-288",
@@ -593,7 +598,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.104Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-c97ad75b-e51",
@@ -949,7 +955,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.103Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-6994ae32-e59",
@@ -1056,7 +1063,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.102Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a4cbd970-11c",
@@ -1257,7 +1265,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.102Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-919050c5-9a5",
@@ -1352,7 +1361,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.101Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-ded8e789-815",
@@ -1447,7 +1457,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.101Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-9e92e50b-678",
@@ -1552,7 +1563,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.101Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-176bd7a6-ba2",
@@ -1647,7 +1659,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.100Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-d1e46fb1-77f",
@@ -1752,7 +1765,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.099Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-c77b3492-f59",
@@ -1847,7 +1861,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.099Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a44f0219-919",
@@ -1954,7 +1969,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.099Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-5c7fc256-677",
@@ -2049,7 +2065,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.099Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-c2f1c364-ee8",
@@ -2156,7 +2173,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.098Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-9ba02818-244",
@@ -2559,7 +2577,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.097Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-b4ecdb81-e54",
@@ -2664,7 +2683,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.096Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-ff1869b2-216",
@@ -2771,7 +2791,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.096Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-0807c8af-8e7",
@@ -2876,7 +2897,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.096Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-45ed21ca-68d",
@@ -3173,7 +3195,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.095Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-3204876c-9a7",
@@ -3278,7 +3301,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.095Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-7645aea6-376",
@@ -3385,7 +3409,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.094Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-4760182b-e92",
@@ -3596,7 +3621,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.093Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a623d1c1-266",
@@ -3703,7 +3729,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-b19a282a-b79",
@@ -3904,7 +3931,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.091Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-d9d4dab8-8d3",
@@ -4009,7 +4037,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.090Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-f5e0efff-2b9",
@@ -4116,7 +4145,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.089Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-f0a8d70e-05d",
@@ -4211,7 +4241,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.088Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a349559f-305",
@@ -4306,7 +4337,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.088Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-3155c14d-c6e",
@@ -4413,7 +4445,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-81fc3726-0a4",
@@ -4508,7 +4541,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.086Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-7c42cc81-99f",
@@ -4613,7 +4647,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.085Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-cb4aeabf-154",
@@ -4720,7 +4755,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.085Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-fc6a5eac-f92",
@@ -4825,7 +4861,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.084Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-fb68b2bb-e4b",
@@ -4932,7 +4969,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.083Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-84174720-3a6",
@@ -5027,7 +5065,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.083Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-3d8f4709-488",
@@ -5132,7 +5171,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-f5c77ff0-bfd",
@@ -5227,7 +5267,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-080009f6-119",
@@ -5334,7 +5375,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.081Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-08e805cc-b27",
@@ -5441,7 +5483,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-90e12a46-c5c",
@@ -5546,7 +5589,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-86d4d7f3-deb",
@@ -5653,7 +5697,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.079Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-e5875170-87e",
@@ -5754,7 +5799,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.078Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-061f0ebc-fc2",
@@ -5855,7 +5901,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.078Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-3398adc7-eef",
@@ -5952,7 +5999,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.077Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-1b4edb99-2a3",
@@ -6053,7 +6101,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.077Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-2109bd02-445",
@@ -6150,7 +6199,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.076Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-0d2b7f77-a5c",
@@ -6247,7 +6297,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.076Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-47716ced-297",
@@ -6354,7 +6405,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.075Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-820a9823-e12",
@@ -6455,7 +6507,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.075Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-79f16e5f-d11",
@@ -6562,7 +6615,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.074Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-01680762-ba1",
@@ -6669,7 +6723,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.074Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-63bbf821-d4e",
@@ -6860,7 +6915,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.072Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-47eb3e66-55e",
@@ -6955,7 +7011,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.072Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a3af9a6b-700",
@@ -7060,7 +7117,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.071Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-21fa2355-ce4",
@@ -7155,7 +7213,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.070Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-42ad968b-c86",
@@ -7250,7 +7309,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.070Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-caa689d7-3ff",
@@ -7345,7 +7405,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.068Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a4aef5e9-5a2",
@@ -7454,7 +7515,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.067Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-5add268c-410",
@@ -7561,7 +7623,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.067Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-1ec796c5-549",
@@ -7666,7 +7729,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.066Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-cd092220-db6",
@@ -7771,7 +7835,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.065Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-d24b7e61-477",
@@ -7878,7 +7943,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.065Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-40802fde-f12",
@@ -7985,7 +8051,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.064Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-bf48eddb-333",
@@ -8090,7 +8157,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.064Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-9a0b8766-52c",
@@ -8370,7 +8438,7 @@
       "id": "jumbo-f63eb305-ef6",
       "slug": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e",
       "slugByLocale": {
-        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
+        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e",
         "en": "retail-employee-afc-creating-shopping-experiences-jumbo-castione",
         "de": "detailhandelsfachfrau-detailhandelsfachmann-efz-gestaltung-von-einkaufserlebnissen-jumbo-castione",
         "fr": "afc-commerce-de-detail-employe-creation-d-experiences-d-achat-jumbo-castione"
@@ -8436,7 +8504,8 @@
       "streetAddress": "Castione",
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e"
       ],
       "previousSlugsByLocale": {
         "en": [
@@ -8446,6 +8515,10 @@
           "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
         ],
         "fr": [
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+        ],
+        "it": [
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e",
           "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
         ]
       },
@@ -8471,7 +8544,7 @@
       "id": "jumbo-b9c1f865-7b5",
       "slug": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
       "slugByLocale": {
-        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
+        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
         "en": "afc-retail-business-employee-creation-of-purchase-experiences-jumbo-mendrisio",
         "de": "afc-retail-business-mitarbeiter-erstellung-von-kauferfahrungen-jumbo-mendrisio",
         "fr": "afc-commerce-de-detail-employe-creation-d-experiences-d-achat-jumbo-mendrisio"
@@ -8552,13 +8625,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.061Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+        ]
+      },
+      "previousSlugs": [
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+      ]
     },
     {
       "id": "jumbo-a0f1e72e-340",
       "slug": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
       "slugByLocale": {
-        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
+        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
         "en": "afc-retail-business-employee-creation-of-purchase-experiences-jumbo-tenero",
         "de": "afc-retail-business-mitarbeiter-erstellung-von-kauferfahrungen-jumbo-tenero",
         "fr": "afc-commerce-de-detail-employe-creation-d-experiences-d-achat-jumbo-tenero"
@@ -8639,7 +8722,17 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.061Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+        ]
+      },
+      "previousSlugs": [
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+      ]
     },
     {
       "id": "jumbo-4402bbc7-996",
@@ -9151,7 +9244,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.059Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-6647a863-4d9",
@@ -9547,7 +9641,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.057Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-5d62cae2-bff",
@@ -10410,7 +10505,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:20.053Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-13e11c81-282",
@@ -10504,7 +10600,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:20.052Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-7c0980e0-b72",
@@ -10699,7 +10796,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T21:33:20.051Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-044071c5-95a",
@@ -11370,7 +11468,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.048Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-c88e2513-a64",
@@ -11476,7 +11575,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.048Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-ec900799-c31",
@@ -11844,7 +11944,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:33:20.046Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-df3e4e78-f73",
@@ -12183,7 +12284,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:33:20.043Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-d28d2430-3c0",
@@ -12511,7 +12613,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:33:20.042Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-bb730da8-f7e",
@@ -12806,7 +12909,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.040Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-d9f34990-1a6",
@@ -13044,7 +13148,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.039Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-42d5e41d-d57",
@@ -14411,7 +14516,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.032Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-209ce7ec-e2a",
@@ -14514,11 +14620,12 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.031Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-99a4e13c-c4d",
-      "slug": "consulente-di-vendita-do-it-jumbo-eppenberg-woschnau-ab56b181af",
+      "slug": "consulente-di-vendita-do-it-jumbo-eppenberg-woschnau",
       "slugByLocale": {
         "de": "verkaufsberater-in-do-it-jumbo-eppenberg-woschnau",
         "it": "consulente-di-vendita-do-it-jumbo-eppenberg-woschnau",
@@ -14583,11 +14690,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "verkaufsberater-in-do-it-jumbo-eppenberg-woschnau"
+        "verkaufsberater-in-do-it-jumbo-eppenberg-woschnau",
+        "consulente-di-vendita-do-it-jumbo-eppenberg-woschnau-ab56b181af"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-in-do-it-jumbo-eppenberg-woschnau"
+          "verkaufsberater-in-do-it-jumbo-eppenberg-woschnau",
+          "consulente-di-vendita-do-it-jumbo-eppenberg-woschnau-ab56b181af"
         ]
       },
       "firstSeenAt": "2026-09-10T23:07:55.386Z",
@@ -15506,7 +15615,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:33:20.024Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-8413a342-295",
@@ -16302,7 +16412,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:33:20.018Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-b9d9f57b-511",
@@ -16511,7 +16622,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.017Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-33328122-af8",
@@ -16602,7 +16714,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.017Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-6c1955f2-75c",
@@ -16693,7 +16806,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.016Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-ff7267ed-a3d",
@@ -16985,11 +17099,11 @@
     },
     {
       "id": "jumbo-f852be85-514",
-      "slug": "verkaufsberater-in-garten-jumbo-sissach",
+      "slug": "consulente-di-vendita-giardino-jumbo-sissach",
       "slugByLocale": {
         "de": "verkaufsberater-in-garten-jumbo-sissach",
-        "it": "verkaufsberater-in-garten-jumbo-sissach",
-        "en": "verkaufsberater-in-garten-jumbo-sissach",
+        "it": "consulente-di-vendita-giardino-jumbo-sissach",
+        "en": "garden-sales-advisor-jumbo-sissach",
         "fr": "consultant-commercial-dans-le-jardinage-jumbo-sissach"
       },
       "company": "JUMBO",
@@ -17055,6 +17169,12 @@
       "previousSlugsByLocale": {
         "fr": [
           "verkaufsberater-in-garten-jumbo-sissach"
+        ],
+        "it": [
+          "verkaufsberater-in-garten-jumbo-sissach"
+        ],
+        "en": [
+          "verkaufsberater-in-garten-jumbo-sissach"
         ]
       },
       "firstSeenAt": "2026-11-23T21:23:09.117Z",
@@ -17073,7 +17193,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:33:20.014Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-23b23071-a84",
@@ -17257,7 +17378,23 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.013Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "consulente-di-vendita-deco-jumbo-chur"
+        ],
+        "en": [
+          "sales-consultant-deco-jumbo-chur"
+        ],
+        "fr": [
+          "conseiller-conseillere-de-vente-deco-jumbo-chur"
+        ]
+      },
+      "previousSlugs": [
+        "consulente-di-vendita-deco-jumbo-chur",
+        "sales-consultant-deco-jumbo-chur",
+        "conseiller-conseillere-de-vente-deco-jumbo-chur"
+      ]
     },
     {
       "id": "jumbo-9226d7f9-ef9",
@@ -17356,12 +17493,12 @@
     },
     {
       "id": "jumbo-2e7dbcb6-750",
-      "slug": "magaziner-in-verkaufsberater-in-jumbo-oberburg-bei-burgdorf",
+      "slug": "magazziniere-a-consulente-di-vendita-jumbo-oberburg-bei-burgdorf",
       "slugByLocale": {
         "de": "magaziner-in-verkaufsberater-in-jumbo-oberburg-bei-burgdorf",
-        "it": "magaziner-in-verkaufsberater-in-jumbo-oberburg-bei-burgdorf",
-        "en": "magaziner-in-verkaufsberater-in-jumbo-oberburg-bei-burgdorf",
-        "fr": "magaziner-in-verkaufsberater-in-jumbo-oberburg-bei-burgdorf"
+        "it": "magazziniere-a-consulente-di-vendita-jumbo-oberburg-bei-burgdorf",
+        "en": "warehouse-worker-sales-advisor-jumbo-oberburg-bei-burgdorf",
+        "fr": "magasinier-ere-conseiller-ere-de-vente-jumbo-oberburg-bei-burgdorf"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -17438,7 +17575,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:33:20.012Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "magaziner-in-verkaufsberater-in-jumbo-oberburg-bei-burgdorf"
+        ],
+        "en": [
+          "magaziner-in-verkaufsberater-in-jumbo-oberburg-bei-burgdorf"
+        ],
+        "fr": [
+          "magaziner-in-verkaufsberater-in-jumbo-oberburg-bei-burgdorf"
+        ]
+      },
+      "previousSlugs": [
+        "magaziner-in-verkaufsberater-in-jumbo-oberburg-bei-burgdorf"
+      ]
     },
     {
       "id": "jumbo-d253ec7a-e1a",
@@ -17814,7 +17965,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:33:20.009Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-736804f4-f3c",
@@ -17913,12 +18065,12 @@
     },
     {
       "id": "jumbo-b5b994c6-447",
-      "slug": "stellvertretende-r-geschaftsfuhrer-in-inkl-rayonleitung-do-it-jumbo-brig-glis",
+      "slug": "vicedirettore-trice-generale-incl-direzione-reparto-do-it-jumbo-brig-glis",
       "slugByLocale": {
         "de": "stellvertretende-r-geschaftsfuhrer-in-inkl-rayonleitung-do-it-jumbo-brig-glis",
-        "it": "stellvertretende-r-geschaftsfuhrer-in-inkl-rayonleitung-do-it-jumbo-brig-glis",
-        "en": "stellvertretende-r-geschaftsfuhrer-in-inkl-rayonleitung-do-it-jumbo-brig-glis",
-        "fr": "stellvertretende-r-geschaftsfuhrer-in-inkl-rayonleitung-do-it-jumbo-brig-glis"
+        "it": "vicedirettore-trice-generale-incl-direzione-reparto-do-it-jumbo-brig-glis",
+        "en": "deputy-managing-director-including-do-it-department-manager-jumbo-brig-glis",
+        "fr": "directeur-directrice-general-e-adjoint-e-y-compris-responsable-de-rayon-do-it-jumbo-brig-glis"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -17995,14 +18147,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:20.008Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-r-geschaftsfuhrer-in-inkl-rayonleitung-do-it-jumbo-brig-glis"
+        ],
+        "en": [
+          "stellvertretende-r-geschaftsfuhrer-in-inkl-rayonleitung-do-it-jumbo-brig-glis"
+        ],
+        "fr": [
+          "stellvertretende-r-geschaftsfuhrer-in-inkl-rayonleitung-do-it-jumbo-brig-glis"
+        ]
+      },
+      "previousSlugs": [
+        "stellvertretende-r-geschaftsfuhrer-in-inkl-rayonleitung-do-it-jumbo-brig-glis"
+      ]
     },
     {
       "id": "jumbo-8a375845-004",
-      "slug": "verkaufsberater-in-garten-jumbo-suhr",
+      "slug": "consulente-di-vendita-nel-settore-giardino-jumbo-suhr",
       "slugByLocale": {
         "de": "verkaufsberater-in-garten-jumbo-suhr",
-        "it": "verkaufsberater-in-garten-jumbo-suhr",
+        "it": "consulente-di-vendita-nel-settore-giardino-jumbo-suhr",
         "en": "verkaufsberater-in-garten-jumbo-suhr",
         "fr": "verkaufsberater-in-garten-jumbo-suhr"
       },
@@ -18080,7 +18246,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T21:33:20.007Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-garten-jumbo-suhr"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsberater-in-garten-jumbo-suhr"
+      ]
     },
     {
       "id": "jumbo-d98e9c41-43d",
@@ -18365,12 +18539,12 @@
     },
     {
       "id": "jumbo-03e7fdb3-1f0",
-      "slug": "verkaufer-in-kassen-services-jumbo-chur",
+      "slug": "addetto-a-alle-vendite-casse-servizi-jumbo-chur",
       "slugByLocale": {
         "de": "verkaufer-in-kassen-services-jumbo-chur",
-        "it": "verkaufer-in-kassen-services-jumbo-chur",
-        "en": "verkaufer-in-kassen-services-jumbo-chur",
-        "fr": "verkaufer-in-kassen-services-jumbo-chur"
+        "it": "addetto-a-alle-vendite-casse-servizi-jumbo-chur",
+        "en": "sales-associate-checkout-services-jumbo-chur",
+        "fr": "vendeur-euse-caisses-services-jumbo-chur"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -18445,7 +18619,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:33:20.004Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-kassen-services-jumbo-chur"
+        ],
+        "en": [
+          "verkaufer-in-kassen-services-jumbo-chur"
+        ],
+        "fr": [
+          "verkaufer-in-kassen-services-jumbo-chur"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-kassen-services-jumbo-chur"
+      ]
     },
     {
       "id": "jumbo-25baaa91-2d9",
@@ -18542,12 +18730,12 @@
     },
     {
       "id": "jumbo-9dda37c6-cd7",
-      "slug": "verkaufsberater-in-garden-jumbo-chur",
+      "slug": "consulente-di-vendita-garden-jumbo-chur",
       "slugByLocale": {
         "de": "verkaufsberater-in-garden-jumbo-chur",
-        "it": "verkaufsberater-in-garden-jumbo-chur",
-        "en": "verkaufsberater-in-garden-jumbo-chur",
-        "fr": "verkaufsberater-in-garden-jumbo-chur"
+        "it": "consulente-di-vendita-garden-jumbo-chur",
+        "en": "sales-advisor-garden-jumbo-chur",
+        "fr": "conseiller-ere-de-vente-garden-jumbo-chur"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -18623,7 +18811,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:33:20.004Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-garden-jumbo-chur"
+        ],
+        "en": [
+          "verkaufsberater-in-garden-jumbo-chur"
+        ],
+        "fr": [
+          "verkaufsberater-in-garden-jumbo-chur"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsberater-in-garden-jumbo-chur"
+      ]
     },
     {
       "id": "jumbo-d941c57a-76e",
@@ -18631,8 +18833,8 @@
       "slugByLocale": {
         "de": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-baden-dattwil",
         "it": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-jumbo-baden-dattwil",
-        "en": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-baden-dattwil",
-        "fr": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-baden-dattwil"
+        "en": "retail-specialist-efz-designing-shopping-experiences-jumbo-baden-dattwil",
+        "fr": "specialiste-du-commerce-de-detail-cfc-concevoir-des-experiences-d-achat-jumbo-baden-dattwil"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -18700,6 +18902,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-baden-dattwil"
+        ],
+        "en": [
+          "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-baden-dattwil"
+        ],
+        "fr": [
           "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-baden-dattwil"
         ]
       },
@@ -19102,12 +19310,12 @@
     },
     {
       "id": "jumbo-cb7c9728-698",
-      "slug": "allrounder-m-w-d-jumbo-glarus",
+      "slug": "interno-m-f-d-jumbo-glarus",
       "slugByLocale": {
         "de": "allrounder-m-w-d-jumbo-glarus",
-        "it": "allrounder-m-w-d-jumbo-glarus",
+        "it": "interno-m-f-d-jumbo-glarus",
         "en": "allrounder-m-w-d-jumbo-glarus",
-        "fr": "allrounder-m-w-d-jumbo-glarus"
+        "fr": "tout-terrain-h-f-d-jumbo-glarus"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -19181,16 +19389,31 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T21:33:20.001Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "en": [
+          "all-rounder-m-f-d-jumbo-glarus"
+        ],
+        "it": [
+          "allrounder-m-w-d-jumbo-glarus"
+        ],
+        "fr": [
+          "allrounder-m-w-d-jumbo-glarus"
+        ]
+      },
+      "previousSlugs": [
+        "all-rounder-m-f-d-jumbo-glarus",
+        "allrounder-m-w-d-jumbo-glarus"
+      ]
     },
     {
       "id": "jumbo-cadd2a6f-704",
-      "slug": "detailhandelsassistent-in-eba-jumbo-baden-dattwil",
+      "slug": "assistente-del-commercio-al-dettaglio-eba-jumbo-baden-dattwil",
       "slugByLocale": {
         "de": "detailhandelsassistent-in-eba-jumbo-baden-dattwil",
-        "it": "detailhandelsassistent-in-eba-jumbo-baden-dattwil",
-        "en": "detailhandelsassistent-in-eba-jumbo-baden-dattwil",
-        "fr": "detailhandelsassistent-in-eba-jumbo-baden-dattwil"
+        "it": "assistente-del-commercio-al-dettaglio-eba-jumbo-baden-dattwil",
+        "en": "retail-assistant-eba-jumbo-baden-dattwil",
+        "fr": "assistant-e-du-commerce-de-detail-afp-jumbo-baden-dattwil"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -19268,7 +19491,22 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:33:20.000Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "detailhandelsassistent-in-eba-jumbo-baden-dattwil"
+        ],
+        "en": [
+          "detailhandelsassistent-in-eba-jumbo-baden-dattwil"
+        ],
+        "fr": [
+          "detailhandelsassistent-in-eba-jumbo-baden-dattwil"
+        ]
+      },
+      "previousSlugs": [
+        "detailhandelsassistent-in-eba-jumbo-baden-dattwil"
+      ]
     },
     {
       "id": "jumbo-e974f3f6-ce8",
@@ -19462,12 +19700,12 @@
     },
     {
       "id": "jumbo-d3a9f444-724",
-      "slug": "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-martigny",
+      "slug": "addetta-addetto-alle-vendite-decorazione-m-f-d-jumbo-martigny",
       "slugByLocale": {
         "fr": "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-martigny",
-        "it": "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-martigny",
-        "en": "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-martigny",
-        "de": "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-martigny"
+        "it": "addetta-addetto-alle-vendite-decorazione-m-f-d-jumbo-martigny",
+        "en": "deco-sales-advisor-m-f-d-jumbo-martigny",
+        "de": "deco-verkaufsberater-m-w-d-jumbo-martigny"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -19541,16 +19779,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-26T21:33:19.999Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-martigny"
+        ],
+        "en": [
+          "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-martigny"
+        ],
+        "de": [
+          "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-martigny"
+        ]
+      },
+      "previousSlugs": [
+        "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-martigny"
+      ]
     },
     {
       "id": "jumbo-23da9178-54c",
-      "slug": "rayonleiter-in-do-it-inkl-stellvertretung-der-geschaftsfuhrung-jumbo-thusis",
+      "slug": "responsabile-del-reparto-do-it-con-funzione-di-vice-della-direzione-del-negozio-jumbo-thusis",
       "slugByLocale": {
         "de": "rayonleiter-in-do-it-inkl-stellvertretung-der-geschaftsfuhrung-jumbo-thusis",
-        "it": "rayonleiter-in-do-it-inkl-stellvertretung-der-geschaftsfuhrung-jumbo-thusis",
-        "en": "rayonleiter-in-do-it-inkl-stellvertretung-der-geschaftsfuhrung-jumbo-thusis",
-        "fr": "rayonleiter-in-do-it-inkl-stellvertretung-der-geschaftsfuhrung-jumbo-thusis"
+        "it": "responsabile-del-reparto-do-it-con-funzione-di-vice-della-direzione-del-negozio-jumbo-thusis",
+        "en": "do-it-department-manager-including-deputy-store-manager-jumbo-thusis",
+        "fr": "responsable-du-rayon-do-it-avec-fonction-de-suppleance-de-la-direction-jumbo-thusis"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -19626,7 +19878,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:19.998Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "rayonleiter-in-do-it-inkl-stellvertretung-der-geschaftsfuhrung-jumbo-thusis"
+        ],
+        "en": [
+          "rayonleiter-in-do-it-inkl-stellvertretung-der-geschaftsfuhrung-jumbo-thusis"
+        ],
+        "fr": [
+          "rayonleiter-in-do-it-inkl-stellvertretung-der-geschaftsfuhrung-jumbo-thusis"
+        ]
+      },
+      "previousSlugs": [
+        "rayonleiter-in-do-it-inkl-stellvertretung-der-geschaftsfuhrung-jumbo-thusis"
+      ]
     },
     {
       "id": "jumbo-15801f2c-8ea",
@@ -19811,16 +20077,17 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:19.996Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-85ebf305-d43",
-      "slug": "verkaufsberater-in-jumbo-baden",
+      "slug": "consulente-di-vendita-jumbo-baden",
       "slugByLocale": {
         "de": "verkaufsberater-in-jumbo-baden",
-        "it": "verkaufsberater-in-jumbo-baden",
-        "en": "verkaufsberater-in-jumbo-baden",
-        "fr": "verkaufsberater-in-jumbo-baden"
+        "it": "consulente-di-vendita-jumbo-baden",
+        "en": "sales-advisor-jumbo-baden",
+        "fr": "conseiller-ere-de-vente-jumbo-baden"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -19895,7 +20162,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:33:19.993Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-jumbo-baden"
+        ],
+        "en": [
+          "verkaufsberater-in-jumbo-baden"
+        ],
+        "fr": [
+          "verkaufsberater-in-jumbo-baden"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsberater-in-jumbo-baden"
+      ]
     },
     {
       "id": "jumbo-7c7f95d4-930",

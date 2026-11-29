@@ -1,6 +1,6 @@
 {
   "crawlerKey": "laderach",
-  "assembledAt": "2026-11-28T21:38:24.678Z",
+  "assembledAt": "2026-11-29T14:33:07.081Z",
   "runId": "46190231644",
   "jobs": [
     {
@@ -632,7 +632,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:38:09.957Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "laderach-7b7d7d2896f8",
@@ -723,7 +724,8 @@
       "streetAddress": "Bleiche 14",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2026-12-28T21:38:09.645Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "laderach-338771637566",
@@ -1139,6 +1141,7 @@
         "apprenticeship-in-retail-efz-2027-m-f-d-laderach-schweiz-ag-zurich",
         "place-d-apprentissage-dans-le-commerce-de-detail-cfc-2027-h-f-d-laderach-schweiz-ag-zurich",
         "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
+        "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
       ],
       "previousSlugsByLocale": {
@@ -1153,6 +1156,7 @@
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-9a9153f0f0",
           "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
+          "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
         ],
         "en": [
@@ -1189,7 +1193,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:38:06.691Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "laderach-03df285b9260",
@@ -1324,6 +1329,7 @@
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
+        "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
       ],
       "previousSlugsByLocale": {
@@ -1331,6 +1337,7 @@
           "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
+          "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
         ]
       },
@@ -1354,7 +1361,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:38:06.377Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "laderach-fd6fc2b31468",
@@ -1439,7 +1447,8 @@
       "streetAddress": "Zürich-Flughafen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:38:06.221Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "laderach-418e501d68ff",
@@ -1515,7 +1524,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:38:06.064Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "laderach-9eb36eb15ad5",
@@ -1600,7 +1610,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:38:05.906Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

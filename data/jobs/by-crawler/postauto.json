@@ -1,6 +1,6 @@
 {
   "crawlerKey": "postauto",
-  "assembledAt": "2026-11-28T09:43:28.620Z",
+  "assembledAt": "2026-11-29T14:45:01.005Z",
   "runId": "46130298920",
   "jobs": [
     {
@@ -86,7 +86,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-a5b0be4bb5ea",
@@ -430,7 +431,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-9e66d50ec27c",
@@ -515,7 +517,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-ea34851b616b",
@@ -869,7 +872,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-64ad2ecb9d0c",
@@ -954,7 +958,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-549b399af46c",
@@ -1043,9 +1048,9 @@
     },
     {
       "id": "postauto-237dea3fddf0",
-      "slug": "candidato-a-in-riqualificazione-come-postauto-fahrer-in-postauto-ag-reichenburg",
+      "slug": "persona-in-transizione-di-carriera-come-conducente-di-postauto-postauto-ag-reichenburg",
       "slugByLocale": {
-        "it": "candidato-a-in-riqualificazione-come-postauto-fahrer-in-postauto-ag-reichenburg",
+        "it": "persona-in-transizione-di-carriera-come-conducente-di-postauto-postauto-ag-reichenburg",
         "en": "career-changer-as-a-postauto-driver-postauto-ag-reichenburg",
         "de": "quereinsteiger-in-als-postauto-fahrer-in-postauto-reichenburg",
         "fr": "personne-en-reconversion-professionnelle-comme-conducteur-rice-postauto-postauto-ag-reichenburg"
@@ -1096,11 +1101,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "quereinsteiger-in-als-postauto-fahrer-in-postauto-reichenburg"
+        "quereinsteiger-in-als-postauto-fahrer-in-postauto-reichenburg",
+        "candidato-a-in-riqualificazione-come-postauto-fahrer-in-postauto-ag-reichenburg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "quereinsteiger-in-als-postauto-fahrer-in-postauto-reichenburg"
+          "quereinsteiger-in-als-postauto-fahrer-in-postauto-reichenburg",
+          "candidato-a-in-riqualificazione-come-postauto-fahrer-in-postauto-ag-reichenburg"
         ],
         "en": [
           "quereinsteiger-in-als-postauto-fahrer-in-postauto-reichenburg"
@@ -1207,13 +1214,14 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-6e94ab29d880",
-      "slug": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-3db99cb648",
+      "slug": "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern-6803c82fec",
       "slugByLocale": {
-        "it": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-3db99cb648",
+        "it": "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern-6803c82fec",
         "en": "public-transport-customer-service-representative-postauto-ag-bern",
         "de": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
         "fr": "collaborateur-rice-au-service-clientele-des-transports-publics-postauto-ag-bern"
@@ -1265,12 +1273,16 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-3db99cb648",
+        "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
-          "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+          "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+          "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-3db99cb648",
+          "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern"
         ],
         "en": [
           "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern"
@@ -1298,9 +1310,9 @@
     },
     {
       "id": "postauto-e386d1060831",
-      "slug": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-ed76dccbd1",
+      "slug": "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern-99010d4aad",
       "slugByLocale": {
-        "it": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-ed76dccbd1",
+        "it": "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern-99010d4aad",
         "en": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
         "de": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
         "fr": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
@@ -1352,12 +1364,24 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+        "public-transport-customer-service-representative-postauto-ag-bern",
+        "collaborateur-rice-au-service-clientele-des-transports-publics-postauto-ag-bern",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-ed76dccbd1",
+        "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
-          "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+          "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+          "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-ed76dccbd1",
+          "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern"
+        ],
+        "en": [
+          "public-transport-customer-service-representative-postauto-ag-bern"
+        ],
+        "fr": [
+          "collaborateur-rice-au-service-clientele-des-transports-publics-postauto-ag-bern"
         ]
       },
       "firstSeenAt": "2026-11-25T21:47:14.001Z",
@@ -1458,7 +1482,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     }
   ]
 }
