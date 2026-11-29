@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error — standalone JavaScript Worker.
 import worker, { articleAliasTarget, __resetCorpusRegistryForTests, corpusSectionCdnKey, CDN_BASE } from '../infra/cloudflare-worker/locale-router.js';
+import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
+
+useOfflineSectionCutoffOff();
 
 const APEX = 'https://frontaliereticino.ch';
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
