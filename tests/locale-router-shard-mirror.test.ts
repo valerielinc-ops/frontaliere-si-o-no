@@ -1,5 +1,5 @@
 /**
- * R2 mirror of the suspended section origins (switch on, pointers served by a
+ * R2 mirror of the unavailable shard origins (switch on, pointers served by a
  * fake CDN). Contract under test: no origin-* request in any combination, R2
  * 404 stays a real 404, errors are stale-or-503 without the offline header,
  * the pointer is strict and read once per request, the CDN cannot add headers
@@ -716,6 +716,77 @@ describe('switch off parity pieces', () => {
   });
 });
 
+describe('pointer exactly as the upload tool writes it', () => {
+  // r2_shard_mirror.py activate: `now()` is isoformat(timespec='seconds') in UTC
+  // ("+00:00"); `entry()` keeps release, base, objects, bytes, manifestSha256;
+  // shrinkAccepted is always written, rolledBack only by rollback.
+  const unit = 'uri-it';
+  const prev = { release: '20261128T1000-old', base: 'edge/shard-mirror/_releases/uri-it/20261128T1000-old/', objects: 4, bytes: 400, manifestSha256: 'c'.repeat(64) };
+  const tool = (extra: Record<string, unknown>) => JSON.stringify({ ...livePointer(unit), shrinkAccepted: false, ...extra });
+
+  it.each([
+    ['first release: previous null', {}],
+    ['with a previous entry', { previous: prev }],
+    ['after a rollback', { previous: prev, rolledBack: true }],
+    ['with the optional dataAsOf', { dataAsOf: '2026-11-28T23:40:00+00:00' }],
+  ])('is accepted: %s', (_name, extra) => {
+    const parsed = router.parseShardMirrorPointer(tool(extra), unit);
+    expect(parsed).toMatchObject({ kind: 'live', unit, release: REL, activatedAt: '2026-11-29T12:00:00+00:00' });
+  });
+
+  it('is loaded and served end to end', async () => {
+    pointers[unit] = () => new Response(tool({ previous: prev, rolledBack: true }), { status: 200 });
+    markers[unit] = () => Response.json({ ...marker(unit), acceptedProblems: false, olderAccepted: false, problems: [] });
+    put(unit, 'cerca-lavoro-uri/index.html', '<html>tool</html>');
+    const response = await get('/cerca-lavoro-uri/');
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe('<html>tool</html>');
+    expect(originCalls()).toHaveLength(0);
+  });
+});
+
+describe('identity recoveries on a 200 served from R2', () => {
+  // Both recoveries are keyed on paths outside every unit prefix, so no 200 of
+  // a unit can reach them: the same request answers the same with the origin
+  // alive (cutoff and mirror off) and with the mirror live, and a catalog that
+  // cannot be read never breaks a healthy 200.
+  const probes = ['/ricerca/infermiere/', '/aziende/denner-sa/', '/en/aziende/denner-sa/'];
+  it('no unit prefix is shaped like a recovery path', () => {
+    for (const prefix of (router.shardMirrorUnits() as string[]).map((u) => router.SECTION_ROUTES.find((r: any) => `${r.section}-${r.locale}` === u).prefix)) {
+      for (const path of probes) expect(path.startsWith(prefix), `${prefix} ${path}`).toBe(false);
+    }
+  });
+
+  it.each(['/cerca-lavoro-uri/', '/en/find-jobs-uri/x/'])('a healthy 200 at %s is unchanged by an unreadable catalog, GET and HEAD', async (path) => {
+    goLive('uri-it');
+    goLive('uri-en');
+    put('uri-it', 'cerca-lavoro-uri/index.html');
+    put('uri-en', 'en/find-jobs-uri/x/index.html');
+    extraHandler = (url) => (url.pathname.endsWith('orphan-query-aliases.json') ? new Response('x', { status: 500 }) : undefined);
+    for (const method of ['GET', 'HEAD']) {
+      const response = await get(path, { method });
+      expect(response.status, `${method} ${path}`).toBe(200);
+      expect(response.headers.get('Location')).toBeNull();
+    }
+    expect(originCalls()).toHaveLength(0);
+  });
+
+  it('the origin-alive and mirror-live answers for the same path agree (status, Location)', async () => {
+    const answer = async (path: string) => {
+      const response = await get(path);
+      return [response.status, response.headers.get('Location')];
+    };
+    router.setShardMirrorEnabledForTests(false);
+    router.setOfflineSectionOriginCutoffForTests(false);
+    const alive = await Promise.all(probes.map(answer));
+    router.setOfflineSectionOriginCutoffForTests(true);
+    router.setShardMirrorEnabledForTests(true);
+    goLive('uri-it');
+    const mirrored = await Promise.all(probes.map(answer));
+    expect(mirrored).toEqual(alive);
+  });
+});
+
 describe('watchdog and purge consumers', () => {
   const row = (extra: Record<string, unknown> = {}) => ({
     url: `${APEX}/cerca-lavoro-uri/`, status: 503, originResponseStatus: 0, ...extra,
@@ -763,7 +834,7 @@ describe('watchdog and purge consumers', () => {
     expect(states.get('uri-en')).toBe('off');
   });
 
-  it('no cache entry is keyed on a suspended origin while the cutoff holds', () => {
+  it('no cache entry is keyed on an unavailable shard origin while the cutoff holds', () => {
     expect(shardOriginForApexUrl(new URL(`${APEX}/cerca-lavoro-uri/x/`))).toBeNull();
     expect(shardOriginForApexUrl(new URL(`${APEX}/fr/articles-suisse/`))).toBeNull();
     expect(shardOriginForApexUrl(new URL(`${APEX}/cerca-lavoro-ticino/`))).toBe('origin-ticino-it.frontaliereticino.ch');

@@ -4127,7 +4127,7 @@ function syntheticGithubOriginAbsentResponse(request) {
   return markGithubOriginAbsent(response);
 }
 
-// ── R2 mirror of the suspended section origins ──────────────────────────────
+// ── R2 mirror of the unavailable shard origins ──────────────────────────────
 // Each of the 20 units (<section>-<locale>, the same prefixes as
 // OFFLINE_SECTION_PREFIXES) can be served from immutable R2 copies on the CDN
 // host instead of its shard origin. Two switches, both off by default:
@@ -4627,7 +4627,14 @@ async function shardMirrorUnavailable(request, url, cause, unit) {
 
 const SHARD_MIRROR_FORWARDED_HEADERS = ['ETag', 'Last-Modified', 'Accept-Ranges', 'Content-Range'];
 
-async function finishShardMirrorHit(request, url, ctx, got, pointer) {
+// A 200 served from R2 gets the same two catalog-declared identity recoveries
+// as a 200 from a live origin (the generic 200 block of serveShardFromOrigin,
+// and the HEAD check above it), in the same order and with the same arguments;
+// their probes are answered from R2. A 206 or 304 skips them, as the generic
+// code does for those statuses. The other differences from that block are
+// intended: Cache-Control is the mirror policy (not determineCachePolicy), the
+// headers are the allow list, Content-Type comes from the extension.
+async function finishShardMirrorHit(request, url, ctx, got, pointer, origin) {
   const { resp, candidate } = got;
   const marker = `${pointer.unit}@${pointer.release}`;
   const isDocument = candidate.key.endsWith('.html');
@@ -4648,6 +4655,12 @@ async function finishShardMirrorHit(request, url, ctx, got, pointer) {
   headers.set('Content-Type', shardMirrorContentType(candidate.key));
   headers.set('X-Content-Type-Options', 'nosniff');
   if (request.method === 'HEAD') {
+    if (resp.status === 200) {
+      const queryRedirect = await recoverOrphanQueryAlias(url, origin, true);
+      if (queryRedirect) return queryRedirect;
+      const employerRedirect = await recoverEmployerProfileAlias(url, origin);
+      if (employerRedirect) return employerRedirect;
+    }
     const length = resp.headers.get('Content-Length');
     if (length) headers.set('Content-Length', length);
     discardBody(resp);
@@ -4659,7 +4672,13 @@ async function finishShardMirrorHit(request, url, ctx, got, pointer) {
   } catch {
     return shardMirrorUnavailable(request, url, 'body', pointer.unit);
   }
-  if (resp.status === 200) storeLastGoodCopy(request, url, ctx, body, headers);
+  if (resp.status === 200) {
+    const queryRedirect = await recoverOrphanQueryAlias(url, origin, true);
+    if (queryRedirect) return queryRedirect;
+    const employerRedirect = await recoverEmployerProfileAlias(url, origin);
+    if (employerRedirect) return employerRedirect;
+    storeLastGoodCopy(request, url, ctx, body, headers);
+  }
   return new Response(body, { status: resp.status, headers });
 }
 
@@ -4895,7 +4914,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
   const offlineOriginCutoff = isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin);
 
-  // R2 mirror of the suspended section origins. The switch is off in the
+  // R2 mirror of the unavailable shard origins. The switch is off in the
   // shipped code: nothing below this block then differs from the cutoff
   // answer. The pointer is read once for this request (shardMirrorState keeps
   // the value per request) and decides the whole request, probes included.
@@ -4921,7 +4940,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     if (got.kind === 'redirect') return got.response;
     // A hit never reaches the generic 200 block below: its body retry would
     // fetch the origin host.
-    if (got.kind === 'hit') return finishShardMirrorHit(request, url, ctx, got, mirror);
+    if (got.kind === 'hit') return finishShardMirrorHit(request, url, ctx, got, mirror, origin);
     resp = shardMirrorMissResponse(request);
   } else if (offlineOriginCutoff) {
     resp = syntheticGithubOriginAbsentResponse(request);

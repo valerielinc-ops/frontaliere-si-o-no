@@ -119,7 +119,7 @@ export function shardOriginForApexUrl(url) {
       url.pathname.startsWith(`${route.prefix}/`),
   );
   // While the origin-fetch cutoff holds, the Worker makes no subrequest to the
-  // suspended section origins, so no cache entry is keyed on their hosts.
+  // unavailable shard origins, so no cache entry is keyed on their hosts.
   if (section && isOfflineSectionOriginCutoffActive() && isOfflineSectionPath(url.pathname)) return null;
   if (section) return SECTION_ORIGIN[section.section]?.[section.locale] ?? null;
   // The Worker deliberately keeps query variants of these legacy aliases on

@@ -1,5 +1,5 @@
 /**
- * R2 mirror of the suspended section origins: the pure functions that turn a
+ * R2 mirror of the unavailable shard origins: the pure functions that turn a
  * public path into an object key. Decoded once, rejected when it could leave
  * the unit, re-encoded one segment at a time, resolved with Pages semantics.
  * Real non-ASCII article URLs come from the blog sitemap (85 of them are raw
