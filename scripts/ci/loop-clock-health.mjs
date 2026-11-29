@@ -23,6 +23,7 @@ import {
   LOOP_CLOCK_ENTRIES,
   loopClockRunMarker,
 } from '../../functions/src/loopClockTable.js';
+import { LOOP_CLOCK_CORPUS_PAUSED, withoutPausedCorpusEntries } from '../../functions/src/loopClockCorpusPause.js';
 import {
   LOOP_CLOCK_ISSUES_PAGE_SIZE,
   summarizeUntriagedIssues,
@@ -408,7 +409,8 @@ function clockDownDescription({ stale, clockSeenSince }) {
  */
 export async function runLoopClockHealth({
   now = new Date(),
-  entries = LOOP_CLOCK_ENTRIES,
+  entries: allEntries = LOOP_CLOCK_ENTRIES,
+  corpusPaused = LOOP_CLOCK_CORPUS_PAUSED,
   repository,
   listRunsImpl = listDispatchRuns,
   untriagedIssuesImpl = untriagedIssues,
@@ -417,6 +419,9 @@ export async function runLoopClockHealth({
   resolveIssueImpl = resolveGithubIssue,
 } = {}) {
   const checkedAt = validDate(now, 'now');
+  // Paused corpus entries are neither read nor reported: no corpus request, no
+  // delay issue for them. Site entries are observed as usual.
+  const entries = withoutPausedCorpusEntries(allEntries, corpusPaused);
   const resolvedRepository = repository || repositoryFromEnv();
   const repositoryOf = (entry) => (entry.repo === 'corpus' ? LOOP_CLOCK_CORPUS_REPOSITORY : resolvedRepository);
   const listKeyOf = (entry) => `${repositoryOf(entry)}\n${entry.workflow}`;

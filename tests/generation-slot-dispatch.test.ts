@@ -383,6 +383,7 @@ describe('generation slot dispatch', () => {
       scheduledAt: new Date('2026-11-20T09:25:00Z'),
       entries: [{ id: 'idle', repo: 'site', workflow: 'idle.yml', everyMinutes: 1440 }],
       includeGenerationSlots: true,
+      corpusPaused: false,
       fetchImpl,
       getRemoteConfigValueImpl: async (name: string) => name === 'GITHUB_PAT_NANAKO' ? 'test-token' : '',
     });
@@ -599,6 +600,7 @@ describe('canton base cadence filter', () => {
       scheduledAt: new Date(tick),
       entries: [{ id: 'idle', repo: 'site', workflow: 'idle.yml', everyMinutes: 1440 }],
       includeGenerationSlots: true,
+      corpusPaused: false,
       fetchImpl,
       getRemoteConfigValueImpl: async (name: string) => {
         rcReads.push(name);
