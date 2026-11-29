@@ -18,11 +18,11 @@
  */
 import fs from 'node:fs';
 import np from 'node:path';
+import { DEFAULT_ARTICLES_API_BASE } from '../../scripts/lib/articles-api-default-base.mjs';
 import { ARTICLE_SECTION_CORE_ALL } from './articleSectionCore.mjs';
 import { LINK_LOCALES, type ArticleLinkIndex, type LinkArticle, type LinkLocale } from './relevantArticleLinks';
 
-// Same default as scripts/lib/articles-api-base.mjs (plugins must not import scripts/).
-const DEFAULT_API_BASE = 'https://nanakokyobashi-rgb.github.io/frontaliere-articles';
+const DEFAULT_API_BASE = DEFAULT_ARTICLES_API_BASE;
 const FETCH_TIMEOUT_MS = 30_000;
 const FETCH_ATTEMPTS = 3;
 const CONCURRENCY = 8;
