@@ -5,6 +5,7 @@
  * the pointer is strict and read once per request, the CDN cannot add headers
  * to the apex, the visitor's cookie never reaches the CDN.
  */
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -35,7 +36,7 @@ const livePointer = (unit: string, extra: Record<string, unknown> = {}) => ({
   objects: 10, bytes: 1000, manifestSha256: SHA, activatedAt: '2026-11-29T12:00:00+00:00', previous: null, ...extra,
 });
 const marker = (unit: string) => ({ unit, release: REL, manifestSha256: SHA, objects: 10 });
-const treePath = (unit: string, key: string) => `${ROOT}/_releases/${unit}/${REL}/tree/${key}`;
+const treePath = (unit: string, key: string) => `${ROOT}/_releases/${unit}/${REL}/tree/${key.split('/').map(encodeURIComponent).join('/')}`;
 
 type Handler = (url: URL, init: any) => Response | Promise<Response> | undefined;
 let fetchCalls: { url: URL; init: any }[];
@@ -45,6 +46,7 @@ let objects: Map<string, () => Response>;
 let extraHandler: Handler | null;
 let errorLog: ReturnType<typeof vi.spyOn>;
 let stale: Response | null;
+let buildIdAvailable: boolean;
 
 const originCalls = () => fetchCalls.filter((call) => call.url.hostname.startsWith('origin-'));
 const pointerCalls = (unit?: string) => fetchCalls.filter((call) => call.url.pathname.startsWith(`${ROOT}/_pointers/${unit ?? ''}`));
@@ -70,6 +72,7 @@ beforeEach(() => {
   objects = new Map();
   extraHandler = null;
   stale = null;
+  buildIdAvailable = true;
   errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.stubGlobal('caches', {
     default: {
@@ -84,6 +87,7 @@ beforeEach(() => {
     if (url.hostname === 'cdn.frontaliereticino.ch') {
       const custom = extraHandler?.(url, init);
       if (custom) return custom;
+      if (url.pathname === '/cdn-build-id.txt') return new Response(buildIdAvailable ? '1001' : 'no', { status: buildIdAvailable ? 200 : 503 });
       const pointer = url.pathname.match(/^\/edge\/shard-mirror\/_pointers\/(.+)\.json$/);
       if (pointer) return (pointers[pointer[1]] ?? (() => new Response('nope', { status: 404 })))();
       const mark = url.pathname.match(/^\/edge\/shard-mirror\/_releases\/([^/]+)\/[^/]+\/_COMPLETE\.json$/);
@@ -381,6 +385,36 @@ describe('serving from a live unit', () => {
   });
 });
 
+describe('non-ASCII article URLs from the rendered corpus', () => {
+  // The 85 directory URLs with non-ASCII characters of the rendered article
+  // sections (all NFC), as a client sends them (percent-encoded) and raw.
+  const paths: string[] = JSON.parse(readFileSync(new URL('./fixtures/shard-mirror-non-ascii-article-paths.json', import.meta.url), 'utf8'));
+
+  it('has the 85 URLs', () => {
+    expect(paths).toHaveLength(85);
+  });
+
+  it('every one answers 200 with the object present, GET, HEAD, encoded and raw, with no origin request', async () => {
+    const wanted = new Set<string>();
+    for (const path of paths) {
+      const unit = router.shardMirrorUnitForPath(path) as string;
+      expect(unit, path).toBeTruthy();
+      goLive(unit);
+      put(unit, `${path.slice(1)}index.html`, `page:${path}`);
+      wanted.add(unit);
+    }
+    for (const path of paths) {
+      for (const variant of [encodeURI(path), path]) {
+        const response = await get(variant);
+        expect(response.status, variant).toBe(200);
+        expect(await response.text(), variant).toBe(`page:${path}`);
+      }
+      expect((await get(encodeURI(path), { method: 'HEAD' })).status, `HEAD ${path}`).toBe(200);
+    }
+    expect(originCalls()).toHaveLength(0);
+  }, 120_000);
+});
+
 describe('absence and errors', () => {
   beforeEach(() => goLive('uri-it'));
 
@@ -398,13 +432,26 @@ describe('absence and errors', () => {
     expect(originCalls()).toHaveLength(0);
   });
 
-  it('renders the localized 404 page for IT too, never the GitHub text', async () => {
+  it('without a readable job-canon marker the same 404 is uncacheable (no-store), never a 503', async () => {
+    // Production: event job_canon_marker_unavailable; the 404 itself stays a 404.
+    buildIdAvailable = false;
     const response = await get('/cerca-lavoro-uri/non-esiste/');
-    const html = await response.text();
-    expect(html).toContain('Pagina non trovata');
-    expect(html).not.toMatch(/Site not found|GitHub Pages/);
+    expect(response.status).toBe(404);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+    expect(response.headers.get(router.OFFLINE_SECTION_HEADER)).toBeNull();
+    expect(originCalls()).toHaveLength(0);
+  });
+
+  it('renders the localized 404 page of the existing renderer for IT too, never the GitHub text', async () => {
+    // IT job path: the renderer's job title; IT article path: its generic title.
+    const job = await (await get('/cerca-lavoro-uri/non-esiste/')).text();
+    expect(job).toContain('Offerta non trovata');
+    goLive('articolisvizzera-it');
+    const article = await (await get('/articoli-svizzera/non-esiste/')).text();
+    expect(article).toContain('Pagina non trovata');
+    for (const html of [job, article]) expect(html).not.toMatch(/Site not found|GitHub Pages/);
     const fr = await get('/fr/trouver-emploi-uri/inconnue/');
-    expect(await fr.text()).toContain('Page introuvable');
+    expect(await fr.text()).toContain('Offre introuvable');
     const asset = await get('/cerca-lavoro-uri/x.png');
     expect(asset.status).toBe(404);
     expect(await asset.text()).toBe('Not found\n');

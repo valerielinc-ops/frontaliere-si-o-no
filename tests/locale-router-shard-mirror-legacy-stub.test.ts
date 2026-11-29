@@ -27,7 +27,11 @@ let served: Map<string, string>;
 let fetchCalls: URL[];
 let errorLog: ReturnType<typeof vi.spyOn>;
 const units: string[] = router.shardMirrorUnits();
-const inUnits = Object.keys(TABLE).filter((from) => router.isOfflineSectionPath(from) && from.endsWith('/'));
+// Same filter as tests/edge-legacy-stub-redirects.test.ts: another edge table
+// (EDGE_LEGACY_REDIRECTS, retired paths) answers these before any page is read,
+// with a live origin as well.
+const inUnits = Object.keys(TABLE).filter((from) => router.isOfflineSectionPath(from) && from.endsWith('/')
+  && router.apexLegacyResponse(new URL(`${APEX}${from}`)) === null && router.lookupRetired(from) === undefined);
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
@@ -74,7 +78,7 @@ const noOrigin = () => expect(fetchCalls.filter((url) => url.hostname.startsWith
 describe('legacy stub recovery on pages served from R2', () => {
   it('has entries under the article units to exercise', () => {
     expect(units).toHaveLength(20);
-    expect(inUnits.length).toBeGreaterThan(50);
+    expect(inUnits.length).toBeGreaterThanOrEqual(15);
   });
 
   it('every bridge page in a live unit answers 301 to its target in one hop (GET), keeping the query', async () => {

@@ -92,12 +92,18 @@ describe('shardMirrorKeyForPath', () => {
     expect(shardMirrorKeyForPath(pathname as string)).toBeNull();
   });
 
-  it('refuses a path of more than 600 characters and a key of more than 880 bytes', () => {
+  it('refuses a path of more than 600 characters', () => {
     expect(shardMirrorKeyForPath(`/cerca-lavoro-uri/${'a'.repeat(600)}/`)).toBeNull();
-    // 4 bytes each once decoded: 12 characters of escape for 4 bytes.
+    expect(shardMirrorKeyForPath(`/cerca-lavoro-uri/${'a'.repeat(500)}/`)).not.toBeNull();
+  });
+
+  it('keeps the 880-byte key bound unreachable from a pathname: 600 characters decode to at most 600 bytes', () => {
+    // A character costs at least one byte and at most 3 escape characters per
+    // byte, so the 600-character bound alone keeps every key far below 880 bytes.
     const emoji = '%F0%9F%98%80';
-    expect(shardMirrorKeyForPath(`/cerca-lavoro-uri/${emoji.repeat(40)}/`)).toBeNull();
-    expect(shardMirrorKeyForPath(`/cerca-lavoro-uri/${emoji.repeat(20)}/`)).not.toBeNull();
+    const key = shardMirrorKeyForPath(`/cerca-lavoro-uri/${emoji.repeat(40)}/`) as string;
+    expect(key).not.toBeNull();
+    expect(new TextEncoder().encode(key).length).toBeLessThan(880);
   });
 
   it('never yields a key with a dot segment, an empty inner segment, NUL or a backslash (2000 seeded strings)', () => {
