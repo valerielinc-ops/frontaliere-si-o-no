@@ -189,11 +189,15 @@ function sandbox() {
   }
   fs.copyFileSync(path.join(ROOT, 'package.json'), path.join(root, 'package.json'));
   fs.writeFileSync(path.join(root, 'scripts/offload-generated-images-cdn.mjs'), '');
-  // The writer lease lives in R2: run the wrapped command directly.
-  fs.writeFileSync(path.join(root, 'scripts/ci/with-shard-writer-lock.mjs'), [
-    "import { spawnSync } from 'node:child_process';",
-    "const argv = process.argv.slice(process.argv.indexOf('--') + 1);",
-    "process.exit(spawnSync(argv[0], argv.slice(1), { stdio: 'inherit' }).status ?? 1);",
+  // The REAL lock wrapper runs; only the Firestore lease behind it is replaced
+  // by a stub that records every remote call it would have made.
+  fs.writeFileSync(path.join(root, 'scripts/lib/shard-writer-lease.mjs'), [
+    "import { appendFileSync } from 'node:fs';",
+    "const note = (what) => appendFileSync(process.env.RUNNER_TEMP + '/lease-calls', what + '\\n');",
+    "export const SHARD_WRITER_LOCK_DEFAULTS = { heartbeatMs: 60000 };",
+    "export async function acquireShardWriterLeases(scopes) { note('acquire ' + scopes.map((s) => s.section + ':' + s.locale).join(',')); return { acquired: true }; }",
+    "export async function renewShardWriterLeases() { note('renew'); }",
+    "export async function releaseShardWriterLeases() { note('release'); }",
   ].join('\n'));
   const registry = path.join(root, 'registry-stub.mjs');
   fs.writeFileSync(registry, "process.stdout.write('[]\\n');\n");
@@ -285,6 +289,8 @@ describe('real publisher scripts under quarantine', () => {
     expect(result.status, result.output).toBe(0);
     expect(result.output).toContain('outcome=quarantined-not-published');
     expect(result.output).not.toContain('FORBIDDEN');
+    // The writer lease is a remote (Firestore) write: nothing to coordinate here.
+    expect(fs.existsSync(path.join(runnerTemp, 'lease-calls'))).toBe(false);
     expect(fs.readFileSync(outputs, 'utf8')).toContain('quarantined=uri');
     const tar = path.join(runnerTemp, 'it-shard-results/uri-dist-it.tar');
     expect(spawnSync('tar', ['-tf', tar], { encoding: 'utf8' }).stdout).toContain(`${SLUGS.uri.it}/job/index.html`);
@@ -341,6 +347,140 @@ describe('real publisher scripts under quarantine', () => {
     expect(en.output).not.toContain('keeps serving');
     expect(fs.existsSync(enDir)).toBe(false);
   }, 60_000);
+});
+
+describe('CDN rewrite of a quarantined copy', () => {
+  it('runs the real rewriter, rewrites the staged copy and attempts no CDN or R2 write', () => {
+    const { root, runnerTemp, run } = sandbox();
+    fs.copyFileSync(
+      path.join(ROOT, 'scripts/offload-generated-images-cdn.mjs'),
+      path.join(root, 'scripts/offload-generated-images-cdn.mjs'),
+    );
+    fs.writeFileSync(
+      path.join(root, 'dist', SLUGS.uri.it, 'job/index.html'),
+      '<html><head></head><body><img src="/og/jobs/a.webp"></body></html>',
+    );
+    // Every way out of a Node process is trapped and recorded.
+    const attempts = path.join(root, 'write-attempts');
+    const trap = path.join(root, 'write-trap.cjs');
+    fs.writeFileSync(trap, [
+      "const fs = require('node:fs');",
+      "const { syncBuiltinESMExports } = require('node:module');",
+      `const note = (what) => { fs.appendFileSync(${JSON.stringify(attempts)}, what + '\\n'); throw new Error('write trap: ' + what); };`,
+      "const real = globalThis.fetch;",
+      "globalThis.fetch = (input, init = {}) => (/^(GET|HEAD)$/i.test(init.method || 'GET') ? real(input, init) : note('fetch ' + init.method));",
+      "for (const name of ['http', 'https']) require('node:' + name).request = () => note(name + '.request');",
+      "const cp = require('node:child_process');",
+      "for (const name of ['spawn', 'spawnSync', 'exec', 'execSync', 'execFile', 'execFileSync']) cp[name] = (cmd) => note('child_process ' + cmd);",
+      'syncBuiltinESMExports();',
+    ].join('\n'));
+    for (const tool of ['rclone', 'aws', 'wrangler']) {
+      fs.writeFileSync(path.join(root, 'bin', tool), `#!/bin/sh\necho "${tool} $*" >> ${JSON.stringify(attempts)}\nexit 97\n`, { mode: 0o755 });
+    }
+    // The trap goes on the rewriter alone, through a node shim on PATH.
+    fs.writeFileSync(path.join(root, 'bin/node'), [
+      '#!/bin/sh',
+      `case "$1" in *offload-generated-images-cdn.mjs) echo rewriter >> ${JSON.stringify(path.join(root, 'rewriter-ran'))}; exec ${JSON.stringify(process.execPath)} --require ${JSON.stringify(trap)} "$@" ;; esac`,
+      `exec ${JSON.stringify(process.execPath)} "$@"`,
+    ].join('\n'), { mode: 0o755 });
+    const result = run(['scripts/lib/push-section-shard.sh', 'uri', 'it', 'dist'], {
+      CDN_TARGET: 'r2', R2_ACCESS_KEY_ID: 'x', R2_SECRET_ACCESS_KEY: 'x', R2_S3_ENDPOINT: 'https://r2.invalid', R2_BUCKET: 'x',
+    });
+    expect(result.status, result.output).toBe(0);
+    expect(fs.existsSync(path.join(root, 'rewriter-ran'))).toBe(true);
+    expect(fs.existsSync(attempts) ? fs.readFileSync(attempts, 'utf8') : '').toBe('');
+    expect(result.output).not.toContain('write trap');
+    const staged = fs.readFileSync(path.join(runnerTemp, 'uri-src-it/dist', SLUGS.uri.it, 'job/index.html'), 'utf8');
+    expect(staged).toContain('https://cdn.frontaliereticino.ch/og/jobs/a.webp');
+    expect(fs.existsSync(path.join(runnerTemp, 'shard-quarantine-staged-uri-it'))).toBe(true);
+  }, 60_000);
+
+  it('gives the non-IT tail no writer lease for a quarantined shard either', () => {
+    const workflow = YAML.parse(readText('.github/workflows/deploy-publish.yml'));
+    const script = workflow.jobs['publish-nonit-shards'].steps
+      .find((entry: any) => entry.name === 'Push section shards (non-IT → frontaliere-<section>-<loc>)').run as string;
+    const start = script.indexOf('push_one() {');
+    const pushOne = script.slice(start, script.indexOf('\n}\n', start) + 3);
+    const { root, run } = sandbox();
+    // The REAL push_one; only the lease, the clock and the pusher are stubbed.
+    fs.writeFileSync(path.join(root, 'harness.sh'), [
+      'set -uo pipefail',
+      'source scripts/lib/section-origin-quarantine.sh',
+      'loc=en',
+      'PUBLISHER_DIST=dist',
+      'section_push_script=pusher.sh',
+      'timeout() { while [[ "$1" == --* ]]; do shift; done; shift; "$@"; }',
+      pushOne,
+      'push_one "$1"',
+    ].join('\n'));
+    fs.writeFileSync(path.join(root, 'scripts/lib/push-section-shard.sh'), 'echo "PUSHER $1 $2"\n');
+    fs.writeFileSync(path.join(root, 'pusher.sh'), 'echo "PUSHER $1 $2"\n');
+    const leases = path.join(root, 'runner-temp/lease-calls');
+    const quarantined = run(['harness.sh', 'uri'], { SECTION_ORIGIN_QUARANTINE: 'uri-en' });
+    expect(quarantined.status, quarantined.output).toBe(0);
+    expect(quarantined.output).toContain('PUSHER uri en');
+    expect(fs.existsSync(leases)).toBe(false);
+    const normal = run(['harness.sh', 'ticino'], { SECTION_ORIGIN_QUARANTINE: 'uri-en' });
+    expect(normal.status, normal.output).toBe(0);
+    expect(normal.output).toContain('PUSHER ticino en');
+    expect(fs.readFileSync(leases, 'utf8')).toBe('acquire ticino:en\nrelease\n');
+  }, 60_000);
+});
+
+describe('writer lease wrapper', () => {
+  const wrap = (sections: string[], pairs: string) => {
+    const box = sandbox();
+    const result = spawnSync(process.execPath, [
+      'scripts/ci/with-shard-writer-lock.mjs', ...sections.flatMap((section) => ['--section', section]),
+      '--locale', 'it', '--', 'bash', '-c', 'echo CHILD; exit 7',
+    ], { cwd: box.root, encoding: 'utf8', env: { ...process.env, RUNNER_TEMP: box.runnerTemp, SECTION_ORIGIN_QUARANTINE: pairs } });
+    const calls = path.join(box.runnerTemp, 'lease-calls');
+    return { result, calls: fs.existsSync(calls) ? fs.readFileSync(calls, 'utf8') : '' };
+  };
+
+  it('runs the child without any lease only when every scope is quarantined', () => {
+    const { result, calls } = wrap(['uri'], 'uri-it');
+    expect(result.status, `${result.stdout}${result.stderr}`).toBe(7);
+    expect(result.stdout).toContain('CHILD');
+    expect(calls).toBe('');
+  });
+
+  it('keeps the lease for a mixed scope set, another locale or no decision', () => {
+    for (const [sections, pairs] of [[['uri', 'ticino'], 'uri-it'], [['uri'], 'uri-en'], [['uri'], '']] as const) {
+      const { result, calls } = wrap([...sections], pairs);
+      expect(result.status, `${result.stdout}${result.stderr}`).toBe(7);
+      expect(calls, `${sections} ${pairs}`).toContain('acquire ');
+      expect(calls).toContain('release');
+    }
+  });
+});
+
+describe('malformed declaration', () => {
+  for (const body of ['{', '', 'not json']) {
+    it(`treats ${JSON.stringify(body)} as inactive instead of stopping the publisher`, async () => {
+      const file = path.join(temp('bad-declaration-'), 'quarantine.json');
+      fs.writeFileSync(file, body);
+      const result = await resolveWith(() => 404, readQuarantineConfig(file));
+      expect(result.pairs).toEqual([]);
+      expect(result.reason).toContain('unreadable');
+      expect(result.fetchImpl.mock.calls).toHaveLength(0);
+    });
+  }
+
+  it('lets the real resolver exit 0 with an empty decision and a loud warning', () => {
+    const { root, runnerTemp } = sandbox();
+    fs.writeFileSync(path.join(root, 'scripts/lib/section-origin-quarantine.json'), '{');
+    const outputs = path.join(runnerTemp, 'outputs');
+    const result = spawnSync(process.execPath, ['scripts/lib/section-origin-quarantine.mjs', '--github-output', outputs], {
+      cwd: root, encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' },
+    });
+    expect(result.status, `${result.stdout}${result.stderr}`).toBe(0);
+    expect(result.stdout).toContain('::warning title=Origin quarantine inactive::');
+    expect(result.stdout).toContain('unreadable');
+    expect(fs.readFileSync(outputs, 'utf8')).toBe(
+      'origin_quarantine=\norigin_quarantine_locales=[]\norigin_quarantine_articles=false\n',
+    );
+  });
 });
 
 describe('section manifest publication state', () => {

@@ -43,10 +43,18 @@ export function readSectionSlugs() {
   return readLibJson('section-shard-slugs.json');
 }
 
-/** `null` when no declaration file exists. A malformed file throws. */
+/**
+ * `null` when no declaration file exists. An unreadable or malformed one never
+ * throws: it comes back as `{ unreadable }`, which is evaluated as inactive, so
+ * a broken edit cannot stop the publisher and cannot skip anything either.
+ */
 export function readQuarantineConfig(file = path.join(LIB_DIR, 'section-origin-quarantine.json')) {
   if (!fs.existsSync(file)) return null;
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    return { unreadable: error instanceof Error ? error.message : String(error) };
+  }
 }
 
 /** Is the declaration usable now? `reason` explains every inactive verdict. */
@@ -57,6 +65,7 @@ export function evaluateQuarantineConfig(config, {
 } = {}) {
   const inactive = (reason) => ({ active: false, reason, sections: [] });
   if (config === null || config === undefined) return inactive('no quarantine is declared');
+  if (config.unreadable) return inactive(`the declaration file is unreadable (${String(config.unreadable).replace(/\s+/gu, ' ')})`);
   if (config.version !== 1) return inactive('unsupported quarantine declaration version');
   if (!Array.isArray(config.sections)) return inactive('sections must be an array');
   if (config.sections.length === 0) return inactive('no section is declared');

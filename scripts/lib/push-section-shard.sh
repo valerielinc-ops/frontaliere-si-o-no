@@ -165,7 +165,9 @@ if [ -z "${RUNNER_TEMP:-}" ]; then
   echo "ℹ️ RUNNER_TEMP unset — using temp dir $RUNNER_TEMP"
 fi
 
-# The historical full, non-fatal CDN rewrite of the whole staged copy.
+# The historical full, non-fatal CDN rewrite of the whole staged copy. It only
+# edits files under $stage_src and reads the CDN: nothing is uploaded. It runs
+# for a quarantined shard too, because the recovery tar needs the rewritten refs.
 offload_full_stage() {
   ( cd "$stage_src" && CDN_BASE="$CDN_BASE_FIXED" node "$offload_script" ) \
     || echo "::warning::offload on $loc $section subtree returned non-zero (offload is fail-safe/exit-0; continuing)"
