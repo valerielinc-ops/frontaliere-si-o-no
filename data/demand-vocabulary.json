@@ -1,18 +1,11 @@
 {
-  "generatedAt": "2026-11-23T02:10:20.692Z",
+  "generatedAt": "2026-11-29T07:41:16.466Z",
   "weights": {
     "gsc": 0.4,
     "suggest": 0.3,
     "fingerprint": 0.3
   },
   "stableKeywords": [
-    {
-      "kw": "manor",
-      "normalizedKeyword": "manor",
-      "weight": 0.494,
-      "source": "gsc+fingerprint",
-      "cluster": "generic"
-    },
     {
       "kw": "case anziani ticino offerte di lavoro",
       "normalizedKeyword": "case anziani ticino offerte di lavoro",
@@ -49,53 +42,11 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "frontalieri",
-      "normalizedKeyword": "frontalieri",
-      "weight": 0.307,
-      "source": "gsc+fingerprint",
-      "cluster": "generic"
-    },
-    {
-      "kw": "2026",
-      "normalizedKeyword": "2026",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "novita"
-    },
-    {
-      "kw": "breggia",
-      "normalizedKeyword": "breggia",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
       "kw": "busta paga svizzera per frontalieri",
       "normalizedKeyword": "busta paga svizzera per frontalieri",
       "weight": 0.3,
       "source": "suggest",
       "cluster": "fiscale"
-    },
-    {
-      "kw": "compartecipazione",
-      "normalizedKeyword": "compartecipazione",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
-      "kw": "convenienza",
-      "normalizedKeyword": "convenienza",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
-      "kw": "costruiti",
-      "normalizedKeyword": "costruiti",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
     },
     {
       "kw": "dichiarazione redditi frontaliere svizzera",
@@ -112,48 +63,6 @@
       "cluster": "fiscale"
     },
     {
-      "kw": "opposte",
-      "normalizedKeyword": "opposte",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
-      "kw": "pacifica",
-      "normalizedKeyword": "pacifica",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
-      "kw": "quotidianita",
-      "normalizedKeyword": "quotidianita",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
-      "kw": "reparto",
-      "normalizedKeyword": "reparto",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
-      "kw": "rinnova",
-      "normalizedKeyword": "rinnova",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
-      "kw": "risparmio",
-      "normalizedKeyword": "risparmio",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
       "kw": "ristorni frontalieri blocco canton ticino",
       "normalizedKeyword": "ristorni frontalieri blocco canton ticino",
       "weight": 0.3,
@@ -168,32 +77,11 @@
       "cluster": "fiscale"
     },
     {
-      "kw": "tasse frontalieri ticino",
-      "normalizedKeyword": "tasse frontalieri ticino",
-      "weight": 0.3,
-      "source": "suggest",
-      "cluster": "fiscale"
-    },
-    {
       "kw": "telelavoro frontalieri italia svizzera",
       "normalizedKeyword": "telelavoro frontalieri italia svizzera",
       "weight": 0.3,
       "source": "suggest",
       "cluster": "pratico"
-    },
-    {
-      "kw": "trovarsi",
-      "normalizedKeyword": "trovarsi",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
-    },
-    {
-      "kw": "varato",
-      "normalizedKeyword": "varato",
-      "weight": 0.3,
-      "source": "fingerprint",
-      "cluster": "generic"
     },
     {
       "kw": "casa anziani comunale bellinzona offerte di lavoro",
@@ -229,6 +117,13 @@
       "weight": 0.211,
       "source": "gsc",
       "cluster": "lavoro"
+    },
+    {
+      "kw": "manor",
+      "normalizedKeyword": "manor",
+      "weight": 0.194,
+      "source": "gsc",
+      "cluster": "generic"
     },
     {
       "kw": "summer jobs",
@@ -5411,11 +5306,11 @@
     },
     "googleSuggest": {
       "ok": true,
-      "kw_count": 7
+      "kw_count": 6
     },
     "winnerFingerprint": {
-      "ok": true,
-      "kw_count": 15
+      "ok": false,
+      "kw_count": 0
     }
   }
 }
