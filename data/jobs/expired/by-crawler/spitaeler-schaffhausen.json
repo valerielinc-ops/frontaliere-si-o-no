@@ -15829,7 +15829,11 @@
       "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen-82420d3c",
       "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-3b122bf9",
       "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
-      "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen"
+      "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen",
+      "dipl-infermiera-infermiera-specialista-hf-spitaler-schaffhausen-schaffhausen-61b398",
+      "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2",
+      "dipl-nurse-nurse-specialist-hf-spitaler-schaffhausen-schaffhausen-61b398",
+      "dipl-infirmiere-infirmiere-specialiste-hf-spitaler-schaffhausen-schaffhausen-61b398"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -16156,7 +16160,9 @@
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-3b122bf9",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen-82420d3c",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
-        "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen"
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen",
+        "dipl-infermiera-infermiera-specialista-hf-spitaler-schaffhausen-schaffhausen-61b398",
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
       ],
       "en": [
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-ecfb917d",
@@ -16270,7 +16276,9 @@
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-5e734dba",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-762e5368",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen",
-        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen"
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
+        "dipl-nurse-nurse-specialist-hf-spitaler-schaffhausen-schaffhausen-61b398",
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
       ],
       "fr": [
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-ecfb917d",
@@ -16384,7 +16392,9 @@
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-5e734dba",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-762e5368",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen",
-        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen"
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
+        "dipl-infirmiere-infirmiere-specialiste-hf-spitaler-schaffhausen-schaffhausen-61b398",
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
       ],
       "de": [
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-fb1b162c",
@@ -16462,7 +16472,21 @@
         "firstSeenAt": "2026-09-17T07:28:05.116Z",
         "title": "Dipl. Pflegefachfrau / Pflegefachmann HF"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "dipl-infermiera-infermiera-specialista-hf-spitaler-schaffhausen-schaffhausen-61b398": "SH",
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2": "SH"
+      },
+      "en": {
+        "dipl-nurse-nurse-specialist-hf-spitaler-schaffhausen-schaffhausen-61b398": "SH",
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2": "SH"
+      },
+      "fr": {
+        "dipl-infirmiere-infirmiere-specialiste-hf-spitaler-schaffhausen-schaffhausen-61b398": "SH",
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2": "SH"
+      }
+    }
   },
   {
     "slug": "dipl-infermiera-infermiera-specialista-hf-spitaler-schaffhausen-schaffhausen-50dc1ea8",

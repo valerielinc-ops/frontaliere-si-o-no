@@ -1289,11 +1289,29 @@
       "pensumMax": 100,
       "pensum": "80-100%",
       "previousSlugs": [
-        "sachbearbeiter-in-kanton-gr-ch-2"
+        "sachbearbeiter-in-kanton-gr-ch-2",
+        "impiegato-kantonale-verwaltung-graubunden-chur",
+        "sachbearbeiter-in-kanton-gr-ch",
+        "impiegato-a-amministrativo-a-kantonale-verwaltung-graubunden-chur",
+        "clerk-kantonale-verwaltung-graubunden-chur",
+        "administrative-officer-kantonale-verwaltung-graubunden-chur",
+        "greffier-kantonale-verwaltung-graubunden-chur",
+        "collaborateur-trice-administratif-ive-kantonale-verwaltung-graubunden-chur"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-kanton-gr-ch-2"
+          "sachbearbeiter-in-kanton-gr-ch-2",
+          "impiegato-kantonale-verwaltung-graubunden-chur",
+          "sachbearbeiter-in-kanton-gr-ch",
+          "impiegato-a-amministrativo-a-kantonale-verwaltung-graubunden-chur"
+        ],
+        "en": [
+          "clerk-kantonale-verwaltung-graubunden-chur",
+          "administrative-officer-kantonale-verwaltung-graubunden-chur"
+        ],
+        "fr": [
+          "greffier-kantonale-verwaltung-graubunden-chur",
+          "collaborateur-trice-administratif-ive-kantonale-verwaltung-graubunden-chur"
         ]
       },
       "firstSeenAt": "2026-10-29T21:50:22.576Z",
@@ -1314,7 +1332,22 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:33:27.357Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "impiegato-kantonale-verwaltung-graubunden-chur": "GR",
+          "sachbearbeiter-in-kanton-gr-ch": "GR",
+          "impiegato-a-amministrativo-a-kantonale-verwaltung-graubunden-chur": "GR"
+        },
+        "en": {
+          "clerk-kantonale-verwaltung-graubunden-chur": "GR",
+          "administrative-officer-kantonale-verwaltung-graubunden-chur": "GR"
+        },
+        "fr": {
+          "greffier-kantonale-verwaltung-graubunden-chur": "GR",
+          "collaborateur-trice-administratif-ive-kantonale-verwaltung-graubunden-chur": "GR"
+        }
+      }
     },
     {
       "id": "kanton-gr-6ced27355956",
@@ -4087,122 +4120,6 @@
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:13:48.407Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
-    },
-    {
-      "id": "kanton-gr-1ace449b55d8",
-      "slug": "impiegato-kantonale-verwaltung-graubunden-chur",
-      "slugByLocale": {
-        "it": "impiegato-kantonale-verwaltung-graubunden-chur",
-        "en": "clerk-kantonale-verwaltung-graubunden-chur",
-        "de": "sachbearbeiter-in-kanton-gr-ch",
-        "fr": "greffier-kantonale-verwaltung-graubunden-chur"
-      },
-      "company": "Kantonale Verwaltung Graubünden",
-      "companyKey": "kanton-gr",
-      "companyDomain": "gr.ch",
-      "title": "Sachbearbeiter/-in",
-      "titleByLocale": {
-        "it": "Impiegato",
-        "en": "Clerk",
-        "de": "Sachbearbeiter/-in",
-        "fr": "Greffier"
-      },
-      "description": "Das Strassenverkehrsamt ist zuständig für die Verkehrszulassung von Fahrzeugen, Führern und Schiffen, die periodische Prüfung von Fahrzeugen und Schiffen, den Erlass von Administrativmassnahmen gegen fehlbare Fahrzeuglenkerinnen und Fahrzeuglenker sowie für die Veranlagung und das Inkasso der Verkehrssteuern.\n\nWir suchen für das Strassenverkehrsamt / Departement für Justiz, Sicherheit und Gesundheit per 01.02.2027 oder nach Vereinbarung eine/n Sachbearbeiter/-in im Bereich Administrativmassnahmen (Verwarnungen, Führerausweisentzüge, etc.).\n\nAufgaben\n• Erledigung vielseitiger administrativer Kanzleitätigkeiten\n\n• Telefonische und schriftliche Auskunftserteilung\n\n• Bedienung des Kundeschalters\n\n• Unterstützung der fallführenden Sachbearbeiter/-innen\n\n• Selbstständige Sachbearbeitung im Fachbereich Administrativmassnahmen\n\nAnforderungen\n• Kaufmännische Ausbildung oder eine vergleichbare Qualifikation\n\n• Diskretion und Loyalität\n\n• Sie schätzen die Zusammenarbeit im Team\n\n• Gute Kenntnisse in mehreren Kantonssprachen von Vorteil",
-      "descriptionByLocale": {
-        "it": "L'Ufficio Traffico Stradale è responsabile dell'approvazione del traffico dei veicoli, dei conducenti e delle navi, dell'ispezione periodica dei veicoli e delle navi, dell'attuazione delle misure amministrative contro i conducenti dei veicoli fallibili, nonché della valutazione e della raccolta delle imposte sul traffico.\n\nStiamo cercando l'Ufficio Trasporti Stradali / Dipartimento di Giustizia, Sicurezza e Salute il 01.02.2027 o d'accordo un responsabile del caso nel settore delle misure amministrative (avviso, revoca della patente di guida, ecc.).\n\nCompiti\n• Completamento delle diverse attività di diritto amministrativo\n\n• Telefono e informazioni scritte\n\n• Funzionamento del commutatore cliente\n\n• Assistenza agli addetti alla custodia\n\n• Occupazione nel settore delle misure amministrative\n\nRequisiti\n• Istruzione commerciale o qualificazione comparabile\n\n• Discrezione e fedeltà\n\n• Apprezzano il lavoro di squadra\n\n• La buona conoscenza di diverse lingue cantonali è vantaggiosa",
-        "en": "The Road Traffic Office is responsible for the traffic approval of vehicles, drivers and ships, the periodic inspection of vehicles and ships, the enactment of administrative measures against fallible vehicle drivers as well as for the assessment and collection of traffic taxes.\n\nWe are looking for the Road Transport Office / Department of Justice, Security and Health on 01.02.2027 or by agreement a case officer in the area of administrative measures (warnings, driver’s license revocation, etc.).\n\nTasks\n• Completion of diverse administrative law firm activities\n\n• Telephone and written information\n\n• Customer switch operation\n\n• Assistance to case handlers\n\n• Self-employment in the field of administrative measures\n\nRequirements\n• Commercial education or a comparable qualification\n\n• Discretion and Loyalty\n\n• They appreciate teamwork\n\n• Good knowledge of several cantonal languages is advantageous",
-        "de": "Das Strassenverkehrsamt ist zuständig für die Verkehrszulassung von Fahrzeugen, Führern und Schiffen, die periodische Prüfung von Fahrzeugen und Schiffen, den Erlass von Administrativmassnahmen gegen fehlbare Fahrzeuglenkerinnen und Fahrzeuglenker sowie für die Veranlagung und das Inkasso der Verkehrssteuern.\n\nWir suchen für das Strassenverkehrsamt / Departement für Justiz, Sicherheit und Gesundheit per 01.02.2027 oder nach Vereinbarung eine/n Sachbearbeiter/-in im Bereich Administrativmassnahmen (Verwarnungen, Führerausweisentzüge, etc.).\n\nAufgaben\n• Erledigung vielseitiger administrativer Kanzleitätigkeiten\n\n• Telefonische und schriftliche Auskunftserteilung\n\n• Bedienung des Kundeschalters\n\n• Unterstützung der fallführenden Sachbearbeiter/-innen\n\n• Selbstständige Sachbearbeitung im Fachbereich Administrativmassnahmen\n\nAnforderungen\n• Kaufmännische Ausbildung oder eine vergleichbare Qualifikation\n\n• Diskretion und Loyalität\n\n• Sie schätzen die Zusammenarbeit im Team\n\n• Gute Kenntnisse in mehreren Kantonssprachen von Vorteil",
-        "fr": "Le Bureau de la circulation routière est chargé de l'approbation de la circulation des véhicules, des conducteurs et des navires, de l'inspection périodique des véhicules et des navires, de l'adoption de mesures administratives contre les conducteurs de véhicules faillis ainsi que de l'évaluation et du recouvrement des taxes de circulation.\n\nNous sommes à la recherche du Bureau des transports routiers / Ministère de la Justice, de la Sécurité et de la Santé le 01.02.2027 ou par accord un agent de cas dans le domaine des mesures administratives (avertissements, révocation de permis de conduire, etc.).\n\nTâches\n• Achèvement de diverses activités du cabinet d'avocats administratifs\n\n• Renseignements téléphoniques et écrits\n\n• Fonctionnement du commutateur client\n\n• Assistance aux gestionnaires de cas\n\n• Travail indépendant dans le domaine des mesures administratives\n\nExigences\n• Éducation commerciale ou qualification comparable\n\n• Discrétion et loyauté\n\n• Ils apprécient le travail d'équipe\n\n• Une bonne connaissance de plusieurs langues cantonales est avantageuse"
-      },
-      "location": "Chur",
-      "canton": "GR",
-      "url": "https://apply.refline.ch/514915/2893/pub/1/index.html",
-      "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-27T21:13:45.186Z",
-      "addressLocality": "Chur",
-      "postalCode": "7000",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-26T12:37:20.922853+00:00",
-      "postedDate": "2026-10-26T12:37:20.922853+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/514915/2893/pub/1/index.html",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione commerciale o qualifica equivalente",
-          "Discrezione e lealtà",
-          "Apprezzamento per la collaborazione in team",
-          "Buona conoscenza di più lingue cantonali come titolo preferenziale"
-        ],
-        "en": [
-          "Commercial apprenticeship or equivalent qualification",
-          "Discretion and loyalty",
-          "You value teamwork",
-          "Good knowledge of several cantonal languages is an advantage"
-        ],
-        "fr": [
-          "Formation commerciale ou qualification équivalente",
-          "Discrétion et loyauté",
-          "Vous appréciez la collaboration au sein d'une équipe",
-          "Bonnes connaissances de plusieurs langues cantonales comme atout"
-        ]
-      },
-      "department": "Strassenverkehrsamt",
-      "applicationDeadline": "2026-11-27",
-      "pensumMin": 60,
-      "pensumMax": 60,
-      "pensum": "60%",
-      "previousSlugs": [
-        "sachbearbeiter-in-kanton-gr-ch",
-        "impiegato-a-amministrativo-a-kantonale-verwaltung-graubunden-chur",
-        "administrative-officer-kantonale-verwaltung-graubunden-chur",
-        "collaborateur-trice-administratif-ive-kantonale-verwaltung-graubunden-chur",
-        "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-kanton-gr-ch",
-          "impiegato-a-amministrativo-a-kantonale-verwaltung-graubunden-chur",
-          "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur"
-        ],
-        "en": [
-          "administrative-officer-kantonale-verwaltung-graubunden-chur",
-          "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur"
-        ],
-        "fr": [
-          "collaborateur-trice-administratif-ive-kantonale-verwaltung-graubunden-chur",
-          "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur"
-        ]
-      },
-      "firstSeenAt": "2026-10-29T21:50:22.576Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddress": "Chur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:13:45.186Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2
     }

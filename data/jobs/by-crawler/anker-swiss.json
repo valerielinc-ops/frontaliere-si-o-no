@@ -1784,7 +1784,47 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:52:07.378Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:52:19.806Z"
+      "firstSeenAt": "2026-11-06T21:52:19.806Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "idraulica-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
+          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
+        ],
+        "en": [
+          "plunger-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
+          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
+        ],
+        "de": [
+          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
+        ],
+        "fr": [
+          "ferblantier-a-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
+          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
+        ]
+      },
+      "previousSlugs": [
+        "idraulica-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
+        "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
+        "plunger-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
+        "ferblantier-a-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
+      ],
+      "previousSlugCantonByLocale": {
+        "it": {
+          "idraulica-100-anker-swiss-ticino-ag-batterkinden-04170fc3": "BE",
+          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3": "BE"
+        },
+        "en": {
+          "plunger-100-anker-swiss-ticino-ag-batterkinden-04170fc3": "BE",
+          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3": "BE"
+        },
+        "de": {
+          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3": "BE"
+        },
+        "fr": {
+          "ferblantier-a-100-anker-swiss-ticino-ag-batterkinden-04170fc3": "BE",
+          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3": "BE"
+        }
+      }
     },
     {
       "id": "anker-swiss-3938523127f3",
@@ -8112,14 +8152,51 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9"
+          "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9",
+          "carpentiere-100-anker-swiss-ticino-ag-bern-1faf7b08",
+          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
+          "carpentiere-100-anker-swiss-ticino-ag-bern-a77483f1",
+          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
+          "carpentiere-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
+          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08"
         ],
         "de": [
-          "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9"
+          "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9",
+          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08",
+          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
+          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e"
+        ],
+        "en": [
+          "carpenters-100-anker-swiss-ticino-ag-bern-1faf7b08",
+          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
+          "carpenters-100-anker-swiss-ticino-ag-bern-a77483f1",
+          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
+          "carpenters-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
+          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08"
+        ],
+        "fr": [
+          "charpentiers-100-anker-swiss-ticino-ag-bern-1faf7b08",
+          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
+          "charpentiers-100-anker-swiss-ticino-ag-bern-a77483f1",
+          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
+          "charpentiers-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
+          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08"
         ]
       },
       "previousSlugs": [
-        "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9"
+        "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9",
+        "carpentiere-100-anker-swiss-ticino-ag-bern-1faf7b08",
+        "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
+        "carpentiere-100-anker-swiss-ticino-ag-bern-a77483f1",
+        "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
+        "carpentiere-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
+        "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08",
+        "carpenters-100-anker-swiss-ticino-ag-bern-1faf7b08",
+        "carpenters-100-anker-swiss-ticino-ag-bern-a77483f1",
+        "carpenters-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
+        "charpentiers-100-anker-swiss-ticino-ag-bern-1faf7b08",
+        "charpentiers-100-anker-swiss-ticino-ag-bern-a77483f1",
+        "charpentiers-100-anker-swiss-ticino-ag-bern-9fd5fa6e"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -8137,7 +8214,40 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:52:07.353Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-10T23:16:52.549Z"
+      "firstSeenAt": "2026-09-10T23:16:52.549Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "carpentiere-100-anker-swiss-ticino-ag-bern-1faf7b08": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1": "BE",
+          "carpentiere-100-anker-swiss-ticino-ag-bern-a77483f1": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e": "BE",
+          "carpentiere-100-anker-swiss-ticino-ag-bern-9fd5fa6e": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08": "BE"
+        },
+        "en": {
+          "carpenters-100-anker-swiss-ticino-ag-bern-1faf7b08": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1": "BE",
+          "carpenters-100-anker-swiss-ticino-ag-bern-a77483f1": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e": "BE",
+          "carpenters-100-anker-swiss-ticino-ag-bern-9fd5fa6e": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08": "BE"
+        },
+        "de": {
+          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9": "BE"
+        },
+        "fr": {
+          "charpentiers-100-anker-swiss-ticino-ag-bern-1faf7b08": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1": "BE",
+          "charpentiers-100-anker-swiss-ticino-ag-bern-a77483f1": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e": "BE",
+          "charpentiers-100-anker-swiss-ticino-ag-bern-9fd5fa6e": "BE",
+          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08": "BE"
+        }
+      }
     },
     {
       "id": "anker-swiss-9c6affa2cdfe",
@@ -12557,7 +12667,41 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:52:07.335Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:52:19.805Z"
+      "firstSeenAt": "2026-11-06T21:52:19.805Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lavoratore-edile-edilizia-principale-100-anker-swiss-ticino-ag-origlio-9755ee09"
+        ],
+        "en": [
+          "construction-worker-100-main-building-anker-swiss-ticino-ag-origlio-9755ee09"
+        ],
+        "de": [
+          "bauarbeiter-100-hauptgebaude-anker-swiss-ticino-ag-origlio-9755ee09"
+        ],
+        "fr": [
+          "ouvrier-en-construction-batiment-principal-a-100-anker-swiss-ticino-ag-origlio-9755ee09"
+        ]
+      },
+      "previousSlugs": [
+        "lavoratore-edile-edilizia-principale-100-anker-swiss-ticino-ag-origlio-9755ee09",
+        "construction-worker-100-main-building-anker-swiss-ticino-ag-origlio-9755ee09",
+        "bauarbeiter-100-hauptgebaude-anker-swiss-ticino-ag-origlio-9755ee09",
+        "ouvrier-en-construction-batiment-principal-a-100-anker-swiss-ticino-ag-origlio-9755ee09"
+      ],
+      "previousSlugCantonByLocale": {
+        "it": {
+          "lavoratore-edile-edilizia-principale-100-anker-swiss-ticino-ag-origlio-9755ee09": "TI"
+        },
+        "en": {
+          "construction-worker-100-main-building-anker-swiss-ticino-ag-origlio-9755ee09": "TI"
+        },
+        "de": {
+          "bauarbeiter-100-hauptgebaude-anker-swiss-ticino-ag-origlio-9755ee09": "TI"
+        },
+        "fr": {
+          "ouvrier-en-construction-batiment-principal-a-100-anker-swiss-ticino-ag-origlio-9755ee09": "TI"
+        }
+      }
     },
     {
       "id": "anker-swiss-7759de03cf70",
@@ -17686,11 +17830,28 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-a5a5bfa8"
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-a5a5bfa8",
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-ins",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04"
+        ],
+        "en": [
+          "electrical-installer-100-anker-swiss-ticino-ag-ins-6fbd1e04",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04"
+        ],
+        "de": [
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04"
+        ],
+        "fr": [
+          "installateur-electrique-100-anker-swiss-ticino-ag-ins-6fbd1e04",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-100-anker-swiss-ticino-ag-ins-a5a5bfa8"
+        "elektroinstallateur-100-anker-swiss-ticino-ag-ins-a5a5bfa8",
+        "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-ins",
+        "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04",
+        "electrical-installer-100-anker-swiss-ticino-ag-ins-6fbd1e04",
+        "installateur-electrique-100-anker-swiss-ticino-ag-ins-6fbd1e04"
       ],
       "salaryMin": 77000,
       "salaryMax": 116500,
@@ -17708,7 +17869,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:52:07.307Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:52:19.808Z"
+      "firstSeenAt": "2026-11-06T21:52:19.808Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-ins": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-a5a5bfa8": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04": "BE"
+        },
+        "en": {
+          "electrical-installer-100-anker-swiss-ticino-ag-ins-6fbd1e04": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04": "BE"
+        },
+        "de": {
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04": "BE"
+        },
+        "fr": {
+          "installateur-electrique-100-anker-swiss-ticino-ag-ins-6fbd1e04": "BE",
+          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04": "BE"
+        }
+      }
     },
     {
       "id": "anker-swiss-cacc27a08478",
@@ -22858,211 +23037,6 @@
       "crawlerMissStreak": 1
     },
     {
-      "id": "anker-swiss-1faf7b08a7f1",
-      "slug": "carpentiere-100-anker-swiss-ticino-ag-bern-1faf7b08",
-      "slugByLocale": {
-        "it": "carpentiere-100-anker-swiss-ticino-ag-bern-1faf7b08",
-        "en": "carpenters-100-anker-swiss-ticino-ag-bern-1faf7b08",
-        "de": "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08",
-        "fr": "charpentiers-100-anker-swiss-ticino-ag-bern-1faf7b08"
-      },
-      "slugDisambiguator": "1faf7b08",
-      "company": "Anker Swiss Ticino AG",
-      "companyKey": "anker-swiss",
-      "companyDomain": "anker-swiss.ch",
-      "title": "Schreiner 100%",
-      "titleByLocale": {
-        "it": "Carpentiere 100%",
-        "en": "Carpenters 100%",
-        "de": "Schreiner 100%",
-        "fr": "Charpentiers 100%"
-      },
-      "description": "Schreiner 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Schreiner EFZ\nDeine Herausforderung:\n- Anschlägerarbeiten\n- Bankschreiner\n- Fensterbau\n- Küchenmontage\n- Kundenschreiner\n- Ladenbau\n- Maschinen NC\n- Massaufnahmen\n- Möbel, Antikmöbel\n- Möbel, Innenausbau\n- Möbel, Montage\n- Montage spez.Anfertigungen\n- Montage von Schränken\n- Montage von Türen\n- Türen\nDas bringst Du mit:\n- Schreiner EFZ\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nNäder El Khabiri\nTelefon: +41315523603\nE-Mail: n.elkhabiri@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nSchreiner\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprache\nDeutsch",
-      "descriptionByLocale": {
-        "it": "Carpentiere 100%\nRiuniamo ciò che appartiene insieme!\nIl Gruppo Anker ha iniziato nell'aprile del 2021 con due persone, ora siamo già cresciuti in 5 sedi. Vuoi anche far parte di una società orientata al futuro?\nD'ora in poi o d'accordo stiamo cercando un lavoro temporaneo o permanente a Schreiner EFZ\nLa tua sfida:\n- Lavoro d'attacco\n- Banche\n- Costruzione di finestre\n- Montaggio della cucina\n- Carpentieri del cliente\n- Negozi\n- Macchine NC\n- Misure\n- Mobili, antiquariato\n- Mobili, interni\n- Mobili, montaggio\n- Produzioni specifiche di assemblaggio\n- Servizi di installazione del gabinetto\n- Installazione di porte\n- Porte\nQuesto è ciò che portate con voi:\n- Falegnameria SEZ\n- Elevate prestazioni e flessibilità\n- puntualità e affidabilità\n- Metodo di lavoro indipendente, affidabile e preciso\nCosa ti offriamo:\n- Grande ambiente di lavoro\n- Pagamenti variabili per operazioni temporanee (scelta mensile o settimanale)\n- Clienti noti\n- Società in rapida crescita\n- Distribuzioni a lungo termine\n- Condizioni di lavoro attraenti con una buona retribuzione\n- Una squadra che è lì per voi e le vostre esigenze\nInformazioni di contatto\nNäder El Khabiri\nTelefono: +41315523603\nEmail: n.elkhabiri@anker-swis.ch\n- Facebook\n- Iodio\n- Xing\n- Settore\nCarpentieri\n- Inizio del lavoro\nAccordo\n- Esperienza professionale\nPiù di 3 anni\n- Lingua\nGermania",
-        "en": "Carpenters 100%\nWe bring together what belongs together!\nThe Anker Group started in April 2021 with two people – now we have already grown to 5 locations. Do you also want to be part of a future-oriented company?\nFrom now on or by agreement we are looking for a temporary or permanent employment a Schreiner EFZ\nYour challenge:\n- Attack work\n- Bankers\n- Window construction\n- Kitchen assembly\n- Customer carpenters\n- Shops\n- Machines NC\n- Measurements\n- Furniture, antiques\n- Furniture, interiors\n- Furniture, assembly\n- Assembly specific manufactures\n- Cabinet installation services\n- Installation of doors\n- Doors\nThis is what you bring with you:\n- SEZ carpenters\n- High performance and flexibility\n- Punctuality and reliability\n- Independent, reliable and exact working method\nWhat we offer you:\n- Great working environment\n- Variable payments for temporary operations (monthly or weekly selectable)\n- Known customers\n- Fast-growing company\n- Long-term deployments\n- Attractive employment conditions with good pay\n- A team that is there for you and your needs\nContact details\nNäder El Khabiri\nTelephone: +41315523603\nEmail: n.elkhabiri@anker-swiss.ch\n- Facebook\n- lindine\n- Xing\n- Sector\nCarpenters\n- Start of work\nBy agreement\n- Professional experience\nMore than 3 years\n- Language\nGerman",
-        "de": "Schreiner 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Schreiner EFZ\nDeine Herausforderung:\n- Anschlägerarbeiten\n- Bankschreiner\n- Fensterbau\n- Küchenmontage\n- Kundenschreiner\n- Ladenbau\n- Maschinen NC\n- Massaufnahmen\n- Möbel, Antikmöbel\n- Möbel, Innenausbau\n- Möbel, Montage\n- Montage spez.Anfertigungen\n- Montage von Schränken\n- Montage von Türen\n- Türen\nDas bringst Du mit:\n- Schreiner EFZ\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nNäder El Khabiri\nTelefon: +41315523603\nE-Mail: n.elkhabiri@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nSchreiner\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprache\nDeutsch",
-        "fr": "Charpentiers 100%\nNous réunissons ce qui nous appartient !\nLe groupe Anker a commencé en avril 2021 avec deux personnes – maintenant nous avons déjà augmenté à 5 emplacements. Voulez-vous aussi faire partie d'une entreprise tournée vers l'avenir?\nDésormais ou par accord, nous cherchons un emploi temporaire ou permanent un Schreiner EFZ\nVotre défi :\n- Travaux d'attaque\n- Banques\n- Construction de fenêtres\n- Assemblage de cuisine\n- Charpentiers clients\n- Magasins\n- Machines NC\n- Mesures\n- Meubles, antiquités\n- Meubles, intérieurs\n- Mobilier, montage\n- Fabrications spécifiques à l'assemblage\n- Services d'installation de cabinet\n- Installation des portes\n- Portes\nC'est ce que vous apportez avec vous :\n- Charpentiers SEZ\n- Haute performance et flexibilité\n- Ponctualité et fiabilité\n- Méthode de travail indépendante, fiable et exacte\nCe que nous vous offrons:\n- Grand environnement de travail\n- Paiements variables pour les opérations temporaires (mensuelles ou hebdomadaires)\n- Clients connus\n- Société à croissance rapide\n- Déploiements à long terme\n- Conditions d'emploi attrayantes et bien rémunérées\n- Une équipe qui est là pour vous et vos besoins\nCoordonnées\nNäder El Khabiri\nTéléphone: +41315523603\nCourriel: n.elkhabiri@anker-swiss.ch\n- Facebook\n- lindine\n- Les\n- Secteur\nCharpentiers\n- Début des travaux\nPar accord\n- Expérience professionnelle\nPlus de 3 ans\n- Langue\nAllemand"
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://anker-swiss.ch/stellen/schreiner-1548285/",
-      "source": "Anker Swiss Ticino AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:36:59.100Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-29T11:05:10+01:00",
-      "postedDate": "2026-10-29T11:05:10+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://anker-swiss.ch/stellen/schreiner-1548285/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-100-anker-swiss-ticino-ag-bern-c7bcd0c0",
-        "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
-        "carpentiere-100-anker-swiss-ticino-ag-bern-a77483f1",
-        "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-        "carpentiere-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-        "carpenters-100-anker-swiss-ticino-ag-bern-a77483f1",
-        "carpenters-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-        "charpentiers-100-anker-swiss-ticino-ag-bern-a77483f1",
-        "charpentiers-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-        "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08",
-        "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "schreiner-100-anker-swiss-ticino-ag-bern-c7bcd0c0",
-          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
-          "carpentiere-100-anker-swiss-ticino-ag-bern-a77483f1",
-          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-          "carpentiere-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-          "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9",
-          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08"
-        ],
-        "en": [
-          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
-          "carpenters-100-anker-swiss-ticino-ag-bern-a77483f1",
-          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-          "carpenters-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08"
-        ],
-        "de": [
-          "schreiner-100-anker-swiss-ticino-ag-bern-c7bcd0c0",
-          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
-          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-          "schreiner-100-anker-swiss-ticino-ag-bern-db4e22f9"
-        ],
-        "fr": [
-          "schreiner-100-anker-swiss-ticino-ag-bern-a77483f1",
-          "charpentiers-100-anker-swiss-ticino-ag-bern-a77483f1",
-          "schreiner-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-          "charpentiers-100-anker-swiss-ticino-ag-bern-9fd5fa6e",
-          "schreiner-100-anker-swiss-ticino-ag-bern-1faf7b08"
-        ]
-      },
-      "firstSeenAt": "2026-09-10T23:16:52.549Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:36:59.100Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
-    },
-    {
-      "id": "anker-swiss-6fbd1e0435b3",
-      "slug": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-ins",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-100-anker-swiss-ticino-ag-ins",
-        "en": "electrical-installer-100-anker-swiss-ticino-ag-ins-6fbd1e04",
-        "de": "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04",
-        "fr": "installateur-electrique-100-anker-swiss-ticino-ag-ins-6fbd1e04"
-      },
-      "slugDisambiguator": "6fbd1e04",
-      "company": "Anker Swiss Ticino AG",
-      "companyKey": "anker-swiss",
-      "companyDomain": "anker-swiss.ch",
-      "title": "Elektroinstallateur 100%",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a 100%",
-        "en": "Electrical Installer 100%",
-        "de": "Elektroinstallateur 100%",
-        "fr": "Installateur électrique 100%"
-      },
-      "description": "Elektroinstallateur 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Elektroinstallateur EFZ\nDeine Herausforderung:\n- Alarmanlagen Montage\n- EIB (Bus-Systeme)\n- HLK verdrahten\n- Schaltanlagenbau\n- SPS programmieren\n- Verkabelung\n- Wärmeapparate\n- Trassemontage\n- Servicearbeiten\n- Einlegen Rohbau\n- Allgemeine Installationen\n- Umbau\n- Feuermeldeanlagen (Brandschutz)\n- Neubau\n- Plan-, Schemalesen\n- Unterhaltsarbeiten\n- Spitzen,Fräsen,Schlitzen\nDas bringst Du mit:\n- Elektroinstallateur EFZ\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nCarola Capelli\nTelefon: +41315523604\nE-Mail: c.capelli@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nElektroinstallateur\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprachen\nCH, Deutsch",
-      "descriptionByLocale": {
-        "it": "Installatore elettrico 100%\nRiuniamo ciò che appartiene insieme!\nIl Gruppo Anker ha iniziato nell'aprile del 2021 con due persone, ora siamo già cresciuti in 5 sedi. Vuoi anche far parte di una società orientata al futuro?\nD'ora in poi o d'accordo stiamo cercando un installatore elettrico EFZ per un impiego temporaneo o permanente\nLa tua sfida:\n- Installazione del sistema di allarme\n- BEI (sistemi di autobus)\n- HVAC cablato\n- Impianti di commutazione\n- Programmazione PLC\n- cablaggio\n- Riscaldatori\n- Montaggio del percorso\n- Lavoro di servizio\n- Inserire la shell\n- Impianti generali\n- Lavoro di conversione\n- Sistemi di rilevamento incendi (protezione antincendio)\n- Nuova costruzione\n- Piano, schema\n- Lavori di manutenzione\n- Punti, mulini, slot\nQuesto è ciò che portate con voi:\n- Installatore elettrico EFZ\n- Elevate prestazioni e flessibilità\n- puntualità e affidabilità\n- Metodo di lavoro indipendente, affidabile e preciso\nCosa ti offriamo:\n- Grande ambiente di lavoro\n- Pagamenti variabili per scommesse temporanee (scelta mensile o settimanale)\n- Clienti noti\n- Società in rapida crescita\n- Distribuzioni a lungo termine\n- Condizioni di lavoro attraenti con una buona retribuzione\n- Una squadra che è lì per voi e le vostre esigenze\nInformazioni di contatto\nCarola Capelli\nTelefono: +41315523604\nEmail: c.capelli@anker-swiss.ch\n- Facebook\n- Iodio\n- Xing\n- Settore\nInstallatori elettrici\n- Inizio del lavoro\nAccordo\n- Esperienza professionale\nPiù di 3 anni\n- Lingue\nCH, tedesco",
-        "en": "Electrical Installer 100%\nWe bring together what belongs together!\nThe Anker Group started in April 2021 with two people – now we have already grown to 5 locations. Do you also want to be part of a future-oriented company?\nFrom now on or by agreement we are looking for an electrical installer EFZ for temporary or permanent employment\nYour challenge:\n- Alarm system installation\n- EIB (bus systems)\n- HVAC wired\n- Switchgear installations\n- PLC programming\n- Wiring\n- Heaters\n- Path assembly\n- Service work\n- Inset shell\n- General installations\n- Conversion work\n- Fire detection systems (fire protection)\n- New construction\n- Planned, schematic\n- Maintenance work\n- Points, mills, slots\nThis is what you bring with you:\n- Electrical installer EFZ\n- High performance and flexibility\n- Punctuality and reliability\n- Independent, reliable and exact working method\nWhat we offer you:\n- Great working environment\n- Variable payments for temporary bets (monthly or weekly selectable)\n- Known customers\n- Fast-growing company\n- Long-term deployments\n- Attractive employment conditions with good pay\n- A team that is there for you and your needs\nContact details\nCarola Capelli\nTelephone: +41315523604\nEmail: c.capelli@anker-swiss.ch\n- Facebook\n- lindine\n- Xing\n- Sector\nElectrical installers\n- Start of work\nBy agreement\n- Professional experience\nMore than 3 years\n- Languages\nCH, German",
-        "de": "Elektroinstallateur 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Elektroinstallateur EFZ\nDeine Herausforderung:\n- Alarmanlagen Montage\n- EIB (Bus-Systeme)\n- HLK verdrahten\n- Schaltanlagenbau\n- SPS programmieren\n- Verkabelung\n- Wärmeapparate\n- Trassemontage\n- Servicearbeiten\n- Einlegen Rohbau\n- Allgemeine Installationen\n- Umbau\n- Feuermeldeanlagen (Brandschutz)\n- Neubau\n- Plan-, Schemalesen\n- Unterhaltsarbeiten\n- Spitzen,Fräsen,Schlitzen\nDas bringst Du mit:\n- Elektroinstallateur EFZ\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nCarola Capelli\nTelefon: +41315523604\nE-Mail: c.capelli@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nElektroinstallateur\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprachen\nCH, Deutsch",
-        "fr": "Installateur électrique 100%\nNous réunissons ce qui nous appartient !\nLe groupe Anker a commencé en avril 2021 avec deux personnes – maintenant nous avons déjà augmenté à 5 emplacements. Voulez-vous aussi faire partie d'une entreprise tournée vers l'avenir?\nDésormais ou par accord, nous recherchons un installateur électrique EFZ pour un emploi temporaire ou permanent\nVotre défi :\n- Installation du système d'alarme\n- BEI (systèmes de bus)\n- HVAC câblé\n- Installations de commutation\n- Programmation PLC\n- Câblé\n- Chauffage\n- Montage de la trajectoire\n- Travaux de services\n- Coque encastrée\n- Installations générales\n- Travaux de conversion\n- Systèmes de détection des incendies (protection contre les incendies)\n- Nouvelle construction\n- Planifié, schématique\n- Travaux d ' entretien\n- Points, moulins, fentes\nVoici ce que vous apportez avec vous :\n- Installateur électrique EFZ\n- Haute performance et flexibilité\n- Ponctualité et fiabilité\n- Méthode de travail indépendante, fiable et exacte\nCe que nous vous offrons:\n- Grand environnement de travail\n- Paiements variables pour les paris temporaires (mensuels ou hebdomadaires sélectionnables)\n- Clients connus\n- Société à croissance rapide\n- Déploiements à long terme\n- Conditions d'emploi attrayantes et bien rémunérées\n- Une équipe qui est là pour vous et vos besoins\nCoordonnées\nCarola Capelli\nTéléphone: +41315523604\nCourriel : c.capelli@anker-swiss.ch\n- Facebook\n- lindine\n- Xing\n- Secteur\nInstallateurs électriques\n- Début des travaux\nPar accord\n- Expérience professionnelle\nPlus de 3 ans\n- Langues\nCH, allemand"
-      },
-      "location": "Ins",
-      "canton": "BE",
-      "url": "https://anker-swiss.ch/stellen/elektroinstallateur-1547995/",
-      "source": "Anker Swiss Ticino AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:36:59.100Z",
-      "addressLocality": "Ins",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3232",
-      "streetAddress": "Ins",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-29T11:05:08+01:00",
-      "postedDate": "2026-10-29T11:05:08+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://anker-swiss.ch/stellen/elektroinstallateur-1547995/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04",
-        "elektroinstallateur-100-anker-swiss-ticino-ag-ins-a5a5bfa8"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-a5a5bfa8",
-          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04"
-        ],
-        "en": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04"
-        ],
-        "de": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-a5a5bfa8"
-        ],
-        "fr": [
-          "elektroinstallateur-100-anker-swiss-ticino-ag-ins-6fbd1e04"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T21:52:19.808Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:36:59.100Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
-    },
-    {
       "id": "anker-swiss-5e92e69376eb",
       "slug": "carpentiere-100-anker-swiss-ticino-ag-dinhard-5e92e693",
       "slugByLocale": {
@@ -23329,96 +23303,6 @@
       "crawlerMissStreak": 1
     },
     {
-      "id": "anker-swiss-04170fc3ccc6",
-      "slug": "idraulica-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
-      "slugByLocale": {
-        "it": "idraulica-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
-        "en": "plunger-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
-        "de": "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3",
-        "fr": "ferblantier-a-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
-      },
-      "slugDisambiguator": "04170fc3",
-      "company": "Anker Swiss Ticino AG",
-      "companyKey": "anker-swiss",
-      "companyDomain": "anker-swiss.ch",
-      "title": "Spengler 100%",
-      "titleByLocale": {
-        "it": "Idraulica 100%",
-        "en": "Plunger 100%",
-        "de": "Spengler 100%",
-        "fr": "Ferblantier à 100 %"
-      },
-      "description": "Spengler 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Spengler EFZ\nDeine Herausforderung:\n- Abdeckungen\n- Ablaufrohr montieren\n- Arbeiten nach Plan\n- Begrünte Dächer\n- Dachentwässerungen erstellen\n- Dampfsperren montieren\n- Dunstrohr montieren\n- Eternit Fassaden\n- Falzdach\n- Fassadenisolation Eternit\n- Fassadenisolation hinterlüftet\n- Fassadenisolation vorgehängt\n- Flachdach Bitumen\n- Flachdacharbeiten\n- Kunststoffabdichtungen (PVC, TPO, FPO)\n- Metall Fassaden\n- Reparaturen\n- Rinnen montieren\n- Falzen allgemein\n- Flüssigkunststoffarbeiten\n- Kaminfassung montieren\n- Kiesdächer erstellen\n- Kompaktfassaden\n- Löten\n- Sarnafil (PVC)\n- Schweissbahnen verlegen\n- Schweissen Alu\n- Schweissen Chromstahl\n- Schweissen Kupfer\n- Steildach\n- Umgang mit Schweissgeräten\n- Wärmedämmungen verlegen\nDas bringst Du mit:\n- Spengler EFZ\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nNäder El Khabiri\nTelefon: +41315523603\nE-Mail: n.elkhabiri@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nSpengler\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprache\nDeutsch",
-      "descriptionByLocale": {
-        "it": "Spengler 100%\nRiuniamo ciò che appartiene insieme!\nIl Gruppo Anker ha iniziato nell'aprile del 2021 con due persone, ora siamo già cresciuti in 5 sedi. Vuoi anche far parte di una società orientata al futuro?\nD'ora in poi o d'accordo stiamo cercando un'occupazione temporanea o permanente\nLa tua sfida:\n- Coperte\n- Tubo di scarico di montaggio\n- Lavorare secondo il piano\n- Tetti verdi\n- Creazione di drenaggio del tetto\n- Barriere di vapore\n- Montaggio tubi Fume\n- Facciate Eternit\n- Tetto pieghevole\n- Isolamento facciale Eternit\n- Isolamento facciale di ventilazione posteriore\n- Isolamento Facciata tenda\n- Piatto tetto bitumen\n- Lavoro del tetto piatto\n- Sigilli di plastica (PVC, TPO, FPO)\n- Facciate metalliche\n- Riparazioni\n- Installare i canali\n- Piegare in generale\n- Lavori di plastica liquida\n- Montaggio del camino\n- Creazione di tetti di ghiaia\n- Facciate compatte\n- Soldato\n- Sarnafil (PVC)\n- Tracce di saldatura posate\n- Saldatura alluminio\n- Prodotti laminati a freddo\n- Saldatura di rame\n- Tetto di scarico\n- Gestione delle apparecchiature di saldatura\n- Posa isolamento termico\nQuesto è ciò che portate con voi:\n- Spengler EFZ\n- Elevate prestazioni e flessibilità\n- puntualità e affidabilità\n- Metodo di lavoro indipendente, affidabile e preciso\nCosa ti offriamo:\n- Grande ambiente di lavoro\n- Pagamenti variabili per scommesse temporanee (scelta mensile o settimanale)\n- Clienti noti\n- Società in rapida crescita\n- Distribuzioni a lungo termine\n- Condizioni di lavoro attraenti con una buona retribuzione\n- Una squadra che è lì per voi e le vostre esigenze\nInformazioni di contatto\nNäder El Khabiri\nTelefono: +41315523603\nEmail: n.elkhabiri@anker-swis.ch\n- Facebook\n- Iodio\n- Xing\n- Settore\nInterrogatori\n- Inizio del lavoro\nAccordo\n- Esperienza professionale\nPiù di 3 anni\n- Lingua\nGermania",
-        "en": "Spengler 100%\nWe bring together what belongs together!\nThe Anker Group started in April 2021 with two people – now we have already grown to 5 locations. Do you also want to be part of a future-oriented company?\nFrom now on or by agreement we are looking for a temporary or permanent employment a Spengler EFZ\nYour challenge:\n- Covers\n- Mount drain pipe\n- Work according to plan\n- Green roofs\n- Creating roof drainage\n- Mount vapour barriers\n- Fume pipe assembly\n- Eternit facades\n- Folding roof\n- Facade insulation Eternit\n- Rear ventilation facade insulation\n- Facade insulation curtained\n- Flat roof bitumen\n- Flat roof work\n- Plastic seals (PVC, TPO, FPO)\n- Metal facades\n- Repairs\n- Install channels\n- Folding in general\n- Liquid plastics work\n- Mount chimney mount\n- Creating gravel roofs\n- Compact facades\n- Soldering\n- Sarnafil (PVC)\n- Welding tracks laid\n- Welding aluminium\n- Cold-rolled products\n- Copper welding\n- Steep roof\n- Handling of welding equipment\n- Laying thermal insulation\nThis is what you bring with you:\n- Spengler EFZ\n- High performance and flexibility\n- Punctuality and reliability\n- Independent, reliable and exact working method\nWhat we offer you:\n- Great working environment\n- Variable payments for temporary bets (monthly or weekly selectable)\n- Known customers\n- Fast-growing company\n- Long-term deployments\n- Attractive employment conditions with good pay\n- A team that is there for you and your needs\nContact details\nNäder El Khabiri\nTelephone: +41315523603\nEmail: n.elkhabiri@anker-swiss.ch\n- Facebook\n- lindine\n- Xing\n- Sector\nSpenglers\n- Start of work\nBy agreement\n- Professional experience\nMore than 3 years\n- Language\nGerman",
-        "de": "Spengler 100%\nWir bringen zusammen, was zusammen gehört!\nDie Anker Gruppe startete im April 2021 mit zwei Personen – nun sind wir bereits auf 5 Standorte gewachsen. Willst du auch Teil eines zukunftsorientierten Unternehmens sein?\nAb sofort oder nach Vereinbarung suchen wir für eine Temporär- oder Festanstellung eine/n Spengler EFZ\nDeine Herausforderung:\n- Abdeckungen\n- Ablaufrohr montieren\n- Arbeiten nach Plan\n- Begrünte Dächer\n- Dachentwässerungen erstellen\n- Dampfsperren montieren\n- Dunstrohr montieren\n- Eternit Fassaden\n- Falzdach\n- Fassadenisolation Eternit\n- Fassadenisolation hinterlüftet\n- Fassadenisolation vorgehängt\n- Flachdach Bitumen\n- Flachdacharbeiten\n- Kunststoffabdichtungen (PVC, TPO, FPO)\n- Metall Fassaden\n- Reparaturen\n- Rinnen montieren\n- Falzen allgemein\n- Flüssigkunststoffarbeiten\n- Kaminfassung montieren\n- Kiesdächer erstellen\n- Kompaktfassaden\n- Löten\n- Sarnafil (PVC)\n- Schweissbahnen verlegen\n- Schweissen Alu\n- Schweissen Chromstahl\n- Schweissen Kupfer\n- Steildach\n- Umgang mit Schweissgeräten\n- Wärmedämmungen verlegen\nDas bringst Du mit:\n- Spengler EFZ\n- Hohe Leistungsbereitschaft und Flexibilität\n- Pünktlichkeit und Zuverlässigkeit\n- Selbständige, zuverlässige und exakte Arbeitsweise\nWas wir Dir bieten:\n- Tolles Arbeitsklima\n- Variable Zahlungen bei temporären Einsätzen (Monatlich oder Wöchentlich wählbar)\n- Bekannte Kunden\n- Schnell wachsendes Unternehmen\n- Langfristige Einsätze\n- Attraktive Anstellungsbedingungen mit gutem Lohn\n- Ein Team welches für Dich und deine Bedürfnisse da ist\nKontakt\nNäder El Khabiri\nTelefon: +41315523603\nE-Mail: n.elkhabiri@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nSpengler\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nMehr als 3 Jahre\n- Sprache\nDeutsch",
-        "fr": "Spengler 100%\nNous réunissons ce qui nous appartient !\nLe groupe Anker a commencé en avril 2021 avec deux personnes – maintenant nous avons déjà augmenté à 5 emplacements. Voulez-vous aussi faire partie d'une entreprise tournée vers l'avenir?\nDésormais ou par accord, nous recherchons un emploi temporaire ou permanent un EFZ Spengler\nVotre défi :\n- Couvertures\n- Tube d'évacuation de montage\n- Travail selon le plan\n- Toits verts\n- Création d'un drainage du toit\n- Monter les barrières à vapeur\n- Assemblage de tuyaux de fume\n- Façades Eternit\n- Toit pliant\n- Isolation de la façade Eternit\n- Isolation de la façade de ventilation arrière\n- Isolation de façade rideau\n- Bitume plat du toit\n- Travaux de toiture à plat\n- Joints en plastique (PVC, TPO, FPO)\n- Façades métalliques\n- Réparations\n- Installer les canaux\n- Pliage en général\n- Travaux en plastique liquide\n- Montage de cheminée\n- Création de toits de gravier\n- Façades compactes\n- Soudage\n- Sarnafil (PVC)\n- Voies de soudage posées\n- Aluminium soudé\n- Produits laminés à froid\n- Soudage en cuivre\n- Toit profond\n- Manipulation des équipements de soudage\n- Isolation thermique\nVoici ce que vous apportez avec vous :\n- EFZ de Spengler\n- Haute performance et flexibilité\n- Ponctualité et fiabilité\n- Méthode de travail indépendante, fiable et exacte\nCe que nous vous offrons:\n- Grand environnement de travail\n- Paiements variables pour les paris temporaires (mensuels ou hebdomadaires sélectionnables)\n- Clients connus\n- Société à croissance rapide\n- Déploiements à long terme\n- Conditions d'emploi attrayantes et bien rémunérées\n- Une équipe qui est là pour vous et vos besoins\nCoordonnées\nNäder El Khabiri\nTéléphone: +41315523603\nCourriel: n.elkhabiri@anker-swiss.ch\n- Facebook\n- lindine\n- Xing\n- Secteur\nÉpargnants\n- Début des travaux\nPar accord\n- Expérience professionnelle\nPlus de 3 ans\n- Langue\nAllemand"
-      },
-      "location": "Bätterkinden",
-      "canton": "BE",
-      "url": "https://anker-swiss.ch/stellen/spengler-1551724/",
-      "source": "Anker Swiss Ticino AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:36:59.098Z",
-      "addressLocality": "Bätterkinden",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3315",
-      "streetAddress": "Bätterkinden",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-29T16:05:07+01:00",
-      "postedDate": "2026-10-29T16:05:07+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://anker-swiss.ch/stellen/spengler-1551724/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "spengler-100-anker-swiss-ticino-ag-batterkinden-ee014636",
-        "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "spengler-100-anker-swiss-ticino-ag-batterkinden-ee014636",
-          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
-        ],
-        "en": [
-          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
-        ],
-        "de": [
-          "spengler-100-anker-swiss-ticino-ag-batterkinden-ee014636"
-        ],
-        "fr": [
-          "spengler-100-anker-swiss-ticino-ag-batterkinden-04170fc3"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T21:52:19.806Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:36:59.098Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
-    },
-    {
       "id": "anker-swiss-4e31ea1487b3",
       "slug": "copertura-100-anker-swiss-ticino-ag-bonstetten-4e31ea14",
       "slugByLocale": {
@@ -23495,85 +23379,6 @@
           "@type": "QuantitativeValue",
           "minValue": 73500,
           "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:36:59.097Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
-    },
-    {
-      "id": "anker-swiss-9755ee09a899",
-      "slug": "lavoratore-edile-edilizia-principale-100-anker-swiss-ticino-ag-origlio-9755ee09",
-      "slugByLocale": {
-        "it": "lavoratore-edile-edilizia-principale-100-anker-swiss-ticino-ag-origlio-9755ee09",
-        "en": "construction-worker-100-main-building-anker-swiss-ticino-ag-origlio-9755ee09",
-        "de": "bauarbeiter-100-hauptgebaude-anker-swiss-ticino-ag-origlio-9755ee09",
-        "fr": "ouvrier-en-construction-batiment-principal-a-100-anker-swiss-ticino-ag-origlio-9755ee09"
-      },
-      "slugDisambiguator": "9755ee09",
-      "company": "Anker Swiss Ticino AG",
-      "companyKey": "anker-swiss",
-      "companyDomain": "anker-swiss.ch",
-      "title": "Lavoratore edile, edilizia principale 100%",
-      "titleByLocale": {
-        "it": "Lavoratore edile, edilizia principale 100%",
-        "en": "Construction worker, 100 % main building",
-        "de": "Bauarbeiter, 100 % Hauptgebäude",
-        "fr": "Ouvrier en construction, bâtiment principal à 100 %"
-      },
-      "description": "Lavoratore edile, edilizia principale 100%\nRiuniamo ciò che appartiene all’insieme!\nIl Gruppo Anker Swiss, nato in aprile 2021, è in grande crescita ed ora è presente anche in TICINO .\nVuoi far parte di questa società orientata al futuro?\nPer conto di nostro stimato cliente stiamo selezionando, con effetto immediato , la seguente figura professionale:\nLavoratore edile cat C\nRequisiti:\n- Da 1 a 3 anni di esperienza come Lavoratore edile, edilizia principale\n- Alta motivazione\n- Puntualità e affidabilità\n- casseratura\n- legare ferro\n- Un modo di lavorare indipendente, affidabile e preciso\nCosa offriamo:\n- Ottima ambiente di lavoro\n- Incarico temporaneo di lunga durata\n- Retribuzione secondo CCL\n- Possibilità di inserimento stabile presso struttura in grande crescita\nSe hai i requisiti richiesti e sei interessato/a ad un impiego stabile e dinamico, invia la tua candidatura OGGI STESSO !\nNon verranno prese in considerazioni candidature che non corrispondono al profilo ricercato.\nKontakt\nAndrea Galimberti\nTelefon: +41912522921\nE-Mail: candidatura@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nBauarbeiter, Bauhauptgewerbe\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nWeniger als 1 Jahr",
-      "descriptionByLocale": {
-        "it": "Lavoratore edile, edilizia principale 100%\nRiuniamo ciò che appartiene all’insieme!\nIl Gruppo Anker Swiss, nato in aprile 2021, è in grande crescita ed ora è presente anche in TICINO .\nVuoi far parte di questa società orientata al futuro?\nPer conto di nostro stimato cliente stiamo selezionando, con effetto immediato , la seguente figura professionale:\nLavoratore edile cat C\nRequisiti:\n- Da 1 a 3 anni di esperienza come Lavoratore edile, edilizia principale\n- Alta motivazione\n- Puntualità e affidabilità\n- casseratura\n- legare ferro\n- Un modo di lavorare indipendente, affidabile e preciso\nCosa offriamo:\n- Ottima ambiente di lavoro\n- Incarico temporaneo di lunga durata\n- Retribuzione secondo CCL\n- Possibilità di inserimento stabile presso struttura in grande crescita\nSe hai i requisiti richiesti e sei interessato/a ad un impiego stabile e dinamico, invia la tua candidatura OGGI STESSO !\nNon verranno prese in considerazioni candidature che non corrispondono al profilo ricercato.\nKontakt\nAndrea Galimberti\nTelefon: +41912522921\nE-Mail: candidatura@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Branche\nBauarbeiter, Bauhauptgewerbe\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nWeniger als 1 Jahr",
-        "en": "Construction worker, 100 % main building\nWe gather what belongs to the whole!\nThe Anker Swiss Group, born in April 2021, is growing and is now also present in ICTINO .\nDo you want to be part of this future-oriented society?\nOn behalf of our esteemed customer we are selecting, with immediate effect, the following professional figure:\nConstruction worker cat C\nRequirements:\n- From 1 to 3 years of experience as a construction worker, main building\n- High motivation\n- Punctuality and reliability\n- casket\n- Alloy Iron\n- An independent, reliable and precise way of working\nWhat we offer:\n- Excellent working environment\n- Long-term temporary incarriage\n- Distribution by CCL\n- Possibility of stable insertion at large growth structure\nIf you have the requirements and are interested in a stable and dynamic application, please send your application!\nThey will not be taken into considerations that do not correspond to the sought profile.\nKontakt\nAndrea Galimberti\nPhone: +41912522921\nE-Mail: application@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Packs\nBauarbeiter, Bauhauptgewerbe\n- Arbeitsbeginn\nNach Vereinbarung\n- Berufserfahrung\nWeniger als 1 Jahr",
-        "de": "Bauarbeiter, 100 % Hauptgebäude\nWir sammeln, was zum Ganzen gehört!\nDie Anker Swiss Group, geboren im April 2021, wächst und ist nun auch in ICTINO präsent.\nMöchten Sie Teil dieser zukunftsorientierten Gesellschaft sein?\nIm Namen unseres geschätzten Kunden wählen wir mit sofortiger Wirkung die folgende professionelle Figur aus:\nBauarbeiter Katze C\nAnforderungen:\n- Von 1 bis 3 Jahren Erfahrung als Bauarbeiter, Hauptgebäude\n- Hohe Motivation\n- Pünktlichkeit und Zuverlässigkeit\n- Sarg\n- Legierungseisen\n- Eine unabhängige, zuverlässige und präzise Arbeitsweise\nWas wir anbieten:\n- Ausgezeichnetes Arbeitsumfeld\n- Langfristige vorübergehende Inhaftierung\n- Verteilung durch CCL\n- Möglichkeit der stabilen Insertion bei großer Wachstumsstruktur\nWenn Sie die Anforderungen haben und an einer stabilen und dynamischen Bewerbung interessiert sind, senden Sie bitte Ihre Bewerbung!\nSie werden nicht in Überlegungen einbezogen, die nicht dem gesuchten Profil entsprechen.\nKontakt\nAndrea Galimberti\nTelefon: +41912522921\nE-Mail: application@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Packungen\nBauarbeiter, Bauhauptgewerbe\n- Arbeitsbeginn\nNach der Vereinbarung\n- Berufserfahrung\nWeniger als 1 Jahr",
-        "fr": "Ouvrier en construction, bâtiment principal à 100 %\nOn rassemble ce qui appartient à l'ensemble !\nLe groupe Anker Swiss, né en avril 2021, est en pleine croissance et est également présent dans ICTINO.\nVoulez-vous faire partie de cette société tournée vers l'avenir?\nAu nom de notre client estimé, nous sélectionnons, avec effet immédiat, la figure professionnelle suivante:\nTravailleurs du bâtiment cat. C\nExigences:\n- De 1 à 3 ans d'expérience en tant qu'ouvrier de la construction, bâtiment principal\n- Haute motivation\n- Ponctualité et fiabilité\n- Cercueil\n- Alliage de fer\n- Une manière de travailler indépendante, fiable et précise\nCe que nous offrons:\n- Excellent environnement de travail\n- Accouchement temporaire de longue durée\n- Répartition par CCL\n- Possibilité d'insertion stable à grande structure de croissance\nSi vous avez les exigences et êtes intéressé par une application stable et dynamique, veuillez envoyer votre application!\nElles ne seront pas prises en compte dans des considérations qui ne correspondent pas au profil recherché.\nM. Kontakt\nAndrea Galimberti\nTéléphone: +41912522921\nCourriel : application@anker-swiss.ch\n- Facebook\n- Linkedin\n- Xing\n- Boîtes\nBauarbeiter, Bauhauptgewerbe\n- Arbeitsdébut\nNach Vereinbarung\n- Berufserfahrung\nWeniger als 1 Jahr"
-      },
-      "location": "Origlio",
-      "canton": "TI",
-      "url": "https://anker-swiss.ch/stellen/bauarbeiter-bauhauptgewerbe-1552080/",
-      "source": "Anker Swiss Ticino AG Dedicated Parser",
-      "sourceLang": "it",
-      "crawledAt": "2026-11-28T09:36:59.097Z",
-      "addressLocality": "Origlio",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6945",
-      "streetAddress": "Origlio",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-29T17:05:08+01:00",
-      "postedDate": "2026-10-29T17:05:08+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://anker-swiss.ch/stellen/bauarbeiter-bauhauptgewerbe-1552080/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "lavoratore-edile-edilizia-principale-100-anker-swiss-ticino-ag-origlio-3d03a312"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lavoratore-edile-edilizia-principale-100-anker-swiss-ticino-ag-origlio-3d03a312"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T21:52:19.805Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
           "unitText": "YEAR"
         }
       },

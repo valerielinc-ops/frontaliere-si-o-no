@@ -264424,7 +264424,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T22:52:18.660Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T10:53:32.138Z"
+      "translationHoldReleasedAt": "2026-11-05T10:53:32.138Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "spengler-in-per-try-hire-fachkraft-ch-gmbh-zofingen": "AG",
+          "spengler-in-fur-try-amp-hire-zofingen-aargau-fachkraft-ch": "AG"
+        },
+        "en": {
+          "plunger-for-try-hire-fachkraft-ch-gmbh-zofingen-aargau": "AG"
+        },
+        "fr": {
+          "spengler-in-fur-try-hire-fachkraft-ch-gmbh-zofingen": "AG"
+        }
+      }
     },
     {
       "id": "fachkraft-f62f9e4c2018",
@@ -302649,87 +302661,6 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-04T22:40:30.783Z",
       "translationHoldSince": "2026-11-28T22:54:23.711Z"
-    },
-    {
-      "id": "fachkraft-3cea4725ce3f",
-      "slug": "spengler-in-per-try-hire-fachkraft-ch-gmbh-zofingen",
-      "slugByLocale": {
-        "de": "spengler-in-fur-try-amp-hire-zofingen-aargau-fachkraft-ch",
-        "it": "spengler-in-per-try-hire-fachkraft-ch-gmbh-zofingen",
-        "fr": "spengler-in-fur-try-hire-fachkraft-ch-gmbh-zofingen",
-        "en": "plunger-for-try-hire-fachkraft-ch-gmbh-zofingen-aargau"
-      },
-      "company": "fachkraft.ch GmbH",
-      "companyKey": "fachkraft",
-      "companyDomain": "fachkraft.ch",
-      "title": "Spengler/in für Try & Hire",
-      "titleByLocale": {
-        "de": "Spengler/in für Try & Hire",
-        "it": "Spengler/in per Try & Hire",
-        "en": "Spengler/in für Try & Hire",
-        "fr": "Spengler/in für Try & Hire"
-      },
-      "description": "Im Spenglerhandwerk formst und montierst du Bleche und Bauteile mit Präzision. Der Betrieb verfügt über eine moderne Ausstattung, die deine täglichen Arbeiten unterstützt. Du profitierst von abwechslungsreichen Einsätzen in einem handwerklichen Umfeld. Für unseren Auftraggeber suchen wir eine/n Tätigkeiten - Materialbedarf für Aufträge ermitteln - Benötigte Werkstoffe termingerecht bestellen - Bleche durch Biegen, Abkanten und Pressen formen - Bauteile durch Verschrauben, Vernieten oder Verschweissen montieren - Reparaturen an beschädigten Elementen ausführen \n• Anforderungen - Abgeschlossene Lehre als Spenglerin oder Spengler EFZ - Ausgeprägtes handwerkliches Geschick - Gutes technisches Verständnis - Sicheres räumliches Vorstellungsvermögen - Präzise und sorgfältige Arbeitsweise Angebot - Abwechslungsreiche Einsätze im Spenglerhandwerk - Zeitgemässe Ausstattung für die tägliche Arbeit",
-      "descriptionByLocale": {
-        "de": "Im Spenglerhandwerk formst und montierst du Bleche und Bauteile mit Präzision. Der Betrieb verfügt über eine moderne Ausstattung, die deine täglichen Arbeiten unterstützt. Du profitierst von abwechslungsreichen Einsätzen in einem handwerklichen Umfeld. Für unseren Auftraggeber suchen wir eine/n Tätigkeiten - Materialbedarf für Aufträge ermitteln - Benötigte Werkstoffe termingerecht bestellen - Bleche durch Biegen, Abkanten und Pressen formen - Bauteile durch Verschrauben, Vernieten oder Verschweissen montieren - Reparaturen an beschädigten Elementen ausführen \n• Anforderungen - Abgeschlossene Lehre als Spenglerin oder Spengler EFZ - Ausgeprägtes handwerkliches Geschick - Gutes technisches Verständnis - Sicheres räumliches Vorstellungsvermögen - Präzise und sorgfältige Arbeitsweise Angebot - Abwechslungsreiche Einsätze im Spenglerhandwerk - Zeitgemässe Ausstattung für die tägliche Arbeit",
-        "it": "Im Spenglerhandwerk formst und montierst du Bleche und Bauteile mit Präzision. Der Betrieb verfügt über eine moderne Ausstattung, die deine täglichen Arbeiten unterstützt. Du profitierst von abwechslungsreichen Einsätzen in einem handwerklichen Umfeld. Für unseren Auftraggeber suchen wir eine/n Tätigkeiten - Materialbedarf für Aufträge ermitteln - Benötigte Werkstoffe termingerecht bestellen - Bleche durch Biegen, Abkanten und Pressen formen - Bauteile durch Verschrauben, Vernieten oder Verschweissen montieren - Reparaturen an beschädigten Elementen ausführen \n• Anforderungen - Abgeschlossene Lehre als Spenglerin oder Spengler EFZ - Ausgeprägtes handwerkliches Geschick - Gutes technisches Verständnis - Sicheres räumliches Vorstellungsvermögen - Präzise und sorgfältige Arbeitsweise Angebot - Abwechslungsreiche Einsätze im Spenglerhandwerk - Zeitgemässe Ausstattung für die tägliche Arbeit",
-        "en": "Im Spenglerhandwerk formst und montierst du Bleche und Bauteile mit Präzision. Der Betrieb verfügt über eine moderne Ausstattung, die deine täglichen Arbeiten unterstützt. Du profitierst von abwechslungsreichen Einsätzen in einem handwerklichen Umfeld. Für unseren Auftraggeber suchen wir eine/n Tätigkeiten - Materialbedarf für Aufträge ermitteln - Benötigte Werkstoffe termingerecht bestellen - Bleche durch Biegen, Abkanten und Pressen formen - Bauteile durch Verschrauben, Vernieten oder Verschweissen montieren - Reparaturen an beschädigten Elementen ausführen \n• Anforderungen - Abgeschlossene Lehre als Spenglerin oder Spengler EFZ - Ausgeprägtes handwerkliches Geschick - Gutes technisches Verständnis - Sicheres räumliches Vorstellungsvermögen - Präzise und sorgfältige Arbeitsweise Angebot - Abwechslungsreiche Einsätze im Spenglerhandwerk - Zeitgemässe Ausstattung für die tägliche Arbeit",
-        "fr": "Im Spenglerhandwerk formst und montierst du Bleche und Bauteile mit Präzision. Der Betrieb verfügt über eine moderne Ausstattung, die deine täglichen Arbeiten unterstützt. Du profitierst von abwechslungsreichen Einsätzen in einem handwerklichen Umfeld. Für unseren Auftraggeber suchen wir eine/n Tätigkeiten - Materialbedarf für Aufträge ermitteln - Benötigte Werkstoffe termingerecht bestellen - Bleche durch Biegen, Abkanten und Pressen formen - Bauteile durch Verschrauben, Vernieten oder Verschweissen montieren - Reparaturen an beschädigten Elementen ausführen \n• Anforderungen - Abgeschlossene Lehre als Spenglerin oder Spengler EFZ - Ausgeprägtes handwerkliches Geschick - Gutes technisches Verständnis - Sicheres räumliches Vorstellungsvermögen - Präzise und sorgfältige Arbeitsweise Angebot - Abwechslungsreiche Einsätze im Spenglerhandwerk - Zeitgemässe Ausstattung für die tägliche Arbeit"
-      },
-      "location": "Zofingen, Aargau",
-      "canton": "AG",
-      "url": "https://www.fachkraft.ch/stellen/spengler-in-zofingen-tryhire-304892/",
-      "source": "fachkraft.ch GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T22:52:18.654Z",
-      "addressLocality": "Zofingen",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-29T00:00:00+02:00",
-      "postedDate": "2026-09-29T00:00:00+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.fachkraft.ch/stellen/spengler-in-zofingen-tryhire-304892/",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "needsRetranslation": true,
-      "previousSlugsByLocale": {
-        "it": [
-          "spengler-in-fur-try-amp-hire-zofingen-aargau-fachkraft-ch"
-        ]
-      },
-      "previousSlugs": [
-        "spengler-in-fur-try-amp-hire-zofingen-aargau-fachkraft-ch"
-      ],
-      "salaryMin": 62000,
-      "salaryMax": 94000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "4800",
-      "streetAddress": "Zofingen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T22:52:18.654Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-29T22:24:17.595Z",
-      "translationHoldReleasedAt": "2026-11-05T10:53:32.138Z"
     },
     {
       "id": "fachkraft-abf832d51fd6",

@@ -2832,7 +2832,19 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:34:01.821Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich": "ZH",
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich": "ZH"
+        },
+        "en": {
+          "supervisor-caregiver-kantonale-verwaltung-zurich-zurich": "ZH"
+        },
+        "fr": {
+          "surveillant-e-encadrant-e-kantonale-verwaltung-zurich-zurich": "ZH"
+        }
+      }
     },
     {
       "id": "kanton-zuerich-581ba432fa83",
@@ -5094,12 +5106,25 @@
       "previousSlugsByLocale": {
         "it": [
           "beratungsperson-tierhaltung-milchwirtschaft-kanton-zuerich-lindau",
-          "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau"
+          "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau",
+          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau",
+          "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau-66fbfd9782"
+        ],
+        "en": [
+          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau"
+        ],
+        "de": [
+          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau"
+        ],
+        "fr": [
+          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau"
         ]
       },
       "previousSlugs": [
         "beratungsperson-tierhaltung-milchwirtschaft-kanton-zuerich-lindau",
-        "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau"
+        "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau",
+        "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau",
+        "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau-66fbfd9782"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -5118,7 +5143,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:33:48.219Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T14:41:34.781Z"
+      "firstSeenAt": "2026-10-29T14:41:34.781Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau": "ZH",
+          "beratungsperson-tierhaltung-milchwirtschaft-kanton-zuerich-lindau": "ZH",
+          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau": "ZH",
+          "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau-66fbfd9782": "ZH"
+        },
+        "en": {
+          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau": "ZH"
+        },
+        "de": {
+          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau": "ZH"
+        },
+        "fr": {
+          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau": "ZH"
+        }
+      }
     },
     {
       "id": "kanton-zuerich-801d4084f79d",
@@ -6268,7 +6310,19 @@
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:33:41.328Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistente-sociale-nel-kjz-horgen-kantonale-verwaltung-zurich-horgen": "ZH",
+          "sozialarbeiter-in-im-kjz-horgen-kanton-zuerich-horgen": "ZH"
+        },
+        "en": {
+          "social-worker-in-the-kjz-horgen-kantonale-verwaltung-zurich-horgen": "ZH"
+        },
+        "fr": {
+          "travailleur-social-au-kjz-horgen-kantonale-verwaltung-zurich-horgen": "ZH"
+        }
+      }
     },
     {
       "id": "kanton-zuerich-0bc6d82cd805",
@@ -6625,88 +6679,6 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:33:39.211Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-zuerich-bddff49cc7b4",
-      "slug": "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich",
-      "slugByLocale": {
-        "it": "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich",
-        "en": "supervisor-caregiver-kantonale-verwaltung-zurich-zurich",
-        "de": "aufseher-in-betreuer-in-kanton-zuerich-zurich",
-        "fr": "surveillant-e-encadrant-e-kantonale-verwaltung-zurich-zurich"
-      },
-      "company": "Kantonale Verwaltung Zürich",
-      "companyKey": "kanton-zuerich",
-      "companyDomain": "zh.ch",
-      "title": "Aufseher:in & Betreuer:in",
-      "titleByLocale": {
-        "it": "Supervisore & Supervisore",
-        "en": "Supervisor & Supervisor",
-        "de": "Aufseher:in & Betreuer:in",
-        "fr": "Superviseur & superviseur"
-      },
-      "description": "Als Teil der UGZ ist das Gefängnis Zürich West im Polizei- und Justizzentrum Zürich angesiedelt und verfügt über 241 Haftplätze. Es ist auf die vorläufige Festnahme sowie die Untersuchungshaft spezialisiert und übernimmt eine Schlüsselfunktion bei der Aufnahme und Erstbetreuung inhaftierter Personen. Wir suchen engagierte, motivierte und teamfähige Persönlichkeiten mit einem hohen Verantwortungsbewusstsein, die mit ihrer Fachkompetenz und positiven Grundhaltung aktiv am Gefängnis Zürich West mitwirken möchten. Das bewirkst du bei uns\n• Du begleitest eingewiesene Personen in besonders belastenden Situationen wie Haftschock, Suizidalität oder nach persönlichen Krisen, und gestaltest ihren Tagesablauf innerhalb klar definierter Strukturen\n• Du überwachst sämtliche sicherheitsrelevanten Prozesse; von der Aufnahme neuer Personen über Zellkontrollen bis hin zur Bedienung technischer Anlagen\n• Du führst Leibesvisitationen durch, sicherst Beweismittel, kontrollierst Effekten und begleitest eingewiesene Personen, u.a. mit psychischen, physischen oder suchtbedingten Belastungen\n• In Krisensituationen reagierst Du kompetent und verantwortungsbewusst und übernimmst im Nachtdienst auch eigenständig die Verantwortung für mehrere Abteilungen\n• Du arbeitest eng mit dem interprofessionellen Betreuungsteam zusammen und entwickelst gemeinsam nachhaltige Lösungen für die Betreuung\n• Schriftliche Dokumentation und Rapportwesen gehören ebenso zu Deinem Alltag wie die Vermittlung der Hausordnung und die Durchsetzung geltender Vorschriften Das bringst du mit\n• Du bist mindestens 25 Jahre alt, verfügst über einen Lehrabschluss (EFZ oder Gesellenbrief) und hast keine Einträge im Straf- oder Betreibungsregister\n• Du bringst mindestens 3 Jahre allgemeine Berufserfahrung mit; eine Weiterbildung zum/zur Fachmann/-frau Justizvollzug ist von Vorteil. Quereinsteiger sind willkommen.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift; mündliche Fremdsprachenkenntnisse sind ein Plus\n• Du verfügst über MS-Office-Anwenderkenntnisse und gehst sicher mit digitalen Tools um\n• Die Tätigkeit erfordert Schichtarbeit (inkl. Tag-, Nacht-, Wochenend- und Bereitschaftsdienste) sowie ein hohes Mass an körperlicher und psychischer Belastbarkeit\n• Du bist kommunikativ, konfliktfähig und belastbar auch in emotional anspruchsvollen Situationen. Gleichzeitig bringst Du hohe Sozialkompetenz, Durchsetzungsvermögen und Freude an der Arbeit mit Menschen unterschiedlichster Herkunft mit Deine Kontakte Danijel Petrovic Leiter Vorläufige Festnahme +41 43 257 30 05 Livia Stutz Recruitment Coordinator +41 43 259 47 86 Liebe Personaldienstleister! Leider können wir keine Dossiers berücksichtigen, die mit Honorarforderungen verbunden sind. Es werden ausschliesslich Direktbewerbungen beantwortet und im Auswahlverfahren berücksichtigt. Über uns Die Untersuchungsgefängnisse Zürich (UGZ) sind eine von acht Hauptabteilungen von JuWe. Sie umfassen sieben Betriebe mit rund 735 Gefängnisplätzen und etwa 500 Mitarbeitenden. Sie sind zuständig für die vorläufige Festnahme, die Untersuchungs- und Sicherheitshaft sowie den vorzeitigen Straf- und Massnahmenvollzug bis zur Überführung in eine Vollzugseinrichtung. Damit erfüllen sie von Anfang an eine zentrale Funktion innerhalb des Zürcher Justizsystems. Als Mitarbeitende der Untersuchungsgefängnisse Zürich sorgen wir mit Fachkompetenz und Engagement für eine strukturierte und menschliche Betreuung eingewiesener Personen und tragen dazu bei, dass Strafverfahren geordnet durchgeführt werden, bevor über Schuld oder Unschuld entschieden ist. Mit rund 1400 Mitarbeitenden ist Justizvollzug und Wiedereingliederung (JuWe) das grösste Amt innerhalb der Direktion der Justiz und des Innern und für den Straf- und Massnahmenvollzug sowie für die Durchführung verschiedener Haftarten verantwortlich. Unsere Mitarbeitenden aus rund 40 Berufen unterstützen und fördern die Wiedereingliederung straffällig gewordener Menschen und setzen sich wirksam und fortschrittlich für eine sichere und gerechte Gesellschaft ein. Wir bieten… Einarbeitung eine strukturierte und persönliche Einarbeitung für einen gelungenen Start Faire Gehälter einen fairen Lohn mit transparentem Lohnsystem und Zulagen nach Funktion Sinnstiftende Arbeit sinnstiftende Arbeit mit echtem Mehrwert für die Gesellschaft Gutes und breites Aus- und Weiterbildungsangebot vielfältige Aus- und Weiterbildungsmöglichkeiten Gute Sozialleistungen (PK) eine attraktive Pensionskasse mit vielen Möglichkeiten Arbeitsort Nähe Bahnhof eine zentrale Lage mit guter ÖV-Anbindung Dein Bewerbungsprozess Vorauswahl Online-Assessment Erstgespräch Zweitgespräch Finaler Entscheid Weitere interessante Stellen beim Kanton Zürich Alle offenen Stellen\n\nPensum: 80-100%",
-      "descriptionByLocale": {
-        "it": "Nell'ambito della UGZ, la prigione di Zurigo Ovest si trova nel centro di polizia e giustizia di Zurigo e dispone di 241 posti di detenzione. Si specializza in arresto temporaneo e detenzione pre-triale e svolge un ruolo chiave nella ricezione e primo soccorso di persone detenute. Siamo alla ricerca di personalità impegnate, motivate e capaci con un alto senso di responsabilità che vogliono partecipare attivamente alla prigione di Zurigo Ovest con la loro competenza e atteggiamento positivo. Fallo con noi.\n• Accompagnate persone riconosciute in situazioni particolarmente stressanti come shock di arresto, suicidio o dopo crisi personali, e modellate la loro routine quotidiana all'interno di strutture chiaramente definite\n• Monitora tutti i processi legati alla sicurezza; dalla ricezione di nuove persone ai controlli cellulari e al funzionamento di apparecchiature tecniche\n• Effettuate ricerche fisiche, prove sicure, effetti di controllo e persone accompagnate, comprese quelle con stress psicologico, fisico o tossicodipendente\n• In situazioni di crisi, reagisci in modo competente e responsabile e si assume anche in modo indipendente la responsabilità di diversi dipartimenti durante il servizio notturno.\n• Lavori a stretto contatto con il team di supporto interprofessionale e sviluppi soluzioni sostenibili per il supporto insieme\n• La documentazione scritta e il rapporto sono tanto parte della vostra vita quotidiana quanto la mediazione delle regole della casa e l'applicazione delle normative applicabili Lo porti con te.\n• Lei ha almeno 25 anni, ha un diploma di apprendistato (EFZ o Gesellenbrief) e non ha alcuna voce nel registro penale o di esecuzione\n• Hai almeno 3 anni di esperienza professionale generale; ulteriore formazione come professionista è un vantaggio. I cross-starter sono i benvenuti.\n• Hai una buona conoscenza del tedesco in parola e nella scrittura; Le competenze linguistiche orali sono un plus\n• Hai la conoscenza utente di MS Office e utilizzare strumenti digitali in modo sicuro\n• L'attività richiede lavoro a turni (compreso giorno, notte, fine settimana e servizi on-call) e un elevato grado di resilienza fisica e psicologica\n• Sei comunicativo, capace di conflitto e resiliente anche in situazioni emotivamente impegnative. Allo stesso tempo, si portano elevate competenze sociali, assertività e piacere nel lavorare con persone di diversa provenienza con i contatti Danijel Petrovic Capo di Arresto provvisorio +41 43 257 30 05 Livia Stutz Recruitment Coordinator +41 43 259 47 86 Cari fornitori di servizi di reclutamento! Purtroppo non possiamo tener conto dei dossier relativi alle tasse. Solo le applicazioni dirette saranno risolte e considerate nel processo di selezione. I centri di detenzione di Zurigo (UGZ) sono uno degli otto reparti principali di JuWe. Comprendono sette aziende con circa 735 posti in carcere e circa 500 dipendenti. Essi sono responsabili per l'arresto provvisorio, la detenzione pre-triale e la detenzione di sicurezza, così come la prima esecuzione di sanzioni e misure fino a trasferimento in una struttura di prigione. In questo modo, essi svolgono una funzione centrale nel sistema giudiziario di Zurigo fin dall'inizio. Come dipendenti dei Centri di detenzione di Zurigo, forniamo esperienza e impegno per la cura strutturata e umana delle persone ricoverate e aiutiamo a garantire che i procedimenti penali siano effettuati in modo ordinato prima che una decisione venga presa in senso di colpa o innocenza. Con circa 1400 dipendenti, Prigione e Reintegrazione (JuWe) è il più grande ufficio all'interno della Direzione di Giustizia e Affari Interni ed è responsabile per l'esecuzione di sanzioni e misure, nonché per l'esecuzione di vari tipi di detenzione. I nostri dipendenti da circa 40 professioni sostengono e promuovono il reinserimento dei delinquenti e lavorano efficacemente e progressivamente per una società sicura e giusta. Offriamo... formazione di una formazione strutturata e personale per un buon inizio salario equo con il sistema salariale trasparente e le indennità secondo funzione Lavoro significativo Lavoro significativo con valore aggiunto reale per la società Buona e formazione ampia e ulteriore istruzione offrono diverse opportunità di formazione e di formazione Buone prestazioni sociali (PK) un attraente fondo pensionistico con molte possibilità Workplace Vicino stazione ferroviaria una posizione centrale con un buon collegamento con i trasporti pubblici Il vostro processo di domanda Valuta online Seconda intervista\n\nPensum: 80-100 %",
-        "en": "As part of the UGZ, Zurich West Prison is located in the Zurich Police and Justice Centre and has 241 detention places. It specialises in temporary arrest and pre-trial detention and plays a key role in the reception and first-aid of detained persons. We are looking for committed, motivated and capable personalities with a high sense of responsibility who want to actively participate in the prison Zurich West with their expertise and positive attitude. You do that with us.\n• You accompany admitted persons in particularly stressful situations such as arrest shock, suicidality or after personal crises, and shape their daily routine within clearly defined structures\n• You monitor all security-related processes; from the reception of new persons to cell checks and the operation of technical equipment\n• You carry out physical searches, secure evidence, control effects and escorted persons, including those with psychological, physical or addictive stress\n• In crisis situations, you react competently and responsibly and also independently assume responsibility for several departments during night service.\n• You work closely with the interprofessional support team and develop sustainable solutions for support together\n• Written documentation and rapport are just as much part of your everyday life as the mediation of house rules and the enforcement of applicable regulations You bring that with you\n• You are at least 25 years old, have an apprenticeship degree (EFZ or Gesellenbrief) and do not have any entries in the criminal or enforcement register\n• You have at least 3 years of general professional experience; further training as a professional is an advantage. Cross-starters are welcome.\n• You have very good knowledge of German in word and writing; Oral foreign language skills are a plus\n• You have MS Office user knowledge and use digital tools securely\n• The activity requires shift work (including day, night, weekend and on-call services) as well as a high degree of physical and psychological resilience\n• You are communicative, capable of conflict and resilient even in emotionally demanding situations. At the same time, you bring high social skills, assertiveness and pleasure in working with people from different backgrounds with your contacts Danijel Petrovic Head of Provisional Arrest +41 43 257 30 05 Livia Stutz Recruitment Coordinator +41 43 259 47 86 Dear recruitment service providers! Unfortunately, we cannot take account of dossiers relating to fees. Only direct applications will be answered and considered in the selection process. Zurich Detention Centers (UGZ) are one of eight main departments of JuWe. They comprise seven companies with about 735 prison places and about 500 employees. They are responsible for provisional arrest, pre-trial detention and security detention, as well as the early execution of penalties and measures until transfer to a prison facility. In this way, they fulfil a central function within the Zurich justice system from the outset. As employees of the Zurich Detention Centers, we provide with expertise and commitment for structured and humane care of admitted persons and help ensure that criminal proceedings are carried out in an orderly manner before a decision is made on guilt or innocence. With around 1400 employees, Prison and Reintegration (JuWe) is the largest office within the Directorate of Justice and Home Affairs and is responsible for the execution of penalties and measures as well as for the execution of various types of detention. Our employees from around 40 professions support and promote the reintegration of delinquents and work effectively and progressively for a safe and just society. We offer... training a structured and personal training for a successful start Fair salaries a fair wage with transparent wage system and allowances according to function Meaningful work Meaningful work with real added value for society Good and broad training and further education offer diverse training and further education opportunities Good social benefits (PK) an attractive pension fund with many possibilities Workplace Near train station a central location with good public transport connection Your application process Preselection Online assessment Second interview Final decision Further interesting positions at the Canton of Zurich All vacancies\n\nPensum: 80-100 %",
-        "de": "Als Teil der UGZ ist das Gefängnis Zürich West im Polizei- und Justizzentrum Zürich angesiedelt und verfügt über 241 Haftplätze. Es ist auf die vorläufige Festnahme sowie die Untersuchungshaft spezialisiert und übernimmt eine Schlüsselfunktion bei der Aufnahme und Erstbetreuung inhaftierter Personen. Wir suchen engagierte, motivierte und teamfähige Persönlichkeiten mit einem hohen Verantwortungsbewusstsein, die mit ihrer Fachkompetenz und positiven Grundhaltung aktiv am Gefängnis Zürich West mitwirken möchten. Das bewirkst du bei uns\n• Du begleitest eingewiesene Personen in besonders belastenden Situationen wie Haftschock, Suizidalität oder nach persönlichen Krisen, und gestaltest ihren Tagesablauf innerhalb klar definierter Strukturen\n• Du überwachst sämtliche sicherheitsrelevanten Prozesse; von der Aufnahme neuer Personen über Zellkontrollen bis hin zur Bedienung technischer Anlagen\n• Du führst Leibesvisitationen durch, sicherst Beweismittel, kontrollierst Effekten und begleitest eingewiesene Personen, u.a. mit psychischen, physischen oder suchtbedingten Belastungen\n• In Krisensituationen reagierst Du kompetent und verantwortungsbewusst und übernimmst im Nachtdienst auch eigenständig die Verantwortung für mehrere Abteilungen\n• Du arbeitest eng mit dem interprofessionellen Betreuungsteam zusammen und entwickelst gemeinsam nachhaltige Lösungen für die Betreuung\n• Schriftliche Dokumentation und Rapportwesen gehören ebenso zu Deinem Alltag wie die Vermittlung der Hausordnung und die Durchsetzung geltender Vorschriften Das bringst du mit\n• Du bist mindestens 25 Jahre alt, verfügst über einen Lehrabschluss (EFZ oder Gesellenbrief) und hast keine Einträge im Straf- oder Betreibungsregister\n• Du bringst mindestens 3 Jahre allgemeine Berufserfahrung mit; eine Weiterbildung zum/zur Fachmann/-frau Justizvollzug ist von Vorteil. Quereinsteiger sind willkommen.\n• Du verfügst über sehr gute Deutschkenntnisse in Wort und Schrift; mündliche Fremdsprachenkenntnisse sind ein Plus\n• Du verfügst über MS-Office-Anwenderkenntnisse und gehst sicher mit digitalen Tools um\n• Die Tätigkeit erfordert Schichtarbeit (inkl. Tag-, Nacht-, Wochenend- und Bereitschaftsdienste) sowie ein hohes Mass an körperlicher und psychischer Belastbarkeit\n• Du bist kommunikativ, konfliktfähig und belastbar auch in emotional anspruchsvollen Situationen. Gleichzeitig bringst Du hohe Sozialkompetenz, Durchsetzungsvermögen und Freude an der Arbeit mit Menschen unterschiedlichster Herkunft mit Deine Kontakte Danijel Petrovic Leiter Vorläufige Festnahme +41 43 257 30 05 Livia Stutz Recruitment Coordinator +41 43 259 47 86 Liebe Personaldienstleister! Leider können wir keine Dossiers berücksichtigen, die mit Honorarforderungen verbunden sind. Es werden ausschliesslich Direktbewerbungen beantwortet und im Auswahlverfahren berücksichtigt. Über uns Die Untersuchungsgefängnisse Zürich (UGZ) sind eine von acht Hauptabteilungen von JuWe. Sie umfassen sieben Betriebe mit rund 735 Gefängnisplätzen und etwa 500 Mitarbeitenden. Sie sind zuständig für die vorläufige Festnahme, die Untersuchungs- und Sicherheitshaft sowie den vorzeitigen Straf- und Massnahmenvollzug bis zur Überführung in eine Vollzugseinrichtung. Damit erfüllen sie von Anfang an eine zentrale Funktion innerhalb des Zürcher Justizsystems. Als Mitarbeitende der Untersuchungsgefängnisse Zürich sorgen wir mit Fachkompetenz und Engagement für eine strukturierte und menschliche Betreuung eingewiesener Personen und tragen dazu bei, dass Strafverfahren geordnet durchgeführt werden, bevor über Schuld oder Unschuld entschieden ist. Mit rund 1400 Mitarbeitenden ist Justizvollzug und Wiedereingliederung (JuWe) das grösste Amt innerhalb der Direktion der Justiz und des Innern und für den Straf- und Massnahmenvollzug sowie für die Durchführung verschiedener Haftarten verantwortlich. Unsere Mitarbeitenden aus rund 40 Berufen unterstützen und fördern die Wiedereingliederung straffällig gewordener Menschen und setzen sich wirksam und fortschrittlich für eine sichere und gerechte Gesellschaft ein. Wir bieten… Einarbeitung eine strukturierte und persönliche Einarbeitung für einen gelungenen Start Faire Gehälter einen fairen Lohn mit transparentem Lohnsystem und Zulagen nach Funktion Sinnstiftende Arbeit sinnstiftende Arbeit mit echtem Mehrwert für die Gesellschaft Gutes und breites Aus- und Weiterbildungsangebot vielfältige Aus- und Weiterbildungsmöglichkeiten Gute Sozialleistungen (PK) eine attraktive Pensionskasse mit vielen Möglichkeiten Arbeitsort Nähe Bahnhof eine zentrale Lage mit guter ÖV-Anbindung Dein Bewerbungsprozess Vorauswahl Online-Assessment Erstgespräch Zweitgespräch Finaler Entscheid Weitere interessante Stellen beim Kanton Zürich Alle offenen Stellen\n\nPensum: 80-100%",
-        "fr": "Dans le cadre de l'UGZ, la prison de Zurich-Ouest est située dans le centre de police et de justice de Zurich et compte 241 lieux de détention. Elle se spécialise dans l ' arrestation temporaire et la détention provisoire et joue un rôle essentiel dans l ' accueil et les premiers secours des personnes détenues. Nous recherchons des personnalités engagées, motivées et compétentes avec un haut sens des responsabilités qui veulent participer activement à la prison de Zurich-Ouest avec leur expertise et leur attitude positive. Fais ça avec nous.\n• Vous accompagnez des personnes admises dans des situations particulièrement stressantes telles que le choc d'arrestation, la suicidité ou après des crises personnelles, et façonnez leur routine quotidienne dans des structures clairement définies\n• Vous surveillez tous les processus liés à la sécurité; de l'accueil des nouvelles personnes aux contrôles de cellule et au fonctionnement des équipements techniques\n• Vous effectuez des recherches physiques, des preuves sûres, des effets de contrôle et des personnes escortées, y compris celles souffrant de stress psychologique, physique ou addictif.\n• Dans les situations de crise, vous réagissez de manière compétente et responsable et vous assumez la responsabilité de plusieurs départements pendant le service de nuit.\n• Vous travaillez en étroite collaboration avec l'équipe de soutien interprofessionnel et développez des solutions durables pour le soutien ensemble\n• La documentation écrite et les rapports font tout autant partie de votre vie quotidienne que la médiation du règlement intérieur et l'application des règlements applicables. Apporte ça avec toi.\n• Vous avez au moins 25 ans, avez un diplôme d'apprentissage (EFZ ou Gesellenbrief) et n'avez pas d'inscriptions dans le registre pénal ou d'exécution\n• Vous avez au moins 3 ans d'expérience professionnelle générale; la formation continue en tant que professionnel est un avantage. Les croisés sont les bienvenus.\n• Vous avez une très bonne connaissance de l'allemand en parole et en écriture; Les compétences orales en langues étrangères sont un plus\n• Vous avez des connaissances utilisateur MS Office et utilisez des outils numériques en toute sécurité\n• L'activité exige un travail posté (y compris des services de jour, de nuit, de fin de semaine et de garde) ainsi qu'un degré élevé de résilience physique et psychologique.\n• Vous êtes communicatif, capable de conflit et résilient même dans des situations émotionnellement exigeantes. Dans le même temps, vous apportez de hautes compétences sociales, l'affirmation et le plaisir de travailler avec des personnes de différents horizons avec vos contacts Danijel Petrovic Chef de l'Arrêté Provisoire +41 43 257 30 05 Livia Stutz Coordonnateur de recrutement +41 43 259 47 86 Chers fournisseurs de services de recrutement! Malheureusement, nous ne pouvons pas tenir compte des dossiers relatifs aux taxes. Seules les demandes directes seront répondues et prises en considération dans le processus de sélection. Les centres de détention de Zurich (UGZ) sont l'un des huit principaux départements de JuWe. Ils comprennent sept entreprises comptant environ 735 prisons et environ 500 employés. Ils sont responsables de l ' arrestation provisoire, de la détention provisoire et de la détention préventive, ainsi que de l ' exécution rapide des peines et des mesures jusqu ' à leur transfert dans un établissement pénitentiaire. Ainsi, ils remplissent dès le départ une fonction centrale au sein du système judiciaire de Zurich. En tant qu'employés des centres de détention de Zurich, nous fournissons une expertise et un engagement pour la prise en charge structurée et humaine des personnes admises et nous aidons à ce que les procédures pénales soient menées de manière ordonnée avant qu'une décision soit prise sur la culpabilité ou l'innocence. Avec environ 1 400 employés, la prison et la réinsertion (JuWe) est le plus grand bureau de la Direction de la justice et des affaires intérieures et est responsable de l'exécution des peines et des mesures ainsi que de l'exécution de divers types de détention. Nos employés d'une quarantaine de professions soutiennent et favorisent la réinsertion des délinquants et travaillent efficacement et progressivement pour une société sûre et juste. Nous offrons... la formation d'une formation structurée et personnelle pour un démarrage réussi Salaire équitable un salaire équitable avec un système de salaire transparent et des indemnités selon la fonction Travail significatif Travail significatif avec une réelle valeur ajoutée pour la société Une formation et un perfectionnement de qualité et large offrent diverses possibilités de formation et d'éducation continue Bons avantages sociaux (PK) un fonds de pension attrayant avec de nombreuses possibilités Milieu de travail Près de la gare un emplacement central avec de bonnes liaisons de transport public Votre processus de candidature Présélection Évaluation en ligne Deuxième interview Décision finale Autres postes intéressants au Canton de Zurich Toutes les offres d'emploi\n\nRécipient: 80-100 %"
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://live.solique.ch/ktzh/job/details/4096450/",
-      "source": "Kantonale Verwaltung Zürich Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:33:38.689Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-19T09:36:46+01:00",
-      "postedDate": "2026-11-19T09:36:46+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://live.solique.ch/ktzh/job/details/4096450/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4096450",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "previousSlugs": [
-        "aufseher-in-betreuer-in-kanton-zuerich-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "aufseher-in-betreuer-in-kanton-zuerich-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-11-03T22:07:22.621Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:33:38.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10202,7 +10174,19 @@
       "streetAddress": "8330 Pfäffikon ZH",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T21:33:17.062Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "segretario-amministrativo-tuttofare-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d": "ZH",
+          "verwaltungssekretar-in-allrounder-in-kanton-zuerich-8330-pfaffikon-zh": "ZH"
+        },
+        "en": {
+          "administrative-secretary-all-rounder-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d": "ZH"
+        },
+        "fr": {
+          "secretaire-administratif-polyvalent-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d": "ZH"
+        }
+      }
     },
     {
       "id": "kanton-zuerich-cb5a73b05637",
@@ -10802,88 +10786,6 @@
       "streetAddress": "8600",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:33:13.226Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-zuerich-5f4c0cd666ed",
-      "slug": "segretario-amministrativo-tuttofare-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d",
-      "slugByLocale": {
-        "it": "segretario-amministrativo-tuttofare-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d",
-        "en": "administrative-secretary-all-rounder-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d",
-        "de": "verwaltungssekretar-in-allrounder-in-kanton-zuerich-8330-pfaffikon-zh",
-        "fr": "secretaire-administratif-polyvalent-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d"
-      },
-      "company": "Kantonale Verwaltung Zürich",
-      "companyKey": "kanton-zuerich",
-      "companyDomain": "zh.ch",
-      "title": "Verwaltungssekretär/in (Allrounder/in)",
-      "titleByLocale": {
-        "it": "Segretario Amministrativo (Tutto-campo)",
-        "en": "Administrative Secretary (All-rounder)",
-        "de": "Verwaltungssekretär/in (Allrounder/in)",
-        "fr": "Secrétaire administratif (polyvalent)"
-      },
-      "description": "Für unsere kaufmännische Kanzlei suchen wir per 1. Januar 2027 oder nach Vereinbarung und befristet bis 31. Dezember 2027 eine/n Verwaltungssekretär/in (Allrounder/in) (50-90%) Ihr Aufgabenbereich\n• digitale und physische Postverarbeitung\n• Erfassen neuer Geschäfte\n• digitale und physische Aktenpflege und Aktenführung\n• Betreuung des Empfangsschalters und der Telefonzentrale\n• Terminmanagement (Festlegen von Verhandlungsterminen, teils nach Absprache)\n• Vorladungswesen\n• Ausfertigung und Versand von Entscheiden inkl. Rechtskraftkontrolle\n• Archivierungsarbeiten\n• Mithilfe in der Erbschaftskanzlei (Erbenermittlung, Vorbereitung von Entscheiden)\n• allgemeine Sekretariatsarbeiten Ihr Profil\n• kaufmännische Grundausbildung, Gerichtserfahrung und/oder Erfahrung in einer Erbschaftskanzlei von Vorteil\n• digitale Gewandtheit\n• selbständige, sehr exakte, sorgfältige und zuverlässige Arbeitsweise\n• Ordnungssinn und ein hohes Mass an Dienstleistungs- und Verantwortungsbewusstsein\n• verschwiegen, diskret, flexibel, kollegial und loyal\n• Interesse an juristischen Fragestellungen und an der Rechtspflege Unser Angebot\n• abwechslungsreiche und sinnstiftende Tätigkeit in einem kleinen Team\n• Anstellungsbedingungen gemäss Personalgesetz des Kantons Zürich\n• attraktiver Arbeitsplatz in Gehdistanz zum Bahnhof\n• breites Aus- und Weiterbildungsangebot Für weitere Auskünfte steht Ihnen der Leitende Gerichtsschreiber Michael Schulze (Tel. 044 952 46 46) gerne zur Verfügung. Ihre Bewerbung reichen Sie bitte mit den üblichen Unterlagen und unter Angabe Ihrer Lohnvorstellung sowie Ihres Wunschpensums ein (bei Bewerbungen per E-Mail in einem einzigen PDF-Dokument an bewerbung.pfaeffikon@gerichte-zh.ch).\n\nBezirksgericht Pfäffikon Gerichtsleitung Das Bezirksgericht Pfäffikon beschäftigt im schönen Bezirkshauptort Pfäffikon ZH 30 Mitarbeitende und ist in erster Instanz zuständig für die Beurteilung sämtlicher Zivil- und Straffälle im Bezirk.\n\nPensum: 50-90%",
-      "descriptionByLocale": {
-        "it": "Per il nostro studio legale commerciale stiamo cercando 1. Gennaio 2027 o per accordo e limitato a 31. Dicembre 2027 un segretario amministrativo (tutto compreso) (50-90%) Le tue responsabilità\n• Elaborazione digitale e fisica della posta\n• Registrazione di nuove transazioni\n• Manutenzione di file digitali e fisici e servizi di conservazione record\n• Supporto dell'interruttore di ricezione e dello scambio telefonico\n• Gestione delle nomine (determinazione delle date di negoziazione, in parte per accordo)\n• Operazioni di subpoena\n• Preparazione e spedizione delle decisioni incl. Controllo della forza giuridica\n• Archiviazione del lavoro\n• Assistenza nello studio legale ereditario (determinazione dell'eredità, preparazione delle decisioni)\n• General Secretarial Work Il tuo profilo\n• istruzione commerciale di base, esperienza di corte e/o esperienza in una società di diritto ereditario\n• Agilità digitale\n• metodo di lavoro indipendente, molto preciso, attento e affidabile\n• Un senso di ordine e un alto grado di servizio e responsabilità\n• nascosto, discreto, flessibile, collegiale e leale\n• Interessi in questioni legali e l'amministrazione della giustizia La nostra offerta\n• attività varia e significativa in un piccolo team\n• Condizioni di lavoro secondo la legge sullo statuto del Cantone di Zurigo\n• Posto di lavoro attraente a pochi passi dalla stazione\n• Per ulteriori informazioni, il Chief Court Clerk Michael Schulze (tel. 044 952 46 46) è a vostra disposizione. Si prega di inviare la domanda con i soliti documenti e di indicare le vostre aspettative salariali e il vostro importo desiderato (per le domande via e-mail in un unico documento PDF a bewerbung.pfaeffikon@gerichte-zh.ch).\n\nIl Tribunale distrettuale di Pfäffikon impiega 30 dipendenti nella bella capitale di Pfäffikon ZH ed è responsabile in prima istanza per la valutazione di tutti i casi civili e criminali nel distretto.\n\nPenso: 50-90 %",
-        "en": "For our commercial law firm we are looking for 1. January 2027 or by arrangement and limited to 31. December 2027 an administrative secretary (all-rounder) (50-90%) Your responsibilities\n• Digital and physical mail processing\n• Recording of new transactions\n• Digital and physical file maintenance and record keeping services\n• Support of the receiving switch and the telephone exchange\n• Appointment management (determination of negotiation dates, partly by agreement)\n• Subpoena operations\n• Preparation and dispatch of decisions incl. Legal force control\n• Archiving work\n• Assistance in the inheritance law firm (determination of inheritance, preparation of decisions)\n• General Secretarial Work Your Profile\n• basic commercial education, court experience and/or experience in an inheritance law firm\n• Digital agility\n• independent, very precise, careful and reliable working method\n• A sense of order and a high degree of service and responsibility\n• concealed, discreet, flexible, collegial and loyal\n• Interest in legal issues and the administration of justice Our offer\n• varied and meaningful activity in a small team\n• Conditions of employment in accordance with the Staff Act of the Canton of Zurich\n• Attractive workplace in walking distance to the station\n• For further information, the Chief Court Clerk Michael Schulze (tel. 044 952 46 46) is at your disposal. Please submit your application with the usual documents and stating your salary expectations and your desired amount (for applications by e-mail in a single PDF document to bewerbung.pfaeffikon@gerichte-zh.ch).\n\nThe District Court of Pfäffikon employs 30 employees in the beautiful district capital of Pfäffikon ZH and is responsible at first instance for the assessment of all civil and criminal cases in the district.\n\nPensum: 50-90 %",
-        "de": "Für unsere kaufmännische Kanzlei suchen wir per 1. Januar 2027 oder nach Vereinbarung und befristet bis 31. Dezember 2027 eine/n Verwaltungssekretär/in (Allrounder/in) (50-90%) Ihr Aufgabenbereich\n• digitale und physische Postverarbeitung\n• Erfassen neuer Geschäfte\n• digitale und physische Aktenpflege und Aktenführung\n• Betreuung des Empfangsschalters und der Telefonzentrale\n• Terminmanagement (Festlegen von Verhandlungsterminen, teils nach Absprache)\n• Vorladungswesen\n• Ausfertigung und Versand von Entscheiden inkl. Rechtskraftkontrolle\n• Archivierungsarbeiten\n• Mithilfe in der Erbschaftskanzlei (Erbenermittlung, Vorbereitung von Entscheiden)\n• allgemeine Sekretariatsarbeiten Ihr Profil\n• kaufmännische Grundausbildung, Gerichtserfahrung und/oder Erfahrung in einer Erbschaftskanzlei von Vorteil\n• digitale Gewandtheit\n• selbständige, sehr exakte, sorgfältige und zuverlässige Arbeitsweise\n• Ordnungssinn und ein hohes Mass an Dienstleistungs- und Verantwortungsbewusstsein\n• verschwiegen, diskret, flexibel, kollegial und loyal\n• Interesse an juristischen Fragestellungen und an der Rechtspflege Unser Angebot\n• abwechslungsreiche und sinnstiftende Tätigkeit in einem kleinen Team\n• Anstellungsbedingungen gemäss Personalgesetz des Kantons Zürich\n• attraktiver Arbeitsplatz in Gehdistanz zum Bahnhof\n• breites Aus- und Weiterbildungsangebot Für weitere Auskünfte steht Ihnen der Leitende Gerichtsschreiber Michael Schulze (Tel. 044 952 46 46) gerne zur Verfügung. Ihre Bewerbung reichen Sie bitte mit den üblichen Unterlagen und unter Angabe Ihrer Lohnvorstellung sowie Ihres Wunschpensums ein (bei Bewerbungen per E-Mail in einem einzigen PDF-Dokument an bewerbung.pfaeffikon@gerichte-zh.ch).\n\nBezirksgericht Pfäffikon Gerichtsleitung Das Bezirksgericht Pfäffikon beschäftigt im schönen Bezirkshauptort Pfäffikon ZH 30 Mitarbeitende und ist in erster Instanz zuständig für die Beurteilung sämtlicher Zivil- und Straffälle im Bezirk.\n\nPensum: 50-90%",
-        "fr": "Pour notre cabinet d'avocats commerciaux que nous recherchons 1. Janvier 2027 ou par arrangement et limité à 31. Décembre 2027 un secrétaire administratif (ensemble) (50-90%) Vos responsabilités\n• Traitement du courrier numérique et physique\n• Enregistrement des nouvelles transactions\n• Services de maintenance et de tenue de dossiers numériques et physiques\n• Support de l'interrupteur de réception et du central téléphonique\n• Gestion des nominations (détermination des dates de négociation, en partie par accord)\n• Opérations d'assignation\n• Préparation et expédition des décisions Contrôle des forces juridiques\n• Archivage\n• Assistance dans le cabinet de droit successoral (détermination de l'héritage, préparation des décisions)\n• Secrétariat général Votre profil\n• enseignement commercial de base, expérience judiciaire et/ou expérience dans un cabinet d'avocats en succession\n• Agilité numérique\n• méthode de travail indépendante, très précise, prudente et fiable\n• Un sens de l'ordre et un niveau élevé de service et de responsabilité\n• dissimulé, discret, flexible, collégial et loyal\n• Intérêt pour les questions juridiques et l'administration de la justice Notre offre\n• activité variée et significative dans une petite équipe\n• Conditions d'emploi conformément à la loi sur le personnel du canton de Zurich\n• Un lieu de travail attrayant à distance de marche de la station\n• Pour de plus amples informations, le greffier en chef Michael Schulze (tél. 044 952 46 46) est à votre disposition. Veuillez soumettre votre demande avec les documents habituels et indiquer vos attentes salariales et le montant souhaité (pour les demandes par e-mail dans un document PDF unique à bewerbung.pfaeffikon@gerichte-zh.ch).\n\nLe tribunal de district de Pfäffikon emploie 30 employés dans la belle capitale de district de Pfäffikon ZH et est responsable en première instance de l'évaluation de toutes les affaires civiles et pénales dans le district.\n\nPensum: 50-90 %"
-      },
-      "needsRetranslation": false,
-      "location": "8330 Pfäffikon ZH",
-      "canton": "ZH",
-      "url": "https://live.solique.ch/ktzh/job/details/4098987/",
-      "source": "Kantonale Verwaltung Zürich Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:33:12.702Z",
-      "addressLocality": "8330 Pfäffikon ZH",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8330",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/ktzh/job/details/4098987/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4098987",
-      "pensumMin": 50,
-      "pensumMax": 90,
-      "pensum": "50 - 90%",
-      "previousSlugs": [
-        "verwaltungssekretar-in-allrounder-in-kanton-zuerich-8330-pfaffikon-zh"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verwaltungssekretar-in-allrounder-in-kanton-zuerich-8330-pfaffikon-zh"
-        ]
-      },
-      "firstSeenAt": "2026-11-07T21:34:34.317Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "8330 Pfäffikon ZH",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T21:33:12.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13547,88 +13449,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "kanton-zuerich-fad1e5b652e9",
-      "slug": "assistente-sociale-nel-kjz-horgen-kantonale-verwaltung-zurich-horgen",
-      "slugByLocale": {
-        "it": "assistente-sociale-nel-kjz-horgen-kantonale-verwaltung-zurich-horgen",
-        "en": "social-worker-in-the-kjz-horgen-kantonale-verwaltung-zurich-horgen",
-        "de": "sozialarbeiter-in-im-kjz-horgen-kanton-zuerich-horgen",
-        "fr": "travailleur-social-au-kjz-horgen-kantonale-verwaltung-zurich-horgen"
-      },
-      "company": "Kantonale Verwaltung Zürich",
-      "companyKey": "kanton-zuerich",
-      "companyDomain": "zh.ch",
-      "title": "Sozialarbeiter/in im kjz Horgen",
-      "titleByLocale": {
-        "it": "Assistente sociale nel campo di concentramento di Horgen",
-        "en": "Social worker in the Horgen concentration camp",
-        "de": "Sozialarbeiter/in im kjz Horgen",
-        "fr": "Travailleur social au camp de concentration de Horgen"
-      },
-      "description": "Kanton Zürich Bildungsdirektion Amt für Jugend und Berufsberatung Sozialarbeiter/in im kjz Horgen 80% Das Amt für Jugend und Berufsberatung Kanton Zürich, Geschäftsstelle der Bezirke Affoltern, Dietikon, Horgen, ist ein kantonales Kompetenzzentrum, das in den Bereichen Familie/Jugend und Berufsberatung fachliche Unterstützung anbietet. Das Kinder- und Jugendhilfezentrum (kjz) ist eine Beratungsstelle für Familien, Eltern, Jugendliche, Kinder sowie Kleinkinder und arbeitet auf der Grundlage des Kinder- und Jugendhilfegesetzes des Kantons Zürich. Für unser kjz-Team suchen wir eine/n Sozialarbeiter/in. Zugehörigkeit, Sinnhaftigkeit und Kompetenz Wir sind ein eingespieltes Team mit viel Fachkompetenz, Humor und Kreativität. Wir unterstützen uns gegenseitig, arbeiten gerne interdisziplinär und engagieren uns für den Kindesschutz.\n• Aufgaben Sie beraten und begleiten Kinder, Jugendliche und Eltern im Rahmen von Kindesschutzmassnahmen in der Mandatsführung sowie auf freiwilliger Basis. Zudem führen Sie Abklärungen bei Verdacht auf Kindswohlgefährdung durch. Intensive Zusammenarbeit mit den Familiensystemen, den Behörden, den Schulen sowie anderen Institutionen und Fachstellen ist uns wichtig. Darüber hinaus sind Ihre Inputs und Anregungen bei der Weiterentwicklung unseres kjz Horgen gefragt. Profil Sie verfügen über einen Abschluss in Sozialer Arbeit (FH) und bringen Erfahrung in der Jugend- und Familienhilfe mit. Wir suchen Sie als lösungsorientierte und belastbare Persönlichkeit mit hohen Sozialkompetenzen, einer wertschätzenden Grundhaltung und Freude an der Teamarbeit. Administrative Tätigkeiten sowie die Erstellung von Berichten und Aktennotizen fallen Ihnen leicht. Angebot\n• Wir bieten Ihnen eine sinnvolle, vielseitige und anspruchsvolle Tätigkeit in einem spannenden und interdisziplinären Arbeitsfeld. Wir werden Sie sorgfältig einarbeiten und Sie dürfen auf Gefässe für Unterstützung zählen wie Coachings, Intervisionsgruppen und Supervision. Denn Kindesschutz bedeutet Teamarbeit und Rückhalt durch die Leitung. Interne Weiterbildungsangebote stehen zur Verfügung und darüber hinaus beteiligen wir uns auch an externen Weiterbildungen. Die Anstellungsbedingungen entsprechen den kantonalen Richtlinien. Ihr Arbeitsplatz befindet sich direkt am Bahnhof und am See. Bewerbung Für weitere Auskünfte steht Ihnen Salomé Gossaint, Leitung Soziale Arbeit und Mandate, unter 043 259 92 10 oder salome.gossaint@ajb.zh.ch gerne zur Verfügung. Unter www.ajb.zh.ch finden Sie zusätzliche Informationen. Entdecken Sie unsere Arbeitswelt! Ihre vollständigen Bewerbungsunterlagen übermitteln Sie bitte über den Bewerbungslink. Bewerbungen per Post oder E-Mail können wir nicht berücksichtigen.\n\nPensum: 80%",
-      "descriptionByLocale": {
-        "it": "Cantone dell'Istruzione di Zurigo Ufficio per la Gioventù e la Consulenza Professionale Lavoro Sociale in kjz Horgen 80% L'Ufficio per la Gioventù e la Consulenza Professionale Cantone di Zurigo, ufficio dei distretti di Affoltern, Dietikon, Horgen, è un centro di competenza cantonale che offre supporto professionale nelle aree di famiglia / gioventù e consulenza professionale. Il Kinder- und Jugendhilfezentrum (kjz) è un centro di consulenza per famiglie, genitori, adolescenti, bambini e bambini piccoli e lavora sulla base del Kinder- und Jugendhilfegesetz del Canton Zurigo. Per il nostro team di kjz stiamo cercando un assistente sociale. Appartenenza, significato e competenza Siamo un team esperto con molta esperienza, umorismo e creatività. Ci sosteniamo a vicenda, godiamo di lavorare interdisciplinare e siamo impegnati nella protezione dei bambini.\n• Essi consigliano e accompagnano bambini, adolescenti e genitori come parte di misure di protezione dei bambini nella gestione dei mandati e su base volontaria. Inoltre, effettui chiarimenti in caso di sospetto di benessere dei bambini. La cooperazione intensiva con sistemi familiari, autorità, scuole e altre istituzioni e organismi specializzati è importante per noi. Inoltre, i vostri input e suggerimenti sono necessari per l'ulteriore sviluppo del nostro kjz Horgen. Hai una laurea in lavoro sociale (FH) e hai esperienza in gioventù e famiglia aiuto. Siamo alla ricerca di voi come una personalità orientata alla soluzione e resiliente con alte capacità sociali, un atteggiamento di base apprezzativo e il godimento del lavoro di squadra. Le attività amministrative e la creazione di rapporti e note di file sono facili per voi. Offerta\n• Vi offriamo un lavoro significativo, versatile e stimolante in un campo di lavoro emozionante e interdisciplinare. Noi lavoreremo con voi con attenzione e potrete contare su navi di supporto come coaching, gruppi di intervisione e supervisione. Perché la protezione dei bambini significa lavoro di squadra e supporto dalla gestione. Sono disponibili offerte di formazione interna e partecipiamo anche alla formazione esterna. Le condizioni di lavoro corrispondono agli orientamenti cantonali. Il vostro posto di lavoro si trova direttamente alla stazione ferroviaria e sul lago. Per ulteriori informazioni, Salomé Gossaint, Head of Social Work and Mandates, è disponibile al 043 259 92 10 o salome.gossaint@ajb.zh.ch. Ulteriori informazioni sono disponibili su www.ajb.zh.ch. Scopri il nostro mondo del lavoro! Si prega di inviare i documenti di richiesta completa tramite il link di richiesta. Le domande per posta o e-mail non possono essere considerate.\n\nPenso: 80 %",
-        "en": "Canton of Zurich Education Directorate Office for Youth and Vocational Advice Social Worker in kjz Horgen 80% The Office for Youth and Vocational Counselling Canton of Zurich, office of the districts of Affoltern, Dietikon, Horgen, is a cantonal competence center that offers professional support in the areas of family/youth and professional counselling. The Kinder- und Jugendhilfezentrum (kjz) is a counselling centre for families, parents, adolescents, children and small children and works on the basis of the Kinder- und Jugendhilfegesetz of the Canton of Zurich. For our kjz team we are looking for a social worker. Belonging, meaningfulness and competence We are an experienced team with a lot of expertise, humor and creativity. We support each other, enjoy working interdisciplinary and are committed to child protection.\n• They advise and accompany children, adolescents and parents as part of child protection measures in the management of mandates and on a voluntary basis. In addition, you carry out clarifications in case of suspicion of child welfare. Intensive cooperation with family systems, authorities, schools and other institutions and specialist bodies is important to us. In addition, your inputs and suggestions are required in the further development of our kjz Horgen. You have a degree in social work (FH) and have experience in youth and family help. We are looking for you as a solution-oriented and resilient personality with high social skills, an appreciative basic attitude and enjoyment of teamwork. Administrative activities as well as the creation of reports and file notes are easy for you. Offer\n• We offer you a meaningful, versatile and challenging job in an exciting and interdisciplinary field of work. We will work with you carefully and you can count on support vessels such as coaching, intervision groups and supervision. Because child protection means teamwork and support from the management. Internal training offers are available and we also participate in external training. The employment conditions correspond to the cantonal guidelines. Your workplace is located directly at the train station and on the lake. For further information, Salomé Gossaint, Head of Social Work and Mandates, is available at 043 259 92 10 or salome.gossaint@ajb.zh.ch. Additional information can be found at www.ajb.zh.ch. Discover our working world! Please submit your complete application documents via the application link. Applications by post or e-mail cannot be considered.\n\nPensum: 80 %",
-        "de": "Kanton Zürich Bildungsdirektion Amt für Jugend und Berufsberatung Sozialarbeiter/in im kjz Horgen 80% Das Amt für Jugend und Berufsberatung Kanton Zürich, Geschäftsstelle der Bezirke Affoltern, Dietikon, Horgen, ist ein kantonales Kompetenzzentrum, das in den Bereichen Familie/Jugend und Berufsberatung fachliche Unterstützung anbietet. Das Kinder- und Jugendhilfezentrum (kjz) ist eine Beratungsstelle für Familien, Eltern, Jugendliche, Kinder sowie Kleinkinder und arbeitet auf der Grundlage des Kinder- und Jugendhilfegesetzes des Kantons Zürich. Für unser kjz-Team suchen wir eine/n Sozialarbeiter/in. Zugehörigkeit, Sinnhaftigkeit und Kompetenz Wir sind ein eingespieltes Team mit viel Fachkompetenz, Humor und Kreativität. Wir unterstützen uns gegenseitig, arbeiten gerne interdisziplinär und engagieren uns für den Kindesschutz.\n• Aufgaben Sie beraten und begleiten Kinder, Jugendliche und Eltern im Rahmen von Kindesschutzmassnahmen in der Mandatsführung sowie auf freiwilliger Basis. Zudem führen Sie Abklärungen bei Verdacht auf Kindswohlgefährdung durch. Intensive Zusammenarbeit mit den Familiensystemen, den Behörden, den Schulen sowie anderen Institutionen und Fachstellen ist uns wichtig. Darüber hinaus sind Ihre Inputs und Anregungen bei der Weiterentwicklung unseres kjz Horgen gefragt. Profil Sie verfügen über einen Abschluss in Sozialer Arbeit (FH) und bringen Erfahrung in der Jugend- und Familienhilfe mit. Wir suchen Sie als lösungsorientierte und belastbare Persönlichkeit mit hohen Sozialkompetenzen, einer wertschätzenden Grundhaltung und Freude an der Teamarbeit. Administrative Tätigkeiten sowie die Erstellung von Berichten und Aktennotizen fallen Ihnen leicht. Angebot\n• Wir bieten Ihnen eine sinnvolle, vielseitige und anspruchsvolle Tätigkeit in einem spannenden und interdisziplinären Arbeitsfeld. Wir werden Sie sorgfältig einarbeiten und Sie dürfen auf Gefässe für Unterstützung zählen wie Coachings, Intervisionsgruppen und Supervision. Denn Kindesschutz bedeutet Teamarbeit und Rückhalt durch die Leitung. Interne Weiterbildungsangebote stehen zur Verfügung und darüber hinaus beteiligen wir uns auch an externen Weiterbildungen. Die Anstellungsbedingungen entsprechen den kantonalen Richtlinien. Ihr Arbeitsplatz befindet sich direkt am Bahnhof und am See. Bewerbung Für weitere Auskünfte steht Ihnen Salomé Gossaint, Leitung Soziale Arbeit und Mandate, unter 043 259 92 10 oder salome.gossaint@ajb.zh.ch gerne zur Verfügung. Unter www.ajb.zh.ch finden Sie zusätzliche Informationen. Entdecken Sie unsere Arbeitswelt! Ihre vollständigen Bewerbungsunterlagen übermitteln Sie bitte über den Bewerbungslink. Bewerbungen per Post oder E-Mail können wir nicht berücksichtigen.\n\nPensum: 80%",
-        "fr": "Canton de Zurich Direction de l'éducation Bureau de la jeunesse et de l'orientation professionnelle Travailleur social au kjz Horgen 80% L'Office de la jeunesse et de l'orientation professionnelle Canton de Zurich, bureau des districts d'Affoltern, Dietikon, Horgen, est un centre cantonal de compétence qui offre un soutien professionnel dans les domaines de la famille/jeunesse et de l'orientation professionnelle. Le Kinder- und Jugendhilfezentrum (kjz) est un centre de conseil pour les familles, les parents, les adolescents, les enfants et les enfants en bas âge. Pour notre équipe de kjz, nous cherchons un travailleur social. Appartenance, sens et compétence Nous sommes une équipe expérimentée avec beaucoup d'expertise, d'humour et de créativité. Nous nous soutenons mutuellement, nous aimons travailler interdisciplinairement et nous sommes attachés à la protection de l'enfance.\n• Ils conseillent et accompagnent les enfants, les adolescents et les parents dans le cadre des mesures de protection de l'enfance dans la gestion des mandats et sur une base volontaire. En outre, vous apportez des éclaircissements en cas de soupçon de bien-être de l'enfant. Une coopération intensive avec les systèmes familiaux, les autorités, les écoles et d'autres institutions et organismes spécialisés est importante pour nous. En outre, vos contributions et suggestions sont nécessaires dans le développement ultérieur de notre kjz Horgen. Vous avez un diplôme en travail social (FH) et avez de l'expérience en aide aux jeunes et aux familles. Nous vous recherchons comme une personnalité résiliente et orientée vers la solution avec de hautes compétences sociales, une attitude de base appréciatrice et une jouissance du travail d'équipe. Les activités administratives ainsi que la création de rapports et de notes de dossier sont faciles pour vous. Offre\n• Nous vous offrons un travail significatif, polyvalent et stimulant dans un domaine de travail passionnant et interdisciplinaire. Nous travaillerons avec vous avec soin et vous pouvez compter sur des vaisseaux de soutien tels que le coaching, les groupes d'intervision et la supervision. Parce que la protection de l'enfance signifie le travail d'équipe et le soutien de la direction. Des offres de formation interne sont disponibles et nous participons également à des formations externes. Les conditions d'emploi correspondent aux directives cantonales. Votre lieu de travail est situé directement à la gare et sur le lac. Pour de plus amples informations, Salomé Gossaint, chef du travail social et des mandats, est disponible au 043 259 92 10 ou salome.gossaint@ajb.zh.ch. Des informations complémentaires sont disponibles à l'adresse www.ajb.zh.ch. Découvrez notre monde du travail ! Veuillez soumettre vos documents de candidature complets via le lien de candidature. Les demandes par courrier postal ou par courrier électronique ne peuvent être examinées.\n\nPensum: 80 %"
-      },
-      "needsRetranslation": false,
-      "location": "Horgen",
-      "canton": "ZH",
-      "url": "https://live.solique.ch/ktzh/job/details/4096500/",
-      "source": "Kantonale Verwaltung Zürich Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:32:55.977Z",
-      "addressLocality": "Horgen",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8810",
-      "category": "Sanità e Sociale",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-03T14:18:56+01:00",
-      "postedDate": "2026-11-03T14:18:56+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://live.solique.ch/ktzh/job/details/4096500/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4096500",
-      "pensumMin": 80,
-      "pensumMax": 80,
-      "pensum": "80%",
-      "previousSlugs": [
-        "sozialarbeiter-in-im-kjz-horgen-kanton-zuerich-horgen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sozialarbeiter-in-im-kjz-horgen-kanton-zuerich-horgen"
-        ]
-      },
-      "firstSeenAt": "2026-11-03T22:06:40.753Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Horgen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:32:55.977Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "kanton-zuerich-25e8e359c1a3",
       "slug": "consulente-specializzato-a-bsa-kantonale-verwaltung-zurich-urdorf",
       "slugByLocale": {
@@ -13996,102 +13816,6 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:38:21.040Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
-    },
-    {
-      "id": "kanton-zuerich-aca543e2fa79",
-      "slug": "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau",
-      "slugByLocale": {
-        "it": "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau",
-        "en": "animal-husbandry-and-dairy-industry-consultant-kantonale-verwaltung-zurich-lindau",
-        "de": "beratungsperson-tierhaltung-milchwirtschaft-kanton-zuerich-lindau",
-        "fr": "consultant-en-elevage-et-industrie-laitiere-kantonale-verwaltung-zurich-lindau"
-      },
-      "company": "Kantonale Verwaltung Zürich",
-      "companyKey": "kanton-zuerich",
-      "companyDomain": "zh.ch",
-      "title": "Beratungsperson Tierhaltung & Milchwirtschaft",
-      "titleByLocale": {
-        "it": "Consulente per l'industria lattiero-casearia",
-        "en": "Animal husbandry and dairy industry consultant",
-        "de": "Beratungsperson Tierhaltung & Milchwirtschaft",
-        "fr": "Consultant en élevage et industrie laitière"
-      },
-      "description": "Wir suchen per sofort oder nach Vereinbarung für den Standort Lindau eine engagierte Persönlichkeit als Beratungsunterstützung im Team Tierhaltung & Milchwirtschaft befristet für 1 Jahr. Ihre Aufgaben\n• Umfassende fachliche Beratung von Tierhaltungsbetrieben (Schwerpunkt Rindvieh, wünschenswert Kleinwiederkäuer, Schwein oder Pferd)\n• Sie vernetzen aktiv Theorie und Praxis: dabei organisieren Sie Fachabende, Tagungen und Kurse\n• Sie bringen die Fachexpertise für die Konzeption und Umsetzung neuer Beratungsansätze ein\n• Sie nutzen ihr Knowhow in verschiedenen Forschungsprojekten und praxisnahen Versuchen Ihr Profil\n• Sie verfügen über eine Ausbildung als Agronom/in ETH oder HAFL mit Spezialisierung Tierproduktion oder über einen vergleichbaren höheren Berufsabschluss mit Zusatzqualifikation als Lehr- und Beratungsperson\n• Erfahrungen im Futterbau sind wünschenswert\n• Hohe Fach-, Methoden- und Selbstkompetenz, sowie auch kommunikative Fähigkeiten Unser Angebot Ein Arbeitsumfeld, das Eigenverantwortung und interdisziplinäre Zusammenarbeit vereint: mitten in der Land- und Ernährungswirtschaft. Ihre Kontakte Susanne Meese Bereichsleiterin Tierhaltung/Milchw. +41 43 257 46 57 Marco Horisberger HR-Beratung +41 58 105 97 98 Liebe Personaldienstleister! Leider können wir keine Dossiers berücksichtigen, die mit Honorarforderungen verbunden sind. Es werden ausschliesslich Direktbewerbungen beantwortet und im Auswahlverfahren berücksichtigt. Über uns Der Strickhof ist das praxisnahe Kompetenzzentrum für nachhaltige Ernährungssysteme. Unser starkes Engagement in Bildung, Beratung und praxisnaher Forschung macht uns zum führenden Zentrum in den Bereichen Landwirtschaft, Tierberufe, Ernährung, Lebensmitteltechnologie und Hauswirtschaft. Wir leben Innovation und stärken Vernetzungen. Wir bieten… Personalrestaurant täglich frisch zubereitete Menüs im eigenen Personalrestaurant Verantwortungsvolle Tätigkeit die Chance, Verantwortung zu übernehmen und mitzugestalten Team ein kollegiales Team mit wertschätzender Zusammenarbeit Umgang auf Augenhöhe eine wertschätzende Zusammenarbeit auf Augenhöhe Ihr Bewerbungsprozess Vorselektion Online-Erstgespräch Schnuppertag Zweitgespräch vor Ort Finaler Entscheid Weitere interessante Stellen beim Kanton Zürich Alle offenen Stellen\n\nPensum: 60-100%",
-      "descriptionByLocale": {
-        "it": "Siamo alla ricerca di una personalità impegnata per il sito Lindau come supporto di consulenza nel team Animal Farming & Dairy Industry per un periodo limitato di un anno. I loro compiti\n• Consulenza tecnica completa alle aziende zootecniche (concentrazione sui bovini, piccoli e desiderabili ruminanti, suini o cavalli)\n• Si collega attivamente teoria e pratica: in questo modo, si organizzano serate professionali, conferenze e corsi\n• Contribuisci le competenze tecniche per la concezione e l'attuazione di nuovi approcci di consulenza\n• Si utilizza il vostro know-how in vari progetti di ricerca e test pratici Il tuo profilo\n• Hai una formazione come agronomista/in ETH o HAFL con una specializzazione nella produzione animale o un grado professionale comparabile superiore con una qualifica aggiuntiva come insegnante e consulente\n• L'esperienza nella produzione di foraggio è auspicabile\n• Alta competenza professionale, metodologica e auto-competenza, così come competenze comunicative La nostra offerta Un ambiente di lavoro che combina la responsabilità personale e la cooperazione interdisciplinare: nel mezzo dell'industria agricola e alimentare. I suoi contatti Susanne Meese Head of Animal Farming/Milk. +41 43 257 46 57 Marco Horisberger HR consulenza +41 58 105 97 98 Cari fornitori di servizi del personale! Purtroppo non possiamo tener conto dei dossier relativi alle tasse. Solo le applicazioni dirette saranno risolte e considerate nel processo di selezione. Lo Strickhof è il pratico centro di competenza per sistemi alimentari sostenibili. Il nostro forte impegno per l'istruzione, la consulenza e la ricerca pratica ci rende il centro leader in agricoltura, professioni animali, nutrizione, tecnologia alimentare e economia domestica. Viviamo innovazione e rafforzare le reti. Offriamo... ristorante personale ogni giorno menu appena preparati nel nostro ristorante personale Attività responsabile la possibilità di assumersi la responsabilità e di contribuire a formare un team collegiale con una collaborazione apprezzata Trattare su un piede uguale Una cooperazione apprezzativa su un piede uguale Il vostro processo di applicazione Pre-selection Online intervista iniziale Schnuppertag Seconda intervista sul sito Decisione finale Posti più interessanti al Cantone di Zurigo Tutte le offerte\n\nPensum: 60-100 %",
-        "en": "We are looking for a committed personality for the Lindau site as consulting support in the Animal Farming & Dairy Industry team for a limited period of one year. Their tasks\n• Comprehensive technical advice to livestock holdings (focus on cattle, desirable small ruminants, pig or horse)\n• You actively network theory and practice: in doing so, you organize professional evenings, conferences and courses\n• You contribute the technical expertise for the conception and implementation of new consulting approaches\n• You use your know-how in various research projects and practical tests Your profile\n• You have an education as an agronomist/in ETH or HAFL with a specialization in animal production or a comparable higher professional degree with additional qualification as a teacher and consultant\n• Experience in forage production is desirable\n• High professional, methodological and self-competence, as well as communicative skills Our offer A working environment that combines personal responsibility and interdisciplinary cooperation: in the middle of the agricultural and food industry. Her contacts Susanne Meese Head of Animal Farming/Milk. +41 43 257 46 57 Marco Horisberger HR consultancy +41 58 105 97 98 Dear personnel service providers! Unfortunately, we cannot take account of dossiers relating to fees. Only direct applications will be answered and considered in the selection process. The Strickhof is the practical competence center for sustainable food systems. Our strong commitment to education, consulting and practical research makes us the leading centre in agriculture, animal professions, nutrition, food technology and home economics. We live innovation and strengthen networks. We offer... staff restaurant daily freshly prepared menus in our own staff restaurant Responsible activity the chance to take on responsibility and to help shape team a collegial team with appreciative cooperation Dealing on an equal footing An appreciative cooperation on an equal footing Your application process Pre-selection Online initial interview Schnuppertag Second interview on site Final decision More interesting positions at the Canton of Zurich All vacancies\n\nPensum: 60-100 %",
-        "de": "Wir suchen per sofort oder nach Vereinbarung für den Standort Lindau eine engagierte Persönlichkeit als Beratungsunterstützung im Team Tierhaltung & Milchwirtschaft befristet für 1 Jahr. Ihre Aufgaben\n• Umfassende fachliche Beratung von Tierhaltungsbetrieben (Schwerpunkt Rindvieh, wünschenswert Kleinwiederkäuer, Schwein oder Pferd)\n• Sie vernetzen aktiv Theorie und Praxis: dabei organisieren Sie Fachabende, Tagungen und Kurse\n• Sie bringen die Fachexpertise für die Konzeption und Umsetzung neuer Beratungsansätze ein\n• Sie nutzen ihr Knowhow in verschiedenen Forschungsprojekten und praxisnahen Versuchen Ihr Profil\n• Sie verfügen über eine Ausbildung als Agronom/in ETH oder HAFL mit Spezialisierung Tierproduktion oder über einen vergleichbaren höheren Berufsabschluss mit Zusatzqualifikation als Lehr- und Beratungsperson\n• Erfahrungen im Futterbau sind wünschenswert\n• Hohe Fach-, Methoden- und Selbstkompetenz, sowie auch kommunikative Fähigkeiten Unser Angebot Ein Arbeitsumfeld, das Eigenverantwortung und interdisziplinäre Zusammenarbeit vereint: mitten in der Land- und Ernährungswirtschaft. Ihre Kontakte Susanne Meese Bereichsleiterin Tierhaltung/Milchw. +41 43 257 46 57 Marco Horisberger HR-Beratung +41 58 105 97 98 Liebe Personaldienstleister! Leider können wir keine Dossiers berücksichtigen, die mit Honorarforderungen verbunden sind. Es werden ausschliesslich Direktbewerbungen beantwortet und im Auswahlverfahren berücksichtigt. Über uns Der Strickhof ist das praxisnahe Kompetenzzentrum für nachhaltige Ernährungssysteme. Unser starkes Engagement in Bildung, Beratung und praxisnaher Forschung macht uns zum führenden Zentrum in den Bereichen Landwirtschaft, Tierberufe, Ernährung, Lebensmitteltechnologie und Hauswirtschaft. Wir leben Innovation und stärken Vernetzungen. Wir bieten… Personalrestaurant täglich frisch zubereitete Menüs im eigenen Personalrestaurant Verantwortungsvolle Tätigkeit die Chance, Verantwortung zu übernehmen und mitzugestalten Team ein kollegiales Team mit wertschätzender Zusammenarbeit Umgang auf Augenhöhe eine wertschätzende Zusammenarbeit auf Augenhöhe Ihr Bewerbungsprozess Vorselektion Online-Erstgespräch Schnuppertag Zweitgespräch vor Ort Finaler Entscheid Weitere interessante Stellen beim Kanton Zürich Alle offenen Stellen\n\nPensum: 60-100%",
-        "fr": "Nous sommes à la recherche d'une personnalité engagée pour le site Lindau en tant que soutien-conseil dans l'équipe d'Animal Farming & Dairy Industry pour une période limitée d'un an. Leurs tâches\n• Conseils techniques complets à l'intention des exploitations d'élevage (axés sur les bovins, les petits ruminants souhaitables, les porcs ou les chevaux)\n• Théorie et pratique en réseau : en faisant cela, vous organisez des soirées, conférences et cours professionnels\n• Vous apportez l'expertise technique pour la conception et la mise en œuvre de nouvelles approches de conseil\n• Vous utilisez votre savoir-faire dans divers projets de recherche et tests pratiques Votre profil\n• Vous avez une formation en agronome/en ETH ou HAFL avec une spécialisation en production animale ou un diplôme professionnel supérieur comparable avec une qualification supplémentaire en tant qu'enseignant et consultant\n• L'expérience de la production fourragère est souhaitable\n• Haute compétence professionnelle, méthodologique et d'auto-compétence, ainsi que des compétences communicatives Notre offre Un environnement de travail qui allie responsabilité personnelle et coopération interdisciplinaire : au milieu de l'industrie agricole et alimentaire. Ses contacts Susanne Meese Chef de l'Animal Farming/Milk. +41 43 257 46 57 Marco Horisberger Conseil RH +41 58 105 97 98 Chers fournisseurs de services de personnel! Malheureusement, nous ne pouvons pas tenir compte des dossiers relatifs aux taxes. Seules les demandes directes seront répondues et prises en considération dans le processus de sélection. Le Strickhof est le centre de compétence pratique pour les systèmes alimentaires durables. Notre ferme engagement en matière d'éducation, de conseil et de recherche pratique fait de nous le centre de premier plan en agriculture, en professions animales, en nutrition, en technologie alimentaire et en économie domestique. Nous vivons l'innovation et renforçons les réseaux. Nous offrons... restaurant du personnel tous les jours menus fraîchement préparés dans notre propre restaurant du personnel Activité responsable la chance d'assumer la responsabilité et d'aider à façonner l'équipe une équipe collégiale avec coopération appréciatrice Dealing on again again Une coopération appréciatrice sur un pied d'égalité Votre processus de candidature Pré-sélection Interview initiale en ligne Schnuppertag Deuxième interview sur le site Décision finale Plus de postes intéressants au Canton de Zurich Toutes les offres d'emploi\n\nPensum: 60-100 %"
-      },
-      "needsRetranslation": false,
-      "location": "Lindau",
-      "canton": "ZH",
-      "url": "https://live.solique.ch/ktzh/job/details/4093206/",
-      "source": "Kantonale Verwaltung Zürich Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-27T21:38:20.534Z",
-      "addressLocality": "Lindau",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8315",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/ktzh/job/details/4093206/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4093206",
-      "pensumMin": 60,
-      "pensumMax": 100,
-      "pensum": "60 - 100%",
-      "previousSlugs": [
-        "beratungsperson-tierhaltung-milchwirtschaft-kanton-zuerich-lindau",
-        "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau",
-        "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau-66fbfd9782"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "beratungsperson-tierhaltung-milchwirtschaft-kanton-zuerich-lindau",
-          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau",
-          "consulente-per-l-industria-lattiero-casearia-kantonale-verwaltung-zurich-lindau-66fbfd9782"
-        ],
-        "en": [
-          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau"
-        ],
-        "de": [
-          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau"
-        ],
-        "fr": [
-          "beratungsperson-tierhaltung-milchwirtschaft-kantonale-verwaltung-zurich-lindau"
-        ]
-      },
-      "firstSeenAt": "2026-10-29T14:41:34.781Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Lindau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:38:20.534Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2
     },

@@ -2320,7 +2320,19 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:41:49.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "tecnico-di-produzione-h-f-rolex-geneve": "GE",
+          "technicien-d-exploitation-h-f-rolex-ch": "GE"
+        },
+        "en": {
+          "production-technician-m-f-rolex-geneve": "GE"
+        },
+        "de": {
+          "produktionstechniker-m-w-rolex-geneve": "GE"
+        }
+      }
     },
     {
       "id": "rolex-5291fc126207",
@@ -2918,17 +2930,17 @@
         "responsable-de-groupe-h-f-rolex-ch-7c28a8f5",
         "group-manager-m-w-d-rolex-bienne",
         "gestione-gruppo-m-f-rolex-bienne",
-        "group-manager-m-f-rolex-bienne-768749"
+        "group-manager-m-f-rolex-bienne-768749",
+        "gestione-gruppo-m-f-rolex-bienne-5e82a1f594",
+        "gestione-gruppo-m-f-rolex-bienne-37b451",
+        "responsable-de-groupe-h-f-rolex-ch-3",
+        "group-manager-m-f-rolex-bienne-37b451",
+        "gruppenleiter-m-w-rolex-bienne-37b451",
+        "gestione-gruppo-m-f-rolex-bienne-a026534b73",
+        "responsable-de-groupe-h-f-rolex-ch-4"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "responsable-de-groupe-h-f-rolex-ch-2",
-          "responsable-de-groupe-h-f-rolex-ch-301b59df",
-          "responsable-de-groupe-h-f-rolex-ch-ab22ac95",
-          "responsable-de-groupe-h-f-rolex-ch-bfa1fe31",
-          "responsable-de-groupe-h-f-rolex-ch-72191ab0",
-          "responsable-de-groupe-h-f-rolex-ch-2ceba6c7",
-          "responsable-de-groupe-h-f-rolex-ch-1c9d0fff",
           "responsable-de-groupe-h-f-rolex-ch-ac53bad5",
           "responsable-de-groupe-h-f-rolex-ch-b3e98084",
           "responsable-de-groupe-h-f-rolex-ch-6b71d7a7",
@@ -2941,17 +2953,29 @@
           "responsable-de-groupe-h-f-rolex-ch-8563042f",
           "responsable-de-groupe-h-f-rolex-ch-836f6bd3",
           "responsable-de-groupe-h-f-rolex-ch-b9335b37",
-          "responsable-de-groupe-h-f-rolex-ch-e9ba67c4"
+          "responsable-de-groupe-h-f-rolex-ch-e9ba67c4",
+          "gestione-gruppo-m-f-rolex-bienne-5e82a1f594",
+          "responsable-de-groupe-h-f-rolex-ch-2",
+          "gestione-gruppo-m-f-rolex-bienne-37b451",
+          "responsable-de-groupe-h-f-rolex-ch-3",
+          "gestione-gruppo-m-f-rolex-bienne-a026534b73",
+          "responsable-de-groupe-h-f-rolex-ch-4"
         ],
         "en": [
           "responsable-de-groupe-h-f-rolex-ch",
           "responsable-de-groupe-h-f-rolex-ch-2",
-          "group-manager-m-f-rolex-bienne-768749"
+          "group-manager-m-f-rolex-bienne-768749",
+          "group-manager-m-f-rolex-bienne-37b451",
+          "responsable-de-groupe-h-f-rolex-ch-3",
+          "responsable-de-groupe-h-f-rolex-ch-4"
         ],
         "de": [
           "responsable-de-groupe-h-f-rolex-ch",
           "gruppenleiter-m-w-rolex-bienne",
-          "responsable-de-groupe-h-f-rolex-ch-2"
+          "responsable-de-groupe-h-f-rolex-ch-2",
+          "gruppenleiter-m-w-rolex-bienne-37b451",
+          "responsable-de-groupe-h-f-rolex-ch-3",
+          "responsable-de-groupe-h-f-rolex-ch-4"
         ],
         "fr": [
           "responsable-de-groupe-h-f-rolex-ch-7c28a8f5",
@@ -2977,7 +3001,38 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:41:45.746Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "gestione-gruppo-m-f-rolex-bienne-5e82a1f594": "BE",
+          "responsable-de-groupe-h-f-rolex-ch-2": "BE",
+          "gestione-gruppo-m-f-rolex-bienne": "BE",
+          "gestione-gruppo-m-f-rolex-bienne-37b451": "BE",
+          "responsable-de-groupe-h-f-rolex-ch-3": "BE",
+          "gestione-gruppo-m-f-rolex-bienne-a026534b73": "BE",
+          "responsable-de-groupe-h-f-rolex-ch-4": "BE"
+        },
+        "en": {
+          "group-manager-m-f-rolex-bienne-768749": "BE",
+          "responsable-de-groupe-h-f-rolex-ch-2": "BE",
+          "gestione-gruppo-m-f-rolex-bienne": "BE",
+          "group-manager-m-f-rolex-bienne-37b451": "BE",
+          "responsable-de-groupe-h-f-rolex-ch-3": "BE",
+          "responsable-de-groupe-h-f-rolex-ch-4": "BE"
+        },
+        "de": {
+          "gruppenleiter-m-w-rolex-bienne": "BE",
+          "responsable-de-groupe-h-f-rolex-ch-2": "BE",
+          "gestione-gruppo-m-f-rolex-bienne": "BE",
+          "gruppenleiter-m-w-rolex-bienne-37b451": "BE",
+          "responsable-de-groupe-h-f-rolex-ch-3": "BE",
+          "responsable-de-groupe-h-f-rolex-ch-4": "BE"
+        },
+        "fr": {
+          "responsable-de-groupe-h-f-rolex-ch": "BE",
+          "gestione-gruppo-m-f-rolex-bienne": "BE"
+        }
+      }
     },
     {
       "id": "rolex-cf5c215ebe85",
@@ -4690,82 +4745,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "rolex-781583df431b",
-      "slug": "tecnico-di-produzione-h-f-rolex-geneve",
-      "slugByLocale": {
-        "it": "tecnico-di-produzione-h-f-rolex-geneve",
-        "en": "production-technician-m-f-rolex-geneve",
-        "de": "produktionstechniker-m-w-rolex-geneve",
-        "fr": "technicien-d-exploitation-h-f-rolex-ch"
-      },
-      "company": "Rolex",
-      "companyKey": "rolex",
-      "companyDomain": "rolex.com",
-      "title": "Technicien d'exploitation (H/F)",
-      "titleByLocale": {
-        "it": "Tecnica operativa (M/F)",
-        "en": "Operating Technician (M/F)",
-        "de": "Betriebstechniker (M/W)",
-        "fr": "Technicien d'exploitation (H/F)"
-      },
-      "description": "Introduction\n\nPour notre division Production , nous recherchons un Technicien d'exploitation (H/F) dont la mission principale sera de coordonner et superviser les différentes activités de l’atelier de production - usinage et terminaison. Associé à l'ensemble du processus de production, il est capable d'intégrer une équipe spécialisée pluridisciplinaire et de collaborer avec les services supports. Il participe de manière collégiale au pilotage et à l'animation de la performance du flux sur les axes qualité, coûts, délais. De plus, il est garant des processus de formation des collaborateurs.\n\nResponsabilités\n\n• Garantir le bon fonctionnement et la performance des moyens de production en respectant les objectifs du secteur,\n\n• Soutenir quotidiennement les métiers de l'atelier en cas de difficulté technique et qualité,\n\n• Être le répondant technique de la zone, analyser les risques, les communiquer à l'atelier et les suivre,\n\n• Gérer les outillages et les consommables,\n\n• Définir et tenir à jour les indicateurs,\n\n• Piloter et animer les différentes séances techniques,\n\n• Garantir la fiabilité des données de base de l'atelier et le respect des procédures,\n\n• Analyser les données de production et veiller à la fiabilité des saisies de notre système d’information,\n\n• Vérifier la conformité des nouveaux outils et des nouveaux procédés,\n\n• Participer à la qualification des nouveaux produits, aux actions d’amélioration continue ainsi qu’à l’optimisation des modes opératoires.\n\nProfil\n\n• Diplôme de Technicien ES ou diplôme jugé équivalent,\n\n• Première expérience dans le domaine industriel,\n\n• Connaissance d'outils qualité de résolution de problème (8D, Pareto, etc ...),\n\n• Capacité d’analyse de données importantes,\n\n• Esprit d’équipe prononcé, à l'écoute et autonome,\n\n• Excellente communication écrite et orale,\n\n• Expérience horlogère et notion de conduite de projet : un atout,\n\n• Compétences SAP : un atout.\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes).",
-      "descriptionByLocale": {
-        "it": "Introduzione\n\nPer la nostra divisione Produzione, stiamo cercando un Tecnico Operativo (M/F) la cui missione principale sarà coordinare e supervisionare le varie attività dell'officina di produzione – lavorazione meccanica e finitura. Coinvolti nell'intero processo produttivo, possono unirsi a un team multidisciplinare specializzato e collaborare con i servizi di supporto. Partecipano in modo collegiale alla gestione e gestione delle prestazioni del flusso di lavoro in termini di qualità, costi e scadenze. Inoltre, sono responsabili dei processi di formazione dei dipendenti.\n\nResponsabilità\n\n• Garantire il corretto funzionamento e la corretta performance dei mezzi di produzione rispettando gli obiettivi settoriali,\n\n• Supporto quotidiano per i compiti del workshop in caso di difficoltà tecniche e di qualità,\n\n• Essere il rappresentante tecnico dell'area, analizzare i rischi, comunicarli al workshop e monitorarli,\n\n• Gestire strumenti e consumabili,\n\n• Definire e mantenere aggiornati gli indicatori,\n\n• Guidare e guidare varie sessioni tecniche,\n\n• Garantire l'affidabilità dei dati principali del workshop e la conformità alle procedure,\n\n• Analizzare i dati di produzione e garantire l'affidabilità delle registrazioni provenienti dal nostro sistema informativo,\n\n• Verificare la conformità dei nuovi strumenti e processi,\n\n• Partecipare alla qualificazione di nuovi prodotti, alle azioni di miglioramento continuo e all'ottimizzazione delle procedure operative.\n\nProfilo\n\n• Diploma di Tecnico ES o diploma considerato equivalente,\n\n• Prima esperienza nel campo industriale,\n\n• Conoscenza di strumenti di qualità per la risoluzione dei problemi (8D, Pareto, ecc.),\n\n• Capacità di analizzare dati importanti,\n\n• Forte spirito di squadra, attento e autonomo,\n\n• Eccellente comunicazione scritta e orale,\n\n• Esperienza nell'orologeria e concetto di gestione dei progetti: una risorsa,\n\n• Competenze SAP: una risorsa.\n\nConclusione\n\nTi offriamo un ambiente stimolante, ottime condizioni di lavoro, soluzioni flessibili per l'orario di lavoro e benefici sociali di altissimo livello.\n\nVi chiediamo gentilmente di inviare un fascicolo di candidatura completo (CV, lettera di presentazione, certificati e diplomi).",
-        "en": "Introduction\n\nFor our Production division, we are looking for a (M/F) Operations Technician whose main mission will be to coordinate and supervise the various activities of the production workshop - machining and finishing. Associated with the entire production process, he is able to integrate a specialized multidisciplinary team and collaborate with support services. He participates in a collegial manner in the management and animation of flow performance in terms of quality, costs and deadlines. In addition, he is responsible for employee training processes.\n\nResponsibilities\n\n• Guarantee the proper functioning and performance of the means of production while respecting the objectives of the sector,\n\n• Provide daily support to workshop professionals in the event of technical and quality difficulties,\n\n• Be the technical respondent for the area, analyze the risks, communicate them to the workshop and monitor them,\n\n• Manage tools and consumables,\n\n• Define and update indicators,\n\n• Manage and lead the various technical sessions,\n\n• Guarantee the reliability of basic workshop data and compliance with procedures,\n\n• Analyze production data and ensure the reliability of the entries in our information system,\n\n• Check the conformity of new tools and new processes,\n\n• Participate in the qualification of new products, continuous improvement actions as well as the optimization of operating methods.\n\nProfile\n\n• ES Technician diploma or diploma deemed equivalent,\n\n• First experience in the industrial field,\n\n• Knowledge of quality problem solving tools (8D, Pareto, etc.),\n\n• Ability to analyze large data,\n\n• Pronounced team spirit, attentive and autonomous,\n\n• Excellent written and oral communication,\n\n• Watchmaking experience and concept of project management: an asset,\n\n• SAP skills: an asset.\n\nConclusion\n\nWe offer you a stimulating environment, excellent working conditions, flexible working time solutions and first-rate social benefits.\n\nWe thank you for sending a complete application file (CV, cover letter, certificates and diplomas).",
-        "de": "Einführung\n\nFür unsere Produktionsabteilung suchen wir einen (M/W) Betriebstechniker, dessen Hauptaufgabe darin besteht, die verschiedenen Aktivitäten der Produktionswerkstatt – Bearbeitung und Endbearbeitung – zu koordinieren und zu überwachen. Da er in den gesamten Produktionsprozess eingebunden ist, ist er in der Lage, ein spezialisiertes multidisziplinäres Team zu integrieren und mit Supportdiensten zusammenzuarbeiten. Er beteiligt sich kollegial an der Steuerung und Förderung der Ablaufleistung hinsichtlich Qualität, Kosten und Terminen. Darüber hinaus ist er für die Schulungsprozesse der Mitarbeiter verantwortlich.\n\nVerantwortlichkeiten\n\n• Gewährleistung des ordnungsgemäßen Funktionierens und der Leistung der Produktionsmittel unter Berücksichtigung der Ziele des Sektors,\n\n• Tägliche Unterstützung der Werkstattprofis bei technischen und qualitativen Schwierigkeiten,\n\n• Seien Sie der technische Ansprechpartner für den Bereich, analysieren Sie die Risiken, kommunizieren Sie sie an die Werkstatt und überwachen Sie sie.\n\n• Werkzeuge und Verbrauchsmaterialien verwalten,\n\n• Indikatoren definieren und aktualisieren,\n\n• Verwalten und leiten Sie die verschiedenen technischen Sitzungen,\n\n• Gewährleistung der Zuverlässigkeit grundlegender Werkstattdaten und Einhaltung der Verfahren,\n\n• Produktionsdaten analysieren und die Zuverlässigkeit der Einträge in unserem Informationssystem sicherstellen,\n\n• Überprüfen Sie die Konformität neuer Tools und neuer Prozesse.\n\n• Beteiligen Sie sich an der Qualifizierung neuer Produkte, kontinuierlichen Verbesserungsmaßnahmen sowie der Optimierung von Betriebsmethoden.\n\nProfil\n\n• ES-Technikerdiplom oder gleichwertiges Diplom,\n\n• Erste Erfahrung im industriellen Bereich,\n\n• Kenntnisse über hochwertige Problemlösungstools (8D, Pareto usw.),\n\n• Fähigkeit, große Datenmengen zu analysieren,\n\n• Ausgeprägter Teamgeist, aufmerksam und eigenverantwortlich,\n\n• Hervorragende schriftliche und mündliche Kommunikation,\n\n• Erfahrung in der Uhrmacherei und Konzept des Projektmanagements: von Vorteil,\n\n• SAP-Kenntnisse: von Vorteil.\n\nFazit\n\nWir bieten Ihnen ein anregendes Umfeld, hervorragende Arbeitsbedingungen, flexible Arbeitszeitlösungen und erstklassige Sozialleistungen.\n\nWir danken Ihnen für die Zusendung Ihrer vollständigen Bewerbungsunterlagen (Lebenslauf, Anschreiben, Zeugnisse und Diplome).",
-        "fr": "Introduction\n\nPour notre division Production , nous recherchons un Technicien d'exploitation (H/F) dont la mission principale sera de coordonner et superviser les différentes activités de l’atelier de production - usinage et terminaison. Associé à l'ensemble du processus de production, il est capable d'intégrer une équipe spécialisée pluridisciplinaire et de collaborer avec les services supports. Il participe de manière collégiale au pilotage et à l'animation de la performance du flux sur les axes qualité, coûts, délais. De plus, il est garant des processus de formation des collaborateurs.\n\nResponsabilités\n\n• Garantir le bon fonctionnement et la performance des moyens de production en respectant les objectifs du secteur,\n\n• Soutenir quotidiennement les métiers de l'atelier en cas de difficulté technique et qualité,\n\n• Être le répondant technique de la zone, analyser les risques, les communiquer à l'atelier et les suivre,\n\n• Gérer les outillages et les consommables,\n\n• Définir et tenir à jour les indicateurs,\n\n• Piloter et animer les différentes séances techniques,\n\n• Garantir la fiabilité des données de base de l'atelier et le respect des procédures,\n\n• Analyser les données de production et veiller à la fiabilité des saisies de notre système d’information,\n\n• Vérifier la conformité des nouveaux outils et des nouveaux procédés,\n\n• Participer à la qualification des nouveaux produits, aux actions d’amélioration continue ainsi qu’à l’optimisation des modes opératoires.\n\nProfil\n\n• Diplôme de Technicien ES ou diplôme jugé équivalent,\n\n• Première expérience dans le domaine industriel,\n\n• Connaissance d'outils qualité de résolution de problème (8D, Pareto, etc ...),\n\n• Capacité d’analyse de données importantes,\n\n• Esprit d’équipe prononcé, à l'écoute et autonome,\n\n• Excellente communication écrite et orale,\n\n• Expérience horlogère et notion de conduite de projet : un atout,\n\n• Compétences SAP : un atout.\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes)."
-      },
-      "location": "Genève",
-      "canton": "GE",
-      "url": "https://www.carrieres-rolex.com/Rolex/job/Gen%C3%A8ve-Technicien-d'exploitation-%28HF%29-Gen%C3%A8/1365301133/",
-      "source": "Rolex Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:41:34.987Z",
-      "addressLocality": "Genève",
-      "postalCode": "1201",
-      "addressRegion": "Genève",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Luxury / Watchmaking (Manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-17T02:00:00Z",
-      "postedDate": "2026-11-17T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.carrieres-rolex.com/Rolex/job/Gen%C3%A8ve-Technicien-d'exploitation-%28HF%29-Gen%C3%A8/1365301133/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "technicien-d-exploitation-h-f-rolex-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "technicien-d-exploitation-h-f-rolex-ch"
-        ]
-      },
-      "firstSeenAt": "2026-06-24T22:40:49.255Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Genève",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:41:34.987Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "rolex-b2a99b0c59fc",
       "slug": "coordinatore-di-produzione-m-f-rolex-geneve",
       "slugByLocale": {
@@ -5176,94 +5155,6 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:41:32.305Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rolex-2c3c62eae884",
-      "slug": "gestione-gruppo-m-f-rolex-bienne-5e82a1f594",
-      "slugByLocale": {
-        "it": "gestione-gruppo-m-f-rolex-bienne-5e82a1f594",
-        "en": "group-manager-m-f-rolex-bienne-768749",
-        "de": "gruppenleiter-m-w-rolex-bienne",
-        "fr": "responsable-de-groupe-h-f-rolex-bienne"
-      },
-      "company": "Rolex",
-      "companyKey": "rolex",
-      "companyDomain": "rolex.com",
-      "title": "Responsable de groupe (H/F)",
-      "titleByLocale": {
-        "it": "Gestione gruppo (M/F)",
-        "en": "Group Manager (M/F)",
-        "de": "Gruppenleiter (M/W)",
-        "fr": "Responsable de groupe (H/F)"
-      },
-      "description": "Introduction\n\nPour notre secteur Ebauches, au sein d'un atelier de garnissage, nous recherchons un Responsable de groupe (H/F) dont la mission principale sera de conduire une équipe plusridisciplinaire de production.\n\nResponsabilités\n\n• Encadrer, en binôme, une équipe d’une cinquantaine de collaborateurs/trices en garnissage d'ébauches\n\n• Organiser l’activité quotidienne et garantir l’atteinte des objectifs de sécurité, qualité, coûts et délais\n\n• Planifier et répartir les activités selon les priorités de production\n\n• Veiller au respect des standards de sécurité, de qualité et de production\n\n• Accompagner les collaborateurs/trices au quotidien et contribuer au développement de leurs compétences\n\n• Participer aux projets d’amélioration continue de l’atelier\n\nProfil\n\n• Diplôme de Technicien ES en processus d'entreprise, ingénieur ou formation équivalente\n\n• Expérience en management et en animation d’équipe\n\n• Maîtrise des enjeux de gestion de production : planification, qualité, industrialisation, données de base et suivi de performance\n\n• Capacité à animer des groupes de travail et à conduire des démarches de résolution de problème\n\n• Connaissance des démarches et outils d’amélioration continue\n\n• Leadership dynamique et fédérateur, avec la capacité à motiver une équipe pluridisciplinaire et multiculturelle\n\n• Bon sens relationnel, écoute active et capacité à instaurer un climat de confiance\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes).",
-      "descriptionByLocale": {
-        "it": "Introduzione\n\nPer il nostro settore Ebauches, in un workshop di decorazione, stiamo cercando un Group Manager (M/F) la cui missione principale sarà quella di guidare un team di produzione più disciplinato.\n\nresponsabilità\n\n• Allenamento, in coppia, un team di circa cinquanta dipendenti nella decorazione di bozze\n\n• Organizzare l'attività quotidiana e garantire il raggiungimento degli obiettivi di sicurezza, qualità, costo e tempestività\n\n• Pianificare e assegnare attività secondo le priorità di produzione\n\n• Garantire il rispetto degli standard di sicurezza, qualità e produzione\n\n• Sostenere i dipendenti ogni giorno e contribuire allo sviluppo delle loro competenze\n\n• Partecipazione a progetti di miglioramento del workshop in corso\n\nProfilo\n\n• Diploma di tecnico ES nel processo aziendale, ingegnere o formazione equivalente\n\n• Esperienza nella gestione e nell'animazione del team\n\n• Problemi di gestione della produzione: pianificazione, qualità, industrializzazione, monitoraggio dei dati di base e delle prestazioni\n\n• Capacità di condurre gruppi di lavoro e approcci di problem solving\n\n• Conoscenza degli approcci e degli strumenti per un miglioramento continuo\n\n• leadership dinamica e unificante, con la capacità di motivare un team multidisciplinare e multiculturale\n\n• Buone relazioni, ascolto attivo e costruzione di fiducia\n\nConclusioni\n\nVi offriamo un ambiente stimolante, eccellenti condizioni di lavoro, soluzioni flessibili per il tempo di lavoro e migliori vantaggi sociali.\n\nGrazie per l'invio di un pacchetto completo di candidatura (CV, lettera di copertura, certificati e diplomi).",
-        "en": "Introduction\n\nFor our Ebauches sector, in a garnishing workshop, we are looking for a (M/F) Group Manager whose main mission will be to lead a more disciplined production team.\n\nResponsibilities\n\n• Coaching, in pairs, a team of about fifty employees in the garnishing of drafts\n\n• Organize daily activity and ensure the achievement of safety, quality, cost and timeliness objectives\n\n• Plan and allocate activities according to production priorities\n\n• Ensure compliance with safety, quality and production standards\n\n• Support employees on a daily basis and contribute to the development of their skills\n\n• Participate in ongoing workshop improvement projects\n\nProfile\n\n• Diploma of ES technician in business process, engineer or equivalent training\n\n• Experience in team management and animation\n\n• Controlling production management issues: planning, quality, industrialization, baseline data and performance monitoring\n\n• Ability to lead working groups and problem-solving approaches\n\n• Knowledge of approaches and tools for continuous improvement\n\n• Dynamic and unifying leadership, with the ability to motivate a multidisciplinary and multicultural team\n\n• Good relations, active listening and confidence building\n\nConclusion\n\nWe offer you a stimulating environment, excellent working conditions, flexible working time solutions and top social benefits.\n\nThank you for sending a complete application package (CV, cover letter, certificates and diplomas).",
-        "de": "Einleitung\n\nFür unseren Sektor Ebauches suchen wir in einer Garnierwerkstatt einen (M/W) Group Manager, dessen Hauptaufgabe es sein wird, ein disziplinierteres Produktionsteam zu führen.\n\nZuständigkeiten\n\n• Coaching, in Paaren, ein Team von etwa fünfzig Mitarbeitern in der Garnierung von Entwürfen\n\n• Organisation der täglichen Aktivitäten und Gewährleistung der Erreichung der Ziele für Sicherheit, Qualität, Kosten und Aktualität\n\n• Planung und Zuweisung von Aktivitäten nach Produktionsprioritäten\n\n• Gewährleistung der Einhaltung von Sicherheits-, Qualitäts- und Produktionsstandards\n\n• Mitarbeiter täglich unterstützen und zur Entwicklung ihrer Fähigkeiten beitragen\n\n• Teilnahme an laufenden Werkstattverbesserungsprojekten\n\nProfil\n\n• Diplom eines ES-Technikers in Geschäftsprozess, Ingenieur oder einer gleichwertigen Ausbildung\n\n• Erfahrung in Teammanagement und Animation\n\n• Steuerung von Produktionsmanagement-Themen: Planung, Qualität, Industrialisierung, Basisdaten und Leistungsüberwachung\n\n• Fähigkeit, Arbeitsgruppen und Problemlösungsansätze zu leiten\n\n• Kenntnis der Ansätze und Werkzeuge zur kontinuierlichen Verbesserung\n\n• Dynamische und vereinende Führung mit der Fähigkeit, ein multidisziplinäres und multikulturelles Team zu motivieren\n\n• Gute Beziehungen, aktives Zuhören und Vertrauensbildung\n\nSchlussfolgerung\n\nWir bieten Ihnen ein anregendes Umfeld, hervorragende Arbeitsbedingungen, flexible Arbeitszeitlösungen und Top-Sozialleistungen.\n\nVielen Dank für die Zusendung eines vollständigen Bewerbungspakets (Lebenslauf, Anschreiben, Zertifikate und Diplome).",
-        "fr": "Introduction\n\nPour notre secteur Ebauches, au sein d'un atelier de garnissage, nous recherchons un Responsable de groupe (H/F) dont la mission principale sera de conduire une équipe plusridisciplinaire de production.\n\nResponsabilités\n\n• Encadrer, en binôme, une équipe d’une cinquantaine de collaborateurs/trices en garnissage d'ébauches\n\n• Organiser l’activité quotidienne et garantir l’atteinte des objectifs de sécurité, qualité, coûts et délais\n\n• Planifier et répartir les activités selon les priorités de production\n\n• Veiller au respect des standards de sécurité, de qualité et de production\n\n• Accompagner les collaborateurs/trices au quotidien et contribuer au développement de leurs compétences\n\n• Participer aux projets d’amélioration continue de l’atelier\n\nProfil\n\n• Diplôme de Technicien ES en processus d'entreprise, ingénieur ou formation équivalente\n\n• Expérience en management et en animation d’équipe\n\n• Maîtrise des enjeux de gestion de production : planification, qualité, industrialisation, données de base et suivi de performance\n\n• Capacité à animer des groupes de travail et à conduire des démarches de résolution de problème\n\n• Connaissance des démarches et outils d’amélioration continue\n\n• Leadership dynamique et fédérateur, avec la capacité à motiver une équipe pluridisciplinaire et multiculturelle\n\n• Bon sens relationnel, écoute active et capacité à instaurer un climat de confiance\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes)."
-      },
-      "location": "Bienne",
-      "canton": "BE",
-      "url": "https://www.carrieres-rolex.com/Rolex/job/Bienne-Responsable-de-groupe-%28HF%29-Bien/1458273674/",
-      "source": "Rolex Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:41:31.774Z",
-      "addressLocality": "Bienne",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Luxury / Watchmaking (Manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-20T00:00:00Z",
-      "postedDate": "2026-11-20T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.carrieres-rolex.com/Rolex/job/Bienne-Responsable-de-groupe-%28HF%29-Bien/1458273674/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-de-groupe-h-f-rolex-ch-2",
-        "responsable-de-groupe-h-f-rolex-ch",
-        "gestione-gruppo-m-f-rolex-bienne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-de-groupe-h-f-rolex-ch-2",
-          "gestione-gruppo-m-f-rolex-bienne"
-        ],
-        "en": [
-          "responsable-de-groupe-h-f-rolex-ch-2"
-        ],
-        "de": [
-          "responsable-de-groupe-h-f-rolex-ch-2"
-        ],
-        "fr": [
-          "responsable-de-groupe-h-f-rolex-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-26T13:57:59.272Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3001",
-      "streetAddress": "Bienne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:41:31.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7540,11 +7431,26 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gestionnaire-d-atelier-h-f-rolex-ch"
+        "gestionnaire-d-atelier-h-f-rolex-ch",
+        "responsabile-del-laboratorio-m-f-rolex-geneve",
+        "workshop-manager-h-f-rolex-geneve",
+        "gestionnaire-d-atelier-m-w-d-rolex-geneve",
+        "werkstattleiter-m-w-rolex-geneve",
+        "workshop-manager-m-w-d-rolex-geneve"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-d-atelier-h-f-rolex-ch"
+          "gestionnaire-d-atelier-h-f-rolex-ch",
+          "responsabile-del-laboratorio-m-f-rolex-geneve"
+        ],
+        "en": [
+          "workshop-manager-h-f-rolex-geneve",
+          "gestionnaire-d-atelier-m-w-d-rolex-geneve"
+        ],
+        "de": [
+          "werkstattleiter-m-w-rolex-geneve",
+          "gestionnaire-d-atelier-m-w-d-rolex-geneve",
+          "workshop-manager-m-w-d-rolex-geneve"
         ]
       },
       "firstSeenAt": "2026-06-24T22:41:47.958Z",
@@ -7565,7 +7471,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T21:41:17.402Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "responsabile-del-laboratorio-m-f-rolex-geneve": "GE",
+          "gestionnaire-d-atelier-h-f-rolex-ch": "GE"
+        },
+        "en": {
+          "workshop-manager-h-f-rolex-geneve": "GE",
+          "gestionnaire-d-atelier-m-w-d-rolex-geneve": "GE"
+        },
+        "de": {
+          "werkstattleiter-m-w-rolex-geneve": "GE",
+          "gestionnaire-d-atelier-m-w-d-rolex-geneve": "GE",
+          "workshop-manager-m-w-d-rolex-geneve": "GE"
+        }
+      }
     },
     {
       "id": "rolex-64a976f0bf9e",
@@ -8098,92 +8019,6 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:41:14.180Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rolex-c0f93c46a0f8",
-      "slug": "gestione-gruppo-m-f-rolex-bienne-37b451",
-      "slugByLocale": {
-        "it": "gestione-gruppo-m-f-rolex-bienne-37b451",
-        "en": "group-manager-m-f-rolex-bienne-37b451",
-        "de": "gruppenleiter-m-w-rolex-bienne-37b451",
-        "fr": "responsable-de-groupe-h-f-rolex-bienne"
-      },
-      "company": "Rolex",
-      "companyKey": "rolex",
-      "companyDomain": "rolex.com",
-      "title": "Responsable de groupe (H/F)",
-      "titleByLocale": {
-        "it": "Gestione gruppo (M/F)",
-        "en": "Group Manager (M/F)",
-        "de": "Gruppenleiter (M/W)",
-        "fr": "Responsable de groupe (H/F)"
-      },
-      "description": "Introduction\n\nPour notre secteur Assurance Qualité Fournisseurs , nous recherchons un Responsable de groupe (H/F) dont la mission principale sera de piloter un service de méthodes de contrôle intégrant les données de base, les méthodes de contrôle et les moyens associés, ainsi que le contrôle des nouveaux produits.\n\nResponsabilités\n\n• Accompagner et fédérer une équipe composée de 20 personnes (agents de données de bases, chargés de projets, répondants méthodes et contrôleurs qualité)\n\n• Définir, piloter et prioriser les activités et les projets de l’équipe en fonction des besoins et des missions du secteur Assurance Qualité Fournisseurs\n\n• Coordonner étroitement avec les différents secteurs internes ainsi que le groupe d'externalisation tout au long du processus d'introduction des nouveaux produits, jusqu'à leur qualification\n\n• Construire dans l'objectif de la certification externe, la mise à disposition du support continu : gammes de contrôles, posages, programmes, formations adéquates, etc.\n\n• Participer activement aux projets d’amélioration continue liés aux activités internes et externes, notamment avec nos fournisseurs\n\n• Apporter un support d'expertise à la gestion qualité externe en cas de non-conformités majeurs et diagnostics associés\n\n• Assurer la veille des moyens de contrôles innovants\n\nProfil\n\n• Formation technique supérieure\n\n• Expérience confirmée en management et gestion de projets transverses\n\n• Très bonnes connaissances du domaine des méthodes de contrôle\n\n• Forte capacité d'analyse, de synthèse et force de proposition\n\n• Esprit créatif et orienté vers la performance et l’innovation\n\n• Autonomie, flexibilité et collaboration active dans le travail d’équipe\n\n• Aisance dans la communication, écoute et empathie\n\n• Leadership naturel, capacité à fédérer les équipes\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes).",
-      "descriptionByLocale": {
-        "it": "Introduzione\n\nPer il nostro settore di Assicurazione della Qualità dei Fornitori, stiamo cercando un Group Manager (M/F) la cui missione principale sarà guidare un servizio di metodi di controllo che integri dati di base, metodi di controllo e strumenti associati, oltre all'ispezione dei nuovi prodotti.\n\nResponsabilità\n\n• Supporta e unisci un team di 20 persone (agenti del database, project manager, rispondenti ai metodi e controllori di qualità)\n\n• Definire, gestire e dare priorità alle attività e ai progetti del team in base alle esigenze e alle missioni del settore dell'Assicurazione della Qualità dei Fornitori\n\n• Coordinare strettamente con vari reparti interni così come con il gruppo di outsourcing durante tutto il processo di introduzione del nuovo prodotto, fino alla qualifica\n\n• Costruire con l'obiettivo di una certificazione esterna, fornendo supporto continuo: intervalli di ispezione, installazioni, programmi, formazione adeguata, ecc.\n\n• Partecipare attivamente a progetti di miglioramento continuo legati ad attività interne ed esterne, in particolare con i nostri fornitori\n\n• Fornire supporto esperto alla gestione esterna della qualità in caso di mancate conformità gravi e diagnostica associata\n\n• Monitoraggio di metodi di controllo innovativi\n\nProfilo\n\n• Istruzione Tecnica Superiore\n\n• Esperienza comprovata nella gestione e nella gestione di progetti trasversale\n\n• Ottima conoscenza dei metodi di controllo\n\n• Solide capacità analitiche e di sintesi e proposta proattiva\n\n• Mentalità creativa e focalizzazione su performance e innovazione\n\n• Autonomia, flessibilità e collaborazione attiva nel lavoro di squadra\n\n• Facilità nella comunicazione, nell'ascolto ed empatia\n\n• Leadership naturale, capacità di unire i team\n\nConclusione\n\nTi offriamo un ambiente stimolante, ottime condizioni di lavoro, soluzioni flessibili per l'orario di lavoro e benefici sociali di altissimo livello.\n\nVi chiediamo gentilmente di inviare un fascicolo di candidatura completo (CV, lettera di presentazione, certificati e diplomi).",
-        "en": "Introduction\n\nFor our Supplier Quality Assurance sector, we are looking for a (M/F) Group Manager whose main mission will be to manage a control methods service integrating basic data, control methods and associated means, as well as the control of new products.\n\nResponsibilities\n\n• Support and unite a team of 20 people (basic data agents, project managers, methods respondents and quality controllers)\n\n• Define, manage and prioritize the team's activities and projects according to the needs and missions of the Supplier Quality Assurance sector\n\n• Coordinate closely with the different internal sectors as well as the outsourcing group throughout the process of introducing new products, until their qualification\n\n• Build with the objective of external certification, the provision of continuous support: ranges of controls, installations, programs, adequate training, etc.\n\n• Actively participate in continuous improvement projects linked to internal and external activities, particularly with our suppliers\n\n• Provide expert support to external quality management in the event of major non-conformities and associated diagnostics\n\n• Ensure monitoring of innovative control means\n\nProfile\n\n• Higher technical training\n\n• Proven experience in management and management of cross-functional projects\n\n• Very good knowledge of the field of control methods\n\n• Strong capacity for analysis, synthesis and strength of proposal\n\n• Creative spirit and oriented towards performance and innovation\n\n• Autonomy, flexibility and active collaboration in teamwork\n\n• Ease of communication, listening and empathy\n\n• Natural leadership, ability to unite teams\n\nConclusion\n\nWe offer you a stimulating environment, excellent working conditions, flexible working time solutions and first-rate social benefits.\n\nWe thank you for sending a complete application file (CV, cover letter, certificates and diplomas).",
-        "de": "Einführung\n\nFür unseren Bereich Lieferantenqualitätssicherung suchen wir einen (M/W)-Gruppenmanager, dessen Hauptaufgabe darin bestehen wird, einen Kontrollmethodendienst zu verwalten, der Basisdaten, Kontrollmethoden und zugehörige Mittel sowie die Kontrolle neuer Produkte integriert.\n\nVerantwortlichkeiten\n\n• Unterstützen und vereinen Sie ein Team von 20 Personen (Basisdatenagenten, Projektmanager, Methodenverantwortliche und Qualitätskontrolleure)\n\n• Definieren, verwalten und priorisieren Sie die Aktivitäten und Projekte des Teams entsprechend den Bedürfnissen und Aufgaben des Sektors der Lieferantenqualitätssicherung\n\n• Enge Abstimmung mit den verschiedenen internen Bereichen sowie der Outsourcing-Gruppe während des gesamten Prozesses der Einführung neuer Produkte bis zu deren Qualifizierung\n\n• Bauen mit dem Ziel der externen Zertifizierung, der Bereitstellung kontinuierlicher Unterstützung: Umfang von Kontrollen, Installationen, Programmen, angemessene Schulung usw.\n\n• Aktive Teilnahme an kontinuierlichen Verbesserungsprojekten im Zusammenhang mit internen und externen Aktivitäten, insbesondere mit unseren Lieferanten\n\n• Fachliche Unterstützung des externen Qualitätsmanagements bei schwerwiegenden Abweichungen und damit verbundenen Diagnosen\n\n• Gewährleistung der Überwachung innovativer Kontrollmittel\n\nProfil\n\n• Höhere technische Ausbildung\n\n• Nachgewiesene Erfahrung in der Leitung und Leitung funktionsübergreifender Projekte\n\n• Sehr gute Kenntnisse im Bereich der Kontrollmethoden\n\n• Starke Fähigkeit zur Analyse, Synthese und Stärke des Vorschlags\n\n• Kreativer Geist und leistungs- und innovationsorientiert\n\n• Autonomie, Flexibilität und aktive Zusammenarbeit im Team\n\n• Einfache Kommunikation, Zuhören und Einfühlungsvermögen\n\n• Natürliche Führung, Fähigkeit, Teams zu vereinen\n\nFazit\n\nWir bieten Ihnen ein anregendes Umfeld, hervorragende Arbeitsbedingungen, flexible Arbeitszeitlösungen und erstklassige Sozialleistungen.\n\nWir danken Ihnen für die Zusendung Ihrer vollständigen Bewerbungsunterlagen (Lebenslauf, Anschreiben, Zeugnisse und Diplome).",
-        "fr": "Introduction\n\nPour notre secteur Assurance Qualité Fournisseurs , nous recherchons un Responsable de groupe (H/F) dont la mission principale sera de piloter un service de méthodes de contrôle intégrant les données de base, les méthodes de contrôle et les moyens associés, ainsi que le contrôle des nouveaux produits.\n\nResponsabilités\n\n• Accompagner et fédérer une équipe composée de 20 personnes (agents de données de bases, chargés de projets, répondants méthodes et contrôleurs qualité)\n\n• Définir, piloter et prioriser les activités et les projets de l’équipe en fonction des besoins et des missions du secteur Assurance Qualité Fournisseurs\n\n• Coordonner étroitement avec les différents secteurs internes ainsi que le groupe d'externalisation tout au long du processus d'introduction des nouveaux produits, jusqu'à leur qualification\n\n• Construire dans l'objectif de la certification externe, la mise à disposition du support continu : gammes de contrôles, posages, programmes, formations adéquates, etc.\n\n• Participer activement aux projets d’amélioration continue liés aux activités internes et externes, notamment avec nos fournisseurs\n\n• Apporter un support d'expertise à la gestion qualité externe en cas de non-conformités majeurs et diagnostics associés\n\n• Assurer la veille des moyens de contrôles innovants\n\nProfil\n\n• Formation technique supérieure\n\n• Expérience confirmée en management et gestion de projets transverses\n\n• Très bonnes connaissances du domaine des méthodes de contrôle\n\n• Forte capacité d'analyse, de synthèse et force de proposition\n\n• Esprit créatif et orienté vers la performance et l’innovation\n\n• Autonomie, flexibilité et collaboration active dans le travail d’équipe\n\n• Aisance dans la communication, écoute et empathie\n\n• Leadership naturel, capacité à fédérer les équipes\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes)."
-      },
-      "location": "Bienne",
-      "canton": "BE",
-      "url": "https://www.carrieres-rolex.com/Rolex/job/Bienne-Responsable-de-groupe-%28HF%29-Bien/1458288774/",
-      "source": "Rolex Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:41:13.634Z",
-      "addressLocality": "Bienne",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Qualità",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Luxury / Watchmaking (Manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23T00:00:00Z",
-      "postedDate": "2026-11-23T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.carrieres-rolex.com/Rolex/job/Bienne-Responsable-de-groupe-%28HF%29-Bien/1458288774/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-de-groupe-h-f-rolex-ch-3",
-        "responsable-de-groupe-h-f-rolex-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-de-groupe-h-f-rolex-ch-3"
-        ],
-        "en": [
-          "responsable-de-groupe-h-f-rolex-ch-3"
-        ],
-        "de": [
-          "responsable-de-groupe-h-f-rolex-ch-3"
-        ],
-        "fr": [
-          "responsable-de-groupe-h-f-rolex-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-26T13:57:59.272Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3001",
-      "streetAddress": "Bienne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:41:13.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9764,94 +9599,6 @@
       "needsRetranslation": true
     },
     {
-      "id": "rolex-86afc805b2a6",
-      "slug": "gestione-gruppo-m-f-rolex-bienne-a026534b73",
-      "slugByLocale": {
-        "it": "gestione-gruppo-m-f-rolex-bienne-a026534b73",
-        "en": "group-manager-m-f-rolex-bienne",
-        "de": "gruppenleiter-m-w-rolex-bienne",
-        "fr": "responsable-de-groupe-h-f-rolex-bienne"
-      },
-      "company": "Rolex",
-      "companyKey": "rolex",
-      "companyDomain": "rolex.com",
-      "title": "Responsable de groupe (H/F)",
-      "titleByLocale": {
-        "it": "Gestione gruppo (M/F)",
-        "en": "Group Manager (M/F)",
-        "de": "Gruppenleiter (M/W)",
-        "fr": "Responsable de groupe (H/F)"
-      },
-      "description": "Introduction\n\nPour notre secteur Mouvements , nous recherchons un Responsable de groupe (H/F) dont la mission principale sera de manager un atelier composé de plusieurs îlots dans le domaine de l'assemblage horloger industriel.\n\nResponsabilités\n\n• Fédérer et développer une équipe multiculturelle\n\n• Ordonnancer et piloter les activités de l'atelier\n\n• Assurer la performance de l'atelier: qualité, quantité et délais\n\n• Déployer la stratégie et la culture de management définies au sein du secteur Mouvements\n\n• Etre acteur des projets d'industrialisation et d'amélioration continue\n\n• Participer à l'établissement du budget de fonctionnement et en garantir le respect\n\nProfil\n\n• Expérience confirmée dans le management de la gestion de personnel\n\n• Leadership, compétences relationnelles, excellent communicateur et motivateur\n\n• Appétence pour le travail collectif, proactivité et forte capacité de remise en question\n\n• Capacité d'analyse et de synthèse\n\n• Appétence à fédérer et à animer une équipe multiculturelle\n\n• Connaissances de l'environnement SAP et des outils MS Office\n\n• Diplôme dans le domaine de l'horlogerie ou de la microtechnique est un atout\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes).",
-      "descriptionByLocale": {
-        "it": "Introduzione\n\nPer il nostro settore Movimenti, stiamo cercando un Group Manager (M/F) la cui missione principale sarà quella di gestire un workshop composto da diverse isole nel settore dell'orologeria industriale.\n\nresponsabilità\n\n• Federare e sviluppare un team multiculturale\n\n• Ordinare e gestire le attività di workshop\n\n• Garantire le prestazioni del workshop: qualità, quantità e tempestività\n\n• Distribuire la strategia e la cultura gestionale definita nel settore dei Movimenti\n\n• Essere un giocatore di industrializzazione e progetti di miglioramento continuo\n\n• Partecipare e garantire il rispetto del bilancio operativo\n\nProfilo\n\n• Esperienza confermata nella gestione del personale\n\n• Leadership, capacità relazionali, ottimo comunicatore e motivatore\n\n• Appetenza per il lavoro collettivo, la proattività e la forte capacità di sfida\n\n• Capacità di analisi e sintesi\n\n• Capacità di federazione e guidare un team multiculturale\n\n• Conoscenza dell'ambiente SAP e degli strumenti MS Office\n\n• Il diploma in orologeria o microtecnologia è un bene\n\nConclusioni\n\nVi offriamo un ambiente stimolante, eccellenti condizioni di lavoro, soluzioni flessibili per il tempo di lavoro e migliori vantaggi sociali.\n\nGrazie per l'invio di un pacchetto completo di candidatura (CV, lettera di copertura, certificati e diplomi).",
-        "en": "Introduction\n\nFor our Movements sector, we are looking for a (M/F) Group Manager whose main mission will be to manage a workshop composed of several islands in the field of industrial watchmaking assembly.\n\nResponsibilities\n\n• Federate and develop a multicultural team\n\n• Order and manage workshop activities\n\n• Ensuring workshop performance: quality, quantity and timeliness\n\n• Deploy the strategy and management culture defined within the Movements sector\n\n• Being a player in industrialization and continuous improvement projects\n\n• Participate in and ensure compliance with the operating budget\n\nProfile\n\n• Experience confirmed in personnel management\n\n• Leadership, relationship skills, excellent communicator and motivator\n\n• Appetence for collective work, proactivity and strong capacity to challenge\n\n• Analysis and synthesis capacity\n\n• Ability to federate and lead a multicultural team\n\n• Knowledge of SAP environment and MS Office tools\n\n• Diploma in watchmaking or microtechnology is an asset\n\nConclusion\n\nWe offer you a stimulating environment, excellent working conditions, flexible working time solutions and top social benefits.\n\nThank you for sending a complete application package (CV, cover letter, certificates and diplomas).",
-        "de": "Einleitung\n\nFür unseren Uhrwerksbereich suchen wir einen (M/W) Group Manager, dessen Hauptaufgabe es sein wird, eine Werkstatt mit mehreren Inseln im Bereich der industriellen Uhrmachermontage zu leiten.\n\nZuständigkeiten\n\n• Föderieren und entwickeln Sie ein multikulturelles Team\n\n• Bestellung und Verwaltung von Workshops\n\n• Sicherstellung der Werkstattleistung: Qualität, Quantität und Aktualität\n\n• Einsatz der Strategie- und Managementkultur, die innerhalb des Bewegungssektors definiert ist\n\n• Als Akteur in Industrialisierungs- und kontinuierlichen Verbesserungsprojekten\n\n• Beteiligung an und Gewährleistung der Einhaltung des Betriebshaushalts\n\nProfil\n\n• Erfahrung im Personalmanagement bestätigt\n\n• Führung, Beziehungsfähigkeiten, exzellenter Kommunikator und Motivator\n\n• Appetit auf kollektive Arbeit, Proaktivität und starke Herausforderungsfähigkeit\n\n• Analyse- und Synthesekapazität\n\n• Fähigkeit, ein multikulturelles Team zu vereinen und zu führen\n\n• Kenntnisse der SAP-Umgebung und MS Office-Tools\n\n• Diplom in Uhrmacherei oder Mikrotechnologie ist ein Asset\n\nSchlussfolgerung\n\nWir bieten Ihnen ein anregendes Umfeld, hervorragende Arbeitsbedingungen, flexible Arbeitszeitlösungen und Top-Sozialleistungen.\n\nVielen Dank für die Zusendung eines vollständigen Bewerbungspakets (Lebenslauf, Anschreiben, Zertifikate und Diplome).",
-        "fr": "Introduction\n\nPour notre secteur Mouvements , nous recherchons un Responsable de groupe (H/F) dont la mission principale sera de manager un atelier composé de plusieurs îlots dans le domaine de l'assemblage horloger industriel.\n\nResponsabilités\n\n• Fédérer et développer une équipe multiculturelle\n\n• Ordonnancer et piloter les activités de l'atelier\n\n• Assurer la performance de l'atelier: qualité, quantité et délais\n\n• Déployer la stratégie et la culture de management définies au sein du secteur Mouvements\n\n• Etre acteur des projets d'industrialisation et d'amélioration continue\n\n• Participer à l'établissement du budget de fonctionnement et en garantir le respect\n\nProfil\n\n• Expérience confirmée dans le management de la gestion de personnel\n\n• Leadership, compétences relationnelles, excellent communicateur et motivateur\n\n• Appétence pour le travail collectif, proactivité et forte capacité de remise en question\n\n• Capacité d'analyse et de synthèse\n\n• Appétence à fédérer et à animer une équipe multiculturelle\n\n• Connaissances de l'environnement SAP et des outils MS Office\n\n• Diplôme dans le domaine de l'horlogerie ou de la microtechnique est un atout\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes)."
-      },
-      "location": "Bienne",
-      "canton": "BE",
-      "url": "https://www.carrieres-rolex.com/Rolex/job/Bienne-Responsable-de-groupe-%28HF%29-Bien/1458300674/",
-      "source": "Rolex Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:41:02.849Z",
-      "addressLocality": "Bienne",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Luxury / Watchmaking (Manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-25T00:00:00Z",
-      "postedDate": "2026-11-25T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.carrieres-rolex.com/Rolex/job/Bienne-Responsable-de-groupe-%28HF%29-Bien/1458300674/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-09-26T13:57:59.272Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3001",
-      "streetAddress": "Bienne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:41:02.849Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-de-groupe-h-f-rolex-ch-4",
-          "gestione-gruppo-m-f-rolex-bienne"
-        ],
-        "en": [
-          "responsable-de-groupe-h-f-rolex-ch-4"
-        ],
-        "de": [
-          "responsable-de-groupe-h-f-rolex-ch-4"
-        ],
-        "fr": [
-          "responsable-de-groupe-h-f-rolex-ch"
-        ]
-      },
-      "previousSlugs": [
-        "responsable-de-groupe-h-f-rolex-ch-4",
-        "responsable-de-groupe-h-f-rolex-ch",
-        "gestione-gruppo-m-f-rolex-bienne"
-      ]
-    },
-    {
       "id": "rolex-70aee8063317",
       "slug": "stage-valutare-i-modelli-di-auto-supervisione-per-il-rilevamento-visivo-rolex-bienne",
       "slugByLocale": {
@@ -11252,98 +10999,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:40:53.792Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rolex-f50450f4e641",
-      "slug": "responsabile-del-laboratorio-m-f-rolex-geneve",
-      "slugByLocale": {
-        "it": "responsabile-del-laboratorio-m-f-rolex-geneve",
-        "en": "workshop-manager-h-f-rolex-geneve",
-        "de": "werkstattleiter-m-w-rolex-geneve",
-        "fr": "gestionnaire-d-atelier-h-f-rolex-ch"
-      },
-      "company": "Rolex",
-      "companyKey": "rolex",
-      "companyDomain": "rolex.com",
-      "title": "Gestionnaire d'atelier (H/F)",
-      "titleByLocale": {
-        "it": "Responsabile del workshop (M/F)",
-        "en": "Workshop Manager (M/F)",
-        "de": "Workshop Manager (M/W)",
-        "fr": "Gestionnaire d'atelier (H/F)"
-      },
-      "description": "Introduction\n\nPour notre division Production , nous recherchons un Gestionnaire d'atelier (H/F) dont la mission principale sera de gérer l'organisation des ressources d'un atelier d'assemblage en mettant en place les actions permettant de garantir le respect des objectifs de production.\n\nResponsabilités\n\n• Renseigner et analyser les indicateurs de production, ainsi que le suivi des objectifs à court terme de l’atelier\n\n• Adapter quotidiennement l’organisation de l’atelier en fonction des aléas de production\n\n• Garantir le lien et les échanges transversaux avec les services support de la production\n\n• Participer aux séances de coordination ou les animer\n\n• Gérer l’organisation des inventaires\n\n• Mener des analyses ponctuelles et opérationnelles pour assurer le bon fonctionnement du service.\n\nProfil\n\n• Formation secondaire post-obligatoire, CFC ou équivalent, en gestion de production et/ou logistique\n\n• Expérience industrielle significative dans une fonction de gestion d’atelier de production\n\n• Maîtrise des outils informatiques (MS-Office, SAP et de suivi de production) et connaissance d’un ERP\n\n• Fort esprit d’analyse et de synthèse\n\n• Rigoureux et méthodique, avec un bon esprit d’équipe\n\n• Disponible et doté d’une très bonne capacité d’écoute et de communication.\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes).",
-      "descriptionByLocale": {
-        "it": "Introduzione\n\nPer la nostra divisione di produzione, stiamo cercando un officina manager (M/F) la cui missione principale sarà quella di gestire l'organizzazione delle risorse di un laboratorio di assemblaggio mettendo in atto le azioni per garantire che gli obiettivi di produzione siano soddisfatti.\n\nresponsabilità\n\n• Informare e analizzare gli indicatori di produzione e il monitoraggio degli obiettivi a breve termine del workshop\n\n• Adapt giornaliero l'organizzazione del workshop secondo i rischi di produzione\n\n• Garantire collegamenti transfrontalieri e scambi con i servizi di supporto alla produzione\n\n• Partecipare a sessioni di coordinamento o lead\n\n• Gestione dell'organizzazione dell'inventario\n\n• Condurre analisi ad hoc e operative per garantire il corretto funzionamento del servizio.\n\nProfilo\n\n• Formazione secondaria postobbligatoria, CFC o equivalente, nella gestione della produzione e/o logistica\n\n• Esperienza industriale significativa in una funzione di gestione del laboratorio di produzione\n\n• Mastery degli strumenti IT (MS-Office, SAP e monitoraggio della produzione) e la conoscenza di un ERP\n\n• Forte spirito analitico e di sintesi\n\n• Rigoroso e metodico, con un buon spirito di squadra\n\n• Disponibile e dotato di una capacità di ascolto e comunicazione molto buona.\n\nConclusioni\n\nVi offriamo un ambiente stimolante, eccellenti condizioni di lavoro, soluzioni flessibili per il tempo di lavoro e migliori vantaggi sociali.\n\nGrazie per l'invio di un pacchetto completo (CV, lettera di copertura, certificati e diplomi).",
-        "en": "Introduction\n\nFor our Production division, we are looking for a (M/F) workshop manager whose main mission will be to manage the organization of the resources of an assembly workshop by putting in place the actions to ensure that the production objectives are met.\n\nResponsibilities\n\n• To inform and analyse production indicators and the monitoring of the workshop's short-term objectives\n\n• Adapt daily the organisation of the workshop according to production hazards\n\n• Ensuring cross-border linkages and exchanges with production support services\n\n• Participate in or lead coordination sessions\n\n• Manage inventory organization\n\n• Conduct ad hoc and operational analyses to ensure the proper functioning of the service.\n\nProfile\n\n• Post-compulsory secondary training, CFC or equivalent, in production management and/or logistics\n\n• Significant industrial experience in a production workshop management function\n\n• Mastery of IT tools (MS-Office, SAP and production monitoring) and knowledge of an ERP\n\n• Strong analytical and synthesis spirit\n\n• Rigourous and methodical, with a good team spirit\n\n• Available and equipped with a very good listening and communication capacity.\n\nConclusion\n\nWe offer you a stimulating environment, excellent working conditions, flexible working time solutions and top social benefits.\n\nThank you for sending a complete application package (CV, cover letter, certificates and diplomas).",
-        "de": "Einleitung\n\nFür unsere Produktionsabteilung suchen wir einen (M/W)-Werkstattmanager, dessen Hauptaufgabe darin besteht, die Organisation der Ressourcen einer Montagewerkstatt zu verwalten, indem wir die Maßnahmen ergreifen, um sicherzustellen, dass die Produktionsziele erreicht werden.\n\nZuständigkeiten\n\n• Information und Analyse der Produktionsindikatoren und Überwachung der kurzfristigen Ziele des Workshops\n\n• Tägliche Anpassung der Organisation des Workshops an die Produktionsgefahren\n\n• Gewährleistung grenzüberschreitender Verbindungen und Austauschs mit Dienstleistungen zur Unterstützung der Produktion\n\n• Teilnahme an oder Leitung von Koordinierungssitzungen\n\n• Verwalten der Bestandsorganisation\n\n• Durchführung von Ad-hoc- und Betriebsanalysen, um das ordnungsgemäße Funktionieren des Dienstes zu gewährleisten.\n\nProfil\n\n• Nachobligatorische Sekundarschulung, FCKW oder gleichwertige Ausbildung in Produktionsmanagement und/oder Logistik\n\n• Bedeutende industrielle Erfahrung in einer Produktionswerkstatt Management-Funktion\n\n• Beherrschung von IT-Tools (MS-Office, SAP und Produktionsüberwachung) und Kenntnis eines ERP\n\n• Starker Analytik- und Synthesegeist\n\n• Streng und methodisch, mit einem guten Teamgeist\n\n• Verfügbar und ausgestattet mit einer sehr guten Hör- und Kommunikationskapazität.\n\nSchlussfolgerung\n\nWir bieten Ihnen ein anregendes Umfeld, hervorragende Arbeitsbedingungen, flexible Arbeitszeitlösungen und erstklassige Sozialleistungen.\n\nVielen Dank für die Zusendung eines vollständigen Bewerbungspakets (Lebenslauf, Anschreiben, Zertifikate und Diplome).",
-        "fr": "Introduction\n\nPour notre division Production , nous recherchons un Gestionnaire d'atelier (H/F) dont la mission principale sera de gérer l'organisation des ressources d'un atelier d'assemblage en mettant en place les actions permettant de garantir le respect des objectifs de production.\n\nResponsabilités\n\n• Renseigner et analyser les indicateurs de production, ainsi que le suivi des objectifs à court terme de l’atelier\n\n• Adapter quotidiennement l’organisation de l’atelier en fonction des aléas de production\n\n• Garantir le lien et les échanges transversaux avec les services support de la production\n\n• Participer aux séances de coordination ou les animer\n\n• Gérer l’organisation des inventaires\n\n• Mener des analyses ponctuelles et opérationnelles pour assurer le bon fonctionnement du service.\n\nProfil\n\n• Formation secondaire post-obligatoire, CFC ou équivalent, en gestion de production et/ou logistique\n\n• Expérience industrielle significative dans une fonction de gestion d’atelier de production\n\n• Maîtrise des outils informatiques (MS-Office, SAP et de suivi de production) et connaissance d’un ERP\n\n• Fort esprit d’analyse et de synthèse\n\n• Rigoureux et méthodique, avec un bon esprit d’équipe\n\n• Disponible et doté d’une très bonne capacité d’écoute et de communication.\n\nConclusion\n\nNous vous offrons un environnement stimulant, d’excellentes conditions de travail, des solutions de flexibilisation du temps de travail et des prestations sociales de premier ordre.\n\nNous vous remercions d'adresser un dossier de candidature complet (CV, lettre de motivation, certificats et diplômes)."
-      },
-      "location": "Genève",
-      "canton": "GE",
-      "url": "https://www.carrieres-rolex.com/Rolex/job/Gen%C3%A8ve-Gestionnaire-d'atelier-%28HF%29-Gen%C3%A8/1391839333/",
-      "source": "Rolex Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:40:53.259Z",
-      "addressLocality": "Genève",
-      "postalCode": "1201",
-      "addressRegion": "Genève",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Luxury / Watchmaking (Manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-30T02:00:00Z",
-      "postedDate": "2026-10-30T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.carrieres-rolex.com/Rolex/job/Gen%C3%A8ve-Gestionnaire-d'atelier-%28HF%29-Gen%C3%A8/1391839333/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gestionnaire-d-atelier-h-f-rolex-ch",
-        "gestionnaire-d-atelier-m-w-d-rolex-geneve",
-        "workshop-manager-m-w-d-rolex-geneve",
-        "responsabile-del-workshop-m-f-rolex-geneve",
-        "workshop-manager-m-f-rolex-geneve",
-        "workshop-manager-m-w-rolex-geneve"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gestionnaire-d-atelier-h-f-rolex-ch",
-          "responsabile-del-workshop-m-f-rolex-geneve"
-        ],
-        "en": [
-          "gestionnaire-d-atelier-m-w-d-rolex-geneve",
-          "workshop-manager-m-f-rolex-geneve"
-        ],
-        "de": [
-          "gestionnaire-d-atelier-m-w-d-rolex-geneve",
-          "workshop-manager-m-w-d-rolex-geneve",
-          "workshop-manager-m-w-rolex-geneve"
-        ]
-      },
-      "firstSeenAt": "2026-06-24T22:41:47.958Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Genève",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:40:53.259Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
     },
     {
       "id": "rolex-42ddb6cf6360",

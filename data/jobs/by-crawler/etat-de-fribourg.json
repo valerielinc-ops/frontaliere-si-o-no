@@ -335,11 +335,21 @@
       "pensumMax": 40,
       "pensum": "30-40%",
       "previousSlugs": [
-        "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+        "collaborateur-trice-scientifique-etat-de-fribourg-ch",
+        "collaboratore-scientifico-etat-de-fribourg-fribourg-94dce6",
+        "scientific-collaborator-etat-de-fribourg-fribourg-94dce6",
+        "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-94dce6"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch",
+          "collaboratore-scientifico-etat-de-fribourg-fribourg-94dce6"
+        ],
+        "en": [
+          "scientific-collaborator-etat-de-fribourg-fribourg-94dce6"
+        ],
+        "de": [
+          "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-94dce6"
         ]
       },
       "firstSeenAt": "2026-09-10T23:21:46.330Z",
@@ -361,7 +371,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T21:34:06.181Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "collaboratore-scientifico-etat-de-fribourg-fribourg-94dce6": "FR",
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch": "FR"
+        },
+        "en": {
+          "scientific-collaborator-etat-de-fribourg-fribourg-94dce6": "FR"
+        },
+        "de": {
+          "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-94dce6": "FR"
+        }
+      }
     },
     {
       "id": "etat-de-fribourg-06bfd4767d60",
@@ -637,7 +659,22 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-05T21:34:04.058Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg": "FR",
+          "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch": "FR"
+        },
+        "en": {
+          "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch-2": "FR"
+        },
+        "de": {
+          "professor-offener-rang-lehrstuhl-fur-frauengesundheit-und-exposome-etat-de-fribourg-fribourg": "FR"
+        },
+        "fr": {
+          "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch": "FR"
+        }
+      }
     },
     {
       "id": "etat-de-fribourg-109c98223bcb",
@@ -783,13 +820,15 @@
         "stagiaire-pre-heg-etat-de-fribourg-ch",
         "stagiaire-pre-heg-etat-de-fribourg-ch-2",
         "stagiaire-pre-heg-etat-de-fribourg-ch-91plyf",
-        "addestramento-pre-heg-etat-de-fribourg-fribourg-7e4a3f5cf1"
+        "addestramento-pre-heg-etat-de-fribourg-fribourg-7e4a3f5cf1",
+        "addestramento-pre-heg-etat-de-fribourg-fribourg-f30efc6d03"
       ],
       "previousSlugsByLocale": {
         "it": [
           "stagiaire-pre-heg-etat-de-fribourg-ch",
           "stagiaire-pre-heg-etat-de-fribourg-ch-2",
-          "addestramento-pre-heg-etat-de-fribourg-fribourg-7e4a3f5cf1"
+          "addestramento-pre-heg-etat-de-fribourg-fribourg-7e4a3f5cf1",
+          "addestramento-pre-heg-etat-de-fribourg-fribourg-f30efc6d03"
         ],
         "en": [
           "stagiaire-pre-heg-etat-de-fribourg-ch",
@@ -821,89 +860,19 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-05T21:34:02.644Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-fribourg-0c67734a570b",
-      "slug": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
-      "slugByLocale": {
-        "it": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
-        "en": "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch-2",
-        "de": "professor-offener-rang-lehrstuhl-fur-frauengesundheit-und-exposome-etat-de-fribourg-fribourg",
-        "fr": "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch"
-      },
-      "company": "Etat de Fribourg",
-      "companyKey": "etat-de-fribourg",
-      "companyDomain": "fr.ch",
-      "title": "Professor \"open rank\" Chair of Women's Health and Exposome",
-      "titleByLocale": {
-        "it": "Professore Open Rank Sedia della salute e dell'esposizione delle donne",
-        "en": "Professor \"open rank\" Chair of Women's Health and Exposome",
-        "de": "Professor Open Rank Chair für Frauengesundheit und Exposome",
-        "fr": "Professor \"open rank\" Chair of Women's Health and Exposome"
-      },
-      "description": "Important\n\nPlease note  : Do  not  use the \"apply\" button at the top of this page: your application will not be processed.\n\nApply electronically at: www.unifr.ch/scimed/positions\n\nFor further information, please contact Dean-SciMed@unifr.ch.\n\nQui sommes-nous?\n\nEnseignement, recherche, emplois, événements: l’Université de Fribourg est un espace d’innovations et un moteur important pour la vie économique et culturelle de la région. Elle attire des étudiant-e-s et des chercheur-euse-s en provenance de toute la Suisse et du monde entier, elle marque le quotidien de la cité bilingue de Fribourg, depuis sa fondation en 1889.\n\nHaving signed the CoARA declaration, the University of Fribourg emphasizes qualitative assessment of academic achievement.\n\nVos missions\n\nThe successful candidate will develop an internationally recognized competitive research program investigating the impact of environmental stressors (the exposome) on the prevention, pathogenesis, and clinical outcomes of female-predominant diseases. They will collaborate closely with the Hôpital Fribourgeois (HFR), the University Hospital Bern (Inselspital), the University Hospital Lausanne (CHUV) and the École Polytechnique Fédérale de Lausanne (EPFL).\n\nProfil souhaité\n\n• Qualified applicants must have an outstanding track record of successful independent experimental, epidemiological and/or clinical biomedical research, preferably in disease areas that predominantly affect women.\n\n• Significant teaching experience of human medicine at the university level is mandatory. Courses are taught in French and/or German.\n\n• The University of Fribourg is bilingual (French/German). Knowledge of the second language (level B1 oral) is expected. If this is not the case, it must be acquired within two years of taking up the position.\n\nCoordonnées des personnes de contact\n\nDean-SciMed@unifr.ch",
-      "descriptionByLocale": {
-        "it": "Importante\n\nNota: Non utilizzare il pulsante \"apply\" nella parte superiore di questa pagina: la richiesta non verrà elaborata.\n\nApplicare elettronicamente su: www.unifr.ch/scimed/positions\n\nPer ulteriori informazioni, contattare Dean-SciMed@unifr.ch.\n\nChi siamo?\n\nInsegnamento, ricerca, lavoro, eventi: L'Università di Fribourg è uno spazio per l'innovazione e un importante autista per la vita economica e culturale della regione. Attrae studenti e ricercatori provenienti da tutta la Svizzera e da tutto il mondo, segna la vita quotidiana della città bilingue di Friburgo, fin dalla sua fondazione nel 1889.\n\nDopo aver firmato la dichiarazione di CoARA, l'Università di Fribourg sottolinea la valutazione qualitativa del successo accademico.\n\nLe vostre missioni\n\nIl candidato di successo svilupperà un programma di ricerca competitivo riconosciuto a livello internazionale che indaga l'impatto degli stressanti ambientali sulla prevenzione, la patogenesi e i risultati clinici delle malattie femminili-predominanti. Collaboreranno con l'Ospedale di Friburgo (HFR), l'Ospedale Universitario di Berna (Inselspital), l'Ospedale Universitario di Losanna (CHUV) e l'École Polytechnique Fédérale de Lausanne (EPFL).\n\nProfilo desiderato\n\n• I candidati qualificati devono avere un record eccezionale di successo indipendente di ricerca sperimentale, epidemiologica e/o biomedica, preferibilmente in aree di malattia che colpiscono prevalentemente le donne.\n\n• L'esperienza didattica significativa della medicina umana a livello universitario è il mandato. Le gare sono insegnate in francese e/o tedesco.\n\n• L'Università di Fribourg è bilingue (francese/tedesco). La conoscenza della seconda lingua (livello B1 orale) è prevista. Se questo non è il caso, deve essere acquisito entro due anni dall'assunzione della posizione.\n\nInformazioni di contatto\n\nDean-SciMed@unifr.ch",
-        "en": "Important\n\nPlease note : Do not use the \"apply\" button at the top of this page: your application will not be processed.\n\nApply electronically at: www.unifr.ch/scimed/positions\n\nFor further information, please contact Dean-SciMed@unifr.ch.\n\nWho are we?\n\nTeaching, research, jobs, events: The University of Fribourg is a space for innovation and an important driver for the economic and cultural life of the region. It attracts students and researchers from all over Switzerland and from all over the world, it marks the daily life of the bilingual city of Fribourg, since its foundation in 1889.\n\nHaving signed the CoARA declaration, the University of Fribourg emphasizes qualitative assessment of academic achievement.\n\nYour missions\n\nThe successful candidate will develop an internationally recognized competitive research program investigating the impact of environmental stressors on the prevention, pathogenesis, and clinical outcomes of female-predominant diseases. They will collaborate with the Freiburg Hospital (HFR), the University Hospital Bern (Inselspital), the University Hospital Lausanne (CHUV) and the École Polytechnique Fédérale de Lausanne (EPFL).\n\nProfile desired\n\n• Qualified applicants must have an outstanding track record of successful independent experimental, epidemiological and/or clinical biomedical research, preferably in disease areas that predominantly affect women.\n\n• Meaningful teaching experience of human medicine at the university level is mandate. Races are taught in French and/or German.\n\n• The University of Fribourg is bilingual (French/German). Knowledge of the second language (level B1 oral) is expected. If this is not the case, it must be acquired within two years of taking up the position.\n\nContact details\n\nDean-SciMed@unifr.ch",
-        "de": "Wichtig\n\nBitte beachten Sie : Verwenden Sie nicht den Button \"Anwenden\" oben auf dieser Seite: Ihre Bewerbung wird nicht bearbeitet.\n\nBewerben Sie sich elektronisch unter: www.unifr.ch/scimed/positions\n\nFür weitere Informationen wenden Sie sich bitte an Dean-SciMed@unifr.ch.\n\nWer sind wir?\n\nLehre, Forschung, Jobs, Veranstaltungen: Die Universität Freiburg ist ein Innovationsraum und ein wichtiger Motor für das wirtschaftliche und kulturelle Leben der Region. Es zieht Studenten und Forscher aus der ganzen Schweiz und aus der ganzen Welt an und markiert den Alltag der zweisprachigen Stadt Freiburg seit ihrer Gründung im Jahr 1889.\n\nNach der Unterzeichnung der CoARA-Erklärung betont die Universität Freiburg die qualitative Bewertung der akademischen Leistungen.\n\nIhre Missionen\n\nDer erfolgreiche Kandidat wird ein international anerkanntes kompetitives Forschungsprogramm entwickeln, das die Auswirkungen von Umweltstressoren auf die Prävention, Pathogenese und klinischen Ergebnisse von Frauenkrankheiten untersucht. Sie werden mit dem Freiburger Krankenhaus (HFR), dem Universitätsklinikum Bern (Inselspital), dem Universitätsklinikum Lausanne (CHUV) und der École Polytechnique Fédérale de Lausanne (EPFL) zusammenarbeiten.\n\nProfil gewünscht\n\n• Qualifizierte Bewerber müssen über eine hervorragende Erfolgsbilanz in der erfolgreichen unabhängigen experimentellen, epidemiologischen und/oder klinischen biomedizinischen Forschung verfügen, vorzugsweise in Krankheitsgebieten, die vorwiegend Frauen betreffen.\n\n• Sinnvolle Lehrerfahrung der Humanmedizin auf universitärer Ebene ist Mandat. Rennen werden auf Französisch und/oder Deutsch unterrichtet.\n\n• Die Universität Freiburg ist zweisprachig (französisch/deutsch). Kenntnisse der zweiten Sprache (Level B1 oral) werden erwartet. Ist dies nicht der Fall, muss es innerhalb von zwei Jahren nach Aufnahme der Position erworben werden.\n\nKontaktangaben\n\nDean-SciMed@unifr.ch",
-        "fr": "Important\n\nPlease note : Do not use the \"apply\" button at the top of this page: your application will not be processed.\n\nApply electronically at: www.unifr.ch/scimed/positions\n\nFor further information, please contact Dean-SciMed@unifr.ch.\n\nQui sommes-nous?\n\nEnseignement, recherche, emplois, événements: l’Université de Fribourg est un espace d’innovations et un moteur important pour la vie économique et culturelle de la région. Elle attire des étudiant-e-s et des chercheur-euse-s en provenance de toute la Suisse et du monde entier, elle marque le quotidien de la cité bilingue de Fribourg, depuis sa fondation en 1889.\n\nHaving signed the CoARA declaration, the University of Fribourg emphasizes qualitative assessment of academic achievement.\n\nVos missions\n\nThe successful candidate will develop an internationally recognized competitive research program investigating the impact of environmental stressors (the exposome) on the prevention, pathogenesis, and clinical outcomes of female-predominant diseases. They will collaborate closely with the Hôpital Fribourgeois (HFR), the University Hospital Bern (Inselspital), the University Hospital Lausanne (CHUV) and the École Polytechnique Fédérale de Lausanne (EPFL).\n\nProfil souhaité\n\n• Qualified applicants must have an outstanding track record of successful independent experimental, epidemiological and/or clinical biomedical research, preferably in disease areas that predominantly affect women.\n\n• Significant teaching experience of human medicine at the university level is mandatory. Courses are taught in French and/or German.\n\n• The University of Fribourg is bilingual (French/German). Knowledge of the second language (level B1 oral) is expected. If this is not the case, it must be acquired within two years of taking up the position.\n\nCoordonnées des personnes de contact\n\nDean-SciMed@unifr.ch"
-      },
-      "location": "Fribourg",
-      "canton": "FR",
-      "url": "https://jobs.fr.ch/job/Fribourg%2C-CH-Professor-open-rank-Chair-of-Women's-Health-and-Exposome-Sari/1374210557/",
-      "source": "Etat de Fribourg Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:34:01.935Z",
-      "addressLocality": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-05T02:00:00Z",
-      "postedDate": "2026-11-05T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.fr.ch/talentcommunity/apply/1374210557/?locale=fr_FR",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Unifr-7605 Décanat de la Faculté des sciences et d",
-      "pensumMin": 90,
-      "pensumMax": 100,
-      "pensum": "90-100%",
-      "previousSlugs": [
-        "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "professor-open-rank-chair-of-women-s-health-and-exposome-etat-de-fribourg-ch"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-10-08T22:30:32.416Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "addestramento-pre-heg-etat-de-fribourg-fribourg-f30efc6d03": "FR",
+          "stagiaire-pre-heg-etat-de-fribourg-ch": "FR"
+        },
+        "en": {
+          "stagiaire-pre-heg-etat-de-fribourg-ch": "FR"
+        },
+        "de": {
+          "stagiaire-pre-heg-etat-de-fribourg-ch": "FR"
         }
-      },
-      "streetAddress": "Rue des Chanoines 17",
-      "addressRegion": "FR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T21:34:01.935Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "etat-de-fribourg-7048a8cb96ed",
@@ -1368,7 +1337,22 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:33:58.370Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "gestione-della-conoscenza-e-della-tecnologia-etat-de-fribourg-fribourg-e83111": "FR",
+          "knowledge-and-technology-transfer-manager-etat-de-fribourg-ch": "FR"
+        },
+        "en": {
+          "scientific-collaborator-etat-de-fribourg-fribourg-e83111": "FR"
+        },
+        "de": {
+          "wissens-und-technologietransfer-manager-etat-de-fribourg-fribourg": "FR"
+        },
+        "fr": {
+          "knowledge-and-technology-transfer-manager-etat-de-fribourg-ch": "FR"
+        }
+      }
     },
     {
       "id": "etat-de-fribourg-03cc21f9e4b2",
@@ -2082,88 +2066,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "etat-de-fribourg-62b745275c7d",
-      "slug": "collaboratore-scientifico-etat-de-fribourg-fribourg-94dce6",
-      "slugByLocale": {
-        "it": "collaboratore-scientifico-etat-de-fribourg-fribourg-94dce6",
-        "en": "scientific-collaborator-etat-de-fribourg-fribourg-94dce6",
-        "de": "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-94dce6",
-        "fr": "collaborateur-trice-scientifique-etat-de-fribourg-ch"
-      },
-      "company": "Etat de Fribourg",
-      "companyKey": "etat-de-fribourg",
-      "companyDomain": "fr.ch",
-      "title": "Collaborateur-trice scientifique",
-      "titleByLocale": {
-        "it": "Collaboratore scientifico",
-        "en": "Scientific Collaborator",
-        "de": "Wissenschaftlicher Mitarbeiter",
-        "fr": "Collaborateur-trice scientifique"
-      },
-      "description": "Message important\n\nLe premier entretien aura lieu en ligne les 14 ou 15 janvier 2027.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nDans le cadre de ce poste, pour le développement de la gouvernance de l’éthique de la recherche, vous serez amené-e à assumer les tâches suivantes :\n\n• Analyser la situation actuelle à l'Université de Fribourg concernant l’encadrement éthique de la recherche impliquant des êtres humains, en dehors du champ d’application de la Loi fédérale sur la recherche sur l’être humain, et dans les domaines éthiques connexes (impact sur la société, l’environnement, collaborations critiques, usage de l’IA, etc.), en tenant compte des exigences réglementaires, des attentes des organismes de financement de la recherche et des éditeurs scientifiques\n\n• Élaborer un cadre de conformité pour la recherche impliquant des êtres humains, comprenant les règlements, directives et procédures nécessaires\n\n• Concevoir un processus d'évaluation éthique des projets de recherche, incluant la création d'un ou de plusieurs comités d'éthique internes ainsi qu'un dispositif de formation à l'éthique destiné aux membres de ces comités\n\n• Évaluer les besoins à moyen et à long terme en ressources humaines et en organisation au sein des services centraux et des facultés concernés\n\n• Assurer la coordination avec les autres personnes et services responsables des exigences réglementaires dans la recherche afin d'harmoniser les réglementations et les processus développés\n\nNous offrons :\n\n• Une activité variée et intéressante au sein de la communauté scientifique et au contact direct des chercheuses et chercheurs\n\n• Des conditions de travail attractives dans un environnement dynamique et stimulant\n\n• Contrat de durée déterminée d'une année à deux ans maximum, selon le pourcentage convenu\n\nProfil souhaité\n\n• Titulaire d’un diplôme universitaire (min. de niveau Master ou titre jugé équivalent) de préférence dans les sciences humaines et sociales, un doctorat est un atout\n\n• Idéalement, une expérience professionnelle dans un poste en lien avec l'éthique de la recherche et l'éthique scientifique, en particulier dans le domaine de la recherche impliquant des êtres humains\n\n• La capacité avérée à travailler de manière indépendante et à prendre des initiatives\n\n• De la facilité à communiquer avec les différents organes institutionnels qui seront partie prenantes dans le développement du cadre de conformité\n\n• Grande motivation personnelle et flexibilité\n\n• Compétences sociales et capacité à travailler en équipe\n\n• Maîtrise de la langue française ou allemande avec de bonnes connaissances de l'autre langue et de l’anglais\n\nCoordonnées des personnes de contact\n\nDr Katja Wirth, Responsable du Service Promotion Recherche, katja.wirth@unifr.ch ou\nJulie Perriard, Juriste, julie.perriard@unifr.ch",
-      "descriptionByLocale": {
-        "it": "Messaggio importante\n\nLa prima intervista avrà luogo online il 14 o 15 gennaio 2027.\n\nPerché unirsi a noi?\n\nCi affidiamo alla complementarietà delle competenze e alla varietà delle prospettive perché è la diversità di percorsi e profili che rende lo stato di Friburgo la forza. Promuoviamo l'equilibrio della vita lavorativa e le condizioni di lavoro flessibili. Per saperne di più, segui questo link .\n\nLe vostre missioni\n\nNell'ambito di questa posizione, per lo sviluppo della governance etica della ricerca, vi verrà chiesto di:\n\n• Per analizzare l'attuale situazione all'Università di Friburgo in merito al quadro etico della ricerca che coinvolge gli esseri umani, al di fuori della portata della legge federale sulla ricerca sull'essere umano, e in settori etici correlati (impatto sulla società, l'ambiente, le collaborazioni critiche, l'uso di AI, ecc.), tenendo conto dei requisiti normativi, delle aspettative degli organismi di finanziamento della ricerca e degli editori scientifici\n\n• Sviluppare un quadro di conformità per la ricerca che coinvolge gli esseri umani, compresi i regolamenti necessari, le direttive e le procedure\n\n• Sviluppare un processo di revisione etica per progetti di ricerca, tra cui la creazione di uno o più comitati etici interni e un sistema di formazione etica per i membri di questi comitati\n\n• Valutare le risorse umane a medio e lungo termine e le esigenze organizzative all'interno dei servizi e delle facoltà centrali interessate\n\n• Coordinare con altre persone e servizi responsabili dei requisiti normativi nella ricerca per armonizzare i regolamenti e i processi sviluppati\n\nOffriamo:\n\n• Un'attività varia e interessante all'interno della comunità scientifica e un contatto diretto con i ricercatori\n\n• Condizioni di lavoro attraenti in un ambiente dinamico e stimolante\n\n• Contratto a tempo determinato da un anno a due anni massimo, secondo percentuale concordata\n\nProfilo desiderato\n\n• Un dottorato di ricerca ha una laurea (min. Livello master o equivalente) preferibilmente nelle scienze umane e sociali.\n\n• Idealmente, esperienza professionale in una posizione legata all'etica della ricerca e all'etica scientifica, in particolare nel campo della ricerca che coinvolge gli esseri umani\n\n• La comprovata capacità di lavorare in modo indipendente e prendere iniziative\n\n• La facilità di comunicazione con i vari organi istituzionali che saranno coinvolti nello sviluppo del quadro di conformità\n\n• Alta motivazione personale e flessibilità\n\n• Competenze sociali e capacità di lavorare come squadra\n\n• Mastery della lingua francese o tedesca con buona conoscenza dell'altra lingua e inglese\n\nInformazioni di contatto\n\nDr. Katja Wirth, responsabile della promozione della ricerca, katja.wirth@unifr.ch o\nJulie Perriard, Juriste, Julie.perriard@unifr.ch",
-        "en": "Important message\n\nThe first interview will take place online on 14 or 15 January 2027.\n\nWhy join us?\n\nWe rely on the complementarity of skills and the variety of perspectives because it is the diversity of paths and profiles that makes the state of Fribourg the strength. We promote work-life balance and flexible working conditions. To learn more, follow this link .\n\nYour missions\n\nAs part of this position, for the development of research ethics governance, you will be asked to:\n\n• To analyse the current situation at the University of Freiburg concerning the ethical framework for research involving human beings, outside the scope of the Federal Law on Research on Human Being, and in related ethical fields (impact on society, the environment, critical collaborations, use of AI, etc.), taking into account regulatory requirements, expectations of research funding bodies and scientific publishers\n\n• Develop a compliance framework for research involving humans, including necessary regulations, directives and procedures\n\n• Develop an ethics review process for research projects, including the creation of one or more internal ethics committees and an ethics training system for members of these committees\n\n• Assess medium- and long-term human resources and organizational needs within the central services and faculties concerned\n\n• Coordinate with other persons and services responsible for regulatory requirements in research to harmonize developed regulations and processes\n\nWe offer:\n\n• A varied and interesting activity within the scientific community and direct contact with researchers\n\n• Attractive working conditions in a dynamic and stimulating environment\n\n• Fixed-term contract from one year to two years maximum, according to percentage agreed\n\nProfile desired\n\n• A Ph.D. holds a university degree (min. Master level or equivalent) preferably in the humanities and social sciences.\n\n• Ideally, professional experience in a position related to research ethics and scientific ethics, particularly in the field of research involving human beings\n\n• The proven ability to work independently and take initiatives\n\n• The ease of communication with the various institutional bodies that will be involved in the development of the compliance framework\n\n• High personal motivation and flexibility\n\n• Social skills and ability to work as a team\n\n• Mastery of the French or German language with good knowledge of the other language and English\n\nContact details\n\nDr. Katja Wirth, Head of Research Promotion, katja.wirth@unifr.ch or\nJulie Perriard, Juriste, julie.perriard@unifr.ch",
-        "de": "Wichtige Nachricht\n\nDas erste Interview findet online am 14. oder 15. Januar 2027 statt.\n\nWarum mitmachen?\n\nWir setzen auf die Komplementarität der Fähigkeiten und die Vielfalt der Perspektiven, denn es ist die Vielfalt der Wege und Profile, die den Staat Freiburg zur Stärke macht. Wir fördern Work-Life-Balance und flexible Arbeitsbedingungen. Um mehr zu erfahren, folgen Sie diesem Link.\n\nIhre Missionen\n\nAls Teil dieser Position, für die Entwicklung der Forschung Ethik Governance, werden Sie gebeten,:\n\n• Analyse der aktuellen Situation an der Universität Freiburg in Bezug auf die ethischen Rahmenbedingungen für die Forschung am Menschen außerhalb des Anwendungsbereichs des Bundesgesetzes über die Forschung am Menschen und in verwandten ethischen Bereichen (Auswirkungen auf Gesellschaft, Umwelt, kritische Kooperationen, Einsatz von KI usw.) unter Berücksichtigung regulatorischer Anforderungen, Erwartungen von Forschungsfördereinrichtungen und wissenschaftlichen Verlagen\n\n• Entwicklung eines Compliance-Rahmens für die Forschung an Menschen, einschließlich der erforderlichen Vorschriften, Richtlinien und Verfahren\n\n• Entwicklung eines Ethik-Review-Prozesses für Forschungsprojekte, einschließlich der Einrichtung einer oder mehrerer interner Ethikkommissionen und eines Ethik-Trainingssystems für Mitglieder dieser Ausschüsse\n\n• Bewertung mittel- und langfristiger personeller und organisatorischer Bedürfnisse innerhalb der betroffenen zentralen Dienste und Fakultäten\n\n• Koordination mit anderen Personen und Diensten, die für regulatorische Anforderungen in der Forschung verantwortlich sind, um entwickelte Vorschriften und Prozesse zu harmonisieren\n\nWir bieten:\n\n• Eine abwechslungsreiche und interessante Tätigkeit innerhalb der wissenschaftlichen Gemeinschaft und direkter Kontakt mit Forschern\n\n• Attraktive Arbeitsbedingungen in einem dynamischen und anregenden Umfeld\n\n• Befristeter Vertrag von einem Jahr bis maximal zwei Jahre, je nach vereinbartem Prozentsatz\n\nProfil gewünscht\n\n• Ein Ph.D. hält einen Universitätsabschluss (min.) Master-Level oder gleichwertig) vorzugsweise in den Geistes- und Sozialwissenschaften.\n\n• Idealerweise Berufserfahrung in einer Position im Zusammenhang mit Forschungsethik und wissenschaftlicher Ethik, insbesondere im Bereich der Forschung mit Menschen\n\n• Die nachgewiesene Fähigkeit, unabhängig zu arbeiten und Initiativen zu ergreifen\n\n• Die einfache Kommunikation mit den verschiedenen institutionellen Gremien, die an der Entwicklung des Compliance-Rahmens beteiligt sein werden\n\n• Hohe persönliche Motivation und Flexibilität\n\n• Soziale Fähigkeiten und Fähigkeit, als Team zu arbeiten\n\n• Beherrschung der französischen oder deutschen Sprache mit guten Kenntnissen der anderen Sprache und Englisch\n\nKontaktangaben\n\nDr. Katja Wirth, Leiterin der Forschungsförderung, katja.wirth@unifr.ch oder\nJulie Perriard, Juriste, julie.perriard@unifr.ch",
-        "fr": "Message important\n\nLe premier entretien aura lieu en ligne les 14 ou 15 janvier 2027.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nDans le cadre de ce poste, pour le développement de la gouvernance de l’éthique de la recherche, vous serez amené-e à assumer les tâches suivantes :\n\n• Analyser la situation actuelle à l'Université de Fribourg concernant l’encadrement éthique de la recherche impliquant des êtres humains, en dehors du champ d’application de la Loi fédérale sur la recherche sur l’être humain, et dans les domaines éthiques connexes (impact sur la société, l’environnement, collaborations critiques, usage de l’IA, etc.), en tenant compte des exigences réglementaires, des attentes des organismes de financement de la recherche et des éditeurs scientifiques\n\n• Élaborer un cadre de conformité pour la recherche impliquant des êtres humains, comprenant les règlements, directives et procédures nécessaires\n\n• Concevoir un processus d'évaluation éthique des projets de recherche, incluant la création d'un ou de plusieurs comités d'éthique internes ainsi qu'un dispositif de formation à l'éthique destiné aux membres de ces comités\n\n• Évaluer les besoins à moyen et à long terme en ressources humaines et en organisation au sein des services centraux et des facultés concernés\n\n• Assurer la coordination avec les autres personnes et services responsables des exigences réglementaires dans la recherche afin d'harmoniser les réglementations et les processus développés\n\nNous offrons :\n\n• Une activité variée et intéressante au sein de la communauté scientifique et au contact direct des chercheuses et chercheurs\n\n• Des conditions de travail attractives dans un environnement dynamique et stimulant\n\n• Contrat de durée déterminée d'une année à deux ans maximum, selon le pourcentage convenu\n\nProfil souhaité\n\n• Titulaire d’un diplôme universitaire (min. de niveau Master ou titre jugé équivalent) de préférence dans les sciences humaines et sociales, un doctorat est un atout\n\n• Idéalement, une expérience professionnelle dans un poste en lien avec l'éthique de la recherche et l'éthique scientifique, en particulier dans le domaine de la recherche impliquant des êtres humains\n\n• La capacité avérée à travailler de manière indépendante et à prendre des initiatives\n\n• De la facilité à communiquer avec les différents organes institutionnels qui seront partie prenantes dans le développement du cadre de conformité\n\n• Grande motivation personnelle et flexibilité\n\n• Compétences sociales et capacité à travailler en équipe\n\n• Maîtrise de la langue française ou allemande avec de bonnes connaissances de l'autre langue et de l’anglais\n\nCoordonnées des personnes de contact\n\nDr Katja Wirth, Responsable du Service Promotion Recherche, katja.wirth@unifr.ch ou\nJulie Perriard, Juriste, julie.perriard@unifr.ch"
-      },
-      "location": "Fribourg",
-      "canton": "FR",
-      "url": "https://jobs.fr.ch/job/Fribourg%2C-CH-Collaborateur-trice-scientifique-Sari/1377272857/",
-      "source": "Etat de Fribourg Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:33:52.068Z",
-      "addressLocality": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-11T00:00:00Z",
-      "postedDate": "2026-11-11T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.fr.ch/talentcommunity/apply/1377272857/?locale=fr_FR",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Unifr-2114 Service Promotion Recherche",
-      "pensumMin": 50,
-      "pensumMax": 80,
-      "pensum": "50-80%",
-      "previousSlugs": [
-        "collaborateur-trice-scientifique-etat-de-fribourg-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-10T23:21:46.330Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Rue des Chanoines 17",
-      "addressRegion": "FR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:33:52.068Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
-    },
-    {
       "id": "etat-de-fribourg-2d7b5164e9be",
       "slug": "assistente-scientifico-al-settore-romano-dell-epochia-e-dell-antichita-tardiva-etat-de-fribourg-fribourg",
       "slugByLocale": {
@@ -2250,88 +2152,6 @@
       "validThrough": "2027-02-09T21:33:51.372Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
-    },
-    {
-      "id": "etat-de-fribourg-336f7c47a9eb",
-      "slug": "gestione-della-conoscenza-e-della-tecnologia-etat-de-fribourg-fribourg-e83111",
-      "slugByLocale": {
-        "it": "gestione-della-conoscenza-e-della-tecnologia-etat-de-fribourg-fribourg-e83111",
-        "en": "scientific-collaborator-etat-de-fribourg-fribourg-e83111",
-        "de": "wissens-und-technologietransfer-manager-etat-de-fribourg-fribourg",
-        "fr": "knowledge-and-technology-transfer-manager-etat-de-fribourg-ch"
-      },
-      "company": "Etat de Fribourg",
-      "companyKey": "etat-de-fribourg",
-      "companyDomain": "fr.ch",
-      "title": "Knowledge and Technology Transfer Manager",
-      "titleByLocale": {
-        "it": "Gestione del trasferimento di conoscenza e tecnologia",
-        "en": "Knowledge and Technology Transfer Manager",
-        "de": "Wissens- und Technologietransfer Manager",
-        "fr": "Knowledge and Technology Transfer Manager"
-      },
-      "description": "Qui sommes-nous?\n\nEnseignement, recherche, emplois, événements: l’Université de Fribourg est un espace d’innovations et un moteur important pour la vie économique et culturelle de la région. Elle attire des étudiant-e-s et des chercheur-euse-s en provenance de toute la Suisse et du monde entier, elle marque le quotidien de la cité bilingue de Fribourg, depuis sa fondation en 1889.\n\nThe Knowledge and Technology Transfer Service of the University of Fribourg supports researchers in industry collaborations, the protection and commercialization of research results, and the creation of spin-offs.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nThe position covers responsibilities currently associated with intellectual property and licensing.\n\n• Evaluate inventions for patent protection and commercialization\n\n• Advise researchers on IP protection strategies\n\n• Conduct prior-art searches and patentability analyses\n\n• Assess novelty, inventive step and patentable subject matter\n\n• Identify the essential technical features of inventions and contribute to initial patent claims\n\n• Coordinate patent applications with researchers and external patent attorneys\n\n• Identify licensing and valorization partners\n\n• Negotiate and manage license, research and collaboration agreements\n\n• Manage intellectual property and support early-stage spin-offs\n\n• Provide guidance and training to researchers on IP, commercialization, and industry engagement.\n\n• Build and maintain relationships with industry partners, innovation ecosystem stakeholders, and investors.\n\nWhat we offer\n\nA varied and international working environment at the intersection of science, intellectual property and business. Flexible working hours, possibility of remote work, continuing education and good work-life balance.\n\nTwo-year fixed-term contract, renewable.\n\nProfil souhaité\n\n• You have a PhD in natural sciences, engineering or related discipline, in-depth practical understanding of intellectual property, including prior-art searches and patentability analyses, drafting initial patent claims and further development in collaboration with patent attorneys\n\n• Minimum 3-5 years of experience in technology evaluation, licensing and technology transfer in academia, industry, a startup company or a patent law firm\n\n• You are proactive, analytical, independent and comfortable working with researchers, companies and legal specialists. Strong organizational and project management abilities are your strengths\n\n• You have excellent communication stakeholder management skills and a professional command of English and either French or German\n\nCoordonnées des personnes de contact\n\nDr. Valeria Mozzetti Rohrseitz\nHead of Knowledge and Technology Transfer\nValeria.mozzetti@unifr.ch",
-      "descriptionByLocale": {
-        "it": "Chi siamo?\n\nInsegnamento, ricerca, lavoro, eventi: L'Università di Fribourg è uno spazio per l'innovazione e un importante autista per la vita economica e culturale della regione. Attrae studenti e ricercatori provenienti da tutta la Svizzera e da tutto il mondo, segna la vita quotidiana della città bilingue di Friburgo, fin dalla sua fondazione nel 1889.\n\nThe Knowledge and Technology Transfer Service of the University of Fribourg supporta i ricercatori nelle collaborazioni industriali, nella protezione e nella commercializzazione dei risultati della ricerca e nella creazione di spin-off.\n\nPerché unirsi a noi?\n\nCi affidiamo alla complementarietà delle competenze e alla varietà delle prospettive perché è la diversità di percorsi e profili che rende lo stato di Friburgo la forza. Promuoviamo l'equilibrio della vita lavorativa e le condizioni di lavoro flessibili. Per saperne di più, segui questo link .\n\nLe vostre missioni\n\nLa posizione copre le responsabilità attualmente associate alla proprietà intellettuale e alle licenze.\n\n• Valutare le invenzioni per la protezione dei brevetti e la commercializzazione\n\n• Consigliare i ricercatori alle strategie di protezione IP\n\n• Condurre ricerche e analisi di brevettabilità\n\n• Valuta la novità, il passo inventivo e la materia brevettabile\n\n• Identificare le caratteristiche tecniche essenziali delle invenzioni e contribuire a richieste di brevetti iniziali\n\n• Coordinare le domande di brevetto con i ricercatori e gli avvocati di brevetti esterni\n\n• Partner di licenza e valorizzazione dell'identità\n\n• Negoziare e gestire accordi di licenza, ricerca e collaborazione\n\n• Gestione della proprietà intellettuale e supporto agli spin-off del primo stadio\n\n• Fornire guida e formazione ai ricercatori su IP, marketing e impegno del settore.\n\n• Costruire e mantenere le relazioni con i partner del settore, gli stakeholder dell'ecosistema dell'innovazione e gli investitori.\n\nCosa offriamo\n\nUn ambiente di lavoro vario e internazionale all'incrocio tra scienza, proprietà intellettuale e affari. Ore lavorative flessibili, possibilità di lavoro a distanza, formazione continua e buon equilibrio di vita lavorativa.\n\nContratto a tempo determinato di due anni, rinnovabile.\n\nProfilo desiderato\n\n• Hai un dottorato di ricerca in scienze naturali, ingegneria o disciplina correlata, una profonda comprensione pratica della proprietà intellettuale, tra cui ricerche pre-art e analisi di brevettabilità, la bozza iniziale di richieste di brevetti e ulteriore sviluppo in collaborazione con avvocati di brevetto\n\n• Minimo 3-5 anni di esperienza nella valutazione della tecnologia, nelle licenze e nel trasferimento tecnologico nell'istruzione, nell'industria, in una società di startup o in una società di diritto brevetti\n\n• Siete proattivi, analitici, indipendenti e confortevoli lavorando con ricercatori, aziende e specialisti legali. Forte capacità organizzative e di project management sono la vostra forza\n\n• Hai eccellenti capacità di gestione dei supporti di comunicazione e un comando professionale di inglese e francese o tedesco\n\nInformazioni di contatto\n\nDr. Valeria Mozzetti Rohrseitz\nResponsabile della conoscenza e del trasferimento tecnologico\nValeria.mozzetti@unifr.ch",
-        "en": "Who are we?\n\nTeaching, research, jobs, events: The University of Fribourg is a space for innovation and an important driver for the economic and cultural life of the region. It attracts students and researchers from all over Switzerland and from all over the world, it marks the daily life of the bilingual city of Fribourg, since its foundation in 1889.\n\nThe Knowledge and Technology Transfer Service of the University of Fribourg supports researchers in industry collaborations, the protection and commercialization of research results, and the creation of spin-offs.\n\nWhy join us?\n\nWe rely on the complementarity of skills and the variety of perspectives because it is the diversity of paths and profiles that makes the state of Fribourg the strength. We promote work-life balance and flexible working conditions. To learn more, follow this link .\n\nYour missions\n\nThe position covers responsibilities currently associated with intellectual property and licensing.\n\n• Evaluate inventions for patent protection and commercialization\n\n• Advise researchers on IP protection strategies\n\n• Conduct prior-art searches and patentability analyses\n\n• Assess novelty, inventive step and patentable subject matter\n\n• Identify the essential technical features of inventions and contribute to initial patent claims\n\n• Coordinate patent applications with researchers and external patent attorneys\n\n• Identity licensing and valorization partners\n\n• Negotiate and manage license, research and collaboration agreements\n\n• Intellectual property management and support early-stage spin-offs\n\n• Provide guidance and training to researchers on IP, marketing, and industry engagement.\n\n• Build and maintain relationships with industry partners, innovation ecosystem stakeholders, and investors.\n\nWhat we offer\n\nA varied and international working environment at the intersection of science, intellectual property and business. Flexible working hours, possibility of remote work, continuing education and good work-life balance.\n\nTwo-year fixed-term contract, renewable.\n\nProfile desired\n\n• You have a PhD in natural sciences, engineering or related discipline, in-depth practical understanding of intellectual property, including prior-art searches and patentability analyses, initial draft patent claims and further development in collaboration with patent attorneys\n\n• Minimum 3-5 years of experience in technology evaluation, licensing and technology transfer in education, industry, a startup company or a patent law firm\n\n• You are proactive, analytical, independent and comfortable working with researchers, companies and legal specialists. Strong organizational and project management capacities are your strength\n\n• You have excellent communication holder management skills and a professional command of English and either French or German\n\nContact details\n\nDr. Valeria Mozzetti Rohrseitz\nHead of Knowledge and Technology Transfer\nValeria.mozzetti@unifr.ch",
-        "de": "Wer sind wir?\n\nLehre, Forschung, Jobs, Veranstaltungen: Die Universität Freiburg ist ein Innovationsraum und ein wichtiger Motor für das wirtschaftliche und kulturelle Leben der Region. Es zieht Studenten und Forscher aus der ganzen Schweiz und aus der ganzen Welt an und markiert den Alltag der zweisprachigen Stadt Freiburg seit ihrer Gründung im Jahr 1889.\n\nDer Wissens- und Technologietransferdienst der Universität Freiburg unterstützt Forschende bei Industriekooperationen, dem Schutz und der Kommerzialisierung von Forschungsergebnissen und der Gründung von Spin-offs.\n\nWarum mitmachen?\n\nWir setzen auf die Komplementarität der Fähigkeiten und die Vielfalt der Perspektiven, denn es ist die Vielfalt der Wege und Profile, die den Staat Freiburg zur Stärke macht. Wir fördern Work-Life-Balance und flexible Arbeitsbedingungen. Um mehr zu erfahren, folgen Sie diesem Link.\n\nIhre Missionen\n\nDie Position umfasst Verantwortlichkeiten, die derzeit mit geistigem Eigentum und Lizenzierung verbunden sind.\n\n• Bewerten von Erfindungen für Patentschutz und Kommerzialisierung\n\n• Beratung von Forschern zu IP-Schutzstrategien\n\n• Durchführung von Recherchen und Patentierbarkeitsanalysen nach dem Stand der Technik\n\n• Bewertung der Neuheit, der erfinderischen Tätigkeit und des patentierbaren Gegenstands\n\n• Identifizieren Sie die wesentlichen technischen Merkmale von Erfindungen und tragen Sie zu ersten Patentansprüchen bei\n\n• Koordination von Patentanmeldungen mit Forschern und externen Patentanwälten\n\n• Identitätslizenzierung und Valorisierungspartner\n\n• Verhandeln und Verwalten von Lizenz-, Forschungs- und Kooperationsvereinbarungen\n\n• Intellectual Property Management und Unterstützung von Frühphasen-Spin-offs\n\n• Bereitstellung von Anleitung und Schulung für Forscher zu IP, Marketing und Branchenengagement.\n\n• Aufbau und Pflege von Beziehungen zu Industriepartnern, Interessengruppen von Innovationsökosystemen und Investoren.\n\nWas wir bieten\n\nEin abwechslungsreiches und internationales Arbeitsumfeld an der Schnittstelle von Wissenschaft, geistigem Eigentum und Wirtschaft. Flexible Arbeitszeiten, Möglichkeit der Fernarbeit, Weiterbildung und gute Work-Life-Balance.\n\nZweijährige befristete Verträge, verlängerbar.\n\nProfil gewünscht\n\n• Sie haben einen Doktortitel in Naturwissenschaften, Ingenieurwissenschaften oder verwandten Disziplinen, ein vertieftes praktisches Verständnis des geistigen Eigentums, einschließlich Recherchen und Patentierbarkeitsanalysen nach dem Stand der Technik, erste Patentansprüche und Weiterentwicklung in Zusammenarbeit mit Patentanwälten\n\n• Mindestens 3-5 Jahre Erfahrung in Technologiebewertung, Lizenzierung und Technologietransfer in Bildung, Industrie, einem Startup-Unternehmen oder einer Patentanwaltskanzlei\n\n• Sie arbeiten proaktiv, analytisch, unabhängig und komfortabel mit Forschern, Unternehmen und Rechtsexperten zusammen. Starke Organisations- und Projektmanagement-Kapazitäten sind Ihre Stärke\n\n• Sie haben ausgezeichnete Kommunikation Inhaber Management-Fähigkeiten und eine professionelle Beherrschung der englischen und Französisch oder Deutsch\n\nKontaktangaben\n\nDr. Valeria Mozzetti Rohrseitz\nLeiter Wissens- und Technologietransfer\nValeria.mozzetti@unifr.ch",
-        "fr": "Qui sommes-nous?\n\nEnseignement, recherche, emplois, événements: l’Université de Fribourg est un espace d’innovations et un moteur important pour la vie économique et culturelle de la région. Elle attire des étudiant-e-s et des chercheur-euse-s en provenance de toute la Suisse et du monde entier, elle marque le quotidien de la cité bilingue de Fribourg, depuis sa fondation en 1889.\n\nThe Knowledge and Technology Transfer Service of the University of Fribourg supports researchers in industry collaborations, the protection and commercialization of research results, and the creation of spin-offs.\n\nPourquoi nous rejoindre ?\n\nNous misons sur la complémentarité des compétences et la variété des perspectives car c’est la diversité des parcours et des profils qui fait la force de l’Etat de Fribourg. Nous favorisons la conciliation vie professionnelle et vie privée et les conditions de travail flexibles. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nThe position covers responsibilities currently associated with intellectual property and licensing.\n\n• Evaluate inventions for patent protection and commercialization\n\n• Advise researchers on IP protection strategies\n\n• Conduct prior-art searches and patentability analyses\n\n• Assess novelty, inventive step and patentable subject matter\n\n• Identify the essential technical features of inventions and contribute to initial patent claims\n\n• Coordinate patent applications with researchers and external patent attorneys\n\n• Identify licensing and valorization partners\n\n• Negotiate and manage license, research and collaboration agreements\n\n• Manage intellectual property and support early-stage spin-offs\n\n• Provide guidance and training to researchers on IP, commercialization, and industry engagement.\n\n• Build and maintain relationships with industry partners, innovation ecosystem stakeholders, and investors.\n\nWhat we offer\n\nA varied and international working environment at the intersection of science, intellectual property and business. Flexible working hours, possibility of remote work, continuing education and good work-life balance.\n\nTwo-year fixed-term contract, renewable.\n\nProfil souhaité\n\n• You have a PhD in natural sciences, engineering or related discipline, in-depth practical understanding of intellectual property, including prior-art searches and patentability analyses, drafting initial patent claims and further development in collaboration with patent attorneys\n\n• Minimum 3-5 years of experience in technology evaluation, licensing and technology transfer in academia, industry, a startup company or a patent law firm\n\n• You are proactive, analytical, independent and comfortable working with researchers, companies and legal specialists. Strong organizational and project management abilities are your strengths\n\n• You have excellent communication stakeholder management skills and a professional command of English and either French or German\n\nCoordonnées des personnes de contact\n\nDr. Valeria Mozzetti Rohrseitz\nHead of Knowledge and Technology Transfer\nValeria.mozzetti@unifr.ch"
-      },
-      "location": "Fribourg",
-      "canton": "FR",
-      "url": "https://jobs.fr.ch/job/Fribourg%2C-CH-Knowledge-and-Technology-Transfer-Manager-Sari/1377251557/",
-      "source": "Etat de Fribourg Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:33:50.605Z",
-      "addressLocality": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-11T00:00:00Z",
-      "postedDate": "2026-11-11T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.fr.ch/talentcommunity/apply/1377251557/?locale=fr_FR",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Unifr-2126 Transfert du savoir et des technologies",
-      "pensumMin": 70,
-      "pensumMax": 100,
-      "pensum": "70-100%",
-      "previousSlugs": [
-        "knowledge-and-technology-transfer-manager-etat-de-fribourg-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "knowledge-and-technology-transfer-manager-etat-de-fribourg-ch"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-09-10T23:21:46.330Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Rue des Chanoines 17",
-      "addressRegion": "FR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:33:50.605Z",
-      "validThroughSource": "last-observed-window"
     },
     {
       "id": "etat-de-fribourg-068f9ef0ad4d",
@@ -4631,95 +4451,6 @@
       "validThrough": "2027-02-16T21:33:30.672Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
-    },
-    {
-      "id": "etat-de-fribourg-fc5a8c4c06fb",
-      "slug": "addestramento-pre-heg-etat-de-fribourg-fribourg-f30efc6d03",
-      "slugByLocale": {
-        "it": "addestramento-pre-heg-etat-de-fribourg-fribourg-f30efc6d03",
-        "en": "pre-heg-trainee-etat-de-fribourg-fribourg",
-        "de": "pre-heg-trainee-etat-de-fribourg-fribourg",
-        "fr": "stagiaire-pre-heg-etat-de-fribourg-ch"
-      },
-      "company": "Etat de Fribourg",
-      "companyKey": "etat-de-fribourg",
-      "companyDomain": "fr.ch",
-      "title": "Stagiaire pré-HEG",
-      "titleByLocale": {
-        "it": "Addestramento pre-HEG",
-        "en": "Pre-HEG trainee",
-        "de": "Pre-HEG-Trainee",
-        "fr": "Stagiaire pré-HEG"
-      },
-      "description": "Qui sommes-nous?\n\nLa Préfecture de la Sarine offre des prestations de proximité, notamment dans le domaine des permis de construire, des recours administratifs, du pénal, des manifestations publiques et des autorisations diverses.\n\nPourquoi nous rejoindre ?\n\nL'Etat-employeur encourage la conciliation vie professionnelle et vie privée et offre un environnement et des conditions de travail attractifs à ses collaborateurs-trice-s.  Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nNous vous proposons de découvrir l'administration publique et son fonctionnement au travers d'un poste dans la gestion administrative des manifestations et des établissements publics du district de la Sarine. Vous serez amené-e à effectuer les tâches suivantes :\n\n• Traitement administratif des manifestations\n\n• Gestion des demandes de patentes pour les établissements publics\n\n• Organisation de séances de coordination\n\n• Rédaction de courriers relatifs au secteur\n\n• Permanence téléphonique\n\n• Diverses tâches administratives en lien avec le secteur\n\nProfil souhaité\n\n• Maturité gymnasiale\n\n• Maîtrise des outils informatiques MSOffice\n\n• Autonome, résistant-e au stress, flexible et appréciant le contact avec les administrés\n\n• Maîtrise de la langue française avec de bonnes connaissances de la langue allemande\n\nCoordonnées des personnes de contact\n\nChristophe Savoy, Collaborateur administratif supérieur, christophe.savoy01@fr.ch, T +41 26 305 22 29",
-      "descriptionByLocale": {
-        "it": "Chi siamo?\n\nLa Prefettura di Sarine offre servizi comunitari, tra cui permessi di costruzione, rimedi amministrativi, procedimenti penali, manifestazioni pubbliche e vari permessi.\n\nPerché unirsi a noi?\n\nIl datore di lavoro di Stato incoraggia la riconciliazione tra lavoro e vita privata e offre un ambiente di lavoro attraente e condizioni di lavoro ai suoi dipendenti. Per saperne di più, segui questo link .\n\nLe vostre missioni\n\nProponiamo di scoprire l'amministrazione pubblica e il suo funzionamento attraverso una posizione nella gestione amministrativa delle manifestazioni e degli stabilimenti pubblici del distretto di Sarine. Sarà necessario eseguire le seguenti attività:\n\n• Trattamento amministrativo degli eventi\n\n• Gestione delle domande di licenze per le istituzioni pubbliche\n\n• Organizzazione delle riunioni di coordinamento\n\n• Scrivere lettere relative al settore\n\n• Permanenza telefonica\n\n• Vari compiti amministrativi relativi al settore\n\nProfilo desiderato\n\n• Ginnastica\n\n• Mastery degli strumenti informatici di MSOffice\n\n• Contatto autonomo, resistente allo stress, flessibile e accattivante con i pazienti\n\n• Masterizzazione della lingua francese con buona conoscenza della lingua tedesca\n\nInformazioni di contatto\n\nChristophe Savoy, Senior Administration Collaborator, christophe.savoy01@en.ch, T +41 26 305 22 29",
-        "en": "Who are we?\n\nThe Sarine Prefecture offers community services, including building permits, administrative remedies, criminal proceedings, public demonstrations and various permits.\n\nWhy join us?\n\nThe State-employer encourages reconciliation between work and private life and offers an attractive working environment and working conditions to its employees. To learn more, follow this link .\n\nYour missions\n\nWe propose to discover the public administration and its functioning through a position in the administrative management of the demonstrations and public establishments of the district of Sarine. You will be required to perform the following tasks:\n\n• Administrative treatment of events\n\n• Management of applications for licences for public institutions\n\n• Organization of coordination meetings\n\n• Writing sector-related letters\n\n• Telephone permanence\n\n• Various administrative tasks related to the sector\n\nProfile desired\n\n• Gymnastics\n\n• Mastery of MSOffice computer tools\n\n• Autonomous, stress-resistant, flexible and appreciating contact with patients\n\n• Mastery of the French language with good knowledge of the German language\n\nContact details\n\nChristophe Savoy, Senior Administrative Collaborator, christophe.savoy01@en.ch, T +41 26 305 22 29",
-        "de": "Wer sind wir?\n\nDie Präfektur Sarine bietet Gemeinschaftsdienste an, darunter Baugenehmigungen, Verwaltungsbehelfe, Strafverfahren, öffentliche Demonstrationen und verschiedene Genehmigungen.\n\nWarum mitmachen?\n\nDer staatliche Arbeitgeber fördert die Vereinbarkeit von Beruf und Privatleben und bietet seinen Mitarbeitern ein attraktives Arbeitsumfeld und Arbeitsbedingungen. Um mehr zu erfahren, folgen Sie diesem Link.\n\nIhre Missionen\n\nWir schlagen vor, die öffentliche Verwaltung und ihre Funktionsweise durch eine Position in der Verwaltung der Demonstrationen und öffentlichen Einrichtungen des Bezirks Sarine zu entdecken. Sie müssen die folgenden Aufgaben ausführen:\n\n• Administrative Behandlung von Ereignissen\n\n• Verwaltung von Lizenzanträgen für öffentliche Einrichtungen\n\n• Organisation von Koordinierungssitzungen\n\n• Schreiben von sektorbezogenen Briefen\n\n• Dauerhaftigkeit der Telefone\n\n• Verschiedene Verwaltungsaufgaben im Zusammenhang mit dem Sektor\n\nProfil gewünscht\n\n• Gymnastik\n\n• Beherrschung von MSOffice Computer-Tools\n\n• Autonomer, stressresistenter, flexibler und wertschätzender Kontakt zu Patienten\n\n• Beherrschung der französischen Sprache mit guten Kenntnissen der deutschen Sprache\n\nKontaktangaben\n\nChristophe Savoy, Senior Administrative Collaborator, christophe.savoy01@en.ch, T +41 26 305 22 29",
-        "fr": "Qui sommes-nous?\n\nLa Préfecture de la Sarine offre des prestations de proximité, notamment dans le domaine des permis de construire, des recours administratifs, du pénal, des manifestations publiques et des autorisations diverses.\n\nPourquoi nous rejoindre ?\n\nL'Etat-employeur encourage la conciliation vie professionnelle et vie privée et offre un environnement et des conditions de travail attractifs à ses collaborateurs-trice-s. Pour en savoir plus, suivez ce lien .\n\nVos missions\n\nNous vous proposons de découvrir l'administration publique et son fonctionnement au travers d'un poste dans la gestion administrative des manifestations et des établissements publics du district de la Sarine. Vous serez amené-e à effectuer les tâches suivantes :\n\n• Traitement administratif des manifestations\n\n• Gestion des demandes de patentes pour les établissements publics\n\n• Organisation de séances de coordination\n\n• Rédaction de courriers relatifs au secteur\n\n• Permanence téléphonique\n\n• Diverses tâches administratives en lien avec le secteur\n\nProfil souhaité\n\n• Maturité gymnasiale\n\n• Maîtrise des outils informatiques MSOffice\n\n• Autonome, résistant-e au stress, flexible et appréciant le contact avec les administrés\n\n• Maîtrise de la langue française avec de bonnes connaissances de la langue allemande\n\nCoordonnées des personnes de contact\n\nChristophe Savoy, Collaborateur administratif supérieur, christophe.savoy01@fr.ch, T +41 26 305 22 29"
-      },
-      "location": "Fribourg",
-      "canton": "FR",
-      "url": "https://jobs.fr.ch/job/Fribourg%2C-CH-Stagiaire-pr%C3%A9-HEG-Sari/1377794357/",
-      "source": "Etat de Fribourg Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:33:29.972Z",
-      "addressLocality": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-18T00:00:00Z",
-      "postedDate": "2026-11-18T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.fr.ch/talentcommunity/apply/1377794357/?locale=fr_FR",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Préfecture de la Sarine",
-      "pensumMin": 90,
-      "pensumMax": 100,
-      "pensum": "90-100%",
-      "previousSlugs": [
-        "stagiaire-pre-heg-etat-de-fribourg-ch",
-        "addestramento-pre-heg-etat-de-fribourg-fribourg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "stagiaire-pre-heg-etat-de-fribourg-ch",
-          "addestramento-pre-heg-etat-de-fribourg-fribourg"
-        ],
-        "en": [
-          "stagiaire-pre-heg-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "stagiaire-pre-heg-etat-de-fribourg-ch"
-        ]
-      },
-      "firstSeenAt": "2026-07-10T12:09:14.180Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Rue des Chanoines 17",
-      "addressRegion": "FR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T21:33:29.972Z",
-      "validThroughSource": "last-observed-window"
     },
     {
       "id": "etat-de-fribourg-73ddfe603b9a",
@@ -8768,11 +8499,28 @@
       "pensumMax": 100,
       "pensum": "80-100%",
       "previousSlugs": [
-        "professor-in-microbiology-etat-de-fribourg-ch"
+        "professor-in-microbiology-etat-de-fribourg-ch",
+        "professore-in-microbiologia-etat-de-fribourg-fribourg",
+        "professor-in-microbiology-etat-de-fribourg-ch-2",
+        "professor-in-microb-etat-de-fribourg-fribourg",
+        "professor-fur-mikrobiologie-etat-de-fribourg-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "professor-in-microbiology-etat-de-fribourg-ch",
+          "professore-in-microbiologia-etat-de-fribourg-fribourg",
+          "professor-in-microbiology-etat-de-fribourg-ch-2"
+        ],
+        "en": [
+          "professor-in-microb-etat-de-fribourg-fribourg",
           "professor-in-microbiology-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "professor-fur-mikrobiologie-etat-de-fribourg-fribourg"
+        ],
+        "fr": [
+          "professor-in-microbiology-etat-de-fribourg-ch",
+          "professor-in-microbiology-etat-de-fribourg-ch-2"
         ]
       },
       "firstSeenAt": "2026-10-30T09:42:16.280Z",
@@ -8793,7 +8541,25 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T21:32:54.813Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "professore-in-microbiologia-etat-de-fribourg-fribourg": "FR",
+          "professor-in-microbiology-etat-de-fribourg-ch": "FR",
+          "professor-in-microbiology-etat-de-fribourg-ch-2": "FR"
+        },
+        "en": {
+          "professor-in-microb-etat-de-fribourg-fribourg": "FR",
+          "professor-in-microbiology-etat-de-fribourg-ch": "FR"
+        },
+        "de": {
+          "professor-fur-mikrobiologie-etat-de-fribourg-fribourg": "FR"
+        },
+        "fr": {
+          "professor-in-microbiology-etat-de-fribourg-ch": "FR",
+          "professor-in-microbiology-etat-de-fribourg-ch-2": "FR"
+        }
+      }
     },
     {
       "id": "etat-de-fribourg-015618f4e9b2",
@@ -8967,103 +8733,6 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T21:32:53.410Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-fribourg-77b37f953ea3",
-      "slug": "professore-in-microbiologia-etat-de-fribourg-fribourg",
-      "slugByLocale": {
-        "it": "professore-in-microbiologia-etat-de-fribourg-fribourg",
-        "en": "professor-in-microb-etat-de-fribourg-fribourg",
-        "de": "professor-fur-mikrobiologie-etat-de-fribourg-fribourg",
-        "fr": "professor-in-microbiology-etat-de-fribourg-ch"
-      },
-      "company": "Etat de Fribourg",
-      "companyKey": "etat-de-fribourg",
-      "companyDomain": "fr.ch",
-      "title": "Professor in Microbiology",
-      "titleByLocale": {
-        "it": "Professore in Microbiologia",
-        "en": "Professor in Microb-",
-        "de": "Professor für Mikrobiologie",
-        "fr": "Professor in Microbiology"
-      },
-      "description": "Important\n\nPlease note  : Do  not  use the \"apply\" button at the top of this page: your application will not be processed.\n\nApply electronically at: www.unifr.ch/scimed/positions\n\nFor further information, please contact Dean-SciMed@unifr.ch.\n\nQui sommes-nous?\n\nEnseignement, recherche, emplois, événements: l’Université de Fribourg est un espace d’innovations et un moteur important pour la vie économique et culturelle de la région. Elle attire des étudiant-e-s et des chercheur-euse-s en provenance de toute la Suisse et du monde entier, elle marque le quotidien de la cité bilingue de Fribourg, depuis sa fondation en 1889.\n\nHaving signed the CoARA declaration, the University of Fribourg emphasizes qualitative assessment of academic achievement.\n\nVos missions\n\nThe candidate will teach microbiology, with a (bio)medical focus at the Bachelor level to students of Medicine and Biomedical Sciences and contribute to the Master program of the University.\n\nProfil souhaité\n\n• Qualified applicants must have an outstanding track record of research in the field of microbiology that is relevant for human health, human disease and medical sciences.\n\n• The successful candidate, MD or PhD, will develop an internationally recognized competitive research program sustained by external funding. Relevant teaching experience at university level is expected.\n\n• The University of Fribourg is bilingual, French and German. Courses are generally taught in French or German, with some master’s courses taught in English. Administrative languages are German and French. The ideal candidate is expected to speak French or /and German and English. Knowledge of the second language, French or German, (level B1 oral) is expected. If this is not the case, it must be acquired within two years of taking up the position.\n\nCoordonnées des personnes de contact\n\nProf. Michael Walch, Dean of the Faculty of Science and Medicine University of Fribourg, dean-scimed@unifr.ch",
-      "descriptionByLocale": {
-        "it": "Importante\n\nNota: Non utilizzare il pulsante \"apply\" nella parte superiore di questa pagina: la richiesta non verrà elaborata.\n\nApplicare elettronicamente su: www.unifr.ch/scimed/positions\n\nPer ulteriori informazioni, rivolgersi a Dean-SciMed@unifr.ch.\n\nChi siamo?\n\nInsegnamento, ricerca, lavoro, eventi: L'Università di Fribourg è un'area di innovazione e un importante autista per la vita economica e culturale della regione. Attrae studenti e ricercatori provenienti da tutta la Svizzera e il mondo, segna la vita quotidiana della città bilingue di Friburgo, fin dalla sua fondazione nel 1889.\n\nDopo aver firmato la dichiarazione di CoARA, l'Università di Fribourg sottolinea la valutazione qualitativa del successo accademico.\n\nLe vostre missioni\n\nIl candidato insegnerà la microbiologia, con un (bio)medical focus a livello Bachelor agli studenti di Medicina e Scienze Biomediche e contribuire al programma Master dell'Università.\n\nProfilo desiderato\n\n• I candidati qualificati devono avere un record eccezionale di ricerca nel campo della microbiologia che è rilevante per la salute umana, la malattia umana e le scienze mediche.\n\n• Il candidato di successo, MD o PhD, svilupperà un programma di ricerca competitivo riconosciuto a livello internazionale supportato da finanziamenti esterni. Si prevede un'esperienza di insegnamento a livello universitario.\n\n• L'Università di Fribourg è bilingue, francese e tedesco. Le razze sono generalmente insegnate in francese o in tedesco, con alcune lingue amministrative master sono tedesco e francese. Si prevede che il candidato ideale parli francese o tedesco e inglese. La conoscenza della seconda lingua, francese o tedesco, è prevista. Se questo non è il caso, deve essere acquisito entro due anni dall'assunzione della posizione.\n\nInformazioni di contatto\n\nProf. Michael Walch, Decano della Facoltà di Scienze e Medicina Università di Friburgo, dean-scimed@unifr.ch",
-        "en": "Important\n\nPlease note : Do not use the \"apply\" button at the top of this page: your application will not be processed.\n\nApply electronically at: www.unifr.ch/scimed/positions\n\nFor further information, please contact Dean-SciMed@unifr.ch.\n\nWho are we?\n\nTeaching, research, jobs, events: The University of Fribourg is an area of innovation and an important driver for the economic and cultural life of the region. It attracts students and researchers from all over Switzerland and the world, it marks the daily life of the bilingual city of Fribourg, since its foundation in 1889.\n\nHaving signed the CoARA declaration, the University of Fribourg emphasizes qualitative assessment of academic achievement.\n\nYour missions\n\nThe candidate will teach microbiology, with a (bio)medical focus at the Bachelor level to students of Medicine and Biomedical Sciences and contribute to the Master program of the University.\n\nProfile desired\n\n• Qualified applicants must have an outstanding track record of research in the field of microbiology that is relevant for human health, human disease and medical sciences.\n\n• The successful candidate, MD or PhD, will develop an internationally recognized competitive research program supported by external funding. Reporting teaching experience at university level is expected.\n\n• The University of Fribourg is bilingual, French and German. Races are generally taught in French or German, with some master Administrative languages are German and French. The ideal candidate is expected to speak French or /and German and English. Knowledge of the second language, French or German, is expected. If this is not the case, it must be acquired within two years of taking up the position.\n\nContact details\n\nProf. Michael Walch, Dean of the Faculty of Science and Medicine University of Fribourg, dean-scimed@unifr.ch",
-        "de": "Wichtig\n\nBitte beachten Sie : Verwenden Sie nicht den Button \"Anwenden\" oben auf dieser Seite: Ihre Bewerbung wird nicht bearbeitet.\n\nBewerben Sie sich elektronisch unter: www.unifr.ch/scimed/positionen\n\nFür weitere Informationen kontaktieren Sie bitte Dean-SciMed@unifr.ch.\n\nWer sind wir?\n\nLehre, Forschung, Arbeitsplätze, Veranstaltungen: Die Universität Freiburg ist Innovationsraum und wichtiger Motor für das wirtschaftliche und kulturelle Leben der Region. Es zieht Studenten und Forscher aus der ganzen Schweiz und der Welt an und markiert den Alltag der zweisprachigen Stadt Freiburg seit ihrer Gründung im Jahr 1889.\n\nNach der Unterzeichnung der CoARA-Erklärung betont die Universität Freiburg die qualitative Bewertung der akademischen Leistungen.\n\nIhre Missionen\n\nDer Kandidat wird Mikrobiologie mit einem (bio)medizinischen Schwerpunkt auf Bachelor-Ebene für Studierende der Medizin und Biomedizinischen Wissenschaften unterrichten und zum Master-Programm der Universität beitragen.\n\nProfil gewünscht\n\n• Qualifizierte Bewerber müssen über eine hervorragende Erfolgsbilanz in der Forschung auf dem Gebiet der Mikrobiologie verfügen, die für die menschliche Gesundheit, die menschliche Krankheit und die medizinischen Wissenschaften relevant ist.\n\n• Der erfolgreiche Kandidat, MD oder PhD, wird ein international anerkanntes wettbewerbsfähiges Forschungsprogramm entwickeln, das durch externe Finanzierung unterstützt wird. Es wird erwartet, dass über Lehrerfahrungen auf universitärer Ebene berichtet wird.\n\n• Die Universität Freiburg ist zweisprachig, französisch und deutsch. Rassen werden in der Regel auf Französisch oder Deutsch unterrichtet, wobei einige Verwaltungssprachen Deutsch und Französisch sind. Es wird erwartet, dass der ideale Kandidat Französisch oder / und Deutsch und Englisch spricht. Kenntnisse der zweiten Sprache, Französisch oder Deutsch, werden erwartet. Ist dies nicht der Fall, muss es innerhalb von zwei Jahren nach Aufnahme der Position erworben werden.\n\nKontaktdaten\n\nProf. Michael Walch, Dekan der Fakultät für Naturwissenschaften und Medizin Universität Freiburg, dean-scimed@unifr.ch",
-        "fr": "Important\n\nPlease note : Do not use the \"apply\" button at the top of this page: your application will not be processed.\n\nApply electronically at: www.unifr.ch/scimed/positions\n\nFor further information, please contact Dean-SciMed@unifr.ch.\n\nQui sommes-nous?\n\nEnseignement, recherche, emplois, événements: l’Université de Fribourg est un espace d’innovations et un moteur important pour la vie économique et culturelle de la région. Elle attire des étudiant-e-s et des chercheur-euse-s en provenance de toute la Suisse et du monde entier, elle marque le quotidien de la cité bilingue de Fribourg, depuis sa fondation en 1889.\n\nHaving signed the CoARA declaration, the University of Fribourg emphasizes qualitative assessment of academic achievement.\n\nVos missions\n\nThe candidate will teach microbiology, with a (bio)medical focus at the Bachelor level to students of Medicine and Biomedical Sciences and contribute to the Master program of the University.\n\nProfil souhaité\n\n• Qualified applicants must have an outstanding track record of research in the field of microbiology that is relevant for human health, human disease and medical sciences.\n\n• The successful candidate, MD or PhD, will develop an internationally recognized competitive research program sustained by external funding. Relevant teaching experience at university level is expected.\n\n• The University of Fribourg is bilingual, French and German. Courses are generally taught in French or German, with some master’s courses taught in English. Administrative languages are German and French. The ideal candidate is expected to speak French or /and German and English. Knowledge of the second language, French or German, (level B1 oral) is expected. If this is not the case, it must be acquired within two years of taking up the position.\n\nCoordonnées des personnes de contact\n\nProf. Michael Walch, Dean of the Faculty of Science and Medicine University of Fribourg, dean-scimed@unifr.ch"
-      },
-      "location": "Fribourg",
-      "canton": "FR",
-      "url": "https://jobs.fr.ch/job/Fribourg%2C-CH-Professor-in-Microbiology-Sari/1376052157/",
-      "source": "Etat de Fribourg Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:32:52.687Z",
-      "addressLocality": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-28T00:00:00Z",
-      "postedDate": "2026-10-28T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.fr.ch/talentcommunity/apply/1376052157/?locale=fr_FR",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Unifr-7641 Médecine 3ème année",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80-100%",
-      "previousSlugs": [
-        "professor-in-microbiology-etat-de-fribourg-ch",
-        "professore-in-microbiologia-etat-de-fribourg-fribourg-b6b9a3",
-        "professor-in-microbiology-etat-de-fribourg-ch-2",
-        "professeur-de-microbiologie-etat-de-fribourg-fribourg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "professor-in-microbiology-etat-de-fribourg-ch",
-          "professore-in-microbiologia-etat-de-fribourg-fribourg-b6b9a3",
-          "professor-in-microbiology-etat-de-fribourg-ch-2"
-        ],
-        "en": [
-          "professor-in-microbiology-etat-de-fribourg-ch",
-          "professor-in-microbiology-etat-de-fribourg-ch-2"
-        ],
-        "de": [
-          "professor-in-microbiology-etat-de-fribourg-ch"
-        ],
-        "fr": [
-          "professeur-de-microbiologie-etat-de-fribourg-fribourg",
-          "professor-in-microbiology-etat-de-fribourg-ch-2"
-        ]
-      },
-      "firstSeenAt": "2026-10-30T09:42:17.668Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Rue des Chanoines 17",
-      "addressRegion": "FR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:32:52.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
