@@ -642,7 +642,7 @@ describe('gate sul conio — pin sul sorgente', () => {
     // I daily del sito portano anche Sources del corpus (#9443): lo step del sito
     // dichiara il repository gemello in cui risolverle, con il token del corpus.
     expect(wf).toContain('GATE_ALT_PR_REPO: nanakokyobashi-rgb/frontaliere-articles');
-    expect(wf).toContain('GATE_ALT_PR_TOKEN: ${{ env.GITHUB_PAT_NANAKO }}');
+    expect(wf).toContain('GATE_ALT_PR_TOKEN: ${{ steps.corpus_pause.outputs.paused != \'true\' && (env.GITHUB_PAT_NANAKO || env.GITHUB_PAT) || \'\' }}');
   });
 
   it('PIN: un summary non scrivibile non cambia il verdetto dopo le scritture', () => {

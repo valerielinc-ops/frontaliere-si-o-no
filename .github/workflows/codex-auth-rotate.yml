@@ -143,7 +143,7 @@ jobs:
           paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
           targets="$(CORPUS_ACCOUNT_PAUSED="$paused" node --input-type=module -e "import { filterCorpusTargets } from './scripts/ci/lib/corpus-account-pause.mjs'; console.log(filterCorpusTargets(process.env.RAW_TARGETS, process.env.CORPUS_ACCOUNT_PAUSED === 'true'))")"
           if [ "$paused" = 'true' ]; then
-            echo '::notice::Corpus account paused: CODEX_AUTH_JSON rotation excludes nanakokyobashi-rgb/frontaliere-articles; the site source target remains active.'
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. CODEX_AUTH_JSON rotation keeps only the site source target.'
           fi
           if [ -z "$targets" ]; then
             echo '::error::Corpus pause removed every requested Codex rotation target; the mandatory site source target is missing.'

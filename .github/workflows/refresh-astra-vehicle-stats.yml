@@ -51,6 +51,15 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. ASTRA article dispatches are skipped; the site dataset refresh and summary remain active.'
+          fi
+
       - name: Prepare Firebase credentials
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
@@ -65,15 +74,9 @@ jobs:
       - name: Load secrets from Remote Config
         run: node scripts/load-rc-env.mjs
 
-      - name: Check corpus account pause
-        id: corpus_pause
-        run: |
-          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
-          echo "paused=$paused" >> "$GITHUB_OUTPUT"
-          if [ "$paused" = 'true' ]; then
-            echo '::notice::Corpus account paused: ASTRA article dispatches are skipped; the site dataset refresh and summary remain active.'
-            echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
-          fi
+      - name: Clear corpus token while calls are paused
+        if: steps.corpus_pause.outputs.paused == 'true'
+        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
 
       - name: Refresh ASTRA datasets
         id: refresh

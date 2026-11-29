@@ -135,8 +135,7 @@ jobs:
           paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
           if [ "$paused" = 'true' ]; then
-            echo '::notice::Corpus account paused: article corpus pull, provenance reads and publisher recovery are skipped; site-only replay jobs remain active.'
-            echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Article corpus pull, provenance reads and publisher recovery are skipped; site-only replay jobs remain active.'
           fi
 
       # Pull the corpus loads the chunker, which imports the lockfile-pinned
@@ -248,7 +247,7 @@ jobs:
           exit 1
 
       - name: Prepare Firebase credentials for PR publishing
-        if: inputs.dry_run != true && inputs.dry_run != 'true' && steps.corpus_pause.outputs.paused != 'true'
+        if: inputs.dry_run != true && inputs.dry_run != 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -260,10 +259,14 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Load publishing credentials from Remote Config
-        if: inputs.dry_run != true && inputs.dry_run != 'true' && steps.corpus_pause.outputs.paused != 'true'
+        if: inputs.dry_run != true && inputs.dry_run != 'true'
         run: |
           test -f scripts/load-rc-env.mjs
           node scripts/load-rc-env.mjs
+
+      - name: Clear corpus token while calls are paused
+        if: steps.corpus_pause.outputs.paused == 'true'
+        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
 
       # The corpus, not just the published surface. pull-articles-api.mjs brings
       # in the sitemaps, feeds and ticker — everything a MACHINE reads — and
@@ -310,7 +313,7 @@ jobs:
           set -euo pipefail
           reason=''
           if [ "${CORPUS_ACCOUNT_PAUSED:-false}" = 'true' ]; then
-            reason='corpus account pause is active; no corpus snapshot was read or committed'
+            reason='corpus repository temporarily unavailable; corpus calls are paused; no corpus snapshot was read or committed'
             echo "::notice::${reason}"
           elif [ "${EFFECTIVE_DRY_RUN:-}" = 'true' ]; then
             reason='dry-run requested'
@@ -380,13 +383,13 @@ jobs:
           # block". YAML strips the block indent uniformly, so the shell — and
           # the issue — see flush-left markdown.
           DESC=$(cat <<EOF
-          This sync committed nothing. Either the corpus and published HTTP artifacts could not agree on one upstream commit after bounded retries (background: \`scripts/lib/articles-sync-pin.mjs\` and \`scripts/lib/articles-sync-retry.mjs\`), or the run was an explicit dry-run. The reason below says which.
+          This sync committed nothing.
 
           **Reason:** ${GATE_REASON:-}${SURFACE_REASON:+ | ${SURFACE_REASON}}
 
           **Run:** ${RUN_URL}
 
-          One occurrence self-heals on the next \`articles-published\` dispatch and is not worth an issue. This one is open because the condition survived three consecutive runs, so the likely causes are structural: nanako's Pages/CDN surface is serving a manifest naming a commit that is no longer on the mirror's \`main\` (force-push, or a stale Pages deploy), or the mirror has stopped receiving pushes altogether. Start from \`publish-api.yml\` on nanakokyobashi-rgb/frontaliere-articles.
+          The corpus repository is temporarily unavailable, so corpus calls are paused. No corpus snapshot was read or committed in this run.
 
           While this is open the site keeps serving the last consistent pair — the sitemaps are stale, not wrong.
           EOF
@@ -1145,7 +1148,7 @@ jobs:
       # second, more confusing cause helps nobody. The mode this exists for is a
       # job that is otherwise entirely green.
       - name: Assert the pulled corpus actually reached main
-        if: github.event.inputs.dry_run != 'true' && steps.gate.outputs.skipped != 'true' && steps.commit.outputs.published-via-pr != 'true'
+        if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true' && steps.corpus_pause.outputs.paused != 'true'
         env:
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
@@ -1157,7 +1160,7 @@ jobs:
       # already published through the stable branch and must leave this guard
       # to the push-triggered replay.
       - name: Assert the refresh snapshot was committed
-        if: github.event.inputs.dry_run != 'true' && steps.gate.outputs.skipped != 'true' && steps.commit.outputs.published-via-pr != 'true'
+        if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true' && steps.corpus_pause.outputs.paused != 'true'
         env:
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
@@ -1168,7 +1171,7 @@ jobs:
       # the pull was not silently discarded; the push-triggered replay proves
       # the same snapshot reached main after the required PR check.
       - name: Assert the non-preview sync snapshot was committed
-        if: github.event.inputs.dry_run != 'true' && steps.gate.outputs.skipped != 'true'
+        if: github.event.inputs.dry_run != 'true' && steps.corpus_pause.outputs.paused != 'true'
         env:
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
@@ -1591,7 +1594,7 @@ jobs:
           paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
           if [ "$paused" = 'true' ]; then
-            echo '::notice::Corpus account paused: discovery article snapshot pull and PR are skipped.'
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Discovery article snapshot pull and PR are skipped.'
           fi
 
       - name: Install snapshot publisher dependencies
@@ -1673,7 +1676,7 @@ jobs:
         run: |
           {
             echo '### Discovery article snapshot'
-            echo "- Corpus account paused: \`${{ steps.corpus_pause.outputs.paused || 'false' }}\`"
+            echo "- Corpus calls paused: \`${{ steps.corpus_pause.outputs.paused || 'false' }}\`"
             echo "- Legacy branch clean: \`${{ steps.legacy_branch.outputs.clean || 'not checked' }}\`"
             echo "- Writer status: \`${{ steps.snapshot.outputs.status || 'not run' }}\`"
             echo "- Snapshot changed: \`${{ steps.snapshot.outputs.changed || 'false' }}\`"

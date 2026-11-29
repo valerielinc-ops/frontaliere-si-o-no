@@ -99,6 +99,15 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. BFS corpus probe, article dispatch and related issue mutations are skipped; Firestore refresh remains active.'
+          fi
+
       - name: Prepare Firebase credentials
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
@@ -117,15 +126,9 @@ jobs:
         # $GITHUB_ENV, quindi ogni step successivo le vede come variabili d'ambiente.
         run: node scripts/load-rc-env.mjs
 
-      - name: Check corpus account pause
-        id: corpus_pause
-        run: |
-          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
-          echo "paused=$paused" >> "$GITHUB_OUTPUT"
-          if [ "$paused" = 'true' ]; then
-            echo '::notice::Corpus account paused: BFS corpus probe, article dispatch and related issue mutations are skipped; Firestore refresh remains active.'
-            echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
-          fi
+      - name: Clear corpus token while calls are paused
+        if: steps.corpus_pause.outputs.paused == 'true'
+        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
 
       # App installation token = primary dispatch identity (App tokens re-trigger
       # workflows like generate-article; GITHUB_TOKEN would not, anti-recursion).

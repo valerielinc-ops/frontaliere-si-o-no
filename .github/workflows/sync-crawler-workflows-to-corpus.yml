@@ -53,7 +53,7 @@ jobs:
           paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
           if [ "$paused" = 'true' ]; then
-            echo '::notice::Corpus account paused: crawler workflow transport to Nanako is skipped; checkout remains green.'
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Crawler workflow transport is skipped; checkout remains green.'
           fi
 
       - name: Deliver generated crawler workflows through a corpus PR

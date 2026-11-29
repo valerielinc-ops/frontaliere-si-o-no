@@ -18,10 +18,17 @@ type Step = {
   if?: string;
   run?: string;
   env?: Record<string, string>;
+  with?: Record<string, string>;
 };
 
 type Workflow = {
   jobs?: Record<string, { steps?: Step[]; env?: Record<string, string> }>;
+};
+
+type WorkflowContract = {
+  file: string;
+  corpus: { job: string; names: string[]; unguarded?: string[] };
+  site?: Array<{ job: string; names: string[] }>;
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,12 +48,78 @@ function findStep(relativePath: string, jobId: string, name: string): Step {
   return step;
 }
 
-const workflowContracts = [
+function stepPosition(relativePath: string, jobId: string, name: string): number {
+  const { document } = readWorkflow(relativePath);
+  const position = document.jobs?.[jobId]?.steps?.findIndex((step) => step.name === name) ?? -1;
+  expect(position, `${relativePath} / ${jobId} / ${name}`).toBeGreaterThanOrEqual(0);
+  return position;
+}
+
+function stripOuterParentheses(value: string): string {
+  let expression = value;
+  let changed = true;
+  while (changed && expression.startsWith('(') && expression.endsWith(')')) {
+    changed = false;
+    let depth = 0;
+    let closesBeforeEnd = false;
+    for (let index = 0; index < expression.length; index += 1) {
+      if (expression[index] === '(') depth += 1;
+      if (expression[index] === ')') depth -= 1;
+      if (depth === 0 && index < expression.length - 1) {
+        closesBeforeEnd = true;
+        break;
+      }
+    }
+    if (!closesBeforeEnd && depth === 0) {
+      expression = expression.slice(1, -1).trim();
+      changed = true;
+    }
+  }
+  return expression;
+}
+
+function normalizeIfWhenPauseIsFalse(value: unknown): string {
+  let expression = String(value ?? 'success()').trim();
+  expression = expression
+    .replace(/steps\.corpus_pause\.outputs\.paused\s*!=\s*'true'/gu, 'true')
+    .replace(/steps\.corpus_pause\.outputs\.paused\s*==\s*'true'/gu, 'false')
+    .replace(/\(\s*true\s*\)/gu, 'true')
+    .replace(/\s*&&\s*true\b/gu, '')
+    .replace(/\btrue\s*&&\s*/gu, '')
+    .replace(/\s+/gu, ' ')
+    .trim();
+  expression = stripOuterParentheses(expression);
+  return expression === '' || expression === 'true' ? 'success()' : expression;
+}
+
+function originWorkflow(relativePath: string): Workflow {
+  const result = spawnSync('git', ['show', `origin/main:${relativePath}`], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  expect(result.status, `git show origin/main:${relativePath}`).toBe(0);
+  return YAML.parse(result.stdout) as Workflow;
+}
+
+function stepOccurrences(steps: Step[]): Map<string, Step> {
+  const occurrences = new Map<string, number>();
+  const indexed = new Map<string, Step>();
+  for (const step of steps) {
+    const base = step.id ? `id:${step.id}` : `name:${step.name ?? ''}`;
+    const occurrence = occurrences.get(base) ?? 0;
+    occurrences.set(base, occurrence + 1);
+    indexed.set(`${base}#${occurrence}`, step);
+  }
+  return indexed;
+}
+
+const workflowContracts: WorkflowContract[] = [
   {
     file: '.github/workflows/close-recovered-failure-issues.yml',
     corpus: {
       job: 'reconcile',
-      names: [
+      names: [],
+      unguarded: [
         'Prepare Firebase credentials for cross-repo reads',
         'Load cross-repo token from Remote Config',
         'Close recovered failure issues',
@@ -58,10 +131,12 @@ const workflowContracts = [
     corpus: {
       job: 'decompose',
       names: [
-        'Prepare Firebase credentials for corpus routing',
-        'Load corpus routing credentials from Remote Config',
         'Snapshot corpus for child routing (zero-Claude)',
         'Check decompose child routing (zero-Claude)',
+      ],
+      unguarded: [
+        'Prepare Firebase credentials for corpus routing',
+        'Load corpus routing credentials from Remote Config',
       ],
     },
     site: [{ job: 'decompose', names: ['Run Codex Luna Max decompose'] }],
@@ -82,15 +157,18 @@ const workflowContracts = [
         'Prepare Firebase credentials for stale-manifest recovery',
         'Load publisher recovery credentials from Remote Config',
         'Request bounded publisher recovery for stale manifest',
+        'Audit corpus manifest',
+        'Record canonical L0 evidence',
       ],
     },
-    site: [{ job: 'audit', names: ['Audit corpus manifest', 'Record canonical L0 evidence'] }],
+    site: [],
   },
   {
     file: '.github/workflows/needs-human-sweep.yml',
     corpus: {
       job: 'failure_verdicts',
-      names: [
+      names: [],
+      unguarded: [
         'Prepare Firebase credentials for cross-repo reads',
         'Load cross-repo token from Remote Config',
         'Closer verdicts (dry-run, zero-Claude)',
@@ -107,9 +185,11 @@ const workflowContracts = [
     corpus: {
       job: 'followup',
       names: [
+        'Gate sul conio — corpus (zero-agent)',
+      ],
+      unguarded: [
         'Prepare Firebase credentials for follow-up routing',
         'Load cross-repo follow-up credentials',
-        'Gate sul conio — corpus (zero-agent)',
       ],
     },
     site: [{ job: 'followup', names: ['Collect follow-up batch', 'Run Codex Luna Max follow-up triage (batch)', 'Gate sul conio — demota gli item senza condizione di accettazione (zero-agent)'] }],
@@ -155,13 +235,15 @@ const workflowContracts = [
       job: 'sync',
       names: [
         'Verify publisher provenance via read-only metadata API',
-        'Prepare Firebase credentials for PR publishing',
-        'Load publishing credentials from Remote Config',
         'Pull the article corpus and published HTTP surface',
         'Validate article routing integrity',
         'Escalate a sync that keeps being skipped',
         'Request bounded publisher recovery after persistent skip',
         'Clear the skip escalation',
+      ],
+      unguarded: [
+        'Prepare Firebase credentials for PR publishing',
+        'Load publishing credentials from Remote Config',
       ],
     },
     site: [{ job: 'sync', names: ['Coalesce refreshes while the stable PR is open', 'Install sync dependencies'] }],
@@ -233,10 +315,14 @@ describe('corpus account pause switch', () => {
 
   it.each(workflowContracts)('$file guards corpus work and leaves site work unguarded', (contract) => {
     const { source } = readWorkflow(contract.file);
-    expect(source).toContain('::notice::Corpus account paused:');
+    expect(source).toContain('::notice::Corpus repository temporarily unavailable; corpus calls are paused.');
     for (const name of contract.corpus.names) {
       expect(findStep(contract.file, contract.corpus.job, name).if, `${contract.file} / ${name}`)
         .toContain(PAUSE_GUARD);
+    }
+    for (const name of contract.corpus.unguarded ?? []) {
+      expect(String(findStep(contract.file, contract.corpus.job, name).if ?? ''), `${contract.file} / ${name}`)
+        .not.toContain(PAUSE_GUARD);
     }
     for (const group of contract.site ?? []) {
       for (const name of group.names) {
@@ -253,23 +339,29 @@ describe('corpus account pause switch', () => {
       'Assert the refresh snapshot was committed',
       'Assert the non-preview sync snapshot was committed',
     ]) {
-      expect(findStep('.github/workflows/sync-articles-sitemaps.yml', 'sync', name).if)
-        .toContain("steps.gate.outputs.skipped != 'true'");
+      const condition = findStep('.github/workflows/sync-articles-sitemaps.yml', 'sync', name).if;
+      expect(condition).toContain(PAUSE_GUARD);
+      expect(condition).not.toContain("steps.gate.outputs.skipped != 'true'");
     }
     expect(source).toContain('no corpus snapshot was read or committed');
     expect(source).toContain('CORPUS_ACCOUNT_PAUSED');
+    const pausedObservation = findStep('.github/workflows/loop-l0-data-truth.yml', 'audit', 'Record paused L0 observation');
+    expect(pausedObservation.if).toContain("steps.corpus_pause.outputs.paused == 'true'");
+    expect(pausedObservation.run).toContain('paused.json');
+    const upload = findStep('.github/workflows/loop-l0-data-truth.yml', 'audit', 'Upload L0 observation and decision');
+    expect(upload.with?.['if-no-files-found']).toBe('error');
   });
 
   it('filtra il target corpus prima del piano e riusa la lista filtrata anche nel job di rotazione', () => {
     const { document, source } = readWorkflow('.github/workflows/codex-auth-rotate.yml');
     const resolveTargets = document.jobs?.plan?.steps?.find((step) => step.id === 'resolve_targets');
     expect(resolveTargets?.run).toContain('filterCorpusTargets');
-    expect(resolveTargets?.run).toContain('::notice::Corpus account paused:');
+    expect(resolveTargets?.run).toContain('::notice::Corpus repository temporarily unavailable; corpus calls are paused.');
     expect(document.jobs?.plan?.steps?.find((step) => step.id === 'plan')?.env?.CODEX_AUTH_ROTATE_TARGETS)
       .toContain('steps.resolve_targets.outputs.targets');
     expect(document.jobs?.rotate?.env?.CODEX_AUTH_ROTATE_TARGETS)
       .toContain('needs.plan.outputs.targets');
-    expect(source).toContain('the site source target remains active');
+    expect(source).toContain('rotation keeps only the site source target');
   });
 
   it('passa lo stato della pausa all’action Codex che può usare il bridge corpus', () => {
@@ -283,6 +375,62 @@ describe('corpus account pause switch', () => {
         .find((candidate) => candidate.id === stepId);
       expect(step?.env?.CORPUS_ACCOUNT_PAUSED, `${file} / ${stepId}`)
         .toBe('${{ steps.corpus_pause.outputs.paused }}');
+    }
+    const decompose = readWorkflow('.github/workflows/issue-decompose.yml').document.jobs?.decompose?.steps
+      ?.find((candidate) => candidate.id === 'codex_decompose');
+    expect(decompose?.with?.codex_corpus_github_token)
+      .toContain('env.GITHUB_PAT_NANAKO || env.GITHUB_PAT');
+    const followup = readWorkflow('.github/workflows/post-merge-followup.yml').document.jobs?.followup?.steps
+      ?.find((candidate) => candidate.id === 'followup');
+    expect(followup?.with?.codex_corpus_github_token)
+      .toContain('env.GITHUB_PAT_NANAKO || env.GITHUB_PAT');
+  });
+
+  it('esegue il loader prima di azzerare il token corpus in ogni workflow interessato', () => {
+    const orderedSteps = [
+      ['.github/workflows/close-recovered-failure-issues.yml', 'reconcile', 'Load cross-repo token from Remote Config'],
+      ['.github/workflows/issue-decompose.yml', 'decompose', 'Load corpus routing credentials from Remote Config'],
+      ['.github/workflows/license-audit.yml', 'audit', 'Load R2, Codex and PR credentials from Remote Config'],
+      ['.github/workflows/loop-l0-data-truth.yml', 'audit', 'Load publisher recovery credentials from Remote Config'],
+      ['.github/workflows/needs-human-sweep.yml', 'failure_verdicts', 'Load cross-repo token from Remote Config'],
+      ['.github/workflows/post-merge-followup.yml', 'followup', 'Load cross-repo follow-up credentials'],
+      ['.github/workflows/refresh-astra-vehicle-stats.yml', 'refresh', 'Load secrets from Remote Config'],
+      ['.github/workflows/refresh-bfs-stats.yml', 'refresh', 'Load secrets from Remote Config'],
+      ['.github/workflows/secret-scanning-sweep.yml', 'sweep', 'Load owner tokens from Remote Config'],
+      ['.github/workflows/sync-articles-sitemaps.yml', 'sync', 'Load publishing credentials from Remote Config'],
+    ] as const;
+    for (const [file, job, loader] of orderedSteps) {
+      expect(stepPosition(file, job, 'Clear corpus token while calls are paused'), `${file} clear`)
+        .toBe(stepPosition(file, job, loader) + 1);
+    }
+  });
+
+  it('con costante false conserva le condizioni effettive di origin/main', () => {
+    const changed = spawnSync('git', ['diff', '--name-only', 'origin/main...HEAD', '--', '.github/workflows'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    });
+    expect(changed.status).toBe(0);
+    const workflowPaths = changed.stdout.split('\n').map((line) => line.trim()).filter(Boolean);
+    expect(workflowPaths.length).toBeGreaterThan(0);
+
+    for (const relativePath of workflowPaths) {
+      const current = readWorkflow(relativePath).document;
+      const origin = originWorkflow(relativePath);
+      for (const [jobId, originJob] of Object.entries(origin.jobs ?? {})) {
+        const currentSteps = current.jobs?.[jobId]?.steps ?? [];
+        const originSteps = originJob?.steps ?? [];
+        const currentByKey = stepOccurrences(currentSteps);
+        const originByKey = stepOccurrences(originSteps);
+        for (const [key, currentStep] of currentByKey) {
+          const originStep = originByKey.get(key);
+          if (!originStep) continue;
+          expect(
+            normalizeIfWhenPauseIsFalse(currentStep.if),
+            `${relativePath} / ${jobId} / ${key}`,
+          ).toBe(normalizeIfWhenPauseIsFalse(originStep.if));
+        }
+      }
     }
   });
 

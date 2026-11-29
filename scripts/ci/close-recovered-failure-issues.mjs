@@ -183,11 +183,16 @@ const REPO = process.env.GH_REPO || process.env.GITHUB_REPOSITORY || '';
 // loro run possono vivere nel corpus. Il workflow del sito imposta questo override;
 // il gemello del corpus resta sul default locale.
 const CRAWLER_RUN_REPO = process.env.CRAWLER_RUN_REPO || REPO;
+export const CORPUS_ACCOUNT_PAUSED = process.env.CORPUS_ACCOUNT_PAUSED === 'true';
 // Separato dal token che modifica le issue del sito: GITHUB_TOKEN e' limitato
 // al repository della run e non puo' leggere Actions nel corpus.
 const CRAWLER_RUN_GH_TOKEN = process.env.CRAWLER_RUN_GH_TOKEN
   || process.env.GITHUB_PAT_NANAKO
   || '';
+
+function isCrossRepositoryRun(repo, issueRepo = REPO, runRepo = CRAWLER_RUN_REPO) {
+  return Boolean(repo && runRepo && repo === runRepo && repo !== issueRepo);
+}
 
 // ── Structural hold (#5454) ───────────────────────────────────────────────────────────
 
@@ -845,7 +850,9 @@ export function crawlerRunToken(
   issueRepo = REPO,
   runRepo = CRAWLER_RUN_REPO,
   token = CRAWLER_RUN_GH_TOKEN,
+  corpusAccountPaused = CORPUS_ACCOUNT_PAUSED,
 ) {
+  if (corpusAccountPaused && isCrossRepositoryRun(repo, issueRepo, runRepo)) return undefined;
   return repo && runRepo && repo === runRepo && repo !== issueRepo ? token : undefined;
 }
 
@@ -2004,8 +2011,14 @@ export function findCrawlerGroupWorkflowName(slug, workflowsDir = WORKFLOWS_DIR)
 // Il display name e' corretto nel repo che contiene il workflow generato. Nel
 // repository remoto che ospita i caller minimali, invece, il file non dichiara
 // `name:` e GitHub lo risolve stabilmente tramite filename.
-export function crawlerWorkflowReference(group, issueRepo = REPO, runRepo = CRAWLER_RUN_REPO) {
+export function crawlerWorkflowReference(
+  group,
+  issueRepo = REPO,
+  runRepo = CRAWLER_RUN_REPO,
+  corpusAccountPaused = CORPUS_ACCOUNT_PAUSED,
+) {
   if (!group) return null;
+  if (corpusAccountPaused && isCrossRepositoryRun(runRepo, issueRepo, runRepo)) return null;
   return runRepo && runRepo !== issueRepo ? group.filename : group.name;
 }
 
@@ -2055,10 +2068,26 @@ export function canonicalWorkflowNameForHistory(workflowName) {
  */
 export function failureRunHistorySource(
   workflowName,
-  { workflowsDir = WORKFLOWS_DIR, issueRepo = REPO, runRepo = CRAWLER_RUN_REPO } = {},
+  {
+    workflowsDir = WORKFLOWS_DIR,
+    issueRepo = REPO,
+    runRepo = CRAWLER_RUN_REPO,
+    corpusAccountPaused = CORPUS_ACCOUNT_PAUSED,
+  } = {},
 ) {
   const historyWorkflowName = canonicalWorkflowNameForHistory(workflowName);
   const group = findCrawlerGroupWorkflowByDisplayName(historyWorkflowName, workflowsDir);
+  const crossRepositoryRun = isCrossRepositoryRun(runRepo, issueRepo, runRepo);
+  if (corpusAccountPaused && crossRepositoryRun && (
+    group || CRAWLER_GROUP_WORKFLOW_NAME_RE.test(historyWorkflowName)
+  )) {
+    return {
+      workflowRef: null,
+      repo: runRepo,
+      includeCrawlerShadowBranches: true,
+      corpusEvidenceUnavailable: true,
+    };
+  }
   if (!group) {
     return { workflowRef: historyWorkflowName, repo: issueRepo, includeCrawlerShadowBranches: false };
   }
@@ -2067,6 +2096,33 @@ export function failureRunHistorySource(
     repo: runRepo,
     includeCrawlerShadowBranches: true,
   };
+}
+
+/**
+ * True when the issue's recovery proof would require the temporarily unavailable
+ * corpus repository. Site-run issues deliberately return false and continue through
+ * the normal closer path.
+ */
+export function corpusEvidenceUnavailableForIssue(
+  issue,
+  {
+    workflowsDir = WORKFLOWS_DIR,
+    issueRepo = REPO,
+    runRepo = CRAWLER_RUN_REPO,
+    corpusAccountPaused = CORPUS_ACCOUNT_PAUSED,
+  } = {},
+) {
+  if (!corpusAccountPaused || !isCrossRepositoryRun(runRepo, issueRepo, runRepo)) return false;
+  const workflow = String(issue?.workflow ?? '').trim();
+  const crawlerStep = issue?.title?.startsWith('Crawler Failure:')
+    && CRAWLER_STEP_RE.test(workflow);
+  if (crawlerStep) return true;
+  return failureRunHistorySource(workflow, {
+    workflowsDir,
+    issueRepo,
+    runRepo,
+    corpusAccountPaused,
+  }).corpusEvidenceUnavailable === true;
 }
 
 // Messaggi che lo step `Aggregate crawler outcomes` generato da
@@ -2651,6 +2707,20 @@ function main() {
   };
 
   for (const it of issues) {
+    if (corpusEvidenceUnavailableForIssue(it)) {
+      console.log(`  #${it.number} "${it.workflow}" — corpus repository temporarily unavailable; corpus calls are paused — keep open`);
+      verdicts.push({
+        number: it.number,
+        title: it.title,
+        action: 'keep',
+        reason: 'corpus-account-paused',
+        runId: null,
+        runRepo: null,
+      });
+      kept++;
+      continue;
+    }
+
     const crawlerStepMatch = CRAWLER_STEP_RE.exec(it.workflow);
     const isCrawlerStepIdentifier = it.title.startsWith('Crawler Failure:') && crawlerStepMatch;
 
