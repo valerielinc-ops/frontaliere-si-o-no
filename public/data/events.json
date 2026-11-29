@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T18:53:42.769Z",
+  "generatedAt": "2026-11-29T21:50:04.178Z",
   "totalEvents": 19020,
   "events": [
     {
@@ -625033,7 +625033,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Palazzetto Fevi di Locarno va in scena un adattamento teatrale dell’opera di Antoine de Saint-Exupéry. Il racconto combina narrazione, musica, canto, circo e teatro performativo.",
+      "descriptionByLocale": {
+        "it": "Al Palazzetto Fevi di Locarno va in scena un adattamento teatrale dell’opera di Antoine de Saint-Exupéry. Il racconto combina narrazione, musica, canto, circo e teatro performativo.",
+        "en": "A theatrical adaptation of Antoine de Saint-Exupéry’s work is presented at Palazzetto Fevi in Locarno. The storytelling combines narration, music, singing, circus and performance theatre.",
+        "de": "Im Palazzetto Fevi in Locarno wird eine Bühnenfassung des Werks von Antoine de Saint-Exupéry gezeigt. Die Inszenierung verbindet Erzählung mit Musik, Gesang, Zirkus und performativem Theater.",
+        "fr": "Une adaptation théâtrale de l’œuvre d’Antoine de Saint-Exupéry est présentée au Palazzetto Fevi, à Locarno. Le récit associe narration, musique, chant, cirque et théâtre performatif."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "tio-agenda:64951",
@@ -649817,7 +649825,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento propone una rappresentazione teatrale improvvisata con elementi narrativi. Si svolge al Théâtre Tais-toi ! a Neuchâtel.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento propone una rappresentazione teatrale improvvisata con elementi narrativi. Si svolge al Théâtre Tais-toi ! a Neuchâtel.",
+        "en": "The event features an improvised theatre performance with a storytelling focus. It takes place at Théâtre Tais-toi ! in Neuchâtel.",
+        "de": "Die Veranstaltung umfasst eine improvisierte Theateraufführung mit erzählerischem Schwerpunkt. Sie findet im Théâtre Tais-toi ! in Neuchâtel statt.",
+        "fr": "Le rendez-vous présente une forme de théâtre improvisé autour de récits. Il se déroule au Théâtre Tais-toi ! à Neuchâtel."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AmqVY9w",
@@ -672941,7 +672957,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento dedicato a Božo Vrećo si svolge al Moods im Schiffbau. La presentazione mette in risalto una voce dal forte impatto emotivo.",
+      "descriptionByLocale": {
+        "it": "L’evento dedicato a Božo Vrećo si svolge al Moods im Schiffbau. La presentazione mette in risalto una voce dal forte impatto emotivo.",
+        "en": "The event featuring Božo Vrećo takes place at Moods im Schiffbau. Its presentation highlights a voice with a strong emotional impact.",
+        "de": "Die Veranstaltung mit Božo Vrećo findet im Moods im Schiffbau statt. In der Beschreibung steht eine Stimme mit starker emotionaler Wirkung im Mittelpunkt.",
+        "fr": "L’événement consacré à Božo Vrećo a lieu au Moods im Schiffbau. La présentation met en avant une voix à forte résonance émotionnelle."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:560a9da9e7244261b9afbad801330b37",
