@@ -1,5 +1,4 @@
 import { DEFAULT_LIVE_CHECK_USER_AGENT } from '../../../scripts/lib/live-link-check.mjs';
-import { OFFLINE_SECTION_HEADER } from '../../../infra/cloudflare-worker/offline-sections.js';
 
 /**
  * Retry only transport failures and server errors while probing the live site.
@@ -24,9 +23,14 @@ export interface LiveResponse {
   headers?(): Record<string, string>;
 }
 
+// OFFLINE_SECTION_HEADER of infra/cloudflare-worker/locale-router.js, not
+// imported so the live smoke does not load the Worker;
+// tests/locale-router-offline-sections.test.ts keeps the two equal.
+const OFFLINE_SECTION_HEADER = 'x-frontaliere-offline-section';
+
 /**
- * The Worker's deliberate 503 for a section whose origin is offline
- * (infra/cloudflare-worker/offline-sections.js). It will not heal on retry.
+ * The Worker's deliberate 503 for a section whose origin is offline. It will
+ * not heal on retry.
  */
 export function isPlannedOfflineResponse(response: LiveResponse): boolean {
   return response.status() === 503 && response.headers?.()[OFFLINE_SECTION_HEADER] === '1';

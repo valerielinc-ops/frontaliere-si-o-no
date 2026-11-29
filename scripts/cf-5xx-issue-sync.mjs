@@ -73,7 +73,7 @@ import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
   OFFLINE_SECTIONS_503_UNTIL_MS,
   isOfflineSectionPath,
-} from '../infra/cloudflare-worker/offline-sections.js';
+} from '../infra/cloudflare-worker/locale-router.js';
 import {
   CHECK_URL_DEFAULT_SNAPSHOTS,
   checkUrlClean,
@@ -206,7 +206,7 @@ export function isTunnelOffline530(entry) {
 
 /**
  * A 503 the Worker answers on purpose for a section whose shard origin is
- * offline (infra/cloudflare-worker/offline-sections.js). Only apex URLs of
+ * offline (offline section bridge in locale-router.js). Only apex URLs of
  * those sections, only status 503, and only until the bridge has expired plus
  * the recency window; the snapshot and the closing criteria still count them.
  *
@@ -490,7 +490,7 @@ export async function main() {
   if (plannedOffline) {
     console.log(
       `::notice title=cf-5xx planned offline sections::${plannedOffline} riga/e 503 volute su sezioni ` +
-        'con origine offline (infra/cloudflare-worker/offline-sections.js): nessuna issue',
+        'con origine offline (offline section bridge in locale-router.js): nessuna issue',
     );
   }
   for (const r of tunnelOffline) {

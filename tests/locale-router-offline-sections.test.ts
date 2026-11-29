@@ -8,13 +8,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
-import worker, { bridgeOfflineSection, resetSectionTreeLayoutCacheForTests, SECTION_ROUTES } from '../infra/cloudflare-worker/locale-router.js';
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error — plain JS module, no type declarations.
-import * as offline from '../infra/cloudflare-worker/offline-sections.js';
+import worker, * as offline from '../infra/cloudflare-worker/locale-router.js';
 import { isPlannedOfflineSection503 } from '../scripts/cf-5xx-issue-sync.mjs';
-import { getLiveWithRetry } from './e2e/lib/live-request';
+import { getLiveWithRetry, isPlannedOfflineResponse } from './e2e/lib/live-request';
 
+const { bridgeOfflineSection, resetSectionTreeLayoutCacheForTests, SECTION_ROUTES } = offline;
 const APEX = 'https://frontaliereticino.ch';
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
 const DURING = new Date('2026-11-30T12:00:00Z');
@@ -164,6 +162,14 @@ describe('offline section bridge', () => {
     expect(isPlannedOfflineSection503(
       row('frontaliereticino.ch/cerca-lavoro-vaud/'), Date.parse('2026-12-07T00:00:00Z'),
     )).toBe(false);
+  });
+
+  it('is recognised by the live smoke from the real Worker answer', async () => {
+    const response = await get('/articoli-frontaliere/un-articolo/');
+    expect(isPlannedOfflineResponse({
+      status: () => response.status,
+      headers: () => Object.fromEntries(response.headers),
+    })).toBe(true);
   });
 
   it('is not retried by the live smoke', async () => {
