@@ -116,8 +116,12 @@ export function createSectionManifest({
   pageManifestPath = '',
   evidenceManifestPath = '',
   sourcePathLayout = sectionTreeLayout(section),
+  publication = '',
 }) {
   if (!LOCALES.has(locale)) throw new Error(`unsupported locale ${JSON.stringify(locale)}`);
+  if (publication && publication !== 'quarantined-not-published') {
+    throw new Error(`unsupported publication state ${JSON.stringify(publication)}`);
+  }
   if (!SHA_RE.test(String(sourceSha ?? '').toLowerCase())) throw new Error('source SHA must be a 40-character commit SHA');
   if (!fs.statSync(root).isDirectory()) throw new Error(`shard root is not a directory: ${root}`);
   const expectedLayout = sectionTreeLayout(section);
@@ -239,6 +243,8 @@ export function createSectionManifest({
     locale,
     section,
     sourcePathLayout,
+    // Present only for content that was packed but NOT pushed to its origin.
+    ...(publication ? { publication } : {}),
     prefix: normalizedPrefix,
     tarSha256: tarPath ? digestFile(tarPath) : '',
     population: pages.length,
@@ -461,6 +467,7 @@ async function main() {
       pageManifestPath: args['page-manifest'],
       evidenceManifestPath: args['evidence-manifest'],
       sourcePathLayout: args['source-path-layout'] || undefined,
+      publication: args.publication || '',
     });
     fs.mkdirSync(path.dirname(args.out), { recursive: true });
     fs.writeFileSync(args.out, `${JSON.stringify(manifest)}\n`);

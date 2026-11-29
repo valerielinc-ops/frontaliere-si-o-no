@@ -455,8 +455,14 @@ function main() {
     },
   });
   fs.mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
-  fs.writeFileSync(output, `${JSON.stringify(manifest, null, 2)}\n`);
-  console.log(JSON.stringify(manifest));
+  // Origin quarantine: `sectionPush` covers the shards that were attempted.
+  // Name the ones of this locale that were deliberately not published.
+  const originQuarantinedShards = String(process.env.SECTION_ORIGIN_QUARANTINE || '')
+    .split(',')
+    .filter((pair) => pair.endsWith(`-${manifest.locale}`));
+  const recorded = originQuarantinedShards.length > 0 ? { ...manifest, originQuarantinedShards } : manifest;
+  fs.writeFileSync(output, `${JSON.stringify(recorded, null, 2)}\n`);
+  console.log(JSON.stringify(recorded));
   if (!manifest.published) process.exitCode = 0;
 }
 
