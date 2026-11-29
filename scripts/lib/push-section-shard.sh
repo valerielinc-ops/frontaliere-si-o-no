@@ -120,6 +120,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/section-shard-resume.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/shard-cdn-rewrite.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/ticino-tree-fanout.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/section-shard-push-cleanup.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/section-origin-quarantine.sh"
 offload_script="$repo_root/scripts/offload-generated-images-cdn.mjs"
 JOB_OG_DEFERRED_FALLBACKS_FILE="${JOB_OG_DEFERRED_FALLBACKS_FILE:-$repo_root/.cache/og-jobs/.deferred-fallbacks.json}"
 export JOB_OG_DEFERRED_FALLBACKS_FILE
@@ -211,7 +212,7 @@ shard_phase() {
 
 push_section_shard() {
   local key_var key_val stage stage_src keyfile src_n prev_n rc missing_deploy_key fallback_token source_path_layout manifest_path_layout
-  local private_tmp previous_tmpdir
+  local private_tmp previous_tmpdir quarantined
   _shard_phase_t="$SECONDS"
   SHARD_PUSH_FAIL_REASON_FILE="${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc"
   : > "$SHARD_PUSH_FAIL_REASON_FILE" 2>/dev/null || true
@@ -220,7 +221,19 @@ push_section_shard() {
   key_var="SHARD_${SECTION_UPPER}_${LOC_UPPER}_DEPLOY_KEY"
   key_val="${!key_var:-}"
   missing_deploy_key=0
-  if [ -z "$key_val" ]; then
+  # Origin quarantine: stage the publication copy for the validation artifacts
+  # and stop before any remote or edge side effect. A targeted (fast-overlay)
+  # caller treats exit 0 as "published", so it must never take this path.
+  quarantined=0
+  rm -f "$(section_origin_quarantine_marker "$RUNNER_TEMP" "$section" "$loc")"
+  if section_origin_quarantined "$section" "$loc"; then
+    if [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ]; then
+      echo "::error::$section-$loc shard is in origin quarantine — a fast overlay cannot publish it" >&2
+      return 1
+    fi
+    quarantined=1
+  fi
+  if [ "$quarantined" = 0 ] && [ -z "$key_val" ]; then
     fallback_token="$(shard_push_token_for_repo "$SHARD_REPO")"
     if [ -z "$fallback_token" ]; then
       echo "::error::no $key_var secret and no PAT for $SHARD_REPO — cannot publish $loc $section shard" >&2
@@ -246,7 +259,7 @@ push_section_shard() {
   fi
   source_path_layout="$(section_tree_layout "$section")" || return 1
 
-  if section_tree_uses_hash_fanout "$section" && ! section_tree_require_worker_layout "$section" "$sub"; then
+  if [ "$quarantined" = 0 ] && section_tree_uses_hash_fanout "$section" && ! section_tree_require_worker_layout "$section" "$sub"; then
     return 1
   fi
 
@@ -274,7 +287,7 @@ push_section_shard() {
   # the delta plan says which staged files the push will actually read.
   rm -f "$RUNNER_TEMP/shard-cdn-partial-$section-$loc" "$RUNNER_TEMP/shard-cdn-done-$section-$loc"
   cdn_rewrite_deferred=0
-  if shard_cdn_rewrite_enabled "$SHARD_PUSH_MODE"; then
+  if [ "$quarantined" = 0 ] && shard_cdn_rewrite_enabled "$SHARD_PUSH_MODE"; then
     cdn_rewrite_deferred=1
     echo "$section-$loc shard: SHARD_DELTA_CDN_REWRITE=changed — CDN rewrite deferred to the delta plan"
   else
@@ -285,6 +298,16 @@ push_section_shard() {
   src_n="$(shard_count_files "$stage_src/dist/$sub")"
   printf '%s' "$src_n" > "$RUNNER_TEMP/shard-srcn-$section-$loc"
   shard_phase count-source
+
+  if [ "$quarantined" = 1 ]; then
+    manifest_path_layout="$(section_tree_manifest_layout "$section")" || return 1
+    printf '%s' "$manifest_path_layout" > "$RUNNER_TEMP/shard-tree-layout-$section-$loc" || return 1
+    if [ -n "$previous_tmpdir" ]; then export TMPDIR="$previous_tmpdir"; else unset TMPDIR; fi
+    rm -rf -- "$private_tmp"
+    touch "$(section_origin_quarantine_marker "$RUNNER_TEMP" "$section" "$loc")" || return 1
+    echo "::warning title=Origin quarantine::SKIPPED push of $section-$loc ($src_n files): origin $SHARD_OWNER is absent. No ok-marker, no remote or R2 write; the copy is staged for the validation artifacts only."
+    return 0
+  fi
 
   stage="$RUNNER_TEMP/shard-$section-$loc"
   keyfile="$RUNNER_TEMP/shard_${section}_${loc}_key"

@@ -28,6 +28,7 @@ section_shard_push_cleanup_artifacts() {
     "$runner_temp/shard_${section}_${loc}_key" \
     "$runner_temp/shard-srcn-$section-$loc" \
     "$runner_temp/shard-ok-$section-$loc" \
+    "$runner_temp/shard-quarantine-staged-$section-$loc" \
     "$runner_temp/shard-fail-reason-$section-$loc" \
     "$runner_temp/shard-cdn-partial-$section-$loc" \
     "$runner_temp/shard-cdn-done-$section-$loc" \
