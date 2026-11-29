@@ -14,6 +14,7 @@ import {
   loopClockSlot,
 } from '../functions/src/loopClockDispatch.js';
 import { dueGenerationSlotEntries } from '../functions/src/generationSlotSchedule.js';
+import { LOOP_CLOCK_CORPUS_PAUSED } from '../functions/src/loopClockCorpusPause.js';
 import {
   LOOP_CLOCK_CORPUS_REPOSITORY,
   LOOP_CLOCK_INPUT,
