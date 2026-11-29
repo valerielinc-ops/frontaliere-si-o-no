@@ -30,7 +30,9 @@ const APEX = 'https://frontaliereticino.ch';
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
 const DURING = new Date('2026-11-30T12:00:00Z');
 const EXPIRED_PATH = '/en/find-jobs-vaud/expired-engineer/';
-const EXPIRED_TEMPLATE = [
+// The renderer rejects a shell without the noindex robots meta
+// (scripts/lib/expired-job-edge-dataset.mjs, final check of renderExpiredJobEdgeHtml).
+const EXPIRED_TEMPLATE = '<meta name="robots" content="noindex, follow">' + [
   '__FT_EDGE_TITLE__', '__FT_EDGE_SOCIAL_TITLE__', '__FT_EDGE_DESCRIPTION__',
   '__FT_EDGE_SOCIAL_DESCRIPTION__', '__FT_EDGE_CANONICAL_PATH__', '__FT_EDGE_HREFLANG__',
   '__FT_EDGE_JSONLD__', '__FT_EDGE_DATA__', '__FT_EDGE_BODY__', '__FT_EDGE_AD_SNIPPET__',
@@ -260,6 +262,22 @@ describe('offline section origin cutoff (production default)', () => {
     expect(afterDeadline.status).toBe(200);
     expect(await afterDeadline.text()).toContain('Engineer');
     expect(originCalls).toHaveLength(0);
+  });
+
+  it.each([
+    '/cerca-lavoro-uri/aziende-che-assumono/',
+    '/en/find-jobs-uri/snapshot/',
+  ])('answers %s with 503, then 404 after the deadline, with no origin fetch', async (path) => {
+    // Measured on production before this change: these two paths already answer 503.
+    const during = await get(path);
+    expect(during.status).toBe(503);
+    expect(during.headers.get(offline.OFFLINE_SECTION_HEADER)).toBe('1');
+    vi.setSystemTime(offline.OFFLINE_SECTIONS_503_UNTIL_MS);
+    const after = await get(path);
+    expect(after.status).toBe(404);
+    expect(after.headers.get(offline.OFFLINE_SECTION_HEADER)).toBeNull();
+    expect(originCalls).toHaveLength(0);
+    expect(fetchCalls.some((url) => url.hostname.startsWith('origin-'))).toBe(false);
   });
 
   it('treats a suspended section-root probe as missing without fetching SECTION_ORIGIN', async () => {
