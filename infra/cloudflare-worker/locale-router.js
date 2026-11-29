@@ -988,7 +988,13 @@ const CANTON_ROOT_GUARD_TIMEOUT_MS = 2000;
 // for the same reason it exists elsewhere: bounds a 404-vs-200 flip around a
 // deploy without inventing a parallel TTL knob.
 // `probe`, when given, receives why the answer was 'unavailable' (log only).
-async function redirectTargetAvailability(pathname, origin, probe = null) {
+async function redirectTargetAvailability(pathname, origin, probe = null, scope = null) {
+  if (isShardMirrorEnabled() && isOfflineSectionOrigin(origin)) {
+    // The R2 mirror answers for these origins; null means the unit's pointer is
+    // off and the cutoff is not active, so the previous origin probe applies.
+    const viaMirror = await shardMirrorTargetAvailability(pathname, origin, probe, scope);
+    if (viaMirror !== null) return viaMirror;
+  }
   if (isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin)) {
     // These shard origins are unavailable while the cutoff is active: answer
     // 'missing' without sending a recovery probe to them.
@@ -1016,8 +1022,8 @@ async function redirectTargetAvailability(pathname, origin, probe = null) {
 
 // Ancestor guesses still need a positive 200 before any redirect. Exact
 // registry aliases additionally distinguish transient failure from absence.
-async function redirectTargetIsLive(pathname, origin) {
-  return (await redirectTargetAvailability(pathname, origin)) === 'live';
+async function redirectTargetIsLive(pathname, origin, scope = null) {
+  return (await redirectTargetAvailability(pathname, origin, null, scope)) === 'live';
 }
 
 // Why a verification fetch or its JSON parse threw. Only the error class is
@@ -1139,6 +1145,9 @@ export const APPLE_PAY_DOMAIN_VERIFICATION_CACHE_TTL = 300;
 // section. Resolve only an exact, unambiguous identity in the publisher's
 // registry, and verify the same-language page before sending a permanent 301.
 const ARTICLE_SLUG_REGISTRY_URL = 'https://nanakokyobashi-rgb.github.io/frontaliere-articles/slugs.json';
+// Read instead of the one above only while the R2 mirror serves the article
+// unit of the requested URL (shardMirrorServesArticles).
+const ARTICLE_SLUG_REGISTRY_MIRROR_URL = new URL('/edge/articles-api/slugs.json', CDN_BASE).toString();
 
 function articleAliasRows(route, registry) {
   const group = route?.section === 'articolifrontaliere' ? 'blog'
@@ -1217,7 +1226,8 @@ async function recoverArticleAlias(url, origin, corpusEntry = null) {
   // While the origin cutoff is active the slug registry is not read for any
   // path. Its answer is currently 404, which already resolves to `null`
   // (no redirect) below, so skipping the fetch keeps the same outcome.
-  if (isOfflineSectionOriginCutoffActive()) return null;
+  const mirrorServesArticles = await shardMirrorServesArticles(url);
+  if (isOfflineSectionOriginCutoffActive() && !mirrorServesArticles) return null;
   const route = corpusEntry ? matchCorpusSection(url.pathname) : matchSection(url.pathname);
   if (corpusEntry ? corpusEntry.status !== 'live'
     : !['articolifrontaliere', 'articolisvizzera'].includes(route?.section)) return null;
@@ -1230,7 +1240,7 @@ async function recoverArticleAlias(url, origin, corpusEntry = null) {
   const timer = setTimeout(() => controller.abort(), 5000);
   let target;
   try {
-    const response = await fetch(ARTICLE_SLUG_REGISTRY_URL, {
+    const response = await fetch(mirrorServesArticles ? ARTICLE_SLUG_REGISTRY_MIRROR_URL : ARTICLE_SLUG_REGISTRY_URL, {
       signal: controller.signal,
       cf: publicOriginCacheOptions(300),
     });
@@ -1260,7 +1270,7 @@ async function recoverArticleAlias(url, origin, corpusEntry = null) {
   if (targetEntry && (targetEntry.gone.has(target) || targetEntry.redirects.has(target))) return null;
   const probe = {};
   const availability = await redirectTargetAvailability(targetRoute ? corpusSectionCdnKey(target) : target,
-    targetRoute ? new URL(CDN_BASE).hostname : origin, probe);
+    targetRoute ? new URL(CDN_BASE).hostname : origin, probe, url);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'article-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, {
@@ -1323,7 +1333,7 @@ async function recoverOrphanQueryAlias(url, origin, originIsLive = false) {
   } finally { clearTimeout(timer); }
   if (!target) return null;
   const probe = {};
-  const availability = await redirectTargetAvailability(target, origin, probe);
+  const availability = await redirectTargetAvailability(target, origin, probe, url);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'orphan-query-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, { status: 301, headers: { Location: target + url.search, 'Cache-Control': RETIRED_MOVED_CACHE_CONTROL } });
@@ -1348,7 +1358,7 @@ async function recoverEmployerProfileAlias(url, origin) {
   const target = `${match[1]}${EMPLOYER_PROFILE_ALIAS_SLUGS[match[2]]}/`;
   if (lookupRetired(target) !== undefined) return null;
   const probe = {};
-  const availability = await redirectTargetAvailability(target, origin, probe);
+  const availability = await redirectTargetAvailability(target, origin, probe, url);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'employer-profile-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, { status: 301, headers: { Location: target + url.search, 'Cache-Control': RETIRED_MOVED_CACHE_CONTROL } });
@@ -1580,7 +1590,7 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
     const fannedSections = await sectionTreeLayoutReader.sections();
     const probe = {};
     for (const physical of sectionShardPhysicalPaths(canonical, route, fannedSections)) {
-      const state = await redirectTargetAvailability(physical, targetOrigin, probe);
+      const state = await redirectTargetAvailability(physical, targetOrigin, probe, url);
       if (state === 'live') { availability = 'live'; break; }
       if (state === 'unavailable') availability = 'unavailable';
     }
@@ -3444,7 +3454,7 @@ async function recoverPrunedCompanyHub(url, locale, origin) {
   // deterministic same-resource swap, not a guess) by recoverCrossLocaleCompanyPrefix above.
   if (lastSeg !== `${correct}-${pm[1]}`) return null;
   const sectionRoot = `${routePrefix}/`;
-  if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → soft 404
+  if (!(await redirectTargetIsLive(sectionRoot, origin, url))) return null; // unverified → soft 404
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3481,7 +3491,7 @@ function recoverLegacyPagination(url) {
 async function recoverFuelStationAlias(url, origin) {
   const station = resolveFuelStation(url.pathname);
   if (!station) return null;
-  if (!(await redirectTargetIsLive(station.canonicalPath, origin))) return null;
+  if (!(await redirectTargetIsLive(station.canonicalPath, origin, url))) return null;
   const location = station.canonicalPath + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3534,7 +3544,7 @@ async function recoverExpiredJobToCantonRoot(url, origin, buildId) {
   const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe);
   if (slugState === 'unavailable') return aliasVerificationUnavailable(url, 'expired-job-slug', probe);
   if (slugState !== 'known') return null; // unknown slug → real 404, not a soft one
-  if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → 404
+  if (!(await redirectTargetIsLive(sectionRoot, origin, url))) return null; // unverified → 404
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3816,11 +3826,13 @@ const NOT_FOUND_SPA_FALLBACK_SCRIPT = '<script>(function(){var p=location.pathna
 // Returns the localized 404 HTML for `pathname`, or null when the origin body
 // should be kept (IT non-job paths, non-document paths). `sectionRoute` is the
 // SECTION_ROUTES entry serveShard was called with (else looked up from the path).
-export function renderNotFoundPage(pathname, locale, sectionRoute = null) {
+export function renderNotFoundPage(pathname, locale, sectionRoute = null, { force = false } = {}) {
   const copy = NOT_FOUND_COPY[locale];
   if (!copy) return null;
   const isJob = JOB_DETAIL_RE.test(pathname);
-  if (!isJob && (locale === 'it' || !isDocumentPath(pathname))) return null;
+  // `force`: the R2 mirror has no origin body to keep, so an IT document path
+  // gets the same localized page as en/de/fr.
+  if (!isJob && ((locale === 'it' && !force) || !isDocumentPath(pathname))) return null;
   const links = [];
   const route = sectionRoute || matchSection(pathname);
   // Only a section the router knows: a free-form canton segment could 404.
@@ -4115,6 +4127,637 @@ function syntheticGithubOriginAbsentResponse(request) {
   return markGithubOriginAbsent(response);
 }
 
+// ── R2 mirror of the unavailable shard origins ──────────────────────────────
+// Each of the 20 units (<section>-<locale>, the same prefixes as
+// OFFLINE_SECTION_PREFIXES) can be served from immutable R2 copies on the CDN
+// host instead of its shard origin. Two switches, both off by default:
+//   1. SHARD_MIRROR_ENABLED (code): off means none of the code below runs, no
+//      request goes to /edge/shard-mirror/, and every answer is the cutoff
+//      answer above. Turning it on is a one-line PR.
+//   2. The unit's pointer on the CDN (data): absent or `status: off` keeps the
+//      cutoff answer for that unit; `live` serves the release it names.
+// Contract:
+//  - No origin-* host of the 20 units is contacted for a unit whose pointer is
+//    live: not for the page, not for any recovery probe.
+//  - R2 404 is the only miss, and an unmarked 404 (markGithubOriginAbsent()
+//    is never called here), so it stays a 404 before and after the 503
+//    deadline. Timeout, 5xx, 403, 429 and 3xx are errors: last-good copy, else
+//    a 503 without OFFLINE_SECTION_HEADER.
+//  - The pointer is read once per request; the isolate keeps the last valid
+//    value (an unreadable or 404 pointer after `live` does not switch the unit
+//    off, only `status: off` does); no promise is shared between requests.
+//  - Response headers come from an allow list: nothing the CDN adds (notably
+//    X-Robots-Tag) reaches the apex. The CDN request carries no cookie and no
+//    header of the visitor beyond the conditional/range ones listed below.
+// No import here (see the note above): article-chunk-publish-freshness.mjs
+// lists what the article replay reaches.
+export const SHARD_MIRROR_ENABLED = false;
+
+let shardMirrorEnabledForTests = SHARD_MIRROR_ENABLED;
+
+export function isShardMirrorEnabled() {
+  return shardMirrorEnabledForTests;
+}
+
+/** Test seam: switch the mirror; no argument restores the production value. */
+export function setShardMirrorEnabledForTests(enabled = SHARD_MIRROR_ENABLED) {
+  shardMirrorEnabledForTests = Boolean(enabled);
+}
+
+export const SHARD_MIRROR_HEADER = 'x-frontaliere-shard-mirror';
+const SHARD_MIRROR_ROOT = 'edge/shard-mirror';
+const SHARD_MIRROR_POINTER_TTL_MS = 60_000;
+const SHARD_MIRROR_POINTER_RETRY_MS = 15_000;
+const SHARD_MIRROR_POINTER_TIMEOUT_MS = 2000;
+const SHARD_MIRROR_POINTER_MAX_BYTES = 16 * 1024;
+const SHARD_MIRROR_MARKER_MAX_BYTES = 1024 * 1024;
+const SHARD_MIRROR_KEY_MAX_BYTES = 880; // 1024 minus the release prefix
+const SHARD_MIRROR_KEY_MAX_SEGMENTS = 8;
+const SHARD_MIRROR_PATH_MAX_CHARS = 600;
+const SHARD_MIRROR_RELEASE_RE = /^\d{8}T\d{4}(?:\d{2})?-[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/;
+const SHARD_MIRROR_SHA256_RE = /^[0-9a-f]{64}$/;
+const SHARD_MIRROR_TIMESTAMP_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
+const SHARD_MIRROR_DOCUMENT_CACHE_CONTROL = 'public, max-age=600, s-maxage=600';
+const SHARD_MIRROR_ARTICLE_SECTIONS = new Set(['articolifrontaliere', 'articolisvizzera']);
+
+// Only the 200 is stored for a day. Every other status is never stored (a 403
+// or 429 must not become a day of absence) except the 404, kept short.
+function shardMirrorCacheOptions(ttl, negativeTtl) {
+  return {
+    cacheEverything: true,
+    cacheTtlByStatus: { '200-299': ttl, '300-403': -1, '404': negativeTtl, '405-599': -1 },
+  };
+}
+const SHARD_MIRROR_POINTER_CF = shardMirrorCacheOptions(30, 30);
+const SHARD_MIRROR_MARKER_CF = shardMirrorCacheOptions(60, 60);
+const SHARD_MIRROR_OBJECT_CF = shardMirrorCacheOptions(86400, 3600);
+
+// unit -> route and origin host -> {unit, route}, derived from SECTION_ROUTES
+// (no slug literal of its own).
+const SHARD_MIRROR_UNITS = new Map();
+const SHARD_MIRROR_ORIGIN_UNITS = new Map();
+for (const route of SECTION_ROUTES) {
+  if (!isOfflineSectionPath(route.prefix)) continue;
+  const unit = `${route.section}-${route.locale}`;
+  SHARD_MIRROR_UNITS.set(unit, route);
+  const origin = SECTION_ORIGIN[route.section]?.[route.locale];
+  if (origin) SHARD_MIRROR_ORIGIN_UNITS.set(origin.toLowerCase(), { unit, route });
+}
+
+export function shardMirrorUnits() {
+  return [...SHARD_MIRROR_UNITS.keys()];
+}
+
+function shardMirrorUnitForRoute(route, pathname) {
+  if (!route || !isOfflineSectionPath(pathname)) return null;
+  const unit = `${route.section}-${route.locale}`;
+  return SHARD_MIRROR_UNITS.has(unit) ? unit : null;
+}
+
+/** The unit that owns a public path, or null. */
+export function shardMirrorUnitForPath(pathname) {
+  return shardMirrorUnitForRoute(matchSection(pathname), pathname);
+}
+
+function shardMirrorBase(unit, release) {
+  return `${SHARD_MIRROR_ROOT}/_releases/${unit}/${release}/`;
+}
+
+function shardMirrorPointerUrl(unit) {
+  return new URL(`${SHARD_MIRROR_ROOT}/_pointers/${unit}.json`, CDN_BASE).toString();
+}
+
+function utf8ByteLength(text) {
+  return new TextEncoder().encode(text).length;
+}
+
+function validShardMirrorRelease(release) {
+  return typeof release === 'string' && SHARD_MIRROR_RELEASE_RE.test(release) && !release.includes('..');
+}
+
+function validShardMirrorTimestamp(value, now, toleranceMs) {
+  if (typeof value !== 'string' || !SHARD_MIRROR_TIMESTAMP_RE.test(value)) return false;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && time <= now + toleranceMs;
+}
+
+/**
+ * Strict reading of a unit pointer (text of the CDN object). Returns
+ * {kind:'off'}, {kind:'live', ...} with the base recomputed here, or null for
+ * anything outside the contract. Unknown fields are ignored; the fields used
+ * are all validated. `off` is trusted for nothing else: the tool keeps the old
+ * fields when it switches a unit off.
+ */
+export function parseShardMirrorPointer(text, unit, now = Date.now()) {
+  if (typeof text !== 'string' || !SHARD_MIRROR_UNITS.has(unit)) return null;
+  if (text.charCodeAt(0) === 0xfeff || utf8ByteLength(text) > SHARD_MIRROR_POINTER_MAX_BYTES) return null;
+  let raw;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!isPlainObject(raw) || raw.version !== 1 || raw.unit !== unit) return null;
+  if (raw.status === 'off') return Object.freeze({ kind: 'off' });
+  if (raw.status !== 'live') return null;
+  if (!validShardMirrorRelease(raw.release)) return null;
+  const base = shardMirrorBase(unit, raw.release);
+  if (raw.base !== base) return null;
+  if (!Number.isSafeInteger(raw.objects) || raw.objects <= 0) return null;
+  if (!Number.isSafeInteger(raw.bytes) || raw.bytes <= 0) return null;
+  if (typeof raw.manifestSha256 !== 'string' || !SHARD_MIRROR_SHA256_RE.test(raw.manifestSha256)) return null;
+  if (!validShardMirrorTimestamp(raw.activatedAt, now, 86_400_000)) return null;
+  if (raw.previous !== null) {
+    if (!isPlainObject(raw.previous) || !validShardMirrorRelease(raw.previous.release)
+      || raw.previous.base !== shardMirrorBase(unit, raw.previous.release)) return null;
+  }
+  // Optional and informational: when the dataset was captured.
+  if (raw.dataAsOf !== undefined && !validShardMirrorTimestamp(raw.dataAsOf, now, 300_000)) return null;
+  return Object.freeze({
+    kind: 'live',
+    unit,
+    release: raw.release,
+    base,
+    objects: raw.objects,
+    bytes: raw.bytes,
+    manifestSha256: raw.manifestSha256,
+    activatedAt: raw.activatedAt,
+    dataAsOf: raw.dataAsOf ?? null,
+  });
+}
+
+async function readShardMirrorText(response, maxBytes) {
+  const bytes = await response.arrayBuffer();
+  if (bytes.byteLength > maxBytes) return null;
+  return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+}
+
+// A pointer that names a release the tool has not finished (or gc removed)
+// would turn every request into a false 404: the marker written last proves
+// the release is complete and is the one the pointer says.
+async function verifyShardMirrorMarker(pointer) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SHARD_MIRROR_POINTER_TIMEOUT_MS);
+  try {
+    const response = await fetch(new URL(`${pointer.base}_COMPLETE.json`, CDN_BASE).toString(), {
+      signal: controller.signal,
+      redirect: 'manual',
+      cf: SHARD_MIRROR_MARKER_CF,
+    });
+    if (response.status !== 200) return false;
+    const text = await readShardMirrorText(response, SHARD_MIRROR_MARKER_MAX_BYTES);
+    if (text === null) return false;
+    const marker = JSON.parse(text);
+    return isPlainObject(marker)
+      && marker.unit === pointer.unit
+      && marker.release === pointer.release
+      && marker.manifestSha256 === pointer.manifestSha256;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// {absent: true} for a 404, {state} for a valid pointer, null for any failure.
+async function fetchShardMirrorPointer(unit) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SHARD_MIRROR_POINTER_TIMEOUT_MS);
+  try {
+    const response = await fetch(shardMirrorPointerUrl(unit), {
+      signal: controller.signal,
+      redirect: 'manual',
+      cf: SHARD_MIRROR_POINTER_CF,
+    });
+    if (response.status === 404) return { absent: true };
+    if (response.status !== 200) return null;
+    const text = await readShardMirrorText(response, SHARD_MIRROR_POINTER_MAX_BYTES);
+    if (text === null) return null;
+    const pointer = parseShardMirrorPointer(text, unit);
+    if (!pointer) return null;
+    if (pointer.kind === 'off') return { state: { kind: 'off' } };
+    if (!(await verifyShardMirrorMarker(pointer))) return null;
+    return { state: { kind: 'live', pointer } };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const shardMirrorPointerMemo = new Map();
+const SHARD_MIRROR_ERROR_STATE = Object.freeze({ kind: 'error' });
+const SHARD_MIRROR_ABSENT_STATE = Object.freeze({ kind: 'off', absent: true });
+
+/** Test seam: a cold isolate. */
+export function resetShardMirrorForTests() {
+  shardMirrorPointerMemo.clear();
+}
+
+/**
+ * The state of one unit for this isolate: {kind:'off'}, {kind:'live', pointer}
+ * or {kind:'error'} (never a valid pointer yet and the read failed). Fresh for
+ * one minute, retried every 15 seconds after a failure, and the last valid
+ * value survives failures for the life of the isolate. A 404 after a valid
+ * pointer counts as a failure, not as `off`. A request awaits only its own
+ * fetch: no promise is shared between requests, whose context may be cancelled.
+ */
+export async function loadShardMirrorPointer(unit, now = Date.now()) {
+  let memo = shardMirrorPointerMemo.get(unit);
+  if (!memo) {
+    memo = { value: null, checkedAt: 0, nextAttemptAt: 0 };
+    shardMirrorPointerMemo.set(unit, memo);
+  }
+  if (memo.value && now - memo.checkedAt < SHARD_MIRROR_POINTER_TTL_MS) return memo.value;
+  if (now < memo.nextAttemptAt) return memo.value ?? SHARD_MIRROR_ERROR_STATE;
+  const fresh = await fetchShardMirrorPointer(unit);
+  if (fresh?.absent && (!memo.value || memo.value.absent)) {
+    memo.value = SHARD_MIRROR_ABSENT_STATE;
+    memo.checkedAt = now;
+    memo.nextAttemptAt = 0;
+    return memo.value;
+  }
+  if (fresh?.state) {
+    memo.value = fresh.state;
+    memo.checkedAt = now;
+    memo.nextAttemptAt = 0;
+    return memo.value;
+  }
+  memo.nextAttemptAt = now + SHARD_MIRROR_POINTER_RETRY_MS;
+  return memo.value ?? SHARD_MIRROR_ERROR_STATE;
+}
+
+// One value per unit for the whole request: the URL object of the request is
+// the key (it travels through every recovery), so a pointer switched while the
+// request runs never mixes two releases.
+const shardMirrorRequestStates = new WeakMap();
+
+async function shardMirrorState(unit, scope = null) {
+  let states = null;
+  if (scope && typeof scope === 'object') {
+    states = shardMirrorRequestStates.get(scope);
+    if (!states) {
+      states = new Map();
+      shardMirrorRequestStates.set(scope, states);
+    }
+    if (states.has(unit)) return states.get(unit);
+  }
+  const state = await loadShardMirrorPointer(unit);
+  if (states) states.set(unit, state);
+  return state;
+}
+
+/**
+ * Public path -> object key under the release `tree/` (decoded once, no
+ * normalisation), or null for anything that must not reach R2: no leading
+ * slash, an empty inner segment, `.`/`..`, an encoded slash or backslash, a
+ * control character, bad escapes, too long. `%252e` stays the text `%2e`.
+ */
+export function shardMirrorKeyForPath(pathname) {
+  if (typeof pathname !== 'string' || !pathname.startsWith('/') || pathname.length > SHARD_MIRROR_PATH_MAX_CHARS) {
+    return null;
+  }
+  const segments = pathname.slice(1).split('/');
+  const decoded = [];
+  for (let index = 0; index < segments.length; index += 1) {
+    const segment = segments[index];
+    if (segment === '') {
+      if (index !== segments.length - 1) return null;
+      decoded.push('');
+      continue;
+    }
+    let value;
+    try {
+      value = decodeURIComponent(segment);
+    } catch {
+      return null;
+    }
+    if (value === '.' || value === '..' || /[\u0000-\u001f\u007f\\/]/u.test(value)) return null;
+    decoded.push(value);
+  }
+  const key = decoded.join('/');
+  return utf8ByteLength(key) > SHARD_MIRROR_KEY_MAX_BYTES ? null : key;
+}
+
+/** Key -> URL path of the object, one segment at a time. */
+export function shardMirrorEncodeKey(key) {
+  return key.split('/').map(encodeURIComponent).join('/');
+}
+
+/**
+ * The objects that can answer a public path, in Pages order, or null (404 with
+ * no subrequest). `directory` marks the `<x>/index.html` candidate of a path
+ * without extension: found, it is a 301 to the slash form. The same function
+ * serves pages and probes.
+ *   /x/            x/index.html
+ *   /x.ext         x.ext exactly (also .html, assets)
+ *   /x             x.html, then x/index.html (301)
+ */
+export function resolveShardMirrorTarget(pathname, route) {
+  const key = shardMirrorKeyForPath(pathname);
+  if (key === null || !route) return null;
+  const segments = key.split('/');
+  if (segments.filter(Boolean).length > SHARD_MIRROR_KEY_MAX_SEGMENTS) return null;
+  // `_tree/` is a storage layout of the shard repositories, never public.
+  if (segments.includes(SECTION_TREE_FANOUT_DIR)) return null;
+  const last = segments[segments.length - 1];
+  let candidates;
+  if (last === '') candidates = [{ key: `${key}index.html`, directory: false }];
+  else if (last.includes('.')) candidates = [{ key, directory: false }];
+  else candidates = [{ key: `${key}.html`, directory: false }, { key: `${key}/index.html`, directory: true }];
+  const prefix = route.prefix.slice(1);
+  candidates = candidates.filter((candidate) => candidate.key === `${prefix}.html`
+    || candidate.key.startsWith(`${prefix}/`));
+  return candidates.length ? { candidates } : null;
+}
+
+const SHARD_MIRROR_CONTENT_TYPES = {
+  html: 'text/html; charset=utf-8',
+  xml: 'application/xml; charset=utf-8',
+  json: 'application/json; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  gif: 'image/gif',
+  ico: 'image/x-icon',
+  woff: 'font/woff',
+  woff2: 'font/woff2',
+  pdf: 'application/pdf',
+  webmanifest: 'application/manifest+json',
+  map: 'application/json; charset=utf-8',
+};
+
+export function shardMirrorContentType(key) {
+  const name = key.slice(key.lastIndexOf('/') + 1);
+  const dot = name.lastIndexOf('.');
+  const extension = dot === -1 ? '' : name.slice(dot + 1).toLowerCase();
+  return Object.hasOwn(SHARD_MIRROR_CONTENT_TYPES, extension)
+    ? SHARD_MIRROR_CONTENT_TYPES[extension]
+    : 'application/octet-stream';
+}
+
+function shardMirrorObjectUrl(pointer, key) {
+  return new URL(`${pointer.base}tree/${shardMirrorEncodeKey(key)}`, CDN_BASE).toString();
+}
+
+// Headers built from nothing: the visitor's cookie and credentials never go to
+// the CDN. Conditional headers let the CDN answer 304; a range is forwarded
+// only for what is not a document (same rule as fetchOriginOnce).
+function shardMirrorRequestHeaders(request, url, candidate) {
+  const headers = new Headers({ 'Accept-Encoding': 'identity' });
+  if (candidate.directory) return headers;
+  for (const name of ['If-None-Match', 'If-Modified-Since']) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  if (!isDocumentPath(url.pathname)) {
+    for (const name of ['Range', 'If-Range']) {
+      const value = request.headers.get(name);
+      if (value) headers.set(name, value);
+    }
+  }
+  return headers;
+}
+
+async function fetchShardMirrorOnce(href, init) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ORIGIN_TIMEOUT_MS);
+  try {
+    return await fetch(href, { ...init, signal: controller.signal, redirect: 'manual' });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// One retry on a thrown error or a 5xx, like fetchOriginWithRetry.
+async function fetchShardMirrorWithRetry(href, init) {
+  let lastError;
+  for (let attempt = 0; attempt <= ORIGIN_RETRIES; attempt += 1) {
+    try {
+      const response = await fetchShardMirrorOnce(href, init);
+      if (response.status < 500 || attempt === ORIGIN_RETRIES) return response;
+    } catch (error) {
+      lastError = error;
+      if (attempt === ORIGIN_RETRIES) throw error;
+    }
+  }
+  throw lastError;
+}
+
+function discardBody(response) {
+  try {
+    response.body?.cancel();
+  } catch {
+    // Nothing to release.
+  }
+}
+
+/**
+ * Looks the request up in the release the pointer names.
+ * hit {resp, candidate} | redirect {response} | miss | error {cause}.
+ * Only a 404 is a miss.
+ */
+async function fetchShardMirror(request, url, sectionRoute, pointer) {
+  const target = resolveShardMirrorTarget(url.pathname, sectionRoute);
+  if (!target) return { kind: 'miss' };
+  for (const candidate of target.candidates) {
+    let resp;
+    try {
+      resp = await fetchShardMirrorWithRetry(shardMirrorObjectUrl(pointer, candidate.key), {
+        method: candidate.directory ? 'GET' : request.method,
+        headers: shardMirrorRequestHeaders(request, url, candidate),
+        cf: SHARD_MIRROR_OBJECT_CF,
+      });
+    } catch (error) {
+      return { kind: 'error', cause: error?.name === 'AbortError' ? 'timeout' : 'exception' };
+    }
+    if (resp.status === 404) {
+      discardBody(resp);
+      continue;
+    }
+    if (resp.status === 200 || resp.status === 206 || resp.status === 304) {
+      if (!candidate.directory) return { kind: 'hit', resp, candidate };
+      discardBody(resp);
+      return {
+        kind: 'redirect',
+        response: new Response(null, {
+          status: 301,
+          headers: {
+            Location: `${url.origin}${url.pathname}/${url.search}`,
+            'Cache-Control': SHARD_MIRROR_DOCUMENT_CACHE_CONTROL,
+            [SHARD_MIRROR_HEADER]: `${pointer.unit}@${pointer.release}`,
+          },
+        }),
+      };
+    }
+    discardBody(resp);
+    return { kind: 'error', cause: `status-${resp.status}` };
+  }
+  return { kind: 'miss' };
+}
+
+function shardMirrorMissResponse(request) {
+  // Not marked: bridgeOfflineSection never turns it into a 503.
+  return new Response(request.method === 'HEAD' ? null : 'Not found\n', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}
+
+// Never the offline header and never marked: a mirror failure must not be
+// mistaken for the planned outage by the smoke or the 5xx watchdog.
+async function shardMirrorUnavailable(request, url, cause, unit) {
+  const reason = `shard-mirror-${cause}`;
+  if (request.method === 'GET') {
+    const stale = await serveStaleOnError(url, reason, { unit });
+    if (stale) return stale;
+  } else {
+    logEdgeFailure(reason, url, { unit });
+  }
+  return new Response(request.method === 'HEAD' ? null : 'Section mirror unavailable', {
+    status: 503,
+    headers: { 'Retry-After': '30', 'Cache-Control': 'no-store' },
+  });
+}
+
+const SHARD_MIRROR_FORWARDED_HEADERS = ['ETag', 'Last-Modified', 'Accept-Ranges', 'Content-Range'];
+
+// A 200 served from R2 gets the same two catalog-declared identity recoveries
+// as a 200 from a live origin (the generic 200 block of serveShardFromOrigin,
+// and the HEAD check above it), in the same order and with the same arguments;
+// their probes are answered from R2. A 206 or 304 skips them, as the generic
+// code does for those statuses. The other differences from that block are
+// intended: Cache-Control is the mirror policy (not determineCachePolicy), the
+// headers are the allow list, Content-Type comes from the extension.
+async function finishShardMirrorHit(request, url, ctx, got, pointer, origin) {
+  const { resp, candidate } = got;
+  const marker = `${pointer.unit}@${pointer.release}`;
+  const isDocument = candidate.key.endsWith('.html');
+  const cacheControl = isDocument
+    ? SHARD_MIRROR_DOCUMENT_CACHE_CONTROL
+    : `public, max-age=${CACHE_MAX_AGE}, s-maxage=${CACHE_MAX_AGE}`;
+  const headers = new Headers();
+  for (const name of SHARD_MIRROR_FORWARDED_HEADERS) {
+    const value = resp.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  headers.set('Cache-Control', cacheControl);
+  headers.set(SHARD_MIRROR_HEADER, marker);
+  if (resp.status === 304) {
+    discardBody(resp);
+    return new Response(null, { status: 304, headers });
+  }
+  headers.set('Content-Type', shardMirrorContentType(candidate.key));
+  headers.set('X-Content-Type-Options', 'nosniff');
+  if (request.method === 'HEAD') {
+    if (resp.status === 200) {
+      const queryRedirect = await recoverOrphanQueryAlias(url, origin, true);
+      if (queryRedirect) return queryRedirect;
+      const employerRedirect = await recoverEmployerProfileAlias(url, origin);
+      if (employerRedirect) return employerRedirect;
+    }
+    const length = resp.headers.get('Content-Length');
+    if (length) headers.set('Content-Length', length);
+    discardBody(resp);
+    return new Response(null, { status: resp.status, headers });
+  }
+  let body;
+  try {
+    body = await resp.arrayBuffer();
+  } catch {
+    return shardMirrorUnavailable(request, url, 'body', pointer.unit);
+  }
+  if (resp.status === 200) {
+    const queryRedirect = await recoverOrphanQueryAlias(url, origin, true);
+    if (queryRedirect) return queryRedirect;
+    const employerRedirect = await recoverEmployerProfileAlias(url, origin);
+    if (employerRedirect) return employerRedirect;
+    storeLastGoodCopy(request, url, ctx, body, headers);
+  }
+  return new Response(body, { status: resp.status, headers });
+}
+
+// Same question as the origin probe, answered from R2. Returns 'live',
+// 'missing', 'unavailable', or null when the unit is off and the origin-fetch
+// cutoff is not active (the caller then asks the origin, as before).
+async function shardMirrorTargetAvailability(pathname, origin, probe, scope) {
+  const ref = SHARD_MIRROR_ORIGIN_UNITS.get(String(origin || '').toLowerCase());
+  if (!ref) return isOfflineSectionOriginCutoffActive() ? 'missing' : null;
+  const state = await shardMirrorState(ref.unit, scope);
+  if (state.kind === 'off') return isOfflineSectionOriginCutoffActive() ? 'missing' : null;
+  if (state.kind === 'error') {
+    if (probe) Object.assign(probe, { cause: 'mirror-pointer' });
+    return 'unavailable';
+  }
+  const target = resolveShardMirrorTarget(pathname, ref.route);
+  if (!target) return 'missing';
+  for (const candidate of target.candidates) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CANTON_ROOT_GUARD_TIMEOUT_MS);
+    try {
+      const resp = await fetch(shardMirrorObjectUrl(state.pointer, candidate.key), {
+        signal: controller.signal,
+        redirect: 'manual',
+        headers: { 'Accept-Encoding': 'identity' },
+        cf: SHARD_MIRROR_OBJECT_CF,
+      });
+      discardBody(resp);
+      if (resp.status === 200) return 'live';
+      if (resp.status === 404) continue;
+      if (probe) Object.assign(probe, { cause: 'http-status', upstreamStatus: resp.status });
+      return 'unavailable';
+    } catch (error) {
+      if (probe) Object.assign(probe, verificationFailure(error, controller.signal));
+      return 'unavailable';
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return 'missing';
+}
+
+// The slug registry of the two national article sections moves to the CDN only
+// while the mirror serves the unit the request belongs to.
+async function shardMirrorServesArticles(url) {
+  if (!isShardMirrorEnabled()) return false;
+  const route = matchSection(url.pathname);
+  if (!route || !SHARD_MIRROR_ARTICLE_SECTIONS.has(route.section)) return false;
+  const unit = shardMirrorUnitForRoute(route, url.pathname);
+  return unit !== null && (await shardMirrorState(unit, url)).kind === 'live';
+}
+
+/**
+ * Public view of every unit's pointer for scripts that run in CI (the 5xx
+ * watchdog): 'live', 'off' (also an absent pointer) or 'unreadable'. One small
+ * GET per unit; the marker is not checked here.
+ */
+export async function readShardMirrorPublicPointers(fetchImpl = fetch) {
+  const states = new Map();
+  await Promise.all(shardMirrorUnits().map(async (unit) => {
+    try {
+      const response = await fetchImpl(shardMirrorPointerUrl(unit), {
+        signal: AbortSignal.timeout(SHARD_MIRROR_POINTER_TIMEOUT_MS * 2),
+        redirect: 'manual',
+      });
+      if (response.status === 404) {
+        states.set(unit, 'off');
+        return;
+      }
+      const text = response.status === 200 ? await readShardMirrorText(response, SHARD_MIRROR_POINTER_MAX_BYTES) : null;
+      const pointer = text === null ? null : parseShardMirrorPointer(text, unit);
+      states.set(unit, pointer ? pointer.kind : 'unreadable');
+    } catch {
+      states.set(unit, 'unreadable');
+    }
+  }));
+  return states;
+}
+
 const OFFLINE_SECTION_COPY = {
   it: {
     title: 'Sezione temporaneamente non disponibile',
@@ -4271,8 +4914,35 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
   const offlineOriginCutoff = isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin);
 
+  // R2 mirror of the unavailable shard origins. The switch is off in the
+  // shipped code: nothing below this block then differs from the cutoff
+  // answer. The pointer is read once for this request (shardMirrorState keeps
+  // the value per request) and decides the whole request, probes included.
+  let mirror = null;
+  if (isShardMirrorEnabled()) {
+    const mirrorUnit = shardMirrorUnitForRoute(sectionRoute, url.pathname);
+    if (mirrorUnit) {
+      const mirrorState = await shardMirrorState(mirrorUnit, url);
+      if (mirrorState.kind === 'error') return shardMirrorUnavailable(request, url, 'pointer', mirrorUnit);
+      if (mirrorState.kind === 'live') mirror = mirrorState.pointer;
+    }
+  }
+  const localizedNotFound = isShardMirrorEnabled() && (mirror !== null || offlineOriginCutoff);
+
   let resp;
-  if (offlineOriginCutoff) {
+  if (mirror) {
+    // Only GET and HEAD are served; any other method of a live unit gets the
+    // plain 404, never an origin request.
+    const got = request.method === 'GET' || request.method === 'HEAD'
+      ? await fetchShardMirror(request, url, sectionRoute, mirror)
+      : { kind: 'miss' };
+    if (got.kind === 'error') return shardMirrorUnavailable(request, url, got.cause, mirror.unit);
+    if (got.kind === 'redirect') return got.response;
+    // A hit never reaches the generic 200 block below: its body retry would
+    // fetch the origin host.
+    if (got.kind === 'hit') return finishShardMirrorHit(request, url, ctx, got, mirror, origin);
+    resp = shardMirrorMissResponse(request);
+  } else if (offlineOriginCutoff) {
     resp = syntheticGithubOriginAbsentResponse(request);
     evidence.githubOriginAbsent = isGithubOriginAbsent(resp);
   } else {
@@ -4308,7 +4978,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     logUpstreamFailure(`origin-${resp.status}`, url, resp);
   }
 
-  if (!offlineOriginCutoff && bridged && resp.status === 404
+  if (!offlineOriginCutoff && !mirror && bridged && resp.status === 404
     && (request.method === 'GET' || request.method === 'HEAD')) {
     const inspected = await inspectBridgedOrigin404(request, resp, upstream, originCacheOptions);
     resp = inspected.resp;
@@ -4337,7 +5007,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
       } else {
         logEdgeFailure('expired-job-edge', url);
       }
-      const page = renderNotFoundPage(url.pathname, recoveryLocale, sectionRoute);
+      const page = renderNotFoundPage(url.pathname, recoveryLocale, sectionRoute, { force: localizedNotFound });
       return new Response(request.method === 'HEAD' ? null : page, {
         status: resp.status,
         headers: {
@@ -4515,13 +5185,14 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     // Content-Length/ETag describe the Italian 404.html, not this document.
     const negativeCacheControl = jobCanonMarkerUnavailable ? 'no-store'
       : articleSection ? CORPUS_NOT_FOUND_CACHE_CONTROL : NOT_FOUND_CACHE_CONTROL;
-    const page = renderNotFoundPage(url.pathname, recoveryLocale, sectionRoute);
+    const page = renderNotFoundPage(url.pathname, recoveryLocale, sectionRoute, { force: localizedNotFound });
     if (page !== null) {
       const headers = new Headers({
         'Content-Type': 'text/html; charset=utf-8',
         'Content-Language': recoveryLocale,
         'Cache-Control': negativeCacheControl,
       });
+      if (mirror) headers.set(SHARD_MIRROR_HEADER, `${mirror.unit}@${mirror.release}`);
       if (negativeAliasCacheCandidate && jobAliasCacheKey) {
         headers.set(JOB_ALIAS_CACHE_DIAGNOSTIC_HEADER, 'miss');
       }
@@ -4533,6 +5204,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     }
     const headers = new Headers(resp.headers);
     headers.set('Cache-Control', negativeCacheControl);
+    if (mirror) headers.set(SHARD_MIRROR_HEADER, `${mirror.unit}@${mirror.release}`);
     if (jobCanonMarkerUnavailable) {
       headers.delete('Location');
       headers.delete('Retry-After');
