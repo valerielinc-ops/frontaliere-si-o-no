@@ -178,7 +178,18 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus account paused: corpus failure verdicts are skipped; the site sweep runs without touching those failure issues.'
+            echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+          fi
+
       - name: Prepare Firebase credentials for cross-repo reads
+        if: steps.corpus_pause.outputs.paused != 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -190,9 +201,11 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Load cross-repo token from Remote Config
+        if: steps.corpus_pause.outputs.paused != 'true'
         run: node scripts/load-rc-env.mjs
 
       - name: Closer verdicts (dry-run, zero-Claude)
+        if: steps.corpus_pause.outputs.paused != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -207,6 +220,7 @@ jobs:
           node scripts/ci/close-recovered-failure-issues.mjs --dry-run --verdicts-out "$RUNNER_TEMP/failure-verdicts/failure-verdicts.json"
 
       - name: Upload closer verdicts
+        if: steps.corpus_pause.outputs.paused != 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: failure-verdicts

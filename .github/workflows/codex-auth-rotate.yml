@@ -97,6 +97,7 @@ jobs:
       action: ${{ steps.plan.outputs.action }}
       auth_digest: ${{ steps.plan.outputs.auth_digest }}
       expires_at: ${{ steps.plan.outputs.expires_at }}
+      targets: ${{ steps.resolve_targets.outputs.targets }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -133,11 +134,29 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Resolve rotation targets under corpus pause
+        id: resolve_targets
+        env:
+          RAW_TARGETS: ${{ env.CODEX_AUTH_ROTATE_TARGETS }}
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          targets="$(CORPUS_ACCOUNT_PAUSED="$paused" node --input-type=module -e "import { filterCorpusTargets } from './scripts/ci/lib/corpus-account-pause.mjs'; console.log(filterCorpusTargets(process.env.RAW_TARGETS, process.env.CORPUS_ACCOUNT_PAUSED === 'true'))")"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus account paused: CODEX_AUTH_JSON rotation excludes nanakokyobashi-rgb/frontaliere-articles; the site source target remains active.'
+          fi
+          if [ -z "$targets" ]; then
+            echo '::error::Corpus pause removed every requested Codex rotation target; the mandatory site source target is missing.'
+            exit 1
+          fi
+          echo "targets=$targets" >> "$GITHUB_OUTPUT"
+
       - name: Plan the rotation (no side effects)
         id: plan
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
           CODEX_AUTH_ROTATE_FORCE: ${{ inputs.force == true && 'true' || 'false' }}
+          CODEX_AUTH_ROTATE_TARGETS: ${{ steps.resolve_targets.outputs.targets }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/ci/codex-auth-rotate.mjs plan
 
@@ -180,6 +199,7 @@ jobs:
       new_digest: ${{ steps.summary.outputs.new_digest }}
     env:
       CODEX_AUTH_ROTATE_ACTION: ${{ needs.plan.outputs.action }}
+      CODEX_AUTH_ROTATE_TARGETS: ${{ needs.plan.outputs.targets }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7

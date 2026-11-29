@@ -120,6 +120,7 @@ jobs:
             /packages/articles/articleSections.ts
             /.github/actions/setup-claude-haiku-fallback/codex-auth-broker.mjs
             /scripts/ci/apply-corpus-image-broker-patch.mjs
+            /scripts/ci/lib/corpus-account-pause.mjs
             /scripts/ci/pr-body-check-gate.mjs
             /scripts/ci/lib/false-positive-declaration.mjs
             /scripts/ci/lib/hook-command-parser.mjs
@@ -129,6 +130,15 @@ jobs:
             /scripts/lib/pr-body-closes-check.mjs
             /scripts/lib/pr-body-sections-check.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus account paused: engine mirror staging and corpus PR are skipped; the site checkout sanity check remains active.'
+          fi
 
       - name: Sanity - the engine actually materialised
         # A sparse pattern that selects nothing leaves an empty directory and
@@ -159,6 +169,7 @@ jobs:
 
       - name: Stage the engine and adapted image broker into a clone of the corpus repo
         id: stage
+        if: steps.corpus_pause.outputs.paused != 'true'
         env:
           PAT: ${{ secrets.ARTICLES_REPO_PAT }}
         run: |
@@ -260,7 +271,7 @@ jobs:
           git diff --cached --stat | tail -20
 
       - name: Push the side branch and open the lockstep PR
-        if: steps.stage.outputs.changed == 'true' && inputs.dry_run != true
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.stage.outputs.changed == 'true' && inputs.dry_run != true
         env:
           PAT: ${{ secrets.ARTICLES_REPO_PAT }}
           GH_TOKEN: ${{ secrets.ARTICLES_REPO_PAT }}

@@ -134,6 +134,16 @@ jobs:
           CODEX_FALLBACK_MODE: '1'
         run: node scripts/ci/check-quota-backoff.mjs
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus account paused: corpus snapshot and corpus routing are skipped; site issue decomposition remains active.'
+            echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+          fi
+
       # Credenziale del corpus per il bridge host-side: una figlia i cui file
       # vivono solo in nanakokyobashi-rgb/frontaliere-articles nasce LÌ
       # (DECISIONS 2026-09-23), e il GITHUB_TOKEN/App del sito non scrive
@@ -141,6 +151,7 @@ jobs:
       # bridge e non entra mai nell'ambiente di Codex. Se manca, il bridge
       # rifiuta la creazione nel corpus e il prompt NON ripiega sul sito.
       - name: Prepare Firebase credentials for corpus routing
+        if: steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
@@ -153,6 +164,7 @@ jobs:
           fi
 
       - name: Load corpus routing credentials from Remote Config
+        if: steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         run: node scripts/load-rc-env.mjs
 
@@ -177,6 +189,7 @@ jobs:
       # riconoscere deve essere leggibile per misurare la metrica prima di
       # creare una figlia nel repository del sito.
       - name: Snapshot corpus for child routing (zero-Claude)
+        if: steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         timeout-minutes: 2
         env:
@@ -212,6 +225,7 @@ jobs:
           GH_TOKEN: ${{ env.APP_TOKEN || secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           REPO: ${{ github.repository }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
         with:
           codex_auth_json: ${{ secrets.CODEX_AUTH_JSON }}
           # Sotto il `timeout-minutes: 80` dello step (default action: 15).
@@ -226,10 +240,11 @@ jobs:
           codex_github_token: ${{ env.APP_TOKEN || env.GITHUB_PAT }}
           # Scope separato del bridge, accettato solo per le issue del corpus
           # esatto (`gh issue create --repo nanakokyobashi-rgb/frontaliere-articles`).
-          codex_corpus_github_token: ${{ env.GITHUB_PAT_NANAKO || env.GITHUB_PAT }}
+          codex_corpus_github_token: ${{ env.GITHUB_PAT_NANAKO }}
           prompt: |
             Sei l'agente di DECOMPOSIZIONE per la issue #${{ github.event.issue.number }} ("${{ github.event.issue.title }}").
             La issue è stata instradata qui perché è troppo grande o eterogenea per un singolo run di fix (max-turns, contenitore di lavoro residuo, o escalation too-large). Il tuo compito NON è implementare: è scorporarla in sub-issue ATOMICHE che il fixer autonomo possa chiudere una alla volta.
+            Stato account corpus: ${{ steps.corpus_pause.outputs.paused }}. Se è true, non chiamare né creare issue in nanakokyobashi-rgb/frontaliere-articles e annota le unità del corpus come «da aprire nel corpus»; il token del sito non è un fallback.
 
             **Bootstrap (in quest'ordine):**
             1. `gh issue view $ISSUE_NUMBER --json number,title,body,labels,comments` — leggi TUTTO, compresi i commenti (spesso contengono misure recenti e verdetti FIX_OUTCOME che spiegano perché il fix è fallito).
@@ -285,7 +300,7 @@ jobs:
       # proprietario. Non chiude e non crea issue altrove; esce sempre 0.
       - name: Check decompose child routing (zero-Claude)
         id: route_check
-        if: always()
+        if: always() && steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

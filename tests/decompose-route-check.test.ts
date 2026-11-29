@@ -338,7 +338,7 @@ describe('contratto di issue-decompose.yml', () => {
 
   it('il prompt instrada nel corpus e vieta le schede «ritargettare»; il bridge ha lo scope del corpus', () => {
     const agent = steps[idx((s) => s.id === 'codex_decompose')];
-    expect(agent.with?.codex_corpus_github_token).toBe('${{ env.GITHUB_PAT_NANAKO || env.GITHUB_PAT }}');
+    expect(agent.with?.codex_corpus_github_token).toBe('${{ env.GITHUB_PAT_NANAKO }}');
     const prompt = String(agent.with?.prompt ?? '');
     expect(prompt).toContain('gh issue create --repo nanakokyobashi-rgb/frontaliere-articles');
     expect(prompt).toContain('git ls-tree --name-only HEAD -- <path>');

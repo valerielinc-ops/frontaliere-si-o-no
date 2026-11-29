@@ -129,6 +129,16 @@ jobs:
           node-version: '22'
           cache: npm
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus account paused: article corpus pull, provenance reads and publisher recovery are skipped; site-only replay jobs remain active.'
+            echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+          fi
+
       # Pull the corpus loads the chunker, which imports the lockfile-pinned
       # TypeScript compiler. Install before any repository script runs.
       - name: Install sync dependencies
@@ -149,7 +159,7 @@ jobs:
       # PR #1531 (.github/workflows/publish-api.yml); keep both contracts live.
       - name: Verify publisher provenance via read-only metadata API
         id: publisher_provenance
-        if: github.event_name == 'repository_dispatch' && github.event.client_payload != null
+        if: github.event_name == 'repository_dispatch' && github.event.client_payload != null && steps.corpus_pause.outputs.paused != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISHER_SOURCE_RUN_ID: ${{ github.event.client_payload.source_run_id || '' }}
@@ -238,7 +248,7 @@ jobs:
           exit 1
 
       - name: Prepare Firebase credentials for PR publishing
-        if: inputs.dry_run != true && inputs.dry_run != 'true'
+        if: inputs.dry_run != true && inputs.dry_run != 'true' && steps.corpus_pause.outputs.paused != 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -250,7 +260,7 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Load publishing credentials from Remote Config
-        if: inputs.dry_run != true && inputs.dry_run != 'true'
+        if: inputs.dry_run != true && inputs.dry_run != 'true' && steps.corpus_pause.outputs.paused != 'true'
         run: |
           test -f scripts/load-rc-env.mjs
           node scripts/load-rc-env.mjs
@@ -275,6 +285,7 @@ jobs:
       # fail-closed and is surfaced through one output for the workflow gates.
       - name: Pull the article corpus and published HTTP surface
         id: pull-article-surface
+        if: steps.corpus_pause.outputs.paused != 'true'
         run: node scripts/ci/pull-articles-surface.mjs
 
       # The corpus registry and the published sitemap must also be internally
@@ -282,7 +293,7 @@ jobs:
       # leaves one article unreachable even when both pulls came from the same
       # upstream commit. Refuse the sync before it can open a PR with that data.
       - name: Validate article routing integrity
-        if: steps.pull-article-surface.outputs.skipped != 'true'
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.pull-article-surface.outputs.skipped != 'true'
         run: node scripts/ci/validate-article-append-integrity.mjs --swiss-only
 
       # One place to ask whether this run has a coherent upstream pair, so a
@@ -292,12 +303,16 @@ jobs:
         id: gate
         env:
           SURFACE_SKIPPED: ${{ steps.pull-article-surface.outputs.skipped }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           ALLOW_SIDE_EFFECT: 'true'
           EFFECTIVE_DRY_RUN: ${{ inputs.dry_run == true || inputs.dry_run == 'true' }}
         run: |
           set -euo pipefail
           reason=''
-          if [ "${EFFECTIVE_DRY_RUN:-}" = 'true' ]; then
+          if [ "${CORPUS_ACCOUNT_PAUSED:-false}" = 'true' ]; then
+            reason='corpus account pause is active; no corpus snapshot was read or committed'
+            echo "::notice::${reason}"
+          elif [ "${EFFECTIVE_DRY_RUN:-}" = 'true' ]; then
             reason='dry-run requested'
           elif [ "${SURFACE_SKIPPED:-}" = 'true' ]; then
             reason='the corpus and published HTTP artifacts could not agree on one upstream commit after bounded retries'
@@ -350,7 +365,7 @@ jobs:
       # schedule or a publisher dispatch that goes quiet does. The counter is
       # neither advanced nor reset by a preview, which is the intent.
       - name: Escalate a sync that keeps being skipped
-        if: steps.gate.outputs.skipped == 'true' && github.event_name != 'workflow_dispatch'
+        if: steps.gate.outputs.skipped == 'true' && github.event_name != 'workflow_dispatch' && steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -396,7 +411,7 @@ jobs:
       # push dispatch or the schedule remains the path that consumes the
       # rebuilt surface.
       - name: Request bounded publisher recovery after persistent skip
-        if: steps.gate.outputs.skipped == 'true' && github.event_name != 'workflow_dispatch'
+        if: steps.gate.outputs.skipped == 'true' && github.event_name != 'workflow_dispatch' && steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -413,7 +428,7 @@ jobs:
             node scripts/ci/request-article-publisher-replay.mjs
 
       - name: Clear the skip escalation
-        if: steps.gate.outputs.skipped != 'true'
+        if: steps.gate.outputs.skipped != 'true' && steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -1130,7 +1145,7 @@ jobs:
       # second, more confusing cause helps nobody. The mode this exists for is a
       # job that is otherwise entirely green.
       - name: Assert the pulled corpus actually reached main
-        if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true'
+        if: github.event.inputs.dry_run != 'true' && steps.gate.outputs.skipped != 'true' && steps.commit.outputs.published-via-pr != 'true'
         env:
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
@@ -1142,7 +1157,7 @@ jobs:
       # already published through the stable branch and must leave this guard
       # to the push-triggered replay.
       - name: Assert the refresh snapshot was committed
-        if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true'
+        if: github.event.inputs.dry_run != 'true' && steps.gate.outputs.skipped != 'true' && steps.commit.outputs.published-via-pr != 'true'
         env:
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
@@ -1153,7 +1168,7 @@ jobs:
       # the pull was not silently discarded; the push-triggered replay proves
       # the same snapshot reached main after the required PR check.
       - name: Assert the non-preview sync snapshot was committed
-        if: github.event.inputs.dry_run != 'true'
+        if: github.event.inputs.dry_run != 'true' && steps.gate.outputs.skipped != 'true'
         env:
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
@@ -1570,10 +1585,20 @@ jobs:
           node-version: '22'
           cache: npm
 
+      - name: Check corpus account pause for discovery snapshot
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus account paused: discovery article snapshot pull and PR are skipped.'
+          fi
+
       - name: Install snapshot publisher dependencies
         run: npm ci --no-audit --no-fund
 
       - name: Prepare Firebase credentials for PR publishing
+        if: steps.corpus_pause.outputs.paused != 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -1586,6 +1611,7 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Load publishing credentials from Remote Config
+        if: steps.corpus_pause.outputs.paused != 'true'
         run: node scripts/load-rc-env.mjs
 
       # The legacy stable PR still contains the two discovery paths until the
@@ -1614,11 +1640,11 @@ jobs:
 
       - name: Pull and verify ready discovery article routes
         id: snapshot
-        if: steps.legacy_branch.outputs.clean == 'true'
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.legacy_branch.outputs.clean == 'true'
         run: node scripts/ci/pull-discovery-article-snapshot.mjs
 
       - name: Publish discovery-only snapshot through a stable PR
-        if: steps.legacy_branch.outputs.clean == 'true' && steps.snapshot.outputs.status == 'ready' && steps.snapshot.outputs.changed == 'true'
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.legacy_branch.outputs.clean == 'true' && steps.snapshot.outputs.status == 'ready' && steps.snapshot.outputs.changed == 'true'
         run: |
           set -euo pipefail
           body="$RUNNER_TEMP/discovery-articles-pr-body.md"
@@ -1647,6 +1673,7 @@ jobs:
         run: |
           {
             echo '### Discovery article snapshot'
+            echo "- Corpus account paused: \`${{ steps.corpus_pause.outputs.paused || 'false' }}\`"
             echo "- Legacy branch clean: \`${{ steps.legacy_branch.outputs.clean || 'not checked' }}\`"
             echo "- Writer status: \`${{ steps.snapshot.outputs.status || 'not run' }}\`"
             echo "- Snapshot changed: \`${{ steps.snapshot.outputs.changed || 'false' }}\`"

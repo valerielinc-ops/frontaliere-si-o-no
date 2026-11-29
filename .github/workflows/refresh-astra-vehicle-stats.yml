@@ -65,6 +65,16 @@ jobs:
       - name: Load secrets from Remote Config
         run: node scripts/load-rc-env.mjs
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus account paused: ASTRA article dispatches are skipped; the site dataset refresh and summary remain active.'
+            echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+          fi
+
       - name: Refresh ASTRA datasets
         id: refresh
         env:
@@ -74,9 +84,10 @@ jobs:
       - name: Read corpus dispatch origin contract
         id: corpus_origin
         if: >-
-          steps.refresh.outputs.pending_week != '' ||
-          steps.refresh.outputs.pending_month_ch != '' ||
-          steps.refresh.outputs.pending_month_ti != ''
+          steps.corpus_pause.outputs.paused != 'true' &&
+          (steps.refresh.outputs.pending_week != '' ||
+           steps.refresh.outputs.pending_month_ch != '' ||
+           steps.refresh.outputs.pending_month_ti != '')
         env:
           CORPUS_TOKEN: ${{ env.GITHUB_PAT_NANAKO }}
         run: |
@@ -117,6 +128,7 @@ jobs:
           DAILY_ELECTRIC: ${{ steps.refresh.outputs.daily_electric }}
           DAILY_DIESEL: ${{ steps.refresh.outputs.daily_diesel }}
           DAILY_AVERAGE_CO2: ${{ steps.refresh.outputs.daily_average_co2 }}
+          CORPUS_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
         run: |
           {
             echo "## ASTRA vehicle observatory"
@@ -137,11 +149,12 @@ jobs:
             echo "| Pending weekly articles | \`${PENDING_WEEK:-none}\` |"
             echo "| Pending monthly CH articles | \`${PENDING_MONTH_CH:-none}\` |"
             echo "| Pending monthly TI articles | \`${PENDING_MONTH_TI:-none}\` |"
+            echo "| Corpus dispatch | \`${CORPUS_PAUSED:-false}\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Dispatch weekly Ticino article
         id: dispatch_week
-        if: steps.refresh.outputs.pending_week != ''
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.refresh.outputs.pending_week != ''
         continue-on-error: true
         env:
           PENDING_WEEK: ${{ steps.refresh.outputs.pending_week }}
@@ -187,7 +200,7 @@ jobs:
 
       - name: Dispatch monthly Switzerland article
         id: dispatch_month_ch
-        if: steps.refresh.outputs.pending_month_ch != ''
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.refresh.outputs.pending_month_ch != ''
         continue-on-error: true
         env:
           PENDING_MONTH_CH: ${{ steps.refresh.outputs.pending_month_ch }}
@@ -233,7 +246,7 @@ jobs:
 
       - name: Dispatch monthly Ticino article
         id: dispatch_month_ti
-        if: steps.refresh.outputs.pending_month_ti != ''
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.refresh.outputs.pending_month_ti != ''
         continue-on-error: true
         env:
           PENDING_MONTH_TI: ${{ steps.refresh.outputs.pending_month_ti }}
@@ -279,9 +292,10 @@ jobs:
 
       - name: Fail loudly if an article dispatch failed
         if: >-
-          steps.dispatch_week.outcome == 'failure' ||
-          steps.dispatch_month_ch.outcome == 'failure' ||
-          steps.dispatch_month_ti.outcome == 'failure'
+          steps.corpus_pause.outputs.paused != 'true' &&
+          (steps.dispatch_week.outcome == 'failure' ||
+           steps.dispatch_month_ch.outcome == 'failure' ||
+           steps.dispatch_month_ti.outcome == 'failure')
         run: |
           echo "At least one ASTRA article dispatch failed after the Firestore refresh."
           exit 1

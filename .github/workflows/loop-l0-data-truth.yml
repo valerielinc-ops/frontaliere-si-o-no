@@ -58,6 +58,15 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus account paused: stale-manifest publisher recovery is skipped; L0 audit and evidence remain active.'
+            echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+          fi
       - name: Start loop operational telemetry
         run: |
           {
@@ -90,6 +99,7 @@ jobs:
         env:
           AUDIT_OUTCOME: ${{ steps.audit-manifest.outcome }}
           RECOVERY_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           REPORT_DIR: ${{ runner.temp }}/loop-fleet-l0
         run: |
           set -euo pipefail
@@ -99,13 +109,15 @@ jobs:
             quality="$(jq -r '.quality // empty' "$result" 2>/dev/null || true)"
           fi
           needed=false
-          if [ "$AUDIT_OUTCOME" = 'failure' ] && [ "$quality" = 'stale' ] && [ "$RECOVERY_ENABLED" = 'true' ]; then
+          if [ "$CORPUS_ACCOUNT_PAUSED" = 'true' ] && [ "$AUDIT_OUTCOME" = 'failure' ] && [ "$quality" = 'stale' ] && [ "$RECOVERY_ENABLED" = 'true' ]; then
+            echo '::notice::L0 manifest is stale, but corpus account pause blocks publisher recovery; recording the audit without requesting a corpus replay.'
+          elif [ "$AUDIT_OUTCOME" = 'failure' ] && [ "$quality" = 'stale' ] && [ "$RECOVERY_ENABLED" = 'true' ]; then
             needed=true
           fi
           echo "needed=$needed" >> "$GITHUB_OUTPUT"
           echo "quality=$quality" >> "$GITHUB_OUTPUT"
       - name: Prepare Firebase credentials for stale-manifest recovery
-        if: always() && steps.stale-recovery.outputs.needed == 'true'
+        if: always() && steps.corpus_pause.outputs.paused != 'true' && steps.stale-recovery.outputs.needed == 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -117,10 +129,10 @@ jobs:
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
       - name: Load publisher recovery credentials from Remote Config
-        if: always() && steps.stale-recovery.outputs.needed == 'true'
+        if: always() && steps.corpus_pause.outputs.paused != 'true' && steps.stale-recovery.outputs.needed == 'true'
         run: node scripts/load-rc-env.mjs
       - name: Request bounded publisher recovery for stale manifest
-        if: always() && steps.stale-recovery.outputs.needed == 'true'
+        if: always() && steps.corpus_pause.outputs.paused != 'true' && steps.stale-recovery.outputs.needed == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
