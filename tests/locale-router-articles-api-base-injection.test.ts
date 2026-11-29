@@ -14,7 +14,7 @@ import * as router from '../infra/cloudflare-worker/locale-router.js';
 
 const {
   ARTICLES_API_BASE_INJECTION_ENABLED,
-  articlesApiBaseHeadHandler,
+  createArticlesApiBaseHeadHandler,
   articlesApiBaseScriptTag,
   setArticlesApiBaseInjectionForTests,
   staleAssetIntegrityHandler,
@@ -79,13 +79,55 @@ describe('switch off (production value)', () => {
   });
 });
 
+const KEEP = ['/', '/cerca-lavoro-ticino/', '/en/', '/de/', '/calcolatore-frontaliere/'];
+const DROP = [
+  '/articoli-ticino/x/', '/articoli-ticino/', '/en/ticino-articles/', '/de/zurich-artikel/y/',
+  '/articoli-frontaliere/x/', '/articoli-frontaliere/', '/en/cross-border-articles/', '/fr/articles-frontalier/z/',
+  '/articoli-svizzera/', '/de/schweiz-artikel/x/', '/articoli-frontaliere.html',
+];
+const CONDITIONAL = { 'If-None-Match': '"abc"', 'If-Modified-Since': 'Mon, 01 Jan 2026 00:00:00 GMT' };
+
+describe('validators: only the article sections lose them', () => {
+  it.each(KEEP)('switch ON, %s: script injected, validators kept both ways', (path) => {
+    setArticlesApiBaseInjectionForTests(true);
+    g.HTMLRewriter = FakeRewriter;
+    const out = stripStaleAssetIntegrity(new Request(`https://frontaliereticino.ch${path}`), html());
+    expect(calls.map((c) => c.selector)).toContain('head');
+    expect(out.headers.get('ETag')).toBe('"abc"');
+    expect(out.headers.get('Last-Modified')).not.toBeNull();
+    const req = new Request(`https://frontaliereticino.ch${path}`, { headers: CONDITIONAL });
+    expect(withoutConditionalHeaders(req)).toBe(req);
+  });
+
+  it.each(DROP)('switch ON, %s: script injected, validators dropped both ways', (path) => {
+    setArticlesApiBaseInjectionForTests(true);
+    g.HTMLRewriter = FakeRewriter;
+    const out = stripStaleAssetIntegrity(new Request(`https://frontaliereticino.ch${path}`), html());
+    expect(calls.map((c) => c.selector)).toContain('head');
+    expect(out.headers.get('ETag')).toBeNull();
+    expect(out.headers.get('Last-Modified')).toBeNull();
+    const req = withoutConditionalHeaders(new Request(`https://frontaliereticino.ch${path}`, { headers: CONDITIONAL }));
+    expect(req.headers.has('If-None-Match')).toBe(false);
+    expect(req.headers.has('If-Modified-Since')).toBe(false);
+  });
+
+  it.each([...KEEP, ...DROP])('switch OFF, %s: nothing changes', (path) => {
+    g.HTMLRewriter = FakeRewriter;
+    const out = stripStaleAssetIntegrity(new Request(`https://frontaliereticino.ch${path}`), html());
+    expect(calls.map((c) => c.selector)).toEqual(['script[integrity], link[integrity]']);
+    expect(out.headers.get('ETag')).toBe('"abc"');
+    const req = new Request(`https://frontaliereticino.ch${path}`, { headers: CONDITIONAL });
+    expect(withoutConditionalHeaders(req)).toBe(req);
+  });
+});
+
 describe('switch on', () => {
   it('adds head as a second selector of the SAME rewriter (one pass) and drops validators', () => {
     setArticlesApiBaseInjectionForTests(true);
     g.HTMLRewriter = FakeRewriter;
     const out = stripStaleAssetIntegrity(new Request(APEX), html());
     expect(calls.map((c) => c.selector)).toEqual(['script[integrity], link[integrity]', 'head']);
-    expect(calls[1].handler).toBe(articlesApiBaseHeadHandler);
+    expect(typeof (calls[1].handler as { element: unknown }).element).toBe('function');
     expect(out.headers.get('x-test-rewritten')).toBe('1');
     expect(out.headers.get('ETag')).toBeNull();
     expect(out.headers.get('Last-Modified')).toBeNull();
@@ -95,7 +137,12 @@ describe('switch on', () => {
 
   it('the handler prepends the guarded inline script as raw HTML', () => {
     const seen: Array<[string, unknown]> = [];
-    articlesApiBaseHeadHandler.element({ prepend: (c: string, o: unknown) => seen.push([c, o]) });
+    const handler = createArticlesApiBaseHeadHandler();
+    const el = { prepend: (c: string, o: unknown) => seen.push([c, o]) };
+    handler.element(el);
+    // A second `head` match (<head> inside <svg>/<template>) adds nothing.
+    handler.element(el);
+    handler.element(el);
     expect(seen).toEqual([[
       '<script>window.__ARTICLES_API_BASE__=window.__ARTICLES_API_BASE__||"https://cdn.frontaliereticino.ch/edge/articles-api"</script>',
       { html: true },

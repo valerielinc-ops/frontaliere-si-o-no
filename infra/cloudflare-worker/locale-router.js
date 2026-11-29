@@ -4589,10 +4589,11 @@ export function stripStaleAssetIntegrity(request, response) {
     if (!/^text\/html\b/i.test(contentType)) return response;
     const rewriter = new Rewriter().on('script[integrity], link[integrity]', staleAssetIntegrityHandler);
     if (!shouldInjectArticlesApiBase(request, response)) return rewriter.transform(response);
-    // Same single pass: one more selector on the same rewriter. The injected
-    // copy no longer matches the origin's validators, so they are dropped
-    // (a later revalidation must not 304 into a copy that lacks the script).
-    const rewritten = rewriter.on('head', articlesApiBaseHeadHandler).transform(response);
+    // Same single pass: one more selector on the same rewriter.
+    const rewritten = rewriter.on('head', createArticlesApiBaseHeadHandler()).transform(response);
+    // Only the article sections (whose pages the SPA empties without the
+    // script) lose their validators; every other page keeps them as today.
+    if (!isArticleSectionPath(new URL(request.url).pathname)) return rewritten;
     const headers = new Headers(rewritten.headers);
     headers.delete('ETag');
     headers.delete('Last-Modified');
@@ -4634,11 +4635,21 @@ export function articlesApiBaseScriptTag(base = ARTICLES_API_BASE_INJECTED_URL) 
   return `<script>window.__ARTICLES_API_BASE__=window.__ARTICLES_API_BASE__||${JSON.stringify(base)}</script>`;
 }
 
-export const articlesApiBaseHeadHandler = {
-  element(element) {
-    element.prepend(articlesApiBaseScriptTag(), { html: true });
-  },
-};
+/**
+ * One handler per response: the rewriter matches every `head` start tag (it
+ * builds no tree, so a `<head>` inside <svg>/<template> would match too), and
+ * only the first one may receive the script.
+ */
+export function createArticlesApiBaseHeadHandler() {
+  let injected = false;
+  return {
+    element(element) {
+      if (injected) return;
+      injected = true;
+      element.prepend(articlesApiBaseScriptTag(), { html: true });
+    },
+  };
+}
 
 /** Only a complete apex GET 200 HTML document: never 206/3xx/4xx/5xx or HEAD. */
 export function shouldInjectArticlesApiBase(request, response) {
@@ -4651,12 +4662,24 @@ export function shouldInjectArticlesApiBase(request, response) {
   }
 }
 
-/** With the injection on, an apex document is always answered in full (no 304 into a copy without the script). */
+/** Article sections: corpus cantons (R2) plus articolifrontaliere / articolisvizzera, root, hubs and articles, 4 locales. */
+export function isArticleSectionPath(pathname) {
+  if (matchCorpusSection(pathname)) return true;
+  const route = matchSection(pathname);
+  return !!route && (route.section === 'articolifrontaliere' || route.section === 'articolisvizzera');
+}
+
+/**
+ * With the injection on, an article-section document is always answered in
+ * full (no 304 into a copy without the script). Every other page keeps its
+ * conditional headers exactly as before.
+ */
 export function withoutConditionalHeaders(request) {
   try {
     if (!isArticlesApiBaseInjectionActive() || request.method !== 'GET') return request;
     const url = new URL(request.url);
     if (url.hostname !== ARTICLES_API_BASE_APEX_HOST || !isDocumentPath(url.pathname)) return request;
+    if (!isArticleSectionPath(url.pathname)) return request;
     if (!request.headers.has('If-None-Match') && !request.headers.has('If-Modified-Since')) return request;
     const headers = new Headers(request.headers);
     headers.delete('If-None-Match');
