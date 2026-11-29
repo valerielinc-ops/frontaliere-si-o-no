@@ -1,4 +1,5 @@
 import { DEFAULT_LIVE_CHECK_USER_AGENT } from '../../../scripts/lib/live-link-check.mjs';
+import { OFFLINE_SECTION_HEADER } from '../../../infra/cloudflare-worker/offline-sections.js';
 
 /**
  * Retry only transport failures and server errors while probing the live site.
@@ -20,6 +21,15 @@ export interface LiveRequestOptions {
 
 export interface LiveResponse {
   status(): number;
+  headers?(): Record<string, string>;
+}
+
+/**
+ * The Worker's deliberate 503 for a section whose origin is offline
+ * (infra/cloudflare-worker/offline-sections.js). It will not heal on retry.
+ */
+export function isPlannedOfflineResponse(response: LiveResponse): boolean {
+  return response.status() === 503 && response.headers?.()[OFFLINE_SECTION_HEADER] === '1';
 }
 
 export type LiveGet = (url: string, options?: LiveRequestOptions) => Promise<LiveResponse>;
@@ -55,6 +65,10 @@ function isTransientStatus(status: number): boolean {
   return status >= 500 && status <= 599;
 }
 
+function isTransientResponse(response: LiveResponse): boolean {
+  return isTransientStatus(response.status()) && !isPlannedOfflineResponse(response);
+}
+
 export async function getLiveWithRetry<T extends LiveResponse>(
   get: (url: string, options?: LiveRequestOptions) => Promise<T>,
   url: string,
@@ -71,7 +85,7 @@ export async function getLiveWithRetry<T extends LiveResponse>(
     try {
       const response = await get(url, requestOptions);
       lastOutcome = { type: 'response', response };
-      if (!isTransientStatus(response.status())) return response;
+      if (!isTransientResponse(response)) return response;
     } catch (error) {
       lastOutcome = { type: 'error', error };
     }
@@ -90,13 +104,13 @@ export async function getLiveWithRetry<T extends LiveResponse>(
     try {
       const response = await get(url, requestOptions);
       lastOutcome = { type: 'response', response };
-      if (!isTransientStatus(response.status())) return response;
+      if (!isTransientResponse(response)) return response;
     } catch (error) {
       lastOutcome = { type: 'error', error };
     }
   }
 
-  if (lastOutcome?.type === 'response' && isTransientStatus(lastOutcome.response.status())) {
+  if (lastOutcome?.type === 'response' && isTransientResponse(lastOutcome.response)) {
     liveRequestExtendedCircuitOpen = true;
   }
 

@@ -69,6 +69,15 @@ import {
 } from './ticino-tree-bucket.js';
 import { createSectionTreeLayoutReader } from './section-tree-layout.js';
 import {
+  OFFLINE_SECTION_HEADER,
+  OFFLINE_SECTION_RETRY_AFTER_SECONDS,
+  isGithubOriginAbsent,
+  isGithubPagesSiteNotFound,
+  isOfflineSectionBridgeActive,
+  isOfflineSectionPath,
+  markGithubOriginAbsent,
+} from './offline-sections.js';
+import {
   SECTION_TREE_LAYOUT_CDN_BASE,
   SECTION_TREE_LAYOUT_REGISTRY_URL,
 } from './section-tree-layout-schema.js';
@@ -902,11 +911,13 @@ export async function serveUnknownSearchCluster(request, response, dispatch) {
     // only an internal handoff signal and must never reach the public response.
     const headers = new Headers(response.headers);
     headers.delete(JOB_CANON_MARKER_UNAVAILABLE_HEADER);
-    return new Response(request.method === 'HEAD' ? null : response.body, {
+    const stripped = new Response(request.method === 'HEAD' ? null : response.body, {
       status: response.status,
       statusText: response.statusText,
       headers,
     });
+    // Same answer, rebuilt: keep its provenance (offline-sections.js).
+    return isGithubOriginAbsent(response) ? markGithubOriginAbsent(stripped) : stripped;
   }
   if (response.status !== 404 || (request.method !== 'GET' && request.method !== 'HEAD')) return response;
   const { pathname } = new URL(request.url);
@@ -3975,12 +3986,52 @@ async function lookupExpiredJobEdgePage(request, url, sectionRoute, { allowInact
   }
 }
 
+const OFFLINE_ORIGIN_HEAD_PROBE_TIMEOUT_MS = 2000;
+
+/**
+ * Whether this origin 404 is GitHub's «Site not found» page. A GET reads the
+ * body it already holds (no extra subrequest); it is buffered and rebuilt for
+ * the recovery chain. A HEAD has no body, so it costs one GET of the same URL
+ * under the same one-minute negative cache. Anything unreadable is not proof.
+ */
+async function inspectBridgedOrigin404(request, resp, upstream, cfOpts) {
+  if (request.method === 'GET') {
+    try {
+      const bytes = await resp.arrayBuffer();
+      return {
+        resp: new Response(bytes, resp),
+        githubOriginAbsent: isGithubPagesSiteNotFound(new TextDecoder().decode(bytes)),
+      };
+    } catch {
+      return { resp: new Response(null, resp), githubOriginAbsent: false };
+    }
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), OFFLINE_ORIGIN_HEAD_PROBE_TIMEOUT_MS);
+  try {
+    const probe = await fetch(upstream.toString(), { signal: controller.signal, cf: cfOpts });
+    return { resp, githubOriginAbsent: probe.status === 404 && isGithubPagesSiteNotFound(await probe.text()) };
+  } catch {
+    return { resp, githubOriginAbsent: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // Cache-Control stamping, apex-keyed fail-open warmup on 200s, and the job-orphan
 // 301 recoveries on 404s. `recoveryLocale` (it|en|de|fr) selects which
 // within-locale recovery map/board to use — for an IT section subtree it is
 // 'it', so only the canton-drift map recovery (which has IT entries) can fire and
 // the en/de/fr-only company/cluster/board recoveries safely no-op.
 async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRoute = null, fannedSections = STATIC_SECTION_TREE_FANOUT) {
+  const evidence = { githubOriginAbsent: false };
+  const response = await serveShardFromOrigin(
+    request, url, origin, recoveryLocale, ctx, sectionRoute, fannedSections, evidence,
+  );
+  return evidence.githubOriginAbsent && response.status === 404 ? markGithubOriginAbsent(response) : response;
+}
+
+async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, sectionRoute, fannedSections, evidence) {
   // Verification requests deliberately render the published edge record even
   // while the section is inactive and its static file still exists. This lets
   // rollout checks validate the exact Worker HTML before static suppression.
@@ -4008,7 +4059,11 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
   upstream.hostname = origin; // rewrite Host only; path + query preserved
   const articleSection = sectionRoute?.section === 'articolifrontaliere'
     || sectionRoute?.section === 'articolisvizzera';
-  const originCacheOptions = articleSection ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
+  // A bridged section keeps origin 404s for one minute only, so a recovered
+  // origin is not hidden behind a two-hour negative entry.
+  const bridged = isOfflineSectionBridgeActive() && isOfflineSectionPath(url.pathname);
+  const shortNegativeTtl = articleSection || bridged;
+  const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
 
   let resp;
   try {
@@ -4040,6 +4095,12 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
     if (stale) return stale;
   } else if (resp.status >= 500) {
     logUpstreamFailure(`origin-${resp.status}`, url, resp);
+  }
+
+  if (bridged && resp.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
+    const inspected = await inspectBridgedOrigin404(request, resp, upstream, originCacheOptions);
+    resp = inspected.resp;
+    evidence.githubOriginAbsent = inspected.githubOriginAbsent;
   }
 
   // Only consult the compact edge archive after the shard confirms the page is
@@ -4627,6 +4688,29 @@ export const router = {
   },
 };
 
+// ── Offline section bridge (see offline-sections.js) ────────────────────────
+/**
+ * Runs LAST, on the answer the whole router settled on: only a final 404 that
+ * carries the provenance mark changes, so 200s, redirects, 410s, the
+ * search-cluster fallback and every 404 from another source stay as they are.
+ * No subrequest here.
+ */
+export function bridgeOfflineSection(request, url, response) {
+  if (response.status !== 404 || !isGithubOriginAbsent(response)) return response;
+  return edgeFailureResponse(
+    url,
+    'origin-offline-section',
+    request.method === 'HEAD' ? null : 'Temporarily unavailable',
+    {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Retry-After': String(OFFLINE_SECTION_RETRY_AFTER_SECONDS),
+      [OFFLINE_SECTION_HEADER]: '1',
+    },
+    { status: 503 },
+  );
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -4639,7 +4723,7 @@ export default {
       const served = await serveUnknownSearchCluster(request, response, (boardRequest) =>
         router.fetch(boardRequest, env, ctx),
       );
-      return stripStaleAssetIntegrity(request, served);
+      return stripStaleAssetIntegrity(request, bridgeOfflineSection(request, url, served));
     } catch (error) {
       if (request.method === 'GET' && url.pathname === PUBLIC_CONFIG_PATH) {
         logEdgeFailure('public-config', url, { stage: 'router', errorMessage: sanitizeErrorMessage(error) });

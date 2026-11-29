@@ -71,6 +71,10 @@ import { syncErrorIssues } from './lib/error-issue-sync.mjs';
 import { intFromEnv } from './lib/int-from-env.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
+  OFFLINE_SECTIONS_503_UNTIL_MS,
+  isOfflineSectionPath,
+} from '../infra/cloudflare-worker/offline-sections.js';
+import {
   CHECK_URL_DEFAULT_SNAPSHOTS,
   checkUrlClean,
   historyUrlKey,
@@ -198,6 +202,21 @@ export const TUNNEL_OFFLINE_STATUS = 530;
 export function isTunnelOffline530(entry) {
   if (Number(entry?.status) !== TUNNEL_OFFLINE_STATUS) return false;
   return isWebhookTunnelSurface(classifyCfErrorUrl(entry?.url));
+}
+
+/**
+ * A 503 the Worker answers on purpose for a section whose shard origin is
+ * offline (infra/cloudflare-worker/offline-sections.js). Only apex URLs of
+ * those sections, only status 503, and only until the bridge has expired plus
+ * the recency window; the snapshot and the closing criteria still count them.
+ *
+ * @param {{url?:string,status?:number|string}} entry
+ */
+export function isPlannedOfflineSection503(entry, now = Date.now()) {
+  if (Number(entry?.status) !== 503) return false;
+  if (now >= OFFLINE_SECTIONS_503_UNTIL_MS + MAX_AGE_HOURS * 3_600_000) return false;
+  const match = String(entry?.url ?? '').match(/^(?:https?:\/\/)?frontaliereticino\.ch(\/[^?#]*)/);
+  return Boolean(match) && isOfflineSectionPath(match[1]);
 }
 
 /** One-line burst description for the issue body. */
@@ -463,7 +482,17 @@ export async function main() {
   // `isTunnelOffline530`. Resta visibile nel log del run e nello snapshot.
   const overThreshold = [];
   const tunnelOffline = [];
-  for (const r of overThresholdAll) (isTunnelOffline530(r) ? tunnelOffline : overThreshold).push(r);
+  let plannedOffline = 0;
+  for (const r of overThresholdAll) {
+    if (isPlannedOfflineSection503(r)) plannedOffline += 1;
+    else (isTunnelOffline530(r) ? tunnelOffline : overThreshold).push(r);
+  }
+  if (plannedOffline) {
+    console.log(
+      `::notice title=cf-5xx planned offline sections::${plannedOffline} riga/e 503 volute su sezioni ` +
+        'con origine offline (infra/cloudflare-worker/offline-sections.js): nessuna issue',
+    );
+  }
   for (const r of tunnelOffline) {
     console.log(
       `::notice title=cf-5xx webhook tunnel offline::${sanitizeUrlLikeText(r.url)} ${r.count} risposte ` +
@@ -499,7 +528,7 @@ export async function main() {
   // del run (Mac in stop) terrebbe «vivo» un 502/503 finito ore prima sullo
   // stesso URL, con `Last 5xx` ed evidenza edge=530 nella scheda.
   const shapes = hourlyComplete
-    ? summarizeBursts(hourly.filter((r) => !isTunnelOffline530(r)))
+    ? summarizeBursts(hourly.filter((r) => !isTunnelOffline530(r) && !isPlannedOfflineSection503(r)))
     : new Map();
 
   const entries = [];
