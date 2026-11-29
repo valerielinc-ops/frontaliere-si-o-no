@@ -206,17 +206,42 @@ export function isTunnelOffline530(entry) {
 
 /**
  * A 503 the Worker answers on purpose for a section whose shard origin is
- * offline (offline section bridge in locale-router.js). Only apex URLs of
- * those sections, only status 503, and only until the bridge has expired plus
- * the recency window; the snapshot and the closing criteria still count them.
+ * offline (offline section bridge in locale-router.js). URL, status and time do
+ * not prove the cause: the row must also say the origin answered 404. Anything
+ * else (200, 0, 522, field absent) stays reportable. The snapshot and the
+ * closing criteria count every row anyway.
  *
- * @param {{url?:string,status?:number|string}} entry
+ * Measured 2026-11-29: the 47 hourly apex 503 rows of the last 23h all carried
+ * `originResponseStatus=0`, the value Cloudflare records for a 503 the Worker
+ * builds itself. With such rows nothing here matches: planned 503s are reported.
+ *
+ * @param {{url?:string,status?:number|string,originResponseStatus?:number|string|null}} entry
  */
 export function isPlannedOfflineSection503(entry, now = Date.now()) {
-  if (Number(entry?.status) !== 503) return false;
+  if (Number(entry?.status) !== 503 || Number(entry?.originResponseStatus) !== 404) return false;
   if (now >= OFFLINE_SECTIONS_503_UNTIL_MS + MAX_AGE_HOURS * 3_600_000) return false;
   const match = String(entry?.url ?? '').match(/^(?:https?:\/\/)?frontaliereticino\.ch(\/[^?#]*)/);
   return Boolean(match) && isOfflineSectionPath(match[1]);
+}
+
+/**
+ * Split the over-threshold totals. The totals (`detail`) carry no origin status,
+ * so the evidence comes from that URL's hourly rows: a 503 total is planned only
+ * when the hourly report is complete, has 503 rows for the URL and EVERY one of
+ * them is planned. A mixed or unproven URL stays in `overThreshold`.
+ */
+export function partitionOverThreshold(rows, hourly, hourlyComplete, now = Date.now()) {
+  const overThreshold = [];
+  const tunnelOffline = [];
+  const plannedOffline = [];
+  for (const row of rows) {
+    const evidence = hourlyComplete && Array.isArray(hourly) && Number(row?.status) === 503
+      ? hourly.filter((h) => h.url === row.url && Number(h.status) === 503)
+      : [];
+    if (evidence.length && evidence.every((h) => isPlannedOfflineSection503(h, now))) plannedOffline.push(row);
+    else (isTunnelOffline530(row) ? tunnelOffline : overThreshold).push(row);
+  }
+  return { overThreshold, tunnelOffline, plannedOffline };
 }
 
 /** One-line burst description for the issue body. */
@@ -480,17 +505,15 @@ export async function main() {
 
   // Il 530 delle superfici del tunnel webhook non e' un difetto del sito: vedi
   // `isTunnelOffline530`. Resta visibile nel log del run e nello snapshot.
-  const overThreshold = [];
-  const tunnelOffline = [];
-  let plannedOffline = 0;
-  for (const r of overThresholdAll) {
-    if (isPlannedOfflineSection503(r)) plannedOffline += 1;
-    else (isTunnelOffline530(r) ? tunnelOffline : overThreshold).push(r);
-  }
-  if (plannedOffline) {
+  const hourly = data.detailByHour;
+  const hourlyComplete = Array.isArray(hourly) && data.detailByHourComplete === true;
+  const { overThreshold, tunnelOffline, plannedOffline } = partitionOverThreshold(
+    overThresholdAll, hourly, hourlyComplete,
+  );
+  if (plannedOffline.length) {
     console.log(
-      `::notice title=cf-5xx planned offline sections::${plannedOffline} riga/e 503 volute su sezioni ` +
-        'con origine offline (offline section bridge in locale-router.js): nessuna issue',
+      `::notice title=cf-5xx planned offline sections::${plannedOffline.length} riga/e 503 con origine 404 ` +
+        'su sezioni con origine offline (offline section bridge in locale-router.js): nessuna issue',
     );
   }
   for (const r of tunnelOffline) {
@@ -514,8 +537,6 @@ export async function main() {
 
   // Recency gate. See the docblock: without it a 60-second blip from yesterday
   // afternoon is indistinguishable from an outage happening right now.
-  const hourly = data.detailByHour;
-  const hourlyComplete = Array.isArray(hourly) && data.detailByHourComplete === true;
   if (!hourlyComplete) {
     console.log(
       '::warning title=cf-5xx recency evidence unavailable::cf-status-report.mjs returned no complete `detailByHour` ' +

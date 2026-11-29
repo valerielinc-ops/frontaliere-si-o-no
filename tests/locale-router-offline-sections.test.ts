@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import worker, * as offline from '../infra/cloudflare-worker/locale-router.js';
-import { isPlannedOfflineSection503 } from '../scripts/cf-5xx-issue-sync.mjs';
+import { isPlannedOfflineSection503, partitionOverThreshold } from '../scripts/cf-5xx-issue-sync.mjs';
 import { getLiveWithRetry, isPlannedOfflineResponse } from './e2e/lib/live-request';
 
 const { bridgeOfflineSection, resetSectionTreeLayoutCacheForTests, SECTION_ROUTES } = offline;
@@ -152,16 +152,34 @@ describe('offline section bridge', () => {
     expect(originCalls[0].cf.cacheTtlByStatus['400-427']).toBe(7200);
   });
 
-  it('keeps only the planned 503 of these paths out of the 5xx issue feeder', () => {
+  it('calls a 503 planned only with the origin 404 as evidence, on these paths and in time', () => {
     const now = DURING.getTime();
-    const row = (url: string, status = 503) => ({ url, status });
-    expect(isPlannedOfflineSection503(row('frontaliereticino.ch/cerca-lavoro-vaud/'), now)).toBe(true);
-    expect(isPlannedOfflineSection503(row('frontaliereticino.ch/cerca-lavoro-vaud/', 502), now)).toBe(false);
-    expect(isPlannedOfflineSection503(row('frontaliereticino.ch/cerca-lavoro-ticino/'), now)).toBe(false);
-    expect(isPlannedOfflineSection503(row('cdn.frontaliereticino.ch/cerca-lavoro-vaud/'), now)).toBe(false);
-    expect(isPlannedOfflineSection503(
-      row('frontaliereticino.ch/cerca-lavoro-vaud/'), Date.parse('2026-12-07T00:00:00Z'),
-    )).toBe(false);
+    const row = (extra: Record<string, unknown> = {}) => ({
+      url: `${APEX}/cerca-lavoro-uri/`, status: 503, originResponseStatus: 404, ...extra,
+    });
+    expect(isPlannedOfflineSection503(row(), now)).toBe(true);
+    for (const originResponseStatus of [200, 0, 522, 503, null, undefined]) {
+      expect(isPlannedOfflineSection503(row({ originResponseStatus }), now), String(originResponseStatus)).toBe(false);
+    }
+    expect(isPlannedOfflineSection503(row({ status: 502 }), now)).toBe(false);
+    expect(isPlannedOfflineSection503(row({ url: `${APEX}/cerca-lavoro-ticino/` }), now)).toBe(false);
+    expect(isPlannedOfflineSection503(row({ url: 'cdn.frontaliereticino.ch/cerca-lavoro-uri/' }), now)).toBe(false);
+    expect(isPlannedOfflineSection503(row(), Date.parse('2026-12-07T00:00:00Z'))).toBe(false);
+  });
+
+  it('keeps a 503 total reportable unless every hourly row of the URL proves the origin 404', () => {
+    const url = 'frontaliereticino.ch/cerca-lavoro-uri/';
+    const total = { url, status: 503, count: 40 };
+    const hour = (originResponseStatus: number | null) => ({ url, status: 503, count: 20, originResponseStatus });
+    const split = (hourly: unknown[], complete = true) => (
+      partitionOverThreshold([total], hourly, complete, DURING.getTime())
+    );
+
+    expect(split([hour(404), hour(404)]).plannedOffline).toEqual([total]);
+    for (const hourly of [[hour(200)], [hour(0)], [hour(522)], [hour(null)], [hour(404), hour(0)], []]) {
+      expect(split(hourly).overThreshold, JSON.stringify(hourly)).toEqual([total]);
+    }
+    expect(split([hour(404)], false).overThreshold).toEqual([total]);
   });
 
   it('is recognised by the live smoke from the real Worker answer', async () => {
