@@ -165,12 +165,34 @@ if [ -z "${RUNNER_TEMP:-}" ]; then
   echo "ℹ️ RUNNER_TEMP unset — using temp dir $RUNNER_TEMP"
 fi
 
-# The historical full, non-fatal CDN rewrite of the whole staged copy. It only
-# edits files under $stage_src and reads the CDN: nothing is uploaded. It runs
-# for a quarantined shard too, because the recovery tar needs the rewritten refs.
+# The historical full, non-fatal CDN rewrite of the whole staged copy.
 offload_full_stage() {
   ( cd "$stage_src" && CDN_BASE="$CDN_BASE_FIXED" node "$offload_script" ) \
     || echo "::warning::offload on $loc $section subtree returned non-zero (offload is fail-safe/exit-0; continuing)"
+}
+
+# rewrite_quarantined_refs_local_only — origin quarantine only. LOCAL rewrite of
+# the references in the staged copy, nothing is uploaded: the recovery tar needs
+# them, because a restored section cannot serve same-origin /og, /data or
+# /assets. Same rewriter and CDN_BASE as offload_full_stage, hence identical
+# bytes, but run with every credential removed from its environment, so "no CDN
+# or R2 write" holds whatever the rewriter does. It reads only CDN_BASE,
+# OFFLOAD_CDN_WORKERS, RUNNER_TEMP and JOB_OG_DEFERRED_FALLBACKS_FILE.
+rewrite_quarantined_refs_local_only() {
+  local name
+  local -a drop=()
+  # By family AND by suffix: Remote Config exports many more secrets than the
+  # R2 / Cloudflare / Google ones into every step of the push jobs.
+  while IFS= read -r name; do
+    case "$name" in
+      R2_*|AWS_*|RCLONE_*|CF_*|CLOUDFLARE_*|GOOGLE_*|GCLOUD_*|CLOUDSDK_*|FIREBASE_*|GH_*|GITHUB_PAT*|GITHUB_TOKEN|GIT_SSH*|SSH_AUTH_SOCK|ACTIONS_*TOKEN*)
+        drop+=(-u "$name") ;;
+      *TOKEN*|*SECRET*|*PASSWORD*|*CREDENTIAL*|*COOKIE*|*WEBHOOK*|*AUTH*|*_KEY|*_KEY_*|*_PAT|*_PAT_*|*_JSON)
+        drop+=(-u "$name") ;;
+    esac
+  done < <(compgen -e)
+  ( cd "$stage_src" && env ${drop[@]+"${drop[@]}"} CDN_BASE="$CDN_BASE_FIXED" node "$offload_script" ) \
+    || echo "::warning::local reference rewrite of the quarantined $loc $section copy returned non-zero (fail-safe; continuing)"
 }
 
 # offload_delta_stage <delta_output> — rewrite only the files the delta push
@@ -289,7 +311,9 @@ push_section_shard() {
   # the delta plan says which staged files the push will actually read.
   rm -f "$RUNNER_TEMP/shard-cdn-partial-$section-$loc" "$RUNNER_TEMP/shard-cdn-done-$section-$loc"
   cdn_rewrite_deferred=0
-  if [ "$quarantined" = 0 ] && shard_cdn_rewrite_enabled "$SHARD_PUSH_MODE"; then
+  if [ "$quarantined" = 1 ]; then
+    rewrite_quarantined_refs_local_only
+  elif shard_cdn_rewrite_enabled "$SHARD_PUSH_MODE"; then
     cdn_rewrite_deferred=1
     echo "$section-$loc shard: SHARD_DELTA_CDN_REWRITE=changed — CDN rewrite deferred to the delta plan"
   else

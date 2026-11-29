@@ -395,6 +395,62 @@ describe('CDN rewrite of a quarantined copy', () => {
     expect(fs.existsSync(path.join(runnerTemp, 'shard-quarantine-staged-uri-it'))).toBe(true);
   }, 60_000);
 
+  it('hands the rewriter no write credential, yields identical artifacts and leaves the normal path alone', () => {
+    // Names present in the push jobs (workflow env and Remote Config), plus AWS.
+    const credentials = [
+      'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_ACCOUNT_ID', 'R2_S3_ENDPOINT', 'R2_BUCKET',
+      'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN', 'RCLONE_CONFIG_R2_SECRET_ACCESS_KEY',
+      'CF_API_TOKEN', 'CF_GLOBAL_API_KEY', 'CF_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_EMAIL_API_TOKEN',
+      'GOOGLE_APPLICATION_CREDENTIALS', 'FIREBASE_SERVICE_ACCOUNT_JSON',
+      'GH_TOKEN', 'GITHUB_TOKEN', 'GITHUB_PAT', 'GITHUB_PAT_NANAKO', 'SHARD_PUSH_PAT',
+      'SHARD_URI_IT_DEPLOY_KEY', 'SHARD_TICINO_EN_DEPLOY_KEY', 'GIT_SSH_COMMAND', 'RESEND_API_KEY', 'TELEGRAM_BOT_TOKEN',
+    ];
+    const fake = Object.fromEntries(credentials.map((name) => [name, `fake-${name}`]));
+    const input = '<html><head></head><body><img src="/og/jobs/a.webp"><a href="/data/jobs.json">d</a></body></html>';
+    const exercise = (extra: NodeJS.ProcessEnv) => {
+      const box = sandbox();
+      fs.copyFileSync(
+        path.join(ROOT, 'scripts/offload-generated-images-cdn.mjs'),
+        path.join(box.root, 'scripts/offload-generated-images-cdn.mjs'),
+      );
+      fs.writeFileSync(path.join(box.root, 'dist', SLUGS.uri.it, 'job/index.html'), input);
+      const seen = path.join(box.root, 'rewriter-env');
+      fs.writeFileSync(path.join(box.root, 'bin/node'), [
+        '#!/bin/sh',
+        `case "$1" in *offload-generated-images-cdn.mjs) env > ${JSON.stringify(seen)} ;; esac`,
+        `exec ${JSON.stringify(process.execPath)} "$@"`,
+      ].join('\n'), { mode: 0o755 });
+      const result = box.run(['scripts/lib/push-section-shard.sh', 'uri', 'it', 'dist'], extra);
+      const names = new Set(fs.readFileSync(seen, 'utf8').split('\n').map((line) => line.split('=')[0]));
+      return { ...box, result, names };
+    };
+    const quarantined = exercise(fake);
+    expect(quarantined.result.status, quarantined.result.output).toBe(0);
+    expect(credentials.filter((name) => quarantined.names.has(name))).toEqual([]);
+    for (const needed of ['CDN_BASE', 'RUNNER_TEMP', 'PATH', 'JOB_OG_DEFERRED_FALLBACKS_FILE']) {
+      expect(quarantined.names.has(needed), needed).toBe(true);
+    }
+
+    // Reference artifact: the same rewriter, full environment, same input.
+    const reference = temp('rewrite-reference-');
+    const referencePage = path.join(reference, 'dist', SLUGS.uri.it, 'job/index.html');
+    fs.mkdirSync(path.dirname(referencePage), { recursive: true });
+    fs.writeFileSync(referencePage, input);
+    const direct = spawnSync(process.execPath, [path.join(ROOT, 'scripts/offload-generated-images-cdn.mjs')], {
+      cwd: reference, encoding: 'utf8',
+      env: { ...process.env, ...fake, RUNNER_TEMP: reference, CDN_BASE: 'https://cdn.frontaliereticino.ch' },
+    });
+    expect(direct.status, `${direct.stdout}${direct.stderr}`).toBe(0);
+    const staged = path.join(quarantined.runnerTemp, 'uri-src-it/dist', SLUGS.uri.it, 'job/index.html');
+    expect(fs.readFileSync(staged, 'utf8')).toBe(fs.readFileSync(referencePage, 'utf8'));
+    expect(fs.readFileSync(staged, 'utf8')).not.toBe(input);
+
+    // Normal path (it stops later, at the forbidden git): environment untouched.
+    const normal = exercise({ ...fake, SECTION_ORIGIN_QUARANTINE: '', SHARD_PUSH_MODE: 'full' });
+    expect(normal.result.status, normal.result.output).not.toBe(0);
+    expect(credentials.filter((name) => !normal.names.has(name))).toEqual([]);
+  }, 120_000);
+
   it('gives the non-IT tail no writer lease for a quarantined shard either', () => {
     const workflow = YAML.parse(readText('.github/workflows/deploy-publish.yml'));
     const script = workflow.jobs['publish-nonit-shards'].steps
