@@ -503,7 +503,7 @@ describe('ripiego temporaneo sull\'istantanea', () => {
       [
         'scripts/ci/a.mjs',
         ...FALLBACK_PROTECTED_PATHS.filter(
-          (p) => p !== 'scripts/ci/identical-twin-import-gate.mjs' && p !== 'scripts/ci/identical-twin-manifest-snapshot.json',
+          (p) => p !== 'scripts/ci/identical-twin-import-gate.mjs' && p !== 'scripts/ci/data/identical-twin-manifest-snapshot.json',
         ),
       ].sort(),
     );

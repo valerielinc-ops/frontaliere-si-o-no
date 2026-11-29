@@ -214,7 +214,7 @@ function resolveBase(explicit) {
 
 const MANIFEST_FETCH_ATTEMPTS = 3;
 
-export const SNAPSHOT_PATH = 'scripts/ci/identical-twin-manifest-snapshot.json';
+export const SNAPSHOT_PATH = 'scripts/ci/data/identical-twin-manifest-snapshot.json';
 /** `nanakokyobashi-rgb/frontaliere-articles@2b1e0538a45f`, blob a3bd553ab529. */
 export const SNAPSHOT_SHA256 = 'ac841b9c193c0872c373ca7586c22dfaee962a24c4b9a65f5212beb9f3c5f603';
 /** Scadenza dura: prorogarla richiede una PR di solo rinnovo, rivista. */
