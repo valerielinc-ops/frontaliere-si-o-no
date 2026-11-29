@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
@@ -235,13 +236,16 @@ const workflowContracts: WorkflowContract[] = [
       job: 'sync',
       names: [
         'Verify publisher provenance via read-only metadata API',
-        'Pull the article corpus and published HTTP surface',
-        'Validate article routing integrity',
         'Escalate a sync that keeps being skipped',
         'Request bounded publisher recovery after persistent skip',
         'Clear the skip escalation',
       ],
+      // These keep their original conditions: the pause is carried by the
+      // CORPUS_ACCOUNT_PAUSED env of the pull step (skipped=true) and of the
+      // downstream asserts, see the dedicated tests below.
       unguarded: [
+        'Pull the article corpus and published HTTP surface',
+        'Validate article routing integrity',
         'Prepare Firebase credentials for PR publishing',
         'Load publishing credentials from Remote Config',
       ],
@@ -285,7 +289,10 @@ const workflowContracts: WorkflowContract[] = [
 describe('corpus account pause switch', () => {
   it('has one dependency-free node and a true/false CLI', () => {
     const source = readFileSync(SWITCH, 'utf8');
-    expect(source).not.toMatch(/^\s*import\s/m);
+    // Only Node built-ins: no repository module has to be materialised next to it.
+    const importedModules = [...source.matchAll(/^\s*import\s[^;]*?from\s+'([^']+)'/gmu)].map((match) => match[1]);
+    expect(importedModules.length).toBeGreaterThan(0);
+    expect(importedModules.every((specifier) => specifier.startsWith('node:'))).toBe(true);
     expect((source.match(/CORPUS_ACCOUNT_PAUSED\s*=/gu) ?? [])).toHaveLength(1);
     expect(CORPUS_ACCOUNT_PAUSED).toBe(true);
     expect(CORPUS_REPOSITORY).toBe('nanakokyobashi-rgb/frontaliere-articles');
@@ -339,10 +346,20 @@ describe('corpus account pause switch', () => {
       'Assert the refresh snapshot was committed',
       'Assert the non-preview sync snapshot was committed',
     ]) {
-      const condition = findStep('.github/workflows/sync-articles-sitemaps.yml', 'sync', name).if;
-      expect(condition).toContain(PAUSE_GUARD);
-      expect(condition).not.toContain("steps.gate.outputs.skipped != 'true'");
+      const step = findStep('.github/workflows/sync-articles-sitemaps.yml', 'sync', name);
+      // The condition is the original one; the pause travels as an env value
+      // and the script itself declines to claim a delivery.
+      expect(step.if).not.toContain(PAUSE_GUARD);
+      expect(step.if).toBe(name === 'Assert the non-preview sync snapshot was committed'
+        ? "github.event.inputs.dry_run != 'true'"
+        : "github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true'");
+      expect(step.env?.CORPUS_ACCOUNT_PAUSED).toBe('${{ steps.corpus_pause.outputs.paused }}');
     }
+    const pull = findStep('.github/workflows/sync-articles-sitemaps.yml', 'sync', 'Pull the article corpus and published HTTP surface');
+    expect(pull.if).toBeUndefined();
+    expect(pull.env?.CORPUS_ACCOUNT_PAUSED).toBe('${{ steps.corpus_pause.outputs.paused }}');
+    expect(findStep('.github/workflows/sync-articles-sitemaps.yml', 'sync', 'Validate article routing integrity').if)
+      .toBe("steps.pull-article-surface.outputs.skipped != 'true'");
     expect(source).toContain('no corpus snapshot was read or committed');
     expect(source).toContain('CORPUS_ACCOUNT_PAUSED');
     const pausedObservation = findStep('.github/workflows/loop-l0-data-truth.yml', 'audit', 'Record paused L0 observation');
@@ -350,6 +367,26 @@ describe('corpus account pause switch', () => {
     expect(pausedObservation.run).toContain('paused.json');
     const upload = findStep('.github/workflows/loop-l0-data-truth.yml', 'audit', 'Upload L0 observation and decision');
     expect(upload.with?.['if-no-files-found']).toBe('error');
+  });
+
+  it('con la pausa il pull non legge la rete e dichiara skipped; l assert non dichiara consegne', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'corpus-pause-'));
+    try {
+      const output = join(dir, 'out.txt');
+      writeFileSync(output, '');
+      const env = { ...process.env, CORPUS_ACCOUNT_PAUSED: 'true', GITHUB_OUTPUT: output };
+      const pull = spawnSync(process.execPath, [join(ROOT, 'scripts/ci/pull-articles-surface.mjs')], { encoding: 'utf8', env });
+      expect(pull.status).toBe(0);
+      const written = readFileSync(output, 'utf8');
+      expect(written).toContain('skipped=true');
+      expect(written).not.toContain('skipped=false');
+      const assertRun = spawnSync(process.execPath, [join(ROOT, 'scripts/ci/assert-articles-sync-delivered.mjs')], { encoding: 'utf8', env });
+      expect(assertRun.status).toBe(0);
+      expect(assertRun.stdout).toContain('delivery not asserted');
+      expect(assertRun.stdout).not.toContain('every article this run pulled is committed');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('filtra il target corpus prima del piano e riusa la lista filtrata anche nel job di rotazione', () => {

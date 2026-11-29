@@ -8,6 +8,9 @@
  * bypass the switch. The loop-clock switch in functions/src/loopClockCorpusPause.js
  * is a separate, already-paused boundary and is intentionally not changed here.
  */
+import { realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 export const CORPUS_ACCOUNT_PAUSED = true;
 
 export const CORPUS_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
@@ -25,7 +28,6 @@ export function filterCorpusTargets(raw, paused = CORPUS_ACCOUNT_PAUSED) {
   ).join(' ');
 }
 
-const invokedPath = process.argv[1] || '';
-if (invokedPath.endsWith('/corpus-account-pause.mjs') || invokedPath.endsWith('\\corpus-account-pause.mjs')) {
+if (realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1] || '')) {
   console.log(CORPUS_ACCOUNT_PAUSED ? 'true' : 'false');
 }

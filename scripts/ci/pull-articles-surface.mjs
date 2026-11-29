@@ -87,7 +87,15 @@ function runPull(scriptName, { attempt, commit = null }) {
   });
 }
 
-try {
+if (process.env.CORPUS_ACCOUNT_PAUSED === 'true') {
+  // Corpus calls are paused: report a skipped pull without any network read so
+  // the unchanged downstream conditions treat the surface as not pulled.
+  writeOutput('skipped', 'true');
+  writeOutput('skip-reason', 'corpus calls are paused');
+  writeOutput('attempts', '0');
+  console.log('::notice::[pull-articles-surface] corpus calls are paused; nothing was pulled');
+  fs.rmSync(TEMP_ROOT, { recursive: true, force: true });
+} else try {
   const result = await retryArticleSyncPair({
     runCorpus: ({ attempt }) => runPull('pull-articles-corpus.mjs', { attempt }),
     runApi: ({ attempt, commit }) => runPull('pull-articles-api.mjs', { attempt, commit }),

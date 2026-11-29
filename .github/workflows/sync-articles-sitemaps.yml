@@ -129,6 +129,11 @@ jobs:
           node-version: '22'
           cache: npm
 
+      # Pull the corpus loads the chunker, which imports the lockfile-pinned
+      # TypeScript compiler. Install before any repository script runs.
+      - name: Install sync dependencies
+        run: npm ci --no-audit --no-fund
+
       - name: Check corpus account pause
         id: corpus_pause
         run: |
@@ -137,11 +142,6 @@ jobs:
           if [ "$paused" = 'true' ]; then
             echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Article corpus pull, provenance reads and publisher recovery are skipped; site-only replay jobs remain active.'
           fi
-
-      # Pull the corpus loads the chunker, which imports the lockfile-pinned
-      # TypeScript compiler. Install before any repository script runs.
-      - name: Install sync dependencies
-        run: npm ci --no-audit --no-fund
 
       # The corpus worker must send this exact contract in client_payload:
       # schema_version=1; source_repository, source_workflow,
@@ -288,7 +288,8 @@ jobs:
       # fail-closed and is surfaced through one output for the workflow gates.
       - name: Pull the article corpus and published HTTP surface
         id: pull-article-surface
-        if: steps.corpus_pause.outputs.paused != 'true'
+        env:
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
         run: node scripts/ci/pull-articles-surface.mjs
 
       # The corpus registry and the published sitemap must also be internally
@@ -296,7 +297,7 @@ jobs:
       # leaves one article unreachable even when both pulls came from the same
       # upstream commit. Refuse the sync before it can open a PR with that data.
       - name: Validate article routing integrity
-        if: steps.corpus_pause.outputs.paused != 'true' && steps.pull-article-surface.outputs.skipped != 'true'
+        if: steps.pull-article-surface.outputs.skipped != 'true'
         run: node scripts/ci/validate-article-append-integrity.mjs --swiss-only
 
       # One place to ask whether this run has a coherent upstream pair, so a
@@ -1148,8 +1149,9 @@ jobs:
       # second, more confusing cause helps nobody. The mode this exists for is a
       # job that is otherwise entirely green.
       - name: Assert the pulled corpus actually reached main
-        if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true' && steps.corpus_pause.outputs.paused != 'true'
+        if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true'
         env:
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
 
@@ -1160,8 +1162,9 @@ jobs:
       # already published through the stable branch and must leave this guard
       # to the push-triggered replay.
       - name: Assert the refresh snapshot was committed
-        if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true' && steps.corpus_pause.outputs.paused != 'true'
+        if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true'
         env:
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
 
@@ -1171,8 +1174,9 @@ jobs:
       # the pull was not silently discarded; the push-triggered replay proves
       # the same snapshot reached main after the required PR check.
       - name: Assert the non-preview sync snapshot was committed
-        if: github.event.inputs.dry_run != 'true' && steps.corpus_pause.outputs.paused != 'true'
+        if: github.event.inputs.dry_run != 'true'
         env:
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
 

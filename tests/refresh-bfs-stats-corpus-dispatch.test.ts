@@ -106,7 +106,10 @@ describe('il dispatch punta al corpus, non a questo repo (#5289 non si ripete)',
 describe('il dispatch scatta SOLO sulla transizione di trimestre', () => {
   it('è gated su new_quarter non vuoto', () => {
     // Senza questo gate genererebbe un articolo a ogni run (2/giorno).
-    expect(dispatch.if).toBe(
+    // The corpus pause adds exactly one leading clause; the original condition
+    // must be unchanged once that clause is removed.
+    expect(dispatch.if).toContain("steps.corpus_pause.outputs.paused != 'true' && ");
+    expect(dispatch.if.replace("steps.corpus_pause.outputs.paused != 'true' && ", '')).toBe(
       "steps.refresh.outputs.new_quarter != '' && steps.article_probe.outputs.exists != 'true'",
     );
   });
