@@ -9,9 +9,11 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { trackSlugHistoryDrift } from '../scripts/assemble-jobs-dataset.mjs';
 import { localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
 import { clear } from '../scripts/lib/slug-history-journal.mjs';
+import { LOCALES as WRITER_LOCALES } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { DEFAULT_JOB_LOCALES } from '../scripts/lib/job-locale-core.mjs';
 
 const FLAT = 'old-unattributed-route-example';
-const LOCALES = ['it', 'en', 'de', 'fr'];
+const LOCALES = DEFAULT_JOB_LOCALES;
 
 const posting = (extra: Record<string, unknown> = {}) => ({
   id: 'example-1',
@@ -28,6 +30,10 @@ const servedIn = (job: unknown, slug: string) => {
 
 describe('trackSlugHistoryDrift keeps an unattributed route on every locale', () => {
   beforeEach(() => clear());
+
+  it('detects and restores with one locale list', () => {
+    expect(WRITER_LOCALES).toBe(DEFAULT_JOB_LOCALES);
+  });
 
   it('restores a trimmed flat-only route without narrowing it to the Italian bucket', () => {
     const prior = [posting({ previousSlugs: [FLAT] })];

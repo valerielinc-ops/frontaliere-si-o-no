@@ -15,6 +15,7 @@ import {
 import { clear, getEvents } from '../scripts/lib/slug-history-journal.mjs';
 import { restoreLocaleSlug, mergePreserveLocaleData, getPreviousSlugsForLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { writeJsonAtomic } from '../scripts/lib/atomic-write-json.mjs';
+import { DEFAULT_JOB_LOCALES } from '../scripts/lib/job-locale-core.mjs';
 
 /**
  * Regression tests for issue #5157 — "previousSlugs writer regression detected".
@@ -817,11 +818,13 @@ describe('slug-preservation-guard completes a flat-only route the payload bucket
 
     const result = guard(record({ previousSlugs: [OLD] }), next);
 
-    for (const locale of ['it', 'en', 'de', 'fr']) {
+    // The guard is a leaf module with its own locale list: iterating the
+    // shared one makes this fail if the two ever diverge.
+    for (const locale of DEFAULT_JOB_LOCALES) {
       expect(getPreviousSlugsForLocale(next.jobs[0], locale)).toContain(OLD);
       expect((next.jobs[0].previousSlugsByLocale as Record<string, string[]>)[locale]).toEqual([OLD]);
     }
-    expect(result.restored).toBe(3);
+    expect(result.restored).toBe(DEFAULT_JOB_LOCALES.length - 1);
     expect(guard(structuredClone(next), structuredClone(next)).restored).toBe(0);
   });
 

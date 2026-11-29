@@ -7215,7 +7215,7 @@ export function buildStableId(job) {
 
 // ─── FRO-232: Merge/dedup utilities ──────────────────────────────────────────
 
-export const LOCALES = ['it', 'en', 'de', 'fr'];
+export const LOCALES = DEFAULT_JOB_LOCALES;
 
 // Single source of truth for the previousSlugs cap convention (issue #3630:
 // the magic number 20 was duplicated across ~7 call sites in this file with

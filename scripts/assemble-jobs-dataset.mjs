@@ -88,7 +88,7 @@ import { hardenJobsWithStructuredSalary } from './lib/structured-salary.mjs';
 import { normalizeDescriptionBullets, cleanCrawlerArtifacts, restoreExistingSlugIdentity } from './lib/crawler-template.mjs';
 import { reconcileDuplicateIdJobs } from './reconcile-duplicate-stable-id-jobs.mjs';
 import { repairJobMojibakeInPlace } from './lib/repair-mojibake.mjs';
-import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, restoreFlatOnlyRoute } from './lib/dedicated-crawler-common.mjs';
+import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, restoreFlatOnlyRoute, LOCALES } from './lib/dedicated-crawler-common.mjs';
 import { inferAnyCanton, isKnownSwissCity, isCantonOnlyLabel, isKnownSwissLocationFieldToken, isKnownSwissMunicipalityInCanton, locationFieldHasSwissSignal, normalizeSwissTargetLocationText, swissCityFromLocationField, rescueSwissCityFromText, isTargetCanton, TARGET_CANTONS } from './lib/target-swiss-locations.mjs';
 import { inferCantonFromJobEvidence } from './lib/canton-evidence.mjs';
 import { createCrawlerLocationRecordIndex } from './lib/crawler-location-record-index.mjs';
@@ -114,7 +114,6 @@ import {
   repairExpiredRoutesAgainstActive,
   localeRouteKeys,
 } from './lib/expired-jobs-archive.mjs';
-import { DEFAULT_JOB_LOCALES } from './lib/job-locale-core.mjs';
 import { carryForwardFirstSeenAt } from './lib/first-seen-history.mjs';
 import { loadSourceHostOwnership, dropForeignOwnedVacancies } from './lib/crawler-source-hosts.mjs';
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
@@ -4783,7 +4782,7 @@ export function persistExpiredArchive(entries, {
 
 /** Flat previous slugs of `job` that no supported locale bucket claims. */
 function flatOnlyPreviousSlugs(job) {
-  const bucketed = new Set(DEFAULT_JOB_LOCALES.flatMap((locale) => (
+  const bucketed = new Set(LOCALES.flatMap((locale) => (
     job?.previousSlugsByLocale?.[locale] || []
   )));
   return new Set((job?.previousSlugs || [])
@@ -4905,7 +4904,7 @@ export function trackSlugHistoryDrift(priorJobs, activeJobs) {
     // into the Italian bucket, and en/de URLs left the site.
     for (const s of priorFlatOnly) {
       const served = localeRouteKeys(job);
-      const narrowed = DEFAULT_JOB_LOCALES.some((locale) => (
+      const narrowed = LOCALES.some((locale) => (
         !served.has(`${locale}:${s}`) && !isSelfCanonicalPreviousSlug(job, locale, s)
       ));
       if (!narrowed) continue;
