@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-11-28T14:56:26.093Z",
+  "assembledAt": "2026-11-29T14:56:10.838Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -138000,17 +138000,16 @@
       },
       "startDate": "2027-02-21",
       "endDate": "2027-02-21",
-      "startTime": "17:00",
       "category": "Event",
       "venue": "Sion / Sitten",
       "comune": "Sion",
       "canton": "VS",
-      "url": "https://www.myswitzerland.com/it-ch/experiences/events/mon-dernier-muesli-avant-la-fin-du-monde/",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/mon-dernier-muesli-avant-la-fin-du-monde/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
-        "lat": 46.2218165,
-        "lng": 7.3687489
+        "lat": 46.2214849,
+        "lng": 7.3681408
       },
       "recurring": false,
       "sourceDescriptionHash": "95dfad1e3d84e487c194ea7409817526accdc930a09a40783b9f613088cf9966"
@@ -282756,6 +282755,363 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "1400fe49024236a7ac4e5bfcc14442533a7223216169b2818c578f1f58ed73af"
+    },
+    {
+      "id": "myswitzerland:4448ebbe4f8a4e7289c7c5d2431b5727",
+      "title": "Simple Music Ensemble - Ludovico Einaudi",
+      "titleByLocale": {
+        "it": "Simple Music Ensemble - Ludovico Einaudi",
+        "en": "Simple Music Ensemble - Ludovico Einaudi",
+        "de": "Simple Music Ensemble - Ludovico Einaudi",
+        "fr": "Simple Music Ensemble - Ludovico Einaudi"
+      },
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/simple-music-ensemble-ludovico-einaudi-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3726259,
+        "lng": 8.5488186
+      },
+      "recurring": false,
+      "performer": {
+        "@type": "PerformingGroup",
+        "name": "Simple Music Ensemble"
+      },
+      "sourceDescriptionHash": "9e5a69063ad84211f56d4cfa3c10f58722bb683ed1ccb723fc4f13d8a96d2a81"
+    },
+    {
+      "id": "myswitzerland:43d569c0af2548cc9dad9cec2b12d023",
+      "title": "Spike Prime: Robot Wars: Become the arena champion! - 12 to 14 years",
+      "titleByLocale": {
+        "it": "Spike Prime: Robot Wars: Become the arena champion! - 12 to 14 years",
+        "en": "Spike Prime: Robot Wars: Become the arena champion! - 12 to 14 years",
+        "de": "Spike Prime:Robot Wars:Werde zum Champion der Arena! - 12 bis 14 Jahre",
+        "fr": "Spike Prime: Robot Wars: Deviens le champion de l'arène! - 12 à 14 ans"
+      },
+      "startDate": "2027-08-02",
+      "endDate": "2027-12-02",
+      "category": "Event",
+      "venue": "Nyon",
+      "comune": "Nyon",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/spike-prime-robot-wars-become-the-arena-champion-12-to-14-years/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3882479,
+        "lng": 6.2385018
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Mittagsbetreuung"
+      },
+      "sourceDescriptionHash": "eb7bd871d252a1dc9b8aa5e9fc8f172f7f1d0af48ffcea6996aee6f71a75ef4c"
+    },
+    {
+      "id": "myswitzerland:43c3cf44944f4fe9a60353f8902bf1c9",
+      "title": "Spiellust, spontan musizieren – mit Music for People",
+      "titleByLocale": {
+        "it": "Spiellust, spontan musizieren – mit Music for People",
+        "en": "Spiellust, spontan musizieren – mit Music for People",
+        "de": "Spiellust, spontan musizieren – mit Music for People",
+        "fr": "Spiellust, spontan musizieren – mit Music for People"
+      },
+      "startDate": "2027-06-11",
+      "endDate": "2027-06-13",
+      "category": "Event",
+      "venue": "Rigi",
+      "comune": "Arth",
+      "canton": "SZ",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/spiellust-spontan-musizieren-mit-music-for-people/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0434483,
+        "lng": 8.4849147
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "e73e201b110163fa47ae58f7c5e3f3eaa448be0c4949654ead89618e6b875474"
+    },
+    {
+      "id": "myswitzerland:43a9188c86f94f4f9773f1b98927172d",
+      "title": "Christmas Market Delémont",
+      "titleByLocale": {
+        "it": "Christmas Market Delémont",
+        "en": "Christmas Market Delémont",
+        "de": "Weihnachtsmarkt Delémont",
+        "fr": "Marché de Noël Delémont"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-13",
+      "category": "Event",
+      "venue": "Delémont",
+      "comune": "Delémont",
+      "canton": "JU",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/christmas-market-delemont/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3650521,
+        "lng": 7.343305
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "ac20b75041d4af1c41bef9504ba8962cf1b5af36edaf8ed4ba8d260f7378ffae"
+    },
+    {
+      "id": "myswitzerland:42a5e7385b6e408d8f465fc5d3fa860c",
+      "title": "Schloss Aarwangen",
+      "titleByLocale": {
+        "it": "Schloss Aarwangen",
+        "en": "Schloss Aarwangen",
+        "de": "Schloss Aarwangen",
+        "fr": "Schloss Aarwangen"
+      },
+      "startDate": "2026-11-19",
+      "endDate": "2027-12-19",
+      "category": "Event",
+      "venue": "Aarwangen",
+      "comune": "Aarwangen",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/schloss-aarwangen/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2450319,
+        "lng": 7.7638277
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "5aaf21d0fcb18c3535d04afcc072d8aa7e02e4a7ca72eb0346db9288ae1ab27d"
+    },
+    {
+      "id": "myswitzerland:427718d64e804ab1a5e4462fdf856d44",
+      "title": "Zauberhof im Stadthaus - Der Santiglaus kommt",
+      "titleByLocale": {
+        "it": "Zauberhof im Stadthaus - Der Santiglaus kommt",
+        "en": "Zauberhof im Stadthaus - Der Santiglaus kommt",
+        "de": "Zauberhof im Stadthaus - Der Santiglaus kommt",
+        "fr": "Zauberhof im Stadthaus - Der Santiglaus kommt"
+      },
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-04",
+      "category": "Event",
+      "venue": "Basel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/zauberhof-im-stadthaus-der-santiglaus-kommt/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.558687,
+        "lng": 7.586587
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f42b183f382a5055376c838fc50c9e5b2c530a09c11c6c3df48d32ad86c329bf"
+    },
+    {
+      "id": "myswitzerland:41f2f6e9716743efa6a0b2ce890f04f4",
+      "title": "Guided tour at Mirasteilas Observatory",
+      "titleByLocale": {
+        "it": "Guided tour at Mirasteilas Observatory",
+        "en": "Guided tour at Mirasteilas Observatory",
+        "de": "Sonnen Führung auf der Sternwarte Mirasteilas",
+        "fr": "Guided tour at Mirasteilas Observatory"
+      },
+      "startDate": "2027-04-25",
+      "endDate": "2027-09-26",
+      "category": "Event",
+      "venue": "Falera",
+      "comune": "Falera",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/guided-tour-at-mirasteilas-observatory-2/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.804239,
+        "lng": 9.2241847
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "f454e471c5d418616bdcf12ae026566636d219956f3a62c2c49e32947b6dea8f"
+    },
+    {
+      "id": "myswitzerland:41a4a2fd63d14a2e88c412b29313cc13",
+      "title": "Don't Make Up Stories—Marcel Huwyler Talks About His Novel Characters | in German",
+      "titleByLocale": {
+        "it": "Don't Make Up Stories—Marcel Huwyler Talks About His Novel Characters | in German",
+        "en": "Don't Make Up Stories—Marcel Huwyler Talks About His Novel Characters | in German",
+        "de": "Verzell doch kei Gschichte – Marcel Huwyler erzählt von seinen Roman-Figuren",
+        "fr": "Don't Make Up Stories—Marcel Huwyler Talks About His Novel Characters | in German"
+      },
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-11",
+      "category": "Event",
+      "venue": "Davos",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/dont-make-up-storiesmarcel-huwyler-talks-about-his-novel-characters-in-german/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7967781,
+        "lng": 9.8223277
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Krach"
+        },
+        {
+          "name": "Lachgeschichten"
+        }
+      ],
+      "sourceDescriptionHash": "1131f684621fd1e7af4912a66c98f9695ce1d542347ec5cc5d1186f46983f0cb"
+    },
+    {
+      "id": "myswitzerland:417ce51b32664ebf9ad2101e082afe13",
+      "title": "Oliver Blessinger Band",
+      "titleByLocale": {
+        "it": "Oliver Blessinger Band",
+        "en": "Oliver Blessinger Band",
+        "de": "Oliver Blessinger Band",
+        "fr": "Oliver Blessinger Band"
+      },
+      "startDate": "2027-02-13",
+      "endDate": "2027-02-13",
+      "category": "Event",
+      "venue": "Klosters",
+      "comune": "Klosters",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/oliver-blessinger-band/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8693566,
+        "lng": 9.8834696
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "84b588505f18094b0a82e46c2a0b0081e843f91a1b99762b3ffb3f1a32a944a2"
+    },
+    {
+      "id": "myswitzerland:4104795084244039b73da79a3364e8e5",
+      "title": "Adventsgalerie, Schulen Weinfelden, 4. Klasse B, EHS - Sternenlieder",
+      "titleByLocale": {
+        "it": "Adventsgalerie, Schulen Weinfelden, 4. Klasse B, EHS - Sternenlieder",
+        "en": "Adventsgalerie, Schulen Weinfelden, 4. Klasse B, EHS - Sternenlieder",
+        "de": "Adventsgalerie, Schulen Weinfelden, 4. Klasse B, EHS - Sternenlieder",
+        "fr": "Adventsgalerie, Schulen Weinfelden, 4. Klasse B, EHS - Sternenlieder"
+      },
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-02",
+      "category": "Event",
+      "venue": "Weinfelden",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/adventsgalerie-schulen-weinfelden-4-klasse-b-ehs-musikalische-umrahmung/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5670094,
+        "lng": 9.1097052
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "87501af1f00a75ebd0f617fccca63b525ab6de5b9daf81bf69794f5596fa2fc7"
+    },
+    {
+      "id": "myswitzerland:40ec3291f7bb46e7a2d80ffdf783e6f9",
+      "title": "Häslitreff",
+      "titleByLocale": {
+        "it": "Häslitreff",
+        "en": "Häslitreff",
+        "de": "Häslitreff",
+        "fr": "Häslitreff"
+      },
+      "startDate": "2027-06-23",
+      "endDate": "2027-06-23",
+      "category": "Event",
+      "venue": "Weinfelden",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/haeslitreff-12/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5683557,
+        "lng": 9.11188
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Singen"
+        },
+        {
+          "name": "Geschichten"
+        },
+        {
+          "name": "Spielen"
+        },
+        {
+          "name": "Basteln"
+        }
+      ],
+      "sourceDescriptionHash": "59f272467eeacc68640eeab5bc58ff1b3f4c3cf59a67a1462975ed670d1b2ea5"
+    },
+    {
+      "id": "myswitzerland:40747eb8e2db44b7b402c153f1d2592b",
+      "title": "Die Katze im Sack",
+      "titleByLocale": {
+        "it": "Die Katze im Sack",
+        "en": "Die Katze im Sack",
+        "de": "Die Katze im Sack",
+        "fr": "Die Katze im Sack"
+      },
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-19",
+      "category": "Event",
+      "venue": "Winterthur",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/die-katze-im-sack/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4958482,
+        "lng": 8.7507975
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Begabung"
+      },
+      "sourceDescriptionHash": "27782ae7df335294b7ca65b2bef988e7b2d745bc58c2b870b5a09e89057694bc"
+    },
+    {
+      "id": "myswitzerland:404b83784b7b432b90c59dc4c9aabdf9",
+      "title": "Zauberpark am Flughafen Zürich",
+      "titleByLocale": {
+        "it": "Zauberpark am Flughafen Zürich",
+        "en": "Zauberpark am Flughafen Zürich",
+        "de": "Zauberpark am Flughafen Zürich",
+        "fr": "Zauberpark am Flughafen Zürich"
+      },
+      "startDate": "2026-11-18",
+      "endDate": "2026-12-06",
+      "category": "Event",
+      "venue": "Zurigo",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/zauberpark-am-flughafen-zuerich/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.451664,
+        "lng": 8.562517
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "1a5f893c02c9e5c72ce5677991c410f22577b8ac4853144f9f97ab0c32303f07"
     }
   ]
 }
