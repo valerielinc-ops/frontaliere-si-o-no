@@ -127,26 +127,26 @@ export async function resolveOriginQuarantine({
   const options = { fetchImpl, sleep, attempts };
   const accountStatus = await probeStatus(`https://api.github.com/users/${config.owner}`, { ...options, headers: apiHeaders });
 
-  const probes = [];
-  for (const section of verdict.sections) {
-    probes.push(...await Promise.all(LOCALES.map(async (locale) => {
-      const repoStatus = await probeStatus(
-        `https://api.github.com/repos/${config.owner}/frontaliere-${section}-${locale}`,
-        { ...options, headers: apiHeaders },
-      );
-      const originStatus = await probeStatus(
-        `https://origin-${section}-${locale}.frontaliereticino.ch/${sectionSubPath(slugs, section, locale)}/?_=${now}`,
-        { ...options, headers: { 'User-Agent': DEFAULT_LIVE_CHECK_USER_AGENT, 'Cache-Control': 'no-cache' } },
-      );
-      return {
-        pair: `${section}-${locale}`,
-        accountStatus,
-        repoStatus,
-        originStatus,
-        quarantined: accountStatus === 404 && repoStatus === 404 && originStatus === 404,
-      };
-    })));
-  }
+  // All pairs at once: probed section by section, an unreachable network would
+  // outlast the 10-minute job that owns this decision.
+  const targets = verdict.sections.flatMap((section) => LOCALES.map((locale) => ({ section, locale })));
+  const probes = await Promise.all(targets.map(async ({ section, locale }) => {
+    const repoStatus = await probeStatus(
+      `https://api.github.com/repos/${config.owner}/frontaliere-${section}-${locale}`,
+      { ...options, headers: apiHeaders },
+    );
+    const originStatus = await probeStatus(
+      `https://origin-${section}-${locale}.frontaliereticino.ch/${sectionSubPath(slugs, section, locale)}/?_=${now}`,
+      { ...options, headers: { 'User-Agent': DEFAULT_LIVE_CHECK_USER_AGENT, 'Cache-Control': 'no-cache' } },
+    );
+    return {
+      pair: `${section}-${locale}`,
+      accountStatus,
+      repoStatus,
+      originStatus,
+      quarantined: accountStatus === 404 && repoStatus === 404 && originStatus === 404,
+    };
+  }));
   const pairs = probes.filter((probe) => probe.quarantined).map((probe) => probe.pair);
   return { pairs, probes, reason: verdict.reason, active: true, expiresAt: config.expiresAt };
 }
