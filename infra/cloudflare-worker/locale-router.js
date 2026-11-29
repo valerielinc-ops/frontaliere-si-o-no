@@ -5259,11 +5259,107 @@ export function stripStaleAssetIntegrity(request, response) {
     if (response.status === 206 || response.headers.has('Content-Range')) return response;
     const contentType = response.headers.get('Content-Type') || '';
     if (!/^text\/html\b/i.test(contentType)) return response;
-    return new Rewriter()
-      .on('script[integrity], link[integrity]', staleAssetIntegrityHandler)
-      .transform(response);
+    const rewriter = new Rewriter().on('script[integrity], link[integrity]', staleAssetIntegrityHandler);
+    if (!shouldInjectArticlesApiBase(request, response)) return rewriter.transform(response);
+    // Same single pass: one more selector on the same rewriter.
+    const rewritten = rewriter.on('head', createArticlesApiBaseHeadHandler()).transform(response);
+    // Only the article sections (whose pages the SPA empties without the
+    // script) lose their validators; every other page keeps them as today.
+    if (!isArticleSectionPath(new URL(request.url).pathname)) return rewritten;
+    const headers = new Headers(rewritten.headers);
+    headers.delete('ETag');
+    headers.delete('Last-Modified');
+    return new Response(rewritten.body, {
+      status: rewritten.status,
+      statusText: rewritten.statusText,
+      headers,
+    });
   } catch {
     return response;
+  }
+}
+
+// ── Corpus API base for the browser (recovery, 2026-11-29) ──────────────────
+// The client reads `window.__ARTICLES_API_BASE__` (services/articlesApiBase.ts)
+// before falling back to a host that is not reachable from the browser, and
+// article pages are emptied when that fetch fails. With the switch on, the
+// Worker puts a one-line inline script as the FIRST child of <head> of the
+// apex HTML it already rewrites; the script only sets the global when nothing
+// defined it before, so a second injection is harmless. With
+// the switch off (setArticlesApiBaseInjectionForTests(false)) nothing here
+// runs and the pipeline is byte-identical to the one above. The CDN must serve
+// edge/articles-api/ before this ships.
+export const ARTICLES_API_BASE_INJECTION_ENABLED = true;
+export const ARTICLES_API_BASE_INJECTED_URL = 'https://cdn.frontaliereticino.ch/edge/articles-api';
+const ARTICLES_API_BASE_APEX_HOST = 'frontaliereticino.ch';
+
+let articlesApiBaseInjectionForTests = ARTICLES_API_BASE_INJECTION_ENABLED;
+
+export function isArticlesApiBaseInjectionActive() {
+  return articlesApiBaseInjectionForTests;
+}
+
+/** Test seam: switch the injection; no argument restores the production value. */
+export function setArticlesApiBaseInjectionForTests(enabled = ARTICLES_API_BASE_INJECTION_ENABLED) {
+  articlesApiBaseInjectionForTests = Boolean(enabled);
+}
+
+export function articlesApiBaseScriptTag(base = ARTICLES_API_BASE_INJECTED_URL) {
+  return `<script>window.__ARTICLES_API_BASE__=window.__ARTICLES_API_BASE__||${JSON.stringify(base)}</script>`;
+}
+
+/**
+ * One handler per response: the rewriter matches every `head` start tag (it
+ * builds no tree, so a `<head>` inside <svg>/<template> would match too), and
+ * only the first one may receive the script.
+ */
+export function createArticlesApiBaseHeadHandler() {
+  let injected = false;
+  return {
+    element(element) {
+      if (injected) return;
+      injected = true;
+      element.prepend(articlesApiBaseScriptTag(), { html: true });
+    },
+  };
+}
+
+/** Only a complete apex GET 200 HTML document: never 206/3xx/4xx/5xx or HEAD. */
+export function shouldInjectArticlesApiBase(request, response) {
+  if (!isArticlesApiBaseInjectionActive()) return false;
+  if (request.method !== 'GET' || response.status !== 200) return false;
+  try {
+    return new URL(request.url).hostname === ARTICLES_API_BASE_APEX_HOST;
+  } catch {
+    return false;
+  }
+}
+
+/** Article sections: corpus cantons (R2) plus articolifrontaliere / articolisvizzera, root, hubs and articles, 4 locales. */
+export function isArticleSectionPath(pathname) {
+  if (matchCorpusSection(pathname)) return true;
+  const route = matchSection(pathname);
+  return !!route && (route.section === 'articolifrontaliere' || route.section === 'articolisvizzera');
+}
+
+/**
+ * With the injection on, an article-section document is always answered in
+ * full (no 304 into a copy without the script). Every other page keeps its
+ * conditional headers exactly as before.
+ */
+export function withoutConditionalHeaders(request) {
+  try {
+    if (!isArticlesApiBaseInjectionActive() || request.method !== 'GET') return request;
+    const url = new URL(request.url);
+    if (url.hostname !== ARTICLES_API_BASE_APEX_HOST || !isDocumentPath(url.pathname)) return request;
+    if (!isArticleSectionPath(url.pathname)) return request;
+    if (!request.headers.has('If-None-Match') && !request.headers.has('If-Modified-Since')) return request;
+    const headers = new Headers(request.headers);
+    headers.delete('If-None-Match');
+    headers.delete('If-Modified-Since');
+    return new Request(request, { headers });
+  } catch {
+    return request;
   }
 }
 
@@ -5618,7 +5714,8 @@ export function bridgeOfflineSection(request, url, response) {
 }
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(inbound, env, ctx) {
+    const request = withoutConditionalHeaders(inbound);
     const url = new URL(request.url);
     try {
       const response = await upgradeLegacyStub(

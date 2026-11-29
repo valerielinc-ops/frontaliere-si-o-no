@@ -14,6 +14,9 @@ import { readFileSync } from 'node:fs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import * as router from '../infra/cloudflare-worker/locale-router.js';
+import { useArticlesApiBaseInjectionOff } from './helpers/articlesApiBaseInjectionOff';
+
+useArticlesApiBaseInjectionOff();
 
 const { FIRST_PARTY_ASSET_URL_RE, staleAssetIntegrityHandler, stripStaleAssetIntegrity } = router;
 
