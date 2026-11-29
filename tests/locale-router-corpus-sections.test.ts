@@ -6,9 +6,8 @@
  * The Worker deploys by itself on merge (deploy-worker.yml), so the contract
  * these tests pin is, first of all, FAIL-CLOSED: until the registry published
  * by the corpus declares a section `live`, every canton URL must be answered
- * exactly as before this branch existed. The five suspended GitHub Pages
- * article families are the explicit exception covered by the permanent
- * origin-fetch cutoff; other article/job shards must not notice this R2 branch.
+ * exactly as before this branch existed — and every URL that is not a canton
+ * section (article shards, job shards) must not even notice it.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -25,6 +24,9 @@ import {
   shardOriginForApexUrl,
   workerRouteForUrl,
 } from '../scripts/lib/cf-worker-routes.mjs';
+import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
+
+useOfflineSectionCutoffOff();
 
 const {
   CORPUS_CANTON_SECTION_SLUGS,
@@ -296,13 +298,7 @@ describe('FAIL-CLOSED: nothing changes until the registry declares a section liv
   });
 });
 
-describe('NO REGRESSION on the non-suspended URLs that exist today', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2026-11-30T12:00:00Z'));
-  });
-  afterEach(() => vi.useRealTimers());
-
+describe('NO REGRESSION on the URLs that exist today', () => {
   beforeEach(() => {
     // A LIVE registry for every canton: the worst case for a regression — the
     // existing sections must still not be touched by it.
@@ -311,18 +307,17 @@ describe('NO REGRESSION on the non-suspended URLs that exist today', () => {
   });
 
   it.each([
-    '/articoli-frontaliere/',
-    '/articoli-frontaliere/un-articolo/',
-    '/articoli-svizzera/',
-    '/articoli-svizzera/tutti/',
-    '/en/cross-border-articles/x/',
-    '/de/schweiz-artikel/',
-    '/fr/articles-suisse/x/',
-    '/fr/articles-frontalier/',
-  ])('offline article section %s is synthesized without touching its shard or registry', async (p) => {
+    ['/articoli-frontaliere/', 'origin-articolifrontaliere-it.frontaliereticino.ch'],
+    ['/articoli-frontaliere/un-articolo/', 'origin-articolifrontaliere-it.frontaliereticino.ch'],
+    ['/articoli-svizzera/', 'origin-articolisvizzera-it.frontaliereticino.ch'],
+    ['/articoli-svizzera/tutti/', 'origin-articolisvizzera-it.frontaliereticino.ch'],
+    ['/en/cross-border-articles/x/', 'origin-articolifrontaliere-en.frontaliereticino.ch'],
+    ['/de/schweiz-artikel/', 'origin-articolisvizzera-de.frontaliereticino.ch'],
+    ['/fr/articles-suisse/x/', 'origin-articolisvizzera-fr.frontaliereticino.ch'],
+    ['/fr/articles-frontalier/', 'origin-articolifrontaliere-fr.frontaliereticino.ch'],
+  ])('article section %s still goes to its shard, registry untouched', async (p, host) => {
     const res = await get(p);
-    expect(res.status).toBe(503);
-    expect(fetched.some((url) => new URL(url).hostname.startsWith('origin-'))).toBe(false);
+    expect(await answeredBy(res)).toBe(host);
     expect(registryFetches()).toEqual([]);
   });
 

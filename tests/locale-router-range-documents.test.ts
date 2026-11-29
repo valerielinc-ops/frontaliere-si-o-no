@@ -11,6 +11,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import * as router from '../infra/cloudflare-worker/locale-router.js';
+import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
+
+useOfflineSectionCutoffOff();
 
 const { isDocumentPath } = router;
 
@@ -40,7 +43,7 @@ const ranged = (url: string) => new Request(url, {
 
 describe('isDocumentPath', () => {
   it('matches directory routes and .html files only', () => {
-    for (const path of ['/', '/agenzie-del-lavoro-lugano/', '/en/jobs/all/page-28/', '/en.html']) {
+    for (const path of ['/', '/agenzie-del-lavoro-lugano/', '/en/cross-border-articles/all/page-28/', '/en.html']) {
       expect(isDocumentPath(path), path).toBe(true);
     }
     for (const path of ['/guida.pdf', '/rss.xml', '/sitemap.xml', '/favicon.ico', '/assets/index.js', '']) {
@@ -66,7 +69,7 @@ describe('the Worker does not forward Range for HTML pages', () => {
   it('locale shard page: Range is dropped next to Accept-Encoding identity', async () => {
     const seen = captureOriginRequests();
     const res = await router.default.fetch(
-      ranged('https://frontaliereticino.ch/en/jobs/all/page-28/'),
+      ranged('https://frontaliereticino.ch/en/cross-border-articles/all/page-28/'),
       {},
       undefined,
     );

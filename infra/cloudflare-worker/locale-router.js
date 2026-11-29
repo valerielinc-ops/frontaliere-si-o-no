@@ -989,9 +989,9 @@ const CANTON_ROOT_GUARD_TIMEOUT_MS = 2000;
 // deploy without inventing a parallel TTL knob.
 // `probe`, when given, receives why the answer was 'unavailable' (log only).
 async function redirectTargetAvailability(pathname, origin, probe = null) {
-  if (OFFLINE_SECTION_ORIGIN_CUTOFF && isOfflineSectionOrigin(origin)) {
-    // The suspended shard is known absent for the duration of the cutoff. Do
-    // not turn a recovery probe into a new request to the suspended account.
+  if (isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin)) {
+    // These shard origins are unavailable while the cutoff is active: answer
+    // 'missing' without sending a recovery probe to them.
     return 'missing';
   }
   const controller = new AbortController();
@@ -1214,10 +1214,10 @@ export function articleAliasTarget(pathname, registry) {
 }
 
 async function recoverArticleAlias(url, origin, corpusEntry = null) {
-  // The suspended Pages account owns only the five section families below.
-  // Keep the same registry recovery for canton article sections served from
-  // R2: those are a different source and must keep their existing contract.
-  if (OFFLINE_SECTION_ORIGIN_CUTOFF && isOfflineSectionPath(url.pathname)) return null;
+  // While the origin cutoff is active the slug registry is not read for any
+  // path. Its answer is currently 404, which already resolves to `null`
+  // (no redirect) below, so skipping the fetch keeps the same outcome.
+  if (isOfflineSectionOriginCutoffActive()) return null;
   const route = corpusEntry ? matchCorpusSection(url.pathname) : matchSection(url.pathname);
   if (corpusEntry ? corpusEntry.status !== 'live'
     : !['articolifrontaliere', 'articolisvizzera'].includes(route?.section)) return null;
@@ -3987,12 +3987,11 @@ async function lookupExpiredJobEdgePage(request, url, sectionRoute, { allowInact
 }
 
 // ── Offline section bridge: data and provenance ─────────────────────────────
-// Temporary 503 bridge plus a permanent origin-fetch cutoff (2026-11-29): the
-// GitHub account that hosts these shard repositories is suspended, so GitHub
-// Pages answers every URL of their origins with its own «Site not found» 404.
-// The Worker synthesizes that marked 404 and never contacts those origins while
-// the cutoff is true; before the deadline it answers 503 + Retry-After so
-// crawlers keep the URLs.
+// Temporary 503 bridge plus an origin-fetch cutoff (2026-11-29): these shard
+// origins are unavailable and GitHub Pages answers their URLs with its own
+// «Site not found» 404. The Worker synthesizes that marked 404 and does not
+// contact those origins while the cutoff is true; before the deadline it
+// answers 503 + Retry-After so crawlers keep the URLs.
 //
 // The bridge ends by itself at OFFLINE_SECTIONS_503_UNTIL_MS: a long 503 leads
 // to deindexing too, so from then on the previous 404 is served again. The
@@ -4015,12 +4014,23 @@ async function lookupExpiredJobEdgePage(request, url, sectionRoute, { allowInact
 
 export const OFFLINE_SECTIONS_503_UNTIL_MS = Date.parse('2026-12-06T00:00:00Z');
 /**
- * Single permanent cutoff for the suspended GitHub Pages origins. To restore
- * origin fetches, change this value in a PR and deploy it; do not add a date
- * or an environment fallback. The 503 deadline above is intentionally
- * separate and may expire while this cutoff remains active.
+ * Single production value of the origin-fetch cutoff for the unavailable shard
+ * origins. To restore origin fetches, change this value in a PR and deploy it;
+ * do not add a date, environment or remote-flag fallback. The 503 deadline
+ * above is intentionally separate and may expire while the cutoff stays active.
  */
 export const OFFLINE_SECTION_ORIGIN_CUTOFF = true;
+
+let offlineSectionOriginCutoffForTests = OFFLINE_SECTION_ORIGIN_CUTOFF;
+
+export function isOfflineSectionOriginCutoffActive() {
+  return offlineSectionOriginCutoffForTests;
+}
+
+/** Test seam: switch the cutoff; no argument restores the production value. */
+export function setOfflineSectionOriginCutoffForTests(enabled = OFFLINE_SECTION_ORIGIN_CUTOFF) {
+  offlineSectionOriginCutoffForTests = Boolean(enabled);
+}
 const OFFLINE_SECTION_RETRY_AFTER_SECONDS = 3600;
 export const OFFLINE_SECTION_HEADER = 'x-frontaliere-offline-section';
 
@@ -4139,6 +4149,14 @@ const OFFLINE_SECTION_LABELS = {
   fr: { ticino: 'Tessin', svizzera: 'Suisse', zurigo: 'Zurich', argovia: 'Argovie' },
 };
 
+function capitalizeWords(text) {
+  return text.replace(/(^|\s)(\p{L})/gu, (_, space, letter) => space + letter.toLocaleUpperCase());
+}
+
+const OFFLINE_SECTION_STYLE = 'body{margin:0;padding:24px 16px;font:16px/1.5 system-ui,-apple-system,sans-serif;'
+  + 'color:#1a1a1a;background:#fff}main{max-width:36rem;margin:0 auto}h1{font-size:1.5rem;line-height:1.25}'
+  + 'h2{font-size:1.125rem;margin-top:2rem}ul{padding-left:1.25rem}li{margin:.5rem 0}a{color:#0b5cad}';
+
 function offlineSectionLinks(locale) {
   const seen = new Set();
   return [...SECTION_ROUTES, ...CORPUS_SECTION_ROUTES]
@@ -4146,7 +4164,7 @@ function offlineSectionLinks(locale) {
     .map((route) => ({
       href: `${route.prefix}/`,
       label: OFFLINE_SECTION_LABELS[locale]?.[route.section.replace(/^canton-/, '')]
-        || route.section.replace(/^canton-/, '').replace(/-/g, ' '),
+        || capitalizeWords(route.section.replace(/^canton-/, '').replace(/-/g, ' ')),
     }))
     .filter(({ href }) => {
       if (seen.has(href)) return false;
@@ -4164,7 +4182,8 @@ function renderOfflineSectionPage(locale) {
   const home = NOT_FOUND_COPY[locale]?.links.home || '/';
   return '<!doctype html>'
     + `<html lang="${escapeHtmlText(locale)}"><head><meta charset="utf-8">`
-    + `<title>${escapeHtmlText(copy.title)}</title></head><body><main>`
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + `<title>${escapeHtmlText(copy.title)}</title><style>${OFFLINE_SECTION_STYLE}</style></head><body><main>`
     + `<h1>${escapeHtmlText(copy.title)}</h1>`
     + `<p>${escapeHtmlText(copy.message)}</p>`
     + `<p><a href="${escapeHtmlText(home)}">${escapeHtmlText(copy.home)}</a></p>`
@@ -4250,7 +4269,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   const bridged = isOfflineSectionBridgeActive() && isOfflineSectionPath(url.pathname);
   const shortNegativeTtl = articleSection || bridged;
   const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
-  const offlineOriginCutoff = OFFLINE_SECTION_ORIGIN_CUTOFF && isOfflineSectionOrigin(origin);
+  const offlineOriginCutoff = isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin);
 
   let resp;
   if (offlineOriginCutoff) {
@@ -4889,6 +4908,22 @@ export const router = {
  * No subrequest here.
  */
 export function bridgeOfflineSection(request, url, response) {
+  if (!isOfflineSectionOriginCutoffActive()) {
+    // Cutoff off: the answer of the previous bridge, unchanged.
+    if (response.status !== 404 || !isGithubOriginAbsent(response)) return response;
+    return edgeFailureResponse(
+      url,
+      'origin-offline-section',
+      request.method === 'HEAD' ? null : 'Temporarily unavailable',
+      {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Retry-After': String(OFFLINE_SECTION_RETRY_AFTER_SECONDS),
+        [OFFLINE_SECTION_HEADER]: '1',
+      },
+      { status: 503 },
+    );
+  }
   if (!isOfflineSectionBridgeActive()
     || !isOfflineSectionPath(url.pathname)
     || (request.method !== 'GET' && request.method !== 'HEAD')

@@ -72,6 +72,7 @@ import { intFromEnv } from './lib/int-from-env.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
   OFFLINE_SECTIONS_503_UNTIL_MS,
+  isOfflineSectionOriginCutoffActive,
   isOfflineSectionPath,
 } from '../infra/cloudflare-worker/locale-router.js';
 import {
@@ -208,22 +209,26 @@ export function isTunnelOffline530(entry) {
  * A 503 the Worker answers on purpose for a section whose shard origin is
  * offline (offline section bridge in locale-router.js). URL, status and time do
  * not prove the cause: the row must also carry the origin evidence. A 404 is
- * the legacy evidence from a fetched GitHub 404; 0 is the permanent-cutoff
- * evidence that no origin subrequest was made. Anything else (200, 522, field
- * absent) stays reportable. The snapshot and the closing criteria count every
+ * the evidence from a fetched GitHub 404; 0 is the evidence of the origin-fetch
+ * cutoff (no origin subrequest was made) and counts only while the cutoff is
+ * active and before the 503 deadline. Anything else (200, 522, field absent)
+ * stays reportable. The snapshot and the closing criteria count every
  * row anyway.
  *
  * Measured 2026-11-29: the 47 hourly apex 503 rows of the last 23h all carried
  * `originResponseStatus=0`, the value Cloudflare records for a 503 the Worker
- * builds itself. That value is now the expected evidence for the permanent
- * cutoff, but only on the five declared section families and before the 503
- * deadline.
+ * builds itself. With the cutoff active that value is the expected evidence,
+ * but only on the five declared section families and before the 503 deadline;
+ * with the cutoff off the 404 rule above is the only one.
  *
  * @param {{url?:string,status?:number|string,originResponseStatus?:number|string|null}} entry
  */
 export function isPlannedOfflineSection503(entry, now = Date.now()) {
   const originStatus = String(entry?.originResponseStatus ?? '');
-  if (Number(entry?.status) !== 503 || !['0', '404'].includes(originStatus)) return false;
+  const noSubrequestEvidence = originStatus === '0'
+    && isOfflineSectionOriginCutoffActive()
+    && now < OFFLINE_SECTIONS_503_UNTIL_MS;
+  if (Number(entry?.status) !== 503 || (originStatus !== '404' && !noSubrequestEvidence)) return false;
   if (now >= OFFLINE_SECTIONS_503_UNTIL_MS + MAX_AGE_HOURS * 3_600_000) return false;
   const match = String(entry?.url ?? '').match(/^(?:https?:\/\/)?frontaliereticino\.ch(\/[^?#]*)/);
   return Boolean(match) && isOfflineSectionPath(match[1]);

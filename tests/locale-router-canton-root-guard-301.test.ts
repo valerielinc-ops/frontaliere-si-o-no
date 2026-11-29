@@ -23,6 +23,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import worker from '../infra/cloudflare-worker/locale-router.js';
+import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
+
+useOfflineSectionCutoffOff();
 
 const APEX = 'https://frontaliereticino.ch';
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
@@ -303,23 +306,23 @@ describe('locale-router canton-root-validity guard — expired job-detail slug (
 
 describe('locale-router canton-root-validity guard — pruned ITALIAN company hub', () => {
   it('301s a pruned Italian hub to its canton section root when the root resolves 200', async () => {
-    mockFetch('/cerca-lavoro-svizzera/', 200);
+    mockFetch('/cerca-lavoro-vaud/', 200);
 
     const res = await worker.fetch(
-      new Request(`${APEX}/cerca-lavoro-svizzera/azienda-globex-pruned-lausanne/?utm_source=gsc`),
+      new Request(`${APEX}/cerca-lavoro-vaud/azienda-globex-pruned-lausanne/?utm_source=gsc`),
       {},
       ctx,
     );
 
     expect(res.status).toBe(301);
-    expect(res.headers.get('Location')).toBe('/cerca-lavoro-svizzera/?utm_source=gsc');
+    expect(res.headers.get('Location')).toBe('/cerca-lavoro-vaud/?utm_source=gsc');
   });
 
   it('falls through to the soft 404 when the Italian section root does not resolve', async () => {
-    mockFetch('/cerca-lavoro-svizzera/', 404);
+    mockFetch('/cerca-lavoro-vaud/', 404);
 
     const res = await worker.fetch(
-      new Request(`${APEX}/cerca-lavoro-svizzera/azienda-globex-pruned-lausanne/`),
+      new Request(`${APEX}/cerca-lavoro-vaud/azienda-globex-pruned-lausanne/`),
       {},
       ctx,
     );
@@ -330,10 +333,10 @@ describe('locale-router canton-root-validity guard — pruned ITALIAN company hu
   it('does not treat a foreign company prefix on an Italian slug as a hub (no prefix swap, no redirect)', async () => {
     // Italian job slugs can legitimately start with `company-`/`entreprise-`:
     // only the Italian `azienda-` prefix identifies a pruned hub.
-    mockFetch('/cerca-lavoro-svizzera/', 200);
+    mockFetch('/cerca-lavoro-vaud/', 200);
 
     const res = await worker.fetch(
-      new Request(`${APEX}/cerca-lavoro-svizzera/company-controller-lausanne-globex/`),
+      new Request(`${APEX}/cerca-lavoro-vaud/company-controller-lausanne-globex/`),
       {},
       ctx,
     );
