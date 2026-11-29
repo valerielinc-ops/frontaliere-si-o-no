@@ -1,3 +1,4 @@
+import { originQuarantineReason } from './lib/origin-quarantine';
 import { test, expect, type Page } from 'playwright/test';
 import {
   dailyBriefEditionId,
@@ -53,6 +54,11 @@ async function articleText(page: Page): Promise<string> {
   const article = page.locator('article').first();
   return (await article.innerText().catch(() => '')).replace(/\s+/g, ' ');
 }
+
+test.beforeEach(() => {
+  const quarantine = originQuarantineReason('/articoli-frontaliere/');
+  test.skip(quarantine !== '', quarantine);
+});
 
 test('un articolo aperto dopo il bollettino non ne eredita il corpo', async ({ page }) => {
   // 1. The edition is the landing page — the one whose body leaked.

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { parseQuarantinePairs, quarantinedPairForUrl, QUARANTINE_ENV } from './lib/section-origin-quarantine.mjs';
 import { realpathSync } from 'node:fs';
 /**
  * audit-cls-live.mjs
@@ -656,7 +657,13 @@ async function run() {
   // PSI_CONCURRENCY. Order doesn't matter for the final report — we
   // reconstruct it by sorted key after the fact.
   const calls = [];
+  const quarantinedPairs = parseQuarantinePairs(process.env[QUARANTINE_ENV]);
   for (const target of TARGETS) {
+    const quarantinedPair = quarantinedPairForUrl(target.path, quarantinedPairs);
+    if (quarantinedPair) {
+      console.warn(`::warning title=Origin quarantine::[cls] SKIPPED ${target.id} (${quarantinedPair})`);
+      continue;
+    }
     const url = `${BASE_URL}${target.path}`;
     for (const strategy of STRATEGIES) {
       calls.push({ key: `${target.id}@${strategy}`, url, strategy });
