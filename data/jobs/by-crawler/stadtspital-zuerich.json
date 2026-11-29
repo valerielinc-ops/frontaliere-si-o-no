@@ -1,6 +1,6 @@
 {
   "crawlerKey": "stadtspital-zuerich",
-  "assembledAt": "2026-11-28T21:49:40.976Z",
+  "assembledAt": "2026-11-29T14:58:34.457Z",
   "runId": "46191253591",
   "jobs": [
     {
@@ -253,6 +253,7 @@
         "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-zurich-587721fbb9",
         "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz",
         "infermiere-a-diplomato-a-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-e516337fce",
+        "infermiere-specializzato-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-0845ae55b1",
         "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
       ],
       "previousSlugsByLocale": {
@@ -264,6 +265,7 @@
           "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-zurich-587721fbb9",
           "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz",
           "infermiere-a-diplomato-a-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-e516337fce",
+          "infermiere-specializzato-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-0845ae55b1",
           "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
         ],
         "de": [
@@ -468,7 +470,7 @@
       "slugByLocale": {
         "it": "cucina-dietetica-cucina-dietetica-stadtspital-zurich-zurich",
         "en": "dietetic-cook-diet-cook-stadtspital-zurich-zurich",
-        "de": "diatkochin-diatkoch-stadtspital-zuerich-52200",
+        "de": "diatkochin-diatkoch-stadtspital-zurich-zurich",
         "fr": "cuisiniere-dietetique-cuisiniere-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -517,8 +519,7 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52200",
       "previousSlugs": [
-        "diatkochin-diatkoch-stadtspital-zuerich-52200",
-        "diatkochin-diatkoch-stadtspital-zurich-zurich"
+        "diatkochin-diatkoch-stadtspital-zuerich-52200"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -528,7 +529,7 @@
           "diatkochin-diatkoch-stadtspital-zuerich-52200"
         ],
         "de": [
-          "diatkochin-diatkoch-stadtspital-zurich-zurich"
+          "diatkochin-diatkoch-stadtspital-zuerich-52200"
         ],
         "fr": [
           "diatkochin-diatkoch-stadtspital-zuerich-52200"
@@ -550,7 +551,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-12T21:49:25.234Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-00e4913c72c6",
@@ -558,7 +560,7 @@
       "slugByLocale": {
         "it": "ergoterapista-della-mano-in-bsc-stadtspital-zurich-zurich",
         "en": "hand-occupational-therapist-bsc-stadtspital-zurich-zurich",
-        "de": "hand-ergotherapeut-in-bsc-stadtspital-zuerich-52202",
+        "de": "hand-ergotherapeut-in-bsc-stadtspital-zurich-zurich",
         "fr": "ergotherapie-manuelle-en-bsc-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -607,8 +609,7 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52202",
       "previousSlugs": [
-        "hand-ergotherapeut-in-bsc-stadtspital-zuerich-52202",
-        "hand-ergotherapeut-in-bsc-stadtspital-zurich-zurich"
+        "hand-ergotherapeut-in-bsc-stadtspital-zuerich-52202"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -618,7 +619,7 @@
           "hand-ergotherapeut-in-bsc-stadtspital-zuerich-52202"
         ],
         "de": [
-          "hand-ergotherapeut-in-bsc-stadtspital-zurich-zurich"
+          "hand-ergotherapeut-in-bsc-stadtspital-zuerich-52202"
         ],
         "fr": [
           "hand-ergotherapeut-in-bsc-stadtspital-zuerich-52202"
@@ -832,7 +833,7 @@
       "slugByLocale": {
         "it": "cucina-stadtspital-zurich-zurich",
         "en": "cook-stadtspital-zurich-zurich",
-        "de": "kochin-koch-stadtspital-zuerich-52192",
+        "de": "kochin-koch-stadtspital-zurich-zurich",
         "fr": "cuire-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -881,8 +882,7 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52192",
       "previousSlugs": [
-        "kochin-koch-stadtspital-zuerich-52192",
-        "kochin-koch-stadtspital-zurich-zurich"
+        "kochin-koch-stadtspital-zuerich-52192"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -892,7 +892,7 @@
           "kochin-koch-stadtspital-zuerich-52192"
         ],
         "de": [
-          "kochin-koch-stadtspital-zurich-zurich"
+          "kochin-koch-stadtspital-zuerich-52192"
         ],
         "fr": [
           "kochin-koch-stadtspital-zuerich-52192"
@@ -1002,7 +1002,7 @@
       "slugByLocale": {
         "it": "specialista-sanitario-medicina-interna-stadtspital-zurich-zurich",
         "en": "health-specialist-internal-medicine-stadtspital-zurich-zurich",
-        "de": "fachperson-gesundheit-innere-medizin-stadtspital-zuerich-52183",
+        "de": "fachperson-gesundheit-innere-medizin-stadtspital-zurich-zurich",
         "fr": "specialiste-de-la-sante-medecine-interne-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -1051,8 +1051,7 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52183",
       "previousSlugs": [
-        "fachperson-gesundheit-innere-medizin-stadtspital-zuerich-52183",
-        "fachperson-gesundheit-innere-medizin-stadtspital-zurich-zurich"
+        "fachperson-gesundheit-innere-medizin-stadtspital-zuerich-52183"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1062,7 +1061,7 @@
           "fachperson-gesundheit-innere-medizin-stadtspital-zuerich-52183"
         ],
         "de": [
-          "fachperson-gesundheit-innere-medizin-stadtspital-zurich-zurich"
+          "fachperson-gesundheit-innere-medizin-stadtspital-zuerich-52183"
         ],
         "fr": [
           "fachperson-gesundheit-innere-medizin-stadtspital-zuerich-52183"
@@ -1634,7 +1633,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.233Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-63f441df8a8e",
@@ -1642,7 +1642,7 @@
       "slugByLocale": {
         "it": "dipl-clinica-diurna-europaallee-temporanea-stadtspital-zurich-zurich",
         "en": "dipl-nurse-day-clinic-europaallee-temporary-stadtspital-zurich-zurich",
-        "de": "dipl-pflegefachperson-tagesklinik-europaallee-befristet-stadtspital-zuerich-52270",
+        "de": "dipl-pflegefachperson-tagesklinik-europaallee-befristet-stadtspital-zurich-zurich",
         "fr": "dipl-infirmiere-clinique-europaallee-temporaire-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -1704,7 +1704,7 @@
           "dipl-pflegefachperson-tagesklinik-europaallee-befristet-stadtspital-zurich-zurich"
         ],
         "de": [
-          "dipl-pflegefachperson-tagesklinik-europaallee-befristet-stadtspital-zurich-zurich"
+          "dipl-pflegefachperson-tagesklinik-europaallee-befristet-stadtspital-zuerich-52270"
         ],
         "fr": [
           "dipl-pflegefachperson-tagesklinik-europaallee-befristet-stadtspital-zurich-zurich"
@@ -1726,7 +1726,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:49:25.233Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-5a2b061390bf",
@@ -1786,6 +1787,7 @@
         "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-50310",
         "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-um0f84",
         "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-zurich-587721fbb9",
+        "dipl-infermieristica-specialista-in-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-d34c1b05bc",
         "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
       ],
       "previousSlugsByLocale": {
@@ -1793,6 +1795,7 @@
           "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-50310",
           "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-um0f84",
           "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-zurich-587721fbb9",
+          "dipl-infermieristica-specialista-in-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-d34c1b05bc",
           "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
         ]
       },
@@ -2222,7 +2225,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.233Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-21b2a73bdecb",
@@ -2318,7 +2322,7 @@
       "slugByLocale": {
         "it": "primario-per-la-memory-clinic-stadtspital-zurich-zurich",
         "en": "senior-physician-for-the-memory-clinic-stadtspital-zurich-zurich",
-        "de": "oberarztin-oberarzt-fur-die-memory-clinic-stadtspital-zuerich-52244",
+        "de": "oberarztin-oberarzt-fur-die-memory-clinic-stadtspital-zurich-zurich",
         "fr": "medecin-principal-pour-la-clinique-memoire-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -2368,8 +2372,7 @@
       "referenceNumber": "52244",
       "previousSlugs": [
         "oberarztin-oberarzt-fur-die-memory-clinic-stadtspital-zuerich-52244",
-        "oberarztin-oberarzt-per-la-memory-clinic-stadtspital-zurich",
-        "oberarztin-oberarzt-fur-die-memory-clinic-stadtspital-zurich-zurich"
+        "oberarztin-oberarzt-per-la-memory-clinic-stadtspital-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2380,7 +2383,7 @@
           "oberarztin-oberarzt-fur-die-memory-clinic-stadtspital-zuerich-52244"
         ],
         "de": [
-          "oberarztin-oberarzt-fur-die-memory-clinic-stadtspital-zurich-zurich"
+          "oberarztin-oberarzt-fur-die-memory-clinic-stadtspital-zuerich-52244"
         ],
         "fr": [
           "oberarztin-oberarzt-fur-die-memory-clinic-stadtspital-zuerich-52244"
@@ -2576,7 +2579,7 @@
       "slugByLocale": {
         "it": "assistente-di-pratica-medica-mpa-long-covid-consultazione-stadtspital-zurich-zurich",
         "en": "medical-practice-assistant-mpa-long-covid-consultation-stadtspital-zurich-zurich",
-        "de": "medizinische-praxisassistentin-mpa-long-covid-sprechstunde-stadtspital-zuerich-52234",
+        "de": "medizinische-praxisassistentin-mpa-long-covid-sprechstunde-stadtspital-zurich-zurich",
         "fr": "assistant-a-la-pratique-medicale-mpa-long-covid-consultation-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -2637,7 +2640,7 @@
           "medizinische-praxisassistentin-mpa-long-covid-sprechstunde-stadtspital-zurich-zurich"
         ],
         "de": [
-          "medizinische-praxisassistentin-mpa-long-covid-sprechstunde-stadtspital-zurich-zurich"
+          "medizinische-praxisassistentin-mpa-long-covid-sprechstunde-stadtspital-zuerich-52234"
         ],
         "fr": [
           "medizinische-praxisassistentin-mpa-long-covid-sprechstunde-stadtspital-zurich-zurich"
@@ -2659,7 +2662,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T21:49:25.234Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-81802d7f89e9",
@@ -3364,7 +3368,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.234Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-b68a66147460",
@@ -3700,7 +3705,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-9e8810507369",
@@ -3708,7 +3714,7 @@
       "slugByLocale": {
         "it": "tecnologo-del-dispositivo-medico-tecnologia-del-dispositivo-medico-stadtspital-zurich-zurich",
         "en": "medizinproduktetechnologin-medizinproduktetechnologie-stadtspital-zurich-zurich",
-        "de": "medizinproduktetechnologin-medizinproduktetechnologie-stadtspital-zuerich-52323",
+        "de": "medizinproduktetechnologin-medizinproduktetechnologie-stadtspital-zurich-zurich",
         "fr": "medizinproduktetechnologin-medizinproduktetechnologie-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -3783,7 +3789,7 @@
         "de": [
           "medizinproduktetechnologin-medizinproduktetechnologie-stadtspital-zuerich-50203",
           "medizinproduktetechnologin-medizinproduktetechnologie-stadtspital-zurich",
-          "medizinproduktetechnologin-medizinproduktetechnologie-stadtspital-zurich-zurich"
+          "medizinproduktetechnologin-medizinproduktetechnologie-stadtspital-zuerich-52323"
         ],
         "fr": [
           "technologue-des-instruments-medicaux-technologie-des-instruments-medicaux-stadtspital-zurich-zurich"
@@ -3805,7 +3811,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-1ad35ce545a5",
@@ -3893,7 +3900,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:49:25.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-5d6104d67298",
@@ -3991,7 +3999,7 @@
       "slugByLocale": {
         "it": "specialista-dei-programmi-di-qualita-vtg-stadtspital-zurich-zurich",
         "en": "quality-programs-specialist-vtg-stadtspital-zurich-zurich",
-        "de": "fachspezialist-in-qualitatsprogramme-vtg-stadtspital-zuerich-52300",
+        "de": "fachspezialist-in-qualitatsprogramme-vtg-stadtspital-zurich-zurich",
         "fr": "specialiste-des-programmes-qualite-vtg-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -4052,7 +4060,7 @@
           "fachspezialist-in-qualitatsprogramme-vtg-stadtspital-zurich-zurich"
         ],
         "de": [
-          "fachspezialist-in-qualitatsprogramme-vtg-stadtspital-zurich-zurich"
+          "fachspezialist-in-qualitatsprogramme-vtg-stadtspital-zuerich-52300"
         ],
         "fr": [
           "fachspezialist-in-qualitatsprogramme-vtg-stadtspital-zurich-zurich"
@@ -4257,7 +4265,7 @@
       "slugByLocale": {
         "it": "addetto-a-al-trasporto-delle-merci-e-allo-smaltimento-stadtspital-zurich-zurich",
         "en": "goods-transport-and-waste-disposal-employee-stadtspital-zurich-zurich",
-        "de": "mitarbeiter-in-warentransport-und-entsorgung-stadtspital-zuerich-52283",
+        "de": "mitarbeiter-in-warentransport-und-entsorgung-stadtspital-zurich-zurich",
         "fr": "collaborateur-rice-au-transport-de-marchandises-et-a-l-elimination-des-dechets-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -4319,7 +4327,7 @@
           "mitarbeiter-in-warentransport-und-entsorgung-stadtspital-zurich-zurich"
         ],
         "de": [
-          "mitarbeiter-in-warentransport-und-entsorgung-stadtspital-zurich-zurich"
+          "mitarbeiter-in-warentransport-und-entsorgung-stadtspital-zuerich-52283"
         ],
         "fr": [
           "mitarbeiter-in-warentransport-und-entsorgung-stadtspital-zurich-zurich"
@@ -5038,7 +5046,7 @@
       "slugByLocale": {
         "it": "segretario-a-medico-a-servizi-di-radiologia-stadtspital-zurich-zurich",
         "en": "medical-secretary-radiology-services-stadtspital-zurich-zurich",
-        "de": "arztsekretar-in-radiologie-services-stadtspital-zuerich-52276",
+        "de": "arztsekretar-in-radiologie-services-stadtspital-zurich-zurich",
         "fr": "secretaire-medical-e-radiologie-services-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -5087,8 +5095,7 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52276",
       "previousSlugs": [
-        "arztsekretar-in-radiologie-services-stadtspital-zuerich-52276",
-        "arztsekretar-in-radiologie-services-stadtspital-zurich-zurich"
+        "arztsekretar-in-radiologie-services-stadtspital-zuerich-52276"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5098,7 +5105,7 @@
           "arztsekretar-in-radiologie-services-stadtspital-zuerich-52276"
         ],
         "de": [
-          "arztsekretar-in-radiologie-services-stadtspital-zurich-zurich"
+          "arztsekretar-in-radiologie-services-stadtspital-zuerich-52276"
         ],
         "fr": [
           "arztsekretar-in-radiologie-services-stadtspital-zuerich-52276"
@@ -5120,7 +5127,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-11T21:49:25.233Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-d649d5c85376",
@@ -5200,7 +5208,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-33621da7e923",
@@ -5287,7 +5296,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-82b3f43be1f0",
@@ -5367,7 +5377,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-29b8ca9a55d6",
@@ -5628,7 +5639,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-20T21:49:25.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-888d00f94f66",
@@ -5636,7 +5648,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-hf-fh-stroke-unit-cardiologia-stadtspital-zurich-zurich",
         "en": "dipl-nurse-hf-fh-stroke-unit-cardiology-stadtspital-zurich-zurich",
-        "de": "dipl-pflegefachperson-hf-fh-stroke-unit-kardiologie-stadtspital-zuerich-52356",
+        "de": "dipl-pflegefachperson-hf-fh-stroke-unit-kardiologie-stadtspital-zurich-zurich",
         "fr": "dipl-infirmiere-hf-fh-unite-d-avc-cardiologie-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -5697,7 +5709,7 @@
           "dipl-pflegefachperson-hf-fh-stroke-unit-kardiologie-stadtspital-zurich-zurich"
         ],
         "de": [
-          "dipl-pflegefachperson-hf-fh-stroke-unit-kardiologie-stadtspital-zurich-zurich"
+          "dipl-pflegefachperson-hf-fh-stroke-unit-kardiologie-stadtspital-zuerich-52356"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-stroke-unit-kardiologie-stadtspital-zurich-zurich"
@@ -5719,7 +5731,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-20T21:49:25.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-6fe049b4f7ac",
@@ -5727,7 +5740,7 @@
       "slugByLocale": {
         "it": "ricovero-e-assicurazione-della-qualita-per-pazienti-interni-stadtspital-zurich-zurich",
         "en": "intern-patient-admission-quality-assurance-stadtspital-zurich-zurich",
-        "de": "praktikant-in-patientenaufnahme-qualitatssicherung-stadtspital-zuerich-52351",
+        "de": "praktikant-in-patientenaufnahme-qualitatssicherung-stadtspital-zurich-zurich",
         "fr": "admission-admission-et-assurance-qualite-des-internes-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -5788,7 +5801,7 @@
           "praktikant-in-patientenaufnahme-qualitatssicherung-stadtspital-zurich-zurich"
         ],
         "de": [
-          "praktikant-in-patientenaufnahme-qualitatssicherung-stadtspital-zurich-zurich"
+          "praktikant-in-patientenaufnahme-qualitatssicherung-stadtspital-zuerich-52351"
         ],
         "fr": [
           "praktikant-in-patientenaufnahme-qualitatssicherung-stadtspital-zurich-zurich"
@@ -5818,7 +5831,7 @@
       "slugByLocale": {
         "it": "specialista-sanitario-per-cardiologia-stadtspital-zurich-zurich",
         "en": "cardiology-health-professional-stadtspital-zurich-zurich",
-        "de": "fachperson-gesundheit-fur-die-kardiologie-stadtspital-zuerich-52354",
+        "de": "fachperson-gesundheit-fur-die-kardiologie-stadtspital-zurich-zurich",
         "fr": "cardiologie-professionnels-de-la-sante-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -5868,8 +5881,7 @@
       "referenceNumber": "52354",
       "previousSlugs": [
         "fachperson-gesundheit-fur-die-kardiologie-stadtspital-zuerich-52354",
-        "fachperson-gesundheit-per-la-kardiologie-stadtspital-zurich",
-        "fachperson-gesundheit-fur-die-kardiologie-stadtspital-zurich-zurich"
+        "fachperson-gesundheit-per-la-kardiologie-stadtspital-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5880,7 +5892,7 @@
           "fachperson-gesundheit-fur-die-kardiologie-stadtspital-zuerich-52354"
         ],
         "de": [
-          "fachperson-gesundheit-fur-die-kardiologie-stadtspital-zurich-zurich"
+          "fachperson-gesundheit-fur-die-kardiologie-stadtspital-zuerich-52354"
         ],
         "fr": [
           "fachperson-gesundheit-fur-die-kardiologie-stadtspital-zuerich-52354"
@@ -6168,7 +6180,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-5d6467d5647e",
@@ -6255,7 +6268,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-263de7bdc3d1",
@@ -6524,7 +6538,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-44c46cc3122d",
@@ -6532,7 +6547,7 @@
       "slugByLocale": {
         "it": "praktikant-in-arztsekretariat-institut-per-notfallmedizin-stadtspital-zurich",
         "en": "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zurich-zurich",
-        "de": "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zuerich-52349",
+        "de": "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zurich-zurich",
         "fr": "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -6586,8 +6601,7 @@
         "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zuerich-51347",
         "stage-au-secretariat-medical-institut-de-medecine-d-urgence-stadtspital-zurich-zurich",
         "praktikant-in-arztsekretariat-institut-per-notfallmedizin-stadtspital-zurich-1d1ded65",
-        "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zurich-zurich-359db76c",
-        "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zurich-zurich"
+        "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zurich-zurich-359db76c"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6603,7 +6617,7 @@
         ],
         "de": [
           "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zuerich-51347",
-          "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zurich-zurich"
+          "praktikant-in-arztsekretariat-institut-fur-notfallmedizin-stadtspital-zuerich-52349"
         ],
         "fr": [
           "stage-au-secretariat-medical-institut-de-medecine-d-urgence-stadtspital-zurich-zurich"
@@ -6633,7 +6647,7 @@
       "slugByLocale": {
         "it": "tirocinante-al-pronto-soccorso-e-all-accettazione-dei-pazienti-stadtspital-zurich-zurich",
         "en": "intern-emergency-and-patient-admissions-stadtspital-zurich-zurich",
-        "de": "praktikant-in-notfall-und-patientenaufnahme-stadtspital-zuerich-52350",
+        "de": "praktikant-in-notfall-und-patientenaufnahme-stadtspital-zurich-zurich",
         "fr": "stagiaire-aux-urgences-et-a-l-admission-des-patients-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -6695,7 +6709,7 @@
           "praktikant-in-notfall-und-patientenaufnahme-stadtspital-zurich-zurich"
         ],
         "de": [
-          "praktikant-in-notfall-und-patientenaufnahme-stadtspital-zurich-zurich"
+          "praktikant-in-notfall-und-patientenaufnahme-stadtspital-zuerich-52350"
         ],
         "fr": [
           "praktikant-in-notfall-und-patientenaufnahme-stadtspital-zurich-zurich"
@@ -6725,7 +6739,7 @@
       "slugByLocale": {
         "it": "infermieri-del-cancro-stadtspital-zurich-zurich",
         "en": "cancer-nurses-stadtspital-zurich-zurich",
-        "de": "cancer-nurse-stadtspital-zuerich-52391",
+        "de": "cancer-nurse-stadtspital-zurich-zurich",
         "fr": "infirmieres-cancereuses-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -6785,6 +6799,9 @@
         ],
         "fr": [
           "cancer-nurse-stadtspital-zuerich-52391"
+        ],
+        "de": [
+          "cancer-nurse-stadtspital-zuerich-52391"
         ]
       },
       "firstSeenAt": "2026-11-25T21:55:57.792Z",
@@ -6807,12 +6824,12 @@
     },
     {
       "id": "stadtspital-zuerich-6eec0ca3c47e",
-      "slug": "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zurich-zurich",
+      "slug": "addetto-a-alla-contabilita-clienti-stadtspital-zurich-zurich",
       "slugByLocale": {
-        "it": "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zurich-zurich",
-        "en": "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zurich-zurich",
-        "de": "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zuerich-52390",
-        "fr": "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zurich-zurich"
+        "it": "addetto-a-alla-contabilita-clienti-stadtspital-zurich-zurich",
+        "en": "accounts-receivable-clerk-stadtspital-zurich-zurich",
+        "de": "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zurich-zurich",
+        "fr": "employe-e-administratif-ve-en-comptabilite-debiteurs-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
       "companyKey": "stadtspital-zuerich",
@@ -6860,11 +6877,22 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52390",
       "previousSlugs": [
-        "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zuerich-52390"
+        "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zuerich-52390",
+        "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zuerich-52390",
+          "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zurich-zurich"
+        ],
+        "en": [
+          "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zurich-zurich"
+        ],
+        "de": [
           "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zuerich-52390"
+        ],
+        "fr": [
+          "sachbearbeiter-in-debitorenbuchhaltung-stadtspital-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-25T21:55:57.793Z",
@@ -6969,7 +6997,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:49:25.230Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-8e67e39bc4da",
@@ -7055,7 +7084,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:49:25.230Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-63cc66e893b2",
@@ -7146,7 +7176,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T21:49:25.230Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-7fb0c08fa1ec",
@@ -7314,7 +7345,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-7550a128782b",
@@ -7394,7 +7426,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-8eb63497521c",
@@ -7572,12 +7605,12 @@
     },
     {
       "id": "stadtspital-zuerich-2c8c93223372",
-      "slug": "departementsleiter-in-medizinische-plattformen-stadtspital-zurich-zurich",
+      "slug": "responsabile-del-dipartimento-piattaforme-mediche-stadtspital-zurich-zurich",
       "slugByLocale": {
-        "it": "departementsleiter-in-medizinische-plattformen-stadtspital-zurich-zurich",
-        "en": "departementsleiter-in-medizinische-plattformen-stadtspital-zurich-zurich",
-        "de": "departementsleiter-in-medizinische-plattformen-stadtspital-zuerich-52418",
-        "fr": "departementsleiter-in-medizinische-plattformen-stadtspital-zurich-zurich"
+        "it": "responsabile-del-dipartimento-piattaforme-mediche-stadtspital-zurich-zurich",
+        "en": "department-head-medical-platforms-stadtspital-zurich-zurich",
+        "de": "departementsleiter-in-medizinische-plattformen-stadtspital-zurich-zurich",
+        "fr": "responsable-du-departement-des-plateformes-medicales-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
       "companyKey": "stadtspital-zuerich",
@@ -7625,11 +7658,22 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52418",
       "previousSlugs": [
-        "departementsleiter-in-medizinische-plattformen-stadtspital-zuerich-52418"
+        "departementsleiter-in-medizinische-plattformen-stadtspital-zuerich-52418",
+        "departementsleiter-in-medizinische-plattformen-stadtspital-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "departementsleiter-in-medizinische-plattformen-stadtspital-zuerich-52418",
+          "departementsleiter-in-medizinische-plattformen-stadtspital-zurich-zurich"
+        ],
+        "en": [
+          "departementsleiter-in-medizinische-plattformen-stadtspital-zurich-zurich"
+        ],
+        "de": [
           "departementsleiter-in-medizinische-plattformen-stadtspital-zuerich-52418"
+        ],
+        "fr": [
+          "departementsleiter-in-medizinische-plattformen-stadtspital-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-27T21:59:08.055Z",
@@ -7656,7 +7700,7 @@
       "slugByLocale": {
         "it": "specialista-della-manutenzione-elettrica-stadtspital-zurich-zurich",
         "en": "electrical-maintenance-specialist-stadtspital-zurich-zurich",
-        "de": "fachspezialist-in-elektrischer-unterhalt-stadtspital-zuerich-52087",
+        "de": "fachspezialist-in-elektrischer-unterhalt-stadtspital-zurich-zurich",
         "fr": "specialiste-de-la-maintenance-electrique-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -7705,8 +7749,7 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52087",
       "previousSlugs": [
-        "fachspezialist-in-elektrischer-unterhalt-stadtspital-zuerich-52087",
-        "fachspezialist-in-elektrischer-unterhalt-stadtspital-zurich-zurich"
+        "fachspezialist-in-elektrischer-unterhalt-stadtspital-zuerich-52087"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7716,7 +7759,7 @@
           "fachspezialist-in-elektrischer-unterhalt-stadtspital-zuerich-52087"
         ],
         "de": [
-          "fachspezialist-in-elektrischer-unterhalt-stadtspital-zurich-zurich"
+          "fachspezialist-in-elektrischer-unterhalt-stadtspital-zuerich-52087"
         ],
         "fr": [
           "fachspezialist-in-elektrischer-unterhalt-stadtspital-zuerich-52087"
@@ -7917,7 +7960,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.229Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-84e13e9f16f1",
@@ -8177,7 +8221,7 @@
       "slugByLocale": {
         "it": "responsabile-del-team-di-contabilita-aziendale-stadtspital-zurich-zurich",
         "en": "team-leader-operational-accounting-stadtspital-zurich-zurich",
-        "de": "teamleiter-in-betriebsbuchhaltung-stadtspital-zuerich-52119",
+        "de": "teamleiter-in-betriebsbuchhaltung-stadtspital-zurich-zurich",
         "fr": "responsable-d-equipe-de-la-comptabilite-d-exploitation-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -8238,7 +8282,7 @@
           "teamleiter-in-betriebsbuchhaltung-stadtspital-zurich-zurich"
         ],
         "de": [
-          "teamleiter-in-betriebsbuchhaltung-stadtspital-zurich-zurich"
+          "teamleiter-in-betriebsbuchhaltung-stadtspital-zuerich-52119"
         ],
         "fr": [
           "teamleiter-in-betriebsbuchhaltung-stadtspital-zurich-zurich"
@@ -8432,7 +8476,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:49:25.229Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

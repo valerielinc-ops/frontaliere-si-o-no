@@ -127,7 +127,9 @@ describe('needs-human sweep: job failure_verdicts', () => {
     expect(closer).toBeTruthy();
     expect(steps.indexOf(closer)).toBeGreaterThan(rcAt);
     expect(closer.env?.CRAWLER_RUN_REPO).toBe('nanakokyobashi-rgb/frontaliere-articles');
-    expect(String(closer.run)).toMatch(/if \[ -z "\$\{GITHUB_PAT_NANAKO:-\}" \]; then[\s\S]*?exit 1/);
+    expect(closer.env?.CORPUS_ACCOUNT_PAUSED).toBe('${{ steps.corpus_pause.outputs.paused }}');
+    expect(String(closer.if ?? '')).not.toContain('steps.corpus_pause.outputs.paused');
+    expect(String(closer.run)).toMatch(/if \[ "\$\{CORPUS_ACCOUNT_PAUSED:-false\}" != 'true' \] && \[ -z "\$\{GITHUB_PAT_NANAKO:-\}" \]; then[\s\S]*?exit 1/);
     expect(String(closer.run)).toMatch(/close-recovered-failure-issues\.mjs --dry-run --verdicts-out /);
   });
 

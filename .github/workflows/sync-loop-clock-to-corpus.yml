@@ -32,6 +32,7 @@ jobs:
           sparse-checkout: |
             /scripts/ci/patch-corpus-loop-clock-workflow.mjs
             /scripts/ci/sync-loop-clock-to-corpus.sh
+            /scripts/ci/lib/corpus-account-pause.mjs
             /scripts/ci/pr-body-check-gate.mjs
             /scripts/ci/lib/false-positive-declaration.mjs
             /scripts/ci/lib/hook-command-parser.mjs
@@ -42,7 +43,17 @@ jobs:
             /scripts/lib/pr-body-sections-check.mjs
           sparse-checkout-cone-mode: false
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Loop-clock contract transport is skipped; the existing loop-clock state is untouched.'
+          fi
+
       - name: Deliver loop-clock workflow contract through a corpus PR
+        if: steps.corpus_pause.outputs.paused != 'true'
         env:
           ARTICLES_REPO_PAT: ${{ secrets.ARTICLES_REPO_PAT }}
         run: |

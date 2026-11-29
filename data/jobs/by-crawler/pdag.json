@@ -1,6 +1,6 @@
 {
   "crawlerKey": "pdag",
-  "assembledAt": "2026-11-28T21:42:22.654Z",
+  "assembledAt": "2026-11-29T14:43:15.894Z",
   "runId": "46191253591",
   "jobs": [
     {
@@ -158,7 +158,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:40:58.373Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-45d5e4981aca",
@@ -582,7 +583,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:40:58.369Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-1ba6774d3609",
@@ -839,7 +841,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:40:58.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-80fdf37ee8b0",
@@ -973,7 +976,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:40:58.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-b57e984a601c",
@@ -1098,7 +1102,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:40:58.366Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-fec4674b62bd",
@@ -2568,7 +2573,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-06T21:40:58.354Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-68547ca492b5",
@@ -2744,7 +2750,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:40:58.352Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-950407705213",
@@ -3151,7 +3158,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-29T21:40:58.349Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-c34d4d39cf17",
@@ -3234,7 +3242,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-21T21:40:58.348Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-0a317f9a75c0",
@@ -3395,7 +3404,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:40:58.346Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-c78901b2119f",
@@ -3732,7 +3742,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:40:58.343Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-0a12b2a0b5c1",
@@ -3815,7 +3826,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:40:58.342Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-10152eacf03b",
@@ -4070,7 +4082,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T21:40:58.339Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-e3c843b8ac98",
@@ -4405,7 +4418,7 @@
       "slug": "terapeuta-del-lavoro-psychiatrische-dienste-aargau-pdag-windisch-fcd8e4",
       "slugByLocale": {
         "it": "terapeuta-del-lavoro-psychiatrische-dienste-aargau-pdag-windisch-fcd8e4",
-        "en": "ergotherapeutin-ergotherapeut-pdag-windisch-2",
+        "en": "occupational-therapist-psychiatrische-dienste-aargau-pdag-windisch",
         "de": "ergotherapeutin-ergotherapeut-pdag-windisch",
         "fr": "ergotherapeute-psychiatrische-dienste-aargau-pdag-windisch"
       },
@@ -4460,6 +4473,9 @@
         ],
         "fr": [
           "ergotherapeutin-ergotherapeut-pdag-windisch-2"
+        ],
+        "en": [
+          "ergotherapeutin-ergotherapeut-pdag-windisch-2"
         ]
       },
       "firstSeenAt": "2026-06-11T13:15:23.507Z",
@@ -4478,7 +4494,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:40:58.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-e860ef8fd794",
@@ -4555,7 +4572,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:40:58.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-64547c949b8d",
@@ -5087,7 +5105,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:40:58.324Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-953b05fe615c",
@@ -5244,7 +5263,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:40:58.321Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-b6e4c93e8da0",
@@ -6084,9 +6104,9 @@
     },
     {
       "id": "pdag-a92d2b769a59",
-      "slug": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
+      "slug": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-633cec443e",
       "slugByLocale": {
-        "it": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
+        "it": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-633cec443e",
         "en": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
         "de": "assistenzpsychologin-assistenzpsychologe-pdag-windisch",
         "fr": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3"
@@ -6149,7 +6169,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:40:58.310Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
+          "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
+        ]
+      },
+      "previousSlugs": [
+        "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
+        "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
+      ]
     },
     {
       "id": "pdag-1ae288edef32",
@@ -6433,7 +6464,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:40:58.306Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-dde07ec27ccf",
@@ -6515,9 +6547,9 @@
     },
     {
       "id": "pdag-25d994928041",
-      "slug": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch",
+      "slug": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-5913acf947",
       "slugByLocale": {
-        "it": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch",
+        "it": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-5913acf947",
         "en": "assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch",
         "de": "assistenzpsychologin-assistenzpsychologe-pdag-windisch",
         "fr": "assistant-psychologue-psychiatrische-dienste-aargau-pdag-windisch"
@@ -6571,13 +6603,15 @@
         "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch-8ae56d",
         "assistant-psychologue-assistant-psychologue-psychiatrische-dienste-aargau-pdag-windisch-8ae56d",
         "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch",
-        "assistant-psychologue-assistant-psychologue-psychiatrische-dienste-aargau-pdag-windisch"
+        "assistant-psychologue-assistant-psychologue-psychiatrische-dienste-aargau-pdag-windisch",
+        "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assistenzpsychologin-assistenzpsychologe-pdag-windisch",
           "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-8ae56d",
-          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2"
+          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
+          "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
         ],
         "en": [
           "assistenzpsychologin-assistenzpsychologe-pdag-windisch",
@@ -6608,7 +6642,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:40:58.300Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "etat-de-fribourg",
-  "assembledAt": "2026-11-28T21:34:40.817Z",
+  "assembledAt": "2026-11-29T14:18:37.906Z",
   "runId": "46190968738",
   "jobs": [
     {
@@ -360,7 +360,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T21:34:06.181Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-06bfd4767d60",
@@ -1558,7 +1559,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:33:56.949Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-b89e1231afb4",
@@ -1902,7 +1904,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:33:54.128Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-cb7ef06f1349",
@@ -2157,7 +2160,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:33:52.068Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-2d7b5164e9be",
@@ -2244,7 +2248,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:33:51.372Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-336f7c47a9eb",
@@ -2765,7 +2770,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:33:46.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-8456766a4201",
@@ -2939,7 +2945,8 @@
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:33:44.653Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-6d22e4616d48",
@@ -2947,7 +2954,7 @@
       "slugByLocale": {
         "it": "criminologo-a-etat-de-fribourg-mont-vully",
         "en": "criminologist-etat-de-fribourg-mont-vully",
-        "de": "kriminologe-in-etat-de-fribourg-ch",
+        "de": "kriminologe-in-etat-de-fribourg-mont-vully",
         "fr": "criminologue-etat-de-fribourg-mont-vully"
       },
       "company": "Etat de Fribourg",
@@ -2995,8 +3002,7 @@
       "pensumMax": 35,
       "pensum": "30-35%",
       "previousSlugs": [
-        "kriminologe-in-etat-de-fribourg-ch",
-        "kriminologe-in-etat-de-fribourg-mont-vully"
+        "kriminologe-in-etat-de-fribourg-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3006,7 +3012,7 @@
           "kriminologe-in-etat-de-fribourg-ch"
         ],
         "de": [
-          "kriminologe-in-etat-de-fribourg-mont-vully"
+          "kriminologe-in-etat-de-fribourg-ch"
         ],
         "fr": [
           "kriminologe-in-etat-de-fribourg-ch"
@@ -3030,7 +3036,8 @@
       "streetAddress": "Mont-Vully",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:33:43.201Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-86ca161a73b2",
@@ -3039,7 +3046,7 @@
         "it": "criminologo-etat-de-fribourg-mont-vully",
         "en": "criminologist-etat-de-fribourg-mont-vully",
         "de": "kriminologe-etat-de-fribourg-mont-vully",
-        "fr": "criminologue-etat-de-fribourg-ch"
+        "fr": "criminologue-etat-de-fribourg-mont-vully"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -3086,8 +3093,7 @@
       "pensumMax": 35,
       "pensum": "30-35%",
       "previousSlugs": [
-        "criminologue-etat-de-fribourg-ch",
-        "criminologue-etat-de-fribourg-mont-vully"
+        "criminologue-etat-de-fribourg-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3100,7 +3106,7 @@
           "criminologue-etat-de-fribourg-ch"
         ],
         "fr": [
-          "criminologue-etat-de-fribourg-mont-vully"
+          "criminologue-etat-de-fribourg-ch"
         ]
       },
       "firstSeenAt": "2026-11-25T09:29:51.585Z",
@@ -3121,7 +3127,8 @@
       "streetAddress": "Mont-Vully",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:33:42.485Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-f60a381f1030",
@@ -3208,7 +3215,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:33:41.779Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-b07112712cc9",
@@ -3841,7 +3849,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:33:36.352Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-0a480355fdaa",
@@ -4445,7 +4454,8 @@
       "streetAddress": "Morat",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:33:32.149Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-c7d55ceb51ca",
@@ -4619,7 +4629,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:33:30.672Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-fc5a8c4c06fb",
@@ -5622,7 +5633,8 @@
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:33:20.653Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-86a352c729e1",
@@ -6156,7 +6168,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:33:16.258Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-69c66c5b261f",
@@ -6445,7 +6458,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T21:33:14.162Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-a32475dfe09f",
@@ -7058,9 +7072,9 @@
     },
     {
       "id": "etat-de-fribourg-647bb9bc7407",
-      "slug": "sekretar-in-beim-amt-per-wald-e-natur-etat-de-fribourg-givisiez",
+      "slug": "segretario-a-presso-l-ufficio-foreste-e-natura-etat-de-fribourg-givisiez",
       "slugByLocale": {
-        "it": "sekretar-in-beim-amt-per-wald-e-natur-etat-de-fribourg-givisiez",
+        "it": "segretario-a-presso-l-ufficio-foreste-e-natura-etat-de-fribourg-givisiez",
         "en": "sekretar-in-beim-amt-fur-wald-und-natur-etat-de-fribourg-ch",
         "de": "sekretar-in-beim-amt-fur-wald-und-natur-etat-de-fribourg-ch",
         "fr": "sekretar-in-beim-amt-fur-wald-und-natur-etat-de-fribourg-ch"
@@ -7110,11 +7124,13 @@
       "pensumMax": 50,
       "pensum": "45-50%",
       "previousSlugs": [
-        "sekretar-in-beim-amt-fur-wald-und-natur-etat-de-fribourg-ch"
+        "sekretar-in-beim-amt-fur-wald-und-natur-etat-de-fribourg-ch",
+        "sekretar-in-beim-amt-per-wald-e-natur-etat-de-fribourg-givisiez"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sekretar-in-beim-amt-fur-wald-und-natur-etat-de-fribourg-ch"
+          "sekretar-in-beim-amt-fur-wald-und-natur-etat-de-fribourg-ch",
+          "sekretar-in-beim-amt-per-wald-e-natur-etat-de-fribourg-givisiez"
         ]
       },
       "firstSeenAt": "2026-11-27T09:59:45.786Z",
@@ -7315,9 +7331,9 @@
     },
     {
       "id": "etat-de-fribourg-da2dc91745f8",
-      "slug": "stellvertrende-direktorin-stellvertretender-direktor-af-e-industriekontakte-etat-de-fribourg",
+      "slug": "vice-direttrice-vice-direttore-per-r-s-e-contatti-industriali-etat-de-fribourg-fribourg",
       "slugByLocale": {
-        "it": "stellvertrende-direktorin-stellvertretender-direktor-af-e-industriekontakte-etat-de-fribourg",
+        "it": "vice-direttrice-vice-direttore-per-r-s-e-contatti-industriali-etat-de-fribourg-fribourg",
         "en": "deputy-director-af-e-and-industry-contacts-etat-de-fribourg-fribourg",
         "de": "stellvertrende-direktorin-stellvertretender-direktor-af-e-und-industriekontakte-etat-de",
         "fr": "directeur-adjoint-de-la-f-e-et-contacts-avec-l-industrie-etat-de-fribourg-fribourg"
@@ -7367,11 +7383,13 @@
       "pensumMax": 50,
       "pensum": "40-50%",
       "previousSlugs": [
-        "stellvertrende-direktorin-stellvertretender-direktor-af-e-und-industriekontakte-etat-de"
+        "stellvertrende-direktorin-stellvertretender-direktor-af-e-und-industriekontakte-etat-de",
+        "stellvertrende-direktorin-stellvertretender-direktor-af-e-industriekontakte-etat-de-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "stellvertrende-direktorin-stellvertretender-direktor-af-e-und-industriekontakte-etat-de"
+          "stellvertrende-direktorin-stellvertretender-direktor-af-e-und-industriekontakte-etat-de",
+          "stellvertrende-direktorin-stellvertretender-direktor-af-e-industriekontakte-etat-de-fribourg"
         ],
         "en": [
           "stellvertrende-direktorin-stellvertretender-direktor-af-e-und-industriekontakte-etat-de"
@@ -7489,9 +7507,9 @@
     },
     {
       "id": "etat-de-fribourg-bc18a1f8858d",
-      "slug": "fachdidaktiker-in-per-textiles-e-technisches-gestalten-etat-de-fribourg",
+      "slug": "esperto-a-di-didattica-disciplinare-per-le-attivita-creative-tessili-e-tecniche-etat-de-fribourg-fribourg",
       "slugByLocale": {
-        "it": "fachdidaktiker-in-per-textiles-e-technisches-gestalten-etat-de-fribourg",
+        "it": "esperto-a-di-didattica-disciplinare-per-le-attivita-creative-tessili-e-tecniche-etat-de-fribourg-fribourg",
         "en": "fachdidaktiker-in-fur-textiles-und-technisches-gestalten-etat-de-fribourg-ch",
         "de": "fachdidaktiker-in-fur-textiles-und-technisches-gestalten-etat-de-fribourg-ch",
         "fr": "fachdidaktiker-in-fur-textiles-und-technisches-gestalten-etat-de-fribourg-ch"
@@ -7541,11 +7559,13 @@
       "pensumMax": 30,
       "pensum": "25-30%",
       "previousSlugs": [
-        "fachdidaktiker-in-fur-textiles-und-technisches-gestalten-etat-de-fribourg-ch"
+        "fachdidaktiker-in-fur-textiles-und-technisches-gestalten-etat-de-fribourg-ch",
+        "fachdidaktiker-in-per-textiles-e-technisches-gestalten-etat-de-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachdidaktiker-in-fur-textiles-und-technisches-gestalten-etat-de-fribourg-ch"
+          "fachdidaktiker-in-fur-textiles-und-technisches-gestalten-etat-de-fribourg-ch",
+          "fachdidaktiker-in-per-textiles-e-technisches-gestalten-etat-de-fribourg"
         ]
       },
       "firstSeenAt": "2026-11-27T09:59:40.822Z",
@@ -7570,9 +7590,9 @@
     },
     {
       "id": "etat-de-fribourg-f056cf19eaae",
-      "slug": "stellvertretende-r-direktor-in-lehre-etat-de-fribourg",
+      "slug": "vice-direttore-direttrice-per-la-didattica-etat-de-fribourg-fribourg",
       "slugByLocale": {
-        "it": "stellvertretende-r-direktor-in-lehre-etat-de-fribourg",
+        "it": "vice-direttore-direttrice-per-la-didattica-etat-de-fribourg-fribourg",
         "en": "deputy-director-of-teaching-etat-de-fribourg-fribourg",
         "de": "stellvertretende-r-direktor-in-lehre-etat-de-fribourg-ch",
         "fr": "directeur-trice-adjoint-e-de-l-enseignement-etat-de-fribourg-fribourg"
@@ -7622,11 +7642,13 @@
       "pensumMax": 50,
       "pensum": "40-50%",
       "previousSlugs": [
-        "stellvertretende-r-direktor-in-lehre-etat-de-fribourg-ch"
+        "stellvertretende-r-direktor-in-lehre-etat-de-fribourg-ch",
+        "stellvertretende-r-direktor-in-lehre-etat-de-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "stellvertretende-r-direktor-in-lehre-etat-de-fribourg-ch"
+          "stellvertretende-r-direktor-in-lehre-etat-de-fribourg-ch",
+          "stellvertretende-r-direktor-in-lehre-etat-de-fribourg"
         ],
         "en": [
           "stellvertretende-r-direktor-in-lehre-etat-de-fribourg-ch"
@@ -7657,9 +7679,9 @@
     },
     {
       "id": "etat-de-fribourg-60195d09e00b",
-      "slug": "dozent-in-fh-per-den-studiengang-padiatrische-osteopathie-etat-de-fribourg",
+      "slug": "docente-presso-una-scuola-universitaria-professionale-per-il-corso-di-laurea-in-osteopatia-pediatrica-etat-de-fribourg",
       "slugByLocale": {
-        "it": "dozent-in-fh-per-den-studiengang-padiatrische-osteopathie-etat-de-fribourg",
+        "it": "docente-presso-una-scuola-universitaria-professionale-per-il-corso-di-laurea-in-osteopatia-pediatrica-etat-de-fribourg",
         "en": "dozent-in-fh-fur-den-studiengang-padiatrische-osteopathie-etat-de-fribourg-ch",
         "de": "dozent-in-fh-fur-den-studiengang-padiatrische-osteopathie-etat-de-fribourg-ch",
         "fr": "dozent-in-fh-fur-den-studiengang-padiatrische-osteopathie-etat-de-fribourg-ch"
@@ -7709,11 +7731,13 @@
       "pensumMax": 50,
       "pensum": "40-50%",
       "previousSlugs": [
-        "dozent-in-fh-fur-den-studiengang-padiatrische-osteopathie-etat-de-fribourg-ch"
+        "dozent-in-fh-fur-den-studiengang-padiatrische-osteopathie-etat-de-fribourg-ch",
+        "dozent-in-fh-per-den-studiengang-padiatrische-osteopathie-etat-de-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dozent-in-fh-fur-den-studiengang-padiatrische-osteopathie-etat-de-fribourg-ch"
+          "dozent-in-fh-fur-den-studiengang-padiatrische-osteopathie-etat-de-fribourg-ch",
+          "dozent-in-fh-per-den-studiengang-padiatrische-osteopathie-etat-de-fribourg"
         ]
       },
       "firstSeenAt": "2026-11-27T09:59:36.593Z",
@@ -7999,9 +8023,9 @@
     },
     {
       "id": "etat-de-fribourg-a5c80a015427",
-      "slug": "directeur-trice-adjoint-e-enseignement-etat-de-fribourg",
+      "slug": "assistente-direttore-dell-istruzione-etat-de-fribourg-fribourg",
       "slugByLocale": {
-        "it": "directeur-trice-adjoint-e-enseignement-etat-de-fribourg",
+        "it": "assistente-direttore-dell-istruzione-etat-de-fribourg-fribourg",
         "en": "directeur-trice-adjoint-e-enseignement-etat-de-fribourg-ch",
         "de": "directeur-trice-adjoint-e-enseignement-etat-de-fribourg-ch",
         "fr": "directeur-trice-adjoint-e-enseignement-etat-de-fribourg-ch"
@@ -8051,11 +8075,13 @@
       "pensumMax": 50,
       "pensum": "40-50%",
       "previousSlugs": [
-        "directeur-trice-adjoint-e-enseignement-etat-de-fribourg-ch"
+        "directeur-trice-adjoint-e-enseignement-etat-de-fribourg-ch",
+        "directeur-trice-adjoint-e-enseignement-etat-de-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "directeur-trice-adjoint-e-enseignement-etat-de-fribourg-ch"
+          "directeur-trice-adjoint-e-enseignement-etat-de-fribourg-ch",
+          "directeur-trice-adjoint-e-enseignement-etat-de-fribourg"
         ]
       },
       "firstSeenAt": "2026-11-27T09:59:39.428Z",
@@ -8076,7 +8102,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T21:33:00.427Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-49f07b191144",
@@ -8337,7 +8364,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T21:32:58.307Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-6464a72e9099",
@@ -8428,9 +8456,9 @@
     },
     {
       "id": "etat-de-fribourg-4c76ddef8546",
-      "slug": "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg",
+      "slug": "vicepresidente-ra-d-e-collegamento-industriale-etat-de-fribourg-fribourg",
       "slugByLocale": {
-        "it": "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg",
+        "it": "vicepresidente-ra-d-e-collegamento-industriale-etat-de-fribourg-fribourg",
         "en": "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg-ch",
         "de": "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg-ch",
         "fr": "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg-ch"
@@ -8480,11 +8508,13 @@
       "pensumMax": 50,
       "pensum": "40-50%",
       "previousSlugs": [
-        "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg-ch"
+        "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg-ch",
+        "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg-ch"
+          "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg-ch",
+          "directeur-trice-adjoint-e-ra-d-et-liaisons-industrielles-etat-de-fribourg"
         ]
       },
       "firstSeenAt": "2026-11-27T09:59:33.027Z",
@@ -8681,7 +8711,8 @@
       "streetAddress": "Hauterive (FR)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:32:55.505Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-56ec4d0deeb7",
@@ -9295,11 +9326,11 @@
     },
     {
       "id": "etat-de-fribourg-4b5c1278146c",
-      "slug": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
+      "slug": "personale-amministrativo-etat-de-fribourg-granges-paccot-b71a4a86fe",
       "slugByLocale": {
-        "it": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
+        "it": "personale-amministrativo-etat-de-fribourg-granges-paccot-b71a4a86fe",
         "en": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
-        "de": "verwaltungsangestellte-r-etat-de-fribourg-ch",
+        "de": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
         "fr": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
       },
       "company": "Etat de Fribourg",
@@ -9348,14 +9379,25 @@
       "pensum": "95-100%",
       "previousSlugs": [
         "verwaltungsangestellte-r-etat-de-fribourg-ch",
-        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
+        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
+        "administrative-staff-etat-de-fribourg-granges-paccot",
+        "personnel-administratif-etat-de-fribourg-granges-paccot",
+        "personale-amministrativo-etat-de-fribourg-granges-paccot"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verwaltungsangestellte-r-etat-de-fribourg-ch"
+          "verwaltungsangestellte-r-etat-de-fribourg-ch",
+          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
+          "personale-amministrativo-etat-de-fribourg-granges-paccot"
         ],
         "de": [
-          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
+          "verwaltungsangestellte-r-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "administrative-staff-etat-de-fribourg-granges-paccot"
+        ],
+        "fr": [
+          "personnel-administratif-etat-de-fribourg-granges-paccot"
         ]
       },
       "firstSeenAt": "2026-07-23T22:26:45.948Z",
@@ -9380,9 +9422,9 @@
     },
     {
       "id": "etat-de-fribourg-3f1fdf0b1c0b",
-      "slug": "personale-amministrativo-etat-de-fribourg-granges-paccot",
+      "slug": "personale-amministrativo-etat-de-fribourg-granges-paccot-98409e511c",
       "slugByLocale": {
-        "it": "personale-amministrativo-etat-de-fribourg-granges-paccot",
+        "it": "personale-amministrativo-etat-de-fribourg-granges-paccot-98409e511c",
         "en": "administrative-staff-etat-de-fribourg-granges-paccot",
         "de": "verwaltungspersonal-etat-de-fribourg-granges-paccot",
         "fr": "employe-e-d-administration-etat-de-fribourg-ch"
@@ -9432,11 +9474,13 @@
       "pensumMax": 100,
       "pensum": "95-100%",
       "previousSlugs": [
-        "employe-e-d-administration-etat-de-fribourg-ch"
+        "employe-e-d-administration-etat-de-fribourg-ch",
+        "personale-amministrativo-etat-de-fribourg-granges-paccot"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "employe-e-d-administration-etat-de-fribourg-ch"
+          "employe-e-d-administration-etat-de-fribourg-ch",
+          "personale-amministrativo-etat-de-fribourg-granges-paccot"
         ],
         "en": [
           "employe-e-d-administration-etat-de-fribourg-ch"
@@ -9631,7 +9675,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:32:47.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-5558033d0be6",
@@ -9973,7 +10018,8 @@
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-29T21:32:44.924Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-c5c0d379fe62",
@@ -10144,7 +10190,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-29T21:32:43.516Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-63d5aba8564a",
@@ -10847,7 +10894,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:37:52.745Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-222dd5c3ef1e",
@@ -10935,7 +10983,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:37:52.048Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-4d316efc6bc2",

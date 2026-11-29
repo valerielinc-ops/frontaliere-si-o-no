@@ -627,9 +627,15 @@ runs:
         # before this composite action.  A runtime GITHUB_PAT expression
         # in the caller can still resolve before that runtime update, so keep
         # the host-side bridge usable from the inherited step environment too.
-        # The value never enters Codex: it is captured only by the bridge.
-        codex_corpus_github_auth="${CODEX_CORPUS_GH_AUTH:-${GITHUB_PAT_NANAKO:-${GITHUB_PAT:-}}}"
-        unset CODEX_GH_AUTH CODEX_CORPUS_GH_AUTH GITHUB_PAT_NANAKO GITHUB_PAT
+        # While the single corpus pause is active, an empty corpus input is
+        # intentional: never fall back to the site's GITHUB_PAT. The value
+        # never enters Codex; it is captured only by the bridge.
+        if [ "${CORPUS_ACCOUNT_PAUSED:-false}" = 'true' ]; then
+          codex_corpus_github_auth=''
+        else
+          codex_corpus_github_auth="${CODEX_CORPUS_GH_AUTH:-${GITHUB_PAT_NANAKO:-${GITHUB_PAT:-}}}"
+        fi
+        unset CODEX_GH_AUTH CODEX_CORPUS_GH_AUTH GITHUB_PAT_NANAKO GITHUB_PAT CORPUS_ACCOUNT_PAUSED
         if [ -z "$codex_github_auth" ]; then
           echo "::error::The primary Codex run requires the caller's explicit codex_github_token input."
           exit 1

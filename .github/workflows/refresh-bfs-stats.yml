@@ -99,6 +99,15 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. BFS corpus probe, article dispatch and related issue mutations are skipped; Firestore refresh remains active.'
+          fi
+
       - name: Prepare Firebase credentials
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
@@ -117,10 +126,15 @@ jobs:
         # $GITHUB_ENV, quindi ogni step successivo le vede come variabili d'ambiente.
         run: node scripts/load-rc-env.mjs
 
+      - name: Clear corpus token while calls are paused
+        if: steps.corpus_pause.outputs.paused == 'true'
+        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+
       # App installation token = primary dispatch identity (App tokens re-trigger
       # workflows like generate-article; GITHUB_TOKEN would not, anti-recursion).
       # Falls back to env.GITHUB_PAT then GITHUB_TOKEN. B2b tail migration.
       - name: Mint App token (primary identity, PAT fallback)
+        if: steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
           APP_ID: ${{ secrets.APP_ID }}
@@ -143,6 +157,7 @@ jobs:
           DELTA_PCT: ${{ steps.refresh.outputs.delta_pct }}
           YOY_DELTA_PCT: ${{ steps.refresh.outputs.yoy_delta_pct }}
           LATEST_QUARTER: ${{ steps.refresh.outputs.latest_quarter }}
+          CORPUS_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
         run: |
           {
             echo "## BFS stats refresh"
@@ -160,6 +175,7 @@ jobs:
             else
               echo "| New quarter detected | _no — Firestore overwritten with refreshed data only_ |"
             fi
+            echo "| Corpus article path | \`${CORPUS_PAUSED:-false}\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       # La sonda canonica del corpus deve precedere il dispatch che genera davvero
@@ -177,7 +193,7 @@ jobs:
       # resta autorizzato e il segnale editoriale non viene perso.
       - name: Probe the corpus for an existing announcement article
         id: article_probe
-        if: steps.refresh.outputs.new_quarter != ''
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.refresh.outputs.new_quarter != ''
         continue-on-error: true
         env:
           NEW_QUARTER: ${{ steps.refresh.outputs.new_quarter }}
@@ -192,7 +208,7 @@ jobs:
       # riuscito; deve però essere RUMOROSO, ed è il compito dello step subito dopo.
       - name: Dispatch announcement article to the corpus (new quarter only)
         id: dispatch
-        if: steps.refresh.outputs.new_quarter != '' && steps.article_probe.outputs.exists != 'true'
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.refresh.outputs.new_quarter != '' && steps.article_probe.outputs.exists != 'true'
         continue-on-error: true
         env:
           NEW_QUARTER: ${{ steps.refresh.outputs.new_quarter }}
@@ -270,7 +286,7 @@ jobs:
       # guardato da tests/monitor-issue-dedup.test.ts): un titolo che si muove coi
       # dati non ritrova mai la sua issue canonica e ne conia una nuova ogni volta.
       - name: Report a failed corpus dispatch (never silent)
-        if: steps.refresh.outputs.new_quarter != '' && steps.dispatch.outcome == 'failure'
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.refresh.outputs.new_quarter != '' && steps.dispatch.outcome == 'failure'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -306,7 +322,7 @@ jobs:
       # l'accoppiamento. La chiusura richiede una prova di recupero: il
       # dispatch e' riuscito oppure la sonda ha gia' trovato l'articolo.
       - name: Resolve a recovered corpus dispatch failure
-        if: steps.refresh.outputs.new_quarter != '' && (steps.dispatch.outcome == 'success' || steps.article_probe.outputs.exists == 'true')
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.refresh.outputs.new_quarter != '' && (steps.dispatch.outcome == 'success' || steps.article_probe.outputs.exists == 'true')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -352,7 +368,7 @@ jobs:
       # entity — it belongs in the body, which the helper replays verbatim in
       # the `🔁 Recurrence` comment, so a reader still sees which quarter fired.
       - name: Raise editorial signal for the new quarter (new quarter only)
-        if: steps.refresh.outputs.new_quarter != '' && steps.article_probe.outputs.exists != 'true'
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.refresh.outputs.new_quarter != '' && steps.article_probe.outputs.exists != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -391,7 +407,7 @@ jobs:
       # summary — da un trimestre in cui il segnale e' stato alzato. Qui si legge
       # PERCHE' non e' stato alzato e QUALE articolo lo ha reso superfluo.
       - name: Note the suppressed editorial signal (article already exists)
-        if: steps.refresh.outputs.new_quarter != '' && steps.article_probe.outputs.exists == 'true'
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.refresh.outputs.new_quarter != '' && steps.article_probe.outputs.exists == 'true'
         continue-on-error: true
         env:
           NEW_QUARTER: ${{ steps.refresh.outputs.new_quarter }}

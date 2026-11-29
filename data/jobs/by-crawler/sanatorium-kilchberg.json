@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sanatorium-kilchberg",
-  "assembledAt": "2026-11-28T21:44:51.366Z",
+  "assembledAt": "2026-11-29T14:50:53.067Z",
   "runId": "46190423447",
   "jobs": [
     {
@@ -124,7 +124,8 @@
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:44:17.554Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sanatorium-kilchberg-0e4e4e0f5e5d",
@@ -449,7 +450,8 @@
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:44:11.556Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sanatorium-kilchberg-356e0f5506b1",
@@ -558,7 +560,8 @@
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:44:09.970Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sanatorium-kilchberg-7a158fff9cff",
@@ -843,7 +846,8 @@
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:44:07.435Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sanatorium-kilchberg-de4d9ebaf506",
@@ -931,9 +935,9 @@
     },
     {
       "id": "sanatorium-kilchberg-6ac5c7d708e1",
-      "slug": "professionista-hf-fh-sanatorium-kilchberg-kilchberg",
+      "slug": "professionista-hf-fh-sanatorium-kilchberg-kilchberg-f145f8a645",
       "slugByLocale": {
-        "it": "professionista-hf-fh-sanatorium-kilchberg-kilchberg",
+        "it": "professionista-hf-fh-sanatorium-kilchberg-kilchberg-f145f8a645",
         "en": "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
         "de": "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
         "fr": "soins-professionnels-hf-fh-sanatorium-kilchberg-kilchberg"
@@ -983,11 +987,13 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
-        "care-professional-hf-fh-sanatorium-kilchberg-kilchberg"
+        "care-professional-hf-fh-sanatorium-kilchberg-kilchberg",
+        "professionista-hf-fh-sanatorium-kilchberg-kilchberg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg"
+          "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
+          "professionista-hf-fh-sanatorium-kilchberg-kilchberg"
         ],
         "en": [
           "care-professional-hf-fh-sanatorium-kilchberg-kilchberg"
@@ -1267,7 +1273,8 @@
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:44:03.208Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sanatorium-kilchberg-c51d24dedf45",
@@ -1351,7 +1358,8 @@
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:44:02.385Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sanatorium-kilchberg-1fcb9cd9729e",
@@ -1435,7 +1443,8 @@
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:44:01.530Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sanatorium-kilchberg-ad243c3b229b",
@@ -1519,13 +1528,14 @@
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:44:00.680Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sanatorium-kilchberg-c213f6aca993",
-      "slug": "professionista-hf-fh-sanatorium-kilchberg-kilchberg-89dd4e",
+      "slug": "professionista-hf-fh-sanatorium-kilchberg-kilchberg-973d62ded9",
       "slugByLocale": {
-        "it": "professionista-hf-fh-sanatorium-kilchberg-kilchberg-89dd4e",
+        "it": "professionista-hf-fh-sanatorium-kilchberg-kilchberg-973d62ded9",
         "en": "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-2",
         "de": "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
         "fr": "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-2"
@@ -1575,14 +1585,26 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-2",
-        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-4x5g8a"
+        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-4x5g8a",
+        "care-professional-hf-fh-sanatorium-kilchberg-kilchberg",
+        "soins-professionnels-hf-fh-sanatorium-kilchberg-kilchberg",
+        "professionista-hf-fh-sanatorium-kilchberg-kilchberg-89dd4e",
+        "professionista-hf-fh-sanatorium-kilchberg-kilchberg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-2"
+          "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-2",
+          "professionista-hf-fh-sanatorium-kilchberg-kilchberg-89dd4e",
+          "professionista-hf-fh-sanatorium-kilchberg-kilchberg"
         ],
         "de": [
           "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-4x5g8a"
+        ],
+        "en": [
+          "care-professional-hf-fh-sanatorium-kilchberg-kilchberg"
+        ],
+        "fr": [
+          "soins-professionnels-hf-fh-sanatorium-kilchberg-kilchberg"
         ]
       },
       "firstSeenAt": "2026-07-29T11:41:38.590Z",

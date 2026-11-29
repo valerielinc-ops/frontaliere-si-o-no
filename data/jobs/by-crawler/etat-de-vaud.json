@@ -1,6 +1,6 @@
 {
   "crawlerKey": "etat-de-vaud",
-  "assembledAt": "2026-11-28T21:32:53.773Z",
+  "assembledAt": "2026-11-29T14:18:56.618Z",
   "runId": "46190968738",
   "jobs": [
     {
@@ -1102,7 +1102,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:31:59.444Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-5864",
@@ -1428,7 +1429,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:31:57.489Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6173",
@@ -1519,7 +1521,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:31:57.001Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6172",
@@ -1772,9 +1775,9 @@
     },
     {
       "id": "etat-de-vaud-6223",
-      "slug": "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "slug": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
-        "it": "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "it": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
         "de": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
         "fr": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne"
@@ -1822,11 +1825,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2"
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2"
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-07-05T11:43:20.041Z",
@@ -2018,12 +2023,12 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "etat-de-vaud-6100",
+      "id": "etat-de-vaud-6211",
       "slug": "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
         "it": "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "juriste-etat-de-vaud-lausanne",
-        "de": "juriste-etat-de-vaud-lausanne",
+        "en": "juriste-etat-de-vaud-lausanne-2",
+        "de": "juriste-etat-de-vaud-lausanne-2",
         "fr": "juriste-etat-de-vaud-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
@@ -2036,19 +2041,19 @@
         "de": "Legal Officer",
         "fr": "Juriste"
       },
-      "description": "La Direction générale de l’enseignement supérieur (DGES) recherche un ou une juriste pour un travail varié, au sein d’une petite équipe juridique, intégrant la rédaction législative et la préparation de décisions sur recours .\n\n• Participer à l’élaboration de la législation (lois, règlements, directives) relative à l’enseignement supérieur dans le canton de Vaud (HES, HEP, Université).\n• Instruire, pour le compte du département, les recours interjetés dans le domaine des HES par les candidat·e·s et les étudiant·e·s.\n• Rédiger des projets de décisions du département.\n• Conseiller et rédiger des avis de droit à l’intention de la Direction générale et des directions des Hautes écoles vaudoises. Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ici ou contacter Mme Michellod Bonard, Responsable de l'Unité juridique, par mail severine.michellod-bonard@vd.ch ou par téléphone au 021/316.94.95.\n\n• Master en droit. Une formation en technique législative est un avantage.\n• Au moins une année d’expérience professionnelle dans le domaine judiciaire en tant que greffier·ère.\n• Excellente capacité d’analyse juridique et de synthèse et parfaite aisance rédactionnelle.\n• Capacité avérée à travailler en équipe et à faire face à un volume de travail important.\n• Maîtrise des outils informatiques usuels.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+      "description": "Au sein de la Direction générale de l’environnement (DGE), plusieurs unités assurent la coordination ainsi que le soutien administratif et logistique. L’Unité des affaires juridiques (JUR) est en charge à la fois des missions de conseil, d’expertise et de veille juridique, tout en représentant le service ou le département devant les juridictions pour défendre ses intérêts. Elle joue également un rôle clé dans la coordination stratégique et transversale de certains dossiers. En tant que juriste au sein de la DGE-JUR, vous assumez des tâches très variées dans les domaines juridique et technique en lien avec les activités de la Direction générale de l'environnement. Les missions principales attendues sont résumées ci-dessous :\n\n• Dispenser des conseils et résoudre des questions juridiques\n• Assumer l’instruction des procédures administratives, coordonner les aspects techniques avec les spécialistes et assurer la rédaction de décisions dans les domaines d’activités de la DGE\n• Assumer la gestion et le traitement des procédures de recours dans les domaines d’activités de la DGE\n• Assurer la veille juridique et la mise à jour des documents de référence (tableaux, modèles, processus, etc.)\n• Participer aux activités de la DGE-JUR et contribuer à leur développement\n• Suppléer ou remplacer les collègues juristes Pour plus de détails, vous pouvez vous référer au cahier des charges en accédant par le lien ci-joint. Pour des questions plus techniques, vous pouvez contacter Mme Carine Chafik Meylan, responsable DGE-JUR, au 021 316 91 13.\n\n• Master en droit suisse; stage ou brevet d’avocat·e ou formation complémentaire comparable ou pertinente\n• Pratique professionnelle confirmée en greffe, comme juriste ou en tant qu’avocat; bonne maîtrise du droit public, du droit de l’environnement et de la procédure administrative\n• Maîtrise de l’allemand et/ou de l’italien, un plus\n• Sens de l'organisation, bonne résistance à la pression, rigueur et précision rédactionnelle\n• Capacité d’adaptation, flexibilité, esprit d’entraide et de collaboration\n• Autonomie et sens de l’initiative, capacité d’analyse et de synthèse\n• Sens du service public et discrétion En cas d’intérêt, merci de bien vouloir nous transmettre votre dossier en un seul document PDF (y compris lettre de motivation), pour des raisons de gestion documentaire. Le poste est en CDD avec des possibilités de prolongation.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
       "descriptionByLocale": {
-        "it": "La direzione generale dell'istruzione superiore (DGES) sta cercando un avvocato per una varietà di lavori all'interno di un piccolo gruppo giuridico, integrando la redazione legislativa e la preparazione delle decisioni sugli appelli.\n\n• Partecipazione alla redazione della legislazione (leggi, regolamenti, direttive) sull’istruzione superiore nel cantone di Vaud (HES, HEP, University).\n• Istruire, a nome del dipartimento, i ricorsi proposti da candidati e studenti nel settore di HES.\n• Si tratta di decisioni dipartimentali.\n• Per consigliare e redigere pareri legali per la direzione generale e le direzioni delle scuole superiori di Vaudian. Per ulteriori informazioni, si prega di consultare le specifiche cliccando qui o contattare la signora Michellod Bonard, responsabile dell'unità legale, via e-mail severine.michellod-bonard@vd.ch o per telefono al 021/316.94.95.\n\n• Maestro di Diritto. La formazione nella tecnologia legislativa è un vantaggio.\n• Almeno un anno di esperienza professionale nel campo giudiziario come cancelliere.\n• Ottima capacità di analisi legale e sintesi e perfetta facilità editoriale.\n• Prove capacità di lavorare come squadra e far fronte a un grande volume di lavoro.\n• Mastery di strumenti informatici comuni.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
-        "en": "The Directorate-General for Higher Education (DGES) is seeking a lawyer for a variety of work within a small legal team, integrating legislative drafting and the preparation of decisions on appeals.\n\n• Participate in the drafting of legislation (laws, regulations, directives) on higher education in the canton of Vaud (HES, HEP, University).\n• Instruct, on behalf of the department, the appeals brought by applicants and students in the field of HES.\n• Draft departmental decisions.\n• To advise and draft legal opinions for the Directorate-General and the Directorates of Vaudian High Schools. For further information, please consult the specifications by clicking here or contact Ms Michellod Bonard, Head of the Legal Unit, by email severine.michellod-bonard@vd.ch or by telephone at 021/316.94.95.\n\n• Master of Law. Training in legislative technology is an advantage.\n• At least one year of professional experience in the judicial field as Registrar.\n• Excellent capacity for legal analysis and synthesis and perfect editorial ease.\n• Proven ability to work as a team and cope with a large volume of work.\n• Mastery of common computer tools.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
-        "de": "Die Generaldirektion für Hochschulbildung (DGES) sucht einen Anwalt für eine Vielzahl von Arbeiten in einem kleinen Rechtsteam, das die Gesetzgebung und die Vorbereitung von Berufungsentscheidungen integriert.\n\n• Beteiligen Sie sich an der Ausarbeitung von Gesetzen (Gesetze, Verordnungen, Richtlinien) über die Hochschulbildung im Kanton Waadt (HES, HEP, Universität).\n• Unterrichten Sie im Namen der Abteilung die Beschwerden von Bewerbern und Studenten auf dem Gebiet der HES.\n• Entwürfe von Entscheidungen der Dienststellen.\n• Beratung und Ausarbeitung von Rechtsgutachten für die Generaldirektion und die Direktionen der Waadtschen Oberschulen. Für weitere Informationen konsultieren Sie bitte die Spezifikationen, indem Sie hier klicken oder kontaktieren Sie Frau Michellod Bonard, Leiterin der rechtlichen Einheit, per E-Mail severine.michellod-bonard@vd.ch oder telefonisch unter 021/316.94.95.\n\n• Master of Law. Die Ausbildung in Gesetzgebungstechnologie ist von Vorteil.\n• Mindestens ein Jahr Berufserfahrung im Justizbereich als Kanzler.\n• Ausgezeichnete Kapazität für rechtliche Analyse und Synthese und perfekte redaktionelle Leichtigkeit.\n• Bewährte Fähigkeit, als Team zu arbeiten und ein großes Arbeitsvolumen zu bewältigen.\n• Beherrschung von gängigen Computer-Tools.\n\nFunktion in der kantonalen Verwaltung Waadt (Land Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
-        "fr": "La Direction générale de l’enseignement supérieur (DGES) recherche un ou une juriste pour un travail varié, au sein d’une petite équipe juridique, intégrant la rédaction législative et la préparation de décisions sur recours .\n\n• Participer à l’élaboration de la législation (lois, règlements, directives) relative à l’enseignement supérieur dans le canton de Vaud (HES, HEP, Université).\n• Instruire, pour le compte du département, les recours interjetés dans le domaine des HES par les candidat·e·s et les étudiant·e·s.\n• Rédiger des projets de décisions du département.\n• Conseiller et rédiger des avis de droit à l’intention de la Direction générale et des directions des Hautes écoles vaudoises. Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ici ou contacter Mme Michellod Bonard, Responsable de l'Unité juridique, par mail severine.michellod-bonard@vd.ch ou par téléphone au 021/316.94.95.\n\n• Master en droit. Une formation en technique législative est un avantage.\n• Au moins une année d’expérience professionnelle dans le domaine judiciaire en tant que greffier·ère.\n• Excellente capacité d’analyse juridique et de synthèse et parfaite aisance rédactionnelle.\n• Capacité avérée à travailler en équipe et à faire face à un volume de travail important.\n• Maîtrise des outils informatiques usuels.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
+        "it": "All'interno della Direzione generale Ambiente (DGE), diverse unità forniscono un coordinamento, un sostegno amministrativo e logistico. L'Unità Affari Legali (JUR) è responsabile sia per funzioni consultive, di esperti e di vigilanza legale, mentre rappresenta il dipartimento o il dipartimento in tribunale per difendere i suoi interessi. Essa svolge anche un ruolo chiave nel coordinamento strategico e trasversale di alcune questioni. In qualità di avvocato del DGE-JUR, ha una vasta gamma di compiti legali e tecnici relativi alle attività della Direzione generale per l'Ambiente. Le missioni principali attesi sono riassunte di seguito:\n\n• Fornire consigli e risolvere questioni legali\n• Assumere l'istruzione delle procedure amministrative, il coordinamento degli aspetti tecnici con specialisti e la redazione delle decisioni nei settori delle attività del DGE\n• Assumere la gestione e il trattamento delle procedure di ricorso nei settori delle attività del CEO\n• Assicurare la supervisione legale e l'aggiornamento dei documenti di riferimento (tavole, modelli, processi, ecc.)\n• Partecipare e contribuire allo sviluppo dell'EDG-JUR\n• Sostituire o sostituire i colleghi legali Per ulteriori dettagli, è possibile fare riferimento alle specifiche accedendo al link allegato. Per ulteriori domande tecniche, si prega di contattare la signora Carine Chafik Meylan, capo di DGE-JUR, al 021 316 91 13.\n\n• Master in diritto svizzero; certificato di tirocinio o di avvocato o formazione continua simile o rilevante\n• Pratica professionale confermata nel trapianto, come avvocato o come avvocato; buon controllo del diritto pubblico, diritto ambientale e procedura amministrativa\n• Master in tedesco e/o italiano, più\n• Senso organizzativo, buona resistenza alla pressione, rigore e precisione editoriale\n• Adaptability, flessibilità, auto-aiuto e collaborazione\n• Autonomia e senso di iniziativa, capacità analitica e di sintesi\n• Servizio pubblico e discrezione In caso di interesse, inviaci il tuo file in un unico documento PDF (compresa la lettera di presentazione), per motivi di gestione dei documenti. La posizione è in CSD con opportunità di estensione.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
+        "en": "Within the Directorate-General for the Environment (DGE), several units provide coordination, administrative and logistical support. The Legal Affairs Unit (JUR) is responsible for both advisory, expert and legal oversight functions, while representing the department or department in court to defend its interests. It also plays a key role in the strategic and cross-cutting coordination of certain issues. As a lawyer in the DGE-JUR, you have a wide range of legal and technical tasks related to the activities of the Directorate-General for the Environment. The expected main missions are summarized below:\n\n• Providing advice and resolving legal issues\n• Assume instruction of administrative procedures, coordination of technical aspects with specialists and the drafting of decisions in the areas of activities of the DGE\n• Assume the management and treatment of redress procedures in the areas of activities of the CEO\n• Ensure legal oversight and updating of reference documents (tables, templates, processes, etc.)\n• Participate in and contribute to the development of the EDG-JUR\n• Substitute or replace legal colleagues For more details, you can refer to the specifications by accessing the attached link. For more technical questions, please contact Ms. Carine Chafik Meylan, Head of DGE-JUR, at 021 316 91 13.\n\n• Master in Swiss law; internship or lawyer's certificate or similar or relevant further training\n• Professional practice confirmed in transplantation, as a lawyer or as a lawyer; good control of public law, environmental law and administrative procedure\n• Master's degree in German and/or Italian, plus\n• Organizational sense, good pressure resistance, rigor and editorial accuracy\n• Adaptability, flexibility, self-help and collaboration\n• Autonomy and sense of initiative, analytical and synthesis capacity\n• Public service and discretion In case of interest, please send us your file in a single PDF document (including cover letter), for reasons of document management. The position is in CSD with extension opportunities.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
+        "de": "Innerhalb der Generaldirektion Umwelt (DGE) leisten mehrere Einheiten Koordination, administrative und logistische Unterstützung. Die Rechtsabteilung (JUR) ist sowohl für die Beratungs-, Experten- als auch für die Rechtsaufsicht zuständig und vertritt die Abteilung oder die Abteilung vor Gericht, um ihre Interessen zu verteidigen. Sie spielt auch eine Schlüsselrolle bei der strategischen und bereichsübergreifenden Koordinierung bestimmter Fragen. Als Rechtsanwalt in der DGE-JUR haben Sie ein breites Spektrum an rechtlichen und technischen Aufgaben im Zusammenhang mit der Tätigkeit der Generaldirektion Umwelt. Die erwarteten Hauptmissionen sind im Folgenden zusammengefasst:\n\n• Beratung und Lösung von Rechtsfragen\n• Unterweisung von Verwaltungsverfahren, Koordination technischer Aspekte mit Spezialisten und Abfassung von Entscheidungen in den Tätigkeitsbereichen der DGE\n• Übernahme der Verwaltung und Behandlung von Rechtsbehelfsverfahren in den Tätigkeitsbereichen des CEO\n• Gewährleistung der rechtlichen Aufsicht und Aktualisierung von Referenzdokumenten (Tabellen, Vorlagen, Prozesse usw.)\n• Beteiligen Sie sich an und tragen Sie zur Entwicklung der EDG-JUR bei\n• Rechtskollegen ersetzen oder ersetzen Für weitere Details können Sie sich auf die Spezifikationen beziehen, indem Sie auf den angehängten Link zugreifen. Für weitere technische Fragen wenden Sie sich bitte an Frau Carine Chafik Meylan, Leiterin der DGE-JUR, unter 021 316 91 13.\n\n• Master in Schweizer Recht; Praktikums- oder Rechtsanwaltsurkunde oder ähnliche oder relevante Weiterbildung\n• Berufspraxis bestätigt in der Transplantation, als Rechtsanwalt oder als Rechtsanwalt; gute Kontrolle des öffentlichen Rechts, des Umweltrechts und des Verwaltungsverfahrens\n• Master in Deutsch und/oder Italienisch, plus\n• Organisationssinn, gute Druckfestigkeit, Strenge und redaktionelle Genauigkeit\n• Anpassungsfähigkeit, Flexibilität, Selbsthilfe und Zusammenarbeit\n• Autonomie und Eigeninitiative, Analyse- und Synthesekapazität\n• Öffentliche Dienstleistung und Ermessen Im Falle von Interesse senden Sie uns Ihre Datei aus Gründen der Dokumentenverwaltung in einem einzigen PDF-Dokument (einschließlich Anschreiben). Die Position ist in CSD mit Erweiterungsmöglichkeiten.\n\nFunktion in der kantonalen Verwaltung Waadt (Staat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
+        "fr": "Au sein de la Direction générale de l’environnement (DGE), plusieurs unités assurent la coordination ainsi que le soutien administratif et logistique. L’Unité des affaires juridiques (JUR) est en charge à la fois des missions de conseil, d’expertise et de veille juridique, tout en représentant le service ou le département devant les juridictions pour défendre ses intérêts. Elle joue également un rôle clé dans la coordination stratégique et transversale de certains dossiers. En tant que juriste au sein de la DGE-JUR, vous assumez des tâches très variées dans les domaines juridique et technique en lien avec les activités de la Direction générale de l'environnement. Les missions principales attendues sont résumées ci-dessous :\n\n• Dispenser des conseils et résoudre des questions juridiques\n• Assumer l’instruction des procédures administratives, coordonner les aspects techniques avec les spécialistes et assurer la rédaction de décisions dans les domaines d’activités de la DGE\n• Assumer la gestion et le traitement des procédures de recours dans les domaines d’activités de la DGE\n• Assurer la veille juridique et la mise à jour des documents de référence (tableaux, modèles, processus, etc.)\n• Participer aux activités de la DGE-JUR et contribuer à leur développement\n• Suppléer ou remplacer les collègues juristes Pour plus de détails, vous pouvez vous référer au cahier des charges en accédant par le lien ci-joint. Pour des questions plus techniques, vous pouvez contacter Mme Carine Chafik Meylan, responsable DGE-JUR, au 021 316 91 13.\n\n• Master en droit suisse; stage ou brevet d’avocat·e ou formation complémentaire comparable ou pertinente\n• Pratique professionnelle confirmée en greffe, comme juriste ou en tant qu’avocat; bonne maîtrise du droit public, du droit de l’environnement et de la procédure administrative\n• Maîtrise de l’allemand et/ou de l’italien, un plus\n• Sens de l'organisation, bonne résistance à la pression, rigueur et précision rédactionnelle\n• Capacité d’adaptation, flexibilité, esprit d’entraide et de collaboration\n• Autonomie et sens de l’initiative, capacité d’analyse et de synthèse\n• Sens du service public et discrétion En cas d’intérêt, merci de bien vouloir nous transmettre votre dossier en un seul document PDF (y compris lettre de motivation), pour des raisons de gestion documentaire. Le poste est en CDD avec des possibilités de prolongation.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
       },
       "location": "Lausanne",
       "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6100",
+      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6211",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:53.587Z",
+      "crawledAt": "2026-11-28T21:31:39.628Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2062,43 +2067,12 @@
       "sector": "Administration publique / Service public",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-16",
-      "postedDate": "2026-11-16",
+      "datePosted": "2026-11-26",
+      "postedDate": "2026-11-26",
       "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6100",
+      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6211",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne-bf20bd",
-        "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne-bf20bd",
-        "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "juriste-etat-de-vaud-lausanne",
-        "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne-j6x9lk",
-        "stagiaire-juriste-etat-de-vaud-lausanne",
-        "tirocinante-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "legal-intern-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "rechtspraktikant-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne-bf20bd",
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne-bf20bd",
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-          "juriste-etat-de-vaud-lausanne",
-          "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne-j6x9lk",
-          "stagiaire-juriste-etat-de-vaud-lausanne",
-          "tirocinante-legale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-          "legal-intern-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-          "rechtspraktikant-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
-        ],
-        "en": [
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne-bf20bd",
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
-        ],
-        "de": [
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
-        ]
-      },
       "firstSeenAt": "2026-07-05T11:22:25.780Z",
       "salaryMin": 69000,
       "salaryMax": 118000,
@@ -2114,8 +2088,23 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T21:31:53.587Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-02-24T21:31:39.628Z",
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "en": [
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+        ],
+        "de": [
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+        ],
+        "it": [
+          "juriste-etat-de-vaud-lausanne-2"
+        ]
+      },
+      "previousSlugs": [
+        "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "juriste-etat-de-vaud-lausanne-2"
+      ]
     },
     {
       "id": "etat-de-vaud-6181",
@@ -2204,7 +2193,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:31:51.413Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6180",
@@ -2291,7 +2281,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:31:50.922Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6178",
@@ -2537,7 +2528,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:31:49.464Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6187",
@@ -2952,15 +2944,16 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:31:47.029Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
-      "id": "etat-de-vaud-6196",
+      "id": "etat-de-vaud-6204",
       "slug": "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
       "slugByLocale": {
         "it": "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
-        "en": "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
-        "de": "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
+        "en": "juriste-etat-de-vaud-epalinges-2",
+        "de": "juriste-etat-de-vaud-epalinges-2",
         "fr": "juriste-etat-de-vaud-epalinges"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
@@ -2973,19 +2966,19 @@
         "de": "Legal Officer",
         "fr": "Juriste"
       },
-      "description": "En tant que juriste à 50 % (engagement à durée déterminée, renouvelable) au sein de l’Office de la consommation (OFCO), vous apportez un appui juridique aux activités de l’office dans les domaines relevant de ses compétences légales. En collaboration étroite avec le/la second-e juriste de l’office, la direction, les cadres et les spécialistes métiers, vous participez à l’analyse de questions juridiques variées, à la rédaction de décisions et de prises de position, au suivi de procédures administratives ainsi qu’à l’accompagnement de projets institutionnels et réglementaires. Cette fonction s’inscrit dans un environnement pluridisciplinaire caractérisé par la diversité des domaines traités et l’évolution constante des exigences légales et techniques. Elle requiert une grande capacité d’adaptation, un intérêt marqué pour l’acquisition rapide de connaissances dans des matières spécialisées, ainsi qu'une aptitude à gérer plusieurs dossiers en parallèle avec rigueur, efficacité et sens des priorités. Vous contribuez ainsi à garantir la sécurité juridique de l’action de l’office et au bon accomplissement de ses missions de service public.\n\n• Instruire des dossiers et assurer la rédaction des décisions administratives et des actes de procédures liées à l’OFCO\n• Fournir un appui juridique, politique et stratégique à la direction de l’office et de l’entité juridique du service dans les domaines d’activités respectifs\n• Participer au processus de révision législative et réglementaire\n• Assurer toutes tâches juridiques pour le compte de l’entité juridique du service\n\n• Master en droit ou formation jugée équivalente\n• Expérience professionnelle de juriste, si possible avec des éléments stratégiques, politiques et de gestion de projets\n• Fort intérêt pour le domaine des denrées alimentaires\n• Connaissances légistiques et intérêt pour la réalité économique locale\n• Esprit de décision et détermination\n• Esprit d’entraide et de collaboration\n• Sens de l’organisation et capacité de synthèse\n• Réactivité et proactivité Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ICI ou contacter Madame Fanny da Silva, conseillère RH au numéro de téléphone 021 338 47 86.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+      "description": "En tant que juriste au sein de l’Office de la consommation (OFCO), à un taux d’activité de 80 à 100 % et dans le cadre d’un engagement de durée indéterminée, vous apportez une expertise juridique confirmée au soutien de la direction, des cadres et des équipes métiers. Vous assurez le traitement autonome de dossiers complexes, accompagnez les procédures administratives et contentieuses, participez à des projets stratégiques et contribuez à la sécurité juridique des activités de l’office. Cette fonction requiert une solide expérience, un excellent sens de l’organisation ainsi que la capacité à gérer simultanément plusieurs dossiers et priorités. Doté·e de très bonnes compétences relationnelles, vous collaborez étroitement avec les spécialistes de l’office et êtes en mesure d’acquérir rapidement une expertise dans les domaines spécifiques relevant de ses missions, notamment la distribution des eaux, les denrées alimentaires, les objets usuels et les produits chimiques. Vous contribuez ainsi au renforcement durable de la fonction juridique et à l’intégration des enjeux juridiques dans les activités et les processus décisionnels de l’OFCO\n\n• Instruire des dossiers et assurer la rédaction des décisions administratives et des actes de procédures liées à l’OFCO\n• Fournir un appui juridique, politique et stratégique à la direction de l’office et de l’entité juridique du service dans les domaines d’activités respectifs\n• Participer au processus de révision législative et réglementaire\n• Assurer toutes tâches juridiques pour le compte de l’entité juridique du service\n\n• Master en droit ou formation jugée équivalente\n• Expérience professionnelle de juriste, si possible avec des éléments stratégiques, politiques et de gestion de projets\n• Fort intérêt pour le domaine des denrées alimentaires\n• Connaissances légistiques et intérêt pour la réalité économique locale\n• Esprit de décision et détermination\n• Esprit d’entraide et de collaboration\n• Sens de l’organisation et capacité de synthèse\n• Réactivité et proactivité Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ICI ou contacter Madame Fanny da Silva, conseillère RH au numéro de téléphone 021 338 47 86.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
       "descriptionByLocale": {
-        "it": "In qualità di avvocato del 50 per cento (termine, rinnovabile) all'interno dell'Ufficio dei Consumatori (OFCO), Lei fornisce un supporto legale alle attività dell'Ufficio in settori che rientrano nella sua competenza giuridica. In stretta collaborazione con il secondo funzionario legale dell'Ufficio, la gestione, i manager e gli specialisti professionali, siete coinvolti nell'analisi di varie questioni legali, nell'elaborazione di decisioni e posizioni, nel monitoraggio delle procedure amministrative e nell'accompagnamento di progetti istituzionali e normativi. Questa funzione fa parte di un ambiente multidisciplinare caratterizzato dalla diversità delle aree coperte e dalla costante evoluzione dei requisiti legali e tecnici. Richiede un'elevata capacità di adattamento, un forte interesse per la rapida acquisizione della conoscenza in soggetti specializzati, nonché una capacità di gestire diversi file in parallelo con rigoroso, efficiente e con un senso di priorità. Contribuisci quindi alla certezza giuridica dell'azione dell'Ufficio e alla corretta esecuzione dei suoi compiti di servizio pubblico.\n\n• Formare i file e preparare le decisioni amministrative e i documenti procedurali relativi a OFCO\n• Fornire supporto giuridico, politico e strategico alla gestione dell'Ufficio e dell'ente legale del Servizio nei rispettivi settori di attività\n• Partecipazione al processo di revisione legislativa e regolamentare\n• Assicurare tutti i compiti legali per conto dell'ente legale del servizio\n\n• Laurea magistrale in diritto o formazione equivalente\n• Esperienza professionale come avvocato, se possibile con elementi strategici, politici e di project management\n• Alto interesse per il cibo\n• Conoscenza giuridica e interesse per la realtà economica locale\n• Decisioni e determinazione\n• Auto-aiuto e collaborazione\n• Senso organizzativo e capacità di sintesi\n• Reattività e proattività Per ulteriori informazioni, consultare le Condizioni di Riferimento cliccando QUI o contattare la Sig.ra Fanny da Silva, HR Advisor al numero di telefono 021 338 47 86.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
-        "en": "As a 50 per cent lawyer (term, renewable) within the Office of Consumer Affairs (OFCO), you provide legal support to the Office's activities in areas falling within its legal competence. In close collaboration with the Office's second legal officer, management, managers and professional specialists, you are involved in analysing various legal issues, drafting decisions and positions, monitoring administrative procedures and accompanying institutional and regulatory projects. This function is part of a multidisciplinary environment characterized by the diversity of the areas covered and the constant evolution of legal and technical requirements. It requires a high capacity for adaptation, a strong interest in the rapid acquisition of knowledge in specialized subjects, as well as an ability to manage several files in parallel with rigorously, efficiently and with a sense of priority. You thus contribute to the legal certainty of the action of the Office and to the proper performance of its public service tasks.\n\n• Train files and prepare administrative decisions and procedural documents related to OFCO\n• Provide legal, political and strategic support to the management of the Office and the legal entity of the Service in the respective areas of activity\n• Participate in the legislative and regulatory review process\n• Ensure all legal tasks on behalf of the legal entity of the service\n\n• Master's degree in law or equivalent training\n• Professional experience as a lawyer, if possible with strategic, policy and project management elements\n• High interest in food\n• Legal knowledge and interest in local economic reality\n• Decision-making and determination\n• Self-help and collaboration\n• Organizational sense and capacity for synthesis\n• Reactivity and proactivity For further information, please consult the Terms of Reference by clicking HERE or contact Ms. Fanny da Silva, HR Advisor at telephone number 021 338 47 86.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
-        "de": "Als 50-prozentiger Rechtsanwalt (Begriff, erneuerbar) im Amt für Verbraucherangelegenheiten (OFCO) unterstützen Sie die Aktivitäten des Amtes in Bereichen, die in seine Rechtskompetenz fallen. In enger Zusammenarbeit mit dem zweiten Juristen des Amtes, dem Management, den Managern und professionellen Spezialisten sind Sie an der Analyse verschiedener Rechtsfragen, der Ausarbeitung von Entscheidungen und Positionen, der Überwachung von Verwaltungsverfahren und der Begleitung von institutionellen und regulatorischen Projekten beteiligt. Diese Funktion ist Teil eines multidisziplinären Umfelds, das sich durch die Vielfalt der abgedeckten Bereiche und die ständige Weiterentwicklung der rechtlichen und technischen Anforderungen auszeichnet. Es erfordert eine hohe Anpassungsfähigkeit, ein starkes Interesse an der schnellen Aneignung von Wissen in spezialisierten Fächern sowie die Fähigkeit, mehrere Dateien parallel mit rigoros, effizient und mit einem Gefühl der Priorität zu verwalten. Sie tragen somit zur Rechtssicherheit der Tätigkeit des Amtes und zur ordnungsgemäßen Erfüllung seiner gemeinwirtschaftlichen Aufgaben bei.\n\n• Zugakten und Vorbereitung von Verwaltungsentscheidungen und Verfahrensunterlagen im Zusammenhang mit OFCO\n• rechtliche, politische und strategische Unterstützung der Verwaltung des Amtes und der juristischen Person des Dienstes in den jeweiligen Tätigkeitsbereichen\n• Teilnahme am legislativen und regulatorischen Überprüfungsprozess\n• Gewährleistung aller rechtlichen Aufgaben im Namen der juristischen Person des Dienstes\n\n• Master-Abschluss in Rechtswissenschaften oder gleichwertige Ausbildung\n• Berufserfahrung als Rechtsanwalt, wenn möglich mit strategischen, politischen und Projektmanagement-Elementen\n• Großes Interesse an Lebensmitteln\n• Rechtliche Kenntnisse und Interesse an der lokalen wirtschaftlichen Realität\n• Beschlussfassung und Beschlussfassung\n• Selbsthilfe und Zusammenarbeit\n• Organisatorischer Sinn und Fähigkeit zur Synthese\n• Reaktivität und Proaktivität Für weitere Informationen lesen Sie bitte die Nutzungsbedingungen, indem Sie HIER klicken oder kontaktieren Sie Frau Fanny da Silva, HR Advisor unter der Telefonnummer 021 338 47 86.\n\nFunktion in der kantonalen Verwaltung Waadt (Staat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
-        "fr": "En tant que juriste à 50 % (engagement à durée déterminée, renouvelable) au sein de l’Office de la consommation (OFCO), vous apportez un appui juridique aux activités de l’office dans les domaines relevant de ses compétences légales. En collaboration étroite avec le/la second-e juriste de l’office, la direction, les cadres et les spécialistes métiers, vous participez à l’analyse de questions juridiques variées, à la rédaction de décisions et de prises de position, au suivi de procédures administratives ainsi qu’à l’accompagnement de projets institutionnels et réglementaires. Cette fonction s’inscrit dans un environnement pluridisciplinaire caractérisé par la diversité des domaines traités et l’évolution constante des exigences légales et techniques. Elle requiert une grande capacité d’adaptation, un intérêt marqué pour l’acquisition rapide de connaissances dans des matières spécialisées, ainsi qu'une aptitude à gérer plusieurs dossiers en parallèle avec rigueur, efficacité et sens des priorités. Vous contribuez ainsi à garantir la sécurité juridique de l’action de l’office et au bon accomplissement de ses missions de service public.\n\n• Instruire des dossiers et assurer la rédaction des décisions administratives et des actes de procédures liées à l’OFCO\n• Fournir un appui juridique, politique et stratégique à la direction de l’office et de l’entité juridique du service dans les domaines d’activités respectifs\n• Participer au processus de révision législative et réglementaire\n• Assurer toutes tâches juridiques pour le compte de l’entité juridique du service\n\n• Master en droit ou formation jugée équivalente\n• Expérience professionnelle de juriste, si possible avec des éléments stratégiques, politiques et de gestion de projets\n• Fort intérêt pour le domaine des denrées alimentaires\n• Connaissances légistiques et intérêt pour la réalité économique locale\n• Esprit de décision et détermination\n• Esprit d’entraide et de collaboration\n• Sens de l’organisation et capacité de synthèse\n• Réactivité et proactivité Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ICI ou contacter Madame Fanny da Silva, conseillère RH au numéro de téléphone 021 338 47 86.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
+        "it": "In qualità di avvocato presso l'Ufficio della Consommation (OFCO), ad un tasso di attività da 80 a 100% e nell'ambito di un appuntamento indeterminato, fornisci competenze legali per supportare la gestione, i manager e i team aziendali. Assicura il trattamento indipendente di casi complessi, accompagna le procedure amministrative e di contenzioso, partecipa a progetti strategici e contribuisce alla certezza giuridica delle attività dell'Ufficio. Ciò richiede una forte esperienza, un eccellente senso di organizzazione e la capacità di gestire più file e priorità contemporaneamente. Con ottime competenze relazionali, si lavora a stretto contatto con gli specialisti dell'Ufficio e si possono acquisire rapidamente competenze nelle aree specifiche coperte dai suoi compiti, tra cui distribuzione dell'acqua, prodotti alimentari, oggetti abituali e prodotti chimici. Contribuisci quindi al rafforzamento sostenibile della funzione giuridica e all'integrazione delle questioni legali nelle attività e nei processi decisionali di OFCO\n\n• Formare i file e preparare le decisioni amministrative e i documenti procedurali relativi a OFCO\n• Fornire supporto giuridico, politico e strategico alla gestione dell'Ufficio e dell'ente legale del Servizio nei rispettivi settori di attività\n• Partecipazione al processo di revisione legislativa e regolamentare\n• Assicurare tutti i compiti legali per conto dell'ente legale del servizio\n\n• Laurea magistrale in diritto o formazione equivalente\n• Esperienza professionale come avvocato, se possibile con elementi strategici, politici e di project management\n• Alto interesse per il cibo\n• Conoscenza giuridica e interesse per la realtà economica locale\n• Decisioni e determinazione\n• Auto-aiuto e collaborazione\n• Senso organizzativo e capacità di sintesi\n• Reattività e proattività Per ulteriori informazioni, consultare le Condizioni di Riferimento cliccando QUI o contattare la Sig.ra Fanny da Silva, HR Advisor al numero di telefono 021 338 47 86.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
+        "en": "As a lawyer at the Office de la consommation (OFCO), at an activity rate of 80 to 100% and as part of an indeterminate appointment, you provide legal expertise to support management, managers and business teams. You ensure the independent processing of complex cases, accompany administrative and litigation procedures, participate in strategic projects and contribute to the legal certainty of the Office's activities. This requires strong experience, an excellent sense of organization and the ability to manage multiple files and priorities simultaneously. With very good relational skills, you work closely with the Office's specialists and are able to quickly acquire expertise in the specific areas covered by its tasks, including water distribution, foodstuffs, usual objects and chemicals. You thus contribute to the sustainable strengthening of the legal function and the integration of legal issues into the activities and decision-making processes of OFCO\n\n• Train files and prepare administrative decisions and procedural documents related to OFCO\n• Provide legal, political and strategic support to the management of the Office and the legal entity of the Service in the respective areas of activity\n• Participate in the legislative and regulatory review process\n• Ensure all legal tasks on behalf of the legal entity of the service\n\n• Master's degree in law or equivalent training\n• Professional experience as a lawyer, if possible with strategic, policy and project management elements\n• High interest in food\n• Legal knowledge and interest in local economic reality\n• Decision-making and determination\n• Self-help and collaboration\n• Organizational sense and capacity for synthesis\n• Reactivity and proactivity For further information, please consult the Terms of Reference by clicking HERE or contact Ms. Fanny da Silva, HR Advisor at telephone number 021 338 47 86.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
+        "de": "Als Rechtsanwalt beim Office de la consommation (OFCO), mit einer Aktivitätsrate von 80 bis 100% und im Rahmen einer unbestimmten Ernennung, bieten Sie juristische Expertise zur Unterstützung von Management, Managern und Geschäftsteams. Sie stellen die unabhängige Bearbeitung komplexer Fälle sicher, begleiten Verwaltungs- und Prozessverfahren, nehmen an strategischen Projekten teil und tragen zur Rechtssicherheit der Tätigkeit des Amtes bei. Dies erfordert fundierte Erfahrung, ein ausgezeichnetes Organisationsgefühl und die Fähigkeit, mehrere Dateien und Prioritäten gleichzeitig zu verwalten. Mit sehr guten Beziehungskenntnissen arbeiten Sie eng mit den Spezialisten des Büros zusammen und können sich schnell Fachwissen in den spezifischen Aufgabenbereichen wie Wasserverteilung, Lebensmittel, übliche Gegenstände und Chemikalien aneignen. Sie tragen so zur nachhaltigen Stärkung der Rechtsfunktion und zur Integration von Rechtsfragen in die Aktivitäten und Entscheidungsprozesse von OFCO bei\n\n• Zugakten und Vorbereitung von Verwaltungsentscheidungen und Verfahrensunterlagen im Zusammenhang mit OFCO\n• rechtliche, politische und strategische Unterstützung der Verwaltung des Amtes und der juristischen Person des Dienstes in den jeweiligen Tätigkeitsbereichen\n• Teilnahme am legislativen und regulatorischen Überprüfungsprozess\n• Gewährleistung aller rechtlichen Aufgaben im Namen der juristischen Person des Dienstes\n\n• Master-Abschluss in Rechtswissenschaften oder gleichwertige Ausbildung\n• Berufserfahrung als Rechtsanwalt, wenn möglich mit strategischen, politischen und Projektmanagement-Elementen\n• Großes Interesse an Lebensmitteln\n• Rechtliche Kenntnisse und Interesse an der lokalen wirtschaftlichen Realität\n• Beschlussfassung und Beschlussfassung\n• Selbsthilfe und Zusammenarbeit\n• Organisatorischer Sinn und Fähigkeit zur Synthese\n• Reaktivität und Proaktivität Für weitere Informationen lesen Sie bitte die Nutzungsbedingungen, indem Sie HIER klicken oder kontaktieren Sie Frau Fanny da Silva, HR Advisor unter der Telefonnummer 021 338 47 86.\n\nFunktion in der kantonalen Verwaltung Waadt (Staat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
+        "fr": "En tant que juriste au sein de l’Office de la consommation (OFCO), à un taux d’activité de 80 à 100 % et dans le cadre d’un engagement de durée indéterminée, vous apportez une expertise juridique confirmée au soutien de la direction, des cadres et des équipes métiers. Vous assurez le traitement autonome de dossiers complexes, accompagnez les procédures administratives et contentieuses, participez à des projets stratégiques et contribuez à la sécurité juridique des activités de l’office. Cette fonction requiert une solide expérience, un excellent sens de l’organisation ainsi que la capacité à gérer simultanément plusieurs dossiers et priorités. Doté·e de très bonnes compétences relationnelles, vous collaborez étroitement avec les spécialistes de l’office et êtes en mesure d’acquérir rapidement une expertise dans les domaines spécifiques relevant de ses missions, notamment la distribution des eaux, les denrées alimentaires, les objets usuels et les produits chimiques. Vous contribuez ainsi au renforcement durable de la fonction juridique et à l’intégration des enjeux juridiques dans les activités et les processus décisionnels de l’OFCO\n\n• Instruire des dossiers et assurer la rédaction des décisions administratives et des actes de procédures liées à l’OFCO\n• Fournir un appui juridique, politique et stratégique à la direction de l’office et de l’entité juridique du service dans les domaines d’activités respectifs\n• Participer au processus de révision législative et réglementaire\n• Assurer toutes tâches juridiques pour le compte de l’entité juridique du service\n\n• Master en droit ou formation jugée équivalente\n• Expérience professionnelle de juriste, si possible avec des éléments stratégiques, politiques et de gestion de projets\n• Fort intérêt pour le domaine des denrées alimentaires\n• Connaissances légistiques et intérêt pour la réalité économique locale\n• Esprit de décision et détermination\n• Esprit d’entraide et de collaboration\n• Sens de l’organisation et capacité de synthèse\n• Réactivité et proactivité Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ICI ou contacter Madame Fanny da Silva, conseillère RH au numéro de téléphone 021 338 47 86.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
       },
       "location": "Epalinges",
       "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6196",
+      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6204",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:46.546Z",
+      "crawledAt": "2026-11-28T21:31:44.587Z",
       "addressLocality": "Epalinges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2993,32 +2986,18 @@
       "postalCode": "1066",
       "streetAddress": "Place du Château 1",
       "category": "Legale",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
       "sector": "Administration publique / Service public",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-23",
-      "postedDate": "2026-11-23",
+      "datePosted": "2026-11-24",
+      "postedDate": "2026-11-24",
       "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6196",
+      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6204",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "juriste-etat-de-vaud-epalinges"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "juriste-etat-de-vaud-epalinges"
-        ],
-        "en": [
-          "juriste-etat-de-vaud-epalinges"
-        ],
-        "de": [
-          "juriste-etat-de-vaud-epalinges"
-        ]
-      },
       "firstSeenAt": "2026-07-05T11:22:25.780Z",
       "salaryMin": 69000,
       "salaryMax": 118000,
@@ -3034,8 +3013,23 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:31:46.546Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-02-22T21:31:44.587Z",
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "en": [
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges"
+        ],
+        "de": [
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges"
+        ],
+        "it": [
+          "juriste-etat-de-vaud-epalinges-2"
+        ]
+      },
+      "previousSlugs": [
+        "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
+        "juriste-etat-de-vaud-epalinges-2"
+      ]
     },
     {
       "id": "etat-de-vaud-6167",
@@ -3118,7 +3112,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:31:45.557Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6160",
@@ -3201,76 +3196,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:31:45.072Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-vaud-6204",
-      "slug": "juriste-etat-de-vaud-epalinges-2",
-      "slugByLocale": {
-        "it": "juriste-etat-de-vaud-epalinges-2",
-        "en": "juriste-etat-de-vaud-epalinges-2",
-        "de": "juriste-etat-de-vaud-epalinges-2",
-        "fr": "juriste-etat-de-vaud-epalinges"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Juriste",
-      "titleByLocale": {
-        "it": "Ufficiale legale",
-        "en": "Legal Officer",
-        "de": "Legal Officer",
-        "fr": "Juriste"
-      },
-      "description": "En tant que juriste au sein de l’Office de la consommation (OFCO), à un taux d’activité de 80 à 100 % et dans le cadre d’un engagement de durée indéterminée, vous apportez une expertise juridique confirmée au soutien de la direction, des cadres et des équipes métiers. Vous assurez le traitement autonome de dossiers complexes, accompagnez les procédures administratives et contentieuses, participez à des projets stratégiques et contribuez à la sécurité juridique des activités de l’office. Cette fonction requiert une solide expérience, un excellent sens de l’organisation ainsi que la capacité à gérer simultanément plusieurs dossiers et priorités. Doté·e de très bonnes compétences relationnelles, vous collaborez étroitement avec les spécialistes de l’office et êtes en mesure d’acquérir rapidement une expertise dans les domaines spécifiques relevant de ses missions, notamment la distribution des eaux, les denrées alimentaires, les objets usuels et les produits chimiques. Vous contribuez ainsi au renforcement durable de la fonction juridique et à l’intégration des enjeux juridiques dans les activités et les processus décisionnels de l’OFCO\n\n• Instruire des dossiers et assurer la rédaction des décisions administratives et des actes de procédures liées à l’OFCO\n• Fournir un appui juridique, politique et stratégique à la direction de l’office et de l’entité juridique du service dans les domaines d’activités respectifs\n• Participer au processus de révision législative et réglementaire\n• Assurer toutes tâches juridiques pour le compte de l’entité juridique du service\n\n• Master en droit ou formation jugée équivalente\n• Expérience professionnelle de juriste, si possible avec des éléments stratégiques, politiques et de gestion de projets\n• Fort intérêt pour le domaine des denrées alimentaires\n• Connaissances légistiques et intérêt pour la réalité économique locale\n• Esprit de décision et détermination\n• Esprit d’entraide et de collaboration\n• Sens de l’organisation et capacité de synthèse\n• Réactivité et proactivité Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ICI ou contacter Madame Fanny da Silva, conseillère RH au numéro de téléphone 021 338 47 86.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "In qualità di avvocato presso l'Ufficio della Consommation (OFCO), ad un tasso di attività da 80 a 100% e nell'ambito di un appuntamento indeterminato, fornisci competenze legali per supportare la gestione, i manager e i team aziendali. Assicura il trattamento indipendente di casi complessi, accompagna le procedure amministrative e di contenzioso, partecipa a progetti strategici e contribuisce alla certezza giuridica delle attività dell'Ufficio. Ciò richiede una forte esperienza, un eccellente senso di organizzazione e la capacità di gestire più file e priorità contemporaneamente. Con ottime competenze relazionali, si lavora a stretto contatto con gli specialisti dell'Ufficio e si possono acquisire rapidamente competenze nelle aree specifiche coperte dai suoi compiti, tra cui distribuzione dell'acqua, prodotti alimentari, oggetti abituali e prodotti chimici. Contribuisci quindi al rafforzamento sostenibile della funzione giuridica e all'integrazione delle questioni legali nelle attività e nei processi decisionali di OFCO\n\n• Formare i file e preparare le decisioni amministrative e i documenti procedurali relativi a OFCO\n• Fornire supporto giuridico, politico e strategico alla gestione dell'Ufficio e dell'ente legale del Servizio nei rispettivi settori di attività\n• Partecipazione al processo di revisione legislativa e regolamentare\n• Assicurare tutti i compiti legali per conto dell'ente legale del servizio\n\n• Laurea magistrale in diritto o formazione equivalente\n• Esperienza professionale come avvocato, se possibile con elementi strategici, politici e di project management\n• Alto interesse per il cibo\n• Conoscenza giuridica e interesse per la realtà economica locale\n• Decisioni e determinazione\n• Auto-aiuto e collaborazione\n• Senso organizzativo e capacità di sintesi\n• Reattività e proattività Per ulteriori informazioni, consultare le Condizioni di Riferimento cliccando QUI o contattare la Sig.ra Fanny da Silva, HR Advisor al numero di telefono 021 338 47 86.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
-        "en": "As a lawyer at the Office de la consommation (OFCO), at an activity rate of 80 to 100% and as part of an indeterminate appointment, you provide legal expertise to support management, managers and business teams. You ensure the independent processing of complex cases, accompany administrative and litigation procedures, participate in strategic projects and contribute to the legal certainty of the Office's activities. This requires strong experience, an excellent sense of organization and the ability to manage multiple files and priorities simultaneously. With very good relational skills, you work closely with the Office's specialists and are able to quickly acquire expertise in the specific areas covered by its tasks, including water distribution, foodstuffs, usual objects and chemicals. You thus contribute to the sustainable strengthening of the legal function and the integration of legal issues into the activities and decision-making processes of OFCO\n\n• Train files and prepare administrative decisions and procedural documents related to OFCO\n• Provide legal, political and strategic support to the management of the Office and the legal entity of the Service in the respective areas of activity\n• Participate in the legislative and regulatory review process\n• Ensure all legal tasks on behalf of the legal entity of the service\n\n• Master's degree in law or equivalent training\n• Professional experience as a lawyer, if possible with strategic, policy and project management elements\n• High interest in food\n• Legal knowledge and interest in local economic reality\n• Decision-making and determination\n• Self-help and collaboration\n• Organizational sense and capacity for synthesis\n• Reactivity and proactivity For further information, please consult the Terms of Reference by clicking HERE or contact Ms. Fanny da Silva, HR Advisor at telephone number 021 338 47 86.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
-        "de": "Als Rechtsanwalt beim Office de la consommation (OFCO), mit einer Aktivitätsrate von 80 bis 100% und im Rahmen einer unbestimmten Ernennung, bieten Sie juristische Expertise zur Unterstützung von Management, Managern und Geschäftsteams. Sie stellen die unabhängige Bearbeitung komplexer Fälle sicher, begleiten Verwaltungs- und Prozessverfahren, nehmen an strategischen Projekten teil und tragen zur Rechtssicherheit der Tätigkeit des Amtes bei. Dies erfordert fundierte Erfahrung, ein ausgezeichnetes Organisationsgefühl und die Fähigkeit, mehrere Dateien und Prioritäten gleichzeitig zu verwalten. Mit sehr guten Beziehungskenntnissen arbeiten Sie eng mit den Spezialisten des Büros zusammen und können sich schnell Fachwissen in den spezifischen Aufgabenbereichen wie Wasserverteilung, Lebensmittel, übliche Gegenstände und Chemikalien aneignen. Sie tragen so zur nachhaltigen Stärkung der Rechtsfunktion und zur Integration von Rechtsfragen in die Aktivitäten und Entscheidungsprozesse von OFCO bei\n\n• Zugakten und Vorbereitung von Verwaltungsentscheidungen und Verfahrensunterlagen im Zusammenhang mit OFCO\n• rechtliche, politische und strategische Unterstützung der Verwaltung des Amtes und der juristischen Person des Dienstes in den jeweiligen Tätigkeitsbereichen\n• Teilnahme am legislativen und regulatorischen Überprüfungsprozess\n• Gewährleistung aller rechtlichen Aufgaben im Namen der juristischen Person des Dienstes\n\n• Master-Abschluss in Rechtswissenschaften oder gleichwertige Ausbildung\n• Berufserfahrung als Rechtsanwalt, wenn möglich mit strategischen, politischen und Projektmanagement-Elementen\n• Großes Interesse an Lebensmitteln\n• Rechtliche Kenntnisse und Interesse an der lokalen wirtschaftlichen Realität\n• Beschlussfassung und Beschlussfassung\n• Selbsthilfe und Zusammenarbeit\n• Organisatorischer Sinn und Fähigkeit zur Synthese\n• Reaktivität und Proaktivität Für weitere Informationen lesen Sie bitte die Nutzungsbedingungen, indem Sie HIER klicken oder kontaktieren Sie Frau Fanny da Silva, HR Advisor unter der Telefonnummer 021 338 47 86.\n\nFunktion in der kantonalen Verwaltung Waadt (Staat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
-        "fr": "En tant que juriste au sein de l’Office de la consommation (OFCO), à un taux d’activité de 80 à 100 % et dans le cadre d’un engagement de durée indéterminée, vous apportez une expertise juridique confirmée au soutien de la direction, des cadres et des équipes métiers. Vous assurez le traitement autonome de dossiers complexes, accompagnez les procédures administratives et contentieuses, participez à des projets stratégiques et contribuez à la sécurité juridique des activités de l’office. Cette fonction requiert une solide expérience, un excellent sens de l’organisation ainsi que la capacité à gérer simultanément plusieurs dossiers et priorités. Doté·e de très bonnes compétences relationnelles, vous collaborez étroitement avec les spécialistes de l’office et êtes en mesure d’acquérir rapidement une expertise dans les domaines spécifiques relevant de ses missions, notamment la distribution des eaux, les denrées alimentaires, les objets usuels et les produits chimiques. Vous contribuez ainsi au renforcement durable de la fonction juridique et à l’intégration des enjeux juridiques dans les activités et les processus décisionnels de l’OFCO\n\n• Instruire des dossiers et assurer la rédaction des décisions administratives et des actes de procédures liées à l’OFCO\n• Fournir un appui juridique, politique et stratégique à la direction de l’office et de l’entité juridique du service dans les domaines d’activités respectifs\n• Participer au processus de révision législative et réglementaire\n• Assurer toutes tâches juridiques pour le compte de l’entité juridique du service\n\n• Master en droit ou formation jugée équivalente\n• Expérience professionnelle de juriste, si possible avec des éléments stratégiques, politiques et de gestion de projets\n• Fort intérêt pour le domaine des denrées alimentaires\n• Connaissances légistiques et intérêt pour la réalité économique locale\n• Esprit de décision et détermination\n• Esprit d’entraide et de collaboration\n• Sens de l’organisation et capacité de synthèse\n• Réactivité et proactivité Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ICI ou contacter Madame Fanny da Silva, conseillère RH au numéro de téléphone 021 338 47 86.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Epalinges",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6204",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:44.587Z",
-      "addressLocality": "Epalinges",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1066",
-      "streetAddress": "Place du Château 1",
-      "category": "Legale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-24",
-      "postedDate": "2026-11-24",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6204",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-07-05T11:22:25.780Z",
-      "salaryMin": 69000,
-      "salaryMax": 118000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 118000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:31:44.587Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6200",
@@ -3436,7 +3363,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:31:43.578Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6194",
@@ -3685,7 +3613,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T21:31:42.124Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6184",
@@ -3852,9 +3781,9 @@
     },
     {
       "id": "etat-de-vaud-6222",
-      "slug": "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "slug": "manager-risorse-umane-supporto-amministrativo-e-salari-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
-        "it": "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "it": "manager-risorse-umane-supporto-amministrativo-e-salari-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-lausanne",
         "de": "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-lausanne",
         "fr": "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-lausanne"
@@ -3902,11 +3831,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-lausanne"
+        "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-lausanne",
+        "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-lausanne"
+          "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-lausanne",
+          "gestionnaire-ressources-humaines-support-administratif-et-salaires-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-11-26T21:44:25.645Z",
@@ -3925,76 +3856,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T21:31:40.152Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-vaud-6211",
-      "slug": "juriste-etat-de-vaud-lausanne-2",
-      "slugByLocale": {
-        "it": "juriste-etat-de-vaud-lausanne-2",
-        "en": "juriste-etat-de-vaud-lausanne-2",
-        "de": "juriste-etat-de-vaud-lausanne-2",
-        "fr": "juriste-etat-de-vaud-lausanne"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Juriste",
-      "titleByLocale": {
-        "it": "Ufficiale legale",
-        "en": "Legal Officer",
-        "de": "Legal Officer",
-        "fr": "Juriste"
-      },
-      "description": "Au sein de la Direction générale de l’environnement (DGE), plusieurs unités assurent la coordination ainsi que le soutien administratif et logistique. L’Unité des affaires juridiques (JUR) est en charge à la fois des missions de conseil, d’expertise et de veille juridique, tout en représentant le service ou le département devant les juridictions pour défendre ses intérêts. Elle joue également un rôle clé dans la coordination stratégique et transversale de certains dossiers. En tant que juriste au sein de la DGE-JUR, vous assumez des tâches très variées dans les domaines juridique et technique en lien avec les activités de la Direction générale de l'environnement. Les missions principales attendues sont résumées ci-dessous :\n\n• Dispenser des conseils et résoudre des questions juridiques\n• Assumer l’instruction des procédures administratives, coordonner les aspects techniques avec les spécialistes et assurer la rédaction de décisions dans les domaines d’activités de la DGE\n• Assumer la gestion et le traitement des procédures de recours dans les domaines d’activités de la DGE\n• Assurer la veille juridique et la mise à jour des documents de référence (tableaux, modèles, processus, etc.)\n• Participer aux activités de la DGE-JUR et contribuer à leur développement\n• Suppléer ou remplacer les collègues juristes Pour plus de détails, vous pouvez vous référer au cahier des charges en accédant par le lien ci-joint. Pour des questions plus techniques, vous pouvez contacter Mme Carine Chafik Meylan, responsable DGE-JUR, au 021 316 91 13.\n\n• Master en droit suisse; stage ou brevet d’avocat·e ou formation complémentaire comparable ou pertinente\n• Pratique professionnelle confirmée en greffe, comme juriste ou en tant qu’avocat; bonne maîtrise du droit public, du droit de l’environnement et de la procédure administrative\n• Maîtrise de l’allemand et/ou de l’italien, un plus\n• Sens de l'organisation, bonne résistance à la pression, rigueur et précision rédactionnelle\n• Capacité d’adaptation, flexibilité, esprit d’entraide et de collaboration\n• Autonomie et sens de l’initiative, capacité d’analyse et de synthèse\n• Sens du service public et discrétion En cas d’intérêt, merci de bien vouloir nous transmettre votre dossier en un seul document PDF (y compris lettre de motivation), pour des raisons de gestion documentaire. Le poste est en CDD avec des possibilités de prolongation.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "All'interno della Direzione generale Ambiente (DGE), diverse unità forniscono un coordinamento, un sostegno amministrativo e logistico. L'Unità Affari Legali (JUR) è responsabile sia per funzioni consultive, di esperti e di vigilanza legale, mentre rappresenta il dipartimento o il dipartimento in tribunale per difendere i suoi interessi. Essa svolge anche un ruolo chiave nel coordinamento strategico e trasversale di alcune questioni. In qualità di avvocato del DGE-JUR, ha una vasta gamma di compiti legali e tecnici relativi alle attività della Direzione generale per l'Ambiente. Le missioni principali attesi sono riassunte di seguito:\n\n• Fornire consigli e risolvere questioni legali\n• Assumere l'istruzione delle procedure amministrative, il coordinamento degli aspetti tecnici con specialisti e la redazione delle decisioni nei settori delle attività del DGE\n• Assumere la gestione e il trattamento delle procedure di ricorso nei settori delle attività del CEO\n• Assicurare la supervisione legale e l'aggiornamento dei documenti di riferimento (tavole, modelli, processi, ecc.)\n• Partecipare e contribuire allo sviluppo dell'EDG-JUR\n• Sostituire o sostituire i colleghi legali Per ulteriori dettagli, è possibile fare riferimento alle specifiche accedendo al link allegato. Per ulteriori domande tecniche, si prega di contattare la signora Carine Chafik Meylan, capo di DGE-JUR, al 021 316 91 13.\n\n• Master in diritto svizzero; certificato di tirocinio o di avvocato o formazione continua simile o rilevante\n• Pratica professionale confermata nel trapianto, come avvocato o come avvocato; buon controllo del diritto pubblico, diritto ambientale e procedura amministrativa\n• Master in tedesco e/o italiano, più\n• Senso organizzativo, buona resistenza alla pressione, rigore e precisione editoriale\n• Adaptability, flessibilità, auto-aiuto e collaborazione\n• Autonomia e senso di iniziativa, capacità analitica e di sintesi\n• Servizio pubblico e discrezione In caso di interesse, inviaci il tuo file in un unico documento PDF (compresa la lettera di presentazione), per motivi di gestione dei documenti. La posizione è in CSD con opportunità di estensione.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
-        "en": "Within the Directorate-General for the Environment (DGE), several units provide coordination, administrative and logistical support. The Legal Affairs Unit (JUR) is responsible for both advisory, expert and legal oversight functions, while representing the department or department in court to defend its interests. It also plays a key role in the strategic and cross-cutting coordination of certain issues. As a lawyer in the DGE-JUR, you have a wide range of legal and technical tasks related to the activities of the Directorate-General for the Environment. The expected main missions are summarized below:\n\n• Providing advice and resolving legal issues\n• Assume instruction of administrative procedures, coordination of technical aspects with specialists and the drafting of decisions in the areas of activities of the DGE\n• Assume the management and treatment of redress procedures in the areas of activities of the CEO\n• Ensure legal oversight and updating of reference documents (tables, templates, processes, etc.)\n• Participate in and contribute to the development of the EDG-JUR\n• Substitute or replace legal colleagues For more details, you can refer to the specifications by accessing the attached link. For more technical questions, please contact Ms. Carine Chafik Meylan, Head of DGE-JUR, at 021 316 91 13.\n\n• Master in Swiss law; internship or lawyer's certificate or similar or relevant further training\n• Professional practice confirmed in transplantation, as a lawyer or as a lawyer; good control of public law, environmental law and administrative procedure\n• Master's degree in German and/or Italian, plus\n• Organizational sense, good pressure resistance, rigor and editorial accuracy\n• Adaptability, flexibility, self-help and collaboration\n• Autonomy and sense of initiative, analytical and synthesis capacity\n• Public service and discretion In case of interest, please send us your file in a single PDF document (including cover letter), for reasons of document management. The position is in CSD with extension opportunities.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
-        "de": "Innerhalb der Generaldirektion Umwelt (DGE) leisten mehrere Einheiten Koordination, administrative und logistische Unterstützung. Die Rechtsabteilung (JUR) ist sowohl für die Beratungs-, Experten- als auch für die Rechtsaufsicht zuständig und vertritt die Abteilung oder die Abteilung vor Gericht, um ihre Interessen zu verteidigen. Sie spielt auch eine Schlüsselrolle bei der strategischen und bereichsübergreifenden Koordinierung bestimmter Fragen. Als Rechtsanwalt in der DGE-JUR haben Sie ein breites Spektrum an rechtlichen und technischen Aufgaben im Zusammenhang mit der Tätigkeit der Generaldirektion Umwelt. Die erwarteten Hauptmissionen sind im Folgenden zusammengefasst:\n\n• Beratung und Lösung von Rechtsfragen\n• Unterweisung von Verwaltungsverfahren, Koordination technischer Aspekte mit Spezialisten und Abfassung von Entscheidungen in den Tätigkeitsbereichen der DGE\n• Übernahme der Verwaltung und Behandlung von Rechtsbehelfsverfahren in den Tätigkeitsbereichen des CEO\n• Gewährleistung der rechtlichen Aufsicht und Aktualisierung von Referenzdokumenten (Tabellen, Vorlagen, Prozesse usw.)\n• Beteiligen Sie sich an und tragen Sie zur Entwicklung der EDG-JUR bei\n• Rechtskollegen ersetzen oder ersetzen Für weitere Details können Sie sich auf die Spezifikationen beziehen, indem Sie auf den angehängten Link zugreifen. Für weitere technische Fragen wenden Sie sich bitte an Frau Carine Chafik Meylan, Leiterin der DGE-JUR, unter 021 316 91 13.\n\n• Master in Schweizer Recht; Praktikums- oder Rechtsanwaltsurkunde oder ähnliche oder relevante Weiterbildung\n• Berufspraxis bestätigt in der Transplantation, als Rechtsanwalt oder als Rechtsanwalt; gute Kontrolle des öffentlichen Rechts, des Umweltrechts und des Verwaltungsverfahrens\n• Master in Deutsch und/oder Italienisch, plus\n• Organisationssinn, gute Druckfestigkeit, Strenge und redaktionelle Genauigkeit\n• Anpassungsfähigkeit, Flexibilität, Selbsthilfe und Zusammenarbeit\n• Autonomie und Eigeninitiative, Analyse- und Synthesekapazität\n• Öffentliche Dienstleistung und Ermessen Im Falle von Interesse senden Sie uns Ihre Datei aus Gründen der Dokumentenverwaltung in einem einzigen PDF-Dokument (einschließlich Anschreiben). Die Position ist in CSD mit Erweiterungsmöglichkeiten.\n\nFunktion in der kantonalen Verwaltung Waadt (Staat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
-        "fr": "Au sein de la Direction générale de l’environnement (DGE), plusieurs unités assurent la coordination ainsi que le soutien administratif et logistique. L’Unité des affaires juridiques (JUR) est en charge à la fois des missions de conseil, d’expertise et de veille juridique, tout en représentant le service ou le département devant les juridictions pour défendre ses intérêts. Elle joue également un rôle clé dans la coordination stratégique et transversale de certains dossiers. En tant que juriste au sein de la DGE-JUR, vous assumez des tâches très variées dans les domaines juridique et technique en lien avec les activités de la Direction générale de l'environnement. Les missions principales attendues sont résumées ci-dessous :\n\n• Dispenser des conseils et résoudre des questions juridiques\n• Assumer l’instruction des procédures administratives, coordonner les aspects techniques avec les spécialistes et assurer la rédaction de décisions dans les domaines d’activités de la DGE\n• Assumer la gestion et le traitement des procédures de recours dans les domaines d’activités de la DGE\n• Assurer la veille juridique et la mise à jour des documents de référence (tableaux, modèles, processus, etc.)\n• Participer aux activités de la DGE-JUR et contribuer à leur développement\n• Suppléer ou remplacer les collègues juristes Pour plus de détails, vous pouvez vous référer au cahier des charges en accédant par le lien ci-joint. Pour des questions plus techniques, vous pouvez contacter Mme Carine Chafik Meylan, responsable DGE-JUR, au 021 316 91 13.\n\n• Master en droit suisse; stage ou brevet d’avocat·e ou formation complémentaire comparable ou pertinente\n• Pratique professionnelle confirmée en greffe, comme juriste ou en tant qu’avocat; bonne maîtrise du droit public, du droit de l’environnement et de la procédure administrative\n• Maîtrise de l’allemand et/ou de l’italien, un plus\n• Sens de l'organisation, bonne résistance à la pression, rigueur et précision rédactionnelle\n• Capacité d’adaptation, flexibilité, esprit d’entraide et de collaboration\n• Autonomie et sens de l’initiative, capacité d’analyse et de synthèse\n• Sens du service public et discrétion En cas d’intérêt, merci de bien vouloir nous transmettre votre dossier en un seul document PDF (y compris lettre de motivation), pour des raisons de gestion documentaire. Le poste est en CDD avec des possibilités de prolongation.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6211",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:39.628Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Place du Château 1",
-      "category": "Legale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26",
-      "postedDate": "2026-11-26",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6211",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-07-05T11:22:25.780Z",
-      "salaryMin": 69000,
-      "salaryMax": 118000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 118000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:31:39.628Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6207",
@@ -4081,9 +3944,9 @@
     },
     {
       "id": "etat-de-vaud-6206",
-      "slug": "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "slug": "prefettura-caso-manager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
-        "it": "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "it": "prefettura-caso-manager-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-lausanne",
         "de": "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-lausanne",
         "fr": "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-lausanne"
@@ -4131,11 +3994,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-lausanne"
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-lausanne",
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-lausanne"
+          "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-lausanne",
+          "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-07-05T11:43:24.618Z",
@@ -4154,7 +4019,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T21:31:38.633Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6221",
@@ -4237,7 +4103,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:31:38.142Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6136",
