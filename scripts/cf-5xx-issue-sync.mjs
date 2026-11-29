@@ -74,6 +74,9 @@ import {
   OFFLINE_SECTIONS_503_UNTIL_MS,
   isOfflineSectionOriginCutoffActive,
   isOfflineSectionPath,
+  isShardMirrorEnabled,
+  readShardMirrorPublicPointers,
+  shardMirrorUnitForPath,
 } from '../infra/cloudflare-worker/locale-router.js';
 import {
   CHECK_URL_DEFAULT_SNAPSHOTS,
@@ -223,15 +226,34 @@ export function isTunnelOffline530(entry) {
  *
  * @param {{url?:string,status?:number|string,originResponseStatus?:number|string|null}} entry
  */
-export function isPlannedOfflineSection503(entry, now = Date.now()) {
+export function isPlannedOfflineSection503(entry, now = Date.now(), mirrorStates = null) {
   const originStatus = String(entry?.originResponseStatus ?? '');
   const noSubrequestEvidence = originStatus === '0'
     && isOfflineSectionOriginCutoffActive()
-    && now < OFFLINE_SECTIONS_503_UNTIL_MS;
+    && now < OFFLINE_SECTIONS_503_UNTIL_MS
+    && mirrorLeavesUnitPlanned(entry, mirrorStates);
   if (Number(entry?.status) !== 503 || (originStatus !== '404' && !noSubrequestEvidence)) return false;
   if (now >= OFFLINE_SECTIONS_503_UNTIL_MS + MAX_AGE_HOURS * 3_600_000) return false;
   const match = String(entry?.url ?? '').match(/^(?:https?:\/\/)?frontaliereticino\.ch(\/[^?#]*)/);
   return Boolean(match) && isOfflineSectionPath(match[1]);
+}
+
+/**
+ * With the R2 mirror switched on in the Worker, a 503 with origin status 0 is no
+ * longer proof of the planned outage: the Worker builds that 503 itself when the
+ * mirror fails, and the same status 0 is recorded. It stays planned only for a
+ * unit whose public pointer was read and is `off`; a `live` unit, an unreadable
+ * pointer or no reading at all leaves the row reportable. With the mirror
+ * switched off nothing changes.
+ *
+ * @param {{url?:string}} entry
+ * @param {Map<string,string>|null} mirrorStates unit -> 'live'|'off'|'unreadable'
+ */
+function mirrorLeavesUnitPlanned(entry, mirrorStates) {
+  if (!isShardMirrorEnabled()) return true;
+  const match = String(entry?.url ?? '').match(/^(?:https?:\/\/)?frontaliereticino\.ch(\/[^?#]*)/);
+  const unit = match ? shardMirrorUnitForPath(match[1]) : null;
+  return unit !== null && mirrorStates instanceof Map && mirrorStates.get(unit) === 'off';
 }
 
 /**
@@ -240,7 +262,7 @@ export function isPlannedOfflineSection503(entry, now = Date.now()) {
  * when the hourly report is complete, has 503 rows for the URL and EVERY one of
  * them is planned. A mixed or unproven URL stays in `overThreshold`.
  */
-export function partitionOverThreshold(rows, hourly, hourlyComplete, now = Date.now()) {
+export function partitionOverThreshold(rows, hourly, hourlyComplete, now = Date.now(), mirrorStates = null) {
   const overThreshold = [];
   const tunnelOffline = [];
   const plannedOffline = [];
@@ -248,7 +270,7 @@ export function partitionOverThreshold(rows, hourly, hourlyComplete, now = Date.
     const evidence = hourlyComplete && Array.isArray(hourly) && Number(row?.status) === 503
       ? hourly.filter((h) => h.url === row.url && Number(h.status) === 503)
       : [];
-    if (evidence.length && evidence.every((h) => isPlannedOfflineSection503(h, now))) plannedOffline.push(row);
+    if (evidence.length && evidence.every((h) => isPlannedOfflineSection503(h, now, mirrorStates))) plannedOffline.push(row);
     else (isTunnelOffline530(row) ? tunnelOffline : overThreshold).push(row);
   }
   return { overThreshold, tunnelOffline, plannedOffline };
@@ -517,8 +539,21 @@ export async function main() {
   // `isTunnelOffline530`. Resta visibile nel log del run e nello snapshot.
   const hourly = data.detailByHour;
   const hourlyComplete = Array.isArray(hourly) && data.detailByHourComplete === true;
+  // With the Worker's R2 mirror switched on, whether a status-0 503 is planned
+  // depends on the unit's public pointer. A failed reading leaves it unplanned.
+  let mirrorStates = null;
+  if (isShardMirrorEnabled()) {
+    mirrorStates = await readShardMirrorPublicPointers();
+    const unreadable = [...mirrorStates].filter(([, state]) => state === 'unreadable').map(([unit]) => unit);
+    if (unreadable.length) {
+      console.log(
+        `::warning title=cf-5xx mirror pointers unreadable::${unreadable.join(', ')}: ` +
+          'their 503 rows are not treated as planned',
+      );
+    }
+  }
   const { overThreshold, tunnelOffline, plannedOffline } = partitionOverThreshold(
-    overThresholdAll, hourly, hourlyComplete,
+    overThresholdAll, hourly, hourlyComplete, Date.now(), mirrorStates,
   );
   if (plannedOffline.length) {
     console.log(
@@ -559,7 +594,7 @@ export async function main() {
   // del run (Mac in stop) terrebbe «vivo» un 502/503 finito ore prima sullo
   // stesso URL, con `Last 5xx` ed evidenza edge=530 nella scheda.
   const shapes = hourlyComplete
-    ? summarizeBursts(hourly.filter((r) => !isTunnelOffline530(r) && !isPlannedOfflineSection503(r)))
+    ? summarizeBursts(hourly.filter((r) => !isTunnelOffline530(r) && !isPlannedOfflineSection503(r, Date.now(), mirrorStates)))
     : new Map();
 
   const entries = [];
