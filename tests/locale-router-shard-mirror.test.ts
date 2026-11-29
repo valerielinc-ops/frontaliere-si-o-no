@@ -450,11 +450,21 @@ describe('absence and errors', () => {
     const article = await (await get('/articoli-svizzera/non-esiste/')).text();
     expect(article).toContain('Pagina non trovata');
     for (const html of [job, article]) expect(html).not.toMatch(/Site not found|GitHub Pages/);
+    goLive('uri-fr');
     const fr = await get('/fr/trouver-emploi-uri/inconnue/');
+    expect(fr.status).toBe(404);
     expect(await fr.text()).toContain('Offre introuvable');
-    const asset = await get('/cerca-lavoro-uri/x.png');
+    const asset = await get('/cerca-lavoro-uri/x/y.png');
     expect(asset.status).toBe(404);
     expect(await asset.text()).toBe('Not found\n');
+  });
+
+  it('a unit that is not live stays the planned 503 with the offline header, and no origin is asked', async () => {
+    const response = await get('/fr/trouver-emploi-uri/inconnue/');
+    expect(response.status).toBe(503);
+    expect(response.headers.get(router.OFFLINE_SECTION_HEADER)).toBe('1');
+    expect(await response.text()).toContain('Section temporairement indisponible');
+    expect(originCalls()).toHaveLength(0);
   });
 
   it('with the switch on and the pointer off, the cutoff 404 also drops the GitHub text after the deadline', async () => {
