@@ -178,6 +178,15 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Corpus-backed failure verdicts are non-determinable; site-run verdicts remain available.'
+          fi
+
       - name: Prepare Firebase credentials for cross-repo reads
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
@@ -192,15 +201,20 @@ jobs:
       - name: Load cross-repo token from Remote Config
         run: node scripts/load-rc-env.mjs
 
+      - name: Clear corpus token while calls are paused
+        if: steps.corpus_pause.outputs.paused == 'true'
+        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+
       - name: Closer verdicts (dry-run, zero-Claude)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           # Le run dei crawler sono ospitate nel corpus dopo la migrazione
           # cross-repo, come nel closer orario.
           CRAWLER_RUN_REPO: nanakokyobashi-rgb/frontaliere-articles
         run: |
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
+          if [ "${CORPUS_ACCOUNT_PAUSED:-false}" != 'true' ] && [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
             echo "::error::GITHUB_PAT_NANAKO non caricato — il GITHUB_TOKEN del sito non puo' leggere le run del corpus."
             exit 1
           fi
@@ -365,10 +379,11 @@ jobs:
                - **D — defer tecnico ancora reale**: il fixer ha fallito per input/turn-budget/causa non convergente. Riscrivi il body/commento con ciò che manca (causa misurata, file, criterio di accettazione), togli `needs-human` e fai rientrare con `agent:fix-queued` o `agent:decompose-queued` solo dopo avere cambiato l'input; se l'input non si può ancora cambiare lascia `automation-deferred`. Mai `needs-human`.
             3. VINCOLI: in questo run nessuna issue si chiude; mai rimuovere `agent:no-age-out`/`keep-open`; un'issue con PR aperta collegata non si tocca.
 
-            **Issue di failure: il verdetto è del closer, non tuo.** Per un titolo che corrisponde a `^(Workflow|Crawler|CI) Failure: ` non ricalcolare l'oracolo con `gh run list`: il job `failure_verdicts` ha già eseguito `scripts/ci/close-recovered-failure-issues.mjs --dry-run` (le run `skipped` scartate, i crawler letti nel corpus e sui branch shadow) e ha scritto `.sweep-input/failure-verdicts.json`, un array di `{ number, title, action, reason, runId, runRepo }`. Cerca la issue per `number` (`jq '.[] | select(.number == N)' .sweep-input/failure-verdicts.json`) e confronta solo `action`:
+            **Issue di failure: il verdetto è del closer, non tuo.** Per un titolo che corrisponde a `^(Workflow|Crawler|CI) Failure: ` non ricalcolare l'oracolo con `gh run list`: il job `failure_verdicts` ha già eseguito `scripts/ci/close-recovered-failure-issues.mjs --dry-run` e ha scritto `.sweep-input/failure-verdicts.json`, un array di `{ number, title, action, reason, runId, runRepo }`. Cerca la issue per `number` (`jq '.[] | select(.number == N)' .sweep-input/failure-verdicts.json`) e confronta solo `action`:
                - `close` → nessuna azione: la chiude il closer al suo prossimo giro orario.
                - `close-not-planned` → nessuna azione: la chiude il closer al suo prossimo giro orario come `not planned`.
                - `chronic-escalate`, `chronic-hold`, `structural-hold`, `recurrence-hold` → classe D, citando nel commento `action` e `reason` del verdetto; nessun rientro al fixer senza un input nuovo.
+               - `keep` con `reason == corpus-account-paused` → lascia l'issue intatta: nessuna lettura aggiuntiva, commento o label; la prova del corpus non è determinabile.
                - `keep` → classe B o D come le altre issue; mai C.
                - File assente o illeggibile, oppure issue non elencata → la issue NON si tocca in questo giro (niente commento, niente label) e il digest lo dice. Una misura tua, un `maybe-resolved` o una decisione di sweep non sostituiscono il verdetto.
 

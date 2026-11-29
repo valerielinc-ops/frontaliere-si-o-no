@@ -56,6 +56,8 @@ const postMergeFollowup = readFileSync(fileURLToPath(new URL('../.github/workflo
 
 describe('routing corpus del bridge Codex', () => {
   it('non espone il PAT al sandbox e istruisce il provider a usare gh --repo', () => {
+    expect(codexAction).toContain("if [ \"${CORPUS_ACCOUNT_PAUSED:-false}\" = 'true' ]; then");
+    expect(codexAction).toContain("codex_corpus_github_auth=''");
     expect(codexAction).toContain('codex_corpus_github_auth="${CODEX_CORPUS_GH_AUTH:-${GITHUB_PAT_NANAKO:-${GITHUB_PAT:-}}}"');
     expect(codexAction).toContain('unset CODEX_GH_AUTH CODEX_CORPUS_GH_AUTH GITHUB_PAT_NANAKO GITHUB_PAT');
     const start = postMergeFollowup.indexOf('Per Nanako usa SEMPRE');
