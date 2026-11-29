@@ -19,6 +19,9 @@ import {
 } from '../scripts/lib/expired-job-edge-dataset.mjs';
 import { isPlannedOfflineSection503, partitionOverThreshold } from '../scripts/cf-5xx-issue-sync.mjs';
 import { getLiveWithRetry, isPlannedOfflineResponse } from './e2e/lib/live-request';
+import { useShardMirrorOff } from './helpers/shardMirrorOff';
+
+useShardMirrorOff();
 
 const {
   bridgeOfflineSection,

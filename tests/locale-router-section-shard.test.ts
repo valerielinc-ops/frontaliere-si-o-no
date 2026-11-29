@@ -29,8 +29,10 @@ import worker, {
   SECTION_TREE_FANOUT_SECTIONS,
 } from '../infra/cloudflare-worker/locale-router.js';
 import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
+import { useShardMirrorOff } from './helpers/shardMirrorOff';
 
 useOfflineSectionCutoffOff();
+useShardMirrorOff();
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — runtime-neutral Worker helper has no separate declarations.
 import {

@@ -4130,10 +4130,10 @@ function syntheticGithubOriginAbsentResponse(request) {
 // ── R2 mirror of the unavailable shard origins ──────────────────────────────
 // Each of the 20 units (<section>-<locale>, the same prefixes as
 // OFFLINE_SECTION_PREFIXES) can be served from immutable R2 copies on the CDN
-// host instead of its shard origin. Two switches, both off by default:
+// host instead of its shard origin. Two switches:
 //   1. SHARD_MIRROR_ENABLED (code): off means none of the code below runs, no
 //      request goes to /edge/shard-mirror/, and every answer is the cutoff
-//      answer above. Turning it on is a one-line PR.
+//      answer above. It is on; turning it off is a one-line PR (false + deploy).
 //   2. The unit's pointer on the CDN (data): absent or `status: off` keeps the
 //      cutoff answer for that unit; `live` serves the release it names.
 // Contract:
@@ -4151,7 +4151,7 @@ function syntheticGithubOriginAbsentResponse(request) {
 //    header of the visitor beyond the conditional/range ones listed below.
 // No import here (see the note above): article-chunk-publish-freshness.mjs
 // lists what the article replay reaches.
-export const SHARD_MIRROR_ENABLED = false;
+export const SHARD_MIRROR_ENABLED = true;
 
 let shardMirrorEnabledForTests = SHARD_MIRROR_ENABLED;
 

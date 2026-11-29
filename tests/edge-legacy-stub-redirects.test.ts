@@ -51,8 +51,10 @@ import worker, {
 // @ts-expect-error — plain JS generated module.
 import { EDGE_LEGACY_STUB_REDIRECTS } from '../infra/cloudflare-worker/legacy-stub-redirects.generated.mjs';
 import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
+import { useShardMirrorOff } from './helpers/shardMirrorOff';
 
 useOfflineSectionCutoffOff();
+useShardMirrorOff();
 
 const ROOT = path.resolve(__dirname, '..');
 const APEX = 'https://frontaliereticino.ch';
