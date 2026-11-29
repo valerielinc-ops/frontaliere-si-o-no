@@ -6,6 +6,8 @@
  * fallback here avoids a cycle and keeps the site/corpus boundary HTTP-only.
  */
 
+import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
+
 declare global {
   interface Window {
     /** Test/dev override for the published corpus origin. */
@@ -18,5 +20,5 @@ export function articlesApiBase(): string {
     const injected = window.__ARTICLES_API_BASE__;
     if (typeof injected === 'string' && injected) return injected.replace(/\/$/, '');
   }
-  return 'https://nanakokyobashi-rgb.github.io/frontaliere-articles';
+  return DEFAULT_ARTICLES_API_BASE;
 }

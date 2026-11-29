@@ -98,6 +98,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { DEFAULT_ARTICLES_API_BASE } from '../lib/articles-api-default-base.mjs';
 import {
   renderedSlugs, idsInRegistryChunk, slugRegistryInChunk, reverseSlugRegistry,
   missingFromClient, divergentSurfaces,
@@ -114,7 +115,7 @@ const has = (name) => args.includes(`--${name}`);
 const SITE = flag('base', 'https://frontaliereticino.ch').replace(/\/$/, '');
 const CDN = flag('cdn', 'https://cdn.frontaliereticino.ch').replace(/\/$/, '');
 /** The publisher's API — the authority on which slug belongs to which id. */
-const API = flag('api', 'https://nanakokyobashi-rgb.github.io/frontaliere-articles').replace(/\/$/, '');
+const API = flag('api', DEFAULT_ARTICLES_API_BASE).replace(/\/$/, '');
 const SECTION = flag('section', 'frontaliere');
 const LOCALE = flag('locale', 'it');
 const AS_JSON = has('json');
