@@ -21,7 +21,7 @@ import {
 } from '../scripts/lib/section-origin-quarantine.mjs';
 import { excludeQuarantinedUrls } from '../scripts/wait-for-pages-propagation.mjs';
 import { runSectionTreeLayoutPreflight } from '../scripts/ci/section-tree-layout-preflight.mjs';
-import { createSectionManifest } from '../scripts/ci/shard-content-manifest.mjs';
+import { createSectionManifest, finalizeSectionManifestSet } from '../scripts/ci/shard-content-manifest.mjs';
 import { missingItGroupResults } from '../scripts/ci/publish-receipts.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -321,7 +321,14 @@ describe('real publisher scripts under quarantine', () => {
     const refused = assemble('');
     expect(refused.status, refused.output).not.toBe(0);
     expect(refused.output).toContain('missing the required ok-marker for uri');
-    fs.rmSync(path.join(results, 'it-shard-results/uri-dist-it.tar'));
+    // The finalizer copies tars with `|| true`: a partial copy is non-empty too.
+    const copiedTar = path.join(results, 'it-shard-results/uri-dist-it.tar');
+    const wholeTar = fs.readFileSync(copiedTar);
+    fs.writeFileSync(copiedTar, wholeTar.subarray(0, 512));
+    const truncated = assemble('uri-it');
+    expect(truncated.status, truncated.output).not.toBe(0);
+    expect(truncated.output).toContain('does not match its manifest');
+    fs.rmSync(copiedTar);
     const unrecoverable = assemble('uri-it');
     expect(unrecoverable.status, unrecoverable.output).not.toBe(0);
     expect(unrecoverable.output).toContain('no recoverable tar');
@@ -481,6 +488,114 @@ describe('CDN rewrite of a quarantined copy', () => {
     expect(normal.output).toContain('PUSHER ticino en');
     expect(fs.readFileSync(leases, 'utf8')).toBe('acquire ticino:en\nrelease\n');
   }, 60_000);
+});
+
+describe('a failed quarantine step never produces a staged marker', () => {
+  const REWRITER = 'scripts/offload-generated-images-cdn.mjs';
+  const page = (root: string) => path.join(root, 'dist', SLUGS.uri.it, 'job/index.html');
+  const push = (box: ReturnType<typeof sandbox>) => box.run(['scripts/lib/push-section-shard.sh', 'uri', 'it', 'dist']);
+  const refused = (box: ReturnType<typeof sandbox>, message: string) => {
+    const result = push(box);
+    expect(result.status, result.output).not.toBe(0);
+    expect(result.output).toContain(message);
+    expect(fs.existsSync(path.join(box.runnerTemp, 'shard-quarantine-staged-uri-it'))).toBe(false);
+    expect(fs.existsSync(path.join(box.runnerTemp, 'shard-ok-uri-it'))).toBe(false);
+  };
+
+  it('rewriter exiting 1', () => {
+    const box = sandbox();
+    fs.writeFileSync(path.join(box.root, REWRITER), 'process.exit(1);\n');
+    refused(box, 'reference rewrite of the quarantined it uri copy failed');
+  }, 60_000);
+
+  it('asks the real rewriter to report internal errors, which it otherwise swallows with exit 0', () => {
+    const box = sandbox();
+    fs.copyFileSync(path.join(ROOT, REWRITER), path.join(box.root, REWRITER));
+    fs.writeFileSync(page(box.root), '<html><head></head><body>x</body></html>');
+    // A dangling link makes the real walk throw while reading it.
+    fs.symlinkSync('missing-target', path.join(box.root, 'dist', SLUGS.uri.it, 'job/broken.html'));
+    refused(box, 'reference rewrite of the quarantined it uri copy failed');
+  }, 60_000);
+
+  it('rewriter exiting 0 without rewriting', () => {
+    const box = sandbox();
+    fs.writeFileSync(page(box.root), '<html><head></head><body><img src="/og/jobs/a.webp"></body></html>');
+    refused(box, 'same-origin reference(s) survived');
+  }, 60_000);
+
+  it('staging copy that fails', () => {
+    const box = sandbox();
+    fs.writeFileSync(path.join(box.root, 'bin/cp'), '#!/bin/sh\necho "cp: No space left on device" >&2\nexit 1\n', { mode: 0o755 });
+    refused(box, 'staged copy of the quarantined it uri subtree is incomplete');
+  }, 60_000);
+
+  it('staging copy that silently drops a file', () => {
+    const box = sandbox();
+    // Reports success but leaves the hub page out.
+    fs.writeFileSync(path.join(box.root, 'bin/cp'), [
+      '#!/bin/sh', '/bin/cp "$@" || exit $?',
+      'for last; do :; done', 'rm -f "$last/index.html"', 'exit 0',
+    ].join('\n'), { mode: 0o755 });
+    refused(box, 'staged copy of the quarantined it uri subtree is incomplete');
+  }, 60_000);
+
+  it('subtree without a hub page', () => {
+    const box = sandbox();
+    fs.rmSync(path.join(box.root, 'dist', SLUGS.uri.it, 'index.html'));
+    refused(box, 'staged copy of the quarantined it uri subtree is incomplete');
+  }, 60_000);
+
+  it('turns the IT group red, earns no receipt and keeps the other tar', () => {
+    const box = sandbox();
+    const { root, runnerTemp, run } = box;
+    fs.cpSync(path.join(root, 'dist', SLUGS.uri.it), path.join(root, 'dist', SLUGS.vaud.it), { recursive: true });
+    // Fails for uri only.
+    fs.writeFileSync(path.join(root, REWRITER), "process.exit(process.cwd().endsWith('uri-src-it') ? 1 : 0);\n");
+    const sourceSha = 'd'.repeat(40);
+    const planDir = path.join(runnerTemp, 'it-publish-plan');
+    fs.mkdirSync(planDir, { recursive: true });
+    const plan = {
+      schemaVersion: 1, kind: 'it-shard-push-group-plan', sourceRunId: '1', sourceSha, buildId: '2',
+      requiredSections: ['uri', 'vaud'], fileCounts: { uri: 2, vaud: 2 },
+      groups: ['zurigo', 'svizzera', 'small-1', 'small-2', 'small-3', 'small-4']
+        .map((id) => ({ id, sections: id === 'small-1' ? ['vaud', 'uri'] : [], files: id === 'small-1' ? 4 : 0 })),
+    };
+    const planFile = path.join(planDir, 'it-shard-group-plan.json');
+    fs.writeFileSync(planFile, JSON.stringify(plan));
+    fs.writeFileSync(path.join(planDir, 'locale-sitemap-manifest-it.json'), JSON.stringify({ version: 2, locale: 'it', entries: [] }));
+    fs.writeFileSync(path.join(planDir, 'expired-archive-evidence-it.json'), JSON.stringify({
+      schemaVersion: 1, kind: 'expired-archive-publication-evidence', validatorVersion: 'expired-archive-publication-v1',
+      locale: 'it', sourceRunId: '1', sourceSha, entries: [],
+    }));
+    // The failure report would open an issue: not part of this test.
+    fs.writeFileSync(path.join(root, 'scripts/ci/report-shard-push-failure.mjs'), '');
+    const outputs = path.join(runnerTemp, 'outputs');
+    const result = run(['scripts/ci/push-it-shard-group.sh', 'small-1'], {
+      SECTION_ORIGIN_QUARANTINE: 'uri-it,vaud-it', IT_SHARD_PLAN_FILE: planFile, SOURCE_RUN_ID: '1',
+      SOURCE_SHA: sourceSha, DEPLOY_BUILD_ID: '2', CDN_JOB_START_EPOCH: String(Math.floor(Date.now() / 1000)),
+      GITHUB_RUN_ID: '3', GITHUB_OUTPUT: outputs,
+    });
+    expect(result.status, result.output).not.toBe(0);
+    expect(fs.existsSync(path.join(runnerTemp, 'shard-quarantine-staged-uri-it'))).toBe(false);
+    expect(fs.existsSync(path.join(runnerTemp, 'it-shard-results/uri-dist-it.tar'))).toBe(false);
+    expect(fs.existsSync(path.join(runnerTemp, 'shard-content-manifests/it/uri.json'))).toBe(false);
+    expect(fs.existsSync(path.join(runnerTemp, 'it-shard-results/vaud-dist-it.tar'))).toBe(true);
+    expect(fs.readFileSync(outputs, 'utf8')).toContain('quarantined=vaud\n');
+    expect(missingItGroupResults({ plan, group: 'small-1', resultsDir: runnerTemp })).toContain('shard-ok-uri-it');
+  }, 90_000);
+
+  it('turns the non-IT tail red through the required section manifest', () => {
+    const workflow = YAML.parse(readText('.github/workflows/deploy-publish.yml'));
+    const finalize = workflow.jobs['publish-nonit-shards'].steps
+      .find((entry: any) => entry.name === 'Finalize non-IT section content manifests');
+    // The push and pack steps are continue-on-error: this one must not be.
+    expect(finalize['continue-on-error']).toBeUndefined();
+    expect(finalize.env.REQUIRED_SECTIONS).toBe('${{ steps.pack-section-shards-nonit.outputs.required_sections }}');
+    expect(() => finalizeSectionManifestSet({
+      manifests: [], locale: 'en', sourceRunId: '1', sourceSha: 'e'.repeat(40), artifactRunId: '2',
+      artifactDigests: {}, requiredSections: ['uri'],
+    })).toThrow(/required section manifests are missing: uri/);
+  });
 });
 
 describe('writer lease wrapper', () => {

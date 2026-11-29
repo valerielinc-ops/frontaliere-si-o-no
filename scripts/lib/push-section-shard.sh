@@ -191,8 +191,27 @@ rewrite_quarantined_refs_local_only() {
         drop+=(-u "$name") ;;
     esac
   done < <(compgen -e)
-  ( cd "$stage_src" && env ${drop[@]+"${drop[@]}"} CDN_BASE="$CDN_BASE_FIXED" node "$offload_script" ) \
-    || echo "::warning::local reference rewrite of the quarantined $loc $section copy returned non-zero (fail-safe; continuing)"
+  # Fail-closed, unlike offload_full_stage: a failure here would stage a
+  # recovery copy that may still point same-origin. --strict, because without it
+  # the rewriter turns its own errors into exit 0; the result check, because it
+  # also returns 0 when it skips the whole pass.
+  if ! ( cd "$stage_src" && env ${drop[@]+"${drop[@]}"} CDN_BASE="$CDN_BASE_FIXED" node "$offload_script" --strict ) \
+    || ! node "$script_dir/verify-quarantine-ref-rewrite.mjs" "$stage_src/dist"; then
+    echo "::error::reference rewrite of the quarantined $loc $section copy failed — no staged marker" >&2
+    return 1
+  fi
+}
+
+# quarantine_stage_complete <copy_status> — the staged copy is the only one the
+# validation tar is made from: the copy must have succeeded, carry exactly the
+# source paths and include a non-empty hub page.
+quarantine_stage_complete() {
+  local source_paths staged_paths
+  [ "$1" -eq 0 ] || return 1
+  [ -s "$stage_src/dist/$sub/index.html" ] || return 1
+  source_paths="$(cd "$dist_dir/$sub" && find . -type f | LC_ALL=C sort)" || return 1
+  staged_paths="$(cd "$stage_src/dist/$sub" && find . -type f | LC_ALL=C sort)" || return 1
+  [ -n "$source_paths" ] && [ "$source_paths" = "$staged_paths" ]
 }
 
 # offload_delta_stage <delta_output> — rewrite only the files the delta push
@@ -236,7 +255,7 @@ shard_phase() {
 
 push_section_shard() {
   local key_var key_val stage stage_src keyfile src_n prev_n rc missing_deploy_key fallback_token source_path_layout manifest_path_layout
-  local private_tmp previous_tmpdir quarantined
+  local private_tmp previous_tmpdir quarantined copy_rc
   _shard_phase_t="$SECONDS"
   SHARD_PUSH_FAIL_REASON_FILE="${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc"
   : > "$SHARD_PUSH_FAIL_REASON_FILE" 2>/dev/null || true
@@ -302,9 +321,16 @@ push_section_shard() {
   # though this leg's own offload also runs over the real dist.
   stage_src="$RUNNER_TEMP/${section}-src-$loc"
   rm -rf "$stage_src"; mkdir -p "$stage_src/dist/$(dirname "$sub")"
-  cp -al "$dist_dir/$sub" "$stage_src/dist/$sub" 2>/dev/null || cp -r "$dist_dir/$sub" "$stage_src/dist/$sub"
+  copy_rc=0
+  cp -al "$dist_dir/$sub" "$stage_src/dist/$sub" 2>/dev/null || cp -r "$dist_dir/$sub" "$stage_src/dist/$sub" || copy_rc=$?
   if [ "$loc" = "it" ] && [ -f "$dist_dir/404.html" ]; then
-    cp "$dist_dir/404.html" "$stage_src/dist/404.html"
+    cp "$dist_dir/404.html" "$stage_src/dist/404.html" || copy_rc=$?
+  fi
+  # The push paths below have their own integrity checks; quarantine returns
+  # before them, so it checks the copy here.
+  if [ "$quarantined" = 1 ] && ! quarantine_stage_complete "$copy_rc"; then
+    echo "::error::staged copy of the quarantined $loc $section subtree is incomplete — no staged marker" >&2
+    return 1
   fi
   shard_phase stage-source
   # SHARD_DELTA_CDN_REWRITE=changed (delta mode only): defer the rewrite until
@@ -312,7 +338,7 @@ push_section_shard() {
   rm -f "$RUNNER_TEMP/shard-cdn-partial-$section-$loc" "$RUNNER_TEMP/shard-cdn-done-$section-$loc"
   cdn_rewrite_deferred=0
   if [ "$quarantined" = 1 ]; then
-    rewrite_quarantined_refs_local_only
+    rewrite_quarantined_refs_local_only || return 1
   elif shard_cdn_rewrite_enabled "$SHARD_PUSH_MODE"; then
     cdn_rewrite_deferred=1
     echo "$section-$loc shard: SHARD_DELTA_CDN_REWRITE=changed — CDN rewrite deferred to the delta plan"
@@ -322,7 +348,11 @@ push_section_shard() {
   shard_phase cdn-rewrite
 
   src_n="$(shard_count_files "$stage_src/dist/$sub")"
-  printf '%s' "$src_n" > "$RUNNER_TEMP/shard-srcn-$section-$loc"
+  printf '%s' "$src_n" > "$RUNNER_TEMP/shard-srcn-$section-$loc" || copy_rc=1
+  if [ "$quarantined" = 1 ] && [ "$copy_rc" -ne 0 ]; then
+    echo "::error::cannot record the source count of the quarantined $loc $section copy" >&2
+    return 1
+  fi
   shard_phase count-source
 
   if [ "$quarantined" = 1 ]; then

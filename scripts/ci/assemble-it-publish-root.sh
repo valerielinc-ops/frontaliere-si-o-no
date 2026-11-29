@@ -58,6 +58,15 @@ for section in "${required_sections[@]}"; do
     [[ -s "$RUNNER_TEMP/$section-dist-it.tar" ]] || { echo "::error::quarantined section $section-it has no recoverable tar"; exit 1; }
     jq -e '.publication == "quarantined-not-published"' "$manifest" >/dev/null 2>&1 \
       || { echo "::error::quarantined section $section-it has no quarantine-marked manifest"; exit 1; }
+    # The copy above tolerates failures: prove this is the tar that was hashed.
+    node -e '
+      const fs = require("node:fs");
+      const hash = require("node:crypto").createHash("sha256");
+      fs.createReadStream(process.argv[1]).on("data", (chunk) => hash.update(chunk)).on("end", () => {
+        process.exit(hash.digest("hex") === JSON.parse(fs.readFileSync(process.argv[2], "utf8")).tarSha256 ? 0 : 1);
+      });
+    ' "$RUNNER_TEMP/$section-dist-it.tar" "$manifest" \
+      || { echo "::error::quarantined section $section-it tar does not match its manifest"; exit 1; }
     echo "::warning title=Origin quarantine::IT root assembled WITHOUT publishing $section-it (content kept in its validation tar)"
     quarantined_count=$((quarantined_count + 1))
     continue
