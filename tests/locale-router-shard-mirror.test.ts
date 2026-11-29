@@ -753,11 +753,79 @@ describe('no origin-* request, in any combination', () => {
   });
 });
 
+describe('cost and latency of the pointer read (mirror on, pointers absent)', () => {
+  const units = router.shardMirrorUnits() as string[];
+  const rootOf = (unit: string) => router.SECTION_ROUTES.find((r: any) => `${r.section}-${r.locale}` === unit).prefix as string;
+
+  it('100 requests on the 20 units in one isolate read each pointer once; a new read only after 60 s', async () => {
+    expect(units).toHaveLength(20);
+    for (let round = 0; round < 5; round += 1) {
+      for (const unit of units) await (await get(`${rootOf(unit)}/`)).arrayBuffer();
+    }
+    expect(pointerCalls()).toHaveLength(20);
+    expect(fetchCalls.filter((call) => call.url.pathname.includes('_releases'))).toHaveLength(0);
+    expect(originCalls()).toHaveLength(0);
+    vi.setSystemTime(new Date(DURING.getTime() + 59_000));
+    for (const unit of units) await (await get(`${rootOf(unit)}/`)).arrayBuffer();
+    expect(pointerCalls()).toHaveLength(20);
+    vi.setSystemTime(new Date(DURING.getTime() + 61_000));
+    for (const unit of units) await (await get(`${rootOf(unit)}/`)).arrayBuffer();
+    expect(pointerCalls()).toHaveLength(40);
+  });
+
+  it('100 requests on one unit are one pointer read, with the 30 s edge cache asked for 404', async () => {
+    for (let i = 0; i < 100; i += 1) await (await get(`${rootOf('uri-it')}/`)).arrayBuffer();
+    expect(pointerCalls('uri-it')).toHaveLength(1);
+    expect(pointerCalls()).toHaveLength(1);
+    expect(pointerCalls('uri-it')[0].init.cf.cacheTtlByStatus['404']).toBe(30);
+  });
+
+  it('a request that is not on one of the 20 units never reads a pointer', async () => {
+    for (const path of ['/', '/cerca-lavoro-ticino/', '/en/find-jobs-ticino/']) {
+      await (await get(path)).arrayBuffer().catch(() => {});
+    }
+    expect(pointerCalls().map((call) => call.url.pathname)).toEqual([]);
+  });
+
+  it('a slow pointer (timeout 2 s) delays only its own unit, never another section', async () => {
+    let aborted = false;
+    extraHandler = (url, init) => {
+      if (url.pathname !== `${ROOT}/_pointers/uri-it.json`) return undefined;
+      return new Promise<Response>((_resolve, reject) => {
+        init.signal.addEventListener('abort', () => { aborted = true; reject(new TypeError('aborted')); });
+      });
+    };
+    const startedAt = Date.now();
+    const slow = get(`${rootOf('uri-it')}/`);
+    let slowDone = false;
+    void slow.then(() => { slowDone = true; });
+    // The other sections answer while the slow pointer is still pending.
+    for (const other of ['vaud-it', 'vallese-de', 'articolisvizzera-fr']) {
+      const response = await get(`${rootOf(other)}/`);
+      await response.arrayBuffer();
+      expect(response.status, other).not.toBe(0);
+    }
+    const ticino = await get('/cerca-lavoro-ticino/');
+    await ticino.arrayBuffer().catch(() => {});
+    expect(slowDone).toBe(false);
+    expect(aborted).toBe(false);
+    const response = await slow;
+    expect(aborted).toBe(true);
+    // No last value for the unit: the unreadable pointer is a 503 without the offline header.
+    expect(response.status).toBe(503);
+    expect(response.headers.get(router.OFFLINE_SECTION_HEADER)).toBeNull();
+    expect(Date.now() - startedAt).toBeLessThan(10_000);
+    // Only Ticino (not one of the 20 units) reached its own origin.
+    expect(originCalls().map((call) => call.url.hostname)).toEqual(['origin-ticino-it.frontaliereticino.ch']);
+  }, 15_000);
+});
+
 describe('switch off parity pieces', () => {
-  it('is off in the shipped code and sends nothing to /edge/shard-mirror/', async () => {
+  it('is on in the shipped code; at false (the seam) it sends nothing to /edge/shard-mirror/', async () => {
     router.setShardMirrorEnabledForTests();
-    expect(router.SHARD_MIRROR_ENABLED).toBe(false);
-    expect(router.isShardMirrorEnabled()).toBe(false);
+    expect(router.SHARD_MIRROR_ENABLED).toBe(true);
+    expect(router.isShardMirrorEnabled()).toBe(true);
+    router.setShardMirrorEnabledForTests(false);
     goLive('uri-it');
     put('uri-it', 'cerca-lavoro-uri/index.html');
     const response = await get('/cerca-lavoro-uri/');
@@ -845,6 +913,16 @@ describe('identity recoveries on a 200 served from R2', () => {
 });
 
 describe('watchdog and purge consumers', () => {
+  it('mirror on with every pointer absent: the status-0 503 stays planned, as before the switch', async () => {
+    router.setShardMirrorEnabledForTests(true);
+    const states = await router.readShardMirrorPublicPointers((href: string) => fetch(href));
+    expect([...states.values()].every((state: string) => state === 'off')).toBe(true);
+    expect(isPlannedOfflineSection503({ url: `${APEX}/cerca-lavoro-uri/`, status: 503, originResponseStatus: 0 }, DURING.getTime(), states)).toBe(true);
+    const total = { url: 'frontaliereticino.ch/cerca-lavoro-uri/', status: 503, count: 40 };
+    const hourly = [{ ...total, count: 20, originResponseStatus: 0 }];
+    expect(partitionOverThreshold([total], hourly, true, DURING.getTime(), states).plannedOffline).toEqual([total]);
+  });
+
   const row = (extra: Record<string, unknown> = {}) => ({
     url: `${APEX}/cerca-lavoro-uri/`, status: 503, originResponseStatus: 0, ...extra,
   });

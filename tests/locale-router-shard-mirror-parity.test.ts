@@ -27,12 +27,13 @@ afterEach(() => {
 });
 
 describe('shard mirror switch', () => {
-  it('ships off', () => {
-    expect(router.SHARD_MIRROR_ENABLED).toBe(false);
-    expect(router.isShardMirrorEnabled()).toBe(false);
+  it('ships on', () => {
+    expect(router.SHARD_MIRROR_ENABLED).toBe(true);
+    expect(router.isShardMirrorEnabled()).toBe(true);
   });
 
-  it('off: every status, header, body and subrequest equals the cutoff Worker, with no mirror request', async () => {
+  it('off (seam at false): every status, header, body and subrequest equals the cutoff Worker, with no mirror request', async () => {
+    router.setShardMirrorEnabledForTests(false);
     const records = await collectParity(router);
     expect(records).toHaveLength(golden.length);
     expect(records.every((record: any) => record.mirrorFetches === 0)).toBe(true);
@@ -40,9 +41,9 @@ describe('shard mirror switch', () => {
   }, 120_000);
 
   it.each(['absent', 'off'])(
-    'on with every pointer %s: same status, redirect, retry and subrequests; only the pointer reads are added',
+    'on (production default) with every pointer %s: same status, redirect, retry and subrequests; only the pointer reads are added',
     async (pointerMode) => {
-      router.setShardMirrorEnabledForTests(true);
+      expect(router.isShardMirrorEnabled()).toBe(true);
       const records = await collectParity(router, { pointerMode });
       expect(records).toHaveLength(golden.length);
       records.forEach((record: any, index: number) => {
