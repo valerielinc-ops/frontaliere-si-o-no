@@ -1,87 +1,82 @@
 {
   "families": {
     "articoli-frontaliere": {
-      "consecutiveBelowRuns": 12,
+      "consecutiveBelowRuns": 13,
       "measureVersion": "query-segmented-7cbc90b9e069:operator",
-      "lastCtr": 0.017125080390661223,
-      "lastCtrAllQueries": 0.017121495327102804,
+      "lastCtr": 0.016041204486572862,
+      "lastCtrAllQueries": 0.016040457944215197,
       "lastExcludedSegments": {
         "operator": {
-          "impressions": 14,
+          "impressions": 3,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
             {
+              "query": "site:t.me/s/* (crime or kniv or drugs or bomb) and (geneva and 2026)",
+              "impressions": 2,
+              "clicks": 0
+            },
+            {
               "query": "site:frontaliereticino.ch",
-              "impressions": 12,
-              "clicks": 0
-            },
-            {
-              "query": "\"foie gras\" svizzera after:2026-10-19",
-              "impressions": 1,
-              "clicks": 0
-            },
-            {
-              "query": "\"romagna riviera\" -site:bsky.app -site:tiktok.com -site:instagram.com -site:youtube.com -site:x.com -site:twitter.com -site:facebook.com -site:reddit.com -site:linkedin.com -site:threads.com",
               "impressions": 1,
               "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 10.47544906597269,
+      "lastPosition": 10.48426131339301,
       "lastTargetCtr": 0.03,
       "lastBelowCurvePages": [
         {
           "path": "/articoli-frontaliere/confine-italia-svizzera-6-regole-doganali/",
-          "impressions": 2087,
-          "position": 8.623382846190704,
-          "ctr": 0.0081,
-          "expectedCtr": 0.0295,
-          "lostClicks": 44.6
+          "impressions": 2417,
+          "position": 8.291270169631776,
+          "ctr": 0.012,
+          "expectedCtr": 0.0308,
+          "lostClicks": 45.5
         },
         {
           "path": "/articoli-frontaliere/vivere-svizzera-vs-italia-frontaliere/",
-          "impressions": 969,
-          "position": 4.831785345717234,
-          "ctr": 0.0155,
-          "expectedCtr": 0.0587,
-          "lostClicks": 41.9
+          "impressions": 951,
+          "position": 4.519453207150368,
+          "ctr": 0.0179,
+          "expectedCtr": 0.0637,
+          "lostClicks": 43.6
         },
         {
           "path": "/articoli-frontaliere/fine-scuole-ticino-2026/",
-          "impressions": 1370,
-          "position": 9.532116788321169,
+          "impressions": 1443,
+          "position": 8.675675675675675,
           "ctr": 0,
-          "expectedCtr": 0.0264,
-          "lostClicks": 36.2
+          "expectedCtr": 0.0293,
+          "lostClicks": 42.3
         },
         {
-          "path": "/articoli-frontaliere/multe-stradali-svizzere/",
-          "impressions": 1150,
-          "position": 7.3252173913043475,
-          "ctr": 0.0096,
-          "expectedCtr": 0.0354,
-          "lostClicks": 29.7
+          "path": "/articoli-frontaliere/vivere-campione-italia-frontaliere-ticino/",
+          "impressions": 918,
+          "position": 4.434640522875817,
+          "ctr": 0.0316,
+          "expectedCtr": 0.065,
+          "lostClicks": 30.7
         },
         {
           "path": "/articoli-frontaliere/quanto-costa-vivere-a-lugano-da-frontaliere-analisi-costi-2026/",
-          "impressions": 555,
-          "position": 4.852252252252253,
-          "ctr": 0.0108,
-          "expectedCtr": 0.0584,
+          "impressions": 579,
+          "position": 5.006908462867012,
+          "ctr": 0.0104,
+          "expectedCtr": 0.0559,
           "lostClicks": 26.4
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "guida-frontaliere": {
-      "consecutiveBelowRuns": 12,
+      "consecutiveBelowRuns": 13,
       "measureVersion": "query-segmented-7cbc90b9e069:operator",
-      "lastCtr": 0.015937058704861812,
-      "lastCtrAllQueries": 0.015937058704861812,
+      "lastCtr": 0.012056737588652482,
+      "lastCtrAllQueries": 0.012056737588652482,
       "lastExcludedSegments": {
         "operator": {
           "impressions": 0,
@@ -90,59 +85,59 @@
           "topQueries": []
         }
       },
-      "lastPosition": 9.994956626992133,
+      "lastPosition": 10.570567375886524,
       "lastTargetCtr": 0.035,
       "lastBelowCurvePages": [
         {
           "path": "/guida-frontaliere/imposta-alla-fonte-ticino-tabelle-a-b-c-h/",
-          "impressions": 1305,
-          "position": 5.6865900383141765,
-          "ctr": 0.013,
-          "expectedCtr": 0.0478,
-          "lostClicks": 45.3
+          "impressions": 1916,
+          "position": 5.710855949895616,
+          "ctr": 0.0099,
+          "expectedCtr": 0.0475,
+          "lostClicks": 72
         },
         {
           "path": "/guida-frontaliere/tassa-salute-frontalieri/",
-          "impressions": 797,
-          "position": 5.888331242158093,
-          "ctr": 0.0213,
-          "expectedCtr": 0.0453,
-          "lostClicks": 19.1
-        },
-        {
-          "path": "/fr/guide-frontalier/carte-frontiere/",
-          "impressions": 365,
-          "position": 7.917808219178082,
-          "ctr": 0.011,
-          "expectedCtr": 0.0324,
-          "lostClicks": 7.8
+          "impressions": 721,
+          "position": 5.690707350901525,
+          "ctr": 0.0222,
+          "expectedCtr": 0.0477,
+          "lostClicks": 18.4
         },
         {
           "path": "/guida-frontaliere/mappa-confine/",
-          "impressions": 186,
-          "position": 7.306451612903226,
+          "impressions": 274,
+          "position": 7.186131386861314,
           "ctr": 0,
-          "expectedCtr": 0.0355,
-          "lostClicks": 6.6
+          "expectedCtr": 0.0361,
+          "lostClicks": 9.9
         },
         {
-          "path": "/guida-frontaliere/nuovo-vs-vecchio-frontaliere-differenze-fiscali/",
-          "impressions": 164,
-          "position": 9.548780487804878,
-          "ctr": 0.0061,
-          "expectedCtr": 0.0264,
-          "lostClicks": 3.3
+          "path": "/guida-frontaliere/sposato-o-single-impatto-tasse-frontaliere/",
+          "impressions": 128,
+          "position": 5.046875,
+          "ctr": 0.0078,
+          "expectedCtr": 0.0554,
+          "lostClicks": 6.1
+        },
+        {
+          "path": "/fr/guide-frontalier/carte-frontiere/",
+          "impressions": 246,
+          "position": 8.044715447154472,
+          "ctr": 0.0081,
+          "expectedCtr": 0.0318,
+          "lostClicks": 5.8
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "tasse-e-pensione": {
-      "consecutiveBelowRuns": 1,
+      "consecutiveBelowRuns": 2,
       "measureVersion": "query-segmented-7cbc90b9e069:operator",
-      "lastCtr": 0.024366150806717154,
-      "lastCtrAllQueries": 0.024366150806717154,
+      "lastCtr": 0.01780693533270853,
+      "lastCtrAllQueries": 0.01780693533270853,
       "lastExcludedSegments": {
         "operator": {
           "impressions": 1,
@@ -157,170 +152,247 @@
           ]
         }
       },
-      "lastPosition": 7.987158379980244,
+      "lastPosition": 9.151202749140893,
       "lastTargetCtr": 0.03,
       "lastBelowCurvePages": [
         {
           "path": "/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026/",
-          "impressions": 906,
-          "position": 5.967991169977925,
-          "ctr": 0.0143,
-          "expectedCtr": 0.0444,
-          "lostClicks": 27.2
+          "impressions": 946,
+          "position": 6.464059196617336,
+          "ctr": 0.0074,
+          "expectedCtr": 0.0408,
+          "lostClicks": 31.6
+        },
+        {
+          "path": "/tasse-e-pensione/calcola-previdenza/",
+          "impressions": 643,
+          "position": 7.009331259720062,
+          "ctr": 0.0171,
+          "expectedCtr": 0.037,
+          "lostClicks": 12.8
         },
         {
           "path": "/tasse-e-pensione/ristorni-fiscali/",
-          "impressions": 299,
-          "position": 4.745819397993311,
-          "ctr": 0.0334,
-          "expectedCtr": 0.0601,
-          "lostClicks": 8
+          "impressions": 347,
+          "position": 5.155619596541786,
+          "ctr": 0.0317,
+          "expectedCtr": 0.0541,
+          "lostClicks": 7.8
         },
         {
           "path": "/tasse-e-pensione/dichiarazione-redditi-svizzera/",
-          "impressions": 66,
-          "position": 11.227272727272727,
+          "impressions": 63,
+          "position": 8.46031746031746,
           "ctr": 0,
-          "expectedCtr": 0.0213,
-          "lostClicks": 1.4
+          "expectedCtr": 0.0302,
+          "lostClicks": 1.9
         },
         {
           "path": "/de/steuern-und-vorsorge/tessin-feiertage/",
-          "impressions": 56,
-          "position": 10.732142857142858,
+          "impressions": 27,
+          "position": 13.88888888888889,
           "ctr": 0,
-          "expectedCtr": 0.0228,
-          "lostClicks": 1.3
-        },
-        {
-          "path": "/fr/impots-et-retraite/baremes-impot-a-la-source-tessin-2026/",
-          "impressions": 6,
-          "position": 5,
-          "ctr": 0,
-          "expectedCtr": 0.056,
-          "lostClicks": 0.3
+          "expectedCtr": 0.0152,
+          "lostClicks": 0.4
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "cerca-lavoro-ticino": {
       "consecutiveBelowRuns": 0,
       "measureVersion": "query-segmented-7cbc90b9e069:operator+promo",
-      "lastCtr": 0.06448450672666672,
-      "lastCtrAllQueries": 0.06446196184523532,
+      "lastCtr": 0.06430083893966604,
+      "lastCtrAllQueries": 0.0642741697845324,
       "lastExcludedSegments": {
         "operator": {
-          "impressions": 64,
+          "impressions": 39,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
             {
               "query": "\"das\" \"assicurazioni\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\"",
-              "impressions": 49,
+              "impressions": 24,
               "clicks": 0
             },
             {
               "query": "\"rivopharm sa\" site:ch",
-              "impressions": 6,
+              "impressions": 9,
               "clicks": 0
             },
             {
               "query": "\"das\" \"clienti\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\"",
-              "impressions": 3,
+              "impressions": 2,
               "clicks": 0
             }
           ]
         },
         "promo": {
-          "impressions": 30,
+          "impressions": 35,
           "clicks": 2,
-          "ctr": 0.0667,
+          "ctr": 0.0571,
           "topQueries": [
             {
-              "query": "lidl ascona orari",
-              "impressions": 5,
-              "clicks": 0
-            },
-            {
               "query": "offre voyage last minute",
-              "impressions": 5,
+              "impressions": 7,
               "clicks": 0
             },
             {
-              "query": "quali servizi di assistenza linguistica offre il network hirslanden?",
-              "impressions": 4,
+              "query": "lidl ascona orari",
+              "impressions": 3,
+              "clicks": 0
+            },
+            {
+              "query": "offre last minute",
+              "impressions": 3,
               "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 8.618956036261448,
-      "lastTargetCtr": 0.0484196484021249,
+      "lastPosition": 8.698714340596997,
+      "lastTargetCtr": 0.047896433925683705,
       "lastBelowCurvePages": [
         {
           "path": "/cerca-lavoro-ticino/foglio-ufficiale-offerte-di-lavoro-ticino/",
-          "impressions": 1860,
-          "position": 6.796774193548387,
-          "ctr": 0.014,
-          "expectedCtr": 0.0384,
-          "lostClicks": 45.5
+          "impressions": 2083,
+          "position": 6.931829092654825,
+          "ctr": 0.0062,
+          "expectedCtr": 0.0375,
+          "lostClicks": 65.1
         },
         {
           "path": "/cerca-lavoro-ticino/azienda-lis-lugano-istituti-sociali/",
-          "impressions": 505,
-          "position": 7.3900990099009904,
-          "ctr": 0,
-          "expectedCtr": 0.035,
-          "lostClicks": 17.7
+          "impressions": 463,
+          "position": 7.967602591792657,
+          "ctr": 0.0022,
+          "expectedCtr": 0.0322,
+          "lostClicks": 13.9
         },
         {
-          "path": "/cerca-lavoro-ticino/posizione-post-doc-usi-universita-della-svizzera-italiana-lugano/",
-          "impressions": 285,
-          "position": 4.435087719298245,
-          "ctr": 0.0105,
-          "expectedCtr": 0.065,
-          "lostClicks": 15.5
+          "path": "/cerca-lavoro-ticino/due-infermieri-e-del-servizio-di-medicina-del-lavoro-eoc-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefpsg/",
+          "impressions": 318,
+          "position": 5.154088050314465,
+          "ctr": 0.0157,
+          "expectedCtr": 0.0542,
+          "lostClicks": 12.2
         },
         {
-          "path": "/en/find-jobs-ticino/auxiliary-construction-technology-job-ticino-sa-lugano-bd6d876f/",
-          "impressions": 741,
-          "position": 9.759784075573549,
-          "ctr": 0.0054,
-          "expectedCtr": 0.0257,
-          "lostClicks": 15.1
+          "path": "/de/jobs-im-tessin/apprendistato-come-impiegata-o-in-logistik-afc-distribuzione-recapito-misto-lettere-e-pacchi-la-posta-svizzera-grancia/",
+          "impressions": 189,
+          "position": 3.4285714285714284,
+          "ctr": 0.0317,
+          "expectedCtr": 0.0914,
+          "lostClicks": 11.3
         },
         {
-          "path": "/cerca-lavoro-ticino/azienda-lidl/",
-          "impressions": 477,
-          "position": 7.888888888888889,
-          "ctr": 0.0063,
-          "expectedCtr": 0.0326,
-          "lostClicks": 12.5
+          "path": "/en/find-jobs-ticino/apprendistato-come-addetta-o-in-logistics-cfp-la-posta-svizzera-cadenazzo/",
+          "impressions": 150,
+          "position": 3.66,
+          "ctr": 0.0133,
+          "expectedCtr": 0.0836,
+          "lostClicks": 10.5
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "cerca-lavoro-svizzera": {
-      "consecutiveBelowRuns": 1,
+      "consecutiveBelowRuns": 2,
       "measureVersion": "query-segmented-7cbc90b9e069:operator+promo",
-      "lastCtr": 0.06167628160030017,
-      "lastCtrAllQueries": 0.061647367680840094,
+      "lastCtr": 0.0615305730034611,
+      "lastCtrAllQueries": 0.06152268649064342,
       "lastExcludedSegments": {
         "operator": {
-          "impressions": 1,
+          "impressions": 0,
+          "clicks": 0,
+          "ctr": null,
+          "topQueries": []
+        },
+        "promo": {
+          "impressions": 4,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
             {
-              "query": "\"das\" \"assicurazione\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\"",
+              "query": "ce qualche offerta",
+              "impressions": 1,
+              "clicks": 0
+            },
+            {
+              "query": "manor volantino",
+              "impressions": 1,
+              "clicks": 0
+            },
+            {
+              "query": "offerta counseling",
               "impressions": 1,
               "clicks": 0
             }
           ]
+        }
+      },
+      "lastPosition": 12.386275263855062,
+      "lastTargetCtr": 0.06981113147887023,
+      "lastBelowCurvePages": [
+        {
+          "path": "/cerca-lavoro-svizzera/ricerca-concorso-mendrisio/",
+          "impressions": 351,
+          "position": 6.908831908831909,
+          "ctr": 0.0057,
+          "expectedCtr": 0.0376,
+          "lostClicks": 11.2
+        },
+        {
+          "path": "/cerca-lavoro-svizzera/ricerca-concorso-bellinzona/",
+          "impressions": 578,
+          "position": 10.193771626297577,
+          "ctr": 0.0104,
+          "expectedCtr": 0.0244,
+          "lostClicks": 8.1
+        },
+        {
+          "path": "/en/find-jobs-switzerland/search-roche-basel/",
+          "impressions": 468,
+          "position": 17.77991452991453,
+          "ctr": 0,
+          "expectedCtr": 0.0102,
+          "lostClicks": 4.8
+        },
+        {
+          "path": "/cerca-lavoro-svizzera/ricerca-student-fribourg/",
+          "impressions": 60,
+          "position": 3.55,
+          "ctr": 0.0167,
+          "expectedCtr": 0.0873,
+          "lostClicks": 4.2
+        },
+        {
+          "path": "/cerca-lavoro-svizzera/ricerca-concorso-lugano/",
+          "impressions": 443,
+          "position": 13.302483069977427,
+          "ctr": 0.009,
+          "expectedCtr": 0.0164,
+          "lostClicks": 3.3
+        }
+      ],
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
+      "lastError": null
+    },
+    "cerca-lavoro-grigioni": {
+      "consecutiveBelowRuns": 0,
+      "measureVersion": "query-segmented-7cbc90b9e069:operator+promo",
+      "lastCtr": 0.05160589393630746,
+      "lastCtrAllQueries": 0.05157437567861021,
+      "lastExcludedSegments": {
+        "operator": {
+          "impressions": 0,
+          "clicks": 0,
+          "ctr": null,
+          "topQueries": []
         },
         "promo": {
           "impressions": 13,
@@ -328,168 +400,90 @@
           "ctr": 0,
           "topQueries": [
             {
-              "query": "offerta counseling",
-              "impressions": 6,
+              "query": "lidl st moritz orari",
+              "impressions": 8,
               "clicks": 0
             },
             {
-              "query": "offerta fielmann",
-              "impressions": 2,
+              "query": "coop samedan orari",
+              "impressions": 1,
               "clicks": 0
             },
             {
-              "query": "bcg offre servizi di assistenza all'infanzia ai collaboratori in svizzera?",
+              "query": "evaluate the retail & wholesale trade company denner on online exclusive offers",
               "impressions": 1,
               "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 13.14661601238216,
-      "lastTargetCtr": 0.06398692134515266,
-      "lastBelowCurvePages": [
-        {
-          "path": "/cerca-lavoro-svizzera/ricerca-concorso-mendrisio/",
-          "impressions": 403,
-          "position": 6.80893300248139,
-          "ctr": 0.0124,
-          "expectedCtr": 0.0383,
-          "lostClicks": 10.4
-        },
-        {
-          "path": "/cerca-lavoro-svizzera/ricerca-concorso-bellinzona/",
-          "impressions": 521,
-          "position": 10.15355086372361,
-          "ctr": 0.0077,
-          "expectedCtr": 0.0245,
-          "lostClicks": 8.8
-        },
-        {
-          "path": "/cerca-lavoro-svizzera/ricerca-rapelli-stabio/",
-          "impressions": 108,
-          "position": 6.5092592592592595,
-          "ctr": 0.0093,
-          "expectedCtr": 0.0404,
-          "lostClicks": 3.4
-        },
-        {
-          "path": "/en/find-jobs-switzerland/search-software-developer-sap-commerce-cloud-java-80-interdiscount/",
-          "impressions": 34,
-          "position": 3.735294117647059,
-          "ctr": 0,
-          "expectedCtr": 0.081,
-          "lostClicks": 2.8
-        },
-        {
-          "path": "/cerca-lavoro-svizzera/ricerca-student-fribourg/",
-          "impressions": 31,
-          "position": 3.6129032258064515,
-          "ctr": 0,
-          "expectedCtr": 0.0852,
-          "lostClicks": 2.6
-        }
-      ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
-      "lastError": null
-    },
-    "cerca-lavoro-grigioni": {
-      "consecutiveBelowRuns": 0,
-      "measureVersion": "query-segmented-7cbc90b9e069:operator+promo",
-      "lastCtr": 0.05254803675856307,
-      "lastCtrAllQueries": 0.05252609603340292,
-      "lastExcludedSegments": {
-        "operator": {
-          "impressions": 0,
-          "clicks": 0,
-          "ctr": null,
-          "topQueries": []
-        },
-        "promo": {
-          "impressions": 23,
-          "clicks": 0,
-          "ctr": 0,
-          "topQueries": [
-            {
-              "query": "lidl st moritz orari",
-              "impressions": 12,
-              "clicks": 0
-            },
-            {
-              "query": "evaluate the retail & wholesale trade company denner on online exclusive offers",
-              "impressions": 3,
-              "clicks": 0
-            },
-            {
-              "query": "läderach landquart outlet",
-              "impressions": 2,
-              "clicks": 0
-            }
-          ]
-        }
-      },
-      "lastPosition": 13.205680868838764,
-      "lastTargetCtr": 0.02322409356725146,
+      "lastPosition": 12.696136348203979,
+      "lastTargetCtr": 0.02465081822502886,
       "lastBelowCurvePages": [
         {
           "path": "/cerca-lavoro-grigioni/installatore-idraulico-e-o-termoidraulico-100-caotec-sa-brusio/",
-          "impressions": 144,
-          "position": 3.1944444444444446,
-          "ctr": 0.0139,
-          "expectedCtr": 0.0994,
-          "lostClicks": 12.3
+          "impressions": 207,
+          "position": 3.4879227053140096,
+          "ctr": 0.0386,
+          "expectedCtr": 0.0894,
+          "lostClicks": 10.5
         },
         {
-          "path": "/cerca-lavoro-grigioni/medico-di-famiglia-specialista-fmh-in-medicina-interna-generale-csvp-poschiavo-poschiavo/",
-          "impressions": 123,
-          "position": 7.780487804878049,
+          "path": "/fr/trouver-emploi-grisons/mecanicien-ne-d-exploitation-100-davos-klosters-bergbahnen-ag-davos/",
+          "impressions": 127,
+          "position": 5,
           "ctr": 0,
-          "expectedCtr": 0.0331,
-          "lostClicks": 4.1
+          "expectedCtr": 0.056,
+          "lostClicks": 7.1
+        },
+        {
+          "path": "/de/jobs-in-graubunden/reservations-agent-m-w-d-kulm-hotel-st-moritz-st-moritz-754/",
+          "impressions": 56,
+          "position": 3.3214285714285716,
+          "ctr": 0,
+          "expectedCtr": 0.0951,
+          "lostClicks": 5.3
         },
         {
           "path": "/cerca-lavoro-grigioni/parrucchiera-parrucchiere-kantonsspital-graubunden-chur/",
-          "impressions": 560,
-          "position": 63.47857142857143,
+          "impressions": 672,
+          "position": 67.39434523809524,
           "ctr": 0,
           "expectedCtr": 0.006,
-          "lostClicks": 3.4
+          "lostClicks": 4
         },
         {
-          "path": "/en/find-jobs-graubunden/company-badrutt-s-palace-hotel-st-moritz/",
-          "impressions": 74,
-          "position": 7.621621621621622,
-          "ctr": 0,
-          "expectedCtr": 0.0339,
-          "lostClicks": 2.5
-        },
-        {
-          "path": "/cerca-lavoro-grigioni/addetto-a-alle-pulizie-in-hotel-hotel-7132-vals-03544841/",
-          "impressions": 39,
-          "position": 5.230769230769231,
-          "ctr": 0,
-          "expectedCtr": 0.0532,
-          "lostClicks": 2.1
+          "path": "/fr/trouver-emploi-grisons/vendeur-euse-specialise-e-au-rayon-fromagerie-genossenschaft-migros-ostschweiz-chur/",
+          "impressions": 73,
+          "position": 4,
+          "ctr": 0.0274,
+          "expectedCtr": 0.072,
+          "lostClicks": 3.3
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "cerca-lavoro-zurigo": {
       "consecutiveBelowRuns": 0,
       "measureVersion": "query-segmented-7cbc90b9e069:operator+promo",
-      "lastCtr": 0.04042758855973162,
-      "lastCtrAllQueries": 0.040388548057259714,
+      "lastCtr": 0.04487861495309024,
+      "lastCtrAllQueries": 0.04482875223419158,
       "lastExcludedSegments": {
         "operator": {
-          "impressions": 4,
+          "impressions": 6,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
             {
               "query": "site:frontaliereticino.ch",
               "impressions": 3,
+              "clicks": 0
+            },
+            {
+              "query": "limmattalbahn site:ch",
+              "impressions": 2,
               "clicks": 0
             },
             {
@@ -500,46 +494,38 @@
           ]
         },
         "promo": {
-          "impressions": 61,
+          "impressions": 74,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
             {
-              "query": "offerta counseling",
-              "impressions": 34,
-              "clicks": 0
-            },
-            {
               "query": "evaluate the retail & wholesale trade company denner on online exclusive offers",
-              "impressions": 17,
+              "impressions": 20,
               "clicks": 0
             },
             {
-              "query": "migros hittnau öffnungszeiten",
-              "impressions": 2,
+              "query": "offerta counseling",
+              "impressions": 19,
+              "clicks": 0
+            },
+            {
+              "query": "fielmann offre",
+              "impressions": 6,
               "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 12.274122931710924,
-      "lastTargetCtr": 0.03358219252857224,
+      "lastPosition": 11.551842537963052,
+      "lastTargetCtr": 0.03702693974272173,
       "lastBelowCurvePages": [
         {
-          "path": "/de/jobs-in-zurich/quereinstieg-zugverkehrsleiter-in-ffs-officine-ferrovie-federali-zurich-flughafen-oder-rangierbahnhof-limmattal/",
-          "impressions": 75,
-          "position": 3,
+          "path": "/de/jobs-in-zurich/schulassistenz-im-bereich-isr-schule-nordstern-stadt-zurich-zurich/",
+          "impressions": 57,
+          "position": 2.754385964912281,
           "ctr": 0,
-          "expectedCtr": 0.106,
-          "lostClicks": 8
-        },
-        {
-          "path": "/fr/trouver-emploi-zurich/mercredis-d-assistance-scolaire-probstei-scolaire-stadt-zurich-zurich/",
-          "impressions": 89,
-          "position": 2,
-          "ctr": 0.0787,
-          "expectedCtr": 0.155,
-          "lostClicks": 6.8
+          "expectedCtr": 0.118,
+          "lostClicks": 6.7
         },
         {
           "path": "/cerca-lavoro-zurigo/cura-della-casa-assistenza-1-anno-limitato-stadt-zurich-zurich/",
@@ -550,125 +536,122 @@
           "lostClicks": 6.4
         },
         {
-          "path": "/en/find-jobs-zurich/funeral-services-generalist-stadt-zurich-zurich/",
-          "impressions": 45,
-          "position": 2,
-          "ctr": 0.0222,
-          "expectedCtr": 0.155,
-          "lostClicks": 6
+          "path": "/de/jobs-in-zurich/verkaufsberater-in-interdiscount-affoltern-am-albis/",
+          "impressions": 269,
+          "position": 11.17100371747212,
+          "ctr": 0,
+          "expectedCtr": 0.0215,
+          "lostClicks": 5.8
         },
         {
-          "path": "/en/find-jobs-zurich/three-doctoral-positions-in-history-and-theory-of-urban-design-and-architecture-eth-zurich/",
-          "impressions": 146,
-          "position": 7.472602739726027,
+          "path": "/de/jobs-in-zurich/dipl-pflegefachperson-fur-die-onkologischen-ambulatorien-befristet-stadtspital-zuerich/",
+          "impressions": 75,
+          "position": 4.453333333333333,
           "ctr": 0,
-          "expectedCtr": 0.0346,
-          "lostClicks": 5.1
+          "expectedCtr": 0.0647,
+          "lostClicks": 4.9
+        },
+        {
+          "path": "/cerca-lavoro-zurigo/werkstudent-im-bereich-life-m-w-d-befristet-per-mindestens-1-jahr-zurich-insurance-zurich/",
+          "impressions": 63,
+          "position": 3.0317460317460316,
+          "ctr": 0.0317,
+          "expectedCtr": 0.1049,
+          "lostClicks": 4.6
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "cerca-lavoro-vallese": {
       "consecutiveBelowRuns": 0,
       "measureVersion": "query-segmented-7cbc90b9e069:operator+promo",
-      "lastCtr": 0.05061172668513389,
-      "lastCtrAllQueries": 0.0505883710198431,
+      "lastCtr": 0.0515664106326055,
+      "lastCtrAllQueries": 0.05153972224618304,
       "lastExcludedSegments": {
         "operator": {
-          "impressions": 6,
+          "impressions": 0,
           "clicks": 0,
-          "ctr": 0,
-          "topQueries": [
-            {
-              "query": "\"das\" \"assicurazione\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\"",
-              "impressions": 3,
-              "clicks": 0
-            },
-            {
-              "query": "site:frontaliereticino.ch",
-              "impressions": 3,
-              "clicks": 0
-            }
-          ]
+          "ctr": null,
+          "topQueries": []
         },
         "promo": {
-          "impressions": 3,
+          "impressions": 12,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
             {
-              "query": "coop leukerbad horaire",
-              "impressions": 1,
+              "query": "offre afflelou",
+              "impressions": 3,
               "clicks": 0
             },
             {
-              "query": "offerta fielmann",
-              "impressions": 1,
+              "query": "offre afflelou suisse",
+              "impressions": 3,
               "clicks": 0
             },
             {
-              "query": "offre jouets",
-              "impressions": 1,
+              "query": "fielmann offerta",
+              "impressions": 2,
               "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 8.259810710987995,
-      "lastTargetCtr": 0.03839133887349955,
+      "lastPosition": 8.372745318028825,
+      "lastTargetCtr": 0.03783118322257703,
       "lastBelowCurvePages": [
         {
-          "path": "/fr/trouver-emploi-valais/apprentissage-de-logisticienne-logisticien-cfc-distribution-mixte-valais-francophone-la-poste-suisse-martigny/",
-          "impressions": 829,
-          "position": 6.668275030156815,
-          "ctr": 0.0145,
-          "expectedCtr": 0.0393,
-          "lostClicks": 20.6
-        },
-        {
           "path": "/fr/trouver-emploi-valais/un-coordinateur-ou-une-coordinatrice-protection-de-la-population-remplacant-ou-remplacante/",
-          "impressions": 177,
-          "position": 2.847457627118644,
-          "ctr": 0.0452,
-          "expectedCtr": 0.1135,
-          "lostClicks": 12.1
+          "impressions": 432,
+          "position": 2.9837962962962963,
+          "ctr": 0.0417,
+          "expectedCtr": 0.1068,
+          "lostClicks": 28.1
         },
         {
-          "path": "/fr/trouver-emploi-valais/conducteur-de-travaux-batiment-genie-civil-h-f-d-das-team-ag-sion-ee6b78d2/",
-          "impressions": 108,
-          "position": 7.425925925925926,
+          "path": "/fr/trouver-emploi-valais/apprenti-e-opticien-ne-alain-afflelou-optique-martigny-martigny-ad5eee23/",
+          "impressions": 138,
+          "position": 6.2898550724637685,
           "ctr": 0,
-          "expectedCtr": 0.0349,
-          "lostClicks": 3.8
+          "expectedCtr": 0.042,
+          "lostClicks": 5.8
         },
         {
-          "path": "/en/find-jobs-valais/cook-kitchen-m-f-d-coop-genossenschaft-conthey/",
-          "impressions": 95,
-          "position": 3.7157894736842105,
-          "ctr": 0.0421,
-          "expectedCtr": 0.0817,
-          "lostClicks": 3.8
+          "path": "/fr/trouver-emploi-valais/vendeur-avec-responsabilite-de-quart-h-f-d-80-100-lidl-svizzera-brig/",
+          "impressions": 206,
+          "position": 8.970873786407767,
+          "ctr": 0.0049,
+          "expectedCtr": 0.0281,
+          "lostClicks": 4.8
         },
         {
-          "path": "/de/jobs-im-wallis/quereinstieg-kundenberater-in-im-contact-center-ffs-officine-ferrovie-federali-brig/",
-          "impressions": 34,
-          "position": 3,
+          "path": "/fr/trouver-emploi-valais/agent-e-d-entretien-cdi-20-topnet-sa-verbier-15eccfa9/",
+          "impressions": 145,
+          "position": 6.786206896551724,
+          "ctr": 0.0069,
+          "expectedCtr": 0.0385,
+          "lostClicks": 4.6
+        },
+        {
+          "path": "/cerca-lavoro-vallese/supporto-it-100-hopital-du-valais-sion/",
+          "impressions": 15,
+          "position": 1.2666666666666666,
           "ctr": 0,
-          "expectedCtr": 0.106,
-          "lostClicks": 3.6
+          "expectedCtr": 0.2731,
+          "lostClicks": 4.1
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "prezzi-benzina": {
       "consecutiveBelowRuns": 0,
       "measureVersion": "query-segmented-7cbc90b9e069:operator",
-      "lastCtr": 0.012546386287329916,
-      "lastCtrAllQueries": 0.012546386287329916,
+      "lastCtr": 0.014492753623188406,
+      "lastCtrAllQueries": 0.014492753623188406,
       "lastExcludedSegments": {
         "operator": {
           "impressions": 0,
@@ -677,59 +660,59 @@
           "topQueries": []
         }
       },
-      "lastPosition": 7.720887082523414,
-      "lastTargetCtr": 0.009450944778229367,
+      "lastPosition": 8.103331451157539,
+      "lastTargetCtr": 0.008939028797289666,
       "lastBelowCurvePages": [
         {
           "path": "/prezzi-benzina/italia/livigno/oggi/",
-          "impressions": 4604,
-          "position": 5.245655951346655,
-          "ctr": 0.0087,
-          "expectedCtr": 0.0531,
-          "lostClicks": 204.3
+          "impressions": 4093,
+          "position": 4.922795015880772,
+          "ctr": 0.012,
+          "expectedCtr": 0.0572,
+          "lostClicks": 185.3
         },
         {
           "path": "/prezzi-benzina/oggi/",
-          "impressions": 1731,
-          "position": 7.914500288850376,
-          "ctr": 0.0046,
-          "expectedCtr": 0.0324,
-          "lostClicks": 48.1
+          "impressions": 1426,
+          "position": 7.945301542776998,
+          "ctr": 0.007,
+          "expectedCtr": 0.0323,
+          "lostClicks": 36
         },
         {
           "path": "/en/gasoline-price-switzerland/italy/como/today/",
-          "impressions": 556,
-          "position": 6.386690647482014,
+          "impressions": 625,
+          "position": 6.6576,
           "ctr": 0,
-          "expectedCtr": 0.0413,
-          "lostClicks": 23
+          "expectedCtr": 0.0394,
+          "lostClicks": 24.6
         },
         {
           "path": "/prezzi-benzina/lugano/oggi/",
-          "impressions": 379,
-          "position": 8.32981530343008,
-          "ctr": 0.0026,
-          "expectedCtr": 0.0307,
-          "lostClicks": 10.6
+          "impressions": 549,
+          "position": 9.681238615664846,
+          "ctr": 0,
+          "expectedCtr": 0.026,
+          "lostClicks": 14.3
         },
         {
-          "path": "/prezzi-benzina/lugano/stazioni/coop-via-cantonale/",
-          "impressions": 226,
-          "position": 6.814159292035399,
-          "ctr": 0.0088,
-          "expectedCtr": 0.0383,
-          "lostClicks": 6.7
+          "path": "/prezzi-benzina/bellinzona/oggi/",
+          "impressions": 575,
+          "position": 7.4226086956521735,
+          "ctr": 0.0174,
+          "expectedCtr": 0.0349,
+          "lostClicks": 10.1
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "prezzi-diesel": {
       "consecutiveBelowRuns": 0,
       "measureVersion": "query-segmented-7cbc90b9e069:operator",
-      "lastCtr": 0.00944822373393802,
-      "lastCtrAllQueries": 0.009446438692612885,
+      "lastCtr": 0.009097614949594296,
+      "lastCtrAllQueries": 0.009095378564405112,
       "lastExcludedSegments": {
         "operator": {
           "impressions": 1,
@@ -744,75 +727,65 @@
           ]
         }
       },
-      "lastPosition": 8.511148904006047,
-      "lastTargetCtr": 0.006739965986394558,
+      "lastPosition": 8.904352102286698,
+      "lastTargetCtr": 0.006386083107941972,
       "lastBelowCurvePages": [
         {
           "path": "/prezzi-diesel/oggi/",
-          "impressions": 2731,
-          "position": 7.781398755034786,
-          "ctr": 0.0059,
-          "expectedCtr": 0.0331,
-          "lostClicks": 74.4
-        },
-        {
-          "path": "/prezzi-diesel/italia/livigno/oggi/",
-          "impressions": 615,
-          "position": 10.967479674796747,
-          "ctr": 0,
-          "expectedCtr": 0.0221,
-          "lostClicks": 13.6
-        },
-        {
-          "path": "/prezzi-diesel/chiasso/oggi/",
-          "impressions": 226,
-          "position": 5.548672566371682,
-          "ctr": 0.0088,
-          "expectedCtr": 0.0494,
-          "lostClicks": 9.2
+          "impressions": 1946,
+          "position": 8.403905447070915,
+          "ctr": 0.0046,
+          "expectedCtr": 0.0304,
+          "lostClicks": 50.1
         },
         {
           "path": "/prezzi-diesel/lugano/oggi/",
-          "impressions": 289,
-          "position": 6.982698961937716,
-          "ctr": 0.0069,
-          "expectedCtr": 0.0371,
-          "lostClicks": 8.7
+          "impressions": 213,
+          "position": 7.046948356807512,
+          "ctr": 0.0047,
+          "expectedCtr": 0.0368,
+          "lostClicks": 6.8
         },
         {
-          "path": "/de/dieselpreis-schweiz/locarno/heute/",
-          "impressions": 146,
-          "position": 7.527397260273973,
+          "path": "/prezzi-diesel/chiasso/oggi/",
+          "impressions": 218,
+          "position": 5.555045871559633,
+          "ctr": 0.0229,
+          "expectedCtr": 0.0493,
+          "lostClicks": 5.8
+        },
+        {
+          "path": "/prezzi-diesel/italia/livigno/oggi/",
+          "impressions": 281,
+          "position": 12.163701067615659,
           "ctr": 0,
-          "expectedCtr": 0.0344,
-          "lostClicks": 5
+          "expectedCtr": 0.0187,
+          "lostClicks": 5.2
+        },
+        {
+          "path": "/prezzi-diesel/mendrisio/stazioni/avia-via-gaggiolo/",
+          "impressions": 74,
+          "position": 4.162162162162163,
+          "ctr": 0.0135,
+          "expectedCtr": 0.0694,
+          "lostClicks": 4.1
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "cerca-lavoro-berna": {
       "consecutiveBelowRuns": 0,
       "measureVersion": "query-segmented-7cbc90b9e069:operator+promo",
-      "lastCtr": 0.031286481438244224,
-      "lastCtrAllQueries": 0.031268230078170575,
+      "lastCtr": 0.036061417101000144,
+      "lastCtrAllQueries": 0.036044492420331344,
       "lastExcludedSegments": {
         "operator": {
-          "impressions": 3,
+          "impressions": 1,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
-            {
-              "query": "\"das\" \"esperienza\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\"",
-              "impressions": 1,
-              "clicks": 0
-            },
-            {
-              "query": "cooperative manutenzione campi golf -site:alibaba.com -site:amazon.com -site:ebay.com -site:aliexpress.com -site:walmart.com -site:etsy.com -site:made-in-china.com -site:dhgate.com",
-              "impressions": 1,
-              "clicks": 0
-            },
             {
               "query": "site:frontaliereticino.ch",
               "impressions": 1,
@@ -821,38 +794,38 @@
           ]
         },
         "promo": {
-          "impressions": 21,
+          "impressions": 16,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
             {
-              "query": "evaluate the retail & wholesale trade company denner on online exclusive offers",
-              "impressions": 6,
-              "clicks": 0
-            },
-            {
-              "query": "promotion bern",
-              "impressions": 6,
-              "clicks": 0
-            },
-            {
               "query": "coop adelboden opening hours",
               "impressions": 3,
+              "clicks": 0
+            },
+            {
+              "query": "offre black friday",
+              "impressions": 3,
+              "clicks": 0
+            },
+            {
+              "query": "evaluate the retail & wholesale trade company denner on online exclusive offers",
+              "impressions": 2,
               "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 7.594793369133785,
+      "lastPosition": 8.102127060149316,
       "lastTargetCtr": 0.03,
       "lastBelowCurvePages": [
         {
-          "path": "/de/jobs-in-bern/lehrperson-an-einer-6-klasse-mit-insgesamt-ca-90-stellenprozenten-plus-kl-funktion-zyklus-40522/",
-          "impressions": 780,
-          "position": 2.8397435897435894,
-          "ctr": 0.0051,
-          "expectedCtr": 0.1139,
-          "lostClicks": 84.8
+          "path": "/en/find-jobs-bern/teacher-in-a-6th-grade-with-a-total-of-about-90-job-percentages-plus-kl-function-ksml-kantonaler-stellenmarkt-fur-40522/",
+          "impressions": 845,
+          "position": 2.9372781065088756,
+          "ctr": 0.0095,
+          "expectedCtr": 0.1091,
+          "lostClicks": 84.2
         },
         {
           "path": "/en/find-jobs-bern/class-teacher-6th-class-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern-bern-40653/",
@@ -864,49 +837,44 @@
         },
         {
           "path": "/en/find-jobs-bern/substitute-school-special-education-teacher-cycle-1-12-lessons-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-40774/",
-          "impressions": 483,
-          "position": 2.6356107660455486,
-          "ctr": 0.0021,
-          "expectedCtr": 0.1239,
-          "lostClicks": 58.8
-        },
-        {
-          "path": "/en/find-jobs-bern/teacher-in-a-6th-grade-with-a-total-of-about-90-job-percentages-plus-kl-function-ksml-kantonaler-stellenmarkt-fur-40522/",
-          "impressions": 225,
-          "position": 2.822222222222222,
-          "ctr": 0,
-          "expectedCtr": 0.1147,
-          "lostClicks": 25.8
+          "impressions": 489,
+          "position": 2.670756646216769,
+          "ctr": 0.002,
+          "expectedCtr": 0.1221,
+          "lostClicks": 58.7
         },
         {
           "path": "/de/jobs-in-bern/if-lehrperson-20-lektionen-zyklus-3-osz-orpund-orpund-40628/",
-          "impressions": 400,
-          "position": 4.1475,
-          "ctr": 0.01,
-          "expectedCtr": 0.0696,
-          "lostClicks": 23.9
+          "impressions": 557,
+          "position": 4.120287253141831,
+          "ctr": 0.0126,
+          "expectedCtr": 0.0701,
+          "lostClicks": 32
+        },
+        {
+          "path": "/cerca-lavoro-berna/lehrperson-e-o-schulische-heilpadagogin-schulischer-heilpadagoge-10-lektionen-zyklus-3-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern-kehrsatz/",
+          "impressions": 444,
+          "position": 4.2657657657657655,
+          "ctr": 0.009,
+          "expectedCtr": 0.0677,
+          "lostClicks": 26.1
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "eventi": {
       "consecutiveBelowRuns": 0,
       "measureVersion": "query-segmented-7cbc90b9e069:operator",
-      "lastCtr": 0.01540539763745581,
-      "lastCtrAllQueries": 0.015403626749432422,
+      "lastCtr": 0.013956734124214934,
+      "lastCtrAllQueries": 0.013956734124214934,
       "lastExcludedSegments": {
         "operator": {
-          "impressions": 5,
+          "impressions": 4,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
-            {
-              "query": "glattalbahn verlängerung site:ch",
-              "impressions": 1,
-              "clicks": 0
-            },
             {
               "query": "site:facebook.com \"alceu\" \"chat.whatsapp.com\"",
               "impressions": 1,
@@ -916,63 +884,68 @@
               "query": "site:instagram.com \"alceu\" \"chat.whatsapp.com\"",
               "impressions": 1,
               "clicks": 0
+            },
+            {
+              "query": "site:tiktok.com \"alceu\" \"chat.whatsapp.com\"",
+              "impressions": 1,
+              "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 8.657028712672089,
+      "lastPosition": 10.099872747424161,
       "lastTargetCtr": 0.0125,
       "lastBelowCurvePages": [
         {
-          "path": "/eventi/ticino/mendrisio/fiera-di-san-martino-2026-11-11/",
-          "impressions": 9146,
-          "position": 6.48906625847365,
-          "ctr": 0.0176,
-          "expectedCtr": 0.0406,
-          "lostClicks": 210.1
-        },
-        {
-          "path": "/de/veranstaltungen/obwalden/sarnen/jodlerkonzert-2026-2026-11-14/",
-          "impressions": 230,
-          "position": 1,
-          "ctr": 0,
-          "expectedCtr": 0.316,
-          "lostClicks": 72.7
-        },
-        {
           "path": "/en/events/obwalden/sarnen/sarner-weihnachtsmarkt-2026-11-25/",
-          "impressions": 239,
-          "position": 1.2510460251046025,
+          "impressions": 240,
+          "position": 1.2583333333333333,
           "ctr": 0,
-          "expectedCtr": 0.2756,
+          "expectedCtr": 0.2744,
           "lostClicks": 65.9
         },
         {
           "path": "/de/veranstaltungen/obwalden/sarnen/sarner-weihnachtsmarkt-2026-11-25/",
-          "impressions": 986,
-          "position": 6.040567951318458,
-          "ctr": 0.003,
-          "expectedCtr": 0.0437,
-          "lostClicks": 40.1
+          "impressions": 1771,
+          "position": 6.373800112930548,
+          "ctr": 0.0107,
+          "expectedCtr": 0.0414,
+          "lostClicks": 54.3
+        },
+        {
+          "path": "/eventi/ticino/mendrisio/fiera-di-san-martino-2026-11-11/",
+          "impressions": 2458,
+          "position": 7.80553295362083,
+          "ctr": 0.0142,
+          "expectedCtr": 0.033,
+          "lostClicks": 46
         },
         {
           "path": "/de/veranstaltungen/appenzell/weitere-veranstaltungen/fiera-a26-2026-11-13/",
-          "impressions": 702,
-          "position": 5.202279202279202,
-          "ctr": 0.0043,
-          "expectedCtr": 0.0536,
-          "lostClicks": 34.6
+          "impressions": 481,
+          "position": 4.120582120582121,
+          "ctr": 0,
+          "expectedCtr": 0.0701,
+          "lostClicks": 33.7
+        },
+        {
+          "path": "/de/veranstaltungen/basel/zwingen/weihnachtsmarkt-im-schloss-zwingen-2026-11-21/",
+          "impressions": 566,
+          "position": 6.439929328621908,
+          "ctr": 0.0053,
+          "expectedCtr": 0.0409,
+          "lostClicks": 20.2
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "cerca-lavoro-ginevra": {
       "consecutiveBelowRuns": 0,
       "measureVersion": "query-segmented-7cbc90b9e069:operator+promo",
-      "lastCtr": 0.053828125,
-      "lastCtrAllQueries": 0.05385996409335727,
+      "lastCtr": 0.05482127742691582,
+      "lastCtrAllQueries": 0.05468242628912846,
       "lastExcludedSegments": {
         "operator": {
           "impressions": 2,
@@ -980,7 +953,7 @@
           "ctr": 0,
           "topQueries": [
             {
-              "query": "\"mio-installatore.ch\" -site:mio-installatore.ch -site:se.com -site:facebook.com -site:instagram.com -site:threads.com -site:threads.net -site:linkedin.com -site:x.com -site:twitter.com -site:tiktok.com -site:youtube.com -site:youtu.be -site:reddit.com -site:t.me -site:telegram.me -site:telegram.org -site:pinterest.com -site:vimeo.com",
+              "query": "(\"english content\" or \"english editor\" or \"english copy editor\" or \"localization specialist\" or \"content operations\") (switzerland or zurich or zug) job -site:linkedin.com -site:indeed.com -site:glassdoor.com -site:jobgether.com -site:jobs.ch -site:jobup.ch",
               "impressions": 1,
               "clicks": 0
             },
@@ -992,235 +965,285 @@
           ]
         },
         "promo": {
-          "impressions": 12,
-          "clicks": 1,
-          "ctr": 0.0833,
+          "impressions": 44,
+          "clicks": 0,
+          "ctr": 0,
           "topQueries": [
             {
-              "query": "offre demploi geneve",
-              "impressions": 5,
-              "clicks": 1
-            },
-            {
-              "query": "offre rituals",
-              "impressions": 2,
+              "query": "rituals offre",
+              "impressions": 16,
               "clicks": 0
             },
             {
-              "query": "evaluate the retail & wholesale trade company denner on online exclusive offers",
-              "impressions": 1,
+              "query": "offre électricité totalenergies",
+              "impressions": 6,
+              "clicks": 0
+            },
+            {
+              "query": "offre rituals",
+              "impressions": 5,
               "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 10.021171875,
+      "lastPosition": 9.715476267986197,
       "lastTargetCtr": 0.03,
       "lastBelowCurvePages": [
         {
           "path": "/fr/trouver-emploi-geneve/manor-collaborateur-trice-logistique-80-geneve-1-collaborateurtrice-logistique/",
-          "impressions": 130,
-          "position": 3.6923076923076925,
-          "ctr": 0.0154,
-          "expectedCtr": 0.0825,
-          "lostClicks": 8.7
-        },
-        {
-          "path": "/cerca-lavoro-ginevra/collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve/",
-          "impressions": 67,
-          "position": 3,
+          "impressions": 110,
+          "position": 4,
           "ctr": 0,
-          "expectedCtr": 0.106,
-          "lostClicks": 7.1
-        },
-        {
-          "path": "/fr/trouver-emploi-geneve/apprentissage-de-logisticienne-logisticien-cfc-distribution-mixte-geneve-la-poste-suisse-carouge-ge/",
-          "impressions": 114,
-          "position": 6.350877192982456,
-          "ctr": 0,
-          "expectedCtr": 0.0415,
-          "lostClicks": 4.7
+          "expectedCtr": 0.072,
+          "lostClicks": 7.9
         },
         {
           "path": "/cerca-lavoro-ginevra/collaboratore-o-collaboratore-scientifico-100-hug-geneve/",
-          "impressions": 66,
-          "position": 4.96969696969697,
+          "impressions": 136,
+          "position": 5.110294117647059,
           "ctr": 0,
-          "expectedCtr": 0.0565,
-          "lostClicks": 3.7
+          "expectedCtr": 0.0547,
+          "lostClicks": 7.4
         },
         {
-          "path": "/cerca-lavoro-ginevra/stage-decouverte-apprentissage-rolex-geneve/",
-          "impressions": 28,
-          "position": 3,
+          "path": "/fr/trouver-emploi-geneve/charge-de-securite-h-f-rolex-ch/",
+          "impressions": 41,
+          "position": 3.7560975609756095,
           "ctr": 0,
-          "expectedCtr": 0.106,
-          "lostClicks": 3
+          "expectedCtr": 0.0803,
+          "lostClicks": 3.3
+        },
+        {
+          "path": "/fr/trouver-emploi-geneve/gestionnaire-de-la-conception-et-de-la-transformation-de-l-organisation-piaget-plan-les-ouates/",
+          "impressions": 58,
+          "position": 3.7758620689655173,
+          "ctr": 0.0345,
+          "expectedCtr": 0.0796,
+          "lostClicks": 2.6
+        },
+        {
+          "path": "/fr/trouver-emploi-geneve/qa-ingenieur-ai-powered-j-safra-sarasin-geneva/",
+          "impressions": 50,
+          "position": 4.58,
+          "ctr": 0.02,
+          "expectedCtr": 0.0627,
+          "lostClicks": 2.1
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "cerca-lavoro-vaud": {
       "consecutiveBelowRuns": 0,
       "measureVersion": "query-segmented-7cbc90b9e069:operator+promo",
-      "lastCtr": 0.04199761715647339,
-      "lastCtrAllQueries": 0.041976778803215244,
+      "lastCtr": 0.04413591523565948,
+      "lastCtrAllQueries": 0.044094028325302966,
       "lastExcludedSegments": {
         "operator": {
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
-          "ctr": 0,
-          "topQueries": [
-            {
-              "query": "dentidenaro.ch site:docs.google.com",
-              "impressions": 1,
-              "clicks": 0
-            }
-          ]
+          "ctr": null,
+          "topQueries": []
         },
         "promo": {
-          "impressions": 15,
+          "impressions": 21,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
             {
-              "query": "evaluate the retail & wholesale trade company denner on online exclusive offers",
-              "impressions": 6,
+              "query": "helsana offre",
+              "impressions": 4,
               "clicks": 0
             },
             {
-              "query": "ouverture kiabi aigle",
+              "query": "evaluate the retail & wholesale trade company denner on online exclusive offers",
               "impressions": 3,
               "clicks": 0
             },
             {
-              "query": "kiabi aigle ouverture",
-              "impressions": 1,
+              "query": "lidl offre",
+              "impressions": 3,
               "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 9.49751787132645,
+      "lastPosition": 8.787285348922177,
       "lastTargetCtr": 0.03,
       "lastBelowCurvePages": [
         {
-          "path": "/cerca-lavoro-vaud/imparare-automatico-swc-vaud-la-poste-suisse-eclepens/",
-          "impressions": 68,
-          "position": 4.117647058823529,
-          "ctr": 0,
-          "expectedCtr": 0.0701,
-          "lostClicks": 4.8
+          "path": "/fr/trouver-emploi-vaud/apprentissage-de-logisticienne-logisticien-cfc-distribution-mixte-vaud-la-poste-suisse-aigle/",
+          "impressions": 360,
+          "position": 6.363888888888889,
+          "ctr": 0.0056,
+          "expectedCtr": 0.0415,
+          "lostClicks": 12.9
         },
         {
-          "path": "/cerca-lavoro-vaud/servizio-clienti-collaboratore-60-manor-ag-lausanne/",
-          "impressions": 33,
-          "position": 2.2727272727272725,
-          "ctr": 0,
-          "expectedCtr": 0.1416,
-          "lostClicks": 4.7
+          "path": "/fr/trouver-emploi-vaud/apprentissage-de-logisticienne-logisticien-cfc-distribution-centre-de-tri-vaud-la-poste-suisse-daillens/",
+          "impressions": 568,
+          "position": 6.13556338028169,
+          "ctr": 0.0229,
+          "expectedCtr": 0.0431,
+          "lostClicks": 11.5
+        },
+        {
+          "path": "/fr/trouver-emploi-vaud/chef-d-equipe-conseils-en-sante-et-gestion-de-cas-a-80-100-helsana-vaud/",
+          "impressions": 202,
+          "position": 2.891089108910891,
+          "ctr": 0.0594,
+          "expectedCtr": 0.1113,
+          "lostClicks": 10.5
         },
         {
           "path": "/fr/trouver-emploi-vaud/apprentissage-d-agente-agent-d-exploitation-cfc-vaud-la-poste-suisse-vevey/",
-          "impressions": 87,
-          "position": 4.080459770114942,
-          "ctr": 0.023,
-          "expectedCtr": 0.0707,
-          "lostClicks": 4.2
+          "impressions": 231,
+          "position": 4.64935064935065,
+          "ctr": 0.0216,
+          "expectedCtr": 0.0616,
+          "lostClicks": 9.2
         },
         {
           "path": "/en/find-jobs-vaud/apprentices-holding-agents-tl-transports-publics-de-la-region-lausannoise-lausanne/",
-          "impressions": 87,
-          "position": 5.919540229885057,
+          "impressions": 123,
+          "position": 6.211382113821138,
           "ctr": 0,
-          "expectedCtr": 0.045,
-          "lostClicks": 3.9
-        },
-        {
-          "path": "/en/find-jobs-vaud/logistician-apprenticeship-tl-transports-publics-de-la-region-lausannoise-lausanne/",
-          "impressions": 78,
-          "position": 5.910256410256411,
-          "ctr": 0,
-          "expectedCtr": 0.0451,
-          "lostClicks": 3.5
+          "expectedCtr": 0.0425,
+          "lostClicks": 5.2
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     },
     "aziende": {
-      "consecutiveBelowRuns": 2,
+      "consecutiveBelowRuns": 3,
       "measureVersion": "query-segmented-7cbc90b9e069:operator",
-      "lastCtr": 0.021919574502377307,
-      "lastCtrAllQueries": 0.021900161030595812,
+      "lastCtr": 0.020466405740378342,
+      "lastCtrAllQueries": 0.020459732637756765,
       "lastExcludedSegments": {
         "operator": {
-          "impressions": 12,
+          "impressions": 5,
           "clicks": 0,
           "ctr": 0,
           "topQueries": [
             {
               "query": "site:frontaliereticino.ch",
-              "impressions": 10,
-              "clicks": 0
-            },
-            {
-              "query": "site:0bin.net | site:99paste.com | site:anonypaste.co | site:anonypaste.com | site:apaste.info | site:bin.defuse.ca | site:bitbin.it | site:bpa.st | site:chopapp.com | site:cl1p.net | site:codebeautify.org | site:codepad.com | site:codepad.org | site:codepaste.net | site:codepen.io | site:codeshare.io | site:codesnipp.it | site:collabedit.com | site:commie.io | site:controlc.com | site:copyb.in | site:cryptbin.com | site:ctrlv.it | site:cutapaste.net | site:dotnetfiddle.net | site:dpaste.com ostschweizer kinderspital",
-              "impressions": 2,
+              "impressions": 5,
               "clicks": 0
             }
           ]
         }
       },
-      "lastPosition": 12.583608671125797,
+      "lastPosition": 11.768754076973256,
       "lastTargetCtr": 0.03,
       "lastBelowCurvePages": [
         {
           "path": "/aziende/eoc-ente-ospedaliero-cantonale/",
-          "impressions": 840,
-          "position": 9.64047619047619,
-          "ctr": 0.0012,
-          "expectedCtr": 0.0261,
-          "lostClicks": 20.9
+          "impressions": 738,
+          "position": 9.420054200542005,
+          "ctr": 0.0041,
+          "expectedCtr": 0.0267,
+          "lostClicks": 16.7
         },
         {
-          "path": "/aziende/amministrazione-cantonale-ticino/",
-          "impressions": 460,
-          "position": 10.263043478260869,
-          "ctr": 0.0043,
-          "expectedCtr": 0.0242,
-          "lostClicks": 9.1
+          "path": "/aziende/jysk/",
+          "impressions": 236,
+          "position": 8.10593220338983,
+          "ctr": 0.0042,
+          "expectedCtr": 0.0316,
+          "lostClicks": 6.5
         },
         {
           "path": "/aziende/il-team-sa/",
-          "impressions": 262,
-          "position": 7.648854961832061,
-          "ctr": 0.0076,
-          "expectedCtr": 0.0338,
-          "lostClicks": 6.8
+          "impressions": 266,
+          "position": 7.451127819548872,
+          "ctr": 0.015,
+          "expectedCtr": 0.0347,
+          "lostClicks": 5.2
+        },
+        {
+          "path": "/en/aziende/google-switzerland/",
+          "impressions": 298,
+          "position": 13.302013422818792,
+          "ctr": 0,
+          "expectedCtr": 0.0164,
+          "lostClicks": 4.9
         },
         {
           "path": "/de/aziende/universitare-psychiatrische-dienste-bern-upd/",
-          "impressions": 198,
-          "position": 9.38888888888889,
+          "impressions": 168,
+          "position": 9.845238095238095,
           "ctr": 0,
-          "expectedCtr": 0.0268,
-          "lostClicks": 5.3
-        },
-        {
-          "path": "/en/aziende/j-safra-sarasin/",
-          "impressions": 122,
-          "position": 8.48360655737705,
-          "ctr": 0,
-          "expectedCtr": 0.0301,
-          "lostClicks": 3.7
+          "expectedCtr": 0.0255,
+          "lostClicks": 4.3
         }
       ],
-      "lastCheckedIso": "2026-11-22T21:40:34.934Z",
-      "lastCountedIso": "2026-11-22T21:40:34.934Z",
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
+      "lastError": null
+    },
+    "farmacie": {
+      "consecutiveBelowRuns": 1,
+      "measureVersion": "query-segmented-7cbc90b9e069:operator",
+      "lastCtr": 0.0019991115059973343,
+      "lastCtrAllQueries": 0.0019991115059973343,
+      "lastExcludedSegments": {
+        "operator": {
+          "impressions": 0,
+          "clicks": 0,
+          "ctr": null,
+          "topQueries": []
+        }
+      },
+      "lastPosition": 12.475344291426033,
+      "lastTargetCtr": 0.03,
+      "lastBelowCurvePages": [
+        {
+          "path": "/farmacie/italia/varese/lavena-ponte-tresa/farmacia-dr-luigi-zocchi-c-sas-lavena-ponte-tresa-3824/",
+          "impressions": 446,
+          "position": 8.152466367713004,
+          "ctr": 0,
+          "expectedCtr": 0.0314,
+          "lostClicks": 14
+        },
+        {
+          "path": "/farmacie/ticino/ponte-capriasca/farmacia-san-giorgio-ponte-capriasca/",
+          "impressions": 272,
+          "position": 5.977941176470588,
+          "ctr": 0.0037,
+          "expectedCtr": 0.0443,
+          "lostClicks": 11
+        },
+        {
+          "path": "/farmacie/ticino/lodrino/riviera-lodrino/",
+          "impressions": 240,
+          "position": 6.220833333333333,
+          "ctr": 0.0042,
+          "expectedCtr": 0.0425,
+          "lostClicks": 9.2
+        },
+        {
+          "path": "/farmacie/italia/como/cavallasca/farmacia-san-michele-di-vittorio-belluso-cavallasca-2203/",
+          "impressions": 237,
+          "position": 6.856540084388186,
+          "ctr": 0,
+          "expectedCtr": 0.038,
+          "lostClicks": 9
+        },
+        {
+          "path": "/farmacie/italia/como/bregnano/farmacia-comunale-di-bregnano-srl-bregnano-21338/",
+          "impressions": 244,
+          "position": 7.573770491803279,
+          "ctr": 0,
+          "expectedCtr": 0.0341,
+          "lostClicks": 8.3
+        }
+      ],
+      "lastCheckedIso": "2026-11-29T22:37:37.388Z",
+      "lastCountedIso": "2026-11-29T22:37:37.388Z",
       "lastError": null
     }
   },
