@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-11-29T22:25:22.692Z",
+  "generatedAt": "2026-11-29T23:25:10.366Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -35580,6 +35580,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T22:17:16.564Z"
     },
+    "guidle:AAQgeWD::e5fd339a848e733a1f973eeeab20c1c7ffc5eebc1ca5d5b43c3aa84d7caf1730": {
+      "id": "guidle:AAQgeWD",
+      "sourceDescriptionHash": "e5fd339a848e733a1f973eeeab20c1c7ffc5eebc1ca5d5b43c3aa84d7caf1730",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Cinewil; cantone: SG; categoria: Favola / Storie; data: 2027-02-02; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Cinewil; cantone: SG; categoria: Favola / Storie; data: 2027-02-02; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Cinewil; canton: SG; category: Favola / Storie; date: 2027-02-02; time: 19:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Cinewil; kanton: SG; kategorie: Favola / Storie; datum: 2027-02-02; uhrzeit: 19:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Cinewil; canton: SG; catégorie: Favola / Storie; date: 2027-02-02; heure: 19:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-29T23:16:44.748Z"
+    },
     "guidle:AAqSLuq::c6e865bbc70f785dbf56f33f370e21cd466d9d0430f13fe448495a639022f10c": {
       "id": "guidle:AAqSLuq",
       "sourceDescriptionHash": "c6e865bbc70f785dbf56f33f370e21cd466d9d0430f13fe448495a639022f10c",
@@ -51623,6 +51637,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v1",
       "rewrittenAt": "2026-10-06T10:02:03.439Z"
+    },
+    "guidle:AJxBS3u::7429a6673adadb4d55d456f6469188e4cf6ea091d35b3522cd06b5ffe90fdc79": {
+      "id": "guidle:AJxBS3u",
+      "sourceDescriptionHash": "7429a6673adadb4d55d456f6469188e4cf6ea091d35b3522cd06b5ffe90fdc79",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Remise, Atelier und in der Ausstellung; cantone: ZH; categoria: Altri eventi; partecipante: Performance-Künstlerin Anita Ekman; data: 2027-02-03; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Remise, Atelier und in der Ausstellung; cantone: ZH; categoria: Altri eventi; partecipante: Performance-Künstlerin Anita Ekman; data: 2027-02-03; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Remise, Atelier und in der Ausstellung; canton: ZH; category: Altri eventi; participant: Performance-Künstlerin Anita Ekman; date: 2027-02-03; time: 14:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Remise, Atelier und in der Ausstellung; kanton: ZH; kategorie: Altri eventi; mitwirkender: Performance-Künstlerin Anita Ekman; datum: 2027-02-03; uhrzeit: 14:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Remise, Atelier und in der Ausstellung; canton: ZH; catégorie: Altri eventi; participant: Performance-Künstlerin Anita Ekman; date: 2027-02-03; heure: 14:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-29T23:16:44.759Z"
     },
     "guidle:AjxCwEU::8b37289ae3b1bada2a3b58e15efc5958952c2193fdee33bcbfe8297d6f105c5a": {
       "id": "guidle:AjxCwEU",
@@ -211745,15 +211773,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AAQgeWD::e5fd339a848e733a1f973eeeab20c1c7ffc5eebc1ca5d5b43c3aa84d7caf1730": {
-      "id": "guidle:AAQgeWD",
-      "sourceDescriptionHash": "e5fd339a848e733a1f973eeeab20c1c7ffc5eebc1ca5d5b43c3aa84d7caf1730",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-29T22:20:58.982Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AB6Hbyy::5613aa0646477634348dd75a7b2e0ffdda35fc5685ecfa7f6bc098520774b2c6": {
       "id": "guidle:AB6Hbyy",
       "sourceDescriptionHash": "5613aa0646477634348dd75a7b2e0ffdda35fc5685ecfa7f6bc098520774b2c6",
@@ -212456,15 +212475,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AJxBS3u::7429a6673adadb4d55d456f6469188e4cf6ea091d35b3522cd06b5ffe90fdc79": {
-      "id": "guidle:AJxBS3u",
-      "sourceDescriptionHash": "7429a6673adadb4d55d456f6469188e4cf6ea091d35b3522cd06b5ffe90fdc79",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-11-29T22:19:58.194Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Ak8h8SE::2e87498459e21f79fafe8a2fd34c787498ebb324ab265449e84770751dfdd1b1": {
       "id": "guidle:Ak8h8SE",
       "sourceDescriptionHash": "2e87498459e21f79fafe8a2fd34c787498ebb324ab265449e84770751dfdd1b1",
@@ -212928,8 +212938,8 @@
       "id": "guidle:APaB1kf",
       "sourceDescriptionHash": "675082681c9b02286916297d5ac3af51f10c61eed3df6ed0758667fbae08ee6c",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-29T20:20:27.349Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-29T23:19:49.412Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -214044,8 +214054,8 @@
       "id": "guidle:AZJdhZj",
       "sourceDescriptionHash": "59e89925d1fd2d9adb713ad653ba07d95b002d6b2bd960f831e0404ef2f89779",
       "code": "sentence-count",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-29T20:21:08.722Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-11-29T23:20:39.903Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
