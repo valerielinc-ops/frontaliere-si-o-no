@@ -7215,7 +7215,7 @@ export function buildStableId(job) {
 
 // ─── FRO-232: Merge/dedup utilities ──────────────────────────────────────────
 
-export const LOCALES = ['it', 'en', 'de', 'fr'];
+export const LOCALES = DEFAULT_JOB_LOCALES;
 
 // Single source of truth for the previousSlugs cap convention (issue #3630:
 // the magic number 20 was duplicated across ~7 call sites in this file with
@@ -8947,6 +8947,34 @@ export function promotePreviousSlugToLegacy(
     });
   }
   return added;
+}
+
+/**
+ * Put `slug` back in the flat-only form, which serves it under every locale
+ * (`getPreviousSlugsForLocale`): out of every locale bucket, into the flat
+ * array. For a writer that holds proof the route was served that way. Unlike
+ * `promotePreviousSlugToLegacy` it has no cap: it can neither throw nor evict
+ * another served route.
+ *
+ * @param {object} job mutated in place
+ * @param {string} slug
+ * @param {string} [source] caller tag for the journal
+ */
+export function restoreFlatOnlyRoute(job, slug, source = 'restoreFlatOnlyRoute') {
+  if (!job || !slug) return;
+  for (const locale of LOCALES) {
+    const bucket = job.previousSlugsByLocale?.[locale];
+    if (!Array.isArray(bucket) || !bucket.includes(slug)) continue;
+    job.previousSlugsByLocale[locale] = bucket.filter((entry) => entry !== slug);
+  }
+  pruneEmptyPreviousSlugLocaleBuckets(job);
+  if (!Array.isArray(job.previousSlugs)) job.previousSlugs = [];
+  if (!job.previousSlugs.includes(slug)) job.previousSlugs.push(slug);
+  recordSlugMutation({
+    jobId: job.id || '<unkeyed>', locale: null, slug, action: 'restore',
+    source: `dedicated-crawler-common.${source}`,
+    reason: 'flat-only-route-served-on-every-locale',
+  });
 }
 
 /**
