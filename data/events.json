@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T21:52:05.138Z",
+  "generatedAt": "2026-11-30T22:43:02.669Z",
   "totalEvents": 19174,
   "events": [
     {
@@ -689419,7 +689419,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La serata al Meck associa un concerto a una proposta culinaria. Spektrum e le musiciste partecipanti presentano un repertorio vario.",
+      "descriptionByLocale": {
+        "it": "La serata al Meck associa un concerto a una proposta culinaria. Spektrum e le musiciste partecipanti presentano un repertorio vario.",
+        "en": "The event at Meck combines a concert with food. Spektrum and the participating musicians present a varied repertoire.",
+        "de": "Im Meck verbindet der Abend ein Konzert mit Kulinarischem. Spektrum und die beteiligten Musikerinnen präsentieren ein vielseitiges Repertoire.",
+        "fr": "Au Meck, un concert est associé à une proposition culinaire. Spektrum et les musiciennes participantes présentent un répertoire varié."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:6cd54a6f3f8a452288e69cb0d81a3683",
@@ -704932,7 +704940,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento a Danis è dedicato a una consuetudine invernale. Durante la pratica, dischi di legno incandescenti vengono lanciati verso valle.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento a Danis è dedicato a una consuetudine invernale. Durante la pratica, dischi di legno incandescenti vengono lanciati verso valle.",
+        "en": "At Danis, the gathering focuses on a winter custom. The practice involves sending heated wooden discs down toward the valley.",
+        "de": "In Danis steht ein Brauch der kalten Jahreszeit im Mittelpunkt. Dabei schleudert man erhitzte Holzscheiben talwärts.",
+        "fr": "À Danis, cette rencontre met en lumière une coutume liée à l’hiver. Elle consiste à projeter des rondelles de bois chauffées en direction de la vallée."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A6q812j",
