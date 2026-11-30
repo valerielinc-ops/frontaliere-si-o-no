@@ -40,11 +40,6 @@ const expectedShadowHashes = {
   upload: '3cd267dc8289079f0cd74fb4fab019a457ecfed652769535c3190f55a8d81d89',
 };
 
-function translateStep(document: string) {
-  const parsed = YAML.parse(document);
-  return parsed.jobs.dispatch.steps.find((step: any) => step.name === 'Dispatch translate-pending (Valerie)');
-}
-
 function sha256(value: string) {
   return createHash('sha256').update(value).digest('hex');
 }
@@ -143,7 +138,7 @@ function expectCurrentShadowContract(currentDocument: any, sourceDocument: any) 
 }
 
 describe('crawler generation dispatch quota fallback wiring', () => {
-  it('gives every dispatcher step the read fallback and posts translate-pending after a refused read', () => {
+  it('gives every generation dispatcher step the read fallback', () => {
     const workflow = YAML.parse(fs.readFileSync(orchestratorPath, 'utf8'));
     const steps = workflow.jobs.dispatch.steps as Array<{ run?: string; env?: Record<string, string> }>;
     const dispatcherSteps = steps.filter((step) => step.run?.includes('scripts/crawler-generation-dispatch.mjs'));
@@ -151,24 +146,11 @@ describe('crawler generation dispatch quota fallback wiring', () => {
     for (const step of dispatcherSteps) {
       expect(step.env?.CRAWLER_GENERATION_READ_FALLBACK_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
     }
-    const translate = steps.find((step) => step.run?.includes('gh workflow run translate-pending.yml'));
-    expect(translate?.run).toContain("grep -q 'HTTP 403: API rate limit exceeded'");
-    expect(translate?.run).toContain(
-      'repos/nanakokyobashi-rgb/frontaliere-articles/actions/workflows/translate-pending.yml/dispatches',
-    );
   });
 });
 
 describe('crawler generation PR B workflow wiring', () => {
   it('keeps the current portable translation baseline and every generation group token/ref/hash-bound', () => {
-    const base = execFileSync('git', ['show', `origin/main:${orchestratorPath}`], { encoding: 'utf8' });
-    const current = fs.readFileSync(orchestratorPath, 'utf8');
-    const currentTranslate = translateStep(current);
-    const baseTranslate = translateStep(base);
-    expect(currentTranslate.name).toBe(baseTranslate.name);
-    expect(currentTranslate.if).toBe(baseTranslate.if);
-    expect(currentTranslate['continue-on-error']).toBe(baseTranslate['continue-on-error']);
-    expect(currentTranslate.run).toContain('gh workflow run translate-pending.yml');
     const portableTranslate = '.github/corpus-workflows/translate-pending.yml';
     const portableCurrent = YAML.parse(fs.readFileSync(portableTranslate, 'utf8'));
     expect(portableCurrent.concurrency).toBeUndefined();
@@ -435,7 +417,8 @@ describe('crawler generation PR B workflow wiring', () => {
     expect(translationDispatch.env.GENERATION_PREFLIGHT_READY).toContain('steps.generation_preflight.outputs.ready');
     expect(translationDispatch.env.GENERATION_PREFLIGHT_REASONS).toContain('steps.generation_preflight.outputs.reasons');
     expect(translationDispatch.run).toContain('does not make the blocked crawler wave green');
-    expect(translationDispatch.if).toContain("inputs.dry_run != 'true'");
+    expect(translationDispatch.if).toBe("always() && !cancelled() && inputs.dry_run != 'true'");
+    expect(translationDispatch['continue-on-error']).toBe(true);
     expect(translationDispatch.env.GH_TOKEN).toBe('${{ github.token }}');
     expect(translationDispatch.run).toContain('repos/${GITHUB_REPOSITORY}/actions/workflows/translate-pending-site.yml/dispatches');
     const siteTranslation = YAML.parse(fs.readFileSync('.github/workflows/translate-pending-site.yml', 'utf8'));
