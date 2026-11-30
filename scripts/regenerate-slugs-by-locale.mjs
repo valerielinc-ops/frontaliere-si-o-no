@@ -422,6 +422,10 @@ async function main() {
       const disambiguator = String(job.slugDisambiguator || '').trim();
       const flatLegacyOnlyBefore = alignUnservedOnly ? flatOnlyPreviousSlugs(job) : [];
       const selectedAlignmentSlugs = new Set();
+      const previousMasterSlug = alignUnservedOnly ? '' : String(job.slug || '').trim();
+      const fallbackLocales = previousMasterSlug
+        ? LOCALES.filter((locale) => !String(sbl[locale] || '').trim())
+        : [];
 
       totalJobs++;
 
@@ -656,6 +660,14 @@ async function main() {
         sliceChanged = true;
         totalFixed++;
         if (sourceBrandRefresh) totalSourceRefreshed++;
+      }
+
+      // A missing locale slot served the master slug before regeneration.
+      // Preserve that exact locale route when it gains a different active slug.
+      for (const locale of fallbackLocales) {
+        if (localizedActiveJobSlug(job, locale) === previousMasterSlug) continue;
+        addPreviousSlugForLocale(job, locale, previousMasterSlug, 20,
+          'regenerate-slugs-by-locale/displaced-master-fallback', { syncLegacy: false });
       }
 
       if (alignUnservedOnly && selectedAlignmentSlugs.size > 0) {
