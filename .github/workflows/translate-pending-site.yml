@@ -453,17 +453,12 @@ jobs:
         run: |-
           echo "::error::Neither sparse checkout attempt produced a valid site workspace; refusing to start crawler logic"
           exit 1
-      - name: Validate recovery successor claim
+      - name: Require a fresh translation run for recovery
         id: recovery_guard
         if: steps.checkout.outcome == 'success' && github.run_attempt > 1
-        env:
-          GITHUB_API_URL: ${{ github.api_url }}
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
-          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
-          GITHUB_SHA: ${{ github.sha }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/ci/translate-recovery-successor-guard.mjs
+        run: |
+          echo "::error::Start a new translate-pending-site.yml run on main to retry. Re-running an old attempt must not replay writes or the handoff."
+          exit 1
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:

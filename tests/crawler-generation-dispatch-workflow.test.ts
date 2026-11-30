@@ -443,6 +443,10 @@ describe('crawler generation PR B workflow wiring', () => {
     expect(siteTranslation.jobs.translate.concurrency).toEqual({ group: 'translate-pending-site', 'cancel-in-progress': false });
     expect(siteTranslation.jobs.translate_queue_guard.steps[0].run).toContain('/workflows/translate-pending-site.yml/runs');
     expect(siteTranslation.jobs.translate_timeout_recovery).toBeDefined();
+    const recoveryGuard = siteTranslation.jobs.translate.steps.find((step: { id?: string }) => step.id === 'recovery_guard');
+    expect(recoveryGuard.if).toContain('github.run_attempt > 1');
+    expect(recoveryGuard.run).toContain('Start a new translate-pending-site.yml run on main');
+    expect(recoveryGuard.run).toContain('exit 1');
     const observerSource = fs.readFileSync(observerPath, 'utf8');
     const sentinelValidation = YAML.parse(observerSource)
       .jobs.sentinel.steps.find((step: any) => step.name === 'Validate manual sentinel binding before checkout');
