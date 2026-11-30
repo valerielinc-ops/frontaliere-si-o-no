@@ -1,0 +1,25 @@
+{
+  "companyKey": "bs-ch",
+  "companyName": "Departement für Wirtschaft, Soziales und Umwelt, Amt für Wirtschaft und Arbeit (AWA)",
+  "companyHost": "bs.ch",
+  "verifiedEmployerDomain": "bs.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.bs.ch/themen/arbeit-und-steuern/stellenbesetzung-arbeitslosigkeit/offene-stellen"
+  ],
+  "detailTemplate": "/themen/arbeit-und-steuern/stellenbesetzung-arbeitslosigkeit/offene-stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Offene Stellen beim Kanton Basel-Stadt",
+    "Offene Lehrstellen beim Kanton Basel-Stadt",
+    "Offene Verwaltungsratsmandate sowie Positionen in Gremien und Institutionen"
+  ],
+  "canton": "BS",
+  "sourceLang": "de",
+  "learnedAt": "2026-11-30T16:51:47.351Z",
+  "candidateKey": "departement-fur-wirtschaft-soziales-und-umwelt-amt-fur-wirtschaft-und-arbeit-awa@basel"
+}
