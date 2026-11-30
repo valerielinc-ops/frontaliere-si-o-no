@@ -1,0 +1,24 @@
+{
+  "companyKey": "pureclinic-ch",
+  "companyName": "Pure Clinic Sierre",
+  "companyHost": "pureclinic.ch",
+  "verifiedEmployerDomain": "pureclinic.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.pureclinic.ch/career"
+  ],
+  "detailTemplate": "/career/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "En savoir plus",
+    "En savoir plus"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-11-30T16:46:44.575Z",
+  "candidateKey": "pure-clinic-sierre@sierre"
+}
