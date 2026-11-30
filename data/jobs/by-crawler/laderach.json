@@ -632,8 +632,7 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:38:09.957Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "laderach-7b7d7d2896f8",
@@ -724,8 +723,7 @@
       "streetAddress": "Bleiche 14",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2026-12-28T21:38:09.645Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "laderach-338771637566",
@@ -1198,7 +1196,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:38:06.691Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00": "ZH",
@@ -1387,8 +1384,7 @@
       "streetAddress": "Zürich-Flughafen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:38:06.221Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "laderach-9eb36eb15ad5",
@@ -1473,8 +1469,7 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:38:05.906Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
