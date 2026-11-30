@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T14:36:29.217Z",
+  "updatedAt": "2026-11-30T17:31:33.871Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -14837,164 +14837,6 @@
         "jobUrl": "https://jobs.lever.co/tsmg/f03f05b6-8ac6-41c6-9ea5-753dabb81df7/apply",
         "checkedAt": "2026-11-17T15:01:26.109Z",
         "stage": "Driver / Data Collector in Wil, Switzerland",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Twitter URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "GitHub URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Portfolio URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other website",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Please, add a brief comment on your experience and qualifications",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "By clicking 'I agree,' you are confirming that you have read and agree to the Privacy Policy (https://tsmg.io/privacy-policy/), Terms & Conditions (https://tsmg.io/terms-and-conditions/) and Whistleblowers Policy (https://tsmg.io/whistleblo",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "I agree"
-            ]
-          },
-          {
-            "label": "I would like to receive information about training opportunities and courses from TSMG Academy in addition to recruitment-related communication",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your level of English?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "A1 (Beginner)",
-              "A2 (Pre-Intermediate)",
-              "B1 (Intermediate)",
-              "B2 (Upper-Intermediate)",
-              "C1 (Advanced)",
-              "C2 (Native)"
-            ]
-          },
-          {
-            "label": "What other languages do you speak and what is the level?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "How many years of driving experience do you have?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Have you ever worked on similar projects?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What are your salary expectations?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Yes, TSMG can contact me about future job opportunities for up to 10 yearsPrivacy policy",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:tsmg-2d2283cb9788:498178ac5f4b": {
-      "provider": "lever",
-      "jobId": "tsmg-2d2283cb9788",
-      "jobSlug": "autista-addetto-raccolta-dati-in-chur-switzerland-tsmg-chur-dfa1adf1",
-      "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
-        "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
-        "checkedAt": "2026-11-17T15:01:28.531Z",
-        "stage": "Driver / Data Collector in Chur, Switzerland",
         "fields": [
           {
             "label": "Resume/CV",
@@ -35191,14 +35033,6 @@
       "jobUrl": "https://jobs.lever.co/tsmg/f03f05b6-8ac6-41c6-9ea5-753dabb81df7/apply",
       "attemptedAt": "2026-11-17T15:01:26.109Z",
       "nextAttemptAt": "2026-12-17T15:01:30.935Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "lever:tsmg-2d2283cb9788:498178ac5f4b": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
-      "attemptedAt": "2026-11-17T15:01:28.531Z",
-      "nextAttemptAt": "2026-12-17T15:01:33.354Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
