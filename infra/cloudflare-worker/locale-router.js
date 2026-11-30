@@ -4079,12 +4079,23 @@ export const OFFLINE_SECTION_PREFIXES = Object.freeze({
   ]),
 });
 
-const OFFLINE_SECTION_ORIGINS = new Set(
-  Object.keys(OFFLINE_SECTION_PREFIXES).flatMap((section) => Object.values(SECTION_ORIGIN[section] || {})),
+// These canton shards have returned to Pages. Retain their mirror routes for
+// rollback and for reproducing the original outage in tests.
+const RESTORED_PAGES_SECTIONS = new Set(['uri', 'vaud', 'vallese']);
+let restoredPagesSections = RESTORED_PAGES_SECTIONS;
+
+export function setRestoredPagesSectionsForTests(sections) {
+  restoredPagesSections = sections === undefined ? RESTORED_PAGES_SECTIONS : new Set(sections);
+}
+
+const OFFLINE_SECTION_ORIGINS = new Map(
+  Object.keys(OFFLINE_SECTION_PREFIXES).flatMap((section) =>
+    Object.values(SECTION_ORIGIN[section] || {}).map((origin) => [origin, section])),
 );
 
 function isOfflineSectionOrigin(origin) {
-  return OFFLINE_SECTION_ORIGINS.has(String(origin || '').toLowerCase());
+  const section = OFFLINE_SECTION_ORIGINS.get(String(origin || '').toLowerCase());
+  return section !== undefined && !restoredPagesSections.has(section);
 }
 
 function isOfflineSectionBridgeActive(now = Date.now()) {
@@ -4093,9 +4104,9 @@ function isOfflineSectionBridgeActive(now = Date.now()) {
 
 /** Section root, its flat .html form, or anything under it. */
 export function isOfflineSectionPath(pathname) {
-  return Object.values(OFFLINE_SECTION_PREFIXES).some((prefixes) => prefixes.some(
-    (prefix) => pathname === prefix || pathname === `${prefix}.html` || pathname.startsWith(`${prefix}/`),
-  ));
+  return Object.entries(OFFLINE_SECTION_PREFIXES).some(([section, prefixes]) =>
+    !restoredPagesSections.has(section) && prefixes.some((prefix) =>
+      pathname === prefix || pathname === `${prefix}.html` || pathname.startsWith(`${prefix}/`)));
 }
 
 const githubOriginAbsentResponses = new WeakSet();
@@ -4197,7 +4208,7 @@ const SHARD_MIRROR_OBJECT_CF = shardMirrorCacheOptions(86400, 3600);
 const SHARD_MIRROR_UNITS = new Map();
 const SHARD_MIRROR_ORIGIN_UNITS = new Map();
 for (const route of SECTION_ROUTES) {
-  if (!isOfflineSectionPath(route.prefix)) continue;
+  if (!(OFFLINE_SECTION_PREFIXES[route.section] || []).includes(route.prefix)) continue;
   const unit = `${route.section}-${route.locale}`;
   SHARD_MIRROR_UNITS.set(unit, route);
   const origin = SECTION_ORIGIN[route.section]?.[route.locale];
@@ -4205,7 +4216,7 @@ for (const route of SECTION_ROUTES) {
 }
 
 export function shardMirrorUnits() {
-  return [...SHARD_MIRROR_UNITS.keys()];
+  return [...SHARD_MIRROR_UNITS].filter(([, route]) => !restoredPagesSections.has(route.section)).map(([unit]) => unit);
 }
 
 function shardMirrorUnitForRoute(route, pathname) {

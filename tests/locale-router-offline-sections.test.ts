@@ -69,6 +69,7 @@ let expiredEdgeMode: boolean;
 let errorLog: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
+  offline.setRestoredPagesSectionsForTests([]);
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(DURING);
   resetSectionTreeLayoutCacheForTests();
@@ -122,6 +123,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  offline.setRestoredPagesSectionsForTests();
   offline.setOfflineSectionOriginCutoffForTests();
   vi.useRealTimers();
   vi.unstubAllGlobals();

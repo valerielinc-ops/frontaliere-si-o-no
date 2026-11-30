@@ -34,6 +34,7 @@ const inUnits = Object.keys(TABLE).filter((from) => router.isOfflineSectionPath(
   && router.apexLegacyResponse(new URL(`${APEX}${from}`)) === null && router.lookupRetired(from) === undefined);
 
 beforeEach(() => {
+  router.setRestoredPagesSectionsForTests([]);
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date('2026-11-30T12:00:00Z'));
   router.resetSectionTreeLayoutCacheForTests();
@@ -66,6 +67,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  router.setRestoredPagesSectionsForTests();
   router.setShardMirrorEnabledForTests();
   vi.useRealTimers();
   vi.unstubAllGlobals();
