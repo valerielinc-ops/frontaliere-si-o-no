@@ -192,9 +192,9 @@ const SECTION_SLUGS = JSON.parse(
 // Per-section GitHub owner override (default valerielinc-ops) — see
 // scripts/lib/section-shard-owners.json header comment for why a section
 // moves owner (stuck Pages cert on the default account).
-const SECTION_OWNERS = JSON.parse(
-  readFileSync(join(ROOT, 'scripts/lib/section-shard-owners.json'), 'utf8')
-);
+const SECTION_OWNERS = Object.assign({}, ...['section-shard-owners.json', 'section-shard-site-owners.json'].map(
+  (file) => JSON.parse(readFileSync(join(ROOT, 'scripts/lib', file), 'utf8')),
+));
 const SECTION_SHARD_REPOS = Object.fromEntries(
   Object.keys(SECTION_SLUGS)
     .filter((section) => !section.startsWith('_'))

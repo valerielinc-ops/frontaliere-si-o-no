@@ -19,9 +19,11 @@ const golden = JSON.parse(readFileSync(new URL('./fixtures/shard-mirror-off-pari
 let errorLog: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
+  router.setRestoredPagesSectionsForTests([]);
   errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 afterEach(() => {
+  router.setRestoredPagesSectionsForTests();
   router.setShardMirrorEnabledForTests();
   errorLog.mockRestore();
 });
@@ -41,7 +43,7 @@ describe('shard mirror switch', () => {
   }, 120_000);
 
   it.each(['absent', 'off'])(
-    'on (production default) with every pointer %s: same status, redirect, retry and subrequests; only the pointer reads are added',
+    'on with the original offline origins and every pointer %s: same status, redirect, retry and subrequests; only the pointer reads are added',
     async (pointerMode) => {
       expect(router.isShardMirrorEnabled()).toBe(true);
       const records = await collectParity(router, { pointerMode });

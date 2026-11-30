@@ -5,7 +5,7 @@
  * Real non-ASCII article URLs come from the blog sitemap (85 of them are raw
  * NFC characters a client sends as %C3%A9 and the like).
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
@@ -20,6 +20,9 @@ const {
   shardMirrorUnitForPath,
   shardMirrorUnits,
 } = router;
+
+beforeEach(() => router.setRestoredPagesSectionsForTests([]));
+afterEach(() => router.setRestoredPagesSectionsForTests());
 
 const route = (prefix: string) => SECTION_ROUTES.find((candidate: any) => candidate.prefix === prefix);
 const IT = route('/cerca-lavoro-uri');

@@ -1387,12 +1387,9 @@ function assertPublishPrerequisites(rootDir, scopes) {
     "R2_BUCKET",
   ];
   const missing = required.filter((name) => !process.env[name]);
-  const owners = JSON.parse(
-    fs.readFileSync(
-      path.join(rootDir, "scripts/lib/section-shard-owners.json"),
-      "utf8",
-    ),
-  );
+  const owners = Object.assign({}, ...["section-shard-owners.json", "section-shard-site-owners.json"].map(
+    (file) => JSON.parse(fs.readFileSync(path.join(rootDir, "scripts/lib", file), "utf8")),
+  ));
   for (const { section, locale } of scopes) {
     if (section === "__sitemaps__") continue;
     const owner = owners[section] || "valerielinc-ops";

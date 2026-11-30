@@ -60,6 +60,7 @@ const put = (unit: string, key: string, body: BodyInit | null = '<html>ok</html>
 };
 
 beforeEach(() => {
+  router.setRestoredPagesSectionsForTests([]);
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(DURING);
   router.resetSectionTreeLayoutCacheForTests();
@@ -83,7 +84,9 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async (input: Request | string, init?: any) => {
     const url = new URL(typeof input === 'string' ? input : input.url);
     fetchCalls.push({ url, init: init ?? (typeof input === 'string' ? undefined : { headers: input.headers }) });
-    if (url.hostname.startsWith('origin-')) return new Response(SITE_NOT_FOUND, { status: 404 });
+    if (url.hostname.startsWith('origin-')) {
+      return extraHandler?.(url, init) ?? new Response(SITE_NOT_FOUND, { status: 404 });
+    }
     if (url.hostname === 'cdn.frontaliereticino.ch') {
       const custom = extraHandler?.(url, init);
       if (custom) return custom;
@@ -100,6 +103,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  router.setRestoredPagesSectionsForTests();
   router.setShardMirrorEnabledForTests();
   router.setOfflineSectionOriginCutoffForTests();
   router.resetShardMirrorForTests();
@@ -109,6 +113,22 @@ afterEach(() => {
 });
 
 const get = (path: string, init: RequestInit = {}) => worker.fetch(new Request(`${APEX}${path}`, init), {}, ctx);
+
+it('uses Pages for all twelve restored canton routes and keeps the eight article mirrors', async () => {
+  router.setRestoredPagesSectionsForTests();
+  const routes = router.SECTION_ROUTES.filter((route: { section: string }) => ['uri', 'vaud', 'vallese'].includes(route.section));
+  expect(routes).toHaveLength(12);
+  expect(router.shardMirrorUnits()).toHaveLength(8);
+  extraHandler = (url) => url.hostname.startsWith('origin-') ? new Response('<html>Pages</html>') : undefined;
+  for (const route of routes) {
+    fetchCalls.length = 0;
+    const response = await get(`${route.prefix}/`);
+    expect(response.status).toBe(200);
+    expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBeNull();
+    expect(fetchCalls.some(({ url }) => url.hostname === `origin-${route.section}-${route.locale}.frontaliereticino.ch`)).toBe(true);
+    expect(fetchCalls.some(({ url }) => url.pathname.startsWith('/edge/shard-mirror/'))).toBe(false);
+  }
+});
 
 describe('parseShardMirrorPointer (strict schema)', () => {
   const parse = (value: unknown, unit = 'uri-it') => router.parseShardMirrorPointer(
@@ -678,7 +698,9 @@ describe('recovery chain on an R2 miss', () => {
 });
 
 describe('no origin-* request, in any combination', () => {
-  const units = router.shardMirrorUnits() as string[];
+  const units = router.SECTION_ROUTES
+    .filter((route: { section: string }) => Object.hasOwn(router.OFFLINE_SECTION_PREFIXES, route.section))
+    .map((route: { section: string; locale: string }) => `${route.section}-${route.locale}`) as string[];
   const paths = (unit: string) => {
     const route = router.SECTION_ROUTES.find((r: any) => `${r.section}-${r.locale}` === unit);
     const p = route.prefix;
@@ -754,7 +776,9 @@ describe('no origin-* request, in any combination', () => {
 });
 
 describe('cost and latency of the pointer read (mirror on, pointers absent)', () => {
-  const units = router.shardMirrorUnits() as string[];
+  const units = router.SECTION_ROUTES
+    .filter((route: { section: string }) => Object.hasOwn(router.OFFLINE_SECTION_PREFIXES, route.section))
+    .map((route: { section: string; locale: string }) => `${route.section}-${route.locale}`) as string[];
   const rootOf = (unit: string) => router.SECTION_ROUTES.find((r: any) => `${r.section}-${r.locale}` === unit).prefix as string;
 
   it('100 requests on the 20 units in one isolate read each pointer once; a new read only after 60 s', async () => {

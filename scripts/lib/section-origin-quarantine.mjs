@@ -9,7 +9,7 @@
  * FAIL-CLOSED. A declaration alone does nothing. A (section, locale) pair is
  * quarantined only while ALL of these hold:
  *   - the declaration is well formed, spans at most 7 days and has not expired;
- *   - section-shard-owners.json still assigns the section to the declared owner;
+ *   - the effective site shard map still assigns the section to the declared owner;
  *   - the owner account, the shard repository and the shard origin URL ALL
  *     answer exactly 404, probed live.
  * Any other answer (200, redirect, 401, 403, 429, 5xx, network error) leaves
@@ -60,7 +60,7 @@ export function readQuarantineConfig(file = path.join(LIB_DIR, 'section-origin-q
 /** Is the declaration usable now? `reason` explains every inactive verdict. */
 export function evaluateQuarantineConfig(config, {
   now = Date.now(),
-  owners = readLibJson('section-shard-owners.json'),
+  owners = { ...readLibJson('section-shard-owners.json'), ...readLibJson('section-shard-site-owners.json') },
   slugs = readSectionSlugs(),
 } = {}) {
   const inactive = (reason) => ({ active: false, reason, sections: [] });
