@@ -53,6 +53,62 @@
       ],
       "createdAt": "2026-11-30T20:08:26.418Z",
       "expiresAt": "2026-12-07T20:08:26.418Z"
+    },
+    {
+      "id": "reel-2026-11-29",
+      "channel": "instagram",
+      "kind": "reel",
+      "day": "2026-11-29",
+      "caption": "Mobilità verso il confine: quale dubbio vuoi chiarire?\n\n📌 Bonus famiglia 2026: vantaggi per frontalieri — 6 visualizzazioni ieri.\n\nSegui Frontaliere per orientarti sulla mobilità oltreconfine.\nFonte e dettagli sono nel link in bio.\nTesto verificato mostrato nel video; fonti e dettagli nel link in bio.\n\n#frontalieri #ticino #svizzera #italia #lavoro",
+      "imageUrls": [
+        "https://cdn.frontaliereticino.ch/images/social/instagram/reel-article-2026-11-29-reel-follow-0.jpg"
+      ],
+      "video": {
+        "url": "https://cdn.frontaliereticino.ch/images/social/instagram/reel-article-2026-11-29-reel-follow.mp4",
+        "bytes": 253716,
+        "sha256": "52353ade404b962ceaef149f6e77f1acf7bd59d6bccb363691272ce3d3e73308",
+        "durationMs": 11500,
+        "width": 1080,
+        "height": 1920,
+        "creativeVariant": "reel-follow"
+      },
+      "ledgerEntries": [
+        {
+          "id": "article:bonus-famiglia-frontalieri-2026",
+          "kind": "reel",
+          "sourceKind": "article",
+          "sourceId": "bonus-famiglia-frontalieri-2026",
+          "url": "https://frontaliereticino.ch/articoli-frontaliere/bonus-famiglia-frontalieri-2026/?utm_source=instagram&utm_medium=social&utm_campaign=instagram_reel_experiment&utm_content=reel-follow-bonus-famiglia-frontalieri-2026--cp4ebae0a661472ede-reel.ig-reel-follow-question.adomanda-comune.d",
+          "day": "2026-11-29",
+          "views": 6,
+          "creativeId": "reel-follow",
+          "creativeBaseId": "reel",
+          "creativeVariant": "reel-follow",
+          "creativeLabel": "Aggiornamento da seguire",
+          "creativeObjective": "follow",
+          "primaryMetric": "follows",
+          "engagementMechanic": "profile-follow",
+          "hookType": "useful-update",
+          "attentionMechanic": "verified-update",
+          "engagementLoop": "follow-for-reliable-updates",
+          "followUpFormat": "none",
+          "creativeFormat": "reel",
+          "copyMode": "codex",
+          "copySlot": "reel",
+          "copyPromptVersion": "frontaliere-social-copy-v5",
+          "copyPackId": "4ebae0a661472ede",
+          "copyTemplateId": "ig-reel-follow-question",
+          "copyAssignmentMode": "deterministic",
+          "copyObjective": "follow",
+          "copyAngleId": "domanda-comune",
+          "copyPillarId": "strumenti-utili",
+          "copyAngleIntent": "both",
+          "copyHook": "Mobilità verso il confine: quale dubbio vuoi chiarire?",
+          "copyCta": "Segui Frontaliere per orientarti sulla mobilità oltreconfine."
+        }
+      ],
+      "createdAt": "2026-11-30T20:31:06.749Z",
+      "expiresAt": "2026-12-02T20:31:06.749Z"
     }
   ]
 }
