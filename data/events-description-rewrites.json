@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-11-30T22:29:30.216Z",
+  "generatedAt": "2026-11-30T23:29:30.634Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -2245,6 +2245,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-07T23:48:47.659Z"
+    },
+    "ge-agenda:adieu-reste::4ddee4d03a3b13848c7ff36de3a6692a8fe31f155ee47436584f59fd13d47119": {
+      "id": "ge-agenda:adieu-reste",
+      "sourceDescriptionHash": "4ddee4d03a3b13848c7ff36de3a6692a8fe31f155ee47436584f59fd13d47119",
+      "description": "Si tratta di uno spettacolo teatrale in programma a Ginevra. L’appuntamento si svolge nel dicembre 2026.",
+      "descriptionByLocale": {
+        "it": "Si tratta di uno spettacolo teatrale in programma a Ginevra. L’appuntamento si svolge nel dicembre 2026.",
+        "en": "This is a theatre performance scheduled in Geneva. It is planned for December 2026.",
+        "de": "Die Veranstaltung ist ein Theaterstück in Genf. Sie ist für Dezember 2026 angesetzt.",
+        "fr": "Il s’agit d’un spectacle théâtral programmé à Genève. Il est prévu en décembre 2026."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-30T23:18:19.969Z"
     },
     "ge-agenda:affichage-public-6-singularite::49f9d44e05973e68dfe0e4e7dc53b1cacd06566f537702622f62c011cec0114d": {
       "id": "ge-agenda:affichage-public-6-singularite",
@@ -74289,6 +74303,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-30T19:30:22.675Z"
+    },
+    "guidle:AXGLa2d::0e58c5ba66fc1c806d8a17a9cbded3ef4b42f24ce7e03301f9093bc16923fcca": {
+      "id": "guidle:AXGLa2d",
+      "sourceDescriptionHash": "0e58c5ba66fc1c806d8a17a9cbded3ef4b42f24ce7e03301f9093bc16923fcca",
+      "description": "Il racconto di Antoine de Saint-Exupéry prende forma attraverso il pattinaggio artistico, la musica, le acrobazie circensi e gli effetti speciali. Lo spettacolo si svolge alla Salle Métropole.",
+      "descriptionByLocale": {
+        "it": "Il racconto di Antoine de Saint-Exupéry prende forma attraverso il pattinaggio artistico, la musica, le acrobazie circensi e gli effetti speciali. Lo spettacolo si svolge alla Salle Métropole.",
+        "en": "The performance interprets Antoine de Saint-Exupéry’s tale through figure skating and circus acrobatics, with music and special effects. It takes place at Salle Métropole.",
+        "de": "Die Erzählung von Antoine de Saint-Exupéry wird mit Eiskunstlauf und Zirkusakrobatik umgesetzt; Musik und Spezialeffekte ergänzen die Inszenierung. Die Aufführung findet in der Salle Métropole statt.",
+        "fr": "Le patinage artistique et des numéros acrobatiques donnent forme au conte d’Antoine de Saint-Exupéry, avec un accompagnement musical et des effets spéciaux. La Salle Métropole accueille cette représentation."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-30T23:24:22.557Z"
     },
     "guidle:AxGqtTk::5794ca2bb9ca0a99de02fe553034da1b2491c292f2ed2295273e966abbdc3ef2": {
       "id": "guidle:AxGqtTk",
@@ -212434,15 +212462,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:adieu-reste::4ddee4d03a3b13848c7ff36de3a6692a8fe31f155ee47436584f59fd13d47119": {
-      "id": "ge-agenda:adieu-reste",
-      "sourceDescriptionHash": "4ddee4d03a3b13848c7ff36de3a6692a8fe31f155ee47436584f59fd13d47119",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-11-30T21:15:42.793Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:barbara-forever::8657ab4ca0ff24f508eac963fbdb5a38d3ca6ef0b63a0f4c41d3642558003840": {
       "id": "ge-agenda:barbara-forever",
       "sourceDescriptionHash": "8657ab4ca0ff24f508eac963fbdb5a38d3ca6ef0b63a0f4c41d3642558003840",
@@ -213271,6 +213290,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:A4M55Hc::3798a06380de304e63b596fce32df776b4dbc8534b0ee8bafa92eb0471217286": {
+      "id": "guidle:A4M55Hc",
+      "sourceDescriptionHash": "3798a06380de304e63b596fce32df776b4dbc8534b0ee8bafa92eb0471217286",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-11-30T23:23:19.833Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:A4YMZCp::296c1d18accc5e5ae6e5c7e0738a536bd710bfeb95b59a73c807782b44c80a67": {
       "id": "guidle:A4YMZCp",
       "sourceDescriptionHash": "296c1d18accc5e5ae6e5c7e0738a536bd710bfeb95b59a73c807782b44c80a67",
@@ -213833,8 +213861,8 @@
       "id": "guidle:ADW14fE",
       "sourceDescriptionHash": "aa8d2cb6f283959960a5dd555f546eb58557d60431ae03a1937005afa8955659",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-30T21:20:39.923Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-11-30T23:20:58.255Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },

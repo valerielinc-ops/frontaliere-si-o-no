@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T22:43:02.669Z",
+  "generatedAt": "2026-11-30T23:43:13.229Z",
   "totalEvents": 19174,
   "events": [
     {
@@ -584642,7 +584642,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Si tratta di uno spettacolo teatrale in programma a Ginevra. L’appuntamento si svolge nel dicembre 2026.",
+      "descriptionByLocale": {
+        "it": "Si tratta di uno spettacolo teatrale in programma a Ginevra. L’appuntamento si svolge nel dicembre 2026.",
+        "en": "This is a theatre performance scheduled in Geneva. It is planned for December 2026.",
+        "de": "Die Veranstaltung ist ein Theaterstück in Genf. Sie ist für Dezember 2026 angesetzt.",
+        "fr": "Il s’agit d’un spectacle théâtral programmé à Genève. Il est prévu en décembre 2026."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:5cd8090ace3149c5b578bbb18e6b3c60",
@@ -696749,7 +696757,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il racconto di Antoine de Saint-Exupéry prende forma attraverso il pattinaggio artistico, la musica, le acrobazie circensi e gli effetti speciali. Lo spettacolo si svolge alla Salle Métropole.",
+      "descriptionByLocale": {
+        "it": "Il racconto di Antoine de Saint-Exupéry prende forma attraverso il pattinaggio artistico, la musica, le acrobazie circensi e gli effetti speciali. Lo spettacolo si svolge alla Salle Métropole.",
+        "en": "The performance interprets Antoine de Saint-Exupéry’s tale through figure skating and circus acrobatics, with music and special effects. It takes place at Salle Métropole.",
+        "de": "Die Erzählung von Antoine de Saint-Exupéry wird mit Eiskunstlauf und Zirkusakrobatik umgesetzt; Musik und Spezialeffekte ergänzen die Inszenierung. Die Aufführung findet in der Salle Métropole statt.",
+        "fr": "Le patinage artistique et des numéros acrobatiques donnent forme au conte d’Antoine de Saint-Exupéry, avec un accompagnement musical et des effets spéciaux. La Salle Métropole accueille cette représentation."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "fr-agenda:les-midis-de-sainte-croix-8",
