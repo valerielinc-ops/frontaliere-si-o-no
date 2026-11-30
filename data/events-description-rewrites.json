@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-11-30T21:38:32.633Z",
+  "generatedAt": "2026-11-30T22:29:30.216Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -45618,6 +45618,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T23:28:52.867Z"
     },
+    "guidle:AfgsY3x::b957c3e2b227c916fa151d464b07a16f618d70a2ec3745f94fbe0ac56cef0297": {
+      "id": "guidle:AfgsY3x",
+      "sourceDescriptionHash": "b957c3e2b227c916fa151d464b07a16f618d70a2ec3745f94fbe0ac56cef0297",
+      "description": "L’appuntamento a Danis è dedicato a una consuetudine invernale. Durante la pratica, dischi di legno incandescenti vengono lanciati verso valle.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento a Danis è dedicato a una consuetudine invernale. Durante la pratica, dischi di legno incandescenti vengono lanciati verso valle.",
+        "en": "At Danis, the gathering focuses on a winter custom. The practice involves sending heated wooden discs down toward the valley.",
+        "de": "In Danis steht ein Brauch der kalten Jahreszeit im Mittelpunkt. Dabei schleudert man erhitzte Holzscheiben talwärts.",
+        "fr": "À Danis, cette rencontre met en lumière une coutume liée à l’hiver. Elle consiste à projeter des rondelles de bois chauffées en direction de la vallée."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-30T22:20:04.282Z"
+    },
     "guidle:AfGy43Y::9b12f8a5f862bd7c5c05f526dfd01ad6021f75174e861bc9be9247a6bcbb7fb3": {
       "id": "guidle:AfGy43Y",
       "sourceDescriptionHash": "9b12f8a5f862bd7c5c05f526dfd01ad6021f75174e861bc9be9247a6bcbb7fb3",
@@ -58848,6 +58862,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T15:14:08.710Z"
     },
+    "guidle:ANr6Fc9::e241dfb99e948e851ad459a562fdd9fe0f96df41cc9466632cb78012f58c41db": {
+      "id": "guidle:ANr6Fc9",
+      "sourceDescriptionHash": "e241dfb99e948e851ad459a562fdd9fe0f96df41cc9466632cb78012f58c41db",
+      "description": "Al Heimatmuseum Arosa-Schanfigg, Bruno Faoro affronta temi collegati all’esposizione attualmente in corso. L’incontro si svolge ad Arosa.",
+      "descriptionByLocale": {
+        "it": "Al Heimatmuseum Arosa-Schanfigg, Bruno Faoro affronta temi collegati all’esposizione attualmente in corso. L’incontro si svolge ad Arosa.",
+        "en": "The programme focuses on subjects connected with the museum’s current exhibition. Bruno Faoro speaks at Heimatmuseum Arosa-Schanfigg in Arosa.",
+        "de": "Bruno Faoro spricht über Themen im Umfeld der laufenden Ausstellung. Die Veranstaltung findet im Heimatmuseum Arosa-Schanfigg in Arosa statt.",
+        "fr": "Au Heimatmuseum Arosa-Schanfigg, Bruno Faoro aborde des sujets liés à l’exposition en cours. Le rendez-vous se déroule à Arosa."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-30T22:20:21.189Z"
+    },
     "guidle:AnrfS32::df8b8b0350103596df6a5d51c8a70bb7ecd918a73f07671d79b38949712ca78d": {
       "id": "guidle:AnrfS32",
       "sourceDescriptionHash": "df8b8b0350103596df6a5d51c8a70bb7ecd918a73f07671d79b38949712ca78d",
@@ -71237,6 +71265,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-23T13:16:05.750Z"
+    },
+    "guidle:AvQkbR7::3ea205c923d25d8e12d900724965f3222c254029c2fbf20295e2b661e362438d": {
+      "id": "guidle:AvQkbR7",
+      "sourceDescriptionHash": "3ea205c923d25d8e12d900724965f3222c254029c2fbf20295e2b661e362438d",
+      "description": "La serata al Meck associa un concerto a una proposta culinaria. Spektrum e le musiciste partecipanti presentano un repertorio vario.",
+      "descriptionByLocale": {
+        "it": "La serata al Meck associa un concerto a una proposta culinaria. Spektrum e le musiciste partecipanti presentano un repertorio vario.",
+        "en": "The event at Meck combines a concert with food. Spektrum and the participating musicians present a varied repertoire.",
+        "de": "Im Meck verbindet der Abend ein Konzert mit Kulinarischem. Spektrum und die beteiligten Musikerinnen präsentieren ein vielseitiges Repertoire.",
+        "fr": "Au Meck, un concert est associé à une proposition culinaire. Spektrum et les musiciennes participantes présentent un répertoire varié."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-11-30T22:19:35.924Z"
     },
     "guidle:AvqQVQR::40627d2d9422628649a30bac663fbc6e31d5b5c32087c0601d62cbc15c499dd1": {
       "id": "guidle:AvqQVQR",
@@ -213773,8 +213815,8 @@
       "id": "guidle:AdTZrb3",
       "sourceDescriptionHash": "5b9eee70e99aff8975d5026b2c7ddb1e9e7b6c97062c05982377bed907f1e41b",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-30T21:10:55.608Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-11-30T22:22:28.177Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -213809,8 +213851,8 @@
       "id": "guidle:Ae3cuaC",
       "sourceDescriptionHash": "9dc9c88f4cc7d179ba039b42fb321e0459acd32ce0dd2e5c72d1110be145fcc3",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-30T21:13:02.323Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-11-30T22:23:28.086Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -213919,15 +213961,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-27T23:28:07.661Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AfgsY3x::b957c3e2b227c916fa151d464b07a16f618d70a2ec3745f94fbe0ac56cef0297": {
-      "id": "guidle:AfgsY3x",
-      "sourceDescriptionHash": "b957c3e2b227c916fa151d464b07a16f618d70a2ec3745f94fbe0ac56cef0297",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-30T21:10:35.717Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -214601,8 +214634,8 @@
       "id": "guidle:AMV8r5V",
       "sourceDescriptionHash": "ad766ae532883425dfd5c802eaea3f0820002183a6e5ef5e5865690d2e6e1782",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-30T21:15:57.169Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-11-30T22:21:23.757Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -214720,15 +214753,6 @@
       "code": "sentence-count",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-09T22:17:39.906Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ANr6Fc9::e241dfb99e948e851ad459a562fdd9fe0f96df41cc9466632cb78012f58c41db": {
-      "id": "guidle:ANr6Fc9",
-      "sourceDescriptionHash": "e241dfb99e948e851ad459a562fdd9fe0f96df41cc9466632cb78012f58c41db",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-30T21:11:19.216Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -215488,15 +215512,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AvQkbR7::3ea205c923d25d8e12d900724965f3222c254029c2fbf20295e2b661e362438d": {
-      "id": "guidle:AvQkbR7",
-      "sourceDescriptionHash": "3ea205c923d25d8e12d900724965f3222c254029c2fbf20295e2b661e362438d",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-30T21:16:50.067Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AVr1BbP::fe5862a480de181f60eef2579073eeed87c9ba2f95efc53e5821cd26a4d6f123": {
       "id": "guidle:AVr1BbP",
       "sourceDescriptionHash": "fe5862a480de181f60eef2579073eeed87c9ba2f95efc53e5821cd26a4d6f123",
@@ -215717,8 +215732,8 @@
       "id": "guidle:AxB6V3U",
       "sourceDescriptionHash": "c96edb51a7c4b8d9b2a536898df5246a47e6478f4a76423946085d39c6e00028",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-30T21:12:55.542Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-11-30T22:23:35.783Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217723,9 +217738,9 @@
     "myswitzerland:692b93fc28374938b9157a2e62258cc6::be8d4b3c063bdf3b53f93d21820e652edc4e73cf1f25c4cb4c4f520a5e5c89f0": {
       "id": "myswitzerland:692b93fc28374938b9157a2e62258cc6",
       "sourceDescriptionHash": "be8d4b3c063bdf3b53f93d21820e652edc4e73cf1f25c4cb4c4f520a5e5c89f0",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-11-30T21:17:16.588Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-11-30T22:21:00.625Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
