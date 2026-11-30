@@ -1,9 +1,9 @@
 {
-  "generatedFor": "2026-11-29",
+  "generatedFor": "2026-11-30",
   "windowDays": 7,
   "current": {
-    "weekStart": "2026-11-22",
-    "weekEnd": "2026-11-28",
+    "weekStart": "2026-11-23",
+    "weekEnd": "2026-11-29",
     "perCrossing": {
       "anieres": {
         "weightedAvgMinutes": 0,
@@ -151,7 +151,7 @@
         "canton": "VD"
       },
       "chiasso-brogeda": {
-        "weightedAvgMinutes": 1.0212765957446808,
+        "weightedAvgMinutes": 0.851063829787234,
         "totalSamples": 47,
         "canton": "TI"
       },
@@ -241,7 +241,7 @@
         "canton": "JU"
       },
       "ferney-voltaire-grand-saconnex": {
-        "weightedAvgMinutes": 2.5531914893617023,
+        "weightedAvgMinutes": 2.723404255319149,
         "totalSamples": 47,
         "canton": "GE"
       },
@@ -713,8 +713,8 @@
     }
   },
   "previous": {
-    "weekStart": "2026-11-15",
-    "weekEnd": "2026-11-21",
+    "weekStart": "2026-11-16",
+    "weekEnd": "2026-11-22",
     "perCrossing": {
       "anieres": {
         "weightedAvgMinutes": 0,
@@ -862,7 +862,7 @@
         "canton": "VD"
       },
       "chiasso-brogeda": {
-        "weightedAvgMinutes": 1.0212765957446808,
+        "weightedAvgMinutes": 1.1914893617021276,
         "totalSamples": 47,
         "canton": "TI"
       },
@@ -962,7 +962,7 @@
         "canton": "GR"
       },
       "gaggiolo": {
-        "weightedAvgMinutes": 1.872340425531915,
+        "weightedAvgMinutes": 1.702127659574468,
         "totalSamples": 47,
         "canton": "TI"
       },
@@ -1327,7 +1327,7 @@
         "canton": "GR"
       },
       "san-pietro": {
-        "weightedAvgMinutes": 1.872340425531915,
+        "weightedAvgMinutes": 1.702127659574468,
         "totalSamples": 47,
         "canton": "TI"
       },
