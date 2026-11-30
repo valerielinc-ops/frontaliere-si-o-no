@@ -440,7 +440,7 @@ describe('crawler generation PR B workflow wiring', () => {
     expect(translationDispatch.run).toContain('repos/${GITHUB_REPOSITORY}/actions/workflows/translate-pending-site.yml/dispatches');
     const siteTranslation = YAML.parse(fs.readFileSync('.github/workflows/translate-pending-site.yml', 'utf8'));
     expect(siteTranslation.on.schedule.map((entry: { cron: string }) => entry.cron)).toEqual(['0 7 * * *', '0 13 * * *', '0 1 * * *']);
-    expect(siteTranslation.jobs.translate.concurrency.group).toBe('jobs-data-pipeline');
+    expect(siteTranslation.jobs.translate.concurrency).toEqual({ group: 'translate-pending-site', 'cancel-in-progress': false });
     expect(siteTranslation.jobs.translate_queue_guard.steps[0].run).toContain('/workflows/translate-pending-site.yml/runs');
     expect(siteTranslation.jobs.translate_timeout_recovery).toBeDefined();
     const observerSource = fs.readFileSync(observerPath, 'utf8');

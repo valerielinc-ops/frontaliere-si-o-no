@@ -1091,9 +1091,10 @@ jobs:
     needs: translate_queue_guard
     if: needs.translate_queue_guard.outputs.run == 'true'
     concurrency:
-      group: jobs-data-pipeline
+      # Keep translation requests off the shared writer queue. The slice-only
+      # publisher reconciles concurrent main updates before pushing.
+      group: translate-pending-site
       cancel-in-progress: false
-      queue: max
   translate_timeout_recovery:
     needs:
       - translate_queue_guard
