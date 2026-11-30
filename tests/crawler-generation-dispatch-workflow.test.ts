@@ -42,7 +42,7 @@ const expectedShadowHashes = {
 
 function translateStep(document: string) {
   const parsed = YAML.parse(document);
-  return parsed.jobs.dispatch.steps.find((step: any) => step.name === 'Dispatch translate-pending (frontaliere-articles)');
+  return parsed.jobs.dispatch.steps.find((step: any) => step.name === 'Dispatch translate-pending (Valerie)');
 }
 
 function sha256(value: string) {
@@ -431,10 +431,18 @@ describe('crawler generation PR B workflow wiring', () => {
     expect(staleCode.run).toContain('--label keep-open');
     expect(classifyIssue(staleCode.env.ISSUE_TITLE, ['priority:high', 'Bug', 'keep-open']).route).toBe('none');
     expect(preflight.env.GENERATION_PREFLIGHT_OUTPUT).toBe('${{ runner.temp }}/crawler-generation-dispatch/preflight.json');
-    const translationDispatch = steps.find((step: any) => step.name === 'Dispatch translate-pending (frontaliere-articles)');
+    const translationDispatch = steps.find((step: any) => step.name === 'Dispatch translate-pending (Valerie)');
     expect(translationDispatch.env.GENERATION_PREFLIGHT_READY).toContain('steps.generation_preflight.outputs.ready');
     expect(translationDispatch.env.GENERATION_PREFLIGHT_REASONS).toContain('steps.generation_preflight.outputs.reasons');
     expect(translationDispatch.run).toContain('does not make the blocked crawler wave green');
+    expect(translationDispatch.if).toContain("inputs.dry_run != 'true'");
+    expect(translationDispatch.env.GH_TOKEN).toBe('${{ github.token }}');
+    expect(translationDispatch.run).toContain('repos/${GITHUB_REPOSITORY}/actions/workflows/translate-pending-site.yml/dispatches');
+    const siteTranslation = YAML.parse(fs.readFileSync('.github/workflows/translate-pending-site.yml', 'utf8'));
+    expect(siteTranslation.on.schedule.map((entry: { cron: string }) => entry.cron)).toEqual(['0 7 * * *', '0 13 * * *', '0 1 * * *']);
+    expect(siteTranslation.jobs.translate.concurrency.group).toBe('jobs-data-pipeline');
+    expect(siteTranslation.jobs.translate_queue_guard.steps[0].run).toContain('/workflows/translate-pending-site.yml/runs');
+    expect(siteTranslation.jobs.translate_timeout_recovery).toBeDefined();
     const observerSource = fs.readFileSync(observerPath, 'utf8');
     const sentinelValidation = YAML.parse(observerSource)
       .jobs.sentinel.steps.find((step: any) => step.name === 'Validate manual sentinel binding before checkout');
