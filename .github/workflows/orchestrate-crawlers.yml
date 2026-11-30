@@ -393,26 +393,13 @@ jobs:
             --generation-token "$GENERATION_TOKEN" \
             --corpus-code-commit "$CORPUS_CODE_COMMIT"
 
-      # translate-pending.yml migrated to frontaliere-articles alongside the
-      # crawler groups (same batch as the crawler-group-01..23 migration on
-      # top of the crawler-group-23 pilot). Its old same-repo trigger —
-      # `workflow_run: workflows: ["Orchestrate Job Crawlers"], types:
-      # [completed]` — fired as soon as THIS job finished (it only dispatches
-      # the crawler groups above, it does not wait for them to actually
-      # crawl), and cannot be replicated on the frontaliere-articles side:
-      # workflow_run only observes workflows in the SAME repo, and this
-      # orchestrator stays here. Firing the cross-repo dispatch explicitly,
-      # right here (i.e. at the same point in the run this job used to
-      # finish), reproduces the same timing. `if: always()` so it still
-      # fires even if some crawler-group dispatches above failed or this job
-      # is about to fail — the old workflow_run trigger fired on completion
-      # regardless of this job's conclusion, success or failure. Never fails
-      # the job over this: translate-pending.yml's own three daily crons
-      # (unchanged) are the safety net if this dispatch is missed.
-      - name: Dispatch translate-pending (frontaliere-articles)
-        if: always()
+      # Keep the completion-time dispatch on Valerie. The translation queue
+      # guard deduplicates these runs against the three scheduled slots.
+      - name: Dispatch translate-pending (Valerie)
+        if: always() && !cancelled() && inputs.dry_run != 'true'
         continue-on-error: true
         env:
+          GH_TOKEN: ${{ github.token }}
           GENERATION_PREFLIGHT_READY: ${{ steps.generation_preflight.outputs.ready || 'false' }}
           GENERATION_PREFLIGHT_MODE: ${{ steps.generation_preflight.outputs.dispatch_mode || 'unknown' }}
           GENERATION_PREFLIGHT_REASONS: ${{ steps.generation_preflight.outputs.reasons || 'unknown' }}
@@ -420,34 +407,7 @@ jobs:
           if [ "$GENERATION_PREFLIGHT_READY" != "true" ]; then
             echo "::warning::crawler generation preflight is $GENERATION_PREFLIGHT_MODE (reasons=$GENERATION_PREFLIGHT_REASONS); translate-pending is only the safety-net dispatch and does not make the blocked crawler wave green."
           fi
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "ℹ️ GITHUB_PAT_NANAKO not loaded — skipping the translate-pending cross-repo dispatch (its three daily crons remain the safety net)."
-            exit 0
-          fi
-          dispatch_log="$(mktemp)"
-          for attempt in 1 2 3; do
-            if GH_TOKEN="$GITHUB_PAT_NANAKO" gh workflow run translate-pending.yml \
-                --repo nanakokyobashi-rgb/frontaliere-articles --ref main 2>"$dispatch_log"; then
-              cat "$dispatch_log" >&2
-              echo "✅ translate-pending.yml dispatched onto nanakokyobashi-rgb/frontaliere-articles"
-              exit 0
-            fi
-            cat "$dispatch_log" >&2
-            # `gh workflow run` reads the workflow before it POSTs. In run
-            # 46128375214 that read was refused for quota three times while
-            # POSTs with the same PAT were accepted. A 403 refusal dispatched
-            # nothing, so the direct POST cannot start a second run.
-            if grep -q 'HTTP 403: API rate limit exceeded' "$dispatch_log" \
-                && GH_TOKEN="$GITHUB_PAT_NANAKO" gh api --method POST \
-                  repos/nanakokyobashi-rgb/frontaliere-articles/actions/workflows/translate-pending.yml/dispatches \
-                  -f ref=main; then
-              echo "✅ translate-pending.yml dispatched with a direct POST after a refused workflow read"
-              exit 0
-            fi
-            echo "⚠️  dispatch attempt $attempt failed, retrying in 5s..."
-            sleep 5
-          done
-          echo "::warning::translate-pending.yml cross-repo dispatch failed after 3 attempts — its three daily crons remain the safety net."
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/translate-pending-site.yml/dispatches" -f ref=main
 
       - name: Report failure to GitHub Issues
         if: failure()

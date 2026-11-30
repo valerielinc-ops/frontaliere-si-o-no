@@ -436,7 +436,7 @@ describe('crawler generation barrier wiring from the crawler SSOT', () => {
       expect(generated.translateContent).not.toContain('CRAWLER_GENERATION_TOKEN');
       const orchestrator = fs.readFileSync(path.join(WORKFLOWS, 'orchestrate-crawlers.yml'), 'utf8');
       expect(orchestrator).not.toContain('crawler_generation_barrier_shadow');
-      expect(orchestrator).toContain('gh workflow run translate-pending.yml');
+      expect(orchestrator).toContain('/actions/workflows/translate-pending-site.yml/dispatches');
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
