@@ -698,7 +698,9 @@ describe('recovery chain on an R2 miss', () => {
 });
 
 describe('no origin-* request, in any combination', () => {
-  const units = router.shardMirrorUnits() as string[];
+  const units = router.SECTION_ROUTES
+    .filter((route: { section: string }) => Object.hasOwn(router.OFFLINE_SECTION_PREFIXES, route.section))
+    .map((route: { section: string; locale: string }) => `${route.section}-${route.locale}`) as string[];
   const paths = (unit: string) => {
     const route = router.SECTION_ROUTES.find((r: any) => `${r.section}-${r.locale}` === unit);
     const p = route.prefix;
@@ -774,7 +776,9 @@ describe('no origin-* request, in any combination', () => {
 });
 
 describe('cost and latency of the pointer read (mirror on, pointers absent)', () => {
-  const units = router.shardMirrorUnits() as string[];
+  const units = router.SECTION_ROUTES
+    .filter((route: { section: string }) => Object.hasOwn(router.OFFLINE_SECTION_PREFIXES, route.section))
+    .map((route: { section: string; locale: string }) => `${route.section}-${route.locale}`) as string[];
   const rootOf = (unit: string) => router.SECTION_ROUTES.find((r: any) => `${r.section}-${r.locale}` === unit).prefix as string;
 
   it('100 requests on the 20 units in one isolate read each pointer once; a new read only after 60 s', async () => {

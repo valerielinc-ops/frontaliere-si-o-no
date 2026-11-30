@@ -365,7 +365,7 @@ rehydrate_section() {
     # Sul volume di dist/ quando c'e' (scripts/ci/mount-compressed-dist.sh).
     tmp="${REHYDRATE_CLONE_ROOT:-$RUNNER_TEMP}/rehydrate-$section-$loc"
     rm -rf "$tmp"
-    owner="$(jq -r --arg s "$section" '.[$s] // "valerielinc-ops"' scripts/lib/section-shard-owners.json 2>/dev/null || echo valerielinc-ops)"
+    owner="$(jq -rs --arg s "$section" 'add | .[$s] // "valerielinc-ops"' scripts/lib/section-shard-owners.json scripts/lib/section-shard-site-owners.json 2>/dev/null || echo valerielinc-ops)"
     if [ -z "$owner" ] || [ "$owner" = "null" ]; then owner="valerielinc-ops"; fi
     # NOTE on partial-clone + sparse-checkout, tried and DELIBERATELY dropped
     # (issue #4881 defect C — documented instead of silently omitted, since

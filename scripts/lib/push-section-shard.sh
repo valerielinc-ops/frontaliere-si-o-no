@@ -24,8 +24,8 @@
 # shard under the cap.
 #
 # GitHub owner defaults to valerielinc-ops; scripts/lib/section-shard-owners.json
-# can override per-section (used when a section's Pages https_certificate got
-# permanently stuck on the default owner and was moved to a fallback account).
+# contains the shared per-section overrides. The site-only owner map takes
+# precedence when a job shard has been restored independently of the corpus.
 #
 # Runs per build-locale matrix leg × section (one (section, locale) pair per
 # invocation, its own repo → no concurrent-push race, exactly like
@@ -147,13 +147,13 @@ if [ ! -r "$owners_json" ]; then
   echo "::error::cannot resolve section shard owner: missing or unreadable $owners_json" >&2
   exit 1
 fi
-if ! SHARD_OWNER="$(jq -er --arg s "$section" '
-  if has($s) then
+if ! SHARD_OWNER="$(jq -ers --arg s "$section" '
+  add | if has($s) then
     .[$s] | select(type == "string" and length > 0)
   else
     "valerielinc-ops"
   end
-' "$owners_json" 2>/dev/null)"; then
+' "$owners_json" "$repo_root/scripts/lib/section-shard-site-owners.json" 2>/dev/null)"; then
   echo "::error::cannot resolve section shard owner for '$section' from $owners_json" >&2
   exit 1
 fi

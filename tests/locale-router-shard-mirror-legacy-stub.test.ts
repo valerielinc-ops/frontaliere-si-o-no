@@ -26,15 +26,17 @@ const LIVE_HTML = '<!DOCTYPE html><html lang="it"><head><title>Live</title></hea
 let served: Map<string, string>;
 let fetchCalls: URL[];
 let errorLog: ReturnType<typeof vi.spyOn>;
-const units: string[] = router.shardMirrorUnits();
+let units: string[];
 // Same filter as tests/edge-legacy-stub-redirects.test.ts: another edge table
 // (EDGE_LEGACY_REDIRECTS, retired paths) answers these before any page is read,
 // with a live origin as well.
-const inUnits = Object.keys(TABLE).filter((from) => router.isOfflineSectionPath(from) && from.endsWith('/')
-  && router.apexLegacyResponse(new URL(`${APEX}${from}`)) === null && router.lookupRetired(from) === undefined);
+let inUnits: string[];
 
 beforeEach(() => {
   router.setRestoredPagesSectionsForTests([]);
+  units = router.shardMirrorUnits();
+  inUnits = Object.keys(TABLE).filter((from) => router.isOfflineSectionPath(from) && from.endsWith('/')
+    && router.apexLegacyResponse(new URL(`${APEX}${from}`)) === null && router.lookupRetired(from) === undefined);
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date('2026-11-30T12:00:00Z'));
   router.resetSectionTreeLayoutCacheForTests();

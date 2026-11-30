@@ -143,7 +143,7 @@ describe('offline section origin cutoff (production default)', () => {
   });
 
   it('lists the 20 prefixes, including every shard still owned by the suspended account', () => {
-    const owners = json('section-shard-owners.json');
+    const owners = { ...json('section-shard-owners.json'), ...json('section-shard-site-owners.json') };
     const slugs = json('section-shard-slugs.json');
     const expected = Object.keys(owners)
       .filter((section) => owners[section] === 'nanakokyobashi-rgb')
@@ -470,7 +470,7 @@ describe('offline section bridge with the origin cutoff off (previous behaviour)
   afterEach(() => offline.setOfflineSectionOriginCutoffForTests());
 
   it('lists the 20 prefixes, including every shard still owned by the suspended account', () => {
-    const owners = json('section-shard-owners.json');
+    const owners = { ...json('section-shard-owners.json'), ...json('section-shard-site-owners.json') };
     const slugs = json('section-shard-slugs.json');
     const expected = Object.keys(owners)
       .filter((section) => owners[section] === 'nanakokyobashi-rgb')
