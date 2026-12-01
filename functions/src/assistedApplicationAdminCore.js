@@ -1023,6 +1023,7 @@ async function handleOwnerCvReplacementAfterWithdrawal(db, raw, adminEmail) {
         automationState: FieldValue.delete(),
         automationDueAt: null,
         withdrawnAt: FieldValue.delete(),
+        candidateWithdrawalRequestedAt: FieldValue.delete(),
         withdrawalReason: FieldValue.delete(),
         cvStorageKey: key,
         cvUploadedAt: Timestamp.fromMillis(nowMs),
