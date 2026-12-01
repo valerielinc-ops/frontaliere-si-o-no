@@ -75,7 +75,10 @@ describe('corpus loop-clock workflow transport', () => {
 
   it('keeps the transport scoped to the external workflow', () => {
     const workflow = readFileSync(resolve(ROOT, '.github/workflows/sync-loop-clock-to-corpus.yml'), 'utf8');
-    expect(workflow).toContain('secrets.ARTICLES_REPO_PAT');
+    expect(workflow).toContain('secrets.FIREBASE_SERVICE_ACCOUNT_JSON');
+    expect(workflow).toContain('const token = await readCorpusGitHubPat()');
+    expect(workflow).toContain('ARTICLES_REPO_PAT: token');
+    expect(workflow).toContain("if: steps.corpus_pause.outputs.paused != 'true'");
     expect(workflow).toContain('sync-loop-clock-to-corpus.sh');
     expect(workflow).toContain("'functions/src/loopClockTable.js'");
     expect(workflow).toContain("'scripts/ci/patch-corpus-loop-clock-workflow.mjs'");

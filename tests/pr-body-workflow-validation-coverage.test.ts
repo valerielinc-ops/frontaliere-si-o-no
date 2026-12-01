@@ -372,7 +372,7 @@ describe('every workflow PR body writer crosses the deterministic gate', () => {
       const validOpenPr = [{
         baseRefName: 'main',
         headRefName: 'loop-clock-contract-sync',
-        headRepositoryOwner: { login: 'nanakokyobashi-rgb' },
+        headRepositoryOwner: { login: 'consolatoliechtenstein-art' },
         headRepository: { name: 'frontaliere-articles' },
         author: { login: 'fixture-bot' },
         isCrossRepository: false,
