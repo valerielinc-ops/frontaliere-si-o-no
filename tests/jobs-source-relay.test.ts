@@ -301,7 +301,8 @@ describe('source relay auth rejection diagnostics', () => {
   const good = {
     iss: 'https://token.actions.githubusercontent.com',
     aud: 'frontaliere-jobs-source-relay',
-    repository: 'nanakokyobashi-rgb/frontaliere-articles',
+    repository: 'consolatoliechtenstein-art/frontaliere-articles',
+    ref: 'refs/heads/main',
     exp: future,
   };
 
@@ -341,7 +342,7 @@ describe('source relay auth rejection diagnostics', () => {
     const signingInput = `${enc({ alg: 'RS256', kid: 'kid-valid' })}.${enc(good)}`;
     const signature = sign('RSA-SHA256', Buffer.from(signingInput), privateKey).toString('base64url');
     await expect(verifyGithubOidcToken(`${signingInput}.${signature}`, { fetchImpl }))
-      .resolves.toMatchObject({ repository: 'nanakokyobashi-rgb/frontaliere-articles' });
+      .resolves.toMatchObject({ repository: 'consolatoliechtenstein-art/frontaliere-articles' });
   });
 
   it('logs bad_scheme, bad_iss, bad_aud and bad_repository with non-sensitive observed values', async () => {
@@ -353,6 +354,10 @@ describe('source relay auth rejection diagnostics', () => {
     const repo = await reject(`Bearer ${jwt({ ...good, repository: 'someone/else', job_workflow_ref: 'someone/else/.github/workflows/x.yml@refs/heads/main' })}`);
     expect(repo.entry).toMatchObject({ reason: 'bad_repository', repository: 'someone/else' });
     expect(repo.entry.jobWorkflowRef).toContain('x.yml');
+    const formerOwner = await reject(`Bearer ${jwt({ ...good, repository: 'nanakokyobashi-rgb/frontaliere-articles' })}`);
+    expect(formerOwner.entry).toMatchObject({ reason: 'bad_repository' });
+    const branch = await reject(`Bearer ${jwt({ ...good, ref: 'refs/heads/feature' })}`);
+    expect(branch.entry).toMatchObject({ reason: 'bad_repository' });
   });
 
   it('logs expired and never the token or signature', async () => {
