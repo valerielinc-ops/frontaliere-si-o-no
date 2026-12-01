@@ -1,6 +1,6 @@
 import { GITHUB_API, getRepoConfig } from './githubProxy.js';
 import { githubApiHeaders } from './githubApiHeaders.js';
-import { getRemoteConfigValue } from './remoteConfigSecrets.js';
+import { CORPUS_GITHUB_PAT_KEY, getRemoteConfigValue } from './remoteConfigSecrets.js';
 import { dispatchGenerationSlot } from './generationSlotDispatch.js';
 import {
   cantonSlotIsKept,
@@ -272,7 +272,7 @@ export async function dispatchLoopClock({
 
   let corpusToken = '';
   if (readGenerationSlots || due.some((entry) => entry.repo === 'corpus' && !isDisabled(disabled, entry.id))) {
-    corpusToken = await readRemoteConfig('GITHUB_PAT_NANAKO', getRemoteConfigValueImpl, warnings);
+    corpusToken = await readRemoteConfig(CORPUS_GITHUB_PAT_KEY, getRemoteConfigValueImpl, warnings);
   }
 
   if (readGenerationSlots && corpusToken) {

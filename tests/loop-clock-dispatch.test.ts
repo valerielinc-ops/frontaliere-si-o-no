@@ -430,7 +430,7 @@ describe('loop clock dispatch', () => {
       entries: [entry],
       fetchImpl,
       getRepoConfigImpl: repoConfig,
-      getRemoteConfigValueImpl: async (key: string) => key === 'GITHUB_PAT_NANAKO' ? 'corpus-test-token' : '',
+      getRemoteConfigValueImpl: async (key: string) => key === 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART' ? 'corpus-test-token' : '',
       corpusPaused: false,
     });
 
@@ -528,7 +528,7 @@ describe('loop clock dispatch', () => {
         includeGenerationSlots: true,
         corpusPaused: true,
       });
-      expect(reads).not.toContain('GITHUB_PAT_NANAKO');
+      expect(reads).not.toContain('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART');
       expect(urls.some((url) => url.includes(LOOP_CLOCK_CORPUS_REPOSITORY))).toBe(false);
       expect(urls).toEqual([`https://api.github.com/repos/owner/repo/actions/workflows/${siteEntry.workflow}/dispatches`]);
       expect(report.corpusPaused).toBe(true);
@@ -548,7 +548,7 @@ describe('loop clock dispatch', () => {
       });
       expect(report).toMatchObject({ corpusPaused: true, dueCount: 0, results: [] });
       expect(fetchImpl).not.toHaveBeenCalled();
-      expect(reads).not.toContain('GITHUB_PAT_NANAKO');
+      expect(reads).not.toContain('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART');
     });
 
     it('does not report the pause when it is off, and the corpus entry dispatches as before', async () => {
@@ -558,7 +558,7 @@ describe('loop clock dispatch', () => {
         scheduledAt: tick,
         entries: [corpusEntry],
         fetchImpl,
-        getRemoteConfigValueImpl: async (key: string) => (key === 'GITHUB_PAT_NANAKO' ? 'corpus-test-token' : ''),
+        getRemoteConfigValueImpl: async (key: string) => (key === 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART' ? 'corpus-test-token' : ''),
         corpusPaused: false,
       });
       expect(report).not.toHaveProperty('corpusPaused');
