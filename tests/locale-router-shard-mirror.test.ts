@@ -83,8 +83,8 @@ beforeEach(() => {
   });
   vi.stubGlobal('fetch', vi.fn(async (input: Request | string, init?: any) => {
     const url = new URL(typeof input === 'string' ? input : input.url);
-    fetchCalls.push({ url, init: init ?? (typeof input === 'string' ? undefined : { headers: input.headers }) });
-    if (url.hostname.startsWith('origin-')) {
+    fetchCalls.push({ url, init: typeof input === 'string' ? init : { ...init, headers: input.headers, redirect: input.redirect } });
+    if (url.hostname.startsWith('origin-') || url.hostname === 'consolatoliechtenstein-art.github.io') {
       return extraHandler?.(url, init) ?? new Response(SITE_NOT_FOUND, { status: 404 });
     }
     if (url.hostname === 'cdn.frontaliereticino.ch') {
@@ -133,7 +133,8 @@ it('uses Pages for all twelve restored canton routes and keeps the eight article
 describe('editorial Pages cutover with an R2 fallback', () => {
   const unit = 'articolifrontaliere-it';
   const path = '/articoli-frontaliere/';
-  const host = 'origin-articolifrontaliere-it.frontaliereticino.ch';
+  const host = 'consolatoliechtenstein-art.github.io';
+  const pagesCalls = () => fetchCalls.filter(({ url }) => url.hostname === host);
 
   beforeEach(() => {
     router.setOfflineSectionOriginCutoffForTests(false);
@@ -143,20 +144,27 @@ describe('editorial Pages cutover with an R2 fallback', () => {
 
   it('serves Pages without consulting the mirror', async () => {
     extraHandler = (url) => url.hostname === host ? new Response('<html>Pages editorial</html>') : undefined;
-    const response = await get(path);
+    const response = await get(`${path}?ignored=1`, {
+      headers: { Authorization: 'Bearer fixture', Cookie: 'private=fixture' },
+    });
     expect(response.status).toBe(200);
     expect(await response.text()).toContain('Pages editorial');
-    expect(originCalls().map(({ url }) => url.hostname)).toContain(host);
+    const [call] = pagesCalls();
+    expect(call.url.pathname).toBe(`/frontaliere-${unit}${path}`);
+    expect(call.url.search).toBe('');
+    expect(call.init.redirect).toBe('manual');
+    expect(call.init.headers.has('Authorization')).toBe(false);
+    expect(call.init.headers.has('Cookie')).toBe(false);
     expect(pointerCalls(unit)).toHaveLength(0);
   });
 
-  it.each([404, 503])('serves the existing mirror when Pages returns %i', async (status) => {
+  it.each([302, 404, 503])('serves the existing mirror when Pages returns %i', async (status) => {
     extraHandler = (url) => url.hostname === host ? new Response('Pages unavailable', { status }) : undefined;
     const response = await get(path);
     expect(response.status).toBe(200);
     expect(await response.text()).toContain('R2 editorial');
     expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBe(`${unit}@${REL}`);
-    expect(originCalls()).not.toHaveLength(0);
+    expect(pagesCalls()).not.toHaveLength(0);
     expect(pointerCalls(unit)).toHaveLength(1);
   });
 });

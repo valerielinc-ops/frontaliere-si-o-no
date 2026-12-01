@@ -3578,6 +3578,8 @@ export function isDocumentPath(pathname) {
   return DOCUMENT_PATH_RE.test(String(pathname || ''));
 }
 
+const EDITORIAL_PROJECT_PAGES_HOST = 'consolatoliechtenstein-art.github.io';
+
 async function fetchOriginOnce(upstream, request, cfOpts) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ORIGIN_TIMEOUT_MS);
@@ -3601,10 +3603,15 @@ async function fetchOriginOnce(upstream, request, cfOpts) {
     originRequest.headers.set('Accept-Encoding', 'identity');
   }
   try {
-    return await fetch(originRequest, {
+    const response = await fetch(originRequest, {
       signal: controller.signal,
       ...(cfOpts ? { cf: cfOpts } : {}),
     });
+    if (upstream.hostname === EDITORIAL_PROJECT_PAGES_HOST && response.status >= 300 && response.status < 400) {
+      void response.body?.cancel().catch(() => {});
+      return new Response(null, { status: 502 });
+    }
+    return response;
   } finally {
     clearTimeout(timer);
   }
@@ -4925,18 +4932,27 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
   const offlineOriginCutoff = isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin);
 
+  const pagesPreferred = articleSection && !offlineOriginCutoff
+    && isShardMirrorEnabled() && (request.method === 'GET' || request.method === 'HEAD');
+  const pagesPrefix = pagesPreferred ? `/frontaliere-${sectionRoute.section}-${sectionRoute.locale}` : '';
+  const originRequest = pagesPreferred
+    ? new Request(request.url, { method: request.method, redirect: 'manual' })
+    : request;
+  if (pagesPreferred) {
+    upstream.hostname = EDITORIAL_PROJECT_PAGES_HOST;
+    upstream.search = '';
+  }
+
   async function readOrigin() {
     let response;
     for (const pathname of storagePaths) {
-      upstream.pathname = pathname;
-      response = await fetchOriginWithRetry(upstream, request, originCacheOptions);
+      upstream.pathname = pagesPrefix + pathname;
+      response = await fetchOriginWithRetry(upstream, originRequest, originCacheOptions);
       if (response.status !== 404) break;
     }
     return response;
   }
 
-  const pagesPreferred = articleSection && !offlineOriginCutoff
-    && isShardMirrorEnabled() && (request.method === 'GET' || request.method === 'HEAD');
   let resp;
   if (pagesPreferred) {
     try { resp = await readOrigin(); } catch { /* The R2 pointer can recover an origin failure. */ }
@@ -5001,7 +5017,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
 
   if (!offlineOriginCutoff && !mirror && bridged && resp.status === 404
     && (request.method === 'GET' || request.method === 'HEAD')) {
-    const inspected = await inspectBridgedOrigin404(request, resp, upstream, originCacheOptions);
+    const inspected = await inspectBridgedOrigin404(originRequest, resp, upstream, originCacheOptions);
     resp = inspected.resp;
     evidence.githubOriginAbsent = inspected.githubOriginAbsent;
   }
@@ -5059,7 +5075,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
       ({ resp, body } = await readShardBodyWithRetry(
         resp,
         upstream,
-        request,
+        originRequest,
         { ...originCacheOptions },
       ));
     } catch {
