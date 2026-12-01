@@ -86,7 +86,8 @@
       "streetAddress": "Lenzerheide",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:32:07.223Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://app.reflinejobs.io/3316/0051/pub/36/index.html"
     },
     {
       "id": "arosa-lenzerheide-d496bff801a2",
@@ -170,7 +171,8 @@
       "streetAddress": "Lenzerheide",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:32:06.649Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://app.reflinejobs.io/3316/0012/pub/37/index.html"
     }
   ]
 }
