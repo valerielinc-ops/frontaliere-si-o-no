@@ -137,7 +137,7 @@ describe('editorial Pages cutover with an R2 fallback', () => {
   const pagesCalls = () => fetchCalls.filter(({ url }) => url.hostname === host);
 
   beforeEach(() => {
-    router.setOfflineSectionOriginCutoffForTests(false);
+    router.setRestoredPagesSectionsForTests(['articolifrontaliere']);
     goLive(unit);
     put(unit, 'articoli-frontaliere/index.html', '<html>R2 editorial</html>');
   });

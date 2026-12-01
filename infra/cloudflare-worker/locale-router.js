@@ -4934,11 +4934,12 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
 
   const pagesPreferred = articleSection && !offlineOriginCutoff
     && isShardMirrorEnabled() && (request.method === 'GET' || request.method === 'HEAD');
-  const pagesPrefix = pagesPreferred ? `/frontaliere-${sectionRoute.section}-${sectionRoute.locale}` : '';
-  const originRequest = pagesPreferred
+  const projectPagesPreferred = pagesPreferred && restoredPagesSections.has(sectionRoute.section);
+  const pagesPrefix = projectPagesPreferred ? `/frontaliere-${sectionRoute.section}-${sectionRoute.locale}` : '';
+  const originRequest = projectPagesPreferred
     ? new Request(request.url, { method: request.method, redirect: 'manual' })
     : request;
-  if (pagesPreferred) {
+  if (projectPagesPreferred) {
     upstream.hostname = EDITORIAL_PROJECT_PAGES_HOST;
     upstream.search = '';
   }
