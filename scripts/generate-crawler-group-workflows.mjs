@@ -4179,14 +4179,8 @@ function groupTrigger(logic) {
 }
 
 function translateTrigger(logic) {
-  return {
-    schedule: [
-      { cron: '0 7 * * *' },
-      { cron: '0 13 * * *' },
-      { cron: '0 1 * * *' },
-    ],
-    workflow_dispatch: { inputs: logic.on.workflow_call.inputs },
-  };
+  // Valerie's translate-pending-site.yml owns the translation schedule.
+  return { workflow_dispatch: { inputs: logic.on.workflow_call.inputs } };
 }
 
 function canonicalizePortableCrawlerIdentities(content, logic, sourceMembers) {
