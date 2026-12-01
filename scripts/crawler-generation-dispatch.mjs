@@ -1215,13 +1215,18 @@ async function measureSiteCodeLag({ request, sleep, siteCodeCommit, siteMainComm
 }
 
 async function readPreflightSnapshot({ request, localContract, localObserver, sleep }) {
-  const commitResponse = await requestPreflightRead({
+  // Read the ref directly. The commit endpoint can include a large file diff.
+  const refResponse = await requestPreflightRead({
     request,
     sleep,
-    input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/commits/main`, apiVersion: GITHUB_API_VERSION },
+    input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/git/ref/heads/main`, apiVersion: GITHUB_API_VERSION },
   });
-  const corpusCodeCommit = commitResponse?.status === 200 && COMMIT_RE.test(commitResponse.body?.sha ?? '')
-    ? commitResponse.body.sha
+  const object = refResponse?.body?.object;
+  const corpusCodeCommit = refResponse?.status === 200
+    && refResponse.body?.ref === 'refs/heads/main'
+    && object?.type === 'commit'
+    && COMMIT_RE.test(object.sha ?? '')
+    ? object.sha
     : null;
   if (corpusCodeCommit === null) throw new Error('corpus_commit_response_invalid');
   const contentRef = encodeURIComponent(corpusCodeCommit);
