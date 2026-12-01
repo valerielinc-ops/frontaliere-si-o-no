@@ -1485,7 +1485,7 @@
       "slugByLocale": {
         "it": "fisioterapista-fisioterapista-fh-integrierte-psychiatrie-winterthur-ipw-winterthur",
         "en": "physiotherapist-physiotherapist-fh-integrierte-psychiatrie-winterthur-ipw-winterthur",
-        "de": "physiotherapeutin-physiotherapeut-fh-ipw-winterthur",
+        "de": "physiotherapeutin-physiotherapeut-fh-integrierte-psychiatrie-winterthur-ipw-winterthur",
         "fr": "physiotherapeute-physiotherapeute-fh-integrierte-psychiatrie-winterthur-ipw-winterthur"
       },
       "company": "Integrierte Psychiatrie Winterthur (ipw)",
@@ -1539,6 +1539,9 @@
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeutin-physiotherapeut-fh-ipw-winterthur"
+        ],
+        "de": [
+          "physiotherapeutin-physiotherapeut-fh-ipw-winterthur"
         ]
       },
       "firstSeenAt": "2026-10-07T21:31:43.760Z",
@@ -1562,9 +1565,9 @@
     },
     {
       "id": "ipw-0f74a194b1fd",
-      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-o-fh-im-nachtdienst-integrierte-psychiatrie-winterthur-ipw-winterthur",
+      "slug": "infermiera-professionale-diplomata-infermiere-professionale-diplomato-hf-o-fh-nel-turno-notturno-integrierte-psychiatrie",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-o-fh-im-nachtdienst-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "it": "infermiera-professionale-diplomata-infermiere-professionale-diplomato-hf-o-fh-nel-turno-notturno-integrierte-psychiatrie",
         "en": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-oder-fh-im-nachtdienst-ipw-winterthur",
         "de": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-oder-fh-im-nachtdienst-ipw-winterthur",
         "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-oder-fh-im-nachtdienst-ipw-winterthur"
@@ -1616,11 +1619,13 @@
       "pensumMax": 100,
       "pensum": "40 - 100%",
       "previousSlugs": [
-        "dipl-pflegefachfrau-dipl-pflegefachmann-hf-oder-fh-im-nachtdienst-ipw-winterthur"
+        "dipl-pflegefachfrau-dipl-pflegefachmann-hf-oder-fh-im-nachtdienst-ipw-winterthur",
+        "dipl-pflegefachfrau-dipl-pflegefachmann-hf-o-fh-im-nachtdienst-integrierte-psychiatrie-winterthur-ipw-winterthur"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-oder-fh-im-nachtdienst-ipw-winterthur"
+          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-oder-fh-im-nachtdienst-ipw-winterthur",
+          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-o-fh-im-nachtdienst-integrierte-psychiatrie-winterthur-ipw-winterthur"
         ]
       },
       "firstSeenAt": "2026-11-26T21:19:28.667Z",

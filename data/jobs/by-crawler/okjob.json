@@ -9,8 +9,8 @@
       "slugByLocale": {
         "fr": "decolleteur-cnc-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-c8757d01",
         "it": "decolleteur-cnc-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-c8757d01",
-        "en": "decolleteur-cnc-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-c8757d01",
-        "de": "decolleteur-cnc-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-c8757d01"
+        "en": "cnc-cam-turner-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-c8757d01",
+        "de": "cnc-dreher-kurvendrehautomat-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-c8757d01"
       },
       "slugDisambiguator": "c8757d01",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.047Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:55:07.047Z"
+      "firstSeenAt": "2026-11-28T21:55:07.047Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "decolleteur-cnc-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-c8757d01"
+        ],
+        "de": [
+          "decolleteur-cnc-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-c8757d01"
+        ]
+      },
+      "previousSlugs": [
+        "decolleteur-cnc-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-c8757d01"
+      ]
     },
     {
       "id": "okjob-0b81128487d5",
@@ -150,8 +161,8 @@
       "slug": "decolleteur-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096",
       "slugByLocale": {
         "it": "decolleteur-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096",
-        "en": "decolleteur-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096",
-        "de": "decolleteur-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096",
+        "en": "decoller-cameras-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096",
+        "de": "decoller-kameras-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096",
         "fr": "decolleteur-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096"
       },
       "slugDisambiguator": "7c060096",
@@ -213,13 +224,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.045Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:45:11.173Z"
+      "firstSeenAt": "2026-11-28T09:45:11.173Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "decolleteur-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096"
+        ],
+        "de": [
+          "decolleteur-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096"
+        ]
+      },
+      "previousSlugs": [
+        "decolleteur-cames-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7c060096"
+      ]
     },
     {
       "id": "okjob-c24c263205e7",
-      "slug": "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-basel",
+      "slug": "addetto-a-alla-pianificazione-import-export-dei-trasporti-terrestri-europei-100-m-f-d-ok-job-sa-succursale-di-c24c2632",
       "slugByLocale": {
-        "it": "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-basel",
+        "it": "addetto-a-alla-pianificazione-import-export-dei-trasporti-terrestri-europei-100-m-f-d-ok-job-sa-succursale-di-c24c2632",
         "en": "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-c24c2632",
         "de": "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-c24c2632",
         "fr": "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-c24c2632"
@@ -268,11 +290,13 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-c24c2632"
+          "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-c24c2632",
+          "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-basel"
         ]
       },
       "previousSlugs": [
-        "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-c24c2632"
+        "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-c24c2632",
+        "disponent-in-import-export-europaische-landtransporte-100-m-w-d-ok-job-sa-succursale-di-mendrisio-basel"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -366,12 +390,12 @@
     },
     {
       "id": "okjob-7b5a54ee61d6",
-      "slug": "speditionskaufmann-speditionskauffrau-seefracht-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee",
+      "slug": "agente-di-spedizione-agente-di-spedizione-merci-oceano-merci-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-7b5a54ee",
       "slugByLocale": {
-        "it": "speditionskaufmann-speditionskauffrau-seefracht-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee",
-        "en": "speditionskaufmann-speditionskauffrau-seefracht-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee",
+        "it": "agente-di-spedizione-agente-di-spedizione-merci-oceano-merci-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-7b5a54ee",
+        "en": "freight-forwarding-agent-freight-forwarding-agent-ocean-freight-100-m-f-d-ok-job-sa-succursale-di-mendrisio-7b5a54ee",
         "de": "speditionskaufmann-speditionskauffrau-seefracht-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee",
-        "fr": "speditionskaufmann-speditionskauffrau-seefracht-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee"
+        "fr": "agent-transitaire-agent-transitaire-fret-maritime-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee"
       },
       "slugDisambiguator": "7b5a54ee",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -432,16 +456,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.042Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:45:11.164Z"
+      "firstSeenAt": "2026-11-28T09:45:11.164Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "speditionskaufmann-speditionskauffrau-seefracht-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee"
+        ],
+        "en": [
+          "speditionskaufmann-speditionskauffrau-seefracht-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee"
+        ],
+        "fr": [
+          "speditionskaufmann-speditionskauffrau-seefracht-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee"
+        ]
+      },
+      "previousSlugs": [
+        "speditionskaufmann-speditionskauffrau-seefracht-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-7b5a54ee"
+      ]
     },
     {
       "id": "okjob-5d40cb4e10a5",
-      "slug": "teamleitung-akutgeriatrie-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e",
+      "slug": "gestione-team-cura-acuta-100-br-regione-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e",
       "slugByLocale": {
-        "it": "teamleitung-akutgeriatrie-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e",
-        "en": "teamleitung-akutgeriatrie-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e",
+        "it": "gestione-team-cura-acuta-100-br-regione-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e",
+        "en": "team-management-acute-care-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e",
         "de": "teamleitung-akutgeriatrie-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e",
-        "fr": "teamleitung-akutgeriatrie-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e"
+        "fr": "gestion-d-equipe-soins-actifs-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e"
       },
       "slugDisambiguator": "5d40cb4e",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -502,16 +540,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.041Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:45:11.163Z"
+      "firstSeenAt": "2026-11-28T09:45:11.163Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-akutgeriatrie-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e"
+        ],
+        "en": [
+          "teamleitung-akutgeriatrie-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e"
+        ],
+        "fr": [
+          "teamleitung-akutgeriatrie-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e"
+        ]
+      },
+      "previousSlugs": [
+        "teamleitung-akutgeriatrie-100-br-region-zh-ok-job-sa-succursale-di-mendrisio-8001-zurich-5d40cb4e"
+      ]
     },
     {
       "id": "okjob-d5c1ac0ff3b9",
-      "slug": "speditionskaufleute-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f",
+      "slug": "mercanti-di-spedizione-import-export-trasporto-di-terra-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f",
       "slugByLocale": {
-        "it": "speditionskaufleute-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f",
-        "en": "speditionskaufleute-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f",
+        "it": "mercanti-di-spedizione-import-export-trasporto-di-terra-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f",
+        "en": "freight-forwarding-merchants-import-export-land-transport-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f",
         "de": "speditionskaufleute-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f",
-        "fr": "speditionskaufleute-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f"
+        "fr": "marchands-transitaires-import-export-transport-terrestre-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f"
       },
       "slugDisambiguator": "d5c1ac0f",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -572,16 +624,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.040Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:45:11.170Z"
+      "firstSeenAt": "2026-11-28T09:45:11.170Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "speditionskaufleute-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f"
+        ],
+        "en": [
+          "speditionskaufleute-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f"
+        ],
+        "fr": [
+          "speditionskaufleute-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f"
+        ]
+      },
+      "previousSlugs": [
+        "speditionskaufleute-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-d5c1ac0f"
+      ]
     },
     {
       "id": "okjob-19a3cd789eb8",
-      "slug": "teamleiter-spedition-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78",
+      "slug": "team-leader-spedizione-import-export-trasporto-terreno-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78",
       "slugByLocale": {
-        "it": "teamleiter-spedition-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78",
-        "en": "teamleiter-spedition-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78",
+        "it": "team-leader-spedizione-import-export-trasporto-terreno-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78",
+        "en": "team-leader-spedition-import-export-land-transport-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78",
         "de": "teamleiter-spedition-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78",
-        "fr": "teamleiter-spedition-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78"
+        "fr": "chef-d-equipe-spedition-import-export-transport-terrestre-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78"
       },
       "slugDisambiguator": "19a3cd78",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -642,16 +708,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.039Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:45:11.169Z"
+      "firstSeenAt": "2026-11-28T09:45:11.169Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-spedition-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78"
+        ],
+        "en": [
+          "teamleiter-spedition-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78"
+        ],
+        "fr": [
+          "teamleiter-spedition-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-spedition-import-export-landverkehr-100-ok-job-sa-succursale-di-mendrisio-4051-basel-19a3cd78"
+      ]
     },
     {
       "id": "okjob-c7dc5124fed0",
-      "slug": "installatore-trice-elettrico-a-in-cfc-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-basel",
+      "slug": "installatore-trice-elettrico-a-afc-con-specializzazione-in-installazioni-di-edifici-80-100-ok-job-sa-succursale-c7dc5124",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-cfc-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-basel",
-        "en": "elektroinstallateur-in-efz-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-4051-basel-c7dc5124",
+        "it": "installatore-trice-elettrico-a-afc-con-specializzazione-in-installazioni-di-edifici-80-100-ok-job-sa-succursale-c7dc5124",
+        "en": "electrical-installer-efz-specializing-in-building-installation-80-100-ok-job-sa-succursale-di-mendrisio-4051-c7dc5124",
         "de": "elektroinstallateur-in-efz-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-4051-basel-c7dc5124",
-        "fr": "elektroinstallateur-in-efz-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-4051-basel-c7dc5124"
+        "fr": "installateur-electricien-installatrice-electricienne-cfc-specialisation-en-installations-de-batiments-80-100-ok-c7dc5124"
       },
       "slugDisambiguator": "c7dc5124",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -697,11 +777,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-efz-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-4051-basel-c7dc5124",
+          "installatore-trice-elettrico-a-in-cfc-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-basel"
+        ],
+        "en": [
+          "elektroinstallateur-in-efz-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-4051-basel-c7dc5124"
+        ],
+        "fr": [
           "elektroinstallateur-in-efz-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-4051-basel-c7dc5124"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-efz-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-4051-basel-c7dc5124"
+        "elektroinstallateur-in-efz-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-4051-basel-c7dc5124",
+        "installatore-trice-elettrico-a-in-cfc-schwerpunkt-gebaudeinstallation-80-100-ok-job-sa-succursale-di-mendrisio-basel"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -724,12 +812,12 @@
     },
     {
       "id": "okjob-1e0e6ebc1cb7",
-      "slug": "controleur-de-gestion-h-f-a-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc",
+      "slug": "controller-di-gestione-m-f-all-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc",
       "slugByLocale": {
         "fr": "controleur-de-gestion-h-f-a-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc",
-        "it": "controleur-de-gestion-h-f-a-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc",
-        "en": "controleur-de-gestion-h-f-a-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc",
-        "de": "controleur-de-gestion-h-f-a-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc"
+        "it": "controller-di-gestione-m-f-all-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc",
+        "en": "management-controller-m-f-at-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc",
+        "de": "controller-m-w-zu-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc"
       },
       "slugDisambiguator": "1e0e6ebc",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -792,14 +880,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.036Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:55:07.036Z"
+      "firstSeenAt": "2026-11-28T21:55:07.036Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleur-de-gestion-h-f-a-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc"
+        ],
+        "en": [
+          "controleur-de-gestion-h-f-a-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc"
+        ],
+        "de": [
+          "controleur-de-gestion-h-f-a-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc"
+        ]
+      },
+      "previousSlugs": [
+        "controleur-de-gestion-h-f-a-80-ok-job-sa-succursale-di-mendrisio-1400-yverdon-1e0e6ebc"
+      ]
     },
     {
       "id": "okjob-19a827714853",
-      "slug": "dipl-pflegefachperson-hf-fh-psychiatrie-br-depression-angst-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771",
+      "slug": "infermiera-hf-fh-psichiatria-br-depressione-ansia-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771",
       "slugByLocale": {
-        "it": "dipl-pflegefachperson-hf-fh-psychiatrie-br-depression-angst-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-br-depression-angst-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771",
+        "it": "infermiera-hf-fh-psichiatria-br-depressione-ansia-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771",
+        "en": "dipl-nurse-hf-fh-psychiatry-br-depression-anxiety-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771",
         "de": "dipl-pflegefachperson-hf-fh-psychiatrie-br-depression-angst-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771",
         "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-br-depression-angst-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771"
       },
@@ -862,7 +964,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.035Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:45:11.167Z"
+      "firstSeenAt": "2026-11-28T09:45:11.167Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-br-depression-angst-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-br-depression-angst-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-psychiatrie-br-depression-angst-80-100-ok-job-sa-succursale-di-mendrisio-3011-berne-19a82771"
+      ]
     },
     {
       "id": "okjob-31ac48071a01",
@@ -937,12 +1050,12 @@
     },
     {
       "id": "okjob-498add93605c",
-      "slug": "technicien-frigoriste-vehicules-referent-atelier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93",
+      "slug": "tecnico-frigorista-veicoli-referente-d-officina-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93",
       "slugByLocale": {
         "fr": "technicien-frigoriste-vehicules-referent-atelier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93",
-        "it": "technicien-frigoriste-vehicules-referent-atelier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93",
-        "en": "technicien-frigoriste-vehicules-referent-atelier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93",
-        "de": "technicien-frigoriste-vehicules-referent-atelier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93"
+        "it": "tecnico-frigorista-veicoli-referente-d-officina-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93",
+        "en": "vehicle-refrigeration-technician-workshop-coordinator-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93",
+        "de": "kaltetechniker-fur-fahrzeuge-werkstattverantwortlicher-m-w-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93"
       },
       "slugDisambiguator": "498add93",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1005,16 +1118,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.031Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:55:07.031Z"
+      "firstSeenAt": "2026-11-28T21:55:07.031Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-frigoriste-vehicules-referent-atelier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93"
+        ],
+        "en": [
+          "technicien-frigoriste-vehicules-referent-atelier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93"
+        ],
+        "de": [
+          "technicien-frigoriste-vehicules-referent-atelier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-frigoriste-vehicules-referent-atelier-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-498add93"
+      ]
     },
     {
       "id": "okjob-9b0d123e2343",
-      "slug": "fachfrau-fachmann-gesundheit-fage-cfc-50-60-befristet-ok-job-sa-succursale-di-mendrisio-basel",
+      "slug": "operatore-trice-sociosanitario-a-fage-afc-50-60-a-tempo-determinato-ok-job-sa-succursale-di-mendrisio-4051-9b0d123e",
       "slugByLocale": {
-        "it": "fachfrau-fachmann-gesundheit-fage-cfc-50-60-befristet-ok-job-sa-succursale-di-mendrisio-basel",
-        "en": "fachfrau-fachmann-gesundheit-fage-efz-50-60-befristet-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e",
+        "it": "operatore-trice-sociosanitario-a-fage-afc-50-60-a-tempo-determinato-ok-job-sa-succursale-di-mendrisio-4051-9b0d123e",
+        "en": "professional-health-fage-efz-50-60-temporary-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e",
         "de": "fachfrau-fachmann-gesundheit-fage-efz-50-60-befristet-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e",
-        "fr": "fachfrau-fachmann-gesundheit-fage-efz-50-60-befristet-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e"
+        "fr": "sante-professionnelle-fage-efz-50-60-temporaire-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e"
       },
       "slugDisambiguator": "9b0d123e",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1060,11 +1187,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-fachmann-gesundheit-fage-efz-50-60-befristet-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e",
+          "fachfrau-fachmann-gesundheit-fage-cfc-50-60-befristet-ok-job-sa-succursale-di-mendrisio-basel"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-fage-efz-50-60-befristet-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e"
+        ],
+        "fr": [
           "fachfrau-fachmann-gesundheit-fage-efz-50-60-befristet-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e"
         ]
       },
       "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-fage-efz-50-60-befristet-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e"
+        "fachfrau-fachmann-gesundheit-fage-efz-50-60-befristet-ok-job-sa-succursale-di-mendrisio-4051-basel-9b0d123e",
+        "fachfrau-fachmann-gesundheit-fage-cfc-50-60-befristet-ok-job-sa-succursale-di-mendrisio-basel"
       ],
       "salaryMin": 37200,
       "salaryMax": 56400,
@@ -1087,11 +1222,11 @@
     },
     {
       "id": "okjob-1d769c47bb3a",
-      "slug": "operateur-bois-cnc-h-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47",
+      "slug": "cnc-woood-operator-m-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47",
       "slugByLocale": {
-        "it": "operateur-bois-cnc-h-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47",
-        "en": "operateur-bois-cnc-h-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47",
-        "de": "operateur-bois-cnc-h-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47",
+        "it": "cnc-woood-operator-m-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47",
+        "en": "cnc-wood-operator-m-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47",
+        "de": "cnc-wood-operator-m-w-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47",
         "fr": "operateur-bois-cnc-h-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47"
       },
       "slugDisambiguator": "1d769c47",
@@ -1153,16 +1288,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.028Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:45:11.160Z"
+      "firstSeenAt": "2026-11-28T09:45:11.160Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-bois-cnc-h-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47"
+        ],
+        "en": [
+          "operateur-bois-cnc-h-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47"
+        ],
+        "de": [
+          "operateur-bois-cnc-h-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47"
+        ]
+      },
+      "previousSlugs": [
+        "operateur-bois-cnc-h-f-ok-job-sa-succursale-di-mendrisio-bulle-1d769c47"
+      ]
     },
     {
       "id": "okjob-1a8a5c64fc00",
-      "slug": "gebaudetechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64",
+      "slug": "tecnico-a-degli-impianti-degli-edifici-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64",
       "slugByLocale": {
-        "it": "gebaudetechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64",
-        "en": "gebaudetechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64",
+        "it": "tecnico-a-degli-impianti-degli-edifici-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64",
+        "en": "building-services-technician-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64",
         "de": "gebaudetechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64",
-        "fr": "gebaudetechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64"
+        "fr": "technicien-ne-en-technique-du-batiment-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64"
       },
       "slugDisambiguator": "1a8a5c64",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1223,16 +1372,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.026Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:45:11.154Z"
+      "firstSeenAt": "2026-11-28T09:45:11.154Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gebaudetechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64"
+        ],
+        "en": [
+          "gebaudetechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64"
+        ],
+        "fr": [
+          "gebaudetechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64"
+        ]
+      },
+      "previousSlugs": [
+        "gebaudetechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-1a8a5c64"
+      ]
     },
     {
       "id": "okjob-e2fcd82beb4d",
-      "slug": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b",
+      "slug": "custode-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b",
       "slugByLocale": {
-        "it": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b",
-        "en": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b",
+        "it": "custode-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b",
+        "en": "caretaker-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b",
         "de": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b",
-        "fr": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b"
+        "fr": "concierge-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b"
       },
       "slugDisambiguator": "e2fcd82b",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1293,7 +1456,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:55:07.024Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:45:11.150Z"
+      "firstSeenAt": "2026-11-28T09:45:11.150Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b"
+        ],
+        "en": [
+          "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b"
+        ],
+        "fr": [
+          "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b"
+        ]
+      },
+      "previousSlugs": [
+        "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e2fcd82b"
+      ]
     },
     {
       "id": "okjob-393208555f75",
@@ -1301,8 +1478,8 @@
       "slugByLocale": {
         "fr": "constructeur-metallique-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-39320855",
         "it": "constructeur-metallique-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-39320855",
-        "en": "constructeur-metallique-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-39320855",
-        "de": "constructeur-metallique-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-39320855"
+        "en": "metal-constructor-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-39320855",
+        "de": "metallkonstrukteur-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-39320855"
       },
       "slugDisambiguator": "39320855",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1366,16 +1543,27 @@
       "validThrough": "2027-02-26T09:45:11.172Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-28T09:45:11.172Z",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "previousSlugsByLocale": {
+        "en": [
+          "constructeur-metallique-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-39320855"
+        ],
+        "de": [
+          "constructeur-metallique-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-39320855"
+        ]
+      },
+      "previousSlugs": [
+        "constructeur-metallique-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-39320855"
+      ]
     },
     {
       "id": "okjob-1058075f252c",
-      "slug": "industrielackierer-in-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f",
+      "slug": "verniciatore-trice-industriale-afc-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f",
       "slugByLocale": {
         "de": "industrielackierer-in-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f",
-        "it": "industrielackierer-in-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f",
-        "en": "industrielackierer-in-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f",
-        "fr": "industrielackierer-in-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f"
+        "it": "verniciatore-trice-industriale-afc-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f",
+        "en": "industrial-painter-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f",
+        "fr": "peintre-industriel-le-cfc-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f"
       },
       "slugDisambiguator": "1058075f",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1439,16 +1627,30 @@
       "validThrough": "2027-02-26T09:45:11.168Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-28T09:45:11.168Z",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "industrielackierer-in-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f"
+        ],
+        "en": [
+          "industrielackierer-in-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f"
+        ],
+        "fr": [
+          "industrielackierer-in-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f"
+        ]
+      },
+      "previousSlugs": [
+        "industrielackierer-in-efz-100-ok-job-sa-succursale-di-mendrisio-4051-basel-1058075f"
+      ]
     },
     {
       "id": "okjob-6d112566872c",
-      "slug": "charpentiers-menuisiers-ferblantiers-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566",
+      "slug": "carpenters-menuisiers-ferblants-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566",
       "slugByLocale": {
         "fr": "charpentiers-menuisiers-ferblantiers-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566",
-        "it": "charpentiers-menuisiers-ferblantiers-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566",
+        "it": "carpenters-menuisiers-ferblants-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566",
         "en": "charpentiers-menuisiers-ferblantiers-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566",
-        "de": "charpentiers-menuisiers-ferblantiers-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566"
+        "de": "tischler-menuisiers-ferblants-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566"
       },
       "slugDisambiguator": "6d112566",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1512,7 +1714,18 @@
       "validThrough": "2027-02-26T09:45:11.166Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-28T09:45:11.166Z",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "charpentiers-menuisiers-ferblantiers-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566"
+        ],
+        "de": [
+          "charpentiers-menuisiers-ferblantiers-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566"
+        ]
+      },
+      "previousSlugs": [
+        "charpentiers-menuisiers-ferblantiers-ok-job-sa-succursale-di-mendrisio-2000-neuchatel-6d112566"
+      ]
     },
     {
       "id": "okjob-129182d32661",

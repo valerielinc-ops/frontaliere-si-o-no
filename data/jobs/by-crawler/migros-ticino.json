@@ -3950,7 +3950,7 @@
       "slugByLocale": {
         "it": "specialista-in-smaltimento-e-riciclaggio-m-f-d-galaxus-neuenburg-am-rhein",
         "en": "fachkraft-fur-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein-99l4b6",
-        "de": "fachkraft-fur-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein-99l4b6",
+        "de": "fachkraft-fur-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein",
         "fr": "fachkraft-fur-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein-99l4b6"
       },
       "sourceLang": "de",
@@ -3958,11 +3958,15 @@
         "it": [
           "fachkraft-fur-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein",
           "fachkraft-per-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein-99l4b6"
+        ],
+        "de": [
+          "fachkraft-fur-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein-99l4b6"
         ]
       },
       "previousSlugs": [
         "fachkraft-fur-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein",
-        "fachkraft-per-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein-99l4b6"
+        "fachkraft-per-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein-99l4b6",
+        "fachkraft-fur-entsorgung-recycling-m-w-d-galaxus-neuenburg-am-rhein-99l4b6"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -7322,9 +7326,9 @@
       },
       "slugByLocale": {
         "it": "studente-m-f-d-societe-cooperative-migros-valais-sion",
-        "en": "student-m-w-d-societe-cooperative-migros-valais-sion-oso84w",
-        "de": "student-m-w-d-societe-cooperative-migros-valais-sion-oso84w",
-        "fr": "etudiant-m-w-d-societe-cooperative-migros-valais-sion-oso84w"
+        "en": "student-m-w-d-societe-cooperative-migros-valais-sion",
+        "de": "student-m-w-d-societe-cooperative-migros-valais-sion",
+        "fr": "etudiant-m-w-d-societe-cooperative-migros-valais-sion"
       },
       "requirementsByLocale": {
         "it": [],
@@ -7346,15 +7350,21 @@
           "etudiant-m-w-d-societe-cooperative-migros-valais-sion-oso84w"
         ],
         "en": [
-          "etudiant-m-w-d-societe-cooperative-migros-valais-sion-oso84w"
+          "etudiant-m-w-d-societe-cooperative-migros-valais-sion-oso84w",
+          "student-m-w-d-societe-cooperative-migros-valais-sion-oso84w"
         ],
         "de": [
+          "etudiant-m-w-d-societe-cooperative-migros-valais-sion-oso84w",
+          "student-m-w-d-societe-cooperative-migros-valais-sion-oso84w"
+        ],
+        "fr": [
           "etudiant-m-w-d-societe-cooperative-migros-valais-sion-oso84w"
         ]
       },
       "previousSlugs": [
         "etudiant-m-w-d-societe-cooperative-migros-valais-sion",
-        "etudiant-m-w-d-societe-cooperative-migros-valais-sion-oso84w"
+        "etudiant-m-w-d-societe-cooperative-migros-valais-sion-oso84w",
+        "student-m-w-d-societe-cooperative-migros-valais-sion-oso84w"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -7636,7 +7646,7 @@
     },
     {
       "id": "company-tn3myo",
-      "slug": "fachmitarbeiter-in-produktion-getranke-downstream-fresh-food-beverage-group-bischofszell-tn3myo",
+      "slug": "collaboratore-trice-specializzato-a-nella-produzione-di-bevande-downstream-fresh-food-beverage-group-bischofszell",
       "company": "Fresh Food & Beverage Group",
       "title": "Fachmitarbeiter*in Produktion Getränke Downstream",
       "location": "Bischofszell",
@@ -7701,7 +7711,7 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "fachmitarbeiter-in-produktion-getranke-downstream-fresh-food-beverage-group-bischofszell-tn3myo",
+        "it": "collaboratore-trice-specializzato-a-nella-produzione-di-bevande-downstream-fresh-food-beverage-group-bischofszell",
         "en": "fachmitarbeiter-in-produktion-getranke-downstream-fresh-food-beverage-group-bischofszell-tn3myo",
         "de": "fachmitarbeiter-in-produktion-getranke-downstream-fresh-food-beverage-group-bischofszell-tn3myo",
         "fr": "fachmitarbeiter-in-produktion-getranke-downstream-fresh-food-beverage-group-bischofszell-tn3myo"
@@ -7724,7 +7734,8 @@
       "previousSlugsByLocale": {
         "it": [
           "fachmitarbeiter-in-produktion-getranke-downstream-fresh-food-beverage-group-bischofszell",
-          "bevande-di-produzione-specialistica-a-valle-fresh-food-beverage-group-bischofszell"
+          "bevande-di-produzione-specialistica-a-valle-fresh-food-beverage-group-bischofszell",
+          "fachmitarbeiter-in-produktion-getranke-downstream-fresh-food-beverage-group-bischofszell-tn3myo"
         ],
         "en": [
           "specialist-production-drinks-downstream-fresh-food-beverage-group-bischofszell"
@@ -7737,7 +7748,8 @@
         "fachmitarbeiter-in-produktion-getranke-downstream-fresh-food-beverage-group-bischofszell",
         "specialist-production-drinks-downstream-fresh-food-beverage-group-bischofszell",
         "employe-e-specialise-edans-la-production-de-boissons-en-aval-fresh-food-beverage-group-bischofszell",
-        "bevande-di-produzione-specialistica-a-valle-fresh-food-beverage-group-bischofszell"
+        "bevande-di-produzione-specialistica-a-valle-fresh-food-beverage-group-bischofszell",
+        "fachmitarbeiter-in-produktion-getranke-downstream-fresh-food-beverage-group-bischofszell-tn3myo"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -9000,7 +9012,7 @@
       "slugByLocale": {
         "it": "operatore-operatrice-di-impianto-produzione-stabilimento-2-fresh-food-beverage-group-granichen",
         "en": "plant-operator-in-production-plant-2-fresh-food-beverage-group-granichen-vauucb",
-        "de": "anlagefuhrer-in-produktion-werk-2-fresh-food-beverage-group-granichen-vauucb",
+        "de": "anlagefuhrer-in-produktion-werk-2-fresh-food-beverage-group-granichen",
         "fr": "operateur-operatrice-d-installation-en-production-usine-2-fresh-food-beverage-group-granichen-vauucb"
       },
       "requirementsByLocale": {
@@ -9028,6 +9040,9 @@
           "anlagefuhrer-in-produktion-werk-2-fresh-food-beverage-group-granichen-vauucb"
         ],
         "fr": [
+          "anlagefuhrer-in-produktion-werk-2-fresh-food-beverage-group-granichen-vauucb"
+        ],
+        "de": [
           "anlagefuhrer-in-produktion-werk-2-fresh-food-beverage-group-granichen-vauucb"
         ]
       },
@@ -44607,7 +44622,7 @@
     },
     {
       "id": "company-5wx9f",
-      "slug": "adjoint-gerant-f-m-d-societe-cooperative-migros-vaud-lausanne-6e1c244dd3",
+      "slug": "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne",
       "company": "Société coopérative Migros Vaud",
       "title": "Adjoint Gérant (H/F/D)",
       "location": "Lausanne",
@@ -44654,7 +44669,7 @@
       "crawledAt": "2026-11-28T21:55:56.345Z",
       "firstSeenAt": "2026-09-09T14:10:30.652Z",
       "slugByLocale": {
-        "it": "adjoint-gerant-f-m-d-societe-cooperative-migros-vaud-lausanne-6e1c244dd3",
+        "it": "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne",
         "en": "assistant-manager-m-f-d-societe-cooperative-migros-vaud-lausanne",
         "de": "assistant-manager-m-w-d-societe-cooperative-migros-vaud-lausanne",
         "fr": "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne-05wx9f"
@@ -44710,8 +44725,8 @@
         "it": [
           "adjoint-gerant-f-m-d-societe-cooperative-migros-vaud-lausanne-04dfa48fb5",
           "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne-2",
-          "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne",
-          "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne-ay33qy"
+          "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne-ay33qy",
+          "adjoint-gerant-f-m-d-societe-cooperative-migros-vaud-lausanne-6e1c244dd3"
         ],
         "en": [
           "managing-assistant-m-f-d-societe-cooperative-migros-vaud-lausanne",
@@ -44732,8 +44747,8 @@
         "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne-2",
         "managing-assistant-m-f-d-societe-cooperative-migros-vaud-lausanne",
         "managing-assistant-m-w-d-societe-cooperative-migros-vaud-lausanne",
-        "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne",
-        "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne-ay33qy"
+        "adjoint-gerant-m-w-d-societe-cooperative-migros-vaud-lausanne-ay33qy",
+        "adjoint-gerant-f-m-d-societe-cooperative-migros-vaud-lausanne-6e1c244dd3"
       ],
       "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/societe-cooperative-migros-vaud/adjoint-gerant-hfd/687a7ea7-b836-4d0d-b2fc-ae2b046112f2",
       "salaryMin": 60500,

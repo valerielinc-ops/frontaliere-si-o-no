@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "apleona-schweiz-ag-86335e7d222c",
-      "slug": "leiter-technik-m-w-d-apleona-schweiz-ag-baden",
+      "slug": "responsabile-della-tecnologia-m-f-d-apleona-schweiz-ag-baden",
       "slugByLocale": {
         "de": "leiter-technik-m-w-d-apleona-schweiz-ag-baden",
-        "it": "leiter-technik-m-w-d-apleona-schweiz-ag-baden",
-        "en": "leiter-technik-m-w-d-apleona-schweiz-ag-baden",
-        "fr": "leiter-technik-m-w-d-apleona-schweiz-ag-baden"
+        "it": "responsabile-della-tecnologia-m-f-d-apleona-schweiz-ag-baden",
+        "en": "head-of-technology-m-f-d-apleona-schweiz-ag-baden",
+        "fr": "responsable-de-la-technologie-h-f-d-apleona-schweiz-ag-baden"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -70,16 +70,30 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:37:54.768Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "leiter-technik-m-w-d-apleona-schweiz-ag-baden"
+        ],
+        "en": [
+          "leiter-technik-m-w-d-apleona-schweiz-ag-baden"
+        ],
+        "fr": [
+          "leiter-technik-m-w-d-apleona-schweiz-ag-baden"
+        ]
+      },
+      "previousSlugs": [
+        "leiter-technik-m-w-d-apleona-schweiz-ag-baden"
+      ]
     },
     {
       "id": "apleona-schweiz-ag-2f199bc77ca1",
-      "slug": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen",
+      "slug": "team-leader-riscaldamento-ventilazione-m-f-d-apleona-schweiz-ag-schaffhausen",
       "slugByLocale": {
         "de": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "it": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "en": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "fr": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen"
+        "it": "team-leader-riscaldamento-ventilazione-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "en": "team-leader-heating-ventilation-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "fr": "chef-d-equipe-chauffage-ventilation-h-f-d-apleona-schweiz-ag-schaffhausen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -150,16 +164,30 @@
       "streetAddress": "Ebnatstrasse 91a",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-24T21:37:54.467Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "en": [
+          "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "fr": [
+          "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen"
+      ]
     },
     {
       "id": "apleona-schweiz-ag-ecb002b77ea9",
-      "slug": "betriebselektriker-installatore-trice-elettrico-a-cfc-im-gebaudemanagement-m-w-d-apleona-schweiz-ag-baden",
+      "slug": "elettricista-aziendale-installatore-elettrico-efz-nella-gestione-degli-edifici-m-f-d-apleona-schweiz-ag-baden",
       "slugByLocale": {
         "de": "betriebselektriker-elektroinstallateur-efz-im-gebaudemanagement-m-w-d-apleona-schweiz-ag",
-        "it": "betriebselektriker-installatore-trice-elettrico-a-cfc-im-gebaudemanagement-m-w-d-apleona-schweiz-ag-baden",
-        "en": "betriebselektriker-elektroinstallateur-efz-im-gebaudemanagement-m-w-d-apleona-schweiz-ag",
-        "fr": "betriebselektriker-elektroinstallateur-efz-im-gebaudemanagement-m-w-d-apleona-schweiz-ag"
+        "it": "elettricista-aziendale-installatore-elettrico-efz-nella-gestione-degli-edifici-m-f-d-apleona-schweiz-ag-baden",
+        "en": "business-electrician-electrical-installer-efz-in-building-management-m-f-d-apleona-schweiz-ag-baden",
+        "fr": "electricien-d-affaires-installateur-electrique-efz-dans-la-gestion-du-batiment-h-f-d-apleona-schweiz-ag-baden"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -202,10 +230,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "betriebselektriker-elektroinstallateur-efz-im-gebaudemanagement-m-w-d-apleona-schweiz-ag"
+        "betriebselektriker-elektroinstallateur-efz-im-gebaudemanagement-m-w-d-apleona-schweiz-ag",
+        "betriebselektriker-installatore-trice-elettrico-a-cfc-im-gebaudemanagement-m-w-d-apleona-schweiz-ag-baden"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "betriebselektriker-elektroinstallateur-efz-im-gebaudemanagement-m-w-d-apleona-schweiz-ag",
+          "betriebselektriker-installatore-trice-elettrico-a-cfc-im-gebaudemanagement-m-w-d-apleona-schweiz-ag-baden"
+        ],
+        "en": [
+          "betriebselektriker-elektroinstallateur-efz-im-gebaudemanagement-m-w-d-apleona-schweiz-ag"
+        ],
+        "fr": [
           "betriebselektriker-elektroinstallateur-efz-im-gebaudemanagement-m-w-d-apleona-schweiz-ag"
         ]
       },
@@ -231,12 +267,12 @@
     },
     {
       "id": "apleona-schweiz-ag-1f866995a579",
-      "slug": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
+      "slug": "team-leader-immobiliare-contabilita-m-f-d-apleona-schweiz-ag-wallisellen",
       "slugByLocale": {
         "de": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
-        "it": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
-        "en": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
-        "fr": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen"
+        "it": "team-leader-immobiliare-contabilita-m-f-d-apleona-schweiz-ag-wallisellen",
+        "en": "team-leader-real-estate-accounting-m-f-d-apleona-schweiz-ag-wallisellen",
+        "fr": "chef-d-equipe-comptabilite-immobiliere-h-f-d-apleona-schweiz-ag-wallisellen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -296,16 +332,30 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:37:53.864Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "en": [
+          "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "fr": [
+          "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen"
+      ]
     },
     {
       "id": "apleona-schweiz-ag-7a5d761597e3",
-      "slug": "servicetechniker-elektromechaniker-m-w-d-apleona-schweiz-ag-schaffhausen",
+      "slug": "servizio-tecnico-elettromeccanico-m-f-d-apleona-schweiz-ag-schaffhausen",
       "slugByLocale": {
         "de": "servicetechniker-elektromechaniker-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "it": "servicetechniker-elektromechaniker-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "en": "servicetechniker-elektromechaniker-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "fr": "servicetechniker-elektromechaniker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        "it": "servizio-tecnico-elettromeccanico-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "en": "service-technician-electromechanic-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "fr": "technicien-de-service-electromecanique-h-f-d-apleona-schweiz-ag-schaffhausen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -376,16 +426,30 @@
       "streetAddress": "Ebnatstrasse 91a",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-24T21:37:53.562Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicetechniker-elektromechaniker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "en": [
+          "servicetechniker-elektromechaniker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "fr": [
+          "servicetechniker-elektromechaniker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ]
+      },
+      "previousSlugs": [
+        "servicetechniker-elektromechaniker-m-w-d-apleona-schweiz-ag-schaffhausen"
+      ]
     },
     {
       "id": "apleona-schweiz-ag-dc2785fc5302",
-      "slug": "immobilienbewirtschafter-retail-e-center-management-m-w-d-80-apleona-schweiz-ag-wallisellen",
+      "slug": "gestore-immobiliare-gestione-retail-e-dei-centri-m-f-d-80-apleona-schweiz-ag-wallisellen",
       "slugByLocale": {
         "de": "immobilienbewirtschafter-retail-und-center-management-m-w-d-80-apleona-schweiz-ag",
-        "it": "immobilienbewirtschafter-retail-e-center-management-m-w-d-80-apleona-schweiz-ag-wallisellen",
-        "en": "immobilienbewirtschafter-retail-und-center-management-m-w-d-80-apleona-schweiz-ag",
-        "fr": "immobilienbewirtschafter-retail-und-center-management-m-w-d-80-apleona-schweiz-ag"
+        "it": "gestore-immobiliare-gestione-retail-e-dei-centri-m-f-d-80-apleona-schweiz-ag-wallisellen",
+        "en": "real-estate-manager-retail-and-center-management-m-f-d-80-apleona-schweiz-ag-wallisellen",
+        "fr": "gestionnaire-immobilier-gestion-de-detail-et-de-centre-h-f-d-80-apleona-schweiz-ag-wallisellen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -428,10 +492,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "immobilienbewirtschafter-retail-und-center-management-m-w-d-80-apleona-schweiz-ag"
+        "immobilienbewirtschafter-retail-und-center-management-m-w-d-80-apleona-schweiz-ag",
+        "immobilienbewirtschafter-retail-e-center-management-m-w-d-80-apleona-schweiz-ag-wallisellen"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "immobilienbewirtschafter-retail-und-center-management-m-w-d-80-apleona-schweiz-ag",
+          "immobilienbewirtschafter-retail-e-center-management-m-w-d-80-apleona-schweiz-ag-wallisellen"
+        ],
+        "en": [
+          "immobilienbewirtschafter-retail-und-center-management-m-w-d-80-apleona-schweiz-ag"
+        ],
+        "fr": [
           "immobilienbewirtschafter-retail-und-center-management-m-w-d-80-apleona-schweiz-ag"
         ]
       },
@@ -462,7 +534,7 @@
         "de": "business-solution-manager-w-m-d-apleona-schweiz-ag-basel-oder-bern",
         "it": "business-solution-manager-m-w-d-apleona-schweiz-ag-basel-oder-bern",
         "en": "business-solution-manager-w-m-d-apleona-schweiz-ag-basel-oder-bern",
-        "fr": "business-solution-manager-w-m-d-apleona-schweiz-ag-basel-oder-bern"
+        "fr": "gestionnaire-de-solutions-d-affaires-h-f-d-apleona-schweiz-ag-basel-oder-bern"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -510,6 +582,9 @@
       "previousSlugsByLocale": {
         "it": [
           "business-solution-manager-w-m-d-apleona-schweiz-ag-basel-oder-bern"
+        ],
+        "fr": [
+          "business-solution-manager-w-m-d-apleona-schweiz-ag-basel-oder-bern"
         ]
       },
       "firstSeenAt": "2026-10-07T09:30:17.606Z",
@@ -539,7 +614,7 @@
         "de": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen",
         "it": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen",
         "en": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen",
-        "fr": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen"
+        "fr": "chef-des-services-de-reception-h-f-d-apleona-schweiz-ag-oerlikon"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -599,7 +674,15 @@
       "streetAddress": "Oerlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:37:52.651Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "fr": [
+          "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen"
+        ]
+      },
+      "previousSlugs": [
+        "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen"
+      ]
     },
     {
       "id": "apleona-schweiz-ag-a1c59e5b22e5",
@@ -672,12 +755,12 @@
     },
     {
       "id": "apleona-schweiz-ag-06034723bb32",
-      "slug": "technischer-hauswart-m-w-d-apleona-schweiz-ag-basel",
+      "slug": "portiere-tecnico-m-f-d-apleona-schweiz-ag-basel",
       "slugByLocale": {
         "de": "technischer-hauswart-m-w-d-apleona-schweiz-ag-basel",
-        "it": "technischer-hauswart-m-w-d-apleona-schweiz-ag-basel",
-        "en": "technischer-hauswart-m-w-d-apleona-schweiz-ag-basel",
-        "fr": "technischer-hauswart-m-w-d-apleona-schweiz-ag-basel"
+        "it": "portiere-tecnico-m-f-d-apleona-schweiz-ag-basel",
+        "en": "technical-housekeeper-m-f-d-apleona-schweiz-ag-basel",
+        "fr": "proprietaire-technique-h-f-d-apleona-schweiz-ag-basel"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -737,7 +820,21 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:37:52.046Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-hauswart-m-w-d-apleona-schweiz-ag-basel"
+        ],
+        "en": [
+          "technischer-hauswart-m-w-d-apleona-schweiz-ag-basel"
+        ],
+        "fr": [
+          "technischer-hauswart-m-w-d-apleona-schweiz-ag-basel"
+        ]
+      },
+      "previousSlugs": [
+        "technischer-hauswart-m-w-d-apleona-schweiz-ag-basel"
+      ]
     }
   ]
 }

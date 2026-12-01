@@ -5250,9 +5250,9 @@
     },
     {
       "id": "uzh-43a03cebb3ca",
-      "slug": "assistente-amministrativo-a-universitat-zurich-zurich-4e9cbdb5d3",
+      "slug": "assistente-amministrativo-a-universitat-zurich-zurich",
       "slugByLocale": {
-        "it": "assistente-amministrativo-a-universitat-zurich-zurich-4e9cbdb5d3",
+        "it": "assistente-amministrativo-a-universitat-zurich-zurich",
         "en": "administrative-assistant-universitat-zurich-zurich",
         "de": "verwaltungsassistent-in-uzh-zurich",
         "fr": "assistant-e-administratif-ve-universitat-zurich-zurich"
@@ -5302,13 +5302,13 @@
       "previousSlugs": [
         "verwaltungsassistent-in-uzh-zurich",
         "verwaltungsassistent-in-universitat-zurich-zurich",
-        "assistente-amministrativo-a-universitat-zurich-zurich"
+        "assistente-amministrativo-a-universitat-zurich-zurich-4e9cbdb5d3"
       ],
       "previousSlugsByLocale": {
         "it": [
           "verwaltungsassistent-in-uzh-zurich",
           "verwaltungsassistent-in-universitat-zurich-zurich",
-          "assistente-amministrativo-a-universitat-zurich-zurich"
+          "assistente-amministrativo-a-universitat-zurich-zurich-4e9cbdb5d3"
         ]
       },
       "firstSeenAt": "2026-07-27T12:30:41.787Z",
@@ -6169,12 +6169,12 @@
     },
     {
       "id": "uzh-5e8f1a52abb4",
-      "slug": "verwaltungsassistent-in-universitat-zurich-zurich",
+      "slug": "assistente-amministrativo-a-universitat-zurich-zurich-78c82d",
       "slugByLocale": {
-        "it": "verwaltungsassistent-in-universitat-zurich-zurich",
-        "en": "verwaltungsassistent-in-universitat-zurich-zurich",
+        "it": "assistente-amministrativo-a-universitat-zurich-zurich-78c82d",
+        "en": "administrative-assistant-universitat-zurich-zurich-78c82d",
         "de": "verwaltungsassistent-in-uzh-zurich",
-        "fr": "verwaltungsassistent-in-universitat-zurich-zurich"
+        "fr": "assistant-e-administratif-ve-universitat-zurich-zurich-78c82d"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -6221,13 +6221,21 @@
       "previousSlugs": [
         "verwaltungsassistent-in-uzh-zurich-2",
         "verwaltungsassistent-in-uzh-zurich",
-        "assistente-amministrativo-a-universitat-zurich-zurich-e9781d2d36"
+        "assistente-amministrativo-a-universitat-zurich-zurich-e9781d2d36",
+        "verwaltungsassistent-in-universitat-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
           "verwaltungsassistent-in-uzh-zurich-2",
           "verwaltungsassistent-in-uzh-zurich",
-          "assistente-amministrativo-a-universitat-zurich-zurich-e9781d2d36"
+          "assistente-amministrativo-a-universitat-zurich-zurich-e9781d2d36",
+          "verwaltungsassistent-in-universitat-zurich-zurich"
+        ],
+        "en": [
+          "verwaltungsassistent-in-universitat-zurich-zurich"
+        ],
+        "fr": [
+          "verwaltungsassistent-in-universitat-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-07-27T12:30:41.787Z",
@@ -8586,12 +8594,12 @@
     },
     {
       "id": "uzh-cf8dc69ac3ab",
-      "slug": "direktionsassistent-in-universitat-zurich-zurich",
+      "slug": "assistente-di-direzione-universitat-zurich-zurich-8ec7d0",
       "slugByLocale": {
-        "it": "direktionsassistent-in-universitat-zurich-zurich",
-        "en": "direktionsassistent-in-universitat-zurich-zurich",
+        "it": "assistente-di-direzione-universitat-zurich-zurich-8ec7d0",
+        "en": "executive-assistant-universitat-zurich-zurich-8ec7d0",
         "de": "direktionsassistent-in-uzh-zurich",
-        "fr": "direktionsassistent-in-universitat-zurich-zurich"
+        "fr": "assistant-e-de-direction-universitat-zurich-zurich-8ec7d0"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8641,12 +8649,20 @@
         ],
         "it": [
           "direktionsassistent-in-uzh-zurich",
-          "direktionsassistent-in-zpz-uzh-zurich"
+          "direktionsassistent-in-zpz-uzh-zurich",
+          "direktionsassistent-in-universitat-zurich-zurich"
+        ],
+        "en": [
+          "direktionsassistent-in-universitat-zurich-zurich"
+        ],
+        "fr": [
+          "direktionsassistent-in-universitat-zurich-zurich"
         ]
       },
       "previousSlugs": [
         "direktionsassistent-in-uzh-zurich",
-        "direktionsassistent-in-zpz-uzh-zurich"
+        "direktionsassistent-in-zpz-uzh-zurich",
+        "direktionsassistent-in-universitat-zurich-zurich"
       ],
       "firstSeenAt": "2026-11-18T09:17:24.415Z",
       "salaryMin": 91500,
@@ -8668,12 +8684,12 @@
     },
     {
       "id": "uzh-8a710b73ffda",
-      "slug": "postdoctoral-position-experimental-single-cell-and-functional-genomics-in-pediatric-cancer",
+      "slug": "posizione-post-dottorato-genomica-sperimentale-a-singola-cellula-e-funzionale-nel-cancro-pediatrico-universitat-zurich",
       "slugByLocale": {
         "en": "postdoctoral-position-experimental-single-cell-and-functional-genomics-in-pediatric-cancer",
-        "it": "postdoctoral-position-experimental-single-cell-and-functional-genomics-in-pediatric-cancer",
-        "de": "postdoctoral-position-experimental-single-cell-and-functional-genomics-in-pediatric-cancer",
-        "fr": "postdoctoral-position-experimental-single-cell-and-functional-genomics-in-pediatric-cancer"
+        "it": "posizione-post-dottorato-genomica-sperimentale-a-singola-cellula-e-funzionale-nel-cancro-pediatrico-universitat-zurich",
+        "de": "postdoktorandenstelle-experimentelle-einzelzell-und-funktionelle-genomik-bei-padiatrischen-krebserkrankungen-universitat",
+        "fr": "poste-postdoctoral-genomique-unicellulaire-experimentale-et-fonctionnelle-dans-le-cancer-pediatrique-universitat-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8735,7 +8751,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-26T21:33:54.996Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:33:54.996Z"
+      "firstSeenAt": "2026-11-28T21:33:54.996Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-experimental-single-cell-and-functional-genomics-in-pediatric-cancer"
+        ],
+        "de": [
+          "postdoctoral-position-experimental-single-cell-and-functional-genomics-in-pediatric-cancer"
+        ],
+        "fr": [
+          "postdoctoral-position-experimental-single-cell-and-functional-genomics-in-pediatric-cancer"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-experimental-single-cell-and-functional-genomics-in-pediatric-cancer"
+      ]
     },
     {
       "id": "uzh-674da8b1b741",

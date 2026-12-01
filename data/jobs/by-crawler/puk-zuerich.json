@@ -371,12 +371,12 @@
     },
     {
       "id": "puk-zuerich-8de2022ff0bd",
-      "slug": "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich",
+      "slug": "lavoratore-sociale-lavoratore-sociale-nella-formazione-psychiatrische-universitatsklinik-zurich-zurich",
       "slugByLocale": {
-        "it": "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich",
-        "en": "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich",
+        "it": "lavoratore-sociale-lavoratore-sociale-nella-formazione-psychiatrische-universitatsklinik-zurich-zurich",
+        "en": "social-worker-social-worker-in-training-psychiatrische-universitatsklinik-zurich-zurich",
         "de": "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich",
-        "fr": "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
+        "fr": "travailleurs-sociaux-travailleurs-sociaux-en-formation-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -425,11 +425,19 @@
       "pensumMax": 70,
       "pensum": "70%",
       "previousSlugs": [
-        "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich"
+        "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich",
+        "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich"
+          "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich",
+          "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
+        "en": [
+          "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
+        "fr": [
+          "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
         ]
       },
       "salaryMin": 91500,
@@ -452,9 +460,9 @@
     },
     {
       "id": "puk-zuerich-a664cfc6f5ad",
-      "slug": "psychologin-psychologen-zentrum-per-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich",
+      "slug": "psicologo-psicologi-centro-di-psichiatria-sociale-psychiatrische-universitatsklinik-zurich-zurich",
       "slugByLocale": {
-        "it": "psychologin-psychologen-zentrum-per-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich",
+        "it": "psicologo-psicologi-centro-di-psichiatria-sociale-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "psychologist-center-for-social-psychiatry-psychiatrische-universitatsklinik-zurich-zurich",
         "de": "psychologin-psychologen-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich",
         "fr": "psychologue-centre-de-psychiatrie-sociale-psychiatrische-universitatsklinik-zurich-zurich"
@@ -506,11 +514,13 @@
       "pensumMax": 60,
       "pensum": "60%",
       "previousSlugs": [
-        "psychologin-psychologen-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich"
+        "psychologin-psychologen-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich",
+        "psychologin-psychologen-zentrum-per-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "psychologin-psychologen-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich"
+          "psychologin-psychologen-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich",
+          "psychologin-psychologen-zentrum-per-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich"
         ],
         "en": [
           "psychologin-psychologen-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich"
@@ -2564,9 +2574,9 @@
     },
     {
       "id": "puk-zuerich-02238489d1ca",
-      "slug": "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-o-fachfrau-gesundheit-fachmann-gesundheit-fage-psychiatrische-universitatsklinik-zurich",
+      "slug": "assistente-di-studio-medico-mpa-assistente-di-studio-medico-oppure-operatrice-sociosanitaria-operatore-sociosanitario",
       "slugByLocale": {
-        "it": "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-o-fachfrau-gesundheit-fachmann-gesundheit-fage-psychiatrische-universitatsklinik-zurich",
+        "it": "assistente-di-studio-medico-mpa-assistente-di-studio-medico-oppure-operatrice-sociosanitaria-operatore-sociosanitario",
         "en": "medical-practice-assistant-mpa-medical-practice-assistant-or-specialist-health-health-specialist-fage-psychiatrische",
         "de": "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-oder-fachfrau-gesundheit",
         "fr": "assistant-de-pratique-medicale-mpa-assistant-de-pratique-medicale-ou-specialiste-de-la-sante-specialiste-de-la-sante"
@@ -2618,11 +2628,13 @@
       "pensumMax": 80,
       "pensum": "80%",
       "previousSlugs": [
-        "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-oder-fachfrau-gesundheit"
+        "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-oder-fachfrau-gesundheit",
+        "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-o-fachfrau-gesundheit-fachmann-gesundheit-fage-psychiatrische-universitatsklinik-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-oder-fachfrau-gesundheit"
+          "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-oder-fachfrau-gesundheit",
+          "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-o-fachfrau-gesundheit-fachmann-gesundheit-fage-psychiatrische-universitatsklinik-zurich"
         ],
         "en": [
           "medizinische-praxisassistentin-mpa-medizinischer-praxisassistent-oder-fachfrau-gesundheit"
@@ -2746,7 +2758,7 @@
       "slugByLocale": {
         "it": "pedagoga-del-discorso-peech-pedagogue-psychiatrische-universitatsklinik-zurich-mannedorf",
         "en": "speech-pedagogue-speech-pedagogue-psychiatrische-universitatsklinik-zurich-mannedorf",
-        "de": "logopadin-logopaden-puk-zuerich-mannedorf",
+        "de": "logopadin-logopaden-psychiatrische-universitatsklinik-zurich-mannedorf",
         "fr": "pedagogue-pedagogue-du-discours-psychiatrische-universitatsklinik-zurich-mannedorf"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -2806,6 +2818,9 @@
           "logopadin-logopaden-puk-zuerich-mannedorf"
         ],
         "fr": [
+          "logopadin-logopaden-puk-zuerich-mannedorf"
+        ],
+        "de": [
           "logopadin-logopaden-puk-zuerich-mannedorf"
         ]
       },
@@ -4149,9 +4164,9 @@
     },
     {
       "id": "puk-zuerich-a041ee9eefa0",
-      "slug": "ict-supporterin-ict-supporter-junior-o-professional-psychiatrische-universitatsklinik-zurich",
+      "slug": "addetta-addetto-al-supporto-ict-junior-o-professionista-psychiatrische-universitatsklinik-zurich-zurich",
       "slugByLocale": {
-        "it": "ict-supporterin-ict-supporter-junior-o-professional-psychiatrische-universitatsklinik-zurich",
+        "it": "addetta-addetto-al-supporto-ict-junior-o-professionista-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "ict-supporter-ict-supporter-junior-or-professional-psychiatrische-universitatsklinik-zurich-zurich",
         "de": "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich",
         "fr": "supporteur-tic-supporteur-tic-junior-ou-professionnel-psychiatrische-universitatsklinik-zurich-zurich"
@@ -4203,11 +4218,13 @@
       "pensumMax": 100,
       "pensum": "100%",
       "previousSlugs": [
-        "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich"
+        "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich",
+        "ict-supporterin-ict-supporter-junior-o-professional-psychiatrische-universitatsklinik-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich"
+          "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich",
+          "ict-supporterin-ict-supporter-junior-o-professional-psychiatrische-universitatsklinik-zurich"
         ],
         "en": [
           "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich"
@@ -7636,12 +7653,12 @@
     },
     {
       "id": "puk-zuerich-7f9e9d5aa5f1",
-      "slug": "assistenzarztin-assistenzarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
+      "slug": "medico-residente-psichiatria-geriatrica-e-psicoterapia-psychiatrische-universitatsklinik-zurich-zurich",
       "slugByLocale": {
-        "it": "assistenzarztin-assistenzarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
-        "en": "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich",
+        "it": "medico-residente-psichiatria-geriatrica-e-psicoterapia-psychiatrische-universitatsklinik-zurich-zurich",
+        "en": "assistant-doctor-old-age-psychiatry-and-psychotherapy-psychiatrische-universitatsklinik-zurich-zurich",
         "de": "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
-        "fr": "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
+        "fr": "medecin-assistant-psychiatrie-de-vieillesse-et-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -7689,11 +7706,20 @@
       "pensumMax": 100,
       "pensum": "100%",
       "previousSlugs": [
-        "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich"
+        "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
+        "assistenzarztin-assistenzarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
+        "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich"
+          "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
+          "assistenzarztin-assistenzarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-24T21:23:03.117Z",

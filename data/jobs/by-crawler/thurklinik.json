@@ -6,12 +6,12 @@
     {
       "id": "thurklinik-0effb5576efe",
       "sourceIdentity": "thurklinik:title:medizinische-praxisassistentin-praxisassistent-mpa-praxisgemeinschaft100:location:niederuzwil",
-      "slug": "medizinische-praxisassistentin-praxisassistent-mpa-100-thurklinik-niederuzwil",
+      "slug": "assistente-di-studio-medico-mpa-100-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "medizinische-praxisassistentin-praxisassistent-mpa-100-thurklinik-niederuzwil",
-        "it": "medizinische-praxisassistentin-praxisassistent-mpa-100-thurklinik-niederuzwil",
-        "en": "medizinische-praxisassistentin-praxisassistent-mpa-100-thurklinik-niederuzwil",
-        "fr": "medizinische-praxisassistentin-praxisassistent-mpa-100-thurklinik-niederuzwil"
+        "it": "assistente-di-studio-medico-mpa-100-thurklinik-niederuzwil",
+        "en": "medical-practice-assistant-mpa-100-thurklinik-niederuzwil",
+        "fr": "assistante-medicale-assistant-medical-mpa-100-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -88,17 +88,31 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-26T21:47:42.276Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:47:42.276Z"
+      "firstSeenAt": "2026-11-28T21:47:42.276Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistentin-praxisassistent-mpa-100-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-praxisassistent-mpa-100-thurklinik-niederuzwil"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-praxisassistent-mpa-100-thurklinik-niederuzwil"
+        ]
+      },
+      "previousSlugs": [
+        "medizinische-praxisassistentin-praxisassistent-mpa-100-thurklinik-niederuzwil"
+      ]
     },
     {
       "id": "thurklinik-b5f760412a61",
       "sourceIdentity": "thurklinik:title:dipl-pflegefachperson-hf20-60:location:niederuzwil",
-      "slug": "dipl-pflegefachperson-hf-20-60-thurklinik-niederuzwil",
+      "slug": "infermiere-a-diplomato-a-sss-20-60-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-20-60-thurklinik-niederuzwil",
-        "it": "dipl-pflegefachperson-hf-20-60-thurklinik-niederuzwil",
-        "en": "dipl-pflegefachperson-hf-20-60-thurklinik-niederuzwil",
-        "fr": "dipl-pflegefachperson-hf-20-60-thurklinik-niederuzwil"
+        "it": "infermiere-a-diplomato-a-sss-20-60-thurklinik-niederuzwil",
+        "en": "qualified-nursing-professional-hf-20-60-thurklinik-niederuzwil",
+        "fr": "personnel-infirmier-diplome-es-20-60-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -174,17 +188,31 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2026-12-28T21:47:40.968Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-24T11:09:58.089Z"
+      "firstSeenAt": "2026-07-24T11:09:58.089Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-20-60-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-20-60-thurklinik-niederuzwil"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-20-60-thurklinik-niederuzwil"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-20-60-thurklinik-niederuzwil"
+      ]
     },
     {
       "id": "thurklinik-eb0f8e7626cf",
       "sourceIdentity": "thurklinik:title:leitung-pflege-hf-fh60-100:location:niederuzwil",
-      "slug": "leitung-pflege-hf-fh-60-100-thurklinik-niederuzwil",
+      "slug": "responsabile-delle-cure-infermieristiche-hf-fh-60-100-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "leitung-pflege-hf-fh-60-100-thurklinik-niederuzwil",
-        "it": "leitung-pflege-hf-fh-60-100-thurklinik-niederuzwil",
-        "en": "leitung-pflege-hf-fh-60-100-thurklinik-niederuzwil",
-        "fr": "leitung-pflege-hf-fh-60-100-thurklinik-niederuzwil"
+        "it": "responsabile-delle-cure-infermieristiche-hf-fh-60-100-thurklinik-niederuzwil",
+        "en": "head-of-nursing-hf-fh-60-100-thurklinik-niederuzwil",
+        "fr": "responsable-des-soins-hf-fh-60-100-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -260,17 +288,31 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-15T21:47:39.705Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T21:16:47.559Z"
+      "firstSeenAt": "2026-11-17T21:16:47.559Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-pflege-hf-fh-60-100-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "leitung-pflege-hf-fh-60-100-thurklinik-niederuzwil"
+        ],
+        "fr": [
+          "leitung-pflege-hf-fh-60-100-thurklinik-niederuzwil"
+        ]
+      },
+      "previousSlugs": [
+        "leitung-pflege-hf-fh-60-100-thurklinik-niederuzwil"
+      ]
     },
     {
       "id": "thurklinik-5bf329d1253b",
       "sourceIdentity": "thurklinik:title:dipl-anasthesiepflegerin-anasthesiepfleger60-80:location:niederuzwil",
-      "slug": "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil-8b7e49c67a",
+      "slug": "infermiera-o-infermiere-diplomata-o-in-anestesia-60-80-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "dipl-anasthesiepflegerin-oder-anasthesiepfleger-60-80-thurklinik-niederuzwil",
-        "it": "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil-8b7e49c67a",
-        "en": "dipl-anasthesiepflegerin-oder-anasthesiepfleger-60-80-thurklinik-niederuzwil",
-        "fr": "dipl-anasthesiepflegerin-oder-anasthesiepfleger-60-80-thurklinik-niederuzwil"
+        "it": "infermiera-o-infermiere-diplomata-o-in-anestesia-60-80-thurklinik-niederuzwil",
+        "en": "dipl-anaesthesiologist-60-80-thurklinik-niederuzwil",
+        "fr": "dipl-anaesthesiologiste-60-80-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -318,12 +360,20 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-anasthesiepflegerin-oder-anasthesiepfleger-60-80-thurklinik-niederuzwil",
-          "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil"
+          "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil",
+          "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil-8b7e49c67a"
+        ],
+        "en": [
+          "dipl-anasthesiepflegerin-oder-anasthesiepfleger-60-80-thurklinik-niederuzwil"
+        ],
+        "fr": [
+          "dipl-anasthesiepflegerin-oder-anasthesiepfleger-60-80-thurklinik-niederuzwil"
         ]
       },
       "previousSlugs": [
         "dipl-anasthesiepflegerin-oder-anasthesiepfleger-60-80-thurklinik-niederuzwil",
-        "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil"
+        "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil",
+        "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil-8b7e49c67a"
       ],
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -361,12 +411,12 @@
     {
       "id": "thurklinik-c10beba82f6a",
       "sourceIdentity": "thurklinik:title:lagerungspflege-und-springer-op-unterstutzung20-80:location:niederuzwil",
-      "slug": "lagerungspflege-e-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil",
+      "slug": "assistenza-al-posizionamento-e-supporto-in-sala-operatoria-m-f-d-20-80-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "lagerungspflege-und-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil",
-        "it": "lagerungspflege-e-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil",
-        "en": "lagerungspflege-und-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil",
-        "fr": "lagerungspflege-und-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil"
+        "it": "assistenza-al-posizionamento-e-supporto-in-sala-operatoria-m-f-d-20-80-thurklinik-niederuzwil",
+        "en": "operating-room-positioning-care-and-relief-support-m-f-d-20-80-thurklinik-niederuzwil",
+        "fr": "soins-de-positionnement-et-renfort-au-bloc-operatoire-f-h-d-20-80-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -413,11 +463,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lagerungspflege-und-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil",
+          "lagerungspflege-e-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "lagerungspflege-und-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil"
+        ],
+        "fr": [
           "lagerungspflege-und-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil"
         ]
       },
       "previousSlugs": [
-        "lagerungspflege-und-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil"
+        "lagerungspflege-und-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil",
+        "lagerungspflege-e-springer-op-unterstutzung-m-w-d-20-80-thurklinik-niederuzwil"
       ],
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -455,12 +513,12 @@
     {
       "id": "thurklinik-6e4c9a25ed9e",
       "sourceIdentity": "thurklinik:title:dipl-fachfrau-fachmann-operationstechnik-hf-oder-toa20-80:location:niederuzwil",
-      "slug": "dipl-fachfrau-fachmann-operationstechnik-hf-o-toa-20-80-thurklinik-niederuzwil",
+      "slug": "tecnica-tecnico-operatoria-o-diplomata-o-sss-o-toa-20-80-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "dipl-fachfrau-fachmann-operationstechnik-hf-oder-toa-20-80-thurklinik-niederuzwil",
-        "it": "dipl-fachfrau-fachmann-operationstechnik-hf-o-toa-20-80-thurklinik-niederuzwil",
-        "en": "dipl-fachfrau-fachmann-operationstechnik-hf-oder-toa-20-80-thurklinik-niederuzwil",
-        "fr": "dipl-fachfrau-fachmann-operationstechnik-hf-oder-toa-20-80-thurklinik-niederuzwil"
+        "it": "tecnica-tecnico-operatoria-o-diplomata-o-sss-o-toa-20-80-thurklinik-niederuzwil",
+        "en": "qualified-operating-room-technologist-hf-or-toa-20-80-thurklinik-niederuzwil",
+        "fr": "specialiste-diplomee-diplome-en-technique-operatoire-es-ou-toa-20-80-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -507,11 +565,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-fachfrau-fachmann-operationstechnik-hf-oder-toa-20-80-thurklinik-niederuzwil",
+          "dipl-fachfrau-fachmann-operationstechnik-hf-o-toa-20-80-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "dipl-fachfrau-fachmann-operationstechnik-hf-oder-toa-20-80-thurklinik-niederuzwil"
+        ],
+        "fr": [
           "dipl-fachfrau-fachmann-operationstechnik-hf-oder-toa-20-80-thurklinik-niederuzwil"
         ]
       },
       "previousSlugs": [
-        "dipl-fachfrau-fachmann-operationstechnik-hf-oder-toa-20-80-thurklinik-niederuzwil"
+        "dipl-fachfrau-fachmann-operationstechnik-hf-oder-toa-20-80-thurklinik-niederuzwil",
+        "dipl-fachfrau-fachmann-operationstechnik-hf-o-toa-20-80-thurklinik-niederuzwil"
       ],
       "salaryMin": 53600,
       "salaryMax": 81600,
@@ -655,12 +721,12 @@
     {
       "id": "thurklinik-82d910b5aeed",
       "sourceIdentity": "thurklinik:title:schmerzspezialistin-schmerzspezialist-ssipm:location:niederuzwil",
-      "slug": "schmerzspezialistin-schmerzspezialist-ssipm-beleg-o-facharzt-thurklinik-niederuzwil",
+      "slug": "specialista-del-dolore-ssipm-medico-accreditato-o-specialista-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "schmerzspezialistin-schmerzspezialist-ssipm-beleg-oder-facharzt-thurklinik-niederuzwil",
-        "it": "schmerzspezialistin-schmerzspezialist-ssipm-beleg-o-facharzt-thurklinik-niederuzwil",
-        "en": "schmerzspezialistin-schmerzspezialist-ssipm-beleg-oder-facharzt-thurklinik-niederuzwil",
-        "fr": "schmerzspezialistin-schmerzspezialist-ssipm-beleg-oder-facharzt-thurklinik-niederuzwil"
+        "it": "specialista-del-dolore-ssipm-medico-accreditato-o-specialista-thurklinik-niederuzwil",
+        "en": "pain-specialist-ssipm-attending-or-specialist-physician-thurklinik-niederuzwil",
+        "fr": "specialiste-de-la-douleur-ssipm-medecin-agree-ou-specialiste-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -707,11 +773,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schmerzspezialistin-schmerzspezialist-ssipm-beleg-oder-facharzt-thurklinik-niederuzwil",
+          "schmerzspezialistin-schmerzspezialist-ssipm-beleg-o-facharzt-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "schmerzspezialistin-schmerzspezialist-ssipm-beleg-oder-facharzt-thurklinik-niederuzwil"
+        ],
+        "fr": [
           "schmerzspezialistin-schmerzspezialist-ssipm-beleg-oder-facharzt-thurklinik-niederuzwil"
         ]
       },
       "previousSlugs": [
-        "schmerzspezialistin-schmerzspezialist-ssipm-beleg-oder-facharzt-thurklinik-niederuzwil"
+        "schmerzspezialistin-schmerzspezialist-ssipm-beleg-oder-facharzt-thurklinik-niederuzwil",
+        "schmerzspezialistin-schmerzspezialist-ssipm-beleg-o-facharzt-thurklinik-niederuzwil"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -749,12 +823,12 @@
     {
       "id": "thurklinik-61594f28ccb7",
       "sourceIdentity": "thurklinik:title:hausarztinnen-und-hausarzte:location:niederuzwil",
-      "slug": "hausarztinnen-e-hausarzte-gesucht-thurklinik-niederuzwil",
+      "slug": "si-cercano-mediche-e-medici-di-famiglia-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "hausarztinnen-und-hausarzte-gesucht-thurklinik-niederuzwil",
-        "it": "hausarztinnen-e-hausarzte-gesucht-thurklinik-niederuzwil",
-        "en": "hausarztinnen-und-hausarzte-gesucht-thurklinik-niederuzwil",
-        "fr": "hausarztinnen-und-hausarzte-gesucht-thurklinik-niederuzwil"
+        "it": "si-cercano-mediche-e-medici-di-famiglia-thurklinik-niederuzwil",
+        "en": "general-practitioners-wanted-thurklinik-niederuzwil",
+        "fr": "medecins-de-famille-recherches-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -801,11 +875,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "hausarztinnen-und-hausarzte-gesucht-thurklinik-niederuzwil",
+          "hausarztinnen-e-hausarzte-gesucht-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "hausarztinnen-und-hausarzte-gesucht-thurklinik-niederuzwil"
+        ],
+        "fr": [
           "hausarztinnen-und-hausarzte-gesucht-thurklinik-niederuzwil"
         ]
       },
       "previousSlugs": [
-        "hausarztinnen-und-hausarzte-gesucht-thurklinik-niederuzwil"
+        "hausarztinnen-und-hausarzte-gesucht-thurklinik-niederuzwil",
+        "hausarztinnen-e-hausarzte-gesucht-thurklinik-niederuzwil"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -843,12 +925,12 @@
     {
       "id": "thurklinik-fd747b6ede74",
       "sourceIdentity": "thurklinik:title:facharztin-facharzt-gynakologie:location:niederuzwil",
-      "slug": "facharztin-facharzt-gynakologie-thurklinik-niederuzwil",
+      "slug": "medica-specialista-medico-specialista-in-ginecologia-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "facharztin-facharzt-gynakologie-thurklinik-niederuzwil",
-        "it": "facharztin-facharzt-gynakologie-thurklinik-niederuzwil",
-        "en": "facharztin-facharzt-gynakologie-thurklinik-niederuzwil",
-        "fr": "facharztin-facharzt-gynakologie-thurklinik-niederuzwil"
+        "it": "medica-specialista-medico-specialista-in-ginecologia-thurklinik-niederuzwil",
+        "en": "gynecology-specialist-thurklinik-niederuzwil",
+        "fr": "medecin-specialiste-en-gynecologie-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -924,17 +1006,31 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-26T21:47:30.716Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:47:30.716Z"
+      "firstSeenAt": "2026-11-28T21:47:30.716Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-gynakologie-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "facharztin-facharzt-gynakologie-thurklinik-niederuzwil"
+        ],
+        "fr": [
+          "facharztin-facharzt-gynakologie-thurklinik-niederuzwil"
+        ]
+      },
+      "previousSlugs": [
+        "facharztin-facharzt-gynakologie-thurklinik-niederuzwil"
+      ]
     },
     {
       "id": "thurklinik-b83caf697f1a",
       "sourceIdentity": "thurklinik:title:facharztinnen-und-facharzte-fur-die-praxisgemeinschaftaugenheilkunde-plastische-chirurgie-gynakologie-hno-orthopadie-und-hausarztmedizin-eigene-sprechstunde:location:niederuzwil",
-      "slug": "facharztinnen-e-facharzte-per-la-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil",
+      "slug": "medici-specialisti-per-lo-studio-medico-associato-niederuzwil-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "facharztinnen-und-facharzte-fur-die-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil",
-        "it": "facharztinnen-e-facharzte-per-la-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil",
-        "en": "facharztinnen-und-facharzte-fur-die-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil",
-        "fr": "facharztinnen-und-facharzte-fur-die-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil"
+        "it": "medici-specialisti-per-lo-studio-medico-associato-niederuzwil-thurklinik-niederuzwil",
+        "en": "specialists-for-the-niederuzwil-group-practice-thurklinik-niederuzwil",
+        "fr": "medecins-specialistes-pour-le-cabinet-de-groupe-de-niederuzwil-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -981,11 +1077,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "facharztinnen-und-facharzte-fur-die-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil",
+          "facharztinnen-e-facharzte-per-la-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "facharztinnen-und-facharzte-fur-die-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil"
+        ],
+        "fr": [
           "facharztinnen-und-facharzte-fur-die-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil"
         ]
       },
       "previousSlugs": [
-        "facharztinnen-und-facharzte-fur-die-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil"
+        "facharztinnen-und-facharzte-fur-die-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil",
+        "facharztinnen-e-facharzte-per-la-praxisgemeinschaft-niederuzwil-thurklinik-niederuzwil"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1023,12 +1127,12 @@
     {
       "id": "thurklinik-249bce2aaa0a",
       "sourceIdentity": "thurklinik:title:belegarztinnen-und-belegarztegynakologie-allgemeine-chirurgie-venenchirurgie-hand-und-fusschirurgie-orthopadie-urologie-hno-plastische-und-asthetische-chirurgie-augenheilkunde-schmerztherapie-und-neurochirurgie-anasthesie:location:niederuzwil",
-      "slug": "belegarztin-o-belegarzt-werden-in-der-thurklinik-niederuzwil",
+      "slug": "diventa-medico-accreditato-a-presso-la-thurklinik-thurklinik-niederuzwil",
       "slugByLocale": {
         "de": "belegarztin-oder-belegarzt-werden-in-der-thurklinik-thurklinik-niederuzwil",
-        "it": "belegarztin-o-belegarzt-werden-in-der-thurklinik-niederuzwil",
-        "en": "belegarztin-oder-belegarzt-werden-in-der-thurklinik-thurklinik-niederuzwil",
-        "fr": "belegarztin-oder-belegarzt-werden-in-der-thurklinik-thurklinik-niederuzwil"
+        "it": "diventa-medico-accreditato-a-presso-la-thurklinik-thurklinik-niederuzwil",
+        "en": "become-an-affiliated-physician-at-thurklinik-thurklinik-niederuzwil",
+        "fr": "devenez-medecin-agree-a-la-thurklinik-thurklinik-niederuzwil"
       },
       "company": "Thurklinik",
       "companyKey": "thurklinik",
@@ -1075,11 +1179,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "belegarztin-oder-belegarzt-werden-in-der-thurklinik-thurklinik-niederuzwil",
+          "belegarztin-o-belegarzt-werden-in-der-thurklinik-niederuzwil"
+        ],
+        "en": [
+          "belegarztin-oder-belegarzt-werden-in-der-thurklinik-thurklinik-niederuzwil"
+        ],
+        "fr": [
           "belegarztin-oder-belegarzt-werden-in-der-thurklinik-thurklinik-niederuzwil"
         ]
       },
       "previousSlugs": [
-        "belegarztin-oder-belegarzt-werden-in-der-thurklinik-thurklinik-niederuzwil"
+        "belegarztin-oder-belegarzt-werden-in-der-thurklinik-thurklinik-niederuzwil",
+        "belegarztin-o-belegarzt-werden-in-der-thurklinik-niederuzwil"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1703,9 +1815,9 @@
     },
     {
       "id": "thurklinik-b9859977d2b1",
-      "slug": "infermiere-anestesista-diplomato-o-infermiere-anestesista-60-80-thurklinik-niederuzwil-5c94780a5c",
+      "slug": "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil",
       "slugByLocale": {
-        "it": "infermiere-anestesista-diplomato-o-infermiere-anestesista-60-80-thurklinik-niederuzwil-5c94780a5c",
+        "it": "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil",
         "en": "dipl-anesthesia-nurse-60-80-thurklinik-niederuzwil",
         "de": "dipl-anasthesiepflegerin-oder-anasthesiepfleger-60-80-thurklinik-niederuzwil",
         "fr": "dipl-infirmiere-en-anesthesie-60-80-thurklinik-niederuzwil"
@@ -1758,7 +1870,7 @@
         "dipl-nurse-hf-20-80-thurklinik-niederuzwil",
         "dipl-pflegefachperson-hf-20-80-thurklinik-niederuzwil",
         "infirmiere-diplomee-hf-20-80-thurklinik-niederuzwil",
-        "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil"
+        "infermiere-anestesista-diplomato-o-infermiere-anestesista-60-80-thurklinik-niederuzwil-5c94780a5c"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1767,7 +1879,7 @@
           "dipl-nurse-hf-20-80-thurklinik-niederuzwil",
           "dipl-pflegefachperson-hf-20-80-thurklinik-niederuzwil",
           "infirmiere-diplomee-hf-20-80-thurklinik-niederuzwil",
-          "dipl-anasthesiepflegerin-o-anasthesiepfleger-60-80-thurklinik-niederuzwil"
+          "infermiere-anestesista-diplomato-o-infermiere-anestesista-60-80-thurklinik-niederuzwil-5c94780a5c"
         ],
         "en": [
           "dipl-nurse-hf-20-80-thurklinik-niederuzwil",

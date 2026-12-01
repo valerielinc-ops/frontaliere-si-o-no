@@ -3849,12 +3849,12 @@
     },
     {
       "id": "kispi-zurich-200f5a9071c5",
-      "slug": "fellow-padiatrische-onkologie-m-w-d-100-kispi-zurich-zurich",
+      "slug": "oncologia-pediatrica-fellow-m-f-d-100-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
-        "it": "fellow-padiatrische-onkologie-m-w-d-100-kispi-zurich-zurich",
-        "en": "fellow-padiatrische-onkologie-m-w-d-100-kispi-zurich-zurich",
+        "it": "oncologia-pediatrica-fellow-m-f-d-100-universitats-kinderspital-zurich-kispi-zurich",
+        "en": "fellow-pediatric-oncology-m-f-d-100-universitats-kinderspital-zurich-kispi-zurich",
         "de": "fellow-padiatrische-onkologie-m-w-d-100-kispi-zurich-zurich",
-        "fr": "fellow-padiatrische-onkologie-m-w-d-100-kispi-zurich-zurich"
+        "fr": "oncologie-pediatrique-h-f-d-100-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
       "companyKey": "kispi-zurich",
@@ -3914,7 +3914,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:32:02.136Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:13:22.014Z"
+      "firstSeenAt": "2026-11-28T09:13:22.014Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fellow-padiatrische-onkologie-m-w-d-100-kispi-zurich-zurich"
+        ],
+        "en": [
+          "fellow-padiatrische-onkologie-m-w-d-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "fellow-padiatrische-onkologie-m-w-d-100-kispi-zurich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "fellow-padiatrische-onkologie-m-w-d-100-kispi-zurich-zurich"
+      ]
     }
   ]
 }

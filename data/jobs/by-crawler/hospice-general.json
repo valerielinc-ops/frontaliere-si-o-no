@@ -425,11 +425,11 @@
     },
     {
       "id": "hospice-general-d498c5f19ce0",
-      "slug": "responsable-d-unite-hebergement-temporaire-m-w-d-80-cdi-service-d-accompagnement-au-logement-direction-insertion-et-soutien-operationnel-hospice-general-geneve",
+      "slug": "capo-unita-di-alloggio-temporaneo-m-f-80-cdi-servizio-di-supporto-per-l-alloggio-direzione-integrazione-e-supporto",
       "slugByLocale": {
-        "it": "responsable-d-unite-hebergement-temporaire-m-w-d-80-cdi-service-d-accompagnement-au-logement-direction-insertion-et-soutien-operationnel-hospice-general-geneve",
-        "en": "responsable-d-unite-hebergement-temporaire-h-f-80-cdi-service-d-accompagnement-au-logement",
-        "de": "responsable-d-unite-hebergement-temporaire-h-f-80-cdi-service-d-accompagnement-au-logement",
+        "it": "capo-unita-di-alloggio-temporaneo-m-f-80-cdi-servizio-di-supporto-per-l-alloggio-direzione-integrazione-e-supporto",
+        "en": "head-of-temporary-accommodation-unit-m-f-80-cdi-accommodation-support-service-directorate-integration-and-operational",
+        "de": "head-of-temporary-accommodation-unit-m-w-80-cdi-accommodation-support-service-direktion-integration-und-operative",
         "fr": "responsable-d-unite-hebergement-temporaire-h-f-80-cdi-service-d-accompagnement-au-logement"
       },
       "company": "Hospice général",
@@ -476,10 +476,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "responsable-d-unite-hebergement-temporaire-h-f-80-cdi-service-d-accompagnement-au-logement"
+        "responsable-d-unite-hebergement-temporaire-h-f-80-cdi-service-d-accompagnement-au-logement",
+        "responsable-d-unite-hebergement-temporaire-m-w-d-80-cdi-service-d-accompagnement-au-logement-direction-insertion-et-soutien-operationnel-hospice-general-geneve"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "responsable-d-unite-hebergement-temporaire-h-f-80-cdi-service-d-accompagnement-au-logement",
+          "responsable-d-unite-hebergement-temporaire-m-w-d-80-cdi-service-d-accompagnement-au-logement-direction-insertion-et-soutien-operationnel-hospice-general-geneve"
+        ],
+        "en": [
+          "responsable-d-unite-hebergement-temporaire-h-f-80-cdi-service-d-accompagnement-au-logement"
+        ],
+        "de": [
           "responsable-d-unite-hebergement-temporaire-h-f-80-cdi-service-d-accompagnement-au-logement"
         ]
       },

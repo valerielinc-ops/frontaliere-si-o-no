@@ -1916,9 +1916,9 @@
     },
     {
       "id": "richemont-df810ac075d9",
-      "slug": "costruttore-marca-jaeger-lecoultre-le-sentier-faba6abd26",
+      "slug": "costruttore-marca-jaeger-lecoultre-le-sentier",
       "slugByLocale": {
-        "it": "costruttore-marca-jaeger-lecoultre-le-sentier-faba6abd26",
+        "it": "costruttore-marca-jaeger-lecoultre-le-sentier",
         "en": "manufacturer-manufacturer-movement-jaeger-lecoultre-le-sentier",
         "de": "hersteller-herstellerbewegung-jaeger-lecoultre-le-sentier",
         "fr": "concepteur-constructeur-mouvement-richemont-le-sentier"
@@ -1970,7 +1970,7 @@
         "progettista-costruttore-movimento-jaeger-lecoultre-le-sentier",
         "concepteur-constructeur-mouvement-jaeger-lecoultre-le-sentier",
         "concepteur-constructeur-mouvement-richemont-le-sentier",
-        "costruttore-marca-jaeger-lecoultre-le-sentier"
+        "costruttore-marca-jaeger-lecoultre-le-sentier-faba6abd26"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1979,7 +1979,7 @@
           "progettista-costruttore-movimento-jaeger-lecoultre-le-sentier",
           "concepteur-constructeur-mouvement-jaeger-lecoultre-le-sentier",
           "concepteur-constructeur-mouvement-richemont-le-sentier",
-          "costruttore-marca-jaeger-lecoultre-le-sentier"
+          "costruttore-marca-jaeger-lecoultre-le-sentier-faba6abd26"
         ],
         "en": [
           "concepteur-constructeur-mouvement-richemont-le-sentier"
@@ -3725,7 +3725,7 @@
         "it": "intern-atmos-jaeger-lecoultre-le-sentier",
         "en": "intern-atmos-jaeger-lecoultre-le-sentier",
         "de": "intern-atmos-jaeger-lecoultre-le-sentier",
-        "fr": "stagiaire-ingenieur-atmos-richemont-le-sentier"
+        "fr": "stagiaire-ingenieur-atmos-jaeger-lecoultre-le-sentier"
       },
       "company": "Jaeger-LeCoultre",
       "companyKey": "richemont",
@@ -3777,6 +3777,9 @@
           "stagiaire-ingenieur-atmos-richemont-le-sentier"
         ],
         "de": [
+          "stagiaire-ingenieur-atmos-richemont-le-sentier"
+        ],
+        "fr": [
           "stagiaire-ingenieur-atmos-richemont-le-sentier"
         ]
       },
@@ -15425,7 +15428,7 @@
         "it": "metodi-tecnici-di-qualita-cartier-manufacture-le-locle",
         "en": "technician-quality-methods-cartier-manufacture-le-locle",
         "de": "techniker-qualitatsmethoden-cartier-manufacture-le-locle",
-        "fr": "technicien-methodes-qualite-richemont-le-locle"
+        "fr": "technicien-methodes-qualite-cartier-manufacture-le-locle"
       },
       "company": "Cartier Manufacture",
       "companyKey": "richemont",
@@ -15477,6 +15480,9 @@
           "technicien-methodes-qualite-richemont-le-locle"
         ],
         "de": [
+          "technicien-methodes-qualite-richemont-le-locle"
+        ],
+        "fr": [
           "technicien-methodes-qualite-richemont-le-locle"
         ]
       },
@@ -16091,8 +16097,8 @@
       "slugByLocale": {
         "en": "partnerships-manager-michelangelo-foundation-richemont-geneva",
         "it": "partnerships-manager-michelangelo-foundation-richemont-geneva",
-        "de": "partnerships-manager-michelangelo-foundation-richemont-geneva",
-        "fr": "partnerships-manager-michelangelo-foundation-richemont-geneva"
+        "de": "partnerschaftsmanager-michelangelo-foundation-michelangelo-foundation-geneva",
+        "fr": "gestionnaire-de-partenariats-fondation-michelangelo-michelangelo-foundation-geneva"
       },
       "company": "Michelangelo Foundation",
       "companyKey": "richemont",
@@ -16155,7 +16161,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:32:19.953Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-27T21:32:19.953Z"
+      "firstSeenAt": "2026-11-27T21:32:19.953Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "partnerships-manager-michelangelo-foundation-richemont-geneva"
+        ],
+        "fr": [
+          "partnerships-manager-michelangelo-foundation-richemont-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "partnerships-manager-michelangelo-foundation-richemont-geneva"
+      ]
     },
     {
       "id": "richemont-4c151d53829f",
@@ -16332,7 +16349,7 @@
         "en": "strategic-finance-senior-project-manager-richemont-meyrin",
         "it": "strategic-finance-senior-project-manager-richemont-meyrin",
         "de": "strategic-finance-senior-project-manager-richemont-meyrin",
-        "fr": "strategic-finance-senior-project-manager-richemont-meyrin"
+        "fr": "finances-strategiques-gestionnaire-principal-de-projet-cartier-meyrin"
       },
       "company": "Cartier",
       "companyKey": "richemont",
@@ -16409,7 +16426,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-18T21:32:19.950Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-27T21:32:19.950Z"
+      "firstSeenAt": "2026-11-27T21:32:19.950Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "strategic-finance-senior-project-manager-richemont-meyrin"
+        ]
+      },
+      "previousSlugs": [
+        "strategic-finance-senior-project-manager-richemont-meyrin"
+      ]
     },
     {
       "id": "richemont-6d901da02171",
@@ -16502,7 +16527,7 @@
         "it": "manutenzione-tecnica-donze-baume-les-breuleux",
         "en": "maintenance-technician-donze-baume-les-breuleux",
         "de": "instandhaltungstechniker-donze-baume-les-breuleux",
-        "fr": "technicien-ne-de-maintenance-richemont-les-breuleux"
+        "fr": "technicien-ne-de-maintenance-donze-baume-les-breuleux"
       },
       "company": "Donzé Baume",
       "companyKey": "richemont",
@@ -16556,6 +16581,9 @@
           "technicien-ne-de-maintenance-richemont-les-breuleux"
         ],
         "de": [
+          "technicien-ne-de-maintenance-richemont-les-breuleux"
+        ],
+        "fr": [
           "technicien-ne-de-maintenance-richemont-les-breuleux"
         ]
       },
@@ -16830,7 +16858,7 @@
         "it": "bruciatore-van-cleef-arpels-meyrin",
         "en": "burner-van-cleef-arpels-meyrin",
         "de": "brenner-van-cleef-arpels-meyrin",
-        "fr": "graveur-richemont-meyrin"
+        "fr": "graveur-van-cleef-arpels-meyrin"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -16882,6 +16910,9 @@
           "graveur-richemont-meyrin"
         ],
         "de": [
+          "graveur-richemont-meyrin"
+        ],
+        "fr": [
           "graveur-richemont-meyrin"
         ]
       },
@@ -17320,7 +17351,7 @@
         "it": "costruttore-marca-jaeger-lecoultre-le-sentier-ca610325e9",
         "en": "manufacturer-manufacturer-innovation-jaeger-lecoultre-le-sentier",
         "de": "hersteller-hersteller-innovation-jaeger-lecoultre-le-sentier",
-        "fr": "concepteur-constructeur-innovation-richemont-le-sentier"
+        "fr": "concepteur-constructeur-innovation-jaeger-lecoultre-le-sentier"
       },
       "company": "Jaeger-LeCoultre",
       "companyKey": "richemont",
@@ -17374,6 +17405,9 @@
         ],
         "de": [
           "concepteur-constructeur-innovation-richemont-le-sentier"
+        ],
+        "fr": [
+          "concepteur-constructeur-innovation-richemont-le-sentier"
         ]
       },
       "previousSlugs": [
@@ -17400,12 +17434,12 @@
     },
     {
       "id": "richemont-f45f20234afb",
-      "slug": "master-data-automation-specialist-100-richemont-schaffhausen",
+      "slug": "master-data-automation-specialista-100-iwc-schaffhausen",
       "slugByLocale": {
         "en": "master-data-automation-specialist-100-richemont-schaffhausen",
-        "it": "master-data-automation-specialist-100-richemont-schaffhausen",
-        "de": "master-data-automation-specialist-100-richemont-schaffhausen",
-        "fr": "master-data-automation-specialist-100-richemont-schaffhausen"
+        "it": "master-data-automation-specialista-100-iwc-schaffhausen",
+        "de": "master-data-automation-spezialist-100-iwc-schaffhausen",
+        "fr": "master-data-automation-specialiste-100-iwc-schaffhausen"
       },
       "company": "IWC",
       "companyKey": "richemont",
@@ -17468,16 +17502,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:32:19.887Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-27T21:32:19.887Z"
+      "firstSeenAt": "2026-11-27T21:32:19.887Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "master-data-automation-specialist-100-richemont-schaffhausen"
+        ],
+        "de": [
+          "master-data-automation-specialist-100-richemont-schaffhausen"
+        ],
+        "fr": [
+          "master-data-automation-specialist-100-richemont-schaffhausen"
+        ]
+      },
+      "previousSlugs": [
+        "master-data-automation-specialist-100-richemont-schaffhausen"
+      ]
     },
     {
       "id": "richemont-d3b59951b32e",
-      "slug": "client-advisor-richemont-zurich",
+      "slug": "client-consulente-jaeger-lecoultre-zurich",
       "slugByLocale": {
         "en": "client-advisor-richemont-zurich",
-        "it": "client-advisor-richemont-zurich",
-        "de": "client-advisor-richemont-zurich",
-        "fr": "client-advisor-richemont-zurich"
+        "it": "client-consulente-jaeger-lecoultre-zurich",
+        "de": "client-berater-jaeger-lecoultre-zurich",
+        "fr": "client-conseiller-jaeger-lecoultre-zurich"
       },
       "company": "Jaeger-LeCoultre",
       "companyKey": "richemont",
@@ -17539,7 +17587,21 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:32:19.885Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "client-advisor-richemont-zurich"
+        ],
+        "de": [
+          "client-advisor-richemont-zurich"
+        ],
+        "fr": [
+          "client-advisor-richemont-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "client-advisor-richemont-zurich"
+      ]
     },
     {
       "id": "richemont-c7af971e0576",
@@ -17711,12 +17773,12 @@
     },
     {
       "id": "richemont-5065cb957023",
-      "slug": "controleur-qualite-h-f-richemont-meyrin",
+      "slug": "controllo-qualita-m-f-van-cleef-arpels-meyrin",
       "slugByLocale": {
         "fr": "controleur-qualite-h-f-richemont-meyrin",
-        "it": "controleur-qualite-h-f-richemont-meyrin",
-        "en": "controleur-qualite-h-f-richemont-meyrin",
-        "de": "controleur-qualite-h-f-richemont-meyrin"
+        "it": "controllo-qualita-m-f-van-cleef-arpels-meyrin",
+        "en": "quality-controller-m-f-van-cleef-arpels-meyrin",
+        "de": "qualitatskontroller-m-w-van-cleef-arpels-meyrin"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -17779,16 +17841,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:32:19.869Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-27T21:32:19.869Z"
+      "firstSeenAt": "2026-11-27T21:32:19.869Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleur-qualite-h-f-richemont-meyrin"
+        ],
+        "en": [
+          "controleur-qualite-h-f-richemont-meyrin"
+        ],
+        "de": [
+          "controleur-qualite-h-f-richemont-meyrin"
+        ]
+      },
+      "previousSlugs": [
+        "controleur-qualite-h-f-richemont-meyrin"
+      ]
     },
     {
       "id": "richemont-d82edefd0a10",
-      "slug": "controleur-diamants-richemont-plan-les-ouates",
+      "slug": "controller-diamante-piaget-plan-les-ouates",
       "slugByLocale": {
         "fr": "controleur-diamants-richemont-plan-les-ouates",
-        "it": "controleur-diamants-richemont-plan-les-ouates",
-        "en": "controleur-diamants-richemont-plan-les-ouates",
-        "de": "controleur-diamants-richemont-plan-les-ouates"
+        "it": "controller-diamante-piaget-plan-les-ouates",
+        "en": "diamond-controller-piaget-plan-les-ouates",
+        "de": "diamantregler-piaget-plan-les-ouates"
       },
       "company": "Piaget",
       "companyKey": "richemont",
@@ -17851,7 +17927,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:32:19.865Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-27T21:32:19.865Z"
+      "firstSeenAt": "2026-11-27T21:32:19.865Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleur-diamants-richemont-plan-les-ouates"
+        ],
+        "en": [
+          "controleur-diamants-richemont-plan-les-ouates"
+        ],
+        "de": [
+          "controleur-diamants-richemont-plan-les-ouates"
+        ]
+      },
+      "previousSlugs": [
+        "controleur-diamants-richemont-plan-les-ouates"
+      ]
     },
     {
       "id": "richemont-65520cb3e9c0",

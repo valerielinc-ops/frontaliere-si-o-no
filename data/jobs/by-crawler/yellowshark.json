@@ -15840,6 +15840,7 @@
           "workplace-engineer-80-8211-100-zurich-zh-yellowshark-ch"
         ]
       },
+      "needsRetranslation": true,
       "firstSeenAt": "2026-09-28T21:58:25.546Z",
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -15860,8 +15861,7 @@
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 4,
       "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 2798,
-      "needsRetranslation": true
+      "localeMismatchSuppressedLen": 2798
     },
     {
       "id": "yellowshark-0c751e8998ba",
@@ -19631,6 +19631,7 @@
           "workplace-engineer-80-8211-100-luzern-lu-yellowshark-ch"
         ]
       },
+      "needsRetranslation": true,
       "firstSeenAt": "2026-10-20T22:08:10.949Z",
       "salaryMin": 78500,
       "salaryMax": 119000,
@@ -19651,8 +19652,7 @@
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 4,
       "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 2791,
-      "needsRetranslation": true
+      "localeMismatchSuppressedLen": 2791
     },
     {
       "id": "yellowshark-66e2160c3ae1",
@@ -27028,6 +27028,7 @@
           "devops-engineer-80-100-zurich-zh-yellowshark-ch"
         ]
       },
+      "needsRetranslation": true,
       "firstSeenAt": "2026-10-26T09:56:38.865Z",
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -27048,8 +27049,7 @@
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 3,
       "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 2810,
-      "needsRetranslation": true
+      "localeMismatchSuppressedLen": 2810
     },
     {
       "id": "yellowshark-c6e21f677dfc",
@@ -42320,7 +42320,7 @@
       "slugByLocale": {
         "it": "plaster-m-f-yellowshark-ag-liestal-bl",
         "en": "plaster-m-f-yellowshark-ag-liestal",
-        "de": "gipser-m-w-liestal-bl-yellowshark-ch",
+        "de": "gipser-m-w-d-yellowshark-ag-liestal",
         "fr": "plaquette-h-f-yellowshark-ag-liestal-bl"
       },
       "company": "yellowshark AG",
@@ -42375,6 +42375,9 @@
           "gipser-m-w-liestal-bl-yellowshark-ch"
         ],
         "fr": [
+          "gipser-m-w-liestal-bl-yellowshark-ch"
+        ],
+        "de": [
           "gipser-m-w-liestal-bl-yellowshark-ch"
         ]
       },
@@ -44094,7 +44097,7 @@
       "slugByLocale": {
         "it": "roofing-piano-tetto-ripido-m-f-yellowshark-ag-bern",
         "en": "roofing-flat-steep-roof-m-f-yellowshark-ag-bern",
-        "de": "dachdecker-flach-steildach-m-w-bern-be-yellowshark-ch",
+        "de": "dachdecker-flach-steildach-m-w-d-yellowshark-ag-bern",
         "fr": "toit-plat-toit-escarpe-h-f-yellowshark-ag-bern"
       },
       "company": "yellowshark AG",
@@ -44155,6 +44158,9 @@
         ],
         "fr": [
           "toit-plat-toit-escarpe-h-f-yellowshark-ag-bern-be-d696a2",
+          "dachdecker-flach-steildach-m-w-bern-be-yellowshark-ch"
+        ],
+        "de": [
           "dachdecker-flach-steildach-m-w-bern-be-yellowshark-ch"
         ]
       },
@@ -68408,9 +68414,9 @@
       "slug": "software-projektleiter-80-100-yellowshark-ag-zurich",
       "slugByLocale": {
         "it": "software-projektleiter-80-100-yellowshark-ag-zurich",
-        "en": "software-projektleiter-80-8211-100-zurich-zh-yellowshark-ch",
+        "en": "software-project-manager-80-100-yellowshark-ag-zurich-zh",
         "de": "software-projektleiter-80-8211-100-zurich-zh-yellowshark-ch",
-        "fr": "software-projektleiter-80-8211-100-zurich-zh-yellowshark-ch"
+        "fr": "gestionnaire-de-projet-logiciel-80-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -68459,6 +68465,12 @@
       "previousSlugsByLocale": {
         "it": [
           "software-projektleiter-80-8211-100-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "software-projektleiter-80-8211-100-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "software-projektleiter-80-8211-100-zurich-zh-yellowshark-ch"
         ]
       },
       "firstSeenAt": "2026-11-24T22:14:00.693Z",
@@ -68485,9 +68497,9 @@
       "slug": "projektleiter-robotik-automatisierte-fertigung-m-w-d-80-100-yellowshark-ag-luzern",
       "slugByLocale": {
         "it": "projektleiter-robotik-automatisierte-fertigung-m-w-d-80-100-yellowshark-ag-luzern",
-        "en": "projektleiter-robotik-038-automatisierte-fertigung-m-w-80-100-luzern-lu-yellowshark-ch",
+        "en": "project-manager-robotics-automated-manufacturing-m-f-80-100-yellowshark-ag-luzern-lu",
         "de": "projektleiter-robotik-038-automatisierte-fertigung-m-w-80-100-luzern-lu-yellowshark-ch",
-        "fr": "projektleiter-robotik-038-automatisierte-fertigung-m-w-80-100-luzern-lu-yellowshark-ch"
+        "fr": "gestionnaire-de-projet-robotique-et-fabrication-automatisee-h-f-80-100-yellowshark-ag-luzern-lu"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -68535,6 +68547,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-robotik-038-automatisierte-fertigung-m-w-80-100-luzern-lu-yellowshark-ch"
+        ],
+        "en": [
+          "projektleiter-robotik-038-automatisierte-fertigung-m-w-80-100-luzern-lu-yellowshark-ch"
+        ],
+        "fr": [
           "projektleiter-robotik-038-automatisierte-fertigung-m-w-80-100-luzern-lu-yellowshark-ch"
         ]
       },
@@ -73796,8 +73814,8 @@
       "slugByLocale": {
         "de": "konstrukteur-maschinen-und-anlagenbau-80-100-m-w-luzern-lu-yellowshark-ch",
         "it": "konstrukteur-maschinen-e-anlagenbau-80-100-m-w-d-yellowshark-ag-luzern",
-        "en": "konstrukteur-maschinen-und-anlagenbau-80-100-m-w-luzern-lu-yellowshark-ch",
-        "fr": "konstrukteur-maschinen-und-anlagenbau-80-100-m-w-luzern-lu-yellowshark-ch"
+        "en": "mechanical-and-plant-engineering-designer-80-100-m-f-yellowshark-ag-luzern-lu",
+        "fr": "concepteur-en-construction-mecanique-et-d-installations-80-100-h-f-yellowshark-ag-luzern-lu"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73844,6 +73862,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "konstrukteur-maschinen-und-anlagenbau-80-100-m-w-luzern-lu-yellowshark-ch"
+        ],
+        "en": [
+          "konstrukteur-maschinen-und-anlagenbau-80-100-m-w-luzern-lu-yellowshark-ch"
+        ],
+        "fr": [
           "konstrukteur-maschinen-und-anlagenbau-80-100-m-w-luzern-lu-yellowshark-ch"
         ]
       },

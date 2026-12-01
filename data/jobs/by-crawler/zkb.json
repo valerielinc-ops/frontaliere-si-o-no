@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "zkb-c4352119c374",
-      "slug": "business-engineer-ai-genai-w-m-d-zkb-zurich",
+      "slug": "business-ingegnere-ai-genai-w-m-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "business-engineer-ai-genai-w-m-d-zkb-zurich",
-        "it": "business-engineer-ai-genai-w-m-d-zkb-zurich",
+        "it": "business-ingegnere-ai-genai-w-m-d-zurcher-kantonalbank-zurich",
         "en": "business-engineer-ai-genai-w-m-d-zkb-zurich",
-        "fr": "business-engineer-ai-genai-w-m-d-zkb-zurich"
+        "fr": "business-ingenieur-ai-genai-w-m-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -73,7 +73,18 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:44.286Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:44.286Z"
+      "firstSeenAt": "2026-11-28T21:32:44.286Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-engineer-ai-genai-w-m-d-zkb-zurich"
+        ],
+        "fr": [
+          "business-engineer-ai-genai-w-m-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "business-engineer-ai-genai-w-m-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-6d1065ba32f2",
@@ -1017,12 +1028,12 @@
     },
     {
       "id": "zkb-0ae511f3c940",
-      "slug": "platform-engineer-observability-m-w-d-zkb-zurich",
+      "slug": "platform-ingegnere-observability-m-w-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "platform-engineer-observability-m-w-d-zkb-zurich",
-        "it": "platform-engineer-observability-m-w-d-zkb-zurich",
+        "it": "platform-ingegnere-observability-m-w-d-zurcher-kantonalbank-zurich",
         "en": "platform-engineer-observability-m-w-d-zkb-zurich",
-        "fr": "platform-engineer-observability-m-w-d-zkb-zurich"
+        "fr": "platform-ingenieur-observability-m-w-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -1085,7 +1096,18 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:39.830Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:39.830Z"
+      "firstSeenAt": "2026-11-28T21:32:39.830Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "platform-engineer-observability-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "platform-engineer-observability-m-w-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "platform-engineer-observability-m-w-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-fa93d6fce694",
@@ -1686,12 +1708,12 @@
     },
     {
       "id": "zkb-dd78cfe59f45",
-      "slug": "teamleiter-in-steuern-zkb-zurich",
+      "slug": "responsabile-del-team-fiscale-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "teamleiter-in-steuern-zkb-zurich",
-        "it": "teamleiter-in-steuern-zkb-zurich",
-        "en": "teamleiter-in-steuern-zkb-zurich",
-        "fr": "teamleiter-in-steuern-zkb-zurich"
+        "it": "responsabile-del-team-fiscale-zurcher-kantonalbank-zurich",
+        "en": "tax-team-leader-zurcher-kantonalbank-zurich",
+        "fr": "responsable-d-equipe-fiscalite-zurcher-kantonalbank-zurich-f00990"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -1754,7 +1776,21 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-01-04T21:32:36.133Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-06T09:12:03.833Z"
+      "firstSeenAt": "2026-10-06T09:12:03.833Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-steuern-zkb-zurich"
+        ],
+        "en": [
+          "teamleiter-in-steuern-zkb-zurich"
+        ],
+        "fr": [
+          "teamleiter-in-steuern-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-in-steuern-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-60d76f6b358c",
@@ -1831,12 +1867,12 @@
     },
     {
       "id": "zkb-389840d738db",
-      "slug": "software-engineer-im-asset-management-w-m-d-zkb-zurich",
+      "slug": "ingegnere-software-nell-asset-management-m-f-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "software-engineer-im-asset-management-w-m-d-zkb-zurich",
-        "it": "software-engineer-im-asset-management-w-m-d-zkb-zurich",
+        "it": "ingegnere-software-nell-asset-management-m-f-d-zurcher-kantonalbank-zurich",
         "en": "software-engineer-im-asset-management-w-m-d-zkb-zurich",
-        "fr": "software-engineer-im-asset-management-w-m-d-zkb-zurich"
+        "fr": "ingenieur-logiciel-en-gestion-d-actifs-h-f-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -1900,14 +1936,25 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:35.243Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:35.243Z"
+      "firstSeenAt": "2026-11-28T21:32:35.243Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "software-engineer-im-asset-management-w-m-d-zkb-zurich"
+        ],
+        "fr": [
+          "software-engineer-im-asset-management-w-m-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "software-engineer-im-asset-management-w-m-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-c5aceadb028d",
-      "slug": "senior-developer-im-sap-s-4hana-finance-m-w-d-zkb-zurich",
+      "slug": "senior-sviluppatore-im-sap-s-4hana-finanza-m-w-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "senior-developer-im-sap-s-4hana-finance-m-w-d-zkb-zurich",
-        "it": "senior-developer-im-sap-s-4hana-finance-m-w-d-zkb-zurich",
+        "it": "senior-sviluppatore-im-sap-s-4hana-finanza-m-w-d-zurcher-kantonalbank-zurich",
         "en": "senior-developer-im-sap-s-4hana-finance-m-w-d-zkb-zurich",
         "fr": "senior-developer-im-sap-s-4hana-finance-m-w-d-zkb-zurich"
       },
@@ -1973,7 +2020,15 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2026-12-28T21:32:34.788Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-06T22:14:35.006Z"
+      "firstSeenAt": "2026-07-06T22:14:35.006Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-developer-im-sap-s-4hana-finance-m-w-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-developer-im-sap-s-4hana-finance-m-w-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-65130a404a2b",
@@ -2130,12 +2185,12 @@
     },
     {
       "id": "zkb-437635e67534",
-      "slug": "spezialist-in-architektur-governance-enablement-zkb-zurich",
+      "slug": "specialista-di-governance-e-abilitazione-dell-architettura-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "spezialist-in-architektur-governance-enablement-zkb-zurich",
-        "it": "spezialist-in-architektur-governance-enablement-zkb-zurich",
-        "en": "spezialist-in-architektur-governance-enablement-zkb-zurich",
-        "fr": "spezialist-in-architektur-governance-enablement-zkb-zurich"
+        "it": "specialista-di-governance-e-abilitazione-dell-architettura-zurcher-kantonalbank-zurich",
+        "en": "specialist-architecture-governance-enablement-zurcher-kantonalbank-zurich",
+        "fr": "specialiste-en-gouvernance-et-accompagnement-de-l-architecture-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -2198,7 +2253,21 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:33.451Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:33.451Z"
+      "firstSeenAt": "2026-11-28T21:32:33.451Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-architektur-governance-enablement-zkb-zurich"
+        ],
+        "en": [
+          "spezialist-in-architektur-governance-enablement-zkb-zurich"
+        ],
+        "fr": [
+          "spezialist-in-architektur-governance-enablement-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "spezialist-in-architektur-governance-enablement-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-0771583d1d9f",
@@ -2414,8 +2483,8 @@
       "slugByLocale": {
         "de": "system-architekt-in-fur-die-banksteuerung-w-m-d-zkb-zurich",
         "it": "system-architekt-in-per-la-banksteuerung-m-w-d-zurcher-kantonalbank-zurich",
-        "en": "system-architekt-in-fur-die-banksteuerung-w-m-d-zkb-zurich",
-        "fr": "system-architekt-in-fur-die-banksteuerung-w-m-d-zkb-zurich"
+        "en": "system-architect-for-bank-management-m-f-d-zurcher-kantonalbank-zurich",
+        "fr": "architecte-systeme-pour-le-pilotage-bancaire-h-f-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -2464,6 +2533,12 @@
       "previousSlugsByLocale": {
         "it": [
           "system-architekt-in-fur-die-banksteuerung-w-m-d-zkb-zurich"
+        ],
+        "en": [
+          "system-architekt-in-fur-die-banksteuerung-w-m-d-zkb-zurich"
+        ],
+        "fr": [
+          "system-architekt-in-fur-die-banksteuerung-w-m-d-zkb-zurich"
         ]
       },
       "previousSlugs": [
@@ -2490,12 +2565,12 @@
     },
     {
       "id": "zkb-0fc392d14ade",
-      "slug": "teamleiter-in-audit-risk-zkb-zurich",
+      "slug": "responsabile-del-team-audit-risk-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "teamleiter-in-audit-risk-zkb-zurich",
-        "it": "teamleiter-in-audit-risk-zkb-zurich",
-        "en": "teamleiter-in-audit-risk-zkb-zurich",
-        "fr": "teamleiter-in-audit-risk-zkb-zurich"
+        "it": "responsabile-del-team-audit-risk-zurcher-kantonalbank-zurich",
+        "en": "team-leader-audit-risk-zurcher-kantonalbank-zurich",
+        "fr": "responsable-d-equipe-audit-des-risques-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -2558,16 +2633,30 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:31.647Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:31.647Z"
+      "firstSeenAt": "2026-11-28T21:32:31.647Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-audit-risk-zkb-zurich"
+        ],
+        "en": [
+          "teamleiter-in-audit-risk-zkb-zurich"
+        ],
+        "fr": [
+          "teamleiter-in-audit-risk-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-in-audit-risk-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-48e9fbbe194e",
-      "slug": "business-engineer-core-banking-fokus-kontofuhrung-einlagengeschaft-m-w-d-zkb-zurich",
+      "slug": "business-engineer-core-banking-focus-sulla-gestione-dei-conti-attivita-di-deposito-m-f-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "business-engineer-core-banking-fokus-kontofuhrung-einlagengeschaft-m-w-d-zkb-zurich",
-        "it": "business-engineer-core-banking-fokus-kontofuhrung-einlagengeschaft-m-w-d-zkb-zurich",
-        "en": "business-engineer-core-banking-fokus-kontofuhrung-einlagengeschaft-m-w-d-zkb-zurich",
-        "fr": "business-engineer-core-banking-fokus-kontofuhrung-einlagengeschaft-m-w-d-zkb-zurich"
+        "it": "business-engineer-core-banking-focus-sulla-gestione-dei-conti-attivita-di-deposito-m-f-d-zurcher-kantonalbank-zurich",
+        "en": "business-engineer-core-banking-focus-account-management-deposit-business-m-f-d-zurcher-kantonalbank-zurich",
+        "fr": "ingenieur-d-affaires-en-systeme-bancaire-central-specialisation-gestion-des-comptes-activites-de-depot-h-f-d-zurcher"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -2630,7 +2719,21 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:31.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:31.202Z"
+      "firstSeenAt": "2026-11-28T21:32:31.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-engineer-core-banking-fokus-kontofuhrung-einlagengeschaft-m-w-d-zkb-zurich"
+        ],
+        "en": [
+          "business-engineer-core-banking-fokus-kontofuhrung-einlagengeschaft-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "business-engineer-core-banking-fokus-kontofuhrung-einlagengeschaft-m-w-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "business-engineer-core-banking-fokus-kontofuhrung-einlagengeschaft-m-w-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-8322a8da765c",
@@ -2820,7 +2923,7 @@
       "id": "zkb-5d0e404bc942",
       "slug": "responsabile-del-team-clienti-privati-kusnacht-zumikon-zurcher-kantonalbank-kusnacht-619572cbe6",
       "slugByLocale": {
-        "de": "teamleiter-in-privatkunden-zkb-kusnacht",
+        "de": "teamleiter-in-privatkunden-zurcher-kantonalbank-kusnacht",
         "it": "responsabile-del-team-clienti-privati-kusnacht-zumikon-zurcher-kantonalbank-kusnacht-619572cbe6",
         "en": "team-leader-private-customers-kusnacht-zumikon-zurcher-kantonalbank-kusnacht",
         "fr": "responsable-d-equipe-clientele-privee-kusnacht-zumikon-zurcher-kantonalbank-kusnacht"
@@ -2878,7 +2981,8 @@
           "teamleiter-in-privatkunden-kusnacht-zumikon-zkb-kusnacht"
         ],
         "de": [
-          "teamleiter-in-privatkunden-kusnacht-zumikon-zkb-kusnacht"
+          "teamleiter-in-privatkunden-kusnacht-zumikon-zkb-kusnacht",
+          "teamleiter-in-privatkunden-zkb-kusnacht"
         ],
         "fr": [
           "teamleiter-in-privatkunden-kusnacht-zumikon-zkb-kusnacht"
@@ -2928,12 +3032,12 @@
     },
     {
       "id": "zkb-e0804dc4df3d",
-      "slug": "investment-advisor-senior-zkb-zurich",
+      "slug": "investment-consulente-senior-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "investment-advisor-senior-zkb-zurich",
-        "it": "investment-advisor-senior-zkb-zurich",
+        "it": "investment-consulente-senior-zurcher-kantonalbank-zurich",
         "en": "investment-advisor-senior-zkb-zurich",
-        "fr": "investment-advisor-senior-zkb-zurich"
+        "fr": "investment-conseiller-senior-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -2996,7 +3100,18 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:29.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:29.364Z"
+      "firstSeenAt": "2026-11-28T21:32:29.364Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "investment-advisor-senior-zkb-zurich"
+        ],
+        "fr": [
+          "investment-advisor-senior-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "investment-advisor-senior-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-2c70a05beca2",
@@ -3312,12 +3427,12 @@
     },
     {
       "id": "zkb-bb7c02f46fab",
-      "slug": "supporter-in-ebanking-service-zkb-zurich",
+      "slug": "addetto-a-all-assistenza-del-servizio-ebanking-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "supporter-in-ebanking-service-zkb-zurich",
-        "it": "supporter-in-ebanking-service-zkb-zurich",
+        "it": "addetto-a-all-assistenza-del-servizio-ebanking-zurcher-kantonalbank-zurich",
         "en": "supporter-in-ebanking-service-zkb-zurich",
-        "fr": "supporter-in-ebanking-service-zkb-zurich"
+        "fr": "collaborateur-rice-support-du-service-ebanking-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3379,16 +3494,27 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:27.047Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "supporter-in-ebanking-service-zkb-zurich"
+        ],
+        "fr": [
+          "supporter-in-ebanking-service-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "supporter-in-ebanking-service-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-46447d0e3462",
-      "slug": "lektor-in-ubersetzer-in-zkb-zurich",
+      "slug": "lettore-lettrice-traduttore-traduttrice-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "lektor-in-ubersetzer-in-zkb-zurich",
-        "it": "lektor-in-ubersetzer-in-zkb-zurich",
-        "en": "lektor-in-ubersetzer-in-zkb-zurich",
-        "fr": "lektor-in-ubersetzer-in-zkb-zurich"
+        "it": "lettore-lettrice-traduttore-traduttrice-zurcher-kantonalbank-zurich",
+        "en": "editor-translator-zurcher-kantonalbank-zurich",
+        "fr": "correcteur-rice-traducteur-rice-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3451,16 +3577,30 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:26.592Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:26.592Z"
+      "firstSeenAt": "2026-11-28T21:32:26.592Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lektor-in-ubersetzer-in-zkb-zurich"
+        ],
+        "en": [
+          "lektor-in-ubersetzer-in-zkb-zurich"
+        ],
+        "fr": [
+          "lektor-in-ubersetzer-in-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "lektor-in-ubersetzer-in-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-fe45bd08b4d3",
-      "slug": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-ostschweiz-zkb-zurich",
+      "slug": "consulente-per-clienti-aziendali-edilizia-immobiliare-focus-sull-acquisizione-di-nuovi-clienti-nella-svizzera-orientale",
       "slugByLocale": {
         "de": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-ostschweiz-zkb-zurich",
-        "it": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-ostschweiz-zkb-zurich",
-        "en": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-ostschweiz-zkb-zurich",
-        "fr": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+        "it": "consulente-per-clienti-aziendali-edilizia-immobiliare-focus-sull-acquisizione-di-nuovi-clienti-nella-svizzera-orientale",
+        "en": "corporate-client-relationship-manager-construction-real-estate-focus-on-new-customer-acquisition-eastern-switzerland",
+        "fr": "conseiller-ere-clientele-entreprises-construction-immobilier-specialise-e-dans-l-acquisition-de-nouveaux-clients-en"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3523,16 +3663,30 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:26.146Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:26.146Z"
+      "firstSeenAt": "2026-11-28T21:32:26.146Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+        ],
+        "en": [
+          "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+        ],
+        "fr": [
+          "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-b5e529e7e660",
-      "slug": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-ostschweiz-zkb-zurich",
+      "slug": "consulente-per-clienti-aziendali-mercato-svizzero-focus-sull-acquisizione-di-nuovi-clienti-nella-svizzera-orientale",
       "slugByLocale": {
         "de": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-ostschweiz-zkb-zurich",
-        "it": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-ostschweiz-zkb-zurich",
-        "en": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-ostschweiz-zkb-zurich",
-        "fr": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+        "it": "consulente-per-clienti-aziendali-mercato-svizzero-focus-sull-acquisizione-di-nuovi-clienti-nella-svizzera-orientale",
+        "en": "corporate-client-relationship-manager-swiss-market-focus-on-new-customer-acquisition-eastern-switzerland-zurcher",
+        "fr": "gestionnaire-de-clientele-entreprises-marche-suisse-accent-sur-l-acquisition-de-nouveaux-clients-en-suisse-orientale"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3595,16 +3749,30 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:25.688Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:25.688Z"
+      "firstSeenAt": "2026-11-28T21:32:25.688Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+        ],
+        "en": [
+          "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+        ],
+        "fr": [
+          "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-ostschweiz-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-2be7c7134c01",
-      "slug": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-bern-zkb-zurich",
+      "slug": "consulente-per-clienti-aziendali-edilizia-immobiliare-focus-sull-acquisizione-di-nuovi-clienti-a-berna-zurcher",
       "slugByLocale": {
         "de": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-bern-zkb-zurich",
-        "it": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-bern-zkb-zurich",
-        "en": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-bern-zkb-zurich",
-        "fr": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-bern-zkb-zurich"
+        "it": "consulente-per-clienti-aziendali-edilizia-immobiliare-focus-sull-acquisizione-di-nuovi-clienti-a-berna-zurcher",
+        "en": "corporate-client-relationship-manager-construction-real-estate-focus-on-new-customer-acquisition-bern-zurcher",
+        "fr": "gestionnaire-de-clientele-entreprises-construction-immobilier-accent-sur-l-acquisition-de-nouveaux-clients-a-berne"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3667,16 +3835,30 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:25.244Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:25.244Z"
+      "firstSeenAt": "2026-11-28T21:32:25.244Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-bern-zkb-zurich"
+        ],
+        "en": [
+          "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-bern-zkb-zurich"
+        ],
+        "fr": [
+          "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-bern-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-bern-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-edd44ff536fd",
-      "slug": "devops-solution-engineer-zkb-zurich",
+      "slug": "devops-solution-ingegnere-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "devops-solution-engineer-zkb-zurich",
-        "it": "devops-solution-engineer-zkb-zurich",
+        "it": "devops-solution-ingegnere-zurcher-kantonalbank-zurich",
         "en": "devops-solution-engineer-zkb-zurich",
-        "fr": "devops-solution-engineer-zkb-zurich"
+        "fr": "devops-solution-ingenieur-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3740,16 +3922,27 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:24.671Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:24.671Z"
+      "firstSeenAt": "2026-11-28T21:32:24.671Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "devops-solution-engineer-zkb-zurich"
+        ],
+        "fr": [
+          "devops-solution-engineer-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "devops-solution-engineer-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-63bfec9b958a",
-      "slug": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-bern-zkb-zurich",
+      "slug": "consulente-per-clienti-aziendali-mercato-svizzero-focus-sull-acquisizione-di-nuovi-clienti-a-berna-zurcher-kantonalbank",
       "slugByLocale": {
         "de": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-bern-zkb-zurich",
-        "it": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-bern-zkb-zurich",
-        "en": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-bern-zkb-zurich",
-        "fr": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-bern-zkb-zurich"
+        "it": "consulente-per-clienti-aziendali-mercato-svizzero-focus-sull-acquisizione-di-nuovi-clienti-a-berna-zurcher-kantonalbank",
+        "en": "corporate-client-relationship-manager-swiss-market-focus-on-new-customer-acquisition-bern-zurcher-kantonalbank-zurich",
+        "fr": "gestionnaire-de-clientele-entreprises-marche-suisse-accent-sur-l-acquisition-de-nouveaux-clients-a-berne-zurcher"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3812,16 +4005,30 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:24.226Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:24.226Z"
+      "firstSeenAt": "2026-11-28T21:32:24.226Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-bern-zkb-zurich"
+        ],
+        "en": [
+          "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-bern-zkb-zurich"
+        ],
+        "fr": [
+          "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-bern-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-bern-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-a94a08f2059a",
-      "slug": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-basel-zkb-zurich",
+      "slug": "consulente-per-clienti-aziendali-mercato-svizzero-focus-sull-acquisizione-di-nuovi-clienti-a-basilea-zurcher",
       "slugByLocale": {
         "de": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-basel-zkb-zurich",
-        "it": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-basel-zkb-zurich",
-        "en": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-basel-zkb-zurich",
-        "fr": "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-basel-zkb-zurich"
+        "it": "consulente-per-clienti-aziendali-mercato-svizzero-focus-sull-acquisizione-di-nuovi-clienti-a-basilea-zurcher",
+        "en": "corporate-customer-account-manager-swiss-market-focus-on-new-customer-acquisition-basel-zurcher-kantonalbank-zurich",
+        "fr": "gestionnaire-de-clientele-entreprises-marche-suisse-accent-sur-l-acquisition-de-nouveaux-clients-a-bale-zurcher"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3884,7 +4091,21 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:23.778Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:23.778Z"
+      "firstSeenAt": "2026-11-28T21:32:23.778Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-basel-zkb-zurich"
+        ],
+        "en": [
+          "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-basel-zkb-zurich"
+        ],
+        "fr": [
+          "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-basel-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "firmenkundenbetreuer-in-markt-schweiz-fokus-neukundenakquise-basel-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-9e1d9f26c4a4",
@@ -3968,12 +4189,12 @@
     },
     {
       "id": "zkb-e3414e033897",
-      "slug": "assistent-in-ge-leitung-zkb-zurich",
+      "slug": "assistente-alla-direzione-ge-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "assistent-in-ge-leitung-zkb-zurich",
-        "it": "assistent-in-ge-leitung-zkb-zurich",
-        "en": "assistent-in-ge-leitung-zkb-zurich",
-        "fr": "assistent-in-ge-leitung-zkb-zurich"
+        "it": "assistente-alla-direzione-ge-zurcher-kantonalbank-zurich",
+        "en": "assistant-ge-management-zurcher-kantonalbank-zurich",
+        "fr": "assistant-e-de-direction-ge-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -4036,16 +4257,30 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:22.893Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:22.893Z"
+      "firstSeenAt": "2026-11-28T21:32:22.893Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-ge-leitung-zkb-zurich"
+        ],
+        "en": [
+          "assistent-in-ge-leitung-zkb-zurich"
+        ],
+        "fr": [
+          "assistent-in-ge-leitung-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "assistent-in-ge-leitung-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-00bbd7cabd88",
-      "slug": "senior-marketing-automation-manager-in-bsi-zkb-zurich",
+      "slug": "senior-responsabile-dell-automazione-del-marketing-bsi-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "senior-marketing-automation-manager-in-bsi-zkb-zurich",
-        "it": "senior-marketing-automation-manager-in-bsi-zkb-zurich",
+        "it": "senior-responsabile-dell-automazione-del-marketing-bsi-zurcher-kantonalbank-zurich",
         "en": "senior-marketing-automation-manager-in-bsi-zkb-zurich",
-        "fr": "senior-marketing-automation-manager-in-bsi-zkb-zurich"
+        "fr": "responsable-senior-de-l-automatisation-marketing-bsi-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -4109,7 +4344,18 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:22.418Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:22.418Z"
+      "firstSeenAt": "2026-11-28T21:32:22.418Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-marketing-automation-manager-in-bsi-zkb-zurich"
+        ],
+        "fr": [
+          "senior-marketing-automation-manager-in-bsi-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-marketing-automation-manager-in-bsi-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-bc3e4c9d483a",

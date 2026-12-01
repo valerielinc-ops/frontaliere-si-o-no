@@ -19148,8 +19148,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-hotelservice-a-80-hirslanden-hirslanden-salem-spital",
         "it": "mitarbeiterin-collaboratore-trice-hotelservice-a-80-hirslanden-klinik-hirslanden-salem-spital",
-        "en": "mitarbeiterin-mitarbeiter-hotelservice-a-80-hirslanden-hirslanden-salem-spital",
-        "fr": "mitarbeiterin-mitarbeiter-hotelservice-a-80-hirslanden-hirslanden-salem-spital"
+        "en": "employee-hotel-service-a-80-hirslanden-klinik-hirslanden-salem-spital",
+        "fr": "employes-services-hoteliers-a-80-hirslanden-klinik-hirslanden-salem-spital"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -19197,6 +19197,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-hotelservice-a-80-hirslanden-hirslanden-salem-spital"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-hotelservice-a-80-hirslanden-hirslanden-salem-spital"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-hotelservice-a-80-hirslanden-hirslanden-salem-spital"
         ]
       },
@@ -24267,8 +24273,8 @@
       "slugByLocale": {
         "de": "technischer-sterilisationsassistent-sterilisationsassistentin-oder-mpt-a-80-100-hirslanden",
         "it": "technischer-sterilisationsassistent-sterilisationsassistentin-o-mpt-a-80-100-hirslanden-klinik-st-anna",
-        "en": "technischer-sterilisationsassistent-sterilisationsassistentin-oder-mpt-a-80-100-hirslanden",
-        "fr": "technischer-sterilisationsassistent-sterilisationsassistentin-oder-mpt-a-80-100-hirslanden"
+        "en": "technical-sterilization-assistant-or-mpt-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "fr": "assistant-de-sterilisation-technique-ou-mpt-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -24316,6 +24322,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "technischer-sterilisationsassistent-sterilisationsassistentin-oder-mpt-a-80-100-hirslanden"
+        ],
+        "en": [
+          "technischer-sterilisationsassistent-sterilisationsassistentin-oder-mpt-a-80-100-hirslanden"
+        ],
+        "fr": [
           "technischer-sterilisationsassistent-sterilisationsassistentin-oder-mpt-a-80-100-hirslanden"
         ]
       },
@@ -24709,12 +24721,12 @@
     {
       "id": "hirslanden-fa4d18d4f00b",
       "externalId": "1460653833",
-      "slug": "aide-de-cuisine-a-100-hirslanden-hirslanden-clinique-cecil",
+      "slug": "100-cucina-aiuto-hirslanden-klinik-hirslanden-clinique-cecil",
       "slugByLocale": {
         "fr": "aide-de-cuisine-a-100-hirslanden-hirslanden-clinique-cecil",
-        "it": "aide-de-cuisine-a-100-hirslanden-hirslanden-clinique-cecil",
-        "en": "aide-de-cuisine-a-100-hirslanden-hirslanden-clinique-cecil",
-        "de": "aide-de-cuisine-a-100-hirslanden-hirslanden-clinique-cecil"
+        "it": "100-cucina-aiuto-hirslanden-klinik-hirslanden-clinique-cecil",
+        "en": "100-kitchen-aid-hirslanden-klinik-hirslanden-clinique-cecil",
+        "de": "100-kuchenhilfe-hirslanden-klinik-hirslanden-clinique-cecil"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -24774,17 +24786,31 @@
       "streetAddress": "Hirslanden Clinique Cecil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:44:44.995Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-de-cuisine-a-100-hirslanden-hirslanden-clinique-cecil"
+        ],
+        "en": [
+          "aide-de-cuisine-a-100-hirslanden-hirslanden-clinique-cecil"
+        ],
+        "de": [
+          "aide-de-cuisine-a-100-hirslanden-hirslanden-clinique-cecil"
+        ]
+      },
+      "previousSlugs": [
+        "aide-de-cuisine-a-100-hirslanden-hirslanden-clinique-cecil"
+      ]
     },
     {
       "id": "hirslanden-8feccd8d3139",
       "externalId": "1460560333",
-      "slug": "infirmier-ere-coordinateur-trice-qualite-a-80-20-flexible-hirslanden-hirslanden-clinique",
+      "slug": "qualita-del-coordinatore-dell-infermiera-all-80-20-flessibile-hirslanden-klinik-hirslanden-clinique-la-colline",
       "slugByLocale": {
         "fr": "infirmier-ere-coordinateur-trice-qualite-a-80-20-flexible-hirslanden-hirslanden-clinique",
-        "it": "infirmier-ere-coordinateur-trice-qualite-a-80-20-flexible-hirslanden-hirslanden-clinique",
-        "en": "infirmier-ere-coordinateur-trice-qualite-a-80-20-flexible-hirslanden-hirslanden-clinique",
-        "de": "infirmier-ere-coordinateur-trice-qualite-a-80-20-flexible-hirslanden-hirslanden-clinique"
+        "it": "qualita-del-coordinatore-dell-infermiera-all-80-20-flessibile-hirslanden-klinik-hirslanden-clinique-la-colline",
+        "en": "nurse-coordinator-quality-at-80-20-flexible-hirslanden-klinik-hirslanden-clinique-la-colline",
+        "de": "krankenschwester-koordinator-qualitat-bei-80-20-flexibel-hirslanden-klinik-hirslanden-clinique-la-colline"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -24844,7 +24870,21 @@
       "streetAddress": "Hirslanden Clinique La Colline",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:44:43.767Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-coordinateur-trice-qualite-a-80-20-flexible-hirslanden-hirslanden-clinique"
+        ],
+        "en": [
+          "infirmier-ere-coordinateur-trice-qualite-a-80-20-flexible-hirslanden-hirslanden-clinique"
+        ],
+        "de": [
+          "infirmier-ere-coordinateur-trice-qualite-a-80-20-flexible-hirslanden-hirslanden-clinique"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-coordinateur-trice-qualite-a-80-20-flexible-hirslanden-hirslanden-clinique"
+      ]
     },
     {
       "id": "hirslanden-0e293805c6cc",
@@ -25795,12 +25835,12 @@
     {
       "id": "hirslanden-9eb7811ca1a7",
       "externalId": "1460920233",
-      "slug": "leitung-notfallpflege-eintrittsklinik-a-90-100-hirslanden-hirslanden-klinik-linde",
+      "slug": "capo-della-clinica-di-emergenza-ammissione-a-90-100-hirslanden-klinik-hirslanden-klinik-linde",
       "slugByLocale": {
         "de": "leitung-notfallpflege-eintrittsklinik-a-90-100-hirslanden-hirslanden-klinik-linde",
-        "it": "leitung-notfallpflege-eintrittsklinik-a-90-100-hirslanden-hirslanden-klinik-linde",
-        "en": "leitung-notfallpflege-eintrittsklinik-a-90-100-hirslanden-hirslanden-klinik-linde",
-        "fr": "leitung-notfallpflege-eintrittsklinik-a-90-100-hirslanden-hirslanden-klinik-linde"
+        "it": "capo-della-clinica-di-emergenza-ammissione-a-90-100-hirslanden-klinik-hirslanden-klinik-linde",
+        "en": "head-of-emergency-care-admission-clinic-a-90-100-hirslanden-klinik-hirslanden-klinik-linde",
+        "fr": "chef-de-la-clinique-de-soins-d-urgence-admission-a-90-100-hirslanden-klinik-hirslanden-klinik-linde"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -25860,7 +25900,21 @@
       "streetAddress": "Hirslanden Klinik Linde",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:44:28.067Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-notfallpflege-eintrittsklinik-a-90-100-hirslanden-hirslanden-klinik-linde"
+        ],
+        "en": [
+          "leitung-notfallpflege-eintrittsklinik-a-90-100-hirslanden-hirslanden-klinik-linde"
+        ],
+        "fr": [
+          "leitung-notfallpflege-eintrittsklinik-a-90-100-hirslanden-hirslanden-klinik-linde"
+        ]
+      },
+      "previousSlugs": [
+        "leitung-notfallpflege-eintrittsklinik-a-90-100-hirslanden-hirslanden-klinik-linde"
+      ]
     },
     {
       "id": "hirslanden-e0eeab82f20b",

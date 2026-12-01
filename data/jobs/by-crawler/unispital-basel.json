@@ -8143,12 +8143,12 @@
     },
     {
       "id": "unispital-basel-6c3919cf53db",
-      "slug": "medizinische-r-praxisassistent-in-empfang-administration-universitatsspital-basel-basel",
+      "slug": "assistente-di-studio-medico-accoglienza-amministrazione-universitatsspital-basel-basel",
       "slugByLocale": {
-        "it": "medizinische-r-praxisassistent-in-empfang-administration-universitatsspital-basel-basel",
-        "en": "medizinische-r-praxisassistent-in-empfang-administration-universitatsspital-basel-basel",
+        "it": "assistente-di-studio-medico-accoglienza-amministrazione-universitatsspital-basel-basel",
+        "en": "medical-practice-assistant-reception-administration-universitatsspital-basel-basel",
         "de": "medizinische-r-praxisassistent-in-empfang-amp-administration-unispital-basel-ch",
-        "fr": "medizinische-r-praxisassistent-in-empfang-administration-universitatsspital-basel-basel"
+        "fr": "assistant-e-medical-e-accueil-administration-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -8197,9 +8197,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "medizinische-r-praxisassistent-in-empfang-amp-administration-unispital-basel-ch"
+          "medizinische-r-praxisassistent-in-empfang-amp-administration-unispital-basel-ch",
+          "medizinische-r-praxisassistent-in-empfang-administration-universitatsspital-basel-basel"
         ],
         "de": [
+          "medizinische-r-praxisassistent-in-empfang-administration-universitatsspital-basel-basel"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-empfang-administration-universitatsspital-basel-basel"
+        ],
+        "fr": [
           "medizinische-r-praxisassistent-in-empfang-administration-universitatsspital-basel-basel"
         ]
       },
@@ -8631,12 +8638,12 @@
     },
     {
       "id": "unispital-basel-e0668fc9c3e7",
-      "slug": "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-universitatsspital-basel-basel",
+      "slug": "specialista-di-radiologia-hf-fh-angiografia-universitatsspital-basel-basel",
       "slugByLocale": {
-        "it": "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-universitatsspital-basel-basel",
-        "en": "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-universitatsspital-basel-basel",
+        "it": "specialista-di-radiologia-hf-fh-angiografia-universitatsspital-basel-basel",
+        "en": "radiology-specialist-hf-fh-angiography-universitatsspital-basel-basel",
         "de": "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-unispital-basel-ch",
-        "fr": "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-universitatsspital-basel-basel"
+        "fr": "specialiste-en-radiologie-hf-fh-angiographie-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -8680,11 +8687,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-unispital-basel-ch"
+        "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-unispital-basel-ch",
+        "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-universitatsspital-basel-basel"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-unispital-basel-ch"
+          "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-unispital-basel-ch",
+          "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-universitatsspital-basel-basel"
+        ],
+        "en": [
+          "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-universitatsspital-basel-basel"
+        ],
+        "fr": [
+          "radiologiefachfrau-radiologiefachmann-hf-fh-angiografie-universitatsspital-basel-basel"
         ]
       },
       "firstSeenAt": "2026-11-25T21:21:15.961Z",

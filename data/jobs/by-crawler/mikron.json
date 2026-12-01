@@ -26,7 +26,8 @@
         "fr": "Manufacturing Methodology Engineer (m/f/d)"
       },
       "slugByLocale": {
-        "fr": "manufacturing-methodology-engineer-m-f-d-mikron"
+        "fr": "manufacturing-methodology-engineer-m-f-d-mikron",
+        "de": "engineering-methodology-engineer-m-w-d-mikron-group-boudry"
       },
       "slug": "manufacturing-methodology-engineer-m-f-d-mikron",
       "sourceLang": "fr",
@@ -63,6 +64,11 @@
           "maxValue": 107500,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "de": [
+          "manufacturing-methodology-engineer-m-f-d-mikron"
+        ]
       }
     },
     {

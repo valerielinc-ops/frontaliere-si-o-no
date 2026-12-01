@@ -623,12 +623,12 @@
     },
     {
       "id": "sta-05e99d256787",
-      "slug": "zimmermann-zimmerin-per-spezialmontagen-in-der-werkstatt-sta-personal-ag-zurich",
+      "slug": "carpentiere-a-per-montaggi-speciali-in-officina-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-spezialmontagen-in-der-werkstatt-zurich-zurich-sta-ch",
-        "it": "zimmermann-zimmerin-per-spezialmontagen-in-der-werkstatt-sta-personal-ag-zurich",
-        "en": "zimmermann-zimmerin-fur-spezialmontagen-in-der-werkstatt-zurich-zurich-sta-ch",
-        "fr": "zimmermann-zimmerin-fur-spezialmontagen-in-der-werkstatt-zurich-zurich-sta-ch"
+        "it": "carpentiere-a-per-montaggi-speciali-in-officina-sta-personal-ag-zurich",
+        "en": "carpenter-for-special-assembly-work-in-the-workshop-sta-personal-ag-zurich",
+        "fr": "charpentier-charpentiere-pour-montages-speciaux-en-atelier-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -672,11 +672,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-spezialmontagen-in-der-werkstatt-zurich-zurich-sta-ch",
+          "zimmermann-zimmerin-per-spezialmontagen-in-der-werkstatt-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "zimmermann-zimmerin-fur-spezialmontagen-in-der-werkstatt-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "zimmermann-zimmerin-fur-spezialmontagen-in-der-werkstatt-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-spezialmontagen-in-der-werkstatt-zurich-zurich-sta-ch"
+        "zimmermann-zimmerin-fur-spezialmontagen-in-der-werkstatt-zurich-zurich-sta-ch",
+        "zimmermann-zimmerin-per-spezialmontagen-in-der-werkstatt-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -697,7 +705,7 @@
       "validThrough": "2027-02-25T22:33:43.647Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-28T10:00:53.015Z",
-      "translationHoldSince": "2026-11-28T10:01:46.317Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
     },
     {
       "id": "sta-d8cb542144c4",
@@ -130446,8 +130454,8 @@
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-mit-tig-und-orbitalschweissen-zurich-zurich-sta-ch",
         "it": "anlagen-e-apparatebauer-in-con-tig-e-orbitalschweissen-sta-personal-ag-zurich",
-        "en": "anlagen-und-apparatebauer-in-mit-tig-und-orbitalschweissen-zurich-zurich-sta-ch",
-        "fr": "anlagen-und-apparatebauer-in-mit-tig-und-orbitalschweissen-zurich-zurich-sta-ch"
+        "en": "plant-and-equipment-fabricator-with-tig-and-orbital-welding-sta-personal-ag-zurich",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-avec-soudage-tig-et-orbital-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -130516,13 +130524,15 @@
           "plant-and-apparatus-engineer-with-tig-and-orbital-welding-sta-personal-ag-zurich-zurich",
           "plant-and-apparatus-fabricator-with-tig-and-orbital-welding-sta-personal-ag-zurich-zurich",
           "plant-and-apparatus-builder-with-tig-and-orbital-welding-sta-personal-ag-zurich-zurich",
-          "plant-and-equipment-builder-with-tig-and-orbital-welding-sta-personal-ag-zurich-zurich"
+          "plant-and-equipment-builder-with-tig-and-orbital-welding-sta-personal-ag-zurich-zurich",
+          "anlagen-und-apparatebauer-in-mit-tig-und-orbitalschweissen-zurich-zurich-sta-ch"
         ],
         "fr": [
           "ingenieur-d-usine-et-d-appareils-avec-tig-et-soudure-orbitale-sta-personal-ag-zurich-zurich",
           "constructeur-rice-d-installations-et-d-appareils-avec-soudage-tig-et-orbital-sta-personal-ag-zurich-zurich",
           "constructeur-d-installations-et-d-appareils-avec-soudage-tig-et-orbital-sta-personal-ag-zurich-zurich",
-          "constructeur-constructrice-d-installations-et-d-appareils-avec-soudage-tig-et-orbital-sta-personal-ag-zurich-zurich"
+          "constructeur-constructrice-d-installations-et-d-appareils-avec-soudage-tig-et-orbital-sta-personal-ag-zurich-zurich",
+          "anlagen-und-apparatebauer-in-mit-tig-und-orbitalschweissen-zurich-zurich-sta-ch"
         ]
       },
       "salaryMin": 73500,
@@ -137335,12 +137345,12 @@
     },
     {
       "id": "sta-257de84a5ba3",
-      "slug": "anlagen-e-apparatebauer-in-hilfsarbeiter-in-per-la-blechbearbeitung-sta-personal-ag-luzern",
+      "slug": "addetto-a-alla-costruzione-di-impianti-e-apparecchi-operaio-a-ausiliario-a-per-la-lavorazione-della-lamiera-sta-personal",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-hilfsarbeiter-in-fur-die-blechbearbeitung-luzern-luzern-sta",
-        "it": "anlagen-e-apparatebauer-in-hilfsarbeiter-in-per-la-blechbearbeitung-sta-personal-ag-luzern",
-        "en": "anlagen-und-apparatebauer-in-hilfsarbeiter-in-fur-die-blechbearbeitung-luzern-luzern-sta",
-        "fr": "anlagen-und-apparatebauer-in-hilfsarbeiter-in-fur-die-blechbearbeitung-luzern-luzern-sta"
+        "it": "addetto-a-alla-costruzione-di-impianti-e-apparecchi-operaio-a-ausiliario-a-per-la-lavorazione-della-lamiera-sta-personal",
+        "en": "plant-and-apparatus-fabricator-assistant-worker-for-sheet-metal-processing-sta-personal-ag-luzern-luzern",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-auxiliaire-pour-le-travail-de-la-tole-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -137384,11 +137394,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "anlagen-und-apparatebauer-in-hilfsarbeiter-in-fur-die-blechbearbeitung-luzern-luzern-sta",
+          "anlagen-e-apparatebauer-in-hilfsarbeiter-in-per-la-blechbearbeitung-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-hilfsarbeiter-in-fur-die-blechbearbeitung-luzern-luzern-sta"
+        ],
+        "fr": [
           "anlagen-und-apparatebauer-in-hilfsarbeiter-in-fur-die-blechbearbeitung-luzern-luzern-sta"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-hilfsarbeiter-in-fur-die-blechbearbeitung-luzern-luzern-sta"
+        "anlagen-und-apparatebauer-in-hilfsarbeiter-in-fur-die-blechbearbeitung-luzern-luzern-sta",
+        "anlagen-e-apparatebauer-in-hilfsarbeiter-in-per-la-blechbearbeitung-sta-personal-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -137409,7 +137427,7 @@
       "validThrough": "2027-02-26T22:33:43.115Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-28T10:00:52.490Z",
-      "translationHoldSince": "2026-11-28T10:01:46.317Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
     },
     {
       "id": "sta-87919d13879f",
@@ -153389,12 +153407,12 @@
     },
     {
       "id": "sta-c36303d616b8",
-      "slug": "polymechaniker-in-cnc-fertigung-komplexes-frasen-e-drehen-sta-personal-ag-luzern",
+      "slug": "polimeccanico-a-produzione-cnc-fresatura-e-tornitura-complesse-sta-personal-ag-luzern",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-komplexes-frasen-und-drehen-luzern-luzern-sta-ch",
-        "it": "polymechaniker-in-cnc-fertigung-komplexes-frasen-e-drehen-sta-personal-ag-luzern",
-        "en": "polymechaniker-in-cnc-fertigung-komplexes-frasen-und-drehen-luzern-luzern-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-komplexes-frasen-und-drehen-luzern-luzern-sta-ch"
+        "it": "polimeccanico-a-produzione-cnc-fresatura-e-tornitura-complesse-sta-personal-ag-luzern",
+        "en": "precision-mechanic-cnc-manufacturing-complex-milling-and-turning-sta-personal-ag-luzern-luzern",
+        "fr": "polymecanicien-ne-usinage-cnc-fraisage-et-tournage-complexes-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -153438,11 +153456,19 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-komplexes-frasen-und-drehen-luzern-luzern-sta-ch",
+          "polymechaniker-in-cnc-fertigung-komplexes-frasen-e-drehen-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-komplexes-frasen-und-drehen-luzern-luzern-sta-ch"
+        ],
+        "fr": [
           "polymechaniker-in-cnc-fertigung-komplexes-frasen-und-drehen-luzern-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-komplexes-frasen-und-drehen-luzern-luzern-sta-ch"
+        "polymechaniker-in-cnc-fertigung-komplexes-frasen-und-drehen-luzern-luzern-sta-ch",
+        "polymechaniker-in-cnc-fertigung-komplexes-frasen-e-drehen-sta-personal-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -153463,7 +153489,7 @@
       "validThrough": "2027-02-25T22:33:43.063Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-28T10:00:52.438Z",
-      "translationHoldSince": "2026-11-28T10:01:46.317Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
     },
     {
       "id": "sta-5b084f427918",
@@ -153992,12 +154018,12 @@
     },
     {
       "id": "sta-469d038bc38c",
-      "slug": "metallbauer-in-per-montage-e-werkstattarbeiten-sta-personal-ag-olten",
+      "slug": "carpentiere-a-metallico-a-per-lavori-di-montaggio-e-in-officina-sta-personal-ag-olten",
       "slugByLocale": {
         "de": "metallbauer-in-fur-montage-und-werkstattarbeiten-sta-personal-ag-olten",
-        "it": "metallbauer-in-per-montage-e-werkstattarbeiten-sta-personal-ag-olten",
-        "en": "metallbauer-in-fur-montage-und-werkstattarbeiten-sta-personal-ag-olten",
-        "fr": "metallbauer-in-fur-montage-und-werkstattarbeiten-sta-personal-ag-olten"
+        "it": "carpentiere-a-metallico-a-per-lavori-di-montaggio-e-in-officina-sta-personal-ag-olten",
+        "en": "metal-fabricator-for-assembly-and-workshop-work-sta-personal-ag-olten",
+        "fr": "metallier-ere-pour-travaux-de-montage-et-d-atelier-sta-personal-ag-olten"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -154041,14 +154067,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-montage-und-werkstattarbeiten-olten-solothurn-sta-ch"
+          "metallbauer-in-fur-montage-und-werkstattarbeiten-olten-solothurn-sta-ch",
+          "metallbauer-in-per-montage-e-werkstattarbeiten-sta-personal-ag-olten"
         ],
         "de": [
           "metallbauer-in-fur-montage-und-werkstattarbeiten-olten-solothurn-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-montage-und-werkstattarbeiten-sta-personal-ag-olten"
+        ],
+        "fr": [
+          "metallbauer-in-fur-montage-und-werkstattarbeiten-sta-personal-ag-olten"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-montage-und-werkstattarbeiten-olten-solothurn-sta-ch"
+        "metallbauer-in-fur-montage-und-werkstattarbeiten-olten-solothurn-sta-ch",
+        "metallbauer-in-per-montage-e-werkstattarbeiten-sta-personal-ag-olten",
+        "metallbauer-in-fur-montage-und-werkstattarbeiten-sta-personal-ag-olten"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -154069,7 +154104,7 @@
       "validThrough": "2027-02-25T22:33:43.060Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-28T10:00:52.434Z",
-      "translationHoldSince": "2026-11-28T10:01:46.317Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
     },
     {
       "id": "sta-0c56465f01aa",

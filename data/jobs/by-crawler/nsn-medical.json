@@ -1007,12 +1007,12 @@
     },
     {
       "id": "nsn-medical-1640834c3ddc",
-      "slug": "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical-group-zurich",
+      "slug": "infermiere-a-diplomato-a-hf-40-lun-sab-a-mezzogiorno-per-lo-piu-giorni-festivi-liberi-nsn-medical-group-zurich",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical-group-zurich",
-        "en": "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical",
+        "it": "infermiere-a-diplomato-a-hf-40-lun-sab-a-mezzogiorno-per-lo-piu-giorni-festivi-liberi-nsn-medical-group-zurich",
+        "en": "qualified-nurse-hf-40-mon-sat-noon-mostly-public-holidays-off-nsn-medical-group-zurich",
         "de": "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical",
-        "fr": "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical"
+        "fr": "infirmier-ere-diplome-e-es-40-du-lundi-au-samedi-a-midi-jours-feries-majoritairement-libres-nsn-medical-group-zurich"
       },
       "company": "NSN Medical Group",
       "companyKey": "nsn-medical",
@@ -1057,10 +1057,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical"
+        "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical",
+        "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical-group-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical",
+          "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical-group-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-hf-40-mo-sa-mittag-mehrheitlich-freie-feiertage-nsn-medical"
         ]
       },

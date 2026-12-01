@@ -6455,12 +6455,12 @@
     },
     {
       "id": "ksa-6b6960a4b173",
-      "slug": "assistent-in-klinikleitung-e-leitung-administration-kantonsspital-aarau-ksa-aarau",
+      "slug": "assistente-alla-direzione-della-clinica-e-alla-direzione-amministrativa-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
-        "it": "assistent-in-klinikleitung-e-leitung-administration-kantonsspital-aarau-ksa-aarau",
-        "en": "assistent-in-klinikleitung-und-leitung-administration-ksa-ch",
+        "it": "assistente-alla-direzione-della-clinica-e-alla-direzione-amministrativa-kantonsspital-aarau-ksa-aarau",
+        "en": "assistant-to-clinic-management-and-head-of-administration-kantonsspital-aarau-ksa-aarau",
         "de": "assistent-in-klinikleitung-und-leitung-administration-ksa-ch",
-        "fr": "assistent-in-klinikleitung-und-leitung-administration-ksa-ch"
+        "fr": "assistant-e-de-la-direction-de-la-clinique-et-de-l-administration-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -6505,10 +6505,18 @@
       "requirementsByLocale": {},
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
-        "assistent-in-klinikleitung-und-leitung-administration-ksa-ch"
+        "assistent-in-klinikleitung-und-leitung-administration-ksa-ch",
+        "assistent-in-klinikleitung-e-leitung-administration-kantonsspital-aarau-ksa-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "assistent-in-klinikleitung-und-leitung-administration-ksa-ch",
+          "assistent-in-klinikleitung-e-leitung-administration-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "assistent-in-klinikleitung-und-leitung-administration-ksa-ch"
+        ],
+        "fr": [
           "assistent-in-klinikleitung-und-leitung-administration-ksa-ch"
         ]
       },
@@ -6533,9 +6541,9 @@
     },
     {
       "id": "ksa-e25759e8f2a4",
-      "slug": "ict-prozess-e-qualitatsmanager-in-kantonsspital-aarau-ksa-aarau",
+      "slug": "responsabile-dei-processi-e-della-qualita-ict-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
-        "it": "ict-prozess-e-qualitatsmanager-in-kantonsspital-aarau-ksa-aarau",
+        "it": "responsabile-dei-processi-e-della-qualita-ict-kantonsspital-aarau-ksa-aarau",
         "en": "ict-process-and-quality-manager-kantonsspital-aarau-ksa-aarau",
         "de": "ict-prozess-und-qualitatsmanager-in-ksa-ch",
         "fr": "responsable-des-processus-et-de-la-qualite-ict-kantonsspital-aarau-ksa-aarau"
@@ -6583,11 +6591,13 @@
       "requirementsByLocale": {},
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
-        "ict-prozess-und-qualitatsmanager-in-ksa-ch"
+        "ict-prozess-und-qualitatsmanager-in-ksa-ch",
+        "ict-prozess-e-qualitatsmanager-in-kantonsspital-aarau-ksa-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "ict-prozess-und-qualitatsmanager-in-ksa-ch"
+          "ict-prozess-und-qualitatsmanager-in-ksa-ch",
+          "ict-prozess-e-qualitatsmanager-in-kantonsspital-aarau-ksa-aarau"
         ],
         "en": [
           "ict-prozess-und-qualitatsmanager-in-ksa-ch"
@@ -7029,12 +7039,12 @@
     },
     {
       "id": "ksa-7f67df5bd022",
-      "slug": "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau",
+      "slug": "assistente-alla-consulenza-nutrizionale-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
-        "it": "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau",
-        "en": "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau",
+        "it": "assistente-alla-consulenza-nutrizionale-kantonsspital-aarau-ksa-aarau",
+        "en": "nutrition-counselling-assistant-kantonsspital-aarau-ksa-aarau",
         "de": "assistent-in-ernahrungsberatung-ksa-ch",
-        "fr": "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau"
+        "fr": "assistant-e-en-conseil-nutritionnel-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -7079,11 +7089,19 @@
       "requirementsByLocale": {},
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
-        "assistent-in-ernahrungsberatung-ksa-ch"
+        "assistent-in-ernahrungsberatung-ksa-ch",
+        "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-ernahrungsberatung-ksa-ch"
+          "assistent-in-ernahrungsberatung-ksa-ch",
+          "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau"
+        ],
+        "fr": [
+          "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau"
         ]
       },
       "firstSeenAt": "2026-11-25T21:18:42.075Z",
@@ -7194,9 +7212,9 @@
       "slug": "dipl-pflegefachfrau-pflegefachmann-hf-allenfalls-con-ndk-uwp-o-dipl-expertin-experte-nds-hf-in-intensiv-notfall-o-anasthesiepflege-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "it": "dipl-pflegefachfrau-pflegefachmann-hf-allenfalls-con-ndk-uwp-o-dipl-expertin-experte-nds-hf-in-intensiv-notfall-o-anasthesiepflege-kantonsspital-aarau-ksa-aarau",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-allenfalls-mit-ndk-uwp-oder-dipl-expertin-experte",
+        "en": "dipl-nursing-specialist-hf-at-most-with-ndk-uwp-or-dipl-expert-expert-nds-hf-in-intensive-emergency-or-anesthesia-care",
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-allenfalls-mit-ndk-uwp-oder-dipl-expertin-experte",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-allenfalls-mit-ndk-uwp-oder-dipl-expertin-experte"
+        "fr": "dipl-specialiste-des-soins-infirmiers-hf-au-maximum-avec-ndk-uwp-ou-dipl-expert-expert-nds-hf-en-soins-intensifs-d"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -7245,6 +7263,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-allenfalls-mit-ndk-uwp-oder-dipl-expertin-experte"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-allenfalls-mit-ndk-uwp-oder-dipl-expertin-experte"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-pflegefachmann-hf-allenfalls-mit-ndk-uwp-oder-dipl-expertin-experte"
         ]
       },
@@ -7682,9 +7706,9 @@
     },
     {
       "id": "ksa-fd3acb1567f5",
-      "slug": "med-praxisassistent-in-o-fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-c301a5287e",
+      "slug": "assistente-di-studio-medico-o-operatore-operatrice-sociosanitario-a-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
-        "it": "med-praxisassistent-in-o-fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-c301a5287e",
+        "it": "assistente-di-studio-medico-o-operatore-operatrice-sociosanitario-a-kantonsspital-aarau-ksa-aarau",
         "en": "medical-practice-assistant-or-healthcare-specialist-kantonsspital-aarau-ksa-aarau",
         "de": "med-praxisassistent-in-oder-fachfrau-fachmann-gesundheit-ksa-ch",
         "fr": "assistant-e-medical-e-ou-assistant-e-en-soins-et-sante-communautaire-kantonsspital-aarau-ksa-aarau"
@@ -7733,12 +7757,14 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
         "med-praxisassistent-in-oder-fachfrau-fachmann-gesundheit-ksa-ch",
-        "med-praxisassistent-in-o-fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau"
+        "med-praxisassistent-in-o-fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau",
+        "med-praxisassistent-in-o-fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-c301a5287e"
       ],
       "previousSlugsByLocale": {
         "it": [
           "med-praxisassistent-in-oder-fachfrau-fachmann-gesundheit-ksa-ch",
-          "med-praxisassistent-in-o-fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau"
+          "med-praxisassistent-in-o-fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau",
+          "med-praxisassistent-in-o-fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-c301a5287e"
         ],
         "en": [
           "med-praxisassistent-in-oder-fachfrau-fachmann-gesundheit-ksa-ch"

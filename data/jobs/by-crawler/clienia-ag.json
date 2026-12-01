@@ -7047,9 +7047,9 @@
       "slug": "lehrperson-vikariat-sekundarstufe-l-o-shp-80-100-clienia-ag-pfaffikon",
       "slugByLocale": {
         "it": "lehrperson-vikariat-sekundarstufe-l-o-shp-80-100-clienia-ag-pfaffikon",
-        "en": "lehrperson-vikariat-sekundarstufe-l-oder-shp-80-100-clienia-ag-zurich",
+        "en": "teacher-vicariate-secondary-or-shp-80-100-clienia-ag-pfaffikon-zh",
         "de": "lehrperson-vikariat-sekundarstufe-l-oder-shp-80-100-clienia-ag-zurich",
-        "fr": "lehrperson-vikariat-sekundarstufe-l-oder-shp-80-100-clienia-ag-zurich"
+        "fr": "professeur-vicariate-secondaire-ou-shp-80-100-clienia-ag-pfaffikon-zh"
       },
       "company": "Clienia AG",
       "companyKey": "clienia-ag",
@@ -7097,6 +7097,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "lehrperson-vikariat-sekundarstufe-l-oder-shp-80-100-clienia-ag-zurich"
+        ],
+        "en": [
+          "lehrperson-vikariat-sekundarstufe-l-oder-shp-80-100-clienia-ag-zurich"
+        ],
+        "fr": [
           "lehrperson-vikariat-sekundarstufe-l-oder-shp-80-100-clienia-ag-zurich"
         ]
       },

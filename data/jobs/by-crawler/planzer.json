@@ -90,9 +90,9 @@
     },
     {
       "id": "planzer-80e707f1cd85",
-      "slug": "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach",
+      "slug": "responsabile-della-flotta-e-delle-attivita-operative-m-f-d-planzer-kallnach",
       "slugByLocale": {
-        "it": "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach",
+        "it": "responsabile-della-flotta-e-delle-attivita-operative-m-f-d-planzer-kallnach",
         "en": "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach",
         "de": "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach",
         "fr": "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach"
@@ -142,11 +142,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach"
+        "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach",
+        "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach"
+          "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach",
+          "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach"
         ]
       },
       "firstSeenAt": "2026-11-26T21:20:28.301Z",
@@ -507,9 +509,9 @@
     },
     {
       "id": "planzer-bcbd77c1ba69",
-      "slug": "paketzusteller-m-w-d-planzer-seewen",
+      "slug": "consegna-del-pacchetto-m-f-d-planzer-seewen",
       "slugByLocale": {
-        "it": "paketzusteller-m-w-d-planzer-seewen",
+        "it": "consegna-del-pacchetto-m-f-d-planzer-seewen",
         "en": "paketzusteller-m-w-d-planzer-seewen",
         "de": "paketzusteller-m-w-d-planzer-seewen",
         "fr": "paketzusteller-m-w-d-planzer-seewen"
@@ -573,7 +575,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:45:05.259Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T22:52:51.071Z"
+      "firstSeenAt": "2026-09-19T22:52:51.071Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "paketzusteller-m-w-d-planzer-seewen"
+        ]
+      },
+      "previousSlugs": [
+        "paketzusteller-m-w-d-planzer-seewen"
+      ]
     },
     {
       "id": "planzer-0cac4e30dfb6",
@@ -655,9 +665,9 @@
     },
     {
       "id": "planzer-85fe72094c7d",
-      "slug": "chauffeur-kat-ce-m-w-d-planzer-zurich",
+      "slug": "chauffeur-cat-ce-m-f-d-z-planzer-zurich",
       "slugByLocale": {
-        "it": "chauffeur-kat-ce-m-w-d-planzer-zurich",
+        "it": "chauffeur-cat-ce-m-f-d-z-planzer-zurich",
         "en": "chauffeur-kat-ce-m-w-d-planzer-zurich",
         "de": "chauffeur-kat-ce-m-w-d-planzer-zurich",
         "fr": "chauffeur-kat-ce-m-w-d-planzer-zurich"
@@ -721,13 +731,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-27T21:45:04.048Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T09:31:37.901Z"
+      "firstSeenAt": "2026-10-29T09:31:37.901Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-kat-ce-m-w-d-planzer-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "chauffeur-kat-ce-m-w-d-planzer-zurich"
+      ]
     },
     {
       "id": "planzer-907b61587e3c",
-      "slug": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
+      "slug": "trainer-truck-tecnologia-del-veicolo-commerciale-m-f-d-planzer-dallikon",
       "slugByLocale": {
-        "it": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
+        "it": "trainer-truck-tecnologia-del-veicolo-commerciale-m-f-d-planzer-dallikon",
         "en": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
         "de": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
         "fr": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon"
@@ -791,13 +809,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-27T21:45:03.324Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T09:31:36.871Z"
+      "firstSeenAt": "2026-10-29T09:31:36.871Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon"
+        ]
+      },
+      "previousSlugs": [
+        "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon"
+      ]
     },
     {
       "id": "planzer-1e2613c61ec6",
-      "slug": "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen",
+      "slug": "addetto-al-prelievo-m-f-d-planzer-villmergen",
       "slugByLocale": {
-        "it": "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen",
+        "it": "addetto-al-prelievo-m-f-d-planzer-villmergen",
         "en": "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2",
         "de": "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen",
         "fr": "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2"
@@ -848,12 +874,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2",
-        "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen"
+        "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen",
+        "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2",
-          "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen"
+          "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen",
+          "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen"
         ]
       },
       "firstSeenAt": "2026-09-17T03:46:30.166Z",

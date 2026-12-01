@@ -1065,12 +1065,12 @@
     },
     {
       "id": "bcvs-53c8ca0b7344",
-      "slug": "privatkundenberater-in-banque-cantonale-du-valais-visp",
+      "slug": "consulente-per-clienti-privati-banque-cantonale-du-valais-visp",
       "slugByLocale": {
-        "it": "privatkundenberater-in-banque-cantonale-du-valais-visp",
-        "en": "privatkundenberater-in-banque-cantonale-du-valais-visp",
-        "de": "privatkundenberater-in-bcvs-visp",
-        "fr": "privatkundenberater-in-banque-cantonale-du-valais-visp"
+        "it": "consulente-per-clienti-privati-banque-cantonale-du-valais-visp",
+        "en": "private-customer-advisor-banque-cantonale-du-valais-visp",
+        "de": "privatkundenberater-in-banque-cantonale-du-valais-visp",
+        "fr": "conseiller-ere-clientele-privee-banque-cantonale-du-valais-visp"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -1114,11 +1114,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "privatkundenberater-in-bcvs-visp"
+        "privatkundenberater-in-bcvs-visp",
+        "privatkundenberater-in-banque-cantonale-du-valais-visp"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "privatkundenberater-in-bcvs-visp",
+          "privatkundenberater-in-banque-cantonale-du-valais-visp"
+        ],
+        "en": [
+          "privatkundenberater-in-banque-cantonale-du-valais-visp"
+        ],
+        "de": [
           "privatkundenberater-in-bcvs-visp"
+        ],
+        "fr": [
+          "privatkundenberater-in-banque-cantonale-du-valais-visp"
         ]
       },
       "firstSeenAt": "2026-11-27T21:34:59.227Z",

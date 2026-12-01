@@ -5,9 +5,9 @@
   "jobs": [
     {
       "id": "hpjob-ch-3ee7c2f9df93",
-      "slug": "servicetechniker-per-digitale-druckmaschinen-im-weltweiten-einsatz-hp-job-gmbh-st-gallen",
+      "slug": "tecnico-di-assistenza-per-macchine-da-stampa-digitali-operante-in-tutto-il-mondo-hp-job-gmbh-st-gallen",
       "slugByLocale": {
-        "it": "servicetechniker-per-digitale-druckmaschinen-im-weltweiten-einsatz-hp-job-gmbh-st-gallen",
+        "it": "tecnico-di-assistenza-per-macchine-da-stampa-digitali-operante-in-tutto-il-mondo-hp-job-gmbh-st-gallen",
         "en": "service-technicians-for-digital-printing-presses-in-worldwide-use-hp-job-gmbh-st-gallen",
         "de": "servicetechniker-fur-digitale-druckmaschinen-im-weltweiten-einsatz-st-gallen-st-gallen",
         "fr": "techniciens-de-service-pour-presses-d-impression-numeriques-en-usage-mondial-hp-job-gmbh-st-gallen"
@@ -55,11 +55,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "servicetechniker-fur-digitale-druckmaschinen-im-weltweiten-einsatz-st-gallen-st-gallen"
+        "servicetechniker-fur-digitale-druckmaschinen-im-weltweiten-einsatz-st-gallen-st-gallen",
+        "servicetechniker-per-digitale-druckmaschinen-im-weltweiten-einsatz-hp-job-gmbh-st-gallen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-fur-digitale-druckmaschinen-im-weltweiten-einsatz-st-gallen-st-gallen"
+          "servicetechniker-fur-digitale-druckmaschinen-im-weltweiten-einsatz-st-gallen-st-gallen",
+          "servicetechniker-per-digitale-druckmaschinen-im-weltweiten-einsatz-hp-job-gmbh-st-gallen"
         ],
         "en": [
           "servicetechniker-fur-digitale-druckmaschinen-im-weltweiten-einsatz-st-gallen-st-gallen"
@@ -88,12 +90,12 @@
     },
     {
       "id": "hpjob-ch-fb7a51a3af4d",
-      "slug": "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen",
+      "slug": "installazione-del-tecnico-m-w-d-hp-job-gmbh-st-margrethen",
       "slugByLocale": {
-        "it": "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen",
-        "en": "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen",
-        "de": "inbetriebnahmetechniker-monteur-m-w-d-st-margrethen-st-gallen-hpjob-ch-ch",
-        "fr": "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen"
+        "it": "installazione-del-tecnico-m-w-d-hp-job-gmbh-st-margrethen",
+        "en": "installing-technician-m-w-d-hp-job-gmbh-st-margrethen",
+        "de": "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen",
+        "fr": "installer-un-technicien-m-w-d-hp-job-gmbh-st-margrethen"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -138,11 +140,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "inbetriebnahmetechniker-monteur-m-w-d-st-margrethen-st-gallen-hpjob-ch-ch"
+        "inbetriebnahmetechniker-monteur-m-w-d-st-margrethen-st-gallen-hpjob-ch-ch",
+        "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "inbetriebnahmetechniker-monteur-m-w-d-st-margrethen-st-gallen-hpjob-ch-ch",
+          "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen"
+        ],
+        "en": [
+          "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen"
+        ],
+        "de": [
           "inbetriebnahmetechniker-monteur-m-w-d-st-margrethen-st-gallen-hpjob-ch-ch"
+        ],
+        "fr": [
+          "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen"
         ]
       },
       "firstSeenAt": "2026-11-26T21:22:06.320Z",
@@ -165,12 +178,12 @@
     },
     {
       "id": "hpjob-ch-6bb0d784780c",
-      "slug": "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau",
+      "slug": "fitter-automatico-elettromeccanico-servizio-hp-job-gmbh-diepoldsau",
       "slugByLocale": {
-        "it": "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau",
-        "en": "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau",
-        "de": "automatiker-elektromechaniker-servicemonteur-diepoldsau-st-gallen-hpjob-ch-ch",
-        "fr": "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau"
+        "it": "fitter-automatico-elettromeccanico-servizio-hp-job-gmbh-diepoldsau",
+        "en": "automatic-electromechanic-service-fitter-hp-job-gmbh-diepoldsau",
+        "de": "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau",
+        "fr": "automatique-electromecanique-monteur-de-service-hp-job-gmbh-diepoldsau"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -215,11 +228,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "automatiker-elektromechaniker-servicemonteur-diepoldsau-st-gallen-hpjob-ch-ch"
+        "automatiker-elektromechaniker-servicemonteur-diepoldsau-st-gallen-hpjob-ch-ch",
+        "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-elektromechaniker-servicemonteur-diepoldsau-st-gallen-hpjob-ch-ch",
+          "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau"
+        ],
+        "en": [
+          "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau"
+        ],
+        "de": [
           "automatiker-elektromechaniker-servicemonteur-diepoldsau-st-gallen-hpjob-ch-ch"
+        ],
+        "fr": [
+          "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau"
         ]
       },
       "firstSeenAt": "2026-11-26T21:22:06.320Z",
@@ -242,12 +266,12 @@
     },
     {
       "id": "hpjob-ch-d8426671478a",
-      "slug": "konstrukteur-techniker-per-produktmanagement-hp-job-gmbh-au",
+      "slug": "progettista-tecnico-per-la-gestione-del-prodotto-hp-job-gmbh-au-st-gallen",
       "slugByLocale": {
-        "it": "konstrukteur-techniker-per-produktmanagement-hp-job-gmbh-au",
-        "en": "konstrukteur-techniker-fur-produktmanagement-hp-job-gmbh-au",
+        "it": "progettista-tecnico-per-la-gestione-del-prodotto-hp-job-gmbh-au-st-gallen",
+        "en": "design-engineer-technician-for-product-management-hp-job-gmbh-au-st-gallen",
         "de": "konstrukteur-techniker-fur-produktmanagement-au-st-gallen-hpjob-ch-ch",
-        "fr": "konstrukteur-techniker-fur-produktmanagement-hp-job-gmbh-au"
+        "fr": "ingenieur-de-conception-technicien-pour-la-gestion-des-produits-hp-job-gmbh-au-st-gallen"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -292,11 +316,20 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "konstrukteur-techniker-fur-produktmanagement-au-st-gallen-hpjob-ch-ch"
+        "konstrukteur-techniker-fur-produktmanagement-au-st-gallen-hpjob-ch-ch",
+        "konstrukteur-techniker-per-produktmanagement-hp-job-gmbh-au",
+        "konstrukteur-techniker-fur-produktmanagement-hp-job-gmbh-au"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "konstrukteur-techniker-fur-produktmanagement-au-st-gallen-hpjob-ch-ch"
+          "konstrukteur-techniker-fur-produktmanagement-au-st-gallen-hpjob-ch-ch",
+          "konstrukteur-techniker-per-produktmanagement-hp-job-gmbh-au"
+        ],
+        "en": [
+          "konstrukteur-techniker-fur-produktmanagement-hp-job-gmbh-au"
+        ],
+        "fr": [
+          "konstrukteur-techniker-fur-produktmanagement-hp-job-gmbh-au"
         ]
       },
       "firstSeenAt": "2026-11-26T21:22:06.319Z",

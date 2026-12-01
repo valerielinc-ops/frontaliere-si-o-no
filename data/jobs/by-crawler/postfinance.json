@@ -1776,9 +1776,9 @@
         "de": "Mitarbeiter:in Compliance Office Privatkunden",
         "fr": "Collaborateur/trice du Compliance Office pour la clientèle privée"
       },
-      "slug": "collaboratore-trice-compliance-office-privatkunden-postfinance-bern",
+      "slug": "collaboratore-trice-compliance-office-clientela-privata-postfinance-bern",
       "slugByLocale": {
-        "it": "collaboratore-trice-compliance-office-privatkunden-postfinance-bern",
+        "it": "collaboratore-trice-compliance-office-clientela-privata-postfinance-bern",
         "en": "employee-compliance-office-private-clients-postfinance-bern",
         "de": "mitarbeiter-in-compliance-office-privatkunden-postfinance",
         "fr": "collaborateur-trice-du-compliance-office-pour-la-clientele-privee-postfinance-bern"
@@ -1806,11 +1806,13 @@
       },
       "id": "postfinance-3421fc7fad46",
       "previousSlugs": [
-        "mitarbeiter-in-compliance-office-privatkunden-postfinance"
+        "mitarbeiter-in-compliance-office-privatkunden-postfinance",
+        "collaboratore-trice-compliance-office-privatkunden-postfinance-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-compliance-office-privatkunden-postfinance"
+          "mitarbeiter-in-compliance-office-privatkunden-postfinance",
+          "collaboratore-trice-compliance-office-privatkunden-postfinance-bern"
         ],
         "en": [
           "mitarbeiter-in-compliance-office-privatkunden-postfinance"
@@ -1950,12 +1952,12 @@
         "de": "Kundenberater:in Privatkunden",
         "fr": "Conseiller/Conseillère clientèle privée"
       },
-      "slug": "kundenberater-in-privatkunden-postfinance-stans",
+      "slug": "consulente-clienti-privati-postfinance-stans",
       "slugByLocale": {
-        "it": "kundenberater-in-privatkunden-postfinance-stans",
-        "en": "kundenberater-in-privatkunden-postfinance-stans",
-        "de": "kundenberater-in-privatkunden-postfinance",
-        "fr": "kundenberater-in-privatkunden-postfinance-stans"
+        "it": "consulente-clienti-privati-postfinance-stans",
+        "en": "private-customer-advisor-postfinance-stans",
+        "de": "kundenberater-in-privatkunden-postfinance-stans",
+        "fr": "conseiller-conseillere-clientele-privee-postfinance-stans"
       },
       "sourceLang": "de",
       "department": [
@@ -1980,11 +1982,22 @@
       },
       "id": "postfinance-b876d6965970",
       "previousSlugs": [
-        "kundenberater-in-privatkunden-postfinance"
+        "kundenberater-in-privatkunden-postfinance",
+        "kundenberater-in-privatkunden-postfinance-stans"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "kundenberater-in-privatkunden-postfinance",
+          "kundenberater-in-privatkunden-postfinance-stans"
+        ],
+        "en": [
+          "kundenberater-in-privatkunden-postfinance-stans"
+        ],
+        "de": [
           "kundenberater-in-privatkunden-postfinance"
+        ],
+        "fr": [
+          "kundenberater-in-privatkunden-postfinance-stans"
         ]
       },
       "firstSeenAt": "2026-11-27T10:02:27.716Z",
@@ -2290,9 +2303,9 @@
         "de": "Mitarbeiter:in Customer Care Firmenkunden (w/m/d)",
         "fr": "Collaborateur·rice au service clientèle des entreprises (h/f/d)"
       },
-      "slug": "collaboratore-trice-customer-care-firmenkunden-m-w-d-postfinance-niederurnen",
+      "slug": "addetto-a-all-assistenza-clienti-aziendali-m-f-d-postfinance-niederurnen",
       "slugByLocale": {
-        "it": "collaboratore-trice-customer-care-firmenkunden-m-w-d-postfinance-niederurnen",
+        "it": "addetto-a-all-assistenza-clienti-aziendali-m-f-d-postfinance-niederurnen",
         "en": "customer-care-employee-corporate-clients-m-f-d-postfinance-niederurnen",
         "de": "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance",
         "fr": "collaborateur-rice-au-service-clientele-des-entreprises-h-f-d-postfinance-niederurnen"
@@ -2320,11 +2333,13 @@
       },
       "id": "postfinance-f421d8856ccf",
       "previousSlugs": [
-        "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance"
+        "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance",
+        "collaboratore-trice-customer-care-firmenkunden-m-w-d-postfinance-niederurnen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance"
+          "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance",
+          "collaboratore-trice-customer-care-firmenkunden-m-w-d-postfinance-niederurnen"
         ],
         "en": [
           "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance"

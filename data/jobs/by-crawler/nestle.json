@@ -1619,12 +1619,12 @@
     },
     {
       "id": "nestle-1461346733",
-      "slug": "business-performance-analytics-lead-nestle-ch",
+      "slug": "prestazioni-e-analisi-aziendali-nestle-la-tour-de-peilz",
       "slugByLocale": {
         "en": "business-performance-analytics-lead-nestle-ch",
-        "it": "business-performance-analytics-lead-nestle-ch",
-        "de": "business-performance-analytics-lead-nestle-ch",
-        "fr": "business-performance-analytics-lead-nestle-ch"
+        "it": "prestazioni-e-analisi-aziendali-nestle-la-tour-de-peilz",
+        "de": "leitung-fur-unternehmensperformance-und-analytik-nestle-la-tour-de-peilz",
+        "fr": "performance-operationnelle-et-analyse-responsable-nestle-la-tour-de-peilz"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -1684,7 +1684,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:55:40.417Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:41:12.270Z"
+      "firstSeenAt": "2026-11-28T09:41:12.270Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-performance-analytics-lead-nestle-ch"
+        ],
+        "de": [
+          "business-performance-analytics-lead-nestle-ch"
+        ],
+        "fr": [
+          "business-performance-analytics-lead-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "business-performance-analytics-lead-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1442315333",
@@ -3416,12 +3430,12 @@
     },
     {
       "id": "nestle-1461345533",
-      "slug": "representant-e-horeca-nestle-ch",
+      "slug": "rappresentante-horeca-nestle-henniez",
       "slugByLocale": {
         "fr": "representant-e-horeca-nestle-ch",
-        "it": "representant-e-horeca-nestle-ch",
-        "en": "representant-e-horeca-nestle-ch",
-        "de": "representant-e-horeca-nestle-ch"
+        "it": "rappresentante-horeca-nestle-henniez",
+        "en": "representative-horeca-nestle-henniez",
+        "de": "vertreter-horeca-nestle-henniez"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -3481,13 +3495,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:55:24.648Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:40:56.823Z"
+      "firstSeenAt": "2026-11-28T09:40:56.823Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "representant-e-horeca-nestle-ch"
+        ],
+        "en": [
+          "representant-e-horeca-nestle-ch"
+        ],
+        "de": [
+          "representant-e-horeca-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "representant-e-horeca-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1461428133",
-      "slug": "quality-expert-laboratory-manager-nestle-ch",
+      "slug": "responsabile-di-qualita-e-laboratorio-nestle-henniez",
       "slugByLocale": {
-        "it": "quality-expert-laboratory-manager-nestle-ch",
+        "it": "responsabile-di-qualita-e-laboratorio-nestle-henniez",
         "en": "quality-expert-laboratory-manager-nestle-ch",
         "de": "qualitat-expert-laboratory-manager-nestle-henniez",
         "fr": "quality-expert-laboratory-manager-nestle-ch"
@@ -3554,6 +3582,9 @@
       "firstSeenAt": "2026-11-28T09:40:56.141Z",
       "previousSlugsByLocale": {
         "de": [
+          "quality-expert-laboratory-manager-nestle-ch"
+        ],
+        "it": [
           "quality-expert-laboratory-manager-nestle-ch"
         ]
       },

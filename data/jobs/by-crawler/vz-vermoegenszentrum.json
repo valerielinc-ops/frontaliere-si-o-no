@@ -6547,7 +6547,7 @@
       "slugByLocale": {
         "it": "apprendista-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-zug",
         "en": "trainee-program-independent-asset-advice-vz-vermogenszentrum-zug",
-        "de": "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
+        "de": "trainee-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-zug",
         "fr": "apprenti-programm-unabhangige-vermogensberatung-vz-vermogenszentrum-zug"
       },
       "company": "VZ VermögensZentrum",
@@ -6611,6 +6611,9 @@
       "previousSlugsByLocale": {
         "it": [
           "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
+        ],
+        "de": [
+          "trainee-programm-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
         ]
       },
       "firstSeenAt": "2026-07-15T12:09:12.091Z",
@@ -6637,7 +6640,7 @@
       "slugByLocale": {
         "it": "private-clients-consultant-vz-vermogenszentrum-biel",
         "en": "private-clients-consultant-vz-vermogenszentrum-biel",
-        "de": "private-clients-consultant-vz-vermoegenszentrum-ch",
+        "de": "private-clients-berater-vz-vermogenszentrum-biel-bern",
         "fr": "private-clients-consultant-vz-vermoegenszentrum-ch"
       },
       "company": "VZ VermögensZentrum",
@@ -6700,6 +6703,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "private-clients-consultant-vz-vermoegenszentrum-ch"
+        ],
+        "de": [
           "private-clients-consultant-vz-vermoegenszentrum-ch"
         ]
       },

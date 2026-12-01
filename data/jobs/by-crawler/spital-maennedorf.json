@@ -3856,12 +3856,12 @@
     },
     {
       "id": "spital-maennedorf-9270d7c52aaa",
-      "slug": "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf",
+      "slug": "dipl-fisioterapista-fh-80-m-f-d-temporaneo-spital-mannedorf-mannedorf",
       "slugByLocale": {
-        "it": "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf",
-        "en": "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf-mannedorf",
+        "it": "dipl-fisioterapista-fh-80-m-f-d-temporaneo-spital-mannedorf-mannedorf",
+        "en": "dipl-physiotherapist-fh-80-m-f-d-temporary-spital-mannedorf-mannedorf",
         "de": "dipl-physiotherapeut-fh-80-m-w-d-01-01-bis-31-07-2027-spital-maennedorf-ch",
-        "fr": "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf-mannedorf"
+        "fr": "dipl-physiotherapeute-fh-80-h-f-d-temporaire-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
       "companyKey": "spital-maennedorf",
@@ -3910,15 +3910,24 @@
       "pensum": "80%",
       "previousSlugs": [
         "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-maennedorf-ch",
-        "dipl-physiotherapeut-fh-80-m-w-d-01-01-bis-31-07-2027-spital-maennedorf-ch"
+        "dipl-physiotherapeut-fh-80-m-w-d-01-01-bis-31-07-2027-spital-maennedorf-ch",
+        "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf",
+        "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf-mannedorf"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-maennedorf-ch",
-          "dipl-physiotherapeut-fh-80-m-w-d-01-01-bis-31-07-2027-spital-maennedorf-ch"
+          "dipl-physiotherapeut-fh-80-m-w-d-01-01-bis-31-07-2027-spital-maennedorf-ch",
+          "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf"
         ],
         "de": [
           "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-maennedorf-ch"
+        ],
+        "en": [
+          "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf-mannedorf"
+        ],
+        "fr": [
+          "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf-mannedorf"
         ]
       },
       "firstSeenAt": "2026-11-25T09:22:43.697Z",

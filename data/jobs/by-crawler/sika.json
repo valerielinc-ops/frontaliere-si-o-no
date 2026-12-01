@@ -3244,9 +3244,9 @@
       "slug": "leiter-logistik-sika-arbon",
       "slugByLocale": {
         "it": "leiter-logistik-sika-arbon",
-        "en": "leiter-logistik-sika-ch",
+        "en": "head-of-logistics-sika-arbon-thurgau",
         "de": "leiter-logistik-sika-ch",
-        "fr": "leiter-logistik-sika-ch"
+        "fr": "chef-de-la-logistique-sika-arbon-thurgau"
       },
       "company": "Sika",
       "companyKey": "sika",
@@ -3295,6 +3295,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "leiter-logistik-sika-ch"
+        ],
+        "en": [
+          "leiter-logistik-sika-ch"
+        ],
+        "fr": [
           "leiter-logistik-sika-ch"
         ]
       },

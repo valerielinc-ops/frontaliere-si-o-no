@@ -26720,9 +26720,9 @@
     },
     {
       "id": "bkw-f78891bdec32",
-      "slug": "installatore-trice-elettrico-a-in-netzelektriker-in-alle-bkw-zweisimmen",
+      "slug": "elettricista-installatore-trice-elettricista-di-rete-tutte-le-persone-bkw-zweisimmen",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-netzelektriker-in-alle-bkw-zweisimmen",
+        "it": "elettricista-installatore-trice-elettricista-di-rete-tutte-le-persone-bkw-zweisimmen",
         "en": "electrical-installer-network-electrician-all-genders-bkw-zweisimmen",
         "de": "elektroinstallateur-in-netzelektriker-in-alle-bkw-ch",
         "fr": "installateur-rice-electricien-ne-electricien-ne-de-reseau-toutes-et-tous-bkw-zweisimmen"
@@ -26770,11 +26770,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "elektroinstallateur-in-netzelektriker-in-alle-bkw-ch"
+        "elektroinstallateur-in-netzelektriker-in-alle-bkw-ch",
+        "installatore-trice-elettrico-a-in-netzelektriker-in-alle-bkw-zweisimmen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-netzelektriker-in-alle-bkw-ch"
+          "elektroinstallateur-in-netzelektriker-in-alle-bkw-ch",
+          "installatore-trice-elettrico-a-in-netzelektriker-in-alle-bkw-zweisimmen"
         ],
         "en": [
           "elektroinstallateur-in-netzelektriker-in-alle-bkw-ch"
@@ -26890,7 +26892,7 @@
       "slugByLocale": {
         "it": "recruiters-tutti-bkw-bern",
         "en": "recruiters-all-bkw-bern",
-        "de": "recruiter-alle-bkw-ch",
+        "de": "recruiter-alle-bkw-bern",
         "fr": "recruters-tous-bkw-bern"
       },
       "company": "BKW",
@@ -26946,6 +26948,9 @@
           "recruiter-alle-bkw-ch"
         ],
         "fr": [
+          "recruiter-alle-bkw-ch"
+        ],
+        "de": [
           "recruiter-alle-bkw-ch"
         ]
       },

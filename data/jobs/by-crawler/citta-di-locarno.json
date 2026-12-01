@@ -8,9 +8,9 @@
       "slug": "capo-sezione-i-eventi-e-turismo-80-100-locarno",
       "slugByLocale": {
         "it": "capo-sezione-i-eventi-e-turismo-80-100-locarno",
-        "en": "capo-sezione-i-eventi-e-turismo-80-100-locarno",
-        "de": "capo-sezione-i-eventi-e-turismo-80-100-locarno",
-        "fr": "capo-sezione-i-eventi-e-turismo-80-100-locarno"
+        "en": "chapter-i-events-and-tourism-80-100-citta-di-locarno-locarno",
+        "de": "kapitel-i-veranstaltungen-und-tourismus-80-100-citta-di-locarno-locarno",
+        "fr": "chapitre-i-evenements-et-tourisme-80-100-citta-di-locarno-locarno"
       },
       "company": "Città di Locarno",
       "companyKey": "citta-di-locarno",
@@ -68,7 +68,21 @@
           "maxValue": 75000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "capo-sezione-i-eventi-e-turismo-80-100-locarno"
+        ],
+        "de": [
+          "capo-sezione-i-eventi-e-turismo-80-100-locarno"
+        ],
+        "fr": [
+          "capo-sezione-i-eventi-e-turismo-80-100-locarno"
+        ]
+      },
+      "previousSlugs": [
+        "capo-sezione-i-eventi-e-turismo-80-100-locarno"
+      ]
     },
     {
       "id": "citta-di-locarno-operaio-ii-pompiere-segnaletica-100-locarno",

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "suchtfachstelle-zuerich-145c3bc68404",
-      "slug": "psychologie-praktikum-60-suchtfachstelle-zurich-zurich",
+      "slug": "stage-di-psicologia-60-suchtfachstelle-zurich-zurich",
       "slugByLocale": {
-        "it": "psychologie-praktikum-60-suchtfachstelle-zurich-zurich",
-        "en": "psychologie-praktikum-60-suchtfachstelle-zurich-zurich",
+        "it": "stage-di-psicologia-60-suchtfachstelle-zurich-zurich",
+        "en": "psychology-internship-60-suchtfachstelle-zurich-zurich",
         "de": "psychologie-praktikum-60-suchtfachstelle-zuerich",
-        "fr": "psychologie-praktikum-60-suchtfachstelle-zurich-zurich"
+        "fr": "stage-en-psychologie-60-suchtfachstelle-zurich-zurich"
       },
       "company": "Suchtfachstelle Zürich",
       "companyKey": "suchtfachstelle-zuerich",
@@ -55,11 +55,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "psychologie-praktikum-60-suchtfachstelle-zuerich"
+        "psychologie-praktikum-60-suchtfachstelle-zuerich",
+        "psychologie-praktikum-60-suchtfachstelle-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "psychologie-praktikum-60-suchtfachstelle-zuerich"
+          "psychologie-praktikum-60-suchtfachstelle-zuerich",
+          "psychologie-praktikum-60-suchtfachstelle-zurich-zurich"
+        ],
+        "en": [
+          "psychologie-praktikum-60-suchtfachstelle-zurich-zurich"
+        ],
+        "fr": [
+          "psychologie-praktikum-60-suchtfachstelle-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-11-27T21:37:25.782Z",

@@ -662,12 +662,12 @@
     },
     {
       "id": "kispi-sg-ea1a5007f5f0",
-      "slug": "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen",
+      "slug": "assistente-medico-mpa-30-ostschweizer-kinderspital-st-gallen",
       "slugByLocale": {
-        "it": "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen",
-        "en": "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen",
-        "de": "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen",
-        "fr": "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
+        "it": "assistente-medico-mpa-30-ostschweizer-kinderspital-st-gallen",
+        "en": "medical-practice-assistant-mpa-30-ostschweizer-kinderspital-st-gallen",
+        "de": "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen",
+        "fr": "assistant-a-la-pratique-medicale-mpa-30-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
       "companyKey": "kispi-sg",
@@ -711,11 +711,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen"
+        "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen",
+        "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen",
+          "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
+        ],
+        "en": [
+          "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
+        ],
+        "de": [
           "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen"
+        ],
+        "fr": [
+          "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
         ]
       },
       "firstSeenAt": "2026-06-11T11:20:38.290Z",

@@ -5321,12 +5321,12 @@
     },
     {
       "id": "epfl-91ecca369507",
-      "slug": "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne",
+      "slug": "consulente-legale-senior-per-la-privacy-e-i-dati-sensibili-nella-ricerca-umana-epfl-lausanne",
       "slugByLocale": {
         "en": "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne",
-        "it": "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne",
-        "de": "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne",
-        "fr": "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne"
+        "it": "consulente-legale-senior-per-la-privacy-e-i-dati-sensibili-nella-ricerca-umana-epfl-lausanne",
+        "de": "senior-counsel-fur-recht-und-datenschutz-bei-sensiblen-daten-in-der-humanforschung-epfl-lausanne",
+        "fr": "conseiller-juridique-senior-en-droit-et-protection-des-donnees-sensibles-en-recherche-impliquant-des-etres-humains-epfl"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -5389,16 +5389,30 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:43:13.632Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne"
+        ],
+        "de": [
+          "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne"
+        ],
+        "fr": [
+          "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne"
+      ]
     },
     {
       "id": "epfl-96edc4555e08",
-      "slug": "computer-vision-engineer-ground-truth-trajectory-reconstruction-for-in-orbit-capture",
+      "slug": "computer-vision-engineer-ricostruzione-della-traiettoria-della-verita-terrestre-per-la-dimostrazione-della-cattura-in",
       "slugByLocale": {
         "en": "computer-vision-engineer-ground-truth-trajectory-reconstruction-for-in-orbit-capture",
-        "it": "computer-vision-engineer-ground-truth-trajectory-reconstruction-for-in-orbit-capture",
-        "de": "computer-vision-engineer-ground-truth-trajectory-reconstruction-for-in-orbit-capture",
-        "fr": "computer-vision-engineer-ground-truth-trajectory-reconstruction-for-in-orbit-capture"
+        "it": "computer-vision-engineer-ricostruzione-della-traiettoria-della-verita-terrestre-per-la-dimostrazione-della-cattura-in",
+        "de": "computer-vision-engineer-grundwahrheits-trajektorien-rekonstruktion-fur-in-orbit-capture-epfl-lausanne",
+        "fr": "ingenieur-de-vision-informatique-reconstruction-de-trajectoires-de-verite-terrestre-pour-la-demonstration-de-capture-en"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -5461,7 +5475,21 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:43:13.010Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "computer-vision-engineer-ground-truth-trajectory-reconstruction-for-in-orbit-capture"
+        ],
+        "de": [
+          "computer-vision-engineer-ground-truth-trajectory-reconstruction-for-in-orbit-capture"
+        ],
+        "fr": [
+          "computer-vision-engineer-ground-truth-trajectory-reconstruction-for-in-orbit-capture"
+        ]
+      },
+      "previousSlugs": [
+        "computer-vision-engineer-ground-truth-trajectory-reconstruction-for-in-orbit-capture"
+      ]
     },
     {
       "id": "epfl-47237d4bbcfe",
@@ -6070,12 +6098,12 @@
     },
     {
       "id": "epfl-5272fbcfa60a",
-      "slug": "postdoctoral-research-fellow-in-crystal-growth-process-monitoring-and-modelling-epfl",
+      "slug": "ricercatore-post-dottorato-nel-monitoraggio-e-nella-modellazione-dei-processi-di-crescita-dei-cristalli-epfl-neuchatel",
       "slugByLocale": {
         "en": "postdoctoral-research-fellow-in-crystal-growth-process-monitoring-and-modelling-epfl",
-        "it": "postdoctoral-research-fellow-in-crystal-growth-process-monitoring-and-modelling-epfl",
-        "de": "postdoctoral-research-fellow-in-crystal-growth-process-monitoring-and-modelling-epfl",
-        "fr": "postdoctoral-research-fellow-in-crystal-growth-process-monitoring-and-modelling-epfl"
+        "it": "ricercatore-post-dottorato-nel-monitoraggio-e-nella-modellazione-dei-processi-di-crescita-dei-cristalli-epfl-neuchatel",
+        "de": "postdoktorand-in-fur-die-uberwachung-und-modellierung-von-kristallwachstumsprozessen-epfl-neuchatel",
+        "fr": "chercheur-postdoctoral-en-suivi-et-modelisation-des-procedes-de-croissance-cristalline-epfl-neuchatel"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6138,7 +6166,21 @@
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:43:07.912Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-research-fellow-in-crystal-growth-process-monitoring-and-modelling-epfl"
+        ],
+        "de": [
+          "postdoctoral-research-fellow-in-crystal-growth-process-monitoring-and-modelling-epfl"
+        ],
+        "fr": [
+          "postdoctoral-research-fellow-in-crystal-growth-process-monitoring-and-modelling-epfl"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-research-fellow-in-crystal-growth-process-monitoring-and-modelling-epfl"
+      ]
     },
     {
       "id": "epfl-f38f7d9021a7",
@@ -6300,12 +6342,12 @@
     },
     {
       "id": "epfl-8e5da431892f",
-      "slug": "coordinateur-rice-du-programme-d-adaptation-des-campus-aux-changements-climatiques-ac-epfl",
+      "slug": "coordinatore-del-programma-di-adattamento-del-campus-di-cambiamento-climatico-ac3-epfl-lausanne",
       "slugByLocale": {
         "fr": "coordinateur-rice-du-programme-d-adaptation-des-campus-aux-changements-climatiques-ac-epfl",
-        "it": "coordinateur-rice-du-programme-d-adaptation-des-campus-aux-changements-climatiques-ac-epfl",
-        "en": "coordinateur-rice-du-programme-d-adaptation-des-campus-aux-changements-climatiques-ac-epfl",
-        "de": "coordinateur-rice-du-programme-d-adaptation-des-campus-aux-changements-climatiques-ac-epfl"
+        "it": "coordinatore-del-programma-di-adattamento-del-campus-di-cambiamento-climatico-ac3-epfl-lausanne",
+        "en": "coordinator-of-the-climate-change-campus-adaptation-program-ac3-epfl-lausanne",
+        "de": "koordinator-des-climate-change-campus-adaptation-program-ac3-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6368,16 +6410,30 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:43:06.017Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "coordinateur-rice-du-programme-d-adaptation-des-campus-aux-changements-climatiques-ac-epfl"
+        ],
+        "en": [
+          "coordinateur-rice-du-programme-d-adaptation-des-campus-aux-changements-climatiques-ac-epfl"
+        ],
+        "de": [
+          "coordinateur-rice-du-programme-d-adaptation-des-campus-aux-changements-climatiques-ac-epfl"
+        ]
+      },
+      "previousSlugs": [
+        "coordinateur-rice-du-programme-d-adaptation-des-campus-aux-changements-climatiques-ac-epfl"
+      ]
     },
     {
       "id": "epfl-ebafbe6bf404",
-      "slug": "postdoctoral-position-in-molecular-and-circuit-neuroscience-mitochondrial-mechanisms-of",
+      "slug": "posizione-post-dottorale-in-neuroscienze-molecolari-e-circuiti-meccanismi-mitocondriali-dell-ansia-epfl-lausanne",
       "slugByLocale": {
         "en": "postdoctoral-position-in-molecular-and-circuit-neuroscience-mitochondrial-mechanisms-of",
-        "it": "postdoctoral-position-in-molecular-and-circuit-neuroscience-mitochondrial-mechanisms-of",
-        "de": "postdoctoral-position-in-molecular-and-circuit-neuroscience-mitochondrial-mechanisms-of",
-        "fr": "postdoctoral-position-in-molecular-and-circuit-neuroscience-mitochondrial-mechanisms-of"
+        "it": "posizione-post-dottorale-in-neuroscienze-molecolari-e-circuiti-meccanismi-mitocondriali-dell-ansia-epfl-lausanne",
+        "de": "postdoc-position-in-der-molekularen-und-circuit-neuroscience-mitochondriale-mechanismen-der-angst-epfl-lausanne",
+        "fr": "position-postdoctorale-dans-les-neurosciences-moleculaires-et-de-circuit-mecanismes-mitochondriaux-d-anxiete-epfl"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6440,7 +6496,21 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:43:05.376Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-in-molecular-and-circuit-neuroscience-mitochondrial-mechanisms-of"
+        ],
+        "de": [
+          "postdoctoral-position-in-molecular-and-circuit-neuroscience-mitochondrial-mechanisms-of"
+        ],
+        "fr": [
+          "postdoctoral-position-in-molecular-and-circuit-neuroscience-mitochondrial-mechanisms-of"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-in-molecular-and-circuit-neuroscience-mitochondrial-mechanisms-of"
+      ]
     },
     {
       "id": "epfl-e2f4bbba6971",

@@ -5,10 +5,10 @@
   "jobs": [
     {
       "id": "clinique-cic-75c5d5bcfec6",
-      "slug": "infirmier-ere-clinique-cic-clarens",
+      "slug": "infermiera-clinique-cic-saxon-clarens-clarens",
       "slugByLocale": {
         "fr": "infirmier-ere-clinique-cic-clarens",
-        "it": "infirmier-ere-clinique-cic-clarens",
+        "it": "infermiera-clinique-cic-saxon-clarens-clarens",
         "en": "infirmier-ere-clinique-cic-clarens",
         "de": "infirmier-ere-clinique-cic-clarens"
       },
@@ -78,7 +78,8 @@
       "firstSeenAt": "2026-07-10T10:50:11.262Z",
       "previousSlugsByLocale": {
         "it": [
-          "infirmier-ere-clinique-cic-clarens-2"
+          "infirmier-ere-clinique-cic-clarens-2",
+          "infirmier-ere-clinique-cic-clarens"
         ],
         "en": [
           "infirmier-ere-clinique-cic-clarens-2"
@@ -88,7 +89,8 @@
         ]
       },
       "previousSlugs": [
-        "infirmier-ere-clinique-cic-clarens-2"
+        "infirmier-ere-clinique-cic-clarens-2",
+        "infirmier-ere-clinique-cic-clarens"
       ],
       "previousSlugCantonByLocale": {
         "it": {
@@ -104,12 +106,12 @@
     },
     {
       "id": "clinique-cic-8152519953b2",
-      "slug": "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens",
+      "slug": "manager-qualita-sicurezza-dei-pazienti-hpci-anq-m-f-100-clinique-cic-saxon-clarens-clarens",
       "slugByLocale": {
         "fr": "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens",
-        "it": "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens",
-        "en": "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens",
-        "de": "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
+        "it": "manager-qualita-sicurezza-dei-pazienti-hpci-anq-m-f-100-clinique-cic-saxon-clarens-clarens",
+        "en": "quality-patient-safety-manager-hpci-anq-m-f-100-clinique-cic-saxon-clarens-clarens",
+        "de": "manager-in-fur-qualitat-patientensicherheit-hpci-anq-m-w-100-clinique-cic-saxon-clarens-clarens"
       },
       "company": "Clinique CIC (Saxon & Clarens)",
       "companyKey": "clinique-cic",
@@ -174,16 +176,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:31:49.226Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:31:49.226Z"
+      "firstSeenAt": "2026-11-28T21:31:49.226Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
+        ],
+        "en": [
+          "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
+        ],
+        "de": [
+          "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
+        ]
+      },
+      "previousSlugs": [
+        "manager-qualite-securite-des-patients-hpci-anq-h-f-100-clinique-cic-clarens"
+      ]
     },
     {
       "id": "clinique-cic-c4f347affb5d",
-      "slug": "responsable-du-service-des-soins-de-clarens-et-des-centres-medicaux-h-f-100-clinique-cic",
+      "slug": "responsabile-del-servizio-di-assistenza-di-clarens-e-dei-centri-medici-m-f-100-clinique-cic-saxon-clarens-clarens",
       "slugByLocale": {
         "fr": "responsable-du-service-des-soins-de-clarens-et-des-centres-medicaux-h-f-100-clinique-cic",
-        "it": "responsable-du-service-des-soins-de-clarens-et-des-centres-medicaux-h-f-100-clinique-cic",
-        "en": "responsable-du-service-des-soins-de-clarens-et-des-centres-medicaux-h-f-100-clinique-cic",
-        "de": "responsable-du-service-des-soins-de-clarens-et-des-centres-medicaux-h-f-100-clinique-cic"
+        "it": "responsabile-del-servizio-di-assistenza-di-clarens-e-dei-centri-medici-m-f-100-clinique-cic-saxon-clarens-clarens",
+        "en": "head-of-nursing-services-at-clarens-and-the-medical-centers-m-f-100-clinique-cic-saxon-clarens-clarens",
+        "de": "leitung-des-pflegedienstes-von-clarens-und-der-medizinischen-zentren-m-w-100-clinique-cic-saxon-clarens-clarens"
       },
       "company": "Clinique CIC (Saxon & Clarens)",
       "companyKey": "clinique-cic",
@@ -248,7 +264,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:31:47.490Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:31:47.490Z"
+      "firstSeenAt": "2026-11-28T21:31:47.490Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-du-service-des-soins-de-clarens-et-des-centres-medicaux-h-f-100-clinique-cic"
+        ],
+        "en": [
+          "responsable-du-service-des-soins-de-clarens-et-des-centres-medicaux-h-f-100-clinique-cic"
+        ],
+        "de": [
+          "responsable-du-service-des-soins-de-clarens-et-des-centres-medicaux-h-f-100-clinique-cic"
+        ]
+      },
+      "previousSlugs": [
+        "responsable-du-service-des-soins-de-clarens-et-des-centres-medicaux-h-f-100-clinique-cic"
+      ]
     }
   ]
 }

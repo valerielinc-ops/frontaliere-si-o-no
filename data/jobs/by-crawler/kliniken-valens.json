@@ -8165,12 +8165,12 @@
     },
     {
       "id": "kliniken-valens-e880283f8abb",
-      "slug": "fachkraft-hauswirtschaft-60-100-m-w-a-kliniken-valens-valens",
+      "slug": "specialita-di-pulizia-60-100-m-f-a-kliniken-valens-valens",
       "slugByLocale": {
-        "it": "fachkraft-hauswirtschaft-60-100-m-w-a-kliniken-valens-valens",
-        "en": "fachkraft-hauswirtschaft-60-100-m-w-a-kliniken-valens-valens",
+        "it": "specialita-di-pulizia-60-100-m-f-a-kliniken-valens-valens",
+        "en": "specialist-housekeeping-60-100-m-f-a-kliniken-valens-valens",
         "de": "fachkraft-hauswirtschaft-60-100-m-w-a-kliniken-valens-valens",
-        "fr": "fachkraft-hauswirtschaft-60-100-m-w-a-kliniken-valens-valens"
+        "fr": "menage-specialise-60-100-m-f-a-kliniken-valens-valens"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8230,7 +8230,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:31:15.875Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:42:56.472Z"
+      "firstSeenAt": "2026-11-28T09:42:56.472Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachkraft-hauswirtschaft-60-100-m-w-a-kliniken-valens-valens"
+        ],
+        "en": [
+          "fachkraft-hauswirtschaft-60-100-m-w-a-kliniken-valens-valens"
+        ],
+        "fr": [
+          "fachkraft-hauswirtschaft-60-100-m-w-a-kliniken-valens-valens"
+        ]
+      },
+      "previousSlugs": [
+        "fachkraft-hauswirtschaft-60-100-m-w-a-kliniken-valens-valens"
+      ]
     },
     {
       "id": "kliniken-valens-6e53ccd44bcb",
@@ -8320,9 +8334,9 @@
       "slug": "oberarztin-oberarzt-innere-medizin-e-o-physikalische-medizin-e-rehabilitation-von-vorteil-con-fahigkeitsausweis-psychosomatik-w-m-a-50-100-kliniken-valens-davos-clavadel",
       "slugByLocale": {
         "it": "oberarztin-oberarzt-innere-medizin-e-o-physikalische-medizin-e-rehabilitation-von-vorteil-con-fahigkeitsausweis-psychosomatik-w-m-a-50-100-kliniken-valens-davos-clavadel",
-        "en": "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von",
+        "en": "senior-physician-internal-medicine-and-or-physical-medicine-and-rehabilitation-advantageous-with-certificate-of-ability",
         "de": "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von",
-        "fr": "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
+        "fr": "medecin-principal-medecine-interne-et-ou-medecine-physique-et-readaptation-avantages-avec-certificat-de-capacite"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8371,6 +8385,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
+        ],
+        "en": [
+          "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
+        ],
+        "fr": [
           "oberarztin-oberarzt-innere-medizin-und-oder-physikalische-medizin-und-rehabilitation-von"
         ]
       },

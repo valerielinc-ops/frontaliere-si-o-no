@@ -8507,9 +8507,9 @@
       "slug": "mpa-o-fage-aufwachraum-med-diagnostik-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "it": "mpa-o-fage-aufwachraum-med-diagnostik-a-kantonsspital-baselland-ksbl-liestal",
-        "en": "mpa-oder-fage-aufwachraum-med-diagnostik-a-ksbl-liestal",
+        "en": "mpa-or-fage-recovery-room-med-diagnosis-a-kantonsspital-baselland-ksbl-liestal",
         "de": "mpa-oder-fage-aufwachraum-med-diagnostik-a-ksbl-liestal",
-        "fr": "mpa-oder-fage-aufwachraum-med-diagnostik-a-ksbl-liestal"
+        "fr": "salle-de-recuperation-mpa-ou-fage-med-diagnostic-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -8557,6 +8557,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "mpa-oder-fage-aufwachraum-med-diagnostik-a-ksbl-liestal"
+        ],
+        "en": [
+          "mpa-oder-fage-aufwachraum-med-diagnostik-a-ksbl-liestal"
+        ],
+        "fr": [
           "mpa-oder-fage-aufwachraum-med-diagnostik-a-ksbl-liestal"
         ]
       },

@@ -1882,12 +1882,12 @@
     },
     {
       "id": "swiss-re-d43dbc5ab6ba",
-      "slug": "strategy-initiatives-manager-group-underwriting-hybrid-m-f-x-d-80-100-swiss-re-ch",
+      "slug": "responsabile-delle-iniziative-strategiche-underwriting-di-gruppo-ibrido-m-f-x-d-80-100-swiss-re-zurich-ch",
       "slugByLocale": {
-        "it": "strategy-initiatives-manager-group-underwriting-hybrid-m-f-x-d-80-100-swiss-re-ch",
+        "it": "responsabile-delle-iniziative-strategiche-underwriting-di-gruppo-ibrido-m-f-x-d-80-100-swiss-re-zurich-ch",
         "en": "strategy-initiatives-manager-group-underwriting-hybrid-m-f-x-d-80-100-swiss-re-ch",
         "de": "strategy-initiatives-manager-group-underwriting-hybrid-m-f-x-d-80-100-swiss-re-ch",
-        "fr": "strategy-initiatives-manager-group-underwriting-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        "fr": "gestionnaire-des-initiatives-strategiques-souscription-de-groupe-hybrid-h-f-x-j-80-100-swiss-re-zurich-ch"
       },
       "company": "Swiss Re",
       "companyKey": "swiss-re",
@@ -1947,7 +1947,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:24:31.182Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T09:18:31.093Z"
+      "firstSeenAt": "2026-11-28T09:18:31.093Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "strategy-initiatives-manager-group-underwriting-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        ],
+        "fr": [
+          "strategy-initiatives-manager-group-underwriting-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        ]
+      },
+      "previousSlugs": [
+        "strategy-initiatives-manager-group-underwriting-hybrid-m-f-x-d-80-100-swiss-re-ch"
+      ]
     },
     {
       "id": "swiss-re-e25f9ba0a744",

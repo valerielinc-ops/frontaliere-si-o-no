@@ -5897,12 +5897,12 @@
     },
     {
       "id": "lups-f6bcc645f1c3",
-      "slug": "ergotherapeutin-m-w-d-60-90-luzerner-psychiatrie-lups-sursee",
+      "slug": "terapeuta-del-lavoro-m-f-d-60-90-luzerner-psychiatrie-lups-sursee",
       "slugByLocale": {
-        "it": "ergotherapeutin-m-w-d-60-90-luzerner-psychiatrie-lups-sursee",
-        "en": "ergotherapeutin-m-w-d-60-90-luzerner-psychiatrie-lups-sursee",
+        "it": "terapeuta-del-lavoro-m-f-d-60-90-luzerner-psychiatrie-lups-sursee",
+        "en": "occupational-therapist-m-f-d-60-90-luzerner-psychiatrie-lups-sursee",
         "de": "ergotherapeutin-m-w-d-60-90-lups-sursee",
-        "fr": "ergotherapeutin-m-w-d-60-90-luzerner-psychiatrie-lups-sursee"
+        "fr": "ergotherapeute-h-f-d-60-90-luzerner-psychiatrie-lups-sursee"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
       "companyKey": "lups",
@@ -5947,11 +5947,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ergotherapeutin-m-w-d-60-90-lups-sursee"
+        "ergotherapeutin-m-w-d-60-90-lups-sursee",
+        "ergotherapeutin-m-w-d-60-90-luzerner-psychiatrie-lups-sursee"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "ergotherapeutin-m-w-d-60-90-lups-sursee"
+          "ergotherapeutin-m-w-d-60-90-lups-sursee",
+          "ergotherapeutin-m-w-d-60-90-luzerner-psychiatrie-lups-sursee"
+        ],
+        "en": [
+          "ergotherapeutin-m-w-d-60-90-luzerner-psychiatrie-lups-sursee"
+        ],
+        "fr": [
+          "ergotherapeutin-m-w-d-60-90-luzerner-psychiatrie-lups-sursee"
         ]
       },
       "firstSeenAt": "2026-11-24T09:15:51.711Z",

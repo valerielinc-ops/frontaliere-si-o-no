@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "company-ekp38j",
-      "slug": "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
+      "slug": "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Mitarbeiter/-in Gebäudebetrieb",
       "location": "La Lécherette (VD)",
@@ -45,7 +45,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
+        "it": "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
         "en": "building-operations-employee-swiss-armed-forces-vtg-la-lecherette",
         "de": "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
         "fr": "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette"
@@ -57,7 +57,8 @@
       "streetAddress": "Route de l'Hongrin 20",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd"
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd",
+          "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
         ],
         "en": [
           "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
@@ -68,7 +69,8 @@
       },
       "previousSlugs": [
         "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd",
-        "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
+        "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
+        "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -859,7 +861,7 @@
     },
     {
       "id": "company-wclf35",
-      "slug": "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern-wclf35",
+      "slug": "specialista-in-ingegneria-elettrica-swiss-armed-forces-vtg-lavey-village",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Spezialist/-in Elektrotechnik",
       "location": "Lavey-Village (VD)",
@@ -899,10 +901,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern-wclf35",
-        "en": "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern-wclf35",
+        "it": "specialista-in-ingegneria-elettrica-swiss-armed-forces-vtg-lavey-village",
+        "en": "electrical-engineering-specialist-swiss-armed-forces-vtg-lavey-village",
         "de": "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-lavey-village",
-        "fr": "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern-wclf35"
+        "fr": "specialiste-en-genie-electrique-swiss-armed-forces-vtg-lavey-village"
       },
       "sourceLang": "de",
       "postalCode": "1892",
@@ -911,16 +913,19 @@
       "streetAddress": "Front-Bastionné",
       "previousSlugsByLocale": {
         "it": [
-          "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern"
+          "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern",
+          "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern-wclf35"
         ],
         "en": [
-          "electrical-engineering-specialist-swiss-armed-forces-vtg-bern-wclf35"
+          "electrical-engineering-specialist-swiss-armed-forces-vtg-bern-wclf35",
+          "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern-wclf35"
         ],
         "de": [
           "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern-wclf35"
         ],
         "fr": [
-          "specialiste-en-genie-electrique-swiss-armed-forces-vtg-bern-wclf35"
+          "specialiste-en-genie-electrique-swiss-armed-forces-vtg-bern-wclf35",
+          "spezialist-in-elektrotechnik-swiss-armed-forces-vtg-bern-wclf35"
         ]
       },
       "previousSlugs": [
@@ -1168,7 +1173,7 @@
     },
     {
       "id": "company-w2vfe6",
-      "slug": "chef-in-vorortlager-eschenbach-swiss-armed-forces-vtg-eschenbach-sg-w2vfe6",
+      "slug": "capo-del-campo-suburbano-eschenbach-swiss-armed-forces-vtg-eschenbach",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Chef/-in Vorortlager Eschenbach",
       "location": "Eschenbach (SG)",
@@ -1208,7 +1213,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "chef-in-vorortlager-eschenbach-swiss-armed-forces-vtg-eschenbach-sg-w2vfe6",
+        "it": "capo-del-campo-suburbano-eschenbach-swiss-armed-forces-vtg-eschenbach",
         "en": "head-of-suburban-camp-eschenbach-swiss-armed-forces-vtg-eschenbach-sg-w2vfe6",
         "de": "chef-in-vorortlager-eschenbach-swiss-armed-forces-vtg-eschenbach-sg-w2vfe6",
         "fr": "chef-du-camp-suburbain-d-eschenbach-swiss-armed-forces-vtg-eschenbach-sg-w2vfe6"
@@ -1220,7 +1225,8 @@
       "streetAddress": "Halden 1",
       "previousSlugsByLocale": {
         "it": [
-          "chef-in-vorortlager-eschenbach-swiss-armed-forces-vtg-eschenbach-sg"
+          "chef-in-vorortlager-eschenbach-swiss-armed-forces-vtg-eschenbach-sg",
+          "chef-in-vorortlager-eschenbach-swiss-armed-forces-vtg-eschenbach-sg-w2vfe6"
         ],
         "en": [
           "chef-in-vorortlager-eschenbach-swiss-armed-forces-vtg-eschenbach-sg-w2vfe6"
@@ -1254,7 +1260,7 @@
     },
     {
       "id": "company-litfg5",
-      "slug": "manager-senior-del-cambiamento-e-dei-rilasci-ict-swiss-armed-forces-vtg-bern",
+      "slug": "responsabile-senior-ict-della-gestione-delle-modifiche-e-dei-rilasci-swiss-armed-forces-vtg-bern",
       "company": "Swiss Armed Forces (VTG)",
       "title": "ICT-Change- und Release-Manager/-in Senior",
       "location": "Bern",
@@ -1294,8 +1300,8 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "manager-senior-del-cambiamento-e-dei-rilasci-ict-swiss-armed-forces-vtg-bern",
-        "en": "ict-change-und-release-manager-in-senior-swiss-armed-forces-vtg-bern-litfg5",
+        "it": "responsabile-senior-ict-della-gestione-delle-modifiche-e-dei-rilasci-swiss-armed-forces-vtg-bern",
+        "en": "manager-senior-del-cambiamento-e-dei-rilasci-ict-swiss-armed-forces-vtg-bern",
         "de": "ict-change-und-release-manager-in-senior-swiss-armed-forces-vtg-bern-litfg5",
         "fr": "manager-senior-du-changement-et-des-mises-en-production-ict-swiss-armed-forces-vtg-bern"
       },
@@ -1307,16 +1313,21 @@
       "previousSlugsByLocale": {
         "it": [
           "ict-change-und-release-manager-in-senior-swiss-armed-forces-vtg-bern",
-          "ict-change-e-release-manager-in-senior-swiss-armed-forces-vtg-bern-litfg5"
+          "ict-change-e-release-manager-in-senior-swiss-armed-forces-vtg-bern-litfg5",
+          "manager-senior-del-cambiamento-e-dei-rilasci-ict-swiss-armed-forces-vtg-bern"
         ],
         "fr": [
+          "ict-change-und-release-manager-in-senior-swiss-armed-forces-vtg-bern-litfg5"
+        ],
+        "en": [
           "ict-change-und-release-manager-in-senior-swiss-armed-forces-vtg-bern-litfg5"
         ]
       },
       "previousSlugs": [
         "ict-change-und-release-manager-in-senior-swiss-armed-forces-vtg-bern",
         "ict-change-e-release-manager-in-senior-swiss-armed-forces-vtg-bern-litfg5",
-        "ict-change-und-release-manager-in-senior-swiss-armed-forces-vtg-bern-litfg5"
+        "ict-change-und-release-manager-in-senior-swiss-armed-forces-vtg-bern-litfg5",
+        "manager-senior-del-cambiamento-e-dei-rilasci-ict-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -7627,7 +7638,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "apprendista-impiegato-a-di-commercio-afc-apprendistato-sportivo-apprendistato-musicale-swiss-armed-forces-vtg-bern",
+        "it": "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern",
         "en": "apprentice-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
         "de": "lernende-r-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
         "fr": "apprenti-e-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0"
@@ -7640,12 +7651,14 @@
       "previousSlugsByLocale": {
         "it": [
           "lernende-r-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern",
-          "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0"
+          "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
+          "apprendista-impiegato-a-di-commercio-afc-apprendistato-sportivo-apprendistato-musicale-swiss-armed-forces-vtg-bern"
         ]
       },
       "previousSlugs": [
         "lernende-r-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern",
-        "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0"
+        "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
+        "apprendista-impiegato-a-di-commercio-afc-apprendistato-sportivo-apprendistato-musicale-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -8138,7 +8151,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-grolley",
+        "it": "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern",
         "en": "3-apprentice-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-080n2e",
         "de": "3-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-080n2e",
         "fr": "3-apprenti-e-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-080n2e"
@@ -8147,12 +8160,14 @@
       "previousSlugsByLocale": {
         "it": [
           "3-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-          "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e"
+          "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e",
+          "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-grolley"
         ]
       },
       "previousSlugs": [
         "3-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-        "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e"
+        "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e",
+        "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-grolley"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -8295,7 +8310,7 @@
       "crawledAt": "2026-11-28T21:41:57.481Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-hinwil",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-hinwil",
         "en": "apprentice-skilled-person-woman-maintenance-efz-specialisation-in-domestic-service-confederazione-svizzera-hinwil",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-hinwil",
         "fr": "apprentis-qualifie-entretien-efz-specialisation-dans-le-service-domestique-confederazione-svizzera-hinwil"
@@ -8334,11 +8349,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-hinwil"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-hinwil"
       ],
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:41:57.481Z",
@@ -8516,7 +8533,7 @@
       "crawledAt": "2026-11-28T21:41:57.481Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-visp",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-visp",
         "en": "apprentice-skilled-person-woman-maintenance-efz-specialisation-in-domestic-service-confederazione-svizzera-visp",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-visp",
         "fr": "apprentis-qualifie-entretien-efz-specialisation-dans-le-service-domestique-confederazione-svizzera-visp"
@@ -8555,11 +8572,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-visp"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-visp"
       ],
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:41:57.481Z",
@@ -8816,7 +8835,7 @@
       "crawledAt": "2026-11-28T21:41:57.481Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-brugg",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-brugg",
         "en": "apprentice-skilled-person-woman-maintenance-efz-specialisation-in-domestic-service-confederazione-svizzera-brugg",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-brugg",
         "fr": "apprentis-qualifie-entretien-efz-specialisation-dans-le-service-domestique-confederazione-svizzera-brugg"
@@ -8855,11 +8874,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-brugg"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-brugg"
       ],
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:41:57.481Z",
@@ -8974,7 +8995,7 @@
       "crawledAt": "2026-11-28T21:41:57.481Z",
       "firstSeenAt": "2026-08-02T11:06:10.414Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-frauenfeld",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-frauenfeld",
         "en": "apprentice-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-063pew",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-frauenfeld",
         "fr": "apprenti-e-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-063pew"
@@ -9013,11 +9034,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-frauenfeld"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-frauenfeld"
       ],
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:41:57.481Z",
@@ -9410,7 +9433,7 @@
       "crawledAt": "2026-11-28T21:41:57.481Z",
       "firstSeenAt": "2026-07-06T22:33:40.684Z",
       "slugByLocale": {
-        "it": "esci-dalla-routine-diventa-un-ufficiale-professionista-swiss-armed-forces-vtg-bern",
+        "it": "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-svizzera-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort",
         "en": "get-out-of-the-routine-become-a-professional-officer-swiss-armed-forces-vtg-bern",
         "de": "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort",
         "fr": "sortir-de-la-routine-devenir-administrateur-swiss-armed-forces-vtg-bern"
@@ -9449,7 +9472,8 @@
         "it": [
           "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bellinzona",
           "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bern",
-          "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern"
+          "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern",
+          "esci-dalla-routine-diventa-un-ufficiale-professionista-swiss-armed-forces-vtg-bern"
         ],
         "en": [
           "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort"
@@ -9466,7 +9490,8 @@
         "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bellinzona",
         "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bern",
         "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort",
-        "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern"
+        "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern",
+        "esci-dalla-routine-diventa-un-ufficiale-professionista-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "estimated",
       "applyUrl": "https://jobs.admin.ch/offene-stellen/raus-aus-der-routine-werde-berufsoffizier-in/11516aeb-07f4-40d5-8100-2fc3b0452a9c",
@@ -12470,7 +12495,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "responsabile-di-sistema-istar-e-responsabile-di-progetto-swiss-armed-forces-vtg-bern",
+        "it": "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern",
         "en": "system-manager-istar-project-manager-swiss-armed-forces-vtg-bern",
         "de": "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll",
         "fr": "gestionnaire-de-systeme-istar-chef-fe-de-projet-swiss-armed-forces-vtg-bern"
@@ -12482,7 +12507,8 @@
       "streetAddress": "Guisanplatz 1",
       "previousSlugsByLocale": {
         "it": [
-          "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll"
+          "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll",
+          "responsabile-di-sistema-istar-e-responsabile-di-progetto-swiss-armed-forces-vtg-bern"
         ],
         "en": [
           "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll"
@@ -12492,7 +12518,8 @@
         ]
       },
       "previousSlugs": [
-        "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll"
+        "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll",
+        "responsabile-di-sistema-istar-e-responsabile-di-progetto-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "reported",
       "baseSalary": {
@@ -12712,7 +12739,7 @@
       "crawledAt": "2026-11-26T10:15:40.410Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-emmen",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-bern",
         "en": "apprentice-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-8pukbt",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-8pukbt",
         "fr": "apprenti-e-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-8pukbt"
@@ -12751,11 +12778,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-emmen"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-emmen"
       ],
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-26T10:15:40.410Z",
@@ -12882,7 +12911,7 @@
       "crawledAt": "2026-11-25T09:53:01.549Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-meiringen",
+        "it": "apprendista-automobil-fachmann-frau-cfc-specializzazione-personenwagen-confederazione-svizzera-meiringen",
         "en": "apprentice-automotive-specialist-efz-specialising-in-passenger-cars-confederazione-svizzera-meiringen",
         "de": "lernende-r-automobil-fachmann-frau-efz-fachrichtung-personenwagen-confederazione-meiringen",
         "fr": "apprentis-specialiste-de-l-automobile-efz-specialise-dans-les-voitures-particulieres-confederazione-svizzera-meiringen"
@@ -12918,12 +12947,14 @@
       "previousSlugsByLocale": {
         "it": [
           "apprendista-automobil-fachmann-frau-cfc-specializzazione-personenwagen-swiss-armed-forces-vtg-bern",
-          "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern"
+          "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern",
+          "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-meiringen"
         ]
       },
       "previousSlugs": [
         "apprendista-automobil-fachmann-frau-cfc-specializzazione-personenwagen-swiss-armed-forces-vtg-bern",
-        "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern"
+        "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern",
+        "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-meiringen"
       ],
       "postalCode": "3860",
       "streetAddress": "Militärflugplatz",
@@ -13725,7 +13756,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-romont",
+        "it": "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern",
         "en": "2-apprentice-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-n5fvuz",
         "de": "2-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-n5fvuz",
         "fr": "2-apprenti-e-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-n5fvuz"
@@ -13734,12 +13765,14 @@
       "previousSlugsByLocale": {
         "it": [
           "2-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-          "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz"
+          "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz",
+          "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-romont"
         ]
       },
       "previousSlugs": [
         "2-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-        "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz"
+        "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz",
+        "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-romont"
       ],
       "salarySource": "estimated",
       "baseSalary": {

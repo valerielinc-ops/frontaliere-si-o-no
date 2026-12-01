@@ -88,12 +88,12 @@
     },
     {
       "id": "recruitingapp-2677-9091ecfa79c7",
-      "slug": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch",
+      "slug": "responsabile-regionale-della-clientela-aziendale-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen",
       "slugByLocale": {
-        "de": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch",
-        "it": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch",
-        "en": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch",
-        "fr": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        "de": "regionenleiter-in-firmenkunden-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen",
+        "it": "responsabile-regionale-della-clientela-aziendale-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen",
+        "en": "regional-manager-corporate-clients-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen",
+        "fr": "responsable-regional-e-clientele-entreprises-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen"
       },
       "company": "E-Recruiting LLB-Gruppe Stellen",
       "companyKey": "recruitingapp-2677",
@@ -153,16 +153,33 @@
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:01:09.070Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        ],
+        "en": [
+          "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        ],
+        "de": [
+          "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        ],
+        "fr": [
+          "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        ]
+      },
+      "previousSlugs": [
+        "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+      ]
     },
     {
       "id": "recruitingapp-2677-b1e84cb2af91",
-      "slug": "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
+      "slug": "valutatore-trice-immobiliare-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
       "slugByLocale": {
         "de": "immobilienbewerter-in-recruitingapp-2677-ch",
-        "it": "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
-        "en": "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
-        "fr": "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
+        "it": "valutatore-trice-immobiliare-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
+        "en": "real-estate-valuer-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
+        "fr": "evaluateur-trice-immobilier-ere-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
       },
       "company": "E-Recruiting LLB-Gruppe Stellen",
       "companyKey": "recruitingapp-2677",
@@ -205,11 +222,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "immobilienbewerter-in-recruitingapp-2677-ch"
+        "immobilienbewerter-in-recruitingapp-2677-ch",
+        "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "immobilienbewerter-in-recruitingapp-2677-ch"
+          "immobilienbewerter-in-recruitingapp-2677-ch",
+          "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
+        ],
+        "en": [
+          "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
+        ],
+        "fr": [
+          "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
         ]
       },
       "firstSeenAt": "2026-11-25T21:21:34.826Z",

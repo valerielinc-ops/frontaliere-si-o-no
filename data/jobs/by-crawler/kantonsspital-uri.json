@@ -738,12 +738,12 @@
     },
     {
       "id": "kantonsspital-uri-06492fa47b72",
-      "slug": "oberarztin-oberarzt-anasthesie-60-100-w-m-d-kantonsspital-uri-altdorf",
+      "slug": "medico-senior-anestesia-medico-senior-60-100-m-f-d-kantonsspital-uri-altdorf",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-anasthesie-60-100-w-m-d-kantonsspital-uri-altdorf",
-        "it": "oberarztin-oberarzt-anasthesie-60-100-w-m-d-kantonsspital-uri-altdorf",
-        "en": "oberarztin-oberarzt-anasthesie-60-100-w-m-d-kantonsspital-uri-altdorf",
-        "fr": "oberarztin-oberarzt-anasthesie-60-100-w-m-d-kantonsspital-uri-altdorf"
+        "it": "medico-senior-anestesia-medico-senior-60-100-m-f-d-kantonsspital-uri-altdorf",
+        "en": "senior-physician-senior-physician-anesthesia-60-100-m-f-d-kantonsspital-uri-altdorf",
+        "fr": "medecin-principal-anesthesie-medecin-senior-60-100-h-f-d-kantonsspital-uri-altdorf"
       },
       "company": "Kantonsspital Uri",
       "companyKey": "kantonsspital-uri",
@@ -804,7 +804,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:35:03.621Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-anasthesie-60-100-w-m-d-kantonsspital-uri-altdorf"
+        ],
+        "en": [
+          "oberarztin-oberarzt-anasthesie-60-100-w-m-d-kantonsspital-uri-altdorf"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-anasthesie-60-100-w-m-d-kantonsspital-uri-altdorf"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-anasthesie-60-100-w-m-d-kantonsspital-uri-altdorf"
+      ]
     },
     {
       "id": "kantonsspital-uri-70088df38b48",
@@ -885,12 +899,12 @@
     },
     {
       "id": "kantonsspital-uri-dddb10f09ff4",
-      "slug": "collaboratore-trice-abwaschkuche-m-w-d-100-kantonsspital-uri-altdorf",
+      "slug": "lavastoviglie-m-f-d-al-100-kantonsspital-uri-altdorf",
       "slugByLocale": {
         "de": "mitarbeiter-in-abwaschkuche-w-m-d-100-kantonsspital-uri-altdorf",
-        "it": "collaboratore-trice-abwaschkuche-m-w-d-100-kantonsspital-uri-altdorf",
-        "en": "mitarbeiter-in-abwaschkuche-w-m-d-100-kantonsspital-uri-altdorf",
-        "fr": "mitarbeiter-in-abwaschkuche-w-m-d-100-kantonsspital-uri-altdorf"
+        "it": "lavastoviglie-m-f-d-al-100-kantonsspital-uri-altdorf",
+        "en": "staff-dishwasher-m-f-d-100-kantonsspital-uri-altdorf",
+        "fr": "lave-vaisselle-h-f-d-du-personnel-a-100-kantonsspital-uri-altdorf"
       },
       "company": "Kantonsspital Uri",
       "companyKey": "kantonsspital-uri",
@@ -936,10 +950,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mitarbeiter-in-abwaschkuche-w-m-d-100-kantonsspital-uri-altdorf"
+        "mitarbeiter-in-abwaschkuche-w-m-d-100-kantonsspital-uri-altdorf",
+        "collaboratore-trice-abwaschkuche-m-w-d-100-kantonsspital-uri-altdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-abwaschkuche-w-m-d-100-kantonsspital-uri-altdorf",
+          "collaboratore-trice-abwaschkuche-m-w-d-100-kantonsspital-uri-altdorf"
+        ],
+        "en": [
+          "mitarbeiter-in-abwaschkuche-w-m-d-100-kantonsspital-uri-altdorf"
+        ],
+        "fr": [
           "mitarbeiter-in-abwaschkuche-w-m-d-100-kantonsspital-uri-altdorf"
         ]
       },

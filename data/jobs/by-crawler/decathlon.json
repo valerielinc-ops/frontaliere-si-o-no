@@ -3110,9 +3110,9 @@
     },
     {
       "id": "decathlon-bd2249283dd4",
-      "slug": "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-zurich",
+      "slug": "leader-sportivo-temporaneo-consulente-commerciale-m-f-d-40-decathlon-zurich",
       "slugByLocale": {
-        "it": "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-zurich",
+        "it": "leader-sportivo-temporaneo-consulente-commerciale-m-f-d-40-decathlon-zurich",
         "en": "temporary-sport-leader-sales-advisor-m-f-d-40-decathlon-zurich",
         "de": "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-ch",
         "fr": "leader-sportif-temporaire-conseiller-en-ventes-h-f-d-40-decathlon-zurich"
@@ -3158,11 +3158,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
+        "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-ch",
+        "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
+          "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-ch",
+          "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-zurich"
         ],
         "en": [
           "befristet-sport-leader-verkaufsberater-m-w-d-40-decathlon-ch"
@@ -3270,10 +3272,10 @@
     },
     {
       "id": "decathlon-81ad692a7079",
-      "slug": "conseiller-ere-services-et-experiences-client-kundenservice-e-kundenerlebnis-decathlon-biel",
+      "slug": "consulente-servizi-ed-esperienze-del-cliente-servizio-clienti-ed-esperienza-del-cliente-decathlon-biel",
       "slugByLocale": {
         "de": "conseiller-ere-services-et-experiences-client-kundenservice-und-kundenerlebnis-decathlon",
-        "it": "conseiller-ere-services-et-experiences-client-kundenservice-e-kundenerlebnis-decathlon-biel",
+        "it": "consulente-servizi-ed-esperienze-del-cliente-servizio-clienti-ed-esperienza-del-cliente-decathlon-biel",
         "en": "conseiller-ere-services-et-experiences-client-kundenservice-und-kundenerlebnis-decathlon",
         "fr": "conseiller-ere-services-et-experiences-client-kundenservice-und-kundenerlebnis-decathlon"
       },
@@ -3322,11 +3324,13 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "conseiller-ere-services-et-experiences-client-kundenservice-und-kundenerlebnis-decathlon"
+          "conseiller-ere-services-et-experiences-client-kundenservice-und-kundenerlebnis-decathlon",
+          "conseiller-ere-services-et-experiences-client-kundenservice-e-kundenerlebnis-decathlon-biel"
         ]
       },
       "previousSlugs": [
-        "conseiller-ere-services-et-experiences-client-kundenservice-und-kundenerlebnis-decathlon"
+        "conseiller-ere-services-et-experiences-client-kundenservice-und-kundenerlebnis-decathlon",
+        "conseiller-ere-services-et-experiences-client-kundenservice-e-kundenerlebnis-decathlon-biel"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,

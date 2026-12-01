@@ -13217,9 +13217,9 @@
     },
     {
       "id": "spital-thurgau-9b9322ec7637",
-      "slug": "oberarzt-arztin-therapeutische-r-responsabile-spital-thurgau-stgag-munsterlingen",
+      "slug": "medico-senior-direttore-terapeutico-spital-thurgau-stgag-munsterlingen",
       "slugByLocale": {
-        "it": "oberarzt-arztin-therapeutische-r-responsabile-spital-thurgau-stgag-munsterlingen",
+        "it": "medico-senior-direttore-terapeutico-spital-thurgau-stgag-munsterlingen",
         "en": "senior-physician-therapeutic-director-spital-thurgau-stgag-munsterlingen",
         "de": "oberarzt-arztin-therapeutische-r-leiter-in-stgag-ch",
         "fr": "medecin-principal-directeur-therapeutique-spital-thurgau-stgag-munsterlingen"
@@ -13268,11 +13268,13 @@
       "department": "Ärztliches Personal",
       "contractDuration": "permanent",
       "previousSlugs": [
-        "oberarzt-arztin-therapeutische-r-leiter-in-stgag-ch"
+        "oberarzt-arztin-therapeutische-r-leiter-in-stgag-ch",
+        "oberarzt-arztin-therapeutische-r-responsabile-spital-thurgau-stgag-munsterlingen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "oberarzt-arztin-therapeutische-r-leiter-in-stgag-ch"
+          "oberarzt-arztin-therapeutische-r-leiter-in-stgag-ch",
+          "oberarzt-arztin-therapeutische-r-responsabile-spital-thurgau-stgag-munsterlingen"
         ],
         "en": [
           "oberarzt-arztin-therapeutische-r-leiter-in-stgag-ch"
@@ -13387,12 +13389,12 @@
     },
     {
       "id": "spital-thurgau-f6a22c60aa3d",
-      "slug": "collaboratore-trice-in-pflege-spital-thurgau-stgag-kantonsspital-frauenfeld",
+      "slug": "addetto-a-all-assistenza-spital-thurgau-stgag-kantonsspital-frauenfeld",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-pflege-spital-thurgau-stgag-kantonsspital-frauenfeld",
-        "en": "mitarbeiter-in-pflege-spital-thurgau-stgag-kantonsspital-frauenfeld",
+        "it": "addetto-a-all-assistenza-spital-thurgau-stgag-kantonsspital-frauenfeld",
+        "en": "nursing-staff-member-spital-thurgau-stgag-kantonsspital-frauenfeld",
         "de": "mitarbeiter-in-pflege-stgag-ch",
-        "fr": "mitarbeiter-in-pflege-spital-thurgau-stgag-kantonsspital-frauenfeld"
+        "fr": "collaborateur-trice-en-soins-spital-thurgau-stgag-kantonsspital-frauenfeld"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -13438,11 +13440,20 @@
       "department": "Pflege (inkl. Hebamme)",
       "contractDuration": "permanent",
       "previousSlugs": [
-        "mitarbeiter-in-pflege-stgag-ch"
+        "mitarbeiter-in-pflege-stgag-ch",
+        "collaboratore-trice-in-pflege-spital-thurgau-stgag-kantonsspital-frauenfeld",
+        "mitarbeiter-in-pflege-spital-thurgau-stgag-kantonsspital-frauenfeld"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-pflege-stgag-ch"
+          "mitarbeiter-in-pflege-stgag-ch",
+          "collaboratore-trice-in-pflege-spital-thurgau-stgag-kantonsspital-frauenfeld"
+        ],
+        "en": [
+          "mitarbeiter-in-pflege-spital-thurgau-stgag-kantonsspital-frauenfeld"
+        ],
+        "fr": [
+          "mitarbeiter-in-pflege-spital-thurgau-stgag-kantonsspital-frauenfeld"
         ]
       },
       "firstSeenAt": "2026-11-26T21:18:41.575Z",

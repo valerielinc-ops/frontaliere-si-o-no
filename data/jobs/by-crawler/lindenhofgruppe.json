@@ -2567,9 +2567,9 @@
     },
     {
       "id": "lindenhofgruppe-81b9f163858a",
-      "slug": "dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital",
+      "slug": "infermiere-a-diplomato-a-sss-sup-con-funzione-aggiuntiva-di-formatore-trice-professionale-lindenhofgruppe",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital",
+        "it": "infermiere-a-diplomato-a-sss-sup-con-funzione-aggiuntiva-di-formatore-trice-professionale-lindenhofgruppe",
         "en": "qualified-nurse-hf-fh-with-additional-role-as-a-job-profiler-lindenhofgruppe-sonnenhofspital",
         "de": "dipl-pflegefachfrau-mann-hf-fh-mit-zusatzfunktion-berufsbilder-in-lindenhofgruppe-ch",
         "fr": "infirmier-ere-diplome-e-es-hes-avec-fonction-supplementaire-de-formateur-trice-professionnel-le-lindenhofgruppe"
@@ -2616,11 +2616,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-fh-mit-zusatzfunktion-berufsbilder-in-lindenhofgruppe-ch"
+        "dipl-pflegefachfrau-mann-hf-fh-mit-zusatzfunktion-berufsbilder-in-lindenhofgruppe-ch",
+        "dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-hf-fh-mit-zusatzfunktion-berufsbilder-in-lindenhofgruppe-ch"
+          "dipl-pflegefachfrau-mann-hf-fh-mit-zusatzfunktion-berufsbilder-in-lindenhofgruppe-ch",
+          "dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital"
         ],
         "en": [
           "dipl-pflegefachfrau-mann-hf-fh-mit-zusatzfunktion-berufsbilder-in-lindenhofgruppe-ch"
@@ -2733,12 +2735,12 @@
     },
     {
       "id": "lindenhofgruppe-a4aa6d37edea",
-      "slug": "techn-sterilisationsassistent-in-o-mediziniproduktetechnologe-login-cfc-sonnenhofspital-lindenhofgruppe-sonnenhofspital",
+      "slug": "assistente-tecnico-a-di-sterilizzazione-o-tecnologo-a-di-dispositivi-medici-afc-sonnenhofspital-lindenhofgruppe",
       "slugByLocale": {
-        "it": "techn-sterilisationsassistent-in-o-mediziniproduktetechnologe-login-cfc-sonnenhofspital-lindenhofgruppe-sonnenhofspital",
-        "en": "techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital",
+        "it": "assistente-tecnico-a-di-sterilizzazione-o-tecnologo-a-di-dispositivi-medici-afc-sonnenhofspital-lindenhofgruppe",
+        "en": "technical-sterilization-assistant-or-medical-device-technologist-efz-sonnenhofspital-lindenhofgruppe-sonnenhofspital",
         "de": "techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital",
-        "fr": "techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital"
+        "fr": "assistant-e-technique-en-sterilisation-ou-technologue-en-dispositifs-medicaux-cfc-sonnenhofspital-lindenhofgruppe"
       },
       "company": "Lindenhofgruppe",
       "companyKey": "lindenhofgruppe",
@@ -2784,11 +2786,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital",
+          "techn-sterilisationsassistent-in-o-mediziniproduktetechnologe-login-cfc-sonnenhofspital-lindenhofgruppe-sonnenhofspital"
+        ],
+        "en": [
+          "techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital"
+        ],
+        "fr": [
           "techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital"
         ]
       },
       "previousSlugs": [
-        "techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital"
+        "techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital",
+        "techn-sterilisationsassistent-in-o-mediziniproduktetechnologe-login-cfc-sonnenhofspital-lindenhofgruppe-sonnenhofspital"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

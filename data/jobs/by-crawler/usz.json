@@ -16956,7 +16956,7 @@
       "slugByLocale": {
         "it": "responsabile-della-formazione-mttb-80-100-universitatsspital-zurich-usz-zurich",
         "en": "head-of-education-care-mttb-80-100-universitatsspital-zurich-usz-zurich",
-        "de": "leitung-bildung-pflege-amp-mttb-80-100-usz-ch",
+        "de": "leitung-bildung-pflege-mttb-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "responsable-de-l-education-et-de-la-lutte-antituberculeuse-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -17011,6 +17011,9 @@
           "leitung-bildung-pflege-amp-mttb-80-100-usz-ch"
         ],
         "fr": [
+          "leitung-bildung-pflege-amp-mttb-80-100-usz-ch"
+        ],
+        "de": [
           "leitung-bildung-pflege-amp-mttb-80-100-usz-ch"
         ]
       },
@@ -17118,9 +17121,9 @@
     },
     {
       "id": "usz-4b0cdafed4e8",
-      "slug": "pflegefachperson-per-la-klinik-per-plastische-chirurgie-e-handchirurgie-sowie-augenklinik-50-100-universitatsspital-zurich-usz-zurich",
+      "slug": "infermiere-a-per-la-clinica-di-chirurgia-plastica-e-chirurgia-della-mano-nonche-la-clinica-oftalmologica-50-100",
       "slugByLocale": {
-        "it": "pflegefachperson-per-la-klinik-per-plastische-chirurgie-e-handchirurgie-sowie-augenklinik-50-100-universitatsspital-zurich-usz-zurich",
+        "it": "infermiere-a-per-la-clinica-di-chirurgia-plastica-e-chirurgia-della-mano-nonche-la-clinica-oftalmologica-50-100",
         "en": "nurse-for-the-clinic-of-plastic-surgery-and-hand-surgery-as-well-as-eye-clinic-50-100-universitatsspital-zurich-usz",
         "de": "pflegefachperson-fur-die-klinik-fur-plastische-chirurgie-und-handchirurgie-sowie",
         "fr": "infirmiere-de-la-clinique-de-chirurgie-plastique-et-de-chirurgie-des-mains-ainsi-que-de-la-clinique-des-yeux-50-100"
@@ -17167,11 +17170,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "pflegefachperson-fur-die-klinik-fur-plastische-chirurgie-und-handchirurgie-sowie"
+        "pflegefachperson-fur-die-klinik-fur-plastische-chirurgie-und-handchirurgie-sowie",
+        "pflegefachperson-per-la-klinik-per-plastische-chirurgie-e-handchirurgie-sowie-augenklinik-50-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachperson-fur-die-klinik-fur-plastische-chirurgie-und-handchirurgie-sowie"
+          "pflegefachperson-fur-die-klinik-fur-plastische-chirurgie-und-handchirurgie-sowie",
+          "pflegefachperson-per-la-klinik-per-plastische-chirurgie-e-handchirurgie-sowie-augenklinik-50-100-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "pflegefachperson-fur-die-klinik-fur-plastische-chirurgie-und-handchirurgie-sowie"
@@ -17201,9 +17206,9 @@
     },
     {
       "id": "usz-161491547691",
-      "slug": "assistenzarztin-assistenzarzt-m-w-d-klinik-per-konsiliarpsychiatrie-e-psychosomatik-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "medica-assistente-medico-assistente-m-f-d-clinica-di-psichiatria-consultiva-e-psicosomatica-80-100-universitatsspital",
       "slugByLocale": {
-        "it": "assistenzarztin-assistenzarzt-m-w-d-klinik-per-konsiliarpsychiatrie-e-psychosomatik-80-100-universitatsspital-zurich-usz-zurich",
+        "it": "medica-assistente-medico-assistente-m-f-d-clinica-di-psichiatria-consultiva-e-psicosomatica-80-100-universitatsspital",
         "en": "assistant-physician-m-f-d-clinic-for-consiliar-psychiatry-and-psychosomatics-80-100-universitatsspital-zurich-usz-zurich",
         "de": "assistenzarztin-assistenzarzt-m-w-d-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-80",
         "fr": "medecin-adjoint-h-f-d-clinique-de-psychiatrie-et-psychosomatique-consiliaire-80-100-universitatsspital-zurich-usz-zurich"
@@ -17250,11 +17255,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "assistenzarztin-assistenzarzt-m-w-d-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-80"
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-80",
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-konsiliarpsychiatrie-e-psychosomatik-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistenzarztin-assistenzarzt-m-w-d-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-80"
+          "assistenzarztin-assistenzarzt-m-w-d-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-80",
+          "assistenzarztin-assistenzarzt-m-w-d-klinik-per-konsiliarpsychiatrie-e-psychosomatik-80-100-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "assistenzarztin-assistenzarzt-m-w-d-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-80"
@@ -17367,9 +17374,9 @@
     },
     {
       "id": "usz-c3b861632b6d",
-      "slug": "berufsbildner-in-fage-bettenstation-viszeral-e-gefasschirurgie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "formatore-trice-professionale-oss-reparto-di-degenza-di-chirurgia-viscerale-e-vascolare-80-100-universitatsspital-zurich",
       "slugByLocale": {
-        "it": "berufsbildner-in-fage-bettenstation-viszeral-e-gefasschirurgie-80-100-universitatsspital-zurich-usz-zurich",
+        "it": "formatore-trice-professionale-oss-reparto-di-degenza-di-chirurgia-viscerale-e-vascolare-80-100-universitatsspital-zurich",
         "en": "vocational-trainer-for-fage-visceral-and-vascular-surgery-inpatient-unit-80-100-universitatsspital-zurich-usz-zurich",
         "de": "berufsbildner-in-fage-bettenstation-viszeral-und-gefasschirurgie-80-100-usz-ch",
         "fr": "formateur-rice-professionnel-le-fage-service-d-hospitalisation-de-chirurgie-viscerale-et-vasculaire-80-100"
@@ -17416,11 +17423,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "berufsbildner-in-fage-bettenstation-viszeral-und-gefasschirurgie-80-100-usz-ch"
+        "berufsbildner-in-fage-bettenstation-viszeral-und-gefasschirurgie-80-100-usz-ch",
+        "berufsbildner-in-fage-bettenstation-viszeral-e-gefasschirurgie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "berufsbildner-in-fage-bettenstation-viszeral-und-gefasschirurgie-80-100-usz-ch"
+          "berufsbildner-in-fage-bettenstation-viszeral-und-gefasschirurgie-80-100-usz-ch",
+          "berufsbildner-in-fage-bettenstation-viszeral-e-gefasschirurgie-80-100-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "berufsbildner-in-fage-bettenstation-viszeral-und-gefasschirurgie-80-100-usz-ch"
@@ -17450,9 +17459,9 @@
     },
     {
       "id": "usz-0da61d60914a",
-      "slug": "berufsbildner-in-pflege-viszeral-e-transplantationschirurgie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "formatore-trice-professionale-in-cure-infermieristiche-chirurgia-viscerale-e-dei-trapianti-80-100-universitatsspital",
       "slugByLocale": {
-        "it": "berufsbildner-in-pflege-viszeral-e-transplantationschirurgie-80-100-universitatsspital-zurich-usz-zurich",
+        "it": "formatore-trice-professionale-in-cure-infermieristiche-chirurgia-viscerale-e-dei-trapianti-80-100-universitatsspital",
         "en": "vocational-trainer-in-nursing-visceral-and-transplant-surgery-80-100-universitatsspital-zurich-usz-zurich",
         "de": "berufsbildner-in-pflege-viszeral-und-transplantationschirurgie-80-100-usz-ch",
         "fr": "formateur-rice-en-soins-infirmiers-chirurgie-viscerale-et-transplantation-80-100-universitatsspital-zurich-usz-zurich"
@@ -17499,11 +17508,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "berufsbildner-in-pflege-viszeral-und-transplantationschirurgie-80-100-usz-ch"
+        "berufsbildner-in-pflege-viszeral-und-transplantationschirurgie-80-100-usz-ch",
+        "berufsbildner-in-pflege-viszeral-e-transplantationschirurgie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "berufsbildner-in-pflege-viszeral-und-transplantationschirurgie-80-100-usz-ch"
+          "berufsbildner-in-pflege-viszeral-und-transplantationschirurgie-80-100-usz-ch",
+          "berufsbildner-in-pflege-viszeral-e-transplantationschirurgie-80-100-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "berufsbildner-in-pflege-viszeral-und-transplantationschirurgie-80-100-usz-ch"
@@ -17533,9 +17544,9 @@
     },
     {
       "id": "usz-ce965054c9b3",
-      "slug": "studienkoordinator-in-per-la-klinik-per-medizinische-onkologie-e-hamatologie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "coordinatore-trice-degli-studi-per-la-clinica-di-oncologia-medica-ed-ematologia-80-100-universitatsspital-zurich-usz",
       "slugByLocale": {
-        "it": "studienkoordinator-in-per-la-klinik-per-medizinische-onkologie-e-hamatologie-80-100-universitatsspital-zurich-usz-zurich",
+        "it": "coordinatore-trice-degli-studi-per-la-clinica-di-oncologia-medica-ed-ematologia-80-100-universitatsspital-zurich-usz",
         "en": "study-coordinator-for-the-clinic-of-medical-oncology-and-hematology-80-100-universitatsspital-zurich-usz-zurich",
         "de": "studienkoordinator-in-fur-die-klinik-fur-medizinische-onkologie-und-hamatologie-80-100-usz",
         "fr": "coordinateur-trice-d-etudes-pour-la-clinique-d-oncologie-medicale-et-d-hematologie-80-100-universitatsspital-zurich-usz"
@@ -17582,11 +17593,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "studienkoordinator-in-fur-die-klinik-fur-medizinische-onkologie-und-hamatologie-80-100-usz"
+        "studienkoordinator-in-fur-die-klinik-fur-medizinische-onkologie-und-hamatologie-80-100-usz",
+        "studienkoordinator-in-per-la-klinik-per-medizinische-onkologie-e-hamatologie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "studienkoordinator-in-fur-die-klinik-fur-medizinische-onkologie-und-hamatologie-80-100-usz"
+          "studienkoordinator-in-fur-die-klinik-fur-medizinische-onkologie-und-hamatologie-80-100-usz",
+          "studienkoordinator-in-per-la-klinik-per-medizinische-onkologie-e-hamatologie-80-100-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "studienkoordinator-in-fur-die-klinik-fur-medizinische-onkologie-und-hamatologie-80-100-usz"
@@ -17615,9 +17628,9 @@
     },
     {
       "id": "usz-5b768cf377f2",
-      "slug": "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-per-kardiologie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "assistente-amministrativo-a-presso-la-segreteria-della-direzione-della-clinica-di-cardiologia-80-100-universitatsspital",
       "slugByLocale": {
-        "it": "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-per-kardiologie-80-100-universitatsspital-zurich-usz-zurich",
+        "it": "assistente-amministrativo-a-presso-la-segreteria-della-direzione-della-clinica-di-cardiologia-80-100-universitatsspital",
         "en": "administrative-assistant-in-the-directorate-secretariat-of-the-clinic-for-cardiology-80-100-universitatsspital-zurich",
         "de": "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-fur-kardiologie-80-100-usz-ch",
         "fr": "assistant-e-administratif-ve-au-secretariat-de-direction-de-la-clinique-de-cardiologie-80-100-universitatsspital-zurich"
@@ -17664,11 +17677,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-fur-kardiologie-80-100-usz-ch"
+        "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-fur-kardiologie-80-100-usz-ch",
+        "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-per-kardiologie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-fur-kardiologie-80-100-usz-ch"
+          "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-fur-kardiologie-80-100-usz-ch",
+          "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-per-kardiologie-80-100-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "verwaltungsassistent-in-im-direktionssekretariat-der-klinik-fur-kardiologie-80-100-usz-ch"
@@ -17698,9 +17713,9 @@
     },
     {
       "id": "usz-36378393b125",
-      "slug": "arztsekretar-in-per-la-klinik-immunologie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "segretario-a-medico-a-per-la-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
-        "it": "arztsekretar-in-per-la-klinik-immunologie-80-100-universitatsspital-zurich-usz-zurich",
+        "it": "segretario-a-medico-a-per-la-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich",
         "en": "medical-secretary-for-the-immunology-clinic-80-100-universitatsspital-zurich-usz-zurich",
         "de": "arztsekretar-in-fur-die-klinik-immunologie-80-100-usz-ch",
         "fr": "secretaire-medical-e-pour-la-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich"
@@ -17747,11 +17762,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "arztsekretar-in-fur-die-klinik-immunologie-80-100-usz-ch"
+        "arztsekretar-in-fur-die-klinik-immunologie-80-100-usz-ch",
+        "arztsekretar-in-per-la-klinik-immunologie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "arztsekretar-in-fur-die-klinik-immunologie-80-100-usz-ch"
+          "arztsekretar-in-fur-die-klinik-immunologie-80-100-usz-ch",
+          "arztsekretar-in-per-la-klinik-immunologie-80-100-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "arztsekretar-in-fur-die-klinik-immunologie-80-100-usz-ch"
@@ -17863,12 +17880,12 @@
     },
     {
       "id": "usz-01471d020c5c",
-      "slug": "fachzahnarztin-fachzahnarzt-per-oralchirurgie-m-w-d-klinik-per-mund-kiefer-e-gesichtschirurgie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "specialista-in-chirurgia-orale-m-f-d-clinica-di-chirurgia-orale-e-maxillo-facciale-80-100-universitatsspital-zurich-usz",
       "slugByLocale": {
-        "it": "fachzahnarztin-fachzahnarzt-per-oralchirurgie-m-w-d-klinik-per-mund-kiefer-e-gesichtschirurgie-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "fachzahnarztin-fachzahnarzt-fur-oralchirurgie-w-m-d-klinik-fur-mund-kiefer-und",
+        "it": "specialista-in-chirurgia-orale-m-f-d-clinica-di-chirurgia-orale-e-maxillo-facciale-80-100-universitatsspital-zurich-usz",
+        "en": "specialist-dentist-specialist-dentist-for-oral-surgery-m-f-d-clinic-for-oral-maxillofacial-and-facial-surgery-80-100",
         "de": "fachzahnarztin-fachzahnarzt-fur-oralchirurgie-w-m-d-klinik-fur-mund-kiefer-und",
-        "fr": "fachzahnarztin-fachzahnarzt-fur-oralchirurgie-w-m-d-klinik-fur-mund-kiefer-und"
+        "fr": "specialiste-dentiste-specialiste-dentiste-pour-la-chirurgie-buccale-h-f-d-clinique-pour-la-chirurgie-buccale"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17912,10 +17929,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachzahnarztin-fachzahnarzt-fur-oralchirurgie-w-m-d-klinik-fur-mund-kiefer-und"
+        "fachzahnarztin-fachzahnarzt-fur-oralchirurgie-w-m-d-klinik-fur-mund-kiefer-und",
+        "fachzahnarztin-fachzahnarzt-per-oralchirurgie-m-w-d-klinik-per-mund-kiefer-e-gesichtschirurgie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "fachzahnarztin-fachzahnarzt-fur-oralchirurgie-w-m-d-klinik-fur-mund-kiefer-und",
+          "fachzahnarztin-fachzahnarzt-per-oralchirurgie-m-w-d-klinik-per-mund-kiefer-e-gesichtschirurgie-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "fachzahnarztin-fachzahnarzt-fur-oralchirurgie-w-m-d-klinik-fur-mund-kiefer-und"
+        ],
+        "fr": [
           "fachzahnarztin-fachzahnarzt-fur-oralchirurgie-w-m-d-klinik-fur-mund-kiefer-und"
         ]
       },

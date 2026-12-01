@@ -15235,9 +15235,9 @@
       },
       "slugByLocale": {
         "it": "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-lugano",
-        "en": "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfi",
-        "de": "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfi",
-        "fr": "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfi"
+        "en": "group-and-jolly-of-medical-secretariats-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "de": "gruppe-und-freude-an-medizinischen-sekretariaten-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "fr": "groupe-et-jolly-des-secretariats-medicaux-100-eoc-ente-ospedaliero-cantonale-lugano"
       },
       "requirementsByLocale": {
         "it": [
@@ -15257,10 +15257,20 @@
         "it": [
           "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona",
           "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfi"
+        ],
+        "en": [
+          "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfi"
+        ],
+        "de": [
+          "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfi"
+        ],
+        "fr": [
+          "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfi"
         ]
       },
       "previousSlugs": [
-        "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+        "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+        "capogruppo-e-jolly-dei-segretariati-medici-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfi"
       ],
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -15606,9 +15616,9 @@
       },
       "slugByLocale": {
         "it": "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-locarno",
-        "en": "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfj",
-        "de": "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfj",
-        "fr": "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfj"
+        "en": "dietary-cook-90-100-eoc-ente-ospedaliero-cantonale-locarno",
+        "de": "diatetische-koch-90-100-eoc-ente-ospedaliero-cantonale-locarno",
+        "fr": "cuisson-alimentaire-90-100-eoc-ente-ospedaliero-cantonale-locarno"
       },
       "requirementsByLocale": {
         "it": [
@@ -15623,10 +15633,20 @@
         "it": [
           "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona",
           "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfj"
+        ],
+        "en": [
+          "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfj"
+        ],
+        "de": [
+          "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfj"
+        ],
+        "fr": [
+          "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfj"
         ]
       },
       "previousSlugs": [
-        "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+        "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+        "cuoco-a-in-dietetica-90-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfj"
       ],
       "salaryMin": 85500,
       "salaryMax": 150000,

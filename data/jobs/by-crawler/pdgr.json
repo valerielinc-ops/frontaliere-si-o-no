@@ -3847,7 +3847,7 @@
       "slug": "cuocere-cucinare-psychiatrische-dienste-graubunden-chur",
       "slugByLocale": {
         "it": "cuocere-cucinare-psychiatrische-dienste-graubunden-chur",
-        "en": "cook-cook-psychiatrische-dienste-graubunden-chur",
+        "en": "cook-psychiatrische-dienste-graubunden-chur",
         "de": "kochin-koch-psychiatrische-dienste-graubunden-chur",
         "fr": "cuisiniere-psychiatrische-dienste-graubunden-chur"
       },
@@ -3898,7 +3898,8 @@
       "previousSlugs": [
         "kochin-koch-pdgr-ch-hbmsql",
         "kochin-koch-pdgr-ch-2",
-        "kochin-koch-pdgr-ch"
+        "kochin-koch-pdgr-ch",
+        "cook-cook-psychiatrische-dienste-graubunden-chur"
       ],
       "previousSlugsByLocale": {
         "de": [
@@ -3909,7 +3910,8 @@
           "kochin-koch-pdgr-ch-2"
         ],
         "en": [
-          "kochin-koch-pdgr-ch-2"
+          "kochin-koch-pdgr-ch-2",
+          "cook-cook-psychiatrische-dienste-graubunden-chur"
         ],
         "fr": [
           "kochin-koch-pdgr-ch-2"
@@ -3948,9 +3950,9 @@
     },
     {
       "id": "pdgr-84768395e5d1",
-      "slug": "assistenz-o-fachpsychologe-in-psychiatrische-dienste-graubunden-cazis",
+      "slug": "assistente-o-psicologo-a-specialista-psychiatrische-dienste-graubunden-cazis",
       "slugByLocale": {
-        "it": "assistenz-o-fachpsychologe-in-psychiatrische-dienste-graubunden-cazis",
+        "it": "assistente-o-psicologo-a-specialista-psychiatrische-dienste-graubunden-cazis",
         "en": "assistant-or-specialist-psychologist-psychiatrische-dienste-graubunden-cazis",
         "de": "assistenz-oder-fachpsychologe-in-psychiatrische-dienste-graubunden-cazis",
         "fr": "psychologue-assistant-e-ou-specialise-e-psychiatrische-dienste-graubunden-cazis"
@@ -4001,11 +4003,13 @@
       "pensum": "60 - 100%",
       "previousSlugs": [
         "assistenz-oder-fachpsychologe-in-pdgr-ch-2",
-        "assistenz-oder-fachpsychologe-in-pdgr-ch"
+        "assistenz-oder-fachpsychologe-in-pdgr-ch",
+        "assistenz-o-fachpsychologe-in-psychiatrische-dienste-graubunden-cazis"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistenz-oder-fachpsychologe-in-pdgr-ch-2"
+          "assistenz-oder-fachpsychologe-in-pdgr-ch-2",
+          "assistenz-o-fachpsychologe-in-psychiatrische-dienste-graubunden-cazis"
         ],
         "en": [
           "assistenz-oder-fachpsychologe-in-pdgr-ch-2"

@@ -6607,9 +6607,9 @@
       "slug": "fachfrau-mann-gesundheit-cfc-erwachsene-senevita-fr-murten",
       "slugByLocale": {
         "it": "fachfrau-mann-gesundheit-cfc-erwachsene-senevita-fr-murten",
-        "en": "fachfrau-mann-gesundheit-efz-erwachsene-senevita-fr-murten",
+        "en": "healthcare-specialist-efz-adults-senevita-fr-murten",
         "de": "fachfrau-mann-gesundheit-efz-erwachsene-senevita-fr-murten",
-        "fr": "fachfrau-mann-gesundheit-efz-erwachsene-senevita-fr-murten"
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-adultes-senevita-fr-murten"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -6658,6 +6658,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-efz-erwachsene-senevita-fr-murten"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-efz-erwachsene-senevita-fr-murten"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-efz-erwachsene-senevita-fr-murten"
         ]
       },
@@ -12808,9 +12814,9 @@
       "slug": "apprendistato-koch-kochin-cfc-senevita-zh-herrliberg",
       "slugByLocale": {
         "it": "apprendistato-koch-kochin-cfc-senevita-zh-herrliberg",
-        "en": "lehrstelle-koch-kochin-efz-senevita-zh-herrliberg",
+        "en": "apprenticeship-cook-cook-efz-senevita-zh-herrliberg",
         "de": "lehrstelle-koch-kochin-efz-senevita-zh-herrliberg",
-        "fr": "lehrstelle-koch-kochin-efz-senevita-zh-herrliberg"
+        "fr": "apprentissage-cook-cook-efz-senevita-zh-herrliberg"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -12859,6 +12865,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-koch-kochin-efz-senevita-zh-herrliberg"
+        ],
+        "en": [
+          "lehrstelle-koch-kochin-efz-senevita-zh-herrliberg"
+        ],
+        "fr": [
           "lehrstelle-koch-kochin-efz-senevita-zh-herrliberg"
         ]
       },

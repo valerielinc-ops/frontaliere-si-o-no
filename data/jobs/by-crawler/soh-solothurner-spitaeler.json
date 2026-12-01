@@ -14703,12 +14703,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-2779d004aeac",
-      "slug": "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn",
+      "slug": "personale-personale-paziente-ammissione-emergenza-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "slugByLocale": {
-        "it": "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn",
-        "en": "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn",
+        "it": "personale-personale-paziente-ammissione-emergenza-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "en": "personnel-personnel-patient-admission-emergency-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "de": "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-soh-solothurner-spitaeler",
-        "fr": "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        "fr": "personnel-personnel-patient-admission-urgence-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14753,11 +14753,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-soh-solothurner-spitaeler"
+        "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-soh-solothurner-spitaeler",
+        "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-soh-solothurner-spitaeler"
+          "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-soh-solothurner-spitaeler",
+          "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn"
         ]
       },
       "firstSeenAt": "2026-09-04T13:27:22.566Z",

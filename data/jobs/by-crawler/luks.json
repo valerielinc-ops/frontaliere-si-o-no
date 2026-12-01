@@ -17557,7 +17557,7 @@
       "slugByLocale": {
         "it": "segreteria-mpa-neonatologia-40-50-luzerner-kantonsspital-luks-luzern",
         "en": "mpa-secretariat-neonatology-40-50-luzerner-kantonsspital-luks-luzern",
-        "de": "mpa-sekretariat-neonatologie-40-50-luks-luzern",
+        "de": "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern",
         "fr": "secretariat-de-l-amp-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
@@ -17604,6 +17604,9 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "mpa-sekretariat-neonatologie-40-50-luks-luzern"
+        ],
+        "de": [
           "mpa-sekretariat-neonatologie-40-50-luks-luzern"
         ]
       },
