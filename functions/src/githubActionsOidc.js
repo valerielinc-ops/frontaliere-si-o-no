@@ -1,5 +1,6 @@
 import { createPublicKey, verify } from 'node:crypto';
 import { generationSlotWorkflow } from './generationSlotSchedule.js';
+import { LOOP_CLOCK_CORPUS_REPOSITORY } from './loopClockTable.js';
 
 export const GITHUB_ACTIONS_OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 export const GITHUB_ACTIONS_OIDC_JWKS_URL = `${GITHUB_ACTIONS_OIDC_ISSUER}/.well-known/jwks`;
@@ -7,7 +8,7 @@ export const GENERATION_SLOT_CLAIM_AUDIENCE = 'https://europe-west6-frontaliere-
 export const GENERATION_CLAIM_REQUESTS_PER_IP = 20;
 export const GENERATION_CLAIM_RATE_WINDOW_MS = 60_000;
 
-const EXPECTED_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+const EXPECTED_REPOSITORY = LOOP_CLOCK_CORPUS_REPOSITORY;
 const WORKFLOW_REF_PREFIX = `${EXPECTED_REPOSITORY}/.github/workflows/`;
 const WORKFLOW_REF_SUFFIX = '@refs/heads/main';
 
