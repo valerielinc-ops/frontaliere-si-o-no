@@ -82,7 +82,8 @@
       "streetAddress": "canton de Vaud",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:51:33.641Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.agat-job.com/post/paysagiste-100"
     },
     {
       "id": "agat-f0ce687dd9ea",
@@ -157,7 +158,8 @@
       "streetAddress": "région de Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T21:51:33.640Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.agat-job.com/post/ma%c3%a7on-q-a-b-100"
     },
     {
       "id": "agat-da5fb62c03ed",
@@ -238,7 +240,8 @@
       "streetAddress": "région du Chablais Valaisan",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:51:33.638Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.agat-job.com/post/nous-recherchons-des-chapeurs"
     }
   ]
 }
