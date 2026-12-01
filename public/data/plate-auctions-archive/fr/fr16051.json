@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "fr-7269",
+      "id": "fr-7395",
       "sourceKey": "FR",
-      "sourceRecordId": "7269",
+      "sourceRecordId": "7395",
       "canton": "Friburgo",
       "platePrefix": "FR",
       "plateNumber": "16051",
@@ -12,20 +12,20 @@
       "listingType": "auction",
       "vehicleType": "car",
       "auctionStatus": "closed",
-      "currentBidChf": 500,
-      "startingPriceChf": 500,
+      "currentBidChf": 600,
+      "startingPriceChf": 600,
       "bidCount": 0,
       "minimumIncrementChf": 50,
-      "endsAt": "2026-10-19T10:00:00.000Z",
-      "closedAt": "2026-10-19T10:00:00.000Z",
+      "endsAt": "2026-11-30T11:00:00.000Z",
+      "closedAt": "2026-11-30T11:00:00.000Z",
       "officialAuctionUrl": "https://appls.ocn.ch/ecari-auction?locale=fr_ch",
-      "officialDetailUrl": "https://appls.ocn.ch/ecari-auction/ui/app/details/app?id=7269&locale=fr_ch",
-      "sourceFetchedAt": "2026-10-19T05:47:04.828Z",
-      "lastVerifiedAt": "2026-10-19T05:47:04.828Z",
-      "firstSeenAt": "2026-10-12T11:47:05.374Z",
-      "lastSeenAt": "2026-10-19T05:47:04.828Z",
+      "officialDetailUrl": "https://appls.ocn.ch/ecari-auction/ui/app/details/app?id=7395&locale=fr_ch",
+      "sourceFetchedAt": "2026-11-30T08:14:18.884Z",
+      "lastVerifiedAt": "2026-11-30T08:14:18.884Z",
+      "firstSeenAt": "2026-11-23T11:47:07.069Z",
+      "lastSeenAt": "2026-11-30T08:14:18.884Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "a632e47592a7"
+      "rawSnapshotHash": "50f6545279e7"
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109833",
+      "sourceKey": "TG",
+      "sourceRecordId": "109833",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "94726",
+      "normalizedPlate": "TG94726",
+      "listingType": "auction",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "currentBidChf": 500,
+      "bidCount": 0,
+      "endsAt": "2026-12-02T18:00:00.000Z",
+      "closedAt": "2026-11-27T08:32:55.875Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109833",
+      "sourceFetchedAt": "2026-11-27T08:32:55.875Z",
+      "lastVerifiedAt": "2026-11-27T08:32:55.875Z",
+      "firstSeenAt": "2026-11-18T07:27:13.057Z",
+      "lastSeenAt": "2026-11-27T08:32:55.875Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "892a64942ace"
+    }
+  ]
+}
