@@ -156,7 +156,6 @@ const workflowContracts: WorkflowContract[] = [
       job: 'audit',
       names: [
         'Prepare Firebase credentials for stale-manifest recovery',
-        'Load publisher recovery credentials from Remote Config',
         'Request bounded publisher recovery for stale manifest',
         'Audit corpus manifest',
         'Record canonical L0 evidence',
@@ -428,7 +427,6 @@ describe('corpus account pause switch', () => {
       ['.github/workflows/close-recovered-failure-issues.yml', 'reconcile', 'Load cross-repo token from Remote Config'],
       ['.github/workflows/issue-decompose.yml', 'decompose', 'Load corpus routing credentials from Remote Config'],
       ['.github/workflows/license-audit.yml', 'audit', 'Load R2, Codex and PR credentials from Remote Config'],
-      ['.github/workflows/loop-l0-data-truth.yml', 'audit', 'Load publisher recovery credentials from Remote Config'],
       ['.github/workflows/needs-human-sweep.yml', 'failure_verdicts', 'Load cross-repo token from Remote Config'],
       ['.github/workflows/post-merge-followup.yml', 'followup', 'Load cross-repo follow-up credentials'],
       ['.github/workflows/refresh-astra-vehicle-stats.yml', 'refresh', 'Load secrets from Remote Config'],
