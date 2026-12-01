@@ -779,3 +779,53 @@ describe('global data pipeline lease', () => {
     });
   });
 });
+
+describe('federated data pipeline lease transport', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it('gets a fresh token each time and sends only the acquire or release operation', async () => {
+    const audience = 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/claimDataPipelineLease';
+    vi.stubEnv('DATA_PIPELINE_LEASE_AUTH', 'github-oidc');
+    vi.stubEnv('ACTIONS_ID_TOKEN_REQUEST_URL', 'https://token.example.test/issue?version=1');
+    vi.stubEnv('ACTIONS_ID_TOKEN_REQUEST_TOKEN', 'fixture-request-token');
+    vi.stubEnv('GOOGLE_APPLICATION_CREDENTIALS', undefined);
+    let issued = 0;
+    const received: string[] = [];
+    const fetchMock = vi.fn(async (input: URL | string, options: RequestInit) => {
+      const url = new URL(input);
+      if (url.hostname === 'token.example.test') {
+        expect(url.searchParams.get('audience')).toBe(audience);
+        expect(url.searchParams.get('version')).toBe('1');
+        expect(new Headers(options.headers).get('authorization')).toBe('Bearer fixture-request-token');
+        return Response.json({ value: 'fixture-id-' + ++issued });
+      }
+      expect(url.href).toBe(audience);
+      expect(new Headers(options.headers).get('authorization')).toBe('Bearer fixture-id-' + issued);
+      expect(options.redirect).toBe('error');
+      const { action } = JSON.parse(String(options.body));
+      expect(JSON.parse(String(options.body))).toEqual({ action });
+      received.push(action);
+      return Response.json({ acquired: action === 'acquire', released: action === 'release', busy: false });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    expect(await acquireLease({ waitMs: 0 })).toMatchObject({ acquired: true });
+    expect(await releaseLease({ waitMs: 0 })).toMatchObject({ released: true });
+    expect(issued).toBe(2);
+    expect(received).toEqual(['acquire', 'release']);
+  });
+
+  it('fails before reading a local key when the configured OIDC transport has no token', async () => {
+    vi.stubEnv('DATA_PIPELINE_LEASE_AUTH', 'github-oidc');
+    vi.stubEnv('ACTIONS_ID_TOKEN_REQUEST_TOKEN', undefined);
+    vi.stubEnv('GOOGLE_APPLICATION_CREDENTIALS', '/nonexistent/fixture-key.json');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(acquireLease({ waitMs: 0 })).rejects.toThrow('GitHub OIDC credentials are not available');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
