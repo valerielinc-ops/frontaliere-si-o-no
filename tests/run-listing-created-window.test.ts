@@ -103,10 +103,6 @@ const ALLOWLIST: Record<string, number> = {
   // corso: le tre chiamate (tests.yml su main, tests.yml e pr-redflag-fixer
   // sul branch della PR) migrano nella PR che lo tocca.
   'scripts/ci/pr-autorebase.mjs': 3,
-  // Testo per chi legge la issue (un comando suggerito a un umano), non una
-  // chiamata eseguita: nessun elenco viene consumato da codice.
-  'scripts/build-rpm-canary-issue-body.mjs': 1,
-  'scripts/build-user-value-canary-issue-body.mjs': 1,
 };
 
 describe('elenchi di run per branch: sempre con una finestra created', () => {
@@ -130,7 +126,7 @@ describe('elenchi di run per branch: sempre con una finestra created', () => {
   it('la allowlist non cresce', () => {
     // Tetto letterale: alzarlo richiede di modificare questa riga, e la regola
     // e' che non si alza. Si abbassa insieme alla allowlist.
-    expect(Object.values(ALLOWLIST).reduce((sum, count) => sum + count, 0)).toBeLessThanOrEqual(5);
+    expect(Object.values(ALLOWLIST).reduce((sum, count) => sum + count, 0)).toBeLessThanOrEqual(3);
   });
 
   it('riconosce la forma REST che ha fermato il resolver dell\'artifact Pages', () => {
