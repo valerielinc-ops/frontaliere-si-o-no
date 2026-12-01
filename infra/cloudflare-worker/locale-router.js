@@ -4925,12 +4925,27 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
   const offlineOriginCutoff = isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin);
 
-  // R2 mirror of the unavailable shard origins. The switch is off in the
-  // shipped code: nothing below this block then differs from the cutoff
-  // answer. The pointer is read once for this request (shardMirrorState keeps
-  // the value per request) and decides the whole request, probes included.
+  async function readOrigin() {
+    let response;
+    for (const pathname of storagePaths) {
+      upstream.pathname = pathname;
+      response = await fetchOriginWithRetry(upstream, request, originCacheOptions);
+      if (response.status !== 404) break;
+    }
+    return response;
+  }
+
+  const pagesPreferred = articleSection && !offlineOriginCutoff
+    && isShardMirrorEnabled() && (request.method === 'GET' || request.method === 'HEAD');
+  let resp;
+  if (pagesPreferred) {
+    try { resp = await readOrigin(); } catch { /* The R2 pointer can recover an origin failure. */ }
+  }
+
+  // Keep the editorial mirror available after switching Pages back on. A
+  // healthy Pages response needs no R2 pointer lookup.
   let mirror = null;
-  if (isShardMirrorEnabled()) {
+  if (isShardMirrorEnabled() && (!resp || resp.status >= 400)) {
     const mirrorUnit = shardMirrorUnitForRoute(sectionRoute, url.pathname);
     if (mirrorUnit) {
       const mirrorState = await shardMirrorState(mirrorUnit, url);
@@ -4940,8 +4955,8 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   }
   const localizedNotFound = isShardMirrorEnabled() && (mirror !== null || offlineOriginCutoff);
 
-  let resp;
   if (mirror) {
+    void resp?.body?.cancel().catch(() => {});
     // Only GET and HEAD are served; any other method of a live unit gets the
     // plain 404, never an origin request.
     const got = request.method === 'GET' || request.method === 'HEAD'
@@ -4956,16 +4971,11 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   } else if (offlineOriginCutoff) {
     resp = syntheticGithubOriginAbsentResponse(request);
     evidence.githubOriginAbsent = isGithubOriginAbsent(resp);
-  } else {
-    try {
-      for (let index = 0; index < storagePaths.length; index += 1) {
-        upstream.pathname = storagePaths[index];
-        resp = await fetchOriginWithRetry(upstream, request, {
-          ...originCacheOptions,
-        });
-        if (resp.status !== 404 || index === storagePaths.length - 1) break;
-      }
-    } catch {
+  } else if (!resp) {
+    if (!pagesPreferred) {
+      try { resp = await readOrigin(); } catch { /* Handled below. */ }
+    }
+    if (!resp) {
       // Every attempt timed out / threw — no origin response. Prefer a last-good
       // stale copy (stale-if-error) over an error page.
       if (request.method === 'GET') {

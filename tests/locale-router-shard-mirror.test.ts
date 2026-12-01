@@ -1,6 +1,6 @@
 /**
  * R2 mirror of the unavailable shard origins (switch on, pointers served by a
- * fake CDN). Contract under test: no origin-* request in any combination, R2
+ * fake CDN). Contract under test: no origin-* request while the cutoff is active, R2
  * 404 stays a real 404, errors are stale-or-503 without the offline header,
  * the pointer is strict and read once per request, the CDN cannot add headers
  * to the apex, the visitor's cookie never reaches the CDN.
@@ -128,6 +128,37 @@ it('uses Pages for all twelve restored canton routes and keeps the eight article
     expect(fetchCalls.some(({ url }) => url.hostname === `origin-${route.section}-${route.locale}.frontaliereticino.ch`)).toBe(true);
     expect(fetchCalls.some(({ url }) => url.pathname.startsWith('/edge/shard-mirror/'))).toBe(false);
   }
+});
+
+describe('editorial Pages cutover with an R2 fallback', () => {
+  const unit = 'articolifrontaliere-it';
+  const path = '/articoli-frontaliere/';
+  const host = 'origin-articolifrontaliere-it.frontaliereticino.ch';
+
+  beforeEach(() => {
+    router.setOfflineSectionOriginCutoffForTests(false);
+    goLive(unit);
+    put(unit, 'articoli-frontaliere/index.html', '<html>R2 editorial</html>');
+  });
+
+  it('serves Pages without consulting the mirror', async () => {
+    extraHandler = (url) => url.hostname === host ? new Response('<html>Pages editorial</html>') : undefined;
+    const response = await get(path);
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain('Pages editorial');
+    expect(originCalls().map(({ url }) => url.hostname)).toContain(host);
+    expect(pointerCalls(unit)).toHaveLength(0);
+  });
+
+  it.each([404, 503])('serves the existing mirror when Pages returns %i', async (status) => {
+    extraHandler = (url) => url.hostname === host ? new Response('Pages unavailable', { status }) : undefined;
+    const response = await get(path);
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain('R2 editorial');
+    expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBe(`${unit}@${REL}`);
+    expect(originCalls()).not.toHaveLength(0);
+    expect(pointerCalls(unit)).toHaveLength(1);
+  });
 });
 
 describe('parseShardMirrorPointer (strict schema)', () => {
