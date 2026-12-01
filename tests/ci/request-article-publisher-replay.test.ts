@@ -18,6 +18,7 @@ const NOW = Date.parse('2026-10-06T22:00:00.000Z');
 const ISSUE = { number: 5618, title: ARTICLE_SYNC_ISSUE_TITLE };
 const WORKFLOW = new URL('../../.github/workflows/sync-articles-sitemaps.yml', import.meta.url);
 const L0_WORKFLOW = new URL('../../.github/workflows/loop-l0-data-truth.yml', import.meta.url);
+const REPLAY_SOURCE = new URL('../../scripts/ci/request-article-publisher-replay.mjs', import.meta.url);
 
 describe('article publisher replay guard', () => {
   it('selects only the exact open sync issue', () => {
@@ -194,7 +195,8 @@ describe('article publisher replay guard', () => {
     expect(recovery?.if).toContain("steps.gate.outputs.skipped == 'true'");
     expect(recovery?.if).toContain("github.event_name != 'workflow_dispatch'");
     expect(recovery?.run).toContain('request-article-publisher-replay.mjs');
-    expect(recovery?.run).toContain('GITHUB_PAT_NANAKO');
+    expect(recovery?.run).not.toContain('GITHUB_PAT_NANAKO');
+    expect(readFileSync(REPLAY_SOURCE, 'utf8')).toContain('await readCorpusGitHubPat()');
     expect(raw).toContain('continue-on-error: true');
   });
 
@@ -214,7 +216,8 @@ describe('article publisher replay guard', () => {
     expect(decision?.run).toContain("[ \"$RECOVERY_ENABLED\" = 'true' ]");
     expect(recovery?.if).toContain("steps.stale-recovery.outputs.needed == 'true'");
     expect(recovery?.run).toContain('request-article-publisher-replay.mjs');
-    expect(recovery?.run).toContain('GITHUB_PAT_NANAKO');
+    expect(recovery?.run).not.toContain('GITHUB_PAT_NANAKO');
+    expect(readFileSync(REPLAY_SOURCE, 'utf8')).toContain('await readCorpusGitHubPat()');
     expect(raw).toContain('ARTICLE_PUBLISHER_REPLAY_ISSUE_KIND: l0');
   });
 });
