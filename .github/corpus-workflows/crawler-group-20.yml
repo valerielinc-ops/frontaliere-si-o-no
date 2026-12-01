@@ -421,7 +421,7 @@ jobs:
         continue-on-error: true
         uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
         with:
-          workload_identity_provider: projects/957502085858/locations/global/workloadIdentityPools/github-actions/providers/github
+          workload_identity_provider: projects/957502085858/locations/global/workloadIdentityPools/corpus-github-actions/providers/github
           service_account: jobs-source-relay-ci@frontaliere-ticino.iam.gserviceaccount.com
           token_format: id_token
           id_token_audience: https://jobssourcerelay-cekssc5eoa-oa.a.run.app
