@@ -473,7 +473,7 @@ describe('tests.yml', () => {
   it('il cancello e\' nel roster dei gate indipendenti, solo su PR e merge queue', () => {
     expect(workflow).toContain('expected_labels+=(twin-imports)');
     expect(workflow).toContain(
-      `start_gate twin-imports 'node scripts/ci/identical-twin-import-gate.mjs \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
+      `start_gate twin-imports 'CORPUS_REPO=consolatoliechtenstein-art/frontaliere-articles node scripts/ci/identical-twin-import-gate.mjs \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
     );
     expect(workflow).toContain(
       'TWIN_GATE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}',
