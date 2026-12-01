@@ -4740,7 +4740,7 @@
       "slugByLocale": {
         "it": "imposte-del-team-leader-zurcher-kantonalbank-zurich",
         "en": "team-leader-taxation-zurcher-kantonalbank-zurich",
-        "de": "teamleiter-in-steuern-zkb-zurich-ne93i1",
+        "de": "teamleiter-in-steuern-zkb-zurich",
         "fr": "responsable-d-equipe-fiscalite-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
@@ -4790,14 +4790,15 @@
       "pensumMax": 80,
       "pensum": "80%",
       "previousSlugs": [
-        "teamleiter-in-steuern-zkb-zurich"
+        "teamleiter-in-steuern-zkb-zurich",
+        "teamleiter-in-steuern-zkb-zurich-ne93i1"
       ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-steuern-zkb-zurich"
         ],
         "de": [
-          "teamleiter-in-steuern-zkb-zurich"
+          "teamleiter-in-steuern-zkb-zurich-ne93i1"
         ]
       },
       "firstSeenAt": "2026-10-06T09:12:03.833Z",

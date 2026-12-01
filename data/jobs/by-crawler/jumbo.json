@@ -8370,7 +8370,7 @@
       "id": "jumbo-f63eb305-ef6",
       "slug": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e",
       "slugByLocale": {
-        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e",
+        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
         "en": "retail-employee-afc-creating-shopping-experiences-jumbo-castione",
         "de": "detailhandelsfachfrau-detailhandelsfachmann-efz-gestaltung-von-einkaufserlebnissen-jumbo-castione",
         "fr": "afc-commerce-de-detail-employe-creation-d-experiences-d-achat-jumbo-castione"
@@ -8447,9 +8447,6 @@
         ],
         "fr": [
           "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
-        ],
-        "it": [
-          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
         ]
       },
       "firstSeenAt": "2026-09-28T03:26:08.795Z",
@@ -8474,7 +8471,7 @@
       "id": "jumbo-b9c1f865-7b5",
       "slug": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
       "slugByLocale": {
-        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
+        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
         "en": "afc-retail-business-employee-creation-of-purchase-experiences-jumbo-mendrisio",
         "de": "afc-retail-business-mitarbeiter-erstellung-von-kauferfahrungen-jumbo-mendrisio",
         "fr": "afc-commerce-de-detail-employe-creation-d-experiences-d-achat-jumbo-mendrisio"
@@ -8555,21 +8552,13 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.061Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "it": [
-          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
-        ]
-      },
-      "previousSlugs": [
-        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
-      ]
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "jumbo-a0f1e72e-340",
       "slug": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
       "slugByLocale": {
-        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
+        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
         "en": "afc-retail-business-employee-creation-of-purchase-experiences-jumbo-tenero",
         "de": "afc-retail-business-mitarbeiter-erstellung-von-kauferfahrungen-jumbo-tenero",
         "fr": "afc-commerce-de-detail-employe-creation-d-experiences-d-achat-jumbo-tenero"
@@ -8650,15 +8639,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:33:20.061Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "it": [
-          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
-        ]
-      },
-      "previousSlugs": [
-        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
-      ]
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "jumbo-4402bbc7-996",
@@ -15186,7 +15167,7 @@
       "id": "jumbo-7439d48a-350",
       "slug": "consulente-di-vendita-deco-jumbo-chur-22efd5c2df",
       "slugByLocale": {
-        "de": "verkaufsberater-in-deco-jumbo-chur-9wn2vr",
+        "de": "verkaufsberater-in-deco-jumbo-chur",
         "it": "consulente-di-vendita-deco-jumbo-chur-22efd5c2df",
         "en": "sales-advisor-deco-jumbo-chur",
         "fr": "conseiller-ere-de-vente-deco-jumbo-chur"
@@ -15252,7 +15233,8 @@
       "previousSlugs": [
         "verkaufsberater-in-deco-jumbo-chur",
         "verkaufsberater-in-deco-jumbo-chur-2",
-        "verkaufsberater-in-deco-jumbo-chur-cn57u7"
+        "verkaufsberater-in-deco-jumbo-chur-cn57u7",
+        "verkaufsberater-in-deco-jumbo-chur-9wn2vr"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -15269,7 +15251,7 @@
         ],
         "de": [
           "verkaufsberater-in-deco-jumbo-chur-cn57u7",
-          "verkaufsberater-in-deco-jumbo-chur"
+          "verkaufsberater-in-deco-jumbo-chur-9wn2vr"
         ]
       },
       "firstSeenAt": "2026-09-23T23:42:44.350Z",
