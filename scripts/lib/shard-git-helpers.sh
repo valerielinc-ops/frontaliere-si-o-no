@@ -1424,6 +1424,31 @@ shard_github_repo_owner() {
   esac
 }
 
+shard_uses_editorial_server_auth() {
+  local url
+  url="$(shard_https_push_url "$1")" || return 1
+  [[ "$url" =~ ^https://github[.]com/consolatoliechtenstein-art/frontaliere-articoli(frontaliere|svizzera)-(it|en|de|fr)([.]git)?$ ]]
+}
+
+shard_use_editorial_https_credentials() {
+  local index="${GIT_CONFIG_COUNT:-0}"
+  EDITORIAL_CREDENTIAL_HELPER="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/editorial-shard-git-credential.mjs"
+  export EDITORIAL_CREDENTIAL_HELPER GIT_TERMINAL_PROMPT=0
+  export "GIT_CONFIG_KEY_$index=credential.helper" "GIT_CONFIG_VALUE_$index="
+  index=$((index + 1))
+  export "GIT_CONFIG_KEY_$index=credential.useHttpPath" "GIT_CONFIG_VALUE_$index=true"
+  index=$((index + 1))
+  export "GIT_CONFIG_KEY_$index=credential.helper"
+  local helper='!f() { node "$EDITORIAL_CREDENTIAL_HELPER" "$1"; }; f'
+  export "GIT_CONFIG_VALUE_$index=$helper"
+  export GIT_CONFIG_COUNT="$((index + 1))"
+}
+
+shard_git_editorial_https() (
+  shard_use_editorial_https_credentials
+  git "$@"
+)
+
 # shard_push_token_for_repo <shard_repo>
 # Selects the HTTPS fallback credential for the remote's canonical owner.
 # SHARD_PUSH_PAT remains an explicit operator override. Shards transferred to
@@ -1637,10 +1662,15 @@ shard_pat_push() {
   local url out rc force_flag='' pat_delay pat_try
   pat_delay="$(shard_pat_retry_delay)"
   if [ "$force" = 1 ]; then force_flag='-f'; fi
-  SHARD_PUSH_TOKEN="$(shard_push_token_for_repo "$repo")"
-  if [ -z "$SHARD_PUSH_TOKEN" ]; then
-    echo "::warning::$label: no SHARD_PUSH_PAT/GITHUB_PAT in the environment (or GITHUB_PAT_NANAKO for nanakokyobashi-rgb) — cannot fall back to an HTTPS token push"
-    return 1
+  local editorial_server_auth=0
+  if shard_uses_editorial_server_auth "$repo"; then
+    editorial_server_auth=1
+  else
+    SHARD_PUSH_TOKEN="$(shard_push_token_for_repo "$repo")"
+    if [ -z "$SHARD_PUSH_TOKEN" ]; then
+      echo "::warning::$label: no SHARD_PUSH_PAT/GITHUB_PAT in the environment (or GITHUB_PAT_NANAKO for nanakokyobashi-rgb) — cannot fall back to an HTTPS token push"
+      return 1
+    fi
   fi
   if ! url="$(shard_https_push_url "$repo")"; then
     echo "::warning::$label: cannot derive an HTTPS URL from '$repo' — skipping the token-push fallback"
@@ -1648,9 +1678,11 @@ shard_pat_push() {
   fi
   # Belt and braces: the RC-loaded PAT is NOT a GH Actions secret, so it is not
   # masked automatically. Register it, then scrub it from this push's output.
-  echo "::add-mask::$SHARD_PUSH_TOKEN"
-  export SHARD_PUSH_TOKEN
-  echo "$label: retrying over HTTPS with a PAT after $reason"
+  if [ "$editorial_server_auth" = 0 ]; then
+    echo "::add-mask::$SHARD_PUSH_TOKEN"
+    export SHARD_PUSH_TOKEN
+  fi
+  echo "$label: publishing over authenticated HTTPS after $reason"
   for pat_try in 1 2 3; do
     out="$(mktemp)"
     # stderr (where git writes the whole push transcript) is captured for
@@ -1660,9 +1692,16 @@ shard_pat_push() {
     # runs under `set -e` whenever the caller chain is bare.
     rc=0
     # shellcheck disable=SC2086  # deliberate: empty $force_flag must vanish
-    git -C "$dir" -c credential.helper= -c "credential.helper=$_SHARD_CRED_HELPER" \
-      push $force_flag "$url" "$refspec" 2>"$out" || rc=$?
-    sed "s|$SHARD_PUSH_TOKEN|***|g" "$out" >&2
+    if [ "$editorial_server_auth" = 1 ]; then
+      # shellcheck disable=SC2086
+      shard_git_editorial_https -C "$dir" push $force_flag "$url" "$refspec" 2>"$out" || rc=$?
+      cat "$out" >&2
+    else
+      # shellcheck disable=SC2086
+      git -C "$dir" -c credential.helper= -c "credential.helper=$_SHARD_CRED_HELPER" \
+        push $force_flag "$url" "$refspec" 2>"$out" || rc=$?
+      sed "s|$SHARD_PUSH_TOKEN|***|g" "$out" >&2
+    fi
     if [ "$rc" -eq 0 ]; then
       rm -f "$out"
       unset SHARD_PUSH_TOKEN
