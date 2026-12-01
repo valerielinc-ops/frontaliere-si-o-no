@@ -5,7 +5,7 @@ set -euo pipefail
 : "${GITHUB_SHA:?GITHUB_SHA is required for a deterministic transport branch}"
 
 site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
-target_repo=nanakokyobashi-rgb/frontaliere-articles
+target_repo=consolatoliechtenstein-art/frontaliere-articles
 target_url=${LOOP_CLOCK_CORPUS_URL:-https://github.com/${target_repo}.git}
 target_branch=loop-clock-contract-sync
 target_path=.github/workflows/issue-triage.yml
