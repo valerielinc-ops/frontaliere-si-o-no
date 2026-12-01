@@ -100,7 +100,7 @@ export async function withdrawAssistedApplication({ db, orderId, round, withdraw
     }, { merge: true });
     transaction.set(orderRef, {
       submissionStatus: 'withdrawn', automationState: 'withdrawn', automationDueAt: null,
-      withdrawnAt: nowMs, withdrawalReason: reason,
+      withdrawnAt: nowMs, candidateWithdrawalRequestedAt: nowMs, withdrawalReason: reason,
       ...(conciergeChild ? { conciergeSlotReleasedAt: nowMs } : {}),
       updatedAt: nowMs,
     }, { merge: true });

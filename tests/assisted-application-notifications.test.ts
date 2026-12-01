@@ -599,9 +599,38 @@ describe('withdrawn application confirmation', () => {
     expect(email.html).not.toContain('<script>alert(1)</script>');
   });
 
+  it.each([
+    { withdrawalReason: 'posting_withdrawn_by_employer', withdrawalEvidence: { kind: 'expired_body', source: 'posting_page', at: NOW } },
+    { withdrawalReason: 'candidate_requirements_expired' },
+    { withdrawalReason: 'historical withdrawal without a recorded request' },
+    { withdrawalReason: 'posting_withdrawn_by_employer', candidateWithdrawalRequestedAt: NOW - HOUR },
+  ])('skips the confirmation without a matching candidate request: %j', async (closure) => {
+    const before = paidOrder({ submissionStatus: 'in_progress' });
+    const after = paidOrder({ submissionStatus: 'withdrawn', withdrawnAt: NOW, ...closure });
+    store['order-1'] = after;
+
+    await expect(handleAssistedApplicationOrderWritten(before, after, 'order-1', { db, nowMs: NOW }))
+      .resolves.toMatchObject({ ok: true, skipped: 'no_transition' });
+    expect(sendEmailCascade).not.toHaveBeenCalled();
+  });
+
+  it('skips a delayed confirmation after the application has been reopened', async () => {
+    const before = paidOrder({ submissionStatus: 'in_progress' });
+    const after = paidOrder({
+      submissionStatus: 'withdrawn', withdrawnAt: NOW, candidateWithdrawalRequestedAt: NOW,
+    });
+    store['order-1'] = before;
+
+    await handleAssistedApplicationOrderWritten(before, after, 'order-1', { db, nowMs: NOW });
+    expect(sendEmailCascade).not.toHaveBeenCalled();
+  });
+
   it('sends the confirmation once when the paid order becomes withdrawn', async () => {
     const before = paidOrder({ submissionStatus: 'in_progress' });
-    const after = paidOrder({ submissionStatus: 'withdrawn', withdrawalReason: 'La posizione non mi interessa più' });
+    const after = paidOrder({
+      submissionStatus: 'withdrawn', withdrawnAt: NOW, candidateWithdrawalRequestedAt: NOW,
+      withdrawalReason: 'La posizione non mi interessa più',
+    });
     store['order-1'] = after;
 
     await handleAssistedApplicationOrderWritten(before, after, 'order-1', { db, nowMs: NOW });
