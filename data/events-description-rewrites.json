@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-01T02:25:28.148Z",
+  "generatedAt": "2026-12-01T03:22:41.906Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -42593,6 +42593,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T19:20:26.095Z"
+    },
+    "guidle:ADW14fE::aa8d2cb6f283959960a5dd555f546eb58557d60431ae03a1937005afa8955659": {
+      "id": "guidle:ADW14fE",
+      "sourceDescriptionHash": "aa8d2cb6f283959960a5dd555f546eb58557d60431ae03a1937005afa8955659",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Pôle Sud - Centre socioculturel de; cantone: VD; categoria: Altri eventi; data: 2027-02-10; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Pôle Sud - Centre socioculturel de; cantone: VD; categoria: Altri eventi; data: 2027-02-10; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Pôle Sud - Centre socioculturel de; canton: VD; category: Altri eventi; date: 2027-02-10; time: 18:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Pôle Sud - Centre socioculturel de; kanton: VD; kategorie: Altri eventi; datum: 2027-02-10; uhrzeit: 18:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Pôle Sud - Centre socioculturel de; canton: VD; catégorie: Altri eventi; date: 2027-02-10; heure: 18:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-01T03:16:35.806Z"
     },
     "guidle:ADW4ujF::260beb084991793f8b2e9ecc2ed8e3ee1dec77277bfbc15481f3631e2a91f56c": {
       "id": "guidle:ADW4ujF",
@@ -214066,15 +214080,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-11T02:20:17.419Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ADW14fE::aa8d2cb6f283959960a5dd555f546eb58557d60431ae03a1937005afa8955659": {
-      "id": "guidle:ADW14fE",
-      "sourceDescriptionHash": "aa8d2cb6f283959960a5dd555f546eb58557d60431ae03a1937005afa8955659",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-01T02:20:21.807Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
