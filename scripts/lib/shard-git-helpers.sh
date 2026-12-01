@@ -1265,6 +1265,17 @@ shard_delta_verify_prepare() {
   return 0
 }
 
+# A project Pages origin has no custom domain. Apply the same rule to the
+# delta index and its independently generated verification tree.
+shard_delta_sync_cname() {
+  local stage="$1" origin_host="$2"
+  if [ -n "$origin_host" ]; then
+    shard_delta_add_text "$stage" CNAME "$origin_host"
+  else
+    shard_delta_remove_file "$stage" CNAME
+  fi
+}
+
 # shard_delta_verify_add_service_tree <stage> <origin_host> <index_content>
 #   <home_source> <home_target> <notfound_source> <snapshot> <sidecar>
 # Add the non-payload paths that both the full and delta pushers publish.
@@ -1273,7 +1284,7 @@ shard_delta_verify_add_service_tree() {
   local home_target="$5" notfound_source="$6" snapshot="$7" sidecar="$8"
   shard_delta_remove_manifest_sidecars "$stage" || return 1
   shard_delta_add_text "$stage" .nojekyll '' || return 1
-  shard_delta_add_text "$stage" CNAME "$origin_host" || return 1
+  shard_delta_sync_cname "$stage" "$origin_host" || return 1
   if [ -n "$home_target" ]; then
     if [ -n "$home_source" ] && [ -f "$home_source" ]; then
       shard_delta_add_file "$stage" "$home_source" "$home_target" || return 1
