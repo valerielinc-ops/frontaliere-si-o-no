@@ -232,6 +232,7 @@ import {
 import { GCP_COST_MONITOR_CLOUD_SCHEDULE, dispatchGcpCostMonitorWorkflow } from './src/gcpCostMonitorDispatch.js';
 import { LOOP_CLOCK_CLOUD_SCHEDULE, dispatchLoopClock as runLoopClock } from './src/loopClockDispatch.js';
 import { handleGenerationSlotClaimRequest } from './src/generationSlotLedger.js';
+import { handleDataPipelineLease } from './src/dataPipelineLease.js';
 import {
  allowGenerationClaimRequest,
  GENERATION_SLOT_CLAIM_AUDIENCE,
@@ -4080,6 +4081,17 @@ export const claimGenerationSlot = onRequest(
    res.status(500).json({ ok: false, reason: 'claim_service_unavailable' });
   }
  },
+);
+
+export const claimDataPipelineLease = onRequest(
+ {
+  region: 'europe-west6',
+  timeoutSeconds: 10,
+  maxInstances: 2,
+  concurrency: 2,
+  cors: false,
+ },
+ (req, res) => handleDataPipelineLease(req, res, getAdminDb),
 );
 
 export const dispatchLoopClock = onSchedule(

@@ -3844,6 +3844,39 @@ export function buildStandaloneCrossRepoWorkflow({
       ...(job.env ?? {}),
       CRAWLER_GENERATION_TOKEN: CRAWLER_GENERATION_TOKEN_EXPR,
     };
+    job.permissions = withSourceRelayJobPermissions(STANDALONE_PERMISSIONS);
+    const leaseIndex = job.steps.findIndex((step) => step?.name === 'Prepare Firebase credentials and global data lease');
+    const rcStep = job.steps.find((step) => step?.name === 'Load secrets from Remote Config');
+    if (leaseIndex < 0 || !rcStep) throw new Error(`${name}: portable crawler has no lease or Remote Config bootstrap`);
+    job.steps.splice(leaseIndex, 1, {
+      name: 'Prepare federated global data lease',
+      run: [
+        'if [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then',
+        '  echo "::error::GitHub OIDC is required for the global data pipeline lease."',
+        '  exit 1',
+        'fi',
+        'echo "DATA_PIPELINE_LEASE=1" >> "$GITHUB_ENV"',
+        'echo "DATA_PIPELINE_LEASE_AUTH=github-oidc" >> "$GITHUB_ENV"',
+      ].join('\n'),
+    }, {
+      name: 'Authenticate to Firebase Remote Config',
+      id: 'corpus_remote_config_auth',
+      uses: SOURCE_RELAY_AUTH_ACTION,
+      with: {
+        workload_identity_provider: CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
+        service_account: 'corpus-actions-ci@frontaliere-ticino.iam.gserviceaccount.com',
+        token_format: 'access_token',
+        access_token_scopes: 'https://www.googleapis.com/auth/firebase.remoteconfig',
+        create_credentials_file: false,
+        export_environment_variables: false,
+      },
+    });
+    rcStep.env = {
+      ...rcStep.env,
+      REMOTE_CONFIG_ACCESS_TOKEN: '${{ steps.corpus_remote_config_auth.outputs.access_token }}',
+      REMOTE_CONFIG_PROJECT_ID: 'frontaliere-ticino',
+    };
+
     for (const step of job.steps) {
       if (step?.id === SOURCE_RELAY_AUTH_STEP_ID) {
         step.with.workload_identity_provider = CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER;

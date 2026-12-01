@@ -62,6 +62,7 @@ export async function verifyGithubActionsIdToken(token, {
   audience,
   now = Date.now(),
   fetchImpl = fetch,
+  allowedWorkflowRef = isGenerationClaimWorkflowRef,
 } = {}) {
   if (typeof token !== 'string' || !audience) return null;
   const parts = token.split('.');
@@ -81,7 +82,7 @@ export async function verifyGithubActionsIdToken(token, {
     || !claims.sub.endsWith(':ref:refs/heads/main')
     || claims.repository !== EXPECTED_REPOSITORY
     || claims.ref !== 'refs/heads/main'
-    || !isGenerationClaimWorkflowRef(claims.workflow_ref)
+    || !allowedWorkflowRef(claims.workflow_ref)
     || claims.event_name !== 'workflow_dispatch'
     || !/^\d{1,24}$/u.test(String(claims.run_id ?? ''))
     || !Number.isFinite(claims.exp) || claims.exp < nowSeconds - 30

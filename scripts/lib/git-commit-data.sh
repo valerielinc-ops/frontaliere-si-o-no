@@ -2296,9 +2296,26 @@ old_history_guard_main() {
 # global_data_pipeline_lease_release_for_backoff for the measurement that
 # changed this, and why narrowing the lock is safe here.
 GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=0
+GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID=""
 GROUPED_OWNERSHIP_VIEW_DIR=""
 GROUPED_OWNERSHIP_VIEW_SHA=""
 GROUPED_OWNERSHIP_CHANGED_COUNT=0
+global_data_pipeline_lease_start_heartbeat() {
+  [ "${DATA_PIPELINE_LEASE_AUTH:-}" = "github-oidc" ] || return 0
+  local lease_script="$1"
+  local parent_pid="$BASHPID"
+  node "$lease_script" heartbeat "$parent_pid" &
+  GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID=$!
+}
+
+global_data_pipeline_lease_stop_heartbeat() {
+  local pid="$GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID"
+  [ -n "$pid" ] || return 0
+  kill "$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null || true
+  GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID=""
+}
+
 global_data_pipeline_lease_acquire() {
   [ "${DATA_PIPELINE_LEASE:-0}" = "1" ] || return 0
   local lease_script
@@ -2306,6 +2323,7 @@ global_data_pipeline_lease_acquire() {
   lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
   if node "$lease_script" acquire; then
     GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=1
+    global_data_pipeline_lease_start_heartbeat "$lease_script"
     return 0
   else
     lease_status=$?
@@ -2319,8 +2337,22 @@ global_data_pipeline_lease_acquire() {
   return "$lease_status"
 }
 
+# The federated writer renews only its existing lease immediately before each
+# bounded push. Any lost lease or renewal failure stops this attempt.
+global_data_pipeline_lease_renew_for_push() {
+  [ "${DATA_PIPELINE_LEASE:-0}" = "1" ] || return 0
+  [ "${DATA_PIPELINE_LEASE_AUTH:-}" = "github-oidc" ] || return 0
+  local lease_script
+  lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
+  if [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" != "1" ] || [ "$1" -gt 1800 ] || ! node "$lease_script" renew; then
+    echo "::error::global data pipeline lease renewal failed before the bounded push"
+    return 45
+  fi
+}
+
 global_data_pipeline_lease_cleanup() {
   local exit_status=$?
+  global_data_pipeline_lease_stop_heartbeat
   if [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" = "1" ]; then
     local lease_script
     lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
@@ -2466,6 +2498,7 @@ global_data_pipeline_lease_release_for_backoff() {
   [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" = "1" ] || return 0
   local lease_script
   lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
+  global_data_pipeline_lease_stop_heartbeat
   if node "$lease_script" release; then
     GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=0
     return 0
@@ -2473,7 +2506,8 @@ global_data_pipeline_lease_release_for_backoff() {
   # Rilascio fallito: il flag resta a 1, quindi il writer continua a comportarsi
   # da detentore e l'EXIT trap riprovera' il rilascio. Nessun `--resume` seguira'
   # (vedi sotto), quindi non si acquisisce due volte.
-  echo "::warning::global data-pipeline lease release before backoff failed; keeping the lease for this attempt (expires at TTL)"
+  global_data_pipeline_lease_start_heartbeat "$lease_script"
+  echo "::warning::global data-pipeline lease release before backoff failed; retaining the current ownership check"
   return 1
 }
 
@@ -2497,6 +2531,7 @@ global_data_pipeline_lease_resume_after_backoff() {
   # forma che `global_data_pipeline_lease_acquire` usa da sempre, qui sopra.
   if node "$lease_script" acquire --resume-wait; then
     GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=1
+    global_data_pipeline_lease_start_heartbeat "$lease_script"
     return 0
   else
     lease_status=$?
@@ -3631,6 +3666,7 @@ commit_isolated_from_worktree() {
     ensure_git_auth
     guarded_deadline="$(guarded_push_deadline)"
     push_timeout="$(guarded_push_remaining_seconds "$guarded_deadline")" || return 1
+    global_data_pipeline_lease_renew_for_push "$push_timeout" || return $?
     if push_out="$(run_bounded "$push_timeout" \
       "git push --no-thin origin <commit>:refs/heads/main" \
       git -c pack.window=0 -c pack.threads=1 push --no-thin \
@@ -4012,6 +4048,7 @@ push_out=""
 ensure_git_auth
 GUARDED_PUSH_DEADLINE="$(guarded_push_deadline)"
 PUSH_TIMEOUT="$(guarded_push_remaining_seconds "$GUARDED_PUSH_DEADLINE")" || exit 1
+global_data_pipeline_lease_renew_for_push "$PUSH_TIMEOUT" || exit $?
 if push_out="$(run_bounded "$PUSH_TIMEOUT" \
   "git push --no-thin origin <commit>:refs/heads/main" \
   git -c pack.window=0 -c pack.threads=1 push --no-thin \
