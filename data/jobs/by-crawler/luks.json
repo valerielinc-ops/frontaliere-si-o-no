@@ -17557,7 +17557,7 @@
       "slugByLocale": {
         "it": "segreteria-mpa-neonatologia-40-50-luzerner-kantonsspital-luks-luzern",
         "en": "mpa-secretariat-neonatology-40-50-luzerner-kantonsspital-luks-luzern",
-        "de": "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern",
+        "de": "mpa-sekretariat-neonatologie-40-50-luks-luzern",
         "fr": "secretariat-de-l-amp-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
@@ -17607,11 +17607,12 @@
           "mpa-sekretariat-neonatologie-40-50-luks-luzern"
         ],
         "de": [
-          "mpa-sekretariat-neonatologie-40-50-luks-luzern"
+          "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
         ]
       },
       "previousSlugs": [
-        "mpa-sekretariat-neonatologie-40-50-luks-luzern"
+        "mpa-sekretariat-neonatologie-40-50-luks-luzern",
+        "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
       ],
       "salaryMin": 43300,
       "salaryMax": 60300,
