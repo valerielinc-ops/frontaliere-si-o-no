@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { generateKeyPairSync } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { transactDataPipelineLease } from '../functions/src/dataPipelineLease.js';
 import {
   GLOBAL_DATA_PIPELINE_LEASE_BUSY_EXIT,
   GLOBAL_DATA_PIPELINE_LEASE_POLL_MS,
@@ -827,5 +828,47 @@ describe('federated data pipeline lease transport', () => {
 
     await expect(acquireLease({ waitMs: 0 })).rejects.toThrow('GitHub OIDC credentials are not available');
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('data pipeline lease server transaction', () => {
+  it('serializes two acquiring runs and releases only the winning owner', async () => {
+    const repository = 'consolatoliechtenstein-art/frontaliere-articles';
+    const first = { repository, workflow: 'crawler-group-01.yml', runId: '101', runAttempt: '1' };
+    const second = { ...first, workflow: 'crawler-group-02.yml', runId: '102' };
+    let stored: Record<string, unknown> | undefined;
+    const snapshot = () => {
+      const data = stored;
+      return { exists: data !== undefined, data: () => data };
+    };
+    const doc = { get: async () => snapshot() };
+    const transaction = {
+      get: async () => snapshot(),
+      set: (_doc: typeof doc, value: { expiresAt: Date }) => {
+        stored = { ...value, expiresAt: { toDate: () => value.expiresAt } };
+      },
+      delete: () => { stored = undefined; },
+    };
+    let tail = Promise.resolve();
+    const db = {
+      doc: (path: string) => {
+        expect(path).toBe('ci_leases/jobs-data-pipeline');
+        return doc;
+      },
+      runTransaction: <T>(callback: (tx: typeof transaction) => Promise<T>) => {
+        const operation = tail.then(() => callback(transaction));
+        tail = operation.then(() => undefined);
+        return operation;
+      },
+    };
+
+    const [winner, waiter] = await Promise.all([
+      transactDataPipelineLease(db, 'acquire', first, NOW),
+      transactDataPipelineLease(db, 'acquire', second, NOW),
+    ]);
+    expect(winner).toMatchObject({ acquired: true, expiresAt: NOW + GLOBAL_DATA_PIPELINE_LEASE_TTL_MS });
+    expect(waiter).toMatchObject({ acquired: false, busy: true, holder: { runId: first.runId } });
+    expect(await transactDataPipelineLease(db, 'release', second, NOW)).toMatchObject({ released: false, notOwner: true });
+    expect(await transactDataPipelineLease(db, 'release', first, NOW)).toMatchObject({ released: true });
   });
 });
