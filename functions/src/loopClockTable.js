@@ -120,7 +120,7 @@ export const LOOP_CLOCK_ENTRIES = Object.freeze(
 );
 
 /** Repository the `corpus` entries dispatch to and the observer reads. */
-export const LOOP_CLOCK_CORPUS_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+export const LOOP_CLOCK_CORPUS_REPOSITORY = 'consolatoliechtenstein-art/frontaliere-articles';
 
 /**
  * Every workflow in the table derives its run-name from this dispatch input:

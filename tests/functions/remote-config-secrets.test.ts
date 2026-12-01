@@ -34,6 +34,21 @@ describe('getRemoteConfigValue — in-flight coalescing', () => {
     vi.restoreAllMocks();
   });
 
+  it('reads the corpus PAT from the server template', async () => {
+    const getTemplate = vi.fn();
+    const getString = vi.fn(() => 'corpus-test-token');
+    const getServerTemplate = vi.fn(async () => ({ evaluate: () => ({ getString }) }));
+    vi.doMock('firebase-admin/remote-config', () => ({
+      getRemoteConfig: () => ({ getTemplate, getServerTemplate }),
+    }));
+
+    const { getRemoteConfigValue } = await import('../../functions/src/remoteConfigSecrets.js');
+    await expect(getRemoteConfigValue('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART')).resolves.toBe('corpus-test-token');
+    expect(getServerTemplate).toHaveBeenCalledOnce();
+    expect(getTemplate).not.toHaveBeenCalled();
+    expect(getString).toHaveBeenCalledWith('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART');
+  });
+
   it('fires a single getTemplate() call for concurrent readers on a cold cache', async () => {
     let calls = 0;
     let resolveTemplate: (t: unknown) => void;
