@@ -1682,7 +1682,11 @@ shard_pat_push() {
     echo "::add-mask::$SHARD_PUSH_TOKEN"
     export SHARD_PUSH_TOKEN
   fi
-  echo "$label: publishing over authenticated HTTPS after $reason"
+  if [ "$editorial_server_auth" = 1 ]; then
+    echo "$label: publishing over authenticated HTTPS after $reason"
+  else
+    echo "$label: retrying over HTTPS with a PAT after $reason"
+  fi
   for pat_try in 1 2 3; do
     out="$(mktemp)"
     # stderr (where git writes the whole push transcript) is captured for
