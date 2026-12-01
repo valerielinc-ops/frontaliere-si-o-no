@@ -3200,8 +3200,8 @@
       "slugByLocale": {
         "de": "senior-mitarbeiter-in-business-management-private-banking-zkb-zurich",
         "it": "senior-collaboratore-trice-business-management-private-banking-zurcher-kantonalbank-zurich",
-        "en": "senior-mitarbeiter-in-business-management-private-banking-zkb-zurich",
-        "fr": "senior-mitarbeiter-in-business-management-private-banking-zkb-zurich"
+        "en": "senior-associate-business-management-private-banking-zurcher-kantonalbank-zurich",
+        "fr": "senior-collaborateur-trice-business-management-private-banking-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3249,6 +3249,12 @@
       "externalId": "106",
       "previousSlugsByLocale": {
         "it": [
+          "senior-mitarbeiter-in-business-management-private-banking-zkb-zurich"
+        ],
+        "en": [
+          "senior-mitarbeiter-in-business-management-private-banking-zkb-zurich"
+        ],
+        "fr": [
           "senior-mitarbeiter-in-business-management-private-banking-zkb-zurich"
         ]
       },
@@ -3356,12 +3362,12 @@
     },
     {
       "id": "zkb-4c84fdbda227",
-      "slug": "software-engineer-cash-collateral-mgmt-m-w-d-zkb-zurich",
+      "slug": "software-ingegnere-cash-collateral-mgmt-m-w-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "software-engineer-cash-collateral-mgmt-m-w-d-zkb-zurich",
-        "it": "software-engineer-cash-collateral-mgmt-m-w-d-zkb-zurich",
+        "it": "software-ingegnere-cash-collateral-mgmt-m-w-d-zurcher-kantonalbank-zurich",
         "en": "software-engineer-cash-collateral-mgmt-m-w-d-zkb-zurich",
-        "fr": "software-engineer-cash-collateral-mgmt-m-w-d-zkb-zurich"
+        "fr": "software-ingenieur-cash-collateral-mgmt-m-w-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3424,7 +3430,18 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-26T21:32:27.504Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:27.504Z"
+      "firstSeenAt": "2026-11-28T21:32:27.504Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "software-engineer-cash-collateral-mgmt-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "software-engineer-cash-collateral-mgmt-m-w-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "software-engineer-cash-collateral-mgmt-m-w-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-bb7c02f46fab",
