@@ -64,7 +64,7 @@ function boundRun(group: string, status = 'in_progress', conclusion: string | nu
     head_sha: CORPUS_CODE_COMMIT,
     status,
     conclusion,
-    repository: { full_name: 'nanakokyobashi-rgb/frontaliere-articles' },
+    repository: { full_name: 'consolatoliechtenstein-art/frontaliere-articles' },
   };
 }
 
@@ -86,7 +86,7 @@ function terminalManifest(group: string, generationToken = '9001-2') {
   return createGroupTerminalManifest({
     group,
     generationToken,
-    callerRepository: 'nanakokyobashi-rgb/frontaliere-articles',
+    callerRepository: 'consolatoliechtenstein-art/frontaliere-articles',
     callerRunId: binding.runId,
     callerRunAttempt: 1,
     waitOutcome: 'success',
@@ -137,10 +137,10 @@ describe('crawler observer GitHub binding', () => {
       head_sha: CORPUS_CODE_COMMIT,
       status: 'completed',
       conclusion: 'failure',
-      repository: { full_name: 'nanakokyobashi-rgb/frontaliere-articles' },
+      repository: { full_name: 'consolatoliechtenstein-art/frontaliere-articles' },
     };
     expect(validateBoundCrawlerRun(run, binding)).toEqual({
-      repository: 'nanakokyobashi-rgb/frontaliere-articles',
+      repository: 'consolatoliechtenstein-art/frontaliere-articles',
       runId: binding.runId,
       runAttempt: 2,
       runName: binding.runName,
@@ -387,7 +387,7 @@ describe('crawler observer GitHub binding', () => {
       run_attempt: 1,
       status: 'in_progress',
       conclusion: null,
-      repository: { full_name: 'nanakokyobashi-rgb/frontaliere-articles' },
+      repository: { full_name: 'consolatoliechtenstein-art/frontaliere-articles' },
     };
     expect(() => validateBoundSentinelRun(run, '9001-2', 90_001, CORPUS_CODE_COMMIT)).not.toThrow();
     expect(() => validateBoundSentinelRun(
@@ -450,7 +450,7 @@ describe('crawler observer GitHub binding', () => {
       run_attempt: 1,
       status: 'in_progress',
       conclusion: null,
-      repository: { full_name: 'nanakokyobashi-rgb/frontaliere-articles' },
+      repository: { full_name: 'consolatoliechtenstein-art/frontaliere-articles' },
     };
     const requests: string[] = [];
     vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {

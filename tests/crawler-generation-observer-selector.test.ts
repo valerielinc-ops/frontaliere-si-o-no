@@ -81,7 +81,7 @@ function reportOwner(runId = 95_001, event = 'schedule') {
     : `crawler-generation-observer-event-${runId}`;
   return {
     id: runId,
-    repository: { full_name: 'nanakokyobashi-rgb/frontaliere-articles' },
+    repository: { full_name: 'consolatoliechtenstein-art/frontaliere-articles' },
     path: '.github/workflows/crawler-generation-observer-shadow.yml',
     name: 'Crawler Generation Observer (shadow)',
     display_title: runName,

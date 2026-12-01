@@ -22,7 +22,7 @@ import {
   isMissingExactGitHubResource,
 } from './lib/github-actions-read-client.mjs';
 
-const CALLER_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+const CALLER_REPOSITORY = 'consolatoliechtenstein-art/frontaliere-articles';
 const OBSERVER_WORKFLOW = 'crawler-generation-observer-shadow.yml';
 const OBSERVER_PATH = `.github/workflows/${OBSERVER_WORKFLOW}`;
 const OBSERVER_WORKFLOW_NAME = 'Crawler Generation Observer (shadow)';

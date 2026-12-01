@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
+import { readCorpusGitHubPat } from './lib/corpus-github-pat.mjs';
 import { cancelReaderWithDeadline } from './lib/bounded-response-body.mjs';
 import { assertSafeRunnerReportOutput } from './lib/crawler-generation-receipt.mjs';
 import {
@@ -1394,10 +1395,10 @@ function safeCheckpoint(values) {
   );
 }
 
-function dispatchRequesterOptions(env) {
+async function dispatchRequesterOptions(env, readPat) {
   return {
     apiUrl: env.GITHUB_API_URL,
-    token: env.GITHUB_PAT_NANAKO,
+    token: await readPat(env),
     readFallbackToken: env.CRAWLER_GENERATION_READ_FALLBACK_TOKEN || null,
     onRateLimitRefusal: ({ method, path: pathname, status, remaining, reset, fallbackStatus }) => {
       process.stderr.write(
@@ -1409,12 +1410,12 @@ function dispatchRequesterOptions(env) {
   };
 }
 
-export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(2), env = process.env) {
+export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(2), env = process.env, readPat = readCorpusGitHubPat) {
   const { mode, values } = parseArguments(argv);
   if (mode === 'preflight') {
     let result;
     try {
-      const request = createGitHubActionsRequester(dispatchRequesterOptions(env));
+      const request = createGitHubActionsRequester(await dispatchRequesterOptions(env, readPat));
       result = await runPreflight({
         request,
         contractPath: path.resolve(values['--contract']),
@@ -1473,7 +1474,7 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
   const generationToken = values['--generation-token'];
   let request;
   try {
-    request = createGitHubActionsRequester(dispatchRequesterOptions(env));
+    request = createGitHubActionsRequester(await dispatchRequesterOptions(env, readPat));
   } catch {
     request = async () => { throw new Error('dispatch_api_unavailable'); };
   }

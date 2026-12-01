@@ -5,7 +5,7 @@ set -euo pipefail
 : "${GITHUB_SHA:?GITHUB_SHA is required for a deduplicated transport branch}"
 
 site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
-target_repo=nanakokyobashi-rgb/frontaliere-articles
+target_repo=consolatoliechtenstein-art/frontaliere-articles
 target_owner=${target_repo%%/*}
 target_name=${target_repo##*/}
 target_url=${CRAWLER_SYNC_TARGET_URL:-https://github.com/${target_repo}.git}
