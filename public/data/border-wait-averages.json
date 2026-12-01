@@ -17,7 +17,7 @@
   },
   "chiasso-strada": {
     "morning": "0-5 min",
-    "evening": "0-3 min"
+    "evening": "0-4 min"
   },
   "ferney-voltaire-grand-saconnex": {
     "morning": "0-8 min",
@@ -25,9 +25,15 @@
   },
   "gaggiolo": {
     "morning": "0-8 min",
-    "evening": "0-2 min"
+    "evening": "0-3 min"
   },
   "haag-bendern": {
+    "evening": "0-2 min"
+  },
+  "inzlingen-riehen": {
+    "evening": "0-2 min"
+  },
+  "konstanz-tagerwilen-gottlieber-strasse": {
     "evening": "0-2 min"
   },
   "meyrin-cern": {
@@ -43,12 +49,16 @@
     "morning": "0-3 min"
   },
   "porto-ceresio-brusino": {
-    "morning": "0-2 min"
+    "morning": "0-2 min",
+    "evening": "0-2 min"
   },
   "rheinfelden-rheinfelden-ag-alte-rheinbrucke": {
     "evening": "0-2 min"
   },
   "rheinfelden-rheinfelden-ag-autostrada-a861-a3": {
+    "evening": "0-2 min"
+  },
+  "riehen-lorrach-stetten": {
     "evening": "0-2 min"
   },
   "thonex-vallard": {
