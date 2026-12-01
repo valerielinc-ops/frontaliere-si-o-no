@@ -327,6 +327,8 @@ export const SOURCE_RELAY_CRAWLER_SLUGS = Object.freeze(['stadt-chur', 'has-heal
 export const SOURCE_RELAY_URL = 'https://jobssourcerelay-cekssc5eoa-oa.a.run.app';
 export const SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER =
   'projects/957502085858/locations/global/workloadIdentityPools/github-actions/providers/github';
+export const CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER =
+  'projects/957502085858/locations/global/workloadIdentityPools/corpus-github-actions/providers/github';
 export const SOURCE_RELAY_SERVICE_ACCOUNT = 'jobs-source-relay-ci@frontaliere-ticino.iam.gserviceaccount.com';
 // google-github-actions/auth v2.1.13 (the commit the `v2` tag points to),
 // pinned by SHA because this third-party action handles a credential.
@@ -3843,6 +3845,9 @@ export function buildStandaloneCrossRepoWorkflow({
       CRAWLER_GENERATION_TOKEN: CRAWLER_GENERATION_TOKEN_EXPR,
     };
     for (const step of job.steps) {
+      if (step?.id === SOURCE_RELAY_AUTH_STEP_ID) {
+        step.with.workload_identity_provider = CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER;
+      }
       if (step?.env?.CRAWLER_GENERATION_TOKEN === CRAWLER_GENERATION_TOKEN_EXPR) {
         step.env.CRAWLER_GENERATION_TOKEN = CRAWLER_GENERATION_TOKEN_EXPR;
       }

@@ -3,6 +3,7 @@ import path from 'node:path';
 import YAML from 'yaml';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
   SOURCE_RELAY_AUTH_ACTION,
   SOURCE_RELAY_AUTH_STEP_ID,
   SOURCE_RELAY_CRAWLER_SLUGS,
@@ -106,7 +107,9 @@ describe('crawler groups: WIF auth for the jobs source relay', () => {
         uses: SOURCE_RELAY_AUTH_ACTION,
         'continue-on-error': true,
         with: {
-          workload_identity_provider: SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
+          workload_identity_provider: file.startsWith('.github/corpus-workflows/')
+            ? CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER
+            : SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
           service_account: SOURCE_RELAY_SERVICE_ACCOUNT,
           token_format: 'id_token',
           id_token_audience: SOURCE_RELAY_URL,
