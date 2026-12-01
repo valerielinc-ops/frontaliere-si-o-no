@@ -2296,9 +2296,26 @@ old_history_guard_main() {
 # global_data_pipeline_lease_release_for_backoff for the measurement that
 # changed this, and why narrowing the lock is safe here.
 GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=0
+GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID=""
 GROUPED_OWNERSHIP_VIEW_DIR=""
 GROUPED_OWNERSHIP_VIEW_SHA=""
 GROUPED_OWNERSHIP_CHANGED_COUNT=0
+global_data_pipeline_lease_start_heartbeat() {
+  [ "${DATA_PIPELINE_LEASE_AUTH:-}" = "github-oidc" ] || return 0
+  local lease_script="$1"
+  local parent_pid="$BASHPID"
+  node "$lease_script" heartbeat "$parent_pid" &
+  GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID=$!
+}
+
+global_data_pipeline_lease_stop_heartbeat() {
+  local pid="$GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID"
+  [ -n "$pid" ] || return 0
+  kill "$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null || true
+  GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID=""
+}
+
 global_data_pipeline_lease_acquire() {
   [ "${DATA_PIPELINE_LEASE:-0}" = "1" ] || return 0
   local lease_script
@@ -2306,6 +2323,7 @@ global_data_pipeline_lease_acquire() {
   lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
   if node "$lease_script" acquire; then
     GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=1
+    global_data_pipeline_lease_start_heartbeat "$lease_script"
     return 0
   else
     lease_status=$?
@@ -2334,6 +2352,7 @@ global_data_pipeline_lease_renew_for_push() {
 
 global_data_pipeline_lease_cleanup() {
   local exit_status=$?
+  global_data_pipeline_lease_stop_heartbeat
   if [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" = "1" ]; then
     local lease_script
     lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
@@ -2479,6 +2498,7 @@ global_data_pipeline_lease_release_for_backoff() {
   [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" = "1" ] || return 0
   local lease_script
   lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
+  global_data_pipeline_lease_stop_heartbeat
   if node "$lease_script" release; then
     GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=0
     return 0
@@ -2486,7 +2506,8 @@ global_data_pipeline_lease_release_for_backoff() {
   # Rilascio fallito: il flag resta a 1, quindi il writer continua a comportarsi
   # da detentore e l'EXIT trap riprovera' il rilascio. Nessun `--resume` seguira'
   # (vedi sotto), quindi non si acquisisce due volte.
-  echo "::warning::global data-pipeline lease release before backoff failed; keeping the lease for this attempt (expires at TTL)"
+  global_data_pipeline_lease_start_heartbeat "$lease_script"
+  echo "::warning::global data-pipeline lease release before backoff failed; retaining the current ownership check"
   return 1
 }
 
@@ -2510,6 +2531,7 @@ global_data_pipeline_lease_resume_after_backoff() {
   # forma che `global_data_pipeline_lease_acquire` usa da sempre, qui sopra.
   if node "$lease_script" acquire --resume-wait; then
     GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=1
+    global_data_pipeline_lease_start_heartbeat "$lease_script"
     return 0
   else
     lease_status=$?

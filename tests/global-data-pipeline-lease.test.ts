@@ -10,6 +10,7 @@ import {
   GLOBAL_DATA_PIPELINE_LEASE_TTL_MS,
   GLOBAL_DATA_PIPELINE_LEASE_WAIT_MS,
   acquireLease,
+  maintainFederatedLease,
   describeLeaseBusy,
   describeLeaseRelease,
   firestoreDocumentName,
@@ -831,6 +832,26 @@ describe('federated data pipeline lease transport', () => {
 
     await expect(acquireLease({ waitMs: 0 })).rejects.toThrow('GitHub OIDC credentials are not available');
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('federated lease heartbeat', () => {
+  it('renews without pushes, retries transient errors and stops when its writer exits', async () => {
+    let minutes = 0;
+    const calls: number[] = [];
+    await maintainFederatedLease({
+      parentAlive: () => minutes < 67,
+      sleepFn: async (delay: number) => {
+        expect(delay).toBe(60_000);
+        minutes += 1;
+      },
+      renew: async () => {
+        calls.push(minutes);
+        if (minutes === 15) throw Object.assign(new Error('unavailable'), { status: 503 });
+        return { acquired: true };
+      },
+    });
+    expect(calls).toEqual([15, 16, 31, 46, 61]);
   });
 });
 

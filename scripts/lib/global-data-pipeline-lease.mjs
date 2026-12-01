@@ -849,15 +849,48 @@ export async function releaseLease(options = {}) {
   };
 }
 
+// Check parent liveness every minute so a killed writer cannot leave a
+// detached process renewing the lease. Retry a failed request on the next
+// tick, well inside the server TTL. A definitive ownership loss stops us.
+export async function maintainFederatedLease({
+  parentAlive,
+  sleepFn = sleep,
+  renew = () => transactViaOidc({ action: 'renew' }),
+} = {}) {
+  let minutesUntilRenewal = 15;
+  while (parentAlive()) {
+    await sleepFn(60_000);
+    if (!parentAlive()) return;
+    minutesUntilRenewal -= 1;
+    if (minutesUntilRenewal > 0) continue;
+
+    let result;
+    try {
+      result = await renew();
+    } catch (error) {
+      if (!isRetryableLeaseError(error)) throw error;
+      continue;
+    }
+    if (!result.acquired) throw new Error('Lost the global data pipeline lease during renewal');
+    minutesUntilRenewal = 15;
+  }
+}
+
 async function main() {
   const action = process.argv[2];
+  if (action === 'heartbeat') {
+    const parentPid = Number(process.argv[3]);
+    if (!Number.isSafeInteger(parentPid) || parentPid <= 1) throw new Error('Invalid lease heartbeat parent PID');
+    await maintainFederatedLease({ parentAlive: () => process.ppid === parentPid });
+    return;
+  }
   if (action === 'renew') {
     const result = await transactViaOidc({ action });
     if (!result.acquired) throw new Error('Cannot renew the global data pipeline lease before writing');
     return;
   }
   if (action !== 'acquire' && action !== 'release') {
-    throw new Error('usage: global-data-pipeline-lease.mjs acquire|release|renew [--resume-wait]');
+    throw new Error('usage: global-data-pipeline-lease.mjs acquire|release|renew [--resume-wait], heartbeat <parent-pid>');
   }
   // `--resume-wait`: il writer sta RIPRENDENDO il lease dopo il sonno del
   // backoff, non entrando in coda da zero. Aveva gia' il suo turno e lo ha
