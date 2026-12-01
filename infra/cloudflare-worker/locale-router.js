@@ -1222,11 +1222,11 @@ export function articleAliasTarget(pathname, registry) {
   return target;
 }
 
-async function recoverArticleAlias(url, origin, corpusEntry = null) {
+async function recoverArticleAlias(url, origin, corpusEntry = null, mirrorWasLive = false) {
   // While the origin cutoff is active the slug registry is not read for any
   // path. Its answer is currently 404, which already resolves to `null`
   // (no redirect) below, so skipping the fetch keeps the same outcome.
-  const mirrorServesArticles = await shardMirrorServesArticles(url);
+  const mirrorServesArticles = mirrorWasLive || await shardMirrorServesArticles(url);
   if (isOfflineSectionOriginCutoffActive() && !mirrorServesArticles) return null;
   const route = corpusEntry ? matchCorpusSection(url.pathname) : matchSection(url.pathname);
   if (corpusEntry ? corpusEntry.status !== 'live'
@@ -1269,8 +1269,10 @@ async function recoverArticleAlias(url, origin, corpusEntry = null) {
   }
   if (targetEntry && (targetEntry.gone.has(target) || targetEntry.redirects.has(target))) return null;
   const probe = {};
-  const availability = await redirectTargetAvailability(targetRoute ? corpusSectionCdnKey(target) : target,
-    targetRoute ? new URL(CDN_BASE).hostname : origin, probe, url);
+  const availability = mirrorWasLive
+    ? await shardMirrorTargetAvailability(target, origin, probe, url)
+    : await redirectTargetAvailability(targetRoute ? corpusSectionCdnKey(target) : target,
+      targetRoute ? new URL(CDN_BASE).hostname : origin, probe, url);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'article-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, {
@@ -3578,6 +3580,8 @@ export function isDocumentPath(pathname) {
   return DOCUMENT_PATH_RE.test(String(pathname || ''));
 }
 
+const EDITORIAL_PROJECT_PAGES_HOST = 'consolatoliechtenstein-art.github.io';
+
 async function fetchOriginOnce(upstream, request, cfOpts) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ORIGIN_TIMEOUT_MS);
@@ -3601,10 +3605,15 @@ async function fetchOriginOnce(upstream, request, cfOpts) {
     originRequest.headers.set('Accept-Encoding', 'identity');
   }
   try {
-    return await fetch(originRequest, {
+    const response = await fetch(originRequest, {
       signal: controller.signal,
       ...(cfOpts ? { cf: cfOpts } : {}),
     });
+    if (upstream.hostname === EDITORIAL_PROJECT_PAGES_HOST && response.status >= 300 && response.status < 400) {
+      void response.body?.cancel().catch(() => {});
+      return new Response(null, { status: 502 });
+    }
+    return response;
   } finally {
     clearTimeout(timer);
   }
@@ -4219,8 +4228,9 @@ export function shardMirrorUnits() {
   return [...SHARD_MIRROR_UNITS].filter(([, route]) => !restoredPagesSections.has(route.section)).map(([unit]) => unit);
 }
 
-function shardMirrorUnitForRoute(route, pathname) {
-  if (!route || !isOfflineSectionPath(pathname)) return null;
+function shardMirrorUnitForRoute(route, pathname, allowRestoredRoute = false) {
+  if (!route) return null;
+  if (allowRestoredRoute ? matchSection(pathname) !== route : !isOfflineSectionPath(pathname)) return null;
   const unit = `${route.section}-${route.locale}`;
   return SHARD_MIRROR_UNITS.has(unit) ? unit : null;
 }
@@ -4925,18 +4935,28 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
   const offlineOriginCutoff = isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin);
 
+  const pagesPreferred = articleSection && !offlineOriginCutoff
+    && isShardMirrorEnabled() && (request.method === 'GET' || request.method === 'HEAD');
+  const projectPagesPreferred = pagesPreferred && restoredPagesSections.has(sectionRoute.section);
+  const pagesPrefix = projectPagesPreferred ? `/frontaliere-${sectionRoute.section}-${sectionRoute.locale}` : '';
+  const originRequest = projectPagesPreferred
+    ? new Request(request.url, { method: request.method, redirect: 'manual' })
+    : request;
+  if (projectPagesPreferred) {
+    upstream.hostname = EDITORIAL_PROJECT_PAGES_HOST;
+    upstream.search = '';
+  }
+
   async function readOrigin() {
     let response;
     for (const pathname of storagePaths) {
-      upstream.pathname = pathname;
-      response = await fetchOriginWithRetry(upstream, request, originCacheOptions);
+      upstream.pathname = pagesPrefix + pathname;
+      response = await fetchOriginWithRetry(upstream, originRequest, originCacheOptions);
       if (response.status !== 404) break;
     }
     return response;
   }
 
-  const pagesPreferred = articleSection && !offlineOriginCutoff
-    && isShardMirrorEnabled() && (request.method === 'GET' || request.method === 'HEAD');
   let resp;
   if (pagesPreferred) {
     try { resp = await readOrigin(); } catch { /* The R2 pointer can recover an origin failure. */ }
@@ -4946,7 +4966,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   // healthy Pages response needs no R2 pointer lookup.
   let mirror = null;
   if (isShardMirrorEnabled() && (!resp || resp.status >= 400)) {
-    const mirrorUnit = shardMirrorUnitForRoute(sectionRoute, url.pathname);
+    const mirrorUnit = shardMirrorUnitForRoute(sectionRoute, url.pathname, projectPagesPreferred);
     if (mirrorUnit) {
       const mirrorState = await shardMirrorState(mirrorUnit, url);
       if (mirrorState.kind === 'error') return shardMirrorUnavailable(request, url, 'pointer', mirrorUnit);
@@ -5001,7 +5021,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
 
   if (!offlineOriginCutoff && !mirror && bridged && resp.status === 404
     && (request.method === 'GET' || request.method === 'HEAD')) {
-    const inspected = await inspectBridgedOrigin404(request, resp, upstream, originCacheOptions);
+    const inspected = await inspectBridgedOrigin404(originRequest, resp, upstream, originCacheOptions);
     resp = inspected.resp;
     evidence.githubOriginAbsent = inspected.githubOriginAbsent;
   }
@@ -5059,7 +5079,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
       ({ resp, body } = await readShardBodyWithRetry(
         resp,
         upstream,
-        request,
+        originRequest,
         { ...originCacheOptions },
       ));
     } catch {
@@ -5123,7 +5143,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   // Article identity and destination verification use GET subrequests for
   // both methods, so a HEAD must advertise the same permanent redirect.
   if ((request.method === 'GET' || request.method === 'HEAD') && (resp.status === 404 || resp.status === 410)) {
-    const articleRedirect = await recoverArticleAlias(url, origin);
+    const articleRedirect = await recoverArticleAlias(url, origin, null, projectPagesPreferred && mirror !== null);
     if (articleRedirect) return articleRedirect;
   }
 

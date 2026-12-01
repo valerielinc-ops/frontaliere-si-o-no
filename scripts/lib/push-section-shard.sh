@@ -157,6 +157,11 @@ if ! SHARD_OWNER="$(jq -ers --arg s "$section" '
   echo "::error::cannot resolve section shard owner for '$section' from $owners_json" >&2
   exit 1
 fi
+# The two editorial sections use public project Pages paths on the new owner.
+# Other shards keep their existing custom origins.
+case "$SHARD_OWNER/$section" in
+  consolatoliechtenstein-art/articolifrontaliere|consolatoliechtenstein-art/articolisvizzera) ORIGIN_HOST='' ;;
+esac
 SHARD_REPO="${SHARD_REPO_OVERRIDE:-git@github.com:$SHARD_OWNER/frontaliere-$section-$loc.git}"
 CDN_BASE_FIXED="https://cdn.frontaliereticino.ch"
 
@@ -522,7 +527,7 @@ push_section_shard() {
         fi
         if [ "$delta_apply_ok" = 1 ]; then
           if ! shard_delta_add_text "$stage" .nojekyll ''; then delta_apply_ok=0; fi
-          if ! shard_delta_add_text "$stage" CNAME "$ORIGIN_HOST"; then delta_apply_ok=0; fi
+          if ! shard_delta_sync_cname "$stage" "$ORIGIN_HOST"; then delta_apply_ok=0; fi
           if [ -f "$stage_src/dist/404.html" ]; then
             if ! shard_delta_add_file "$stage" "$stage_src/dist/404.html" 404.html; then delta_apply_ok=0; fi
           elif ! shard_delta_remove_file "$stage" 404.html; then
@@ -732,7 +737,11 @@ push_section_shard() {
         shard_phase fast-overlay
       else
       : > "$stage/.nojekyll"
-      printf '%s' "$ORIGIN_HOST" > "$stage/CNAME"
+      if [ -n "$ORIGIN_HOST" ]; then
+        printf '%s' "$ORIGIN_HOST" > "$stage/CNAME"
+      else
+        rm -f -- "$stage/CNAME" || exit 1
+      fi
       if [ -f "$stage_src/dist/404.html" ]; then cp "$stage_src/dist/404.html" "$stage/404.html"; fi
       printf '<!doctype html><meta charset=utf-8><title>frontaliereticino.ch %s-%s shard</title>' "$section" "$loc" > "$stage/index.html"
       # Copy the offloaded subtree at its canonical path (hardlink when same-fs).

@@ -83,8 +83,8 @@ beforeEach(() => {
   });
   vi.stubGlobal('fetch', vi.fn(async (input: Request | string, init?: any) => {
     const url = new URL(typeof input === 'string' ? input : input.url);
-    fetchCalls.push({ url, init: init ?? (typeof input === 'string' ? undefined : { headers: input.headers }) });
-    if (url.hostname.startsWith('origin-')) {
+    fetchCalls.push({ url, init: typeof input === 'string' ? init : { ...init, headers: input.headers, redirect: input.redirect } });
+    if (url.hostname.startsWith('origin-') || url.hostname === 'consolatoliechtenstein-art.github.io') {
       return extraHandler?.(url, init) ?? new Response(SITE_NOT_FOUND, { status: 404 });
     }
     if (url.hostname === 'cdn.frontaliereticino.ch') {
@@ -133,30 +133,38 @@ it('uses Pages for all twelve restored canton routes and keeps the eight article
 describe('editorial Pages cutover with an R2 fallback', () => {
   const unit = 'articolifrontaliere-it';
   const path = '/articoli-frontaliere/';
-  const host = 'origin-articolifrontaliere-it.frontaliereticino.ch';
+  const host = 'consolatoliechtenstein-art.github.io';
+  const pagesCalls = () => fetchCalls.filter(({ url }) => url.hostname === host);
 
   beforeEach(() => {
-    router.setOfflineSectionOriginCutoffForTests(false);
+    router.setRestoredPagesSectionsForTests(['articolifrontaliere']);
     goLive(unit);
     put(unit, 'articoli-frontaliere/index.html', '<html>R2 editorial</html>');
   });
 
   it('serves Pages without consulting the mirror', async () => {
     extraHandler = (url) => url.hostname === host ? new Response('<html>Pages editorial</html>') : undefined;
-    const response = await get(path);
+    const response = await get(`${path}?ignored=1`, {
+      headers: { Authorization: 'Bearer fixture', Cookie: 'private=fixture' },
+    });
     expect(response.status).toBe(200);
     expect(await response.text()).toContain('Pages editorial');
-    expect(originCalls().map(({ url }) => url.hostname)).toContain(host);
+    const [call] = pagesCalls();
+    expect(call.url.pathname).toBe(`/frontaliere-${unit}${path}`);
+    expect(call.url.search).toBe('');
+    expect(call.init.redirect).toBe('manual');
+    expect(call.init.headers.has('Authorization')).toBe(false);
+    expect(call.init.headers.has('Cookie')).toBe(false);
     expect(pointerCalls(unit)).toHaveLength(0);
   });
 
-  it.each([404, 503])('serves the existing mirror when Pages returns %i', async (status) => {
+  it.each([302, 404, 503])('serves the existing mirror when Pages returns %i', async (status) => {
     extraHandler = (url) => url.hostname === host ? new Response('Pages unavailable', { status }) : undefined;
     const response = await get(path);
     expect(response.status).toBe(200);
     expect(await response.text()).toContain('R2 editorial');
     expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBe(`${unit}@${REL}`);
-    expect(originCalls()).not.toHaveLength(0);
+    expect(pagesCalls()).not.toHaveLength(0);
     expect(pointerCalls(unit)).toHaveLength(1);
   });
 });
@@ -615,7 +623,8 @@ describe('recovery chain on an R2 miss', () => {
     expect(originCalls()).toHaveLength(0);
   });
 
-  it('301s an article alias read from the CDN registry once the target exists in R2', async () => {
+  it.each([false, true])('301s a CDN article alias when its target exists in R2 (Pages restored: %s)', async (pagesRestored) => {
+    if (pagesRestored) router.setRestoredPagesSectionsForTests(['articolifrontaliere']);
     goLive('articolifrontaliere-de');
     put('articolifrontaliere-de', 'de/grenzgaenger-artikel/artikel/index.html');
     extraHandler = (url) => (url.pathname === '/edge/articles-api/slugs.json'
@@ -624,7 +633,9 @@ describe('recovery chain on an R2 miss', () => {
     const response = await get('/de/grenzgaenger-artikel/articolo/');
     expect(response.status).toBe(301);
     expect(response.headers.get('Location')).toBe('/de/grenzgaenger-artikel/artikel/');
-    expect(fetchCalls.some((call) => call.url.hostname.includes('github.io'))).toBe(false);
+    expect(fetchCalls.some((call) => call.url.pathname === '/edge/articles-api/slugs.json')).toBe(true);
+    expect(fetchCalls.some((call) => call.url.hostname === 'consolatoliechtenstein-art.github.io')).toBe(pagesRestored);
+    expect(fetchCalls.some((call) => call.url.hostname === 'nanakokyobashi-rgb.github.io')).toBe(false);
     expect(originCalls()).toHaveLength(0);
   });
 
