@@ -4226,8 +4226,9 @@ export function shardMirrorUnits() {
   return [...SHARD_MIRROR_UNITS].filter(([, route]) => !restoredPagesSections.has(route.section)).map(([unit]) => unit);
 }
 
-function shardMirrorUnitForRoute(route, pathname) {
-  if (!route || !isOfflineSectionPath(pathname)) return null;
+function shardMirrorUnitForRoute(route, pathname, allowRestoredRoute = false) {
+  if (!route) return null;
+  if (allowRestoredRoute ? matchSection(pathname) !== route : !isOfflineSectionPath(pathname)) return null;
   const unit = `${route.section}-${route.locale}`;
   return SHARD_MIRROR_UNITS.has(unit) ? unit : null;
 }
@@ -4963,7 +4964,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   // healthy Pages response needs no R2 pointer lookup.
   let mirror = null;
   if (isShardMirrorEnabled() && (!resp || resp.status >= 400)) {
-    const mirrorUnit = shardMirrorUnitForRoute(sectionRoute, url.pathname);
+    const mirrorUnit = shardMirrorUnitForRoute(sectionRoute, url.pathname, projectPagesPreferred);
     if (mirrorUnit) {
       const mirrorState = await shardMirrorState(mirrorUnit, url);
       if (mirrorState.kind === 'error') return shardMirrorUnavailable(request, url, 'pointer', mirrorUnit);
