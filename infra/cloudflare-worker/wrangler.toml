@@ -347,4 +347,4 @@ routes = [
 # wrangler field: scripts/cf-worker-observability-settings.mjs asserts it after deploy.
 [observability]
 enabled = true
-head_sampling_rate = 1
+head_sampling_rate = 0.1
