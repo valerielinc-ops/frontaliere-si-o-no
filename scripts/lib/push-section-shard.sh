@@ -739,6 +739,8 @@ push_section_shard() {
       : > "$stage/.nojekyll"
       if [ -n "$ORIGIN_HOST" ]; then
         printf '%s' "$ORIGIN_HOST" > "$stage/CNAME"
+      else
+        rm -f -- "$stage/CNAME" || exit 1
       fi
       if [ -f "$stage_src/dist/404.html" ]; then cp "$stage_src/dist/404.html" "$stage/404.html"; fi
       printf '<!doctype html><meta charset=utf-8><title>frontaliereticino.ch %s-%s shard</title>' "$section" "$loc" > "$stage/index.html"
