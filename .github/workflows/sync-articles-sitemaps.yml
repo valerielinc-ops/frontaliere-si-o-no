@@ -280,7 +280,7 @@ jobs:
       # The published API cannot substitute: articles.json carries no title
       # (§7.1), and a list needs titles.
       #
-      # A pull, never a push — nanako owns the corpus. See the script header.
+      # The corpus is the source of the pulled article content.
       #
       # Pull the corpus and all published HTTP artifacts as one pinned pair.
       # The wrapper retries BOTH pulls when the manifest advances during the
@@ -425,12 +425,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "::error::GITHUB_PAT_NANAKO missing from Remote Config — cannot request publish-api recovery"
-            exit 1
-          fi
-          PUBLISHER_GH_TOKEN="$GITHUB_PAT_NANAKO" \
-            node scripts/ci/request-article-publisher-replay.mjs
+          node scripts/ci/request-article-publisher-replay.mjs
 
       - name: Clear the skip escalation
         if: steps.gate.outputs.skipped != 'true' && steps.corpus_pause.outputs.paused != 'true'
