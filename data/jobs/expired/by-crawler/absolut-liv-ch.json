@@ -78,7 +78,8 @@
         "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-region-wohlen-brugg-absolut-liv-ch-ch",
         "automation-technician-in-plant-engineering-100-wohlen-brugg-region-absolutliv-ag-region-wohlen-brugg",
         "assistent-in-treuhand-zurich-absolut-liv-ch-ch",
-        "assistant-in-trust-absolutliv-ag-zurich"
+        "assistant-in-trust-absolutliv-ag-zurich",
+        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch"
       ],
       "de": [
         "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch",
@@ -89,7 +90,8 @@
         "personlichkeit-im-payroll-region-baden-80-100-baden-absolut-liv-ch-ch",
         "kundenbetreuer-in-kundenservice-80-100-absolutliv-ag-basel",
         "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-absolutliv-ag-wohlen",
-        "assistent-in-treuhand-zurich-absolut-liv-ch-ch"
+        "assistent-in-treuhand-zurich-absolut-liv-ch-ch",
+        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch"
       ],
       "fr": [
         "conseiller-ere-clientele-au-service-client-80-100-absolutliv-ag-basel",
@@ -101,7 +103,8 @@
         "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-region-wohlen-brugg-absolut-liv-ch-ch",
         "technicien-en-automatisation-en-genie-d-usine-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg",
         "assistent-in-treuhand-zurich-absolut-liv-ch-ch",
-        "assistant-en-fiducie-absolutliv-ag-zurich"
+        "assistant-en-fiducie-absolutliv-ag-zurich",
+        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch"
       ]
     },
     "postalCode": "5000",
@@ -111,7 +114,61 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://absolut-liv.ch/jobs/2240-100014-42-1",
-    "firstSeenAt": "2026-11-28T09:49:43.430Z"
+    "firstSeenAt": "2026-11-28T09:49:43.430Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch": "AG",
+        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-region-wohlen-brugg-absolut-liv-ch-ch": "AG",
+        "polymechaniker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh": "AG",
+        "fuhrungspersonlichkeit-im-kundensupport-80-100-region-olten-olten-absolut-liv-ch-ch": "AG",
+        "automatiker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh-absolut": "AG",
+        "personlichkeit-im-payroll-region-baden-80-100-baden-absolut-liv-ch-ch": "AG",
+        "referente-clienti-servizio-clienti-80-100-absolutliv-ag-basel": "AG",
+        "automatista-nella-costruzione-di-impianti-100-regione-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "AG",
+        "addetto-a-al-servizio-clienti-80-100-absolutliv-ag-basel": "AG",
+        "tecnico-a-automazionista-nell-impiantistica-100-regione-di-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "AG",
+        "addetto-a-all-assistenza-clienti-80-100-absolutliv-ag-basel": "AG",
+        "tecnico-di-automazione-in-ingegneria-dell-impianto-100-regione-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "AG",
+        "assistent-in-treuhand-zurich-absolut-liv-ch-ch": "AG",
+        "assistente-nel-trust-absolutliv-ag-zurich": "AG"
+      },
+      "en": {
+        "customer-advisor-customer-service-80-100-absolutliv-ag-basel": "AG",
+        "automation-engineer-in-plant-engineering-100-wohlen-brugg-area-absolutliv-ag-region-wohlen-brugg": "AG",
+        "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch": "AG",
+        "customer-service-representative-80-100-absolutliv-ag-basel": "AG",
+        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-region-wohlen-brugg-absolut-liv-ch-ch": "AG",
+        "automation-technician-in-plant-engineering-100-wohlen-brugg-region-absolutliv-ag-region-wohlen-brugg": "AG",
+        "assistent-in-treuhand-zurich-absolut-liv-ch-ch": "AG",
+        "assistant-in-trust-absolutliv-ag-zurich": "AG",
+        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch": "AG"
+      },
+      "de": {
+        "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch": "AG",
+        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-region-wohlen-brugg-absolut-liv-ch-ch": "AG",
+        "polymechaniker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh": "AG",
+        "fuhrungspersonlichkeit-im-kundensupport-80-100-region-olten-olten-absolut-liv-ch-ch": "AG",
+        "automatiker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh-absolut": "AG",
+        "personlichkeit-im-payroll-region-baden-80-100-baden-absolut-liv-ch-ch": "AG",
+        "kundenbetreuer-in-kundenservice-80-100-absolutliv-ag-basel": "AG",
+        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-absolutliv-ag-wohlen": "AG",
+        "assistent-in-treuhand-zurich-absolut-liv-ch-ch": "AG",
+        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch": "AG"
+      },
+      "fr": {
+        "conseiller-ere-clientele-au-service-client-80-100-absolutliv-ag-basel": "AG",
+        "automaticien-ne-en-construction-d-installations-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "AG",
+        "conseiller-ere-a-la-clientele-service-clientele-80-100-absolutliv-ag-basel": "AG",
+        "automaticien-automaticienne-dans-la-construction-d-installations-100-region-de-wohlen-brugg-absolutliv-ag-region-wohlen": "AG",
+        "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch": "AG",
+        "conseiller-ere-clientele-service-clientele-80-100-absolutliv-ag-basel": "AG",
+        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-region-wohlen-brugg-absolut-liv-ch-ch": "AG",
+        "technicien-en-automatisation-en-genie-d-usine-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "AG",
+        "assistent-in-treuhand-zurich-absolut-liv-ch-ch": "AG",
+        "assistant-en-fiducie-absolutliv-ag-zurich": "AG",
+        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch": "AG"
+      }
+    }
   },
   {
     "id": "absolut-liv-ch-62d97f62b188",
@@ -279,7 +336,19 @@
         "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch-776d3419": "ZH",
         "addetto-a-all-assistenza-clienti-80-100-absolutliv-ag-basel-b1cd774b": "ZH",
         "tecnico-di-automazione-in-ingegneria-dell-impianto-100-regione-wohlen-brugg-absolutliv-ag-region-wohlen-brugg-592c128c": "ZH",
-        "assistent-in-treuhand-zurich-absolut-liv-ch-ch-d6076536": "ZH"
+        "assistent-in-treuhand-zurich-absolut-liv-ch-ch-d6076536": "ZH",
+        "customer-advisor-customer-service-80-100-absolutliv-ag-basel": "ZH",
+        "automation-engineer-in-plant-engineering-100-wohlen-brugg-area-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "customer-service-representative-80-100-absolutliv-ag-basel": "ZH",
+        "automation-technician-in-plant-engineering-100-wohlen-brugg-region-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "kundenbetreuer-in-kundenservice-80-100-absolutliv-ag-basel": "ZH",
+        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-absolutliv-ag-wohlen": "ZH",
+        "conseiller-ere-clientele-au-service-client-80-100-absolutliv-ag-basel": "ZH",
+        "automaticien-ne-en-construction-d-installations-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "conseiller-ere-a-la-clientele-service-clientele-80-100-absolutliv-ag-basel": "ZH",
+        "automaticien-automaticienne-dans-la-construction-d-installations-100-region-de-wohlen-brugg-absolutliv-ag-region-wohlen": "ZH",
+        "conseiller-ere-clientele-service-clientele-80-100-absolutliv-ag-basel": "ZH",
+        "technicien-en-automatisation-en-genie-d-usine-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH"
       },
       "en": {
         "assistant-in-trust-absolutliv-ag-zurich-92d33d10": "ZH",
@@ -290,7 +359,25 @@
         "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-region-wohlen-brugg-absolut-liv-ch-ch-2e0e4c87": "ZH",
         "automation-technician-in-plant-engineering-100-wohlen-brugg-region-absolutliv-ag-region-wohlen-brugg-187ffbb6": "ZH",
         "assistent-in-treuhand-zurich-absolut-liv-ch-ch-d6076536": "ZH",
-        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch-6025d567": "ZH"
+        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch-6025d567": "ZH",
+        "polymechaniker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh": "ZH",
+        "fuhrungspersonlichkeit-im-kundensupport-80-100-region-olten-olten-absolut-liv-ch-ch": "ZH",
+        "automatiker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh-absolut": "ZH",
+        "personlichkeit-im-payroll-region-baden-80-100-baden-absolut-liv-ch-ch": "ZH",
+        "referente-clienti-servizio-clienti-80-100-absolutliv-ag-basel": "ZH",
+        "automatista-nella-costruzione-di-impianti-100-regione-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "addetto-a-al-servizio-clienti-80-100-absolutliv-ag-basel": "ZH",
+        "tecnico-a-automazionista-nell-impiantistica-100-regione-di-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "addetto-a-all-assistenza-clienti-80-100-absolutliv-ag-basel": "ZH",
+        "tecnico-di-automazione-in-ingegneria-dell-impianto-100-regione-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "kundenbetreuer-in-kundenservice-80-100-absolutliv-ag-basel": "ZH",
+        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-absolutliv-ag-wohlen": "ZH",
+        "conseiller-ere-clientele-au-service-client-80-100-absolutliv-ag-basel": "ZH",
+        "automaticien-ne-en-construction-d-installations-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "conseiller-ere-a-la-clientele-service-clientele-80-100-absolutliv-ag-basel": "ZH",
+        "automaticien-automaticienne-dans-la-construction-d-installations-100-region-de-wohlen-brugg-absolutliv-ag-region-wohlen": "ZH",
+        "conseiller-ere-clientele-service-clientele-80-100-absolutliv-ag-basel": "ZH",
+        "technicien-en-automatisation-en-genie-d-usine-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH"
       },
       "de": {
         "assistent-in-treuhand-zurich-absolut-liv-ch-ch-d6076536": "ZH",
@@ -302,7 +389,23 @@
         "personlichkeit-im-payroll-region-baden-80-100-baden-absolut-liv-ch-ch-65d9107f": "ZH",
         "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch-776d3419": "ZH",
         "kundenbetreuer-in-kundenservice-80-100-absolutliv-ag-basel-5db95289": "ZH",
-        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-absolutliv-ag-wohlen-8d776b21": "ZH"
+        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-absolutliv-ag-wohlen-8d776b21": "ZH",
+        "referente-clienti-servizio-clienti-80-100-absolutliv-ag-basel": "ZH",
+        "automatista-nella-costruzione-di-impianti-100-regione-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "addetto-a-al-servizio-clienti-80-100-absolutliv-ag-basel": "ZH",
+        "tecnico-a-automazionista-nell-impiantistica-100-regione-di-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "addetto-a-all-assistenza-clienti-80-100-absolutliv-ag-basel": "ZH",
+        "tecnico-di-automazione-in-ingegneria-dell-impianto-100-regione-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "customer-advisor-customer-service-80-100-absolutliv-ag-basel": "ZH",
+        "automation-engineer-in-plant-engineering-100-wohlen-brugg-area-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "customer-service-representative-80-100-absolutliv-ag-basel": "ZH",
+        "automation-technician-in-plant-engineering-100-wohlen-brugg-region-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "conseiller-ere-clientele-au-service-client-80-100-absolutliv-ag-basel": "ZH",
+        "automaticien-ne-en-construction-d-installations-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "conseiller-ere-a-la-clientele-service-clientele-80-100-absolutliv-ag-basel": "ZH",
+        "automaticien-automaticienne-dans-la-construction-d-installations-100-region-de-wohlen-brugg-absolutliv-ag-region-wohlen": "ZH",
+        "conseiller-ere-clientele-service-clientele-80-100-absolutliv-ag-basel": "ZH",
+        "technicien-en-automatisation-en-genie-d-usine-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH"
       },
       "fr": {
         "assistant-en-fiducie-absolutliv-ag-zurich-7dd8a322": "ZH",
@@ -315,7 +418,23 @@
         "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-region-wohlen-brugg-absolut-liv-ch-ch-2e0e4c87": "ZH",
         "technicien-en-automatisation-en-genie-d-usine-100-region-wohlen-brugg-absolutliv-ag-region-wohlen-brugg-982139cf": "ZH",
         "assistent-in-treuhand-zurich-absolut-liv-ch-ch-d6076536": "ZH",
-        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch-6025d567": "ZH"
+        "personlichkeit-in-der-buchhaltung-aarau-absolut-liv-ch-ch-6025d567": "ZH",
+        "polymechaniker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh": "ZH",
+        "fuhrungspersonlichkeit-im-kundensupport-80-100-region-olten-olten-absolut-liv-ch-ch": "ZH",
+        "automatiker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh-absolut": "ZH",
+        "personlichkeit-im-payroll-region-baden-80-100-baden-absolut-liv-ch-ch": "ZH",
+        "referente-clienti-servizio-clienti-80-100-absolutliv-ag-basel": "ZH",
+        "automatista-nella-costruzione-di-impianti-100-regione-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "addetto-a-al-servizio-clienti-80-100-absolutliv-ag-basel": "ZH",
+        "tecnico-a-automazionista-nell-impiantistica-100-regione-di-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "addetto-a-all-assistenza-clienti-80-100-absolutliv-ag-basel": "ZH",
+        "tecnico-di-automazione-in-ingegneria-dell-impianto-100-regione-wohlen-brugg-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "customer-advisor-customer-service-80-100-absolutliv-ag-basel": "ZH",
+        "automation-engineer-in-plant-engineering-100-wohlen-brugg-area-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "customer-service-representative-80-100-absolutliv-ag-basel": "ZH",
+        "automation-technician-in-plant-engineering-100-wohlen-brugg-region-absolutliv-ag-region-wohlen-brugg": "ZH",
+        "kundenbetreuer-in-kundenservice-80-100-absolutliv-ag-basel": "ZH",
+        "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-absolutliv-ag-wohlen": "ZH"
       }
     },
     "previousSlugs": [
@@ -2205,14 +2324,16 @@
         "assistent-in-treuhand-zurich-absolut-liv-ch-ch-f2b1eadc",
         "automatiker-in-im-anlagenbau-100-region-wohlen-brugg-region-wohlen-brugg-absolut-liv-ch-ch-5a7b30d9",
         "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch-1d74b682",
-        "automatiker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh-absolut-ba138f75"
+        "automatiker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh-absolut-ba138f75",
+        "polymechaniker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh-2963e967"
       ],
       "fr": [
         "polymechaniker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh-2963e967",
         "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch-1d74b682"
       ],
       "en": [
-        "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch-1d74b682"
+        "kundenbetreuer-in-kundenservice-80-100-basel-absolut-liv-ch-ch-1d74b682",
+        "polymechaniker-in-efz-start-region-olten-ab-2027-region-bubikon-zh-region-bubikon-zh-2963e967"
       ]
     },
     "postalCode": "8608",
