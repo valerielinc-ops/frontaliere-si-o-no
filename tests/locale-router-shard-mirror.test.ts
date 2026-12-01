@@ -623,7 +623,8 @@ describe('recovery chain on an R2 miss', () => {
     expect(originCalls()).toHaveLength(0);
   });
 
-  it('301s an article alias read from the CDN registry once the target exists in R2', async () => {
+  it.each([false, true])('301s a CDN article alias when its target exists in R2 (Pages restored: %s)', async (pagesRestored) => {
+    if (pagesRestored) router.setRestoredPagesSectionsForTests(['articolifrontaliere']);
     goLive('articolifrontaliere-de');
     put('articolifrontaliere-de', 'de/grenzgaenger-artikel/artikel/index.html');
     extraHandler = (url) => (url.pathname === '/edge/articles-api/slugs.json'
@@ -632,7 +633,9 @@ describe('recovery chain on an R2 miss', () => {
     const response = await get('/de/grenzgaenger-artikel/articolo/');
     expect(response.status).toBe(301);
     expect(response.headers.get('Location')).toBe('/de/grenzgaenger-artikel/artikel/');
-    expect(fetchCalls.some((call) => call.url.hostname.includes('github.io'))).toBe(false);
+    expect(fetchCalls.some((call) => call.url.pathname === '/edge/articles-api/slugs.json')).toBe(true);
+    expect(fetchCalls.some((call) => call.url.hostname === 'consolatoliechtenstein-art.github.io')).toBe(pagesRestored);
+    expect(fetchCalls.some((call) => call.url.hostname === 'nanakokyobashi-rgb.github.io')).toBe(false);
     expect(originCalls()).toHaveLength(0);
   });
 

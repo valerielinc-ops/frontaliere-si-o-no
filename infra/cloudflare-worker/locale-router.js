@@ -1222,11 +1222,11 @@ export function articleAliasTarget(pathname, registry) {
   return target;
 }
 
-async function recoverArticleAlias(url, origin, corpusEntry = null) {
+async function recoverArticleAlias(url, origin, corpusEntry = null, mirrorWasLive = false) {
   // While the origin cutoff is active the slug registry is not read for any
   // path. Its answer is currently 404, which already resolves to `null`
   // (no redirect) below, so skipping the fetch keeps the same outcome.
-  const mirrorServesArticles = await shardMirrorServesArticles(url);
+  const mirrorServesArticles = mirrorWasLive || await shardMirrorServesArticles(url);
   if (isOfflineSectionOriginCutoffActive() && !mirrorServesArticles) return null;
   const route = corpusEntry ? matchCorpusSection(url.pathname) : matchSection(url.pathname);
   if (corpusEntry ? corpusEntry.status !== 'live'
@@ -1269,8 +1269,10 @@ async function recoverArticleAlias(url, origin, corpusEntry = null) {
   }
   if (targetEntry && (targetEntry.gone.has(target) || targetEntry.redirects.has(target))) return null;
   const probe = {};
-  const availability = await redirectTargetAvailability(targetRoute ? corpusSectionCdnKey(target) : target,
-    targetRoute ? new URL(CDN_BASE).hostname : origin, probe, url);
+  const availability = mirrorWasLive
+    ? await shardMirrorTargetAvailability(target, origin, probe, url)
+    : await redirectTargetAvailability(targetRoute ? corpusSectionCdnKey(target) : target,
+      targetRoute ? new URL(CDN_BASE).hostname : origin, probe, url);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'article-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, {
@@ -5141,7 +5143,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   // Article identity and destination verification use GET subrequests for
   // both methods, so a HEAD must advertise the same permanent redirect.
   if ((request.method === 'GET' || request.method === 'HEAD') && (resp.status === 404 || resp.status === 410)) {
-    const articleRedirect = await recoverArticleAlias(url, origin);
+    const articleRedirect = await recoverArticleAlias(url, origin, null, projectPagesPreferred && mirror !== null);
     if (articleRedirect) return articleRedirect;
   }
 
