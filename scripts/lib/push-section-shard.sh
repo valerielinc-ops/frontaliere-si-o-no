@@ -254,7 +254,7 @@ shard_phase() {
 }
 
 push_section_shard() {
-  local key_var key_val stage stage_src keyfile src_n prev_n rc missing_deploy_key fallback_token source_path_layout manifest_path_layout
+  local key_var key_val stage stage_src keyfile src_n prev_n rc missing_deploy_key fallback_token editorial_server_auth=0 source_path_layout manifest_path_layout
   local private_tmp previous_tmpdir quarantined copy_rc
   _shard_phase_t="$SECONDS"
   SHARD_PUSH_FAIL_REASON_FILE="${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc"
@@ -276,7 +276,9 @@ push_section_shard() {
     fi
     quarantined=1
   fi
-  if [ "$quarantined" = 0 ] && [ -z "$key_val" ]; then
+  if [ "$quarantined" = 0 ] && shard_uses_editorial_server_auth "$SHARD_REPO"; then
+    editorial_server_auth=1
+  elif [ "$quarantined" = 0 ] && [ -z "$key_val" ]; then
     fallback_token="$(shard_push_token_for_repo "$SHARD_REPO")"
     if [ -z "$fallback_token" ]; then
       echo "::error::no $key_var secret and no PAT for $SHARD_REPO — cannot publish $loc $section shard" >&2
@@ -367,7 +369,9 @@ push_section_shard() {
 
   stage="$RUNNER_TEMP/shard-$section-$loc"
   keyfile="$RUNNER_TEMP/shard_${section}_${loc}_key"
-  if [ "$missing_deploy_key" = 0 ]; then
+  if [ "$editorial_server_auth" = 1 ]; then
+    unset GIT_SSH_COMMAND
+  elif [ "$missing_deploy_key" = 0 ]; then
     printf '%s\n' "$key_val" > "$keyfile" && chmod 600 "$keyfile"
     # Keep long section pushes alive while GitHub is processing multi-GB packs;
     # the PAT fallback still handles a remote that closes the transport.
@@ -385,6 +389,10 @@ push_section_shard() {
   # growth).
   (
     set -e
+    if [ "$editorial_server_auth" = 1 ]; then
+      SHARD_REPO="$(shard_https_push_url "$SHARD_REPO")"
+      shard_use_editorial_https_credentials
+    fi
     rm -rf "$stage"; mkdir -p "$stage"
     SHARD_HISTORY_CAP="${SHARD_HISTORY_CAP:-50}"
     incremental=0
