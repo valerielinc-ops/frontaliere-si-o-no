@@ -7,6 +7,8 @@ const MAIN_SUFFIX = '@refs/heads/main';
 
 const LEASE_DOCUMENT = 'ci_leases/jobs-data-pipeline';
 const LEASE_DURATION_MS = 60 * 60 * 1000;
+const GROUP_LEASE_DURATION_MS = 6 * LEASE_DURATION_MS;
+const GROUP_WORKFLOW = /^crawler-group-(0[1-9]|[1-9]\d)\.yml$/u;
 
 function asIsoString(value) {
   if (typeof value === 'string') return value;
@@ -40,10 +42,13 @@ function blockedLease(current, owner, now) {
 }
 
 /** Apply one lease operation for an already authenticated workflow run. */
-export async function transactDataPipelineLease(db, action, { repository, workflow, runId, runAttempt }, now = Date.now()) {
-  if (action !== 'acquire' && action !== 'release') throw new Error('invalid_lease_action');
+export async function transactDataPipelineLease(db, action, { repository, workflow, runId, runAttempt }, now = Date.now(), scope = 'global') {
+  if (action !== 'acquire' && action !== 'renew' && action !== 'release') throw new Error('invalid_lease_action');
   const owner = [repository, workflow, runId, runAttempt].join(':');
-  const document = db.doc(LEASE_DOCUMENT);
+  const group = GROUP_WORKFLOW.exec(workflow)?.[1];
+  if (scope !== 'global' && (scope !== 'group' || !group)) throw new Error('invalid_lease_scope');
+  const document = db.doc(scope === 'group' ? `ci_leases/crawler-group-live-${group}` : LEASE_DOCUMENT);
+  const durationMs = scope === 'group' ? GROUP_LEASE_DURATION_MS : LEASE_DURATION_MS;
   if (action === 'acquire') {
     const snapshot = await document.get();
     const blocked = blockedLease(snapshot.exists ? readLease(snapshot) : null, owner, now);
@@ -63,16 +68,20 @@ export async function transactDataPipelineLease(db, action, { repository, workfl
       return { acquired: false, released: true, busy: false };
     }
 
+    if (action === 'renew' && (current?.owner !== owner || !(Date.parse(current.expiresAt) > now))) {
+      return { acquired: false, released: false, busy: true, reason: 'lease_lost' };
+    }
+
     const blocked = blockedLease(current, owner, now);
     if (blocked) return blocked;
 
-    const expiresAt = now + LEASE_DURATION_MS;
+    const expiresAt = now + durationMs;
     transaction.set(document, {
       owner,
       repo: repository,
       workflow,
       runId,
-      acquiredAt: new Date(now),
+      acquiredAt: new Date(action === 'renew' ? current.acquiredAt : now),
       heartbeatAt: new Date(now),
       expiresAt: new Date(expiresAt),
     });
@@ -82,7 +91,7 @@ export async function transactDataPipelineLease(db, action, { repository, workfl
 
 function isCrawlerWorkflowRef(ref) {
   return typeof ref === 'string' && ref.startsWith(WORKFLOW_PREFIX) && ref.endsWith(MAIN_SUFFIX)
-    && /^crawler-group-(?:0[1-9]|[1-9]\d)\.yml$/u.test(ref.slice(WORKFLOW_PREFIX.length, -MAIN_SUFFIX.length));
+    && GROUP_WORKFLOW.test(ref.slice(WORKFLOW_PREFIX.length, -MAIN_SUFFIX.length));
 }
 
 export async function handleDataPipelineLease(req, res, getDb) {
@@ -106,9 +115,14 @@ export async function handleDataPipelineLease(req, res, getDb) {
     res.status(401).json({ ok: false, reason: 'unauthorized' });
     return;
   }
-  const { action } = req.body ?? {};
-  if (action !== 'acquire' && action !== 'release') {
+  const { action, scope = 'global' } = req.body ?? {};
+  if (action !== 'acquire' && action !== 'renew' && action !== 'release') {
     res.status(400).json({ ok: false, reason: 'invalid_lease_action' });
+    return;
+  }
+
+  if (scope !== 'global' && scope !== 'group') {
+    res.status(400).json({ ok: false, reason: 'invalid_lease_scope' });
     return;
   }
 
@@ -118,7 +132,7 @@ export async function handleDataPipelineLease(req, res, getDb) {
       workflow: claims.workflow_ref.slice(WORKFLOW_PREFIX.length, -MAIN_SUFFIX.length),
       runId: String(claims.run_id),
       runAttempt: String(claims.run_attempt),
-    });
+    }, Date.now(), scope);
     res.status(200).json(result);
   } catch {
     res.status(503).json({ ok: false, reason: 'lease_service_unavailable' });

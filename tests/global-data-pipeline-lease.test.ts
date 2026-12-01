@@ -787,7 +787,7 @@ describe('federated data pipeline lease transport', () => {
     vi.unstubAllGlobals();
   });
 
-  it('gets a fresh token each time and sends only the acquire or release operation', async () => {
+  it('gets a fresh token and sends only the operation and optional group scope', async () => {
     const audience = 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/claimDataPipelineLease';
     vi.stubEnv('DATA_PIPELINE_LEASE_AUTH', 'github-oidc');
     vi.stubEnv('ACTIONS_ID_TOKEN_REQUEST_URL', 'https://token.example.test/issue?version=1');
@@ -806,17 +806,20 @@ describe('federated data pipeline lease transport', () => {
       expect(url.href).toBe(audience);
       expect(new Headers(options.headers).get('authorization')).toBe('Bearer fixture-id-' + issued);
       expect(options.redirect).toBe('error');
-      const { action } = JSON.parse(String(options.body));
-      expect(JSON.parse(String(options.body))).toEqual({ action });
-      received.push(action);
+      const { action, scope } = JSON.parse(String(options.body));
+      expect(JSON.parse(String(options.body))).toEqual(scope ? { action, scope: 'group' } : { action });
+      received.push(scope ? `${action}:${scope}` : action);
       return Response.json({ acquired: action === 'acquire', released: action === 'release', busy: false });
     });
     vi.stubGlobal('fetch', fetchMock);
 
     expect(await acquireLease({ waitMs: 0 })).toMatchObject({ acquired: true });
     expect(await releaseLease({ waitMs: 0 })).toMatchObject({ released: true });
-    expect(issued).toBe(2);
-    expect(received).toEqual(['acquire', 'release']);
+    const groupOptions = { waitMs: 0, leaseDoc: 'ci_leases/crawler-group-live-01' };
+    expect(await acquireLease(groupOptions)).toMatchObject({ acquired: true });
+    expect(await releaseLease(groupOptions)).toMatchObject({ released: true });
+    expect(issued).toBe(4);
+    expect(received).toEqual(['acquire', 'release', 'acquire:group', 'release:group']);
   });
 
   it('fails before reading a local key when the configured OIDC transport has no token', async () => {
@@ -836,25 +839,21 @@ describe('data pipeline lease server transaction', () => {
     const repository = 'consolatoliechtenstein-art/frontaliere-articles';
     const first = { repository, workflow: 'crawler-group-01.yml', runId: '101', runAttempt: '1' };
     const second = { ...first, workflow: 'crawler-group-02.yml', runId: '102' };
-    let stored: Record<string, unknown> | undefined;
-    const snapshot = () => {
-      const data = stored;
+    const stored = new Map<string, Record<string, unknown>>();
+    const snapshot = (documentPath: string) => {
+      const data = stored.get(documentPath);
       return { exists: data !== undefined, data: () => data };
     };
-    const doc = { get: async () => snapshot() };
     const transaction = {
-      get: async () => snapshot(),
-      set: (_doc: typeof doc, value: { expiresAt: Date }) => {
-        stored = { ...value, expiresAt: { toDate: () => value.expiresAt } };
+      get: async (doc: { path: string }) => snapshot(doc.path),
+      set: (doc: { path: string }, value: { expiresAt: Date }) => {
+        stored.set(doc.path, { ...value, expiresAt: { toDate: () => value.expiresAt } });
       },
-      delete: () => { stored = undefined; },
+      delete: (doc: { path: string }) => { stored.delete(doc.path); },
     };
     let tail = Promise.resolve();
     const db = {
-      doc: (path: string) => {
-        expect(path).toBe('ci_leases/jobs-data-pipeline');
-        return doc;
-      },
+      doc: (path: string) => ({ path, get: async () => snapshot(path) }),
       runTransaction: <T>(callback: (tx: typeof transaction) => Promise<T>) => {
         const operation = tail.then(() => callback(transaction));
         tail = operation.then(() => undefined);
@@ -868,7 +867,17 @@ describe('data pipeline lease server transaction', () => {
     ]);
     expect(winner).toMatchObject({ acquired: true, expiresAt: NOW + GLOBAL_DATA_PIPELINE_LEASE_TTL_MS });
     expect(waiter).toMatchObject({ acquired: false, busy: true, holder: { runId: first.runId } });
+    const halfHour = GLOBAL_DATA_PIPELINE_LEASE_TTL_MS / 2;
+    expect(await transactDataPipelineLease(db, 'renew', second, NOW + halfHour)).toMatchObject({ acquired: false, reason: 'lease_lost' });
+    expect(await transactDataPipelineLease(db, 'renew', first, NOW + halfHour)).toMatchObject({ acquired: true, expiresAt: NOW + 3 * halfHour });
+    expect(await transactDataPipelineLease(db, 'acquire', second, NOW + 2 * halfHour)).toMatchObject({ acquired: false, busy: true });
+    expect(await transactDataPipelineLease(db, 'renew', first, NOW + 3 * halfHour)).toMatchObject({ acquired: false, reason: 'lease_lost' });
     expect(await transactDataPipelineLease(db, 'release', second, NOW)).toMatchObject({ released: false, notOwner: true });
     expect(await transactDataPipelineLease(db, 'release', first, NOW)).toMatchObject({ released: true });
+    expect(await transactDataPipelineLease(db, 'acquire', first, NOW, 'group')).toMatchObject({ acquired: true, expiresAt: NOW + 6 * GLOBAL_DATA_PIPELINE_LEASE_TTL_MS });
+    expect(await transactDataPipelineLease(db, 'acquire', { ...first, runId: '103' }, NOW + GLOBAL_DATA_PIPELINE_LEASE_TTL_MS, 'group')).toMatchObject({ acquired: false, busy: true });
+    expect(await transactDataPipelineLease(db, 'acquire', second, NOW)).toMatchObject({ acquired: true });
+    expect(await transactDataPipelineLease(db, 'acquire', second, NOW, 'group')).toMatchObject({ acquired: true });
+    expect([...stored.keys()].sort()).toEqual(['ci_leases/crawler-group-live-01', 'ci_leases/crawler-group-live-02', 'ci_leases/jobs-data-pipeline']);
   });
 });

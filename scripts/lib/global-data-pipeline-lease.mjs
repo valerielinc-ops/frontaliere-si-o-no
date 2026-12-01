@@ -591,7 +591,9 @@ async function transact({
   throw new Error('Firestore lease transaction exhausted');
 }
 
-async function transactViaOidc({ action, deadlineAt }) {
+async function transactViaOidc({ action, deadlineAt, leaseDoc = GLOBAL_DATA_PIPELINE_LEASE_DOC }) {
+  const group = /^ci_leases\/crawler-group-live-\d{2}$/u.test(leaseDoc);
+  if (leaseDoc !== GLOBAL_DATA_PIPELINE_LEASE_DOC && !group) throw new Error('Invalid GitHub OIDC data pipeline lease document');
   const requestUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
   const requestToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
   if (!requestUrl || !requestToken) throw new Error('GitHub OIDC credentials are not available for the data pipeline lease');
@@ -609,7 +611,7 @@ async function transactViaOidc({ action, deadlineAt }) {
   const leaseReply = await fetch(LEASE_AUDIENCE, {
     method: 'POST',
     headers: { Authorization: `Bearer ${value}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ action }),
+    body: JSON.stringify(group ? { action, scope: 'group' } : { action }),
     redirect: 'error',
     signal: AbortSignal.timeout(requestTimeoutFor(deadlineAt)),
   });
@@ -849,8 +851,13 @@ export async function releaseLease(options = {}) {
 
 async function main() {
   const action = process.argv[2];
+  if (action === 'renew') {
+    const result = await transactViaOidc({ action });
+    if (!result.acquired) throw new Error('Cannot renew the global data pipeline lease before writing');
+    return;
+  }
   if (action !== 'acquire' && action !== 'release') {
-    throw new Error('usage: global-data-pipeline-lease.mjs acquire|release [--resume-wait]');
+    throw new Error('usage: global-data-pipeline-lease.mjs acquire|release|renew [--resume-wait]');
   }
   // `--resume-wait`: il writer sta RIPRENDENDO il lease dopo il sonno del
   // backoff, non entrando in coda da zero. Aveva gia' il suo turno e lo ha

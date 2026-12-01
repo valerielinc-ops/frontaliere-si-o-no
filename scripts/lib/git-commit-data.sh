@@ -2319,6 +2319,19 @@ global_data_pipeline_lease_acquire() {
   return "$lease_status"
 }
 
+# The federated writer renews only its existing lease immediately before each
+# bounded push. Any lost lease or renewal failure stops this attempt.
+global_data_pipeline_lease_renew_for_push() {
+  [ "${DATA_PIPELINE_LEASE:-0}" = "1" ] || return 0
+  [ "${DATA_PIPELINE_LEASE_AUTH:-}" = "github-oidc" ] || return 0
+  local lease_script
+  lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
+  if [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" != "1" ] || [ "$1" -gt 1800 ] || ! node "$lease_script" renew; then
+    echo "::error::global data pipeline lease renewal failed before the bounded push"
+    return 45
+  fi
+}
+
 global_data_pipeline_lease_cleanup() {
   local exit_status=$?
   if [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" = "1" ]; then
@@ -3631,6 +3644,7 @@ commit_isolated_from_worktree() {
     ensure_git_auth
     guarded_deadline="$(guarded_push_deadline)"
     push_timeout="$(guarded_push_remaining_seconds "$guarded_deadline")" || return 1
+    global_data_pipeline_lease_renew_for_push "$push_timeout" || return $?
     if push_out="$(run_bounded "$push_timeout" \
       "git push --no-thin origin <commit>:refs/heads/main" \
       git -c pack.window=0 -c pack.threads=1 push --no-thin \
@@ -4012,6 +4026,7 @@ push_out=""
 ensure_git_auth
 GUARDED_PUSH_DEADLINE="$(guarded_push_deadline)"
 PUSH_TIMEOUT="$(guarded_push_remaining_seconds "$GUARDED_PUSH_DEADLINE")" || exit 1
+global_data_pipeline_lease_renew_for_push "$PUSH_TIMEOUT" || exit $?
 if push_out="$(run_bounded "$PUSH_TIMEOUT" \
   "git push --no-thin origin <commit>:refs/heads/main" \
   git -c pack.window=0 -c pack.threads=1 push --no-thin \
