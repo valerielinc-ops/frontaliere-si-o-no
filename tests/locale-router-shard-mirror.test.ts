@@ -775,7 +775,7 @@ describe('no origin-* request, in any combination', () => {
   }
 
   for (const state of ['live', 'off', 'absent'] as Pointer[]) {
-    it(`cutoff off with pointer ${state} for the live units: no origin request when live`, async () => {
+    it(`cutoff off with pointer ${state}: only editorial live units try Pages first`, async () => {
       router.setOfflineSectionOriginCutoffForTests(false);
       for (const unit of units) setPointer(unit, state);
       extraHandler = (url) => {
@@ -790,7 +790,12 @@ describe('no origin-* request, in any combination', () => {
           for (const method of ['GET', 'HEAD', 'POST']) await (await get(path, { method })).arrayBuffer().catch(() => {});
         }
       }
-      if (state === 'live') expect(originCalls().map((call) => call.url.href)).toEqual([]);
+      if (state === 'live') {
+        const origins = new Set(originCalls().map(({ url }) => url.hostname));
+        const editorialOrigins = units.filter((unit) => unit.startsWith('articoli'))
+          .map((unit) => `origin-${unit}.frontaliereticino.ch`);
+        expect(origins).toEqual(new Set(editorialOrigins));
+      }
     }, 60_000);
   }
 
