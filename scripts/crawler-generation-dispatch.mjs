@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
+import { readCorpusGitHubPat } from './lib/corpus-github-pat.mjs';
 import { cancelReaderWithDeadline } from './lib/bounded-response-body.mjs';
 import { assertSafeRunnerReportOutput } from './lib/crawler-generation-receipt.mjs';
 import {
@@ -1214,13 +1215,18 @@ async function measureSiteCodeLag({ request, sleep, siteCodeCommit, siteMainComm
 }
 
 async function readPreflightSnapshot({ request, localContract, localObserver, sleep }) {
-  const commitResponse = await requestPreflightRead({
+  // Read the ref directly. The commit endpoint can include a large file diff.
+  const refResponse = await requestPreflightRead({
     request,
     sleep,
-    input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/commits/main`, apiVersion: GITHUB_API_VERSION },
+    input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/git/ref/heads/main`, apiVersion: GITHUB_API_VERSION },
   });
-  const corpusCodeCommit = commitResponse?.status === 200 && COMMIT_RE.test(commitResponse.body?.sha ?? '')
-    ? commitResponse.body.sha
+  const object = refResponse?.body?.object;
+  const corpusCodeCommit = refResponse?.status === 200
+    && refResponse.body?.ref === 'refs/heads/main'
+    && object?.type === 'commit'
+    && COMMIT_RE.test(object.sha ?? '')
+    ? object.sha
     : null;
   if (corpusCodeCommit === null) throw new Error('corpus_commit_response_invalid');
   const contentRef = encodeURIComponent(corpusCodeCommit);
@@ -1394,10 +1400,10 @@ function safeCheckpoint(values) {
   );
 }
 
-function dispatchRequesterOptions(env) {
+async function dispatchRequesterOptions(env, readPat) {
   return {
     apiUrl: env.GITHUB_API_URL,
-    token: env.GITHUB_PAT_NANAKO,
+    token: await readPat(env),
     readFallbackToken: env.CRAWLER_GENERATION_READ_FALLBACK_TOKEN || null,
     onRateLimitRefusal: ({ method, path: pathname, status, remaining, reset, fallbackStatus }) => {
       process.stderr.write(
@@ -1409,12 +1415,12 @@ function dispatchRequesterOptions(env) {
   };
 }
 
-export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(2), env = process.env) {
+export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(2), env = process.env, readPat = readCorpusGitHubPat) {
   const { mode, values } = parseArguments(argv);
   if (mode === 'preflight') {
     let result;
     try {
-      const request = createGitHubActionsRequester(dispatchRequesterOptions(env));
+      const request = createGitHubActionsRequester(await dispatchRequesterOptions(env, readPat));
       result = await runPreflight({
         request,
         contractPath: path.resolve(values['--contract']),
@@ -1473,7 +1479,7 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
   const generationToken = values['--generation-token'];
   let request;
   try {
-    request = createGitHubActionsRequester(dispatchRequesterOptions(env));
+    request = createGitHubActionsRequester(await dispatchRequesterOptions(env, readPat));
   } catch {
     request = async () => { throw new Error('dispatch_api_unavailable'); };
   }

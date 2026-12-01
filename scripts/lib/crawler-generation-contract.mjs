@@ -49,7 +49,7 @@ export const CRAWLER_GENERATION_NONTERMINAL_RUN_STATUSES = Object.freeze([
 
 export const SITE_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
 export const SITE_MAIN_REF = 'refs/heads/main';
-export const CALLER_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+export const CALLER_REPOSITORY = 'consolatoliechtenstein-art/frontaliere-articles';
 export const CRAWLER_GENERATION_GITHUB_API_VERSION = GITHUB_WORKFLOW_DISPATCH_API_VERSION;
 export const CRAWLER_GENERATION_DISPATCH_REF_PREFIX = 'crawler-generation-shadow-';
 // Derive the per-group cap from the aggregate 1 MiB limit so adding a group

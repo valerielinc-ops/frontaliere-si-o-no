@@ -159,7 +159,7 @@ const CRAWLER_QUARANTINE_PATH = path.join(ROOT, 'data', 'crawler-quarantine.json
 // an older corpus non-zero and remains visible to the broken-run gate.
 const CORPUS_RECOVERY_DATA_BASE_URL =
   process.env.CRAWLER_HEALTH_CORPUS_RECOVERY_DATA_BASE_URL ??
-  'https://raw.githubusercontent.com/nanakokyobashi-rgb/frontaliere-articles/main/data';
+  'https://raw.githubusercontent.com/consolatoliechtenstein-art/frontaliere-articles/main/data';
 const CORPUS_RECOVERY_TIMEOUT_MS = 10_000;
 const CORPUS_RECOVERY_DEADLINE_MS = 8_000;
 const CORPUS_RECOVERY_CONCURRENCY = 6;

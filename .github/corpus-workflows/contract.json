@@ -4,19 +4,19 @@
   "generatorSha256": "c464aa87ea5cb2476be08c910b48bfcafb54d1662eaea601982188313f1cbaca",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "08502a47e285f1d53adf353fba6da2ee0591a6c5",
-  "sourceCommitVerified": true,
+  "sourceCommit": "9834c1e015a462e92512ac6e730e3f20d73a43ee",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "c464aa87ea5cb2476be08c910b48bfcafb54d1662eaea601982188313f1cbaca",
     "sourceRef": "main",
-    "sourceCommit": "08502a47e285f1d53adf353fba6da2ee0591a6c5"
+    "sourceCommit": "9834c1e015a462e92512ac6e730e3f20d73a43ee"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
   "crawlerCount": 713,
   "crawlerRosterCardinality": {
-    "sourceCommit": "08502a47e285f1d53adf353fba6da2ee0591a6c5",
+    "sourceCommit": "9834c1e015a462e92512ac6e730e3f20d73a43ee",
     "groupCount": 25,
     "artifactCount": 26,
     "crawlerCount": 713
@@ -693,7 +693,7 @@
     {
       "source": "observers/scripts/crawler-generation-observer-selector.mjs",
       "target": "scripts/ci/crawler-generation-observer-selector.mjs",
-      "sha256": "e7e7ded5e06643d02be8a9864d764a6f9e9418d1ebf7912f490d8b2a017eae88"
+      "sha256": "afda29a2cf156711655183f19f1865de3e9fc0e40644391e4c5e58a5aacf06cc"
     },
     {
       "source": "observers/scripts/lib/canonical-json-digest.mjs",

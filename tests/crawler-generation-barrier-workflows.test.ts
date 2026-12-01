@@ -372,7 +372,7 @@ describe('crawler generation barrier wiring from the crawler SSOT', () => {
       const manifest = createGroupTerminalManifest({
         group,
         generationToken: '9001-2',
-        callerRepository: 'nanakokyobashi-rgb/frontaliere-articles',
+        callerRepository: 'consolatoliechtenstein-art/frontaliere-articles',
         callerRunId: String(Number(group) + 1000),
         callerRunAttempt: 1,
         waitOutcome: 'success',

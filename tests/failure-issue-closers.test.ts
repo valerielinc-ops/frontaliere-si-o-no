@@ -335,6 +335,7 @@ describe('apertura e chiusura delle issue di fallimento sono accoppiate (#5437)'
       'generate-article.yml': 'close-recovered-failure-issues',
       'traffic-scheduler.yml': 'close-recovered-failure-issues',
       'translate-pending.yml': 'close-recovered-failure-issues',
+      'translate-pending-site.yml': 'close-recovered-failure-issues',
       // seconda famiglia — entrambi con titolo custom fuori da TITLE_RE, quindi
       // la loro metà di chiusura è lo step gemello nello STESSO file. Il gate
       // sopra («ogni `closed-by` dichiarato è vero») è ciò che verifica che quel

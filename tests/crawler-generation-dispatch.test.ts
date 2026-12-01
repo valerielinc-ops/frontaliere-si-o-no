@@ -33,7 +33,7 @@ import {
   validateCrawlerGenerationWorkflowRun,
 } from '../scripts/lib/crawler-generation-contract.mjs';
 
-const repository = 'nanakokyobashi-rgb/frontaliere-articles';
+const repository = 'consolatoliechtenstein-art/frontaliere-articles';
 const generationToken = '9001-2';
 const siteCodeCommit = 'a'.repeat(40);
 const corpusCodeCommit = 'b'.repeat(40);
@@ -72,8 +72,8 @@ describe('crawler generation dispatch protocol', () => {
         status: 200,
         body: {
           workflow_run_id: 7001,
-          run_url: 'https://api.github.com/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
-          html_url: 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+          run_url: 'https://api.github.com/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
+          html_url: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
         },
       };
       return { status: 200, body: boundRun('01', 7001, corpusCodeCommit) };
@@ -102,7 +102,7 @@ describe('crawler generation dispatch protocol', () => {
     expect(JSON.stringify(requests[0].body)).not.toContain('return_run_details');
     expect(requests[1]).toMatchObject({
       method: 'GET',
-      path: '/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+      path: '/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
     });
   });
 
@@ -231,8 +231,8 @@ describe('crawler generation dispatch protocol', () => {
     [{ workflow_run_id: 7001 }, 'missing URLs'],
     [{
       workflow_run_id: 7001,
-      run_url: 'https://api.github.com/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/9999',
-      html_url: 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+      run_url: 'https://api.github.com/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/9999',
+      html_url: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
     }, 'incoherent ID'],
     [{
       workflow_run_id: 7001,
@@ -241,8 +241,8 @@ describe('crawler generation dispatch protocol', () => {
     }, 'incoherent repository'],
     [{
       workflow_run_id: 7001,
-      run_url: 'https://api.github.com.attacker.invalid/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
-      html_url: 'https://github.com.attacker.invalid/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+      run_url: 'https://api.github.com.attacker.invalid/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
+      html_url: 'https://github.com.attacker.invalid/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
     }, 'untrusted hosts'],
   ];
 
@@ -603,8 +603,7 @@ describe('crawler generation dispatch protocol', () => {
       '--corpus-code-commit', corpusCodeCommit,
     ], {
       GITHUB_API_URL: 'https://api.github.test',
-      GITHUB_PAT_NANAKO: 'test-token',
-    })).resolves.toEqual({ status: 'deleted', dispatchRef });
+    }, async () => 'test-token')).resolves.toEqual({ status: 'deleted', dispatchRef });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -1030,8 +1029,8 @@ describe('crawler generation dispatch protocol', () => {
           status: 200,
           body: {
             workflow_run_id: 7001,
-            run_url: 'https://api.github.com/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
-            html_url: 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+            run_url: 'https://api.github.com/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
+            html_url: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
           },
         };
       }
@@ -1127,8 +1126,8 @@ describe('crawler generation dispatch protocol', () => {
           status: 200,
           body: {
             workflow_run_id: 7001,
-            run_url: 'https://api.github.com/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
-            html_url: 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+            run_url: 'https://api.github.com/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
+            html_url: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
           },
         };
       }
@@ -1413,7 +1412,7 @@ describe('generation checkpoint and preflight', () => {
   }
 
   function preflightResponse(input: any, contract: any, observer: Buffer, artifacts: Record<string, Buffer>) {
-    if (input.path.endsWith('/commits/main')) return { status: 200, body: { sha: corpusCodeCommit } };
+    if (input.path.endsWith('/git/ref/heads/main')) return { status: 200, body: { ref: 'refs/heads/main', object: { type: 'commit', sha: corpusCodeCommit } } };
     if (input.path.includes('/actions/workflows/')) {
       return { status: 200, body: { state: 'active', path: '.github/workflows/crawler-generation-observer-shadow.yml' } };
     }
@@ -1469,7 +1468,7 @@ describe('generation checkpoint and preflight', () => {
     const requests: any[] = [];
     const request = vi.fn(async (input: any) => {
       requests.push(input);
-      if (input.path.endsWith('/commits/main')) return { status: 200, body: { sha: corpusCodeCommit } };
+      if (input.path.endsWith('/git/ref/heads/main')) return { status: 200, body: { ref: 'refs/heads/main', object: { type: 'commit', sha: corpusCodeCommit } } };
       if (input.path.includes('/actions/workflows/')) {
         return {
           status: 200,
@@ -1494,7 +1493,7 @@ describe('generation checkpoint and preflight', () => {
       ready: true, dispatchMode: 'shadow', corpusCodeCommit, reasons: [], warnings: [],
     });
     expect(requests[0]).toMatchObject({
-      method: 'GET', path: `/repos/${repository}/commits/main`,
+      method: 'GET', path: `/repos/${repository}/git/ref/heads/main`,
     });
     const contentRequests = requests.filter(({ path: requestPath }) => requestPath.includes('/contents/'));
     expect(contentRequests).toHaveLength(GROUP_IDS.length + 2);
@@ -1515,7 +1514,7 @@ describe('generation checkpoint and preflight', () => {
     fs.writeFileSync(observerPath, observer);
     let attempts = 0;
     const request = vi.fn(async (input: any) => {
-      if (input.path.endsWith('/commits/main') && attempts++ === 0) return { status: 503, body: null };
+      if (input.path.endsWith('/git/ref/heads/main') && attempts++ === 0) return { status: 503, body: null };
       return preflightResponse(input, contract, observer, artifacts);
     });
     const sleep = vi.fn(async () => {});
@@ -2021,7 +2020,7 @@ describe('generation checkpoint and preflight', () => {
     fs.writeFileSync(contractPath, JSON.stringify(contract));
     fs.writeFileSync(observerPath, observer);
     const request = vi.fn(async (input: any) => (
-      input.path.endsWith('/commits/main') ? failure : preflightResponse(input, contract, observer, artifacts)
+      input.path.endsWith('/git/ref/heads/main') ? failure : preflightResponse(input, contract, observer, artifacts)
     ));
     const sleep = vi.fn(async () => {});
 
@@ -2463,8 +2462,7 @@ describe('generation checkpoint and preflight', () => {
       '--checkpoint', checkpointPath,
     ], {
       GITHUB_API_URL: 'https://api.github.test',
-      GITHUB_PAT_NANAKO: 'test-token',
-    })).rejects.toThrow('crawler_generation_ref_pin_failed');
+    }, async () => 'test-token')).rejects.toThrow('crawler_generation_ref_pin_failed');
     expect(fetchMock.mock.calls.filter(([input]) => String(input).includes('/actions/workflows/')))
       .toHaveLength(0);
     expect(fs.existsSync(checkpointPath)).toBe(false);
@@ -2563,8 +2561,7 @@ describe('generation checkpoint and preflight', () => {
         '--checkpoint', checkpointPath,
       ], {
         GITHUB_API_URL: 'https://api.github.test',
-        GITHUB_PAT_NANAKO: 'test-token',
-      });
+      }, async () => 'test-token');
       await vi.advanceTimersByTimeAsync(GROUP_IDS.length * 10_000);
       const result = await pending;
       expect(Object.values(result.dispatchDiagnostics).every(

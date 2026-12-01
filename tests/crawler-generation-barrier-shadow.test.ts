@@ -39,7 +39,7 @@ function fixture() {
   execFileSync('git', ['commit', '-m', 'source'], { cwd: repository });
   const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repository, encoding: 'utf8' }).trim();
   const generationToken = '9001-2';
-  const callerRepository = 'nanakokyobashi-rgb/frontaliere-articles';
+  const callerRepository = 'consolatoliechtenstein-art/frontaliere-articles';
   const groups = Object.fromEntries(GROUP_IDS.map((group) => [group, [crawlerIds[group]]]));
   const primarySlices = Object.fromEntries(GROUP_IDS.map((group) => [crawlerIds[group], `data/jobs/by-crawler/${crawlerIds[group]}.json`]));
   const roster = createCrawlerGenerationRoster(groups, primarySlices);

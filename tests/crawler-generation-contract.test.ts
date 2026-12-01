@@ -14,7 +14,7 @@ import {
 
 const checkedAt = '2026-08-31T08:00:00.000Z';
 const remoteRepository = 'valerielinc-ops/frontaliere-si-o-no';
-const callerRepository = 'nanakokyobashi-rgb/frontaliere-articles';
+const callerRepository = 'consolatoliechtenstein-art/frontaliere-articles';
 const hash = `sha256:${'1'.repeat(64)}`;
 const blobOid = 'c'.repeat(40);
 
