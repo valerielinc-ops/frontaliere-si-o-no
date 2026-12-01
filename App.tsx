@@ -2546,7 +2546,9 @@ const App: React.FC = () => {
      sticky descendant (the rails went blank past the first screenful on long
      articles). overflow-y stays visible (the min-h-screen column grows with
      content, so nothing vertical was ever clipped). */}
- <div className={`app-shell-col min-h-screen relative flex flex-col font-sans text-strong transition-colors duration-300 overflow-x-clip`}>
+ {/* No viewport floor while a static <main> after #root owns the body: it
+     would push that body below the first screen. */}
+ <div className={`app-shell-col ${(staticOverlay || staticSnapshotOwnsBody) ? '' : 'min-h-screen'} relative flex flex-col font-sans text-strong transition-colors duration-300 overflow-x-clip`}>
  {/* Skip-to-content: first focusable element so keyboard users — and browser
   * AI agents reading the accessibility tree — can bypass the nav/header chrome
   * and jump straight to <main id="main-content"> (WCAG 2.4.1 Bypass Blocks;
