@@ -190,7 +190,31 @@
         "80-assistant-doctor-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon-et-orbe": "VD",
         "nurse-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-orbe": "VD",
         "80-assistenzarzt-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon-et-orbe": "VD",
-        "krankenschwester-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-orbe": "VD"
+        "krankenschwester-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-orbe": "VD",
+        "a-60-neuropsychologist-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon": "VD",
+        "60-neuropsychologe-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon": "VD"
+      },
+      "en": {
+        "80-assistant-doctor-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon-et-orbe": "VD",
+        "un-e-medecin-adjoint-e-a-80-ehnv-chamblon-et-orbe": "VD",
+        "un-e-assistant-e-medical-e-a-70-100-ehnv-orbe-et-cossonay": "VD",
+        "un-e-neuropsychologue-a-60-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon": "VD",
+        "nurse-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-orbe": "VD",
+        "un-e-infirmier-ere-80-100-ehnv-orbe": "VD"
+      },
+      "de": {
+        "80-assistenzarzt-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon-et-orbe": "VD",
+        "un-e-medecin-adjoint-e-a-80-ehnv-chamblon-et-orbe": "VD",
+        "un-e-assistent-e-medical-e-a-70-100-etab-hospitaliers-du-nord-vaudois-ehnv-orbe-et-cossonay": "VD",
+        "un-e-assistant-e-medical-e-a-70-100-ehnv-orbe-et-cossonay": "VD",
+        "un-e-neuropsychologue-a-60-ehnv-chamblon": "VD",
+        "krankenschwester-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-orbe": "VD",
+        "un-e-infirmier-ere-80-100-ehnv-orbe": "VD"
+      },
+      "fr": {
+        "un-e-medecin-adjoint-e-a-80-ehnv-chamblon-et-orbe": "VD",
+        "un-e-assistant-e-medical-e-a-70-100-ehnv-orbe-et-cossonay": "VD",
+        "un-e-infirmier-ere-80-100-ehnv-orbe": "VD"
       }
     }
   },
@@ -1258,7 +1282,8 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains-f61a64c4": "VD"
+        "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains-f61a64c4": "VD",
+        "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains": "VD"
       },
       "de": {
         "pflegefachfrau-pflegefachmann-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains": "VD",
@@ -1266,7 +1291,8 @@
       },
       "fr": {
         "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains-1yvp6r": "VD",
-        "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains-f61a64c4": "VD"
+        "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains-f61a64c4": "VD",
+        "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains": "VD"
       },
       "en": {
         "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains-f61a64c4": "VD"
@@ -2012,11 +2038,13 @@
       },
       "en": {
         "un-e-infirmier-ere-a-80-100-poste-transverse-sur-2-sites-ehnv-yverdon-les-bains-et": "VD",
-        "nurse-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains": "VD"
+        "nurse-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains": "VD",
+        "un-e-infirmier-ere-80-100-ehnv-yverdon-les-bains": "VD"
       },
       "de": {
         "un-e-infirmier-ere-a-80-100-poste-transverse-sur-2-sites-ehnv-yverdon-les-bains-et": "VD",
-        "krankenschwester-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains": "VD"
+        "krankenschwester-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains": "VD",
+        "un-e-infirmier-ere-80-100-ehnv-yverdon-les-bains": "VD"
       },
       "fr": {
         "un-e-infirmier-ere-80-100-ehnv-yverdon-les-bains": "VD"
@@ -2167,10 +2195,12 @@
         "un-e-secretaire-medical-e-a-60-80-ehnv-yverdon-les-bains": "VD"
       },
       "en": {
-        "a-60-80-medical-secretary-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains": "VD"
+        "a-60-80-medical-secretary-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains": "VD",
+        "un-e-secretaire-medical-e-a-60-80-ehnv-yverdon-les-bains": "VD"
       },
       "de": {
-        "eine-60-80-medizinische-sekretarin-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains": "VD"
+        "eine-60-80-medizinische-sekretarin-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains": "VD",
+        "un-e-secretaire-medical-e-a-60-80-ehnv-yverdon-les-bains": "VD"
       },
       "fr": {
         "un-e-secretaire-medical-e-a-60-80-ehnv-yverdon-les-bains": "VD"
@@ -2363,14 +2393,23 @@
       },
       "en": {
         "deux-secretaires-medical-es-a-40-ehnv-pompaples": "VD",
-        "a-nurse-at-80-90-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples": "VD"
+        "a-nurse-at-80-90-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples": "VD",
+        "un-e-infirmier-ere-a-80-90-ehnv-pompaples": "VD",
+        "80-medical-secretary-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples": "VD",
+        "un-e-secretaire-medical-e-a-80-ehnv-pompaples": "VD"
       },
       "de": {
         "deux-secretaires-medical-es-a-40-ehnv-pompaples": "VD",
-        "un-e-infirmier-ere-a-80-90-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples": "VD"
+        "un-e-infirmier-ere-a-80-90-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples": "VD",
+        "un-e-infirmier-ere-a-80-90-ehnv-pompaples": "VD",
+        "80-arztsekretar-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples": "VD",
+        "eine-krankenschwester-bei-80-90-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples": "VD",
+        "un-e-secretaire-medical-e-a-80-ehnv-pompaples": "VD",
+        "medizinische-sekretar-in-80-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples": "VD"
       },
       "fr": {
-        "un-e-infirmier-ere-a-80-90-ehnv-pompaples": "VD"
+        "un-e-infirmier-ere-a-80-90-ehnv-pompaples": "VD",
+        "un-e-secretaire-medical-e-a-80-ehnv-pompaples": "VD"
       }
     }
   },

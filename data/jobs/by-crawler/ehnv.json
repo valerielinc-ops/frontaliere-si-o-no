@@ -97,7 +97,8 @@
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:43:13.871Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4094"
     },
     {
       "id": "ehnv-daabbb90d944",
@@ -175,7 +176,8 @@
       "streetAddress": "Orbe",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-31T21:43:13.365Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4672"
     },
     {
       "id": "ehnv-0fd465309ab3",
@@ -275,7 +277,8 @@
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:43:12.814Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4747"
     },
     {
       "id": "ehnv-409befc51bc8",
@@ -360,7 +363,8 @@
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:43:12.298Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4786"
     },
     {
       "id": "ehnv-4d190c1f77bf",
@@ -444,7 +448,8 @@
       "streetAddress": "Orbe et Yverdon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:43:11.783Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4825"
     },
     {
       "id": "ehnv-9c5985452e40",
@@ -529,7 +534,8 @@
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:43:11.268Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4861"
     },
     {
       "id": "ehnv-0ba5729c48b1",
@@ -613,7 +619,8 @@
       "streetAddress": "Orbe",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:43:10.755Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4941"
     },
     {
       "id": "ehnv-8e31605d050b",
@@ -691,7 +698,8 @@
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:43:10.207Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4604"
     },
     {
       "id": "ehnv-277c4b4c766f",
@@ -776,7 +784,8 @@
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:43:09.701Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4958"
     },
     {
       "id": "ehnv-06f46908f429",
@@ -871,7 +880,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-27T21:27:05.555Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4458"
     },
     {
       "id": "ehnv-6c230a55580e",
@@ -956,7 +966,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:27:02.605Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "sourceIdentity": "url:https://www.ehnv.ch/emplois#offer-4862"
     }
   ]
 }
