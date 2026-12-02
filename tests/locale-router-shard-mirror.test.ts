@@ -125,7 +125,12 @@ it('uses Pages for all twelve restored canton routes and keeps the eight article
     const response = await get(`${route.prefix}/`);
     expect(response.status).toBe(200);
     expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBeNull();
-    expect(fetchCalls.some(({ url }) => url.hostname === `origin-${route.section}-${route.locale}.frontaliereticino.ch`)).toBe(true);
+    const originCall = fetchCalls.find(({ url }) => url.hostname === `origin-${route.section}-${route.locale}.frontaliereticino.ch`);
+    expect(originCall?.init.cache).toBeUndefined();
+    expect(originCall?.init.cf).toMatchObject({
+      cacheEverything: true,
+      cacheTtlByStatus: { '200-299': 7200, '500-599': -1 },
+    });
     expect(fetchCalls.some(({ url }) => url.pathname.startsWith('/edge/shard-mirror/'))).toBe(false);
   }
 });
@@ -153,6 +158,9 @@ describe('editorial Pages cutover with an R2 fallback', () => {
     expect(call.url.pathname).toBe(`/frontaliere-${unit}${path}`);
     expect(call.url.search).toBe('');
     expect(call.init.redirect).toBe('manual');
+    expect(call.init.cache).toBe('no-store');
+    expect(call.init.cf).toBeUndefined();
+    expect(call.init.headers.get('Accept-Encoding')).toBe('identity');
     expect(call.init.headers.has('Authorization')).toBe(false);
     expect(call.init.headers.has('Cookie')).toBe(false);
     expect(pointerCalls(unit)).toHaveLength(0);
@@ -164,8 +172,38 @@ describe('editorial Pages cutover with an R2 fallback', () => {
     expect(response.status).toBe(200);
     expect(await response.text()).toContain('R2 editorial');
     expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBe(`${unit}@${REL}`);
-    expect(pagesCalls()).not.toHaveLength(0);
+    const calls = pagesCalls();
+    expect(calls).not.toHaveLength(0);
+    for (const call of calls) {
+      expect(call.init.cache).toBe('no-store');
+      expect(call.init.cf).toBeUndefined();
+    }
     expect(pointerCalls(unit)).toHaveLength(1);
+  });
+
+  it('also bypasses the cache on the retry after an unreadable Pages body', async () => {
+    let attempts = 0;
+    extraHandler = (url) => {
+      if (url.hostname !== host) return undefined;
+      if (++attempts === 1) {
+        return new Response(new ReadableStream({
+          start(controller) { controller.error(new Error('truncated Pages body')); },
+        }));
+      }
+      return new Response('<html>Recovered Pages body</html>');
+    };
+
+    const response = await get(path);
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain('Recovered Pages body');
+    const calls = pagesCalls();
+    expect(calls).toHaveLength(2);
+    for (const call of calls) {
+      expect(call.init.cache).toBe('no-store');
+      expect(call.init.cf).toBeUndefined();
+      expect(call.init.redirect).toBe('manual');
+    }
+    expect(pointerCalls(unit)).toHaveLength(0);
   });
 });
 

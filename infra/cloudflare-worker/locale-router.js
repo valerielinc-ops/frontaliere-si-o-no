@@ -21,6 +21,8 @@
  * `cf: { cacheEverything, cacheTtlByStatus }` on the origin fetch — keyed on
  * the origin-{loc} URL, tiered across colos. Positive responses keep the
  * configured TTL; 5xx responses are never cached.
+ * Editorial Project Pages bypass this cache because the zone cannot purge the
+ * external origin URL. Public apex cache behavior is independent.
  *
  * Cache API (caches.default): apex-keyed last-good copies are WRITTEN on every
  * happy-path shard 200 (below) and READ when the origin fails (5xx / timeout /
@@ -3586,6 +3588,7 @@ async function fetchOriginOnce(upstream, request, cfOpts) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ORIGIN_TIMEOUT_MS);
   const originRequest = new Request(upstream, request);
+  const projectPages = upstream.hostname === EDITORIAL_PROJECT_PAGES_HOST;
   if (isDocumentPath(new URL(originRequest.url).pathname)) {
     // A byte range of an HTML page is never served (RFC 9110 lets a server
     // ignore Range and answer 200). The edge cache slices the gzip
@@ -3607,9 +3610,9 @@ async function fetchOriginOnce(upstream, request, cfOpts) {
   try {
     const response = await fetch(originRequest, {
       signal: controller.signal,
-      ...(cfOpts ? { cf: cfOpts } : {}),
+      ...(projectPages ? { cache: 'no-store' } : cfOpts ? { cf: cfOpts } : {}),
     });
-    if (upstream.hostname === EDITORIAL_PROJECT_PAGES_HOST && response.status >= 300 && response.status < 400) {
+    if (projectPages && response.status >= 300 && response.status < 400) {
       void response.body?.cancel().catch(() => {});
       return new Response(null, { status: 502 });
     }
