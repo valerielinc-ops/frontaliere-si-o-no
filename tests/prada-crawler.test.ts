@@ -109,12 +109,14 @@ const EMPTY_SEARCH_HTML = `
 describe('Prada Group crawler — URL boundary', () => {
   it('allows only relative or same-origin HTTPS Prada job routes', () => {
     const path = '/job/Mendrisio-Client-Advisor/1377980233/';
-    expect(normalizePradaJobUrl(path)).toBe(`https://jobs.pradagroup.com${path}`);
-    expect(normalizePradaJobUrl(`https://jobs.pradagroup.com${path}`))
-      .toBe(`https://jobs.pradagroup.com${path}`);
+    expect(normalizePradaJobUrl(path)).toBe(`https://jobs.1913group.com${path}`);
+    expect(normalizePradaJobUrl(`https://jobs.1913group.com${path}`))
+      .toBe(`https://jobs.1913group.com${path}`);
     expect(normalizePradaJobUrl(`https://attacker.example${path}`)).toBeNull();
-    expect(normalizePradaJobUrl(`http://jobs.pradagroup.com${path}`)).toBeNull();
-    expect(normalizePradaJobUrl('https://jobs.pradagroup.com/search/1377980233/')).toBeNull();
+    expect(normalizePradaJobUrl(`https://jobs.pradagroup.com${path}`))
+      .toBe(`https://jobs.1913group.com${path}`);
+    expect(normalizePradaJobUrl(`http://jobs.1913group.com${path}`)).toBeNull();
+    expect(normalizePradaJobUrl('https://jobs.1913group.com/search/1377980233/')).toBeNull();
   });
 
   it('fails closed before fetch for an unsafe detail URL', async () => {
@@ -135,19 +137,19 @@ describe('Prada Group crawler — URL boundary', () => {
       .mockResolvedValueOnce({
         ok: true,
         status: 200,
-        url: 'https://jobs.pradagroup.com/search/?q=&locationsearch=switzerland&searchby=location',
+        url: 'https://jobs.1913group.com/search/?q=&locationsearch=switzerland&searchby=location',
         text: async () => LISTING_HTML_FIXTURE,
       } as Response)
       .mockResolvedValueOnce({
         ok: false,
         status: 503,
-        url: 'https://jobs.pradagroup.com/search/?q=&locationsearch=ticino&searchby=location',
+        url: 'https://jobs.1913group.com/search/?q=&locationsearch=ticino&searchby=location',
         text: async () => '',
       } as Response)
       .mockResolvedValueOnce({
         ok: true,
         status: 200,
-        url: 'https://jobs.pradagroup.com/search/?q=&locationsearch=ticino&searchby=location',
+        url: 'https://jobs.1913group.com/search/?q=&locationsearch=ticino&searchby=location',
         text: async () => LISTING_HTML_FIXTURE,
       } as Response);
     try {
@@ -167,13 +169,13 @@ describe('Prada Group crawler — URL boundary', () => {
       .mockResolvedValueOnce({
         ok: true,
         status: 200,
-        url: 'https://jobs.pradagroup.com/search/?q=&locationsearch=switzerland&searchby=location',
+        url: 'https://jobs.1913group.com/search/?q=&locationsearch=switzerland&searchby=location',
         text: async () => LISTING_HTML_FIXTURE,
       } as Response)
       .mockResolvedValue({
         ok: false,
         status: 503,
-        url: 'https://jobs.pradagroup.com/search/?q=&locationsearch=ticino&searchby=location',
+        url: 'https://jobs.1913group.com/search/?q=&locationsearch=ticino&searchby=location',
         text: async () => '',
       } as Response);
     try {
@@ -194,7 +196,7 @@ describe('Prada Group crawler — URL boundary', () => {
       .mockResolvedValue({
         ok: true,
         status: 200,
-        url: 'https://jobs.pradagroup.com/search/?q=&locationsearch=switzerland&searchby=location',
+        url: 'https://jobs.1913group.com/search/?q=&locationsearch=switzerland&searchby=location',
         text: async () => LISTING_HTML_FIXTURE,
       } as Response);
     try {
@@ -212,7 +214,7 @@ describe('Prada Group crawler — URL boundary', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       ok: false,
       status: 302,
-      url: 'https://jobs.pradagroup.com/search/?q=&locationsearch=switzerland&searchby=location',
+      url: 'https://jobs.1913group.com/search/?q=&locationsearch=switzerland&searchby=location',
       text: async () => '',
     } as Response);
     try {
@@ -227,7 +229,7 @@ describe('Prada Group crawler — URL boundary', () => {
 
   it.each([
     'https://attacker.example/search/?q=',
-    'https://jobs.pradagroup.com/job/Mendrisio-Client-Advisor/1377980233/',
+    'https://jobs.1913group.com/job/Mendrisio-Client-Advisor/1377980233/',
   ])('propagates an untrusted effective search URL without retrying it: %s', async (effectiveUrl) => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
@@ -250,7 +252,7 @@ describe('Prada Group crawler — URL boundary', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       ok: true,
       status: 200,
-      url: 'https://jobs.pradagroup.com/search/',
+      url: 'https://jobs.1913group.com/search/',
       text: async () => '<html><body>Access denied</body></html>',
     } as Response);
     try {
@@ -267,13 +269,13 @@ describe('Prada Group crawler — URL boundary', () => {
       <a class="jobTitle-link" href="https://attacker.example/job/Fake/1377980233/">Fake job</a>
       <a class="jobTitle-link" href="/job/Mendrisio-Client-Advisor/1377980233/">Client Advisor</a>`;
     expect(parsePradaListingHtml(html).map((job) => job.url))
-      .toEqual(['https://jobs.pradagroup.com/job/Mendrisio-Client-Advisor/1377980233/']);
+      .toEqual(['https://jobs.1913group.com/job/Mendrisio-Client-Advisor/1377980233/']);
   });
 });
 
 describe('Prada Group crawler — Swiss ownership', () => {
   it('accepts source-backed Swiss locations and canonical route fallback', () => {
-    const url = 'https://jobs.pradagroup.com/job/Mendrisio-Client-Advisor/1377980233/';
+    const url = 'https://jobs.1913group.com/job/Mendrisio-Client-Advisor/1377980233/';
     expect(resolvePradaSwissLocation({ location: 'Mendrisio', url })).toBe('Mendrisio');
     expect(resolvePradaSwissLocation({ location: 'Mendrisio, TI, Switzerland', url }))
       .toBe('Mendrisio');
@@ -283,39 +285,39 @@ describe('Prada Group crawler — Swiss ownership', () => {
     })).toBe('Mendrisio');
     expect(resolvePradaSwissLocation({
       location: 'Zürich, Switzerland',
-      url: 'https://jobs.pradagroup.com/job/Zurich-Client-Advisor/1377980234/',
+      url: 'https://jobs.1913group.com/job/Zurich-Client-Advisor/1377980234/',
     })).toBe('Zürich');
     expect(resolvePradaSwissLocation({
       location: 'St. Moritz, Switzerland',
-      url: 'https://jobs.pradagroup.com/job/St-Moritz-Client-Advisor/1377980235/',
+      url: 'https://jobs.1913group.com/job/St-Moritz-Client-Advisor/1377980235/',
     })).toBe('St. Moritz');
     expect(resolvePradaSwissLocation({
       location: '',
-      url: 'https://jobs.pradagroup.com/job/Villars-sur-Ollon-Teacher/1377980236/',
+      url: 'https://jobs.1913group.com/job/Villars-sur-Ollon-Teacher/1377980236/',
     })).toBe('Villars sur Ollon');
   });
 
   it('fails closed for a bare homonymous locality until the route scopes its canton', () => {
     expect(resolvePradaSwissLocation({
       location: 'Buchs',
-      url: 'https://jobs.pradagroup.com/job/Buchs-Client-Advisor/1377980237/',
+      url: 'https://jobs.1913group.com/job/Buchs-Client-Advisor/1377980237/',
     })).toBeNull();
     expect(resolvePradaSwissLocation({
       location: 'Buchs',
-      url: 'https://jobs.pradagroup.com/job/Buchs_(SG)-Client-Advisor/1377980238/',
+      url: 'https://jobs.1913group.com/job/Buchs_(SG)-Client-Advisor/1377980238/',
     })).toBe('Buchs (SG)');
   });
 
   it.each([
-    ['Arezzo Purchasing intern', 'https://jobs.pradagroup.com/job/Arezzo-Purchasing-intern/1387030233/'],
-    ['Nearest Major Market: Las Vegas', 'https://jobs.pradagroup.com/job/Las-Vegas-Client-Advisor/1387030234/'],
-    ['', 'https://jobs.pradagroup.com/job/Milano-Digital-Content-Intern/1387030236/'],
+    ['Arezzo Purchasing intern', 'https://jobs.1913group.com/job/Arezzo-Purchasing-intern/1387030233/'],
+    ['Nearest Major Market: Las Vegas', 'https://jobs.1913group.com/job/Las-Vegas-Client-Advisor/1387030234/'],
+    ['', 'https://jobs.1913group.com/job/Milano-Digital-Content-Intern/1387030236/'],
   ])('rejects foreign or unresolved source evidence: %s', (location, url) => {
     expect(resolvePradaSwissLocation({ location, url })).toBeNull();
   });
 
   it('tolerates real SuccessFactors detail-page location formatting without dropping valid Swiss jobs', () => {
-    const url = 'https://jobs.pradagroup.com/job/Mendrisio-Client-Advisor/1377980233/';
+    const url = 'https://jobs.1913group.com/job/Mendrisio-Client-Advisor/1377980233/';
     // Postal-code-prefixed variants seen on detail pages (same convention
     // already handled for other crawlers, e.g. agroscope-job-parser.mjs).
     expect(resolvePradaSwissLocation({ location: '6850 Mendrisio', url })).toBe('Mendrisio');
@@ -330,9 +332,9 @@ describe('Prada Group crawler — Swiss ownership', () => {
 
   it('canonicalizes accepted variants before slug and JobPosting locality consumers', () => {
     const resolved = [
-      ['Mendrisio', 'https://jobs.pradagroup.com/job/Mendrisio-Client-Advisor/1377980233/', 'TI'],
-      ['6850 Mendrisio', 'https://jobs.pradagroup.com/job/Mendrisio-Client-Advisor/1377980233/', 'TI'],
-      ['8001 Zürich', 'https://jobs.pradagroup.com/job/Zurich-Client-Advisor/1377980234/', 'ZH'],
+      ['Mendrisio', 'https://jobs.1913group.com/job/Mendrisio-Client-Advisor/1377980233/', 'TI'],
+      ['6850 Mendrisio', 'https://jobs.1913group.com/job/Mendrisio-Client-Advisor/1377980233/', 'TI'],
+      ['8001 Zürich', 'https://jobs.1913group.com/job/Zurich-Client-Advisor/1377980234/', 'ZH'],
     ].map(([location, url]) => resolvePradaSwissLocation({ location, url }));
 
     expect(resolved).toEqual(['Mendrisio', 'Mendrisio', 'Zürich']);
@@ -343,7 +345,7 @@ describe('Prada Group crawler — Swiss ownership', () => {
   });
 
   it('rejects a bare postal code and conflicting or foreign location evidence', () => {
-    const url = 'https://jobs.pradagroup.com/job/Mendrisio-Client-Advisor/1377980233/';
+    const url = 'https://jobs.1913group.com/job/Mendrisio-Client-Advisor/1377980233/';
     expect(resolvePradaSwissLocation({ location: '6850', url })).toBeNull();
     expect(resolvePradaSwissLocation({ location: '6850--', url })).toBeNull();
     expect(resolvePradaSwissLocation({ location: '6850--Mendrisio', url })).toBeNull();
@@ -351,32 +353,32 @@ describe('Prada Group crawler — Swiss ownership', () => {
     expect(resolvePradaSwissLocation({ location: '1003-Lausanne', url })).toBeNull();
     expect(resolvePradaSwissLocation({
       location: 'Arezzo',
-      url: 'https://jobs.pradagroup.com/job/Mendrisio-Client-Advisor/1377980237/',
+      url: 'https://jobs.1913group.com/job/Mendrisio-Client-Advisor/1377980237/',
     })).toBeNull();
   });
 
   it('rejects a same-canton city conflict and prefers a route city over a canton label', () => {
     expect(resolvePradaSwissLocation({
       location: 'Zürich, Switzerland',
-      url: 'https://jobs.pradagroup.com/job/Winterthur-Client-Advisor/1387030239/',
+      url: 'https://jobs.1913group.com/job/Winterthur-Client-Advisor/1387030239/',
     })).toBeNull();
     expect(resolvePradaSwissLocation({
       location: 'Ticino, Switzerland',
-      url: 'https://jobs.pradagroup.com/job/Mendrisio-Client-Advisor/1387030240/',
+      url: 'https://jobs.1913group.com/job/Mendrisio-Client-Advisor/1387030240/',
     })).toBe('Mendrisio');
   });
 
   it('does not let a Swiss title override an authoritative foreign location', () => {
     expect(resolvePradaSwissLocation({
       location: 'Arezzo',
-      url: 'https://jobs.pradagroup.com/job/Arezzo-Mendrisio-Manager/1387030237/',
+      url: 'https://jobs.1913group.com/job/Arezzo-Mendrisio-Manager/1387030237/',
     })).toBeNull();
   });
 
   it('rejects a historical foreign route even when its stale location was Swiss', () => {
     expect(resolvePradaSwissLocation({
       location: 'Mendrisio',
-      url: 'https://jobs.pradagroup.com/job/Paris-Client-Advisor/1387030238/',
+      url: 'https://jobs.1913group.com/job/Paris-Client-Advisor/1387030238/',
     })).toBeNull();
   });
 
@@ -388,7 +390,7 @@ describe('Prada Group crawler — Swiss ownership', () => {
       company: 'Prada Group',
       companyKey: 'prada',
       location: 'Arezzo',
-      url: 'https://jobs.pradagroup.com/job/Arezzo-Purchasing-intern/1387030233/',
+      url: 'https://jobs.1913group.com/job/Arezzo-Purchasing-intern/1387030233/',
       slugByLocale: { it: 'stage-acquisti-prada-arezzo' },
       previousSlugs: ['purchasing-intern-prada-arezzo'],
       previousSlugsByLocale: { it: ['vecchio-stage-acquisti-prada-arezzo'] },
@@ -425,7 +427,7 @@ describe('Prada Group crawler — SuccessFactors listing parsing', () => {
   it('builds correct URLs from SuccessFactors hrefs', () => {
     const jobs = parsePradaListingHtml(LISTING_HTML_FIXTURE);
     const mendrisioJob = jobs.find((j) => j.title.includes('Mendrisio'));
-    expect(mendrisioJob!.url).toBe('https://jobs.pradagroup.com/job/Mendrisio-Mendrisio-Outlet-Client-Advisor-part-time-domenicale-%28limited-contract%29/1377980233/');
+    expect(mendrisioJob!.url).toBe('https://jobs.1913group.com/job/Mendrisio-Mendrisio-Outlet-Client-Advisor-part-time-domenicale-%28limited-contract%29/1377980233/');
   });
 
   it('extracts job IDs from URL path', () => {
@@ -590,7 +592,7 @@ describe('Prada Group crawler — post-parser counter (#7707)', () => {
 // Issue 5253: without the posting body the runner wrote four paragraphs of its
 // own ("Prada Group cerca <title>…", "Prada Group is looking for a <title>…",
 // "Prada Group sucht…", "Prada Group recherche…"). Text: the opening of the
-// live "Digital Client Service Advisor" posting (jobs.pradagroup.com, 2026-09-29).
+// live "Digital Client Service Advisor" posting (jobs.1913group.com, 2026-09-29).
 describe('buildPradaDescriptionFields — the posting body only', () => {
   const updater = readFileSync('scripts/update-prada-jobs.mjs', 'utf8');
   const POSTING_BODY = 'Founded in 1913 in Italy, the Prada Group was built on a tradition of excellence and with a vision of innovation. The Group, a world leader in the luxury sector, operates in more than 45 countries with the PRADA, Miu Miu, Versace, Church’s, Car Shoe and Luna Rossa brands, and has employees of over 100 nationalities.\n\nJOB PURPOSE\n\nA member of the Client Services team supporting client contacts through calls, chat, and email, while managing omni-channel client interactions across the EMEA region.';
@@ -628,5 +630,40 @@ describe('dropPradaFabricatedText', () => {
     expect(dropPradaFabricatedText(job)).toBe(true);
     expect(job.description).toBe('');
     expect(job.descriptionByLocale).toEqual({});
+  });
+});
+
+describe('Prada careers domain migration', () => {
+  it('preserves the stored identity and localized fields when the host changes', async () => {
+    const { pradaJobId, pradaMatchKey, isCompanyJob } = await import('../scripts/update-prada-jobs.mjs');
+    const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
+    const oldUrl = 'https://jobs.pradagroup.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/';
+    const newUrl = 'https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/';
+    const old = {
+      id: 'prada-06499e9a80c6', url: oldUrl, companyKey: 'prada',
+      title: 'Client Advisor', sourceLang: 'en',
+      titleByLocale: { en: 'Client Advisor', it: 'Consulente clienti' },
+      descriptionByLocale: { en: 'English description '.repeat(4), it: 'Descrizione italiana '.repeat(4) },
+      slug: 'client-advisor-geneva', slugByLocale: { en: 'client-advisor-geneva', it: 'consulente-clienti-ginevra' },
+    };
+    const fresh = {
+      id: pradaJobId(newUrl), url: newUrl, companyKey: 'prada',
+      title: 'Client Advisor', sourceLang: 'en',
+      titleByLocale: { en: 'Client Advisor' },
+      descriptionByLocale: { en: 'English description '.repeat(4) },
+      slug: 'client-advisor-geneva', slugByLocale: { en: 'client-advisor-geneva' },
+    };
+    const [merged] = mergePreserveLocaleData([old], [fresh], { matchKey: pradaMatchKey });
+    expect(pradaJobId(oldUrl)).toBe(old.id);
+    expect(pradaJobId(newUrl)).toBe(old.id);
+    expect(merged).toMatchObject({
+      id: old.id, url: newUrl,
+      titleByLocale: { it: old.titleByLocale.it },
+      descriptionByLocale: { it: old.descriptionByLocale.it.trim() },
+      slugByLocale: { it: old.slugByLocale.it },
+    });
+    expect(resolvePradaSwissLocation({ location: 'Geneve', url: oldUrl })).toBeTruthy();
+    expect(isCompanyJob({ url: newUrl })).toBe(true);
+    expect(pradaMatchKey({ url: 'https://attacker.example/job/Fake/1452264133/' })).toBe('');
   });
 });
