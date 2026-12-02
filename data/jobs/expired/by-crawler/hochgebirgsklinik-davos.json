@@ -625,7 +625,8 @@
       "it": {
         "facharztin-facharzt-kinder-und-jugendmedizin-aufbau-ambulante-padiatrie-hochgebirgsklinik": "GR",
         "facharztin-facharzt-kinder-e-jugendmedizin-aufbau-ambulante-padiatrie-hochgebirgsklinik-davos": "GR",
-        "medico-specialista-in-pediatria-e-medicina-dell-adolescenza-pronto-soccorso-pediatrico-hochgebirgsklinik-davos-davos": "GR"
+        "medico-specialista-in-pediatria-e-medicina-dell-adolescenza-pronto-soccorso-pediatrico-hochgebirgsklinik-davos-davos": "GR",
+        "facharztin-facharzt-kinder-und-jugendmedizin-aufbau-ambulante-padiatrie-hochgebirgsklinik-": "GR"
       },
       "en": {
         "facharztin-facharzt-kinder-und-jugendmedizin-aufbau-ambulante-padiatrie-hochgebirgsklinik": "GR",
@@ -1189,16 +1190,22 @@
     "previousSlugCantonByLocale": {
       "it": {
         "pflegehelfer-w-m-d-hochgebirgsklinik-davos-ch": "GR",
-        "assistente-infermieristico-f-m-d-hochgebirgsklinik-davos-davos": "GR"
+        "assistente-infermieristico-f-m-d-hochgebirgsklinik-davos-davos": "GR",
+        "aide-soignant-m-f-d-hochgebirgsklinik-davos-davos": "GR"
       },
       "en": {
         "pflegehelfer-w-m-d-hochgebirgsklinik-davos-ch": "GR",
-        "nursing-assistant-f-m-d-hochgebirgsklinik-davos-davos": "GR"
+        "nursing-assistant-f-m-d-hochgebirgsklinik-davos-davos": "GR",
+        "aide-soignant-m-f-d-hochgebirgsklinik-davos-davos": "GR"
       },
       "fr": {
         "pflegehelfer-w-m-d-hochgebirgsklinik-davos-ch": "GR",
         "assistant-infirmier-f-m-d-hochgebirgsklinik-davos-davos": "GR",
-        "aide-soignant-m-f-d-hochgebirgsklinik-davos-davos-371adf7c": "GR"
+        "aide-soignant-m-f-d-hochgebirgsklinik-davos-davos-371adf7c": "GR",
+        "aide-soignant-m-f-d-hochgebirgsklinik-davos-davos": "GR"
+      },
+      "de": {
+        "aide-soignant-m-f-d-hochgebirgsklinik-davos-davos": "GR"
       }
     }
   },
@@ -1507,14 +1514,20 @@
       "it": {
         "oberarzt-kinder-und-jugendpsychiatrie-m-w-d-50-100-hochgebirgsklinik-davos-ch": "GR",
         "oberarzt-kinder-e-jugendpsychiatrie-m-w-d-50-100-hochgebirgsklinik-davos": "GR",
-        "leitender-oberarzt-kinder-und-jugendpsychiatrie-m-w-d-80-100-hochgebirgsklinik-davos-ch": "GR"
+        "leitender-oberarzt-kinder-und-jugendpsychiatrie-m-w-d-80-100-hochgebirgsklinik-davos-ch": "GR",
+        "capo-medico-pediatrico-e-psichiatrico-per-l-infanzia-e-l-adolescenza-m-w-d-80-100-hochgebirgsklinik-davos-davos": "GR"
       },
       "en": {
         "oberarzt-kinder-und-jugendpsychiatrie-m-w-d-50-100-hochgebirgsklinik-davos-ch": "GR",
-        "senior-physician-in-child-and-adolescent-psychiatry-m-f-d-50-100-hochgebirgsklinik-davos-davos": "GR"
+        "senior-physician-in-child-and-adolescent-psychiatry-m-f-d-50-100-hochgebirgsklinik-davos-davos": "GR",
+        "head-of-child-and-adolescent-psychiatry-m-w-d-80-100-hochgebirgsklinik-davos-davos": "GR"
       },
       "fr": {
-        "oberarzt-kinder-und-jugendpsychiatrie-m-w-d-50-100-hochgebirgsklinik-davos-ch": "GR"
+        "oberarzt-kinder-und-jugendpsychiatrie-m-w-d-50-100-hochgebirgsklinik-davos-ch": "GR",
+        "chef-de-psychiatrie-de-l-enfance-et-de-l-adolescence-m-w-d-80-100-hochgebirgsklinik-davos-davos": "GR"
+      },
+      "de": {
+        "leitender-oberarzt-kinder-und-jugendpsychiatrie-m-w-d-80-100-hochgebirgsklinik-davos-ch": "GR"
       }
     }
   },

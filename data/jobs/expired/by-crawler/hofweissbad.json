@@ -198,7 +198,8 @@
         "stv-leiter-in-reception-reservation-100-w-m-d-hof-weissbad-weissbad": "AI"
       },
       "fr": {
-        "stv-leiter-in-reception-reservation-100-w-m-d-hof-weissbad-weissbad": "AI"
+        "stv-leiter-in-reception-reservation-100-w-m-d-hof-weissbad-weissbad": "AI",
+        "responsable-adjoint-de-la-reception-et-de-la-reservation-100-h-f-d-hof-weissbad-ag-weissbad": "AI"
       }
     }
   },
@@ -289,13 +290,24 @@
     "previousSlugCantonByLocale": {
       "it": {
         "mitarbeiter-in-etage-aushilfe-in-flexiblem-pensum-m-w-d-10-20-hof-weissbad-weissbad": "AI",
-        "collaboratore-trice-in-etage-aushilfe-in-flexiblem-pensum-m-w-d-10-20-hof-weissbad-ag-weissbad": "AI"
+        "collaboratore-trice-in-etage-aushilfe-in-flexiblem-pensum-m-w-d-10-20-hof-weissbad-ag-weissbad": "AI",
+        "personale-del-pavimento-posizione-temporale-con-ore-flessibili-m-f-d-10-20-hof-weissbad-ag-weissbad": "AI",
+        "floor-staff-temporary-position-with-flexible-hours-m-f-d-10-20-hof-weissbad-weissbad": "AI"
       },
       "en": {
-        "mitarbeiter-in-etage-aushilfe-in-flexiblem-pensum-m-w-d-10-20-hof-weissbad-weissbad": "AI"
+        "mitarbeiter-in-etage-aushilfe-in-flexiblem-pensum-m-w-d-10-20-hof-weissbad-weissbad": "AI",
+        "floor-staff-temporary-position-with-flexible-hours-m-f-d-10-20-hof-weissbad-weissbad": "AI",
+        "mitarbeiter-in-etage-aushilfe-in-flexiblem-pensum-m-w-d-10-20-hof-weissbad-ag-weissbad": "AI"
       },
       "fr": {
-        "mitarbeiter-in-etage-aushilfe-in-flexiblem-pensum-m-w-d-10-20-hof-weissbad-weissbad": "AI"
+        "mitarbeiter-in-etage-aushilfe-in-flexiblem-pensum-m-w-d-10-20-hof-weissbad-weissbad": "AI",
+        "personnel-d-etage-poste-temporaire-avec-horaires-flexibles-10-20-hof-weissbad-ag-weissbad": "AI",
+        "floor-staff-temporary-position-with-flexible-hours-m-f-d-10-20-hof-weissbad-weissbad": "AI"
+      },
+      "de": {
+        "mitarbeiter-in-etage-aushilfe-in-flexiblem-pensum-m-w-d-10-20-hof-weissbad-ag-weissbad": "AI",
+        "floor-staff-temporary-position-with-flexible-hours-m-f-d-10-20-hof-weissbad-weissbad": "AI",
+        "bodenpersonal-vorubergehende-position-mit-flexiblen-stunden-m-w-d-10-20-hof-weissbad-ag-weissbad": "AI"
       }
     }
   },
@@ -377,10 +389,12 @@
         "collaboratore-trice-in-planung-administration-gesundheitszentrum-80-100-m-w-d-hof-weissbad-ag-weissbad": "AI"
       },
       "en": {
-        "mitarbeiter-in-planung-administration-gesundheitszentrum-80-100-m-w-d-hof-weissbad": "AI"
+        "mitarbeiter-in-planung-administration-gesundheitszentrum-80-100-m-w-d-hof-weissbad": "AI",
+        "employee-planning-administration-health-centre-80-100-m-f-d-hof-weissbad-ag-weissbad": "AI"
       },
       "fr": {
-        "mitarbeiter-in-planung-administration-gesundheitszentrum-80-100-m-w-d-hof-weissbad": "AI"
+        "mitarbeiter-in-planung-administration-gesundheitszentrum-80-100-m-w-d-hof-weissbad": "AI",
+        "employe-e-de-planification-et-d-administration-du-centre-de-sante-80-100-h-f-d-hof-weissbad-ag-weissbad": "AI"
       }
     }
   },
@@ -480,19 +494,28 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "demi-chef-de-partie-tournant-100-w-m-d-hof-weissbad-weissbad": "AI"
+        "demi-chef-de-partie-tournant-100-w-m-d-hof-weissbad-weissbad": "AI",
+        "capopartita-100-m-f-g-hof-weissbad-ag-weissbad": "AI",
+        "demi-chef-de-partie-rotating-100-m-f-d-hof-weissbad-weissbad": "AI",
+        "chef-de-partie-100-m-f-d-hof-weissbad-weissbad": "AI"
       },
       "en": {
         "demi-chef-de-partie-tournant-100-w-m-d-hof-weissbad-weissbad": "AI",
-        "chef-de-partie-100-w-m-d-hof-weissbad-weissbad": "AI"
+        "chef-de-partie-100-w-m-d-hof-weissbad-weissbad": "AI",
+        "chef-de-partie-100-m-f-d-hof-weissbad-weissbad": "AI",
+        "demi-chef-de-partie-rotating-100-m-f-d-hof-weissbad-weissbad": "AI"
       },
       "de": {
         "demi-chef-de-partie-tournant-100-w-m-d-hof-weissbad-weissbad": "AI",
-        "chef-de-partie-100-w-m-d-hof-weissbad-weissbad": "AI"
+        "chef-de-partie-100-w-m-d-hof-weissbad-weissbad": "AI",
+        "chef-de-partie-100-m-f-d-hof-weissbad-weissbad": "AI",
+        "dezi-chef-de-partie-rotieren-100-m-w-d-hof-weissbad-ag-weissbad": "AI"
       },
       "fr": {
         "demi-chef-de-partie-tournant-100-w-m-d-hof-weissbad-weissbad": "AI",
-        "chef-de-partie-100-w-m-d-hof-weissbad-weissbad": "AI"
+        "chef-de-partie-100-w-m-d-hof-weissbad-weissbad": "AI",
+        "chef-de-partie-100-m-f-d-hof-weissbad-weissbad": "AI",
+        "demi-chef-de-partie-rotating-100-m-f-d-hof-weissbad-weissbad": "AI"
       }
     },
     "canton": "AI"
@@ -626,13 +649,22 @@
     "canton": "AI",
     "previousSlugCantonByLocale": {
       "en": {
-        "chef-de-service-100-w-m-d-hof-weissbad-weissbad": "AI"
+        "chef-de-service-100-w-m-d-hof-weissbad-weissbad": "AI",
+        "head-of-service-100-m-f-d-hof-weissbad-weissbad": "AI"
       },
       "de": {
-        "chef-de-service-100-w-m-d-hof-weissbad-weissbad": "AI"
+        "chef-de-service-100-w-m-d-hof-weissbad-weissbad": "AI",
+        "leiter-service-100-m-f-d-hof-weissbad-ag-weissbad": "AI",
+        "head-of-service-100-m-f-d-hof-weissbad-weissbad": "AI"
       },
       "fr": {
-        "chef-de-service-100-w-m-d-hof-weissbad-weissbad": "AI"
+        "chef-de-service-100-w-m-d-hof-weissbad-weissbad": "AI",
+        "responsable-service-100-m-f-d-hof-weissbad-ag-weissbad": "AI",
+        "head-of-service-100-m-f-d-hof-weissbad-weissbad": "AI"
+      },
+      "it": {
+        "responsabile-service-100-m-f-d-hof-weissbad-ag-weissbad": "AI",
+        "head-of-service-100-m-f-d-hof-weissbad-weissbad": "AI"
       }
     }
   },
@@ -713,6 +745,9 @@
       },
       "fr": {
         "gourmetkoch-junior-sous-chef-100-w-m-d-hof-weissbad-weissbad": "AI",
+        "gourmet-chef-junior-sous-chef-100-m-f-d-hof-weissbad-weissbad": "AI"
+      },
+      "it": {
         "gourmet-chef-junior-sous-chef-100-m-f-d-hof-weissbad-weissbad": "AI"
       }
     }
@@ -870,13 +905,26 @@
     "canton": "AI",
     "previousSlugCantonByLocale": {
       "it": {
-        "praktikum-physiotherapie-modul-c-100-m-w-d-hof-weissbad-weissbad": "AI"
+        "praktikum-physiotherapie-modul-c-100-m-w-d-hof-weissbad-weissbad": "AI",
+        "modulo-di-fisioterapia-di-tirocinio-c-100-m-f-d-hof-weissbad-ag-weissbad": "AI",
+        "fisioterapia-interna-100-m-f-d-hof-weissbad-ag-weissbad": "AI",
+        "internship-physiotherapy-100-m-f-d-hof-weissbad-ag-weissbad": "AI",
+        "praktikum-physiotherapie-100-m-w-d-hof-weissbad-weissbad": "AI",
+        "physiotherapy-internship-100-m-f-d-hof-weissbad-weissbad": "AI",
+        "stage-di-fisioterapia-80-100-m-f-d-hof-weissbad-ag-weissbad": "AI",
+        "physiotherapy-internship-80-100-m-f-d-hof-weissbad-weissbad": "AI",
+        "physiotherapie-praktikum-80-100-m-w-d-hof-weissbad-ag-weissbad": "AI",
+        "stage-de-physiotherapie-80-100-de-m-f-j-hof-weissbad-ag-weissbad": "AI",
+        "physiotherapy-internship-module-c-100-m-f-d-hof-weissbad-weissbad": "AI"
       },
       "en": {
-        "praktikum-physiotherapie-modul-c-100-m-w-d-hof-weissbad-weissbad": "AI"
+        "praktikum-physiotherapie-modul-c-100-m-w-d-hof-weissbad-weissbad": "AI",
+        "internship-physiotherapy-100-m-f-d-hof-weissbad-ag-weissbad": "AI"
       },
       "fr": {
-        "praktikum-physiotherapie-modul-c-100-m-w-d-hof-weissbad-weissbad": "AI"
+        "praktikum-physiotherapie-modul-c-100-m-w-d-hof-weissbad-weissbad": "AI",
+        "module-de-physiotherapie-de-stage-c-100-m-f-d-hof-weissbad-ag-weissbad": "AI",
+        "praktikum-physiotherapie-100-m-w-d-hof-weissbad-weissbad": "AI"
       }
     }
   },
