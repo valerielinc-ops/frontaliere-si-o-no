@@ -13,9 +13,8 @@
     "https://www.supsi.ch/lavora-con-noi"
   ],
   "notes": "Dedicated SUPSI crawler seeds from lavora-con-noi (including pagination via POST) and canonicalizes job URLs under supsi.ch.",
-  "updatedAt": "2026-11-28T21:35:13.894Z",
+  "updatedAt": "2026-12-02T15:09:36.872Z",
   "seedDetailUrls": [
-    "https://www.supsi.ch/bando26_4016",
     "https://www.supsi.ch/bando26_1017",
     "https://www.supsi.ch/bando26_5044",
     "https://www.supsi.ch/bando26_4001",
@@ -24,15 +23,6 @@
     "https://www.supsi.ch/bando26_5047"
   ],
   "seedMetaByUrl": {
-    "https://www.supsi.ch/bando26_4016": {
-      "location": "Manno",
-      "canton": "TI",
-      "country": "CH",
-      "company": "SUPSI / DTI",
-      "companyDomain": "supsi.ch",
-      "contract": "Full-time",
-      "expiresAt": "2026-11-29"
-    },
     "https://www.supsi.ch/bando26_1017": {
       "location": "Mendrisio",
       "canton": "TI",

@@ -1,25 +1,18 @@
 {
   "key": "klinik-wyssholzli",
   "label": "Klinik Wysshölzli",
-  "generatedAt": "2026-11-28T21:33:42.849Z",
+  "generatedAt": "2026-12-02T15:06:57.351Z",
   "total": 5,
-  "sourceBodyFailureCount": 1,
-  "sourceBodyFailures": [
-    {
-      "title": "Psychologin Psychotherapeutin Ambulant 2026–60% 100",
-      "url": "https://www.wysshoelzli.ch/uploads/Stelleninserate/Psychologin_Psychotherapeutin_ambulant_2026_60-100.pdf",
-      "reason": "pdf-extraction-failed",
-      "message": "HTTP 415 while fetching PDF (clean-IP Jina rescue exhausted)"
-    }
-  ],
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 20316,
-  "avgDurationMs": 20316,
+  "durationMs": 3253,
+  "avgDurationMs": 3253,
   "durationHistory": [
-    20316
+    3253
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -49,7 +42,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2026-12-28T21:33:29.416Z",
+      "validThrough": "2027-01-01T15:06:35.702Z",
       "_meta": {
         "sourceFilename": "Inserat-Psychiater_in-Ambulatorium-Bern_2026_ab-10.pdf"
       },
@@ -59,7 +52,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-11-28T21:33:29.416Z",
+      "crawledAt": "2026-12-02T15:06:35.702Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -96,7 +89,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2026-12-28T21:33:29.416Z",
+      "validThrough": "2027-01-01T15:06:35.702Z",
       "_meta": {
         "sourceFilename": "Psychologin_Psychotherapeutin_ambulant_2026_60-100.pdf"
       },
@@ -106,7 +99,7 @@
       "salaryMax": 71400,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-11-28T21:33:29.416Z",
+      "crawledAt": "2026-12-02T15:06:35.702Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -143,7 +136,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-04T21:33:29.416Z",
+      "validThrough": "2027-02-04T15:06:35.702Z",
       "_meta": {
         "sourceFilename": "Pflegefachfrau-HF_ca.-80-_02_2027.pdf"
       },
@@ -153,7 +146,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-11-28T21:33:29.416Z",
+      "crawledAt": "2026-12-02T15:06:35.702Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -190,7 +183,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-28T21:33:29.416Z",
+      "validThrough": "2027-01-28T15:06:35.702Z",
       "_meta": {
         "sourceFilename": "Praktikantin-Pflege.pdf"
       },
@@ -200,7 +193,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-11-28T21:33:29.416Z",
+      "crawledAt": "2026-12-02T15:06:35.702Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -237,7 +230,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-11T21:33:29.416Z",
+      "validThrough": "2027-02-11T15:06:35.702Z",
       "_meta": {
         "sourceFilename": "Inserat-Koechin_Koch_60-100-_2026_temp.pdf"
       },
@@ -247,7 +240,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-11-28T21:33:29.416Z",
+      "crawledAt": "2026-12-02T15:06:35.702Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -261,5 +254,5 @@
       }
     }
   ],
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
 }
