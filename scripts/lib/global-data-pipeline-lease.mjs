@@ -731,6 +731,9 @@ export async function acquireLease(options = {}) {
       remaining,
     );
     await sleepFn(delay);
+    // A final bounded poll sleep can consume the entire wait. Keep the actual
+    // busy response instead of starting an attempt with no request budget.
+    if (Date.now() >= deadline) return result;
   }
 }
 
