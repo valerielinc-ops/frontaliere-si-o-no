@@ -1,0 +1,26 @@
+{
+  "companyKey": "corealis-consulting-ag",
+  "companyName": "Corealis Consulting AG",
+  "companyHost": "corealis.jobs.personio.com",
+  "verifiedEmployerDomain": "corealis.ch",
+  "platform": "personio.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://corealis.jobs.personio.com/?language=de"
+  ],
+  "detailTemplate": "/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Healthcare: Senior Consultant / (Senior) Manager - Spitalbetrieb & Prozessoptimierung (m/w/d) <svg aria-hidden=\"true\" class=\"page_jobMetaIcon__kiDYs\" width=\"20\"",
+    "Industrie: Senior Consultant / (Senior) Manager – Organisations- & ERP-Transformation (m/w/d) <svg aria-hidden=\"true\" class=\"page_jobMetaIcon__kiDYs\" width=\"20\"",
+    "Intern / Associate Consultant – Transformation Industrie & Healthcare (m/w/d) <svg aria-hidden=\"true\" class=\"page_jobMetaIcon__kiDYs\" width=\"20\" height=\"20\" vie",
+    "Werkstudent AI Engineering (m/w/d) <path d=\"M10.0005 3.5752C12.7755 3.57541 15.02"
+  ],
+  "canton": "ZH",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-02T00:11:30.368Z",
+  "candidateKey": "corealis-consulting@zurich"
+}
