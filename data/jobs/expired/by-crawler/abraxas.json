@@ -1638,16 +1638,14 @@
     "slugByLocale": {
       "it": "it-operation-engineer-per-clienti-pmi-80-100-abraxas-informatik-ag-st-gallen",
       "en": "it-operation-engineer-sme-customers-80-100-abraxas-informatik-ag-st-gallen",
-      "de": "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen",
+      "de": "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen-520ef3af",
       "fr": "ingenieur-e-d-exploitation-informatique-pour-clients-pme-80-100-abraxas-informatik-ag-st-gallen"
     },
     "sector": "IT / Informatica per la pubblica amministrazione",
     "expiredAt": "2026-10-30T21:25:14.225Z",
-    "previousSlugs": [
-      "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen-520ef3af",
         "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen"
       ],
       "en": [
@@ -1655,6 +1653,9 @@
       ],
       "fr": [
         "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen"
+      ],
+      "de": [
+        "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen-520ef3af"
       ]
     },
     "postalCode": "9000",
@@ -1668,15 +1669,21 @@
     "canton": "SG",
     "previousSlugCantonByLocale": {
       "it": {
-        "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen": "SG"
+        "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen-520ef3af": "SG"
       },
       "en": {
         "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen": "SG"
       },
       "fr": {
         "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen": "SG"
+      },
+      "de": {
+        "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen-520ef3af": "SG"
       }
-    }
+    },
+    "previousSlugs": [
+      "it-operation-engineer-kmu-kunden-80-100-abraxas-st-gallen"
+    ]
   },
   {
     "slug": "software-ingegnere-data-migration-80-100-abraxas-informatik-ag-zurich-flughafen-162361710b-56c7eba2",
@@ -5918,14 +5925,6 @@
     "sector": "IT / Informatica per la pubblica amministrazione",
     "expiredAt": "2026-10-09T09:19:51.537Z",
     "previousSlugs": [
-      "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen",
-      "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
-      "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
-      "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9",
-      "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
-      "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
-      "senior-openstack-engineer-80-100-abraxas-zurich-flughafen",
-      "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
       "senior-openstack-engineer-80-100-abraxas-zurich-flughafen-eb2139d1-c4391a36",
       "senior-linux-ingegnere-abraxas-informatik-ag-zurich-flughafen-5e48ac5a-41502e42",
       "senior-linux-engineer-abraxas-zurich-flughafen-09e96425-d8662779",
@@ -7057,7 +7056,25 @@
       "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-0b83100d-325110fe",
       "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-17c9c4bc-e744bfe4",
       "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-5944dc7b-50b7da26",
-      "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-dcf8c714-7e9e2329"
+      "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-dcf8c714-7e9e2329",
+      "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen",
+      "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
+      "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
+      "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9",
+      "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
+      "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
+      "senior-openstack-engineer-80-100-abraxas-zurich-flughafen",
+      "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
+      "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-d5614a1c",
+      "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-d94620e3",
+      "senior-openstack-engineer-80-100-abraxas-zurich-flughafen-f07ff58f",
+      "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen-2439515f",
+      "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-d61052bc",
+      "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9-9a5b3a27",
+      "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-575a2e19",
+      "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-19ba9bd3",
+      "senior-openstack-engineer-80-100-abraxas-zurich-flughafen-6fdc48af",
+      "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-0e775fa3"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -7444,13 +7461,9 @@
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-17c9c4bc-8fa20d25",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-5944dc7b-66a65ca5",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-dcf8c714-bfdca78c",
-        "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen",
-        "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9",
-        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "senior-openstack-engineer-80-100-abraxas-zurich-flughafen",
+        "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-d5614a1c",
+        "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-d94620e3",
+        "senior-openstack-engineer-80-100-abraxas-zurich-flughafen-f07ff58f",
         "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen-de7afb1e",
         "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-0c2711af-45898af6",
         "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-2389a249",
@@ -7701,7 +7714,14 @@
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-17c9c4bc-efb901bd",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-5944dc7b-8ec0ae30",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-dcf8c714-ce6c7170",
-        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-42273e11"
+        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-42273e11",
+        "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen",
+        "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
+        "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
+        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9",
+        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
+        "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
+        "senior-openstack-engineer-80-100-abraxas-zurich-flughafen"
       ],
       "de": [
         "senior-linux-engineer-abraxas-zurich-flughafen-09e96425-d8662779",
@@ -8338,7 +8358,13 @@
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-17c9c4bc-efb901bd",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-5944dc7b-8ec0ae30",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-dcf8c714-ce6c7170",
-        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-42273e11"
+        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-42273e11",
+        "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen-2439515f",
+        "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-d61052bc",
+        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9-9a5b3a27",
+        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-575a2e19",
+        "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-19ba9bd3",
+        "senior-openstack-engineer-80-100-abraxas-zurich-flughafen-6fdc48af"
       ],
       "fr": [
         "senior-openstack-engineer-80-100-abraxas-zurich-flughafen-bc99a04f-7effdfcb",
@@ -8723,7 +8749,7 @@
         "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-cbae9ef0-ef56536d",
         "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-74e5498b-979acf0c",
         "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-059f125a-77fcf02e",
-        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
+        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-0e775fa3",
         "senior-openstack-engineer-80-100-abraxas-zurich-flughafen-eb2139d1-c4391a36",
         "senior-linux-ingegnere-abraxas-informatik-ag-zurich-flughafen-5e48ac5a",
         "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-0c2711af-39bc7907",
@@ -8976,7 +9002,14 @@
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-17c9c4bc-e744bfe4",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-5944dc7b-50b7da26",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-dcf8c714-7e9e2329",
-        "senior-linux-ingenieur-abraxas-informatik-ag-zurich-flughafen-82327bd9"
+        "senior-linux-ingenieur-abraxas-informatik-ag-zurich-flughafen-82327bd9",
+        "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen-2439515f",
+        "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-d61052bc",
+        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9-9a5b3a27",
+        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-575a2e19",
+        "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-19ba9bd3",
+        "senior-openstack-engineer-80-100-abraxas-zurich-flughafen-6fdc48af",
+        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen"
       ],
       "en": [
         "senior-software-engineer-80-100-abraxas-zurich-flughafen-d09c62fe-40019ffc-dcb3d3c4",
@@ -9613,7 +9646,13 @@
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-17c9c4bc-efb901bd",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-5944dc7b-8ec0ae30",
         "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-dcf8c714-ce6c7170",
-        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-42273e11"
+        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-42273e11",
+        "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen-2439515f",
+        "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-d61052bc",
+        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9-9a5b3a27",
+        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen-575a2e19",
+        "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen-19ba9bd3",
+        "senior-openstack-engineer-80-100-abraxas-zurich-flughafen-6fdc48af"
       ]
     },
     "postalCode": "8001",
@@ -17463,17 +17502,18 @@
     "slugByLocale": {
       "it": "business-analista-in-80-100-abraxas-informatik-ag-zurich-flughafen",
       "en": "businessanalyst-80-100-abraxas-informatik-ag-zurich-flughafen",
-      "de": "business-analyst-in-80-100-abraxas-zurich-flughafen",
+      "de": "business-analyst-in-80-100-abraxas-zurich-flughafen-7cdf3c57",
       "fr": "business-analyste-in-80-100-abraxas-informatik-ag-zurich-flughafen"
     },
     "sector": "IT / Informatica per la pubblica amministrazione",
     "expiredAt": "2026-08-25T21:58:15.442Z",
     "previousSlugs": [
-      "business-analyst-in-80-100-abraxas-zurich-flughafen",
-      "business-analyst-in-80-100-abraxas-informatik-ag-zurich-flughafen"
+      "business-analyst-in-80-100-abraxas-informatik-ag-zurich-flughafen",
+      "business-analyst-in-80-100-abraxas-zurich-flughafen"
     ],
     "previousSlugsByLocale": {
       "it": [
+        "business-analyst-in-80-100-abraxas-zurich-flughafen-7cdf3c57",
         "business-analyst-in-80-100-abraxas-zurich-flughafen"
       ],
       "en": [
@@ -17482,6 +17522,9 @@
       ],
       "fr": [
         "business-analyst-in-80-100-abraxas-zurich-flughafen"
+      ],
+      "de": [
+        "business-analyst-in-80-100-abraxas-zurich-flughafen-7cdf3c57"
       ]
     },
     "postalCode": "8058",
