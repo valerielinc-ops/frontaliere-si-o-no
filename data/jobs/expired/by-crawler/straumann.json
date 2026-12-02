@@ -84,15 +84,13 @@
       "it": "leader-della-produzione-straumann-villeret",
       "en": "leading-production-straumann-villeret",
       "de": "produktionsleiter-straumann-villeret",
-      "fr": "production-leader-straumann-ch"
+      "fr": "production-leader-straumann-ch-9f883c2b"
     },
     "sector": "Dental / Medical Devices (MedTech)",
     "expiredAt": "2026-11-10T13:23:23.976Z",
-    "previousSlugs": [
-      "production-leader-straumann-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "production-leader-straumann-ch-9f883c2b",
         "production-leader-straumann-ch"
       ],
       "en": [
@@ -100,6 +98,9 @@
       ],
       "de": [
         "production-leader-straumann-ch"
+      ],
+      "fr": [
+        "production-leader-straumann-ch-9f883c2b"
       ]
     },
     "postalCode": "2613",
@@ -113,15 +114,21 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "production-leader-straumann-ch": "BE"
+        "production-leader-straumann-ch-9f883c2b": "BE"
       },
       "en": {
         "production-leader-straumann-ch": "BE"
       },
       "de": {
         "production-leader-straumann-ch": "BE"
+      },
+      "fr": {
+        "production-leader-straumann-ch-9f883c2b": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "production-leader-straumann-ch"
+    ]
   },
   {
     "slug": "tirocinante-rdi-academy-product-development-straumann-basel",
