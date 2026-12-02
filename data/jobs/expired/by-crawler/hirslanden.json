@@ -440,7 +440,27 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://careers.mediclinic.com/hirslanden/job/hirslanden-clinique-bois-cerf-atsso-%c3%a0-100-laus-1006/1458921033",
-    "firstSeenAt": "2026-11-17T09:28:33.282Z"
+    "firstSeenAt": "2026-11-17T09:28:33.282Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf": "VD"
+      },
+      "fr": {
+        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf": "VD"
+      }
+    },
+    "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://careers.mediclinic.com/hirslanden/job/hirslanden-clinique-bois-cerf-atsso-%c3%a0-100-laus-1006/1457546633",
+        "firstSeenAt": "2026-11-17T09:28:33.282Z",
+        "title": "ATSSO à 100%"
+      },
+      {
+        "sourceIdentity": "url:https://careers.mediclinic.com/hirslanden/job/hirslanden-clinique-bois-cerf-atsso-%c3%a0-100-laus-1006/1458921033",
+        "firstSeenAt": "2026-11-17T09:28:33.282Z",
+        "title": "ATSSO à 100%"
+      }
+    ]
   },
   {
     "id": "hirslanden-55063b8f7c86",
