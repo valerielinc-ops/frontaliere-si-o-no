@@ -81,18 +81,75 @@
     "expiredAt": "2026-11-27T09:30:33.568Z",
     "previousSlugs": [
       "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern",
-      "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern"
+      "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern",
+      "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-ae0134de12",
+      "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
+      "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-6fc51fe2",
+      "project-responsible-fgm-c-60-70-caritas-schweiz-luzern",
+      "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern",
+      "project-responsible-fgm-c-60-70-caritas-schweiz-luzern-554f3e3f",
+      "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern-859e1a66"
     ],
     "previousSlugsByLocale": {
       "it": [
         "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern",
-        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern"
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-ae0134de12",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-6fc51fe2",
+        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern",
+        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern"
+      ],
+      "en": [
+        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern-554f3e3f",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern",
+        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern"
+      ],
+      "de": [
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern",
+        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern",
+        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern"
+      ],
+      "fr": [
+        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern-859e1a66",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern",
+        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
         "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern": "LU",
-        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern": "LU"
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern": "LU",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-ae0134de12": "LU",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b": "LU",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-6fc51fe2": "LU",
+        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern": "LU",
+        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern": "LU"
+      },
+      "en": {
+        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern-554f3e3f": "LU",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b": "LU",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern": "LU",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern": "LU",
+        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern": "LU"
+      },
+      "de": {
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b": "LU",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern": "LU",
+        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern": "LU",
+        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern": "LU"
+      },
+      "fr": {
+        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern-859e1a66": "LU",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b": "LU",
+        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern": "LU",
+        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern": "LU",
+        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern": "LU"
       }
     },
     "postalCode": "6003",
@@ -102,7 +159,19 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://apply.refline.ch/126757/2390/pub/4/index.html",
-    "firstSeenAt": "2026-11-04T21:29:31.361Z"
+    "firstSeenAt": "2026-11-04T21:29:31.361Z",
+    "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://apply.refline.ch/126757/2390/pub/2/index.html",
+        "firstSeenAt": "2026-11-04T21:29:31.361Z",
+        "title": "Projektverantwortliche FGM/C 60-70 %"
+      },
+      {
+        "sourceIdentity": "url:https://apply.refline.ch/126757/2390/pub/4/index.html",
+        "firstSeenAt": "2026-11-04T21:29:31.361Z",
+        "title": "Projektverantwortliche FGM/C 60-70 %"
+      }
+    ]
   },
   {
     "id": "caritas-schweiz-43f6a37e0add",
@@ -196,13 +265,19 @@
         "chef-d-equipe-caritas-care-aidants-80-100-caritas-schweiz-bern-46981683": "BE"
       },
       "en": {
-        "teamleitung-caritas-care-pflegende-angehorige-80-100-caritas-schweiz-bern": "BE"
+        "teamleitung-caritas-care-pflegende-angehorige-80-100-caritas-schweiz-bern": "BE",
+        "team-leader-caritas-care-carers-80-100-caritas-schweiz-bern-06731f1f": "BE",
+        "teamleitung-caritas-care-pflegende-angehorige-80-100-caritas-schweiz-bern-fb2e0b4d": "BE",
+        "teamleitung-caritas-care-pflegende-angehorige-80-100-caritas-schweiz-bern-8313f595": "BE"
       },
       "de": {
         "teamleitung-caritas-care-pflegende-angehorige-80-100-caritas-schweiz-bern-fb2e0b4d": "BE"
       },
       "fr": {
-        "teamleitung-caritas-care-pflegende-angehorige-80-100-caritas-schweiz-bern": "BE"
+        "teamleitung-caritas-care-pflegende-angehorige-80-100-caritas-schweiz-bern": "BE",
+        "chef-d-equipe-caritas-care-aidants-80-100-caritas-schweiz-bern-46981683": "BE",
+        "teamleitung-caritas-care-pflegende-angehorige-80-100-caritas-schweiz-bern-fb2e0b4d": "BE",
+        "teamleitung-caritas-care-pflegende-angehorige-80-100-caritas-schweiz-bern-8313f595": "BE"
       }
     }
   },
@@ -290,13 +365,25 @@
     "previousSlugCantonByLocale": {
       "it": {
         "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich": "ZH",
-        "sozialarbeiter-in-60-80-m-w-d-uster-e-zurich-oerlikon-caritas-schweiz-zurich": "ZH"
+        "sozialarbeiter-in-60-80-m-w-d-uster-e-zurich-oerlikon-caritas-schweiz-zurich": "ZH",
+        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich-58b454ae": "ZH",
+        "sozialarbeiter-in-60-80-m-w-d-uster-e-zurich-oerlikon-caritas-schweiz-zurich-144b9f69": "ZH",
+        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich-1643efc3": "ZH"
       },
       "en": {
-        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich": "ZH"
+        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich": "ZH",
+        "social-worker-60-80-f-m-d-uster-and-zurich-oerlikon-caritas-schweiz-zurich": "ZH",
+        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich-58b454ae": "ZH",
+        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich-1643efc3": "ZH"
       },
       "fr": {
-        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich": "ZH"
+        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich": "ZH",
+        "travailleurs-sociaux-60-80-f-m-j-uster-et-zurich-oerlikon-caritas-schweiz-zurich": "ZH",
+        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich-58b454ae": "ZH",
+        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich-1643efc3": "ZH"
+      },
+      "de": {
+        "sozialarbeiter-in-60-80-w-m-d-uster-und-zurich-oerlikon-caritas-schweiz-zurich-58b454ae": "ZH"
       }
     }
   },
@@ -792,93 +879,6 @@
     }
   },
   {
-    "slug": "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-ae0134de12",
-    "title": "Projektverantwortliche FGM/C 60-70 %",
-    "titleByLocale": {
-      "de": "Projektverantwortliche FGM/C 60-70 %",
-      "it": "Progetto responsabile MGF/C 60-70 %",
-      "en": "Project responsible FGM/C 60-70 %",
-      "fr": "MGF/C responsable du projet 60-70 %"
-    },
-    "company": "Caritas Schweiz",
-    "companyKey": "caritas-schweiz",
-    "location": "Luzern",
-    "addressLocality": "Luzern",
-    "descriptionByLocale": {
-      "de": "Das Richtige tun. In der Schweiz und in rund 20 Ländern auf vier Kontinenten. Engagieren Sie sich mit uns für die Vision einer solidarischen Gesellschaft, als\nCaritas Schweiz engagiert sich im Auftrag des Bundes (SEM, BAG, EBG) gemeinsam mit den Trägerorganisationen Universität Bern – Interdisziplinäres Zentrum für Geschlechterforschung (IZFG) und Sexuelle Gesundheit Schweiz im Netzwerk gegen Mädchenbeschneidung Schweiz. Unser Ziel ist der Schutz von Mädchen und Frauen vor weiblicher Genitalbeschneidung (FGM/C) sowie die Unterstützung betroffener Frauen und Familien. Wir leisten Präventionsarbeit in enger Zusammenarbeit mit betroffenen Communities, beraten Betroffene und Fachpersonen und sensibilisieren Fachpersonen verschiedenster Berufsrichtungen zum Thema FGM/C.\nIhre Aufgaben\nIn dieser vielseitigen Funktion gestalten Sie gemeinsam mit ihrer Stellenpartnerin bei Caritas Schweiz und zwei weiteren Trägerorganisationen die Arbeit des Netzwerkes gegen Mädchenbeschneidung Schweiz aktiv mit.\nSie:\n• koordinieren Beratungs-, Präventions- und Sensibilisierungsarbeit in der ganzen Schweiz im Auftrag von BAG, SEM und EBG\n• beraten betroffene und gefährdete Frauen, Familien sowie Fachpersonen aus dem Sozial-, Gesundheits-, Bildungs- und Integrationsbereich\n• entwickeln community-basierte Präventionsansätze weiter und führen in Zusammenarbeit mit Multiplikator/innen Präventionsanlässe in betroffenen Gemeinschaften durch\n• begleiten und coachen Multiplikator/innen aus betroffenen Communities\n• sind mitverantwortlich für die Konzeption und Durchführung von Weiterbildungen, Workshops und Fachinputs\n• unterstützen die Verankerung und Vernetzung der regionalen Anlaufstellen in den Kantonen\n• arbeiten eng mit Partnerorganisationen, Behörden und Fachstellen zusammen\n• übernehmen Tätigkeiten im Bereich der Kommunikation und Öffentlichkeitsarbeit\n• sind mit Ihrer Stellenpartnerin für die Projektkoordination, Dokumentation, Evaluation und Berichterstattung zuständig\nUnsere Anforderungen\n• Hochschulabschluss in Sozialer Arbeit, Public Health, Gesundheitsförderung, Sozialwissenschaften oder eine vergleichbare Ausbildung\n• Mehrjährige Berufserfahrung und Expertise in der Beratung, mit Vorteil von vulnerablen Personen\n• Mehrjährige Berufserfahrung im Sozial-, Migrations- Integrations- oder Gesundheitsbereich\n• Erfahrung in Präventions- oder Migrationsarbeit\n• Freude an interkultureller Zusammenarbeit und Netzwerkarbeit\n• Erfahrung in der Erwachsenenbildung oder Moderation von Gruppen\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise\n• Sehr gute Deutsch- und gute Französischkenntnisse, Englisch von Vorteil\nArbeitsort ist Luzern, die Stelle ist verbunden mit kurzen Arbeitseinsätzen im Ausland.\nArbeitsbeginn: 01.02.2027 oder nach Vereinbarung.\nCaritas bietet attraktive Anstellungsbedingungen und ein offenes Arbeitsklima am Puls gesellschaftlicher Themen. Für die Transformation hin zu rollenbasierter Arbeit zählen wir auf Mitarbeitende mit einem digitalen und agilen Mindset, die gerne an Veränderungsprozessen partizipieren und Verantwortung übernehmen.\nAuskünfte zu dieser Stelle erteilt Ihnen gerne Frau Simone Giger, Projektverantwortliche FGM, Telefon +41 41 419 23 55.\nWir danken Ihnen für das Interesse und freuen uns auf Ihre Bewerbung bis am 25. November 2026 über das Online-Portal.\nCaritas Schweiz, Adligenswilerstrasse 15, 6002 Luzern\nwww.caritas.ch",
-      "it": "Fare la cosa giusta. In Svizzera e in circa 20 paesi in quattro continenti. Impegnarsi con noi per la visione di una società solidale, come\nCaritas Svizzera è impegnata a nome del governo federale (SEM, FOPH, EBG) insieme alle organizzazioni sponsorizzanti Università di Berna – Centro interdisciplinare per la ricerca di genere (IZFG) e la salute sessuale Svizzera nella rete contro la circoncisione femminile Svizzera. Il nostro obiettivo è proteggere le ragazze e le donne dalla circoncisione genitale femminile (FGM/C) e sostenere le donne e le famiglie colpite. Realizziamo lavori di prevenzione in stretta collaborazione con le comunità colpite, consigliamo persone e specialisti interessati e sensibilizziamo sulle MGF/C in specialisti di varie professioni.\nI loro compiti\nIn questa versatile funzione, insieme al suo compagno di lavoro alla Caritas Svizzera e ad altre due organizzazioni sponsorizzatrici, partecipi attivamente al lavoro della Rete contro la circoncisione femminile Svizzera.\nLoro:\n• coordinare i lavori di consulenza, prevenzione e sensibilizzazione in tutta la Svizzera per conto di BAG, SEM e EBG\n• consigliare le donne, le famiglie e i professionisti sociali, della salute, dell'istruzione e dell'integrazione\n• sviluppare approcci di prevenzione basati sulla comunità e svolgere eventi di prevenzione nelle comunità colpite in collaborazione con i moltiplicatori\n• accompagnare e allenare i moltiplicatori delle comunità colpite\n• sono congiuntamente responsabili per la concezione e l'attuazione di ulteriori studi, workshop e ingressi tecnici\n• sostenere la creazione e la rete di punti di contatto regionali nei Cantoni\n• lavorare a stretto contatto con organizzazioni partner, autorità e organismi specializzati\n• intraprendere attività di comunicazione e pubbliche relazioni\n• sono responsabili per il vostro partner di lavoro per il coordinamento del progetto, la documentazione, la valutazione e la segnalazione\nI nostri requisiti\n• Laurea in lavoro sociale, sanità pubblica, promozione della salute, scienze sociali o istruzione comparabile\n• Diversi anni di esperienza professionale e competenze nella consulenza, a beneficio delle persone vulnerabili\n• Diversi anni di esperienza professionale nel settore sociale, migratorio, integrazione o salute\n• Esperienza nel lavoro di prevenzione o migrazione\n• Gioia della cooperazione interculturale e del networking\n• Esperienza nell'educazione degli adulti o moderazione dei gruppi\n• Metodi di lavoro indipendenti, strutturati e responsabili\n• Conoscenza molto buona di tedesco e francese, l'inglese è vantaggioso\nIl luogo di lavoro è Lucerna, il lavoro è associato a brevi incarichi di lavoro all'estero.\nInizio del lavoro: 01.02.2027 o per accordo.\nCaritas offre interessanti condizioni di lavoro e un ambiente di lavoro aperto al polso delle questioni sociali. Per la trasformazione verso il lavoro basato sul ruolo, contiamo sui dipendenti con una mentalità digitale e agile che amano partecipare ai processi di cambiamento e prendersi la responsabilità.\nInformazioni su questa posizione possono essere fornite da Simone Giger, project manager FGM, telefono +41 41 419 23 55.\nVi ringraziamo per l'interesse e non vediamo l'ora della vostra richiesta fino al 25. Novembre 2026 tramite il portale online.\nCaritas Svizzera, Adligenswilerstrasse 15, 6002 Lucerna\nwww.caritas.ch",
-      "en": "Doing the right thing. In Switzerland and in around 20 countries on four continents. Engage with us for the vision of a solidarity society, as\nCaritas Switzerland is engaged on behalf of the Federal Government (SEM, FOPH, EBG) together with the sponsoring organisations University of Bern – Interdisciplinary Centre for Gender Research (IZFG) and Sexual Health Switzerland in the network against female circumcision Switzerland. Our goal is to protect girls and women from female genital circumcision (FGM/C) and to support affected women and families. We carry out prevention work in close cooperation with affected communities, advise affected persons and specialists and raise awareness about FGM/C in specialists of various professions.\nTheir tasks\nIn this versatile function, together with her job partner at Caritas Switzerland and two other sponsoring organisations, you actively participate in the work of the Network against Girl Circumcision Switzerland.\nThey:\n• coordinate advisory, prevention and awareness-raising work throughout Switzerland on behalf of BAG, SEM and EBG\n• advise affected and vulnerable women, families and social, health, education and integration professionals\n• develop community-based prevention approaches and carry out prevention events in affected communities in cooperation with multipliers\n• accompany and coach multipliers from affected communities\n• are jointly responsible for the conception and implementation of further education, workshops and technical inputs\n• support the establishment and networking of regional contact points in the cantons\n• work closely with partner organisations, authorities and specialist bodies\n• undertake communication and public relations activities\n• are responsible with your job partner for project coordination, documentation, evaluation and reporting\nOur requirements\n• Graduate degree in social work, public health, health promotion, social sciences or comparable education\n• Several years of professional experience and expertise in consulting, benefiting vulnerable persons\n• Several years of professional experience in the social, migration, integration or health sector\n• Experience in prevention or migration work\n• Joy of intercultural cooperation and networking\n• Experience in adult education or moderation of groups\n• Independent, structured and responsible working methods\n• Very good knowledge of German and French, English is advantageous\nThe place of work is Lucerne, the job is associated with short work assignments abroad.\nStart of work: 01.02.2027 or by arrangement.\nCaritas offers attractive employment conditions and an open working environment at the pulse of social issues. For the transformation towards role-based work, we count on employees with a digital and agile mindset who like to participate in change processes and take responsibility.\nInformation on this position can be provided by Simone Giger, project manager FGM, telephone +41 41 419 23 55.\nWe thank you for the interest and look forward to your application until the 25th. November 2026 via the online portal.\nCaritas Switzerland, Adligenswilerstrasse 15, 6002 Lucerne\nwww.caritas.ch",
-      "fr": "Faire ce qu'il faut. En Suisse et dans une vingtaine de pays sur quatre continents. Engager avec nous la vision d'une société solidaire,\nCaritas Suisse s'est engagée au nom du gouvernement fédéral (SEM, FOPH, EBG) avec les organisations de parrainage Université de Berne – Centre interdisciplinaire de recherche sur le genre (IZFG) et Santé sexuelle Suisse dans le réseau contre la circoncision féminine Suisse. Notre objectif est de protéger les filles et les femmes contre la circoncision génitale féminine et de soutenir les femmes et les familles touchées. Nous effectuons des travaux de prévention en étroite collaboration avec les communautés touchées, conseillons les personnes et les spécialistes touchés et sensibilisons les spécialistes des diverses professions aux MGF/C.\nLeurs tâches\nDans cette fonction polyvalente, vous participez activement au travail du Réseau contre la circoncision des filles en Suisse, en collaboration avec son partenaire au sein de Caritas Suisse et deux autres organisations de parrainage.\nIls :\n• coordonner les activités de conseil, de prévention et de sensibilisation dans toute la Suisse au nom du BAG, du SEM et du GEB\n• conseiller les femmes touchées et vulnérables, les familles et les professionnels de la santé, de l'éducation et de l'intégration\n• élaborer des approches de prévention communautaires et organiser des activités de prévention dans les communautés touchées en coopération avec les multiplicateurs;\n• accompagner et entraîner les multiplicateurs des communautés touchées\n• sont conjointement responsables de la conception et de la mise en œuvre de la formation continue, des ateliers et des apports techniques\n• soutenir la création et la mise en réseau de points de contact régionaux dans les cantons\n• travailler en étroite collaboration avec les organisations partenaires, les autorités et les organismes spécialisés\n• entreprendre des activités de communication et de relations publiques\n• sont responsables de la coordination, de la documentation, de l'évaluation et de l'établissement de rapports avec votre partenaire de travail\nNos exigences\n• Diplômé en travail social, santé publique, promotion de la santé, sciences sociales ou éducation comparable\n• Plusieurs années d'expérience professionnelle et d'expertise en matière de conseil, au bénéfice des personnes vulnérables\n• Plusieurs années d'expérience professionnelle dans le secteur social, migratoire, de l'intégration ou de la santé\n• Expérience en matière de prévention ou de migration\n• Joy de coopération interculturelle et de mise en réseau\n• Expérience en éducation des adultes ou modération des groupes\n• Méthodes de travail indépendantes, structurées et responsables\n• Très bonne connaissance de l'allemand et du français, l'anglais est avantageux\nLe lieu de travail est Lucerne, l'emploi est associé à de courts travaux à l'étranger.\nDébut des travaux: 01.02.2027 ou par arrangement.\nCaritas offre des conditions d'emploi attrayantes et un environnement de travail ouvert à l'impulsion des questions sociales. Pour la transformation vers le travail basé sur le rôle, nous comptons sur des employés avec une mentalité numérique et agile qui aiment participer aux processus de changement et prendre des responsabilités.\nSimone Giger, chef de projet, MGF, téléphone +41 41 419 23 55.\nNous vous remercions de votre intérêt et attendons avec impatience votre candidature jusqu'au 25. Novembre 2026 via le portail en ligne.\nCaritas Suisse, Adligenswilerstrasse 15, 6002 Lucerne\nwww.caritas.ch"
-    },
-    "slugByLocale": {
-      "de": "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
-      "it": "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-ae0134de12",
-      "en": "project-responsible-fgm-c-60-70-caritas-schweiz-luzern-554f3e3f",
-      "fr": "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern-859e1a66"
-    },
-    "sector": "Sociale / NGO",
-    "expiredAt": "2026-11-06T09:32:19.734Z",
-    "previousSlugs": [
-      "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
-      "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-6fc51fe2",
-      "project-responsible-fgm-c-60-70-caritas-schweiz-luzern",
-      "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern",
-      "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern",
-      "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern"
-    ],
-    "previousSlugsByLocale": {
-      "it": [
-        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
-        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-6fc51fe2",
-        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern",
-        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern"
-      ],
-      "en": [
-        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
-        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern",
-        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern",
-        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern"
-      ],
-      "fr": [
-        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b",
-        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern",
-        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern",
-        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern"
-      ],
-      "de": [
-        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern",
-        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern",
-        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern"
-      ]
-    },
-    "postalCode": "6003",
-    "streetAddress": "Luzern",
-    "salaryMin": 41700,
-    "salaryMax": 77000,
-    "salaryCurrency": "CHF",
-    "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://apply.refline.ch/126757/2390/pub/2/index.html",
-    "firstSeenAt": "2026-11-04T21:29:31.361Z",
-    "canton": "LU",
-    "previousSlugCantonByLocale": {
-      "it": {
-        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b": "LU",
-        "progetto-responsabile-mgf-c-60-70-caritas-schweiz-luzern-6fc51fe2": "LU"
-      },
-      "en": {
-        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern": "LU",
-        "project-responsible-fgm-c-60-70-caritas-schweiz-luzern-554f3e3f": "LU"
-      },
-      "de": {
-        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern-e8b21d9b": "LU"
-      },
-      "fr": {
-        "projektverantwortliche-fgm-c-60-70-caritas-schweiz-luzern": "LU",
-        "mgf-c-responsable-du-projet-60-70-caritas-schweiz-luzern-859e1a66": "LU"
-      }
-    }
-  },
-  {
     "slug": "administrative-collaboratore-trice-asyl-100-in-sihlau-adliswil-m-w-d-caritas-schweiz-zurich",
     "title": "Administrative Mitarbeiter/in Asyl 100 % in Sihlau, Adliswil (m/w/d)",
     "titleByLocale": {
@@ -1281,13 +1281,142 @@
     "canton": "LU",
     "previousSlugCantonByLocale": {
       "it": {
-        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern": "LU"
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-cb56ab3b": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0a8a02c8": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-275eaaa2": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8c6e476f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-7e8df942": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6d06b2b5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-831c8018": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-7e0f1a1a": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-eb5a00ec": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-81df5ae5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-4d49928d": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8e30b119": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-e0af7f2e": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bedfe6cf": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-e67e81fd": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-c4575ac0": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-989a3610": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-86e3df4d": "LU",
+        "avvocato-70-80-limitato-a-12-mesi-m-f-d-caritas-schweiz-luzern": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6a430d7f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-04dac99f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bd79f0ff": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-f2fccc61": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-25aa1734": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8d36e151": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6c6cc7c7": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-5b5c5bf7": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0792dee5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-96dfb9de": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-fbdb8d08": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-216c786b": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0ccf9ee5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-f0e5f3a1": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bc3b3b31": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6d20b79b": "LU",
+        "lawyer-70-80-limited-to-12-months-m-f-d-caritas-schweiz-luzern": "LU",
+        "avocat-70-80-limite-a-12-mois-h-f-d-caritas-schweiz-luzern": "LU"
       },
       "en": {
-        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern": "LU"
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-cb56ab3b": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0a8a02c8": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-275eaaa2": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8c6e476f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-7e8df942": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6d06b2b5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-831c8018": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-7e0f1a1a": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-eb5a00ec": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-81df5ae5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-4d49928d": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8e30b119": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-e0af7f2e": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bedfe6cf": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-e67e81fd": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-c4575ac0": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-989a3610": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-86e3df4d": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6a430d7f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-04dac99f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bd79f0ff": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-f2fccc61": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-25aa1734": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8d36e151": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6c6cc7c7": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-5b5c5bf7": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0792dee5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-96dfb9de": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-fbdb8d08": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-216c786b": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0ccf9ee5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-f0e5f3a1": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bc3b3b31": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6d20b79b": "LU",
+        "lawyer-70-80-limited-to-12-months-m-f-d-caritas-schweiz-luzern": "LU",
+        "avocat-70-80-limite-a-12-mois-h-f-d-caritas-schweiz-luzern": "LU"
       },
       "fr": {
-        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern": "LU"
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-cb56ab3b": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0a8a02c8": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-275eaaa2": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8c6e476f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-7e8df942": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6d06b2b5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-831c8018": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-7e0f1a1a": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-eb5a00ec": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-81df5ae5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-4d49928d": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8e30b119": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-e0af7f2e": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bedfe6cf": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-e67e81fd": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-c4575ac0": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-989a3610": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-86e3df4d": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6a430d7f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-04dac99f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bd79f0ff": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-f2fccc61": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-25aa1734": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8d36e151": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6c6cc7c7": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-5b5c5bf7": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0792dee5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-96dfb9de": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-fbdb8d08": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-216c786b": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0ccf9ee5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-f0e5f3a1": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bc3b3b31": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6d20b79b": "LU",
+        "lawyer-70-80-limited-to-12-months-m-f-d-caritas-schweiz-luzern": "LU",
+        "avocat-70-80-limite-a-12-mois-h-f-d-caritas-schweiz-luzern": "LU"
+      },
+      "de": {
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6a430d7f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-04dac99f": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bd79f0ff": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-f2fccc61": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-25aa1734": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-8d36e151": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6c6cc7c7": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-5b5c5bf7": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0792dee5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-96dfb9de": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-fbdb8d08": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-216c786b": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-0ccf9ee5": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-f0e5f3a1": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-bc3b3b31": "LU",
+        "jurist-in-70-80-befristet-auf-12-monate-m-w-d-caritas-schweiz-luzern-6d20b79b": "LU",
+        "lawyer-70-80-limited-to-12-months-m-f-d-caritas-schweiz-luzern": "LU",
+        "avocat-70-80-limite-a-12-mois-h-f-d-caritas-schweiz-luzern": "LU"
       }
     }
   },
@@ -8510,6 +8639,235 @@
       "responsable-de-secteur-finances-administration-100-m-f-d-caritas-schweiz-zurich-0facc854",
       "travailleur-social-80-contrat-a-duree-determinee-a-adliswil-zh-h-f-caritas-schweiz-zurich-5c13948a",
       "personne-de-reference-socio-educative-mna-100-a-zurich-uster-m-f-d-caritas-schweiz-zurich-d1ec32e1"
+    ]
+  },
+  {
+    "slug": "responsabile-di-team-e-figura-pedagogica-sociale-a-uster-80-100-caritas-schweiz-zur-73gwh3-8ca80374",
+    "title": "Service Family Owner (Application & Business Support) 80 - 100 % (m/w/d)",
+    "titleByLocale": {
+      "it": "Consulente: esperti internazionali e locali per la valutazione finale del programma EREA",
+      "en": "Service Family Owner (Application & Business Support) 80 - 100 % (m/w/d)",
+      "de": "Service Family Owner (Application & Business Support) 80 - 100 % (m/w/d)",
+      "fr": "Assistant social 80-100 % (h/f/d)"
+    },
+    "company": "Caritas Schweiz",
+    "companyKey": "caritas-schweiz",
+    "location": "Luzern",
+    "addressLocality": "Luzern",
+    "descriptionByLocale": {
+      "it": "• Fare la cosa giusta. Siamo attivi in ​​Svizzera e in 20 paesi in quattro continenti. Unisciti a noi con l'impegno di aiutarci a realizzare una società più premurosa, come Consulente(i): Esperti internazionali e locali per la valutazione di fine programma del Programma EREA Si prega di notare che questa è una versione breve dei Termini di riferimento (ToR). Il ToR completo, comprese domande di valutazione dettagliate, metodologia e requisiti di candidatura, è disponibile al link qui: Termini di riferimento Caritas Svizzera è una ONG svizzera indipendente attiva in Svizzera e in più di 20 paesi in tutto il mondo, compreso il Kosovo. Dal 1999 la Caritas opera in Kosovo per promuovere l'inclusione sociale, lo sviluppo rurale e le opportunità economiche sostenibili. Nell’ambito della sua attenzione strategica al reddito, al cambiamento climatico e all’inclusione, Caritas Svizzera implementa il programma Empowering Rural Economies in Agriculture (EREA), finanziato dalla Cooperazione allo sviluppo austriaca (ADC). Il programma EREA (2023-2026) mira a rafforzare i sistemi di mercato agricolo sostenibili e inclusivi in ​​Kosovo migliorando la generazione di reddito, le opportunità di lavoro, la resilienza climatica e l’inclusione sociale per agricoltori, imprese agricole, donne e gruppi emarginati. Il programma si concentra sui settori dei frutti di bosco, dei MAP/NWFP e della lavorazione di frutta e verdura attraverso un approccio di sviluppo dei sistemi di mercato (MSD). Obiettivo dell'incarico L'obiettivo di questa valutazione di fine programma è valutare la pertinenza, l'efficacia e la sostenibilità degli interventi dell'EREA durante l'intero periodo di attuazione (2023-2026), misurare la misura in cui sono stati raggiunti i risultati attesi, identificare le lezioni apprese e fornire raccomandazioni attuabili per la programmazione futura, inclusa una potenziale seconda fase. Risultati finali e tempistica L'incarico comprende:\n• Fase iniziale e rapporto iniziale\n• Ricerca sul campo e consultazioni con le parti interessate\n• Bozza di rapporto di valutazione e presentazione dei risultati\n• Rapporto di valutazione finale\n• Minimo 10 anni di esperienza nella valutazione di programmi e progetti utilizzando criteri OCSE/DAC\n• Comprovata esperienza in agricoltura, sviluppo rurale, sviluppo di sistemi di mercato, uguaglianza di genere, inclusione sociale e agricoltura climaticamente intelligente\n• Forte esperienza con valutazioni con metodi misti\n• La familiarità con il settore agricolo del Kosovo e i relativi quadri politici è altamente auspicabile\n• Il gruppo di valutazione deve includere esperti sia internazionali che locali.\n• È richiesta la conoscenza della lingua inglese; almeno un membro del team deve avere forti competenze linguistiche albanese e serba",
+      "en": "• Doing the right thing. We are active in Switzerland and 20 countries on four continents. Join us with a commitment to help us bring about a more caring society, as Consultant(s): International and Local Experts for the End-of-Programme Evaluation of the EREA Programme Please note this is a short version of the Terms of Reference (ToR). The full ToR, including detailed evaluation questions, methodology, and application requirements, is available at the link here: Terms of Reference Caritas Switzerland is an independent Swiss NGO active in Switzerland and more than 20 countries worldwide, including Kosovo. Since 1999, Caritas has been working in Kosovo to promote social inclusion, rural development, and sustainable economic opportunities. Under its strategic focus on income, climate change, and inclusion, Caritas Switzerland implements the Empowering Rural Economies in Agriculture (EREA) Programme, funded by the Austrian Development Cooperation (ADC). The EREA Programme (2023–2026) aims to strengthen sustainable and inclusive agricultural market systems in Kosovo by improving income generation, employment opportunities, climate resilience, and social inclusion for farmers, agribusinesses, women, and marginalized groups. The programme focuses on the berries, MAPs/NWFPs, and fruit and vegetable processing sectors through a Market Systems Development (MSD) approach. Objective of the Assignment The objective of this End-of-Programme Evaluation is to assess the relevance, effectiveness, and sustainability of EREA’s interventions over the full implementation period (2023–2026), measure the extent to which intended results have been achieved, identify lessons learned, and provide actionable recommendations for future programming, including a potential second phase. Deliverables & Timeline The assignment includes:\n• Inception phase and inception report\n• Field research and stakeholder consultations\n• Draft evaluation report and presentation of findings\n• Final evaluation report\n• Minimum 10 years of experience in programme and project evaluation using OECD/DAC criteria\n• Proven expertise in agriculture, rural development, market systems development, gender equality, social inclusion, and climate-smart agriculture\n• Strong experience with mixed-methods evaluations\n• Familiarity with Kosovo’s agriculture sector and relevant policy frameworks is highly desirable\n• Evaluation team must include both international and local experts\n• Fluency in English required; at least one team member must have strong Albanian and Serbian language skills",
+      "de": "• Das Richtige tun. In der Schweiz und in rund 20 Ländern auf vier Kontinenten. Engagieren Sie sich mit uns für die Vision einer solidarischen Gesellschaft, als Service Family Owner (Application & Business Support) 80 - 100 % (m/w/d) Die ICT & Digital Organisation von Caritas Schweiz befindet sich in einer Transformation hin zu einer serviceorientierten Organisation mit klaren Services, Verantwortlichkeiten und Governance-Strukturen. Mit dieser Rolle übernimmst du die fachliche und disziplinarische Führung der Teams für die Service Familien Application Services und Business Support Services. Du sorgst für einen auf Standards basierenden Betrieb aller Business Application und Business Support Services. Du lenkst die geordnete Entwicklung neuer Services und Services Releases. Dazu gehören auch die Lenkung der Service-Portfolios mit Kundenvertretern, die Führung interner Initiativen und die Lenkung externer Anbieter. Als Teil des ICT & Digital Leadership Teams schaffst du damit gezielt die Basis für digital unterstützer Geschäftsprozesse und zufriedener Anspruchsgruppen. Ihre Aufgaben Führung der Service Families Application Service (ApS) und Business Support Services (BSS)\n• Fachliche Führung und Weiterentwicklung der Service Family Teams\n• Sicherstellung der Einhaltung standardisierter Service-Management-Prozesse (Incident, Requests)\n• Erstellung und Kommunikation empfängerspezifischer Service Reportings\n• Sicherstellung der Datenqualität im Operational Data Store und Service Reporting System\n• Operative Koordination der Zusammenarbeit interner und externer Beteiligter\n• Unternehmerische Verantwortung für die Service Families innerhalb des ICT-Serviceportfolios\n• Steuerung und Coaching der zugehörigen Service Owner\n• Entwicklung und Umsetzung der Service Roadmap\n• Verantwortung für Kosten, Leistung und Kundenzufriedenheit\n• Ansprechperson für alle Änderungen des Service- Portfolios\n• Führung von zwei cross-funktionalen Leistungs-Teams (ApS und BSS)\n• Laterale Führung der Customer Representatives auf Ebene Service Family\n• Etablierung einer kollaborativen Servicekultur („One Team“)\n• Koordination zwischen Service Families zur Vermeidung von Silos\n• Eskalationsinstanz für operative Konflikte\n• Beitrag zur Weiterentwicklung der ICT & Digital Service-Organisation\n• Mehrjährige Erfahrung im IT Service Management oder Enterprise Service Management\n• Erfahrung mit Multi-Provider-Umgebungen und Service-Integration\n• Fundierte Kenntnisse in ITIL, SIAM oder vergleichbaren Frameworks\n• Erfahrung mit Portfolio-Management, SLA-Management und Leistungs-Reporting\n• Erfahrung in der Transformation oder Weiterentwicklung von Service-Organisationen von Vorteil\n• Erfahrung in der Führung von Teams und cross-funktionalen Organisationen sowie lateraler Führung\n• Fähigkeit, unterschiedliche Stakeholder auf gemeinsame Standards und Ziele auszurichten\n• Ausgeprägte Konfliktlösungsfähigkeit und Durchsetzungsvermögen\n• Strategisches Denken kombiniert mit operativer Umsetzungskraft – d.h. anfallende Arbeiten teilweise selbst ausführen\n• Unternehmerisches Denken und Verantwortungsbewusstsein\n• Strukturierte Arbeitsweise und hohe Daten- und Prozessaffinität bei gleichzeitiger «Ärmel-hoch» Mentalität\n• Gespür für Stakeholder-Bedürfnisse\n• Freude an Veränderung und Organisationsentwicklung\n• Eine Schlüsselrolle in der Transformation der ICT & Digital Organisation\n• Gestaltungsspielraum beim Aufbau einer modernen service-orientierten Organisation\n• Zusammenarbeit mit engagierten Teams in der Schweiz und international\n• Moderne Arbeitsmodelle und flexible Arbeitszeiten",
+      "fr": "• Agir, tout simplement. En Suisse et dans près de 20 pays répartis sur quatre continents. Engagez-vous avec nous pour concrétiser la vision d’une société solidaire, en tant que Assistant social 80-100 % (h/f/d) Notre Département Migration & Intégration Suisse romande – une antenne de Caritas Suisse à Fribourg employant une centaine de collaboratrices et collaborateurs – est responsable de l’accompagnement et de l’intégration des réfugiés statutaires dans le canton de Fribourg. Sur mandat cantonal, nous accueillons les nouveaux arrivants dans notre foyer de Matran, les aidons pour trouver leur propre logement, octroyons l’aide personnelle et matérielle selon les normes de l’aide sociale et les soutenons dans les démarches vers l’intégration professionnelle et sociale. De plus, nous gérons un service d’interprétariat communautaire actif dans plusieurs cantons romands ainsi qu’un service d’écoute et de conseil contre le racisme pour les habitants du canton de Fribourg. Le Service Aide sociale – composé d’une vingtaine d’assistantes et assistants sociaux gérés par 2 responsables d’équipe et piloté par un responsable de service – a pour mission l’octroi de l’aide sociale aux réfugiés qui ne sont pas financièrement autonomes. Les équipes les suivent individuellement, établissent les budgets mensuels et leur fournissent une aide matérielle et personnelle conformément à la loi cantonale et au principe de subsidiarité. Les assistant.e.s sociaux.ales les soutiennent également dans leurs démarches administratives et évaluent leurs besoins en matière d’intégration. Le Service travaille en étroite collaboration avec les autres Services à l'interne (Intégration, Logement, Administration, etc.). Vos tâches\n• Accueillir, accompagner et conseiller les réfugiés statutaires dans le cadre de l’aide sociale\n• Etablir les budgets mensuels\n• Assurer le principe de subsidiarité\n• Collaborer avec une équipe pluridisciplinaire et au sein du réseau externe\n• Participer activement aux colloques, intervisions et supervisions\n• Procéder à des visites à domicile\n• Gestion de dossiers mixtes\n• Encadrement de stagiaires HES\n• Formation d’assistant-e social-e ou jugée équivalente\n• Connaissance et expérience de la loi sur l’aide sociale (LASoc)\n• Compétences administratives et rédactionnelles\n• Excellente capacité à prioriser les tâches et à gérer le stress\n• Aisance dans l’utilisation des outils informatiques\n• Sens de la collaboration, de la négociation et du travail en équipe\n• Empathie et capacité à accompagner des personnes en situation de vulnérabilité\n• Maîtrise de l’allemand en plus du français souhaité\n• Compétences transculturelles et/ou affinité pour le domaine de l’asile et des réfugiés"
+    },
+    "slugByLocale": {
+      "it": "responsabile-di-team-e-figura-pedagogica-sociale-a-uster-80-100-caritas-schweiz-zur-73gwh3-8ca80374",
+      "en": "team-leader-and-social-pedagogical-reference-person-80-100-in-uster-caritas-schweiz-zurich-c25eff73",
+      "de": "service-family-owner-application-business-support-80-100-m-w-d-caritas-schweiz-luzern-6d3485b2",
+      "fr": "chef-d-equipe-et-personne-de-reference-en-pedagogie-sociale-80-100-a-uster-caritas-schweiz-zurich-cbfde5ca"
+    },
+    "sector": "Sociale / NGO",
+    "expiredAt": "2026-06-09T11:05:42.808Z",
+    "previousSlugsByLocale": {
+      "de": [
+        "berater-internationale-und-lokale-experten-fur-die-endbewertung-des-erea-programms-caritas-schweiz-kosovo-39abe5b5",
+        "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-baden-9ccf4755",
+        "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-fribourg-802d393e",
+        "sozialarbeiter-in-80-100-m-w-d-caritas-schweiz-fribourg-bacfd27f",
+        "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-fribourg-558a0181",
+        "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-luzern-3ebf5490",
+        "fachbereichsleitung-finanzen-administration-100-m-w-d-caritas-schweiz-zurich-a9f09e7e",
+        "sozialarbeiter-in-80-befristet-in-adliswil-zh-w-m-d-caritas-schweiz-zurich-ef13369b",
+        "sozialp-u00e4dagogische-bezugsperson-mna-100-in-z-u00fcrich-uster-m-w-d-caritas-schweiz-010901d7",
+        "teamleitung-und-sozialp-u00e4dagogische-bezugsperson-80-100-in-uster-m-w-d-caritas-schweiz-538ede0f",
+        "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-e619c075",
+        "assistente-sociale-fh-con-ottime-conoscenze-italiane-50-60-caritas-schweiz-baden-c2aad8af",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-kosovo-4bcfe2c1",
+        "assistant-social-80-100-h-f-d-caritas-schweiz-fribourg-916fedfc",
+        "assistente-sociale-80-100-h-f-d-caritas-schweiz-fribourg-89d498b1",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-4ac36127",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-luzern-70df2cdd",
+        "responsabile-partnership-aziendali-60-70-m-f-d-caritas-schweiz-luzern-d850ba3c",
+        "responsabile-di-settore-finanze-amministrazione-100-m-f-d-caritas-schweiz-zurich-40c48859",
+        "assistente-sociale-80-a-tempo-determinato-a-adliswil-zh-uomo-donna-caritas-schweiz-zurich-763c4236",
+        "figura-di-riferimento-socio-pedagogica-mna-100-a-zurigo-uster-m-f-d-caritas-schweiz-zurich-818cff86",
+        "responsabile-di-team-e-figura-pedagogica-sociale-a-uster-80-100-caritas-schweiz-zurich-f4c47022",
+        "social-worker-fh-with-excellent-italian-skills-50-60-caritas-schweiz-baden-11be8901",
+        "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-erea-programme-caritas-42017050",
+        "corporate-partnerships-manager-60-70-m-f-d-caritas-schweiz-luzern-f6660211",
+        "head-of-finance-administration-100-m-f-d-caritas-schweiz-zurich-e46449bf",
+        "social-worker-80-fixed-term-in-adliswil-zh-m-f-d-caritas-schweiz-zurich-6fcd2395",
+        "social-pedagogical-reference-person-mna-100-in-zurich-uster-m-f-d-caritas-schweiz-zurich-ec06661d",
+        "travailleur-social-fh-avec-de-tres-bonnes-connaissances-en-italien-50-60-caritas-schweiz-baden-67982476",
+        "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-kosovo-496b12a2",
+        "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-luzern-89b9811a",
+        "assistant-social-80-100-h-f-d-caritas-schweiz-luzern-1bf8d45b",
+        "responsable-partenariats-entreprises-60-70-m-f-d-caritas-schweiz-luzern-2f566a48",
+        "responsable-de-secteur-finances-administration-100-m-f-d-caritas-schweiz-zurich-49c7a26b",
+        "travailleur-social-80-contrat-a-duree-determinee-a-adliswil-zh-h-f-caritas-schweiz-zurich-77bb7e83",
+        "personne-de-reference-socio-educative-mna-100-a-zurich-uster-m-f-d-caritas-schweiz-zurich-8b44c383"
+      ],
+      "it": [
+        "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-e619c075",
+        "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-baden-9ccf4755",
+        "assistente-sociale-fh-con-ottime-conoscenze-italiane-50-60-caritas-schweiz-baden-c2aad8af",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-kosovo-4bcfe2c1",
+        "assistant-social-80-100-h-f-d-caritas-schweiz-fribourg-916fedfc",
+        "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-luzern-3ebf5490",
+        "assistente-sociale-80-100-h-f-d-caritas-schweiz-fribourg-89d498b1",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-4ac36127",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-luzern-70df2cdd",
+        "fachbereichsleitung-finanzen-administration-100-m-w-d-caritas-schweiz-zurich-a9f09e7e",
+        "responsabile-partnership-aziendali-60-70-m-f-d-caritas-schweiz-luzern-d850ba3c",
+        "sozialarbeiter-in-80-befristet-in-adliswil-zh-w-m-d-caritas-schweiz-zurich-ef13369b",
+        "responsabile-di-settore-finanze-amministrazione-100-m-f-d-caritas-schweiz-zurich-40c48859",
+        "sozialp-u00e4dagogische-bezugsperson-mna-100-in-z-u00fcrich-uster-m-w-d-caritas-schweiz-010901d7",
+        "assistente-sociale-80-a-tempo-determinato-a-adliswil-zh-uomo-donna-caritas-schweiz-zurich-763c4236",
+        "teamleitung-und-sozialp-u00e4dagogische-bezugsperson-80-100-in-uster-m-w-d-caritas-schweiz-538ede0f",
+        "figura-di-riferimento-socio-pedagogica-mna-100-a-zurigo-uster-m-f-d-caritas-schweiz-zurich-818cff86",
+        "service-family-owner-application-business-support-80-100-m-w-d-caritas-schweiz-luzern-6d3485b2",
+        "responsabile-di-team-e-figura-pedagogica-sociale-a-uster-80-100-caritas-schweiz-zurich-f4c47022",
+        "social-worker-fh-with-excellent-italian-skills-50-60-caritas-schweiz-baden-11be8901",
+        "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-erea-programme-caritas-42017050",
+        "corporate-partnerships-manager-60-70-m-f-d-caritas-schweiz-luzern-f6660211",
+        "head-of-finance-administration-100-m-f-d-caritas-schweiz-zurich-e46449bf",
+        "social-worker-80-fixed-term-in-adliswil-zh-m-f-d-caritas-schweiz-zurich-6fcd2395",
+        "social-pedagogical-reference-person-mna-100-in-zurich-uster-m-f-d-caritas-schweiz-zurich-ec06661d",
+        "berater-internationale-und-lokale-experten-fur-die-endbewertung-des-erea-programms-caritas-schweiz-kosovo-39abe5b5",
+        "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-fribourg-802d393e",
+        "sozialarbeiter-in-80-100-m-w-d-caritas-schweiz-fribourg-bacfd27f",
+        "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-fribourg-558a0181",
+        "travailleur-social-fh-avec-de-tres-bonnes-connaissances-en-italien-50-60-caritas-schweiz-baden-67982476",
+        "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-kosovo-496b12a2",
+        "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-luzern-89b9811a",
+        "assistant-social-80-100-h-f-d-caritas-schweiz-luzern-1bf8d45b",
+        "responsable-partenariats-entreprises-60-70-m-f-d-caritas-schweiz-luzern-2f566a48",
+        "responsable-de-secteur-finances-administration-100-m-f-d-caritas-schweiz-zurich-49c7a26b",
+        "travailleur-social-80-contrat-a-duree-determinee-a-adliswil-zh-h-f-caritas-schweiz-zurich-77bb7e83",
+        "personne-de-reference-socio-educative-mna-100-a-zurich-uster-m-f-d-caritas-schweiz-zurich-8b44c383"
+      ],
+      "en": [
+        "social-worker-fh-with-excellent-italian-skills-50-60-caritas-schweiz-baden-11be8901",
+        "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-e619c075",
+        "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-erea-programme-caritas-42017050",
+        "corporate-partnerships-manager-60-70-m-f-d-caritas-schweiz-luzern-f6660211",
+        "head-of-finance-administration-100-m-f-d-caritas-schweiz-zurich-e46449bf",
+        "social-worker-80-fixed-term-in-adliswil-zh-m-f-d-caritas-schweiz-zurich-6fcd2395",
+        "social-pedagogical-reference-person-mna-100-in-zurich-uster-m-f-d-caritas-schweiz-zurich-ec06661d",
+        "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-baden-9ccf4755",
+        "assistente-sociale-fh-con-ottime-conoscenze-italiane-50-60-caritas-schweiz-baden-c2aad8af",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-kosovo-4bcfe2c1",
+        "assistant-social-80-100-h-f-d-caritas-schweiz-fribourg-916fedfc",
+        "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-luzern-3ebf5490",
+        "assistente-sociale-80-100-h-f-d-caritas-schweiz-fribourg-89d498b1",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-4ac36127",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-luzern-70df2cdd",
+        "fachbereichsleitung-finanzen-administration-100-m-w-d-caritas-schweiz-zurich-a9f09e7e",
+        "responsabile-partnership-aziendali-60-70-m-f-d-caritas-schweiz-luzern-d850ba3c",
+        "sozialarbeiter-in-80-befristet-in-adliswil-zh-w-m-d-caritas-schweiz-zurich-ef13369b",
+        "responsabile-di-settore-finanze-amministrazione-100-m-f-d-caritas-schweiz-zurich-40c48859",
+        "sozialp-u00e4dagogische-bezugsperson-mna-100-in-z-u00fcrich-uster-m-w-d-caritas-schweiz-010901d7",
+        "assistente-sociale-80-a-tempo-determinato-a-adliswil-zh-uomo-donna-caritas-schweiz-zurich-763c4236",
+        "teamleitung-und-sozialp-u00e4dagogische-bezugsperson-80-100-in-uster-m-w-d-caritas-schweiz-538ede0f",
+        "figura-di-riferimento-socio-pedagogica-mna-100-a-zurigo-uster-m-f-d-caritas-schweiz-zurich-818cff86",
+        "responsabile-di-team-e-figura-pedagogica-sociale-a-uster-80-100-caritas-schweiz-zurich-f4c47022",
+        "berater-internationale-und-lokale-experten-fur-die-endbewertung-des-erea-programms-caritas-schweiz-kosovo-39abe5b5",
+        "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-fribourg-802d393e",
+        "sozialarbeiter-in-80-100-m-w-d-caritas-schweiz-fribourg-bacfd27f",
+        "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-fribourg-558a0181",
+        "travailleur-social-fh-avec-de-tres-bonnes-connaissances-en-italien-50-60-caritas-schweiz-baden-67982476",
+        "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-kosovo-496b12a2",
+        "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-luzern-89b9811a",
+        "assistant-social-80-100-h-f-d-caritas-schweiz-luzern-1bf8d45b",
+        "responsable-partenariats-entreprises-60-70-m-f-d-caritas-schweiz-luzern-2f566a48",
+        "responsable-de-secteur-finances-administration-100-m-f-d-caritas-schweiz-zurich-49c7a26b",
+        "travailleur-social-80-contrat-a-duree-determinee-a-adliswil-zh-h-f-caritas-schweiz-zurich-77bb7e83",
+        "personne-de-reference-socio-educative-mna-100-a-zurich-uster-m-f-d-caritas-schweiz-zurich-8b44c383"
+      ],
+      "fr": [
+        "travailleur-social-fh-avec-de-tres-bonnes-connaissances-en-italien-50-60-caritas-schweiz-baden-67982476",
+        "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-kosovo-496b12a2",
+        "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-luzern-89b9811a",
+        "assistant-social-80-100-h-f-d-caritas-schweiz-fribourg-916fedfc",
+        "assistant-social-80-100-h-f-d-caritas-schweiz-luzern-1bf8d45b",
+        "responsable-partenariats-entreprises-60-70-m-f-d-caritas-schweiz-luzern-2f566a48",
+        "responsable-de-secteur-finances-administration-100-m-f-d-caritas-schweiz-zurich-49c7a26b",
+        "travailleur-social-80-contrat-a-duree-determinee-a-adliswil-zh-h-f-caritas-schweiz-zurich-77bb7e83",
+        "personne-de-reference-socio-educative-mna-100-a-zurich-uster-m-f-d-caritas-schweiz-zurich-8b44c383",
+        "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-e619c075",
+        "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-baden-9ccf4755",
+        "assistente-sociale-fh-con-ottime-conoscenze-italiane-50-60-caritas-schweiz-baden-c2aad8af",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-kosovo-4bcfe2c1",
+        "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-luzern-3ebf5490",
+        "assistente-sociale-80-100-h-f-d-caritas-schweiz-fribourg-89d498b1",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-4ac36127",
+        "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-luzern-70df2cdd",
+        "fachbereichsleitung-finanzen-administration-100-m-w-d-caritas-schweiz-zurich-a9f09e7e",
+        "responsabile-partnership-aziendali-60-70-m-f-d-caritas-schweiz-luzern-d850ba3c",
+        "sozialarbeiter-in-80-befristet-in-adliswil-zh-w-m-d-caritas-schweiz-zurich-ef13369b",
+        "responsabile-di-settore-finanze-amministrazione-100-m-f-d-caritas-schweiz-zurich-40c48859",
+        "sozialp-u00e4dagogische-bezugsperson-mna-100-in-z-u00fcrich-uster-m-w-d-caritas-schweiz-010901d7",
+        "assistente-sociale-80-a-tempo-determinato-a-adliswil-zh-uomo-donna-caritas-schweiz-zurich-763c4236",
+        "teamleitung-und-sozialp-u00e4dagogische-bezugsperson-80-100-in-uster-m-w-d-caritas-schweiz-538ede0f",
+        "figura-di-riferimento-socio-pedagogica-mna-100-a-zurigo-uster-m-f-d-caritas-schweiz-zurich-818cff86",
+        "responsabile-di-team-e-figura-pedagogica-sociale-a-uster-80-100-caritas-schweiz-zurich-f4c47022",
+        "social-worker-fh-with-excellent-italian-skills-50-60-caritas-schweiz-baden-11be8901",
+        "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-erea-programme-caritas-42017050",
+        "corporate-partnerships-manager-60-70-m-f-d-caritas-schweiz-luzern-f6660211",
+        "head-of-finance-administration-100-m-f-d-caritas-schweiz-zurich-e46449bf",
+        "social-worker-80-fixed-term-in-adliswil-zh-m-f-d-caritas-schweiz-zurich-6fcd2395",
+        "social-pedagogical-reference-person-mna-100-in-zurich-uster-m-f-d-caritas-schweiz-zurich-ec06661d",
+        "berater-internationale-und-lokale-experten-fur-die-endbewertung-des-erea-programms-caritas-schweiz-kosovo-39abe5b5",
+        "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-fribourg-802d393e",
+        "sozialarbeiter-in-80-100-m-w-d-caritas-schweiz-fribourg-bacfd27f",
+        "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-fribourg-558a0181"
+      ]
+    },
+    "postalCode": "6002",
+    "salaryMin": 49500,
+    "salaryMax": 75000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "dedupArchive": true,
+    "sourceIdentity": "url:https://apply.refline.ch/126757/2319/pub/1/index.html",
+    "firstSeenAt": "2026-06-10T11:45:10.963Z",
+    "previousSlugs": [
+      "berater-internationale-und-lokale-experten-fur-die-endbewertung-des-erea-programms-caritas-schweiz-kosovo-39abe5b5",
+      "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-baden-9ccf4755",
+      "sozialarbeiter-in-fh-mit-sehr-guten-italienischkenntnissen-50-60-caritas-schweiz-fribourg-802d393e",
+      "sozialarbeiter-in-80-100-m-w-d-caritas-schweiz-fribourg-bacfd27f",
+      "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-fribourg-558a0181",
+      "verantwortliche-r-unternehmenspartnerschaften-60-70-m-w-d-caritas-schweiz-luzern-3ebf5490",
+      "fachbereichsleitung-finanzen-administration-100-m-w-d-caritas-schweiz-zurich-a9f09e7e",
+      "sozialarbeiter-in-80-befristet-in-adliswil-zh-w-m-d-caritas-schweiz-zurich-ef13369b",
+      "sozialp-u00e4dagogische-bezugsperson-mna-100-in-z-u00fcrich-uster-m-w-d-caritas-schweiz-010901d7",
+      "teamleitung-und-sozialp-u00e4dagogische-bezugsperson-80-100-in-uster-m-w-d-caritas-schweiz-538ede0f",
+      "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-e619c075",
+      "assistente-sociale-fh-con-ottime-conoscenze-italiane-50-60-caritas-schweiz-baden-c2aad8af",
+      "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-kosovo-4bcfe2c1",
+      "assistant-social-80-100-h-f-d-caritas-schweiz-fribourg-916fedfc",
+      "assistente-sociale-80-100-h-f-d-caritas-schweiz-fribourg-89d498b1",
+      "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-4ac36127",
+      "consulente-esperti-internazionali-e-locali-per-la-valutazione-finale-del-programma-erea-caritas-schweiz-luzern-70df2cdd",
+      "responsabile-partnership-aziendali-60-70-m-f-d-caritas-schweiz-luzern-d850ba3c",
+      "responsabile-di-settore-finanze-amministrazione-100-m-f-d-caritas-schweiz-zurich-40c48859",
+      "assistente-sociale-80-a-tempo-determinato-a-adliswil-zh-uomo-donna-caritas-schweiz-zurich-763c4236",
+      "figura-di-riferimento-socio-pedagogica-mna-100-a-zurigo-uster-m-f-d-caritas-schweiz-zurich-818cff86",
+      "responsabile-di-team-e-figura-pedagogica-sociale-a-uster-80-100-caritas-schweiz-zurich-f4c47022",
+      "social-worker-fh-with-excellent-italian-skills-50-60-caritas-schweiz-baden-11be8901",
+      "consultant-s-international-and-local-experts-for-the-end-of-programme-evaluation-of-the-erea-programme-caritas-42017050",
+      "corporate-partnerships-manager-60-70-m-f-d-caritas-schweiz-luzern-f6660211",
+      "head-of-finance-administration-100-m-f-d-caritas-schweiz-zurich-e46449bf",
+      "social-worker-80-fixed-term-in-adliswil-zh-m-f-d-caritas-schweiz-zurich-6fcd2395",
+      "social-pedagogical-reference-person-mna-100-in-zurich-uster-m-f-d-caritas-schweiz-zurich-ec06661d",
+      "travailleur-social-fh-avec-de-tres-bonnes-connaissances-en-italien-50-60-caritas-schweiz-baden-67982476",
+      "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-kosovo-496b12a2",
+      "consultants-experts-internationaux-et-locaux-pour-l-evaluation-finale-du-programme-erea-caritas-schweiz-luzern-89b9811a",
+      "assistant-social-80-100-h-f-d-caritas-schweiz-luzern-1bf8d45b",
+      "responsable-partenariats-entreprises-60-70-m-f-d-caritas-schweiz-luzern-2f566a48",
+      "responsable-de-secteur-finances-administration-100-m-f-d-caritas-schweiz-zurich-49c7a26b",
+      "travailleur-social-80-contrat-a-duree-determinee-a-adliswil-zh-h-f-caritas-schweiz-zurich-77bb7e83",
+      "personne-de-reference-socio-educative-mna-100-a-zurich-uster-m-f-d-caritas-schweiz-zurich-8b44c383"
     ]
   },
   {

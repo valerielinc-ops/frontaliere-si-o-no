@@ -1,0 +1,25 @@
+{
+  "companyKey": "stettlerconsulting-ch-stettlerconsulting-ch",
+  "companyName": "Stettler Consulting SA",
+  "companyHost": "stettlerconsulting.ch",
+  "verifiedEmployerDomain": "stettlerconsulting.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.stettlerconsulting.ch/jobs-finden/vorteile-mit-stettler-bewerbungsprozess/"
+  ],
+  "detailTemplate": "/current-vacancies/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Senior Product Specialist Ophthalmology 100% (w/m) View Job",
+    "Sales Representative Nutrition 80-100% Ostschweiz (w/m) View Job",
+    "Sales Representative Nutrition 80-100% (w/m) Zentral-/Nordwest-CH View Job"
+  ],
+  "canton": "VD",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-02T00:05:42.665Z",
+  "candidateKey": "stettler-consulting@lausanne"
+}

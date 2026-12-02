@@ -1,0 +1,26 @@
+{
+  "companyKey": "duap-ch",
+  "companyName": "DUAP AG",
+  "companyHost": "duap.ch",
+  "verifiedEmployerDomain": "duap.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.duap.ch/duap-gruppe/jobs-ausbildung"
+  ],
+  "detailTemplate": "/duap-gruppe/jobs-ausbildung/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Job CNC-Rundschleifer/in Unsere mit Paternoster und Roboter ausgestattete Kellenberger CNC-Rundschleifmaschine freut sich auf einen zusätzlichen, engagierten Be",
+    "Job Produktions-mechaniker/in Fertigbearbeitung Wenn Sie vielfältige Aufgaben suchen, z.B. das Montieren von Baugruppen und das Einrichten und Bedienen von Masc",
+    "Job 3D-KMG Messtechniker/in Hochmoderne Messmaschinen und täglich spannende Herausforderungen in einem Qualitäts-Powerteam interessieren Sie? Dann bewerben Sie",
+    "Job Produktions-mechaniker/in CNC-Drehen Bringen Sie mit viel Teamgeist, Know-how und Gefühl fürs Detail unsere Mehrspindel-Drehmaschinen auf den Punkt. Mehr er"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-02T00:12:58.306Z",
+  "candidateKey": "duap@herzogenbuchsee"
+}
