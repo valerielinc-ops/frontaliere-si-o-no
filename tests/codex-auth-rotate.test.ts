@@ -894,6 +894,7 @@ describe('workflow codex-auth-rotate.yml', () => {
     expect(inputs.force).toMatchObject({ type: 'boolean', default: false });
     expect(inputs.dry_run).toMatchObject({ type: 'boolean', default: false });
     expect(inputs.targets).toMatchObject({ type: 'string', default: '' });
+    expect(WORKFLOW.env.CODEX_AUTH_ROTATE_TARGETS).toContain('consolatoliechtenstein-art/frontaliere-articles');
   });
 
   it('permessi minimi per job', () => {
@@ -926,7 +927,7 @@ describe('workflow codex-auth-rotate.yml', () => {
       (def.steps as Step[]).filter((step) => JSON.stringify(step.env ?? {}).includes(needle)).map((step) => `${job}:${step.id ?? step.name}`));
     expect(stepsWith('secrets.CODEX_AUTH_JSON')).toEqual(['plan:plan', 'rotate:refresh']);
     expect(stepsWith('secrets.CODEX_SECRET_WRITER_TOKEN')).toEqual(['rotate:preflight', 'rotate:write']);
-    expect(stepsWith('secrets.FIREBASE_SERVICE_ACCOUNT_JSON')).toEqual(['rotate:write_remote_config']);
+    expect(stepsWith('secrets.FIREBASE_SERVICE_ACCOUNT_JSON')).toEqual(['rotate:preflight', 'rotate:write', 'rotate:write_remote_config']);
     for (const job of Object.values<any>(WORKFLOW.jobs)) expect(JSON.stringify(job.env ?? {})).not.toContain('secrets.');
     expect(JSON.stringify(WORKFLOW.env)).not.toContain('secrets.');
   });
