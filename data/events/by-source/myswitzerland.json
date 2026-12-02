@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-11-30T17:47:23.572Z",
+  "assembledAt": "2026-12-02T00:42:04.583Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -192389,7 +192389,6 @@
       },
       "startDate": "2027-06-16",
       "endDate": "2027-06-17",
-      "startTime": "19:30",
       "category": "Event",
       "venue": "Lucerne",
       "comune": "Luzern",
@@ -192402,6 +192401,9 @@
         "lng": 8.3130727
       },
       "recurring": true,
+      "performer": {
+        "name": "Janine Jansen"
+      },
       "sourceDescriptionHash": "a4f62263f81bc889e5d967f5ec50667b4ea1bdad3b8eb17faa02a65f0fe1847e"
     },
     {
@@ -192835,7 +192837,6 @@
       },
       "startDate": "2027-01-16",
       "endDate": "2027-01-16",
-      "startTime": "19:00",
       "category": "Event",
       "venue": "Lucerne",
       "comune": "Luzern",
@@ -192848,6 +192849,14 @@
         "lng": 8.3130727
       },
       "recurring": false,
+      "performer": [
+        {
+          "name": "Associée"
+        },
+        {
+          "name": "Mischung"
+        }
+      ],
       "sourceDescriptionHash": "5dbc6133b32ae815a7e2c1a8c28de929fae913c56c98989b728ea04d7ad60877"
     },
     {
@@ -192965,7 +192974,6 @@
       },
       "startDate": "2027-03-26",
       "endDate": "2027-03-26",
-      "startTime": "19:30",
       "category": "Event",
       "venue": "Lucerne",
       "comune": "Luzern",
@@ -192978,6 +192986,14 @@
         "lng": 8.3130727
       },
       "recurring": false,
+      "performer": [
+        {
+          "name": "Jahrzehnte"
+        },
+        {
+          "name": "Herausgeber"
+        }
+      ],
       "sourceDescriptionHash": "933f79caccd53b3a7747593face275ce1ef928061a5ae463e488ec6292afe922"
     },
     {
@@ -223130,42 +223146,26 @@
       },
       "startDate": "2026-12-04",
       "endDate": "2026-12-04",
-      "startTime": "19:30",
-      "category": "Music",
-      "venue": "TAK Theater Liechtenstein",
+      "category": "Event",
+      "venue": "Schaan",
       "canton": "",
-      "url": "https://www.myswitzerland.com/en-ch/experiences/events/the-magnets-1/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/the-magnets-1/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
-      "price": {
-        "amount": 20,
-        "currency": "CHF",
-        "isFree": false
-      },
-      "address": {
-        "street": "Reberastrasse 10 - 12",
-        "postalCode": "9494",
-        "locality": "Schaan"
-      },
       "geo": {
         "lat": 47.167627,
         "lng": 9.5118214
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "TAK +423 237 59 69 vorverkauf@tak.li",
-        "url": "https://www.myswitzerland.com/en-ch/experiences/events/the-magnets-1/"
-      },
       "performer": [
         {
-          "name": "Musiklegenden wie Blondie, Bryan Adams, The Black-Eyed Peas, Gregory Porter, The Kaiser Chiefs"
+          "name": "Bryan Adams"
         },
         {
-          "name": "Tom Jones aufgetreten"
+          "name": "Gregory Porter"
         }
       ],
-      "sourceDescriptionHash": "e8477ba30aaf6e8946da490d0241f03b04b54195079373d1f3066e33bebff7b8"
+      "sourceDescriptionHash": "ca254d0d43684279538ef03fb9263b7d3a414e28f5062d164b9a13ae58cd8412"
     },
     {
       "id": "myswitzerland:c554c61c481e4da88d3168704673d94c",
@@ -283614,6 +283614,430 @@
         "name": "Nagelschuhen"
       },
       "sourceDescriptionHash": "3468d8ade839e3bc08591f3bc252ed151bf943b8f84f6e607c7c738fb712a784"
+    },
+    {
+      "id": "myswitzerland:cef09c586a644357a2ee314c3a6afae9",
+      "title": "Kultur am Montag_Bon Voyage!",
+      "titleByLocale": {
+        "it": "Kultur am Montag_Bon Voyage!",
+        "en": "Kultur am Montag_Bon Voyage!",
+        "de": "Kultur am Montag_Bon Voyage!",
+        "fr": "Kultur am Montag_Bon Voyage!"
+      },
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-01",
+      "category": "Event",
+      "venue": "Tschiertschen",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/kultur-am-montagbon-voyage/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8178789,
+        "lng": 9.6068405
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Andrina Däppen"
+        },
+        {
+          "name": "Jean-Marie Tricoteaux"
+        }
+      ],
+      "sourceDescriptionHash": "e079beaf844df9a7d9ff78f36aee6a6c29c3cefbf97aa702cbc37953cc6f6aeb"
+    },
+    {
+      "id": "myswitzerland:ceba531a97804bbeadcd4ed0dbabf4e3",
+      "title": "Amine Radi",
+      "titleByLocale": {
+        "it": "Amine Radi",
+        "en": "Amine Radi",
+        "de": "Amine Radi",
+        "fr": "Amine Radi"
+      },
+      "startDate": "2027-05-02",
+      "endDate": "2027-05-02",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/amine-radi/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5226985,
+        "lng": 6.6284196
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c4f10cb3a3daa25645e73c4c87fa77a5d8629141c9f29d932f3d311e8751c912"
+    },
+    {
+      "id": "myswitzerland:ce5a0a7946a540f08534ce6a0990f8b1",
+      "title": "Argyle - Public House Tour",
+      "titleByLocale": {
+        "it": "Argyle - Public House Tour",
+        "en": "Argyle - Public House Tour",
+        "de": "Argyle - Public House Tour",
+        "fr": "Argyle - Public House Tour"
+      },
+      "startDate": "2027-02-10",
+      "endDate": "2027-02-10",
+      "category": "Event",
+      "venue": "Chur",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/argyle-public-house-tour-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8486989,
+        "lng": 9.5305403
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Wurzeln"
+        },
+        {
+          "name": "Stress"
+        }
+      ],
+      "sourceDescriptionHash": "b6bbccd2889ce6a2e4a42b4e7b285aca7ac06a28c42245271d379f0b12c6153e"
+    },
+    {
+      "id": "myswitzerland:cd261c35795b466ea21419a78fb4c1d8",
+      "title": "Tommy Castro & The Painkillers",
+      "titleByLocale": {
+        "it": "Tommy Castro & The Painkillers",
+        "en": "Tommy Castro & The Painkillers",
+        "de": "Tommy Castro & The Painkillers",
+        "fr": "Tommy Castro & The Painkillers"
+      },
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "startTime": "20:30",
+      "category": "Event",
+      "venue": "Dornach",
+      "comune": "Dornach",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/tommy-castro-the-painkillers/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.479819,
+        "lng": 7.6080167
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Bandleader Tommy Castro"
+      },
+      "sourceDescriptionHash": "8d110589d3e213298ce627418f2204bf0650076e0ca00b7e8c631d93e64a24e1"
+    },
+    {
+      "id": "myswitzerland:cd24b606998c42ab9bb87280f5939e70",
+      "title": "Zuger Märlisunntig in der Burg",
+      "titleByLocale": {
+        "it": "Zuger Märlisunntig in der Burg",
+        "en": "Zuger Märlisunntig in der Burg",
+        "de": "Zuger Märlisunntig in der Burg",
+        "fr": "Zuger Märlisunntig in der Burg"
+      },
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "category": "Event",
+      "venue": "Zug",
+      "comune": "Zug",
+      "canton": "ZG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/zuger-maerlisunntig-in-der-burg/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1651,
+        "lng": 8.5167233
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9154f145c854737f0bc8efbac31004dbd4c45665cdb13c1aeb8d5f1207f3ec12"
+    },
+    {
+      "id": "myswitzerland:cd20423cd3a14da6b0eaceb2cea76f88",
+      "title": "Classic Car Auction 2025",
+      "titleByLocale": {
+        "it": "Classic Car Auction 2025",
+        "en": "Classic Car Auction 2025",
+        "de": "Gstaad Classic Car Auction 2026",
+        "fr": "Classic Car Auction 2025"
+      },
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-29",
+      "category": "Event",
+      "venue": "Gstaad",
+      "comune": "Saanen",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/classic-car-auction-2025/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4706169005924,
+        "lng": 7.28063250639879
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "4f2220b10e1428444871081372d7f9dbe692f6ef93f5bc9c04752dee1f124098"
+    },
+    {
+      "id": "myswitzerland:ccf4609ae22e496da9c96c14f3ea2deb",
+      "title": "Giornate del Barocco di Soletta",
+      "titleByLocale": {
+        "it": "Giornate del Barocco di Soletta",
+        "en": "Solothurn Baroque Festival",
+        "de": "Barocktage Solothurn",
+        "fr": "Journées baroques de Soleure"
+      },
+      "startDate": "2027-08-14",
+      "endDate": "2027-08-22",
+      "category": "Event",
+      "venue": "Soletta",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/giornate-del-barocco-di-soletta/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2088348,
+        "lng": 7.532291
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "b18f5ad63ee03b4897878a50e506a6b1fa0a42f890f6d6247b8e3164c1d166b9"
+    },
+    {
+      "id": "myswitzerland:cb9b05ffb01a4bbf9690d72f4735ffcd",
+      "title": "Campionato Ticinese lancio del sasso",
+      "titleByLocale": {
+        "it": "Campionato Ticinese lancio del sasso",
+        "en": "Ticino Stone Throwing Championship",
+        "de": "Tessiner Meisterschaft im Steinstossen",
+        "fr": "Championnat de lancer de pierres du Tessin"
+      },
+      "startDate": "2027-08-07",
+      "endDate": "2027-08-07",
+      "category": "Event",
+      "venue": "Ascona",
+      "comune": "Ascona",
+      "canton": "TI",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/campionato-ticinese-lancio-del-sasso/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.1546827,
+        "lng": 8.7674301
+      },
+      "recurring": false,
+      "italianFrontierComuni": [
+        "Tronzano Lago Maggiore",
+        "Maccagno con Pino e Veddasca",
+        "Curiglia con Monteviasco",
+        "Cannobio",
+        "Agra"
+      ],
+      "sourceDescriptionHash": "16d0bf5df5f5725060741093b2a2867857a05f1ffb891e2c608cff836c1e655f"
+    },
+    {
+      "id": "myswitzerland:cadfb1acd0d84f81bc068bde230da31d",
+      "title": "Backyard Ultra Chur 2027",
+      "titleByLocale": {
+        "it": "Backyard Ultra Chur 2027",
+        "en": "Backyard Ultra Chur 2027",
+        "de": "Backyard Ultra Chur 2027",
+        "fr": "Backyard Ultra Chur 2027"
+      },
+      "startDate": "2027-08-21",
+      "endDate": "2027-08-23",
+      "category": "Event",
+      "venue": "Chur",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/backyard-ultra-chur-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8581965,
+        "lng": 9.504375
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "1e6c71bcd20bbcc2495695c432b8564ac4f28f2427ffb060b3fa423a3f329cf2"
+    },
+    {
+      "id": "myswitzerland:c84346f9369b4ed5bf96915cb0de3972",
+      "title": "Fabriquez votre marmite de l'Escalade en chocolat",
+      "titleByLocale": {
+        "it": "Fabriquez votre marmite de l'Escalade en chocolat",
+        "en": "Fabriquez votre marmite de l'Escalade en chocolat",
+        "de": "Fabriquez votre marmite de l'Escalade en chocolat",
+        "fr": "Fabriquez votre marmite de l'Escalade en chocolat"
+      },
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-12",
+      "category": "Event",
+      "venue": "Geneva",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/fabriquez-votre-marmite-de-lescalade-en-chocolat/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.193878,
+        "lng": 6.145186
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "802f42299fb4c7f81863f9cfa7e272cdd98a9d6468bceda8bd576d8d3f46a22d"
+    },
+    {
+      "id": "myswitzerland:c83f27d27ee94ef2a516cf5dc8c4c606",
+      "title": "Sven Ivanic - Was weiss ich scho...",
+      "titleByLocale": {
+        "it": "Sven Ivanic - Was weiss ich scho...",
+        "en": "Sven Ivanic - Was weiss ich scho...",
+        "de": "Sven Ivanic - Was weiss ich scho...",
+        "fr": "Sven Ivanic - Was weiss ich scho..."
+      },
+      "startDate": "2027-03-04",
+      "endDate": "2027-03-04",
+      "category": "Event",
+      "venue": "Basel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/sven-ivanic-was-weiss-ich-scho/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5573489,
+        "lng": 7.5864071
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Abend"
+        },
+        {
+          "name": "Herz"
+        }
+      ],
+      "sourceDescriptionHash": "8ed7fee530602503ce8cf2c14bd5f42e5c6342fdfc64819b02d8823080b4eccd"
+    },
+    {
+      "id": "myswitzerland:c7e9887c5b6847da83452684525e1ece",
+      "title": "Huîtres, Champagne & Piano // After Champagne",
+      "titleByLocale": {
+        "it": "Huîtres, Champagne & Piano // After Champagne",
+        "en": "Huîtres, Champagne & Piano // After Champagne",
+        "de": "Huîtres, Champagne & Piano // After Champagne",
+        "fr": "Huîtres, Champagne & Piano // After Champagne"
+      },
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "category": "Event",
+      "venue": "Biel",
+      "comune": "Champagne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/huitres-champagne-piano-after-champagne/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1457007,
+        "lng": 7.2606701
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Live-Piano"
+        },
+        {
+          "name": "Konzerten von Félicien Lia"
+        },
+        {
+          "name": "Igor Stepniewski"
+        }
+      ],
+      "sourceDescriptionHash": "86286ead05c5ac2ec5a3ac9f8400d9248a7af74d294b49d230a22edd8fdd868e"
+    },
+    {
+      "id": "myswitzerland:c7b322633fbb49cab1d67f79d2607ea7",
+      "title": "Weihnachtskrippe in der Comanderkirche",
+      "titleByLocale": {
+        "it": "Weihnachtskrippe in der Comanderkirche",
+        "en": "Weihnachtskrippe in der Comanderkirche",
+        "de": "Weihnachtskrippe in der Comanderkirche",
+        "fr": "Weihnachtskrippe in der Comanderkirche"
+      },
+      "startDate": "2026-11-28",
+      "endDate": "2027-01-06",
+      "category": "Event",
+      "venue": "Chur",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/weihnachtskrippe-in-der-comanderkirche/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8570689,
+        "lng": 9.5220568
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "43161a9bb1568e9fd6b8dd80e5f18be87bf9d9ccb85ba4f208478f07404f21a6"
+    },
+    {
+      "id": "myswitzerland:c79fe8fa00334244902808f144f36e38",
+      "title": "Führung Kostümabteilung",
+      "titleByLocale": {
+        "it": "Führung Kostümabteilung",
+        "en": "Führung Kostümabteilung",
+        "de": "Führung Kostümabteilung",
+        "fr": "Führung Kostümabteilung"
+      },
+      "startDate": "2026-12-04",
+      "endDate": "2027-06-25",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/fuehrung-kostuemabteilung/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3654459,
+        "lng": 8.5472918
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "520e7514f07d5b134cb29951bd9cab66b9dd63bcef1a771e702ad8300008f1b9"
+    },
+    {
+      "id": "myswitzerland:c6a3e1816b0c45ec89d737a0ab83d94c",
+      "title": "Chapo102",
+      "titleByLocale": {
+        "it": "Chapo102",
+        "en": "Chapo102",
+        "de": "Chapo102",
+        "fr": "Chapo102"
+      },
+      "startDate": "2027-11-04",
+      "endDate": "2027-11-04",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/chapo102/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3755853,
+        "lng": 8.5271662
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationChapo102Ruhe vor dem Sturm Tour 2027Türöffnung: 19:00 UhrBeginn: 20:00 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "27545a853d43196da7bc7e8966dd9be76f227433dd997003e16ad8a31a3bb650"
     }
   ]
 }
