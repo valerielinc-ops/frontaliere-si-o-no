@@ -10,7 +10,8 @@ export const GENERATION_CLAIM_RATE_WINDOW_MS = 60_000;
 
 const EXPECTED_REPOSITORY = LOOP_CLOCK_CORPUS_REPOSITORY;
 const WORKFLOW_REF_PREFIX = `${EXPECTED_REPOSITORY}/.github/workflows/`;
-const WORKFLOW_REF_SUFFIX = '@refs/heads/main';
+const MAIN_REF = 'refs/heads/main';
+const WORKFLOW_REF_SUFFIX = `@${MAIN_REF}`;
 
 export function generationClaimWorkflowRef(section) {
   const workflow = generationSlotWorkflow(section);
@@ -57,12 +58,13 @@ async function loadJwks(fetchImpl, nowMs, forceRefresh = false) {
   return keys;
 }
 
-/** Verify a GitHub Actions ID token for a corpus generation workflow on main. */
+/** Verify a GitHub Actions ID token. Editorial callers default to main. */
 export async function verifyGithubActionsIdToken(token, {
   audience,
   now = Date.now(),
   fetchImpl = fetch,
   allowedWorkflowRef = isGenerationClaimWorkflowRef,
+  allowedRef = (claims) => claims.ref === MAIN_REF,
 } = {}) {
   if (typeof token !== 'string' || !audience) return null;
   const parts = token.split('.');
@@ -77,12 +79,11 @@ export async function verifyGithubActionsIdToken(token, {
   const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
   if (claims.iss !== GITHUB_ACTIONS_OIDC_ISSUER
     || !audiences.includes(audience)
-    || typeof claims.sub !== 'string'
-    || !claims.sub.startsWith('repo:')
-    || !claims.sub.endsWith(':ref:refs/heads/main')
     || claims.repository !== EXPECTED_REPOSITORY
-    || claims.ref !== 'refs/heads/main'
-    || !allowedWorkflowRef(claims.workflow_ref)
+    || typeof claims.ref !== 'string'
+    || claims.sub !== `repo:${EXPECTED_REPOSITORY}:ref:${claims.ref}`
+    || !allowedRef(claims)
+    || !allowedWorkflowRef(claims.workflow_ref, claims.ref)
     || claims.event_name !== 'workflow_dispatch'
     || !/^\d{1,24}$/u.test(String(claims.run_id ?? ''))
     || !Number.isFinite(claims.exp) || claims.exp < nowSeconds - 30
