@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T04:08:46.815Z",
+  "generatedAt": "2026-12-02T05:38:50.350Z",
   "totalEvents": 19272,
   "events": [
     {
@@ -703596,7 +703596,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento affronta il tema delle persone con disabilità che fanno arte. Nel programma è indicata Mariko Mugwyler e la sede è la Graphische Sammlung der ETH.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento affronta il tema delle persone con disabilità che fanno arte. Nel programma è indicata Mariko Mugwyler e la sede è la Graphische Sammlung der ETH.",
+        "en": "The event focuses on artists with disabilities. Mariko Mugwyler is named in the programme, and the venue is the Graphische Sammlung der ETH.",
+        "de": "Die Veranstaltung thematisiert Kunstschaffende mit Behinderungen. Mariko Mugwyler wird im Programm genannt; Veranstaltungsort ist die Graphische Sammlung der ETH.",
+        "fr": "Le rendez-vous porte sur les artistes en situation de handicap. Mariko Mugwyler est mentionnée dans le programme, et le lieu est la Graphische Sammlung der ETH."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:a3e607712c034526a1273a4c7661c3a7",
