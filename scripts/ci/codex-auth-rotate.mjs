@@ -72,6 +72,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { githubApiHeaders } from '../lib/githubApiHeaders.mjs';
 import { intFromEnv } from '../lib/int-from-env.mjs';
+import { readCorpusGitHubPat } from '../lib/corpus-github-pat.mjs';
 import { setRcParamWithEtag } from '../lib/remote-config-admin.mjs';
 
 const HOUR_MS = 3_600_000;
@@ -104,9 +105,10 @@ export const DEFAULT_POLICY = Object.freeze({ marginHours: 48, maxAgeHours: 96, 
 export const SECRET_NAME = 'CODEX_AUTH_JSON';
 /** Parametro Remote Config letto da functions/src/codexFallback.js. */
 export const REMOTE_CONFIG_PARAM = 'CODEX_AUTH_JSON';
+const CONSOLATO_TARGET = 'consolatoliechtenstein-art/frontaliere-articles';
 export const DEFAULT_TARGETS = Object.freeze([
   'valerielinc-ops/frontaliere-si-o-no',
-  'nanakokyobashi-rgb/frontaliere-articles',
+  CONSOLATO_TARGET,
 ]);
 export const DEFAULT_WRITER_TOKEN_ENV = 'CODEX_SECRET_WRITER_TOKEN';
 /** Esattamente CODEX_AUTH_ALERT_TITLE di codex-auth-recovery.yml: stesso alert deduplicato. */
@@ -1066,6 +1068,21 @@ async function commandRehearse() {
   out(`Offline rehearsal passed: codex-cli ${CODEX_CLI_VERSION} app-server account/read{refreshToken} performed exactly one documented refresh and persisted a valid auth.json (${outbound} outbound connection attempt(s) refused by the sink).`);
 }
 
+async function rotationWriter(target) {
+  if (target.toLowerCase() !== CONSOLATO_TARGET) {
+    return resolveWriterToken(target, sourceRepo(), process.env);
+  }
+
+  const name = 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART (firebase-server)';
+  try {
+    const token = await readCorpusGitHubPat();
+    out(`::add-mask::${escapeCommandValue(token)}`);
+    return { name, usedName: name, token };
+  } catch {
+    return { name, usedName: null, token: '' };
+  }
+}
+
 async function commandPreflight() {
   const targets = requireTargets();
   if (!targets) { updateState({ stage: 'preflight' }); return; }
@@ -1073,15 +1090,18 @@ async function commandPreflight() {
   const toWrite = action === 'sync' ? targets.slice(1) : targets;
   const problems = [];
   for (const target of toWrite) {
-    const writer = resolveWriterToken(target, sourceRepo(), process.env);
+    const writer = await rotationWriter(target);
     const access = await checkWriterAccess({ target, token: writer.token });
     if (access.ok) {
       out(`Writer token for ${target}: ${writer.usedName} can manage Actions secrets.`);
       continue;
     }
     problems.push(target);
+    const remedy = target.toLowerCase() === CONSOLATO_TARGET
+      ? 'Check the server Remote Config reader and the Consolato PAT permissions.'
+      : `Store a fine-grained PAT with Secrets: Read and write as ${writer.name} in the environment codex-auth-rotation.`;
     const why = writer.token ? `${writer.usedName} cannot read the Actions secrets public key (HTTP ${access.status ?? 'error'})` : `${writer.name} is not configured`;
-    out(`::error::${escapeCommandValue(`${why} for ${target}. Create a fine-grained PAT owned by ${target.split('/')[0]} with repository access to ${target} and permission "Secrets: Read and write", and store it as ${writer.name} in the environment codex-auth-rotation.`)}`);
+    out(`::error::${escapeCommandValue(`${why} for ${target}. ${remedy}`)}`);
   }
   // Il sorgente è indispensabile: senza, un refresh butterebbe via il login.
   // Un target secondario non scrivibile non ferma la rotazione del sorgente:
@@ -1168,7 +1188,7 @@ async function commandWrite() {
   // Il sorgente per primo; i secondari si scrivono anche se il sorgente
   // fallisce: il login nuovo sopravvive almeno lì.
   for (const target of toWrite) {
-    const writer = resolveWriterToken(target, sourceRepo(), process.env);
+    const writer = await rotationWriter(target);
     if (!writer.token) {
       pending.push(target);
       out(`::error::${escapeCommandValue(`${writer.name} is not configured: ${SECRET_NAME} was not written to ${target}.`)}`);
