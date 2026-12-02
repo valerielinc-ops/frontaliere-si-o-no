@@ -41,7 +41,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://apply.workable.com/debiopharm/j/40722be5dc",
-    "firstSeenAt": "2026-05-19T19:56:19.283Z"
+    "firstSeenAt": "2026-05-19T19:56:19.283Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "p2608-head-of-biostatistics-data-management-debiopharm-lausanne-vd-switzerland": "VD"
+      }
+    }
   },
   {
     "id": "debiopharm-fab64ed3d266",
@@ -91,7 +96,18 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://apply.workable.com/debiopharm/j/375e69c80d",
-    "firstSeenAt": "2026-08-07T01:07:25.027Z"
+    "firstSeenAt": "2026-08-07T01:07:25.027Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "p2623-private-investment-accountant-debiopharm-lausanne-vd-switzerland": "VD"
+      },
+      "de": {
+        "p2623-private-investment-accountant-debiopharm-lausanne-vd-switzerland": "VD"
+      },
+      "fr": {
+        "p2623-private-investment-accountant-debiopharm-lausanne-vd-switzerland": "VD"
+      }
+    }
   },
   {
     "id": "debiopharm-c37b1ce41bbe",
@@ -141,7 +157,18 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://apply.workable.com/debiopharm/j/9b3b7116fa",
-    "firstSeenAt": "2026-08-07T01:07:25.027Z"
+    "firstSeenAt": "2026-08-07T01:07:25.027Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "p2624-global-regulatory-affairs-specialist-manager-debiopharm-lausanne-vd-switzerland": "VD"
+      },
+      "de": {
+        "p2624-global-regulatory-affairs-specialist-manager-debiopharm-lausanne-vd-switzerland": "VD"
+      },
+      "fr": {
+        "p2624-global-regulatory-affairs-specialist-manager-debiopharm-lausanne-vd-switzerland": "VD"
+      }
+    }
   },
   {
     "slug": "p2603-medico-di-sicurezza-associato-debiopharm-lausanne",

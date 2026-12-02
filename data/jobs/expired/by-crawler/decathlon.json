@@ -149,11 +149,17 @@
     "previousSlugsByLocale": {
       "it": [
         "conseiller-ere-location-h-f-cdd-60-conthey-decathlon-ch"
+      ],
+      "en": [
+        "consultant-rental-m-f-cdd-60-conthey-decathlon-conthey"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
         "conseiller-ere-location-h-f-cdd-60-conthey-decathlon-ch": "VS"
+      },
+      "en": {
+        "consultant-rental-m-f-cdd-60-conthey-decathlon-conthey": "VS"
       }
     },
     "postalCode": "1964",
@@ -204,7 +210,8 @@
         "befristet-sport-leader-velomechaniker-m-w-d-80-decathlon-ch"
       ],
       "en": [
-        "befristet-sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
+        "befristet-sport-leader-verkaufsberater-m-w-d-80-decathlon-ch",
+        "temporary-sport-leader-sales-advisor-m-f-d-80-decathlon-zurich"
       ],
       "de": [
         "befristet-sport-leader-verkaufsberater-m-w-d-80-decathlon-ch"
@@ -220,7 +227,8 @@
         "befristet-sport-leader-velomechaniker-m-w-d-80-decathlon-ch": "ZH"
       },
       "en": {
-        "befristet-sport-leader-verkaufsberater-m-w-d-80-decathlon-ch": "ZH"
+        "befristet-sport-leader-verkaufsberater-m-w-d-80-decathlon-ch": "ZH",
+        "temporary-sport-leader-sales-advisor-m-f-d-80-decathlon-zurich": "ZH"
       },
       "de": {
         "befristet-sport-leader-verkaufsberater-m-w-d-80-decathlon-ch": "ZH"
@@ -524,7 +532,8 @@
         "sport-leader-verkaufsberater-m-w-d-80-decathlon-altstetten-decathlon-ch"
       ],
       "en": [
-        "sport-leader-verkaufsberater-m-w-d-80-decathlon-altstetten-decathlon-ch"
+        "sport-leader-verkaufsberater-m-w-d-80-decathlon-altstetten-decathlon-ch",
+        "sport-leader-sales-advisor-m-f-d-80-decathlon-altstetten-decathlon-zurich"
       ]
     },
     "postalCode": "8001",
@@ -541,7 +550,8 @@
         "sport-leader-verkaufsberater-m-w-d-80-decathlon-altstetten-decathlon-ch": "ZH"
       },
       "en": {
-        "sport-leader-verkaufsberater-m-w-d-80-decathlon-altstetten-decathlon-ch": "ZH"
+        "sport-leader-verkaufsberater-m-w-d-80-decathlon-altstetten-decathlon-ch": "ZH",
+        "sport-leader-sales-advisor-m-f-d-80-decathlon-altstetten-decathlon-zurich": "ZH"
       }
     }
   },
@@ -983,6 +993,11 @@
       },
       {
         "sourceIdentity": "url:https://joinus.decathlon.ch/fr_ch/annonce/4707065-sport-leader-verkaufsberater-mwd-80-8001-zurich",
+        "firstSeenAt": "2026-11-17T09:28:32.769Z",
+        "title": "Sport Leader / Verkaufsberater (m/w/d) - 80%"
+      },
+      {
+        "sourceIdentity": "url:https://joinus.decathlon.ch/fr_ch/annonce/4711482-sport-leader-verkaufsberater-mwd-80-8001-zurich",
         "firstSeenAt": "2026-11-17T09:28:32.769Z",
         "title": "Sport Leader / Verkaufsberater (m/w/d) - 80%"
       }
@@ -4840,7 +4855,15 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "technicien-atelier-80-h-f-cdd-6-mois-bussigny-decathlon-ch": "VD"
+        "technicien-atelier-80-h-f-cdd-6-mois-bussigny-decathlon-ch": "VD",
+        "tecnico-di-officina-80-l-fe-cdd-6-mesi-bussigny-decathlon-bussigny": "VD"
+      },
+      "en": {
+        "technician-workshop-80-h-f-csd-6-months-bussigny-decathlon-bussigny": "VD"
+      },
+      "de": {
+        "werkstatttechniker-80-m-f-cdd-6-monate-bussigny-decathlon-bussigny": "VD",
+        "techniker-workshop-80-h-f-csd-6-monate-bussigny-decathlon-bussigny": "VD"
       }
     }
   },
@@ -4927,10 +4950,12 @@
         "stagiaire-fitness-running-sports-collectifs-h-f-stage-6-mois-martigny-decathlon-ch": "VS"
       },
       "en": {
-        "fitness-trainee-running-sports-collectives-m-f-stage-1-month-martigny-decathlon-martigny": "VS"
+        "fitness-trainee-running-sports-collectives-m-f-stage-1-month-martigny-decathlon-martigny": "VS",
+        "stagiaire-fitness-running-sports-collectifs-h-f-stage-1-mois-martigny-decathlon-ch": "VS"
       },
       "de": {
-        "fitness-trainee-laufen-sportkollektive-m-w-stage-1-monat-martigny-decathlon-martigny": "VS"
+        "fitness-trainee-laufen-sportkollektive-m-w-stage-1-monat-martigny-decathlon-martigny": "VS",
+        "stagiaire-fitness-running-sports-collectifs-h-f-stage-1-mois-martigny-decathlon-ch": "VS"
       },
       "fr": {
         "stagiaire-fitness-running-sports-collectifs-h-f-stage-1-mois-martigny-decathlon-ch": "VS"
@@ -5130,7 +5155,50 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch": "ZH"
+        "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch": "ZH",
+        "capo-squadra-abteilungsleiter-m-w-d-100-decathlon-heimberg-decathlon-heimberg": "ZH",
+        "capo-squadra-abteilungsleiter-m-w-d-100-kreuzlingen-decathlon-kreuzlingen": "ZH",
+        "team-leader-head-of-department-m-f-d-100-kreuzlingen-decathlon-kreuzlingen": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-100-kreuzlingen-decathlon-ch": "ZH",
+        "chef-d-equipe-chef-de-departement-m-f-d-100-kreuzlingen-decathlon-kreuzlingen": "ZH",
+        "capo-squadra-abteilungsleiter-m-w-d-hinwil-decathlon-hinwil": "ZH",
+        "team-leader-head-of-department-m-f-d-hinwil-decathlon-hinwil": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-hinwil-decathlon-ch": "ZH",
+        "chef-d-equipe-chef-de-departement-m-f-d-hinwil-decathlon-hinwil": "ZH",
+        "capo-squadra-abteilungsleiter-w-m-d-decathlon-schaffhausen-decathlon-schaffhausen": "ZH",
+        "team-leader-head-of-department-f-m-d-decathlon-schaffhausen-decathlon-schaffhausen": "ZH",
+        "team-leader-abteilungsleiter-w-m-d-decathlon-schaffhausen-decathlon-ch": "ZH",
+        "chef-d-equipe-chef-de-departement-f-m-d-decathlon-schaffhausen-decathlon-schaffhausen": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-100-decathlon-heimberg-decathlon-ch": "ZH",
+        "capo-squadra-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-winterthur": "ZH"
+      },
+      "en": {
+        "team-leader-head-of-department-m-f-d-100-decathlon-heimberg-decathlon-heimberg": "ZH",
+        "team-leader-head-of-department-m-f-d-100-kreuzlingen-decathlon-kreuzlingen": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-100-decathlon-heimberg-decathlon-ch": "ZH",
+        "team-leader-head-of-department-f-m-d-decathlon-schaffhausen-decathlon-schaffhausen": "ZH",
+        "team-leader-abteilungsleiter-w-m-d-decathlon-schaffhausen-decathlon-ch": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-100-kreuzlingen-decathlon-ch": "ZH",
+        "team-leader-head-of-department-m-f-d-hinwil-decathlon-hinwil": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-hinwil-decathlon-ch": "ZH"
+      },
+      "de": {
+        "team-leader-abteilungsleiter-m-w-d-100-decathlon-heimberg-decathlon-ch": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-100-kreuzlingen-decathlon-ch": "ZH",
+        "team-leader-abteilungsleiter-w-m-d-decathlon-schaffhausen-decathlon-ch": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-hinwil-decathlon-ch": "ZH"
+      },
+      "fr": {
+        "chef-d-equipe-chef-de-departement-m-f-d-100-decathlon-heimberg-decathlon-heimberg": "ZH",
+        "chef-d-equipe-chef-de-departement-m-f-d-100-kreuzlingen-decathlon-kreuzlingen": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-100-decathlon-heimberg-decathlon-ch": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-100-decathlon-winterthur-decathlon-ch": "ZH",
+        "chef-d-equipe-chef-de-departement-f-m-d-decathlon-schaffhausen-decathlon-schaffhausen": "ZH",
+        "team-leader-abteilungsleiter-w-m-d-decathlon-schaffhausen-decathlon-ch": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-100-kreuzlingen-decathlon-ch": "ZH",
+        "chef-d-equipe-chef-de-departement-m-f-d-hinwil-decathlon-hinwil": "ZH",
+        "team-leader-abteilungsleiter-m-w-d-hinwil-decathlon-ch": "ZH"
       }
     }
   },
@@ -6005,14 +6073,16 @@
       },
       "en": {
         "sports-leader-sportberater-m-w-d-70-im-bereich-velo-befristet-5-monate-decathlon-ch": "ZH",
-        "temporary-sports-leader-m-f-d-50-for-3-months-decathlon-winterthur-decathlon-winterthur": "ZH"
+        "temporary-sports-leader-m-f-d-50-for-3-months-decathlon-winterthur-decathlon-winterthur": "ZH",
+        "befristet-sports-leader-m-w-d-50-fur-3-monate-decathlon-winterthur-decathlon-ch": "ZH"
       },
       "de": {
         "befristet-sports-leader-m-w-d-50-fur-3-monate-decathlon-winterthur-decathlon-ch": "ZH"
       },
       "fr": {
         "sports-leader-sportberater-m-w-d-70-im-bereich-velo-befristet-5-monate-decathlon-ch": "ZH",
-        "leader-sportif-temporaire-m-f-j-50-pendant-3-mois-decathlon-winterthur-decathlon-winterthur": "ZH"
+        "leader-sportif-temporaire-m-f-j-50-pendant-3-mois-decathlon-winterthur-decathlon-winterthur": "ZH",
+        "befristet-sports-leader-m-w-d-50-fur-3-monate-decathlon-winterthur-decathlon-ch": "ZH"
       }
     }
   },
@@ -6529,16 +6599,51 @@
     "previousSlugCantonByLocale": {
       "it": {
         "vendeur-sportif-h-f-passionne-e-outdoor-decathlon-ch-afcb850b": "BE",
-        "vendeur-sportif-m-w-d-passionne-e-outdoor-decathlon-biel-d1c18552": "BE"
+        "vendeur-sportif-m-w-d-passionne-e-outdoor-decathlon-biel-d1c18552": "BE",
+        "venditore-sportivo-m-f-passionate-outdoor-decathlon-biel-c6d1b8e2": "BE",
+        "venditore-sportivo-h-f-appassionato-all-aperto-decathlon-biel-c3952fe2": "BE",
+        "sports-seller-h-f-passionate-outdoor-decathlon-biel-9cc3e9af": "BE",
+        "sportverkaufer-h-f-passionate-outdoor-decathlon-biel-f78b79ab": "BE",
+        "sports-salesperson-m-f-outdoor-enthusiast-decathlon-biel-3fcdc059": "BE",
+        "sportverkaufer-m-w-outdoor-enthusiast-decathlon-biel-7c9028c5": "BE",
+        "sports-seller-m-f-passionate-outdoor-decathlon-biel": "BE",
+        "sportverkaufer-m-w-passionate-outdoor-decathlon-biel": "BE"
       },
       "en": {
-        "vendeur-sportif-h-f-passionne-e-outdoor-decathlon-ch-afcb850b": "BE"
+        "vendeur-sportif-h-f-passionne-e-outdoor-decathlon-ch-afcb850b": "BE",
+        "sports-seller-m-f-passionate-outdoor-decathlon-biel-8ae2ed70": "BE",
+        "sports-seller-h-f-passionate-outdoor-decathlon-biel-9cc3e9af": "BE",
+        "sports-salesperson-m-f-outdoor-enthusiast-decathlon-biel": "BE",
+        "vendeur-sportif-m-w-d-passionne-e-outdoor-decathlon-biel": "BE",
+        "venditore-sportivo-m-f-passionate-outdoor-decathlon-biel": "BE",
+        "venditore-sportivo-h-f-appassionato-all-aperto-decathlon-biel": "BE",
+        "sportverkaufer-h-f-passionate-outdoor-decathlon-biel": "BE",
+        "sportverkaufer-m-w-outdoor-enthusiast-decathlon-biel": "BE",
+        "sportverkaufer-m-w-passionate-outdoor-decathlon-biel": "BE"
       },
       "de": {
-        "vendeur-sportif-h-f-passionne-e-outdoor-decathlon-ch-afcb850b": "BE"
+        "vendeur-sportif-h-f-passionne-e-outdoor-decathlon-ch-afcb850b": "BE",
+        "sportverkaufer-m-w-passionate-outdoor-decathlon-biel-87f7ff38": "BE",
+        "sportverkaufer-h-f-passionate-outdoor-decathlon-biel-f78b79ab": "BE",
+        "sportverkaufer-m-w-outdoor-enthusiast-decathlon-biel": "BE",
+        "vendeur-sportif-m-w-d-passionne-e-outdoor-decathlon-biel": "BE",
+        "venditore-sportivo-m-f-passionate-outdoor-decathlon-biel": "BE",
+        "venditore-sportivo-h-f-appassionato-all-aperto-decathlon-biel": "BE",
+        "sports-seller-h-f-passionate-outdoor-decathlon-biel": "BE",
+        "sports-salesperson-m-f-outdoor-enthusiast-decathlon-biel": "BE",
+        "sports-seller-m-f-passionate-outdoor-decathlon-biel": "BE"
       },
       "fr": {
-        "vendeur-sportif-h-f-passionne-e-outdoor-decathlon-ch-afcb850b": "BE"
+        "vendeur-sportif-h-f-passionne-e-outdoor-decathlon-ch-afcb850b": "BE",
+        "vendeur-sportif-m-w-d-passionne-e-outdoor-decathlon-biel": "BE",
+        "venditore-sportivo-m-f-passionate-outdoor-decathlon-biel": "BE",
+        "venditore-sportivo-h-f-appassionato-all-aperto-decathlon-biel": "BE",
+        "sports-seller-h-f-passionate-outdoor-decathlon-biel": "BE",
+        "sportverkaufer-h-f-passionate-outdoor-decathlon-biel": "BE",
+        "sports-salesperson-m-f-outdoor-enthusiast-decathlon-biel": "BE",
+        "sportverkaufer-m-w-outdoor-enthusiast-decathlon-biel": "BE",
+        "sports-seller-m-f-passionate-outdoor-decathlon-biel": "BE",
+        "sportverkaufer-m-w-passionate-outdoor-decathlon-biel": "BE"
       }
     }
   },
@@ -7211,7 +7316,12 @@
         "sport-leader-sales-advisor-m-f-d-40-st-gallen-decathlon-st-gallen": "ZH",
         "sport-leader-verkaufsberater-m-w-d-40-st-gallen-decathlon-ch": "ZH",
         "leader-sportif-conseiller-commercial-m-f-d-40-st-gallen-decathlon-st-gallen": "ZH",
-        "sport-leader-sales-advisor-m-f-d-100-st-gallen-decathlon-st-gallen": "ZH"
+        "sport-leader-sales-advisor-m-f-d-100-st-gallen-decathlon-st-gallen": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-60-80-outdoor-wassersport-ski-decathlon-ch": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-80-st-gallen-decathlon-ch": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-befristet-60-100-skiverleih-baar-decathlon-ch": "ZH",
+        "temporary-sport-leader-sales-advisor-m-f-d-50-noleggio-sci-decathlon-dietlikon": "ZH",
+        "befristet-sport-leader-verkaufsberater-m-w-d-100-skiverleih-decathlon-ch": "ZH"
       },
       "en": {
         "consultant-en-ventes-in-sport-leader-m-f-j-temporaire-20-st-gallen-decathlon-st-gallen": "ZH",
@@ -7244,7 +7354,13 @@
         "sport-leader-sales-advisor-m-f-d-40-st-gallen-decathlon-st-gallen": "ZH",
         "sport-leader-verkaufsberater-m-w-d-40-st-gallen-decathlon-ch": "ZH",
         "leader-sportif-conseiller-commercial-m-f-d-40-st-gallen-decathlon-st-gallen": "ZH",
-        "sport-leader-sales-advisor-m-f-d-100-st-gallen-decathlon-st-gallen": "ZH"
+        "sport-leader-sales-advisor-m-f-d-100-st-gallen-decathlon-st-gallen": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-100-st-gallen-decathlon-ch": "ZH",
+        "sport-leader-sales-advisor-m-f-d-80-st-gallen-decathlon-st-gallen": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-80-st-gallen-decathlon-ch": "ZH",
+        "temporary-sport-leader-sales-advisor-m-f-d-50-ski-rental-decathlon-dietlikon": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-befristet-60-100-skiverleih-baar-decathlon-ch": "ZH",
+        "verkaufsberater-in-sport-leader-m-w-d-befristet-20-st-gallen-decathlon-ch": "ZH"
       },
       "de": {
         "consultant-en-ventes-in-sport-leader-m-f-j-temporaire-20-st-gallen-decathlon-st-gallen": "ZH",
@@ -7275,7 +7391,10 @@
         "sport-leader-sales-advisor-m-f-d-40-st-gallen-decathlon-st-gallen": "ZH",
         "sport-leader-verkaufsberater-m-w-d-40-st-gallen-decathlon-ch": "ZH",
         "leader-sportif-conseiller-commercial-m-f-d-40-st-gallen-decathlon-st-gallen": "ZH",
-        "sport-leader-sales-advisor-m-f-d-100-st-gallen-decathlon-st-gallen": "ZH"
+        "sport-leader-sales-advisor-m-f-d-100-st-gallen-decathlon-st-gallen": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-100-st-gallen-decathlon-ch": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-80-st-gallen-decathlon-ch": "ZH",
+        "verkaufsberater-in-sport-leader-m-w-d-befristet-20-st-gallen-decathlon-ch": "ZH"
       },
       "fr": {
         "consultant-en-ventes-in-sport-leader-m-f-j-temporaire-20-st-gallen-decathlon-st-gallen": "ZH",
@@ -7308,7 +7427,15 @@
         "sport-leader-sales-advisor-m-f-d-40-st-gallen-decathlon-st-gallen": "ZH",
         "sport-leader-verkaufsberater-m-w-d-40-st-gallen-decathlon-ch": "ZH",
         "leader-sportif-conseiller-commercial-m-f-d-40-st-gallen-decathlon-st-gallen": "ZH",
-        "sport-leader-sales-advisor-m-f-d-100-st-gallen-decathlon-st-gallen": "ZH"
+        "sport-leader-sales-advisor-m-f-d-100-st-gallen-decathlon-st-gallen": "ZH",
+        "leader-sportif-conseiller-commercial-m-f-d-100-st-gallen-decathlon-st-gallen": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-100-st-gallen-decathlon-ch": "ZH",
+        "leader-sportif-consultant-en-ventes-m-f-d-80-st-gallen-decathlon-st-gallen": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-80-st-gallen-decathlon-ch": "ZH",
+        "leader-sportif-conseiller-commercial-m-f-d-80-st-gallen-decathlon-st-gallen": "ZH",
+        "leader-sportif-temporaire-conseiller-commercial-m-f-d-50-location-de-ski-decathlon-dietlikon": "ZH",
+        "sport-leader-verkaufsberater-m-w-d-befristet-60-100-skiverleih-baar-decathlon-ch": "ZH",
+        "verkaufsberater-in-sport-leader-m-w-d-befristet-20-st-gallen-decathlon-ch": "ZH"
       }
     }
   },
@@ -8368,13 +8495,429 @@
       "it": {
         "sport-leader-verkaufsberater-m-w-d-40-decathlon-rickenbach-decathlon-ch": "GE",
         "leader-sportivo-consulente-commerciale-f-m-d-20-80-decathlon-stans-decathlon-stans": "GE",
-        "leader-sportivo-consulente-commerciale-m-f-d-80-baar-decathlon-baar": "GE"
+        "leader-sportivo-consulente-commerciale-m-f-d-80-baar-decathlon-baar": "GE",
+        "leader-sportivo-consulente-commerciale-m-f-d-80-decathlon-rickenbach-decathlon-rickenbach": "GE",
+        "sport-leader-verkaufsberater-m-w-d-80-decathlon-rickenbach-decathlon-ch": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-f8322c31": "GE",
+        "sport-leader-vendite-advisor-m-f-d-100-stans-decathlon-stans": "GE",
+        "sport-leader-verkaufsberater-m-w-d-100-stans-decathlon-ch": "GE",
+        "sport-leader-sales-advisor-f-m-d-20-80-decathlon-stans-decathlon-stans": "GE",
+        "sport-leader-verkaufsberater-w-m-d-20-80-decathlon-stans-decathlon-ch": "GE",
+        "sport-leader-verkaufsberater-m-w-d-80-baar-decathlon-ch": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9127b2d5": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-85890923": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-98812447": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1ff2d0fb": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c4884997": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cc779ed0": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0e7dd4bd": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-fdd5c99e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-8582b3f0": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-56efe795": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-86bba90d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-357041aa": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-6995e196": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1c9fc04d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-19f38189": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-d3738787": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9e8e162f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-26143310": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-a6a2054d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9f2a4f74": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4d5da7c1": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-73640ce3": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b59f5def": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3c59eba0": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9713e1e2": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0f939259": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0b76aadc": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4149f76b": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-2bde37f6": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4dd6d7ac": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e8f621b7": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-babf017d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e0b95bac": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-eec6d01d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3009c75d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-f207b33c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4d2aad42": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-65e39af9": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-ce8408f2": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0cab0a8f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e6d15062": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-92b47a93": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-09976182": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9ae955a0": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-332b62af": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-5f438327": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9d889e9e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e00899be": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cf1e9a4f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1640c901": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-32809c8f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-70310c5c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-af4ec72e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-7e7e0c98": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e83f3a6e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1f2d8980": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-ed2e8d51": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-170036c5": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-494d521e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-576cb0b4": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1950e394": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-64b2cc33": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-2746e2a2": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e5524f62": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-6f9aed0d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-49c5094c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0df29450": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-8897a41a": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-5703c282": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-99832b6d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-fedd78d3": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b11f81f3": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c97dd354": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-382692bc": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-ae69a241": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e7651e02": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4b30ce12": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c01e5cd9": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-a6246bdc": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-989771b7": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cc75a087": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-23081be9": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-8c232585": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-55296192": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c4b0d619": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-79443f8f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-614bb77e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-5e3f985e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cf18dc1e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-05660250": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-74e63cf9": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-247497f6": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3711db7c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-2b9a8ea4": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-885777ee": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-f9cb92a3": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-bcf5c6df": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-099d6851": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-abdb9201": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-84eb828a": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-887bdfee": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c1cdcc6b": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0c1b039c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0a51a4cd": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9997d45a": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-50125e5b": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-bedeb036": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-23a7a43f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-a4016167": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-fed8eccf": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e78a531e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-7662c435": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-dba54cd4": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-a7f9c67c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3108bd12": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c8b01c3b": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b073fe5c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-dc33da62": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b344f744": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-5c9e4b48": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9bb31468": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-bd749361": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-93fd03fd": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-34fb3f4e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-aff0fe15": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0ef0dc92": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c6aadfe7": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9f78d586": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cb9a9e5c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-11311bca": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b8fbfd7e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3500b5fa": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-548c2423": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-d5c1b8fb": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-86a479bb": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b277aea0": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c19a5a81": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cfccb1c4": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-dd9b48ae": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-939137c2": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1efe8225": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-f11372a5": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-ad65446e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3aac9540": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-70b877d4": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-ba4b6f41": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-908a9d0e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b8195827": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-ff3fcb99": "GE",
+        "leader-sportivo-consulente-di-vendita-f-m-d-20-80-fan-del-decathlon-decathlon-stans": "GE"
       },
       "en": {
-        "sport-leader-verkaufsberater-m-w-d-40-decathlon-rickenbach-decathlon-ch": "GE"
+        "sport-leader-verkaufsberater-m-w-d-40-decathlon-rickenbach-decathlon-ch": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-decathlon-rickenbach-decathlon-rickenbach": "GE",
+        "sport-leader-verkaufsberater-m-w-d-80-decathlon-rickenbach-decathlon-ch": "GE",
+        "sport-leader-sales-advisor-m-f-d-100-stans-decathlon-stans": "GE",
+        "sport-leader-verkaufsberater-m-w-d-100-stans-decathlon-ch": "GE",
+        "sport-leader-sales-advisor-f-m-d-20-80-decathlon-stans-decathlon-stans": "GE",
+        "sport-leader-verkaufsberater-w-m-d-20-80-decathlon-stans-decathlon-ch": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-2d039046": "GE",
+        "sport-leader-verkaufsberater-m-w-d-80-baar-decathlon-ch": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-4a88a507": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-e640b68e": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-10603ae8": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-4f1b4382": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-e2fd7951": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-f57a5681": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-9d872acf": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-30ff779a": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-ca1347b8": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-bc3373d2": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-7b8a6c62": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-203ca4b5": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-64c8e49e": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-926e7d60": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-83a2b49a": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-9434b094": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-e34cd2ce": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-153eaf8f": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-293f3b28": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-ba798621": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-dd0542d5": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-cf2e6b9a": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-181d9430": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-b8fa2a57": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-784cd01f": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-afbf2ebd": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-a386a9ac": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-4a5bab71": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-44541e53": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-184ecd59": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-63a6fc4e": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-59e23a8e": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-eee41183": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-a6b8c5f6": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-e39b1359": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-e9de955a": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-b6c051e6": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-0af1e2e5": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-f3ad05fd": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-25b443b0": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-744205b3": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-c80dfa0a": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-547319b6": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-eb61487c": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-4adb3d53": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-180129a3": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-ac061c90": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-38e42814": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-7a20cd81": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-3c7bb9fd": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-5f16ff72": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-c5c2a2e1": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-7b51d756": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-43738098": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar-3fc08075": "GE",
+        "sport-leader-sales-advisor-m-f-d-80-baar-decathlon-baar": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans": "GE",
+        "leader-sportivo-consulente-di-vendita-f-m-d-20-80-fan-del-decathlon-decathlon-stans": "GE"
       },
       "fr": {
-        "sport-leader-verkaufsberater-m-w-d-40-decathlon-rickenbach-decathlon-ch": "GE"
+        "sport-leader-verkaufsberater-m-w-d-40-decathlon-rickenbach-decathlon-ch": "GE",
+        "leader-sportif-conseiller-commercial-h-f-d-80-decathlon-rickenbach-decathlon-rickenbach": "GE",
+        "sport-leader-verkaufsberater-m-w-d-80-decathlon-rickenbach-decathlon-ch": "GE",
+        "leader-sportif-conseiller-commercial-m-f-d-100-stans-decathlon-stans": "GE",
+        "leader-sportif-consultant-en-ventes-f-m-d-20-80-fans-de-decathlon-decathlon-stans": "GE",
+        "sport-leader-verkaufsberater-w-m-d-20-80-decathlon-stans-decathlon-ch": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-f8322c31": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-faea3f3b": "GE",
+        "sport-leader-verkaufsberater-m-w-d-80-baar-decathlon-ch": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9127b2d5": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-2456ae12": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-85890923": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-a9710e37": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-98812447": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-f87a3fc6": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1ff2d0fb": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-cef7805b": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c4884997": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-2f59f491": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cc779ed0": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-f20f820f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0e7dd4bd": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-9749fec5": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-fdd5c99e": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-70d3cb98": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-8582b3f0": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-d786a239": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-56efe795": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-298597a7": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-86bba90d": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-48f5d48e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-357041aa": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-9e7ebb81": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-6995e196": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-5d425e66": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1c9fc04d": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-4c7655cd": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-19f38189": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-e5d158c4": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-d3738787": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-84a49e66": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9e8e162f": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-78c95d3b": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-26143310": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-cf7dea81": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-a6a2054d": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-54951b53": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9f2a4f74": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-b4568d26": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4d5da7c1": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-3284da2e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-73640ce3": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-400b5895": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b59f5def": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-89a2681f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3c59eba0": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-4e905ad7": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9713e1e2": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-eefdd220": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0f939259": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-153b7dd8": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0b76aadc": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-23f1fdff": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4149f76b": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-48b2df6c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-2bde37f6": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-38ca3793": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4dd6d7ac": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-26f8c9b5": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e8f621b7": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-4b38e9ac": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-babf017d": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-4f985cd2": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e0b95bac": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-96d0acfe": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-eec6d01d": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-eb51a5c5": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3009c75d": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-e3219bc9": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-f207b33c": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-196d1535": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4d2aad42": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-b59ac52d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-65e39af9": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-4c990a0a": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-ce8408f2": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-52a4f17f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0cab0a8f": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-d9531b87": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e6d15062": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-0edccd62": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-92b47a93": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-ebd19c4d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-09976182": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-fdf66e29": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9ae955a0": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-90f5061c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-332b62af": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-0326347a": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-5f438327": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-1e4b3962": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9d889e9e": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-93c459d6": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e00899be": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-b68ee9eb": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cf1e9a4f": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-3775bb5c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1640c901": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-22f13fcd": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-32809c8f": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-deec68c9": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-70310c5c": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-e96163d8": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-af4ec72e": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-bf6b0143": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-7e7e0c98": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-52c2444c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e83f3a6e": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar-c70adb66": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1f2d8980": "GE",
+        "leader-sportif-conseiller-commercial-m-f-j-80-baar-decathlon-baar": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-ed2e8d51": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-170036c5": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-494d521e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-576cb0b4": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-1950e394": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-64b2cc33": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-2746e2a2": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e5524f62": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-6f9aed0d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-49c5094c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0df29450": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-8897a41a": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-5703c282": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-99832b6d": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-fedd78d3": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b11f81f3": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c97dd354": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-382692bc": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-ae69a241": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e7651e02": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-4b30ce12": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c01e5cd9": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-a6246bdc": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-989771b7": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cc75a087": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-23081be9": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-8c232585": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-55296192": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c4b0d619": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-79443f8f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-614bb77e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-5e3f985e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-cf18dc1e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-05660250": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-74e63cf9": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-247497f6": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3711db7c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-2b9a8ea4": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-885777ee": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-f9cb92a3": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-bcf5c6df": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-099d6851": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-abdb9201": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-84eb828a": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-887bdfee": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c1cdcc6b": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0c1b039c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-0a51a4cd": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-9997d45a": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-50125e5b": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-bedeb036": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-23a7a43f": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-a4016167": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-fed8eccf": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-e78a531e": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-7662c435": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-dba54cd4": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-a7f9c67c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-3108bd12": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-c8b01c3b": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-b073fe5c": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans-dc33da62": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans": "GE",
+        "leader-sportivo-consulente-di-vendita-f-m-d-20-80-fan-del-decathlon-decathlon-stans": "GE"
+      },
+      "de": {
+        "sport-leader-verkaufsberater-m-w-d-80-decathlon-rickenbach-decathlon-ch": "GE",
+        "sport-leader-verkaufsberater-m-w-d-100-stans-decathlon-ch": "GE",
+        "sport-leader-verkaufsberater-w-m-d-20-80-decathlon-stans-decathlon-ch": "GE",
+        "sport-leader-verkaufsberater-m-w-d-80-baar-decathlon-ch": "GE",
+        "leader-sportif-conseiller-commercial-f-m-j-20-80-decathlon-stans-decathlon-stans": "GE",
+        "leader-sportivo-consulente-di-vendita-f-m-d-20-80-fan-del-decathlon-decathlon-stans": "GE"
       }
     }
   },
@@ -8474,14 +9017,17 @@
       },
       "en": {
         "sport-leader-verkaufsberater-wasser-winter-m-w-d-60-befristet-basel-decathlon-ch": "BS",
-        "sport-leader-sales-consultant-racketsport-m-f-d-50-temporary-basel-decathlon-basel": "BS"
+        "sport-leader-sales-consultant-racketsport-m-f-d-50-temporary-basel-decathlon-basel": "BS",
+        "sport-leader-verkaufsberater-racketsport-m-w-d-50-befristet-basel-decathlon-ch": "BS"
       },
       "de": {
         "sport-leader-verkaufsberater-racketsport-m-w-d-50-befristet-basel-decathlon-ch": "BS"
       },
       "fr": {
         "sport-leader-verkaufsberater-wasser-winter-m-w-d-60-befristet-basel-decathlon-ch": "BS",
-        "leader-sportif-consultant-en-ventes-racketsport-m-f-d-50-befristet-bale-decathlon-basel": "BS"
+        "leader-sportif-consultant-en-ventes-racketsport-m-f-d-50-befristet-bale-decathlon-basel": "BS",
+        "sport-leader-verkaufsberater-racketsport-m-w-d-50-befristet-basel-decathlon-ch": "BS",
+        "sport-leader-sales-consultant-raquettesport-m-f-d-50-temporaire-bale-decathlon-basel": "BS"
       }
     }
   },
@@ -8783,14 +9329,16 @@
       },
       "en": {
         "sportberater-in-veloabteilung-decathlon-suhr-20-befristet-decathlon-ch": "AG",
-        "sports-consultant-cycling-department-decathlon-suhr-80-100-permanent-decathlon-suhr": "AG"
+        "sports-consultant-cycling-department-decathlon-suhr-80-100-permanent-decathlon-suhr": "AG",
+        "sportberater-in-veloabteilung-decathlon-suhr-80-100-unbefristet-decathlon-ch": "AG"
       },
       "de": {
         "sportberater-in-veloabteilung-decathlon-suhr-80-100-unbefristet-decathlon-ch": "AG"
       },
       "fr": {
         "sportberater-in-veloabteilung-decathlon-suhr-20-befristet-decathlon-ch": "AG",
-        "consultant-sportif-departement-cyclisme-decathlon-suhr-80-100-permanent-decathlon-suhr": "AG"
+        "consultant-sportif-departement-cyclisme-decathlon-suhr-80-100-permanent-decathlon-suhr": "AG",
+        "sportberater-in-veloabteilung-decathlon-suhr-80-100-unbefristet-decathlon-ch": "AG"
       }
     }
   },
