@@ -1,17 +1,17 @@
 import { decode as decodeHTML } from 'html-entities';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 /**
- * Prada Group — jobs.pradagroup.com job parser
+ * Prada Group — jobs.1913group.com job parser
  *
  * Prada Group operates luxury fashion brands with offices and boutiques across Switzerland.
  * The careers portal uses SAP SuccessFactors at:
- *   https://jobs.pradagroup.com/
+ *   https://jobs.1913group.com/
  *
  * Search endpoint:
- *   https://jobs.pradagroup.com/search/?q=&locationsearch=switzerland&searchby=location
+ *   https://jobs.1913group.com/search/?q=&locationsearch=switzerland&searchby=location
  *
  * Job detail URLs follow the pattern:
- *   https://jobs.pradagroup.com/job/{Location}-{Title}/{jobId}/
+ *   https://jobs.1913group.com/job/{Location}-{Title}/{jobId}/
  *
  * HTML structure on the search results page:
  *   <table class="searchResults">
@@ -41,9 +41,9 @@ import {
 } from './successfactors-jobs2web-widget-guard.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 
-const SEARCH_URL = 'https://jobs.pradagroup.com/search/?q=&locationsearch=switzerland&searchby=location';
-const SECONDARY_SEARCH_URL = 'https://jobs.pradagroup.com/search/?q=&locationsearch=ticino&searchby=location';
-const CAREERS_BASE = 'https://jobs.pradagroup.com';
+const SEARCH_URL = 'https://jobs.1913group.com/search/?q=&locationsearch=switzerland&searchby=location';
+const SECONDARY_SEARCH_URL = 'https://jobs.1913group.com/search/?q=&locationsearch=ticino&searchby=location';
+const CAREERS_BASE = 'https://jobs.1913group.com';
 const UA = 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
 
 export function normalizePradaJobUrl(rawUrl = '') {
