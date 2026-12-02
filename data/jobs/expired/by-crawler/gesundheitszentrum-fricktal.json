@@ -43,7 +43,24 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://recruitingapp-2924.umantis.com/vacancies/2478/description/1",
-    "firstSeenAt": "2026-09-29T21:18:21.536Z"
+    "firstSeenAt": "2026-09-29T21:18:21.536Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
+      }
+    },
+    "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://recruitingapp-2924.umantis.com/vacancies/2073/description/1",
+        "firstSeenAt": "2026-09-29T21:18:21.536Z",
+        "title": "Dipl. Pflegefachperson (w/m/d)"
+      },
+      {
+        "sourceIdentity": "url:https://recruitingapp-2924.umantis.com/vacancies/2478/description/1",
+        "firstSeenAt": "2026-09-29T21:18:21.536Z",
+        "title": "Dipl. Pflegefachperson (w/m/d)"
+      }
+    ]
   },
   {
     "id": "gesundheitszentrum-fricktal-2bce12dbf4d6",
@@ -75,7 +92,32 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-28T21:39:01.013Z",
     "previousSlugs": [
-      "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-radiologiefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+      "infermiera-hf-m-f-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-pflegefachperson-hf-m-w-gesundheitszentrum-fricktal-rheinfelden",
+      "specialista-infermieristico-dipl-hf-m-p-d-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-nurse-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-eaffa8",
+      "specialiste-en-soins-infirmiers-m-p-p-gesundheitszentrum-fricktal-rheinfelden",
+      "infermiere-dipl-sss-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-carriera-m-d-piscina-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-pflegefachperson-w-m-d-pool-gesundheitszentrum-fricktal-rheinfelden",
+      "infermiere-diplomata-hf-u-m-d-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-pflegefachperson-hf-w-m-d-gesundheitszentrum-fricktal-rheinfelden-9a7eb887",
+      "diplome-en-soins-infirmiers-hf-h-f-x-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-nurse-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "diplomato-a-in-assistenza-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "diplomato-a-della-professione-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-2",
+      "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+      "dipl-nurse-hf-m-f-gesundheitszentrum-fricktal-rheinfelden",
+      "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uakr",
+      "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q",
+      "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+      "dipl-infirmiere-hf-m-f-gesundheitszentrum-fricktal-rheinfelden",
+      "diplome-e-en-soins-infirmiers-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "diplome-e-en-soins-infirmiers-hf-h-f-gesundheitszentrum-fricktal-rheinfelden"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -153,7 +195,54 @@
         "firstSeenAt": "2026-09-02T13:36:29.491Z",
         "title": "Dipl. Pflegefachperson HF (m/w/d)"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-radiologiefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
+        "infermiera-hf-m-f-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-pflegefachperson-hf-m-w-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "specialista-infermieristico-dipl-hf-m-p-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-nurse-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-eaffa8": "AG",
+        "specialiste-en-soins-infirmiers-m-p-p-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "infermiere-dipl-sss-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-carriera-m-d-piscina-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-pflegefachperson-w-m-d-pool-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "infermiere-diplomata-hf-u-m-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-pflegefachperson-hf-w-m-d-gesundheitszentrum-fricktal-rheinfelden-9a7eb887": "AG",
+        "diplome-en-soins-infirmiers-hf-h-f-x-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-nurse-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "diplomato-a-in-assistenza-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "diplomato-a-della-professione-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-2": "AG"
+      },
+      "en": {
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
+        "dipl-nurse-hf-m-f-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-pflegefachperson-hf-m-w-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-nurse-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-eaffa8": "AG",
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-2": "AG",
+        "dipl-pflegefachperson-hf-w-m-d-gesundheitszentrum-fricktal-rheinfelden-9a7eb887": "AG"
+      },
+      "de": {
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uakr": "AG",
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q": "AG",
+        "dipl-pflegefachperson-hf-m-w-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-pflegefachperson-hf-w-m-d-gesundheitszentrum-fricktal-rheinfelden-9a7eb887": "AG"
+      },
+      "fr": {
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
+        "dipl-infirmiere-hf-m-f-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-pflegefachperson-hf-m-w-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "specialiste-en-soins-infirmiers-m-p-p-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "diplome-e-en-soins-infirmiers-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "diplome-e-en-soins-infirmiers-hf-h-f-gesundheitszentrum-fricktal-rheinfelden": "AG",
+        "dipl-pflegefachperson-hf-w-m-d-gesundheitszentrum-fricktal-rheinfelden-9a7eb887": "AG"
+      }
+    }
   },
   {
     "id": "gesundheitszentrum-fricktal-94e2c29f99f7",
@@ -191,7 +280,19 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://recruitingapp-2924.umantis.com/vacancies/2454/description/1",
-    "firstSeenAt": "2026-10-14T09:18:35.921Z"
+    "firstSeenAt": "2026-09-02T13:36:29.491Z",
+    "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://recruitingapp-2924.umantis.com/vacancies/2291/description/1",
+        "firstSeenAt": "2026-09-02T13:36:29.491Z",
+        "title": "Dipl. Pflegefachperson HF (m/w/d)"
+      },
+      {
+        "sourceIdentity": "url:https://recruitingapp-2924.umantis.com/vacancies/2454/description/1",
+        "firstSeenAt": "2026-09-02T13:36:29.491Z",
+        "title": "Dipl. Pflegefachperson HF (m/w/d)"
+      }
+    ]
   },
   {
     "id": "gesundheitszentrum-fricktal-4fbef07c6f09",
