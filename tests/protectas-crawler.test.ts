@@ -183,6 +183,20 @@ describe('Protectas SA crawler parser', () => {
       expect(parsed?.requirements).toContain('Essere in possesso della patente B ed essere automunito.');
     });
 
+    it('reads live vacancy fields after script text and ignores script decoys', () => {
+      const page = SEMANTIC_HTML_DETAIL.replace('<body>', `<body>
+        <script>const sample = "<div class=\"job-description\" itemprop=\"description\">ignored</div>";</script>
+        <script>if (a < b) { const example = "<div title='unterminated>"; }</script>`);
+
+      const parsed = parseProtectasJobDetail(page, DETAIL_URL);
+
+      expect(parsed).toMatchObject({
+        location: 'Lugano',
+        canton: 'TI',
+        description: expect.stringContaining('sorveglianza fisica'),
+      });
+    });
+
     it('scopes semantic location and prefers machine-readable date attributes', () => {
       const parsed = parseProtectasJobDetail(SCOPED_SEMANTIC_HTML_DETAIL, DETAIL_URL);
 
