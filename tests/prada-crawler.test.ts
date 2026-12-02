@@ -659,7 +659,7 @@ describe('Prada careers domain migration', () => {
     expect(merged).toMatchObject({
       id: old.id, url: newUrl,
       titleByLocale: { it: old.titleByLocale.it },
-      descriptionByLocale: { it: old.descriptionByLocale.it },
+      descriptionByLocale: { it: old.descriptionByLocale.it.trim() },
       slugByLocale: { it: old.slugByLocale.it },
     });
     expect(resolvePradaSwissLocation({ location: 'Geneve', url: oldUrl })).toBeTruthy();
