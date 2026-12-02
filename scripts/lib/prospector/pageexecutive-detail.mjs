@@ -7,7 +7,7 @@
  * span. Selecting only those vendor-owned containers preserves headings and
  * bullets without admitting navigation, related-job cards or footer copy.
  */
-import { readAttr, scanHtmlTags } from '../html-attr.mjs';
+import { readAttr, scanMarkupTags } from '../html-attr.mjs';
 import { decodeEntities } from './entities.mjs';
 import { extractDetailFields } from './extract.mjs';
 
@@ -30,7 +30,7 @@ function classTokens(raw = '') {
 
 /** @param {string} html */
 function indexContainers(html = '') {
-  const tags = scanHtmlTags(html);
+  const tags = scanMarkupTags(html);
   const pending = new Map();
   const bounds = new Map();
   for (const tag of tags) {
