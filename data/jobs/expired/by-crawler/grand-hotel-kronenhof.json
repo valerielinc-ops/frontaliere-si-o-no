@@ -43,7 +43,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://careers.kronenhof.com/en/vacancies/754",
-    "firstSeenAt": "2026-11-23T21:22:06.505Z"
+    "firstSeenAt": "2026-11-23T21:22:06.505Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "reservations-agent-m-w-d-kulm-hotel-st-moritz-st-moritz-754": "GR"
+      }
+    }
   },
   {
     "id": "grand-hotel-kronenhof-081248de8377",
@@ -158,7 +163,8 @@
         "digital-marketing-executive-m-w-d-kulm-hotel-st-moritz"
       ],
       "en": [
-        "digital-marketing-executive-m-w-d-kulm-hotel-st-moritz"
+        "digital-marketing-executive-m-w-d-kulm-hotel-st-moritz",
+        "digital-marketing-executive-m-w-d-kulm-hotel-st-moritz-st-moritz-735"
       ],
       "de": [
         "fuhrungskraft-fur-digitales-marketing-m-w-d-kulm-hotel-st-moritz-st-moritz",
@@ -182,7 +188,8 @@
         "digital-marketing-executive-m-w-d-kulm-hotel-st-moritz": "GR"
       },
       "en": {
-        "digital-marketing-executive-m-w-d-kulm-hotel-st-moritz": "GR"
+        "digital-marketing-executive-m-w-d-kulm-hotel-st-moritz": "GR",
+        "digital-marketing-executive-m-w-d-kulm-hotel-st-moritz-st-moritz-735": "GR"
       },
       "de": {
         "fuhrungskraft-fur-digitales-marketing-m-w-d-kulm-hotel-st-moritz-st-moritz": "GR",
@@ -340,7 +347,8 @@
     "canton": "GR",
     "previousSlugCantonByLocale": {
       "it": {
-        "hausdamenassistenz-floor-supervisor-housekeeping-m-w-d-kulm-hotel-st-moritz-st-moritz-745": "GR"
+        "hausdamenassistenz-floor-supervisor-housekeeping-m-w-d-kulm-hotel-st-moritz-st-moritz-745": "GR",
+        "hausdamenassistenz-floor-supervisor-housekeeping-m-w-d-kulm-hotel-st-moritz-st-moritz-745-de7ed08c": "GR"
       },
       "de": {
         "hausdamenassistenz-floor-supervisor-housekeeping-m-w-d-kulm-hotel-st-moritz-st-moritz-745": "GR"
@@ -1588,17 +1596,40 @@
     "previousSlugCantonByLocale": {
       "it": {
         "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-732": "GR",
-        "chef-de-partie-gardemanger-m-w-d-grand-hotel-kronenhof-pontresina-732": "GR"
+        "chef-de-partie-gardemanger-m-w-d-grand-hotel-kronenhof-pontresina-732": "GR",
+        "testa-di-partito-intermetier-m-f-d-grand-hotel-kronenhof-pontresina-4496c5ba": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-8d7b03cc": "GR",
+        "chef-de-partie-gardemanger-m-w-d-grand-hotel-kronenhof-pontresina": "GR",
+        "testa-di-partito-intermetier-m-f-d-grand-hotel-kronenhof-pontresina-2f3fbcda": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-ba5ce2ba": "GR",
+        "testa-di-partito-intermetier-m-f-d-grand-hotel-kronenhof-pontresina-3c699e9a": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-46058203": "GR",
+        "testa-di-partito-intermetier-m-f-d-grand-hotel-kronenhof-pontresina-66138c5c": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-9c905647": "GR"
       },
       "en": {
-        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-732": "GR"
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-732": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-8d7b03cc": "GR",
+        "chef-de-partie-gardemanger-m-w-d-grand-hotel-kronenhof-pontresina-306e172d": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-ba5ce2ba": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-46058203": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-9c905647": "GR"
       },
       "de": {
-        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-732": "GR"
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-732": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-8d7b03cc": "GR",
+        "chef-de-partie-gardemanger-m-w-d-grand-hotel-kronenhof-pontresina": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-ba5ce2ba": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-46058203": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-9c905647": "GR"
       },
       "fr": {
         "chef-de-partie-gardemanger-m-w-d-grand-hotel-kronenhof-pontresina": "GR",
-        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-732": "GR"
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-732": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-8d7b03cc": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-ba5ce2ba": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-46058203": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728-9c905647": "GR"
       }
     }
   },
@@ -1669,10 +1700,23 @@
     "canton": "GR",
     "previousSlugCantonByLocale": {
       "it": {
-        "f-b-administrative-assistant-m-w-d-kulm-hotel-st-moritz-st-moritz-729": "GR"
+        "f-b-administrative-assistant-m-w-d-kulm-hotel-st-moritz-st-moritz-729": "GR",
+        "f-b-administrative-assistant-m-w-d-kulm-hotel-st-moritz-st-moritz": "GR",
+        "f-b-administrative-assistant-m-w-d-kulm-hotel-st-moritz-st-moritz-668": "GR",
+        "f-b-administrative-assistant-m-w-d-kulm-hotel-st-moritz": "GR",
+        "assistente-amministrativo-f-b-m-f-d-kulm-hotel-st-moritz-st-moritz-c88615": "GR",
+        "f-b-administrative-assistent-m-w-d-kulm-hotel-st-moritz-st-moritz": "GR",
+        "assistant-administratif-f-b-h-f-d-kulm-hotel-st-moritz-st-moritz-c88615": "GR"
       },
       "de": {
-        "f-b-administrative-assistant-m-w-d-kulm-hotel-st-moritz-st-moritz-729": "GR"
+        "f-b-administrative-assistant-m-w-d-kulm-hotel-st-moritz-st-moritz-729": "GR",
+        "f-b-administrative-assistent-m-w-d-kulm-hotel-st-moritz-st-moritz": "GR"
+      },
+      "en": {
+        "f-b-administrative-assistant-m-w-d-kulm-hotel-st-moritz": "GR"
+      },
+      "fr": {
+        "assistant-administratif-f-b-h-f-d-kulm-hotel-st-moritz-st-moritz-c88615": "GR"
       }
     }
   },
@@ -1975,7 +2019,8 @@
         "chef-de-rang-immediate-start-m-w-d-grand-hotel-kronenhof-pontresina-716": "GR"
       },
       "en": {
-        "demi-chef-de-partie-start-immediately-m-w-d-grand-hotel-kronenhof-pontresina-553": "GR"
+        "demi-chef-de-partie-start-immediately-m-w-d-grand-hotel-kronenhof-pontresina-553": "GR",
+        "demi-chef-de-partie-sofort-starten-m-w-d-grand-hotel-kronenhof-pontresina": "GR"
       },
       "de": {
         "chef-de-rang-immediate-start-m-w-d-grand-hotel-kronenhof-pontresina-716": "GR",
@@ -1983,7 +2028,8 @@
       },
       "fr": {
         "cook-staff-restaurant-m-w-d-grand-hotel-kronenhof-pontresina": "GR",
-        "chef-de-rang-immediate-start-m-w-d-grand-hotel-kronenhof-pontresina-716": "GR"
+        "chef-de-rang-immediate-start-m-w-d-grand-hotel-kronenhof-pontresina-716": "GR",
+        "demi-chef-de-partie-sofort-starten-m-w-d-grand-hotel-kronenhof-pontresina": "GR"
       }
     }
   },
@@ -2222,14 +2268,20 @@
         "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728": "GR"
       },
       "en": {
-        "head-of-party-intermetier-m-f-d-grand-hotel-kronenhof-pontresina-56e8e4a3": "GR"
+        "head-of-party-intermetier-m-f-d-grand-hotel-kronenhof-pontresina-56e8e4a3": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728": "GR",
+        "parteichef-intermetier-m-w-d-grand-hotel-kronenhof-pontresina": "GR"
       },
       "de": {
-        "parteichef-intermetier-m-w-d-grand-hotel-kronenhof-pontresina-b42c11c7": "GR"
+        "parteichef-intermetier-m-w-d-grand-hotel-kronenhof-pontresina-b42c11c7": "GR",
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728": "GR",
+        "head-of-party-intermetier-m-f-d-grand-hotel-kronenhof-pontresina": "GR"
       },
       "fr": {
         "demi-chef-de-partie-m-w-d-grand-hotel-kronenhof-pontresina-726": "GR",
-        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728": "GR"
+        "chef-de-partie-entremetier-m-w-d-grand-hotel-kronenhof-pontresina-728": "GR",
+        "head-of-party-intermetier-m-f-d-grand-hotel-kronenhof-pontresina": "GR",
+        "parteichef-intermetier-m-w-d-grand-hotel-kronenhof-pontresina": "GR"
       }
     }
   },
