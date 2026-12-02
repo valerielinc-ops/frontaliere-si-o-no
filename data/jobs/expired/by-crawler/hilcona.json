@@ -27,8 +27,8 @@
     "sourceIdentityHistory": [
       {
         "sourceIdentity": "url:https://career.bellfoodgroup.com/de/stelle/ict-system-engineer-4955",
-        "title": "Ict System Engineer",
-        "firstSeenAt": "2026-10-26T09:35:55.018Z"
+        "firstSeenAt": "2026-10-26T09:35:55.018Z",
+        "title": "Ict System Engineer"
       },
       {
         "sourceIdentity": "url:https://career.bellfoodgroup.com/de/stelle/ict-system-engineer-5452",
@@ -69,6 +69,12 @@
     "previousSlugsByLocale": {
       "it": [
         "monteur-monteurin-systemloesungen-gefluegelstalleinrichtungen-80-100-aniviva-stallservices-6143-ohmstal-hilcona-zell"
+      ],
+      "en": [
+        "monteur-monteurin-systemloesungen-gefluegelstalleinrichtungen-80-100-aniviva-stallservices-6143-ohmstal-bell-schweiz-ag"
+      ],
+      "fr": [
+        "monteur-monteurin-systemloesungen-gefluegelstalleinrichtungen-80-100-aniviva-stallservices-6143-ohmstal-bell-schweiz-ag"
       ]
     },
     "postalCode": "6144",
@@ -78,7 +84,18 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://career.bellfoodgroup.com/de/stelle/monteur-monteurin-systemloesungen-gefluegelstalleinrichtungen-80-100-aniviva-stallservices-6143-ohmstal-5415",
-    "firstSeenAt": "2026-09-25T14:51:10.409Z"
+    "firstSeenAt": "2026-09-25T14:51:10.409Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "monteur-monteurin-systemloesungen-gefluegelstalleinrichtungen-80-100-aniviva-stallservices-6143-ohmstal-hilcona-zell": "LU"
+      },
+      "en": {
+        "monteur-monteurin-systemloesungen-gefluegelstalleinrichtungen-80-100-aniviva-stallservices-6143-ohmstal-bell-schweiz-ag": "LU"
+      },
+      "fr": {
+        "monteur-monteurin-systemloesungen-gefluegelstalleinrichtungen-80-100-aniviva-stallservices-6143-ohmstal-bell-schweiz-ag": "LU"
+      }
+    }
   },
   {
     "id": "hilcona-0c177fd876f8",
@@ -127,7 +144,15 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://career.bellfoodgroup.com/de/stelle/senior-product-solution-architect-jedox-platform-5030",
-    "firstSeenAt": "2026-10-05T21:27:09.201Z"
+    "firstSeenAt": "2026-10-05T21:27:09.201Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "senior-product-solution-architect-jedox-platform-hilcona-basel": "BS"
+      },
+      "fr": {
+        "senior-product-solution-architect-jedox-platform-hilcona-basel": "BS"
+      }
+    }
   },
   {
     "id": "hilcona-45277a6e4d7e",
@@ -176,7 +201,15 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://career.bellfoodgroup.com/de/stelle/master-key-user-sap-fi-co-4483",
-    "firstSeenAt": "2026-09-01T07:23:30.911Z"
+    "firstSeenAt": "2026-09-01T07:23:30.911Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "master-key-user-sap-fi-co-hilcona-steinach": "SG"
+      },
+      "fr": {
+        "master-key-user-sap-fi-co-hilcona-steinach": "SG"
+      }
+    }
   },
   {
     "id": "hilcona-243b41279426",
@@ -652,14 +685,27 @@
       "it": {
         "vicedirettore-di-reparto-vicedirettore-di-reparto-lavorazione-100-bell-schweiz-ag-zell": "LU",
         "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-hilcona-zell": "LU",
-        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-bell-schweiz-ag-zell": "LU"
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-bell-schweiz-ag-zell": "LU",
+        "stv-capo-dipartimento-stv-capo-dipartimento-elaborazione-100-bell-schweiz-ag-zell-55928979": "LU",
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-hilcona-zell-8037c32e": "LU",
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-bell-schweiz-ag-zell-fd0287f3": "LU"
       },
       "en": {
         "deputy-head-of-department-deputy-head-of-department-processing-100-bell-schweiz-ag-zell": "LU",
-        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-bell-schweiz-ag-zell": "LU"
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-bell-schweiz-ag-zell": "LU",
+        "stv-head-of-department-stv-head-of-department-processing-100-bell-schweiz-ag-zell-3fdf4f1b": "LU",
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-bell-schweiz-ag-zell-fd0287f3": "LU",
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-hilcona-zell": "LU"
       },
       "fr": {
         "adjointe-responsable-de-division-adjointe-responsable-de-division-traitement-100-bell-schweiz-ag-zell": "LU",
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-bell-schweiz-ag-zell": "LU",
+        "stv-chef-de-departement-stv-chef-de-departement-traitement-100-bell-schweiz-ag-zell-a65f7c37": "LU",
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-bell-schweiz-ag-zell-fd0287f3": "LU",
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-hilcona-zell": "LU"
+      },
+      "de": {
+        "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-hilcona-zell-8037c32e": "LU",
         "stv-abteilungsleiterin-stv-abteilungsleiter-verarbeitung-100-bell-schweiz-ag-zell": "LU"
       }
     },
@@ -1394,13 +1440,16 @@
     "canton": "BS",
     "previousSlugCantonByLocale": {
       "it": {
-        "mitarbeiter-mitarbeiterin-warenlager-technik-hilcona-basel": "BS"
+        "mitarbeiter-mitarbeiterin-warenlager-technik-hilcona-basel": "BS",
+        "tecnologia-del-magazzino-del-personale-bell-schweiz-ag-basel": "BS"
       },
       "en": {
-        "mitarbeiter-mitarbeiterin-warenlager-technik-bell-schweiz-ag-basel": "BS"
+        "mitarbeiter-mitarbeiterin-warenlager-technik-bell-schweiz-ag-basel": "BS",
+        "staff-staff-warehouse-technology-bell-schweiz-ag-basel": "BS"
       },
       "fr": {
-        "mitarbeiter-mitarbeiterin-warenlager-technik-bell-schweiz-ag-basel": "BS"
+        "mitarbeiter-mitarbeiterin-warenlager-technik-bell-schweiz-ag-basel": "BS",
+        "technologie-des-entrepots-du-personnel-bell-schweiz-ag-basel": "BS"
       }
     }
   },
@@ -2020,20 +2069,84 @@
     "previousSlugCantonByLocale": {
       "it": {
         "lehrstelle-als-automatiker-in-efz-2027-hilcona-basel": "BS",
-        "lehre-als-automatiker-in-efz-2027-hilcona-basel": "BS"
+        "lehre-als-automatiker-in-efz-2027-hilcona-basel": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-4w2c5y": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-121da37c": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-a934dfc3": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-bfcd8adc": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-31185541": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b817db11": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-573917f9": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b5c9cb22": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-9b74d0ed": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-f716787f": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-d070fe48": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-e52a5b25": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-ff008a9c": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b70c2c32": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-f2f4e850": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-91cb3c85": "BS"
       },
       "en": {
         "lehrstelle-als-automatiker-in-efz-2027-hilcona-basel": "BS",
         "teaching-as-an-automatic-engineer-in-efz-2027-bell-schweiz-ag-basel": "BS",
-        "lehre-als-automatiker-in-efz-2027-hilcona-basel": "BS"
+        "lehre-als-automatiker-in-efz-2027-hilcona-basel": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-121da37c": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-a934dfc3": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-bfcd8adc": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-31185541": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b817db11": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-573917f9": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b5c9cb22": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-9b74d0ed": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-f716787f": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-d070fe48": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-e52a5b25": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-ff008a9c": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b70c2c32": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-f2f4e850": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-91cb3c85": "BS"
       },
       "fr": {
         "lehrstelle-als-automatiker-in-efz-2027-hilcona-basel": "BS",
         "enseignement-en-tant-qu-ingenieur-automatique-a-efz-2027-bell-schweiz-ag-basel": "BS",
-        "lehre-als-automatiker-in-efz-2027-hilcona-basel": "BS"
+        "lehre-als-automatiker-in-efz-2027-hilcona-basel": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-121da37c": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-a934dfc3": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-bfcd8adc": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-31185541": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b817db11": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-573917f9": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b5c9cb22": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-9b74d0ed": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-f716787f": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-d070fe48": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-e52a5b25": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-ff008a9c": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b70c2c32": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-f2f4e850": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-91cb3c85": "BS"
       },
       "de": {
-        "lehre-als-automatiker-in-efz-2027-hilcona-basel": "BS"
+        "lehre-als-automatiker-in-efz-2027-hilcona-basel": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-121da37c": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-a934dfc3": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-bfcd8adc": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-31185541": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b817db11": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-573917f9": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b5c9cb22": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-9b74d0ed": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-f716787f": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-d070fe48": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-e52a5b25": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-ff008a9c": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-b70c2c32": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-f2f4e850": "BS",
+        "apprendistato-come-automatiker-in-efz-2027-bell-schweiz-ag-basel-91cb3c85": "BS"
       }
     }
   },
@@ -2626,14 +2739,26 @@
     "previousSlugCantonByLocale": {
       "it": {
         "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-hilcona-oensingen": "SO",
-        "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-bell-schweiz-ag-oensingen": "SO"
+        "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-bell-schweiz-ag-oensingen": "SO",
+        "praticante-alimentare-praticante-alimentare-eba-2027-bell-schweiz-ag-basel": "SO",
+        "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-hilcona-basel": "SO",
+        "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-bell-schweiz-ag-basel": "SO",
+        "food-practitioner-food-practitioner-eba-2027-bell-schweiz-ag-oensingen": "SO",
+        "pratique-alimentaire-pratique-alimentaire-eba-2027-bell-schweiz-ag-oensingen": "SO"
       },
       "en": {
-        "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-bell-schweiz-ag-oensingen": "SO"
+        "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-bell-schweiz-ag-oensingen": "SO",
+        "food-practitioner-food-practitioner-eba-2027-bell-schweiz-ag-basel": "SO",
+        "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-bell-schweiz-ag-basel": "SO"
       },
       "fr": {
         "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-bell-schweiz-ag-oensingen": "SO",
-        "pratique-alimentaire-pratique-alimentaire-eba-2027-bell-schweiz-ag-oensingen": "SO"
+        "pratique-alimentaire-pratique-alimentaire-eba-2027-bell-schweiz-ag-oensingen": "SO",
+        "pratique-alimentaire-pratique-alimentaire-eba-2027-bell-schweiz-ag-basel": "SO",
+        "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-bell-schweiz-ag-basel": "SO"
+      },
+      "de": {
+        "lebensmittelpraktiker-lebensmittelpraktikerin-eba-2027-hilcona-basel": "SO"
       }
     }
   },
@@ -3135,14 +3260,243 @@
         "fleischfachmann-fleischfachfrau-efz-2027-hilcona-oensingen": "SO",
         "fleischfachmann-fleischfachfrau-efz-2027-bell-schweiz-ag-oensingen": "SO",
         "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen": "SO",
-        "specialiste-de-la-viande-specialiste-de-la-viande-portionnage-bell-schweiz-ag-oensingen": "SO"
+        "specialiste-de-la-viande-specialiste-de-la-viande-portionnage-bell-schweiz-ag-oensingen": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ec16701c": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-8512b7b9": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-07065dcb": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-b3b66ac0": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-347da4ef": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-5e9b5270": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-99e729fe": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-cde9fa3c": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9fd512e1": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9435e6b7": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-4f16f9eb": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3a08306f": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-a887f693": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0da8c62a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-69b089da": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-f2411aa4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-53b0d2ad": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-c7f95c71": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-634d3f60": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-7d78073d": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-6bf6f619": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ebf9f97e": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-54b9a2d3": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3885c645": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-aedb329a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-274f347a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-fc4c8735": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0efc5859": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-d90ed839": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-42c06c13": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-1864dd5d": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-5c45cedc": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0a4692cf": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-8dddad59": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ce29de94": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-10c3c585": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-45462152": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3b4ead08": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-942fa8d0": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-daa1a6aa": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-7d4666a4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9e6a2a5d": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9f06ee98": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9673c544": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-cf044d95": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-8e01513b": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0c4b3736": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-bf247a1a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-59ad26b2": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3a2ef3be": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-96d57079": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-1c88352c": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3308151e": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-d197423b": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-70890588": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-c3e1b50f": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-41809918": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-b46571b4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ccddb86f": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-f2ec1b35": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-24e7e954": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-d5fd0a4f": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-21c646f2": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-4c610f54": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-70d4c92a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-e44713d4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0e2b0ede": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-1b1d7154": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-b0d0f3cd": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-2165852a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-10423fc2": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-b93ab423": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-d1461bea": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9712a994": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-63ade0a0": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ae7d76bb": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-a7a5d9ee": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-959a1931": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-42ff0486": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-a1a7028a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-77baf947": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-69b753bf": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-e774ab3a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-969fdbc8": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-85192c7e": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-4f0ef375": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-71f5f273": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-dd74f578": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9e5bc099": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-c1ce0356": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-fd2b2087": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-a61f862f": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-7428d482": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-a542ee11": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9bb2809a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9a05978b": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-7fbf9199": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-06069113": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3a7c6729": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-05c7f017": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9d1bb8b4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-8e9d11c6": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-b378f6bb": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-e9f7b415": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-50030318": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0e949fcc": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ff928693": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-07f1e3fb": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-a1ecbf06": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-18752109": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-4a31590a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-de27da1c": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-e97d3119": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-4d4cf6dc": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-6cc7c2b5": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-bffc6c46": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-f15b4696": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0f352320": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-cb3ea994": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9d74a2cc": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-6ad31917": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-10411172": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-55a47177": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ad0469fc": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-65c26c73": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-267858b3": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-f9413ca2": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-591191a4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-64c86d8d": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-04e0bcc3": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-45e99550": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-dc09da91": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-f2c5e14b": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9fa588f4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-8454f62f": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-541f7a4c": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-999a35da": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-770ed007": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-89a684b5": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-304302c9": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-fd6558f4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ae543b93": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-b1654c27": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-573a1b91": "SO"
       },
       "en": {
-        "fleischfachmann-fleischfachfrau-efz-2027-bell-schweiz-ag-oensingen": "SO"
+        "fleischfachmann-fleischfachfrau-efz-2027-bell-schweiz-ag-oensingen": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ec16701c": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-8512b7b9": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-07065dcb": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-b3b66ac0": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-347da4ef": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-5e9b5270": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-99e729fe": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-cde9fa3c": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9fd512e1": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9435e6b7": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-4f16f9eb": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3a08306f": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-a887f693": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0da8c62a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-69b089da": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-f2411aa4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-53b0d2ad": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-c7f95c71": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-634d3f60": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-7d78073d": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-6bf6f619": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ebf9f97e": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-54b9a2d3": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3885c645": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-aedb329a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-274f347a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-fc4c8735": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0efc5859": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-d90ed839": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-42c06c13": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-1864dd5d": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-5c45cedc": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0a4692cf": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-8dddad59": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ce29de94": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-10c3c585": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-45462152": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3b4ead08": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-942fa8d0": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-daa1a6aa": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen": "SO"
       },
       "fr": {
         "fleischfachmann-fleischfachfrau-efz-2027-bell-schweiz-ag-oensingen": "SO",
-        "specialiste-de-la-viande-specialiste-de-la-viande-portionnage-bell-schweiz-ag-oensingen": "SO"
+        "specialiste-de-la-viande-specialiste-de-la-viande-portionnage-bell-schweiz-ag-oensingen": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ec16701c": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-8512b7b9": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-07065dcb": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-b3b66ac0": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-347da4ef": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-5e9b5270": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-99e729fe": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-cde9fa3c": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9fd512e1": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-9435e6b7": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-4f16f9eb": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3a08306f": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-a887f693": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0da8c62a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-69b089da": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-f2411aa4": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-53b0d2ad": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-c7f95c71": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-634d3f60": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-7d78073d": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-6bf6f619": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ebf9f97e": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-54b9a2d3": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3885c645": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-aedb329a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-274f347a": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-fc4c8735": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0efc5859": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-d90ed839": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-42c06c13": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-1864dd5d": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-5c45cedc": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-0a4692cf": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-8dddad59": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-ce29de94": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-10c3c585": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-45462152": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-3b4ead08": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-942fa8d0": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen-daa1a6aa": "SO",
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen": "SO"
+      },
+      "de": {
+        "fleischfachmann-fleischfachfrau-portionierung-bell-schweiz-ag-oensingen": "SO"
       }
     }
   },
@@ -3513,16 +3867,19 @@
     "previousSlugCantonByLocale": {
       "it": {
         "betriebsmechaniker-instandhaltungsfachmann-m-w-d-hugli-nahrmittel-ag-steinach": "SG",
-        "betriebsmechaniker-instandhaltungsfachmann-m-w-d-hilcona-steinach": "SG"
+        "betriebsmechaniker-instandhaltungsfachmann-m-w-d-hilcona-steinach": "SG",
+        "tecnico-di-manutenzione-e-riparazioni-hugli-nahrmittel-ag-steinach": "SG"
       },
       "en": {
-        "betriebsmechaniker-instandhaltungsfachmann-m-w-d-hugli-nahrmittel-ag-steinach": "SG"
+        "betriebsmechaniker-instandhaltungsfachmann-m-w-d-hugli-nahrmittel-ag-steinach": "SG",
+        "maintenance-and-repair-technician-hugli-nahrmittel-ag-steinach": "SG"
       },
       "de": {
         "betriebsmechaniker-instandhaltungsfachmann-m-w-d-hugli-nahrmittel-ag-steinach": "SG"
       },
       "fr": {
-        "betriebsmechaniker-instandhaltungsfachmann-m-w-d-hugli-nahrmittel-ag-steinach": "SG"
+        "betriebsmechaniker-instandhaltungsfachmann-m-w-d-hugli-nahrmittel-ag-steinach": "SG",
+        "technicien-de-maintenance-et-de-reparation-hugli-nahrmittel-ag-steinach": "SG"
       }
     }
   },
@@ -6626,13 +6983,16 @@
     "canton": "GR",
     "previousSlugCantonByLocale": {
       "it": {
-        "betriebsmechaniker-betriebsmechanikerin-hilcona-landquart": "GR"
+        "betriebsmechaniker-betriebsmechanikerin-hilcona-landquart": "GR",
+        "meccanica-operativa-hilcona-ag-landquart": "GR"
       },
       "en": {
-        "betriebsmechaniker-betriebsmechanikerin-hilcona-landquart": "GR"
+        "betriebsmechaniker-betriebsmechanikerin-hilcona-landquart": "GR",
+        "operational-mechanic-hilcona-ag-landquart": "GR"
       },
       "fr": {
-        "betriebsmechaniker-betriebsmechanikerin-hilcona-landquart": "GR"
+        "betriebsmechaniker-betriebsmechanikerin-hilcona-landquart": "GR",
+        "mecanicien-operationnel-hilcona-ag-landquart": "GR"
       }
     }
   },
@@ -15109,6 +15469,9 @@
     "salaryMin": 72000,
     "salaryMax": 97000,
     "salaryCurrency": "CHF",
-    "salaryPeriod": "YEAR"
+    "salaryPeriod": "YEAR",
+    "previousSlugsByLocale": {
+      "it": []
+    }
   }
 ]
