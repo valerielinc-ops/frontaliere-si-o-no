@@ -1,19 +1,62 @@
 {
   "key": "rado",
   "label": "rado",
-  "generatedAt": "2026-11-28T21:46:03.060Z",
-  "total": 3,
+  "generatedAt": "2026-12-02T15:09:41.802Z",
+  "total": 4,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 367646,
-  "avgDurationMs": 367646,
+  "durationMs": 421274,
+  "avgDurationMs": 421274,
   "durationHistory": [
-    367646
+    421274
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "id": "company-7ud9cx",
+      "slug": "global-paid-social-specialista-rado-watch-co-ltd-lengnau-be-7ud9cx",
+      "company": "Rado Watch Co. Ltd.",
+      "title": "Global Paid Social Specialist",
+      "location": "Lengnau BE",
+      "canton": "BE",
+      "category": "health",
+      "contract": "full-time",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://swatchgroup.com/en/job/35071",
+      "applyUrl": "https://swatchgroup.com/en/job/35071",
+      "source": "Company Careers Crawler",
+      "companyKey": "rado",
+      "companyDomain": "swatchgroup.com",
+      "crawledAt": "2026-12-02T15:08:47.675Z",
+      "firstSeenAt": "2026-12-02T15:08:47.675Z",
+      "needsRetranslation": true,
+      "sourceLang": "en",
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "employmentType": "FULL_TIME",
+      "postalCode": "3001",
+      "addressLocality": "Lengnau BE",
+      "addressRegion": "BE",
+      "streetAddress": "Lengnau BE",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T15:08:47.675Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 90,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 21,
+        "translation": 21,
+        "completeness": 23
+      }
+    }
+  ],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
@@ -51,6 +94,7 @@
       "validThrough": "2026-12-28T21:44:24.466Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.swatchgroup.com/en/job/34621",
+      "crawlerMissStreak": 1,
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -93,6 +137,7 @@
       "validThrough": "2026-12-28T21:44:24.466Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.swatchgroup.com/de/job/34601",
+      "crawlerMissStreak": 1,
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -135,6 +180,7 @@
       "validThrough": "2026-12-28T21:44:24.466Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.swatchgroup.com/de/job/34596",
+      "crawlerMissStreak": 1,
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -144,5 +190,5 @@
       }
     }
   ],
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
 }

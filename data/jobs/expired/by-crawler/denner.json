@@ -871,6 +871,15 @@
       "vendeur-euse-denner-amriswil",
       "vendeur-euse-denner-kreuzlingen-9f747b",
       "vendeur-euse-denner-ag-interlaken",
+      "verkaufer-in-denner-altdorf-ur",
+      "verkaufer-in-denner-aarburg",
+      "verkaufer-in-denner-stans",
+      "commesso-a-denner-altdorf-ur",
+      "venditore-denner-aarburg",
+      "salesperson-denner-altdorf-ur",
+      "shop-assistant-denner-aarburg",
+      "vendeur-euse-denner-altdorf-ur",
+      "vendeur-denner-aarburg",
       "verkaufer-in-denner",
       "venditore-denner-ag-thun",
       "verkaufer-in-denner-ag-thun",
@@ -881,16 +890,7 @@
       "seller-denner-ag-ibach",
       "verkaufer-in-denner-ibach",
       "salesperson-denner-ibach",
-      "vendeur-denner-ag-ibach",
-      "verkaufer-in-denner-altdorf-ur",
-      "verkaufer-in-denner-aarburg",
-      "verkaufer-in-denner-stans",
-      "commesso-a-denner-altdorf-ur",
-      "venditore-denner-aarburg",
-      "salesperson-denner-altdorf-ur",
-      "shop-assistant-denner-aarburg",
-      "vendeur-euse-denner-altdorf-ur",
-      "vendeur-denner-aarburg"
+      "vendeur-denner-ag-ibach"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -3246,6 +3246,10 @@
       "responsable-adjoint-e-de-filiale-denner-uster",
       "responsable-adjoint-e-de-filiale-denner-amriswil",
       "responsable-adjoint-e-de-filiale-denner-embrach",
+      "vice-responsabile-di-filiale-denner-cham-e95ffcd0ef",
+      "stv-filialleiter-in-denner-cham-b334ddb645",
+      "deputy-branch-manager-denner-cham",
+      "responsable-adjoint-e-de-filiale-denner-cham",
       "vice-direttore-di-filiale-denner-ag-schaffhausen-8cfca5",
       "stv-filialleiter-in-denner-7a7471c6",
       "stv-filialleiter-in-denner-10e17b43",
@@ -3306,11 +3310,7 @@
       "gestore-ramo-denner-einsiedeln",
       "directeur-de-succursale-stv-denner-ag-rothenburg",
       "directeur-de-succursale-stv-denner-ag-einsiedeln",
-      "stv-filialleiter-in-denner",
-      "vice-responsabile-di-filiale-denner-cham-e95ffcd0ef",
-      "stv-filialleiter-in-denner-cham-b334ddb645",
-      "deputy-branch-manager-denner-cham",
-      "responsable-adjoint-e-de-filiale-denner-cham"
+      "stv-filialleiter-in-denner"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3663,6 +3663,7 @@
         "stv-filialleiter-in-denner-greifensee",
         "stv-filialleiter-in-denner-embrach",
         "stv-filialleiter-in-denner-hochdorf",
+        "stv-filialleiter-in-denner-21eff75c",
         "stv-filialleiter-in-denner-ag-schaffhausen-w85cd4",
         "stv-filialleiter-in-denner-ag-richterswil-xb78n5",
         "stv-filialleiter-in-denner-abadc262",
@@ -4871,6 +4872,10 @@
       "vendeur-eusea-l-heure-denner-rorschach",
       "vendeur-euse-a-l-heure-denner-pfaffikon-zh",
       "verkaufer-in-im-stundenlohn-denner-5",
+      "addetto-a-alle-vendite-con-retribuzione-oraria-denner-luzern",
+      "salesperson-paid-by-the-hour-denner-luzern",
+      "verkaufer-in-im-stundenlohn-denner-27",
+      "vendeur-euse-paye-e-a-l-heure-denner-luzern",
       "verkaufer-in-im-stundenlohn-denner-emmenbrucke",
       "verkaufer-in-im-stundenlohn-denner-st-gallen",
       "hourly-wage-salesperson-denner-st-gallen",
@@ -4898,11 +4903,7 @@
       "seller-in-retribuzione-oraria-denner-reinach-ag",
       "seller-in-the-hourly-wage-denner-ag-reinach-ag",
       "vendeur-dans-le-salaire-horaire-denner-ag-reinach-ag",
-      "verkaufer-in-im-stundenlohn-denner",
-      "addetto-a-alle-vendite-con-retribuzione-oraria-denner-luzern",
-      "salesperson-paid-by-the-hour-denner-luzern",
-      "verkaufer-in-im-stundenlohn-denner-27",
-      "vendeur-euse-paye-e-a-l-heure-denner-luzern"
+      "verkaufer-in-im-stundenlohn-denner"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5251,6 +5252,7 @@
         "verkaufer-in-im-stundenlohn-denner-8",
         "verkaufer-in-im-stundenlohn-denner-emmenbrucke-05c79160a6",
         "verkaufer-in-im-stundenlohn-denner-27",
+        "verkaufer-in-im-stundenlohn-denner-97ab7a9a",
         "verkaufer-in-im-stundenlohn-denner-st-gallen-bcenat",
         "verkaufer-in-im-stundenlohn-denner-ag-schaffhausen-nvm3cg",
         "verkaufer-in-im-stundenlohn-denner-32d9dadb",
@@ -15657,6 +15659,7 @@
         "verkaufer-in-denner-basel-j9jhrv-ea5e2086",
         "seller-denner-ag-basel-66c0e2",
         "verkaufer-in-denner-ag-basel-j9jhrv",
+        "vendeur-denner-ag-basel-66c0e2-96a134a1",
         "seller-denner-ag-basel-25bcd4",
         "vendeur-denner-ag-basel-25bcd4",
         "seller-denner-ag-basel-129873",
@@ -95244,10 +95247,10 @@
       "verkaufer-in-denner-d2797c61-b577742a",
       "verkaufer-in-denner-5a006146-f92a17df",
       "verkaufer-in-denner-0b86d665-d03fc0a7",
+      "verkaufer-in-denner-67c46097",
       "verkaufer-in-denner-0b86d665",
       "verkaufer-in-denner-d2797c61",
-      "verkaufer-in-denner-5a006146",
-      "verkaufer-in-denner-67c46097"
+      "verkaufer-in-denner-5a006146"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -242035,6 +242038,7 @@
         "vendeur-denner-ag-zurich-1ed56c",
         "vendeur-denner-ag-pfungen",
         "verkaufer-in-denner-zug-31546bf4-d378b78f",
+        "verkaufer-in-denner-0d02f092-94cd3fd8",
         "verkaufer-in-denner-0d02f092"
       ]
     },
@@ -266924,6 +266928,7 @@
         "assistant-dans-la-gestion-des-succursales-denner-ag-embrach-26c4d88c",
         "assistent-in-filialleitung-denner-ag-embrach-044c0d28",
         "assistant-dans-la-gestion-des-succursales-denner-ag-embrach-10dbf5dd",
+        "assistant-in-branch-management-denner-ag-embrach-cd0db476",
         "assistent-in-filialleitung-denner-ag-embrach-tj2ohv-8404348c",
         "assistent-in-filialleitung-denner-ag-adliswil-9l4c73",
         "assistant-dans-la-gestion-des-succursales-denner-ag-adliswil",
@@ -266998,6 +267003,7 @@
         "assistant-in-branch-management-denner-ag-embrach-e325598e",
         "assistent-in-filialleitung-denner-ag-embrach-044c0d28",
         "assistant-in-branch-management-denner-ag-embrach-294bb2a6",
+        "assistant-dans-la-gestion-des-succursales-denner-ag-embrach-b7960131",
         "assistent-in-filialleitung-denner-ag-embrach-tj2ohv-8404348c",
         "assistent-in-filialleitung-denner-ag-adliswil-9l4c73",
         "assistant-dans-la-gestion-des-succursales-denner-ag-embrach-10dbf5dd",
@@ -285129,6 +285135,8 @@
       "assistent-in-filialleitung-denner-876cz7-7cbc9a24-82380c21",
       "assistant-in-branch-management-denner-ag-embrach-294bb2a6-021bc1b3-13792c3e",
       "assistant-dans-la-gestion-des-succursales-denner-ag-embrach-10dbf5dd-ca969ed7-36ff32c0",
+      "assistent-in-filialleitung-denner-fislqo-502abbca",
+      "assistent-in-filialleitung-denner-pao8ac-45d83e0e",
       "assistent-in-filialleitung-denner-3-41f95d6f",
       "assistent-in-filialleitung-denner-fislqo",
       "assistent-in-filialleitung-denner-pao8ac",
@@ -285180,9 +285188,7 @@
       "assistent-in-filialleitung-denner-llez8j-344d443d",
       "assistant-dans-la-gestion-des-succursales-denner-ag-embrach-e362ca11",
       "assistant-in-branch-management-denner-ag-embrach-294bb2a6-021bc1b3",
-      "assistant-dans-la-gestion-des-succursales-denner-ag-embrach-10dbf5dd-ca969ed7",
-      "assistent-in-filialleitung-denner-fislqo-502abbca",
-      "assistent-in-filialleitung-denner-pao8ac-45d83e0e"
+      "assistant-dans-la-gestion-des-succursales-denner-ag-embrach-10dbf5dd-ca969ed7"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -285509,6 +285515,7 @@
         "assistent-in-filialleitung-denner-rotkreuz",
         "assistent-in-filialleitung-denner-ag-embrach-05l66t",
         "assistent-in-filialleitung-denner-pao8ac",
+        "assistent-in-filialleitung-denner-embrach-6e31f126",
         "assistent-in-filialleitung-denner-3-41f95d6f",
         "assistent-in-filialleitung-denner-schlieren-7d1e9953",
         "assistent-in-filialleitung-denner-langenthal-eee34196",
@@ -313446,6 +313453,8 @@
       "verkaufer-in-denner-kkrjpb-3448bde0-0836db82",
       "seller-denner-ag-wettingen-10e9eff1-5676983c",
       "vendeur-denner-ag-wettingen-0395948a-770c4c82",
+      "verkaufer-in-denner-568afb0b-ec57e573",
+      "verkaufer-in-denner-568afb0b-c1ca990f",
       "verkaufer-in-denner-568afb0b",
       "verkaufer-in-denner-a8fe0e66",
       "verkaufer-in-denner-rapperswil-sg-b8ba8e5f",
@@ -313655,9 +313664,7 @@
       "verkaufer-in-denner-0cedob",
       "verkaufer-in-denner-2d59lb-8a92bb5b",
       "verkaufer-in-denner-6a68q6-20bf759a",
-      "verkaufer-in-denner-bcu0pc-5c6bbeb1",
-      "verkaufer-in-denner-568afb0b-ec57e573",
-      "verkaufer-in-denner-568afb0b-c1ca990f"
+      "verkaufer-in-denner-bcu0pc-5c6bbeb1"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -330960,6 +330967,9 @@
       "seller-denner-ag-wettingen-4b56374f-b03e7169",
       "verkaufer-in-denner-baar-8825054e-a503d019",
       "vendeur-denner-ag-wettingen-fd207a61-f478c9fa",
+      "verkaufer-in-denner-f31cdc9b-7717e78f",
+      "verkaufer-in-denner-f31cdc9b-5c9b0b90",
+      "verkaufer-in-denner-f31cdc9b-1fb180e1",
       "verkaufer-in-denner-f31cdc9b",
       "verkaufer-in-denner-zug-ff4749d9",
       "verkaufer-in-denner-c1e70844",
@@ -331164,10 +331174,7 @@
       "verkaufer-in-denner-tn5668-a7a32eaa",
       "verkaufer-in-denner-usapjx-7ec232aa",
       "verkaufer-in-denner-2d59lb-0908d299",
-      "vendeur-denner-ag-wettingen-0395948a",
-      "verkaufer-in-denner-f31cdc9b-7717e78f",
-      "verkaufer-in-denner-f31cdc9b-5c9b0b90",
-      "verkaufer-in-denner-f31cdc9b-1fb180e1"
+      "vendeur-denner-ag-wettingen-0395948a"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -368592,6 +368599,8 @@
       "verkaufer-in-denner-2-11c8c116-2b31edad",
       "verkaufer-in-denner-b8aaefe6-9e8b5474",
       "verkaufer-in-denner-e4dc9568-3b9001f3",
+      "verkaufer-in-denner-568afb0b-d36401a1",
+      "verkaufer-in-denner-568afb0b-ec57e573",
       "verkaufer-in-denner-568afb0b",
       "verkaufer-in-denner-f81ac045",
       "verkaufer-in-denner-f7ac72a1",
@@ -368601,9 +368610,7 @@
       "verkaufer-in-denner-37e935e2",
       "verkaufer-in-denner-d9f3c38c",
       "verkaufer-in-denner-b5031e6d",
-      "verkaufer-in-denner-therwil-69d57588",
-      "verkaufer-in-denner-568afb0b-d36401a1",
-      "verkaufer-in-denner-568afb0b-ec57e573"
+      "verkaufer-in-denner-therwil-69d57588"
     ]
   },
   {
@@ -373386,6 +373393,7 @@
         "verkaufer-in-denner-5-a6203933-b638e0fc",
         "verkaufer-in-denner-4e6648bf-4ca2eba4",
         "verkaufer-in-denner-5-a6203933",
+        "verkaufer-in-denner-thun-bd96f9e9",
         "verkaufer-in-denner-thun",
         "verkaufer-in-denner-4e6648bf"
       ],
@@ -373395,6 +373403,7 @@
         "verkaufer-in-denner-5-a6203933-b638e0fc",
         "verkaufer-in-denner-9965e871-91ee4077",
         "verkaufer-in-denner-5-a6203933",
+        "verkaufer-in-denner-thun-bd96f9e9",
         "verkaufer-in-denner-9965e871"
       ],
       "fr": [
@@ -373403,6 +373412,7 @@
         "verkaufer-in-denner-5-a6203933-b638e0fc",
         "verkaufer-in-denner-4e6648bf-4ca2eba4",
         "verkaufer-in-denner-5-a6203933",
+        "verkaufer-in-denner-thun-bd96f9e9",
         "verkaufer-in-denner-4e6648bf"
       ]
     },
@@ -452946,7 +452956,8 @@
         "verkaufer-in-im-stundenlohn-denner-9db1311e",
         "vendeur-dans-le-salaire-horaire-denner-glis",
         "verkaufer-in-im-stundenlohn-denner-2-15650fa5",
-        "verkaufer-in-im-stundenlohn-denner-7-e6a43b32"
+        "verkaufer-in-im-stundenlohn-denner-7-e6a43b32",
+        "verkaufer-in-im-stundenlohn-denner-glis-9040ff0e"
       ]
     },
     "postalCode": "3902",
@@ -496258,6 +496269,7 @@
         "verkaufer-in-im-stundenlohn-denner-5dda067d-bf6d217e",
         "verkaufer-in-im-stundenlohn-denner-731c0903",
         "verkaufer-in-im-stundenlohn-denner-f686ada2-8bc45125",
+        "verkaufer-in-im-stundenlohn-denner-uetendorf-cd89be8d",
         "verkaufer-in-im-stundenlohn-denner-5dda067d",
         "verkaufer-in-im-stundenlohn-denner-uetendorf"
       ],
@@ -496268,7 +496280,8 @@
         "verkaufer-in-im-stundenlohn-denner-81d46a38",
         "verkaufer-in-im-stundenlohn-denner-9b5179d6",
         "verkaufer-in-im-stundenlohn-denner-f686ada2-d5c3f506",
-        "verkaufer-in-im-stundenlohn-denner-5dda067d-24a46f97"
+        "verkaufer-in-im-stundenlohn-denner-5dda067d-24a46f97",
+        "verkaufer-in-im-stundenlohn-denner-uetendorf-cd89be8d"
       ],
       "fr": [
         "verkaufer-in-im-stundenlohn-denner-2-fbc3401a",
@@ -496283,6 +496296,7 @@
         "verkaufer-in-im-stundenlohn-denner-5dda067d-bf6d217e",
         "verkaufer-in-im-stundenlohn-denner-731c0903",
         "verkaufer-in-im-stundenlohn-denner-f686ada2-8bc45125",
+        "verkaufer-in-im-stundenlohn-denner-uetendorf-cd89be8d",
         "verkaufer-in-im-stundenlohn-denner-5dda067d"
       ]
     },
