@@ -68,6 +68,7 @@ import {
 import { assertJsonListShape } from './lib/assert-json-list-shape.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
+import { officialLocalityPostalCode, resolveSwissLocalityCanton } from './lib/swiss-locality-directory.mjs';
 import { inferCantonFromJobEvidence } from './lib/canton-evidence.mjs';
 import { exitCrawlerOnError, fetchHtml } from './lib/crawler-template.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
@@ -279,7 +280,11 @@ export function inferLidlCanton(fields) {
   if (exactCandidates) {
     return exactCandidates.size === 1 ? [...exactCandidates][0] : '';
   }
-  return '';
+  // Delivery localities absent from BFS need an exact official name and CAP.
+  const postalCanton = postalCode && resolveSwissLocalityCanton(city, { postalCode });
+  return postalCanton && officialLocalityPostalCode(city, postalCanton) === postalCode
+    ? postalCanton
+    : '';
 }
 
 function normalizeLidlContract(raw = '') {
