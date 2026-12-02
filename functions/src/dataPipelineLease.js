@@ -3,11 +3,15 @@ import { LOOP_CLOCK_CORPUS_REPOSITORY } from './loopClockTable.js';
 
 const LEASE_AUDIENCE = 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/claimDataPipelineLease';
 const WORKFLOW_PREFIX = `${LOOP_CLOCK_CORPUS_REPOSITORY}/.github/workflows/`;
-const MAIN_SUFFIX = '@refs/heads/main';
+const MAIN_REF = 'refs/heads/main';
+const GENERATION_REF_PREFIX = 'refs/heads/crawler-generation-shadow-';
+const CORPUS_REPOSITORY_ID = '1478953271';
+const CORPUS_OWNER_ID = '363408394';
 
 const LEASE_DOCUMENT = 'ci_leases/jobs-data-pipeline';
 const LEASE_DURATION_MS = 60 * 60 * 1000;
 const GROUP_LEASE_DURATION_MS = 6 * LEASE_DURATION_MS;
+const GENERATION_GROUP_WORKFLOW = /^crawler-group-(0[1-9]|1[0-9]|2[0-5])\.yml$/u;
 const GROUP_WORKFLOW = /^crawler-group-(0[1-9]|[1-9]\d)\.yml$/u;
 
 function asIsoString(value) {
@@ -89,9 +93,23 @@ export async function transactDataPipelineLease(db, action, { repository, workfl
   });
 }
 
-function isCrawlerWorkflowRef(ref) {
-  return typeof ref === 'string' && ref.startsWith(WORKFLOW_PREFIX) && ref.endsWith(MAIN_SUFFIX)
-    && GROUP_WORKFLOW.test(ref.slice(WORKFLOW_PREFIX.length, -MAIN_SUFFIX.length));
+function isCrawlerLeaseRef(claims) {
+  if (claims.ref === MAIN_REF) return true;
+  // Repository rules reserve shadow ref creation/deletion to Consolato and
+  // prohibit updates. Match the dispatcher token grammar in the Functions bundle.
+  return claims.repository_id === CORPUS_REPOSITORY_ID
+    && claims.repository_owner_id === CORPUS_OWNER_ID
+    && claims.ref.startsWith(GENERATION_REF_PREFIX)
+    && /^[1-9][0-9]*-[1-9][0-9]*$/u.test(claims.ref.slice(GENERATION_REF_PREFIX.length));
+}
+
+function isCrawlerWorkflowRef(workflowRef, ref) {
+  const suffix = `@${ref}`;
+  if (typeof workflowRef !== 'string' || !workflowRef.startsWith(WORKFLOW_PREFIX) || !workflowRef.endsWith(suffix)) {
+    return false;
+  }
+  const workflow = workflowRef.slice(WORKFLOW_PREFIX.length, -suffix.length);
+  return (ref === MAIN_REF ? GROUP_WORKFLOW : GENERATION_GROUP_WORKFLOW).test(workflow);
 }
 
 export async function handleDataPipelineLease(req, res, getDb) {
@@ -110,6 +128,7 @@ export async function handleDataPipelineLease(req, res, getDb) {
   const claims = await verifyGithubActionsIdToken(token, {
     audience: LEASE_AUDIENCE,
     allowedWorkflowRef: isCrawlerWorkflowRef,
+    allowedRef: isCrawlerLeaseRef,
   });
   if (!claims || !/^\d{1,8}$/u.test(String(claims.run_attempt ?? ''))) {
     res.status(401).json({ ok: false, reason: 'unauthorized' });
@@ -129,7 +148,7 @@ export async function handleDataPipelineLease(req, res, getDb) {
   try {
     const result = await transactDataPipelineLease(getDb(), action, {
       repository: claims.repository,
-      workflow: claims.workflow_ref.slice(WORKFLOW_PREFIX.length, -MAIN_SUFFIX.length),
+      workflow: claims.workflow_ref.slice(WORKFLOW_PREFIX.length, -claims.ref.length - 1),
       runId: String(claims.run_id),
       runAttempt: String(claims.run_attempt),
     }, Date.now(), scope);
