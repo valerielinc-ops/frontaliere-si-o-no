@@ -8,7 +8,6 @@ on:
       - 'scripts/ci/sync-loop-clock-to-corpus.sh'
       - '.github/workflows/sync-loop-clock-to-corpus.yml'
       - 'functions/src/loopClockTable.js'
-      - '.github/workflows/issue-triage.yml'
   schedule:
     - cron: '47 */6 * * *'
   workflow_dispatch:
