@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T03:15:43.269Z",
+  "generatedAt": "2026-12-02T04:08:46.815Z",
   "totalEvents": 19272,
   "events": [
     {
@@ -514761,7 +514761,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Chur; cantone: GR; categoria: Event; data: 2026-11-28. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Chur; cantone: GR; categoria: Event; data: 2026-11-28. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Chur; canton: GR; category: Event; date: 2026-11-28. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Chur; kanton: GR; kategorie: Event; datum: 2026-11-28. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Chur; canton: GR; catégorie: Event; date: 2026-11-28. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:61b7ee89b412408bad19a516f7ae07b8",
@@ -561808,7 +561816,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La Filarmonica di Riva San Vitale presenta un appuntamento musicale di gala. L’evento si svolge alle Scuole Medie, nel comune di Riva San Vitale, nel Mendrisiotto.",
+      "descriptionByLocale": {
+        "it": "La Filarmonica di Riva San Vitale presenta un appuntamento musicale di gala. L’evento si svolge alle Scuole Medie, nel comune di Riva San Vitale, nel Mendrisiotto.",
+        "en": "The Philharmonic of Riva San Vitale presents a gala music event. It takes place at Scuole Medie in Riva San Vitale, in the Mendrisiotto region.",
+        "de": "Die Philharmonie von Riva San Vitale gestaltet einen musikalischen Galaabend. Die Veranstaltung findet in der Scuole Medie in Riva San Vitale im Mendrisiotto statt.",
+        "fr": "La Philharmonie de Riva San Vitale propose une soirée musicale de gala. L’événement se déroule aux Scuole Medie, à Riva San Vitale, dans la région du Mendrisiotto."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "tio-agenda:64789",
@@ -632981,7 +632997,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Ginevra, La Comédie organizza un mercato dedicato alle creazioni artigianali e artistiche. Vi partecipano artigiani e artisti della regione.",
+      "descriptionByLocale": {
+        "it": "A Ginevra, La Comédie organizza un mercato dedicato alle creazioni artigianali e artistiche. Vi partecipano artigiani e artisti della regione.",
+        "en": "La Comédie is organizing a market in Geneva focused on artisanal and artistic work. The event brings together craftspeople and artists from the region.",
+        "de": "In Genf veranstaltet La Comédie einen Markt für handwerkliche und künstlerische Arbeiten. Beteiligt sind Kunsthandwerkerinnen und Kunsthandwerker sowie Künstlerinnen und Künstler aus der Region.",
+        "fr": "À Genève, La Comédie organise un marché consacré aux créations artisanales et artistiques. L’événement réunit des artisan·es et des artistes de la région."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Atsfibc",
@@ -666341,7 +666365,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Alla Obere Mühle di Dübendorf, un blocco di ghiaccio viene lavorato davanti al pubblico per ottenere una scultura. L’intaglio usa motosega e scalpello, mentre l’opera è destinata a sciogliersi con il tempo.",
+      "descriptionByLocale": {
+        "it": "Alla Obere Mühle di Dübendorf, un blocco di ghiaccio viene lavorato davanti al pubblico per ottenere una scultura. L’intaglio usa motosega e scalpello, mentre l’opera è destinata a sciogliersi con il tempo.",
+        "en": "At Obere Mühle in Dübendorf, an ice block is carved in front of an audience into a sculptural form. The work uses a chainsaw and chisel, and the finished piece will gradually melt.",
+        "de": "Die Obere Mühle in Dübendorf zeigt eine Bildhauerei an einem Eisblock, bei der eine Skulptur entsteht. Dabei formen Motorsäge und Meißel das Eis; das Werk verschwindet später durch Schmelzen.",
+        "fr": "À l’Obere Mühle, à Dübendorf, un bloc de glace est sculpté devant le public pour en faire une forme artistique. La démonstration fait appel à une tronçonneuse et à un ciseau, et la sculpture fond ensuite peu à peu."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AxqWuwe",
@@ -704012,7 +704044,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro presenta percorsi formativi sull’intelligenza artificiale, dai contenuti introduttivi agli approfondimenti specialistici. Illustra argomenti, requisiti e obiettivi didattici, lasciando spazio alle domande e alla valutazione delle opzioni in base alle conoscenze e agli scopi personali o professionali.",
+      "descriptionByLocale": {
+        "it": "L’incontro presenta percorsi formativi sull’intelligenza artificiale, dai contenuti introduttivi agli approfondimenti specialistici. Illustra argomenti, requisiti e obiettivi didattici, lasciando spazio alle domande e alla valutazione delle opzioni in base alle conoscenze e agli scopi personali o professionali.",
+        "en": "The session outlines training options in artificial intelligence, from introductory study to more focused specializations. It describes course topics, prerequisites and learning aims, and gives attendees an opportunity to ask questions and consider which option suits their knowledge and goals.",
+        "de": "Die Veranstaltung gibt Einblick in Lernangebote zur künstlichen Intelligenz, von Grundlagen bis zu vertiefenden Schwerpunkten. Sie behandelt Themen, Voraussetzungen und Lernziele und bietet Gelegenheit, Fragen zu klären sowie Optionen passend zu Kenntnisstand und Vorhaben einzuordnen.",
+        "fr": "Cette séance présente des formations consacrées à l’intelligence artificielle, des bases aux approfondissements spécialisés. Elle précise les thèmes, les prérequis et les objectifs pédagogiques, tout en permettant de poser des questions et d’examiner les options selon son expérience et ses objectifs."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AHsikmL",
