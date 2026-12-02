@@ -60,6 +60,7 @@ const HOUR = 3_600_000;
 const NOW = Date.now();
 const SCRIPT = path.resolve('scripts/ci/codex-auth-rotate.mjs');
 const SOURCE = 'valerielinc-ops/frontaliere-si-o-no';
+const CONSOLATO = 'consolatoliechtenstein-art/frontaliere-articles';
 const ARTICLES = 'nanakokyobashi-rgb/frontaliere-articles';
 const DIGEST_A = 'a'.repeat(64);
 const DIGEST_B = 'b'.repeat(64);
@@ -255,8 +256,8 @@ describe('masking', () => {
 
 describe('lista target e token di scrittura', () => {
   it('default: entrambi i repo, sorgente per primo', () => {
-    expect(parseTargets('', { sourceRepo: SOURCE })).toEqual({ targets: [SOURCE, ARTICLES], errors: [] });
-    expect([...DEFAULT_TARGETS]).toEqual([SOURCE, ARTICLES]);
+    expect(parseTargets('', { sourceRepo: SOURCE })).toEqual({ targets: [SOURCE, CONSOLATO], errors: [] });
+    expect([...DEFAULT_TARGETS]).toEqual([SOURCE, CONSOLATO]);
   });
 
   it('accetta spazi, virgole e a-capo, deduplica e rimette il sorgente in testa', () => {
@@ -571,7 +572,7 @@ describe('comandi refresh + write', () => {
       RUNNER_TEMP: dir,
       GITHUB_OUTPUT: path.join(dir, 'out.txt'),
       CODEX_AUTH_ROTATE_SOURCE_REPO: SOURCE,
-      CODEX_AUTH_ROTATE_TARGETS: DEFAULT_TARGETS.join(' '),
+      CODEX_AUTH_ROTATE_TARGETS: [SOURCE, ARTICLES].join(' '),
       CODEX_AUTH_ROTATE_ACTION: 'refresh',
     };
     const refresh = runCommand('refresh', {
@@ -946,15 +947,11 @@ describe('workflow codex-auth-rotate.yml', () => {
     expect(JSON.stringify(jobSteps('plan'))).not.toContain('write-remote-config');
   });
 
-  it('ogni owner dei target di default riceve il suo token di scrittura', () => {
-    const [source, ...others] = DEFAULT_TARGETS;
-    const sourceOwner = source.split('/')[0];
+  it('usa il secret del writer per Valerie e Remote Config server per Consolato', () => {
     for (const id of ['preflight', 'write']) {
       const env = jobSteps('rotate').find((step) => step.id === id)!.env!;
-      for (const target of [source, ...others]) {
-        const name = writerTokenEnvName(target.split('/')[0], sourceOwner);
-        expect(env[name], `${id}:${name}`).toBe(`\${{ secrets.${name} }}`);
-      }
+      expect(env.CODEX_SECRET_WRITER_TOKEN).toBe('${{ secrets.CODEX_SECRET_WRITER_TOKEN }}');
+      expect(env.FIREBASE_SERVICE_ACCOUNT_JSON).toBe('${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}');
     }
     expect(WORKFLOW.env.CODEX_AUTH_ROTATE_TARGETS).toContain(`'${DEFAULT_TARGETS.join(' ')}'`);
     expect(WORKFLOW.env.CODEX_AUTH_ROTATE_SOURCE_REPO).toBe('${{ github.repository }}');

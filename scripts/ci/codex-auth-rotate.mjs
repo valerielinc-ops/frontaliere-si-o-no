@@ -105,9 +105,10 @@ export const DEFAULT_POLICY = Object.freeze({ marginHours: 48, maxAgeHours: 96, 
 export const SECRET_NAME = 'CODEX_AUTH_JSON';
 /** Parametro Remote Config letto da functions/src/codexFallback.js. */
 export const REMOTE_CONFIG_PARAM = 'CODEX_AUTH_JSON';
+const CONSOLATO_TARGET = 'consolatoliechtenstein-art/frontaliere-articles';
 export const DEFAULT_TARGETS = Object.freeze([
   'valerielinc-ops/frontaliere-si-o-no',
-  'nanakokyobashi-rgb/frontaliere-articles',
+  CONSOLATO_TARGET,
 ]);
 export const DEFAULT_WRITER_TOKEN_ENV = 'CODEX_SECRET_WRITER_TOKEN';
 /** Esattamente CODEX_AUTH_ALERT_TITLE di codex-auth-recovery.yml: stesso alert deduplicato. */
@@ -1066,8 +1067,6 @@ async function commandRehearse() {
   }
   out(`Offline rehearsal passed: codex-cli ${CODEX_CLI_VERSION} app-server account/read{refreshToken} performed exactly one documented refresh and persisted a valid auth.json (${outbound} outbound connection attempt(s) refused by the sink).`);
 }
-
-const CONSOLATO_TARGET = 'consolatoliechtenstein-art/frontaliere-articles';
 
 async function rotationWriter(target) {
   if (target.toLowerCase() !== CONSOLATO_TARGET) {
