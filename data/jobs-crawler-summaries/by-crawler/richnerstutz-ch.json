@@ -1,7 +1,7 @@
 {
   "key": "richnerstutz-ch",
   "label": "Richnerstutz AG",
-  "generatedAt": "2026-11-28T22:05:24.935Z",
+  "generatedAt": "2026-12-02T15:30:15.234Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -17,10 +17,10 @@
   "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 69966,
-  "avgDurationMs": 69966,
+  "durationMs": 19027,
+  "avgDurationMs": 19027,
   "durationHistory": [
-    69966
+    19027
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -36,7 +36,7 @@
       "url": "https://richnerstutz.ch/jobs/schnupperlehre-richnerstutz",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T22:03:55.395Z",
+      "crawledAt": "2026-12-02T15:29:27.983Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -73,7 +73,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T22:03:55.395Z",
+      "validThrough": "2027-02-25T15:29:27.983Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -95,7 +95,7 @@
       "url": "https://richnerstutz.ch/jobs/monteur",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T22:03:55.394Z",
+      "crawledAt": "2026-12-02T15:29:27.982Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -132,7 +132,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T22:03:55.394Z",
+      "validThrough": "2027-02-06T15:29:27.982Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -157,7 +157,7 @@
       "url": "https://richnerstutz.ch/jobs/fachplanerin-raumgestaltung",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T22:03:55.391Z",
+      "crawledAt": "2026-12-02T15:29:27.980Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -194,7 +194,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T22:03:55.391Z",
+      "validThrough": "2027-02-06T15:29:27.980Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -216,7 +216,7 @@
       "url": "https://richnerstutz.ch/jobs/projektleiterin-werbetechnik",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T22:03:55.388Z",
+      "crawledAt": "2026-12-02T15:29:27.977Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -253,7 +253,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T22:03:55.388Z",
+      "validThrough": "2027-02-06T15:29:27.977Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -275,7 +275,7 @@
       "url": "https://richnerstutz.ch/jobs/mitarbeiterin-produktionsplanung-vid",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T22:03:55.386Z",
+      "crawledAt": "2026-12-02T15:29:27.971Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -312,7 +312,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T22:03:55.386Z",
+      "validThrough": "2027-02-06T15:29:27.971Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -334,7 +334,7 @@
       "url": "https://richnerstutz.ch/jobs/led-montagetechnikerin",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T22:03:55.384Z",
+      "crawledAt": "2026-12-02T15:29:27.965Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -371,7 +371,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-14T22:03:55.384Z",
+      "validThrough": "2027-02-15T15:29:27.965Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -382,5 +382,5 @@
       }
     }
   ],
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
 }

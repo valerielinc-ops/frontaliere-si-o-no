@@ -1,7 +1,7 @@
 {
   "key": "az-systems-ch",
   "label": "AZ systems AG",
-  "generatedAt": "2026-11-28T22:04:12.201Z",
+  "generatedAt": "2026-12-02T15:31:27.628Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -54,10 +54,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 10321,
-  "avgDurationMs": 10321,
+  "durationMs": 10819,
+  "avgDurationMs": 10819,
   "durationHistory": [
-    10321
+    10819
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -75,7 +75,7 @@
       "url": "https://www.az-systems.ch/jobs-karriere/offene-stellen/detail/techniker-in-gebaeudeautomation-msrl-1664",
       "source": "AZ systems AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T22:03:47.988Z",
+      "crawledAt": "2026-12-02T15:30:41.621Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -98,7 +98,7 @@
       "salaryMax": 102000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T22:03:47.988Z",
+      "validThrough": "2027-01-01T15:30:41.621Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -109,5 +109,5 @@
       }
     }
   ],
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
 }

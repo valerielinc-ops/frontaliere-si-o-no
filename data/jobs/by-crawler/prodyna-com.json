@@ -1,7 +1,7 @@
 {
   "crawlerKey": "prodyna-com",
-  "assembledAt": "2026-11-28T22:05:20.583Z",
-  "runId": "46191523323",
+  "assembledAt": "2026-12-02T15:30:09.698Z",
+  "runId": "46909884518",
   "jobs": [
     {
       "id": "prodyna-com-227cd4ac5dec",
@@ -34,7 +34,7 @@
       "url": "https://www.prodyna.com/jobs/senior-data-engineer-athens",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T22:05:08.902Z",
+      "crawledAt": "2026-12-02T15:29:55.002Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:05:08.902Z",
+      "validThrough": "2027-02-09T15:29:55.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://www.prodyna.com/jobs/senior-java-developer-athens",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T22:05:08.897Z",
+      "crawledAt": "2026-12-02T15:29:54.996Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -174,7 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:05:08.897Z",
+      "validThrough": "2027-02-09T15:29:54.996Z",
       "validThroughSource": "last-observed-window"
     }
   ]

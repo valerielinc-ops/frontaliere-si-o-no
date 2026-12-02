@@ -1,7 +1,7 @@
 {
   "crawlerKey": "benisasa-ch",
-  "assembledAt": "2026-11-28T22:04:06.507Z",
-  "runId": "46191523323",
+  "assembledAt": "2026-12-02T15:32:08.889Z",
+  "runId": "46909884518",
   "jobs": [
     {
       "id": "benisasa-ch-4bcebb0ad8b7",
@@ -34,7 +34,7 @@
       "url": "https://www.benisasa.ch/jobs/pianificatore-elettricista-afc",
       "source": "Benisa SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T22:03:56.675Z",
+      "crawledAt": "2026-12-02T15:31:56.923Z",
       "addressLocality": "Cadempino",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -77,9 +77,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:03:56.675Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://www.benisasa.ch/jobs/pianificatore-elettricista-afc"
+      "validThrough": "2027-02-10T15:31:56.923Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "benisasa-ch-d8eb338e295f",
@@ -112,7 +111,7 @@
       "url": "https://www.benisasa.ch/jobs/installatore-elettricista-afc",
       "source": "Benisa SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T22:03:56.674Z",
+      "crawledAt": "2026-12-02T15:31:56.919Z",
       "addressLocality": "Cadempino",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -155,9 +154,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:03:56.674Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://www.benisasa.ch/jobs/installatore-elettricista-afc"
+      "validThrough": "2027-02-10T15:31:56.919Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "benisasa-ch-5608d9f669c0",
@@ -190,7 +188,7 @@
       "url": "https://www.benisasa.ch/jobs/capo-progetto-in-installazione-e-sicurezza",
       "source": "Benisa SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T22:03:56.671Z",
+      "crawledAt": "2026-12-02T15:31:56.913Z",
       "addressLocality": "Cadempino",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -233,9 +231,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:03:56.671Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://www.benisasa.ch/jobs/capo-progetto-in-installazione-e-sicurezza"
+      "validThrough": "2027-02-10T15:31:56.913Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

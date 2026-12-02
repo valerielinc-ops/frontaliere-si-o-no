@@ -1,7 +1,7 @@
 {
   "crawlerKey": "skan",
-  "assembledAt": "2026-11-28T22:04:46.151Z",
-  "runId": "46191523323",
+  "assembledAt": "2026-12-02T15:30:50.322Z",
+  "runId": "46909884518",
   "jobs": [
     {
       "id": "skan-4ebca8c52ac9",
@@ -34,7 +34,7 @@
       "url": "https://jobs.skan.com/job/Allschwil-Process-Validation-Engineer/1348986457/",
       "source": "Skan AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T22:04:31.431Z",
+      "crawledAt": "2026-12-02T15:30:38.146Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
       },
       "streetAddress": "Kreuzstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-14T22:04:31.431Z",
+      "validThrough": "2027-02-15T15:30:38.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://jobs.skan.com/job/Allschwil-Commissioning-&-Qualification-Engineer-%28inhouse-&-onsite%29/1369906157/",
       "source": "Skan AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T22:04:31.428Z",
+      "crawledAt": "2026-12-02T15:30:38.145Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -201,7 +201,7 @@
       },
       "streetAddress": "Kreuzstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-21T22:04:31.428Z",
+      "validThrough": "2027-02-22T15:30:38.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,8 @@
       "streetAddress": "Kreuzstrasse 5",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-25T22:04:31.426Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1
     }
   ]
 }
