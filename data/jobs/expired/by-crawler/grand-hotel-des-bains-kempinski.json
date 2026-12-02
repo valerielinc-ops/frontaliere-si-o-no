@@ -745,10 +745,15 @@
     "previousSlugCantonByLocale": {
       "it": {
         "amministratore-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
-        "steward-f-m-d-546102": "GR"
+        "steward-f-m-d-546102": "GR",
+        "steward-f-m-d-499214": "GR"
       },
       "fr": {
-        "intendant-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR"
+        "intendant-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "steward-f-m-d-499214": "GR"
+      },
+      "en": {
+        "steward-f-m-d-499214": "GR"
       }
     }
   },
@@ -829,10 +834,56 @@
     "canton": "GR",
     "previousSlugCantonByLocale": {
       "it": {
-        "demi-chef-de-partie-f-m-d-569812": "GR"
+        "demi-chef-de-partie-f-m-d-569812": "GR",
+        "mezzo-capo-parte-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-chef-de-partie-f-m-d-458519": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-470754": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-m": "GR",
+        "demi-chef-de-partita-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-head-chef-f-m-d-pastry-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "halber-chef-de-partie-w-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st": "GR",
+        "halber-chef-de-partie-w-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "half-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-m": "GR",
+        "mezzo-chef-f-m-d-pasticceria-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR"
       },
       "de": {
-        "demi-chef-de-partie-f-m-d-569812": "GR"
+        "demi-chef-de-partie-f-m-d-569812": "GR",
+        "halber-chef-de-partie-w-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-chef-de-partie-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz-yb2n58": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-m": "GR",
+        "demi-chef-de-partita-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-head-chef-f-m-d-pastry-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "halber-chef-de-partie-w-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st": "GR",
+        "halber-chef-de-partie-w-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "half-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-m": "GR",
+        "mezzo-chef-f-m-d-pasticceria-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR"
+      },
+      "en": {
+        "demi-chef-de-partie-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz-yb2n58": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz-pu3i2q": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-m": "GR",
+        "demi-chef-de-partita-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-head-chef-f-m-d-pastry-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "halber-chef-de-partie-w-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st": "GR",
+        "halber-chef-de-partie-w-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "half-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-m": "GR",
+        "mezzo-chef-f-m-d-pasticceria-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR"
+      },
+      "fr": {
+        "demi-chef-de-partie-f-m-d-458519": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz-pu3i2q": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-470754": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-m": "GR",
+        "demi-chef-de-partita-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-head-chef-f-m-d-pastry-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "halber-chef-de-partie-w-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st": "GR",
+        "halber-chef-de-partie-w-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "half-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-m": "GR",
+        "mezzo-chef-f-m-d-pasticceria-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR",
+        "demi-chef-de-partie-f-m-d-patisserie-neora-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz": "GR"
       }
     }
   },

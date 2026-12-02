@@ -709,7 +709,29 @@
         "title": "Global Marketing Intern (m/f/d) - 12 months"
       }
     ],
-    "canton": "ZH"
+    "canton": "ZH",
+    "previousSlugsByLocale": {
+      "en": [
+        "global-marketing-intern-m-f-d-12-months-givaudan-ch"
+      ],
+      "de": [
+        "global-marketing-intern-m-f-d-12-months-givaudan-ch"
+      ],
+      "fr": [
+        "global-marketing-intern-m-f-d-12-months-givaudan-ch"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "en": {
+        "global-marketing-intern-m-f-d-12-months-givaudan-ch": "ZH"
+      },
+      "de": {
+        "global-marketing-intern-m-f-d-12-months-givaudan-ch": "ZH"
+      },
+      "fr": {
+        "global-marketing-intern-m-f-d-12-months-givaudan-ch": "ZH"
+      }
+    }
   },
   {
     "slug": "global-marketing-intern-m-f-d-12-months-givaudan-ch-72a22e02",
@@ -1414,10 +1436,15 @@
     "previousSlugCantonByLocale": {
       "it": {
         "ingenieur-process-h-f-d-givaudan-vernier": "GE",
-        "ingenieur-process-h-f-d-givaudan-ch": "GE"
+        "ingenieur-process-h-f-d-givaudan-ch": "GE",
+        "process-engineer-givaudan-ch": "GE"
       },
       "de": {
-        "ingenieur-process-m-w-d-givaudan-vernier": "GE"
+        "ingenieur-process-m-w-d-givaudan-vernier": "GE",
+        "process-engineer-givaudan-ch": "GE"
+      },
+      "en": {
+        "process-engineer-givaudan-vernier": "GE"
       }
     }
   },
@@ -2032,6 +2059,15 @@
     "previousSlugCantonByLocale": {
       "fr": {
         "superviseur-en-production-ingredients-h-f-d-givaudan-ch": "GE"
+      },
+      "it": {
+        "supervisore-di-produzione-ingredienti-m-f-d-givaudan-vernier": "GE"
+      },
+      "en": {
+        "production-ingredients-supervisor-m-f-d-givaudan-vernier": "GE"
+      },
+      "de": {
+        "produktionsleiter-inhaltsstoffe-m-w-d-givaudan-vernier": "GE"
       }
     }
   },
