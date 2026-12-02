@@ -784,8 +784,60 @@ describe('global data pipeline lease', () => {
 
 describe('federated data pipeline lease transport', () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
+  });
+
+  it.each([false, true])('uses the actual poll outcome when the wait expires (request failure: %s)', async (requestFails) => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(NOW);
+    vi.stubEnv('DATA_PIPELINE_LEASE_AUTH', 'github-oidc');
+    vi.stubEnv('ACTIONS_ID_TOKEN_REQUEST_URL', 'https://token.example.test/issue');
+    vi.stubEnv('ACTIONS_ID_TOKEN_REQUEST_TOKEN', 'fixture-request-token');
+    const busy = {
+      acquired: false,
+      released: false,
+      busy: true,
+      reason: 'active_owner',
+      expiresAt: NOW + 60_000,
+      holder: { owner: 'other-run' },
+    };
+    let polls = 0;
+    const fetchMock = vi.fn(async (input: URL | string) => {
+      if (new URL(input).hostname === 'token.example.test') return Response.json({ value: 'fixture-id' });
+      if (++polls === 2 && requestFails) {
+        vi.setSystemTime(NOW + 125);
+        return new Response(null, { status: 503 });
+      }
+      return Response.json(busy);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const sleep = vi.fn(async (ms: number) => vi.setSystemTime(Date.now() + ms));
+
+    const result = await acquireLease({
+      leaseDoc: 'ci_leases/crawler-group-live-01',
+      waitMs: 125,
+      pollMs: 100,
+      jitter: () => 0.5,
+      sleep,
+    });
+
+    if (requestFails) {
+      expect(result).toMatchObject({
+        busy: true,
+        transientError: true,
+        transientErrorCount: 1,
+        reason: 'transient_error',
+        error: 'Data pipeline lease request failed',
+        lastHolder: busy.holder,
+      });
+      expect(sleep.mock.calls).toEqual([[100]]);
+    } else {
+      expect(result).toEqual(busy);
+      expect(sleep.mock.calls).toEqual([[100], [25]]);
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
   it('gets a fresh token and sends only the operation and optional group scope', async () => {
