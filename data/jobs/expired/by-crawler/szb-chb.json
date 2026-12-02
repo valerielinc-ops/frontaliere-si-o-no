@@ -9270,25 +9270,31 @@
     "slugByLocale": {
       "it": "it-business-partner-sap-is-h-gestione-dei-pazienti-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
       "en": "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne",
-      "de": "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne",
+      "de": "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne-8db8369d",
       "fr": "it-business-partner-sap-is-h-patient-management-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-08T09:18:19.986Z",
     "previousSlugs": [
-      "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne",
       "partner-it-sap-is-h-gestione-del-paziente-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
       "it-business-partner-sap-is-h-customer-management-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
       "it-business-partner-sap-is-h-patient-management-80-100-however-here-is-the-translation-of-the-title-it-business-partner"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne",
+        "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne-8db8369d",
         "partner-it-sap-is-h-gestione-del-paziente-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "it-business-partner-sap-is-h-customer-management-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
       ],
       "en": [
-        "it-business-partner-sap-is-h-patient-management-80-100-however-here-is-the-translation-of-the-title-it-business-partner"
+        "it-business-partner-sap-is-h-patient-management-80-100-however-here-is-the-translation-of-the-title-it-business-partner",
+        "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne"
+      ],
+      "de": [
+        "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne-8db8369d"
+      ],
+      "fr": [
+        "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne"
       ]
     },
     "postalCode": "2502",
@@ -9300,7 +9306,10 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne": "BE"
+        "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne-8db8369d": "BE"
+      },
+      "de": {
+        "it-business-partner-sap-is-h-patient-management-80-100-szb-chb-biel-bienne-8db8369d": "BE"
       }
     }
   },

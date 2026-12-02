@@ -1,6 +1,75 @@
 {
   "crawlerKey": "dxt-commodities",
-  "assembledAt": "2026-11-28T21:48:21.773Z",
-  "runId": "46190039649",
-  "jobs": []
+  "assembledAt": "2026-12-02T14:52:19.090Z",
+  "runId": "46906430083",
+  "jobs": [
+    {
+      "url": "https://dxt.com/careers/?panel=24059_1#offset_24059_1",
+      "applyUrl": "https://dxt.com/careers/",
+      "title": "Database Administrator - PostgreSQL",
+      "company": "DXT Commodities S.A.",
+      "companyKey": "dxt-commodities",
+      "location": "Lugano",
+      "canton": "TI",
+      "country": "CH",
+      "description": "We are looking for a PostgreSQL DBA to take long-term ownership of our PostgreSQL platform, with a focus on reliable, highly available production databases. You will join a database and infrastructure team in Lugano with deep Oracle expertise. PostgreSQL is a growing part of our data platform: you will be its reference person, working side by side with Oracle colleagues and growing your own Oracle skills over time.\nKey responsibilities\n\n• Operate, upgrade and patch production PostgreSQL databases on Linux.\n\n• Design, build and maintain HA PostgreSQL clusters with automatic failover.\n\n• Manage backup, restore and point-in-time recovery.\n\n• Monitor, troubleshoot and tune performance.\n\n• Manage security: roles, privileges, authentication and auditing.\n\n• Automate routine work and keep the platform documented.\n\n• Work with developers and the Oracle team as PostgreSQL takes on new workloads, including data moved from Oracle over time.\n\n• On Call work rotation\n\nRequired skills and experience\n\n• At least 5 years administering PostgreSQL in production in an enterprise environment.\n\n• Hands-on experience with PostgreSQL high availability and replication (e.g. Patroni, repmgr or pg_auto_failover) and with backup tools such as pgBackRest or Barman.\n\n• Functional Oracle knowledge, enough to handle everyday tasks independently: connecting to a database (listener, tnsnames.ora, Easy Connect), running SQL and reading PL/SQL, and understanding storage status (tablespaces, datafiles, ASM disk group usage) from the standard views. Deeper Oracle administration is learned on the job with experienced colleagues.\n\n• Solid Linux skills (RHEL-family and/or Ubuntu).\n\n• Fluent English.\n\nNice to have\n\n• TimescaleDB: hypertables, compression, retention policies, continuous aggregates.\n\n• Experience moving data or applications from Oracle to PostgreSQL (e.g. ora2pg, oracle_fdw).\n\n• Ansible or other configuration management.\n\n• Prometheus and Grafana for database monitoring.\n\n• PostgreSQL in containers and S3-compatible object storage.\n\n• Knowledge of Time-series workloads in energy, finance or market data.\n\n• Italian fluency.\n\nWhat we offer and how to apply\n\n• A permanent role with a long-term perspective and real ownership of the PostgreSQL platform.\n\n• Oracle training and mentoring within an experienced Oracle team.\n\n• A small, technical team with short decision paths and full platform technical ownership.\n\nPlease send your CV to hr.dba.postgreSQL@dxt.com",
+      "descriptionByLocale": {
+        "en": "We are looking for a PostgreSQL DBA to take long-term ownership of our PostgreSQL platform, with a focus on reliable, highly available production databases. You will join a database and infrastructure team in Lugano with deep Oracle expertise. PostgreSQL is a growing part of our data platform: you will be its reference person, working side by side with Oracle colleagues and growing your own Oracle skills over time.\nKey responsibilities\n\n• Operate, upgrade and patch production PostgreSQL databases on Linux.\n\n• Design, build and maintain HA PostgreSQL clusters with automatic failover.\n\n• Manage backup, restore and point-in-time recovery.\n\n• Monitor, troubleshoot and tune performance.\n\n• Manage security: roles, privileges, authentication and auditing.\n\n• Automate routine work and keep the platform documented.\n\n• Work with developers and the Oracle team as PostgreSQL takes on new workloads, including data moved from Oracle over time.\n\n• On Call work rotation\n\nRequired skills and experience\n\n• At least 5 years administering PostgreSQL in production in an enterprise environment.\n\n• Hands-on experience with PostgreSQL high availability and replication (e.g. Patroni, repmgr or pg_auto_failover) and with backup tools such as pgBackRest or Barman.\n\n• Functional Oracle knowledge, enough to handle everyday tasks independently: connecting to a database (listener, tnsnames.ora, Easy Connect), running SQL and reading PL/SQL, and understanding storage status (tablespaces, datafiles, ASM disk group usage) from the standard views. Deeper Oracle administration is learned on the job with experienced colleagues.\n\n• Solid Linux skills (RHEL-family and/or Ubuntu).\n\n• Fluent English.\n\nNice to have\n\n• TimescaleDB: hypertables, compression, retention policies, continuous aggregates.\n\n• Experience moving data or applications from Oracle to PostgreSQL (e.g. ora2pg, oracle_fdw).\n\n• Ansible or other configuration management.\n\n• Prometheus and Grafana for database monitoring.\n\n• PostgreSQL in containers and S3-compatible object storage.\n\n• Knowledge of Time-series workloads in energy, finance or market data.\n\n• Italian fluency.\n\nWhat we offer and how to apply\n\n• A permanent role with a long-term perspective and real ownership of the PostgreSQL platform.\n\n• Oracle training and mentoring within an experienced Oracle team.\n\n• A small, technical team with short decision paths and full platform technical ownership.\n\nPlease send your CV to hr.dba.postgreSQL@dxt.com",
+        "it": "We are looking for a PostgreSQL DBA to take long-term ownership of our PostgreSQL platform, with a focus on reliable, highly available production databases. You will join a database and infrastructure team in Lugano with deep Oracle expertise. PostgreSQL is a growing part of our data platform: you will be its reference person, working side by side with Oracle colleagues and growing your own Oracle skills over time.\nKey responsibilities\n\n• Operate, upgrade and patch production PostgreSQL databases on Linux.\n\n• Design, build and maintain HA PostgreSQL clusters with automatic failover.\n\n• Manage backup, restore and point-in-time recovery.\n\n• Monitor, troubleshoot and tune performance.\n\n• Manage security: roles, privileges, authentication and auditing.\n\n• Automate routine work and keep the platform documented.\n\n• Work with developers and the Oracle team as PostgreSQL takes on new workloads, including data moved from Oracle over time.\n\n• On Call work rotation\n\nRequired skills and experience\n\n• At least 5 years administering PostgreSQL in production in an enterprise environment.\n\n• Hands-on experience with PostgreSQL high availability and replication (e.g. Patroni, repmgr or pg_auto_failover) and with backup tools such as pgBackRest or Barman.\n\n• Functional Oracle knowledge, enough to handle everyday tasks independently: connecting to a database (listener, tnsnames.ora, Easy Connect), running SQL and reading PL/SQL, and understanding storage status (tablespaces, datafiles, ASM disk group usage) from the standard views. Deeper Oracle administration is learned on the job with experienced colleagues.\n\n• Solid Linux skills (RHEL-family and/or Ubuntu).\n\n• Fluent English.\n\nNice to have\n\n• TimescaleDB: hypertables, compression, retention policies, continuous aggregates.\n\n• Experience moving data or applications from Oracle to PostgreSQL (e.g. ora2pg, oracle_fdw).\n\n• Ansible or other configuration management.\n\n• Prometheus and Grafana for database monitoring.\n\n• PostgreSQL in containers and S3-compatible object storage.\n\n• Knowledge of Time-series workloads in energy, finance or market data.\n\n• Italian fluency.\n\nWhat we offer and how to apply\n\n• A permanent role with a long-term perspective and real ownership of the PostgreSQL platform.\n\n• Oracle training and mentoring within an experienced Oracle team.\n\n• A small, technical team with short decision paths and full platform technical ownership.\n\nPlease send your CV to hr.dba.postgreSQL@dxt.com",
+        "de": "We are looking for a PostgreSQL DBA to take long-term ownership of our PostgreSQL platform, with a focus on reliable, highly available production databases. You will join a database and infrastructure team in Lugano with deep Oracle expertise. PostgreSQL is a growing part of our data platform: you will be its reference person, working side by side with Oracle colleagues and growing your own Oracle skills over time.\nKey responsibilities\n\n• Operate, upgrade and patch production PostgreSQL databases on Linux.\n\n• Design, build and maintain HA PostgreSQL clusters with automatic failover.\n\n• Manage backup, restore and point-in-time recovery.\n\n• Monitor, troubleshoot and tune performance.\n\n• Manage security: roles, privileges, authentication and auditing.\n\n• Automate routine work and keep the platform documented.\n\n• Work with developers and the Oracle team as PostgreSQL takes on new workloads, including data moved from Oracle over time.\n\n• On Call work rotation\n\nRequired skills and experience\n\n• At least 5 years administering PostgreSQL in production in an enterprise environment.\n\n• Hands-on experience with PostgreSQL high availability and replication (e.g. Patroni, repmgr or pg_auto_failover) and with backup tools such as pgBackRest or Barman.\n\n• Functional Oracle knowledge, enough to handle everyday tasks independently: connecting to a database (listener, tnsnames.ora, Easy Connect), running SQL and reading PL/SQL, and understanding storage status (tablespaces, datafiles, ASM disk group usage) from the standard views. Deeper Oracle administration is learned on the job with experienced colleagues.\n\n• Solid Linux skills (RHEL-family and/or Ubuntu).\n\n• Fluent English.\n\nNice to have\n\n• TimescaleDB: hypertables, compression, retention policies, continuous aggregates.\n\n• Experience moving data or applications from Oracle to PostgreSQL (e.g. ora2pg, oracle_fdw).\n\n• Ansible or other configuration management.\n\n• Prometheus and Grafana for database monitoring.\n\n• PostgreSQL in containers and S3-compatible object storage.\n\n• Knowledge of Time-series workloads in energy, finance or market data.\n\n• Italian fluency.\n\nWhat we offer and how to apply\n\n• A permanent role with a long-term perspective and real ownership of the PostgreSQL platform.\n\n• Oracle training and mentoring within an experienced Oracle team.\n\n• A small, technical team with short decision paths and full platform technical ownership.\n\nPlease send your CV to hr.dba.postgreSQL@dxt.com",
+        "fr": "We are looking for a PostgreSQL DBA to take long-term ownership of our PostgreSQL platform, with a focus on reliable, highly available production databases. You will join a database and infrastructure team in Lugano with deep Oracle expertise. PostgreSQL is a growing part of our data platform: you will be its reference person, working side by side with Oracle colleagues and growing your own Oracle skills over time.\nKey responsibilities\n\n• Operate, upgrade and patch production PostgreSQL databases on Linux.\n\n• Design, build and maintain HA PostgreSQL clusters with automatic failover.\n\n• Manage backup, restore and point-in-time recovery.\n\n• Monitor, troubleshoot and tune performance.\n\n• Manage security: roles, privileges, authentication and auditing.\n\n• Automate routine work and keep the platform documented.\n\n• Work with developers and the Oracle team as PostgreSQL takes on new workloads, including data moved from Oracle over time.\n\n• On Call work rotation\n\nRequired skills and experience\n\n• At least 5 years administering PostgreSQL in production in an enterprise environment.\n\n• Hands-on experience with PostgreSQL high availability and replication (e.g. Patroni, repmgr or pg_auto_failover) and with backup tools such as pgBackRest or Barman.\n\n• Functional Oracle knowledge, enough to handle everyday tasks independently: connecting to a database (listener, tnsnames.ora, Easy Connect), running SQL and reading PL/SQL, and understanding storage status (tablespaces, datafiles, ASM disk group usage) from the standard views. Deeper Oracle administration is learned on the job with experienced colleagues.\n\n• Solid Linux skills (RHEL-family and/or Ubuntu).\n\n• Fluent English.\n\nNice to have\n\n• TimescaleDB: hypertables, compression, retention policies, continuous aggregates.\n\n• Experience moving data or applications from Oracle to PostgreSQL (e.g. ora2pg, oracle_fdw).\n\n• Ansible or other configuration management.\n\n• Prometheus and Grafana for database monitoring.\n\n• PostgreSQL in containers and S3-compatible object storage.\n\n• Knowledge of Time-series workloads in energy, finance or market data.\n\n• Italian fluency.\n\nWhat we offer and how to apply\n\n• A permanent role with a long-term perspective and real ownership of the PostgreSQL platform.\n\n• Oracle training and mentoring within an experienced Oracle team.\n\n• A small, technical team with short decision paths and full platform technical ownership.\n\nPlease send your CV to hr.dba.postgreSQL@dxt.com"
+      },
+      "titleByLocale": {
+        "en": "Database Administrator - PostgreSQL",
+        "it": "Database Administrator - PostgreSQL",
+        "de": "Database Administrator - PostgreSQL",
+        "fr": "Database Administrator - PostgreSQL"
+      },
+      "slugByLocale": {
+        "en": "database-administrator-postgresql-dxt",
+        "it": "database-administrator-postgresql-dxt",
+        "de": "database-administrator-postgresql-dxt",
+        "fr": "database-administrator-postgresql-dxt"
+      },
+      "slug": "database-administrator-postgresql-dxt",
+      "category": "general",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-02T14:52:15.106Z",
+      "source": "dxt-careers-crawler",
+      "sourceLang": "en",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "MID",
+      "sector": "Energia / Trading materie prime",
+      "_targetScope": {
+        "canton": "TI",
+        "location": "Lugano"
+      },
+      "needsRetranslation": true,
+      "id": "dxt-commodities-55092e9679c6",
+      "salaryMin": 49500,
+      "salaryMax": 75000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 49500,
+          "maxValue": 75000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Corso Elvezia 14",
+      "postalCode": "6900",
+      "addressLocality": "Lugano",
+      "addressRegion": "TI",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-02T14:52:15.106Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T14:52:15.106Z"
+    }
+  ]
 }
