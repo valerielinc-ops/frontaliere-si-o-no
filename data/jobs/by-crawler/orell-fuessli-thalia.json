@@ -332,7 +332,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "lernende-r-fachfrau-mann-kundendialog-efz-orell-fuessli-thalia-zurich"
@@ -413,16 +412,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "lernende-r-detailhandel-papeterie-efz-orell-fuessli-thalia-wadenswil"
+          "lernende-r-detailhandel-papeterie-efz-orell-fuessli-thalia-wadenswil",
+          "apprendista-r-commercio-al-dettaglio-papeterie-cfc-orell-fussli-thalia-wadenswil"
         ],
         "de": [
           "lernende-r-detailhandel-papeterie-efz-orell-fuessli-thalia-wadenswil"
+        ],
+        "en": [
+          "apprentice-r-retail-papeterie-efz-orell-fussli-thalia-wadenswil"
+        ],
+        "fr": [
+          "apprenti-e-r-commerce-de-detail-papeterie-efz-orell-fussli-thalia-wadenswil"
         ]
       },
       "previousSlugs": [
-        "lernende-r-detailhandel-papeterie-efz-orell-fuessli-thalia-wadenswil"
+        "lernende-r-detailhandel-papeterie-efz-orell-fuessli-thalia-wadenswil",
+        "apprendista-r-commercio-al-dettaglio-papeterie-cfc-orell-fussli-thalia-wadenswil",
+        "apprentice-r-retail-papeterie-efz-orell-fussli-thalia-wadenswil",
+        "apprenti-e-r-commerce-de-detail-papeterie-efz-orell-fussli-thalia-wadenswil"
       ],
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",

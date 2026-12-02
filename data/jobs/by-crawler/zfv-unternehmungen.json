@@ -5273,7 +5273,6 @@
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
       "crawledAt": "2026-12-02T15:00:49.792Z",
-      "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Fabrikstrasse 8",
@@ -5294,11 +5293,29 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "service-mitarbeiter-in-20-zfv-unternehmungen-bern"
+          "service-mitarbeiter-in-20-zfv-unternehmungen-bern",
+          "personale-di-servizio-in-20-zfv-unternehmungen-bern",
+          "personale-di-servizio-in-20-zfv-unternehmungen-bern-72427b"
+        ],
+        "en": [
+          "service-mitarbeiter-in-20-zfv-unternehmungen-bern",
+          "service-staff-in-20-zfv-unternehmungen-bern",
+          "service-staff-in-20-zfv-unternehmungen-bern-72427b"
+        ],
+        "fr": [
+          "service-mitarbeiter-in-20-zfv-unternehmungen-bern",
+          "personnel-des-services-en-20-zfv-unternehmungen-bern",
+          "personnel-des-services-en-20-zfv-unternehmungen-bern-72427b"
         ]
       },
       "previousSlugs": [
-        "service-mitarbeiter-in-20-zfv-unternehmungen-bern"
+        "service-mitarbeiter-in-20-zfv-unternehmungen-bern",
+        "personale-di-servizio-in-20-zfv-unternehmungen-bern",
+        "personale-di-servizio-in-20-zfv-unternehmungen-bern-72427b",
+        "service-staff-in-20-zfv-unternehmungen-bern",
+        "service-staff-in-20-zfv-unternehmungen-bern-72427b",
+        "personnel-des-services-en-20-zfv-unternehmungen-bern",
+        "personnel-des-services-en-20-zfv-unternehmungen-bern-72427b"
       ],
       "salaryMin": 13700,
       "salaryMax": 20800,

@@ -436,7 +436,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-c6713c13e6dc",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-ag-assistenzjahr-fur-pharmaziestudierende-w-m-d-bern"
@@ -1047,7 +1046,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-b58d50f8fdbe",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-kreuzlingen"
@@ -2778,7 +2776,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-0a81b4899cdc",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-frauenfeld"
@@ -3777,7 +3774,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-263b72283cf5",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-apotheker-apothekerin-w-m-d-ilanz"
@@ -4959,7 +4955,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-9973d2096bbe",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
           "galenica-galenica-pharmacy-support-fr-de-f-h-d-bern"
@@ -6646,7 +6641,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-4101660956c2",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
@@ -7319,7 +7313,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-ee2926c20b7e",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "en": [
           "galenica-galenica-pharmacien-pharmacienne-f-h-d-chateau-d-oex"
@@ -8554,7 +8547,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-3709dc21cb01",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "en": [
           "galenica-galenica-ag-pharmacien-pharmacienne-f-h-d-neuchatel"
@@ -25343,7 +25335,7 @@
       "sourceLang": "de",
       "slug": "projektleiter-projektleiterin-logistik-supply-chain-w-m-d-galenica-galenica-burgdorf",
       "slugByLocale": {
-        "it": "project-manager-project-manager-logistica-supply-chain-m-f-d-galenica-galenica-burgdorf",
+        "it": "projektleiter-projektleiterin-logistik-supply-chain-w-m-d-galenica-galenica-burgdorf",
         "en": "project-manager-project-manager-logistics-supply-chain-m-f-d-galenica-galenica-burgdorf",
         "de": "galenica-galenica-projektleiter-projektleiterin-logistik-supply-chain-w-m-d-burgdorf",
         "fr": "chef-de-projet-cheffe-de-projet-logistique-chaine-d-approvisionnement-h-f-d-galenica-galenica-burgdorf"
@@ -25359,12 +25351,14 @@
       "id": "galenica-70edf8af43c1",
       "previousSlugs": [
         "galenica-galenica-projektleiter-projektleiterin-logistik-supply-chain-w-m-d-burgdorf",
-        "projektleiter-projektleiterin-logistik-supply-chain-m-w-d-galenica-burgdorf"
+        "projektleiter-projektleiterin-logistik-supply-chain-m-w-d-galenica-burgdorf",
+        "project-manager-project-manager-logistica-supply-chain-m-f-d-galenica-galenica-burgdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-projektleiter-projektleiterin-logistik-supply-chain-w-m-d-burgdorf",
-          "projektleiter-projektleiterin-logistik-supply-chain-m-w-d-galenica-burgdorf"
+          "projektleiter-projektleiterin-logistik-supply-chain-m-w-d-galenica-burgdorf",
+          "project-manager-project-manager-logistica-supply-chain-m-f-d-galenica-galenica-burgdorf"
         ],
         "en": [
           "galenica-galenica-projektleiter-projektleiterin-logistik-supply-chain-w-m-d-burgdorf"
@@ -25890,7 +25884,7 @@
       "sourceLang": "fr",
       "slug": "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-nyon",
       "slugByLocale": {
-        "it": "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-nyon",
+        "it": "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-nyon",
         "en": "assistant-pharmacist-assistant-pharmacist-m-f-d-galenica-galenica-nyon",
         "de": "assistenzapotheker-assistenzapotheker-m-w-d-galenica-galenica-nyon",
         "fr": "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-nyon"
@@ -25907,13 +25901,15 @@
       "previousSlugs": [
         "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-nyon",
         "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-nyon",
-        "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-nyon-nwjltz"
+        "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-nyon-nwjltz",
+        "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-nyon"
       ],
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-nyon",
           "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-nyon",
-          "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-nyon-nwjltz"
+          "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-nyon-nwjltz",
+          "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-nyon"
         ],
         "en": [
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-nyon"

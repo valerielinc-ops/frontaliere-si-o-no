@@ -976,7 +976,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "salaryMin": 69000,
       "salaryMax": 118000,
       "salarySource": "estimated",
@@ -1048,7 +1047,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-3"
@@ -1248,7 +1246,7 @@
         "it": "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
         "en": "juriste-etat-de-vaud-epalinges-2",
         "de": "juriste-etat-de-vaud-epalinges-2",
-        "fr": "juriste-etat-de-vaud-epalinges"
+        "fr": "juriste-etat-de-vaud-epalinges-j6wr9x"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -1294,7 +1292,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
-        "juriste-etat-de-vaud-epalinges-2"
+        "juriste-etat-de-vaud-epalinges-2",
+        "juriste-etat-de-vaud-epalinges"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1305,6 +1304,9 @@
         ],
         "de": [
           "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges"
+        ],
+        "fr": [
+          "juriste-etat-de-vaud-epalinges"
         ]
       },
       "firstSeenAt": "2026-07-05T11:22:25.780Z",
@@ -2373,7 +2375,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -2811,7 +2812,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"

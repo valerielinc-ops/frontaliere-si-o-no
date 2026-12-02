@@ -329,7 +329,6 @@
         "fr": "lernender-detailhandel-eba-oder-efz-lebensmittel-w-m-d-landi-weinland-genossenschaft-seuzach"
       },
       "crawledAt": "2026-12-02T14:56:29.610Z",
-      "needsRetranslation": true,
       "id": "volg-fenaco-db400f5becfd",
       "previousSlugsByLocale": {
         "it": [
@@ -2509,7 +2508,6 @@
         "fr": "verkauferin-verkaufer-w-m-d-topshop-buchrain"
       },
       "crawledAt": "2026-12-02T14:56:29.611Z",
-      "needsRetranslation": true,
       "id": "volg-fenaco-db1fb0e9a435",
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -3097,7 +3095,6 @@
         "fr": "facharbeiterin-facharbeiter-produktion-w-m-d-ernst-sutter-ag-gossau"
       },
       "crawledAt": "2026-12-02T14:56:29.611Z",
-      "needsRetranslation": true,
       "id": "volg-fenaco-e4f8dd2b3708",
       "salaryMin": 58000,
       "salaryMax": 79000,
@@ -3163,7 +3160,6 @@
         "fr": "fleischfachfrau-fleischfachmann-w-m-d-ernst-sutter-ag-gossau"
       },
       "crawledAt": "2026-12-02T14:56:29.611Z",
-      "needsRetranslation": true,
       "id": "volg-fenaco-62c50d7c93bf",
       "salaryMin": 58000,
       "salaryMax": 79000,
@@ -3384,7 +3380,7 @@
       "slugByLocale": {
         "it": "venditore-venditore-m-f-d-volg-wolfenschiessen",
         "en": "seller-seller-m-f-d-volg-wolfenschiessen",
-        "de": "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen",
+        "de": "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen-4pw85r",
         "fr": "vendeur-vendeur-h-f-d-volg-wolfenschiessen"
       },
       "crawledAt": "2026-12-02T14:56:29.611Z",
@@ -3419,6 +3415,9 @@
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen"
         ],
         "fr": [
+          "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen"
+        ],
+        "de": [
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen"
         ]
       },
@@ -6896,8 +6895,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-26T21:42:03.294Z",
-      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/verkauf-w-m-d-landi-laden/fc1459d9-0299-4877-ab5c-134f75556793",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/verkauf-w-m-d-landi-laden/fc1459d9-0299-4877-ab5c-134f75556793"
     },
     {
       "title": "Mitarbeiterin / Mitarbeiter Verkauf (w/m/d) TopShop Winznau",
@@ -13352,8 +13350,7 @@
         "junior-projektleiterin-projektleiter-areale-technik-w-m-d-ernst-sutter-ag-gossau"
       ],
       "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/projektleiterin-projektleiter-areale-technik-w-m-d/395b7f0d-bf6e-4570-8b30-fa1d84edcdce",
-      "firstSeenAt": "2026-11-21T21:19:51.834Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-21T21:19:51.834Z"
     },
     {
       "title": "Trainee-Programm Verkauf und Produktmanagement w/m/d",
@@ -16961,8 +16958,7 @@
       "previousSlugs": [
         "it-supporter-w-m-d-bison-winterthur"
       ],
-      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/it-supporter-w-m-d/15c7c2dc-716c-42c6-8f37-e34b8a37d18c",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/it-supporter-w-m-d/15c7c2dc-716c-42c6-8f37-e34b8a37d18c"
     },
     {
       "title": "Ladenleitung (m/w/d)",
@@ -19778,8 +19774,7 @@
       "previousSlugs": [
         "losungsarchitekt-w-m-d-bison-winterthur"
       ],
-      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/loesungsarchitekt-w-m-d/fc3e5478-781a-45ec-9b85-5781b9c2f743",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/loesungsarchitekt-w-m-d/fc3e5478-781a-45ec-9b85-5781b9c2f743"
     },
     {
       "title": "Netzwerk-Administrator (w/m/d)",
@@ -19846,7 +19841,6 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/netzwerk-administrator-w-m-d/b12d4e83-a9cc-4729-b0b1-aea26e050f2e",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "netzwerk-administrator-w-m-d-bison-winterthur"
@@ -20995,8 +20989,7 @@
         "service-owner-w-m-d-bison-sursee"
       ],
       "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/service-owner-w-m-d/dce42f46-7914-415a-9e1c-7eab4d30acb4",
-      "firstSeenAt": "2026-11-21T21:19:51.835Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-21T21:19:51.835Z"
     },
     {
       "title": "Verkäufer/in w/m/d",
@@ -21309,8 +21302,7 @@
       ],
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/postgresql-datenbank-administrator-w-m-d/2cf3a198-a147-4819-9c70-22dddd483147",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/postgresql-datenbank-administrator-w-m-d/2cf3a198-a147-4819-9c70-22dddd483147"
     },
     {
       "title": "Lehrstelle als Detailhandelsfachperson EFZ (w/m/d)",
@@ -22561,7 +22553,7 @@
       "slugByLocale": {
         "it": "venditore-venditore-m-f-d-volg-krauchthal",
         "en": "seller-seller-m-f-d-volg-krauchthal",
-        "de": "verkauferin-verkaufer-m-w-d-volg-krauchthal",
+        "de": "verkauferin-verkaufer-m-w-d-volg-krauchthal-ckrm2u",
         "fr": "vendeur-vendeur-h-f-d-volg-krauchthal"
       },
       "crawledAt": "2026-12-02T14:56:29.614Z",
@@ -22602,7 +22594,7 @@
           "verkauferin-verkaufer-m-w-d-volg-krauchthal"
         ],
         "de": [
-          "verkauferin-verkaufer-m-w-d-volg-krauchthal-ckrm2u"
+          "verkauferin-verkaufer-m-w-d-volg-krauchthal"
         ]
       },
       "previousSlugs": [
@@ -22611,7 +22603,6 @@
         "seller-seller-m-f-d-volg-krauchthal-86a907",
         "vendeur-vendeur-h-f-d-volg-krauchthal-86a907",
         "verkauferin-verkaufer-m-w-d-volg-krauchthal",
-        "verkauferin-verkaufer-m-w-d-volg-krauchthal-ckrm2u",
         "venditore-venditore-m-f-d-volg-krauchthal-6c8dbd1cc7"
       ],
       "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/verkaeuferin-verkaeufer-m-w-d/9f62c326-d21b-4364-b7b1-33a95efbbde8",
@@ -28066,8 +28057,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/lehrstelle-als-ict-fachmann-frau-efz-m-w-d-ab-2027-in-bern/aadd74bc-b04f-48f8-a1dc-71bf39c29968",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/lehrstelle-als-ict-fachmann-frau-efz-m-w-d-ab-2027-in-bern/aadd74bc-b04f-48f8-a1dc-71bf39c29968"
     },
     {
       "title": "Lehrstelle als Informatiker / Informatikerin Applikationsentwicklung EFZ ab 2027 (m/w/d)",
@@ -28147,8 +28137,7 @@
       "previousSlugs": [
         "lehrstelle-als-informatiker-informatikerin-applikationsentwicklung-efz-ab-2027-m-w-d-bison-sursee"
       ],
-      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/lehrstelle-als-informatiker-informatikerin-applikationsentwicklung-efz-ab-2027-m-w-d/37769efd-4012-4308-b30c-5d9f5149500e",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/lehrstelle-als-informatiker-informatikerin-applikationsentwicklung-efz-ab-2027-m-w-d/37769efd-4012-4308-b30c-5d9f5149500e"
     },
     {
       "title": "Lehrstelle Logistikerin / Logistiker EFZ (w/m/d)",
@@ -28676,7 +28665,7 @@
       "slugByLocale": {
         "it": "venditore-venditore-volg-kandersteg",
         "en": "seller-seller-volg-kandersteg",
-        "de": "verkauferin-verkaufer-volg-kandersteg",
+        "de": "verkauferin-verkaufer-volg-kandersteg-z8binq",
         "fr": "vendeur-volg-kandersteg"
       },
       "crawledAt": "2026-12-02T14:56:29.615Z",
@@ -28706,7 +28695,7 @@
           "verkauferin-verkaufer-volg-kandersteg"
         ],
         "de": [
-          "verkauferin-verkaufer-volg-kandersteg-z8binq"
+          "verkauferin-verkaufer-volg-kandersteg"
         ],
         "en": [
           "seller-seller-volg-kandersteg-a80f10",
@@ -28718,7 +28707,6 @@
         ]
       },
       "previousSlugs": [
-        "verkauferin-verkaufer-volg-kandersteg-z8binq",
         "verkauferin-verkaufer-volg-kandersteg",
         "venditore-venditore-volg-kandersteg-fbd1cdf6a3",
         "venditore-venditore-volg-kandersteg-a80f10",
@@ -33266,8 +33254,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/security-analyst-w-m-d/eec4e4ee-a6b8-436f-8286-597cca6bd93e",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/security-analyst-w-m-d/eec4e4ee-a6b8-436f-8286-597cca6bd93e"
     },
     {
       "title": "Lehrstelle als Detailhandelsfachfrau / Detailhandelsfachmann EFZ w/m/d",
@@ -41975,7 +41962,7 @@
       "slugByLocale": {
         "it": "venditore-venditore-volg-buchberg-sh-w-m-d-volg-buchberg",
         "en": "seller-seller-volg-buchberg-sh-w-m-d-volg-buchberg",
-        "de": "verkauferin-verkaufer-volg-buchberg-sh-w-m-d-volg-buchberg",
+        "de": "verkauferin-verkaufer-volg-buchberg-sh-w-m-d-volg-buchberg-em4lmg",
         "fr": "vendeur-vendeur-volg-buchberg-sh-w-m-d-volg-buchberg"
       },
       "crawledAt": "2026-12-02T14:56:29.618Z",
@@ -42014,15 +42001,14 @@
           "verkauferin-verkaufer-volg-buchberg-sh-w-m-d-volg-buchberg"
         ],
         "de": [
-          "verkauferin-verkaufer-volg-buchberg-sh-w-m-d-volg-buchberg-em4lmg"
+          "verkauferin-verkaufer-volg-buchberg-sh-w-m-d-volg-buchberg"
         ]
       },
       "previousSlugs": [
         "venditore-volg-buchberg-sh-m-f-d-volg-buchberg",
         "seller-volg-buchberg-sh-m-f-d-volg-buchberg",
         "vendeur-volg-buchberg-sh-h-f-d-volg-buchberg",
-        "verkauferin-verkaufer-volg-buchberg-sh-w-m-d-volg-buchberg",
-        "verkauferin-verkaufer-volg-buchberg-sh-w-m-d-volg-buchberg-em4lmg"
+        "verkauferin-verkaufer-volg-buchberg-sh-w-m-d-volg-buchberg"
       ],
       "sourceIdentity": "url:https://jobs.fenaco.com/offene-stellen/verkaeuferin-verkaeufer-volg-buchberg-sh-w-m-d/8e252ea1-71fc-466c-a252-fb370b76c4b1",
       "needsRetranslation": true,

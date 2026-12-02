@@ -355,7 +355,6 @@
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-02T14:58:12.832Z",
       "firstSeenAt": "2026-11-17T08:20:28.636Z",
-      "needsRetranslation": true,
       "salaryMin": 51500,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -1127,7 +1126,6 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:23:34.134Z",
-      "needsRetranslation": true,
       "salaryMin": 51500,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -2835,7 +2833,6 @@
         ]
       },
       "firstSeenAt": "2026-11-18T21:27:23.140Z",
-      "needsRetranslation": true,
       "salaryMin": 46000,
       "salaryMax": 78500,
       "salarySource": "estimated",
@@ -4045,7 +4042,6 @@
         "quereinstieg-lokfuhrer-in-rangier-ffs-officine-ferrovie-federali-biel-bienne"
       ],
       "firstSeenAt": "2026-11-17T08:20:30.846Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -4631,7 +4627,6 @@
         "quereinstieg-lokfuhrer-in-rangier-ffs-officine-ferrovie-federali-brig"
       ],
       "firstSeenAt": "2026-11-17T08:20:31.268Z",
-      "needsRetranslation": true,
       "salaryMin": 63000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -5125,7 +5120,6 @@
         "lokfuhrer-in-kat-b100-fahrleitungszugmaschine-ffs-officine-ferrovie-federali-dulliken"
       ],
       "firstSeenAt": "2026-11-17T08:20:31.379Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -6279,7 +6273,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:20:31.878Z",
-      "needsRetranslation": true,
       "salaryMin": 51500,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -7143,7 +7136,6 @@
         "quereinstieg-lokfuhrer-in-rangier-ffs-officine-ferrovie-federali-luzern"
       ],
       "firstSeenAt": "2026-11-17T08:20:32.416Z",
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 127000,
       "salarySource": "estimated",
@@ -7229,7 +7221,6 @@
         "schichtleiter-in-cargo-regionen-ffs-officine-ferrovie-federali-luzern"
       ],
       "firstSeenAt": "2026-11-17T08:20:32.411Z",
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 127000,
       "salarySource": "estimated",
@@ -7256,7 +7247,7 @@
       "id": "sbb-e032f61314c6",
       "slug": "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-ticino-7e8c0c5a91",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-ticino-7e8c0c5a91",
+        "it": "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-ticino",
         "en": "project-manager-civil-engineering-ffs-officine-ferrovie-federali-ticino-482c96",
         "de": "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-ticino",
         "fr": "chef-fe-de-projet-en-genie-civil-ffs-officine-ferrovie-federali-ticino-482c96"
@@ -7296,13 +7287,11 @@
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-02T14:58:17.129Z",
       "previousSlugs": [
-        "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-ticino",
-        "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-ticino"
+        "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-ticino"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-ticino",
-          "responsabile-di-progetto-ingegneria-civile-ffs-officine-ferrovie-federali-ticino"
+          "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-ticino"
         ],
         "en": [
           "projektleiter-in-ingenieurbau-ffs-officine-ferrovie-federali-ticino"
@@ -7333,7 +7322,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T14:58:17.129Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "sbb-626780a120d3",
@@ -7650,7 +7640,6 @@
         "quereinstieg-zugverkehrsleiter-in-ffs-officine-ferrovie-federali-muttenz"
       ],
       "firstSeenAt": "2026-11-17T08:20:32.669Z",
-      "needsRetranslation": true,
       "salaryMin": 64500,
       "salaryMax": 110000,
       "salarySource": "estimated",
@@ -8820,7 +8809,6 @@
         "quereinstieg-zugverkehrsleiter-in-ffs-officine-ferrovie-federali-olten"
       ],
       "firstSeenAt": "2026-11-17T08:20:33.158Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -8906,7 +8894,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:20:33.228Z",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "salarySource": "estimated",
@@ -10865,7 +10852,6 @@
         "elektriker-in-fur-den-einstieg-in-den-bereich-bahnsicherungsanlagen-ffs-officine-ferrovie-federali-sargans"
       ],
       "firstSeenAt": "2026-11-17T08:20:34.217Z",
-      "needsRetranslation": true,
       "salaryMin": 60000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -13009,7 +12995,6 @@
         "quereinstieg-zugverkehrsleiter-in-ffs-officine-ferrovie-federali-zurich-flughafen"
       ],
       "firstSeenAt": "2026-11-17T08:20:35.164Z",
-      "needsRetranslation": true,
       "salaryMin": 121500,
       "salaryMax": 206500,
       "salarySource": "estimated",
@@ -13691,7 +13676,6 @@
       "url": "https://careers.sbb.ch/job/Z%C3%BCrich-Quereinstieg-Kundenbegleiterin-f%C3%BCr-Frequenzerfassung-0327-Z%C3%BCri/1415859233",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-02T14:58:20.918Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-03-27-ffs-officine-ferrovie-federali-zurich"
@@ -13814,7 +13798,6 @@
         "quereinstieg-lokfuhrer-in-bauzug-mit-handwerklicher-erfahrung-ffs-officine-ferrovie-federali-zurich"
       ],
       "firstSeenAt": "2026-11-17T08:20:35.452Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -16965,7 +16948,7 @@
       "id": "sbb-1ccf791f057b",
       "slug": "consulente-alla-clientela-nei-centri-viaggi-ffs-officine-ferrovie-federali-ticino-d854779cf7",
       "slugByLocale": {
-        "it": "consulente-alla-clientela-nei-centri-viaggi-ffs-officine-ferrovie-federali-ticino-d854779cf7",
+        "it": "consulente-alla-clientela-nei-centri-viaggi-ffs-officine-ferrovie-federali-ticino",
         "en": "customer-advisor-travel-centres-ffs-officine-ferrovie-federali-ticino",
         "de": "kundenberater-in-reisezentren-ffs-officine-ferrovie-federali-ticino",
         "fr": "conseiller-ere-a-la-clientele-dans-les-centres-de-voyage-ffs-officine-ferrovie-federali-ticino"
@@ -17005,13 +16988,11 @@
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-11-28T21:53:45.469Z",
       "previousSlugs": [
-        "kundenberater-in-reisezentren-ffs-officine-ferrovie-federali-ticino",
-        "consulente-alla-clientela-nei-centri-viaggi-ffs-officine-ferrovie-federali-ticino"
+        "kundenberater-in-reisezentren-ffs-officine-ferrovie-federali-ticino"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "kundenberater-in-reisezentren-ffs-officine-ferrovie-federali-ticino",
-          "consulente-alla-clientela-nei-centri-viaggi-ffs-officine-ferrovie-federali-ticino"
+          "kundenberater-in-reisezentren-ffs-officine-ferrovie-federali-ticino"
         ],
         "en": [
           "kundenberater-in-reisezentren-ffs-officine-ferrovie-federali-ticino"

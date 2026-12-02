@@ -214,7 +214,7 @@
         "fr": "CRM Application Ingénieur"
       },
       "slugByLocale": {
-        "en": "crm-application-engineer-chiasso",
+        "en": "crm-application-engineer-chiasso-42ydix",
         "it": "crm-application-ingegnere-lastminute-com-chiasso",
         "de": "crm-application-ingenieur-lastminute-com-chiasso",
         "fr": "crm-application-ingenieur-lastminute-com-chiasso"
@@ -272,7 +272,8 @@
           "crm-application-engineer-chiasso"
         ],
         "en": [
-          "crm-application-engineer-chiasso-y03zdn"
+          "crm-application-engineer-chiasso-y03zdn",
+          "crm-application-engineer-chiasso"
         ],
         "de": [
           "crm-application-engineer-chiasso"
@@ -909,7 +910,6 @@
       "streetAddress": "Corso San Gottardo 84",
       "contract": "full-time",
       "id": "lastminute-com-8f7ecca90861",
-      "needsRetranslation": true,
       "salaryMin": 51500,
       "salaryMax": 88000,
       "currency": "CHF",

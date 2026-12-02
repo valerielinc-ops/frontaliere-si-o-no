@@ -636,7 +636,6 @@
       "jobReqId": "1165827155",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroingenieur-antriebstechnik-80-100-m-w-d-komax-ch"
@@ -837,7 +836,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-13T15:04:29.767Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-15T09:34:57.342Z"
+      "firstSeenAt": "2026-11-15T09:34:57.342Z",
+      "needsRetranslation": true
     },
     {
       "id": "komax-52e7fed88c4a",
