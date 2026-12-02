@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hib-broye",
-  "assembledAt": "2026-11-28T21:32:07.467Z",
-  "runId": "46189575386",
+  "assembledAt": "2026-12-02T14:59:47.416Z",
+  "runId": "46905364164",
   "jobs": [
     {
       "id": "hib-broye-4be68a574f23",
@@ -34,7 +34,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/physiotherapeute-de-80-a-100-95",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.398Z",
+      "crawledAt": "2026-12-02T14:59:15.580Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -84,9 +84,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.398Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/physiotherapeute-de-80-a-100-95"
+      "validThrough": "2027-01-01T14:59:15.580Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-df08b1d82a20",
@@ -120,7 +119,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier-ere-clinicien-ne-specialise-e-icls-80-100-94",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.397Z",
+      "crawledAt": "2026-12-02T14:59:15.578Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -173,9 +172,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.397Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/infirmier-ere-clinicien-ne-specialise-e-icls-80-100-94"
+      "validThrough": "2027-01-01T14:59:15.578Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-5b4f9dfa4967",
@@ -208,7 +206,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/technologue-en-dispositifs-medicaux-a-100-93",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.395Z",
+      "crawledAt": "2026-12-02T14:59:15.577Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -285,9 +283,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.395Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/technologue-en-dispositifs-medicaux-a-100-93"
+      "validThrough": "2027-01-01T14:59:15.577Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-8d0f317cd4f0",
@@ -321,7 +318,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-de-90-a-100-91",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.394Z",
+      "crawledAt": "2026-12-02T14:59:15.576Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -373,9 +370,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.394Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-de-90-a-100-91"
+      "validThrough": "2027-01-01T14:59:15.576Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-7d7a1f957cfb",
@@ -409,7 +405,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-de-90-a-100-90",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.392Z",
+      "crawledAt": "2026-12-02T14:59:15.575Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -452,9 +448,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.392Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-de-90-a-100-90"
+      "validThrough": "2027-01-01T14:59:15.575Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-73f7ac4201c8",
@@ -487,7 +482,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assc-de-80-a-100-84",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.390Z",
+      "crawledAt": "2026-12-02T14:59:15.573Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -556,9 +551,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.390Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/assc-de-80-a-100-84"
+      "validThrough": "2027-01-01T14:59:15.573Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-f2839155105a",
@@ -591,7 +585,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/offre-spontanee-medecin-assistant.e-pour-le-centre-de-readaptation-75",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.389Z",
+      "crawledAt": "2026-12-02T14:59:15.572Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -669,9 +663,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.389Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/offre-spontanee-medecin-assistant.e-pour-le-centre-de-readaptation-75"
+      "validThrough": "2027-01-01T14:59:15.572Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-5aae6d722e40",
@@ -704,7 +697,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-specialise.e-de-80-a-100-dans-le-service-danesthesie-110",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.387Z",
+      "crawledAt": "2026-12-02T14:59:15.570Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -778,9 +771,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.387Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-specialise.e-de-80-a-100-dans-le-service-danesthesie-110"
+      "validThrough": "2027-01-01T14:59:15.570Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-0ba521d72938",
@@ -814,7 +806,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier-ere-specialise-e-de-80-a-100-pour-le-service-des-soins-intensifs-109",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.385Z",
+      "crawledAt": "2026-12-02T14:59:15.569Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -888,9 +880,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.385Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/infirmier-ere-specialise-e-de-80-a-100-pour-le-service-des-soins-intensifs-109"
+      "validThrough": "2027-01-01T14:59:15.569Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-c3cd197e1b9a",
@@ -924,7 +915,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-de-80-a-100-pour-le-service-de-chirurgie-108",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.383Z",
+      "crawledAt": "2026-12-02T14:59:15.568Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1004,9 +995,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.383Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-de-80-a-100-pour-le-service-de-chirurgie-108"
+      "validThrough": "2027-01-01T14:59:15.568Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-31010e4bcc60",
@@ -1039,7 +1029,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/chef.fe-de-clinique-ou-chef.fe-de-clinique-adjoint.e-106",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.382Z",
+      "crawledAt": "2026-12-02T14:59:15.567Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1123,9 +1113,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.382Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/chef.fe-de-clinique-ou-chef.fe-de-clinique-adjoint.e-106"
+      "validThrough": "2027-01-01T14:59:15.567Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-1be49932b903",
@@ -1158,7 +1147,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-gyneco-obstetrique-de-50-a-100-105",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.380Z",
+      "crawledAt": "2026-12-02T14:59:15.565Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1235,9 +1224,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.380Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-gyneco-obstetrique-de-50-a-100-105"
+      "validThrough": "2027-01-01T14:59:15.565Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-58e399556269",
@@ -1270,7 +1258,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdm-104",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.379Z",
+      "crawledAt": "2026-12-02T14:59:15.564Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1336,9 +1324,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.379Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdm-104"
+      "validThrough": "2027-01-01T14:59:15.564Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-18e1c2514f75",
@@ -1371,7 +1358,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/physiotherapeute-de-80-a-100-103",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.376Z",
+      "crawledAt": "2026-12-02T14:59:15.562Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1418,9 +1405,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.376Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/physiotherapeute-de-80-a-100-103"
+      "validThrough": "2027-01-01T14:59:15.562Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-ad6702fda95f",
@@ -1453,7 +1439,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/physiotherapeute-a-100-102",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.373Z",
+      "crawledAt": "2026-12-02T14:59:15.560Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1564,9 +1550,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.373Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/physiotherapeute-a-100-102"
+      "validThrough": "2027-01-01T14:59:15.560Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-360d96a89a43",
@@ -1600,7 +1585,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-du-service-chirurgie-orthopedique-101",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.371Z",
+      "crawledAt": "2026-12-02T14:59:15.559Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1661,9 +1646,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.371Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-du-service-chirurgie-orthopedique-101"
+      "validThrough": "2027-01-01T14:59:15.559Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-d3318cc70bdc",
@@ -1696,7 +1680,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-rh-114",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.369Z",
+      "crawledAt": "2026-12-02T14:59:15.557Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1749,9 +1733,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.369Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-rh-114"
+      "validThrough": "2027-01-01T14:59:15.557Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-fa703cdb6fb4",
@@ -1784,7 +1767,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-comptable-de-60-a-80-136",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.366Z",
+      "crawledAt": "2026-12-02T14:59:15.555Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1829,9 +1812,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.366Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-comptable-de-60-a-80-136"
+      "validThrough": "2027-01-01T14:59:15.555Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-aca7e09505c8",
@@ -1864,7 +1846,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-pour-le-ctr-de-50-a-100-168",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.364Z",
+      "crawledAt": "2026-12-02T14:59:15.553Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1921,9 +1903,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.364Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-pour-le-ctr-de-50-a-100-168"
+      "validThrough": "2027-01-01T14:59:15.553Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-3c82eed86fd0",
@@ -1956,7 +1937,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/codificateur-trice-medical-e-80-100-150",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.361Z",
+      "crawledAt": "2026-12-02T14:59:15.551Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2001,9 +1982,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.361Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/codificateur-trice-medical-e-80-100-150"
+      "validThrough": "2027-01-01T14:59:15.551Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-5cbd9a66c489",
@@ -2036,7 +2016,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-a-80-155",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.359Z",
+      "crawledAt": "2026-12-02T14:59:15.549Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2086,9 +2066,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.359Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-a-80-155"
+      "validThrough": "2027-01-01T14:59:15.549Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-afcf0741a61a",
@@ -2121,7 +2100,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-a-80-153",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.356Z",
+      "crawledAt": "2026-12-02T14:59:15.546Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2181,9 +2160,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.356Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-a-80-153"
+      "validThrough": "2027-01-01T14:59:15.546Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-4968e546ae19",
@@ -2216,7 +2194,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-de-nettoyage-a-80-185",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.353Z",
+      "crawledAt": "2026-12-02T14:59:15.545Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2278,9 +2256,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.353Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-de-nettoyage-a-80-185"
+      "validThrough": "2027-01-01T14:59:15.545Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-7115ed20c773",
@@ -2314,7 +2291,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef-fe-en-medecine-physique-et-readaptation-de-80-a-100-184",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.352Z",
+      "crawledAt": "2026-12-02T14:59:15.543Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2357,9 +2334,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.352Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef-fe-en-medecine-physique-et-readaptation-de-80-a-100-184"
+      "validThrough": "2027-01-01T14:59:15.543Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-7560e5b3a31f",
@@ -2393,7 +2369,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/secretaire-medical.e-a-40-181",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.351Z",
+      "crawledAt": "2026-12-02T14:59:15.542Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2450,9 +2426,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.351Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/secretaire-medical.e-a-40-181"
+      "validThrough": "2027-01-01T14:59:15.542Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-575fd4fa85fe",
@@ -2485,7 +2460,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/apprenti.e-technologue-en-dispositifs-medicaux-cfc-a-100-180",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.349Z",
+      "crawledAt": "2026-12-02T14:59:15.541Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2540,9 +2515,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.349Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/apprenti.e-technologue-en-dispositifs-medicaux-cfc-a-100-180"
+      "validThrough": "2027-01-01T14:59:15.541Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-3d7d7f126957",
@@ -2575,7 +2549,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/trm-a-100-179",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.348Z",
+      "crawledAt": "2026-12-02T14:59:15.540Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2630,9 +2604,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.348Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/trm-a-100-179"
+      "validThrough": "2027-01-01T14:59:15.540Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-bbb484b078c9",
@@ -2666,7 +2639,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assc-pour-le-service-de-chirurgie-de-50-a-100-167",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.347Z",
+      "crawledAt": "2026-12-02T14:59:15.539Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2709,9 +2682,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.347Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/assc-pour-le-service-de-chirurgie-de-50-a-100-167"
+      "validThrough": "2027-01-01T14:59:15.539Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-c5ee89a7eef1",
@@ -2744,7 +2716,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-adjoint-e-en-medecine-interne-de-50-a-100-166",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.346Z",
+      "crawledAt": "2026-12-02T14:59:15.538Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2789,9 +2761,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.346Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/medecin-adjoint-e-en-medecine-interne-de-50-a-100-166"
+      "validThrough": "2027-01-01T14:59:15.538Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-fa5ce0864616",
@@ -2824,7 +2795,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-geriatrie-de-50-a-100-164",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.345Z",
+      "crawledAt": "2026-12-02T14:59:15.537Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2867,9 +2838,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.345Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-geriatrie-de-50-a-100-164"
+      "validThrough": "2027-01-01T14:59:15.537Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-df67da55753d",
@@ -2903,7 +2873,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-medical.e-a-100-170",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.343Z",
+      "crawledAt": "2026-12-02T14:59:15.536Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2950,9 +2920,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.343Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-medical.e-a-100-170"
+      "validThrough": "2027-01-01T14:59:15.536Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-b2086eec4d38",
@@ -2985,7 +2954,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/apprenti.e-logisticien.ne-cfc-a-100-176",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.341Z",
+      "crawledAt": "2026-12-02T14:59:15.534Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3042,9 +3011,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.341Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/apprenti.e-logisticien.ne-cfc-a-100-176"
+      "validThrough": "2027-01-01T14:59:15.534Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-e918eb06ff67",
@@ -3077,7 +3045,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/apprenti.e-assc-a-100-174",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.339Z",
+      "crawledAt": "2026-12-02T14:59:15.533Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3122,9 +3090,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.339Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/apprenti.e-assc-a-100-174"
+      "validThrough": "2027-01-01T14:59:15.533Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-59a574c6c09d",
@@ -3158,7 +3125,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/apprenti-e-test-173",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.338Z",
+      "crawledAt": "2026-12-02T14:59:15.531Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3201,9 +3168,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.338Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/apprenti-e-test-173"
+      "validThrough": "2027-01-01T14:59:15.531Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-fd389a4c7de0",
@@ -3236,7 +3202,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/apprenti.e-cuisinier.ere-cfc-a-100-175",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.336Z",
+      "crawledAt": "2026-12-02T14:59:15.529Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3279,9 +3245,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.336Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/apprenti.e-cuisinier.ere-cfc-a-100-175"
+      "validThrough": "2027-01-01T14:59:15.529Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-48d8a4460df1",
@@ -3314,7 +3279,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-radiologie-de-80-a-100-187",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.332Z",
+      "crawledAt": "2026-12-02T14:59:15.527Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3374,9 +3339,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.332Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-radiologie-de-80-a-100-187"
+      "validThrough": "2027-01-01T14:59:15.527Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-21a640d65650",
@@ -3409,7 +3373,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-du-service-en-gynecologie-obstetrique-de-80-a-100-190",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.330Z",
+      "crawledAt": "2026-12-02T14:59:15.525Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3452,9 +3416,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.330Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-du-service-en-gynecologie-obstetrique-de-80-a-100-190"
+      "validThrough": "2027-01-01T14:59:15.525Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-e858b249a7de",
@@ -3487,7 +3450,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-anesthesie-de-50-a-100-191",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.325Z",
+      "crawledAt": "2026-12-02T14:59:15.523Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3534,9 +3497,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.325Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-anesthesie-de-50-a-100-191"
+      "validThrough": "2027-01-01T14:59:15.523Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-44530b6b2f8b",
@@ -3569,7 +3531,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/secretaire-medicale-a-60-193",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.322Z",
+      "crawledAt": "2026-12-02T14:59:15.520Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3612,9 +3574,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.322Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/secretaire-medicale-a-60-193"
+      "validThrough": "2027-01-01T14:59:15.520Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-79d4a0c00864",
@@ -3647,7 +3608,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/dieteticien.ne-a-70-197",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.319Z",
+      "crawledAt": "2026-12-02T14:59:15.518Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3690,9 +3651,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.319Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/dieteticien.ne-a-70-197"
+      "validThrough": "2027-01-01T14:59:15.518Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-d8a55be0dc87",
@@ -3725,7 +3685,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/psychologue-a-60-196",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.313Z",
+      "crawledAt": "2026-12-02T14:59:15.516Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3781,9 +3741,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:31:30.313Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/psychologue-a-60-196"
+      "validThrough": "2027-01-01T14:59:15.516Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-0c25aecfeb16",
@@ -3816,7 +3775,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-pour-le-service-des-urgences-de-80-a-100-199",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.311Z",
+      "crawledAt": "2026-12-02T14:59:15.514Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3865,9 +3824,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T21:31:30.311Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-pour-le-service-des-urgences-de-80-a-100-199"
+      "validThrough": "2027-01-18T14:59:15.514Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-3b9c9fd33d6a",
@@ -3900,7 +3858,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/gestionnaire-en-intendance-de-80-a-100-201",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.308Z",
+      "crawledAt": "2026-12-02T14:59:15.512Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3949,9 +3907,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:31:30.308Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/gestionnaire-en-intendance-de-80-a-100-201"
+      "validThrough": "2027-02-02T14:59:15.512Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-b71507302f0e",
@@ -3984,7 +3941,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/gestionnaire-en-intendance-de-80-a-100-202",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.305Z",
+      "crawledAt": "2026-12-02T14:59:15.509Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4033,9 +3990,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:31:30.305Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/gestionnaire-en-intendance-de-80-a-100-202"
+      "validThrough": "2027-02-02T14:59:15.509Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-18f96048ba0c",
@@ -4069,7 +4025,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdd-a-lheure-208",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.300Z",
+      "crawledAt": "2026-12-02T14:59:15.506Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4118,9 +4074,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:31:30.300Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdd-a-lheure-208"
+      "validThrough": "2027-02-23T14:59:15.506Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-fb4a0ec63c1f",
@@ -4154,7 +4109,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-en-dietetique-a-80-204",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.299Z",
+      "crawledAt": "2026-12-02T14:59:15.505Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4203,9 +4158,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T21:31:30.299Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-en-dietetique-a-80-204"
+      "validThrough": "2027-02-12T14:59:15.505Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-e22f15b2e2de",
@@ -4239,7 +4193,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/responsable-du-service-de-radiologie-a-100-206",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.297Z",
+      "crawledAt": "2026-12-02T14:59:15.504Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4288,9 +4242,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:31:30.297Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/responsable-du-service-de-radiologie-a-100-206"
+      "validThrough": "2027-02-17T14:59:15.504Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-018078f37769",
@@ -4323,7 +4276,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-dadministration-a-80-205",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.296Z",
+      "crawledAt": "2026-12-02T14:59:15.503Z",
       "addressLocality": "Maison médicalisée de Moudon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4369,9 +4322,8 @@
       },
       "streetAddress": "Maison médicalisée de Moudon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:31:30.296Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-dadministration-a-80-205"
+      "validThrough": "2027-02-17T14:59:15.503Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-08906ba0715e",
@@ -4405,7 +4357,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-assistant.e-en-gynecologie-obstetrique-a-100-207",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.293Z",
+      "crawledAt": "2026-12-02T14:59:15.501Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4460,9 +4412,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:31:30.293Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/medecin-assistant.e-en-gynecologie-obstetrique-a-100-207"
+      "validThrough": "2027-02-20T14:59:15.501Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-8ea6676b1379",
@@ -4495,7 +4446,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-de-nettoyage-a-100-209",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.291Z",
+      "crawledAt": "2026-12-02T14:59:15.499Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4544,9 +4495,8 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:31:30.291Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-de-nettoyage-a-100-209"
+      "validThrough": "2027-02-24T14:59:15.499Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-0769b2a7195b",
@@ -4579,7 +4529,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/ergotherapeute-de-50-a-60-210",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.288Z",
+      "crawledAt": "2026-12-02T14:59:15.497Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4628,9 +4578,8 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:31:30.288Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/ergotherapeute-de-50-a-60-210"
+      "validThrough": "2027-02-24T14:59:15.497Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hib-broye-bf6c11e9269f",
@@ -4664,7 +4613,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe-e-dadministration-a-40-211",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:31:30.271Z",
+      "crawledAt": "2026-12-02T14:59:15.483Z",
       "addressLocality": "Maison médicalisée de Moudon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4713,9 +4662,8 @@
       },
       "streetAddress": "Maison médicalisée de Moudon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:31:30.271Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://emploi.hopital-broye.ch/fr/nos-offres/employe-e-dadministration-a-40-211"
+      "validThrough": "2027-02-25T14:59:15.483Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

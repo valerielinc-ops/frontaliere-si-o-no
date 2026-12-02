@@ -4,7 +4,7 @@
   "detailRejected": 0,
   "key": "schweizerhof-flims",
   "label": "Schweizerhof",
-  "generatedAt": "2026-11-28T21:32:54.333Z",
+  "generatedAt": "2026-12-02T14:56:47.389Z",
   "total": 0,
   "discovered": 28,
   "parsed": 0,
@@ -23,11 +23,15 @@
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/7296"
+        "url": "https://romantikhotels.hcm4all.de/list/19369"
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/19369"
+        "url": "https://romantikhotels.hcm4all.de/list/16252"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/7296"
       },
       {
         "status": 200,
@@ -36,6 +40,10 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/1634"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/2199"
       },
       {
         "status": 200,
@@ -91,10 +99,6 @@
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/16252"
-      },
-      {
-        "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/4468"
       },
       {
@@ -128,10 +132,6 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/8674"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/1594"
       }
     ],
     "listingTerminalStatus": 200,
@@ -154,5 +154,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
 }

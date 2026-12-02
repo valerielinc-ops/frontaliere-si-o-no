@@ -4268,16 +4268,23 @@
     "slugByLocale": {
       "it": "impiegato-vendite-automazione-edilizia-hvac-80-100-siemens-gossau",
       "en": "sales-clerk-building-automation-hvac-80-100-siemens-gossau",
-      "de": "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau",
+      "de": "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau-638ac093",
       "fr": "commercial-automatisation-des-batiments-cvc-80-100-siemens-gossau"
     },
     "sector": "Industria e tecnologia (automazione, energia, infrastrutture digitali)",
     "expiredAt": "2026-09-23T12:09:49.370Z",
-    "previousSlugs": [
-      "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau-638ac093",
+        "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau"
+      ],
+      "en": [
+        "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau"
+      ],
+      "de": [
+        "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau-638ac093"
+      ],
+      "fr": [
         "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau"
       ]
     },
@@ -4290,9 +4297,15 @@
     "canton": "SG",
     "previousSlugCantonByLocale": {
       "it": {
-        "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau": "SG"
+        "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau-638ac093": "SG"
+      },
+      "de": {
+        "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau-638ac093": "SG"
       }
-    }
+    },
+    "previousSlugs": [
+      "sachbearbeiter-in-verkauf-innendienst-gebaudeautomation-hlk-80-100-siemens-gossau"
+    ]
   },
   {
     "slug": "ingegnere-di-progetto-hv-mv-protection-automation-80-100-f-m-d-siemens-renens",
