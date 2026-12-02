@@ -625,6 +625,14 @@ describe('Lidl authoritative LiCa discovery', () => {
     },
   );
 
+  it('resolves official Lidl postal localities only with their matching Swiss address', () => {
+    expect(inferLidlCanton({ city: 'Wangs', zipCode: '7323', country: 'CH' })).toBe('SG');
+    expect(inferLidlCanton({ city: 'Wangs', zipCode: '7324', country: 'CH' })).toBe('');
+    expect(inferLidlCanton({ city: 'Wangs', country: 'CH' })).toBe('');
+    expect(inferLidlCanton({ city: 'Wangs', zipCode: '7323', country: 'LI' })).toBe('');
+    expect(inferLidlCanton({ city: 'Unknown place', zipCode: '7323', country: 'CH' })).toBe('');
+  });
+
   it('drains every reported language page and preserves exact feed-to-adapter accounting', async () => {
     const allHits = Array.from({ length: 21 }, (_, index) => licaHit(70000 + index));
     const fetchImpl = async (input: string | URL | Request) => {
