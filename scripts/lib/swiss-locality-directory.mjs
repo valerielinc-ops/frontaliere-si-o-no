@@ -53,11 +53,12 @@ function swissLocalityDirectory() {
  * directory does not place it in exactly one canton. `postalCode` (the CAP
  * the source prints next to the locality) and `cantons` (the cantons the
  * source allows, e.g. its region facet) narrow the candidates; nothing is
- * guessed among several. Bronschhofen, a former municipality missing from
+ * guessed among several. With exactPostalCode, only an exact name/CAP pair
+ * is accepted. Bronschhofen, a former municipality missing from
  * the BFS list, is "9552 Bronschhofen" in St. Gallen; "Rüti" is placed only
  * with a region that says Zürich.
  */
-export function resolveSwissLocalityCanton(locality = '', { postalCode = '', cantons = null } = {}) {
+export function resolveSwissLocalityCanton(locality = '', { postalCode = '', cantons = null, exactPostalCode = false } = {}) {
   const key = directoryKey(locality);
   if (!key) return '';
   const allowed = cantons && [...cantons].length > 0 ? new Set(cantons) : null;
@@ -74,6 +75,7 @@ export function resolveSwissLocalityCanton(locality = '', { postalCode = '', can
     const exact = unique(entries.filter((entry) => entry.postalCode === postal));
     if (exact) return exact;
   }
+  if (exactPostalCode) return '';
   // The name alone.
   const byNameOnly = unique(entries);
   if (byNameOnly === null) return '';
