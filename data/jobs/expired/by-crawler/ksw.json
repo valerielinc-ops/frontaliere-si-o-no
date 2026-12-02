@@ -2737,16 +2737,14 @@
     "slugByLocale": {
       "it": "med-praxisassistentin-praxisassistent-con-zusatzfunktion-come-praxisbildnerin-praxisbildner-kantonsspital-winterthur-ksw-winterthur",
       "en": "med-practice-assistant-practice-assistant-with-additional-function-as-a-practice-instructor-practice-instructor",
-      "de": "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner",
+      "de": "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner-3b36b952",
       "fr": "medicament-assistant-de-pratique-assistant-de-pratique-avec-fonction-supplementaire-comme-instructeur-de-pratique"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-08T09:17:06.787Z",
-    "previousSlugs": [
-      "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner-3b36b952",
         "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner"
       ],
       "en": [
@@ -2754,6 +2752,9 @@
       ],
       "fr": [
         "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner"
+      ],
+      "de": [
+        "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner-3b36b952"
       ]
     },
     "postalCode": "8400",
@@ -2767,15 +2768,21 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner": "ZH"
+        "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner-3b36b952": "ZH"
       },
       "en": {
         "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner": "ZH"
       },
       "fr": {
         "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner": "ZH"
+      },
+      "de": {
+        "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner-3b36b952": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner"
+    ]
   },
   {
     "slug": "med-praxisassistentin-praxisassistent-o-fachperson-gesundheit-notfallpraxis-kantonsspital-winterthur-ksw-winterthur",
