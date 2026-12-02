@@ -43,7 +43,10 @@
       "head-of-operations-100-m-f-fart-ferrovie-autolinee-regionali-ticinesi-locarno",
       "leiter-der-bewegung-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno",
       "leiter-des-betriebsbereichs-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno",
-      "leiter-betrieb-100-m-w-fart-ferrovie-autolinee-regionali-ticinesi-locarno"
+      "leiter-betrieb-100-m-w-fart-ferrovie-autolinee-regionali-ticinesi-locarno",
+      "chef-femme-de-departement-des-operations-fart-ferrovie-autolinee-regionali-ticinesi-locarno",
+      "1-capo-movimento-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno",
+      "responsable-du-departement-des-operations-f-h-fart-ferrovie-autolinee-regionali-ticinesi-locarno"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -94,7 +97,49 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://fartiamo.ch/wp-content/uploads/2026/02/concorso-capomovimento-per-esterni.pdf",
-    "firstSeenAt": "2026-04-13T21:39:13.641Z"
+    "firstSeenAt": "2026-04-13T21:39:13.641Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "1-capo-movimento-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno-n33ctb": "TI",
+        "1-capotasto-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "capo-movimento-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-bewegungsleiter-100-m-w-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "head-of-operations-department-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-capo-dipartimento-dell-esercizio-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-movimento-di-capo-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-bewegungsleiter-100-w-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-operativer-abteilungsleiter-w-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-operational-department-head-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-responsabile-movimento-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-tete-de-mouvement-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "bewegungsleiter-100-m-w-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-betriebsleiter-100-m-w-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI"
+      },
+      "en": {
+        "1-capotasto-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-bewegungsleiter-100-m-w-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "head-of-operations-department-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-movement-leader-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "movement-manager-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "head-of-operations-100-m-f-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI"
+      },
+      "de": {
+        "1-capotasto-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-bewegungsleiter-100-m-w-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "head-of-operations-department-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "leiter-der-bewegung-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "leiter-des-betriebsbereichs-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "leiter-betrieb-100-m-w-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI"
+      },
+      "fr": {
+        "1-capotasto-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-bewegungsleiter-100-m-w-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "chef-femme-de-departement-des-operations-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "head-of-operations-department-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "1-capo-movimento-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI",
+        "responsable-du-departement-des-operations-f-h-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI"
+      }
+    }
   },
   {
     "id": "fart-9d2fe465f51f",
@@ -135,6 +180,11 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://fartiamo.ch/wp-content/uploads/2026/06/20260619_ll_concorso-capo-reparto-tecnico-infrastruttura.pdf",
-    "firstSeenAt": "2026-06-22T14:19:50.222Z"
+    "firstSeenAt": "2026-06-22T14:19:50.222Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "1-capo-reparto-tecnico-servizio-infrastruttura-ferroviaria-100-f-m-fart-ferrovie-autolinee-regionali-ticinesi-locarno": "TI"
+      }
+    }
   }
 ]
