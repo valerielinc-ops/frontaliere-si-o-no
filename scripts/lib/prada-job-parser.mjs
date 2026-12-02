@@ -50,9 +50,11 @@ export function normalizePradaJobUrl(rawUrl = '') {
   try {
     const url = new URL(String(rawUrl || '').trim(), CAREERS_BASE);
     const isJobPath = /^\/job\/[^/]+\/\d+\/?$/i.test(url.pathname);
-    if (url.protocol !== 'https:' || url.origin !== CAREERS_BASE || url.username || url.password || !isJobPath) {
+    const trustedOrigin = url.origin === CAREERS_BASE || url.origin === 'https://jobs.pradagroup.com';
+    if (url.protocol !== 'https:' || !trustedOrigin || url.username || url.password || !isJobPath) {
       return null;
     }
+    url.hostname = 'jobs.1913group.com';
     return url.href;
   } catch {
     return null;

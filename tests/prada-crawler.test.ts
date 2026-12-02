@@ -113,7 +113,8 @@ describe('Prada Group crawler — URL boundary', () => {
     expect(normalizePradaJobUrl(`https://jobs.1913group.com${path}`))
       .toBe(`https://jobs.1913group.com${path}`);
     expect(normalizePradaJobUrl(`https://attacker.example${path}`)).toBeNull();
-    expect(normalizePradaJobUrl(`https://jobs.pradagroup.com${path}`)).toBeNull();
+    expect(normalizePradaJobUrl(`https://jobs.pradagroup.com${path}`))
+      .toBe(`https://jobs.1913group.com${path}`);
     expect(normalizePradaJobUrl(`http://jobs.1913group.com${path}`)).toBeNull();
     expect(normalizePradaJobUrl('https://jobs.1913group.com/search/1377980233/')).toBeNull();
   });
@@ -629,5 +630,40 @@ describe('dropPradaFabricatedText', () => {
     expect(dropPradaFabricatedText(job)).toBe(true);
     expect(job.description).toBe('');
     expect(job.descriptionByLocale).toEqual({});
+  });
+});
+
+describe('Prada careers domain migration', () => {
+  it('preserves the stored identity and localized fields when the host changes', async () => {
+    const { pradaJobId, pradaMatchKey, isCompanyJob } = await import('../scripts/update-prada-jobs.mjs');
+    const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
+    const oldUrl = 'https://jobs.pradagroup.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/';
+    const newUrl = 'https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/';
+    const old = {
+      id: 'prada-06499e9a80c6', url: oldUrl, companyKey: 'prada',
+      title: 'Client Advisor', sourceLang: 'en',
+      titleByLocale: { en: 'Client Advisor', it: 'Consulente clienti' },
+      descriptionByLocale: { en: 'English description '.repeat(4), it: 'Descrizione italiana '.repeat(4) },
+      slug: 'client-advisor-geneva', slugByLocale: { en: 'client-advisor-geneva', it: 'consulente-clienti-ginevra' },
+    };
+    const fresh = {
+      id: pradaJobId(newUrl), url: newUrl, companyKey: 'prada',
+      title: 'Client Advisor', sourceLang: 'en',
+      titleByLocale: { en: 'Client Advisor' },
+      descriptionByLocale: { en: 'English description '.repeat(4) },
+      slug: 'client-advisor-geneva', slugByLocale: { en: 'client-advisor-geneva' },
+    };
+    const [merged] = mergePreserveLocaleData([old], [fresh], { matchKey: pradaMatchKey });
+    expect(pradaJobId(oldUrl)).toBe(old.id);
+    expect(pradaJobId(newUrl)).toBe(old.id);
+    expect(merged).toMatchObject({
+      id: old.id, url: newUrl,
+      titleByLocale: { it: old.titleByLocale.it },
+      descriptionByLocale: { it: old.descriptionByLocale.it },
+      slugByLocale: { it: old.slugByLocale.it },
+    });
+    expect(resolvePradaSwissLocation({ location: 'Geneve', url: oldUrl })).toBeTruthy();
+    expect(isCompanyJob({ url: newUrl })).toBe(true);
+    expect(pradaMatchKey({ url: 'https://attacker.example/job/Fake/1452264133/' })).toBe('');
   });
 });
