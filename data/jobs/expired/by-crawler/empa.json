@@ -83,7 +83,23 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://apply.refline.ch/673276/2247/pub/1/index.html",
-    "firstSeenAt": "2026-10-16T09:34:23.330Z"
+    "firstSeenAt": "2026-10-16T09:34:23.330Z",
+    "previousSlugsByLocale": {
+      "en": [
+        "co-lead-of-the-climate-solutions-hub-a-50-empa-dubendorf"
+      ],
+      "de": [
+        "co-lead-of-the-climate-solutions-hub-a-50-empa-dubendorf"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "en": {
+        "co-lead-of-the-climate-solutions-hub-a-50-empa-dubendorf": "ZH"
+      },
+      "de": {
+        "co-lead-of-the-climate-solutions-hub-a-50-empa-dubendorf": "ZH"
+      }
+    }
   },
   {
     "id": "empa-0af71a5099a5",
@@ -277,16 +293,26 @@
     "previousSlugCantonByLocale": {
       "it": {
         "lernende-r-laborant-in-efz-fachrichtung-textil-a-empa-st-gallen": "SG",
-        "apprendista-laborant-in-cfc-specializzazione-textil-a-empa-st-gallen": "SG"
+        "apprendista-laborant-in-cfc-specializzazione-textil-a-empa-st-gallen": "SG",
+        "apprendista-laboratore-trice-afc-indirizzo-tessile-a-empa-st-gallen-0192b1cd": "SG",
+        "lernende-r-laborant-in-efz-fachrichtung-textil-a-empa-st-gallen-fdf47e13": "SG",
+        "apprendista-laborant-in-cfc-specializzazione-textil-a-empa-st-gallen-htzli1": "SG"
       },
       "en": {
-        "apprendista-laborant-in-cfc-specializzazione-textil-a-empa-st-gallen": "SG"
+        "apprendista-laborant-in-cfc-specializzazione-textil-a-empa-st-gallen": "SG",
+        "apprentice-laboratory-technician-efz-specialization-textile-a-empa-st-gallen-16fbaaa9": "SG",
+        "lernende-r-laborant-in-efz-fachrichtung-textil-a-empa-st-gallen-fdf47e13": "SG",
+        "lernende-r-laborant-in-efz-fachrichtung-textil-a-empa-st-gallen": "SG"
       },
       "de": {
-        "apprendista-laborant-in-cfc-specializzazione-textil-a-empa-st-gallen": "SG"
+        "apprendista-laborant-in-cfc-specializzazione-textil-a-empa-st-gallen": "SG",
+        "lernende-r-laborant-in-efz-fachrichtung-textil-a-empa-st-gallen-fdf47e13": "SG"
       },
       "fr": {
-        "apprendista-laborant-in-cfc-specializzazione-textil-a-empa-st-gallen": "SG"
+        "apprendista-laborant-in-cfc-specializzazione-textil-a-empa-st-gallen": "SG",
+        "apprenti-e-laborantin-e-cfc-orientation-textile-a-empa-st-gallen-31735148": "SG",
+        "lernende-r-laborant-in-efz-fachrichtung-textil-a-empa-st-gallen-fdf47e13": "SG",
+        "lernende-r-laborant-in-efz-fachrichtung-textil-a-empa-st-gallen": "SG"
       }
     }
   },
@@ -546,6 +572,9 @@
       "it": {
         "postdoctoral-researcher-in-organic-light-emitting-devices-oleds-empa-dubendorf": "ZH"
       }
+    },
+    "previousSlugsByLocale": {
+      "it": []
     }
   },
   {
