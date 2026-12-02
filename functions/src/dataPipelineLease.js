@@ -5,8 +5,6 @@ const LEASE_AUDIENCE = 'https://europe-west6-frontaliere-ticino.cloudfunctions.n
 const WORKFLOW_PREFIX = `${LOOP_CLOCK_CORPUS_REPOSITORY}/.github/workflows/`;
 const MAIN_REF = 'refs/heads/main';
 const GENERATION_REF_PREFIX = 'refs/heads/crawler-generation-shadow-';
-const CORPUS_REPOSITORY_ID = '1478953271';
-const CORPUS_OWNER_ID = '363408394';
 
 const LEASE_DOCUMENT = 'ci_leases/jobs-data-pipeline';
 const LEASE_DURATION_MS = 60 * 60 * 1000;
@@ -97,9 +95,7 @@ function isCrawlerLeaseRef(claims) {
   if (claims.ref === MAIN_REF) return true;
   // Repository rules reserve shadow ref creation/deletion to Consolato and
   // prohibit updates. Match the dispatcher token grammar in the Functions bundle.
-  return claims.repository_id === CORPUS_REPOSITORY_ID
-    && claims.repository_owner_id === CORPUS_OWNER_ID
-    && claims.ref.startsWith(GENERATION_REF_PREFIX)
+  return claims.ref.startsWith(GENERATION_REF_PREFIX)
     && /^[1-9][0-9]*-[1-9][0-9]*$/u.test(claims.ref.slice(GENERATION_REF_PREFIX.length));
 }
 

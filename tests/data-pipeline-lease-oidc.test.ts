@@ -12,6 +12,7 @@ import { LOOP_CLOCK_CORPUS_REPOSITORY } from '../functions/src/loopClockTable.js
 const leaseAudience = 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/claimDataPipelineLease';
 const shadowRef = 'refs/heads/crawler-generation-shadow-123456-1';
 const repository = LOOP_CLOCK_CORPUS_REPOSITORY;
+const immutableRepository = 'consolatoliechtenstein-art@363408394/frontaliere-articles@1478953271';
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'lease-test-key', alg: 'RS256', use: 'sig' };
 
@@ -20,7 +21,7 @@ function workflowRef(workflow: string, ref: string) {
 }
 
 function withRef(ref: string, workflow = 'crawler-group-01.yml') {
-  return { ref, sub: `repo:${repository}:ref:${ref}`, workflow_ref: workflowRef(workflow, ref) };
+  return { ref, sub: `repo:${immutableRepository}:ref:${ref}`, workflow_ref: workflowRef(workflow, ref) };
 }
 
 function signedToken(overrides: Record<string, string> = {}) {
@@ -90,11 +91,21 @@ describe('crawler lease GitHub Actions OIDC', () => {
     }));
   });
 
+  it('retains the legacy subject on main', async () => {
+    const ref = 'refs/heads/main';
+    const response = await acquire(signedToken({ ...withRef(ref), sub: `repo:${repository}:ref:${ref}` }));
+    expect(response.status).toHaveBeenCalledWith(200);
+    expect(response.doc).toHaveBeenCalledWith('ci_leases/crawler-group-live-01');
+  });
+
   const forbiddenClaims: Array<[string, Record<string, string>]> = [
     ['unprotected branch', withRef('refs/heads/crawler-generation-123456-1')],
     ['noncanonical token', withRef('refs/heads/crawler-generation-shadow-0123456-1')],
     ['lookalike prefix', withRef('refs/heads/crawler-generation-shadow-123456-1/other')],
-    ['different subject ref', { sub: `repo:${repository}:ref:refs/heads/main` }],
+    ['different subject ref', { sub: `repo:${immutableRepository}:ref:refs/heads/main` }],
+    ['legacy shadow subject', { sub: `repo:${repository}:ref:${shadowRef}` }],
+    ['different embedded owner ID', { sub: `repo:consolatoliechtenstein-art@1/frontaliere-articles@1478953271:ref:${shadowRef}` }],
+    ['different embedded repository ID', { sub: `repo:consolatoliechtenstein-art@363408394/frontaliere-articles@1:ref:${shadowRef}` }],
     ['different workflow ref', { workflow_ref: workflowRef('crawler-group-01.yml', 'refs/heads/main') }],
     ['different owner ID', { repository_owner_id: '1' }],
     ['different repository ID', { repository_id: '1' }],
