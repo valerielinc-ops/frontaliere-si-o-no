@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-02T03:55:10.970Z",
+  "generatedAt": "2026-12-02T05:26:33.572Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -68283,6 +68283,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T15:24:13.773Z"
+    },
+    "guidle:AtjdG6A::6dc814732a90c371752f84b81b0b76d09733b139d5764045b5341628f5d49959": {
+      "id": "guidle:AtjdG6A",
+      "sourceDescriptionHash": "6dc814732a90c371752f84b81b0b76d09733b139d5764045b5341628f5d49959",
+      "description": "L’appuntamento affronta il tema delle persone con disabilità che fanno arte. Nel programma è indicata Mariko Mugwyler e la sede è la Graphische Sammlung der ETH.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento affronta il tema delle persone con disabilità che fanno arte. Nel programma è indicata Mariko Mugwyler e la sede è la Graphische Sammlung der ETH.",
+        "en": "The event focuses on artists with disabilities. Mariko Mugwyler is named in the programme, and the venue is the Graphische Sammlung der ETH.",
+        "de": "Die Veranstaltung thematisiert Kunstschaffende mit Behinderungen. Mariko Mugwyler wird im Programm genannt; Veranstaltungsort ist die Graphische Sammlung der ETH.",
+        "fr": "Le rendez-vous porte sur les artistes en situation de handicap. Mariko Mugwyler est mentionnée dans le programme, et le lieu est la Graphische Sammlung der ETH."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-02T05:21:58.954Z"
     },
     "guidle:ATjeR9Z::2c5f2d35f861bdf0a2da4e3eed2449d154d7d50311cc261eb039c0236dd02155": {
       "id": "guidle:ATjeR9Z",
@@ -214931,9 +214945,9 @@
     "guidle:A4M55Hc::bf24dbdcf6cc8ae1653429b4deffb1cdd73d6a85feaf38213be63d6d8bdb0518": {
       "id": "guidle:A4M55Hc",
       "sourceDescriptionHash": "bf24dbdcf6cc8ae1653429b4deffb1cdd73d6a85feaf38213be63d6d8bdb0518",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-02T03:30:51.550Z",
+      "code": "source-ngram-8",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-02T05:21:10.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216923,15 +216937,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-11T02:26:57.793Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AtjdG6A::6dc814732a90c371752f84b81b0b76d09733b139d5764045b5341628f5d49959": {
-      "id": "guidle:AtjdG6A",
-      "sourceDescriptionHash": "6dc814732a90c371752f84b81b0b76d09733b139d5764045b5341628f5d49959",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-02T03:31:57.715Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
