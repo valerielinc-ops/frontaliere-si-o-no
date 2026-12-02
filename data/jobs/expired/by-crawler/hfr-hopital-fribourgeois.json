@@ -211,7 +211,24 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/fr/sites/cx_1/job/1646",
-    "firstSeenAt": "2026-11-13T21:42:58.586Z"
+    "firstSeenAt": "2026-11-13T21:42:58.586Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2": "FR"
+      }
+    },
+    "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/fr/sites/cx_1/job/1480",
+        "firstSeenAt": "2026-11-13T21:42:58.586Z",
+        "title": "Chef-fe de clinique"
+      },
+      {
+        "sourceIdentity": "url:https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/fr/sites/cx_1/job/1646",
+        "firstSeenAt": "2026-11-13T21:42:58.586Z",
+        "title": "Chef-fe de clinique"
+      }
+    ]
   },
   {
     "slug": "infirmier-ere-sage-femme-homme-sage-femme-hfr-hopital-fribourgeois-fribourg",
