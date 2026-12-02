@@ -30,7 +30,29 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.corner.ch/o/credit-client-advisor-mf-ref-1128",
-    "firstSeenAt": "2026-09-03T13:49:26.507Z"
+    "firstSeenAt": "2026-09-03T13:49:26.507Z",
+    "previousSlugsByLocale": {
+      "en": [
+        "credit-e-client-advisor-m-f-ref-1128-corner-banca-lugano"
+      ],
+      "de": [
+        "credit-e-client-advisor-m-f-ref-1128-corner-banca-lugano"
+      ],
+      "fr": [
+        "credit-e-client-advisor-m-f-ref-1128-corner-banca-lugano"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "en": {
+        "credit-e-client-advisor-m-f-ref-1128-corner-banca-lugano": "TI"
+      },
+      "de": {
+        "credit-e-client-advisor-m-f-ref-1128-corner-banca-lugano": "TI"
+      },
+      "fr": {
+        "credit-e-client-advisor-m-f-ref-1128-corner-banca-lugano": "TI"
+      }
+    }
   },
   {
     "id": "corner-banca-3132975eb0ea",
@@ -227,7 +249,8 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "customer-advisor-100-team-zurich-corner-banca-wallisellen": "ZH"
+        "customer-advisor-100-team-zurich-corner-banca-wallisellen": "ZH",
+        "customer-advisor-100-team-zurich-corner-banca-wallisellen-f9b7ff4c": "ZH"
       },
       "en": {
         "customer-advisor-100-team-zurich-corner-banca-wallisellen": "ZH"
@@ -545,13 +568,28 @@
     "canton": "TI",
     "previousSlugCantonByLocale": {
       "it": {
-        "candidatura-spontanea-apprendistato-corner-banca-switzerland-a99e496b4f": "TI"
+        "candidatura-spontanea-apprendistato-corner-banca-switzerland-a99e496b4f": "TI",
+        "candidatura-spontanea-apprendistato-corner-banca-switzerland-ef89de95": "TI",
+        "initiativbewerbung-lehre-corner-banca-switzerland": "TI",
+        "spontaner-ausbildungseinsatz-corner-banca-switzerland": "TI",
+        "apprentissage-spontane-corner-banca-switzerland": "TI"
       },
       "de": {
         "initiativbewerbung-lehre-corner-banca-switzerland": "TI",
-        "spontaner-ausbildungseinsatz-corner-banca-switzerland": "TI"
+        "spontaner-ausbildungseinsatz-corner-banca-switzerland": "TI",
+        "initiativbewerbung-lehre-corner-banca-switzerland-7ee315e0": "TI",
+        "spontaner-ausbildungseinsatz-corner-banca-switzerland-dd885680": "TI",
+        "apprentissage-spontane-corner-banca-switzerland": "TI"
       },
       "fr": {
+        "apprentissage-spontane-corner-banca-switzerland": "TI",
+        "apprentissage-spontane-corner-banca-switzerland-f00aa4ff": "TI",
+        "initiativbewerbung-lehre-corner-banca-switzerland": "TI",
+        "spontaner-ausbildungseinsatz-corner-banca-switzerland": "TI"
+      },
+      "en": {
+        "initiativbewerbung-lehre-corner-banca-switzerland": "TI",
+        "spontaner-ausbildungseinsatz-corner-banca-switzerland": "TI",
         "apprentissage-spontane-corner-banca-switzerland": "TI"
       }
     }
@@ -753,10 +791,28 @@
     "previousSlugCantonByLocale": {
       "it": {
         "fi-administration-e-business-support-2-corner-banca-lugano": "TI",
-        "fi-administration-et-soutien-aux-entreprises-2-corner-banca-lugano": "TI"
+        "fi-administration-et-soutien-aux-entreprises-2-corner-banca-lugano": "TI",
+        "amministrazione-fi-e-supporto-commerciale-corner-banca-lugano": "TI",
+        "fi-administration-e-business-support-corner-banca-lugano": "TI",
+        "amministrazione-fi-e-supporto-commerciale-2-corner-banca-lugano": "TI",
+        "amministrazione-fi-e-supporto-aziendale-2-corner-banca-lugano": "TI",
+        "fi-administration-e-business-support-ref-1105-1116-corner-banca-lugano": "TI"
       },
       "en": {
-        "fi-administration-e-business-support-ref-1116-corner-banca-lugano": "TI"
+        "fi-administration-e-business-support-ref-1116-corner-banca-lugano": "TI",
+        "fi-administration-e-business-support-corner-banca-lugano": "TI",
+        "fi-administration-e-business-support-2-corner-banca-lugano": "TI"
+      },
+      "de": {
+        "fi-verwaltung-geschaftsunterstutzung-corner-banca-lugano": "TI",
+        "fi-administration-e-business-support-corner-banca-lugano": "TI",
+        "fi-administration-e-business-support-2-corner-banca-lugano": "TI"
+      },
+      "fr": {
+        "fi-administration-et-soutien-aux-entreprises-corner-banca-lugano": "TI",
+        "fi-administration-e-business-support-corner-banca-lugano": "TI",
+        "fi-administration-et-soutien-aux-entreprises-2-corner-banca-lugano": "TI",
+        "fi-administration-e-business-support-2-corner-banca-lugano": "TI"
       }
     }
   },
@@ -898,10 +954,43 @@
     "previousSlugCantonByLocale": {
       "it": {
         "senior-compliance-officer-ref-1111-corner-banca-lugano": "TI",
-        "leitender-compliance-beauftragter-corner-banca-lugano": "TI"
+        "leitender-compliance-beauftragter-corner-banca-lugano": "TI",
+        "responsabile-compliance-senior-corner-banca-lugano": "TI",
+        "leitender-compliance-beauftragter-corner-banca-lugano-nnfx9o": "TI",
+        "compliance-officer-senior-corner-banca-lugano": "TI",
+        "responsabile-senior-della-conformita-corner-banca-lugano": "TI",
+        "compliance-offizier-senior-corner-banca-lugano": "TI",
+        "responsabile-senior-compliance-corner-banca-lugano": "TI",
+        "ufficiale-di-compliance-senior-corner-banca-lugano": "TI",
+        "senior-compliance-officer-corner-banca-lugano": "TI"
       },
       "de": {
-        "leitender-compliance-beauftragter-corner-banca-lugano": "TI"
+        "leitender-compliance-beauftragter-corner-banca-lugano": "TI",
+        "leitender-compliance-beauftragter-corner-banca-lugano-nnfx9o": "TI",
+        "compliance-officer-senior-corner-banca-lugano-nnfx9o": "TI",
+        "compliance-officer-senior-corner-banca-lugano": "TI",
+        "compliance-offizier-senior-corner-banca-lugano": "TI",
+        "responsabile-senior-compliance-corner-banca-lugano": "TI",
+        "ufficiale-di-compliance-senior-corner-banca-lugano": "TI",
+        "senior-compliance-officer-corner-banca-lugano": "TI"
+      },
+      "en": {
+        "compliance-officer-senior-corner-banca-lugano-nnfx9o": "TI",
+        "leitender-compliance-beauftragter-corner-banca-lugano-nnfx9o": "TI",
+        "compliance-officer-senior-corner-banca-lugano": "TI",
+        "compliance-offizier-senior-corner-banca-lugano": "TI",
+        "responsabile-senior-compliance-corner-banca-lugano": "TI",
+        "ufficiale-di-compliance-senior-corner-banca-lugano": "TI",
+        "senior-compliance-officer-corner-banca-lugano": "TI"
+      },
+      "fr": {
+        "compliance-officer-senior-corner-banca-lugano-nnfx9o": "TI",
+        "leitender-compliance-beauftragter-corner-banca-lugano-nnfx9o": "TI",
+        "compliance-officer-senior-corner-banca-lugano": "TI",
+        "compliance-offizier-senior-corner-banca-lugano": "TI",
+        "responsabile-senior-compliance-corner-banca-lugano": "TI",
+        "ufficiale-di-compliance-senior-corner-banca-lugano": "TI",
+        "senior-compliance-officer-corner-banca-lugano": "TI"
       }
     }
   },
@@ -1144,7 +1233,19 @@
     "canton": "TI",
     "previousSlugCantonByLocale": {
       "it": {
-        "employee-backoffice-ref-1110-corner-banca-lugano": "TI"
+        "employee-backoffice-ref-1110-corner-banca-lugano": "TI",
+        "impiegato-a-s-e-s-retention-e-outbound-ref-1118-corner-banca-lugano": "TI",
+        "impiegato-a-backoffice-rif-1110-corner-banca-lugano-gkn850": "TI",
+        "impiegato-a-backoffice-rif-1110-corner-banca-lugano-2": "TI"
+      },
+      "en": {
+        "employee-s-e-s-retention-e-outbound-ref-1118-corner-banca-lugano": "TI"
+      },
+      "de": {
+        "employee-s-e-s-retention-e-outbound-ref-1118-corner-banca-lugano": "TI"
+      },
+      "fr": {
+        "employee-s-e-s-retention-e-outbound-ref-1118-corner-banca-lugano": "TI"
       }
     }
   },
