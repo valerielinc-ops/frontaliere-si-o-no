@@ -1,7 +1,7 @@
 {
   "crawlerKey": "liebherr",
-  "assembledAt": "2026-11-28T21:39:30.647Z",
-  "runId": "46191253591",
+  "assembledAt": "2026-12-02T15:31:47.967Z",
+  "runId": "46909214464",
   "jobs": [
     {
       "id": "liebherr-6427247a248e",
@@ -34,7 +34,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Mechaniker-%28mwd%29-Komponentenfertigung/1047822401/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:23.554Z",
+      "crawledAt": "2026-12-02T15:31:40.743Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -91,7 +91,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:39:23.554Z",
+      "validThrough": "2027-01-24T15:31:40.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -174,7 +174,8 @@
       "streetAddress": "Nussbaumen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-30T21:39:22.923Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1
     },
     {
       "id": "liebherr-9a2087a76fa9",
@@ -207,7 +208,7 @@
       "url": "https://careers.liebherr.com/job/Baden-Bachelor-Masterarbeit-im-Technology-&-Innovation-Management-%28mwd%29/1438294133/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:22.595Z",
+      "crawledAt": "2026-12-02T15:31:22.628Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -259,7 +260,7 @@
       "postalCode": "5400",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:22.595Z",
+      "validThrough": "2027-01-01T15:31:22.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -293,7 +294,7 @@
       "url": "https://careers.liebherr.com/job/Daillens-Conseiller-technique-SAV-terrassement-%28hf%29/1428742133/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:22.251Z",
+      "crawledAt": "2026-12-02T15:31:26.975Z",
       "addressLocality": "Daillens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -345,7 +346,7 @@
       "postalCode": "1306",
       "streetAddress": "Daillens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:22.251Z",
+      "validThrough": "2027-01-01T15:31:26.975Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,7 +380,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Apprenti-Employ%C3%A9-de-commerce-%28hfx%29-Rentr%C3%A9e-2027/1437480733/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:21.952Z",
+      "crawledAt": "2026-12-02T15:31:23.009Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -431,7 +432,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:21.952Z",
+      "validThrough": "2027-01-01T15:31:23.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -465,7 +466,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Elektriker-Service-Techniker-Betontechnik-%28mw%29/1218775701/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:21.649Z",
+      "crawledAt": "2026-12-02T15:31:40.433Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -513,7 +514,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:21.649Z",
+      "validThrough": "2027-01-01T15:31:40.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -547,7 +548,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Service-Techniker-Baumaschinen-Spezialtiefbau-%28mw%29/1445909033/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:21.046Z",
+      "crawledAt": "2026-12-02T15:31:24.512Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -599,7 +600,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:39:21.046Z",
+      "validThrough": "2027-01-07T15:31:24.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -633,7 +634,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Service-Techniker-Werkstatt-Baumaschinen-Spezialtiefbau-%28mw%29/1445910533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:20.707Z",
+      "crawledAt": "2026-12-02T15:31:35.038Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -685,7 +686,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:39:20.707Z",
+      "validThrough": "2027-01-07T15:31:35.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -719,7 +720,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Standardisation-Essais-Moteurs-%28hfx%29/1450433733/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:20.045Z",
+      "crawledAt": "2026-12-02T15:31:36.744Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -771,7 +772,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:39:20.045Z",
+      "validThrough": "2027-01-21T15:31:36.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -805,7 +806,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Subsystems-Engineering-%28mfx%29/1450439233/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:19.431Z",
+      "crawledAt": "2026-12-02T15:31:24.860Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -859,7 +860,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:39:19.431Z",
+      "validThrough": "2027-01-21T15:31:24.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -893,7 +894,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-M%C3%A9canicien-%28hfx%29-Assemblage-moteurs-%C3%A0-combustion-temporaire/1448354733/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:19.083Z",
+      "crawledAt": "2026-12-02T15:31:34.658Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -947,7 +948,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:19.083Z",
+      "validThrough": "2027-01-01T15:31:34.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1034,7 +1035,8 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:39:18.771Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1
     },
     {
       "id": "liebherr-95373362d172",
@@ -1067,7 +1069,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Approvisionnement-%28mfx%29/1459647533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:18.451Z",
+      "crawledAt": "2026-12-02T15:31:32.052Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1119,7 +1121,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:39:18.451Z",
+      "validThrough": "2027-02-22T15:31:32.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1153,7 +1155,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Simulation-%28mfx%29/1457157333/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:18.137Z",
+      "crawledAt": "2026-12-02T15:31:36.430Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1202,7 +1204,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:39:18.137Z",
+      "validThrough": "2027-02-12T15:31:36.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1236,7 +1238,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Service-Techniker-Betontechnik-%28mw%29/1454397533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:17.543Z",
+      "crawledAt": "2026-12-02T15:31:32.774Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1288,7 +1290,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:39:17.543Z",
+      "validThrough": "2027-02-04T15:31:32.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1322,7 +1324,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Service-Techniker-Erdbewegung-Nordostschweiz-%28mw%29/1410744933/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:17.196Z",
+      "crawledAt": "2026-12-02T15:31:25.196Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1375,7 +1377,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:17.196Z",
+      "validThrough": "2027-01-01T15:31:25.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1409,7 +1411,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Service-Techniker-Mobilbaukrane-%28mw%29/1415091533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:16.511Z",
+      "crawledAt": "2026-12-02T15:31:37.399Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1482,7 +1484,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:16.511Z",
+      "validThrough": "2027-01-01T15:31:37.399Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1516,7 +1518,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Mechaniker-Betontechnik-%28mw%29/1454398333/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:16.208Z",
+      "crawledAt": "2026-12-02T15:31:31.321Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1568,7 +1570,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:39:16.208Z",
+      "validThrough": "2027-02-04T15:31:31.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1602,7 +1604,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Concepteur-de-faisceaux-%C3%A9lectriques-%28hfx%29/1456301633/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:15.874Z",
+      "crawledAt": "2026-12-02T15:31:21.933Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1654,7 +1656,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:39:15.874Z",
+      "validThrough": "2027-02-09T15:31:21.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1688,7 +1690,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Test-Infrastructure-Development-%28fmx%29/1456692433/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:15.518Z",
+      "crawledAt": "2026-12-02T15:31:31.680Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1737,7 +1739,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:39:15.518Z",
+      "validThrough": "2027-02-11T15:31:31.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1771,7 +1773,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Optimisation-des-processus-d'usinage-%28hfx%29/1454594433/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:15.160Z",
+      "crawledAt": "2026-12-02T15:31:35.711Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1823,7 +1825,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:39:15.160Z",
+      "validThrough": "2027-02-04T15:31:35.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1857,7 +1859,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Technical-Development-%28mfx%29/1452057233/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:14.827Z",
+      "crawledAt": "2026-12-02T15:31:35.391Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1907,7 +1909,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:39:14.827Z",
+      "validThrough": "2027-01-27T15:31:35.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1941,7 +1943,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Servicemonteur-Erdbewegung-Deutschschweiz-%28mw%29/1459672233/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:13.869Z",
+      "crawledAt": "2026-12-02T15:31:37.706Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1993,7 +1995,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:39:13.869Z",
+      "validThrough": "2027-02-22T15:31:37.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2027,7 +2029,7 @@
       "url": "https://careers.liebherr.com/job/Daillens-Apprenti%28e%29-m%C3%A9canicien%28ne%29-en-machines-de-chantier-CFC-%28hf%29-2027/1405576533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:13.568Z",
+      "crawledAt": "2026-12-02T15:31:38.389Z",
       "addressLocality": "Daillens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2073,7 +2075,7 @@
       "postalCode": "1306",
       "streetAddress": "Daillens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:13.568Z",
+      "validThrough": "2027-01-01T15:31:38.389Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2107,7 +2109,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Projektleiter-Vermietung-&-Service-Turmdrehkrane-%28mw%29/1435330033/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:13.249Z",
+      "crawledAt": "2026-12-02T15:31:26.599Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2161,7 +2163,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:13.249Z",
+      "validThrough": "2027-01-01T15:31:26.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2195,7 +2197,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Service-Techniker-Erdbewegung-Deutschschweiz-%28mw%29/1410744533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:12.957Z",
+      "crawledAt": "2026-12-02T15:31:37.072Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2265,7 +2267,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:12.957Z",
+      "validThrough": "2027-01-01T15:31:37.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2299,7 +2301,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Coordinateur-d'%C3%A9quipe-%28hfx%29-Usinage-moteurs-diesel-Horaire-38/948500901/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:12.345Z",
+      "crawledAt": "2026-12-02T15:31:28.761Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2351,7 +2353,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:39:12.345Z",
+      "validThrough": "2027-02-09T15:31:28.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2438,7 +2440,8 @@
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:39:11.905Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1
     },
     {
       "id": "liebherr-16cb4e08f91b",
@@ -2471,7 +2474,7 @@
       "url": "https://careers.liebherr.com/job/Daillens-Technicien-grues-%C3%A0-tour-%28hf%29/1293554301/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:11.089Z",
+      "crawledAt": "2026-12-02T15:31:23.461Z",
       "addressLocality": "Daillens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2529,7 +2532,7 @@
       "postalCode": "1306",
       "streetAddress": "Daillens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:11.089Z",
+      "validThrough": "2027-01-01T15:31:23.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2563,7 +2566,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-HR-Specialist-Administration-&-Development-%28mw%29/1454136533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:10.691Z",
+      "crawledAt": "2026-12-02T15:31:36.071Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2612,7 +2615,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:39:10.691Z",
+      "validThrough": "2027-02-04T15:31:36.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2646,7 +2649,7 @@
       "url": "https://careers.liebherr.com/job/Baden-Contract-Compliance-Manager-%28mwd%29/1446700933/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:08.778Z",
+      "crawledAt": "2026-12-02T15:31:29.491Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2695,7 +2698,7 @@
       "postalCode": "5400",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-12T21:39:08.778Z",
+      "validThrough": "2027-01-12T15:31:29.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2729,7 +2732,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Apprenti-Dessinateur-Constructeur-industriel-%28hfx%29-Rentr%C3%A9e-2027/1437480233/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:05.167Z",
+      "crawledAt": "2026-12-02T15:31:25.890Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2781,7 +2784,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:05.167Z",
+      "validThrough": "2027-01-01T15:31:25.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2815,7 +2818,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Apprenti-Polym%C3%A9canicien-%28hfx%29-Rentr%C3%A9e-2027/1435264833/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:04.870Z",
+      "crawledAt": "2026-12-02T15:31:30.199Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2867,7 +2870,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:04.870Z",
+      "validThrough": "2027-01-01T15:31:30.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2901,7 +2904,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Service-Techniker-Elektriker-f%C3%BCr-Turmdrehkrane-%28mw%29/1275818101/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:04.566Z",
+      "crawledAt": "2026-12-02T15:31:25.545Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2956,7 +2959,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:04.566Z",
+      "validThrough": "2027-01-01T15:31:25.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2990,7 +2993,7 @@
       "url": "https://careers.liebherr.com/job/Daillens-M%C3%A9canicien-grues-place-de-chargement-%28hf%29/1432306933/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:03.918Z",
+      "crawledAt": "2026-12-02T15:31:23.789Z",
       "addressLocality": "Daillens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3036,7 +3039,7 @@
       "postalCode": "1306",
       "streetAddress": "Daillens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:03.918Z",
+      "validThrough": "2027-01-01T15:31:23.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3070,7 +3073,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Apprenti-Logisticien-%28hfx%29-Rentr%C3%A9e-2027/1437480133/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:03.616Z",
+      "crawledAt": "2026-12-02T15:31:30.568Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3122,7 +3125,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:03.616Z",
+      "validThrough": "2027-01-01T15:31:30.568Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3156,7 +3159,7 @@
       "url": "https://careers.liebherr.com/job/Daillens-Conseiller-technique-%C3%A9quipement-terrassement-%28hf%29/1434836733/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:03.288Z",
+      "crawledAt": "2026-12-02T15:31:26.252Z",
       "addressLocality": "Daillens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3212,128 +3215,7 @@
       "postalCode": "1306",
       "streetAddress": "Daillens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:03.288Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "liebherr-1fc42ca70609",
-      "slug": "manutenzione-tecnica-h-f-x-automazione-liebherr-bulle",
-      "slugByLocale": {
-        "it": "manutenzione-tecnica-h-f-x-automazione-liebherr-bulle",
-        "en": "maintenance-technician-h-f-x-automation-liebherr-bulle",
-        "de": "wartungstechniker-h-w-x-automatisierung-liebherr-bulle",
-        "fr": "technicien-de-maintenance-h-f-x-automatisation-liebherr-bulle"
-      },
-      "company": "Liebherr",
-      "companyKey": "liebherr",
-      "companyDomain": "liebherr.com",
-      "title": "Technicien de maintenance (h/f/x) Automatisation",
-      "titleByLocale": {
-        "it": "Tecnico di manutenzione (m/f/d) Automazione",
-        "en": "Maintenance technician (m/f/d) Automation",
-        "de": "Instandhaltungstechniker (m/w/d) Automatisierung",
-        "fr": "Technicien de maintenance (h/f/x) Automatisation"
-      },
-      "description": "Les missions\n• Vous êtes responsable de la maintenance préventive et curative d’installations, de machines ou d’appareils exigeants\n• Vous gérez l'entretien et les révisions des installations robotiques de montage, des machines de production\n• Vous assurez le suivi des services annuels\n• Vous participez à l'amélioration des processus d’entretien\n• Vous participez à la définition des plans de maintenance, pièces de rechange et projets d’amélioration\n• Vous réalisez divers travaux d’entretien dans les autres secteurs\n• Vous suivez les échéances de calibration et gérez les moyens de mesure\n• Vous participez au service de piquet et travail en horaire d’équipe Profil\n• Vous êtes titulaire d'un CFC d’automaticien (h/f/x), de mécanicien (h/f/x) ou formation jugée équivalente\n• Vous avez une formation spécifique dans la mécanique, pneumatique, hydraulique ainsi que des bases en électricité\n• Vous avez une expérience professionnelle pratique de plusieurs années dans un environnement industriel\n• Vous disposez de très bonnes connaissances du français, des connaissances de l’allemand et de l’anglais sont un atout\n• Vous maitrisez les programmes MS Office et avez des connaissances du logiciel Siemens sont un atout\n• Vous êtes une personne autonome, précise, responsable, vous appréciez le travail en équipe et êtes flexible Notre offre Pouvons-nous vous motiver à endosser un rôle clé dans une entreprise familiale, dynamique et indépendante ? Nous vous encourageons à partager et à développer vos idées et vous offrons un emploi sûr, des conditions de travail modernes telles qu’un restaurant d'entreprise, des perspectives de formation continue ainsi que d’autres nombreux avantages. Le lieu de travail se situe à Bulle, dans la belle région de la Gruyère. Planifiez avec nous votre développement personnel et professionnel. Afin de garantir une procédure de candidature équitable, nous n’acceptons pas les candidatures par courrier postal ou électronique. Avons-nous suscité votre intérêt ? Si c’est le cas, nous serions ravis de recevoir votre candidature en ligne. Si vous avez des questions, veuillez contacter Romain GROGNUZ. One Passion. Many Opportunities. *Une passion commune. Tant d’opportunités. L'entreprise Liebherr Machines Bulle SA est le centre de compétences des moteurs à combustion (diesel et gaz) et composants hydrauliques. L’entreprise développe et fabrique des produits diversifiés utilisés dans le génie civil, l'exploitation minière, l'agriculture, l'énergie décentralisée, l'ingénierie mécanique et industrielle ainsi que l'aviation. ​​ Site Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Suisse (CH) Contact Romain GROGNUZ 026 913 31 11",
-      "descriptionByLocale": {
-        "it": "Missioni\n• Sei responsabile della manutenzione preventiva e curativa di impianti, macchine o elettrodomestici esigenti\n• Gestisci manutenzione e revisioni di impianti di assemblaggio robotizzato, macchine di produzione\n• Traccia i servizi annuali\n• Sei coinvolto nel miglioramento dei processi di manutenzione\n• Sei coinvolto nella definizione di piani di manutenzione, pezzi di ricambio e progetti di miglioramento\n• Eseguire vari lavori di manutenzione in altri settori\n• Seguire le scadenze di calibrazione e gestire i mezzi di misura\n• Si partecipa al servizio picket e lavorare nella pianificazione del team\n• Hai un CFC automatico (m/f/x), un meccanico (m/f/x) o formazione considerata equivalente\n• Hai una formazione specifica in meccanica, pneumatica, idraulica e basi elettriche\n• Hai diversi anni di esperienza lavorativa pratica in un ambiente industriale\n• Hai una buona conoscenza di francese, tedesco e inglese è un bene\n• È master programmi MS Office e avere conoscenza del software Siemens è un bene\n• Sei una persona autonoma, precisa, responsabile, apprezzi il lavoro di squadra e siamo flessibili La nostra offerta Possiamo motivarti a assumere un ruolo chiave in un'azienda familiare, dinamica e indipendente? Vi invitiamo a condividere e sviluppare le vostre idee e vi offriamo un lavoro sicuro, condizioni di lavoro moderne come un ristorante business, opportunità di ulteriore formazione e molti altri vantaggi. Il posto di lavoro si trova a Bulle, nella splendida regione di Gruyère. Organizza il tuo sviluppo personale e professionale con noi. Al fine di garantire una corretta procedura di applicazione, non accettiamo le applicazioni via mail o e-mail. Abbiamo sollevato il tuo interesse? Se è così, saremmo felici di ricevere la vostra applicazione online. Se hai domande, contatta Romain GROGNUZ. Una Passione. Molte opportunità. * Una passione comune. Tante opportunità. Liebherr Machines Bulle SA è il centro di competenza per motori a combustione (diesel e gas) e componenti idraulici. L'azienda sviluppa e produce prodotti diversificati utilizzati in ingegneria civile, estrazione mineraria, agricoltura, energia decentralizzata, ingegneria meccanica e industriale e aviazione. Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Svizzera (CH) Contatto Romain GROGNUZ 026 913 31 11",
-        "en": "Missions\n• You are responsible for the preventive and curative maintenance of demanding installations, machines or appliances\n• You manage maintenance and revisions of robotic assembly facilities, production machines\n• You track annual services\n• You are involved in improving maintenance processes\n• You are involved in defining maintenance plans, spare parts and improvement projects\n• You perform various maintenance work in other sectors\n• You follow the calibration deadlines and manage the means of measurement\n• You participate in the picket service and work in team schedule Profile\n• You have an automatic CFC (m/f/x), a mechanic (m/f/x) or training deemed equivalent\n• You have specific training in mechanics, pneumatics, hydraulics as well as electrical bases\n• You have several years of practical work experience in an industrial environment\n• You have very good knowledge of French, German and English is an asset\n• You master MS Office programs and have knowledge of Siemens software is an asset\n• You are an autonomous, precise, responsible person, you appreciate teamwork and are flexible Our offer Can we motivate you to take on a key role in a family, dynamic and independent business? We encourage you to share and develop your ideas and offer you a safe job, modern working conditions such as a business restaurant, opportunities for further training and many other benefits. The workplace is located in Bulle, in the beautiful Gruyère region. Plan your personal and professional development with us. In order to ensure a fair application procedure, we do not accept applications by mail or e-mail. Have we raised your interest? If so, we would be happy to receive your application online. If you have any questions, please contact Romain GROGNUZ. One Passion. Many Opportunities. *A common passion. So many opportunities. Liebherr Machines Bulle SA is the competence centre for combustion engines (diesel and gas) and hydraulic components. The company develops and manufactures diversified products used in civil engineering, mining, agriculture, decentralized energy, mechanical and industrial engineering and aviation. Site Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Switzerland (CH) Contact Romain GROGNUZ 026 913 31 11",
-        "de": "Dienstreisen\n• Sie sind verantwortlich für die vorbeugende und kurative Wartung anspruchsvoller Anlagen, Maschinen oder Geräte\n• Sie verwalten die Wartung und Überarbeitung von Robotermontageanlagen, Produktionsmaschinen\n• Sie verfolgen jährliche Dienste\n• Sie sind an der Verbesserung von Wartungsprozessen beteiligt\n• Sie sind an der Definition von Wartungsplänen, Ersatzteilen und Verbesserungsprojekten beteiligt\n• Sie führen verschiedene Wartungsarbeiten in anderen Sektoren durch\n• Sie folgen den Kalibrierungsterminen und verwalten die Messmittel\n• Sie nehmen am Picket-Service teil und arbeiten am Teamplanprofil\n• Sie haben einen automatischen CFC (m/w/x), einen Mechaniker (m/w/x) oder ein Training, das als gleichwertig angesehen wird\n• Sie haben eine spezifische Ausbildung in Mechanik, Pneumatik, Hydraulik sowie elektrischen Basen\n• Sie haben mehrere Jahre praktische Berufserfahrung in einem industriellen Umfeld\n• Sie haben sehr gute Kenntnisse in Französisch, Deutsch und Englisch sind ein Gewinn\n• Sie beherrschen MS Office-Programme und haben Kenntnisse in Siemens-Software sind ein Gewinn\n• Sie sind eine autonome, präzise, verantwortungsbewusste Person, schätzen Teamwork und sind flexibel Unser Angebot Können wir Sie motivieren, eine Schlüsselrolle in einem familiären, dynamischen und unabhängigen Unternehmen zu übernehmen? Wir ermutigen Sie, Ihre Ideen zu teilen und zu entwickeln und bieten Ihnen einen sicheren Arbeitsplatz, moderne Arbeitsbedingungen wie ein Business-Restaurant, Weiterbildungsmöglichkeiten und viele andere Vorteile. Der Arbeitsplatz befindet sich in Bulle, in der wunderschönen Region Gruyère. Planen Sie mit uns Ihre persönliche und berufliche Entwicklung. Um ein faires Bewerbungsverfahren zu gewährleisten, akzeptieren wir keine Bewerbungen per Post oder E-Mail. Haben wir Ihr Interesse geweckt? Wenn ja, würden wir uns freuen, Ihre Bewerbung online zu erhalten. Wenn Sie Fragen haben, wenden Sie sich bitte an Romain GROGNUZ. Eine Leidenschaft. Viele Möglichkeiten. * Eine gemeinsame Leidenschaft. So viele Möglichkeiten. Die Liebherr Machines Bulle SA ist das Kompetenzzentrum für Verbrennungsmotoren (Diesel und Gas) und Hydraulikkomponenten. Das Unternehmen entwickelt und produziert diversifizierte Produkte, die in den Bereichen Bauingenieurwesen, Bergbau, Landwirtschaft, dezentrale Energie, Maschinen- und Industrietechnik und Luftfahrt eingesetzt werden. Seite Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Switzerland (CH) Kontakt Romain GROGNUZ 026 913 31 11",
-        "fr": "Les missions\n• Vous êtes responsable de la maintenance préventive et curative d’installations, de machines ou d’appareils exigeants\n• Vous gérez l'entretien et les révisions des installations robotiques de montage, des machines de production\n• Vous assurez le suivi des services annuels\n• Vous participez à l'amélioration des processus d’entretien\n• Vous participez à la définition des plans de maintenance, pièces de rechange et projets d’amélioration\n• Vous réalisez divers travaux d’entretien dans les autres secteurs\n• Vous suivez les échéances de calibration et gérez les moyens de mesure\n• Vous participez au service de piquet et travail en horaire d’équipe Profil\n• Vous êtes titulaire d'un CFC d’automaticien (h/f/x), de mécanicien (h/f/x) ou formation jugée équivalente\n• Vous avez une formation spécifique dans la mécanique, pneumatique, hydraulique ainsi que des bases en électricité\n• Vous avez une expérience professionnelle pratique de plusieurs années dans un environnement industriel\n• Vous disposez de très bonnes connaissances du français, des connaissances de l’allemand et de l’anglais sont un atout\n• Vous maitrisez les programmes MS Office et avez des connaissances du logiciel Siemens sont un atout\n• Vous êtes une personne autonome, précise, responsable, vous appréciez le travail en équipe et êtes flexible Notre offre Pouvons-nous vous motiver à endosser un rôle clé dans une entreprise familiale, dynamique et indépendante ? Nous vous encourageons à partager et à développer vos idées et vous offrons un emploi sûr, des conditions de travail modernes telles qu’un restaurant d'entreprise, des perspectives de formation continue ainsi que d’autres nombreux avantages. Le lieu de travail se situe à Bulle, dans la belle région de la Gruyère. Planifiez avec nous votre développement personnel et professionnel. Afin de garantir une procédure de candidature équitable, nous n’acceptons pas les candidatures par courrier postal ou électronique. Avons-nous suscité votre intérêt ? Si c’est le cas, nous serions ravis de recevoir votre candidature en ligne. Si vous avez des questions, veuillez contacter Romain GROGNUZ. One Passion. Many Opportunities. *Une passion commune. Tant d’opportunités. L'entreprise Liebherr Machines Bulle SA est le centre de compétences des moteurs à combustion (diesel et gaz) et composants hydrauliques. L’entreprise développe et fabrique des produits diversifiés utilisés dans le génie civil, l'exploitation minière, l'agriculture, l'énergie décentralisée, l'ingénierie mécanique et industrielle ainsi que l'aviation. ​​ Site Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Suisse (CH) Contact Romain GROGNUZ 026 913 31 11"
-      },
-      "location": "Bulle",
-      "canton": "FR",
-      "url": "https://careers.liebherr.com/job/Bulle-Technicien-de-maintenance-%28hfx%29-Automatisation/1378968533/",
-      "source": "Liebherr Dedicated Parser (jobs2web)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:02.983Z",
-      "addressLocality": "Bulle",
-      "addressRegion": "FR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Manufacturing / Machinery (construction equipment, engines, hydraulics, aerospace, refrigeration)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://careers.liebherr.com/job/Bulle-Technicien-de-maintenance-%28hfx%29-Automatisation/1378968533/",
-      "jobReqId": "1378968533",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Hai anche diversi anni di esperienza professionale pratica in un ambiente industriale.",
-          "Hai una buona conoscenza del francese, la conoscenza del tedesco e dell'inglese è un vantaggio"
-        ],
-        "en": [
-          "You have completed training as an automation technician (m/f/d), mechanic (m/f/d) or comparable degree",
-          "You also have several years of practical professional experience in an industrial environment.",
-          "You have very good knowledge of French, knowledge of German and English is an advantage"
-        ],
-        "de": [
-          "Sie verfügen über sehr gute Französischkenntnisse, Deutsch- und Englischkenntnisse sind von Vorteil"
-        ],
-        "fr": [
-          "Vous avez une très bonne connaissance du français, la connaissance de l'allemand et de l'anglais est un avantage"
-        ]
-      },
-      "sourceLocale": "fr_FR",
-      "liebherrSourceJobId": "81996",
-      "liebherrSourceJobReqIds": [
-        "1378968533",
-        "1378968433"
-      ],
-      "liebherrSourceJobReqIdByLocale": {
-        "fr": "1378968533",
-        "de": "1378968433"
-      },
-      "liebherrLanguageVariantKey": "source-job:81996",
-      "previousSlugsByLocale": {
-        "de": [
-          "instandhaltungstechniker-m-w-d-automatisierung-liebherr-bulle"
-        ],
-        "it": [
-          "instandhaltungstechniker-m-w-d-automatisierung-liebherr-bulle",
-          "technicien-de-maintenance-h-f-x-automatisation-liebherr-bulle",
-          "tecnico-di-manutenzione-m-f-d-automazione-liebherr-bulle"
-        ],
-        "en": [
-          "maintenance-technician-m-f-d-automation-liebherr-bulle"
-        ],
-        "fr": [
-          "technicien-de-maintenance-m-f-d-automatisation-liebherr-bulle"
-        ]
-      },
-      "previousSlugs": [
-        "automazione-tecnico-di-manutenzione-m-f-x-liebherr-bulle",
-        "instandhaltungstechniker-m-w-d-automatisierung-liebherr-bulle",
-        "technicien-de-maintenance-h-f-x-automatisation-liebherr-bulle",
-        "tecnico-di-manutenzione-m-f-d-automazione-liebherr-bulle",
-        "maintenance-technician-m-f-d-automation-liebherr-bulle",
-        "technicien-de-maintenance-m-f-d-automatisation-liebherr-bulle"
-      ],
-      "firstSeenAt": "2026-06-10T09:03:08.400Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1630",
-      "streetAddress": "Bulle",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:02.983Z",
+      "validThrough": "2027-01-01T15:31:26.252Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3367,7 +3249,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Apprenti-M%C3%A9canicien-de-production-%28hfx%29-Rentr%C3%A9e-2027/1435261533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:39:02.659Z",
+      "crawledAt": "2026-12-02T15:31:30.934Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3419,7 +3301,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:02.659Z",
+      "validThrough": "2027-01-01T15:31:30.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3453,7 +3335,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Baumaschinenmechaniker-Erdbewegung-%28mw%29/1403394233/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:01.952Z",
+      "crawledAt": "2026-12-02T15:31:39.753Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3506,7 +3388,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:01.952Z",
+      "validThrough": "2027-01-01T15:31:39.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3540,7 +3422,7 @@
       "url": "https://careers.liebherr.com/job/Reiden-Initialbewerbung-Liebherr-Baumaschinen-AG/1399715933/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:01.290Z",
+      "crawledAt": "2026-12-02T15:31:20.778Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3611,7 +3493,7 @@
       "postalCode": "6260",
       "streetAddress": "Reiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:01.290Z",
+      "validThrough": "2027-01-01T15:31:20.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3645,7 +3527,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Control-Systems-Engineer-%28mfx%29/1395958333/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:39:00.954Z",
+      "crawledAt": "2026-12-02T15:31:20.409Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3701,7 +3583,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:00.954Z",
+      "validThrough": "2027-01-01T15:31:20.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3735,7 +3617,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Head-of-Product-Security-%28mwd%29/1285185201/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:39:00.644Z",
+      "crawledAt": "2026-12-02T15:31:20.039Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3787,7 +3669,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:00.644Z",
+      "validThrough": "2027-01-01T15:31:20.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3821,7 +3703,7 @@
       "url": "https://careers.liebherr.com/job/Nussbaumen-Regional-Manager-Africa-&-Middle-East-%28mfd%29/1458109133/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:39:00.340Z",
+      "crawledAt": "2026-12-02T15:31:13.601Z",
       "addressLocality": "Nussbaumen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3883,7 +3765,7 @@
       },
       "streetAddress": "Nussbaumen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:39:00.340Z",
+      "validThrough": "2027-02-16T15:31:13.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3917,7 +3799,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Predevelopment-%28mwx%29/1452975533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:59.973Z",
+      "crawledAt": "2026-12-02T15:31:07.621Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3969,7 +3851,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:38:59.973Z",
+      "validThrough": "2027-01-29T15:31:07.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4003,7 +3885,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-HR-Business-Partnering-%28mfx%29/1453039033/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:59.627Z",
+      "crawledAt": "2026-12-02T15:31:17.869Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4065,7 +3947,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:38:59.627Z",
+      "validThrough": "2027-01-29T15:31:17.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4099,7 +3981,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Business-Analyst-&-Project-Management-Office-%28mfx%29/1445495033/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:59.324Z",
+      "crawledAt": "2026-12-02T15:31:09.252Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4151,7 +4033,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:38:59.324Z",
+      "validThrough": "2027-01-06T15:31:09.252Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4185,7 +4067,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Data-Architect-Enterprise-Data-Catalogue-Lead-%28mwd%29/1428194533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:59.004Z",
+      "crawledAt": "2026-12-02T15:31:17.209Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4245,7 +4127,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:59.004Z",
+      "validThrough": "2027-01-01T15:31:17.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4279,7 +4161,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Head-of-Data-Security-%28mwd%29/1181280201/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:58.663Z",
+      "crawledAt": "2026-12-02T15:31:10.437Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4331,7 +4213,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:58.663Z",
+      "validThrough": "2027-01-01T15:31:10.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4365,7 +4247,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Marketing-&-Communication-%28mfx%29/1445772733/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:58.361Z",
+      "crawledAt": "2026-12-02T15:31:14.343Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4433,7 +4315,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:38:58.361Z",
+      "validThrough": "2027-01-07T15:31:14.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4467,7 +4349,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Cleanliness-Engineer-%28mfx%29/1458430033/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:58.044Z",
+      "crawledAt": "2026-12-02T15:31:16.221Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4519,7 +4401,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:38:58.044Z",
+      "validThrough": "2027-02-17T15:31:16.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4553,7 +4435,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Quality-Hydraulics-%28mfx%29/1445911133/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:57.723Z",
+      "crawledAt": "2026-12-02T15:31:18.596Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4599,7 +4481,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:38:57.723Z",
+      "validThrough": "2027-01-07T15:31:18.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4633,7 +4515,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Simulation-Engineer-%28mfx%29/1455856933/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:57.407Z",
+      "crawledAt": "2026-12-02T15:31:07.147Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4685,7 +4567,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:38:57.407Z",
+      "validThrough": "2027-02-08T15:31:07.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4719,7 +4601,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Industrial-Engineering-%28mfx%29/1453637533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:57.087Z",
+      "crawledAt": "2026-12-02T15:31:18.931Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4779,7 +4661,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:38:57.087Z",
+      "validThrough": "2027-02-09T15:31:18.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4813,7 +4695,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-P&E-Calibration-Engineer-%28Temporary-contract%2C-12-months%29-%28mfx%29/1460889933/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:56.751Z",
+      "crawledAt": "2026-12-02T15:31:15.094Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4851,7 +4733,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:38:56.751Z",
+      "validThrough": "2027-01-25T15:31:15.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4885,7 +4767,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Value-Engineer-%28mfx%29/1450586533/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:56.468Z",
+      "crawledAt": "2026-12-02T15:31:08.887Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4937,7 +4819,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:38:56.468Z",
+      "validThrough": "2027-01-21T15:31:08.887Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4971,7 +4853,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Controlling-%28mfx%29/1448525033/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:56.152Z",
+      "crawledAt": "2026-12-02T15:31:16.541Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5023,7 +4905,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-15T21:38:56.152Z",
+      "validThrough": "2027-01-15T15:31:16.541Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5057,7 +4939,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Development-Quality-%28mfx%29/1455160833/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:55.764Z",
+      "crawledAt": "2026-12-02T15:31:06.715Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5117,7 +4999,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:38:55.764Z",
+      "validThrough": "2027-02-05T15:31:06.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5151,7 +5033,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-M%C3%A9canicien-Prototypes-%28wmx%29/1420288033/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:55.464Z",
+      "crawledAt": "2026-12-02T15:31:13.134Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5208,7 +5090,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:55.464Z",
+      "validThrough": "2027-01-01T15:31:13.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5242,7 +5124,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Engine-Modelling-%28FMX%29/1450616733/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:55.142Z",
+      "crawledAt": "2026-12-02T15:31:09.689Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5296,7 +5178,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:38:55.142Z",
+      "validThrough": "2027-01-21T15:31:09.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5330,7 +5212,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Simulation-Engineer-CRS/1459270033/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:54.845Z",
+      "crawledAt": "2026-12-02T15:31:14.719Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5397,7 +5279,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:38:54.845Z",
+      "validThrough": "2027-02-19T15:31:14.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5431,7 +5313,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Performance-&-Emissions-Engineer-Defense-%28mfx%29/1457554333/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:54.538Z",
+      "crawledAt": "2026-12-02T15:31:18.235Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5469,7 +5351,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:38:54.538Z",
+      "validThrough": "2027-02-15T15:31:18.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5503,7 +5385,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Hydraulic-Validation-%28mfx%29/1453267133/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:54.228Z",
+      "crawledAt": "2026-12-02T15:31:17.519Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5555,7 +5437,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:38:54.228Z",
+      "validThrough": "2027-01-31T15:31:17.519Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5589,7 +5471,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-%28wmx%29-Inline-Engines-Product-Management/1392711433/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:53.874Z",
+      "crawledAt": "2026-12-02T15:31:11.643Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5641,7 +5523,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:53.874Z",
+      "validThrough": "2027-01-01T15:31:11.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5675,7 +5557,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Key-Account-Manager-Defense-%28mfx%29/1421353833/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:53.523Z",
+      "crawledAt": "2026-12-02T15:31:12.775Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5744,7 +5626,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:53.523Z",
+      "validThrough": "2027-01-01T15:31:12.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5778,7 +5660,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Process-Engineer-%28mfx%29-Methods-Time-Measurement-%28REFA-&-MTM%29/1203699901/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:53.195Z",
+      "crawledAt": "2026-12-02T15:31:13.927Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5801,24 +5683,24 @@
       "liebherrSourceJobId": "77552",
       "liebherrSourceJobReqIds": [
         "1203699901",
-        "1203700001",
-        "1208568501"
+        "1208568501",
+        "1203700001"
       ],
       "liebherrSourceJobReqIdByLocale": {
         "en": "1203699901",
-        "fr": "1203700001",
-        "de": "1208568501"
+        "de": "1208568501",
+        "fr": "1203700001"
       },
       "liebherrLanguageVariantKey": "source-job:77552",
       "previousSlugsByLocale": {
-        "fr": [
-          "ingenieur-en-developpement-l-mer-x-liebherr-bulle",
-          "ingenieur-process-h-f-x-methods-time-measurement-refa-mtm-liebherr-bulle"
-        ],
         "de": [
           "entwicklungsingenieur-m-w-x-liebherr-bulle",
           "ingenieur-process-m-w-d-methods-time-measurement-liebherr-bulle",
           "prozessingenieur-m-w-x-zeitmessung-refa-mtm-liebherr-bulle"
+        ],
+        "fr": [
+          "ingenieur-en-developpement-l-mer-x-liebherr-bulle",
+          "ingenieur-process-h-f-x-methods-time-measurement-refa-mtm-liebherr-bulle"
         ],
         "it": [
           "development-ingegnere-m-w-x-liebherr-bulle",
@@ -5868,7 +5750,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:53.195Z",
+      "validThrough": "2027-01-01T15:31:13.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5902,7 +5784,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Lean-Management-%28mfx%29/1446699133/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:52.899Z",
+      "crawledAt": "2026-12-02T15:31:15.449Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5951,7 +5833,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-12T21:38:52.899Z",
+      "validThrough": "2027-01-12T15:31:15.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5985,7 +5867,7 @@
       "url": "https://careers.liebherr.com/job/Nussbaumen-BI-Specialist-%28mfd%29/1453338333/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:52.533Z",
+      "crawledAt": "2026-12-02T15:31:08.505Z",
       "addressLocality": "Nussbaumen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6045,7 +5927,7 @@
       },
       "streetAddress": "Nussbaumen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:38:52.533Z",
+      "validThrough": "2027-01-31T15:31:08.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6079,7 +5961,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Senior-Product-Manager-Genset-Diesel-%28mfx%29/1252770501/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:52.196Z",
+      "crawledAt": "2026-12-02T15:31:15.846Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6130,7 +6012,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:52.196Z",
+      "validThrough": "2027-01-01T15:31:15.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6164,7 +6046,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-Production-Quality-%28FHX%29/1453637933/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:51.895Z",
+      "crawledAt": "2026-12-02T15:31:19.275Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6221,7 +6103,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:38:51.895Z",
+      "validThrough": "2027-02-01T15:31:19.275Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6255,7 +6137,7 @@
       "url": "https://careers.liebherr.com/job/Nussbaumen-Business-Process-Owner-%28BPO%29-Customer-Service-%28mfd%29/1453417333/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:51.578Z",
+      "crawledAt": "2026-12-02T15:31:08.140Z",
       "addressLocality": "Nussbaumen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6330,7 +6212,7 @@
       },
       "streetAddress": "Nussbaumen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:38:51.578Z",
+      "validThrough": "2027-02-01T15:31:08.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6411,7 +6293,8 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:38:51.256Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1
     },
     {
       "id": "liebherr-ab478a2d512a",
@@ -6444,7 +6327,7 @@
       "url": "https://careers.liebherr.com/job/Nussbaumen-Group-Senior-Internal-Auditor-%28mfd%29/1414668333/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:50.945Z",
+      "crawledAt": "2026-12-02T15:31:10.057Z",
       "addressLocality": "Nussbaumen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6514,7 +6397,7 @@
       },
       "streetAddress": "Nussbaumen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:50.945Z",
+      "validThrough": "2027-01-01T15:31:10.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6548,7 +6431,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Key-Account-Manager-%28fmx%29/1448099333/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:50.578Z",
+      "crawledAt": "2026-12-02T15:31:12.411Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6586,7 +6469,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-15T21:38:50.578Z",
+      "validThrough": "2027-01-15T15:31:12.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6620,7 +6503,7 @@
       "url": "https://careers.liebherr.com/job/Nussbaumen-Group-Internal-Auditor-%28mfd%29/1433721733/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:50.241Z",
+      "crawledAt": "2026-12-02T15:31:11.233Z",
       "addressLocality": "Nussbaumen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6692,7 +6575,7 @@
       },
       "streetAddress": "Nussbaumen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:50.241Z",
+      "validThrough": "2027-01-01T15:31:11.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6726,7 +6609,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Speculative-application/724772001/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:49.841Z",
+      "crawledAt": "2026-12-02T15:31:10.824Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6827,7 +6710,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:49.841Z",
+      "validThrough": "2027-01-01T15:31:10.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6861,7 +6744,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Gas-Engine-Specialist-%28mfx%29/1429039233/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:49.493Z",
+      "crawledAt": "2026-12-02T15:31:16.883Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6913,7 +6796,7 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:49.493Z",
+      "validThrough": "2027-01-01T15:31:16.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6947,7 +6830,7 @@
       "url": "https://careers.liebherr.com/job/Bulle-Product-Specialist-Aftermarket-%28mfx%29/1435318133/",
       "source": "Liebherr Dedicated Parser (jobs2web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:38:49.053Z",
+      "crawledAt": "2026-12-02T15:31:12.022Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -6993,8 +6876,279 @@
       "postalCode": "1630",
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:38:49.053Z",
+      "validThrough": "2027-01-01T15:31:12.022Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "liebherr-4d446d6dd0d4",
+      "slug": "head-of-engineering-m-w-d-liebherr-biberach",
+      "slugByLocale": {
+        "de": "head-of-engineering-m-w-d-liebherr-biberach",
+        "it": "head-of-engineering-m-w-d-liebherr-biberach",
+        "en": "head-of-engineering-m-w-d-liebherr-biberach",
+        "fr": "head-of-engineering-m-w-d-liebherr-biberach"
+      },
+      "company": "Liebherr",
+      "companyKey": "liebherr",
+      "companyDomain": "liebherr.com",
+      "title": "Head of Engineering (m/w/d)",
+      "titleByLocale": {
+        "de": "Head of Engineering (m/w/d)",
+        "it": "Responsabile Engineering (m/w/d)",
+        "en": "Head of Engineering (m/w/d)",
+        "fr": "Responsable Engineering (m/w/d)"
+      },
+      "description": "S1 Vision GmbH ist ein Corporate Venture der Liebherr-Gruppe mit dem Ziel, die Zukunft des Untertagebergbaus aktiv mitzugestalten. Wir entwickeln den S1 , einen kompakten, batterieelektrischen und autonomen Einachs-Muldenkipper. Im Kern handelt es sich um einen mobilen Roboter, der speziell für den Einsatz in beengten und anspruchsvollen Umgebungen des Untertagebergbaus konzipiert wurde. Während die Liebherr-Gruppe weltweit zu den führenden Anbietern von Maschinen und Lösungen für den Tagebau zählt, erschließen wir mit dem S1 ein neues Geschäftsfeld im Untertagebergbau. Als innovatives Venture verbinden wir die Agilität eines Start-ups mit der Stärke, Stabilität und industriellen Kompetenz eines globalen Technologiekonzerns. Bei uns arbeiten interdisziplinäre Teams aus den Bereichen Robotik, Automation, Batterieelektrifizierung, Softwareentwicklung und Maschinenbau gemeinsam an einer nachhaltigen, sicheren und autonomen Lösung für die nächste Generation des Bergbaus. Werden Sie Teil dieser Reise und gestalten Sie mit uns die Zukunft des autonomen Untertagebergbaus. Aufgaben:\n• Sie verantworten die Entwicklung des S1 vom Prototyp bis zum seriennahen Fahrzeug – technisch, terminlich und wirtschaftlich.\n• Sie bauen das Engineering-Team von S1 Vision auf und führen es.\n• Sie verantworten die Systemarchitektur: Gesamtanforderungen, Schnittstellen, technische Entscheidungen und deren Dokumentation.\n• Sie treiben die Auslegung und Konstruktion von Struktur, Fahrwerk, Antriebsstrang, Batteriesystem, Hydraulik und Thermomanagement voran – sowohl intern als auch gemeinsam mit Entwicklungspartnern.\n• Sie wählen Komponenten und Lieferanten aus und qualifizieren diese für den späteren Serieneinsatz.\n• Sie integrieren Sensorik und Fahrzeughardware für den autonomen Betrieb; die Autonomie-Software wird innerhalb der Firmengruppe entwickelt.\n• Sie planen und verantworten Aufbau, Inbetriebnahme und Erprobung der Fahrzeuge, inklusive Testeinsätzen im Untertagebergbau.\n• Sie steuern interne und externe Entwicklungspartner und behalten die Gesamtverantwortung für das technische System bei S1 Vision. Qualifikationen:\n• Abgeschlossenes Studium im Bereich Maschinenbau, Fahrzeugtechnik, Mechatronik oder einer vergleichbaren Fachrichtung.\n• Mehrjährige Erfahrung in der Gesamtfahrzeug- oder Gesamtmaschinenentwicklung, idealerweise im Bereich Off-Highway-, Bau-, Land-, Forst- oder Bergbaumaschinen, Sondermaschinenbau oder mobile Robotik.\n• Erfahrung in kleinen, agilen Entwicklungsteams, in denen aus einer Idee ein funktionierendes Produkt für den realen Einsatz entstanden ist.\n• Erfahrung mit batterieelektrischen Antriebssystemen ist von Vorteil.\n• Sicheres technisches Urteil bei der Auswahl von Komponenten sowie bei der Qualifizierung von Lieferanten für die Serie.\n• Freude daran, eine Entwicklungsorganisation aufzubauen und gleichzeitig technisch nah am Produkt zu bleiben.\n• Interesse an autonomen Maschinen und Robotik; Erfahrung in der Entwicklung von Autonomie-Software ist keine Voraussetzung.\n• Bereitschaft, sich intensiv in die Anforderungen des Untertagebergbaus einzuarbeiten und eng mit Kunden, Betreibern und Anwendern zusammenzuarbeiten.\n• Sehr gute Deutsch- und Englischkenntnisse; Englisch ist die tägliche Arbeitssprache. Unser Angebot:\n• Gestalten Sie den Aufbau einer neuen Engineering-Organisation und die technische Zukunft von S1 Vision aktiv mit.\n• Arbeiten Sie an einem innovativen batterieelektrischen und autonomen Fahrzeug für den Untertagebergbau.\n• Profitieren Sie von der Dynamik eines Start-ups kombiniert mit der Stabilität, Infrastruktur und Entwicklungskompetenz der Liebherr-Gruppe.\n• Freuen Sie sich auf kurze Entscheidungswege, viel Eigenverantwortung und direkten Einfluss auf Produkt- und Technologieentscheidungen.\n• Nutzen Sie flexible Arbeitsmodelle sowie individuelle Weiterbildungs- und Entwicklungsmöglichkeiten. Haben wir Ihr Interesse geweckt? Dann freuen wir uns über Ihre Online-Bewerbung. Bei Fragen kontaktieren Sie bitte Jeton Tahiri. One Passion. Many Opportunities. Das Unternehmen ​ Liebherr is a family-run technology company that is not only one of the largest construction machinery manufacturers in the world, but also offers high-quality, user-oriented products and services in many other areas. Standort S1 Vision GmbH Hans-Liebherr-Strasse 45 88400 Biberach Deutschland (DE) Kontakt Jeton Tahiri jeton.tahiri@liebherr.com",
+      "descriptionByLocale": {
+        "de": "S1 Vision GmbH ist ein Corporate Venture der Liebherr-Gruppe mit dem Ziel, die Zukunft des Untertagebergbaus aktiv mitzugestalten. Wir entwickeln den S1 , einen kompakten, batterieelektrischen und autonomen Einachs-Muldenkipper. Im Kern handelt es sich um einen mobilen Roboter, der speziell für den Einsatz in beengten und anspruchsvollen Umgebungen des Untertagebergbaus konzipiert wurde. Während die Liebherr-Gruppe weltweit zu den führenden Anbietern von Maschinen und Lösungen für den Tagebau zählt, erschließen wir mit dem S1 ein neues Geschäftsfeld im Untertagebergbau. Als innovatives Venture verbinden wir die Agilität eines Start-ups mit der Stärke, Stabilität und industriellen Kompetenz eines globalen Technologiekonzerns. Bei uns arbeiten interdisziplinäre Teams aus den Bereichen Robotik, Automation, Batterieelektrifizierung, Softwareentwicklung und Maschinenbau gemeinsam an einer nachhaltigen, sicheren und autonomen Lösung für die nächste Generation des Bergbaus. Werden Sie Teil dieser Reise und gestalten Sie mit uns die Zukunft des autonomen Untertagebergbaus. Aufgaben:\n• Sie verantworten die Entwicklung des S1 vom Prototyp bis zum seriennahen Fahrzeug – technisch, terminlich und wirtschaftlich.\n• Sie bauen das Engineering-Team von S1 Vision auf und führen es.\n• Sie verantworten die Systemarchitektur: Gesamtanforderungen, Schnittstellen, technische Entscheidungen und deren Dokumentation.\n• Sie treiben die Auslegung und Konstruktion von Struktur, Fahrwerk, Antriebsstrang, Batteriesystem, Hydraulik und Thermomanagement voran – sowohl intern als auch gemeinsam mit Entwicklungspartnern.\n• Sie wählen Komponenten und Lieferanten aus und qualifizieren diese für den späteren Serieneinsatz.\n• Sie integrieren Sensorik und Fahrzeughardware für den autonomen Betrieb; die Autonomie-Software wird innerhalb der Firmengruppe entwickelt.\n• Sie planen und verantworten Aufbau, Inbetriebnahme und Erprobung der Fahrzeuge, inklusive Testeinsätzen im Untertagebergbau.\n• Sie steuern interne und externe Entwicklungspartner und behalten die Gesamtverantwortung für das technische System bei S1 Vision. Qualifikationen:\n• Abgeschlossenes Studium im Bereich Maschinenbau, Fahrzeugtechnik, Mechatronik oder einer vergleichbaren Fachrichtung.\n• Mehrjährige Erfahrung in der Gesamtfahrzeug- oder Gesamtmaschinenentwicklung, idealerweise im Bereich Off-Highway-, Bau-, Land-, Forst- oder Bergbaumaschinen, Sondermaschinenbau oder mobile Robotik.\n• Erfahrung in kleinen, agilen Entwicklungsteams, in denen aus einer Idee ein funktionierendes Produkt für den realen Einsatz entstanden ist.\n• Erfahrung mit batterieelektrischen Antriebssystemen ist von Vorteil.\n• Sicheres technisches Urteil bei der Auswahl von Komponenten sowie bei der Qualifizierung von Lieferanten für die Serie.\n• Freude daran, eine Entwicklungsorganisation aufzubauen und gleichzeitig technisch nah am Produkt zu bleiben.\n• Interesse an autonomen Maschinen und Robotik; Erfahrung in der Entwicklung von Autonomie-Software ist keine Voraussetzung.\n• Bereitschaft, sich intensiv in die Anforderungen des Untertagebergbaus einzuarbeiten und eng mit Kunden, Betreibern und Anwendern zusammenzuarbeiten.\n• Sehr gute Deutsch- und Englischkenntnisse; Englisch ist die tägliche Arbeitssprache. Unser Angebot:\n• Gestalten Sie den Aufbau einer neuen Engineering-Organisation und die technische Zukunft von S1 Vision aktiv mit.\n• Arbeiten Sie an einem innovativen batterieelektrischen und autonomen Fahrzeug für den Untertagebergbau.\n• Profitieren Sie von der Dynamik eines Start-ups kombiniert mit der Stabilität, Infrastruktur und Entwicklungskompetenz der Liebherr-Gruppe.\n• Freuen Sie sich auf kurze Entscheidungswege, viel Eigenverantwortung und direkten Einfluss auf Produkt- und Technologieentscheidungen.\n• Nutzen Sie flexible Arbeitsmodelle sowie individuelle Weiterbildungs- und Entwicklungsmöglichkeiten. Haben wir Ihr Interesse geweckt? Dann freuen wir uns über Ihre Online-Bewerbung. Bei Fragen kontaktieren Sie bitte Jeton Tahiri. One Passion. Many Opportunities. Das Unternehmen ​ Liebherr is a family-run technology company that is not only one of the largest construction machinery manufacturers in the world, but also offers high-quality, user-oriented products and services in many other areas. Standort S1 Vision GmbH Hans-Liebherr-Strasse 45 88400 Biberach Deutschland (DE) Kontakt Jeton Tahiri jeton.tahiri@liebherr.com",
+        "it": "S1 Vision GmbH ist ein Corporate Venture der Liebherr-Gruppe mit dem Ziel, die Zukunft des Untertagebergbaus aktiv mitzugestalten. Wir entwickeln den S1 , einen kompakten, batterieelektrischen und autonomen Einachs-Muldenkipper. Im Kern handelt es sich um einen mobilen Roboter, der speziell für den Einsatz in beengten und anspruchsvollen Umgebungen des Untertagebergbaus konzipiert wurde. Während die Liebherr-Gruppe weltweit zu den führenden Anbietern von Maschinen und Lösungen für den Tagebau zählt, erschließen wir mit dem S1 ein neues Geschäftsfeld im Untertagebergbau. Als innovatives Venture verbinden wir die Agilität eines Start-ups mit der Stärke, Stabilität und industriellen Kompetenz eines globalen Technologiekonzerns. Bei uns arbeiten interdisziplinäre Teams aus den Bereichen Robotik, Automation, Batterieelektrifizierung, Softwareentwicklung und Maschinenbau gemeinsam an einer nachhaltigen, sicheren und autonomen Lösung für die nächste Generation des Bergbaus. Werden Sie Teil dieser Reise und gestalten Sie mit uns die Zukunft des autonomen Untertagebergbaus. Aufgaben:\n• Sie verantworten die Entwicklung des S1 vom Prototyp bis zum seriennahen Fahrzeug – technisch, terminlich und wirtschaftlich.\n• Sie bauen das Engineering-Team von S1 Vision auf und führen es.\n• Sie verantworten die Systemarchitektur: Gesamtanforderungen, Schnittstellen, technische Entscheidungen und deren Dokumentation.\n• Sie treiben die Auslegung und Konstruktion von Struktur, Fahrwerk, Antriebsstrang, Batteriesystem, Hydraulik und Thermomanagement voran – sowohl intern als auch gemeinsam mit Entwicklungspartnern.\n• Sie wählen Komponenten und Lieferanten aus und qualifizieren diese für den späteren Serieneinsatz.\n• Sie integrieren Sensorik und Fahrzeughardware für den autonomen Betrieb; die Autonomie-Software wird innerhalb der Firmengruppe entwickelt.\n• Sie planen und verantworten Aufbau, Inbetriebnahme und Erprobung der Fahrzeuge, inklusive Testeinsätzen im Untertagebergbau.\n• Sie steuern interne und externe Entwicklungspartner und behalten die Gesamtverantwortung für das technische System bei S1 Vision. Qualifikationen:\n• Abgeschlossenes Studium im Bereich Maschinenbau, Fahrzeugtechnik, Mechatronik oder einer vergleichbaren Fachrichtung.\n• Mehrjährige Erfahrung in der Gesamtfahrzeug- oder Gesamtmaschinenentwicklung, idealerweise im Bereich Off-Highway-, Bau-, Land-, Forst- oder Bergbaumaschinen, Sondermaschinenbau oder mobile Robotik.\n• Erfahrung in kleinen, agilen Entwicklungsteams, in denen aus einer Idee ein funktionierendes Produkt für den realen Einsatz entstanden ist.\n• Erfahrung mit batterieelektrischen Antriebssystemen ist von Vorteil.\n• Sicheres technisches Urteil bei der Auswahl von Komponenten sowie bei der Qualifizierung von Lieferanten für die Serie.\n• Freude daran, eine Entwicklungsorganisation aufzubauen und gleichzeitig technisch nah am Produkt zu bleiben.\n• Interesse an autonomen Maschinen und Robotik; Erfahrung in der Entwicklung von Autonomie-Software ist keine Voraussetzung.\n• Bereitschaft, sich intensiv in die Anforderungen des Untertagebergbaus einzuarbeiten und eng mit Kunden, Betreibern und Anwendern zusammenzuarbeiten.\n• Sehr gute Deutsch- und Englischkenntnisse; Englisch ist die tägliche Arbeitssprache. Unser Angebot:\n• Gestalten Sie den Aufbau einer neuen Engineering-Organisation und die technische Zukunft von S1 Vision aktiv mit.\n• Arbeiten Sie an einem innovativen batterieelektrischen und autonomen Fahrzeug für den Untertagebergbau.\n• Profitieren Sie von der Dynamik eines Start-ups kombiniert mit der Stabilität, Infrastruktur und Entwicklungskompetenz der Liebherr-Gruppe.\n• Freuen Sie sich auf kurze Entscheidungswege, viel Eigenverantwortung und direkten Einfluss auf Produkt- und Technologieentscheidungen.\n• Nutzen Sie flexible Arbeitsmodelle sowie individuelle Weiterbildungs- und Entwicklungsmöglichkeiten. Haben wir Ihr Interesse geweckt? Dann freuen wir uns über Ihre Online-Bewerbung. Bei Fragen kontaktieren Sie bitte Jeton Tahiri. One Passion. Many Opportunities. Das Unternehmen ​ Liebherr is a family-run technology company that is not only one of the largest construction machinery manufacturers in the world, but also offers high-quality, user-oriented products and services in many other areas. Standort S1 Vision GmbH Hans-Liebherr-Strasse 45 88400 Biberach Deutschland (DE) Kontakt Jeton Tahiri jeton.tahiri@liebherr.com",
+        "en": "S1 Vision GmbH ist ein Corporate Venture der Liebherr-Gruppe mit dem Ziel, die Zukunft des Untertagebergbaus aktiv mitzugestalten. Wir entwickeln den S1 , einen kompakten, batterieelektrischen und autonomen Einachs-Muldenkipper. Im Kern handelt es sich um einen mobilen Roboter, der speziell für den Einsatz in beengten und anspruchsvollen Umgebungen des Untertagebergbaus konzipiert wurde. Während die Liebherr-Gruppe weltweit zu den führenden Anbietern von Maschinen und Lösungen für den Tagebau zählt, erschließen wir mit dem S1 ein neues Geschäftsfeld im Untertagebergbau. Als innovatives Venture verbinden wir die Agilität eines Start-ups mit der Stärke, Stabilität und industriellen Kompetenz eines globalen Technologiekonzerns. Bei uns arbeiten interdisziplinäre Teams aus den Bereichen Robotik, Automation, Batterieelektrifizierung, Softwareentwicklung und Maschinenbau gemeinsam an einer nachhaltigen, sicheren und autonomen Lösung für die nächste Generation des Bergbaus. Werden Sie Teil dieser Reise und gestalten Sie mit uns die Zukunft des autonomen Untertagebergbaus. Aufgaben:\n• Sie verantworten die Entwicklung des S1 vom Prototyp bis zum seriennahen Fahrzeug – technisch, terminlich und wirtschaftlich.\n• Sie bauen das Engineering-Team von S1 Vision auf und führen es.\n• Sie verantworten die Systemarchitektur: Gesamtanforderungen, Schnittstellen, technische Entscheidungen und deren Dokumentation.\n• Sie treiben die Auslegung und Konstruktion von Struktur, Fahrwerk, Antriebsstrang, Batteriesystem, Hydraulik und Thermomanagement voran – sowohl intern als auch gemeinsam mit Entwicklungspartnern.\n• Sie wählen Komponenten und Lieferanten aus und qualifizieren diese für den späteren Serieneinsatz.\n• Sie integrieren Sensorik und Fahrzeughardware für den autonomen Betrieb; die Autonomie-Software wird innerhalb der Firmengruppe entwickelt.\n• Sie planen und verantworten Aufbau, Inbetriebnahme und Erprobung der Fahrzeuge, inklusive Testeinsätzen im Untertagebergbau.\n• Sie steuern interne und externe Entwicklungspartner und behalten die Gesamtverantwortung für das technische System bei S1 Vision. Qualifikationen:\n• Abgeschlossenes Studium im Bereich Maschinenbau, Fahrzeugtechnik, Mechatronik oder einer vergleichbaren Fachrichtung.\n• Mehrjährige Erfahrung in der Gesamtfahrzeug- oder Gesamtmaschinenentwicklung, idealerweise im Bereich Off-Highway-, Bau-, Land-, Forst- oder Bergbaumaschinen, Sondermaschinenbau oder mobile Robotik.\n• Erfahrung in kleinen, agilen Entwicklungsteams, in denen aus einer Idee ein funktionierendes Produkt für den realen Einsatz entstanden ist.\n• Erfahrung mit batterieelektrischen Antriebssystemen ist von Vorteil.\n• Sicheres technisches Urteil bei der Auswahl von Komponenten sowie bei der Qualifizierung von Lieferanten für die Serie.\n• Freude daran, eine Entwicklungsorganisation aufzubauen und gleichzeitig technisch nah am Produkt zu bleiben.\n• Interesse an autonomen Maschinen und Robotik; Erfahrung in der Entwicklung von Autonomie-Software ist keine Voraussetzung.\n• Bereitschaft, sich intensiv in die Anforderungen des Untertagebergbaus einzuarbeiten und eng mit Kunden, Betreibern und Anwendern zusammenzuarbeiten.\n• Sehr gute Deutsch- und Englischkenntnisse; Englisch ist die tägliche Arbeitssprache. Unser Angebot:\n• Gestalten Sie den Aufbau einer neuen Engineering-Organisation und die technische Zukunft von S1 Vision aktiv mit.\n• Arbeiten Sie an einem innovativen batterieelektrischen und autonomen Fahrzeug für den Untertagebergbau.\n• Profitieren Sie von der Dynamik eines Start-ups kombiniert mit der Stabilität, Infrastruktur und Entwicklungskompetenz der Liebherr-Gruppe.\n• Freuen Sie sich auf kurze Entscheidungswege, viel Eigenverantwortung und direkten Einfluss auf Produkt- und Technologieentscheidungen.\n• Nutzen Sie flexible Arbeitsmodelle sowie individuelle Weiterbildungs- und Entwicklungsmöglichkeiten. Haben wir Ihr Interesse geweckt? Dann freuen wir uns über Ihre Online-Bewerbung. Bei Fragen kontaktieren Sie bitte Jeton Tahiri. One Passion. Many Opportunities. Das Unternehmen ​ Liebherr is a family-run technology company that is not only one of the largest construction machinery manufacturers in the world, but also offers high-quality, user-oriented products and services in many other areas. Standort S1 Vision GmbH Hans-Liebherr-Strasse 45 88400 Biberach Deutschland (DE) Kontakt Jeton Tahiri jeton.tahiri@liebherr.com",
+        "fr": "S1 Vision GmbH ist ein Corporate Venture der Liebherr-Gruppe mit dem Ziel, die Zukunft des Untertagebergbaus aktiv mitzugestalten. Wir entwickeln den S1 , einen kompakten, batterieelektrischen und autonomen Einachs-Muldenkipper. Im Kern handelt es sich um einen mobilen Roboter, der speziell für den Einsatz in beengten und anspruchsvollen Umgebungen des Untertagebergbaus konzipiert wurde. Während die Liebherr-Gruppe weltweit zu den führenden Anbietern von Maschinen und Lösungen für den Tagebau zählt, erschließen wir mit dem S1 ein neues Geschäftsfeld im Untertagebergbau. Als innovatives Venture verbinden wir die Agilität eines Start-ups mit der Stärke, Stabilität und industriellen Kompetenz eines globalen Technologiekonzerns. Bei uns arbeiten interdisziplinäre Teams aus den Bereichen Robotik, Automation, Batterieelektrifizierung, Softwareentwicklung und Maschinenbau gemeinsam an einer nachhaltigen, sicheren und autonomen Lösung für die nächste Generation des Bergbaus. Werden Sie Teil dieser Reise und gestalten Sie mit uns die Zukunft des autonomen Untertagebergbaus. Aufgaben:\n• Sie verantworten die Entwicklung des S1 vom Prototyp bis zum seriennahen Fahrzeug – technisch, terminlich und wirtschaftlich.\n• Sie bauen das Engineering-Team von S1 Vision auf und führen es.\n• Sie verantworten die Systemarchitektur: Gesamtanforderungen, Schnittstellen, technische Entscheidungen und deren Dokumentation.\n• Sie treiben die Auslegung und Konstruktion von Struktur, Fahrwerk, Antriebsstrang, Batteriesystem, Hydraulik und Thermomanagement voran – sowohl intern als auch gemeinsam mit Entwicklungspartnern.\n• Sie wählen Komponenten und Lieferanten aus und qualifizieren diese für den späteren Serieneinsatz.\n• Sie integrieren Sensorik und Fahrzeughardware für den autonomen Betrieb; die Autonomie-Software wird innerhalb der Firmengruppe entwickelt.\n• Sie planen und verantworten Aufbau, Inbetriebnahme und Erprobung der Fahrzeuge, inklusive Testeinsätzen im Untertagebergbau.\n• Sie steuern interne und externe Entwicklungspartner und behalten die Gesamtverantwortung für das technische System bei S1 Vision. Qualifikationen:\n• Abgeschlossenes Studium im Bereich Maschinenbau, Fahrzeugtechnik, Mechatronik oder einer vergleichbaren Fachrichtung.\n• Mehrjährige Erfahrung in der Gesamtfahrzeug- oder Gesamtmaschinenentwicklung, idealerweise im Bereich Off-Highway-, Bau-, Land-, Forst- oder Bergbaumaschinen, Sondermaschinenbau oder mobile Robotik.\n• Erfahrung in kleinen, agilen Entwicklungsteams, in denen aus einer Idee ein funktionierendes Produkt für den realen Einsatz entstanden ist.\n• Erfahrung mit batterieelektrischen Antriebssystemen ist von Vorteil.\n• Sicheres technisches Urteil bei der Auswahl von Komponenten sowie bei der Qualifizierung von Lieferanten für die Serie.\n• Freude daran, eine Entwicklungsorganisation aufzubauen und gleichzeitig technisch nah am Produkt zu bleiben.\n• Interesse an autonomen Maschinen und Robotik; Erfahrung in der Entwicklung von Autonomie-Software ist keine Voraussetzung.\n• Bereitschaft, sich intensiv in die Anforderungen des Untertagebergbaus einzuarbeiten und eng mit Kunden, Betreibern und Anwendern zusammenzuarbeiten.\n• Sehr gute Deutsch- und Englischkenntnisse; Englisch ist die tägliche Arbeitssprache. Unser Angebot:\n• Gestalten Sie den Aufbau einer neuen Engineering-Organisation und die technische Zukunft von S1 Vision aktiv mit.\n• Arbeiten Sie an einem innovativen batterieelektrischen und autonomen Fahrzeug für den Untertagebergbau.\n• Profitieren Sie von der Dynamik eines Start-ups kombiniert mit der Stabilität, Infrastruktur und Entwicklungskompetenz der Liebherr-Gruppe.\n• Freuen Sie sich auf kurze Entscheidungswege, viel Eigenverantwortung und direkten Einfluss auf Produkt- und Technologieentscheidungen.\n• Nutzen Sie flexible Arbeitsmodelle sowie individuelle Weiterbildungs- und Entwicklungsmöglichkeiten. Haben wir Ihr Interesse geweckt? Dann freuen wir uns über Ihre Online-Bewerbung. Bei Fragen kontaktieren Sie bitte Jeton Tahiri. One Passion. Many Opportunities. Das Unternehmen ​ Liebherr is a family-run technology company that is not only one of the largest construction machinery manufacturers in the world, but also offers high-quality, user-oriented products and services in many other areas. Standort S1 Vision GmbH Hans-Liebherr-Strasse 45 88400 Biberach Deutschland (DE) Kontakt Jeton Tahiri jeton.tahiri@liebherr.com"
+      },
+      "location": "Biberach",
+      "canton": "FR",
+      "url": "https://careers.liebherr.com/job/Biberach-Head-of-Engineering-%28mwd%29/1461768133/",
+      "source": "Liebherr Dedicated Parser (jobs2web)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-02T15:31:33.533Z",
+      "addressLocality": "Biberach",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Manufacturing / Machinery (construction equipment, engines, hydraulics, aerospace, refrigeration)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://careers.liebherr.com/job/Biberach-Head-of-Engineering-%28mwd%29/1461768133/",
+      "jobReqId": "1461768133",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "sourceLocale": "de_DE",
+      "liebherrSourceJobId": "85762",
+      "needsRetranslation": true,
+      "salaryMin": 105500,
+      "salaryMax": 160000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 105500,
+          "maxValue": 160000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1700",
+      "streetAddress": "Biberach",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T15:31:33.533Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T15:31:33.533Z"
+    },
+    {
+      "id": "liebherr-1fc42ca70609",
+      "slug": "tecnico-di-manutenzione-m-f-d-automazione-liebherr-bulle",
+      "slugByLocale": {
+        "it": "tecnico-di-manutenzione-m-f-d-automazione-liebherr-bulle",
+        "en": "maintenance-technician-m-f-d-automation-liebherr-bulle",
+        "de": "instandhaltungstechniker-m-w-d-automatisierung-liebherr-bulle",
+        "fr": "technicien-de-maintenance-m-f-d-automatisation-liebherr-bulle"
+      },
+      "company": "Liebherr",
+      "companyKey": "liebherr",
+      "companyDomain": "liebherr.com",
+      "title": "Instandhaltungstechniker (m/w/d) Automatisierung",
+      "titleByLocale": {
+        "it": "Tecnico di manutenzione (m/f/d) Automazione",
+        "en": "Maintenance technician (m/f/d) Automation",
+        "de": "Instandhaltungstechniker (m/w/d) Automatisierung",
+        "fr": "Technicien de maintenance (h/f/x) Automatisation"
+      },
+      "description": "Aufgaben\n• Sie sind verantwortlich für die präventive und kurative Wartung von komplexen Anlagen, Maschinen oder Geräten\n• Sie übernehmen die Wartung und Instandhaltung von Montage-Robotern und Produktionsmaschinen\n• Sie stellen die Nachbereitung der jährlichen Services sicher\n• Sie wirken bei der Verbesserung von Instandhaltungsprozessen mit\n• Sie tragen zur Erstellung von Wartungsplänen, Ersatzteilen und Verbesserungsprojekten bei\n• Sie führen verschiedene Wartungsarbeiten in anderen Bereichen durch\n• Sie übernehmen Pikettdienste und arbeiten in Schichtdiensten Qualifikation\n• Sie verfügen über eine abgeschlossene Ausbildung als Automatisierungstechniker (m/w/d), Mechaniker (m/w/d) oder einen vergleichbaren Abschluss\n• Sie haben eine Fachweiterbildung in den Bereichen Mechanik, Pneumatik, Hydraulik und Grundlagen der Elektrotechnik absolviert\n• Zudem bringen Sie mehrjährige praktische Berufserfahrung in einem industriellen Umfeld mit\n• Sie verfügen über sehr gute Französischkenntnisse, Kenntnisse in Deutsch und Englisch sind von Vorteil\n• Sie sind sicher im Umgang mit MS-Office-Programmen und kennen sich idealerweise mit der Siemens-Software aus\n• Sie sind eine selbstständige, sorgfältige, verantwortungsbewusste Person, schätzen Teamarbeit und sind flexibel Unser Angebot Können wir Sie begeistern, in einem dynamischen und unabhängigen Familienunternehmen eine verantwortungsvolle Aufgabe zu übernehmen? Wir bieten Ihnen Freiräume für Ideen, einen sicheren Arbeitsplatz, fortschrittliche und familienfreundliche Anstellungsbedingungen wie flexible Arbeitszeiten, Homeoffice, Betriebsrestaurant, Weiterbildungsmöglichkeiten sowie zahlreiche Vergünstigungen. Der Arbeitsort befindet sich in Bulle, umgeben von der wunderbaren Natur der Region Gruyère. Planen Sie mit uns gemeinsam Ihre persönliche und berufliche Weiterentwicklung. Um einen fairen Bewerbungsprozess zu garantieren, können wir leider keine Bewerbungen per Post oder E-Mail entgegennehmen. Haben wir Ihr Interesse geweckt? Dann freuen wir uns über Ihre Online-Bewerbung. Bei Fragen kontaktieren Sie bitte Romain GROGNUZ. One Passion. Many Opportunities. Das Unternehmen ​ Liebherr Machines Bulle SA ist das Kompetenzzentrum für Verbrennungsmotoren (Diesel- und Gasmotoren) sowie Hydraulikkomponenten (Axialkolbenpumpen und -motoren). Das Unternehmen entwickelt und fertigt diverse Produkte, die in den Bereichen Hoch- und Tiefbau, Bergbau, Landwirtschaft, Dezentrale Energie, Maschinen- und Anlagenbau, sowie Luftfahrt zur Anwendung kommen.​ Standort Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Schweiz (CH) Kontakt Romain GROGNUZ 026 913 31 11",
+      "descriptionByLocale": {
+        "it": "Missioni\n• Sei responsabile della manutenzione preventiva e curativa di impianti, macchine o elettrodomestici esigenti\n• Gestisci manutenzione e revisioni di impianti di assemblaggio robotizzato, macchine di produzione\n• Traccia i servizi annuali\n• Sei coinvolto nel miglioramento dei processi di manutenzione\n• Sei coinvolto nella definizione di piani di manutenzione, pezzi di ricambio e progetti di miglioramento\n• Eseguire vari lavori di manutenzione in altri settori\n• Seguire le scadenze di calibrazione e gestire i mezzi di misura\n• Si partecipa al servizio picket e lavorare nella pianificazione del team\n• Hai un CFC automatico (m/f/x), un meccanico (m/f/x) o formazione considerata equivalente\n• Hai una formazione specifica in meccanica, pneumatica, idraulica e basi elettriche\n• Hai diversi anni di esperienza lavorativa pratica in un ambiente industriale\n• Hai una buona conoscenza di francese, tedesco e inglese è un bene\n• È master programmi MS Office e avere conoscenza del software Siemens è un bene\n• Sei una persona autonoma, precisa, responsabile, apprezzi il lavoro di squadra e siamo flessibili La nostra offerta Possiamo motivarti a assumere un ruolo chiave in un'azienda familiare, dinamica e indipendente? Vi invitiamo a condividere e sviluppare le vostre idee e vi offriamo un lavoro sicuro, condizioni di lavoro moderne come un ristorante business, opportunità di ulteriore formazione e molti altri vantaggi. Il posto di lavoro si trova a Bulle, nella splendida regione di Gruyère. Organizza il tuo sviluppo personale e professionale con noi. Al fine di garantire una corretta procedura di applicazione, non accettiamo le applicazioni via mail o e-mail. Abbiamo sollevato il tuo interesse? Se è così, saremmo felici di ricevere la vostra applicazione online. Se hai domande, contatta Romain GROGNUZ. Una Passione. Molte opportunità. * Una passione comune. Tante opportunità. Liebherr Machines Bulle SA è il centro di competenza per motori a combustione (diesel e gas) e componenti idraulici. L'azienda sviluppa e produce prodotti diversificati utilizzati in ingegneria civile, estrazione mineraria, agricoltura, energia decentralizzata, ingegneria meccanica e industriale e aviazione. Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Svizzera (CH) Contatto Romain GROGNUZ 026 913 31 11",
+        "en": "Missions\n• You are responsible for the preventive and curative maintenance of demanding installations, machines or appliances\n• You manage maintenance and revisions of robotic assembly facilities, production machines\n• You track annual services\n• You are involved in improving maintenance processes\n• You are involved in defining maintenance plans, spare parts and improvement projects\n• You perform various maintenance work in other sectors\n• You follow the calibration deadlines and manage the means of measurement\n• You participate in the picket service and work in team schedule Profile\n• You have an automatic CFC (m/f/x), a mechanic (m/f/x) or training deemed equivalent\n• You have specific training in mechanics, pneumatics, hydraulics as well as electrical bases\n• You have several years of practical work experience in an industrial environment\n• You have very good knowledge of French, German and English is an asset\n• You master MS Office programs and have knowledge of Siemens software is an asset\n• You are an autonomous, precise, responsible person, you appreciate teamwork and are flexible Our offer Can we motivate you to take on a key role in a family, dynamic and independent business? We encourage you to share and develop your ideas and offer you a safe job, modern working conditions such as a business restaurant, opportunities for further training and many other benefits. The workplace is located in Bulle, in the beautiful Gruyère region. Plan your personal and professional development with us. In order to ensure a fair application procedure, we do not accept applications by mail or e-mail. Have we raised your interest? If so, we would be happy to receive your application online. If you have any questions, please contact Romain GROGNUZ. One Passion. Many Opportunities. *A common passion. So many opportunities. Liebherr Machines Bulle SA is the competence centre for combustion engines (diesel and gas) and hydraulic components. The company develops and manufactures diversified products used in civil engineering, mining, agriculture, decentralized energy, mechanical and industrial engineering and aviation. Site Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Switzerland (CH) Contact Romain GROGNUZ 026 913 31 11",
+        "de": "Aufgaben\n• Sie sind verantwortlich für die präventive und kurative Wartung von komplexen Anlagen, Maschinen oder Geräten\n• Sie übernehmen die Wartung und Instandhaltung von Montage-Robotern und Produktionsmaschinen\n• Sie stellen die Nachbereitung der jährlichen Services sicher\n• Sie wirken bei der Verbesserung von Instandhaltungsprozessen mit\n• Sie tragen zur Erstellung von Wartungsplänen, Ersatzteilen und Verbesserungsprojekten bei\n• Sie führen verschiedene Wartungsarbeiten in anderen Bereichen durch\n• Sie übernehmen Pikettdienste und arbeiten in Schichtdiensten Qualifikation\n• Sie verfügen über eine abgeschlossene Ausbildung als Automatisierungstechniker (m/w/d), Mechaniker (m/w/d) oder einen vergleichbaren Abschluss\n• Sie haben eine Fachweiterbildung in den Bereichen Mechanik, Pneumatik, Hydraulik und Grundlagen der Elektrotechnik absolviert\n• Zudem bringen Sie mehrjährige praktische Berufserfahrung in einem industriellen Umfeld mit\n• Sie verfügen über sehr gute Französischkenntnisse, Kenntnisse in Deutsch und Englisch sind von Vorteil\n• Sie sind sicher im Umgang mit MS-Office-Programmen und kennen sich idealerweise mit der Siemens-Software aus\n• Sie sind eine selbstständige, sorgfältige, verantwortungsbewusste Person, schätzen Teamarbeit und sind flexibel Unser Angebot Können wir Sie begeistern, in einem dynamischen und unabhängigen Familienunternehmen eine verantwortungsvolle Aufgabe zu übernehmen? Wir bieten Ihnen Freiräume für Ideen, einen sicheren Arbeitsplatz, fortschrittliche und familienfreundliche Anstellungsbedingungen wie flexible Arbeitszeiten, Homeoffice, Betriebsrestaurant, Weiterbildungsmöglichkeiten sowie zahlreiche Vergünstigungen. Der Arbeitsort befindet sich in Bulle, umgeben von der wunderbaren Natur der Region Gruyère. Planen Sie mit uns gemeinsam Ihre persönliche und berufliche Weiterentwicklung. Um einen fairen Bewerbungsprozess zu garantieren, können wir leider keine Bewerbungen per Post oder E-Mail entgegennehmen. Haben wir Ihr Interesse geweckt? Dann freuen wir uns über Ihre Online-Bewerbung. Bei Fragen kontaktieren Sie bitte Romain GROGNUZ. One Passion. Many Opportunities. Das Unternehmen ​ Liebherr Machines Bulle SA ist das Kompetenzzentrum für Verbrennungsmotoren (Diesel- und Gasmotoren) sowie Hydraulikkomponenten (Axialkolbenpumpen und -motoren). Das Unternehmen entwickelt und fertigt diverse Produkte, die in den Bereichen Hoch- und Tiefbau, Bergbau, Landwirtschaft, Dezentrale Energie, Maschinen- und Anlagenbau, sowie Luftfahrt zur Anwendung kommen.​ Standort Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Schweiz (CH) Kontakt Romain GROGNUZ 026 913 31 11",
+        "fr": "Les missions\n• Vous êtes responsable de la maintenance préventive et curative d’installations, de machines ou d’appareils exigeants\n• Vous gérez l'entretien et les révisions des installations robotiques de montage, des machines de production\n• Vous assurez le suivi des services annuels\n• Vous participez à l'amélioration des processus d’entretien\n• Vous participez à la définition des plans de maintenance, pièces de rechange et projets d’amélioration\n• Vous réalisez divers travaux d’entretien dans les autres secteurs\n• Vous suivez les échéances de calibration et gérez les moyens de mesure\n• Vous participez au service de piquet et travail en horaire d’équipe Profil\n• Vous êtes titulaire d'un CFC d’automaticien (h/f/x), de mécanicien (h/f/x) ou formation jugée équivalente\n• Vous avez une formation spécifique dans la mécanique, pneumatique, hydraulique ainsi que des bases en électricité\n• Vous avez une expérience professionnelle pratique de plusieurs années dans un environnement industriel\n• Vous disposez de très bonnes connaissances du français, des connaissances de l’allemand et de l’anglais sont un atout\n• Vous maitrisez les programmes MS Office et avez des connaissances du logiciel Siemens sont un atout\n• Vous êtes une personne autonome, précise, responsable, vous appréciez le travail en équipe et êtes flexible Notre offre Pouvons-nous vous motiver à endosser un rôle clé dans une entreprise familiale, dynamique et indépendante ? Nous vous encourageons à partager et à développer vos idées et vous offrons un emploi sûr, des conditions de travail modernes telles qu’un restaurant d'entreprise, des perspectives de formation continue ainsi que d’autres nombreux avantages. Le lieu de travail se situe à Bulle, dans la belle région de la Gruyère. Planifiez avec nous votre développement personnel et professionnel. Afin de garantir une procédure de candidature équitable, nous n’acceptons pas les candidatures par courrier postal ou électronique. Avons-nous suscité votre intérêt ? Si c’est le cas, nous serions ravis de recevoir votre candidature en ligne. Si vous avez des questions, veuillez contacter Romain GROGNUZ. One Passion. Many Opportunities. *Une passion commune. Tant d’opportunités. L'entreprise Liebherr Machines Bulle SA est le centre de compétences des moteurs à combustion (diesel et gaz) et composants hydrauliques. L’entreprise développe et fabrique des produits diversifiés utilisés dans le génie civil, l'exploitation minière, l'agriculture, l'énergie décentralisée, l'ingénierie mécanique et industrielle ainsi que l'aviation. ​​ Site Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Suisse (CH) Contact Romain GROGNUZ 026 913 31 11"
+      },
+      "location": "Bulle",
+      "canton": "FR",
+      "url": "https://careers.liebherr.com/job/Bulle-Instandhaltungstechniker-%28mwd%29-Automatisierung/1378968433/",
+      "source": "Liebherr Dedicated Parser (jobs2web)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-02T15:31:22.275Z",
+      "addressLocality": "Bulle",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Manufacturing / Machinery (construction equipment, engines, hydraulics, aerospace, refrigeration)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://careers.liebherr.com/job/Bulle-Instandhaltungstechniker-%28mwd%29-Automatisierung/1378968433/",
+      "jobReqId": "1378968433",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Hai anche diversi anni di esperienza professionale pratica in un ambiente industriale.",
+          "Hai una buona conoscenza del francese, la conoscenza del tedesco e dell'inglese è un vantaggio"
+        ],
+        "en": [
+          "You have completed training as an automation technician (m/f/d), mechanic (m/f/d) or comparable degree",
+          "You also have several years of practical professional experience in an industrial environment.",
+          "You have very good knowledge of French, knowledge of German and English is an advantage"
+        ],
+        "de": [
+          "Sie verfügen über sehr gute Französischkenntnisse, Deutsch- und Englischkenntnisse sind von Vorteil"
+        ],
+        "fr": [
+          "Vous avez une très bonne connaissance du français, la connaissance de l'allemand et de l'anglais est un avantage"
+        ]
+      },
+      "sourceLocale": "de_DE",
+      "liebherrSourceJobId": "81996",
+      "liebherrSourceJobReqIds": [
+        "1378968433",
+        "1378968533"
+      ],
+      "liebherrSourceJobReqIdByLocale": {
+        "de": "1378968433",
+        "fr": "1378968533"
+      },
+      "liebherrLanguageVariantKey": "source-job:81996",
+      "previousSlugsByLocale": {
+        "fr": [
+          "technicien-de-maintenance-h-f-x-automatisation-liebherr-bulle"
+        ],
+        "de": [
+          "wartungstechniker-h-w-x-automatisierung-liebherr-bulle"
+        ],
+        "it": [
+          "instandhaltungstechniker-m-w-d-automatisierung-liebherr-bulle",
+          "technicien-de-maintenance-h-f-x-automatisation-liebherr-bulle",
+          "manutenzione-tecnica-h-f-x-automazione-liebherr-bulle"
+        ],
+        "en": [
+          "maintenance-technician-h-f-x-automation-liebherr-bulle"
+        ]
+      },
+      "previousSlugs": [
+        "automazione-tecnico-di-manutenzione-m-f-x-liebherr-bulle",
+        "instandhaltungstechniker-m-w-d-automatisierung-liebherr-bulle",
+        "technicien-de-maintenance-h-f-x-automatisation-liebherr-bulle",
+        "wartungstechniker-h-w-x-automatisierung-liebherr-bulle",
+        "manutenzione-tecnica-h-f-x-automazione-liebherr-bulle",
+        "maintenance-technician-h-f-x-automation-liebherr-bulle"
+      ],
+      "firstSeenAt": "2026-06-10T09:03:08.400Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1630",
+      "streetAddress": "Bulle",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-01T15:31:22.275Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "liebherr-61f25a7f4e7b",
+      "slug": "young-talent-mil-sil-development-m-f-x-liebherr-bulle",
+      "slugByLocale": {
+        "en": "young-talent-mil-sil-development-m-f-x-liebherr-bulle",
+        "it": "young-talent-mil-sil-development-m-f-x-liebherr-bulle",
+        "de": "young-talent-mil-sil-development-m-f-x-liebherr-bulle",
+        "fr": "young-talent-mil-sil-development-m-f-x-liebherr-bulle"
+      },
+      "company": "Liebherr",
+      "companyKey": "liebherr",
+      "companyDomain": "liebherr.com",
+      "title": "Young Talent - MIL/SIL Development (m/f/x)",
+      "titleByLocale": {
+        "en": "Young Talent - MIL/SIL Development (m/f/x)",
+        "it": "Young Talent - MIL/SIL Development (m/f/x)",
+        "de": "Young Talent - MIL/SIL Development (m/f/x)",
+        "fr": "Young Talent - MIL/SIL Development (m/f/x)"
+      },
+      "description": "Are you passionate about engine control systems, simulation and model-based development? Are you looking for an opportunity to apply your engineering knowledge and explore automation and AI-based methods in an international industrial environment? Your responsibilities Join Liebherr Machines Bulle SA as a Young Talent - MIL/SIL Development and support the development and industrialization of our Model-in-the-Loop (MIL) and Software-in-the-Loop (SIL) environment for Diesel and Gas engine control applications. Working closely with experienced engineers, you will gain hands-on experience in simulation, standardization and workflow automation while strengthening your technical skills.\n• You set up and deploy MIL environments for our inhouse next generation ECU.\n• You support the standardization of interfaces between models, software and simulation input data.\n• You automate MIL workflows and testing within the CI/CD pipeline.\n• You explore the use of AI-based methods to improve modeling, automation and engineering workflows.\n• You set up and deploy MIL environments for legacy projects.\n• You investigate and prototype a future SIL environment.\n• Depending on your experience, you develop and integrate MIL simulation models. Your profile\n• You are currently pursuing or recently completed a Bachelor's or Master's degree in Mechanical Engineering, Automotive Engineering, Mechatronics or a related technical field.\n• You have a strong interest in internal combustion engines, thermodynamics, simulation and Model-Based Development.\n• You possess a basis of mathematical modelling, numerical simulation and data analysis.\n• You bring strong knowledge of MATLAB/Simulink and model-based development.\n• You have a good understanding of simulation, control systems and embedded software.\n• You have an interest in CI/CD, Git, DevOps, AI/ML engineering applications, as well as standardization and automation.\n• Knowledge or experience in automotive/engine controls, embedded C/C++, SIL/MIL testing, and GitLab CI or similar CI/CD tooling is an asset.\n• You distinguish yourself by your curiosity, proactivity and motivation to develop technical skills in a multidisciplinary engineering environment.\n• You are fluent in English; knowledge of French and/or German is considered an asset. Our offer Can we inspire you to take on a responsible position in a dynamic and independent family business? We offer you room for ideas, a secure job, modern and family-friendly employment conditions such as flexible working hours, home office, a company restaurant, training opportunities as well as many benefits. The workplace is located in Bulle, surrounded by the wonderful nature of the Gruyère region. Start planning your personal and professional development with us. In order to ensure a fair application process, we cannot accept applications by post or email. Have we awoken your interest? Then we look forward to receiving your online application. If you have any questions, please contact Lisa SCHNEIDER. One Passion. Many Opportunities. The company ​Liebherr Machines Bulle SA is the centre of excellence for combustion engines (diesel and gas engines) and hydraulic components (axial piston pumps and motors). The company develops and produces various products, which find their use in building construction and civil engineering, mining, agriculture, decentralised energy, machine and plant engineering, as well as aerospace. Location Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Switzerland (CH) Contact Lisa SCHNEIDER 026 913 31 11",
+      "descriptionByLocale": {
+        "en": "Are you passionate about engine control systems, simulation and model-based development? Are you looking for an opportunity to apply your engineering knowledge and explore automation and AI-based methods in an international industrial environment? Your responsibilities Join Liebherr Machines Bulle SA as a Young Talent - MIL/SIL Development and support the development and industrialization of our Model-in-the-Loop (MIL) and Software-in-the-Loop (SIL) environment for Diesel and Gas engine control applications. Working closely with experienced engineers, you will gain hands-on experience in simulation, standardization and workflow automation while strengthening your technical skills.\n• You set up and deploy MIL environments for our inhouse next generation ECU.\n• You support the standardization of interfaces between models, software and simulation input data.\n• You automate MIL workflows and testing within the CI/CD pipeline.\n• You explore the use of AI-based methods to improve modeling, automation and engineering workflows.\n• You set up and deploy MIL environments for legacy projects.\n• You investigate and prototype a future SIL environment.\n• Depending on your experience, you develop and integrate MIL simulation models. Your profile\n• You are currently pursuing or recently completed a Bachelor's or Master's degree in Mechanical Engineering, Automotive Engineering, Mechatronics or a related technical field.\n• You have a strong interest in internal combustion engines, thermodynamics, simulation and Model-Based Development.\n• You possess a basis of mathematical modelling, numerical simulation and data analysis.\n• You bring strong knowledge of MATLAB/Simulink and model-based development.\n• You have a good understanding of simulation, control systems and embedded software.\n• You have an interest in CI/CD, Git, DevOps, AI/ML engineering applications, as well as standardization and automation.\n• Knowledge or experience in automotive/engine controls, embedded C/C++, SIL/MIL testing, and GitLab CI or similar CI/CD tooling is an asset.\n• You distinguish yourself by your curiosity, proactivity and motivation to develop technical skills in a multidisciplinary engineering environment.\n• You are fluent in English; knowledge of French and/or German is considered an asset. Our offer Can we inspire you to take on a responsible position in a dynamic and independent family business? We offer you room for ideas, a secure job, modern and family-friendly employment conditions such as flexible working hours, home office, a company restaurant, training opportunities as well as many benefits. The workplace is located in Bulle, surrounded by the wonderful nature of the Gruyère region. Start planning your personal and professional development with us. In order to ensure a fair application process, we cannot accept applications by post or email. Have we awoken your interest? Then we look forward to receiving your online application. If you have any questions, please contact Lisa SCHNEIDER. One Passion. Many Opportunities. The company ​Liebherr Machines Bulle SA is the centre of excellence for combustion engines (diesel and gas engines) and hydraulic components (axial piston pumps and motors). The company develops and produces various products, which find their use in building construction and civil engineering, mining, agriculture, decentralised energy, machine and plant engineering, as well as aerospace. Location Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Switzerland (CH) Contact Lisa SCHNEIDER 026 913 31 11",
+        "it": "Are you passionate about engine control systems, simulation and model-based development? Are you looking for an opportunity to apply your engineering knowledge and explore automation and AI-based methods in an international industrial environment? Your responsibilities Join Liebherr Machines Bulle SA as a Young Talent - MIL/SIL Development and support the development and industrialization of our Model-in-the-Loop (MIL) and Software-in-the-Loop (SIL) environment for Diesel and Gas engine control applications. Working closely with experienced engineers, you will gain hands-on experience in simulation, standardization and workflow automation while strengthening your technical skills.\n• You set up and deploy MIL environments for our inhouse next generation ECU.\n• You support the standardization of interfaces between models, software and simulation input data.\n• You automate MIL workflows and testing within the CI/CD pipeline.\n• You explore the use of AI-based methods to improve modeling, automation and engineering workflows.\n• You set up and deploy MIL environments for legacy projects.\n• You investigate and prototype a future SIL environment.\n• Depending on your experience, you develop and integrate MIL simulation models. Your profile\n• You are currently pursuing or recently completed a Bachelor's or Master's degree in Mechanical Engineering, Automotive Engineering, Mechatronics or a related technical field.\n• You have a strong interest in internal combustion engines, thermodynamics, simulation and Model-Based Development.\n• You possess a basis of mathematical modelling, numerical simulation and data analysis.\n• You bring strong knowledge of MATLAB/Simulink and model-based development.\n• You have a good understanding of simulation, control systems and embedded software.\n• You have an interest in CI/CD, Git, DevOps, AI/ML engineering applications, as well as standardization and automation.\n• Knowledge or experience in automotive/engine controls, embedded C/C++, SIL/MIL testing, and GitLab CI or similar CI/CD tooling is an asset.\n• You distinguish yourself by your curiosity, proactivity and motivation to develop technical skills in a multidisciplinary engineering environment.\n• You are fluent in English; knowledge of French and/or German is considered an asset. Our offer Can we inspire you to take on a responsible position in a dynamic and independent family business? We offer you room for ideas, a secure job, modern and family-friendly employment conditions such as flexible working hours, home office, a company restaurant, training opportunities as well as many benefits. The workplace is located in Bulle, surrounded by the wonderful nature of the Gruyère region. Start planning your personal and professional development with us. In order to ensure a fair application process, we cannot accept applications by post or email. Have we awoken your interest? Then we look forward to receiving your online application. If you have any questions, please contact Lisa SCHNEIDER. One Passion. Many Opportunities. The company ​Liebherr Machines Bulle SA is the centre of excellence for combustion engines (diesel and gas engines) and hydraulic components (axial piston pumps and motors). The company develops and produces various products, which find their use in building construction and civil engineering, mining, agriculture, decentralised energy, machine and plant engineering, as well as aerospace. Location Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Switzerland (CH) Contact Lisa SCHNEIDER 026 913 31 11",
+        "de": "Are you passionate about engine control systems, simulation and model-based development? Are you looking for an opportunity to apply your engineering knowledge and explore automation and AI-based methods in an international industrial environment? Your responsibilities Join Liebherr Machines Bulle SA as a Young Talent - MIL/SIL Development and support the development and industrialization of our Model-in-the-Loop (MIL) and Software-in-the-Loop (SIL) environment for Diesel and Gas engine control applications. Working closely with experienced engineers, you will gain hands-on experience in simulation, standardization and workflow automation while strengthening your technical skills.\n• You set up and deploy MIL environments for our inhouse next generation ECU.\n• You support the standardization of interfaces between models, software and simulation input data.\n• You automate MIL workflows and testing within the CI/CD pipeline.\n• You explore the use of AI-based methods to improve modeling, automation and engineering workflows.\n• You set up and deploy MIL environments for legacy projects.\n• You investigate and prototype a future SIL environment.\n• Depending on your experience, you develop and integrate MIL simulation models. Your profile\n• You are currently pursuing or recently completed a Bachelor's or Master's degree in Mechanical Engineering, Automotive Engineering, Mechatronics or a related technical field.\n• You have a strong interest in internal combustion engines, thermodynamics, simulation and Model-Based Development.\n• You possess a basis of mathematical modelling, numerical simulation and data analysis.\n• You bring strong knowledge of MATLAB/Simulink and model-based development.\n• You have a good understanding of simulation, control systems and embedded software.\n• You have an interest in CI/CD, Git, DevOps, AI/ML engineering applications, as well as standardization and automation.\n• Knowledge or experience in automotive/engine controls, embedded C/C++, SIL/MIL testing, and GitLab CI or similar CI/CD tooling is an asset.\n• You distinguish yourself by your curiosity, proactivity and motivation to develop technical skills in a multidisciplinary engineering environment.\n• You are fluent in English; knowledge of French and/or German is considered an asset. Our offer Can we inspire you to take on a responsible position in a dynamic and independent family business? We offer you room for ideas, a secure job, modern and family-friendly employment conditions such as flexible working hours, home office, a company restaurant, training opportunities as well as many benefits. The workplace is located in Bulle, surrounded by the wonderful nature of the Gruyère region. Start planning your personal and professional development with us. In order to ensure a fair application process, we cannot accept applications by post or email. Have we awoken your interest? Then we look forward to receiving your online application. If you have any questions, please contact Lisa SCHNEIDER. One Passion. Many Opportunities. The company ​Liebherr Machines Bulle SA is the centre of excellence for combustion engines (diesel and gas engines) and hydraulic components (axial piston pumps and motors). The company develops and produces various products, which find their use in building construction and civil engineering, mining, agriculture, decentralised energy, machine and plant engineering, as well as aerospace. Location Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Switzerland (CH) Contact Lisa SCHNEIDER 026 913 31 11",
+        "fr": "Are you passionate about engine control systems, simulation and model-based development? Are you looking for an opportunity to apply your engineering knowledge and explore automation and AI-based methods in an international industrial environment? Your responsibilities Join Liebherr Machines Bulle SA as a Young Talent - MIL/SIL Development and support the development and industrialization of our Model-in-the-Loop (MIL) and Software-in-the-Loop (SIL) environment for Diesel and Gas engine control applications. Working closely with experienced engineers, you will gain hands-on experience in simulation, standardization and workflow automation while strengthening your technical skills.\n• You set up and deploy MIL environments for our inhouse next generation ECU.\n• You support the standardization of interfaces between models, software and simulation input data.\n• You automate MIL workflows and testing within the CI/CD pipeline.\n• You explore the use of AI-based methods to improve modeling, automation and engineering workflows.\n• You set up and deploy MIL environments for legacy projects.\n• You investigate and prototype a future SIL environment.\n• Depending on your experience, you develop and integrate MIL simulation models. Your profile\n• You are currently pursuing or recently completed a Bachelor's or Master's degree in Mechanical Engineering, Automotive Engineering, Mechatronics or a related technical field.\n• You have a strong interest in internal combustion engines, thermodynamics, simulation and Model-Based Development.\n• You possess a basis of mathematical modelling, numerical simulation and data analysis.\n• You bring strong knowledge of MATLAB/Simulink and model-based development.\n• You have a good understanding of simulation, control systems and embedded software.\n• You have an interest in CI/CD, Git, DevOps, AI/ML engineering applications, as well as standardization and automation.\n• Knowledge or experience in automotive/engine controls, embedded C/C++, SIL/MIL testing, and GitLab CI or similar CI/CD tooling is an asset.\n• You distinguish yourself by your curiosity, proactivity and motivation to develop technical skills in a multidisciplinary engineering environment.\n• You are fluent in English; knowledge of French and/or German is considered an asset. Our offer Can we inspire you to take on a responsible position in a dynamic and independent family business? We offer you room for ideas, a secure job, modern and family-friendly employment conditions such as flexible working hours, home office, a company restaurant, training opportunities as well as many benefits. The workplace is located in Bulle, surrounded by the wonderful nature of the Gruyère region. Start planning your personal and professional development with us. In order to ensure a fair application process, we cannot accept applications by post or email. Have we awoken your interest? Then we look forward to receiving your online application. If you have any questions, please contact Lisa SCHNEIDER. One Passion. Many Opportunities. The company ​Liebherr Machines Bulle SA is the centre of excellence for combustion engines (diesel and gas engines) and hydraulic components (axial piston pumps and motors). The company develops and produces various products, which find their use in building construction and civil engineering, mining, agriculture, decentralised energy, machine and plant engineering, as well as aerospace. Location Liebherr Machines Bulle SA 7, Rue Hans-Liebherr 1630 Bulle Switzerland (CH) Contact Lisa SCHNEIDER 026 913 31 11"
+      },
+      "location": "Bulle",
+      "canton": "FR",
+      "url": "https://careers.liebherr.com/job/Bulle-Young-Talent-MILSIL-Development-%28mfx%29/1462082633/",
+      "source": "Liebherr Dedicated Parser (jobs2web)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-02T15:31:19.658Z",
+      "addressLocality": "Bulle",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Manufacturing / Machinery (construction equipment, engines, hydraulics, aerospace, refrigeration)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://careers.liebherr.com/job/Bulle-Young-Talent-MILSIL-Development-%28mfx%29/1462082633/",
+      "jobReqId": "1462082633",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "sourceLocale": "en_US",
+      "liebherrSourceJobId": "85793",
+      "needsRetranslation": true,
+      "salaryMin": 73000,
+      "salaryMax": 124500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73000,
+          "maxValue": 124500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1630",
+      "streetAddress": "Bulle",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T15:31:19.658Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T15:31:19.658Z"
     }
   ]
 }
