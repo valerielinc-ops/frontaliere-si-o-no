@@ -936,9 +936,7 @@
           "professional-health-kantonsspital-aarau-ksa-aarau",
           "fachfrau-fachmann-gesundheit-ksa-ch",
           "professional-health-kantonsspital-aarau-ksa-aarau-d76b02",
-          "professional-health-kantonsspital-aarau-ksa-aarau-fc9c51",
-          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti9m",
-          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti67"
+          "professional-health-kantonsspital-aarau-ksa-aarau-fc9c51"
         ],
         "de": [
           "fachfrau-mann-gesundheit-ksa-ch",
@@ -958,9 +956,7 @@
           "sante-professionnelle-kantonsspital-aarau-ksa-aarau-b22c58",
           "sante-professionnelle-kantonsspital-aarau-ksa-aarau",
           "fachfrau-fachmann-gesundheit-ksa-ch",
-          "sante-professionnelle-kantonsspital-aarau-ksa-aarau-fc9c51",
-          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti9m",
-          "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti67"
+          "sante-professionnelle-kantonsspital-aarau-ksa-aarau-fc9c51"
         ]
       },
       "firstSeenAt": "2026-09-16T23:40:43.624Z",
@@ -1480,12 +1476,12 @@
     },
     {
       "id": "ksa-5e498ce8772e",
-      "slug": "teamleitung-pflege-ksa-ch",
+      "slug": "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-779ef7",
       "slugByLocale": {
         "de": "teamleitung-pflege-ksa-ch",
-        "it": "teamleitung-pflege-ksa-ch",
-        "en": "teamleitung-pflege-ksa-ch",
-        "fr": "teamleitung-pflege-ksa-ch"
+        "it": "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-779ef7",
+        "en": "team-leadership-care-kantonsspital-aarau-ksa-aarau-779ef7",
+        "fr": "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau-779ef7"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -1548,7 +1544,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T14:53:56.433Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-17T14:23:50.727Z"
+      "firstSeenAt": "2026-09-17T14:23:50.727Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-pflege-ksa-ch"
+        ],
+        "en": [
+          "teamleitung-pflege-ksa-ch"
+        ],
+        "fr": [
+          "teamleitung-pflege-ksa-ch"
+        ]
+      },
+      "previousSlugs": [
+        "teamleitung-pflege-ksa-ch"
+      ]
     },
     {
       "id": "ksa-860cd5cd29b0",
@@ -3263,12 +3273,12 @@
     },
     {
       "id": "ksa-ca1b2cd14571",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+      "slug": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "it": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        "it": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau",
+        "en": "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau",
+        "fr": "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -3335,10 +3345,20 @@
       "previousSlugsByLocale": {
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo"
+        ],
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo",
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
       ]
     },
     {
@@ -4012,12 +4032,12 @@
     },
     {
       "id": "ksa-4a3dfe29c57c",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2",
+      "slug": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-c78174",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn",
-        "it": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2",
-        "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
+        "it": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-c78174",
+        "en": "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-c78174",
+        "fr": "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-c78174"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -4084,20 +4104,30 @@
       "previousSlugsByLocale": {
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
       ]
     },
     {
       "id": "ksa-2edaf3a20cf4",
-      "slug": "fachexpertin-fachexperte-ksa-ch",
+      "slug": "esperta-esperto-del-settore-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "fachexpertin-fachexperte-ksa-ch",
-        "it": "fachexpertin-fachexperte-ksa-ch",
-        "en": "fachexpertin-fachexperte-ksa-ch",
-        "fr": "fachexpertin-fachexperte-ksa-ch"
+        "it": "esperta-esperto-del-settore-kantonsspital-aarau-ksa-aarau",
+        "en": "subject-matter-expert-subject-matter-expert-kantonsspital-aarau-ksa-aarau",
+        "fr": "experte-metier-expert-metier-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -4160,7 +4190,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T14:53:56.432Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-30T21:16:26.914Z"
+      "firstSeenAt": "2026-10-30T21:16:26.914Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "en": [
+          "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "fr": [
+          "fachexpertin-fachexperte-ksa-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fachexpertin-fachexperte-ksa-ch"
+      ]
     },
     {
       "id": "ksa-d06935f7da80",
@@ -6698,12 +6742,12 @@
     },
     {
       "id": "ksa-1bad4aaa0890",
-      "slug": "fachfrau-fachmann-gesundheit-ksa-ch",
+      "slug": "operatore-trice-sociosanitario-a-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-ksa-ch",
-        "it": "fachfrau-fachmann-gesundheit-ksa-ch",
-        "en": "fachfrau-fachmann-gesundheit-ksa-ch",
-        "fr": "fachfrau-fachmann-gesundheit-ksa-ch"
+        "it": "operatore-trice-sociosanitario-a-kantonsspital-aarau-ksa-aarau",
+        "en": "healthcare-specialist-kantonsspital-aarau-ksa-aarau-fc9c51",
+        "fr": "assistante-assistant-en-soins-et-sante-communautaire-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -6766,7 +6810,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T14:53:56.431Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-16T23:40:43.624Z"
+      "firstSeenAt": "2026-09-16T23:40:43.624Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-ksa-ch"
+      ]
     },
     {
       "id": "ksa-55d25c285595",
@@ -6861,12 +6919,12 @@
     },
     {
       "id": "ksa-5a02d18570a8",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3",
+      "slug": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-086bd1",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zu7dv",
-        "it": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3",
-        "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
+        "it": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-086bd1",
+        "en": "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-086bd1",
+        "fr": "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-086bd1"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -6933,10 +6991,20 @@
       "previousSlugsByLocale": {
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
       ]
     },
     {
@@ -8372,12 +8440,12 @@
     },
     {
       "id": "ksa-27efb3fff7aa",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4",
+      "slug": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-59883d",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep",
-        "it": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4",
-        "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4"
+        "it": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-59883d",
+        "en": "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-59883d",
+        "fr": "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-59883d"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -8444,10 +8512,20 @@
       "previousSlugsByLocale": {
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4"
       ]
     },
     {

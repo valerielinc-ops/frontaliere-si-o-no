@@ -160,7 +160,7 @@
     },
     {
       "title": "Sachbearbeiter/-in im Dienstleistungszentrum Personal",
-      "slug": "sachbearbeiter-in-im-dienstleistungszentrum-personal-confederazione-bern",
+      "slug": "addetto-a-presso-il-centro-servizi-del-personale-confederazione-svizzera-bern",
       "url": "https://jobs.admin.ch/posti-vacanti/sachbearbeiter-in-im-dienstleistungszentrum-personal/274d3198-435a-435e-8762-0410f29fb3d7",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21260",
       "company": "Confederazione Svizzera",
@@ -197,9 +197,9 @@
       },
       "slugByLocale": {
         "de": "sachbearbeiter-in-im-dienstleistungszentrum-personal-confederazione-bern",
-        "it": "sachbearbeiter-in-im-dienstleistungszentrum-personal-confederazione-bern",
-        "en": "sachbearbeiter-in-im-dienstleistungszentrum-personal-confederazione-bern",
-        "fr": "sachbearbeiter-in-im-dienstleistungszentrum-personal-confederazione-bern"
+        "it": "addetto-a-presso-il-centro-servizi-del-personale-confederazione-svizzera-bern",
+        "en": "administrative-assistant-at-the-personnel-services-center-confederazione-svizzera-bern",
+        "fr": "employe-e-administratif-ve-au-centre-de-services-du-personnel-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-2d34029e6d39",
       "salaryMin": 68500,
@@ -222,7 +222,21 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-25T21:56:29.853Z"
+      "firstSeenAt": "2026-08-25T21:56:29.853Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-im-dienstleistungszentrum-personal-confederazione-bern"
+        ],
+        "en": [
+          "sachbearbeiter-in-im-dienstleistungszentrum-personal-confederazione-bern"
+        ],
+        "fr": [
+          "sachbearbeiter-in-im-dienstleistungszentrum-personal-confederazione-bern"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-im-dienstleistungszentrum-personal-confederazione-bern"
+      ]
     },
     {
       "title": "Sicherheitsbeauftragte/r und Mitarbeiter/in Services",
@@ -434,7 +448,7 @@
     },
     {
       "title": "Panzerelektriker/-in",
-      "slug": "panzerelektriker-in-confederazione-svizzera-hinwil",
+      "slug": "elettricista-per-veicoli-blindati-confederazione-svizzera-hinwil",
       "url": "https://jobs.admin.ch/posti-vacanti/panzerelektriker-in/b8364fa7-962b-42ea-81f8-28d5e49c0bbd",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=19587",
       "company": "Confederazione Svizzera",
@@ -471,15 +485,16 @@
       },
       "slugByLocale": {
         "de": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
-        "it": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
-        "en": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
-        "fr": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
+        "it": "elettricista-per-veicoli-blindati-confederazione-svizzera-hinwil",
+        "en": "armored-vehicle-electrician-confederazione-svizzera-hinwil",
+        "fr": "electricien-ne-pour-vehicules-blindes-confederazione-svizzera-hinwil"
       },
       "id": "confederazione-ticino-cf4a953cbdbe",
       "previousSlugsByLocale": {
         "en": [
           "panzerelektriker-in-confederazione-svizzera-hinwil",
-          "panzerelektriker-in-confederazione-hinwil"
+          "panzerelektriker-in-confederazione-hinwil",
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
         ],
         "de": [
           "panzerelektriker-in-confederazione-svizzera-hinwil",
@@ -487,15 +502,19 @@
         ],
         "fr": [
           "panzerelektriker-in-confederazione-svizzera-hinwil",
-          "panzerelektriker-in-confederazione-hinwil"
+          "panzerelektriker-in-confederazione-hinwil",
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
         ],
         "it": [
-          "panzerelektriker-in-confederazione-hinwil"
+          "panzerelektriker-in-confederazione-hinwil",
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
+          "panzerelektriker-in-confederazione-svizzera-hinwil"
         ]
       },
       "previousSlugs": [
         "panzerelektriker-in-confederazione-svizzera-hinwil",
-        "panzerelektriker-in-confederazione-hinwil"
+        "panzerelektriker-in-confederazione-hinwil",
+        "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -800,7 +819,7 @@
     },
     {
       "title": "Chef/-in Computer Security / Incident Response Team (CSIRT) / Stv C Cyber Fusion Center",
-      "slug": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern",
+      "slug": "responsabile-della-sicurezza-informatica-team-di-risposta-agli-incidenti-csirt-vice-responsabile-del-cyber-fusion-center",
       "url": "https://jobs.admin.ch/posti-vacanti/chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center/61663135-bef2-4e64-b44a-1be1f29a8de5",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=20833",
       "company": "Confederazione Svizzera",
@@ -837,9 +856,9 @@
       },
       "slugByLocale": {
         "de": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
-        "it": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
+        "it": "responsabile-della-sicurezza-informatica-team-di-risposta-agli-incidenti-csirt-vice-responsabile-del-cyber-fusion-center",
         "en": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
-        "fr": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0"
+        "fr": "chef-fe-de-la-securite-informatique-equipe-de-reponse-aux-incidents-csirt-chef-fe-adjoint-e-du-cyber-fusion-center"
       },
       "id": "confederazione-ticino-7ed3f1befb6f",
       "needsRetranslation": true,
@@ -865,7 +884,8 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-29T11:32:56.004Z",
       "previousSlugs": [
-        "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern"
+        "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern",
+        "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0"
       ],
       "previousSlugsByLocale": {
         "en": [
@@ -875,6 +895,11 @@
           "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern"
         ],
         "fr": [
+          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern",
+          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0"
+        ],
+        "it": [
+          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
           "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern"
         ]
       }
@@ -1182,7 +1207,7 @@
     },
     {
       "title": "Chef/-in COMSEC / ASLA",
-      "slug": "chef-in-comsec-asla-confederazione-bern",
+      "slug": "responsabile-comsec-asla-confederazione-svizzera-bern",
       "url": "https://jobs.admin.ch/posti-vacanti/chef-in-comsec-asla/44a3ef2d-e01e-4ac5-99c4-8a4d3357dfb6",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=20871",
       "company": "Confederazione Svizzera",
@@ -1219,8 +1244,8 @@
       },
       "slugByLocale": {
         "de": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
-        "it": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
-        "en": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
+        "it": "responsabile-comsec-asla-confederazione-svizzera-bern",
+        "en": "head-of-comsec-asla-confederazione-svizzera-bern",
         "fr": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
       },
       "id": "confederazione-ticino-09feb9321ea4",
@@ -1246,23 +1271,29 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-30T21:51:24.805Z",
       "previousSlugs": [
-        "chef-in-comsec-asla-confederazione-bern"
+        "chef-in-comsec-asla-confederazione-bern",
+        "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
       ],
       "previousSlugsByLocale": {
         "en": [
-          "chef-in-comsec-asla-confederazione-bern"
+          "chef-in-comsec-asla-confederazione-bern",
+          "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
         ],
         "de": [
           "chef-in-comsec-asla-confederazione-bern"
         ],
         "fr": [
           "chef-in-comsec-asla-confederazione-bern"
+        ],
+        "it": [
+          "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
+          "chef-in-comsec-asla-confederazione-bern"
         ]
       }
     },
     {
       "title": "Leiter/-in Fachbereich Miliz CFC",
-      "slug": "responsabile-fachbereich-miliz-cfc-confederazione-svizzera-bern",
+      "slug": "responsabile-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr",
       "url": "https://jobs.admin.ch/posti-vacanti/leiter-in-fachbereich-miliz-cfc/8a910ab9-4929-463d-b32e-c43dc94141fb",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=20832",
       "company": "Confederazione Svizzera",
@@ -1307,7 +1338,8 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-fachbereich-miliz-cfc-confederazione-bern"
+          "leiter-in-fachbereich-miliz-cfc-confederazione-bern",
+          "responsabile-fachbereich-miliz-cfc-confederazione-svizzera-bern"
         ],
         "en": [
           "leiter-in-fachbereich-miliz-cfc-confederazione-bern"
@@ -1320,7 +1352,8 @@
         ]
       },
       "previousSlugs": [
-        "leiter-in-fachbereich-miliz-cfc-confederazione-bern"
+        "leiter-in-fachbereich-miliz-cfc-confederazione-bern",
+        "responsabile-fachbereich-miliz-cfc-confederazione-svizzera-bern"
       ],
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -1722,7 +1755,7 @@
     },
     {
       "title": "ICT- System-Spezialist/-in Professional (1210)",
-      "slug": "ict-system-spezialist-in-professional-1210-confederazione-bern",
+      "slug": "specialista-di-sistemi-ict-professional-1210-confederazione-svizzera-bern",
       "url": "https://jobs.admin.ch/posti-vacanti/ict-system-spezialist-in-professional-1210/4b3bea43-f38f-46cd-b759-eb2d1f9040dc",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=19281",
       "company": "Confederazione Svizzera",
@@ -1759,9 +1792,9 @@
       },
       "slugByLocale": {
         "de": "ict-system-spezialist-in-professional-1210-confederazione-bern",
-        "it": "ict-system-spezialist-in-professional-1210-confederazione-bern",
+        "it": "specialista-di-sistemi-ict-professional-1210-confederazione-svizzera-bern",
         "en": "ict-system-spezialist-in-professional-1210-confederazione-bern",
-        "fr": "ict-system-spezialist-in-professional-1210-confederazione-bern"
+        "fr": "specialiste-systeme-ict-professional-1210-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-5466494f5355",
       "salaryMin": 73000,
@@ -1784,7 +1817,18 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-30T11:19:04.525Z"
+      "firstSeenAt": "2026-07-30T11:19:04.525Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-system-spezialist-in-professional-1210-confederazione-bern"
+        ],
+        "fr": [
+          "ict-system-spezialist-in-professional-1210-confederazione-bern"
+        ]
+      },
+      "previousSlugs": [
+        "ict-system-spezialist-in-professional-1210-confederazione-bern"
+      ]
     },
     {
       "title": "Chef/-in Vorortlager",
@@ -1936,7 +1980,7 @@
     },
     {
       "title": "Fachexperte/in Informations-Sicherheit",
-      "slug": "fachexperte-in-informations-sicherheit-confederazione-bern",
+      "slug": "esperto-a-in-sicurezza-delle-informazioni-confederazione-svizzera-bern",
       "url": "https://jobs.admin.ch/posti-vacanti/fachexperte-in-informations-sicherheit/2680b274-7c28-4b37-96d2-fd225e73b0cf",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=20146",
       "company": "Confederazione Svizzera",
@@ -1973,7 +2017,7 @@
       },
       "slugByLocale": {
         "de": "fachexperte-in-informations-sicherheit-confederazione-bern",
-        "it": "fachexperte-in-informations-sicherheit-confederazione-bern",
+        "it": "esperto-a-in-sicurezza-delle-informazioni-confederazione-svizzera-bern",
         "en": "fachexperte-in-informations-sicherheit-confederazione-bern",
         "fr": "fachexperte-in-informations-sicherheit-confederazione-bern"
       },
@@ -1998,7 +2042,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-08-31T17:40:05.792Z"
+      "firstSeenAt": "2026-08-31T17:40:05.792Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachexperte-in-informations-sicherheit-confederazione-bern"
+        ]
+      },
+      "previousSlugs": [
+        "fachexperte-in-informations-sicherheit-confederazione-bern"
+      ]
     },
     {
       "title": "Projektingenieur/-in Elektro",
@@ -3864,7 +3916,7 @@
     },
     {
       "title": "Jurist/-in der Qualitätssicherungsstelle",
-      "slug": "jurist-in-der-qualitatssicherungsstelle-confederazione-bern",
+      "slug": "giurista-del-servizio-di-garanzia-della-qualita-confederazione-svizzera-bern",
       "url": "https://jobs.admin.ch/posti-vacanti/jurist-in-der-qualitaetssicherungsstelle/b9c47af6-3792-464e-b3ed-fbac1d68d472",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=20399",
       "company": "Confederazione Svizzera",
@@ -3901,7 +3953,7 @@
       },
       "slugByLocale": {
         "de": "jurist-in-der-qualitatssicherungsstelle-confederazione-bern",
-        "it": "jurist-in-der-qualitatssicherungsstelle-confederazione-bern",
+        "it": "giurista-del-servizio-di-garanzia-della-qualita-confederazione-svizzera-bern",
         "en": "jurist-in-der-qualitatssicherungsstelle-confederazione-bern",
         "fr": "jurist-in-der-qualitatssicherungsstelle-confederazione-bern"
       },
@@ -3927,7 +3979,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-29T21:40:06.658Z"
+      "firstSeenAt": "2026-09-29T21:40:06.658Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "jurist-in-der-qualitatssicherungsstelle-confederazione-bern"
+        ]
+      },
+      "previousSlugs": [
+        "jurist-in-der-qualitatssicherungsstelle-confederazione-bern"
+      ]
     },
     {
       "title": "Senior Network Automation Engineer (1399)",
@@ -19097,19 +19157,21 @@
         "en": "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
         "de": "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
         "fr": "gestionnaire-bim-et-chef-de-projet-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
-        "it": "responsabile-bim-e-responsabile-di-progetto-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930"
+        "it": "bim-manager-in-e-projektleiter-in-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp"
       },
       "id": "confederazione-ticino-47ced81b7cdc",
       "previousSlugsByLocale": {
         "it": [
-          "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp"
+          "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
+          "responsabile-bim-e-responsabile-di-progetto-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930"
         ],
         "fr": [
           "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp"
         ]
       },
       "previousSlugs": [
-        "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp"
+        "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
+        "responsabile-bim-e-responsabile-di-progetto-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930"
       ],
       "salaryMin": 105500,
       "salaryMax": 160000,

@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "company-j47x9a",
-      "slug": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
+      "slug": "elettricista-per-veicoli-blindati-swiss-armed-forces-vtg-hinwil",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Panzerelektriker/-in",
       "location": "Hinwil",
@@ -45,10 +45,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
-        "en": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
-        "de": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
-        "fr": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
+        "it": "elettricista-per-veicoli-blindati-swiss-armed-forces-vtg-hinwil",
+        "en": "armored-vehicle-electrician-swiss-armed-forces-vtg-hinwil",
+        "de": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil",
+        "fr": "electricien-ne-pour-vehicules-blindes-swiss-armed-forces-vtg-hinwil"
       },
       "sourceLang": "de",
       "postalCode": "8340",
@@ -57,11 +57,22 @@
       "streetAddress": "Ueberlandstrasse 17",
       "previousSlugsByLocale": {
         "it": [
-          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil"
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil",
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
+        ],
+        "en": [
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
+        ],
+        "de": [
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
+        ],
+        "fr": [
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
         ]
       },
       "previousSlugs": [
-        "panzerelektriker-in-swiss-armed-forces-vtg-hinwil"
+        "panzerelektriker-in-swiss-armed-forces-vtg-hinwil",
+        "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -83,7 +94,7 @@
     },
     {
       "id": "company-q29hs0",
-      "slug": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
+      "slug": "responsabile-della-sicurezza-informatica-team-di-risposta-agli-incidenti-csirt-vice-responsabile-del-cyber-fusion-b2e3e1",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Chef/-in Computer Security / Incident Response Team (CSIRT) / Stv C Cyber Fusion Center",
       "location": "Bern",
@@ -123,10 +134,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
+        "it": "responsabile-della-sicurezza-informatica-team-di-risposta-agli-incidenti-csirt-vice-responsabile-del-cyber-fusion-b2e3e1",
         "en": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
         "de": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
-        "fr": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0"
+        "fr": "chef-fe-de-la-securite-informatique-equipe-de-reponse-aux-incidents-csirt-chef-fe-adjoint-e-du-cyber-fusion-center-swiss"
       },
       "sourceLang": "de",
       "needsRetranslation": true,
@@ -137,7 +148,8 @@
       "previousSlugsByLocale": {
         "it": [
           "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern",
-          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern"
+          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern",
+          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0"
         ],
         "en": [
           "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern"
@@ -146,12 +158,14 @@
           "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern"
         ],
         "fr": [
-          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern"
+          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern",
+          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0"
         ]
       },
       "previousSlugs": [
         "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern",
-        "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern"
+        "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern",
+        "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0"
       ],
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -173,7 +187,7 @@
     },
     {
       "id": "company-tqasuc",
-      "slug": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
+      "slug": "responsabile-comsec-asla-swiss-armed-forces-vtg-bern-857784",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Chef/-in COMSEC / ASLA",
       "location": "Bern",
@@ -213,8 +227,8 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
-        "en": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
+        "it": "responsabile-comsec-asla-swiss-armed-forces-vtg-bern-857784",
+        "en": "head-of-comsec-asla-swiss-armed-forces-vtg-bern-857784",
         "de": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
         "fr": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
       },
@@ -225,11 +239,16 @@
       "streetAddress": "Papiermühlestrasse 20",
       "previousSlugsByLocale": {
         "it": [
-          "chef-in-comsec-asla-swiss-armed-forces-vtg-bern"
+          "chef-in-comsec-asla-swiss-armed-forces-vtg-bern",
+          "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
+        ],
+        "en": [
+          "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
         ]
       },
       "previousSlugs": [
-        "chef-in-comsec-asla-swiss-armed-forces-vtg-bern"
+        "chef-in-comsec-asla-swiss-armed-forces-vtg-bern",
+        "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,

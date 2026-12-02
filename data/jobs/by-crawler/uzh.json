@@ -7985,11 +7985,11 @@
     },
     {
       "id": "uzh-30a0b041cba8",
-      "slug": "finance-manager-uzh-zurich",
+      "slug": "finanza-manager-universitat-zurich-zurich",
       "slugByLocale": {
         "en": "finance-manager-uzh-zurich",
-        "it": "finance-manager-uzh-zurich",
-        "de": "finance-manager-uzh-zurich",
+        "it": "finanza-manager-universitat-zurich-zurich",
+        "de": "finanzen-manager-universitat-zurich-zurich",
         "fr": "finance-manager-uzh-zurich"
       },
       "company": "Universität Zürich",
@@ -8053,7 +8053,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:56:50.338Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:50.338Z"
+      "firstSeenAt": "2026-12-02T14:56:50.338Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "finance-manager-uzh-zurich"
+        ],
+        "de": [
+          "finance-manager-uzh-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "finance-manager-uzh-zurich"
+      ]
     },
     {
       "id": "uzh-dc816e14f37d",
@@ -9225,9 +9236,9 @@
     },
     {
       "id": "uzh-f49e0afa0b4c",
-      "slug": "collaboratore-trice-del-dipartimento-equality-diversity-inclusion-edi-universitat-zurich-zurich-97926ebfc1",
+      "slug": "collaboratore-trice-del-dipartimento-equality-diversity-inclusion-edi-universitat-zurich-zurich",
       "slugByLocale": {
-        "it": "collaboratore-trice-del-dipartimento-equality-diversity-inclusion-edi-universitat-zurich-zurich-97926ebfc1",
+        "it": "collaboratore-trice-del-dipartimento-equality-diversity-inclusion-edi-universitat-zurich-zurich",
         "en": "employee-in-the-equality-diversity-inclusion-edi-department-universitat-zurich-zurich",
         "de": "mitarbeiter-in-abteilung-equality-diversity-inclusion-edi-uzh-zurich",
         "fr": "collaborateur-rice-du-departement-equality-diversity-inclusion-edi-universitat-zurich-zurich"
@@ -9277,12 +9288,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "mitarbeiter-in-abteilung-equality-diversity-inclusion-edi-uzh-zurich",
-        "collaboratore-trice-del-dipartimento-equality-diversity-inclusion-edi-universitat-zurich-zurich"
+        "collaboratore-trice-del-dipartimento-equality-diversity-inclusion-edi-universitat-zurich-zurich-97926ebfc1"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-abteilung-equality-diversity-inclusion-edi-uzh-zurich",
-          "collaboratore-trice-del-dipartimento-equality-diversity-inclusion-edi-universitat-zurich-zurich"
+          "collaboratore-trice-del-dipartimento-equality-diversity-inclusion-edi-universitat-zurich-zurich-97926ebfc1"
         ]
       },
       "firstSeenAt": "2026-11-04T21:22:36.042Z",

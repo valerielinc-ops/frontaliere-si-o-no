@@ -2500,8 +2500,8 @@
       "slugByLocale": {
         "de": "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf",
         "it": "projektleiterin-projektleiter-bau-unterhalt-transgourmet-moosseedorf-3f4b537da5",
-        "en": "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf",
-        "fr": "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf"
+        "en": "project-manager-project-manager-construction-maintenance-transgourmet-moosseedorf-f7ae9b",
+        "fr": "cheffe-de-projet-chef-de-projet-construction-entretien-transgourmet-moosseedorf"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2568,6 +2568,12 @@
         "it": [
           "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf",
           "projektleiterin-projektleiter-bau-unterhalt-transgourmet-moosseedorf"
+        ],
+        "en": [
+          "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf"
         ]
       },
       "previousSlugs": [
@@ -2798,8 +2804,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-chur",
         "it": "mitarbeiterin-addetto-a-alle-vendite-getranke-transgourmet-chur",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-chur",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-chur"
+        "en": "mitarbeiterin-sales-associate-getranke-transgourmet-chur",
+        "fr": "mitarbeiterin-vendeur-se-getranke-transgourmet-chur"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2863,6 +2869,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-chur"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-chur"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-chur"
         ]
       },
@@ -3194,7 +3206,7 @@
     },
     {
       "id": "transgourmet-59ff5a37-368",
-      "slug": "project-manager-project-manager-costruzione-e-manutenzione-transgourmet-moosseedorf-9ed198172d",
+      "slug": "projektleiterin-projektleiter-bau-unterhalt-transgourmet-moosseedorf",
       "slugByLocale": {
         "it": "projektleiterin-projektleiter-bau-unterhalt-transgourmet-moosseedorf",
         "en": "project-manager-project-manager-construction-maintenance-transgourmet-moosseedorf",
@@ -3262,11 +3274,13 @@
         ]
       },
       "previousSlugs": [
-        "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf"
+        "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf",
+        "project-manager-project-manager-costruzione-e-manutenzione-transgourmet-moosseedorf-9ed198172d"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf"
+          "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf",
+          "project-manager-project-manager-costruzione-e-manutenzione-transgourmet-moosseedorf-9ed198172d"
         ],
         "en": [
           "projektleiterin-projektleiter-bau-amp-unterhalt-transgourmet-moosseedorf"
@@ -3296,7 +3310,7 @@
     },
     {
       "id": "transgourmet-801620a8-584",
-      "slug": "supporto-ict-supporto-ict-transgourmet-moosseedorf-5de2f6d5d5",
+      "slug": "supporto-ict-supporto-ict-transgourmet-moosseedorf",
       "slugByLocale": {
         "it": "supporto-ict-supporto-ict-transgourmet-moosseedorf",
         "en": "ict-supporterin-ict-supporter-transgourmet-moosseedorf",
@@ -3367,11 +3381,13 @@
         ]
       },
       "previousSlugs": [
-        "ict-supporterin-ict-supporter-transgourmet-moosseedorf"
+        "ict-supporterin-ict-supporter-transgourmet-moosseedorf",
+        "supporto-ict-supporto-ict-transgourmet-moosseedorf-5de2f6d5d5"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "ict-supporterin-ict-supporter-transgourmet-moosseedorf"
+          "ict-supporterin-ict-supporter-transgourmet-moosseedorf",
+          "supporto-ict-supporto-ict-transgourmet-moosseedorf-5de2f6d5d5"
         ],
         "fr": [
           "ict-supporterin-ict-supporter-transgourmet-moosseedorf"

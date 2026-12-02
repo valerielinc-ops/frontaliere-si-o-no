@@ -531,9 +531,9 @@
     },
     {
       "id": "postauto-549b399af46c",
-      "slug": "ticketkontrolleur-in-e-kundenberatung-postauto-ag-bern",
+      "slug": "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
       "slugByLocale": {
-        "it": "ticketkontrolleur-in-e-kundenberatung-postauto-ag-bern",
+        "it": "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
         "en": "ticket-inspector-and-customer-advisory-services-postauto-ag-bern",
         "de": "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken",
         "fr": "controleur-euse-de-billets-et-conseil-a-la-clientele-postauto-ag-bern"
@@ -589,7 +589,8 @@
         ],
         "it": [
           "ticketkontrolleur-in-und-kundenberatung-postauto-bern",
-          "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken"
+          "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken",
+          "ticketkontrolleur-in-e-kundenberatung-postauto-ag-bern"
         ],
         "en": [
           "ticketkontrolleur-in-und-kundenberatung-postauto-bern"
@@ -600,7 +601,8 @@
       },
       "previousSlugs": [
         "ticketkontrolleur-in-und-kundenberatung-postauto-bern",
-        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken"
+        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken",
+        "ticketkontrolleur-in-e-kundenberatung-postauto-ag-bern"
       ],
       "firstSeenAt": "2026-08-03T22:23:10.749Z",
       "salaryMin": 68500,
@@ -1129,10 +1131,10 @@
     },
     {
       "id": "postauto-e915a52694f4",
-      "slug": "postauto-fahrer-in-postauto-uznach",
+      "slug": "autista-postauto-postauto-ag-uznach",
       "slugByLocale": {
         "de": "postauto-fahrer-in-postauto-uznach",
-        "it": "postauto-fahrer-in-postauto-uznach",
+        "it": "autista-postauto-postauto-ag-uznach",
         "en": "postauto-fahrer-in-postauto-uznach",
         "fr": "postauto-fahrer-in-postauto-uznach"
       },
@@ -1198,7 +1200,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-10-20T21:42:44.924Z"
+      "firstSeenAt": "2026-10-20T21:42:44.924Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postauto-fahrer-in-postauto-uznach"
+        ]
+      },
+      "previousSlugs": [
+        "postauto-fahrer-in-postauto-uznach"
+      ]
     },
     {
       "id": "postauto-96f8a42aad22",

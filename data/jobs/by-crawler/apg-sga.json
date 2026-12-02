@@ -241,7 +241,7 @@
         "de": "mitarbeiter-in-verkaufsservice-80-100-apg-sga-ch",
         "it": "collaboratore-trice-verkaufsservice-80-100-apg-sga-8027-zurich",
         "en": "mitarbeiter-in-verkaufsservice-80-100-apg-sga-ch",
-        "fr": "mitarbeiter-in-verkaufsservice-80-100-apg-sga-ch"
+        "fr": "collaborateur-trice-verkaufsservice-80-100-apg-sga-8027-zurich"
       },
       "company": "APG|SGA",
       "companyKey": "apg-sga",
@@ -289,6 +289,9 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-verkaufsservice-80-100-apg-sga-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-verkaufsservice-80-100-apg-sga-ch"
         ]
       },

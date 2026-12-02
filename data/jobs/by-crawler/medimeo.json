@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "medimeo-f68efe8e2483",
-      "slug": "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern",
+      "slug": "medica-dirigente-medico-dirigente-in-psichiatria-e-psicoterapia-80-100-medimeo-ag-region-bern-berner-oberland-emmental",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner",
-        "it": "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern",
-        "en": "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner",
-        "fr": "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
+        "it": "medica-dirigente-medico-dirigente-in-psichiatria-e-psicoterapia-80-100-medimeo-ag-region-bern-berner-oberland-emmental",
+        "en": "lead-physician-psychiatry-and-psychotherapy-80-100-medimeo-ag-region-bern-berner-oberland-emmental",
+        "fr": "medecin-cheffe-medecin-chef-en-psychiatrie-et-psychotherapie-80-100-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -56,11 +56,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner",
+          "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
+        ],
+        "fr": [
           "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
         ]
       },
       "previousSlugs": [
-        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
+        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner",
+        "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -84,12 +92,12 @@
     },
     {
       "id": "medimeo-acc861b8ea3f",
-      "slug": "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen",
+      "slug": "medica-dirigente-medico-dirigente-in-medicina-interna-generale-80-100-ampia-medicina-interna-con-tutte-le-specialita-in",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen",
-        "it": "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen",
-        "en": "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen",
-        "fr": "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen"
+        "it": "medica-dirigente-medico-dirigente-in-medicina-interna-generale-80-100-ampia-medicina-interna-con-tutte-le-specialita-in",
+        "en": "senior-physician-in-general-internal-medicine-80-100-broad-internal-medicine-with-all-subspecialties-in-house-medimeo-ag",
+        "fr": "medecin-cadre-en-medecine-interne-generale-80-100-medecine-interne-polyvalente-avec-toutes-les-specialites-sur-place"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -151,14 +159,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:56:31.275Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T21:20:51.754Z"
+      "firstSeenAt": "2026-10-29T21:20:51.754Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen"
+        ],
+        "en": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen"
+      ]
     },
     {
       "id": "medimeo-8cd046ecb273",
-      "slug": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
+      "slug": "medico-capoclinica-medica-capoclinica-del-pronto-soccorso-interdisciplinare-medimeo-ag-region-bern-berner-oberland",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental",
-        "it": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
+        "it": "medico-capoclinica-medica-capoclinica-del-pronto-soccorso-interdisciplinare-medimeo-ag-region-bern-berner-oberland",
         "en": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
         "fr": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
       },
@@ -206,11 +228,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
+          "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental",
+          "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
         ]
       },
       "previousSlugs": [
-        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
+        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental",
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,

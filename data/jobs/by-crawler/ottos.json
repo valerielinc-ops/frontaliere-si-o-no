@@ -8793,8 +8793,8 @@
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-sursee",
         "it": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee",
-        "en": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee",
-        "fr": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee"
+        "en": "sales-associate-with-an-all-round-role-otto-s-ag-sursee",
+        "fr": "collaborateur-trice-de-vente-polyvalent-e-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -8847,10 +8847,17 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-sursee"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee"
         ]
       },
       "previousSlugs": [
-        "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-sursee"
+        "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-sursee",
+        "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee"
       ],
       "salaryMin": 79000,
       "salaryMax": 121500,

@@ -13129,10 +13129,10 @@
     },
     {
       "id": "helvetia-1fdd1c2fc2d5",
-      "slug": "schadenspezialist-sachversicherung-w-m-d-teilzeit-vollzeit-helvetia-basel",
+      "slug": "specialista-sinistri-assicurazione-danni-m-f-d-part-time-tempo-pieno-helvetia-versicherungen-basel",
       "slugByLocale": {
         "de": "schadenspezialist-sachversicherung-w-m-d-teilzeit-vollzeit-helvetia-basel",
-        "it": "schadenspezialist-sachversicherung-w-m-d-teilzeit-vollzeit-helvetia-basel",
+        "it": "specialista-sinistri-assicurazione-danni-m-f-d-part-time-tempo-pieno-helvetia-versicherungen-basel",
         "en": "schadenspezialist-sachversicherung-w-m-d-teilzeit-vollzeit-helvetia-basel",
         "fr": "schadenspezialist-sachversicherung-w-m-d-teilzeit-vollzeit-helvetia-basel"
       },
@@ -13196,7 +13196,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:54:08.351Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-20T21:15:42.035Z"
+      "firstSeenAt": "2026-10-20T21:15:42.035Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schadenspezialist-sachversicherung-w-m-d-teilzeit-vollzeit-helvetia-basel"
+        ]
+      },
+      "previousSlugs": [
+        "schadenspezialist-sachversicherung-w-m-d-teilzeit-vollzeit-helvetia-basel"
+      ]
     },
     {
       "id": "helvetia-f44a8304962e",
@@ -13943,12 +13951,12 @@
     },
     {
       "id": "helvetia-ee195b8c15ad",
-      "slug": "underwriter-geschaftsversicherung-kmu-w-m-d-teilzeit-vollzeit-helvetia-dubendorf",
+      "slug": "assuntore-per-assicurazioni-aziendali-pmi-m-f-d-part-time-a-tempo-pieno-helvetia-versicherungen-dubendorf",
       "slugByLocale": {
         "de": "underwriter-geschaftsversicherung-kmu-w-m-d-teilzeit-vollzeit-helvetia-dubendorf",
-        "it": "underwriter-geschaftsversicherung-kmu-w-m-d-teilzeit-vollzeit-helvetia-dubendorf",
-        "en": "underwriter-geschaftsversicherung-kmu-w-m-d-teilzeit-vollzeit-helvetia-dubendorf",
-        "fr": "underwriter-geschaftsversicherung-kmu-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+        "it": "assuntore-per-assicurazioni-aziendali-pmi-m-f-d-part-time-a-tempo-pieno-helvetia-versicherungen-dubendorf",
+        "en": "commercial-insurance-underwriter-for-smes-m-f-d-part-time-full-time-helvetia-versicherungen-dubendorf",
+        "fr": "souscripteur-rice-en-assurance-commerciale-pme-h-f-d-a-temps-partiel-a-temps-plein-helvetia-versicherungen-dubendorf"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -14010,7 +14018,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:54:08.283Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-09T13:41:33.606Z"
+      "firstSeenAt": "2026-09-09T13:41:33.606Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "underwriter-geschaftsversicherung-kmu-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+        ],
+        "en": [
+          "underwriter-geschaftsversicherung-kmu-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+        ],
+        "fr": [
+          "underwriter-geschaftsversicherung-kmu-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "underwriter-geschaftsversicherung-kmu-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+      ]
     },
     {
       "id": "helvetia-7103c5959b5c",
@@ -14166,12 +14188,12 @@
     },
     {
       "id": "helvetia-9ce200143235",
-      "slug": "cyber-security-engineer-data-analyst-splunk-f-m-d-full-time-part-time-helvetia-basel",
+      "slug": "cyber-security-ingegnere-data-analista-splunk-f-m-d-tempo-pieno-part-time-helvetia-versicherungen-basel-hauptsitz",
       "slugByLocale": {
         "en": "cyber-security-engineer-data-analyst-splunk-f-m-d-full-time-part-time-helvetia-basel",
-        "it": "cyber-security-engineer-data-analyst-splunk-f-m-d-full-time-part-time-helvetia-basel",
-        "de": "cyber-security-engineer-data-analyst-splunk-f-m-d-full-time-part-time-helvetia-basel",
-        "fr": "cyber-security-engineer-data-analyst-splunk-f-m-d-full-time-part-time-helvetia-basel"
+        "it": "cyber-security-ingegnere-data-analista-splunk-f-m-d-tempo-pieno-part-time-helvetia-versicherungen-basel-hauptsitz",
+        "de": "cyber-security-ingenieur-data-analyst-splunk-f-m-d-vollzeit-teilzeit-helvetia-versicherungen-basel-hauptsitz",
+        "fr": "cyber-security-ingenieur-data-analyste-splunk-f-m-d-temps-plein-temps-partiel-helvetia-versicherungen-basel-hauptsitz"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -14233,16 +14255,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:54:08.256Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:08.256Z"
+      "firstSeenAt": "2026-12-02T14:54:08.256Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cyber-security-engineer-data-analyst-splunk-f-m-d-full-time-part-time-helvetia-basel"
+        ],
+        "de": [
+          "cyber-security-engineer-data-analyst-splunk-f-m-d-full-time-part-time-helvetia-basel"
+        ],
+        "fr": [
+          "cyber-security-engineer-data-analyst-splunk-f-m-d-full-time-part-time-helvetia-basel"
+        ]
+      },
+      "previousSlugs": [
+        "cyber-security-engineer-data-analyst-splunk-f-m-d-full-time-part-time-helvetia-basel"
+      ]
     },
     {
       "id": "helvetia-e77baf3c0214",
-      "slug": "solution-architect-iam-f-m-d-full-time-part-time-helvetia-basel-hauptsitz",
+      "slug": "solution-architetto-iam-f-m-d-tempo-pieno-part-time-helvetia-versicherungen-basel-hauptsitz",
       "slugByLocale": {
         "en": "solution-architect-iam-f-m-d-full-time-part-time-helvetia-basel-hauptsitz",
-        "it": "solution-architect-iam-f-m-d-full-time-part-time-helvetia-basel-hauptsitz",
-        "de": "solution-architect-iam-f-m-d-full-time-part-time-helvetia-basel-hauptsitz",
-        "fr": "solution-architect-iam-f-m-d-full-time-part-time-helvetia-basel-hauptsitz"
+        "it": "solution-architetto-iam-f-m-d-tempo-pieno-part-time-helvetia-versicherungen-basel-hauptsitz",
+        "de": "solution-architect-iam-f-m-d-vollzeit-teilzeit-helvetia-versicherungen-basel-hauptsitz",
+        "fr": "solution-architecte-iam-f-m-d-temps-plein-temps-partiel-helvetia-versicherungen-basel-hauptsitz"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -14304,7 +14340,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:54:08.253Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:08.253Z"
+      "firstSeenAt": "2026-12-02T14:54:08.253Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "solution-architect-iam-f-m-d-full-time-part-time-helvetia-basel-hauptsitz"
+        ],
+        "de": [
+          "solution-architect-iam-f-m-d-full-time-part-time-helvetia-basel-hauptsitz"
+        ],
+        "fr": [
+          "solution-architect-iam-f-m-d-full-time-part-time-helvetia-basel-hauptsitz"
+        ]
+      },
+      "previousSlugs": [
+        "solution-architect-iam-f-m-d-full-time-part-time-helvetia-basel-hauptsitz"
+      ]
     },
     {
       "id": "helvetia-3bf2ee34e7ca",
@@ -14312,8 +14362,8 @@
       "slugByLocale": {
         "en": "senior-iam-authentication-engineer-f-m-d-part-time-full-time-helvetia-basel-hauptsitz",
         "it": "senior-iam-authentication-engineer-f-m-d-part-time-full-time-helvetia-basel-hauptsitz",
-        "de": "senior-iam-authentication-engineer-f-m-d-part-time-full-time-helvetia-basel-hauptsitz",
-        "fr": "senior-iam-authentication-engineer-f-m-d-part-time-full-time-helvetia-basel-hauptsitz"
+        "de": "senior-iam-authentication-ingenieur-f-m-d-teilzeit-vollzeit-helvetia-versicherungen-basel-hauptsitz",
+        "fr": "senior-iam-authentication-ingenieur-f-m-d-temps-partiel-temps-plein-helvetia-versicherungen-basel-hauptsitz"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -14375,7 +14425,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:54:08.237Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:08.237Z"
+      "firstSeenAt": "2026-12-02T14:54:08.237Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-iam-authentication-engineer-f-m-d-part-time-full-time-helvetia-basel-hauptsitz"
+        ],
+        "fr": [
+          "senior-iam-authentication-engineer-f-m-d-part-time-full-time-helvetia-basel-hauptsitz"
+        ]
+      },
+      "previousSlugs": [
+        "senior-iam-authentication-engineer-f-m-d-part-time-full-time-helvetia-basel-hauptsitz"
+      ]
     },
     {
       "id": "helvetia-2d9bfcd7bcd9",

@@ -2856,8 +2856,8 @@
       "slugByLocale": {
         "de": "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner",
         "it": "med-praxisassistentin-praxisassistent-con-zusatzfunktion-come-praxisbildnerin-praxisbildner-kantonsspital-winterthur-ksw-winterthur",
-        "en": "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner",
-        "fr": "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner"
+        "en": "medical-practice-assistant-with-additional-role-as-practice-trainer-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "assistante-medicale-assistant-medical-avec-fonction-supplementaire-de-formatrice-formateur-en-cabinet-medical"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -2905,6 +2905,12 @@
       "department": "Notfallzentrum",
       "previousSlugsByLocale": {
         "it": [
+          "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner"
+        ],
+        "en": [
+          "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner"
+        ],
+        "fr": [
           "med-praxisassistentin-praxisassistent-mit-zusatzfunktion-als-praxisbildnerin-praxisbildner"
         ]
       },

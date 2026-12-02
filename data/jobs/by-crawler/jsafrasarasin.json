@@ -838,12 +838,12 @@
     },
     {
       "id": "jsafrasarasin-0d10247f8cdc",
-      "slug": "treasury-operations-specialist-jsafrasarasin-ch",
+      "slug": "treasury-operations-specialista-j-safra-sarasin-basel-ch",
       "slugByLocale": {
         "en": "treasury-operations-specialist-jsafrasarasin-ch",
-        "it": "treasury-operations-specialist-jsafrasarasin-ch",
-        "de": "treasury-operations-specialist-jsafrasarasin-ch",
-        "fr": "treasury-operations-specialist-jsafrasarasin-ch"
+        "it": "treasury-operations-specialista-j-safra-sarasin-basel-ch",
+        "de": "treasury-operations-spezialist-j-safra-sarasin-basel-ch",
+        "fr": "treasury-operations-specialiste-j-safra-sarasin-basel-ch"
       },
       "company": "J. Safra Sarasin",
       "companyKey": "jsafrasarasin",
@@ -905,7 +905,21 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:54:10.827Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "treasury-operations-specialist-jsafrasarasin-ch"
+        ],
+        "de": [
+          "treasury-operations-specialist-jsafrasarasin-ch"
+        ],
+        "fr": [
+          "treasury-operations-specialist-jsafrasarasin-ch"
+        ]
+      },
+      "previousSlugs": [
+        "treasury-operations-specialist-jsafrasarasin-ch"
+      ]
     },
     {
       "id": "jsafrasarasin-a3301ae307b4",

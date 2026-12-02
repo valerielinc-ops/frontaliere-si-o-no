@@ -806,10 +806,10 @@
     },
     {
       "id": "klinik-sgm-6f1f43455301",
-      "slug": "pflegefachfrau-pflegefachmann-hf-psychiatrie-abteilung-mannerinsel-klinik-sgm-langenthal",
+      "slug": "infermiera-infermiere-diplomata-o-sss-in-psichiatria-reparto-isola-degli-uomini-klinik-sgm-langenthal-langenthal",
       "slugByLocale": {
         "de": "pflegefachfrau-pflegefachmann-hf-psychiatrie-abteilung-mannerinsel-klinik-sgm-langenthal",
-        "it": "pflegefachfrau-pflegefachmann-hf-psychiatrie-abteilung-mannerinsel-klinik-sgm-langenthal",
+        "it": "infermiera-infermiere-diplomata-o-sss-in-psichiatria-reparto-isola-degli-uomini-klinik-sgm-langenthal-langenthal",
         "en": "pflegefachfrau-pflegefachmann-hf-psychiatrie-abteilung-mannerinsel-klinik-sgm-langenthal",
         "fr": "pflegefachfrau-pflegefachmann-hf-psychiatrie-abteilung-mannerinsel-klinik-sgm-langenthal"
       },
@@ -873,7 +873,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:53:24.296Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-29T21:19:34.286Z"
+      "firstSeenAt": "2026-09-29T21:19:34.286Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachfrau-pflegefachmann-hf-psychiatrie-abteilung-mannerinsel-klinik-sgm-langenthal"
+        ]
+      },
+      "previousSlugs": [
+        "pflegefachfrau-pflegefachmann-hf-psychiatrie-abteilung-mannerinsel-klinik-sgm-langenthal"
+      ]
     }
   ]
 }

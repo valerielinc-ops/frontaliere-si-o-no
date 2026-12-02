@@ -6304,12 +6304,12 @@
     },
     {
       "id": "hug-cdb0e2ae0550",
-      "slug": "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation",
+      "slug": "medico-a-capoclinica-con-titolo-di-specializzazione-in-medicina-fisica-e-riabilitazione-ortopedica-80-hug-geneve",
       "slugByLocale": {
         "fr": "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation",
-        "it": "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation",
-        "en": "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation",
-        "de": "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
+        "it": "medico-a-capoclinica-con-titolo-di-specializzazione-in-medicina-fisica-e-riabilitazione-ortopedica-80-hug-geneve",
+        "en": "clinic-chief-with-specialist-qualification-in-physical-medicine-and-orthopedic-rehabilitation-80-hug-geneve",
+        "de": "klinikchef-oder-klinikchefin-mit-facharzttitel-fur-physikalische-medizin-und-orthopadische-rehabilitation-80-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6372,7 +6372,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:05:39.073Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-14T09:24:20.796Z"
+      "firstSeenAt": "2026-10-14T09:24:20.796Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
+        ],
+        "en": [
+          "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
+        ],
+        "de": [
+          "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
+        ]
+      },
+      "previousSlugs": [
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
+      ]
     },
     {
       "id": "hug-9e33f27d6708",
@@ -7345,9 +7359,9 @@
     },
     {
       "id": "hug-fdf8be0e7d82",
-      "slug": "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-patrimoniale-100-hug-geneve-33f0f41136",
+      "slug": "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-patrimoniale-100-hug-geneve",
       "slugByLocale": {
-        "it": "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-patrimoniale-100-hug-geneve-33f0f41136",
+        "it": "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-patrimoniale-100-hug-geneve",
         "en": "responsible-for-real-estate-risk-management-and-asset-management-100-hug-geneve",
         "de": "verantwortlich-fur-real-estate-risk-management-und-asset-management-100-hug-geneve",
         "fr": "responsable-de-la-gestion-des-risques-immobiliers-et-du-management-des-actifs-100-hug"
@@ -7396,13 +7410,13 @@
       "previousSlugs": [
         "responsable-de-la-gestion-des-risques-immobiliers-et-du-management-des-actifs-100-hug",
         "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-degli-asset-100-hug-geneve",
-        "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-patrimoniale-100-hug-geneve"
+        "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-patrimoniale-100-hug-geneve-33f0f41136"
       ],
       "previousSlugsByLocale": {
         "it": [
           "responsable-de-la-gestion-des-risques-immobiliers-et-du-management-des-actifs-100-hug",
           "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-degli-asset-100-hug-geneve",
-          "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-patrimoniale-100-hug-geneve"
+          "responsabile-per-la-gestione-del-rischio-immobiliare-e-la-gestione-patrimoniale-100-hug-geneve-33f0f41136"
         ],
         "en": [
           "responsable-de-la-gestion-des-risques-immobiliers-et-du-management-des-actifs-100-hug"
@@ -7889,9 +7903,9 @@
     },
     {
       "id": "hug-084531fd74df",
-      "slug": "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve-4820b9d292",
+      "slug": "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve",
       "slugByLocale": {
-        "it": "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve-4820b9d292",
+        "it": "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve",
         "en": "head-of-clinic-with-or-without-fmh-at-consultation-for-victims-of-torture-and-war-60-hug-geneve",
         "de": "leiterin-der-klinik-mit-oder-ohne-fmh-bei-der-beratung-von-folter-und-kriegsopfern-60-hug-geneve",
         "fr": "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-a-la-consultation-pour-victimes-de-torture-et"
@@ -7939,12 +7953,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-a-la-consultation-pour-victimes-de-torture-et",
-        "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve"
+        "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve-4820b9d292"
       ],
       "previousSlugsByLocale": {
         "it": [
           "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-a-la-consultation-pour-victimes-de-torture-et",
-          "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve"
+          "responsabile-clinica-con-o-senza-fmh-a-consultazione-per-le-vittime-di-tortura-e-guerra-60-hug-geneve-4820b9d292"
         ],
         "en": [
           "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-a-la-consultation-pour-victimes-de-torture-et"
@@ -7977,9 +7991,9 @@
     },
     {
       "id": "hug-ceee04efd2cc",
-      "slug": "psicologo-100-hug-chene-bourg-7a4f2f891f",
+      "slug": "psicologo-100-hug-chene-bourg",
       "slugByLocale": {
-        "it": "psicologo-100-hug-chene-bourg-7a4f2f891f",
+        "it": "psicologo-100-hug-chene-bourg",
         "en": "psychologist-100-hug-chene-bourg",
         "de": "psychologe-100-hug-chene-bourg",
         "fr": "psychologue-100-hug-chene-bourg"
@@ -8027,12 +8041,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "psychologue-100-hug-chene-bourg",
-        "psicologo-100-hug-chene-bourg"
+        "psicologo-100-hug-chene-bourg-7a4f2f891f"
       ],
       "previousSlugsByLocale": {
         "it": [
           "psychologue-100-hug-chene-bourg",
-          "psicologo-100-hug-chene-bourg"
+          "psicologo-100-hug-chene-bourg-7a4f2f891f"
         ],
         "en": [
           "psychologue-100-hug-chene-bourg"

@@ -19733,8 +19733,8 @@
       "slugByLocale": {
         "fr": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel",
         "it": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel",
-        "en": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel",
-        "de": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel"
+        "en": "sales-advisor-sales-associate-do-it-m-f-d-jumbo-vallese",
+        "de": "verkaufsberaterin-verkaufsberater-do-it-m-w-d-jumbo-vallese"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -19810,7 +19810,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T14:57:01.758Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T21:24:43.686Z"
+      "firstSeenAt": "2026-10-29T21:24:43.686Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel"
+        ],
+        "de": [
+          "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel"
+        ]
+      },
+      "previousSlugs": [
+        "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel"
+      ]
     },
     {
       "id": "jumbo-a312f53c-866",
@@ -20831,8 +20842,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-feuerthalen",
         "it": "addetto-a-alle-vendite-administration-e-kundendienst-jumbo-feuerthalen",
-        "en": "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-feuerthalen",
-        "fr": "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-feuerthalen"
+        "en": "associate-sales-administration-und-kundendienst-jumbo-feuerthalen",
+        "fr": "collaborateur-trice-vente-administration-und-kundendienst-jumbo-feuerthalen"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -20895,6 +20906,12 @@
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-feuerthalen"
+        ],
+        "en": [
+          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-feuerthalen"
+        ],
+        "fr": [
           "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-feuerthalen"
         ]
       },
@@ -21188,12 +21205,12 @@
     },
     {
       "id": "jumbo-05ab5d26-54b",
-      "slug": "verkaufer-in-kassen-services-jumbo-emmen",
+      "slug": "addetto-a-alle-vendite-casse-servizi-jumbo-emmen",
       "slugByLocale": {
         "de": "verkaufer-in-kassen-services-jumbo-emmen",
-        "it": "verkaufer-in-kassen-services-jumbo-emmen",
-        "en": "verkaufer-in-kassen-services-jumbo-emmen",
-        "fr": "verkaufer-in-kassen-services-jumbo-emmen"
+        "it": "addetto-a-alle-vendite-casse-servizi-jumbo-emmen",
+        "en": "sales-associate-checkout-services-jumbo-emmen",
+        "fr": "vendeur-euse-caisses-services-jumbo-emmen"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -21267,7 +21284,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-01T14:57:01.737Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-23T23:42:44.348Z"
+      "firstSeenAt": "2026-09-23T23:42:44.348Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-kassen-services-jumbo-emmen"
+        ],
+        "en": [
+          "verkaufer-in-kassen-services-jumbo-emmen"
+        ],
+        "fr": [
+          "verkaufer-in-kassen-services-jumbo-emmen"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-kassen-services-jumbo-emmen"
+      ]
     },
     {
       "id": "jumbo-e549c035-f41",
@@ -21551,7 +21582,7 @@
     },
     {
       "id": "jumbo-4402bbc7-996",
-      "slug": "consulente-di-vendita-settore-giardinaggio-jumbo-eppenberg-woschnau-2ed610cc81",
+      "slug": "consulente-di-vendita-settore-giardinaggio-jumbo-eppenberg-woschnau",
       "slugByLocale": {
         "de": "verkaufsberater-in-garten-jumbo-eppenberg-woschnau",
         "it": "consulente-di-vendita-settore-giardinaggio-jumbo-eppenberg-woschnau",
@@ -21617,11 +21648,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "verkaufsberater-in-garten-jumbo-eppenberg-woschnau"
+        "verkaufsberater-in-garten-jumbo-eppenberg-woschnau",
+        "consulente-di-vendita-settore-giardinaggio-jumbo-eppenberg-woschnau-2ed610cc81"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-in-garten-jumbo-eppenberg-woschnau"
+          "verkaufsberater-in-garten-jumbo-eppenberg-woschnau",
+          "consulente-di-vendita-settore-giardinaggio-jumbo-eppenberg-woschnau-2ed610cc81"
         ],
         "en": [
           "verkaufsberater-in-garten-jumbo-eppenberg-woschnau"
@@ -21651,7 +21684,7 @@
     },
     {
       "id": "jumbo-a707b98d-e4b",
-      "slug": "addetto-a-alle-casse-ai-servizi-jumbo-chur-958e75a2c2",
+      "slug": "addetto-a-alle-casse-ai-servizi-jumbo-chur",
       "slugByLocale": {
         "de": "verkaufer-in-kassen-servies-jumbo-chur",
         "it": "addetto-a-alle-casse-ai-servizi-jumbo-chur",
@@ -21717,11 +21750,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "verkaufer-in-kassen-servies-jumbo-chur"
+        "verkaufer-in-kassen-servies-jumbo-chur",
+        "addetto-a-alle-casse-ai-servizi-jumbo-chur-958e75a2c2"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufer-in-kassen-servies-jumbo-chur"
+          "verkaufer-in-kassen-servies-jumbo-chur",
+          "addetto-a-alle-casse-ai-servizi-jumbo-chur-958e75a2c2"
         ]
       },
       "firstSeenAt": "2026-10-01T09:16:41.240Z",
@@ -21842,7 +21877,7 @@
     },
     {
       "id": "jumbo-35802e9f-b69",
-      "slug": "addetto-a-alle-vendite-casse-servizi-jumbo-schattdorf-c443872f6e",
+      "slug": "addetto-a-alle-vendite-casse-servizi-jumbo-schattdorf",
       "slugByLocale": {
         "de": "verkaufer-in-kassen-services-jumbo-schattdorf",
         "it": "addetto-a-alle-vendite-casse-servizi-jumbo-schattdorf",
@@ -21909,11 +21944,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "verkaufer-in-kassen-services-jumbo-schattdorf"
+        "verkaufer-in-kassen-services-jumbo-schattdorf",
+        "addetto-a-alle-vendite-casse-servizi-jumbo-schattdorf-c443872f6e"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufer-in-kassen-services-jumbo-schattdorf"
+          "verkaufer-in-kassen-services-jumbo-schattdorf",
+          "addetto-a-alle-vendite-casse-servizi-jumbo-schattdorf-c443872f6e"
         ],
         "en": [
           "verkaufer-in-kassen-services-jumbo-schattdorf"
@@ -21943,7 +21980,7 @@
     },
     {
       "id": "jumbo-fc2b8bcc-f85",
-      "slug": "responsabile-di-reparto-do-it-jumbo-rickenbach-1ca785e91b",
+      "slug": "responsabile-di-reparto-do-it-jumbo-rickenbach",
       "slugByLocale": {
         "de": "rayonleiter-in-do-it-jumbo-rickenbach",
         "it": "responsabile-di-reparto-do-it-jumbo-rickenbach",
@@ -22020,7 +22057,8 @@
         "rayonleiter-in-do-it-jumbo-kriens-luzern",
         "conduttore-rayon-in-do-it-jumbo-rickenbach",
         "rayonleiter-in-do-it-jumbo-rickenbach-cf8819a6",
-        "rayonleiter-in-do-it-jumbo-rickenbach-53e7a5ce"
+        "rayonleiter-in-do-it-jumbo-rickenbach-53e7a5ce",
+        "responsabile-di-reparto-do-it-jumbo-rickenbach-1ca785e91b"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -22035,7 +22073,8 @@
           "rayonleiter-in-do-it-jumbo-kriens-luzern",
           "conduttore-rayon-in-do-it-jumbo-rickenbach",
           "rayonleiter-in-do-it-jumbo-rickenbach-cf8819a6",
-          "rayonleiter-in-do-it-jumbo-rickenbach-53e7a5ce"
+          "rayonleiter-in-do-it-jumbo-rickenbach-53e7a5ce",
+          "responsabile-di-reparto-do-it-jumbo-rickenbach-1ca785e91b"
         ],
         "en": [
           "rayon-conductor-in-do-it-jumbo-rickenbach"
@@ -22284,7 +22323,7 @@
     },
     {
       "id": "jumbo-c406444d-3dd",
-      "slug": "consulente-alla-vendita-garden-jumbo-kriens-0f3eeff3fa",
+      "slug": "consulente-alla-vendita-garden-jumbo-kriens",
       "slugByLocale": {
         "de": "verkaufsberater-in-garden-jumbo-kriens",
         "it": "consulente-alla-vendita-garden-jumbo-kriens",
@@ -22350,11 +22389,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "verkaufsberater-in-garden-jumbo-kriens"
+        "verkaufsberater-in-garden-jumbo-kriens",
+        "consulente-alla-vendita-garden-jumbo-kriens-0f3eeff3fa"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-in-garden-jumbo-kriens"
+          "verkaufsberater-in-garden-jumbo-kriens",
+          "consulente-alla-vendita-garden-jumbo-kriens-0f3eeff3fa"
         ],
         "en": [
           "verkaufsberater-in-garden-jumbo-kriens"
@@ -22384,7 +22425,7 @@
     },
     {
       "id": "jumbo-bf2d0db7-681",
-      "slug": "addetta-addetto-alle-vendite-decorazioni-m-f-d-jumbo-marin-epagnier-eaba5cf38a",
+      "slug": "addetta-addetto-alle-vendite-decorazioni-m-f-d-jumbo-marin-epagnier",
       "slugByLocale": {
         "fr": "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-marin-epagnier",
         "it": "addetta-addetto-alle-vendite-decorazioni-m-f-d-jumbo-marin-epagnier",
@@ -22443,11 +22484,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-marin-epagnier"
+        "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-marin-epagnier",
+        "addetta-addetto-alle-vendite-decorazioni-m-f-d-jumbo-marin-epagnier-eaba5cf38a"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-marin-epagnier"
+          "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-marin-epagnier",
+          "addetta-addetto-alle-vendite-decorazioni-m-f-d-jumbo-marin-epagnier-eaba5cf38a"
         ],
         "en": [
           "conseillere-conseiller-de-vente-deco-f-h-d-jumbo-marin-epagnier"

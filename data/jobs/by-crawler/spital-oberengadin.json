@@ -719,12 +719,12 @@
     },
     {
       "id": "spital-oberengadin-69bcfc100a7f",
-      "slug": "hr-sachbearbeiter-in-spital-oberengadin-samedan",
+      "slug": "risorse-umane-sachbearbeiter-in-spital-oberengadin-samedan",
       "slugByLocale": {
         "de": "hr-sachbearbeiter-in-spital-oberengadin-samedan",
-        "it": "hr-sachbearbeiter-in-spital-oberengadin-samedan",
+        "it": "risorse-umane-sachbearbeiter-in-spital-oberengadin-samedan",
         "en": "hr-sachbearbeiter-in-spital-oberengadin-samedan",
-        "fr": "hr-sachbearbeiter-in-spital-oberengadin-samedan"
+        "fr": "ressources-humaines-sachbearbeiter-in-spital-oberengadin-samedan"
       },
       "company": "Spital Oberengadin",
       "companyKey": "spital-oberengadin",
@@ -805,7 +805,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:02:55.635Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:02:55.635Z"
+      "firstSeenAt": "2026-12-02T15:02:55.635Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-sachbearbeiter-in-spital-oberengadin-samedan"
+        ],
+        "fr": [
+          "hr-sachbearbeiter-in-spital-oberengadin-samedan"
+        ]
+      },
+      "previousSlugs": [
+        "hr-sachbearbeiter-in-spital-oberengadin-samedan"
+      ]
     },
     {
       "id": "spital-oberengadin-9bb5ad63e486",

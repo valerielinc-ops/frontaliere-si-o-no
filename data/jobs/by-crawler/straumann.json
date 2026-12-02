@@ -149,12 +149,12 @@
     },
     {
       "id": "straumann-2c9a17a16b45",
-      "slug": "production-leader-straumann-ch",
+      "slug": "responsabile-di-produzione-straumann-villeret",
       "slugByLocale": {
         "fr": "production-leader-straumann-ch",
-        "it": "production-leader-straumann-ch",
-        "en": "production-leader-straumann-ch",
-        "de": "production-leader-straumann-ch"
+        "it": "responsabile-di-produzione-straumann-villeret",
+        "en": "leading-production-straumann-villeret",
+        "de": "produktionsleiter-straumann-villeret"
       },
       "company": "Straumann",
       "companyKey": "straumann",
@@ -217,7 +217,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T14:55:46.284Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T09:17:26.882Z"
+      "firstSeenAt": "2026-10-29T09:17:26.882Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "production-leader-straumann-ch"
+        ],
+        "en": [
+          "production-leader-straumann-ch"
+        ],
+        "de": [
+          "production-leader-straumann-ch"
+        ]
+      },
+      "previousSlugs": [
+        "production-leader-straumann-ch"
+      ]
     },
     {
       "id": "straumann-cf37fd5c8159",

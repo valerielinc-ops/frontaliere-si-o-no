@@ -1030,8 +1030,8 @@
       "slugByLocale": {
         "de": "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
         "it": "samstagsaushilfe-vendita-20-m-w-d-mediamarkt-steinhausen",
-        "en": "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
-        "fr": "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
+        "en": "samstagsaushilfe-sales-20-m-w-d-mediamarkt-steinhausen",
+        "fr": "samstagsaushilfe-vente-20-m-w-d-mediamarkt-steinhausen"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1083,6 +1083,12 @@
       "previousSlugsByLocale": {
         "it": [
           "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
+        ],
+        "en": [
+          "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
+        ],
+        "fr": [
+          "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
         ]
       },
       "previousSlugs": [
@@ -1108,10 +1114,10 @@
     },
     {
       "id": "mediamarkt-101578",
-      "slug": "collaboratore-trice-in-vendita-80-mediamarkt-glis",
+      "slug": "addetto-a-alle-vendite-80-mediamarkt-glis",
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
-        "it": "collaboratore-trice-in-vendita-80-mediamarkt-glis",
+        "it": "addetto-a-alle-vendite-80-mediamarkt-glis",
         "en": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
         "fr": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch"
       },
@@ -1163,11 +1169,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch"
+          "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
+          "collaboratore-trice-in-vendita-80-mediamarkt-glis"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch"
+        "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
+        "collaboratore-trice-in-vendita-80-mediamarkt-glis"
       ],
       "salaryMin": 57600,
       "salaryMax": 88800,
@@ -1189,10 +1197,10 @@
     },
     {
       "id": "mediamarkt-101622",
-      "slug": "logistikmitarbeiter-in-100-mediamarkt-gumligen-ch",
+      "slug": "addetto-a-alla-logistica-100-mediamarkt-gumligen",
       "slugByLocale": {
         "de": "logistikmitarbeiter-in-100-mediamarkt-gumligen-ch",
-        "it": "logistikmitarbeiter-in-100-mediamarkt-gumligen-ch",
+        "it": "addetto-a-alla-logistica-100-mediamarkt-gumligen",
         "en": "logistikmitarbeiter-in-100-mediamarkt-gumligen-ch",
         "fr": "logistikmitarbeiter-in-100-mediamarkt-gumligen-ch"
       },
@@ -1258,7 +1266,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:22:12.311Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T21:57:57.135Z"
+      "firstSeenAt": "2026-10-05T21:57:57.135Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logistikmitarbeiter-in-100-mediamarkt-gumligen-ch"
+        ]
+      },
+      "previousSlugs": [
+        "logistikmitarbeiter-in-100-mediamarkt-gumligen-ch"
+      ]
     },
     {
       "id": "mediamarkt-101603",
@@ -1266,8 +1282,8 @@
       "slugByLocale": {
         "de": "teamleiter-in-verkauf-mediamarkt-winterthur-ch",
         "it": "teamleiter-in-vendita-mediamarkt-winterthur",
-        "en": "teamleiter-in-verkauf-mediamarkt-winterthur-ch",
-        "fr": "teamleiter-in-verkauf-mediamarkt-winterthur-ch"
+        "en": "teamleiter-in-sales-mediamarkt-winterthur",
+        "fr": "teamleiter-in-vente-mediamarkt-winterthur"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1318,6 +1334,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "teamleiter-in-verkauf-mediamarkt-winterthur-ch"
+        ],
+        "en": [
+          "teamleiter-in-verkauf-mediamarkt-winterthur-ch"
+        ],
+        "fr": [
           "teamleiter-in-verkauf-mediamarkt-winterthur-ch"
         ]
       },

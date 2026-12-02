@@ -1087,12 +1087,12 @@
     },
     {
       "id": "ghol-a0a1379d0391",
-      "slug": "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest",
+      "slug": "assistente-tecnico-a-specializzato-a-in-sala-operatoria-groupement-hospitalier-de-l-ouest-lemanique-nyon",
       "slugByLocale": {
         "fr": "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest",
-        "it": "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest",
-        "en": "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest",
-        "de": "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+        "it": "assistente-tecnico-a-specializzato-a-in-sala-operatoria-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "specialized-technical-assistant-in-the-operating-room-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "de": "assistent-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       },
       "company": "Groupement Hospitalier de l'Ouest Lémanique",
       "companyKey": "ghol",
@@ -1150,7 +1150,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-01T15:04:11.158Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-10T23:18:13.972Z"
+      "firstSeenAt": "2026-09-10T23:18:13.972Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+        ],
+        "en": [
+          "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+        ],
+        "de": [
+          "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+      ]
     },
     {
       "id": "ghol-672a515466e9",

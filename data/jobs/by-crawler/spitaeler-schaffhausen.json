@@ -3457,12 +3457,12 @@
     },
     {
       "id": "spitaeler-schaffhausen-c7af12ee8a68",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2",
+      "slug": "infermiera-diplomata-infermiere-diplomato-sss-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
+        "it": "infermiera-diplomata-infermiere-diplomato-sss-spitaler-schaffhausen-schaffhausen",
+        "en": "diploma-nursing-professional-hf-spitaler-schaffhausen-schaffhausen",
+        "fr": "infirmiere-diplomee-es-infirmier-diplome-es-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -3524,7 +3524,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-18T15:09:33.491Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-17T07:28:05.116Z"
+      "firstSeenAt": "2026-09-17T07:28:05.116Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
+      ]
     },
     {
       "id": "spitaeler-schaffhausen-a5f5e2cf943c",

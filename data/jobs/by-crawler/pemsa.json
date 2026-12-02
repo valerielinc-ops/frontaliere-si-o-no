@@ -109,9 +109,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-impianti-sanitari-pemsa-lugano",
-        "en": "idraulico-impianti-sanitari-pemsa-lugano",
-        "de": "idraulico-impianti-sanitari-pemsa-lugano",
-        "fr": "idraulico-impianti-sanitari-pemsa-lugano"
+        "en": "hydraulic-health-plants-pemsa-lugano",
+        "de": "hydraulische-heilpflanzen-pemsa-lugano",
+        "fr": "installations-de-sante-hydraulique-pemsa-lugano"
       },
       "id": "pemsa-789ded2bec3e",
       "salaryMin": 58000,
@@ -134,7 +134,21 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-11T09:27:33.146Z"
+      "firstSeenAt": "2026-11-11T09:27:33.146Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-impianti-sanitari-pemsa-lugano"
+        ],
+        "de": [
+          "idraulico-impianti-sanitari-pemsa-lugano"
+        ],
+        "fr": [
+          "idraulico-impianti-sanitari-pemsa-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "idraulico-impianti-sanitari-pemsa-lugano"
+      ]
     },
     {
       "title": "Installatore Idraulico",
@@ -642,9 +656,9 @@
       },
       "slugByLocale": {
         "it": "responsabile-della-lucidatura-m-f-pemsa-court",
-        "en": "responsabile-della-lucidatura-m-f-pemsa-court",
-        "de": "responsabile-della-lucidatura-m-f-pemsa-court",
-        "fr": "responsabile-della-lucidatura-m-f-pemsa-court"
+        "en": "manager-della-lucidatura-m-f-pemsa-court",
+        "de": "verantwortlicher-della-lucidatura-m-f-pemsa-court",
+        "fr": "responsable-della-lucidatura-m-f-pemsa-court"
       },
       "id": "pemsa-1a351935e23a",
       "needsRetranslation": true,
@@ -668,7 +682,21 @@
       "streetAddress": "Court",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "responsabile-della-lucidatura-m-f-pemsa-court"
+        ],
+        "de": [
+          "responsabile-della-lucidatura-m-f-pemsa-court"
+        ],
+        "fr": [
+          "responsabile-della-lucidatura-m-f-pemsa-court"
+        ]
+      },
+      "previousSlugs": [
+        "responsabile-della-lucidatura-m-f-pemsa-court"
+      ]
     },
     {
       "title": "Responsabile del controllo qualità (M/F)",
@@ -1630,9 +1658,9 @@
       },
       "slugByLocale": {
         "it": "autista-di-betoniera-pemsa-lugano",
-        "en": "autista-di-betoniera-pemsa-lugano",
-        "de": "autista-di-betoniera-pemsa-lugano",
-        "fr": "autista-di-betoniera-pemsa-lugano"
+        "en": "winner-driver-pemsa-lugano",
+        "de": "gewinner-fahrer-pemsa-lugano",
+        "fr": "pilote-gagnant-pemsa-lugano"
       },
       "id": "pemsa-2ed1dfc708aa",
       "salaryMin": 61000,
@@ -1655,7 +1683,21 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-17T21:30:39.109Z"
+      "firstSeenAt": "2026-11-17T21:30:39.109Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "autista-di-betoniera-pemsa-lugano"
+        ],
+        "de": [
+          "autista-di-betoniera-pemsa-lugano"
+        ],
+        "fr": [
+          "autista-di-betoniera-pemsa-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "autista-di-betoniera-pemsa-lugano"
+      ]
     },
     {
       "title": "Installatore di tubazioni – saldatore nel settore del riscaldamento FR",
@@ -1960,9 +2002,9 @@
       },
       "slugByLocale": {
         "it": "montatore-di-ponteggi-pemsa-massagno",
-        "en": "montatore-di-ponteggi-pemsa-massagno",
-        "de": "montatore-di-ponteggi-pemsa-massagno",
-        "fr": "montatore-di-ponteggi-pemsa-massagno"
+        "en": "bridge-fitting-pemsa-massagno",
+        "de": "bruckenbeschlag-pemsa-massagno",
+        "fr": "montage-des-ponts-pemsa-massagno"
       },
       "id": "pemsa-c29a1541b934",
       "needsRetranslation": true,
@@ -1986,7 +2028,21 @@
       "streetAddress": "Massagno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "montatore-di-ponteggi-pemsa-massagno"
+        ],
+        "de": [
+          "montatore-di-ponteggi-pemsa-massagno"
+        ],
+        "fr": [
+          "montatore-di-ponteggi-pemsa-massagno"
+        ]
+      },
+      "previousSlugs": [
+        "montatore-di-ponteggi-pemsa-massagno"
+      ]
     },
     {
       "title": "Montatore di ponteggi",
@@ -2757,9 +2813,9 @@
       },
       "slugByLocale": {
         "it": "operatore-di-macchine-da-cantiere-pemsa-lugano",
-        "en": "operatore-di-macchine-da-cantiere-pemsa-lugano",
-        "de": "operatore-di-macchine-da-cantiere-pemsa-lugano",
-        "fr": "operatore-di-macchine-da-cantiere-pemsa-lugano"
+        "en": "operator-of-construction-machinery-pemsa-lugano",
+        "de": "bediener-von-baumaschinen-pemsa-lugano",
+        "fr": "operateur-de-machines-de-construction-pemsa-lugano"
       },
       "id": "pemsa-ec7e29112576",
       "salaryMin": 61000,
@@ -2782,7 +2838,21 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatore-di-macchine-da-cantiere-pemsa-lugano"
+        ],
+        "de": [
+          "operatore-di-macchine-da-cantiere-pemsa-lugano"
+        ],
+        "fr": [
+          "operatore-di-macchine-da-cantiere-pemsa-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "operatore-di-macchine-da-cantiere-pemsa-lugano"
+      ]
     },
     {
       "title": "Operatore di macchine da cantiere",
@@ -2889,9 +2959,9 @@
       },
       "slugByLocale": {
         "it": "pittore-gessatore-pemsa-lugano",
-        "en": "pittore-gessatore-pemsa-lugano",
-        "de": "pittore-gessatore-pemsa-lugano",
-        "fr": "pittore-gessatore-pemsa-lugano"
+        "en": "painter-gessator-pemsa-lugano",
+        "de": "maler-gessator-pemsa-lugano",
+        "fr": "peintre-gessateur-pemsa-lugano"
       },
       "id": "pemsa-4737e0ffae58",
       "salaryMin": 61000,
@@ -2914,7 +2984,21 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "pittore-gessatore-pemsa-lugano"
+        ],
+        "de": [
+          "pittore-gessatore-pemsa-lugano"
+        ],
+        "fr": [
+          "pittore-gessatore-pemsa-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "pittore-gessatore-pemsa-lugano"
+      ]
     },
     {
       "title": "Pittore/Gessatore",
@@ -3021,9 +3105,9 @@
       },
       "slugByLocale": {
         "it": "copritetto-pemsa-lugano",
-        "en": "copritetto-pemsa-lugano",
-        "de": "copritetto-pemsa-lugano",
-        "fr": "copritetto-pemsa-lugano"
+        "en": "cover-pemsa-lugano",
+        "de": "abdeckung-pemsa-lugano",
+        "fr": "couverture-pemsa-lugano"
       },
       "id": "pemsa-bc61303f9e71",
       "needsRetranslation": true,
@@ -3047,7 +3131,21 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "copritetto-pemsa-lugano"
+        ],
+        "de": [
+          "copritetto-pemsa-lugano"
+        ],
+        "fr": [
+          "copritetto-pemsa-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "copritetto-pemsa-lugano"
+      ]
     },
     {
       "title": "Copritetto",
@@ -3220,9 +3318,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-pemsa-pambio-noranco",
-        "en": "idraulico-pemsa-pambio-noranco",
-        "de": "idraulico-pemsa-pambio-noranco",
-        "fr": "idraulico-pemsa-pambio-noranco"
+        "en": "idraulation-pemsa-pambio-noranco",
+        "de": "idraulierung-pemsa-pambio-noranco",
+        "fr": "idraulement-pemsa-pambio-noranco"
       },
       "id": "pemsa-b5799ed5e0bb",
       "needsRetranslation": true,
@@ -3246,7 +3344,21 @@
       "streetAddress": "Pambio-Noranco",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-pemsa-pambio-noranco"
+        ],
+        "de": [
+          "idraulico-pemsa-pambio-noranco"
+        ],
+        "fr": [
+          "idraulico-pemsa-pambio-noranco"
+        ]
+      },
+      "previousSlugs": [
+        "idraulico-pemsa-pambio-noranco"
+      ]
     },
     {
       "title": "IDRAULICO",
@@ -3287,9 +3399,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-pemsa-bioggio",
-        "en": "idraulico-pemsa-bioggio",
-        "de": "idraulico-pemsa-bioggio",
-        "fr": "idraulico-pemsa-bioggio"
+        "en": "idraulation-pemsa-bioggio",
+        "de": "idraulierung-pemsa-bioggio",
+        "fr": "idraulement-pemsa-bioggio"
       },
       "id": "pemsa-ce613ac4879b",
       "needsRetranslation": true,
@@ -3313,7 +3425,21 @@
       "streetAddress": "Bioggio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-pemsa-bioggio"
+        ],
+        "de": [
+          "idraulico-pemsa-bioggio"
+        ],
+        "fr": [
+          "idraulico-pemsa-bioggio"
+        ]
+      },
+      "previousSlugs": [
+        "idraulico-pemsa-bioggio"
+      ]
     },
     {
       "title": "IDRAULICO",
@@ -3354,9 +3480,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-pemsa-taverne",
-        "en": "idraulico-pemsa-taverne",
-        "de": "idraulico-pemsa-taverne",
-        "fr": "idraulico-pemsa-taverne"
+        "en": "idraulation-pemsa-taverne",
+        "de": "idraulierung-pemsa-taverne",
+        "fr": "idraulement-pemsa-taverne"
       },
       "id": "pemsa-0dcf325dff64",
       "salaryMin": 58000,
@@ -3379,7 +3505,21 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-pemsa-taverne"
+        ],
+        "de": [
+          "idraulico-pemsa-taverne"
+        ],
+        "fr": [
+          "idraulico-pemsa-taverne"
+        ]
+      },
+      "previousSlugs": [
+        "idraulico-pemsa-taverne"
+      ]
     },
     {
       "title": "Idraulico con AFC Impianti Riscaldamento e/o Sanitari",
@@ -7437,9 +7577,9 @@
       },
       "slugByLocale": {
         "it": "montatore-di-ponteggi-pemsa-lugano",
-        "en": "montatore-di-ponteggi-pemsa-lugano",
-        "de": "montatore-di-ponteggi-pemsa-lugano",
-        "fr": "montatore-di-ponteggi-pemsa-lugano"
+        "en": "bridge-fitting-pemsa-lugano",
+        "de": "bruckenbeschlag-pemsa-lugano",
+        "fr": "montage-des-ponts-pemsa-lugano"
       },
       "id": "pemsa-cd20f8102718",
       "salaryMin": 58000,
@@ -7461,7 +7601,21 @@
       "crawledAtSource": "slice-writer",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugsByLocale": {
+        "en": [
+          "montatore-di-ponteggi-pemsa-lugano"
+        ],
+        "de": [
+          "montatore-di-ponteggi-pemsa-lugano"
+        ],
+        "fr": [
+          "montatore-di-ponteggi-pemsa-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "montatore-di-ponteggi-pemsa-lugano"
+      ]
     },
     {
       "title": "Falegname/a di officina (M/F/D) – Realizzazione di infissi su misura",

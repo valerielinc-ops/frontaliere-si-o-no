@@ -925,11 +925,11 @@
     },
     {
       "id": "etat-de-vaud-6196",
-      "slug": "juriste-etat-de-vaud-epalinges",
+      "slug": "giurista-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
       "slugByLocale": {
         "fr": "juriste-etat-de-vaud-epalinges",
-        "it": "juriste-etat-de-vaud-epalinges",
-        "en": "juriste-etat-de-vaud-epalinges",
+        "it": "giurista-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
+        "en": "legal-professional-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
         "de": "juriste-etat-de-vaud-epalinges"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
@@ -992,7 +992,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T15:12:56.804Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-05T11:22:25.780Z"
+      "firstSeenAt": "2026-07-05T11:22:25.780Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juriste-etat-de-vaud-epalinges"
+        ],
+        "en": [
+          "juriste-etat-de-vaud-epalinges"
+        ]
+      },
+      "previousSlugs": [
+        "juriste-etat-de-vaud-epalinges"
+      ]
     },
     {
       "id": "etat-de-vaud-6205",
@@ -2324,10 +2335,10 @@
     },
     {
       "id": "etat-de-vaud-6224",
-      "slug": "curateur-trice-professionnel-le-etat-de-vaud-lausanne",
+      "slug": "curatore-trice-professionale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
         "fr": "curateur-trice-professionnel-le-etat-de-vaud-lausanne",
-        "it": "curateur-trice-professionnel-le-etat-de-vaud-lausanne",
+        "it": "curatore-trice-professionale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "curateur-trice-professionnel-le-etat-de-vaud-lausanne",
         "de": "curateur-trice-professionnel-le-etat-de-vaud-lausanne"
       },
@@ -2391,7 +2402,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T15:12:48.458Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-05T11:43:25.035Z"
+      "firstSeenAt": "2026-07-05T11:43:25.035Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "curateur-trice-professionnel-le-etat-de-vaud-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "curateur-trice-professionnel-le-etat-de-vaud-lausanne"
+      ]
     },
     {
       "id": "etat-de-vaud-6212",
@@ -2765,8 +2784,8 @@
       "slugByLocale": {
         "fr": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne",
         "it": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne",
-        "de": "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
+        "en": "specialized-case-manager-judicial-field-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "sachbearbeiter-in-fur-spezialfalle-bereich-justiz-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -2814,6 +2833,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
+        ],
+        "en": [
+          "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
+        ],
+        "de": [
           "gestionnaire-de-dossiers-specialises-domaine-judiciaire-etat-de-vaud-lausanne"
         ]
       },

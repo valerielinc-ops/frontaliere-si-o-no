@@ -6021,12 +6021,12 @@
     },
     {
       "id": "kanton-basel-landschaft-fb96fa358907",
-      "slug": "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein",
+      "slug": "addetta-alle-pulizie-addetto-alle-pulizie-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein",
       "slugByLocale": {
         "de": "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein",
-        "it": "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein",
-        "en": "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein",
-        "fr": "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
+        "it": "addetta-alle-pulizie-addetto-alle-pulizie-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein",
+        "en": "cleaner-at-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein",
+        "fr": "agent-e-d-entretien-du-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6088,7 +6088,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-01T14:55:23.053Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-01T00:32:18.903Z"
+      "firstSeenAt": "2026-09-01T00:32:18.903Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
+        ],
+        "en": [
+          "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
+        ],
+        "fr": [
+          "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
+        ]
+      },
+      "previousSlugs": [
+        "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
+      ]
     },
     {
       "id": "kanton-basel-landschaft-2259ba3e1e6e",

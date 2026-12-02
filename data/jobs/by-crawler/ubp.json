@@ -4373,12 +4373,12 @@
     },
     {
       "id": "ubp-c89226c90b33",
-      "slug": "investment-advisor-brazil-ubp-ch",
+      "slug": "investment-consulente-brazil-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "en": "investment-advisor-brazil-ubp-ch",
-        "it": "investment-advisor-brazil-ubp-ch",
-        "de": "investment-advisor-brazil-ubp-ch",
-        "fr": "investment-advisor-brazil-ubp-ch"
+        "it": "investment-consulente-brazil-union-bancaire-privee-geneva-switzerland",
+        "de": "investment-berater-brazil-union-bancaire-privee-geneva-switzerland",
+        "fr": "investment-conseiller-brazil-union-bancaire-privee-geneva-switzerland"
       },
       "company": "Union Bancaire Privée",
       "companyKey": "ubp",
@@ -4441,7 +4441,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:56:06.298Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:06.298Z"
+      "firstSeenAt": "2026-12-02T14:56:06.298Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "investment-advisor-brazil-ubp-ch"
+        ],
+        "de": [
+          "investment-advisor-brazil-ubp-ch"
+        ],
+        "fr": [
+          "investment-advisor-brazil-ubp-ch"
+        ]
+      },
+      "previousSlugs": [
+        "investment-advisor-brazil-ubp-ch"
+      ]
     },
     {
       "id": "ubp-6baaed7dd977",

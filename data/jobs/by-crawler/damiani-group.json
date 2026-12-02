@@ -43,7 +43,7 @@
       "slugByLocale": {
         "it": "executive-assistant-damiani-group-mendrisio",
         "en": "executive-assistant-damiani-group-mendrisio",
-        "de": "executive-assistant-damiani-group-mendrisio",
+        "de": "executive-assistent-damiani-group-mendrisio",
         "fr": "executive-assistant-damiani-group-mendrisio"
       },
       "id": "damiani-group-2ac1315a0fa2",
@@ -68,7 +68,15 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:43.566Z"
+      "firstSeenAt": "2026-12-02T14:53:43.566Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "executive-assistant-damiani-group-mendrisio"
+        ]
+      },
+      "previousSlugs": [
+        "executive-assistant-damiani-group-mendrisio"
+      ]
     },
     {
       "title": "Graphic Designer - Freelance",

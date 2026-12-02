@@ -470,8 +470,8 @@
       "slugByLocale": {
         "en": "senior-quality-specialist-comparator-thermo-fisher-scientific-ch",
         "it": "senior-quality-specialist-comparator-thermo-fisher-scientific-ch",
-        "de": "senior-quality-specialist-comparator-thermo-fisher-scientific-ch",
-        "fr": "senior-quality-specialist-comparator-thermo-fisher-scientific-ch"
+        "de": "senior-qualitat-spezialist-comparator-thermo-fisher-scientific-schweiz-ag-allschwil-switzerland",
+        "fr": "senior-qualite-specialiste-comparator-thermo-fisher-scientific-schweiz-ag-allschwil-switzerland"
       },
       "company": "Thermo Fisher Scientific (Schweiz) AG",
       "companyKey": "thermo-fisher-scientific",
@@ -534,7 +534,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T15:00:40.132Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:40.132Z"
+      "firstSeenAt": "2026-12-02T15:00:40.132Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-quality-specialist-comparator-thermo-fisher-scientific-ch"
+        ],
+        "fr": [
+          "senior-quality-specialist-comparator-thermo-fisher-scientific-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-quality-specialist-comparator-thermo-fisher-scientific-ch"
+      ]
     },
     {
       "id": "thermo-fisher-scientific-41d77605844a",

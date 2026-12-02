@@ -2156,12 +2156,12 @@
     },
     {
       "id": "audemars-piguet-29b0ec092463",
-      "slug": "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland",
+      "slug": "stagiaire-servizio-clienti-excellence-audemars-piguet-le-brassus-vd-switzerland",
       "slugByLocale": {
         "fr": "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland",
-        "it": "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland",
+        "it": "stagiaire-servizio-clienti-excellence-audemars-piguet-le-brassus-vd-switzerland",
         "en": "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland",
-        "de": "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland"
+        "de": "stagiaire-kundendienst-excellence-audemars-piguet-le-brassus-vd-switzerland"
       },
       "company": "Audemars Piguet",
       "companyKey": "audemars-piguet",
@@ -2225,7 +2225,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:59:53.316Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:53.316Z"
+      "firstSeenAt": "2026-12-02T14:59:53.316Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland"
+        ],
+        "de": [
+          "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland"
+      ]
     },
     {
       "id": "audemars-piguet-88f2dfa3f9d6",
@@ -2302,10 +2313,10 @@
     },
     {
       "id": "audemars-piguet-fa7aafafc411",
-      "slug": "chef-fe-de-projet-developpement-audemars-piguet-le-locle-ne-switzerland",
+      "slug": "responsabile-del-progetto-di-sviluppo-audemars-piguet-le-locle-ne-switzerland",
       "slugByLocale": {
         "fr": "chef-fe-de-projet-developpement-audemars-piguet-le-locle-ne-switzerland",
-        "it": "chef-fe-de-projet-developpement-audemars-piguet-le-locle-ne-switzerland",
+        "it": "responsabile-del-progetto-di-sviluppo-audemars-piguet-le-locle-ne-switzerland",
         "en": "chef-fe-de-projet-developpement-audemars-piguet-le-locle-ne-switzerland",
         "de": "chef-fe-de-projet-developpement-audemars-piguet-le-locle-ne-switzerland"
       },
@@ -2370,14 +2381,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:59:53.281Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-10T07:54:34.960Z"
+      "firstSeenAt": "2026-06-10T07:54:34.960Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-developpement-audemars-piguet-le-locle-ne-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-projet-developpement-audemars-piguet-le-locle-ne-switzerland"
+      ]
     },
     {
       "id": "audemars-piguet-bd30505299ff",
-      "slug": "stagiaire-simulation-des-chocs-audemars-piguet-le-locle-ne-switzerland",
+      "slug": "tirocinante-in-simulazione-degli-urti-audemars-piguet-le-locle-ne-switzerland",
       "slugByLocale": {
         "fr": "stagiaire-simulation-des-chocs-audemars-piguet-le-locle-ne-switzerland",
-        "it": "stagiaire-simulation-des-chocs-audemars-piguet-le-locle-ne-switzerland",
+        "it": "tirocinante-in-simulazione-degli-urti-audemars-piguet-le-locle-ne-switzerland",
         "en": "stagiaire-simulation-des-chocs-audemars-piguet-le-locle-ne-switzerland",
         "de": "stagiaire-simulation-des-chocs-audemars-piguet-le-locle-ne-switzerland"
       },
@@ -2442,7 +2461,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:59:53.265Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-08T21:29:27.813Z"
+      "firstSeenAt": "2026-10-08T21:29:27.813Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-simulation-des-chocs-audemars-piguet-le-locle-ne-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "stagiaire-simulation-des-chocs-audemars-piguet-le-locle-ne-switzerland"
+      ]
     },
     {
       "id": "audemars-piguet-0043c51bca89",

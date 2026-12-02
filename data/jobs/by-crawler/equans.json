@@ -9789,8 +9789,8 @@
       "slugByLocale": {
         "de": "servicetechniker-in-kalte-kaltesystem-monteur-in-equans-luzern",
         "it": "servicetechniker-in-kalte-kaltesystem-monteur-in-equans-switzerland-luzern",
-        "en": "servicetechniker-in-kalte-kaltesystem-monteur-in-equans-luzern",
-        "fr": "servicetechniker-in-kalte-kaltesystem-monteur-in-equans-luzern"
+        "en": "service-technician-refrigeration-refrigeration-systems-installer-equans-switzerland-luzern",
+        "fr": "technicien-ne-de-service-en-froid-monteur-euse-en-systemes-frigorifiques-equans-switzerland-luzern"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -9839,6 +9839,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-in-kalte-kaltesystem-monteur-in-equans-luzern"
+        ],
+        "en": [
+          "servicetechniker-in-kalte-kaltesystem-monteur-in-equans-luzern"
+        ],
+        "fr": [
           "servicetechniker-in-kalte-kaltesystem-monteur-in-equans-luzern"
         ]
       },
@@ -10168,10 +10174,10 @@
     },
     {
       "id": "equans-5b1a8ae0d00a",
-      "slug": "hauswart-in-schwerpunkt-unterhalt-amp-reinigung-equans-zug",
+      "slug": "custode-con-focus-su-manutenzione-e-pulizia-equans-switzerland-zug",
       "slugByLocale": {
         "de": "hauswart-in-schwerpunkt-unterhalt-amp-reinigung-equans-zug",
-        "it": "hauswart-in-schwerpunkt-unterhalt-amp-reinigung-equans-zug",
+        "it": "custode-con-focus-su-manutenzione-e-pulizia-equans-switzerland-zug",
         "en": "hauswart-in-schwerpunkt-unterhalt-amp-reinigung-equans-zug",
         "fr": "hauswart-in-schwerpunkt-unterhalt-amp-reinigung-equans-zug"
       },
@@ -10236,7 +10242,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:57:35.892Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-21T21:38:36.043Z"
+      "firstSeenAt": "2026-08-21T21:38:36.043Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hauswart-in-schwerpunkt-unterhalt-amp-reinigung-equans-zug"
+        ]
+      },
+      "previousSlugs": [
+        "hauswart-in-schwerpunkt-unterhalt-amp-reinigung-equans-zug"
+      ]
     },
     {
       "id": "equans-5c46ca916291",
@@ -10629,10 +10643,10 @@
     },
     {
       "id": "equans-9bea24253afd",
-      "slug": "technische-r-hauswart-in-equans-kloten",
+      "slug": "tecnico-a-manutentore-trice-equans-switzerland-kloten",
       "slugByLocale": {
         "de": "technische-r-hauswart-in-equans-kloten",
-        "it": "technische-r-hauswart-in-equans-kloten",
+        "it": "tecnico-a-manutentore-trice-equans-switzerland-kloten",
         "en": "technische-r-hauswart-in-equans-kloten",
         "fr": "technische-r-hauswart-in-equans-kloten"
       },
@@ -10708,7 +10722,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T14:57:35.877Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T21:26:50.493Z"
+      "firstSeenAt": "2026-10-05T21:26:50.493Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-r-hauswart-in-equans-kloten"
+        ]
+      },
+      "previousSlugs": [
+        "technische-r-hauswart-in-equans-kloten"
+      ]
     },
     {
       "id": "equans-4e3e6359fe13",

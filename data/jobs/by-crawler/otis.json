@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "servicetechniker-m-w-d-otis-belp",
         "it": "servicetechniker-m-w-d-otis-sa-belp",
-        "en": "servicetechniker-m-w-d-otis-belp",
-        "fr": "servicetechniker-m-w-d-otis-belp"
+        "en": "service-technician-m-f-d-otis-sa-belp",
+        "fr": "technicien-de-maintenance-h-f-d-otis-sa-belp"
       },
       "company": "Otis SA",
       "companyKey": "otis-sa",
@@ -55,6 +55,12 @@
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-m-w-d-otis-belp"
+        ],
+        "en": [
+          "servicetechniker-m-w-d-otis-belp"
+        ],
+        "fr": [
+          "servicetechniker-m-w-d-otis-belp"
         ]
       },
       "previousSlugs": [
@@ -82,12 +88,12 @@
     },
     {
       "id": "otis-f8b630119553",
-      "slug": "technicien-de-service-otis-romanel-sur-lausanne",
+      "slug": "tecnico-di-assistenza-otis-sa-romanel-sur-lausanne",
       "slugByLocale": {
         "fr": "technicien-de-service-otis-romanel-sur-lausanne",
-        "it": "technicien-de-service-otis-romanel-sur-lausanne",
-        "en": "technicien-de-service-otis-romanel-sur-lausanne",
-        "de": "technicien-de-service-otis-romanel-sur-lausanne"
+        "it": "tecnico-di-assistenza-otis-sa-romanel-sur-lausanne",
+        "en": "service-technician-otis-sa-romanel-sur-lausanne",
+        "de": "servicetechniker-otis-sa-romanel-sur-lausanne"
       },
       "company": "Otis SA",
       "companyKey": "otis-sa",
@@ -147,7 +153,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T15:39:05.643Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:39:05.643Z"
+      "firstSeenAt": "2026-12-02T15:39:05.643Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-service-otis-romanel-sur-lausanne"
+        ],
+        "en": [
+          "technicien-de-service-otis-romanel-sur-lausanne"
+        ],
+        "de": [
+          "technicien-de-service-otis-romanel-sur-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-de-service-otis-romanel-sur-lausanne"
+      ]
     },
     {
       "id": "otis-5164b63732fb",

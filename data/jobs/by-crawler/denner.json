@@ -22789,7 +22789,7 @@
     },
     {
       "id": "denner-34d4f822cfa6",
-      "slug": "verkaufer-in-denner-schiers",
+      "slug": "addetto-a-alle-vendite-denner-schiers",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -22798,9 +22798,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-schiers",
-        "en": "verkaufer-in-denner-schiers",
-        "fr": "verkaufer-in-denner-schiers"
+        "it": "addetto-a-alle-vendite-denner-schiers",
+        "en": "salesperson-denner-schiers",
+        "fr": "vendeur-euse-denner-schiers"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -22857,12 +22857,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-5"
+          "verkaufer-in-denner-5",
+          "verkaufer-in-denner-schiers"
+        ],
+        "en": [
+          "verkaufer-in-denner-schiers"
+        ],
+        "fr": [
+          "verkaufer-in-denner-schiers"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
-        "verkaufer-in-denner-5"
+        "verkaufer-in-denner-5",
+        "verkaufer-in-denner-schiers"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -22884,7 +22892,7 @@
     },
     {
       "id": "denner-a3ce1d76fc6c",
-      "slug": "assistent-in-filialleitung-denner-6",
+      "slug": "assistente-alla-direzione-della-filiale-denner-schiers",
       "titleByLocale": {
         "de": "Assistent*in Filialleitung",
         "it": "Assistente alla direzione della filiale",
@@ -22893,9 +22901,9 @@
       },
       "slugByLocale": {
         "de": "assistent-in-filialleitung-denner",
-        "it": "assistent-in-filialleitung-denner-6",
-        "en": "assistent-in-filialleitung-denner-6",
-        "fr": "assistent-in-filialleitung-denner-6"
+        "it": "assistente-alla-direzione-della-filiale-denner-schiers",
+        "en": "assistant-branch-manager-denner-schiers",
+        "fr": "assistant-e-de-direction-de-succursale-denner-schiers"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -22968,16 +22976,24 @@
       "firstSeenAt": "2026-08-31T17:40:35.590Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-6"
+        ],
+        "en": [
+          "assistent-in-filialleitung-denner-6"
+        ],
+        "fr": [
+          "assistent-in-filialleitung-denner-6"
         ]
       },
       "previousSlugs": [
-        "assistent-in-filialleitung-denner"
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-6"
       ]
     },
     {
       "id": "denner-f33f4f1f7970",
-      "slug": "stv-filialleiter-in-denner-jona",
+      "slug": "vice-responsabile-di-filiale-denner-jona",
       "titleByLocale": {
         "de": "Stv. Filialleiter*in",
         "it": "Vice responsabile di filiale",
@@ -22986,9 +23002,9 @@
       },
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner",
-        "it": "stv-filialleiter-in-denner-jona",
-        "en": "stv-filialleiter-in-denner-jona",
-        "fr": "stv-filialleiter-in-denner-jona"
+        "it": "vice-responsabile-di-filiale-denner-jona",
+        "en": "deputy-branch-manager-denner-jona",
+        "fr": "responsable-adjoint-e-de-succursale-denner-jona"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -23045,12 +23061,20 @@
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-4"
+          "stv-filialleiter-in-denner-4",
+          "stv-filialleiter-in-denner-jona"
+        ],
+        "en": [
+          "stv-filialleiter-in-denner-jona"
+        ],
+        "fr": [
+          "stv-filialleiter-in-denner-jona"
         ]
       },
       "previousSlugs": [
         "stv-filialleiter-in-denner",
-        "stv-filialleiter-in-denner-4"
+        "stv-filialleiter-in-denner-4",
+        "stv-filialleiter-in-denner-jona"
       ],
       "salaryMin": 59000,
       "salaryMax": 90500,
@@ -23072,7 +23096,7 @@
     },
     {
       "id": "denner-3c38ca926ade",
-      "slug": "assistent-in-filialleitung-denner-7",
+      "slug": "assistente-alla-direzione-della-filiale-denner-st-margrethen",
       "titleByLocale": {
         "de": "Assistent*in Filialleitung",
         "it": "Assistente alla direzione della filiale",
@@ -23081,9 +23105,9 @@
       },
       "slugByLocale": {
         "de": "assistent-in-filialleitung-denner",
-        "it": "assistent-in-filialleitung-denner-7",
-        "en": "assistent-in-filialleitung-denner-7",
-        "fr": "assistent-in-filialleitung-denner-7"
+        "it": "assistente-alla-direzione-della-filiale-denner-st-margrethen",
+        "en": "assistant-branch-manager-denner-st-margrethen",
+        "fr": "assistant-e-de-direction-de-succursale-denner-st-margrethen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -23156,11 +23180,19 @@
       "firstSeenAt": "2026-08-31T17:40:35.590Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-7"
+        ],
+        "en": [
+          "assistent-in-filialleitung-denner-7"
+        ],
+        "fr": [
+          "assistent-in-filialleitung-denner-7"
         ]
       },
       "previousSlugs": [
-        "assistent-in-filialleitung-denner"
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-7"
       ]
     },
     {
@@ -25621,7 +25653,7 @@
     },
     {
       "id": "denner-ba7eb0fc1f52",
-      "slug": "stv-filialleiter-in-denner-schaffhausen",
+      "slug": "vice-responsabile-di-filiale-denner-schaffhausen",
       "titleByLocale": {
         "de": "Stv. Filialleiter*in",
         "it": "Vice responsabile di filiale",
@@ -25630,9 +25662,9 @@
       },
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner",
-        "it": "stv-filialleiter-in-denner-schaffhausen",
-        "en": "stv-filialleiter-in-denner-schaffhausen",
-        "fr": "stv-filialleiter-in-denner-schaffhausen"
+        "it": "vice-responsabile-di-filiale-denner-schaffhausen",
+        "en": "deputy-branch-manager-denner-schaffhausen",
+        "fr": "responsable-adjoint-e-de-succursale-denner-schaffhausen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -25689,12 +25721,20 @@
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-5"
+          "stv-filialleiter-in-denner-5",
+          "stv-filialleiter-in-denner-schaffhausen"
+        ],
+        "en": [
+          "stv-filialleiter-in-denner-schaffhausen"
+        ],
+        "fr": [
+          "stv-filialleiter-in-denner-schaffhausen"
         ]
       },
       "previousSlugs": [
         "stv-filialleiter-in-denner",
-        "stv-filialleiter-in-denner-5"
+        "stv-filialleiter-in-denner-5",
+        "stv-filialleiter-in-denner-schaffhausen"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -25716,7 +25756,7 @@
     },
     {
       "id": "denner-7e152197fcae",
-      "slug": "verkaufer-in-im-stundenlohn-denner-pieterlen",
+      "slug": "venditore-venditrice-retribuito-a-a-ore-denner-pieterlen",
       "titleByLocale": {
         "de": "Verkäufer*in im Stundenlohn",
         "it": "Venditore/venditrice retribuito/a a ore",
@@ -25725,9 +25765,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-im-stundenlohn-denner",
-        "it": "verkaufer-in-im-stundenlohn-denner-pieterlen",
-        "en": "verkaufer-in-im-stundenlohn-denner-pieterlen",
-        "fr": "verkaufer-in-im-stundenlohn-denner-pieterlen"
+        "it": "venditore-venditrice-retribuito-a-a-ore-denner-pieterlen",
+        "en": "hourly-paid-salesperson-denner-pieterlen",
+        "fr": "vendeur-euse-paye-e-a-l-heure-denner-pieterlen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -25784,12 +25824,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
-          "verkaufer-in-im-stundenlohn-denner-5"
+          "verkaufer-in-im-stundenlohn-denner-5",
+          "verkaufer-in-im-stundenlohn-denner-pieterlen"
+        ],
+        "en": [
+          "verkaufer-in-im-stundenlohn-denner-pieterlen"
+        ],
+        "fr": [
+          "verkaufer-in-im-stundenlohn-denner-pieterlen"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-im-stundenlohn-denner",
-        "verkaufer-in-im-stundenlohn-denner-5"
+        "verkaufer-in-im-stundenlohn-denner-5",
+        "verkaufer-in-im-stundenlohn-denner-pieterlen"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -25811,7 +25859,7 @@
     },
     {
       "id": "denner-e8855c3f1cd0",
-      "slug": "verkaufer-in-im-stundenlohn-denner-sissach",
+      "slug": "venditore-venditrice-retribuito-a-a-ore-denner-sissach",
       "titleByLocale": {
         "de": "Verkäufer*in im Stundenlohn",
         "it": "Venditore/venditrice retribuito/a a ore",
@@ -25820,9 +25868,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-im-stundenlohn-denner",
-        "it": "verkaufer-in-im-stundenlohn-denner-sissach",
-        "en": "verkaufer-in-im-stundenlohn-denner-sissach",
-        "fr": "verkaufer-in-im-stundenlohn-denner-sissach"
+        "it": "venditore-venditrice-retribuito-a-a-ore-denner-sissach",
+        "en": "hourly-paid-salesperson-denner-sissach",
+        "fr": "vendeur-euse-paye-e-a-l-heure-denner-sissach"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -25879,12 +25927,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-im-stundenlohn-denner",
-          "verkaufer-in-im-stundenlohn-denner-6"
+          "verkaufer-in-im-stundenlohn-denner-6",
+          "verkaufer-in-im-stundenlohn-denner-sissach"
+        ],
+        "en": [
+          "verkaufer-in-im-stundenlohn-denner-sissach"
+        ],
+        "fr": [
+          "verkaufer-in-im-stundenlohn-denner-sissach"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-im-stundenlohn-denner",
-        "verkaufer-in-im-stundenlohn-denner-6"
+        "verkaufer-in-im-stundenlohn-denner-6",
+        "verkaufer-in-im-stundenlohn-denner-sissach"
       ],
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -25906,7 +25962,7 @@
     },
     {
       "id": "denner-56906607bdfa",
-      "slug": "stv-filialleiter-in-denner-langnau-i-e",
+      "slug": "vice-responsabile-di-filiale-denner-langnau-i",
       "titleByLocale": {
         "de": "Stv. Filialleiter*in",
         "it": "Vice responsabile di filiale",
@@ -25915,9 +25971,9 @@
       },
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner-l4ubqk",
-        "it": "stv-filialleiter-in-denner-langnau-i-e",
-        "en": "stv-filialleiter-in-denner-langnau-i-e",
-        "fr": "stv-filialleiter-in-denner-langnau-i-e"
+        "it": "vice-responsabile-di-filiale-denner-langnau-i",
+        "en": "deputy-branch-manager-denner-langnau-i",
+        "fr": "responsable-adjoint-e-de-succursale-denner-langnau-i"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -25974,15 +26030,23 @@
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-6"
+          "stv-filialleiter-in-denner-6",
+          "stv-filialleiter-in-denner-langnau-i-e"
         ],
         "de": [
           "stv-filialleiter-in-denner"
+        ],
+        "en": [
+          "stv-filialleiter-in-denner-langnau-i-e"
+        ],
+        "fr": [
+          "stv-filialleiter-in-denner-langnau-i-e"
         ]
       },
       "previousSlugs": [
         "stv-filialleiter-in-denner",
-        "stv-filialleiter-in-denner-6"
+        "stv-filialleiter-in-denner-6",
+        "stv-filialleiter-in-denner-langnau-i-e"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -26004,7 +26068,7 @@
     },
     {
       "id": "denner-9ac169cc2a01",
-      "slug": "filialleiter-in-in-ausbildung-denner-langnau-i-e",
+      "slug": "responsabile-di-filiale-in-formazione-denner-langnau-i",
       "titleByLocale": {
         "de": "Filialleiter*in in Ausbildung",
         "it": "Responsabile di filiale in formazione",
@@ -26013,9 +26077,9 @@
       },
       "slugByLocale": {
         "de": "filialleiter-in-in-ausbildung-denner",
-        "it": "filialleiter-in-in-ausbildung-denner-langnau-i-e",
-        "en": "filialleiter-in-in-ausbildung-denner-langnau-i-e",
-        "fr": "filialleiter-in-in-ausbildung-denner-langnau-i-e"
+        "it": "responsabile-di-filiale-in-formazione-denner-langnau-i",
+        "en": "branch-manager-in-training-denner-langnau-i",
+        "fr": "responsable-de-succursale-en-formation-denner-langnau-i"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26072,12 +26136,20 @@
       "previousSlugsByLocale": {
         "it": [
           "filialleiter-in-in-ausbildung-denner",
-          "filialleiter-in-in-ausbildung-denner-2"
+          "filialleiter-in-in-ausbildung-denner-2",
+          "filialleiter-in-in-ausbildung-denner-langnau-i-e"
+        ],
+        "en": [
+          "filialleiter-in-in-ausbildung-denner-langnau-i-e"
+        ],
+        "fr": [
+          "filialleiter-in-in-ausbildung-denner-langnau-i-e"
         ]
       },
       "previousSlugs": [
         "filialleiter-in-in-ausbildung-denner",
-        "filialleiter-in-in-ausbildung-denner-2"
+        "filialleiter-in-in-ausbildung-denner-2",
+        "filialleiter-in-in-ausbildung-denner-langnau-i-e"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -26099,7 +26171,7 @@
     },
     {
       "id": "denner-080a2bebac5a",
-      "slug": "assistent-in-filialleitung-denner-8",
+      "slug": "assistente-alla-direzione-della-filiale-denner-glattbrugg",
       "titleByLocale": {
         "de": "Assistent*in Filialleitung",
         "it": "Assistente alla direzione della filiale",
@@ -26108,9 +26180,9 @@
       },
       "slugByLocale": {
         "de": "assistent-in-filialleitung-denner",
-        "it": "assistent-in-filialleitung-denner-8",
-        "en": "assistent-in-filialleitung-denner-8",
-        "fr": "assistent-in-filialleitung-denner-8"
+        "it": "assistente-alla-direzione-della-filiale-denner-glattbrugg",
+        "en": "assistant-branch-manager-denner-glattbrugg",
+        "fr": "assistant-e-de-direction-de-succursale-denner-glattbrugg"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26183,16 +26255,24 @@
       "firstSeenAt": "2026-08-31T17:40:35.590Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-8"
+        ],
+        "en": [
+          "assistent-in-filialleitung-denner-8"
+        ],
+        "fr": [
+          "assistent-in-filialleitung-denner-8"
         ]
       },
       "previousSlugs": [
-        "assistent-in-filialleitung-denner"
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-8"
       ]
     },
     {
       "id": "denner-9f9ec90be54d",
-      "slug": "verkaufer-in-denner-zurich-d4b444ff79",
+      "slug": "addetto-a-alle-vendite-denner-zurich",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -26201,9 +26281,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-zurich-d4b444ff79",
-        "en": "verkaufer-in-denner-zurich",
-        "fr": "verkaufer-in-denner-zurich"
+        "it": "addetto-a-alle-vendite-denner-zurich",
+        "en": "salesperson-denner-zurich",
+        "fr": "vendeur-euse-denner-zurich"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26261,13 +26341,21 @@
         "it": [
           "verkaufer-in-denner",
           "verkaufer-in-denner-6",
+          "verkaufer-in-denner-zurich",
+          "verkaufer-in-denner-zurich-d4b444ff79"
+        ],
+        "en": [
+          "verkaufer-in-denner-zurich"
+        ],
+        "fr": [
           "verkaufer-in-denner-zurich"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
         "verkaufer-in-denner-6",
-        "verkaufer-in-denner-zurich"
+        "verkaufer-in-denner-zurich",
+        "verkaufer-in-denner-zurich-d4b444ff79"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -26289,7 +26377,7 @@
     },
     {
       "id": "denner-c679d1d06324",
-      "slug": "stv-filialleiter-in-denner-zurich-86f15f73cb",
+      "slug": "vice-responsabile-di-filiale-denner-zurich",
       "titleByLocale": {
         "de": "Stv. Filialleiter*in",
         "it": "Vice responsabile di filiale",
@@ -26298,7 +26386,7 @@
       },
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner",
-        "it": "stv-filialleiter-in-denner-zurich-86f15f73cb",
+        "it": "vice-responsabile-di-filiale-denner-zurich",
         "en": "stv-filialleiter-in-denner-zurich",
         "fr": "stv-filialleiter-in-denner-zurich"
       },
@@ -26358,13 +26446,15 @@
         "it": [
           "stv-filialleiter-in-denner",
           "stv-filialleiter-in-denner-7",
-          "stv-filialleiter-in-denner-zurich"
+          "stv-filialleiter-in-denner-zurich",
+          "stv-filialleiter-in-denner-zurich-86f15f73cb"
         ]
       },
       "previousSlugs": [
         "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-7",
-        "stv-filialleiter-in-denner-zurich"
+        "stv-filialleiter-in-denner-zurich",
+        "stv-filialleiter-in-denner-zurich-86f15f73cb"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -26386,7 +26476,7 @@
     },
     {
       "id": "denner-2c5d28e268f0",
-      "slug": "verkaufer-in-denner-zurich-17e5be02da",
+      "slug": "addetto-a-alle-vendite-denner-zurich-2e571b",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -26395,9 +26485,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-zurich-17e5be02da",
-        "en": "verkaufer-in-denner-zurich",
-        "fr": "verkaufer-in-denner-zurich"
+        "it": "addetto-a-alle-vendite-denner-zurich-2e571b",
+        "en": "salesperson-denner-zurich-2e571b",
+        "fr": "vendeur-euse-denner-zurich-2e571b"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -26455,13 +26545,21 @@
         "it": [
           "verkaufer-in-denner",
           "verkaufer-in-denner-7",
+          "verkaufer-in-denner-zurich",
+          "verkaufer-in-denner-zurich-17e5be02da"
+        ],
+        "en": [
+          "verkaufer-in-denner-zurich"
+        ],
+        "fr": [
           "verkaufer-in-denner-zurich"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
         "verkaufer-in-denner-7",
-        "verkaufer-in-denner-zurich"
+        "verkaufer-in-denner-zurich",
+        "verkaufer-in-denner-zurich-17e5be02da"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -26483,7 +26581,7 @@
     },
     {
       "id": "denner-b861cceb4e6f",
-      "slug": "stv-filialleiter-in-denner-zurich-0d267a2b4e",
+      "slug": "vice-responsabile-di-filiale-denner-zurich-a16275",
       "titleByLocale": {
         "de": "Stv. Filialleiter*in",
         "it": "Vice responsabile di filiale",
@@ -26492,7 +26590,7 @@
       },
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner",
-        "it": "stv-filialleiter-in-denner-zurich-0d267a2b4e",
+        "it": "vice-responsabile-di-filiale-denner-zurich-a16275",
         "en": "stv-filialleiter-in-denner-zurich",
         "fr": "stv-filialleiter-in-denner-zurich"
       },
@@ -26552,13 +26650,15 @@
         "it": [
           "stv-filialleiter-in-denner",
           "stv-filialleiter-in-denner-8",
-          "stv-filialleiter-in-denner-zurich"
+          "stv-filialleiter-in-denner-zurich",
+          "stv-filialleiter-in-denner-zurich-0d267a2b4e"
         ]
       },
       "previousSlugs": [
         "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-8",
-        "stv-filialleiter-in-denner-zurich"
+        "stv-filialleiter-in-denner-zurich",
+        "stv-filialleiter-in-denner-zurich-0d267a2b4e"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -27245,7 +27345,7 @@
     },
     {
       "id": "denner-833ab66044d7",
-      "slug": "filialleiter-in-denner-buchs-ag",
+      "slug": "responsabile-di-filiale-denner-buchs-ag",
       "titleByLocale": {
         "de": "Filialleiter*in",
         "it": "Responsabile di filiale",
@@ -27254,9 +27354,9 @@
       },
       "slugByLocale": {
         "de": "filialleiter-in-denner",
-        "it": "filialleiter-in-denner-buchs-ag",
-        "en": "filialleiter-in-denner-buchs-ag",
-        "fr": "filialleiter-in-denner-buchs-ag"
+        "it": "responsabile-di-filiale-denner-buchs-ag",
+        "en": "branch-manager-denner-buchs-ag",
+        "fr": "responsable-de-filiale-denner-buchs-ag"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27313,12 +27413,20 @@
       "previousSlugsByLocale": {
         "it": [
           "filialleiter-in-denner",
-          "filialleiter-in-denner-3"
+          "filialleiter-in-denner-3",
+          "filialleiter-in-denner-buchs-ag"
+        ],
+        "en": [
+          "filialleiter-in-denner-buchs-ag"
+        ],
+        "fr": [
+          "filialleiter-in-denner-buchs-ag"
         ]
       },
       "previousSlugs": [
         "filialleiter-in-denner",
-        "filialleiter-in-denner-3"
+        "filialleiter-in-denner-3",
+        "filialleiter-in-denner-buchs-ag"
       ],
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -27340,7 +27448,7 @@
     },
     {
       "id": "denner-729c60e8087e",
-      "slug": "verkaufer-in-denner-affoltern-am-albis",
+      "slug": "addetto-a-alle-vendite-denner-affoltern-am-albis",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -27349,9 +27457,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-affoltern-am-albis",
-        "en": "verkaufer-in-denner-affoltern-am-albis",
-        "fr": "verkaufer-in-denner-affoltern-am-albis"
+        "it": "addetto-a-alle-vendite-denner-affoltern-am-albis",
+        "en": "salesperson-denner-affoltern-am-albis",
+        "fr": "vendeur-euse-denner-affoltern-am-albis"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27408,12 +27516,20 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-8"
+          "verkaufer-in-denner-8",
+          "verkaufer-in-denner-affoltern-am-albis"
+        ],
+        "en": [
+          "verkaufer-in-denner-affoltern-am-albis"
+        ],
+        "fr": [
+          "verkaufer-in-denner-affoltern-am-albis"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
-        "verkaufer-in-denner-8"
+        "verkaufer-in-denner-8",
+        "verkaufer-in-denner-affoltern-am-albis"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -27435,7 +27551,7 @@
     },
     {
       "id": "denner-e663da69ee4f",
-      "slug": "assistent-in-filialleitung-denner-9",
+      "slug": "assistente-alla-direzione-della-filiale-denner-affoltern-am-albis",
       "titleByLocale": {
         "de": "Assistent*in Filialleitung",
         "it": "Assistente alla direzione della filiale",
@@ -27444,9 +27560,9 @@
       },
       "slugByLocale": {
         "de": "assistent-in-filialleitung-denner",
-        "it": "assistent-in-filialleitung-denner-9",
-        "en": "assistent-in-filialleitung-denner-9",
-        "fr": "assistent-in-filialleitung-denner-9"
+        "it": "assistente-alla-direzione-della-filiale-denner-affoltern-am-albis",
+        "en": "assistant-branch-manager-denner-affoltern-am-albis",
+        "fr": "assistant-e-de-direction-de-succursale-denner-affoltern-am-albis"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27519,16 +27635,24 @@
       "firstSeenAt": "2026-08-31T17:40:35.590Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-9"
+        ],
+        "en": [
+          "assistent-in-filialleitung-denner-9"
+        ],
+        "fr": [
+          "assistent-in-filialleitung-denner-9"
         ]
       },
       "previousSlugs": [
-        "assistent-in-filialleitung-denner"
+        "assistent-in-filialleitung-denner",
+        "assistent-in-filialleitung-denner-9"
       ]
     },
     {
       "id": "denner-f19c76428ce8",
-      "slug": "verkaufer-in-denner-wettingen",
+      "slug": "addetto-a-alle-vendite-denner-wettingen",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -27536,10 +27660,10 @@
         "fr": "Vendeur·euse"
       },
       "slugByLocale": {
-        "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-wettingen",
-        "en": "verkaufer-in-denner-wettingen",
-        "fr": "verkaufer-in-denner-wettingen"
+        "de": "verkaufer-in-denner-wettingen",
+        "it": "addetto-a-alle-vendite-denner-wettingen",
+        "en": "salesperson-denner-wettingen",
+        "fr": "vendeur-euse-denner-wettingen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27596,12 +27720,23 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-9"
+          "verkaufer-in-denner-9",
+          "verkaufer-in-denner-wettingen"
+        ],
+        "en": [
+          "verkaufer-in-denner-wettingen"
+        ],
+        "de": [
+          "verkaufer-in-denner"
+        ],
+        "fr": [
+          "verkaufer-in-denner-wettingen"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-denner",
-        "verkaufer-in-denner-9"
+        "verkaufer-in-denner-9",
+        "verkaufer-in-denner-wettingen"
       ],
       "salaryMin": 74000,
       "salaryMax": 113500,

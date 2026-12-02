@@ -912,7 +912,7 @@
     },
     {
       "title": "Praktikant:in Pflege, 100%",
-      "slug": "praktikant-in-pflege-100-berit-klinik",
+      "slug": "tirocinante-in-ambito-infermieristico-100-berit-klinik-speicher",
       "url": "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_praktikant_in_pflege__100___93b16a583f.pdf",
       "applyUrl": "https://www.beritklinik.ch/de/karriere-offene-stellen",
       "company": "Berit Klinik",
@@ -950,9 +950,9 @@
       },
       "slugByLocale": {
         "de": "praktikant-in-pflege-100-berit-klinik",
-        "it": "praktikant-in-pflege-100-berit-klinik",
-        "en": "praktikant-in-pflege-100-berit-klinik",
-        "fr": "praktikant-in-pflege-100-berit-klinik"
+        "it": "tirocinante-in-ambito-infermieristico-100-berit-klinik-speicher",
+        "en": "nursing-intern-100-berit-klinik-speicher",
+        "fr": "stagiaire-en-soins-infirmiers-100-berit-klinik-speicher"
       },
       "_meta": {
         "sourceFilename": "stelleninserat_praktikant_in_pflege__100___93b16a583f.pdf"
@@ -988,7 +988,21 @@
       "streetAddress": "Vögelinsegg 5",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-09T11:01:58.260Z"
+      "firstSeenAt": "2026-06-09T11:01:58.260Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-pflege-100-berit-klinik"
+        ],
+        "en": [
+          "praktikant-in-pflege-100-berit-klinik"
+        ],
+        "fr": [
+          "praktikant-in-pflege-100-berit-klinik"
+        ]
+      },
+      "previousSlugs": [
+        "praktikant-in-pflege-100-berit-klinik"
+      ]
     },
     {
       "title": "Empfang, 50%",

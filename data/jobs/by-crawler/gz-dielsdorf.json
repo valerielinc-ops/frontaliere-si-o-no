@@ -996,12 +996,12 @@
     },
     {
       "id": "gz-dielsdorf-01946fd1915f",
-      "slug": "apprendistato-assistent-in-gesundheit-e-soziales-afp-stationare-pflege-gesundheitszentrum-dielsdorf",
+      "slug": "posto-di-apprendistato-come-assistente-salute-e-sociale-cfp-assistenza-stazionaria-gesundheitszentrum-dielsdorf",
       "slugByLocale": {
         "de": "lehrstelle-assistent-in-gesundheit-und-soziales-eba-stationare-pflege-gz-dielsdorf",
-        "it": "apprendistato-assistent-in-gesundheit-e-soziales-afp-stationare-pflege-gesundheitszentrum-dielsdorf",
-        "en": "lehrstelle-assistent-in-gesundheit-und-soziales-eba-stationare-pflege-gz-dielsdorf",
-        "fr": "lehrstelle-assistent-in-gesundheit-und-soziales-eba-stationare-pflege-gz-dielsdorf"
+        "it": "posto-di-apprendistato-come-assistente-salute-e-sociale-cfp-assistenza-stazionaria-gesundheitszentrum-dielsdorf",
+        "en": "apprenticeship-as-healthcare-and-social-care-assistant-eba-inpatient-care-gesundheitszentrum-dielsdorf-dielsdorf",
+        "fr": "place-d-apprentissage-d-assistant-e-en-sante-et-social-afp-soins-stationnaires-gesundheitszentrum-dielsdorf-dielsdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "gz-dielsdorf",
@@ -1049,11 +1049,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-assistent-in-gesundheit-und-soziales-eba-stationare-pflege-gz-dielsdorf",
+          "apprendistato-assistent-in-gesundheit-e-soziales-afp-stationare-pflege-gesundheitszentrum-dielsdorf"
+        ],
+        "en": [
+          "lehrstelle-assistent-in-gesundheit-und-soziales-eba-stationare-pflege-gz-dielsdorf"
+        ],
+        "fr": [
           "lehrstelle-assistent-in-gesundheit-und-soziales-eba-stationare-pflege-gz-dielsdorf"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-assistent-in-gesundheit-und-soziales-eba-stationare-pflege-gz-dielsdorf"
+        "lehrstelle-assistent-in-gesundheit-und-soziales-eba-stationare-pflege-gz-dielsdorf",
+        "apprendistato-assistent-in-gesundheit-e-soziales-afp-stationare-pflege-gesundheitszentrum-dielsdorf"
       ],
       "salaryMin": 82000,
       "salaryMax": 114500,

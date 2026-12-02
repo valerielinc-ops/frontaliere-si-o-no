@@ -2912,12 +2912,12 @@
     },
     {
       "id": "kanton-zuerich-8d4e038788f8",
-      "slug": "juristische-r-praktikant-in-kanton-zuerich-zurich",
+      "slug": "tirocinante-legale-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "juristische-r-praktikant-in-kanton-zuerich-zurich",
-        "it": "juristische-r-praktikant-in-kanton-zuerich-zurich",
-        "en": "juristische-r-praktikant-in-kanton-zuerich-zurich",
-        "fr": "juristische-r-praktikant-in-kanton-zuerich-zurich"
+        "it": "tirocinante-legale-kantonale-verwaltung-zurich-zurich",
+        "en": "legal-intern-kantonale-verwaltung-zurich-zurich",
+        "fr": "stagiaire-juridique-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -2983,7 +2983,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T15:19:27.408Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-16T21:40:14.090Z"
+      "firstSeenAt": "2026-10-16T21:40:14.090Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juristische-r-praktikant-in-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "juristische-r-praktikant-in-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "juristische-r-praktikant-in-kanton-zuerich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "juristische-r-praktikant-in-kanton-zuerich-zurich"
+      ]
     },
     {
       "id": "kanton-zuerich-53147374c735",
@@ -12669,7 +12683,7 @@
     },
     {
       "id": "kanton-zuerich-bddfc866e968",
-      "slug": "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil-d19f4c8025",
+      "slug": "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil",
       "slugByLocale": {
         "it": "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil",
         "en": "property-assistant-caretaker-kantonale-verwaltung-zurich-wadenswil",
@@ -12723,12 +12737,14 @@
       "pensum": "80 - 100%",
       "previousSlugs": [
         "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil",
-        "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil"
+        "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil",
+        "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil-d19f4c8025"
       ],
       "previousSlugsByLocale": {
         "it": [
           "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil",
-          "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil"
+          "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil",
+          "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil-d19f4c8025"
         ],
         "en": [
           "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil"
@@ -12842,7 +12858,7 @@
     },
     {
       "id": "kanton-zuerich-66c9a9eb7c5d",
-      "slug": "gestione-del-sito-medico-servizio-medico-kantonale-verwaltung-zurich-regensdorf-c6797cbd08",
+      "slug": "gestione-del-sito-medico-servizio-medico-kantonale-verwaltung-zurich-regensdorf",
       "slugByLocale": {
         "it": "gestione-del-sito-medico-servizio-medico-kantonale-verwaltung-zurich-regensdorf",
         "en": "medical-site-management-medical-service-kantonale-verwaltung-zurich-regensdorf",
@@ -12897,12 +12913,14 @@
       "pensum": "80 - 100%",
       "previousSlugs": [
         "arztliche-standortleitung-medizinischer-dienst-kanton-zuerich-regensdorf",
-        "arztliche-standortleitung-medizinischer-dienst-kantonale-verwaltung-zurich-regensdorf"
+        "arztliche-standortleitung-medizinischer-dienst-kantonale-verwaltung-zurich-regensdorf",
+        "gestione-del-sito-medico-servizio-medico-kantonale-verwaltung-zurich-regensdorf-c6797cbd08"
       ],
       "previousSlugsByLocale": {
         "it": [
           "arztliche-standortleitung-medizinischer-dienst-kanton-zuerich-regensdorf",
-          "arztliche-standortleitung-medizinischer-dienst-kantonale-verwaltung-zurich-regensdorf"
+          "arztliche-standortleitung-medizinischer-dienst-kantonale-verwaltung-zurich-regensdorf",
+          "gestione-del-sito-medico-servizio-medico-kantonale-verwaltung-zurich-regensdorf-c6797cbd08"
         ],
         "en": [
           "arztliche-standortleitung-medizinischer-dienst-kantonale-verwaltung-zurich-regensdorf"
@@ -13560,7 +13578,7 @@
     },
     {
       "id": "kanton-zuerich-801d4084f79d",
-      "slug": "apprendistato-come-tecnico-a-di-manutenzione-aziendale-afc-servizi-domestici-kantonale-verwaltung-zurich-wetzikon-zh-d010aa3ee0",
+      "slug": "apprendistato-come-tecnico-a-di-manutenzione-aziendale-afc-servizi-domestici-kantonale-verwaltung-zurich-wetzikon-zh",
       "slugByLocale": {
         "it": "apprendistato-come-tecnico-a-di-manutenzione-aziendale-afc-servizi-domestici-kantonale-verwaltung-zurich-wetzikon-zh",
         "en": "apprenticeship-as-a-facility-maintenance-specialist-efz-housekeeping-kantonale-verwaltung-zurich-wetzikon-zh",
@@ -13616,12 +13634,14 @@
       "previousSlugs": [
         "lehrstelle-fachmann-frau-betriebsunterhalt-efz-hausdienst-kanton-zuerich-wetzikon-zh",
         "apprendistato-fachmann-frau-betriebsunterhalt-cfc-hausdienst-kantonale-verwaltung-zurich-wetzikon-zh",
-        "lehrstelle-fachmann-frau-betriebsunterhalt-efz-hausdienst-kantonale-verwaltung-zurich-wetzikon-zh"
+        "lehrstelle-fachmann-frau-betriebsunterhalt-efz-hausdienst-kantonale-verwaltung-zurich-wetzikon-zh",
+        "apprendistato-come-tecnico-a-di-manutenzione-aziendale-afc-servizi-domestici-kantonale-verwaltung-zurich-wetzikon-zh-d010aa3ee0"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-fachmann-frau-betriebsunterhalt-efz-hausdienst-kanton-zuerich-wetzikon-zh",
-          "apprendistato-fachmann-frau-betriebsunterhalt-cfc-hausdienst-kantonale-verwaltung-zurich-wetzikon-zh"
+          "apprendistato-fachmann-frau-betriebsunterhalt-cfc-hausdienst-kantonale-verwaltung-zurich-wetzikon-zh",
+          "apprendistato-come-tecnico-a-di-manutenzione-aziendale-afc-servizi-domestici-kantonale-verwaltung-zurich-wetzikon-zh-d010aa3ee0"
         ],
         "en": [
           "lehrstelle-fachmann-frau-betriebsunterhalt-efz-hausdienst-kantonale-verwaltung-zurich-wetzikon-zh"
@@ -15097,7 +15117,7 @@
     },
     {
       "id": "kanton-zuerich-9c64dc3381aa",
-      "slug": "specialista-in-protezione-dal-rumore-kantonale-verwaltung-zurich-zurich-22be322888",
+      "slug": "specialista-in-protezione-dal-rumore-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "it": "specialista-in-protezione-dal-rumore-kantonale-verwaltung-zurich-zurich",
         "en": "noise-protection-specialist-kantonale-verwaltung-zurich-zurich",
@@ -15151,11 +15171,13 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "previousSlugs": [
-        "fachspezialist-in-larmschutz-kanton-zuerich-zurich"
+        "fachspezialist-in-larmschutz-kanton-zuerich-zurich",
+        "specialista-in-protezione-dal-rumore-kantonale-verwaltung-zurich-zurich-22be322888"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialist-in-larmschutz-kanton-zuerich-zurich"
+          "fachspezialist-in-larmschutz-kanton-zuerich-zurich",
+          "specialista-in-protezione-dal-rumore-kantonale-verwaltung-zurich-zurich-22be322888"
         ],
         "en": [
           "fachspezialist-in-larmschutz-kanton-zuerich-zurich"

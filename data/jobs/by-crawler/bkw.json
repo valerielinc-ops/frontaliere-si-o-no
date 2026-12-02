@@ -26667,12 +26667,12 @@
     },
     {
       "id": "bkw-259b96d3bcc7",
-      "slug": "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch",
+      "slug": "impiegato-a-per-la-fatturazione-energetica-tutti-bkw-oberkirch",
       "slugByLocale": {
         "de": "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch",
-        "it": "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch",
-        "en": "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch",
-        "fr": "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch"
+        "it": "impiegato-a-per-la-fatturazione-energetica-tutti-bkw-oberkirch",
+        "en": "energy-billing-administrator-all-genders-bkw-oberkirch",
+        "fr": "collaborateur-trice-administratif-ve-en-facturation-energetique-tous-genres-bkw-oberkirch"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26734,16 +26734,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:58:28.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-10T07:58:50.629Z"
+      "firstSeenAt": "2026-06-10T07:58:50.629Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch"
+      ]
     },
     {
       "id": "bkw-c32ee121fc42",
-      "slug": "fachspezialist-in-energieabrechnungen-alle-bkw-ch",
+      "slug": "specialista-in-fatturazione-energetica-tutti-bkw-oberkirch",
       "slugByLocale": {
         "de": "fachspezialist-in-energieabrechnungen-alle-bkw-ch",
-        "it": "fachspezialist-in-energieabrechnungen-alle-bkw-ch",
-        "en": "fachspezialist-in-energieabrechnungen-alle-bkw-ch",
-        "fr": "fachspezialist-in-energieabrechnungen-alle-bkw-ch"
+        "it": "specialista-in-fatturazione-energetica-tutti-bkw-oberkirch",
+        "en": "energy-billing-specialist-all-genders-bkw-oberkirch",
+        "fr": "specialiste-en-facturation-energetique-tous-genres-bkw-oberkirch"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26805,16 +26819,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:58:28.799Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-10T07:58:50.664Z"
+      "firstSeenAt": "2026-06-10T07:58:50.664Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-energieabrechnungen-alle-bkw-ch"
+        ],
+        "en": [
+          "fachspezialist-in-energieabrechnungen-alle-bkw-ch"
+        ],
+        "fr": [
+          "fachspezialist-in-energieabrechnungen-alle-bkw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fachspezialist-in-energieabrechnungen-alle-bkw-ch"
+      ]
     },
     {
       "id": "bkw-03eb32ddc4c3",
-      "slug": "netzelektriker-in-alle-bkw-ch",
+      "slug": "elettricista-di-rete-tutte-le-persone-bkw-wangen-an-der-aare",
       "slugByLocale": {
         "de": "netzelektriker-in-alle-bkw-ch",
-        "it": "netzelektriker-in-alle-bkw-ch",
-        "en": "netzelektriker-in-alle-bkw-ch",
-        "fr": "netzelektriker-in-alle-bkw-ch"
+        "it": "elettricista-di-rete-tutte-le-persone-bkw-wangen-an-der-aare",
+        "en": "network-electrician-all-genders-bkw-wangen-an-der-aare",
+        "fr": "electricien-ne-de-reseau-tous-genres-bkw-wangen-an-der-aare"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -26876,7 +26904,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:58:28.795Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-08T13:36:38.047Z"
+      "firstSeenAt": "2026-09-08T13:36:38.047Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "netzelektriker-in-alle-bkw-ch"
+        ],
+        "en": [
+          "netzelektriker-in-alle-bkw-ch"
+        ],
+        "fr": [
+          "netzelektriker-in-alle-bkw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "netzelektriker-in-alle-bkw-ch"
+      ]
     },
     {
       "id": "bkw-eb2710655352",
@@ -27036,8 +27078,8 @@
       "slugByLocale": {
         "de": "servicetechniker-in-sanitar-alle-bkw-ch",
         "it": "servicetechniker-in-sanitar-alle-bkw-ostermundigen",
-        "en": "servicetechniker-in-sanitar-alle-bkw-ch",
-        "fr": "servicetechniker-in-sanitar-alle-bkw-ch"
+        "en": "plumbing-service-technician-all-genders-bkw-ostermundigen",
+        "fr": "technicien-ne-de-service-sanitaire-tous-bkw-ostermundigen"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27086,6 +27128,12 @@
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-in-sanitar-alle-bkw-ch"
+        ],
+        "en": [
+          "servicetechniker-in-sanitar-alle-bkw-ch"
+        ],
+        "fr": [
+          "servicetechniker-in-sanitar-alle-bkw-ch"
         ]
       },
       "previousSlugs": [
@@ -27111,12 +27159,12 @@
     },
     {
       "id": "bkw-c050eddae712",
-      "slug": "bim-koordinator-in-alle-bkw-ch",
+      "slug": "coordinatore-trice-bim-tutti-i-generi-bkw-bern",
       "slugByLocale": {
         "de": "bim-koordinator-in-alle-bkw-ch",
-        "it": "bim-koordinator-in-alle-bkw-ch",
-        "en": "bim-koordinator-in-alle-bkw-ch",
-        "fr": "bim-koordinator-in-alle-bkw-ch"
+        "it": "coordinatore-trice-bim-tutti-i-generi-bkw-bern",
+        "en": "bim-coordinator-all-genders-bkw-bern",
+        "fr": "coordinateur-trice-bim-tous-genres-bkw-bern"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27178,7 +27226,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T14:58:28.787Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-04T22:22:08.970Z"
+      "firstSeenAt": "2026-08-04T22:22:08.970Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bim-koordinator-in-alle-bkw-ch"
+        ],
+        "en": [
+          "bim-koordinator-in-alle-bkw-ch"
+        ],
+        "fr": [
+          "bim-koordinator-in-alle-bkw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "bim-koordinator-in-alle-bkw-ch"
+      ]
     },
     {
       "id": "bkw-2d65ddbd7731",
@@ -27684,7 +27746,7 @@
     },
     {
       "id": "bkw-93dfa791124d",
-      "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-rapperswil-jona-bce92caf10",
+      "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-rapperswil-jona",
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-cfc-alle-bkw-rapperswil-jona",
         "en": "electrical-installer-efz-all-genders-bkw-rapperswil-jona",
@@ -27734,11 +27796,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "elektroinstallateur-in-efz-alle-bkw-ch"
+        "elektroinstallateur-in-efz-alle-bkw-ch",
+        "installatore-trice-elettrico-a-in-cfc-alle-bkw-rapperswil-jona-bce92caf10"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-efz-alle-bkw-ch"
+          "elektroinstallateur-in-efz-alle-bkw-ch",
+          "installatore-trice-elettrico-a-in-cfc-alle-bkw-rapperswil-jona-bce92caf10"
         ],
         "en": [
           "elektroinstallateur-in-efz-alle-bkw-ch"

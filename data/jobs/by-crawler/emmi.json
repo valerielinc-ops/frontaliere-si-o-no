@@ -7526,8 +7526,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-verkauf-emmi-ch",
         "it": "mitarbeiterin-vendita-emmi-emmen",
-        "en": "mitarbeiterin-verkauf-emmi-emmen",
-        "fr": "mitarbeiterin-verkauf-emmi-emmen"
+        "en": "mitarbeiterin-sales-emmi-emmen-luzern",
+        "fr": "mitarbeiterin-vente-emmi-emmen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7590,10 +7590,17 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-verkauf-emmi-ch"
+        ],
+        "en": [
+          "mitarbeiterin-verkauf-emmi-emmen"
+        ],
+        "fr": [
+          "mitarbeiterin-verkauf-emmi-emmen"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-verkauf-emmi-ch"
+        "mitarbeiterin-verkauf-emmi-ch",
+        "mitarbeiterin-verkauf-emmi-emmen"
       ],
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -7797,8 +7804,8 @@
       "slugByLocale": {
         "de": "lehre-als-anlagenfuhrer-in-efz-2027-emmi-ch",
         "it": "apprendistato-come-anlagenfuhrer-in-cfc-2027-emmi-dagmersellen",
-        "en": "lehre-als-anlagenfuhrer-in-efz-2027-emmi-ch",
-        "fr": "lehre-als-anlagenfuhrer-in-efz-2027-emmi-ch"
+        "en": "apprenticeship-as-a-plant-operator-efz-2027-emmi-dagmersellen-luzern",
+        "fr": "apprentissage-d-operateur-ou-operatrice-de-machines-automatisees-cfc-2027-emmi-dagmersellen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7859,6 +7866,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehre-als-anlagenfuhrer-in-efz-2027-emmi-ch"
+        ],
+        "en": [
+          "lehre-als-anlagenfuhrer-in-efz-2027-emmi-ch"
+        ],
+        "fr": [
           "lehre-als-anlagenfuhrer-in-efz-2027-emmi-ch"
         ]
       },

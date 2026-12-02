@@ -5540,12 +5540,12 @@
     },
     {
       "id": "ehc-vd-6ef949284a83",
-      "slug": "agent-de-proprete-f-h-ehc-vd-morges",
+      "slug": "addetto-alle-pulizie-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
       "slugByLocale": {
         "fr": "agent-de-proprete-f-h-ehc-vd-morges",
-        "it": "agent-de-proprete-f-h-ehc-vd-morges",
-        "en": "agent-de-proprete-f-h-ehc-vd-morges",
-        "de": "agent-de-proprete-f-h-ehc-vd-morges"
+        "it": "addetto-alle-pulizie-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "en": "cleaning-operative-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
+        "de": "reinigungskraft-m-w-ensemble-hospitalier-de-la-cote-ehc-morges"
       },
       "company": "Ensemble hospitalier de la Côte (EHC)",
       "companyKey": "ehc-vd",
@@ -5607,7 +5607,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-01T14:51:13.937Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-29T13:30:48.723Z"
+      "firstSeenAt": "2026-06-29T13:30:48.723Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-de-proprete-f-h-ehc-vd-morges"
+        ],
+        "en": [
+          "agent-de-proprete-f-h-ehc-vd-morges"
+        ],
+        "de": [
+          "agent-de-proprete-f-h-ehc-vd-morges"
+        ]
+      },
+      "previousSlugs": [
+        "agent-de-proprete-f-h-ehc-vd-morges"
+      ]
     },
     {
       "id": "ehc-vd-7b4213a77976",

@@ -18115,12 +18115,12 @@
     },
     {
       "id": "physioswiss-55668e7ce775",
-      "slug": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
+      "slug": "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di",
       "slugByLocale": {
         "de": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
-        "it": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
-        "en": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
-        "fr": "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+        "it": "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di",
+        "en": "job-posting-mobile-physiotherapist-50-100-choose-your-preferred-region-within-ag-zh-zg-lu-yourself-flexible-working",
+        "fr": "offre-d-emploi-physiotherapeute-mobile-50-100-choisissez-vous-meme-la-region-souhaitee-dans-ag-zh-zg-lu-horaires"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18182,7 +18182,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T15:23:09.595Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T14:41:46.567Z"
+      "firstSeenAt": "2026-10-29T14:41:46.567Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+        ],
+        "en": [
+          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+        ],
+        "fr": [
+          "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+        ]
+      },
+      "previousSlugs": [
+        "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+      ]
     },
     {
       "id": "physioswiss-42541d33fbe5",
@@ -19184,10 +19198,10 @@
     },
     {
       "id": "physioswiss-85518ae0333f",
-      "slug": "dipl-physiotherapeut-in-20-100-in-sarnen-physio-swiss-sarnen",
+      "slug": "fisioterapista-diplomato-a-20-100-a-sarnen-physio-swiss-6060-sarnen",
       "slugByLocale": {
         "de": "dipl-physiotherapeut-in-20-100-in-sarnen-6060-sarnen-physioswiss-ch",
-        "it": "dipl-physiotherapeut-in-20-100-in-sarnen-physio-swiss-sarnen",
+        "it": "fisioterapista-diplomato-a-20-100-a-sarnen-physio-swiss-6060-sarnen",
         "en": "dipl-physiotherapeut-in-20-100-in-sarnen-physio-swiss-sarnen",
         "fr": "dipl-physiotherapeut-in-20-100-in-sarnen-physio-swiss-sarnen"
       },
@@ -19236,11 +19250,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-physiotherapeut-in-20-100-in-sarnen-6060-sarnen-physioswiss-ch"
+          "dipl-physiotherapeut-in-20-100-in-sarnen-6060-sarnen-physioswiss-ch",
+          "dipl-physiotherapeut-in-20-100-in-sarnen-physio-swiss-sarnen"
         ]
       },
       "previousSlugs": [
-        "dipl-physiotherapeut-in-20-100-in-sarnen-6060-sarnen-physioswiss-ch"
+        "dipl-physiotherapeut-in-20-100-in-sarnen-6060-sarnen-physioswiss-ch",
+        "dipl-physiotherapeut-in-20-100-in-sarnen-physio-swiss-sarnen"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -19916,7 +19932,7 @@
         "fr": "poste-physiotherapeute-70-100-au-coeur-d-un-fitness-1400-yverdon-les-bains-physioswiss-ch",
         "it": "poste-physiotherapeute-70-100-au-coeur-d-un-fitness-physio-swiss-yverdon-les-bains",
         "en": "poste-physiotherapeute-70-100-au-coeur-d-un-fitness-physio-swiss-yverdon-les-bains",
-        "de": "poste-physiotherapeute-70-100-au-coeur-d-un-fitness-1400-yverdon-les-bains-physioswiss-ch"
+        "de": "physiotherapie-post-70-100-im-herzen-einer-fitness-physio-swiss-1400-yverdon-les-bains"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -19963,6 +19979,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "poste-physiotherapeute-70-100-au-coeur-d-un-fitness-1400-yverdon-les-bains-physioswiss-ch"
+        ],
+        "de": [
           "poste-physiotherapeute-70-100-au-coeur-d-un-fitness-1400-yverdon-les-bains-physioswiss-ch"
         ]
       },

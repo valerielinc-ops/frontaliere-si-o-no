@@ -624,8 +624,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
         "it": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
-        "en": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
-        "fr": "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+        "en": "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
+        "fr": "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -688,14 +688,25 @@
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:27.445Z"
+      "firstSeenAt": "2026-12-02T14:58:27.445Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+      ]
     },
     {
       "id": "spitex-ch-85ec1b0b07c1",
-      "slug": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
+      "slug": "fachperson-gesundheit-cfc-spitex-gesundheitszentrum-dielsdorf-regensdorf",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
-        "it": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
+        "it": "fachperson-gesundheit-cfc-spitex-gesundheitszentrum-dielsdorf-regensdorf",
         "en": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
         "fr": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
       },
@@ -760,7 +771,15 @@
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:26.821Z"
+      "firstSeenAt": "2026-12-02T14:58:26.821Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+      ]
     },
     {
       "id": "spitex-ch-307d23bdc50f",
@@ -848,8 +867,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf",
         "it": "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf",
-        "en": "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf",
-        "fr": "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf"
+        "en": "dipl-nurse-hf-spitex-specialty-psychiatry-gesundheitszentrum-dielsdorf-regensdorf",
+        "fr": "dipl-infirmiere-hf-spitex-psychiatrie-specialisee-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -898,6 +917,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf"
+        ],
+        "fr": [
           "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-spitex-ch-regensdorf"
         ]
       },
@@ -1644,8 +1669,8 @@
       "slugByLocale": {
         "de": "flying-bildungsverantwortliche-fur-das-ausbildungsnetz-im-zurioberland-gesucht-spitex-ch",
         "it": "flying-bildungsverantwortliche-per-das-ausbildungsnetz-im-zurioberland-gesucht-spitex-bachtel-ag-wetzikon-zh",
-        "en": "flying-bildungsverantwortliche-fur-das-ausbildungsnetz-im-zurioberland-gesucht-spitex-ch",
-        "fr": "flying-bildungsverantwortliche-fur-das-ausbildungsnetz-im-zurioberland-gesucht-spitex-ch"
+        "en": "flying-education-responsible-for-the-training-network-in-zurioberland-spitex-bachtel-ag-wetzikon-zh",
+        "fr": "flying-education-responsable-du-reseau-d-entrainement-de-zurioberland-spitex-bachtel-ag-wetzikon-zh"
       },
       "company": "Spitex Bachtel AG",
       "companyKey": "spitex-ch",
@@ -1694,6 +1719,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "flying-bildungsverantwortliche-fur-das-ausbildungsnetz-im-zurioberland-gesucht-spitex-ch"
+        ],
+        "en": [
+          "flying-bildungsverantwortliche-fur-das-ausbildungsnetz-im-zurioberland-gesucht-spitex-ch"
+        ],
+        "fr": [
           "flying-bildungsverantwortliche-fur-das-ausbildungsnetz-im-zurioberland-gesucht-spitex-ch"
         ]
       },

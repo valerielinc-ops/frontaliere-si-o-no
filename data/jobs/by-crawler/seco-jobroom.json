@@ -1604,7 +1604,7 @@
       "slugByLocale": {
         "it": "assistant-f-b-manager-hotel-giardino-ascona-ascona-3ba607bb",
         "en": "assistant-f-b-manager-hotel-giardino-ascona-ascona-3ba607bb",
-        "de": "assistant-f-b-manager-hotel-giardino-ascona-ascona-3ba607bb",
+        "de": "assistent-f-b-manager-hotel-giardino-ascona-ascona-3ba607bb",
         "fr": "assistant-f-b-manager-hotel-giardino-ascona-ascona-3ba607bb"
       },
       "slugDisambiguator": "3ba607bb",
@@ -1671,7 +1671,15 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldSince": "2026-12-02T15:32:31.991Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "assistant-f-b-manager-hotel-giardino-ascona-ascona-3ba607bb"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-f-b-manager-hotel-giardino-ascona-ascona-3ba607bb"
+      ]
     },
     {
       "id": "seco-jobroom-40ffe51d-6511-4989-847b-c626d2d350e6",
@@ -1828,9 +1836,9 @@
       "slug": "impiegato-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-5c654ac4",
       "slugByLocale": {
         "it": "impiegato-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-5c654ac4",
-        "en": "impiegato-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-5c654ac4",
-        "de": "impiegato-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-5c654ac4",
-        "fr": "impiegato-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-5c654ac4"
+        "en": "employee-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-breganzona-5c654ac4",
+        "de": "angestellter-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-breganzona-5c654ac4",
+        "fr": "employe-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-breganzona-5c654ac4"
       },
       "slugDisambiguator": "5c654ac4",
       "company": "Città di Lugano, Autorità regionali di protezione",
@@ -1895,13 +1903,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:27:25.387Z"
+      "firstSeenAt": "2026-12-02T15:27:25.387Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "impiegato-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-5c654ac4"
+        ],
+        "de": [
+          "impiegato-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-5c654ac4"
+        ],
+        "fr": [
+          "impiegato-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-5c654ac4"
+        ]
+      },
+      "previousSlugs": [
+        "impiegato-d-amministrazione-citta-di-lugano-autorita-regionali-di-protezione-5c654ac4"
+      ]
     },
     {
       "id": "seco-jobroom-660bb3ad-31e3-4175-a5ba-1017d157e888",
       "slug": "verkaufer-in-denner-ag-schiers-660bb3ad",
       "slugByLocale": {
-        "de": "verkaufer-in-denner-ag-schiers-660bb3ad",
+        "de": "verkaufer-in-denner-ag-schiers",
         "it": "verkaufer-in-denner-ag-schiers-660bb3ad",
         "en": "verkaufer-in-denner-ag-schiers-660bb3ad",
         "fr": "verkaufer-in-denner-ag-schiers-660bb3ad"
@@ -1970,7 +1992,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldSince": "2026-12-02T15:32:31.991Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "verkaufer-in-denner-ag-schiers-660bb3ad"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-denner-ag-schiers-660bb3ad"
+      ]
     },
     {
       "id": "seco-jobroom-6eec8bca-9884-4b2e-bd28-d9fe77527cd2",
@@ -2663,12 +2693,12 @@
     },
     {
       "id": "seco-jobroom-ebc1fa5a-9437-4cc1-a4f5-a68ab5b36c1e",
-      "slug": "gessatore-team-personnel-solutions-sa-rivera-ebc1fa5a",
+      "slug": "gessatori-team-personnel-solutions-sa-rivera-ebc1fa5a",
       "slugByLocale": {
         "de": "gessatore-team-personnel-solutions-sa-rivera-ebc1fa5a",
-        "it": "gessatore-team-personnel-solutions-sa-rivera-ebc1fa5a",
-        "en": "gessatore-team-personnel-solutions-sa-rivera-ebc1fa5a",
-        "fr": "gessatore-team-personnel-solutions-sa-rivera-ebc1fa5a"
+        "it": "gessatori-team-personnel-solutions-sa-rivera-ebc1fa5a",
+        "en": "gessators-team-personnel-solutions-sa-rivera-ebc1fa5a",
+        "fr": "gessateurs-team-personnel-solutions-sa-rivera-ebc1fa5a"
       },
       "slugDisambiguator": "ebc1fa5a",
       "company": "Team Personnel Solutions SA",
@@ -2730,7 +2760,21 @@
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:27:25.387Z"
+      "firstSeenAt": "2026-12-02T15:27:25.387Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gessatore-team-personnel-solutions-sa-rivera-ebc1fa5a"
+        ],
+        "en": [
+          "gessatore-team-personnel-solutions-sa-rivera-ebc1fa5a"
+        ],
+        "fr": [
+          "gessatore-team-personnel-solutions-sa-rivera-ebc1fa5a"
+        ]
+      },
+      "previousSlugs": [
+        "gessatore-team-personnel-solutions-sa-rivera-ebc1fa5a"
+      ]
     },
     {
       "id": "seco-jobroom-f5439943-7ffc-40cb-890c-f024578ae029",
@@ -2959,12 +3003,12 @@
     },
     {
       "id": "seco-jobroom-058b9bac-9414-4bd1-98de-6180373e7cb8",
-      "slug": "developer-experis-lugano-058b9bac",
+      "slug": "sviluppatore-experis-lugano-058b9bac",
       "slugByLocale": {
         "en": "developer-experis-lugano-058b9bac",
-        "it": "developer-experis-lugano-058b9bac",
-        "de": "developer-experis-lugano-058b9bac",
-        "fr": "developer-experis-lugano-058b9bac"
+        "it": "sviluppatore-experis-lugano-058b9bac",
+        "de": "entwickler-experis-lugano-058b9bac",
+        "fr": "developpeur-experis-lugano-058b9bac"
       },
       "slugDisambiguator": "058b9bac",
       "company": "Experis",
@@ -3029,7 +3073,21 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:27:25.387Z"
+      "firstSeenAt": "2026-12-02T15:27:25.387Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "developer-experis-lugano-058b9bac"
+        ],
+        "de": [
+          "developer-experis-lugano-058b9bac"
+        ],
+        "fr": [
+          "developer-experis-lugano-058b9bac"
+        ]
+      },
+      "previousSlugs": [
+        "developer-experis-lugano-058b9bac"
+      ]
     },
     {
       "id": "seco-jobroom-07edaf91-0a03-4ea6-ab31-27c14131cb32",
@@ -3835,8 +3893,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-logistik-die-schweizerische-post-ag-chur-9a66b311",
         "it": "addetto-a-alla-logistica-die-schweizerische-post-ag-chur",
-        "en": "mitarbeiter-in-logistik-die-schweizerische-post-ag-chur-9a66b311",
-        "fr": "mitarbeiter-in-logistik-die-schweizerische-post-ag-chur-9a66b311"
+        "en": "associate-logistik-die-schweizerische-post-ag-chur-9a66b311",
+        "fr": "collaborateur-trice-logistik-die-schweizerische-post-ag-chur-9a66b311"
       },
       "slugDisambiguator": "9a66b311",
       "company": "Die Schweizerische Post AG",
@@ -3889,6 +3947,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-logistik-die-schweizerische-post-ag-chur-9a66b311"
+        ],
+        "en": [
+          "mitarbeiter-in-logistik-die-schweizerische-post-ag-chur-9a66b311"
+        ],
+        "fr": [
           "mitarbeiter-in-logistik-die-schweizerische-post-ag-chur-9a66b311"
         ]
       },
@@ -4540,8 +4604,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-logistik-post-ch-ag-chur-f2cde2bd",
         "it": "addetto-a-alla-logistica-post-ch-ag-chur",
-        "en": "mitarbeiter-in-logistik-post-ch-ag-chur-f2cde2bd",
-        "fr": "mitarbeiter-in-logistik-post-ch-ag-chur-f2cde2bd"
+        "en": "associate-logistik-post-ch-ag-chur-f2cde2bd",
+        "fr": "collaborateur-trice-logistik-post-ch-ag-chur-f2cde2bd"
       },
       "slugDisambiguator": "f2cde2bd",
       "company": "Post CH AG",
@@ -4592,6 +4656,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-logistik-post-ch-ag-chur-f2cde2bd"
+        ],
+        "en": [
+          "mitarbeiter-in-logistik-post-ch-ag-chur-f2cde2bd"
+        ],
+        "fr": [
           "mitarbeiter-in-logistik-post-ch-ag-chur-f2cde2bd"
         ]
       },
@@ -6254,8 +6324,8 @@
       "slugByLocale": {
         "de": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3",
         "it": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
-        "en": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3",
-        "fr": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3"
+        "en": "building-services-technician-project-manager-hvac-100-m-f-excellent-personaldienstleistungen-ag-termine-e1d1c7e3",
+        "fr": "technicienne-technicien-en-technique-du-batiment-cheffe-de-projet-en-cvcs-100-mw-excellent-e1d1c7e3"
       },
       "slugDisambiguator": "e1d1c7e3",
       "company": "Excellent Personaldienstleistungen AG",
@@ -6306,6 +6376,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3"
+        ],
+        "en": [
+          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3"
+        ],
+        "fr": [
           "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3"
         ]
       },
@@ -10861,12 +10937,12 @@
     },
     {
       "id": "seco-jobroom-53194764-e1c0-4bc5-84ea-0c4e36252d91",
-      "slug": "impiegato-a-in-logistica-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur",
+      "slug": "logistico-a-per-magazzino-in-loco-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764",
       "slugByLocale": {
         "de": "logistiker-in-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764",
-        "it": "impiegato-a-in-logistica-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur",
-        "en": "logistiker-in-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764",
-        "fr": "logistiker-in-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764"
+        "it": "logistico-a-per-magazzino-in-loco-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764",
+        "en": "logistics-specialist-on-site-warehouse-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764",
+        "fr": "logisticien-ne-de-l-entrepot-sur-site-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764"
       },
       "slugDisambiguator": "53194764",
       "company": "Schweizer Armee - Logistikbasis der Armee LBA",
@@ -10917,11 +10993,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "logistiker-in-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764",
+          "impiegato-a-in-logistica-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur"
+        ],
+        "en": [
+          "logistiker-in-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764"
+        ],
+        "fr": [
           "logistiker-in-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764"
         ]
       },
       "previousSlugs": [
-        "logistiker-in-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764"
+        "logistiker-in-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur-53194764",
+        "impiegato-a-in-logistica-vorortlager-schweizer-armee-logistikbasis-der-armee-lba-chur"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -10939,7 +11023,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "seco-jobroom-54d2ba9e-55d4-43a4-afa4-8b93d2e71a51",
@@ -21700,9 +21784,9 @@
       "slug": "impiegato-di-pulizie-puliberni-sagl-lugano-15cdd9dc",
       "slugByLocale": {
         "it": "impiegato-di-pulizie-puliberni-sagl-lugano-15cdd9dc",
-        "en": "impiegato-di-pulizie-puliberni-sagl-lugano-15cdd9dc",
-        "de": "impiegato-di-pulizie-puliberni-sagl-lugano-15cdd9dc",
-        "fr": "impiegato-di-pulizie-puliberni-sagl-lugano-15cdd9dc"
+        "en": "employee-di-pulizie-puliberni-sagl-lugano-15cdd9dc",
+        "de": "angestellter-di-pulizie-puliberni-sagl-lugano-15cdd9dc",
+        "fr": "employe-di-pulizie-puliberni-sagl-lugano-15cdd9dc"
       },
       "slugDisambiguator": "15cdd9dc",
       "company": "PULIBERNI Sagl",
@@ -21767,7 +21851,21 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:27:25.387Z"
+      "firstSeenAt": "2026-12-02T15:27:25.387Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "impiegato-di-pulizie-puliberni-sagl-lugano-15cdd9dc"
+        ],
+        "de": [
+          "impiegato-di-pulizie-puliberni-sagl-lugano-15cdd9dc"
+        ],
+        "fr": [
+          "impiegato-di-pulizie-puliberni-sagl-lugano-15cdd9dc"
+        ]
+      },
+      "previousSlugs": [
+        "impiegato-di-pulizie-puliberni-sagl-lugano-15cdd9dc"
+      ]
     },
     {
       "id": "seco-jobroom-163010b7-0822-4b56-aaa4-98c906b11643",
@@ -25102,7 +25200,7 @@
       "slug": "apprendistato-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs",
       "slugByLocale": {
         "it": "apprendistato-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs",
-        "en": "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8",
+        "en": "traineeship-logistics-f-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8",
         "de": "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8",
         "fr": "logistique-des-stages-f-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
       },
@@ -25153,7 +25251,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "traineeship-logistics-f-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
+          "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
         ],
         "it": [
           "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
@@ -25163,8 +25261,7 @@
         ]
       },
       "previousSlugs": [
-        "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8",
-        "traineeship-logistics-f-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
+        "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
       ],
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
       "salaryMin": 51000,
@@ -30056,9 +30153,9 @@
       "slug": "impiegato-di-pulizie-ok-job-sa-grancia-500bdff0",
       "slugByLocale": {
         "it": "impiegato-di-pulizie-ok-job-sa-grancia-500bdff0",
-        "en": "impiegato-di-pulizie-ok-job-sa-grancia-500bdff0",
-        "de": "impiegato-di-pulizie-ok-job-sa-grancia-500bdff0",
-        "fr": "impiegato-di-pulizie-ok-job-sa-grancia-500bdff0"
+        "en": "employee-di-pulizie-ok-job-sa-grancia-500bdff0",
+        "de": "angestellter-di-pulizie-ok-job-sa-grancia-500bdff0",
+        "fr": "employe-di-pulizie-ok-job-sa-grancia-500bdff0"
       },
       "slugDisambiguator": "500bdff0",
       "company": "OK JOB SA",
@@ -30123,7 +30220,21 @@
       "streetAddress": "Grancia",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:27:25.387Z"
+      "firstSeenAt": "2026-12-02T15:27:25.387Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "impiegato-di-pulizie-ok-job-sa-grancia-500bdff0"
+        ],
+        "de": [
+          "impiegato-di-pulizie-ok-job-sa-grancia-500bdff0"
+        ],
+        "fr": [
+          "impiegato-di-pulizie-ok-job-sa-grancia-500bdff0"
+        ]
+      },
+      "previousSlugs": [
+        "impiegato-di-pulizie-ok-job-sa-grancia-500bdff0"
+      ]
     },
     {
       "id": "seco-jobroom-543816ab-d87e-4149-8c9c-dc5596d72afb",
@@ -32301,7 +32412,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "seco-jobroom-904ed6f6-3dac-46f1-82a6-e1faa196f705",
@@ -50973,8 +51084,8 @@
       "slugByLocale": {
         "de": "verkauferin-verkaufer-volg-detailhandels-ag-wiler-lotschen-ef2df5d7",
         "it": "venditore-volg-detailhandels-ag-wiler-lotschen",
-        "en": "venditore-volg-detailhandels-ag-wiler-lotschen",
-        "fr": "venditore-volg-detailhandels-ag-wiler-lotschen"
+        "en": "saleswoman-salesman-volg-detailhandels-ag-wiler-lotschen-ef2df5d7",
+        "fr": "vendeuse-vendeur-volg-detailhandels-ag-wiler-lotschen-ef2df5d7"
       },
       "slugDisambiguator": "ef2df5d7",
       "company": "Volg Detailhandels AG",
@@ -51025,10 +51136,17 @@
       "previousSlugsByLocale": {
         "it": [
           "verkauferin-verkaufer-volg-detailhandels-ag-wiler-lotschen-ef2df5d7"
+        ],
+        "en": [
+          "venditore-volg-detailhandels-ag-wiler-lotschen"
+        ],
+        "fr": [
+          "venditore-volg-detailhandels-ag-wiler-lotschen"
         ]
       },
       "previousSlugs": [
-        "verkauferin-verkaufer-volg-detailhandels-ag-wiler-lotschen-ef2df5d7"
+        "verkauferin-verkaufer-volg-detailhandels-ag-wiler-lotschen-ef2df5d7",
+        "venditore-volg-detailhandels-ag-wiler-lotschen"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -51047,7 +51165,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "seco-jobroom-f39a0d88-9785-4b11-97e8-9c7ff973aaa7",
@@ -51933,7 +52051,7 @@
       "slugByLocale": {
         "it": "lavoratore-edile-edilizia-principale-il-team-sa-riva-san-vitale-0ebce7d4",
         "en": "construction-worker-primary-construction-il-team-sa-riva-san-vitale-0ebce7d4",
-        "de": "lavoratore-edile-edilizia-principale-il-team-sa-riva-san-vitale-0ebce7d4",
+        "de": "bauarbeiter-im-bauhauptgewerbe-il-team-sa-riva-san-vitale-0ebce7d4",
         "fr": "ouvrier-du-batiment-construction-principale-il-team-sa-riva-san-vitale-0ebce7d4"
       },
       "slugDisambiguator": "0ebce7d4",
@@ -51982,7 +52100,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "bauarbeiter-im-bauhauptgewerbe-il-team-sa-riva-san-vitale-0ebce7d4"
+          "lavoratore-edile-edilizia-principale-il-team-sa-riva-san-vitale-0ebce7d4"
         ],
         "en": [
           "lavoratore-edile-edilizia-principale-il-team-sa-riva-san-vitale-0ebce7d4"
@@ -51992,8 +52110,7 @@
         ]
       },
       "previousSlugs": [
-        "lavoratore-edile-edilizia-principale-il-team-sa-riva-san-vitale-0ebce7d4",
-        "bauarbeiter-im-bauhauptgewerbe-il-team-sa-riva-san-vitale-0ebce7d4"
+        "lavoratore-edile-edilizia-principale-il-team-sa-riva-san-vitale-0ebce7d4"
       ],
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
       "salaryMin": 49500,
@@ -52846,7 +52963,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-18T21:52:55.093Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "seco-jobroom-1daef923-37ed-425a-870f-4caaeabaecdf",
@@ -56176,9 +56293,9 @@
     },
     {
       "id": "seco-jobroom-744419ee-b8db-48e0-ba97-1aa6946a8e6c",
-      "slug": "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
+      "slug": "assistente-del-responsabile-esecutivo-del-reparto-housekeeping-m-f-d-tschuggen-collection-ag-ascona-744419ee",
       "slugByLocale": {
-        "it": "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
+        "it": "assistente-del-responsabile-esecutivo-del-reparto-housekeeping-m-f-d-tschuggen-collection-ag-ascona-744419ee",
         "en": "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
         "de": "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
         "fr": "chef-de-bureau-adjoint-h-f-d-tschuggen-collection-ag-ascona-744419ee"
@@ -56231,15 +56348,14 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "assistente-del-responsabile-esecutivo-del-reparto-housekeeping-m-f-d-tschuggen-collection-ag-ascona-744419ee"
+          "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee"
         ],
         "fr": [
           "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee"
         ]
       },
       "previousSlugs": [
-        "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
-        "assistente-del-responsabile-esecutivo-del-reparto-housekeeping-m-f-d-tschuggen-collection-ag-ascona-744419ee"
+        "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee"
       ],
       "firstSeenAt": "2026-11-18T09:38:16.010Z",
       "salaryMin": 68000,
@@ -62111,7 +62227,7 @@
       "slugByLocale": {
         "it": "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-22ad01a7",
         "en": "construction-worker-il-team-sa-bellinzona-22ad01a7",
-        "de": "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-22ad01a7",
+        "de": "bauarbeiter-il-team-sa-bellinzona-22ad01a7",
         "fr": "ouvriers-de-construction-il-team-sa-bellinzona-22ad01a7"
       },
       "slugDisambiguator": "22ad01a7",
@@ -62169,7 +62285,7 @@
           "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-7f00910d",
           "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona",
           "bauarbeiter-il-team-sa-bellinzona-55cdda5c",
-          "bauarbeiter-il-team-sa-bellinzona-22ad01a7"
+          "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-22ad01a7"
         ],
         "it": [
           "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-ba109396",
@@ -62212,8 +62328,7 @@
         "bauarbeiter-il-team-sa-bellinzona-7f00910d",
         "bauarbeiter-il-team-sa-bellinzona-55cdda5c",
         "ouvriers-de-construction-il-team-sa-bellinzona-55cdda5c",
-        "ouvriers-de-construction-il-team-sa-bellinzona-7f00910d",
-        "bauarbeiter-il-team-sa-bellinzona-22ad01a7"
+        "ouvriers-de-construction-il-team-sa-bellinzona-7f00910d"
       ],
       "firstSeenAt": "2026-11-25T21:41:22.920Z",
       "salaryMin": 49500,
@@ -72221,7 +72336,7 @@
       "slugByLocale": {
         "it": "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-708b28b0",
         "en": "construction-worker-il-team-sa-bignasco-708b28b0",
-        "de": "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-708b28b0",
+        "de": "bauarbeiter-il-team-sa-bignasco-708b28b0",
         "fr": "ouvriers-de-construction-il-team-sa-bignasco-708b28b0"
       },
       "slugDisambiguator": "708b28b0",
@@ -72272,7 +72387,7 @@
         "de": [
           "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-e856d134",
           "bauarbeiter-il-team-sa-bignasco-e856d134",
-          "bauarbeiter-il-team-sa-bignasco-708b28b0"
+          "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-708b28b0"
         ],
         "it": [
           "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-e856d134"
@@ -72293,8 +72408,7 @@
         "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-e856d134",
         "construction-worker-il-team-sa-bignasco-e856d134",
         "bauarbeiter-il-team-sa-bignasco-e856d134",
-        "ouvriers-de-construction-il-team-sa-bignasco-e856d134",
-        "bauarbeiter-il-team-sa-bignasco-708b28b0"
+        "ouvriers-de-construction-il-team-sa-bignasco-e856d134"
       ],
       "firstSeenAt": "2026-11-24T21:44:52.622Z",
       "salaryMin": 49500,
@@ -74983,12 +75097,12 @@
     },
     {
       "id": "seco-jobroom-ca756066-631f-41de-878a-71b75a8db48f",
-      "slug": "customer-service-representative-experis-lugano-ca756066",
+      "slug": "servizio-clienti-representative-experis-lugano-ca756066",
       "slugByLocale": {
         "fr": "customer-service-representative-experis-lugano-ca756066",
-        "it": "customer-service-representative-experis-lugano-ca756066",
+        "it": "servizio-clienti-representative-experis-lugano-ca756066",
         "en": "customer-service-representative-experis-lugano-ca756066",
-        "de": "customer-service-representative-experis-lugano-ca756066"
+        "de": "kundendienst-representative-experis-lugano-ca756066"
       },
       "slugDisambiguator": "ca756066",
       "company": "Experis",
@@ -75054,7 +75168,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-16T09:42:11.541Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldSince": "2026-12-02T15:32:31.991Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "customer-service-representative-experis-lugano-ca756066"
+        ],
+        "de": [
+          "customer-service-representative-experis-lugano-ca756066"
+        ]
+      },
+      "previousSlugs": [
+        "customer-service-representative-experis-lugano-ca756066"
+      ]
     },
     {
       "id": "seco-jobroom-cc85f2c4-662e-462a-882b-9f01fc713c81",
@@ -76799,7 +76924,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-17T21:44:15.729Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "seco-jobroom-0bc6b31f-3dd8-4798-be3f-765d7ad4de36",
@@ -90647,8 +90772,8 @@
       "slugByLocale": {
         "it": "buyer-united-machining-losone-fab9e374",
         "en": "buyer-united-machining-losone-fab9e374",
-        "de": "buyer-united-machining-losone-fab9e374",
-        "fr": "buyer-united-machining-losone-fab9e374"
+        "de": "kaufer-united-machining-losone-fab9e374",
+        "fr": "acheteur-united-machining-losone-fab9e374"
       },
       "slugDisambiguator": "fab9e374",
       "company": "United Machining",
@@ -90714,7 +90839,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-14T09:45:18.293Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldSince": "2026-12-02T15:32:31.991Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "buyer-united-machining-losone-fab9e374"
+        ],
+        "fr": [
+          "buyer-united-machining-losone-fab9e374"
+        ]
+      },
+      "previousSlugs": [
+        "buyer-united-machining-losone-fab9e374"
+      ]
     },
     {
       "id": "seco-jobroom-fdfc8388-aed9-4336-a488-8a55dbde27c8",
@@ -91154,9 +91290,9 @@
     },
     {
       "id": "seco-jobroom-05870964-1985-445b-8e35-9f8590956178",
-      "slug": "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
+      "slug": "commissione-di-cucina-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
       "slugByLocale": {
-        "it": "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
+        "it": "commissione-di-cucina-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
         "en": "kitchen-assistant-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
         "de": "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
         "fr": "commission-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
@@ -91207,7 +91343,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "commissione-di-cucina-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
+          "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
         ],
         "en": [
           "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
@@ -91217,8 +91353,7 @@
         ]
       },
       "previousSlugs": [
-        "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
-        "commissione-di-cucina-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
+        "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
       ],
       "firstSeenAt": "2026-11-19T21:41:00.028Z",
       "salaryMin": 62000,
@@ -118404,7 +118539,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-04T21:49:10.043Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "seco-jobroom-6025de39-65e7-4632-a6e4-df313c136960",
@@ -119432,11 +119567,11 @@
     },
     {
       "id": "seco-jobroom-8abb505c-c14d-4bd0-852b-210bc9b64627",
-      "slug": "charpentier-acces-personnel-sa-martigny-8abb505c",
+      "slug": "carpenter-acces-personnel-sa-martigny-8abb505c",
       "slugByLocale": {
         "fr": "charpentier-acces-personnel-sa-martigny-8abb505c",
         "de": "zimmermann-acces-personnel-sa-martigny-8abb505c",
-        "it": "charpentier-acces-personnel-sa-martigny-8abb505c",
+        "it": "carpenter-acces-personnel-sa-martigny-8abb505c",
         "en": "charpentier-acces-personnel-sa-martigny-8abb505c"
       },
       "slugDisambiguator": "8abb505c",
@@ -119516,7 +119651,15 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-05T21:50:58.633Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charpentier-acces-personnel-sa-martigny-8abb505c"
+        ]
+      },
+      "previousSlugs": [
+        "charpentier-acces-personnel-sa-martigny-8abb505c"
+      ]
     },
     {
       "id": "seco-jobroom-8d9c94f4-2921-4405-b3e2-4272368f849c",
@@ -122056,7 +122199,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-04T21:49:10.043Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "seco-jobroom-f4dbb660-3164-4c89-a258-e8751f0b2331",
@@ -132832,7 +132975,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-02T21:56:07.933Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "seco-jobroom-cf603ceb-b623-4188-a58e-b4f1af94dc9d",

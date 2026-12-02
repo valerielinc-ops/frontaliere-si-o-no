@@ -1905,12 +1905,12 @@
     },
     {
       "id": "swissquote-2abdbad39b0a",
-      "slug": "brand-marketing-intern-swissquote-gland",
+      "slug": "brand-marketing-tirocinante-swissquote-gland",
       "slugByLocale": {
         "en": "brand-marketing-intern-swissquote-gland",
-        "it": "brand-marketing-intern-swissquote-gland",
-        "de": "brand-marketing-intern-swissquote-gland",
-        "fr": "brand-marketing-intern-swissquote-gland"
+        "it": "brand-marketing-tirocinante-swissquote-gland",
+        "de": "brand-marketing-praktikant-swissquote-gland",
+        "fr": "brand-marketing-stagiaire-swissquote-gland"
       },
       "company": "Swissquote",
       "companyKey": "swissquote",
@@ -1972,16 +1972,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T15:11:27.286Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "brand-marketing-intern-swissquote-gland"
+        ],
+        "de": [
+          "brand-marketing-intern-swissquote-gland"
+        ],
+        "fr": [
+          "brand-marketing-intern-swissquote-gland"
+        ]
+      },
+      "previousSlugs": [
+        "brand-marketing-intern-swissquote-gland"
+      ]
     },
     {
       "id": "swissquote-23cc92db92ca",
-      "slug": "search-ai-visibility-specialist-swissquote-gland",
+      "slug": "search-ai-visibility-specialista-swissquote-gland",
       "slugByLocale": {
         "en": "search-ai-visibility-specialist-swissquote-gland",
-        "it": "search-ai-visibility-specialist-swissquote-gland",
-        "de": "search-ai-visibility-specialist-swissquote-gland",
-        "fr": "search-ai-visibility-specialist-swissquote-gland"
+        "it": "search-ai-visibility-specialista-swissquote-gland",
+        "de": "search-ai-visibility-spezialist-swissquote-gland",
+        "fr": "search-ai-visibility-specialiste-swissquote-gland"
       },
       "company": "Swissquote",
       "companyKey": "swissquote",
@@ -2044,7 +2058,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:11:27.282Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-14T10:31:47.966Z"
+      "firstSeenAt": "2026-08-14T10:31:47.966Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "search-ai-visibility-specialist-swissquote-gland"
+        ],
+        "de": [
+          "search-ai-visibility-specialist-swissquote-gland"
+        ],
+        "fr": [
+          "search-ai-visibility-specialist-swissquote-gland"
+        ]
+      },
+      "previousSlugs": [
+        "search-ai-visibility-specialist-swissquote-gland"
+      ]
     },
     {
       "id": "swissquote-87277fc20cd3",

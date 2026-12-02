@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "sicpa-3b1897245bcd",
-      "slug": "legal-trainee-sicpa-prilly",
+      "slug": "legal-apprendista-sicpa-sa-prilly",
       "slugByLocale": {
         "en": "legal-trainee-sicpa-prilly",
-        "it": "legal-trainee-sicpa-prilly",
-        "de": "legal-trainee-sicpa-prilly",
-        "fr": "legal-trainee-sicpa-prilly"
+        "it": "legal-apprendista-sicpa-sa-prilly",
+        "de": "legal-auszubildender-sicpa-sa-prilly",
+        "fr": "legal-apprenti-sicpa-sa-prilly"
       },
       "company": "SICPA SA",
       "companyKey": "sicpa",
@@ -87,7 +87,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:21:03.580Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:21:03.580Z"
+      "firstSeenAt": "2026-12-02T15:21:03.580Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "legal-trainee-sicpa-prilly"
+        ],
+        "de": [
+          "legal-trainee-sicpa-prilly"
+        ],
+        "fr": [
+          "legal-trainee-sicpa-prilly"
+        ]
+      },
+      "previousSlugs": [
+        "legal-trainee-sicpa-prilly"
+      ]
     },
     {
       "id": "sicpa-d3ea6f4502ec",

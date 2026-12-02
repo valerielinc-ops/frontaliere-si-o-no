@@ -71895,12 +71895,12 @@
     },
     {
       "id": "sta-4d07cc9607c2",
-      "slug": "logistiker-in-per-festanstellung-sta-personal-ag-sursee",
+      "slug": "addetto-a-alla-logistica-a-tempo-indeterminato-sta-personal-ag-sursee-luzern",
       "slugByLocale": {
         "de": "logistiker-in-fur-festanstellung-sursee-luzern-sta-ch",
-        "it": "logistiker-in-per-festanstellung-sta-personal-ag-sursee",
-        "en": "logistiker-in-fur-festanstellung-sta-personal-ag-sursee",
-        "fr": "logistiker-in-fur-festanstellung-sta-personal-ag-sursee"
+        "it": "addetto-a-alla-logistica-a-tempo-indeterminato-sta-personal-ag-sursee-luzern",
+        "en": "logistics-specialist-permanent-position-sta-personal-ag-sursee-luzern",
+        "fr": "logisticien-ne-pour-un-poste-fixe-sta-personal-ag-sursee-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -71948,22 +71948,24 @@
         "logistiker-in-fur-festanstellung-sta-personal-ag-sursee",
         "addetto-a-alla-logistica-per-assunzione-a-tempo-indeterminato-sta-personal-ag-sursee-luzern",
         "logistics-specialist-for-permanent-employment-sta-personal-ag-sursee-luzern",
-        "logisticien-ne-pour-un-poste-fixe-sta-personal-ag-sursee-luzern",
-        "logistiker-in-fur-festanstellung-sursee-luzern-sta-ch"
+        "logistiker-in-fur-festanstellung-sursee-luzern-sta-ch",
+        "logistiker-in-per-festanstellung-sta-personal-ag-sursee"
       ],
       "previousSlugsByLocale": {
         "it": [
           "addetto-a-alla-logistica-per-assunzione-a-tempo-indeterminato-sta-personal-ag-sursee-luzern",
-          "logistiker-in-fur-festanstellung-sursee-luzern-sta-ch"
+          "logistiker-in-fur-festanstellung-sursee-luzern-sta-ch",
+          "logistiker-in-per-festanstellung-sta-personal-ag-sursee"
         ],
         "en": [
-          "logistics-specialist-for-permanent-employment-sta-personal-ag-sursee-luzern"
+          "logistics-specialist-for-permanent-employment-sta-personal-ag-sursee-luzern",
+          "logistiker-in-fur-festanstellung-sta-personal-ag-sursee"
         ],
         "de": [
           "logistiker-in-fur-festanstellung-sta-personal-ag-sursee"
         ],
         "fr": [
-          "logisticien-ne-pour-un-poste-fixe-sta-personal-ag-sursee-luzern"
+          "logistiker-in-fur-festanstellung-sta-personal-ag-sursee"
         ]
       },
       "salaryMin": 69500,
@@ -86862,12 +86864,12 @@
     },
     {
       "id": "sta-94b55b994d2e",
-      "slug": "gartner-in-garten-e-landschaftsbau-con-kundenkontakt-sta-personal-ag-horgen",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-con-contatto-con-i-clienti-sta-personal-ag-horgen-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-horgen-zurich-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-con-kundenkontakt-sta-personal-ag-horgen",
-        "en": "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-horgen-zurich-sta-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-horgen-zurich-sta-ch"
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-con-contatto-con-i-clienti-sta-personal-ag-horgen-zurich",
+        "en": "gardener-landscaping-and-horticulture-with-customer-contact-sta-personal-ag-horgen-zurich",
+        "fr": "jardinier-jardiniere-amenagement-paysager-avec-contact-clientele-sta-personal-ag-horgen-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -86913,11 +86915,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-horgen-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-con-kundenkontakt-sta-personal-ag-horgen"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-horgen-zurich-sta-ch"
+        ],
+        "fr": [
           "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-horgen-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-horgen-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-mit-kundenkontakt-horgen-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-con-kundenkontakt-sta-personal-ag-horgen"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -86938,7 +86948,7 @@
       "validThrough": "2027-03-02T15:34:17.634Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T14:56:12.992Z",
-      "translationHoldSince": "2026-12-02T15:34:49.055Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "sta-31668e58fd03",
@@ -94096,8 +94106,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-vielseitigen-projekten-sta-personal-ag-bulach",
         "it": "installatore-trice-elettrico-a-in-con-vielseitigen-projekten-sta-personal-ag-bulach",
-        "en": "elektroinstallateur-in-mit-vielseitigen-projekten-sta-personal-ag-bulach",
-        "fr": "elektroinstallateur-in-mit-vielseitigen-projekten-sta-personal-ag-bulach"
+        "en": "electrical-installer-mit-vielseitigen-projekten-sta-personal-ag-bulach-zurich",
+        "fr": "installateur-trice-electricien-ne-mit-vielseitigen-projekten-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -94148,10 +94158,17 @@
         ],
         "de": [
           "elektroinstallateur-in-mit-vielseitigen-projekten-bulach-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-vielseitigen-projekten-sta-personal-ag-bulach"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-vielseitigen-projekten-sta-personal-ag-bulach"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-mit-vielseitigen-projekten-bulach-zurich-sta-ch"
+        "elektroinstallateur-in-mit-vielseitigen-projekten-bulach-zurich-sta-ch",
+        "elektroinstallateur-in-mit-vielseitigen-projekten-sta-personal-ag-bulach"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -95054,8 +95071,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-serviceeinsatzen-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-con-serviceeinsatzen-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-mit-serviceeinsatzen-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-mit-serviceeinsatzen-zurich-zurich-sta-ch"
+        "en": "electrical-installer-mit-serviceeinsatzen-sta-personal-ag-zurich-zurich",
+        "fr": "installateur-trice-electricien-ne-mit-serviceeinsatzen-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -95103,6 +95120,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-mit-serviceeinsatzen-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-serviceeinsatzen-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-serviceeinsatzen-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -95134,8 +95157,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-servicefahrzeug-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-con-servicefahrzeug-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-mit-servicefahrzeug-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-mit-servicefahrzeug-zurich-zurich-sta-ch"
+        "en": "electrical-installer-mit-servicefahrzeug-sta-personal-ag-zurich-zurich",
+        "fr": "installateur-trice-electricien-ne-mit-servicefahrzeug-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -95182,6 +95205,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-mit-servicefahrzeug-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-servicefahrzeug-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-mit-servicefahrzeug-zurich-zurich-sta-ch"
         ]
       },
@@ -97846,7 +97875,7 @@
         "de": "elektroinstallateur-in-mit-eigenverantwortung-und-modernem-werkzeug-sta-personal-ag-wil-sg",
         "it": "installatore-trice-elettrico-a-in-con-eigenverantwortung-e-modernem-werkzeug-sta-personal-ag-wil-sg",
         "en": "elektroinstallateur-in-mit-eigenverantwortung-und-modernem-werkzeug-sta-personal-ag-wil-sg",
-        "fr": "elektroinstallateur-in-mit-eigenverantwortung-und-modernem-werkzeug-sta-personal-ag-wil-sg"
+        "fr": "installateur-trice-electricien-ne-mit-eigenverantwortung-und-modernem-werkzeug-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -97897,10 +97926,14 @@
         ],
         "de": [
           "elektroinstallateur-in-mit-eigenverantwortung-und-modernem-werkzeug-wil-sg-st-gallen-sta"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-eigenverantwortung-und-modernem-werkzeug-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-mit-eigenverantwortung-und-modernem-werkzeug-wil-sg-st-gallen-sta"
+        "elektroinstallateur-in-mit-eigenverantwortung-und-modernem-werkzeug-wil-sg-st-gallen-sta",
+        "elektroinstallateur-in-mit-eigenverantwortung-und-modernem-werkzeug-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -98274,8 +98307,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-abwechslungsreichen-einsatzorten-sta-personal-ag-meilen",
         "it": "installatore-trice-elettrico-a-in-con-abwechslungsreichen-einsatzorten-sta-personal-ag-meilen",
-        "en": "elektroinstallateur-in-mit-abwechslungsreichen-einsatzorten-sta-personal-ag-meilen",
-        "fr": "elektroinstallateur-in-mit-abwechslungsreichen-einsatzorten-sta-personal-ag-meilen"
+        "en": "electrical-installer-mit-abwechslungsreichen-einsatzorten-sta-personal-ag-meilen-zurich",
+        "fr": "installateur-trice-electricien-ne-mit-abwechslungsreichen-einsatzorten-sta-personal-ag-meilen-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -98326,10 +98359,17 @@
         ],
         "de": [
           "elektroinstallateur-in-mit-abwechslungsreichen-einsatzorten-meilen-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-abwechslungsreichen-einsatzorten-sta-personal-ag-meilen"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-abwechslungsreichen-einsatzorten-sta-personal-ag-meilen"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-mit-abwechslungsreichen-einsatzorten-meilen-zurich-sta-ch"
+        "elektroinstallateur-in-mit-abwechslungsreichen-einsatzorten-meilen-zurich-sta-ch",
+        "elektroinstallateur-in-mit-abwechslungsreichen-einsatzorten-sta-personal-ag-meilen"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -98794,8 +98834,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-warmepumpen-und-solaranlagen-sta-personal-ag-winterthur",
         "it": "installatore-trice-elettrico-a-in-per-warmepumpen-e-solaranlagen-sta-personal-ag-winterthur",
-        "en": "elektroinstallateur-in-fur-warmepumpen-und-solaranlagen-sta-personal-ag-winterthur",
-        "fr": "elektroinstallateur-in-fur-warmepumpen-und-solaranlagen-sta-personal-ag-winterthur"
+        "en": "electrical-installer-fur-warmepumpen-und-solaranlagen-sta-personal-ag-winterthur-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-warmepumpen-und-solaranlagen-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -98846,10 +98886,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-warmepumpen-und-solaranlagen-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-warmepumpen-und-solaranlagen-sta-personal-ag-winterthur"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-warmepumpen-und-solaranlagen-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-warmepumpen-und-solaranlagen-winterthur-zurich-sta-ch"
+        "elektroinstallateur-in-fur-warmepumpen-und-solaranlagen-winterthur-zurich-sta-ch",
+        "elektroinstallateur-in-fur-warmepumpen-und-solaranlagen-sta-personal-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -99393,8 +99440,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-vielseitige-elektroprojekte-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-vielseitige-elektroprojekte-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-vielseitige-elektroprojekte-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-vielseitige-elektroprojekte-zurich-zurich-sta-ch"
+        "en": "electrical-installer-fur-vielseitige-elektroprojekte-sta-personal-ag-zurich-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-vielseitige-elektroprojekte-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -99442,6 +99489,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-vielseitige-elektroprojekte-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-vielseitige-elektroprojekte-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-vielseitige-elektroprojekte-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -99473,8 +99526,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-affoltern-am-albis",
         "it": "installatore-trice-elettrico-a-in-per-vielseitige-installazioni-sta-personal-ag-affoltern-am-albis",
-        "en": "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-affoltern-am-albis",
-        "fr": "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-affoltern-am-albis"
+        "en": "electrical-installer-fur-vielseitige-installationen-sta-personal-ag-affoltern-am-albis-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-vielseitige-installationen-sta-personal-ag-affoltern-am-albis-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -99525,10 +99578,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-vielseitige-installationen-affoltern-am-albis-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-affoltern-am-albis"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-affoltern-am-albis"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-vielseitige-installationen-affoltern-am-albis-zurich-sta-ch"
+        "elektroinstallateur-in-fur-vielseitige-installationen-affoltern-am-albis-zurich-sta-ch",
+        "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-affoltern-am-albis"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -99902,8 +99962,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-um-und-neubauprojekte-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-um-e-neubauprojekte-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-um-und-neubauprojekte-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-um-und-neubauprojekte-zurich-zurich-sta-ch"
+        "en": "electrical-installer-fur-um-und-neubauprojekte-sta-personal-ag-zurich-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-um-und-neubauprojekte-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -99951,6 +100011,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-um-und-neubauprojekte-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-um-und-neubauprojekte-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-um-und-neubauprojekte-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -99982,8 +100048,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-umbauprojekte-sta-personal-ag-winterthur",
         "it": "installatore-trice-elettrico-a-in-per-umbauprojekte-sta-personal-ag-winterthur",
-        "en": "elektroinstallateur-in-fur-umbauprojekte-sta-personal-ag-winterthur",
-        "fr": "elektroinstallateur-in-fur-umbauprojekte-sta-personal-ag-winterthur"
+        "en": "electrical-installer-fur-umbauprojekte-sta-personal-ag-winterthur-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-umbauprojekte-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -100034,10 +100100,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-umbauprojekte-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-umbauprojekte-sta-personal-ag-winterthur"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-umbauprojekte-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-umbauprojekte-winterthur-zurich-sta-ch"
+        "elektroinstallateur-in-fur-umbauprojekte-winterthur-zurich-sta-ch",
+        "elektroinstallateur-in-fur-umbauprojekte-sta-personal-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -101046,8 +101119,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-spannende-installationen-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-spannende-installazioni-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-spannende-installationen-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-spannende-installationen-zurich-zurich-sta-ch"
+        "en": "electrical-installer-fur-spannende-installationen-sta-personal-ag-zurich-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-spannende-installationen-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -101094,6 +101167,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-spannende-installationen-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-spannende-installationen-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-spannende-installationen-zurich-zurich-sta-ch"
         ]
       },
@@ -103789,8 +103868,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-uster",
         "it": "installatore-trice-elettrico-a-in-per-service-e-installationsarbeiten-sta-personal-ag-uster",
-        "en": "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-uster",
-        "fr": "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-uster"
+        "en": "electrical-installer-fur-service-und-installationsarbeiten-sta-personal-ag-uster-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-installationsarbeiten-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -103841,10 +103920,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-installationsarbeiten-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-service-und-installationsarbeiten-uster-zurich-sta-ch"
+        "elektroinstallateur-in-fur-service-und-installationsarbeiten-uster-zurich-sta-ch",
+        "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-uster"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -104823,8 +104909,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-energiesysteme-sta-personal-ag-bulach",
         "it": "installatore-trice-elettrico-a-in-per-service-e-energiesysteme-sta-personal-ag-bulach",
-        "en": "elektroinstallateur-in-fur-service-und-energiesysteme-sta-personal-ag-bulach",
-        "fr": "elektroinstallateur-in-fur-service-und-energiesysteme-sta-personal-ag-bulach"
+        "en": "electrical-installer-fur-service-und-energiesysteme-sta-personal-ag-bulach-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-energiesysteme-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -104875,10 +104961,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-energiesysteme-bulach-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-energiesysteme-sta-personal-ag-bulach"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-energiesysteme-sta-personal-ag-bulach"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-service-und-energiesysteme-bulach-zurich-sta-ch"
+        "elektroinstallateur-in-fur-service-und-energiesysteme-bulach-zurich-sta-ch",
+        "elektroinstallateur-in-fur-service-und-energiesysteme-sta-personal-ag-bulach"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -104906,8 +104999,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-kundendienst-sta-personal-ag-winterthur",
         "it": "installatore-trice-elettrico-a-in-per-service-e-kundendienst-sta-personal-ag-winterthur",
-        "en": "elektroinstallateur-in-fur-service-und-kundendienst-sta-personal-ag-winterthur",
-        "fr": "elektroinstallateur-in-fur-service-und-kundendienst-sta-personal-ag-winterthur"
+        "en": "electrical-installer-fur-service-und-kundendienst-sta-personal-ag-winterthur-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-service-und-kundendienst-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -104958,10 +105051,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-kundendienst-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-kundendienst-sta-personal-ag-winterthur"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-kundendienst-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-service-und-kundendienst-winterthur-zurich-sta-ch"
+        "elektroinstallateur-in-fur-service-und-kundendienst-winterthur-zurich-sta-ch",
+        "elektroinstallateur-in-fur-service-und-kundendienst-sta-personal-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -105335,8 +105435,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-schaltschrankbau-und-sondermaschinen-sta-personal-ag-uster",
         "it": "installatore-trice-elettrico-a-in-per-schaltschrankbau-e-sondermaschinen-sta-personal-ag-uster",
-        "en": "elektroinstallateur-in-fur-schaltschrankbau-und-sondermaschinen-sta-personal-ag-uster",
-        "fr": "elektroinstallateur-in-fur-schaltschrankbau-und-sondermaschinen-sta-personal-ag-uster"
+        "en": "electrical-installer-fur-schaltschrankbau-und-sondermaschinen-sta-personal-ag-uster-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-schaltschrankbau-und-sondermaschinen-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -105387,10 +105487,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-schaltschrankbau-und-sondermaschinen-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-schaltschrankbau-und-sondermaschinen-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-schaltschrankbau-und-sondermaschinen-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-schaltschrankbau-und-sondermaschinen-uster-zurich-sta-ch"
+        "elektroinstallateur-in-fur-schaltschrankbau-und-sondermaschinen-uster-zurich-sta-ch",
+        "elektroinstallateur-in-fur-schaltschrankbau-und-sondermaschinen-sta-personal-ag-uster"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -105938,8 +106045,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-photovoltaik-anlagen-luzern-luzern-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-photovoltaik-anlagen-sta-personal-ag-luzern",
-        "en": "elektroinstallateur-in-fur-photovoltaik-anlagen-luzern-luzern-sta-ch",
-        "fr": "elektroinstallateur-in-fur-photovoltaik-anlagen-luzern-luzern-sta-ch"
+        "en": "electrical-installer-fur-photovoltaik-anlagen-sta-personal-ag-luzern-luzern",
+        "fr": "installateur-trice-electricien-ne-fur-photovoltaik-anlagen-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -105986,6 +106093,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-photovoltaik-anlagen-luzern-luzern-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-photovoltaik-anlagen-luzern-luzern-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-photovoltaik-anlagen-luzern-luzern-sta-ch"
         ]
       },
@@ -106526,8 +106639,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-neubau-und-umbauprojekte-sta-personal-ag-winterthur",
         "it": "installatore-trice-elettrico-a-in-per-neubau-e-umbauprojekte-sta-personal-ag-winterthur",
-        "en": "elektroinstallateur-in-fur-neubau-und-umbauprojekte-sta-personal-ag-winterthur",
-        "fr": "elektroinstallateur-in-fur-neubau-und-umbauprojekte-sta-personal-ag-winterthur"
+        "en": "electrical-installer-fur-neubau-und-umbauprojekte-sta-personal-ag-winterthur-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-neubau-und-umbauprojekte-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -106578,10 +106691,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-neubau-und-umbauprojekte-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-neubau-und-umbauprojekte-sta-personal-ag-winterthur"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-neubau-und-umbauprojekte-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-neubau-und-umbauprojekte-winterthur-zurich-sta-ch"
+        "elektroinstallateur-in-fur-neubau-und-umbauprojekte-winterthur-zurich-sta-ch",
+        "elektroinstallateur-in-fur-neubau-und-umbauprojekte-sta-personal-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -109897,8 +110017,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-inbetriebnahmen-und-serviceeinsatze-sta-personal-ag-baden",
         "it": "installatore-trice-elettrico-a-in-per-inbetriebnahmen-e-serviceeinsatze-sta-personal-ag-baden",
-        "en": "elektroinstallateur-in-fur-inbetriebnahmen-und-serviceeinsatze-sta-personal-ag-baden",
-        "fr": "elektroinstallateur-in-fur-inbetriebnahmen-und-serviceeinsatze-sta-personal-ag-baden"
+        "en": "electrical-installer-fur-inbetriebnahmen-und-serviceeinsatze-sta-personal-ag-baden-aargau",
+        "fr": "installateur-trice-electricien-ne-fur-inbetriebnahmen-und-serviceeinsatze-sta-personal-ag-baden-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -109949,10 +110069,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-inbetriebnahmen-und-serviceeinsatze-baden-aargau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-inbetriebnahmen-und-serviceeinsatze-sta-personal-ag-baden"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-inbetriebnahmen-und-serviceeinsatze-sta-personal-ag-baden"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-inbetriebnahmen-und-serviceeinsatze-baden-aargau-sta-ch"
+        "elektroinstallateur-in-fur-inbetriebnahmen-und-serviceeinsatze-baden-aargau-sta-ch",
+        "elektroinstallateur-in-fur-inbetriebnahmen-und-serviceeinsatze-sta-personal-ag-baden"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -110863,8 +110990,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-e-mobility-schaffhausen-schaffhausen-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-e-mobility-sta-personal-ag-schaffhausen",
-        "en": "elektroinstallateur-in-fur-e-mobility-schaffhausen-schaffhausen-sta-ch",
-        "fr": "elektroinstallateur-in-fur-e-mobility-schaffhausen-schaffhausen-sta-ch"
+        "en": "electrical-installer-fur-e-mobility-sta-personal-ag-schaffhausen-schaffhausen",
+        "fr": "installateur-trice-electricien-ne-fur-e-mobility-sta-personal-ag-schaffhausen-schaffhausen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -110911,6 +111038,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-e-mobility-schaffhausen-schaffhausen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-e-mobility-schaffhausen-schaffhausen-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-e-mobility-schaffhausen-schaffhausen-sta-ch"
         ]
       },
@@ -111364,8 +111497,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-betriebselektrik-sta-personal-ag-hinwil",
         "it": "installatore-trice-elettrico-a-in-per-betriebselektrik-sta-personal-ag-hinwil",
-        "en": "elektroinstallateur-in-fur-betriebselektrik-sta-personal-ag-hinwil",
-        "fr": "elektroinstallateur-in-fur-betriebselektrik-sta-personal-ag-hinwil"
+        "en": "electrical-installer-fur-betriebselektrik-sta-personal-ag-hinwil-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-betriebselektrik-sta-personal-ag-hinwil-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -111416,10 +111549,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-betriebselektrik-hinwil-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-betriebselektrik-sta-personal-ag-hinwil"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-betriebselektrik-sta-personal-ag-hinwil"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-betriebselektrik-hinwil-zurich-sta-ch"
+        "elektroinstallateur-in-fur-betriebselektrik-hinwil-zurich-sta-ch",
+        "elektroinstallateur-in-fur-betriebselektrik-sta-personal-ag-hinwil"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -111447,8 +111587,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-den-unterhalt-von-produktionsanlagen-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-den-unterhalt-von-produktionsanlagen-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-den-unterhalt-von-produktionsanlagen-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-den-unterhalt-von-produktionsanlagen-zurich-zurich-sta-ch"
+        "en": "electrical-installer-fur-den-unterhalt-von-produktionsanlagen-sta-personal-ag-zurich-zurich",
+        "fr": "installateur-trice-electricien-ne-fur-den-unterhalt-von-produktionsanlagen-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -111495,6 +111635,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-den-unterhalt-von-produktionsanlagen-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-den-unterhalt-von-produktionsanlagen-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-den-unterhalt-von-produktionsanlagen-zurich-zurich-sta-ch"
         ]
       },
@@ -115004,8 +115150,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-teamleiter-in-fur-elektroinstallationen-sta-personal-ag-winterthur",
         "it": "installatore-trice-elettrico-a-in-teamleiter-in-per-elektroinstallationen-sta-personal-ag-winterthur",
-        "en": "elektroinstallateur-in-teamleiter-in-fur-elektroinstallationen-sta-personal-ag-winterthur",
-        "fr": "elektroinstallateur-in-teamleiter-in-fur-elektroinstallationen-sta-personal-ag-winterthur"
+        "en": "electrical-installer-teamleiter-in-fur-elektroinstallationen-sta-personal-ag-winterthur-zurich",
+        "fr": "installateur-trice-electricien-ne-teamleiter-in-fur-elektroinstallationen-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -115056,10 +115202,17 @@
         ],
         "de": [
           "elektroinstallateur-in-teamleiter-in-fur-elektroinstallationen-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-teamleiter-in-fur-elektroinstallationen-sta-personal-ag-winterthur"
+        ],
+        "fr": [
+          "elektroinstallateur-in-teamleiter-in-fur-elektroinstallationen-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-teamleiter-in-fur-elektroinstallationen-winterthur-zurich-sta-ch"
+        "elektroinstallateur-in-teamleiter-in-fur-elektroinstallationen-winterthur-zurich-sta-ch",
+        "elektroinstallateur-in-teamleiter-in-fur-elektroinstallationen-sta-personal-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -116212,8 +116365,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-projektleiter-in-fur-vielseitige-festanstellung-sta-personal-ag-winterthur",
         "it": "installatore-trice-elettrico-a-in-responsabile-di-progetto-per-vielseitige-festanstellung-sta-personal-ag-winterthur",
-        "en": "elektroinstallateur-in-projektleiter-in-fur-vielseitige-festanstellung-sta-personal-ag-winterthur",
-        "fr": "elektroinstallateur-in-projektleiter-in-fur-vielseitige-festanstellung-sta-personal-ag-winterthur"
+        "en": "electrical-installer-project-manager-fur-vielseitige-festanstellung-sta-personal-ag-winterthur-zurich",
+        "fr": "installateur-trice-electricien-ne-chef-de-projet-fur-vielseitige-festanstellung-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -116264,10 +116417,17 @@
         ],
         "de": [
           "elektroinstallateur-in-projektleiter-in-fur-vielseitige-festanstellung-winterthur-zurich"
+        ],
+        "en": [
+          "elektroinstallateur-in-projektleiter-in-fur-vielseitige-festanstellung-sta-personal-ag-winterthur"
+        ],
+        "fr": [
+          "elektroinstallateur-in-projektleiter-in-fur-vielseitige-festanstellung-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-projektleiter-in-fur-vielseitige-festanstellung-winterthur-zurich"
+        "elektroinstallateur-in-projektleiter-in-fur-vielseitige-festanstellung-winterthur-zurich",
+        "elektroinstallateur-in-projektleiter-in-fur-vielseitige-festanstellung-sta-personal-ag-winterthur"
       ],
       "salaryMin": 113500,
       "salaryMax": 172000,
@@ -149456,12 +149616,12 @@
     },
     {
       "id": "sta-1b75c0ceeb67",
-      "slug": "polymechaniker-in-instandhaltung-per-bahntechnik-sta-personal-ag-zurich",
+      "slug": "polimeccanico-a-manutenzione-per-la-tecnologia-ferroviaria-sta-personal-ag-zurich-zurich",
       "slugByLocale": {
         "de": "polymechaniker-in-instandhaltung-fur-bahntechnik-zurich-zurich-sta-ch",
-        "it": "polymechaniker-in-instandhaltung-per-bahntechnik-sta-personal-ag-zurich",
-        "en": "polymechaniker-in-instandhaltung-fur-bahntechnik-zurich-zurich-sta-ch",
-        "fr": "polymechaniker-in-instandhaltung-fur-bahntechnik-zurich-zurich-sta-ch"
+        "it": "polimeccanico-a-manutenzione-per-la-tecnologia-ferroviaria-sta-personal-ag-zurich-zurich",
+        "en": "polymechanic-maintenance-for-railway-technology-sta-personal-ag-zurich-zurich",
+        "fr": "polymecanicien-ne-maintenance-en-technique-ferroviaire-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -149507,11 +149667,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-instandhaltung-fur-bahntechnik-zurich-zurich-sta-ch",
+          "polymechaniker-in-instandhaltung-per-bahntechnik-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "polymechaniker-in-instandhaltung-fur-bahntechnik-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "polymechaniker-in-instandhaltung-fur-bahntechnik-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-instandhaltung-fur-bahntechnik-zurich-zurich-sta-ch"
+        "polymechaniker-in-instandhaltung-fur-bahntechnik-zurich-zurich-sta-ch",
+        "polymechaniker-in-instandhaltung-per-bahntechnik-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -149532,7 +149700,7 @@
       "validThrough": "2027-02-28T15:34:17.485Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T14:56:13.225Z",
-      "translationHoldSince": "2026-12-02T15:34:49.055Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "sta-51f919c4336a",
@@ -151466,12 +151634,12 @@
     },
     {
       "id": "sta-a531b857da09",
-      "slug": "industrielackierer-in-per-schienenfahrzeuge-sta-personal-ag-olten",
+      "slug": "verniciatore-industriale-verniciatrice-industriale-per-veicoli-ferroviari-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
         "de": "industrielackierer-in-fur-schienenfahrzeuge-olten-solothurn-sta-ch",
-        "it": "industrielackierer-in-per-schienenfahrzeuge-sta-personal-ag-olten",
-        "en": "industrielackierer-in-fur-schienenfahrzeuge-olten-solothurn-sta-ch",
-        "fr": "industrielackierer-in-fur-schienenfahrzeuge-olten-solothurn-sta-ch"
+        "it": "verniciatore-industriale-verniciatrice-industriale-per-veicoli-ferroviari-sta-personal-ag-olten-solothurn",
+        "en": "industrial-painter-for-rail-vehicles-sta-personal-ag-olten-solothurn",
+        "fr": "peintre-industriel-le-de-vehicules-ferroviaires-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151517,21 +151685,25 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "industrielackierer-in-fur-schienenfahrzeuge-sta-personal-ag-olten"
+          "industrielackierer-in-fur-schienenfahrzeuge-sta-personal-ag-olten",
+          "industrielackierer-in-fur-schienenfahrzeuge-olten-solothurn-sta-ch"
         ],
         "de": [
           "industrielackierer-in-fur-schienenfahrzeuge-sta-personal-ag-olten"
         ],
         "fr": [
-          "industrielackierer-in-fur-schienenfahrzeuge-sta-personal-ag-olten"
+          "industrielackierer-in-fur-schienenfahrzeuge-sta-personal-ag-olten",
+          "industrielackierer-in-fur-schienenfahrzeuge-olten-solothurn-sta-ch"
         ],
         "it": [
-          "industrielackierer-in-fur-schienenfahrzeuge-olten-solothurn-sta-ch"
+          "industrielackierer-in-fur-schienenfahrzeuge-olten-solothurn-sta-ch",
+          "industrielackierer-in-per-schienenfahrzeuge-sta-personal-ag-olten"
         ]
       },
       "previousSlugs": [
         "industrielackierer-in-fur-schienenfahrzeuge-sta-personal-ag-olten",
-        "industrielackierer-in-fur-schienenfahrzeuge-olten-solothurn-sta-ch"
+        "industrielackierer-in-fur-schienenfahrzeuge-olten-solothurn-sta-ch",
+        "industrielackierer-in-per-schienenfahrzeuge-sta-personal-ag-olten"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -151552,7 +151724,7 @@
       "validThrough": "2027-02-28T15:34:17.481Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-28T21:57:18.466Z",
-      "translationHoldSince": "2026-12-02T15:34:49.055Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
     },
     {
       "id": "sta-58faef44ed48",

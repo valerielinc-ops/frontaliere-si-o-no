@@ -1616,7 +1616,7 @@
         "fr": "medecin-assistant-e-hfr-hopital-fribourgeois-tafers",
         "it": "medecin-assistant-e-hfr-hopital-fribourgeois-tafers",
         "en": "medecin-assistant-e-hfr-hopital-fribourgeois-tafers",
-        "de": "medecin-assistant-e-hfr-hopital-fribourgeois-tafers"
+        "de": "medecin-assistent-e-hopital-fribourgeois-hfr-tafers-switzerland"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -1681,7 +1681,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:10:32.639Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:10:32.639Z"
+      "firstSeenAt": "2026-12-02T15:10:32.639Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "medecin-assistant-e-hfr-hopital-fribourgeois-tafers"
+        ]
+      },
+      "previousSlugs": [
+        "medecin-assistant-e-hfr-hopital-fribourgeois-tafers"
+      ]
     },
     {
       "id": "hfr-hopital-fribourgeois-7d34f7158e89",

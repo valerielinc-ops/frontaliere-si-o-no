@@ -2144,12 +2144,12 @@
         "en": "Mail and parcel carrier",
         "de": "Brief- und Paketzusteller/in"
       },
-      "slug": "factrice-facteur-lettres-et-colis-post",
+      "slug": "portalettere-per-lettere-e-pacchi-la-poste-suisse-vevey",
       "slugByLocale": {
         "fr": "factrice-facteur-lettres-et-colis-post",
-        "it": "factrice-facteur-lettres-et-colis-post",
-        "en": "factrice-facteur-lettres-et-colis-post",
-        "de": "factrice-facteur-lettres-et-colis-post"
+        "it": "portalettere-per-lettere-e-pacchi-la-poste-suisse-vevey",
+        "en": "mail-and-parcel-carrier-la-poste-suisse-vevey",
+        "de": "brief-und-paketzusteller-in-la-poste-suisse-vevey"
       },
       "sourceLang": "fr",
       "department": "",
@@ -2187,7 +2187,21 @@
       "streetAddress": "Vevey",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-30T21:46:39.487Z"
+      "firstSeenAt": "2026-09-30T21:46:39.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "factrice-facteur-lettres-et-colis-post"
+        ],
+        "en": [
+          "factrice-facteur-lettres-et-colis-post"
+        ],
+        "de": [
+          "factrice-facteur-lettres-et-colis-post"
+        ]
+      },
+      "previousSlugs": [
+        "factrice-facteur-lettres-et-colis-post"
+      ]
     },
     {
       "url": "https://job.post.ch/default/job/Apprendistato-come-impiegata-o-in-logistica-AFC-Distribuzione-Recapito-misto-%28lettere-e-pacchi%29/73921-it_IT",
@@ -3069,9 +3083,9 @@
         "de": "Lehre als Logistiker:in EFZ Distribution gemischte Zustellung (Briefe und Pakete)",
         "fr": "Apprentissage de logisticien·ne CFC, distribution avec tournée mixte (lettres et colis)"
       },
-      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
+      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
       "slugByLocale": {
-        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e",
+        "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
         "en": "teaching-as-a-logistician-mixed-delivery-letters-and-packages-in-efz-distribution-die-schweizerische-post-buchs-ag",
         "de": "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
         "fr": "enseignement-en-tant-que-logisticien-livraison-mixte-lettres-et-paquets-dans-efz-distribution-die-schweizerische-post"
@@ -3096,12 +3110,14 @@
       "previousSlugsByLocale": {
         "it": [
           "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e"
         ]
       },
       "previousSlugs": [
         "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
-        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische"
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-f829260b0e"
       ],
       "id": "posta-svizzera-centro-regionale-5fe62367bba2",
       "salaryMin": 52000,
@@ -4508,7 +4524,7 @@
         "de": "Lehre als Logistiker:in EBA (Sortierzentrum oder Inhouse in einem Distributionsgebiet)",
         "fr": "Apprentissage de logisticien/ne AFP (centre de tri ou en interne dans une zone de distribution)"
       },
-      "slug": "apprendistato-come-operatore-trice-logistico-a-eba-centro-di-smistamento-o-in-house-in-un-area-di-distribuzione-die-f248636f32",
+      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die",
       "slugByLocale": {
         "it": "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die",
         "en": "apprenticeship-as-a-logistics-specialist-in-eba-sorting-centre-or-in-house-in-a-distribution-area-die-schweizerische",
@@ -4536,13 +4552,15 @@
         "it": [
           "lehre-als-logistiker-in-eba-sortierzentrum-oder-inhouse-in-einem-distributionsgebiet-post",
           "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die-schweizerische-a5246be1c1",
-          "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-0bp6ih"
+          "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-0bp6ih",
+          "apprendistato-come-operatore-trice-logistico-a-eba-centro-di-smistamento-o-in-house-in-un-area-di-distribuzione-die-f248636f32"
         ]
       },
       "previousSlugs": [
         "lehre-als-logistiker-in-eba-sortierzentrum-oder-inhouse-in-einem-distributionsgebiet-post",
         "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die-schweizerische-a5246be1c1",
-        "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-0bp6ih"
+        "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-0bp6ih",
+        "apprendistato-come-operatore-trice-logistico-a-eba-centro-di-smistamento-o-in-house-in-un-area-di-distribuzione-die-f248636f32"
       ],
       "id": "posta-svizzera-centro-regionale-4eed4f5e5528",
       "salaryMin": 48000,
@@ -4824,7 +4842,7 @@
         "de": "Lehre als Logistiker:in EFZ Distribution gemischte Zustellung (Briefe und Pakete)",
         "fr": "Apprentissage de logisticien·ne CFC en distribution, distribution mixte (lettres et colis)"
       },
-      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a",
+      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
       "slugByLocale": {
         "de": "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
         "it": "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische",
@@ -4850,11 +4868,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post"
+          "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
+          "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a"
         ]
       },
       "previousSlugs": [
-        "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post"
+        "lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post",
+        "apprendistato-come-impiegata-impiegato-in-logistica-cfc-distribuzione-recapito-misto-lettere-e-pacchi-die-schweizerische-post-07d8b5272a"
       ],
       "id": "posta-svizzera-centro-regionale-a580e7f121f8",
       "salaryMin": 57500,
@@ -5367,9 +5387,9 @@
         "de": "Lehre als Logistiker:in EBA (Sortierzentrum oder Inhouse in einem Distributionsgebiet)",
         "fr": "Apprentissage de logisticien·ne AFP (centre de tri ou en interne dans une région de distribution)"
       },
-      "slug": "apprendistato-come-logistico-a-eba-centro-di-smistamento-o-inhouse-in-una-zona-di-distribuzione-die-schweizerische-post-untervaz-0df50a124b",
+      "slug": "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die",
       "slugByLocale": {
-        "it": "apprendistato-come-logistico-a-eba-centro-di-smistamento-o-inhouse-in-una-zona-di-distribuzione-die-schweizerische-post-untervaz-0df50a124b",
+        "it": "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die",
         "en": "apprenticeship-as-a-logistics-specialist-in-eba-sorting-centre-or-in-house-in-a-distribution-area-die-schweizerische",
         "de": "lehre-als-logistiker-in-eba-sortierzentrum-oder-inhouse-in-einem-distributionsgebiet-post",
         "fr": "apprentissage-en-tant-que-specialiste-de-la-logistique-en-eba-centre-de-tri-ou-en-interne-dans-une-zone-de-distribution"
@@ -5396,14 +5416,16 @@
           "lehre-als-logistiker-in-eba-sortierzentrum-oder-inhouse-in-einem-distributionsgebiet-post",
           "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die-schweizerische-908fbbb283",
           "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-6kt8m8",
-          "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die"
+          "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die",
+          "apprendistato-come-logistico-a-eba-centro-di-smistamento-o-inhouse-in-una-zona-di-distribuzione-die-schweizerische-post-untervaz-0df50a124b"
         ]
       },
       "previousSlugs": [
         "lehre-als-logistiker-in-eba-sortierzentrum-oder-inhouse-in-einem-distributionsgebiet-post",
         "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die-schweizerische-908fbbb283",
         "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-6kt8m8",
-        "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die"
+        "apprendistato-come-impiegata-impiegato-in-logistica-afp-sortierzentrum-o-inhouse-in-einem-distributionsgebiet-die",
+        "apprendistato-come-logistico-a-eba-centro-di-smistamento-o-inhouse-in-una-zona-di-distribuzione-die-schweizerische-post-untervaz-0df50a124b"
       ],
       "id": "posta-svizzera-centro-regionale-5a937b9790ca",
       "salaryMin": 48000,
@@ -12622,7 +12644,7 @@
       },
       "slug": "addetto-a-alla-logistica-die-schweizerische-post-chur",
       "slugByLocale": {
-        "de": "mitarbeiter-in-logistik-post",
+        "de": "mitarbeiter-in-logistik-die-schweizerische-post-chur",
         "it": "addetto-a-alla-logistica-die-schweizerische-post-chur",
         "en": "mitarbeiter-in-logistik-die-schweizerische-post-chur",
         "fr": "mitarbeiter-in-logistik-die-schweizerische-post-chur"
@@ -12647,6 +12669,9 @@
       "id": "posta-svizzera-centro-regionale-54e4b3ae3653",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-logistik-post"
+        ],
+        "de": [
           "mitarbeiter-in-logistik-post"
         ]
       },
@@ -12767,12 +12792,12 @@
         "en": "Parcel delivery person",
         "fr": "Agent de livraison de colis"
       },
-      "slug": "zusteller-in-pakete-post",
+      "slug": "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-sirnach",
       "slugByLocale": {
         "de": "zusteller-in-pakete-post",
-        "it": "zusteller-in-pakete-post",
-        "en": "zusteller-in-pakete-post",
-        "fr": "zusteller-in-pakete-post"
+        "it": "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-sirnach",
+        "en": "parcel-delivery-person-die-schweizerische-post-sirnach",
+        "fr": "agent-de-livraison-de-colis-die-schweizerische-post-sirnach"
       },
       "sourceLang": "de",
       "department": "",
@@ -12810,7 +12835,21 @@
       "streetAddress": "Sirnach",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-23T13:57:56.331Z"
+      "firstSeenAt": "2026-09-23T13:57:56.331Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zusteller-in-pakete-post"
+        ],
+        "en": [
+          "zusteller-in-pakete-post"
+        ],
+        "fr": [
+          "zusteller-in-pakete-post"
+        ]
+      },
+      "previousSlugs": [
+        "zusteller-in-pakete-post"
+      ]
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Pakete/75386-de_DE",
@@ -12836,12 +12875,12 @@
         "en": "Parcel delivery person",
         "fr": "Agent de livraison de colis"
       },
-      "slug": "zusteller-in-pakete-post-2",
+      "slug": "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-sirnach-c837d2",
       "slugByLocale": {
         "de": "zusteller-in-pakete-post-qc9l3v",
-        "it": "zusteller-in-pakete-post-2",
-        "en": "zusteller-in-pakete-post-2",
-        "fr": "zusteller-in-pakete-post-2"
+        "it": "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-sirnach-c837d2",
+        "en": "parcel-delivery-person-die-schweizerische-post-sirnach-c837d2",
+        "fr": "agent-de-livraison-de-colis-die-schweizerische-post-sirnach-c837d2"
       },
       "sourceLang": "de",
       "department": "",
@@ -12881,11 +12920,21 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-09-23T13:57:56.331Z",
       "previousSlugs": [
-        "zusteller-in-pakete-post"
+        "zusteller-in-pakete-post",
+        "zusteller-in-pakete-post-2"
       ],
       "previousSlugsByLocale": {
         "de": [
           "zusteller-in-pakete-post"
+        ],
+        "it": [
+          "zusteller-in-pakete-post-2"
+        ],
+        "en": [
+          "zusteller-in-pakete-post-2"
+        ],
+        "fr": [
+          "zusteller-in-pakete-post-2"
         ]
       }
     },
@@ -12917,8 +12966,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-oetwil-am-see",
-        "en": "zusteller-in-briefe-und-pakete-post",
-        "fr": "zusteller-in-briefe-und-pakete-post"
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-oetwil-am-see",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-oetwil-am-see"
       },
       "sourceLang": "de",
       "department": "",
@@ -12940,6 +12989,12 @@
       "id": "posta-svizzera-centro-regionale-c5517a17bc51",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post"
         ]
       },
@@ -12990,12 +13045,12 @@
         "en": "Mail and Parcel Delivery Person",
         "fr": "Agent·e de distribution de lettres et de colis"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-pfaffikon-zh",
+      "slug": "addetto-a-al-recapito-di-lettere-e-pacchi-die-schweizerische-post-pfaffikon-zh",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-pfaffikon-zh",
-        "en": "zusteller-in-briefe-und-pakete-post-2",
-        "fr": "zusteller-in-briefe-und-pakete-post-2"
+        "it": "addetto-a-al-recapito-di-lettere-e-pacchi-die-schweizerische-post-pfaffikon-zh",
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-pfaffikon-zh",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-pfaffikon-zh"
       },
       "sourceLang": "de",
       "department": "",
@@ -13017,11 +13072,19 @@
       "id": "posta-svizzera-centro-regionale-9eb431ece0f0",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-2",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-pfaffikon-zh"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-2"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-2"
         ]
       },
       "previousSlugs": [
-        "zusteller-in-briefe-und-pakete-post-2"
+        "zusteller-in-briefe-und-pakete-post-2",
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-pfaffikon-zh"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -13067,12 +13130,12 @@
         "en": "Parcel delivery person",
         "fr": "Agent de livraison de colis"
       },
-      "slug": "zusteller-in-pakete-post-3",
+      "slug": "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-kussnacht-am-rigi",
       "slugByLocale": {
         "de": "zusteller-in-pakete-post",
-        "it": "zusteller-in-pakete-post-3",
-        "en": "zusteller-in-pakete-post-3",
-        "fr": "zusteller-in-pakete-post-3"
+        "it": "addetto-a-alle-consegne-di-pacchi-die-schweizerische-post-kussnacht-am-rigi",
+        "en": "parcel-delivery-person-die-schweizerische-post-kussnacht-am-rigi",
+        "fr": "agent-de-livraison-de-colis-die-schweizerische-post-kussnacht-am-rigi"
       },
       "sourceLang": "de",
       "department": "",
@@ -13110,7 +13173,21 @@
       "streetAddress": "Küssnacht am Rigi",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-23T13:57:56.331Z"
+      "firstSeenAt": "2026-09-23T13:57:56.331Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zusteller-in-pakete-post-3"
+        ],
+        "en": [
+          "zusteller-in-pakete-post-3"
+        ],
+        "fr": [
+          "zusteller-in-pakete-post-3"
+        ]
+      },
+      "previousSlugs": [
+        "zusteller-in-pakete-post-3"
+      ]
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75411-de_DE",
@@ -13140,8 +13217,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-schmerikon",
-        "en": "zusteller-in-briefe-und-pakete-post-3",
-        "fr": "zusteller-in-briefe-und-pakete-post-3"
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-schmerikon",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-schmerikon"
       },
       "sourceLang": "de",
       "department": "",
@@ -13163,6 +13240,12 @@
       "id": "posta-svizzera-centro-regionale-f6c48cf90cae",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-3"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-3"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-3"
         ]
       },
@@ -13217,8 +13300,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-wattenwil",
-        "en": "zusteller-in-briefe-und-pakete-post-4",
-        "fr": "zusteller-in-briefe-und-pakete-post-4"
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-wattenwil",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-wattenwil"
       },
       "sourceLang": "de",
       "department": "",
@@ -13240,6 +13323,12 @@
       "id": "posta-svizzera-centro-regionale-cd05d51ead20",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-4"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-4"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-4"
         ]
       },
@@ -13290,12 +13379,12 @@
         "en": "Mail and Parcel Delivery Person",
         "fr": "Agent·e de distribution de lettres et de colis"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-busserach",
+      "slug": "addetto-a-al-recapito-di-lettere-e-pacchi-die-schweizerische-post-busserach-laufen",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-busserach",
-        "en": "zusteller-in-briefe-und-pakete-post-5",
-        "fr": "zusteller-in-briefe-und-pakete-post-5"
+        "it": "addetto-a-al-recapito-di-lettere-e-pacchi-die-schweizerische-post-busserach-laufen",
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-busserach-laufen",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-busserach-laufen"
       },
       "sourceLang": "de",
       "department": "",
@@ -13317,11 +13406,19 @@
       "id": "posta-svizzera-centro-regionale-03137a7fb27a",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-5",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-busserach"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-5"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-5"
         ]
       },
       "previousSlugs": [
-        "zusteller-in-briefe-und-pakete-post-5"
+        "zusteller-in-briefe-und-pakete-post-5",
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-busserach"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -13445,12 +13542,12 @@
         "en": "Customer advisor",
         "fr": "Conseiller·ère clientèle"
       },
-      "slug": "kundenberater-in-die-schweizerische-post-dietikon",
+      "slug": "consulente-alla-clientela-die-schweizerische-post-dietikon",
       "slugByLocale": {
         "de": "kundenberater-in-post",
-        "it": "kundenberater-in-die-schweizerische-post-dietikon",
-        "en": "kundenberater-in-die-schweizerische-post-dietikon",
-        "fr": "kundenberater-in-die-schweizerische-post-dietikon"
+        "it": "consulente-alla-clientela-die-schweizerische-post-dietikon",
+        "en": "customer-advisor-die-schweizerische-post-dietikon",
+        "fr": "conseiller-ere-clientele-die-schweizerische-post-dietikon"
       },
       "sourceLang": "de",
       "department": "",
@@ -13472,11 +13569,19 @@
       "id": "posta-svizzera-centro-regionale-3db205c9c0bb",
       "previousSlugsByLocale": {
         "it": [
-          "kundenberater-in-post"
+          "kundenberater-in-post",
+          "kundenberater-in-die-schweizerische-post-dietikon"
+        ],
+        "en": [
+          "kundenberater-in-die-schweizerische-post-dietikon"
+        ],
+        "fr": [
+          "kundenberater-in-die-schweizerische-post-dietikon"
         ]
       },
       "previousSlugs": [
-        "kundenberater-in-post"
+        "kundenberater-in-post",
+        "kundenberater-in-die-schweizerische-post-dietikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -13604,8 +13709,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-munsingen",
-        "en": "zusteller-in-briefe-und-pakete-post-6",
-        "fr": "zusteller-in-briefe-und-pakete-post-6"
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-munsingen",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-munsingen"
       },
       "sourceLang": "de",
       "department": "",
@@ -13627,6 +13732,12 @@
       "id": "posta-svizzera-centro-regionale-345ccd69814f",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-6"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-6"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-6"
         ]
       },
@@ -13681,8 +13792,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-entlebuch",
-        "en": "zusteller-in-briefe-und-pakete-post-7",
-        "fr": "zusteller-in-briefe-und-pakete-post-7"
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-entlebuch",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-entlebuch"
       },
       "sourceLang": "de",
       "department": "",
@@ -13704,6 +13815,12 @@
       "id": "posta-svizzera-centro-regionale-5bfc884f7b89",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-7"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-7"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-7"
         ]
       },
@@ -13758,8 +13875,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-escholzmatt",
-        "en": "zusteller-in-briefe-und-pakete-post-8",
-        "fr": "zusteller-in-briefe-und-pakete-post-8"
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-escholzmatt",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-escholzmatt"
       },
       "sourceLang": "de",
       "department": "",
@@ -13781,6 +13898,12 @@
       "id": "posta-svizzera-centro-regionale-18dfd79c9378",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-8"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-8"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-8"
         ]
       },
@@ -13835,8 +13958,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-nebikon",
-        "en": "zusteller-in-briefe-und-pakete-post-9",
-        "fr": "zusteller-in-briefe-und-pakete-post-9"
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-nebikon",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-nebikon"
       },
       "sourceLang": "de",
       "department": "",
@@ -13858,6 +13981,12 @@
       "id": "posta-svizzera-centro-regionale-6f084973e686",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-9"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-9"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-9"
         ]
       },
@@ -13908,12 +14037,12 @@
         "en": "Mail and Parcel Delivery Person",
         "fr": "Agent·e de distribution de lettres et de colis"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-triengen",
+      "slug": "addetto-a-al-recapito-di-lettere-e-pacchi-die-schweizerische-post-triengen",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-triengen",
-        "en": "zusteller-in-briefe-und-pakete-post-10",
-        "fr": "zusteller-in-briefe-und-pakete-post-10"
+        "it": "addetto-a-al-recapito-di-lettere-e-pacchi-die-schweizerische-post-triengen",
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-triengen",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-triengen"
       },
       "sourceLang": "de",
       "department": "",
@@ -13935,11 +14064,19 @@
       "id": "posta-svizzera-centro-regionale-bbb3fa40eab1",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-10",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-triengen"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-10"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-10"
         ]
       },
       "previousSlugs": [
-        "zusteller-in-briefe-und-pakete-post-10"
+        "zusteller-in-briefe-und-pakete-post-10",
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-triengen"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -14063,12 +14200,12 @@
         "en": "Building Services Technician",
         "fr": "Technicien·ne de service en technique du bâtiment"
       },
-      "slug": "servicetechniker-in-gebaudetechnik-die-schweizerische-post-rothenburg",
+      "slug": "tecnico-a-di-assistenza-per-impianti-tecnici-degli-edifici-die-schweizerische-post-rothenburg",
       "slugByLocale": {
         "de": "servicetechniker-in-gebaudetechnik-post",
-        "it": "servicetechniker-in-gebaudetechnik-die-schweizerische-post-rothenburg",
-        "en": "servicetechniker-in-gebaudetechnik-die-schweizerische-post-rothenburg",
-        "fr": "servicetechniker-in-gebaudetechnik-die-schweizerische-post-rothenburg"
+        "it": "tecnico-a-di-assistenza-per-impianti-tecnici-degli-edifici-die-schweizerische-post-rothenburg",
+        "en": "building-services-technician-die-schweizerische-post-rothenburg",
+        "fr": "technicien-ne-de-service-en-technique-du-batiment-die-schweizerische-post-rothenburg"
       },
       "sourceLang": "de",
       "department": "",
@@ -14090,11 +14227,19 @@
       "id": "posta-svizzera-centro-regionale-621239b5124e",
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-in-gebaudetechnik-post"
+          "servicetechniker-in-gebaudetechnik-post",
+          "servicetechniker-in-gebaudetechnik-die-schweizerische-post-rothenburg"
+        ],
+        "en": [
+          "servicetechniker-in-gebaudetechnik-die-schweizerische-post-rothenburg"
+        ],
+        "fr": [
+          "servicetechniker-in-gebaudetechnik-die-schweizerische-post-rothenburg"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-in-gebaudetechnik-post"
+        "servicetechniker-in-gebaudetechnik-post",
+        "servicetechniker-in-gebaudetechnik-die-schweizerische-post-rothenburg"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -14140,12 +14285,12 @@
         "en": "Mail and Parcel Delivery Person",
         "fr": "Agent·e de distribution de lettres et de colis"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-brugg-ag",
+      "slug": "addetto-a-al-recapito-di-lettere-e-pacchi-die-schweizerische-post-brugg-ag-dattwil-ag-neuenhof",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-brugg-ag",
-        "en": "zusteller-in-briefe-und-pakete-post-11",
-        "fr": "zusteller-in-briefe-und-pakete-post-11"
+        "it": "addetto-a-al-recapito-di-lettere-e-pacchi-die-schweizerische-post-brugg-ag-dattwil-ag-neuenhof",
+        "en": "mail-and-parcel-delivery-person-die-schweizerische-post-brugg-ag-dattwil-ag-neuenhof",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-brugg-ag-dattwil-ag-neuenhof"
       },
       "sourceLang": "de",
       "department": "",
@@ -14167,11 +14312,19 @@
       "id": "posta-svizzera-centro-regionale-20c874b40b13",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post-11",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-brugg-ag"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post-11"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post-11"
         ]
       },
       "previousSlugs": [
-        "zusteller-in-briefe-und-pakete-post-11"
+        "zusteller-in-briefe-und-pakete-post-11",
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-brugg-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,

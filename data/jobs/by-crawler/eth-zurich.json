@@ -8566,12 +8566,12 @@
     },
     {
       "id": "eth-zurich-b42d707b9703",
-      "slug": "geospatial-ai-research-engineer-eth-zurich-ch",
+      "slug": "geospatial-ai-ricerca-ingegnere-eth-zurich-zurich",
       "slugByLocale": {
         "en": "geospatial-ai-research-engineer-eth-zurich-ch",
-        "it": "geospatial-ai-research-engineer-eth-zurich-ch",
-        "de": "geospatial-ai-research-engineer-eth-zurich-ch",
-        "fr": "geospatial-ai-research-engineer-eth-zurich-ch"
+        "it": "geospatial-ai-ricerca-ingegnere-eth-zurich-zurich",
+        "de": "geospatial-ai-forschung-ingenieur-eth-zurich-zurich",
+        "fr": "geospatial-ai-recherche-ingenieur-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -8634,7 +8634,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:24.611Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:24.611Z"
+      "firstSeenAt": "2026-12-02T15:32:24.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "geospatial-ai-research-engineer-eth-zurich-ch"
+        ],
+        "de": [
+          "geospatial-ai-research-engineer-eth-zurich-ch"
+        ],
+        "fr": [
+          "geospatial-ai-research-engineer-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "geospatial-ai-research-engineer-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-831e80792cf2",

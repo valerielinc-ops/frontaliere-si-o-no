@@ -392,12 +392,12 @@
     },
     {
       "id": "asanti-ch-eb3dfd7e43d5",
-      "slug": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
+      "slug": "m-f-d-asanti-ag-8000-zurich-aarau",
       "slugByLocale": {
         "de": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "it": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
+        "it": "m-f-d-asanti-ag-8000-zurich-aarau",
         "en": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "fr": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch"
+        "fr": "h-f-d-asanti-ag-8000-zurich-aarau"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -460,7 +460,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:27:36.573Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:27:36.573Z"
+      "firstSeenAt": "2026-12-02T15:27:36.573Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch"
+        ],
+        "fr": [
+          "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch"
+      ]
     },
     {
       "id": "asanti-ch-29e7885e5505",

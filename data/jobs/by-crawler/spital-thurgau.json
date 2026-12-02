@@ -12401,8 +12401,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch",
         "it": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen",
-        "en": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch",
-        "fr": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch"
+        "en": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen",
+        "fr": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -12452,6 +12452,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch"
+        ],
+        "en": [
+          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch"
+        ],
+        "fr": [
           "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch"
         ]
       },

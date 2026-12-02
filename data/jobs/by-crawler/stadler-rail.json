@@ -11717,12 +11717,12 @@
     },
     {
       "id": "stadler-rail-674a08fc90df",
-      "slug": "qehs-specialist-stadler-rail-ch",
+      "slug": "qehs-specialista-stadler-rail-wallisellen",
       "slugByLocale": {
         "en": "qehs-specialist-stadler-rail-ch",
-        "it": "qehs-specialist-stadler-rail-ch",
-        "de": "qehs-specialist-stadler-rail-ch",
-        "fr": "qehs-specialist-stadler-rail-ch"
+        "it": "qehs-specialista-stadler-rail-wallisellen",
+        "de": "qehs-spezialist-stadler-rail-wallisellen",
+        "fr": "qehs-specialiste-stadler-rail-wallisellen"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -11784,7 +11784,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T15:13:21.584Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-30T21:44:59.903Z"
+      "firstSeenAt": "2026-10-30T21:44:59.903Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "qehs-specialist-stadler-rail-ch"
+        ],
+        "de": [
+          "qehs-specialist-stadler-rail-ch"
+        ],
+        "fr": [
+          "qehs-specialist-stadler-rail-ch"
+        ]
+      },
+      "previousSlugs": [
+        "qehs-specialist-stadler-rail-ch"
+      ]
     },
     {
       "id": "stadler-rail-a18f1adc3f9b",

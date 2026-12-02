@@ -1571,12 +1571,12 @@
     },
     {
       "id": "claraspital-484760d1c089",
-      "slug": "amb-case-manager-in-gynakologie-mpa-claraspital-basel",
+      "slug": "case-manager-ambulatoriale-in-ginecologia-mpa-st-claraspital-basel",
       "slugByLocale": {
         "de": "amb-case-manager-in-gynakologie-mpa-claraspital-basel",
-        "it": "amb-case-manager-in-gynakologie-mpa-claraspital-basel",
-        "en": "amb-case-manager-in-gynakologie-mpa-claraspital-basel",
-        "fr": "amb-case-manager-in-gynakologie-mpa-claraspital-basel"
+        "it": "case-manager-ambulatoriale-in-ginecologia-mpa-st-claraspital-basel",
+        "en": "outpatient-case-manager-gynecology-mpa-st-claraspital-basel",
+        "fr": "gestionnaire-de-cas-en-gynecologie-ambulatoire-mpa-st-claraspital-basel"
       },
       "company": "St. Claraspital",
       "companyKey": "claraspital",
@@ -1638,7 +1638,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:03:05.522Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-19T12:23:42.144Z"
+      "firstSeenAt": "2026-05-19T12:23:42.144Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "amb-case-manager-in-gynakologie-mpa-claraspital-basel"
+        ],
+        "en": [
+          "amb-case-manager-in-gynakologie-mpa-claraspital-basel"
+        ],
+        "fr": [
+          "amb-case-manager-in-gynakologie-mpa-claraspital-basel"
+        ]
+      },
+      "previousSlugs": [
+        "amb-case-manager-in-gynakologie-mpa-claraspital-basel"
+      ]
     },
     {
       "id": "claraspital-5008c75ef41b",

@@ -496,12 +496,12 @@
     },
     {
       "id": "skan-com-0974d4fe3abf",
-      "slug": "financial-accountant-100-allschwil-skan-com-ch",
+      "slug": "financial-contabile-100-skan-ag-allschwil",
       "slugByLocale": {
         "en": "financial-accountant-100-allschwil-skan-com-ch",
-        "it": "financial-accountant-100-allschwil-skan-com-ch",
-        "de": "financial-accountant-100-allschwil-skan-com-ch",
-        "fr": "financial-accountant-100-allschwil-skan-com-ch"
+        "it": "financial-contabile-100-skan-ag-allschwil",
+        "de": "financial-buchhalter-100-skan-ag-allschwil",
+        "fr": "financial-comptable-100-skan-ag-allschwil"
       },
       "company": "SKAN AG",
       "companyKey": "skan-com",
@@ -578,7 +578,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:28:31.876Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:28:31.876Z"
+      "firstSeenAt": "2026-12-02T15:28:31.876Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "financial-accountant-100-allschwil-skan-com-ch"
+        ],
+        "de": [
+          "financial-accountant-100-allschwil-skan-com-ch"
+        ],
+        "fr": [
+          "financial-accountant-100-allschwil-skan-com-ch"
+        ]
+      },
+      "previousSlugs": [
+        "financial-accountant-100-allschwil-skan-com-ch"
+      ]
     },
     {
       "id": "skan-com-9c391bcfe16b",

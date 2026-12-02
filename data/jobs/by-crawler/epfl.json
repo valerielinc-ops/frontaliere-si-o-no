@@ -6879,12 +6879,12 @@
     },
     {
       "id": "epfl-e56f03f7c46f",
-      "slug": "project-coordinator-epfl-lausanne",
+      "slug": "project-coordinatore-epfl-lausanne",
       "slugByLocale": {
         "en": "project-coordinator-epfl-lausanne",
-        "it": "project-coordinator-epfl-lausanne",
-        "de": "project-coordinator-epfl-lausanne",
-        "fr": "project-coordinator-epfl-lausanne"
+        "it": "project-coordinatore-epfl-lausanne",
+        "de": "project-koordinator-epfl-lausanne",
+        "fr": "project-coordinateur-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6950,7 +6950,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:11.463Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:11.463Z"
+      "firstSeenAt": "2026-12-02T14:58:11.463Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-coordinator-epfl-lausanne"
+        ],
+        "de": [
+          "project-coordinator-epfl-lausanne"
+        ],
+        "fr": [
+          "project-coordinator-epfl-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "project-coordinator-epfl-lausanne"
+      ]
     },
     {
       "id": "epfl-436ceacda5e0",

@@ -4072,8 +4072,8 @@
       "slugByLocale": {
         "de": "it-projektleiter-in-initiative-owner-srg-ssr-comano",
         "it": "it-responsabile-di-progetto-initiative-owner-srg-ssr-comano",
-        "en": "it-projektleiter-in-initiative-owner-srg-ssr-comano",
-        "fr": "it-projektleiter-in-initiative-owner-srg-ssr-comano"
+        "en": "it-project-manager-initiative-owner-srg-ssr-comano",
+        "fr": "it-chef-de-projet-initiative-owner-srg-ssr-comano"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -4128,6 +4128,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "it-projektleiter-in-initiative-owner-srg-ssr-comano"
+        ],
+        "en": [
+          "it-projektleiter-in-initiative-owner-srg-ssr-comano"
+        ],
+        "fr": [
           "it-projektleiter-in-initiative-owner-srg-ssr-comano"
         ]
       },

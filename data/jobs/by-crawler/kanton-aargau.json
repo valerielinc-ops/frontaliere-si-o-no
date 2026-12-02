@@ -6351,12 +6351,12 @@
     },
     {
       "id": "kanton-aargau-e93acfcc858a",
-      "slug": "vollzugsangestellte-vollzugsangestellter-bezirksgefangnis-90-kanton-aargau-ch",
+      "slug": "addetta-addetto-alla-custodia-carcere-distrettuale-90-kanton-aargau-baden",
       "slugByLocale": {
         "de": "vollzugsangestellte-vollzugsangestellter-bezirksgefangnis-90-kanton-aargau-ch",
-        "it": "vollzugsangestellte-vollzugsangestellter-bezirksgefangnis-90-kanton-aargau-ch",
-        "en": "vollzugsangestellte-vollzugsangestellter-bezirksgefangnis-90-kanton-aargau-ch",
-        "fr": "vollzugsangestellte-vollzugsangestellter-bezirksgefangnis-90-kanton-aargau-ch"
+        "it": "addetta-addetto-alla-custodia-carcere-distrettuale-90-kanton-aargau-baden",
+        "en": "correctional-officer-district-prison-90-kanton-aargau-baden",
+        "fr": "agent-e-de-detention-prison-de-district-90-kanton-aargau-baden"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6420,16 +6420,30 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-07-04T11:08:20.236Z"
+      "firstSeenAt": "2026-07-04T11:08:20.236Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vollzugsangestellte-vollzugsangestellter-bezirksgefangnis-90-kanton-aargau-ch"
+        ],
+        "en": [
+          "vollzugsangestellte-vollzugsangestellter-bezirksgefangnis-90-kanton-aargau-ch"
+        ],
+        "fr": [
+          "vollzugsangestellte-vollzugsangestellter-bezirksgefangnis-90-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "vollzugsangestellte-vollzugsangestellter-bezirksgefangnis-90-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-556b65583a8d",
-      "slug": "praktikum-politische-kommunikation-80-100-kanton-aargau-ch",
+      "slug": "tirocinio-nella-comunicazione-politica-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "praktikum-politische-kommunikation-80-100-kanton-aargau-ch",
-        "it": "praktikum-politische-kommunikation-80-100-kanton-aargau-ch",
-        "en": "praktikum-politische-kommunikation-80-100-kanton-aargau-ch",
-        "fr": "praktikum-politische-kommunikation-80-100-kanton-aargau-ch"
+        "it": "tirocinio-nella-comunicazione-politica-80-100-kanton-aargau-aarau",
+        "en": "internship-in-political-communications-80-100-kanton-aargau-aarau",
+        "fr": "stage-en-communication-politique-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6492,7 +6506,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-10-22T09:41:12.660Z"
+      "firstSeenAt": "2026-10-22T09:41:12.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-politische-kommunikation-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "praktikum-politische-kommunikation-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "praktikum-politische-kommunikation-80-100-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "praktikum-politische-kommunikation-80-100-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-0048669aa49b",
@@ -6569,12 +6597,12 @@
     },
     {
       "id": "kanton-aargau-79cb528f9529",
-      "slug": "ict-supporterin-ict-supporter-60-80-kanton-aargau-ch",
+      "slug": "addetta-o-al-supporto-ict-60-80-kanton-aargau-stein-ag",
       "slugByLocale": {
         "de": "ict-supporterin-ict-supporter-60-80-kanton-aargau-ch",
-        "it": "ict-supporterin-ict-supporter-60-80-kanton-aargau-ch",
-        "en": "ict-supporterin-ict-supporter-60-80-kanton-aargau-ch",
-        "fr": "ict-supporterin-ict-supporter-60-80-kanton-aargau-ch"
+        "it": "addetta-o-al-supporto-ict-60-80-kanton-aargau-stein-ag",
+        "en": "ict-support-specialist-60-80-kanton-aargau-stein-ag",
+        "fr": "assistante-assistant-de-support-ict-60-80-kanton-aargau-stein-ag"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6637,7 +6665,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-10-07T09:38:36.687Z"
+      "firstSeenAt": "2026-10-07T09:38:36.687Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-supporterin-ict-supporter-60-80-kanton-aargau-ch"
+        ],
+        "en": [
+          "ict-supporterin-ict-supporter-60-80-kanton-aargau-ch"
+        ],
+        "fr": [
+          "ict-supporterin-ict-supporter-60-80-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "ict-supporterin-ict-supporter-60-80-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-acf1cfa94230",
@@ -6732,12 +6774,12 @@
     },
     {
       "id": "kanton-aargau-5d8311eedba9",
-      "slug": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+      "slug": "praticante-legale-100-kanton-aargau-bremgarten",
       "slugByLocale": {
         "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "it": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "en": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "fr": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        "it": "praticante-legale-100-kanton-aargau-bremgarten",
+        "en": "legal-trainee-100-kanton-aargau-bremgarten",
+        "fr": "stagiaire-juridique-100-kanton-aargau-bremgarten"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6800,7 +6842,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-07-04T11:08:20.236Z"
+      "firstSeenAt": "2026-07-04T11:08:20.236Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-449680249db9",
@@ -7389,7 +7445,7 @@
     },
     {
       "id": "kanton-aargau-3dbc188d2dc8",
-      "slug": "apprendistato-come-addetto-a-alla-manutenzione-aziendale-afc-indirizzo-servizi-domestici-100-kanton-aargau-wettingen-593fe43c69",
+      "slug": "apprendistato-come-addetto-a-alla-manutenzione-aziendale-afc-indirizzo-servizi-domestici-100-kanton-aargau-wettingen",
       "slugByLocale": {
         "it": "apprendistato-come-addetto-a-alla-manutenzione-aziendale-afc-indirizzo-servizi-domestici-100-kanton-aargau-wettingen",
         "en": "apprenticeship-as-a-specialist-business-maintenance-specialist-efz-department-house-service-100-kanton-aargau-wettingen",
@@ -7442,12 +7498,14 @@
       "department": "Hausdienst",
       "previousSlugs": [
         "lehrstelle-als-fachfrau-fachmann-betriebsunterhalt-efz-fachrichtung-hausdienst-100-kanton",
-        "apprendistato-come-fachfrau-fachmann-betriebsunterhalt-cfc-specializzazione-hausdienst-100-kanton-aargau-wettingen"
+        "apprendistato-come-fachfrau-fachmann-betriebsunterhalt-cfc-specializzazione-hausdienst-100-kanton-aargau-wettingen",
+        "apprendistato-come-addetto-a-alla-manutenzione-aziendale-afc-indirizzo-servizi-domestici-100-kanton-aargau-wettingen-593fe43c69"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-fachfrau-fachmann-betriebsunterhalt-efz-fachrichtung-hausdienst-100-kanton",
-          "apprendistato-come-fachfrau-fachmann-betriebsunterhalt-cfc-specializzazione-hausdienst-100-kanton-aargau-wettingen"
+          "apprendistato-come-fachfrau-fachmann-betriebsunterhalt-cfc-specializzazione-hausdienst-100-kanton-aargau-wettingen",
+          "apprendistato-come-addetto-a-alla-manutenzione-aziendale-afc-indirizzo-servizi-domestici-100-kanton-aargau-wettingen-593fe43c69"
         ],
         "en": [
           "lehrstelle-als-fachfrau-fachmann-betriebsunterhalt-efz-fachrichtung-hausdienst-100-kanton"

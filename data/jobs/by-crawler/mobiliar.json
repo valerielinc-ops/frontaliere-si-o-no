@@ -1493,8 +1493,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar",
         "it": "collaboratore-trice-service-vertrieb-verkaufssupport-m-w-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
-        "en": "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2",
-        "fr": "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
+        "en": "service-and-sales-sales-support-employee-m-f-d-general-agency-seetal-rontal-die-mobiliar-hochdorf",
+        "fr": "collaborateur-rice-service-ventes-support-commercial-h-f-d-agence-generale-seetal-rontal-die-mobiliar-hochdorf"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -1555,6 +1555,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
+        ],
+        "en": [
+          "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
+        ],
+        "fr": [
           "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
         ]
       },
@@ -4497,12 +4503,12 @@
     },
     {
       "id": "mobiliar-f09caeeb6224",
-      "slug": "it-security-architect-w-m-d-mobiliar-ch",
+      "slug": "it-security-architetto-w-m-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "it-security-architect-w-m-d-mobiliar-ch",
-        "it": "it-security-architect-w-m-d-mobiliar-ch",
+        "it": "it-security-architetto-w-m-d-die-mobiliar-bern",
         "en": "it-security-architect-w-m-d-mobiliar-ch",
-        "fr": "it-security-architect-w-m-d-mobiliar-ch"
+        "fr": "it-security-architecte-w-m-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -4582,7 +4588,18 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:54:39.453Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-security-architect-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
+          "it-security-architect-w-m-d-mobiliar-ch"
+        ]
+      },
+      "previousSlugs": [
+        "it-security-architect-w-m-d-mobiliar-ch"
+      ]
     },
     {
       "id": "mobiliar-c75b93f03059",
@@ -5629,12 +5646,12 @@
     },
     {
       "id": "mobiliar-547839a77792",
-      "slug": "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch",
+      "slug": "impiegato-a-amministrativo-a-per-i-pagamenti-e-gli-incassi-interni-esterni-m-f-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch",
-        "it": "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch",
-        "en": "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch",
-        "fr": "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch"
+        "it": "impiegato-a-amministrativo-a-per-i-pagamenti-e-gli-incassi-interni-esterni-m-f-d-die-mobiliar-bern",
+        "en": "payment-transactions-clerk-incoming-outgoing-collections-m-f-d-die-mobiliar-bern",
+        "fr": "gestionnaire-des-operations-de-paiement-encaissements-decaissements-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -5716,7 +5733,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T14:54:28.998Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-03T21:30:14.430Z"
+      "firstSeenAt": "2026-11-03T21:30:14.430Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch"
+        ],
+        "en": [
+          "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-zahlungsverkehr-in-exkasso-w-m-d-mobiliar-ch"
+      ]
     },
     {
       "id": "mobiliar-0bd5f5e04b15",

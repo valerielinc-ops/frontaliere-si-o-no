@@ -6880,12 +6880,12 @@
     },
     {
       "id": "liebherr-4d446d6dd0d4",
-      "slug": "head-of-engineering-m-w-d-liebherr-biberach",
+      "slug": "responsabile-engineering-m-w-d-liebherr-biberach",
       "slugByLocale": {
         "de": "head-of-engineering-m-w-d-liebherr-biberach",
-        "it": "head-of-engineering-m-w-d-liebherr-biberach",
+        "it": "responsabile-engineering-m-w-d-liebherr-biberach",
         "en": "head-of-engineering-m-w-d-liebherr-biberach",
-        "fr": "head-of-engineering-m-w-d-liebherr-biberach"
+        "fr": "responsable-engineering-m-w-d-liebherr-biberach"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -6951,7 +6951,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:31:33.533Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:31:33.533Z"
+      "firstSeenAt": "2026-12-02T15:31:33.533Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-engineering-m-w-d-liebherr-biberach"
+        ],
+        "fr": [
+          "head-of-engineering-m-w-d-liebherr-biberach"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-engineering-m-w-d-liebherr-biberach"
+      ]
     },
     {
       "id": "liebherr-1fc42ca70609",
