@@ -21,14 +21,11 @@
     "slugByLocale": {
       "it": "veterinario-a-40-100-m-f-d-buttikon-anicura-schubelbach",
       "en": "veterinarian-40-100-m-f-d-buttikon-anicura-schubelbach",
-      "de": "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch",
+      "de": "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch-d8f629b7",
       "fr": "veterinaire-40-100-h-f-d-buttikon-anicura-schubelbach"
     },
     "sector": "Altro",
     "expiredAt": "2026-11-09T09:47:56.027Z",
-    "previousSlugs": [
-      "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch"
@@ -38,6 +35,9 @@
       ],
       "fr": [
         "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch"
+      ],
+      "de": [
+        "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch-d8f629b7"
       ]
     },
     "postalCode": "8862",
@@ -58,7 +58,13 @@
       },
       "fr": {
         "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch": "SZ"
+      },
+      "de": {
+        "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch-d8f629b7": "SZ"
       }
-    }
+    },
+    "previousSlugs": [
+      "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch"
+    ]
   }
 ]

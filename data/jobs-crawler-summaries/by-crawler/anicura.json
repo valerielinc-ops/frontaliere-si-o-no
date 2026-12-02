@@ -1,7 +1,7 @@
 {
   "key": "anicura",
   "label": "anicura",
-  "generatedAt": "2026-11-28T21:44:43.863Z",
+  "generatedAt": "2026-12-02T15:24:12.582Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -24,11 +24,11 @@
       },
       {
         "status": 200,
-        "url": "https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-netstal"
+        "url": "https://jobs.anicura.ch/jobs/5851150-veterinary-cardiologist-dipl-acvim-ecvim-ca-cardiology-f-m-d-thun"
       },
       {
         "status": 200,
-        "url": "https://jobs.anicura.ch/jobs/5851150-veterinary-cardiologist-dipl-acvim-ecvim-ca-cardiology-f-m-d-thun"
+        "url": "https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-buttikon"
       }
     ],
     "listingTerminalStatus": 200,
@@ -47,16 +47,62 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 6845,
-  "avgDurationMs": 6845,
+  "unchangedCount": 2,
+  "durationMs": 7908,
+  "avgDurationMs": 7908,
   "durationHistory": [
-    6845
+    7908
   ],
   "newJobs": [],
-  "updatedJobs": [],
+  "updatedJobs": [
+    {
+      "id": "anicura-b4541e354d3d",
+      "slug": "veterinario-a-40-100-m-f-d-netstal-anicura-schubelbach",
+      "company": "anicura",
+      "companyKey": "anicura",
+      "companyDomain": "jobs.anicura.ch",
+      "title": "Tierärzt:in 40-100% (m/w/d) - Buttikon",
+      "location": "Schübelbach",
+      "canton": "SZ",
+      "url": "https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-netstal",
+      "source": "anicura Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-02T15:23:49.714Z",
+      "addressLocality": "Schübelbach",
+      "addressRegion": "SZ",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8862",
+      "streetAddress": "Kantonsstrasse 54",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2025-12-17T07:59:08+01:00",
+      "postedDate": "2025-12-17T07:59:08+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-netstal",
+      "firstSeenAt": "2026-11-02T21:39:39.910Z",
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-01T15:23:49.714Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    }
+  ],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -71,7 +117,7 @@
       "url": "https://jobs.anicura.ch/jobs/5851150-veterinary-cardiologist-dipl-acvim-ecvim-ca-cardiology-f-m-d-thun",
       "source": "anicura Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:44:31.995Z",
+      "crawledAt": "2026-12-02T15:23:49.716Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -94,52 +140,7 @@
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T21:44:31.995Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "anicura-b4541e354d3d",
-      "slug": "veterinario-a-40-100-m-f-d-netstal-anicura-schubelbach",
-      "company": "anicura",
-      "companyKey": "anicura",
-      "companyDomain": "jobs.anicura.ch",
-      "title": "Tierärzt:in 40-100% (m/w/d) - Netstal",
-      "location": "Schübelbach",
-      "canton": "SZ",
-      "url": "https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-netstal",
-      "source": "anicura Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:44:31.993Z",
-      "addressLocality": "Schübelbach",
-      "addressRegion": "SZ",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8862",
-      "streetAddress": "Kantonsstrasse 54",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2025-12-17T07:59:08+01:00",
-      "postedDate": "2025-12-17T07:59:08+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-netstal",
-      "firstSeenAt": "2026-11-02T21:39:39.911Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T21:44:31.993Z",
+      "validThrough": "2027-01-01T15:23:49.716Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -161,7 +162,7 @@
       "url": "https://jobs.anicura.ch/jobs/5851151-tieraerzt-in-80-100-w-m-d-thun",
       "source": "anicura Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:44:31.992Z",
+      "crawledAt": "2026-12-02T15:23:49.711Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -184,7 +185,7 @@
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T21:44:31.992Z",
+      "validThrough": "2027-01-01T15:23:49.711Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -195,5 +196,5 @@
       }
     }
   ],
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
 }

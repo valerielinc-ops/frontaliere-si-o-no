@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ecam",
-  "assembledAt": "2026-11-28T21:47:13.354Z",
-  "runId": "46191433617",
+  "assembledAt": "2026-12-02T15:26:37.133Z",
+  "runId": "46909674062",
   "jobs": [
     {
       "id": "ecam-590be7c475e5",
@@ -34,7 +34,7 @@
       "url": "https://www.ecam.swiss/wp-content/uploads/2026/01/Concorso-generale-sito-ECAM-2026.pdf",
       "source": "ECAM Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T21:46:49.425Z",
+      "crawledAt": "2026-12-02T15:25:48.805Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -70,8 +70,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "sourceIdentity": "url:https://www.ecam.swiss/wp-content/uploads/2026/01/concorso-generale-sito-ecam-2026.pdf"
+      "validThroughSource": "source"
     },
     {
       "id": "ecam-c57b60dd4503",
@@ -104,7 +103,7 @@
       "url": "https://www.ecam.swiss/wp-content/uploads/2026/11/2026_Concorso-Capostruttura-S.-Lucia-100_.pdf",
       "source": "ECAM Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T21:46:49.229Z",
+      "crawledAt": "2026-12-02T15:25:48.399Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -140,8 +139,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "sourceIdentity": "url:https://www.ecam.swiss/wp-content/uploads/2026/11/2026_concorso-capostruttura-s.-lucia-100_.pdf"
+      "validThroughSource": "source"
     }
   ]
 }

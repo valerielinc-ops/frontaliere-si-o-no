@@ -733,16 +733,14 @@
     "slugByLocale": {
       "it": "autista-postauto-postauto-ag-uznach",
       "en": "postauto-driver-postauto-ag-uznach",
-      "de": "postauto-fahrer-in-postauto-uznach",
+      "de": "postauto-fahrer-in-postauto-uznach-73222946",
       "fr": "chauffeur-euse-postauto-postauto-ag-uznach"
     },
     "sector": "Trasporti pubblici / Autobus",
     "expiredAt": "2026-11-13T09:53:19.150Z",
-    "previousSlugs": [
-      "postauto-fahrer-in-postauto-uznach"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "postauto-fahrer-in-postauto-uznach-73222946",
         "postauto-fahrer-in-postauto-uznach"
       ],
       "en": [
@@ -750,6 +748,9 @@
       ],
       "fr": [
         "postauto-fahrer-in-postauto-uznach"
+      ],
+      "de": [
+        "postauto-fahrer-in-postauto-uznach-73222946"
       ]
     },
     "postalCode": "8730",
@@ -763,15 +764,21 @@
     "canton": "SG",
     "previousSlugCantonByLocale": {
       "it": {
-        "postauto-fahrer-in-postauto-uznach": "SG"
+        "postauto-fahrer-in-postauto-uznach-73222946": "SG"
       },
       "en": {
         "postauto-fahrer-in-postauto-uznach": "SG"
       },
       "fr": {
         "postauto-fahrer-in-postauto-uznach": "SG"
+      },
+      "de": {
+        "postauto-fahrer-in-postauto-uznach-73222946": "SG"
       }
-    }
+    },
+    "previousSlugs": [
+      "postauto-fahrer-in-postauto-uznach"
+    ]
   },
   {
     "slug": "driver-carpostal-50-thierrens-echallens-postauto-ag-echallens",
