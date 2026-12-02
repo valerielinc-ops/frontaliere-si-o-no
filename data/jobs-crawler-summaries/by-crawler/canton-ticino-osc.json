@@ -1,31 +1,76 @@
 {
   "key": "canton-ticino-osc",
   "label": "Organizzazione Sociopsichiatrica Cantonale (OSC) — Cantone Ticino",
-  "generatedAt": "2026-11-28T21:45:05.802Z",
-  "total": 5,
+  "generatedAt": "2026-12-02T14:54:45.666Z",
+  "total": 6,
   "discovered": null,
-  "parsed": 5,
+  "parsed": 6,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 5,
+  "written": 6,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
-  "updatedCount": 0,
+  "newCount": 1,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 5,
-  "durationMs": 13355,
-  "avgDurationMs": 13355,
+  "unchangedCount": 4,
+  "durationMs": 12175,
+  "avgDurationMs": 12175,
   "durationHistory": [
-    13355
+    12175
   ],
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "newJobs": [
+    {
+      "id": "canton-ticino-osc-4359-fafd6b2ab01d",
+      "slug": "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60",
+      "company": "Organizzazione Sociopsichiatrica Cantonale (OSC) — Cantone Ticino",
+      "companyKey": "canton-ticino-osc",
+      "companyDomain": "concorsi.ti.ch",
+      "title": "Medico capo clinica in psichiatria (incaricato/a art. 15 e 16 LORD) a tempo parziale (60%) presso l’Organizzazione sociopsichiatrica cantonale (OSC), Servizio psico-sociale (SPS) per adulti, Bellinzona",
+      "needsRetranslation": true,
+      "location": "Bellinzona",
+      "canton": "TI",
+      "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4359",
+      "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-02T14:54:31.274Z",
+      "addressLocality": "Bellinzona",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6500",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4359",
+      "salaryMin": 42300,
+      "salaryMax": 59100,
+      "salarySource": "estimated",
+      "streetAddress": "Bellinzona",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T14:54:31.274Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T14:54:31.274Z",
+      "_qualityScore": 84,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 20,
+        "translation": 16,
+        "completeness": 23
+      }
+    }
+  ],
+  "updatedJobs": [
     {
       "id": "canton-ticino-osc-4099-2e16ac30702b",
       "slug": "concorso-generale-2026-medici-assistenti-presso-l-organizzazione-sociopsichiatrica-cantonale-osc-mendrisio-sociopsichiatrica-cantonale-osc-m-213j0g",
@@ -39,7 +84,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4099",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T21:44:49.714Z",
+      "crawledAt": "2026-12-02T14:54:32.473Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -62,7 +107,7 @@
       "salarySource": "estimated",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:44:49.714Z",
+      "validThrough": "2027-01-01T14:54:32.473Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -71,7 +116,10 @@
         "translation": 25,
         "completeness": 23
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "canton-ticino-osc-4091-db22a8a58db8",
       "slug": "concorso-generale-2026-medico-capo-clinica-in-psichiatria-presso-l-organizzazione-sociopsichiatrica-cantonale-osc-mendrisio-sociopsichiatric-213j0o",
@@ -85,7 +133,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4091",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T21:44:49.076Z",
+      "crawledAt": "2026-12-02T14:54:31.885Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -108,7 +156,7 @@
       "salarySource": "estimated",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:44:49.076Z",
+      "validThrough": "2027-01-01T14:54:31.885Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -131,7 +179,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4337",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T21:44:43.998Z",
+      "crawledAt": "2026-12-02T14:54:26.540Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -154,7 +202,7 @@
       "salarySource": "estimated",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:44:43.998Z",
+      "validThrough": "2027-02-08T14:54:26.540Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -177,7 +225,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4336",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T21:44:43.368Z",
+      "crawledAt": "2026-12-02T14:54:25.944Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -200,7 +248,7 @@
       "salarySource": "estimated",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:44:43.368Z",
+      "validThrough": "2027-02-07T14:54:25.944Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -223,7 +271,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4331",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T21:44:42.729Z",
+      "crawledAt": "2026-12-02T14:54:25.342Z",
       "addressLocality": "Bellinzona",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -246,7 +294,7 @@
       "salarySource": "estimated",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:44:42.729Z",
+      "validThrough": "2027-02-05T14:54:25.342Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -257,5 +305,5 @@
       }
     }
   ],
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "servicekuhn-ch",
-  "assembledAt": "2026-11-28T21:40:28.785Z",
-  "runId": "46190423447",
+  "assembledAt": "2026-12-02T14:56:28.652Z",
+  "runId": "46907278647",
   "jobs": [
     {
       "id": "servicekuhn-ch-efe18a462422",
@@ -34,7 +34,7 @@
       "url": "https://servicekuhn.ch/jobs/automobil-diagnostiker/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:40:22.723Z",
+      "crawledAt": "2026-12-02T14:56:24.479Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T21:40:22.723Z",
+      "validThrough": "2027-01-01T14:56:24.479Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://servicekuhn.ch/jobs/automobil-mechatroniker/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:40:22.721Z",
+      "crawledAt": "2026-12-02T14:56:24.478Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -160,7 +160,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T21:40:22.721Z",
+      "validThrough": "2027-01-01T14:56:24.478Z",
       "validThroughSource": "last-observed-window"
     }
   ]

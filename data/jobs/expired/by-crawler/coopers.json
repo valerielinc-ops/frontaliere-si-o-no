@@ -2071,16 +2071,14 @@
     "slugByLocale": {
       "it": "responsabile-di-progetto-m-w-d-coopers-group-ag-bern",
       "en": "project-manager-m-w-d-coopers-group-ag-bern",
-      "de": "projektleiter-in-m-w-d-coopers-bern",
+      "de": "projektleiter-in-m-w-d-coopers-bern-d28e2323",
       "fr": "chef-de-projet-m-w-d-coopers-group-ag-bern"
     },
     "sector": "Farmaceutica / Life Sciences",
     "expiredAt": "2026-11-13T09:22:54.674Z",
-    "previousSlugs": [
-      "projektleiter-in-m-w-d-coopers-bern"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "projektleiter-in-m-w-d-coopers-bern-d28e2323",
         "projektleiter-in-m-w-d-coopers-bern"
       ],
       "en": [
@@ -2088,6 +2086,9 @@
       ],
       "fr": [
         "projektleiter-in-m-w-d-coopers-bern"
+      ],
+      "de": [
+        "projektleiter-in-m-w-d-coopers-bern-d28e2323"
       ]
     },
     "postalCode": "3004",
@@ -2101,15 +2102,21 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "projektleiter-in-m-w-d-coopers-bern": "BE"
+        "projektleiter-in-m-w-d-coopers-bern-d28e2323": "BE"
       },
       "en": {
         "projektleiter-in-m-w-d-coopers-bern": "BE"
       },
       "fr": {
         "projektleiter-in-m-w-d-coopers-bern": "BE"
+      },
+      "de": {
+        "projektleiter-in-m-w-d-coopers-bern-d28e2323": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "projektleiter-in-m-w-d-coopers-bern"
+    ]
   },
   {
     "slug": "specialista-intune-m-f-d-coopers-group-ag-luzern",
@@ -3785,33 +3792,39 @@
     "slugByLocale": {
       "it": "sviluppatore-sviluppatrice-java-senior-m-f-d-coopers-group-ag-luzern",
       "en": "senior-java-developer-m-f-d-coopers-group-ag-luzern",
-      "de": "senior-java-entwickler-in-m-w-d-coopers-luzern",
+      "de": "senior-java-entwickler-in-m-w-d-coopers-luzern-d5718994",
       "fr": "developpeur-euse-java-senior-h-f-d-coopers-group-ag-luzern"
     },
     "sector": "Farmaceutica / Life Sciences",
     "expiredAt": "2026-10-29T21:32:21.530Z",
     "previousSlugs": [
-      "senior-java-entwickler-in-m-w-d-coopers-luzern",
       "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-8b2323c7",
       "senior-java-developer-in-m-f-d-coopers-group-ag-luzern",
       "developpeur-java-senior-in-m-f-d-coopers-group-ag-luzern",
       "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-83ac0035",
       "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-92c194bd",
-      "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-bfecaacd"
+      "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-bfecaacd",
+      "senior-java-entwickler-in-m-w-d-coopers-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "senior-java-entwickler-in-m-w-d-coopers-luzern",
+        "senior-java-entwickler-in-m-w-d-coopers-luzern-d5718994",
         "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-8b2323c7",
         "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-83ac0035",
         "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-92c194bd",
-        "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-bfecaacd"
+        "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-bfecaacd",
+        "senior-java-entwickler-in-m-w-d-coopers-luzern"
       ],
       "en": [
-        "senior-java-developer-in-m-f-d-coopers-group-ag-luzern"
+        "senior-java-developer-in-m-f-d-coopers-group-ag-luzern",
+        "senior-java-entwickler-in-m-w-d-coopers-luzern"
       ],
       "fr": [
-        "developpeur-java-senior-in-m-f-d-coopers-group-ag-luzern"
+        "developpeur-java-senior-in-m-f-d-coopers-group-ag-luzern",
+        "senior-java-entwickler-in-m-w-d-coopers-luzern"
+      ],
+      "de": [
+        "senior-java-entwickler-in-m-w-d-coopers-luzern-d5718994"
       ]
     },
     "postalCode": "6003",
@@ -3824,17 +3837,20 @@
     "canton": "LU",
     "previousSlugCantonByLocale": {
       "it": {
-        "senior-java-entwickler-in-m-w-d-coopers-luzern": "LU",
         "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-8b2323c7": "LU",
         "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-83ac0035": "LU",
         "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-92c194bd": "LU",
-        "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-bfecaacd": "LU"
+        "sviluppatore-java-senior-in-m-f-d-coopers-group-ag-luzern-bfecaacd": "LU",
+        "senior-java-entwickler-in-m-w-d-coopers-luzern-d5718994": "LU"
       },
       "en": {
         "senior-java-developer-in-m-f-d-coopers-group-ag-luzern": "LU"
       },
       "fr": {
         "developpeur-java-senior-in-m-f-d-coopers-group-ag-luzern": "LU"
+      },
+      "de": {
+        "senior-java-entwickler-in-m-w-d-coopers-luzern-d5718994": "LU"
       }
     }
   },
@@ -10983,7 +10999,7 @@
     "firstSeenAt": "2026-08-19T22:13:28.940Z"
   },
   {
-    "slug": "senior-it-responsabile-di-progetto-reporting-data-m-w-d-coopers-group-ag-bern",
+    "slug": "senior-it-responsabile-di-progetto-reporting-data-m-w-d-coopers-group-ag-bern-94c643e4",
     "title": "Senior IT-Projektleiter:in (Reporting & Data) (m/w/d)",
     "titleByLocale": {
       "it": "Senior IT-Responsabile di progetto (Reporting & Data) (m/w/d)",
@@ -11002,26 +11018,30 @@
       "fr": "Position ?\nEnsuite, nous attendons avec intérêt les documents de candidature complets via formulaire en ligne.\n\nPour les demandes par e-mail, l'expéditeur ou l'expéditeur accepte que les données transmises soient utilisées conformément à notre politique de protection des données.\n\nD'autres offres d'emploi sont disponibles ici : coopers.ch\n\nProfil d'emploi (5JT9F3)\n\n•\nIT - Gestion de projet\n\n•\n\nBelgique\n\nContrats\n\nTemps partiel, 80-100 %\n\n0109.2026 - 31.03.2027\n\nGestion de projet\n\nPrestations d'emploi\n\n•\nCantine\n\n•\nOrdinateur portable de la société\n\n•\nCoopers Care\n\n•\nTermes de prénom\n\n•\nBonne connexion aux transports publics\n\n•\nMinistère de l ' intérieur\n\n•\nEspace de travail moderne\n\n•\nÉquilibre travail-vie privée\n\nÇa semble intéressant ?\n\nCliquez simplement."
     },
     "slugByLocale": {
-      "it": "senior-it-responsabile-di-progetto-reporting-data-m-w-d-coopers-group-ag-bern",
+      "it": "senior-it-responsabile-di-progetto-reporting-data-m-w-d-coopers-group-ag-bern-94c643e4",
       "en": "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern",
       "de": "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern",
-      "fr": "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern"
+      "fr": "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern-14fb0637"
     },
     "sector": "Farmaceutica / Life Sciences",
     "expiredAt": "2026-09-04T13:32:53.258Z",
     "previousSlugs": [
-      "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern",
       "senior-it-responsabile-di-progetto-reporting-data-m-w-d-coopers-group-ag-bern-94c643e4",
       "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern-14fb0637"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern",
         "senior-it-responsabile-di-progetto-reporting-data-m-w-d-coopers-group-ag-bern-94c643e4",
         "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern-14fb0637"
       ],
       "fr": [
         "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern-14fb0637"
+      ],
+      "en": [
+        "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern"
+      ],
+      "de": [
+        "senior-it-projektleiter-in-reporting-data-m-w-d-coopers-bern"
       ]
     },
     "salaryMin": 113000,

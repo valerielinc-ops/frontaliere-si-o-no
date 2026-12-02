@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinica-hildebrand",
-  "assembledAt": "2026-11-28T21:45:14.007Z",
-  "runId": "46190423447",
+  "assembledAt": "2026-12-02T14:54:23.099Z",
+  "runId": "46907278647",
   "jobs": [
     {
       "id": "clinica-hildebrand-annuncio-medico-assistente-25-914e78c42aec",
@@ -35,7 +35,7 @@
       "applyUrl": "https://www.clinica-hildebrand.ch/collaborazione.html",
       "source": "Clinica Hildebrand Dedicated Parser (HTML + PDF annunci)",
       "sourceLang": "it",
-      "crawledAt": "2026-11-28T21:45:07.468Z",
+      "crawledAt": "2026-12-02T14:54:18.543Z",
       "addressLocality": "Brissago",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -99,9 +99,8 @@
       },
       "streetAddress": "Brissago",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:45:07.468Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://www.clinica-hildebrand.ch/uploads/1/4/1/4/141459406/annuncio_medico_assistente_25.pdf"
+      "validThrough": "2027-01-01T14:54:18.543Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
