@@ -1,7 +1,7 @@
 {
   "key": "air-zermatt",
   "label": "Air Zermatt AG",
-  "generatedAt": "2026-11-28T21:39:32.594Z",
+  "generatedAt": "2026-12-02T14:58:12.146Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 5603,
-  "avgDurationMs": 5603,
+  "unchangedCount": 0,
+  "durationMs": 4631,
+  "avgDurationMs": 4631,
   "durationHistory": [
-    5603
+    4631
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "air-zermatt-dfbbe85d1afb",
       "slug": "borsa-di-studio-atc-swiss-sherpa-foundation-air-zermatt-ag-raron",
@@ -53,7 +51,7 @@
       "applyUrl": "https://www.air-zermatt.ch/de/service/offene-stellen/stipendium-atc-amp-swiss-sherpa-foundation-442",
       "source": "Air Zermatt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:39:09.463Z",
+      "crawledAt": "2026-12-02T14:57:46.393Z",
       "firstSeenAt": "2026-04-13T09:52:19.659Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -61,7 +59,7 @@
       "salarySource": "estimated",
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:39:09.463Z",
+      "validThrough": "2027-01-01T14:57:46.393Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -72,5 +70,7 @@
       }
     }
   ],
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
 }
