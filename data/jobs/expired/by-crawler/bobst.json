@@ -213,13 +213,16 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "2025-stagiaire-mpc-3-1-ressources-humaines-centre-de-formation-bobst-ch": "VD"
+        "2025-stagiaire-mpc-3-1-ressources-humaines-centre-de-formation-bobst-ch": "VD",
+        "stage-mpc-3-1-risorse-umane-centro-di-formazione-bobst-switzerland-mex": "VD"
       },
       "en": {
-        "2025-stagiaire-mpc-3-1-ressources-humaines-centre-de-formation-bobst-ch": "VD"
+        "2025-stagiaire-mpc-3-1-ressources-humaines-centre-de-formation-bobst-ch": "VD",
+        "2025-mpc-3-1-intern-hr-training-center-bobst-switzerland-mex": "VD"
       },
       "de": {
-        "2025-stagiaire-mpc-3-1-ressources-humaines-centre-de-formation-bobst-ch": "VD"
+        "2025-stagiaire-mpc-3-1-ressources-humaines-centre-de-formation-bobst-ch": "VD",
+        "2025-mpc-3-1-praktikant-personal-ausbildungszentrum-bobst-switzerland-mex": "VD"
       }
     }
   },
@@ -707,7 +710,9 @@
         "servizio-tecnico-m-f-d-bobst-germany-bielefeld": "VD",
         "field-service-technician-bobst-germany-bielefeld": "VD",
         "tecnico-di-servizio-campo-m-f-d-bobst-germany-bielefeld": "VD",
-        "field-service-technician-m-w-d-bobst-germany-bielefeld": "VD"
+        "field-service-technician-m-w-d-bobst-germany-bielefeld": "VD",
+        "field-service-technician-m-w-d-bobst-ch-5c1ded26": "VD",
+        "tecnico-di-servizio-campo-m-f-d-bobst-germany-bielefeld-q4yxvw": "VD"
       },
       "en": {
         "field-service-technician-m-f-d-bobst-germany-bielefeld": "VD",
@@ -716,16 +721,19 @@
         "automotive-technician-m-f-d-bobst-germany-bielefeld-ca0680": "VD",
         "tecnico-di-servizio-campo-m-f-d-bobst-germany-bielefeld": "VD",
         "field-service-technician-m-w-d-bobst-ch": "VD",
-        "automotive-technician-m-f-d-bobst-germany-bielefeld": "VD"
+        "automotive-technician-m-f-d-bobst-germany-bielefeld": "VD",
+        "field-service-technician-m-w-d-bobst-ch-5c1ded26": "VD"
       },
       "fr": {
         "field-service-technicien-m-w-d-bobst-germany-bielefeld": "VD",
         "tecnico-di-servizio-campo-m-f-d-bobst-germany-bielefeld": "VD",
-        "technicien-de-service-sur-site-h-f-bobst-germany-bielefeld": "VD"
+        "technicien-de-service-sur-site-h-f-bobst-germany-bielefeld": "VD",
+        "field-service-technician-m-w-d-bobst-ch": "VD"
       },
       "de": {
         "tecnico-di-servizio-campo-m-f-d-bobst-germany-bielefeld": "VD",
-        "feldservicetechniker-m-w-d-bobst-germany-bielefeld": "VD"
+        "feldservicetechniker-m-w-d-bobst-germany-bielefeld": "VD",
+        "field-service-technician-m-w-d-bobst-ch-5c1ded26": "VD"
       }
     },
     "canton": "VD"
@@ -802,13 +810,17 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "elektriker-elektroniker-m-w-d-reisetatigkeit-deutschlandweit-bobst-ch": "VD"
+        "elektriker-elektroniker-m-w-d-reisetatigkeit-deutschlandweit-bobst-ch": "VD",
+        "elettricista-elettronico-m-f-d-attivita-di-viaggio-in-tutta-la-germania-bobst-germany-meerbusch": "VD",
+        "elektriker-elektroniker-m-w-d-reisetatigkeit-deutschlandweit-bobst-ch-2": "VD"
       },
       "en": {
-        "electrician-electronics-technician-m-f-d-germany-wide-travel-activity-bobst-germany-meerbusch": "VD"
+        "electrician-electronics-technician-m-f-d-germany-wide-travel-activity-bobst-germany-meerbusch": "VD",
+        "electrician-electronics-technician-m-f-d-travel-activity-throughout-germany-bobst-germany-meerbusch": "VD"
       },
       "fr": {
-        "electricien-technicien-en-electronique-h-f-d-activites-de-voyage-en-allemagne-bobst-germany-meerbusch": "VD"
+        "electricien-technicien-en-electronique-h-f-d-activites-de-voyage-en-allemagne-bobst-germany-meerbusch": "VD",
+        "electricien-technicien-en-electronique-h-f-d-activite-de-voyage-en-allemagne-bobst-germany-meerbusch": "VD"
       }
     }
   },
@@ -1827,10 +1839,14 @@
         "field-services-technician-mechanisch-100-bobst-ch": "SO"
       },
       "de": {
-        "servicetechniker-im-aussendienst-field-service-technician-100-mechanisch-bobst-ch": "SO"
+        "servicetechniker-im-aussendienst-field-service-technician-100-mechanisch-bobst-ch": "SO",
+        "field-services-technician-mechanisch-100-bobst-ch": "SO"
       },
       "fr": {
         "technicien-de-service-sur-site-field-service-technician-100-mecanique-bobst-switzerland-grenchen": "SO"
+      },
+      "en": {
+        "field-services-technician-mechanisch-100-bobst-switzerland-grenchen": "SO"
       }
     }
   },
