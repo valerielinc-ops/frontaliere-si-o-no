@@ -186,7 +186,24 @@
     "previousSlugCantonByLocale": {
       "it": {
         "operator-messlabor-cay-com-huber-suhner-ag-herisau": "AR",
-        "mitarbeiter-messlabor-cay-com-huber-suhner-herisau": "AR"
+        "mitarbeiter-messlabor-cay-com-huber-suhner-herisau": "AR",
+        "laboratorio-di-misura-operatore-cay-com-huber-suhner-ag-herisau": "AR",
+        "operator-messlabor-cay-com-huber-suhner-herisau": "AR",
+        "operatore-laser-e-assemblaggio-cay-com-huber-suhner-ag-herisau": "AR",
+        "operator-laser-montage-cay-com-huber-suhner-herisau": "AR",
+        "operator-laser-montage-cay-com-huber-suhner-ag-herisau": "AR"
+      },
+      "en": {
+        "operator-messlabor-cay-com-huber-suhner-herisau": "AR",
+        "operator-laser-montage-cay-com-huber-suhner-herisau": "AR"
+      },
+      "de": {
+        "operator-messlabor-cay-com-huber-suhner-herisau": "AR",
+        "operator-laser-montage-cay-com-huber-suhner-herisau": "AR"
+      },
+      "fr": {
+        "operator-messlabor-cay-com-huber-suhner-herisau": "AR",
+        "operator-laser-montage-cay-com-huber-suhner-herisau": "AR"
       }
     }
   },
@@ -731,10 +748,12 @@
     "canton": "AR",
     "previousSlugCantonByLocale": {
       "it": {
-        "werkstudent-rf-process-and-technology-engineering-huber-suhner-herisau": "AR"
+        "werkstudent-rf-process-and-technology-engineering-huber-suhner-herisau": "AR",
+        "ingegneria-dei-processi-e-della-tecnologia-rf-per-studenti-lavoratori-huber-suhner-ag-herisau": "AR"
       },
       "fr": {
-        "etudiante-en-cours-d-emploi-en-genie-des-processus-rf-et-de-la-technologie-huber-suhner-ag-herisau": "AR"
+        "etudiante-en-cours-d-emploi-en-genie-des-processus-rf-et-de-la-technologie-huber-suhner-ag-herisau": "AR",
+        "werkstudent-rf-process-and-technology-engineering-huber-suhner-herisau": "AR"
       }
     }
   },
