@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fhgr",
-  "assembledAt": "2026-11-28T21:30:33.313Z",
-  "runId": "46190785749",
+  "assembledAt": "2026-12-02T15:02:56.663Z",
+  "runId": "46908144105",
   "jobs": [
     {
       "id": "fhgr-b96495651fa4",
@@ -34,7 +34,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/749/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:30:26.219Z",
+      "crawledAt": "2026-12-02T15:02:51.987Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -121,9 +121,8 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2026-12-28T21:30:26.219Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.fhgr.ch/vacancies/749/description/1"
+      "validThrough": "2027-01-01T15:02:51.987Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "fhgr-beb700b7a16f",
@@ -156,7 +155,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/812/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:30:25.289Z",
+      "crawledAt": "2026-12-02T15:02:50.949Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -222,9 +221,8 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-26T21:30:25.289Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.fhgr.ch/vacancies/812/description/1"
+      "validThrough": "2027-03-02T15:02:50.949Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "fhgr-4fcfbe6092ab",
@@ -257,7 +255,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/805/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:30:24.256Z",
+      "crawledAt": "2026-12-02T15:02:49.888Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -325,9 +323,8 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T21:30:24.256Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.fhgr.ch/vacancies/805/description/1"
+      "validThrough": "2027-02-01T15:02:49.888Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "fhgr-6c6f15b0341b",
@@ -427,7 +424,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-12T21:30:23.227Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.fhgr.ch/vacancies/826/description/1"
+      "sourceIdentity": "url:https://jobs.fhgr.ch/vacancies/826/description/1",
+      "crawlerMissStreak": 1
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gemeinde-st-moritz",
-  "assembledAt": "2026-11-28T21:33:53.900Z",
-  "runId": "46190785749",
+  "assembledAt": "2026-12-02T14:58:28.779Z",
+  "runId": "46908144105",
   "jobs": [
     {
       "id": "gemeinde-st-moritz-26220aaafb72",
@@ -34,7 +34,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/gemeindepolizist-100-m-w-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:33:48.079Z",
+      "crawledAt": "2026-12-02T14:58:23.954Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -106,9 +106,88 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:33:48.079Z",
+      "validThrough": "2027-01-01T14:58:23.954Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gemeinde-st-moritz-d9ebb7e772d2",
+      "slug": "bauleiter-genio-civile-100-m-w-d-gemeinde-st-moritz",
+      "slugByLocale": {
+        "de": "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch",
+        "it": "bauleiter-genio-civile-100-m-w-d-gemeinde-st-moritz",
+        "en": "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch",
+        "fr": "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch"
+      },
+      "company": "Gemeinde St. Moritz",
+      "companyKey": "gemeinde-st-moritz",
+      "companyDomain": "gemeinde-stmoritz.ch",
+      "title": "Bauleiter Tiefbau 100 % (m/w)",
+      "titleByLocale": {
+        "de": "Bauleiter Tiefbau 100 % (m/w)",
+        "it": "Bauleiter genio civile 100 % (m/w)",
+        "en": "Bauleiter Tiefbau 100 % (m/w)",
+        "fr": "Bauleiter Tiefbau 100 % (m/w)"
+      },
+      "description": "Die Abteilung Infrastruktur & Umwelt der Gemeinde St. Moritz ist massgeblich für den Unterhalt und die Erneuerung der dafür notwendigen Infrastruktur verantwortlich. Im Hinblick auf die Pensionierung unseres Mitarbeiters suchen wir per 01. August 2027 oder nach Vereinbarung eine ausgewiesene Fachkraft für die Nachfolge der Betreuung von Unterhalts- und Sanierungsprojekten im Bereich Tiefbau als BAULEITER TIEFBAU 100 % (m/w) In dieser Funktion sind Sie in einem kleinen Team für die laufenden Unterhaltsarbeiten an Strassen, Kunstbauten und Werkleitungen von der Initialisierung bis zum Abschluss verantwortlich. Als erfahrene Persönlichkeit mit grossem Fachwissen und Verhandlungsgeschick koordinieren Sie die Bedürfnisse aller Beteiligten und stellen damit einen reibungslosen und erfolgreichen Projektablauf sicher. Daneben unter- stützen Sie den Leiter Tiefbau bei der Projektierung und Umsetzung von Ersatz- und Neubauprojekten.\n\nIhr Aufgabenbereich\n- Aufsicht über die gemeindeeigene Infrastruktur (Erschliessung, Schmutz- und Meteorwasser)\n- Baulicher Unterhalt von Belägen und Kunstbauten (Planung/Submission/Umsetzung/ Abrechnung)\n- Sicherstellung des laufenden Unterhalts von Leitungen und Schächten\n- Koordination und fachliche Begleitung der Spühlmannschaft\n- Begleitung von Instandhaltungsprojekten von der Planung bis zum Abschluss\n- Projektverantwortung für Kosten, Qualität und Termine\n- Mitarbeit bei der laufenden Kontrolle der Infrastruktur (Strassen/Leitungen/Kunstbauten)\n- Dokumentation der Arbeiten und Kontrollen\n- Mitarbeit bei der langfristigen Infrastrukturplanung sowie im Budget Prozess\n\nWir erwarten\n- Ausbildung in der Baubranche vorzugsweise Tiefbau und mehrjährige Berufserfahrung\n- Führungserfahrung als Bauleiter/Projektleiter in der Umsetzung von Bauprojekten\n- EDV-Kenntnisse und Umgang mit einschlägiger Fachsoftware (BauPlus o.ä)\n- Unternehmerisches Denken und Verhandlungsgeschick\n- Hohes Mass an Flexibilität, Leistungsbereitschaft und Selbständigkeit\n- Qualitäts- und Kostenbewusstsein\n- Aktive Zusammenarbeit mit den übrigen Fachbereichen der Gemeinde\n\nWir bieten\n- Vielseitige und verantwortungsvolle Arbeitsstelle\n- Interessante und abwechslungsreiche Tätigkeit in diversen Bereichen der Infrastrukturen\n- Dynamische Zusammenarbeit in kleinem Team\n- Zeitgemässe Arbeits- und Anstellungsbedingungen der Gemeinde St. Moritz\n- Gründliche Einarbeitung\n- Weiterbildungsmöglichkeiten",
+      "descriptionByLocale": {
+        "de": "Die Abteilung Infrastruktur & Umwelt der Gemeinde St. Moritz ist massgeblich für den Unterhalt und die Erneuerung der dafür notwendigen Infrastruktur verantwortlich. Im Hinblick auf die Pensionierung unseres Mitarbeiters suchen wir per 01. August 2027 oder nach Vereinbarung eine ausgewiesene Fachkraft für die Nachfolge der Betreuung von Unterhalts- und Sanierungsprojekten im Bereich Tiefbau als BAULEITER TIEFBAU 100 % (m/w) In dieser Funktion sind Sie in einem kleinen Team für die laufenden Unterhaltsarbeiten an Strassen, Kunstbauten und Werkleitungen von der Initialisierung bis zum Abschluss verantwortlich. Als erfahrene Persönlichkeit mit grossem Fachwissen und Verhandlungsgeschick koordinieren Sie die Bedürfnisse aller Beteiligten und stellen damit einen reibungslosen und erfolgreichen Projektablauf sicher. Daneben unter- stützen Sie den Leiter Tiefbau bei der Projektierung und Umsetzung von Ersatz- und Neubauprojekten.\n\nIhr Aufgabenbereich\n- Aufsicht über die gemeindeeigene Infrastruktur (Erschliessung, Schmutz- und Meteorwasser)\n- Baulicher Unterhalt von Belägen und Kunstbauten (Planung/Submission/Umsetzung/ Abrechnung)\n- Sicherstellung des laufenden Unterhalts von Leitungen und Schächten\n- Koordination und fachliche Begleitung der Spühlmannschaft\n- Begleitung von Instandhaltungsprojekten von der Planung bis zum Abschluss\n- Projektverantwortung für Kosten, Qualität und Termine\n- Mitarbeit bei der laufenden Kontrolle der Infrastruktur (Strassen/Leitungen/Kunstbauten)\n- Dokumentation der Arbeiten und Kontrollen\n- Mitarbeit bei der langfristigen Infrastrukturplanung sowie im Budget Prozess\n\nWir erwarten\n- Ausbildung in der Baubranche vorzugsweise Tiefbau und mehrjährige Berufserfahrung\n- Führungserfahrung als Bauleiter/Projektleiter in der Umsetzung von Bauprojekten\n- EDV-Kenntnisse und Umgang mit einschlägiger Fachsoftware (BauPlus o.ä)\n- Unternehmerisches Denken und Verhandlungsgeschick\n- Hohes Mass an Flexibilität, Leistungsbereitschaft und Selbständigkeit\n- Qualitäts- und Kostenbewusstsein\n- Aktive Zusammenarbeit mit den übrigen Fachbereichen der Gemeinde\n\nWir bieten\n- Vielseitige und verantwortungsvolle Arbeitsstelle\n- Interessante und abwechslungsreiche Tätigkeit in diversen Bereichen der Infrastrukturen\n- Dynamische Zusammenarbeit in kleinem Team\n- Zeitgemässe Arbeits- und Anstellungsbedingungen der Gemeinde St. Moritz\n- Gründliche Einarbeitung\n- Weiterbildungsmöglichkeiten",
+        "it": "Die Abteilung Infrastruktur & Umwelt der Gemeinde St. Moritz ist massgeblich für den Unterhalt und die Erneuerung der dafür notwendigen Infrastruktur verantwortlich. Im Hinblick auf die Pensionierung unseres Mitarbeiters suchen wir per 01. August 2027 oder nach Vereinbarung eine ausgewiesene Fachkraft für die Nachfolge der Betreuung von Unterhalts- und Sanierungsprojekten im Bereich Tiefbau als BAULEITER TIEFBAU 100 % (m/w) In dieser Funktion sind Sie in einem kleinen Team für die laufenden Unterhaltsarbeiten an Strassen, Kunstbauten und Werkleitungen von der Initialisierung bis zum Abschluss verantwortlich. Als erfahrene Persönlichkeit mit grossem Fachwissen und Verhandlungsgeschick koordinieren Sie die Bedürfnisse aller Beteiligten und stellen damit einen reibungslosen und erfolgreichen Projektablauf sicher. Daneben unter- stützen Sie den Leiter Tiefbau bei der Projektierung und Umsetzung von Ersatz- und Neubauprojekten.\n\nIhr Aufgabenbereich\n- Aufsicht über die gemeindeeigene Infrastruktur (Erschliessung, Schmutz- und Meteorwasser)\n- Baulicher Unterhalt von Belägen und Kunstbauten (Planung/Submission/Umsetzung/ Abrechnung)\n- Sicherstellung des laufenden Unterhalts von Leitungen und Schächten\n- Koordination und fachliche Begleitung der Spühlmannschaft\n- Begleitung von Instandhaltungsprojekten von der Planung bis zum Abschluss\n- Projektverantwortung für Kosten, Qualität und Termine\n- Mitarbeit bei der laufenden Kontrolle der Infrastruktur (Strassen/Leitungen/Kunstbauten)\n- Dokumentation der Arbeiten und Kontrollen\n- Mitarbeit bei der langfristigen Infrastrukturplanung sowie im Budget Prozess\n\nWir erwarten\n- Ausbildung in der Baubranche vorzugsweise Tiefbau und mehrjährige Berufserfahrung\n- Führungserfahrung als Bauleiter/Projektleiter in der Umsetzung von Bauprojekten\n- EDV-Kenntnisse und Umgang mit einschlägiger Fachsoftware (BauPlus o.ä)\n- Unternehmerisches Denken und Verhandlungsgeschick\n- Hohes Mass an Flexibilität, Leistungsbereitschaft und Selbständigkeit\n- Qualitäts- und Kostenbewusstsein\n- Aktive Zusammenarbeit mit den übrigen Fachbereichen der Gemeinde\n\nWir bieten\n- Vielseitige und verantwortungsvolle Arbeitsstelle\n- Interessante und abwechslungsreiche Tätigkeit in diversen Bereichen der Infrastrukturen\n- Dynamische Zusammenarbeit in kleinem Team\n- Zeitgemässe Arbeits- und Anstellungsbedingungen der Gemeinde St. Moritz\n- Gründliche Einarbeitung\n- Weiterbildungsmöglichkeiten",
+        "en": "Die Abteilung Infrastruktur & Umwelt der Gemeinde St. Moritz ist massgeblich für den Unterhalt und die Erneuerung der dafür notwendigen Infrastruktur verantwortlich. Im Hinblick auf die Pensionierung unseres Mitarbeiters suchen wir per 01. August 2027 oder nach Vereinbarung eine ausgewiesene Fachkraft für die Nachfolge der Betreuung von Unterhalts- und Sanierungsprojekten im Bereich Tiefbau als BAULEITER TIEFBAU 100 % (m/w) In dieser Funktion sind Sie in einem kleinen Team für die laufenden Unterhaltsarbeiten an Strassen, Kunstbauten und Werkleitungen von der Initialisierung bis zum Abschluss verantwortlich. Als erfahrene Persönlichkeit mit grossem Fachwissen und Verhandlungsgeschick koordinieren Sie die Bedürfnisse aller Beteiligten und stellen damit einen reibungslosen und erfolgreichen Projektablauf sicher. Daneben unter- stützen Sie den Leiter Tiefbau bei der Projektierung und Umsetzung von Ersatz- und Neubauprojekten.\n\nIhr Aufgabenbereich\n- Aufsicht über die gemeindeeigene Infrastruktur (Erschliessung, Schmutz- und Meteorwasser)\n- Baulicher Unterhalt von Belägen und Kunstbauten (Planung/Submission/Umsetzung/ Abrechnung)\n- Sicherstellung des laufenden Unterhalts von Leitungen und Schächten\n- Koordination und fachliche Begleitung der Spühlmannschaft\n- Begleitung von Instandhaltungsprojekten von der Planung bis zum Abschluss\n- Projektverantwortung für Kosten, Qualität und Termine\n- Mitarbeit bei der laufenden Kontrolle der Infrastruktur (Strassen/Leitungen/Kunstbauten)\n- Dokumentation der Arbeiten und Kontrollen\n- Mitarbeit bei der langfristigen Infrastrukturplanung sowie im Budget Prozess\n\nWir erwarten\n- Ausbildung in der Baubranche vorzugsweise Tiefbau und mehrjährige Berufserfahrung\n- Führungserfahrung als Bauleiter/Projektleiter in der Umsetzung von Bauprojekten\n- EDV-Kenntnisse und Umgang mit einschlägiger Fachsoftware (BauPlus o.ä)\n- Unternehmerisches Denken und Verhandlungsgeschick\n- Hohes Mass an Flexibilität, Leistungsbereitschaft und Selbständigkeit\n- Qualitäts- und Kostenbewusstsein\n- Aktive Zusammenarbeit mit den übrigen Fachbereichen der Gemeinde\n\nWir bieten\n- Vielseitige und verantwortungsvolle Arbeitsstelle\n- Interessante und abwechslungsreiche Tätigkeit in diversen Bereichen der Infrastrukturen\n- Dynamische Zusammenarbeit in kleinem Team\n- Zeitgemässe Arbeits- und Anstellungsbedingungen der Gemeinde St. Moritz\n- Gründliche Einarbeitung\n- Weiterbildungsmöglichkeiten",
+        "fr": "Die Abteilung Infrastruktur & Umwelt der Gemeinde St. Moritz ist massgeblich für den Unterhalt und die Erneuerung der dafür notwendigen Infrastruktur verantwortlich. Im Hinblick auf die Pensionierung unseres Mitarbeiters suchen wir per 01. August 2027 oder nach Vereinbarung eine ausgewiesene Fachkraft für die Nachfolge der Betreuung von Unterhalts- und Sanierungsprojekten im Bereich Tiefbau als BAULEITER TIEFBAU 100 % (m/w) In dieser Funktion sind Sie in einem kleinen Team für die laufenden Unterhaltsarbeiten an Strassen, Kunstbauten und Werkleitungen von der Initialisierung bis zum Abschluss verantwortlich. Als erfahrene Persönlichkeit mit grossem Fachwissen und Verhandlungsgeschick koordinieren Sie die Bedürfnisse aller Beteiligten und stellen damit einen reibungslosen und erfolgreichen Projektablauf sicher. Daneben unter- stützen Sie den Leiter Tiefbau bei der Projektierung und Umsetzung von Ersatz- und Neubauprojekten.\n\nIhr Aufgabenbereich\n- Aufsicht über die gemeindeeigene Infrastruktur (Erschliessung, Schmutz- und Meteorwasser)\n- Baulicher Unterhalt von Belägen und Kunstbauten (Planung/Submission/Umsetzung/ Abrechnung)\n- Sicherstellung des laufenden Unterhalts von Leitungen und Schächten\n- Koordination und fachliche Begleitung der Spühlmannschaft\n- Begleitung von Instandhaltungsprojekten von der Planung bis zum Abschluss\n- Projektverantwortung für Kosten, Qualität und Termine\n- Mitarbeit bei der laufenden Kontrolle der Infrastruktur (Strassen/Leitungen/Kunstbauten)\n- Dokumentation der Arbeiten und Kontrollen\n- Mitarbeit bei der langfristigen Infrastrukturplanung sowie im Budget Prozess\n\nWir erwarten\n- Ausbildung in der Baubranche vorzugsweise Tiefbau und mehrjährige Berufserfahrung\n- Führungserfahrung als Bauleiter/Projektleiter in der Umsetzung von Bauprojekten\n- EDV-Kenntnisse und Umgang mit einschlägiger Fachsoftware (BauPlus o.ä)\n- Unternehmerisches Denken und Verhandlungsgeschick\n- Hohes Mass an Flexibilität, Leistungsbereitschaft und Selbständigkeit\n- Qualitäts- und Kostenbewusstsein\n- Aktive Zusammenarbeit mit den übrigen Fachbereichen der Gemeinde\n\nWir bieten\n- Vielseitige und verantwortungsvolle Arbeitsstelle\n- Interessante und abwechslungsreiche Tätigkeit in diversen Bereichen der Infrastrukturen\n- Dynamische Zusammenarbeit in kleinem Team\n- Zeitgemässe Arbeits- und Anstellungsbedingungen der Gemeinde St. Moritz\n- Gründliche Einarbeitung\n- Weiterbildungsmöglichkeiten"
+      },
+      "location": "St. Moritz",
+      "canton": "GR",
+      "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
+      "source": "Gemeinde St. Moritz Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-02T14:58:21.855Z",
+      "addressLocality": "St. Moritz",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7500",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Amministrazione Pubblica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch"
+        ]
+      },
+      "previousSlugs": [
+        "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch"
+      ],
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 57500,
+          "maxValue": 87000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddress": "St. Moritz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T14:58:21.855Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/gemeindepolizist-100-m-w-1"
+      "firstSeenAt": "2026-12-02T14:58:21.855Z"
     }
   ]
 }
