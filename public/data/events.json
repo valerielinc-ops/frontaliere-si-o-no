@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T05:38:50.350Z",
+  "generatedAt": "2026-12-02T06:45:54.483Z",
   "totalEvents": 19272,
   "events": [
     {
@@ -669567,7 +669567,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Alla Obere Mühle di Dübendorf si svolge una dimostrazione dal vivo di scultura del ghiaccio. Il ghiaccio viene lavorato con una motosega e uno scalpello per creare una scultura.",
+      "descriptionByLocale": {
+        "it": "Alla Obere Mühle di Dübendorf si svolge una dimostrazione dal vivo di scultura del ghiaccio. Il ghiaccio viene lavorato con una motosega e uno scalpello per creare una scultura.",
+        "en": "A live ice-sculpting demonstration takes place at the Obere Mühle in Dübendorf. A chainsaw and chisel are used to shape the ice into a sculpture.",
+        "de": "In der Obere Mühle in Dübendorf wird Eisschnitzen live gezeigt. Mit Motorsäge und Meißel wird das Eis zu einer Skulptur gestaltet.",
+        "fr": "Une démonstration de sculpture sur glace en direct a lieu à l’Obere Mühle, à Dübendorf. La glace est façonnée en sculpture à l’aide d’une tronçonneuse et d’un ciseau."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:9743d8ac187b430e8a071d78ae696786",
@@ -681530,7 +681538,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento è una gara di abilità in cui i partecipanti cercano di piantare un chiodo con precisione. Si svolge al Bärghuis Jochpass, a Engelberg.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è una gara di abilità in cui i partecipanti cercano di piantare un chiodo con precisione. Si svolge al Bärghuis Jochpass, a Engelberg.",
+        "en": "This is a nail-driving contest focused on accuracy. It takes place at Bärghuis Jochpass in Engelberg.",
+        "de": "Bei der Veranstaltung geht es darum, einen Nagel möglichst genau einzuschlagen. Sie findet im Bärghuis Jochpass in Engelberg statt.",
+        "fr": "Cette rencontre consiste en un concours où il faut enfoncer un clou avec précision. Elle se déroule au Bärghuis Jochpass, à Engelberg."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A5MFsHK",
@@ -681572,7 +681588,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento è una gara in cui si piantano chiodi con un martello. Si svolge al Jochpass, a Engelberg.",
+      "descriptionByLocale": {
+        "it": "L’evento è una gara in cui si piantano chiodi con un martello. Si svolge al Jochpass, a Engelberg.",
+        "en": "This event is a competition involving hammering nails. It takes place at Jochpass in Engelberg.",
+        "de": "Bei der Veranstaltung treten die Teilnehmenden in einem Wettbewerb im Nageln an. Sie findet am Jochpass in Engelberg statt.",
+        "fr": "Cette manifestation propose un concours où les participants enfoncent des clous au marteau. Elle se déroule au Jochpass, à Engelberg."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:a4263ee6385e4ab9895f38ead2727699",
@@ -743847,7 +743871,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il bandleader Tommy Castro è protagonista di un evento a Dornach. La serata è legata alla musica blues.",
+      "descriptionByLocale": {
+        "it": "Il bandleader Tommy Castro è protagonista di un evento a Dornach. La serata è legata alla musica blues.",
+        "en": "Bandleader Tommy Castro is featured at an event in Dornach. The event has a blues music focus.",
+        "de": "Bandleader Tommy Castro steht bei einer Veranstaltung in Dornach im Mittelpunkt. Der Abend ist der Bluesmusik gewidmet.",
+        "fr": "Le chef d’orchestre Tommy Castro est à l’affiche d’un événement à Dornach. La soirée est consacrée au blues."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:77a762ccbd134bbfa18ed3dd81b43742",
