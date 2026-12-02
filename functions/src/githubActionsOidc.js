@@ -9,6 +9,11 @@ export const GENERATION_CLAIM_REQUESTS_PER_IP = 20;
 export const GENERATION_CLAIM_RATE_WINDOW_MS = 60_000;
 
 const EXPECTED_REPOSITORY = LOOP_CLOCK_CORPUS_REPOSITORY;
+const CORPUS_OWNER_ID = '363408394';
+const CORPUS_REPOSITORY_ID = '1478953271';
+const [corpusOwner, corpusRepository] = EXPECTED_REPOSITORY.split('/');
+const IMMUTABLE_SUBJECT_REPOSITORY =
+  `${corpusOwner}@${CORPUS_OWNER_ID}/${corpusRepository}@${CORPUS_REPOSITORY_ID}`;
 const WORKFLOW_REF_PREFIX = `${EXPECTED_REPOSITORY}/.github/workflows/`;
 const MAIN_REF = 'refs/heads/main';
 const WORKFLOW_REF_SUFFIX = `@${MAIN_REF}`;
@@ -58,6 +63,15 @@ async function loadJwks(fetchImpl, nowMs, forceRefresh = false) {
   return keys;
 }
 
+function hasCorpusSubject(claims) {
+  if (claims.ref === MAIN_REF && claims.sub === `repo:${EXPECTED_REPOSITORY}:ref:${MAIN_REF}`) {
+    return true;
+  }
+  return claims.repository_owner_id === CORPUS_OWNER_ID
+    && claims.repository_id === CORPUS_REPOSITORY_ID
+    && claims.sub === `repo:${IMMUTABLE_SUBJECT_REPOSITORY}:ref:${claims.ref}`;
+}
+
 /** Verify a GitHub Actions ID token. Editorial callers default to main. */
 export async function verifyGithubActionsIdToken(token, {
   audience,
@@ -81,7 +95,7 @@ export async function verifyGithubActionsIdToken(token, {
     || !audiences.includes(audience)
     || claims.repository !== EXPECTED_REPOSITORY
     || typeof claims.ref !== 'string'
-    || claims.sub !== `repo:${EXPECTED_REPOSITORY}:ref:${claims.ref}`
+    || !hasCorpusSubject(claims)
     || !allowedRef(claims)
     || !allowedWorkflowRef(claims.workflow_ref, claims.ref)
     || claims.event_name !== 'workflow_dispatch'
