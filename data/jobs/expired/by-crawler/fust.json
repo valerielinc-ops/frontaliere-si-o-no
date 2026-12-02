@@ -5853,7 +5853,27 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.fust.ch/offene-stellen/bauleiter-in/f247dab4-e3d1-4739-85e6-28ba6b060e00",
-    "firstSeenAt": "2026-10-14T21:44:44.981Z"
+    "firstSeenAt": "2026-10-14T21:44:44.981Z",
+    "previousSlugsByLocale": {
+      "it": []
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "bauleiter-in-fust-egerkingen": "SO"
+      }
+    },
+    "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://jobs.fust.ch/offene-stellen/bauleiter-in/3a423b36-d8d4-4cff-9b30-2fa933b89ced",
+        "firstSeenAt": "2026-10-14T21:44:44.981Z",
+        "title": "Bauleiter:in"
+      },
+      {
+        "sourceIdentity": "url:https://jobs.fust.ch/offene-stellen/bauleiter-in/f247dab4-e3d1-4739-85e6-28ba6b060e00",
+        "firstSeenAt": "2026-10-14T21:44:44.981Z",
+        "title": "Bauleiter:in"
+      }
+    ]
   },
   {
     "slug": "consulente-di-vendita-per-elettrodomestici-e-multimedia-fust-hinwil",
