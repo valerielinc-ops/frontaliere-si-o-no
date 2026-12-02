@@ -3670,23 +3670,32 @@
         "capo-del-settore-elettrico-100-hug-geneve-463d6f65",
         "capo-del-settore-elettrico-100-hug-geneve-76a5e23517-6767cc63",
         "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-72aa41f7",
-        "capo-del-settore-elettrico-100-hug-geneve-ea5b48f9"
+        "capo-del-settore-elettrico-100-hug-geneve-ea5b48f9",
+        "capo-del-settore-elettrico-100-hug-geneve-e3842f6a63",
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve",
+        "capo-del-settore-elettrico-100-hug-geneve",
+        "capo-del-settore-elettrico-100-hug-geneve-76a5e23517"
       ],
       "en": [
         "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-8a890d7a",
         "capo-del-settore-elettrico-100-hug-geneve",
         "head-of-the-electricity-sector-100-hug-geneve-976c9b34",
-        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-72aa41f7"
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-72aa41f7",
+        "head-of-the-electricity-sector-100-hug-geneve",
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve"
       ],
       "de": [
         "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-8a890d7a",
         "capo-del-settore-elettrico-100-hug-geneve",
         "leiter-des-stromsektors-100-hug-geneve-ab7cffda",
-        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-72aa41f7"
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-72aa41f7",
+        "leiter-des-stromsektors-100-hug-geneve",
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve"
       ],
       "fr": [
         "capo-del-settore-elettrico-100-hug-geneve",
-        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-72aa41f7"
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-72aa41f7",
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve"
       ]
     },
     "postalCode": "1201",
@@ -3705,7 +3714,12 @@
       "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve-72aa41f7",
       "capo-del-settore-elettrico-100-hug-geneve-ea5b48f9",
       "head-of-the-electricity-sector-100-hug-geneve-976c9b34",
-      "leiter-des-stromsektors-100-hug-geneve-ab7cffda"
+      "leiter-des-stromsektors-100-hug-geneve-ab7cffda",
+      "capo-del-settore-elettrico-100-hug-geneve-e3842f6a63",
+      "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve",
+      "capo-del-settore-elettrico-100-hug-geneve-76a5e23517",
+      "head-of-the-electricity-sector-100-hug-geneve",
+      "leiter-des-stromsektors-100-hug-geneve"
     ],
     "sourceIdentityHistory": [
       {
@@ -3718,7 +3732,26 @@
         "firstSeenAt": "2026-11-02T21:31:14.252Z",
         "title": "Cheffe ou Chef du secteur électricité – 100%"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "capo-del-settore-elettrico-100-hug-geneve-e3842f6a63": "GE",
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve": "GE",
+        "capo-del-settore-elettrico-100-hug-geneve": "GE",
+        "capo-del-settore-elettrico-100-hug-geneve-76a5e23517": "GE"
+      },
+      "en": {
+        "head-of-the-electricity-sector-100-hug-geneve": "GE",
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve": "GE"
+      },
+      "de": {
+        "leiter-des-stromsektors-100-hug-geneve": "GE",
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve": "GE"
+      },
+      "fr": {
+        "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve": "GE"
+      }
+    }
   },
   {
     "slug": "centro-di-controllo-tecnico-100-hug-geneve",
@@ -4749,26 +4782,32 @@
       "it": "capo-o-capo-di-clinica-con-specialita-in-medicina-fisica-e-riabilitazione-ortopedica-80-hug-geneve",
       "en": "chief-or-head-of-clinic-with-specialty-in-physical-medicine-and-orthopedic-rehabilitation-80-hug-geneve",
       "de": "chef-oder-leiter-der-klinik-mit-spezialisierung-in-physikalischer-medizin-und-orthopadischer-rehabilitation-80-hug",
-      "fr": "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
+      "fr": "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation-ff8e4314"
     },
     "sector": "Sanità",
     "expiredAt": "2026-11-05T09:27:04.838Z",
     "previousSlugs": [
-      "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation",
       "chief-or-chief-of-clinic-with-specialty-in-physical-medicine-and-orthopedic-rehabilitation-80-hug-geneve",
-      "chef-oder-chef-der-klinik-mit-spezialisierung-in-physikalischer-medizin-und-orthopadischer-rehabilitation-80-hug-geneve"
+      "chef-oder-chef-der-klinik-mit-spezialisierung-in-physikalischer-medizin-und-orthopadischer-rehabilitation-80-hug-geneve",
+      "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation",
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation-ff8e4314",
         "chief-or-chief-of-clinic-with-specialty-in-physical-medicine-and-orthopedic-rehabilitation-80-hug-geneve",
-        "chef-oder-chef-der-klinik-mit-spezialisierung-in-physikalischer-medizin-und-orthopadischer-rehabilitation-80-hug-geneve"
+        "chef-oder-chef-der-klinik-mit-spezialisierung-in-physikalischer-medizin-und-orthopadischer-rehabilitation-80-hug-geneve",
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
       ],
       "en": [
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation-ff8e4314",
         "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
       ],
       "de": [
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation-ff8e4314",
         "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation"
+      ],
+      "fr": [
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation-ff8e4314"
       ]
     },
     "postalCode": "1201",
@@ -4794,15 +4833,18 @@
     "canton": "GE",
     "previousSlugCantonByLocale": {
       "it": {
-        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation": "GE",
         "chief-or-chief-of-clinic-with-specialty-in-physical-medicine-and-orthopedic-rehabilitation-80-hug-geneve": "GE",
-        "chef-oder-chef-der-klinik-mit-spezialisierung-in-physikalischer-medizin-und-orthopadischer-rehabilitation-80-hug-geneve": "GE"
+        "chef-oder-chef-der-klinik-mit-spezialisierung-in-physikalischer-medizin-und-orthopadischer-rehabilitation-80-hug-geneve": "GE",
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation-ff8e4314": "GE"
       },
       "en": {
-        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation": "GE"
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation-ff8e4314": "GE"
       },
       "de": {
-        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation": "GE"
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation-ff8e4314": "GE"
+      },
+      "fr": {
+        "chef-ou-cheffe-de-clinique-avec-titre-de-specialite-en-medecine-physique-et-readaptation-ff8e4314": "GE"
       }
     }
   },

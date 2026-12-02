@@ -213,10 +213,10 @@
       "dipendenti-di-produzione-in-funzionamento-a-3-turni-80-100-m-f-d-hamilton-bonaduz-ag-domat-ems-71e75ba6",
       "production-employees-in-3-shift-operation-80-100-m-f-d-hamilton-bonaduz-ag-domat-ems-8b745853",
       "employes-de-production-en-3-equipes-80-100-h-f-d-hamilton-bonaduz-ag-domat-ems-059959fb",
-      "qualite-manager-80-100-w-m-d-hamilton-bonaduz-ag-domat-ems",
       "production-employees-in-3-shift-operation-80-100-m-f-d-hamilton-bonaduz-ag-domat-ems",
       "employes-de-production-en-3-equipes-80-100-h-f-d-hamilton-bonaduz-ag-domat-ems",
-      "dipendenti-di-produzione-in-funzionamento-a-3-turni-80-100-m-f-d-hamilton-bonaduz-ag-domat-ems"
+      "dipendenti-di-produzione-in-funzionamento-a-3-turni-80-100-m-f-d-hamilton-bonaduz-ag-domat-ems",
+      "qualite-manager-80-100-w-m-d-hamilton-bonaduz-ag-domat-ems"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -321,7 +321,6 @@
         "employes-de-production-en-3-equipes-80-100-h-f-d-hamilton-bonaduz-ag-domat-ems": "GR"
       },
       "fr": {
-        "qualite-manager-80-100-w-m-d-hamilton-bonaduz-ag-domat-ems": "GR",
         "gestion-de-projet-pour-le-developpement-de-produits-80-100-w-m-d-hamilton-bonaduz-ag-domat-ems": "GR",
         "intern-80-100-w-m-d-jr-6171": "GR",
         "employes-de-production-en-3-equipes-80-100-h-f-d-hamilton-bonaduz-ag-domat-ems-059959fb": "GR",
@@ -363,20 +362,33 @@
       "it": [
         "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz-c3bd9b1f",
         "produktionsspezialist-montage-80-100-w-m-d-jr-6323-50b01df4",
-        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz"
+        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz",
+        "assemblaggio-specialistico-di-produzione-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz",
+        "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz",
+        "assemblaggio-specialistico-di-produzione-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz-e1d3ef",
+        "produktionsspezialist-montage-80-100-w-m-d-jr-6323",
+        "produktionsspezialist-montage-80-100-w-m-d-jr-6084"
       ],
       "en": [
         "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz-c3bd9b1f",
         "produktionsspezialist-montage-80-100-w-m-d-jr-6323",
-        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz"
+        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz",
+        "production-specialist-assembly-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz",
+        "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz",
+        "production-specialist-assembly-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz-e1d3ef"
       ],
       "fr": [
         "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz-9c4bcd2e",
-        "produktionsspezialist-montage-80-100-w-m-d-jr-6323"
+        "produktionsspezialist-montage-80-100-w-m-d-jr-6323",
+        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz",
+        "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz",
+        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz-e1d3ef"
       ],
       "de": [
         "produktionsspezialist-montage-80-100-w-m-d-jr-6323",
-        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz"
+        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz",
+        "produktionsspezialist-montage-80-100-w-m-d-jr-6084",
+        "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz"
       ]
     },
     "postalCode": "7402",
@@ -391,7 +403,14 @@
       "produktionsspezialist-montage-80-100-w-m-d-jr-6323-50b01df4",
       "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz",
       "produktionsspezialist-montage-80-100-w-m-d-jr-6323",
-      "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz-9c4bcd2e"
+      "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz-9c4bcd2e",
+      "assemblaggio-specialistico-di-produzione-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz",
+      "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz",
+      "assemblaggio-specialistico-di-produzione-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz-e1d3ef",
+      "produktionsspezialist-montage-80-100-w-m-d-jr-6084",
+      "production-specialist-assembly-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz",
+      "production-specialist-assembly-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz-e1d3ef",
+      "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz-e1d3ef"
     ],
     "sourceIdentityHistory": [
       {
@@ -404,7 +423,30 @@
         "firstSeenAt": "2026-08-31T17:12:54.420Z",
         "title": "Produktionsspezialist Montage 80 - 100 % (w/m/d)"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "assemblaggio-specialistico-di-produzione-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz": "GR",
+        "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz": "GR",
+        "assemblaggio-specialistico-di-produzione-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz-e1d3ef": "GR",
+        "produktionsspezialist-montage-80-100-w-m-d-jr-6323": "GR",
+        "produktionsspezialist-montage-80-100-w-m-d-jr-6084": "GR"
+      },
+      "en": {
+        "production-specialist-assembly-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz": "GR",
+        "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz": "GR",
+        "production-specialist-assembly-80-100-m-f-d-hamilton-bonaduz-ag-bonaduz-e1d3ef": "GR"
+      },
+      "de": {
+        "produktionsspezialist-montage-80-100-w-m-d-jr-6084": "GR",
+        "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz": "GR"
+      },
+      "fr": {
+        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz": "GR",
+        "produktionsspezialist-montage-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz": "GR",
+        "specialiste-de-la-production-montage-80-100-h-f-d-hamilton-bonaduz-ag-bonaduz-e1d3ef": "GR"
+      }
+    }
   },
   {
     "slug": "ict-ingegnere-azure-80-100-w-m-d-hamilton-bonaduz-ag-bonaduz",
