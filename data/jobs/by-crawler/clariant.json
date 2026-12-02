@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clariant",
-  "assembledAt": "2026-11-28T21:20:01.278Z",
-  "runId": "46189668040",
+  "assembledAt": "2026-12-02T14:53:47.297Z",
+  "runId": "46905580085",
   "jobs": [
     {
       "id": "clariant-54bb0ed27fcc",
@@ -34,7 +34,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Head-of-ESHA-&-IGSM/1450668933/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:19:55.067Z",
+      "crawledAt": "2026-12-02T14:53:42.743Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -85,9 +85,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T21:19:55.067Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://careers.clariant.com/job/pratteln-head-of-esha-&-igsm/1450668933"
+      "validThrough": "2027-01-01T14:53:42.743Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "clariant-fd13d13ad625",
@@ -120,7 +119,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Head-of-Supplier-Innovation-&-Sustainability/1460539133/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:19:54.562Z",
+      "crawledAt": "2026-12-02T14:53:42.129Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -155,9 +154,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-09T21:19:54.562Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://careers.clariant.com/job/pratteln-head-of-supplier-innovation-&-sustainability/1460539133"
+      "validThrough": "2027-01-09T14:53:42.129Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

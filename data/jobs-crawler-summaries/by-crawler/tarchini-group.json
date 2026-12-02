@@ -1,21 +1,20 @@
 {
   "key": "tarchini-group",
   "label": "Tarchini Group",
-  "generatedAt": "2026-11-28T21:16:30.978Z",
-  "total": 3,
+  "generatedAt": "2026-12-02T14:50:51.701Z",
+  "total": 2,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 4148,
-  "avgDurationMs": 4148,
+  "removedCount": 1,
+  "unchangedCount": 2,
+  "durationMs": 2716,
+  "avgDurationMs": 2716,
   "durationHistory": [
-    4148
+    2716
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "title": "Impiegato/a Amministrativo/a Contabile",
       "slug": "impiegato-a-amministrativo-a-contabile-tarchini-group-mendrisio",
@@ -60,7 +59,9 @@
         "translation": 25,
         "completeness": 23
       }
-    },
+    }
+  ],
+  "unchangedJobs": [
     {
       "title": "Sales Manager",
       "slug": "direttore-delle-vendite-tarchini-group-lugano",
@@ -82,7 +83,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2026-12-28T21:16:14.491Z",
+      "validThrough": "2027-01-01T14:50:37.598Z",
       "salaryMin": 72000,
       "salaryMax": 97000,
       "currency": "CHF",
@@ -94,7 +95,7 @@
       "applicationEmail": "info@tarchinigroup.com",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-11-28T21:16:14.491Z",
+      "crawledAt": "2026-12-02T14:50:37.598Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.tarchinigroup.com/it/work/1497/sales-manager",
@@ -128,10 +129,10 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-11-28T21:16:14.497Z",
+      "crawledAt": "2026-12-02T14:50:37.609Z",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-02-18T21:16:14.497Z",
+      "validThrough": "2027-02-18T14:50:37.609Z",
       "id": "tarchini-group-d9bfe5720dec",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -152,5 +153,5 @@
       }
     }
   ],
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
 }
