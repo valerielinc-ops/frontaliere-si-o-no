@@ -1146,11 +1146,6 @@ export const APPLE_PAY_DOMAIN_VERIFICATION_CACHE_TTL = 300;
 // GSC also discovers article ids and other languages' slugs under a localized
 // section. Resolve only an exact, unambiguous identity in the publisher's
 // registry, and verify the same-language page before sending a permanent 301.
-const ARTICLE_SLUG_REGISTRY_URL = 'https://nanakokyobashi-rgb.github.io/frontaliere-articles/slugs.json';
-// Read instead of the one above only while the R2 mirror serves the article
-// unit of the requested URL (shardMirrorServesArticles).
-const ARTICLE_SLUG_REGISTRY_MIRROR_URL = new URL('/edge/articles-api/slugs.json', CDN_BASE).toString();
-
 function articleAliasRows(route, registry) {
   const group = route?.section === 'articolifrontaliere' ? 'blog'
     : route?.section === 'articolisvizzera' ? 'swiss' : null;
@@ -1242,7 +1237,7 @@ async function recoverArticleAlias(url, origin, corpusEntry = null, mirrorWasLiv
   const timer = setTimeout(() => controller.abort(), 5000);
   let target;
   try {
-    const response = await fetch(mirrorServesArticles ? ARTICLE_SLUG_REGISTRY_MIRROR_URL : ARTICLE_SLUG_REGISTRY_URL, {
+    const response = await fetch(`${ARTICLES_API_BASE_INJECTED_URL}/slugs.json`, {
       signal: controller.signal,
       cf: publicOriginCacheOptions(300),
     });
@@ -5331,10 +5326,10 @@ export function stripStaleAssetIntegrity(request, response) {
 // apex HTML it already rewrites; the script only sets the global when nothing
 // defined it before, so a second injection is harmless. With
 // the switch off (setArticlesApiBaseInjectionForTests(false)) nothing here
-// runs and the pipeline is byte-identical to the one above. The CDN must serve
-// edge/articles-api/ before this ships.
+// runs and the pipeline is byte-identical to the one above. The configured
+// origin is deployed by the corpus publish-api workflow.
 export const ARTICLES_API_BASE_INJECTION_ENABLED = true;
-export const ARTICLES_API_BASE_INJECTED_URL = 'https://cdn.frontaliereticino.ch/edge/articles-api';
+export const ARTICLES_API_BASE_INJECTED_URL = 'https://consolatoliechtenstein-art.github.io/frontaliere-articles';
 const ARTICLES_API_BASE_APEX_HOST = 'frontaliereticino.ch';
 
 let articlesApiBaseInjectionForTests = ARTICLES_API_BASE_INJECTION_ENABLED;
