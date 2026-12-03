@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-03T19:35:47.971Z",
+  "generatedAt": "2026-12-03T20:40:38.565Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -163008,6 +163008,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T19:33:17.272Z"
     },
+    "myswitzerland:b373bc36a8804280b6f68875ae65baa6::359108cd8bbef37fbe7ce4b35c4d4df07a19e04c7438ff876624186718813bd1": {
+      "id": "myswitzerland:b373bc36a8804280b6f68875ae65baa6",
+      "sourceDescriptionHash": "359108cd8bbef37fbe7ce4b35c4d4df07a19e04c7438ff876624186718813bd1",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Schwenden-Grimmialp; comune: Diemtigen; cantone: BE; categoria: Event; data: 2027-01-19. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Schwenden-Grimmialp; comune: Diemtigen; cantone: BE; categoria: Event; data: 2027-01-19. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Schwenden-Grimmialp; municipality: Diemtigen; canton: BE; category: Event; date: 2027-01-19. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Schwenden-Grimmialp; gemeinde: Diemtigen; kanton: BE; kategorie: Event; datum: 2027-01-19. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Schwenden-Grimmialp; commune: Diemtigen; canton: BE; catégorie: Event; date: 2027-01-19. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-03T20:17:40.955Z"
+    },
     "myswitzerland:b3742f808e6449f2a3b5d22adccbf207::d0a5886f91fb290366c23ec902f2d2006970a2900c951b5f606e71fe6acdcc7a": {
       "id": "myswitzerland:b3742f808e6449f2a3b5d22adccbf207",
       "sourceDescriptionHash": "d0a5886f91fb290366c23ec902f2d2006970a2900c951b5f606e71fe6acdcc7a",
@@ -216906,8 +216920,8 @@
       "id": "guidle:A4g9T9L",
       "sourceDescriptionHash": "e991b2dd1a475fe13c55493ddce6393834441e9757171660d2837041ed697430",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T16:57:39.230Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T20:21:45.811Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217203,8 +217217,8 @@
       "id": "guidle:A9vMebP",
       "sourceDescriptionHash": "c64106ad95e6e2cb321ba663e008f9e258631cc8b745c65416edd92c5b686858",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T16:55:57.694Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T20:34:55.609Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218067,8 +218081,8 @@
       "id": "guidle:Ak5wUBJ",
       "sourceDescriptionHash": "2bafba8b1047f157f3b837f8da160a8f4e2a32e3bf04cd81ac4800f7b0806188",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T16:36:47.435Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T20:29:01.867Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218463,8 +218477,8 @@
       "id": "guidle:An37qrN",
       "sourceDescriptionHash": "85b4eee63a2d97941070a3c78d9ef9bdafda5c26881edf73b5c4c10a221d72e1",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T17:00:47.766Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T20:25:55.800Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219281,9 +219295,9 @@
     "guidle:AUyYvJX::a81b082aa5a6470e2e96e84d1470e0898eb864546abaa40a2966358d964880a7": {
       "id": "guidle:AUyYvJX",
       "sourceDescriptionHash": "a81b082aa5a6470e2e96e84d1470e0898eb864546abaa40a2966358d964880a7",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T16:30:41.555Z",
+      "code": "sentence-count",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T20:30:54.139Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219516,8 +219530,8 @@
       "id": "guidle:AWy5hsF",
       "sourceDescriptionHash": "7e16a4389abb49fd372b5eb3bda4ee8794413106945fb123223012bea06d45eb",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T16:56:47.964Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T20:35:57.821Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222668,15 +222682,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T23:18:26.554Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:b373bc36a8804280b6f68875ae65baa6::359108cd8bbef37fbe7ce4b35c4d4df07a19e04c7438ff876624186718813bd1": {
-      "id": "myswitzerland:b373bc36a8804280b6f68875ae65baa6",
-      "sourceDescriptionHash": "359108cd8bbef37fbe7ce4b35c4d4df07a19e04c7438ff876624186718813bd1",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-03T19:23:26.591Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
