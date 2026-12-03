@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-03T18:46:33.455Z",
+  "generatedAt": "2026-12-03T19:35:47.971Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -216843,8 +216843,8 @@
       "id": "guidle:A3dGiQF",
       "sourceDescriptionHash": "3bbe84df3029f1d6db21140a9681b10151ae755174c442ad70cfb5aaf657f57b",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T16:28:58.336Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T19:26:55.846Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217212,8 +217212,8 @@
       "id": "guidle:A9VmjYk",
       "sourceDescriptionHash": "2c8bb154953cbb270a473ca3a85eb1aa285a2b1fc340c223375015cd32003043",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T13:21:07.702Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T19:22:50.307Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219246,8 +219246,8 @@
       "id": "guidle:AUw5BJV",
       "sourceDescriptionHash": "9841c22e1e85ec4a24eabf2f18e4e91f1e9acb88b91334a03ef3389812f52848",
       "code": "sentence-count",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T16:37:41.386Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T19:20:57.410Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219354,8 +219354,8 @@
       "id": "guidle:AvPS6TC",
       "sourceDescriptionHash": "3d08ddf7043bc39059cfdc76460811ab24201171b63235194b6334619b0b941a",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T16:40:32.584Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T19:24:00.082Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222675,8 +222675,8 @@
       "id": "myswitzerland:b373bc36a8804280b6f68875ae65baa6",
       "sourceDescriptionHash": "359108cd8bbef37fbe7ce4b35c4d4df07a19e04c7438ff876624186718813bd1",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T13:21:48.430Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T19:23:26.591Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
