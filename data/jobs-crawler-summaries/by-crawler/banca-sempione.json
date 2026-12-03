@@ -1,16 +1,16 @@
 {
   "key": "banca-sempione",
   "label": "Banca del Sempione",
-  "generatedAt": "2026-12-03T09:20:24.484Z",
+  "generatedAt": "2026-12-03T14:14:22.007Z",
   "total": 2,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 5138,
-  "avgDurationMs": 5138,
+  "durationMs": 5046,
+  "avgDurationMs": 5046,
   "durationHistory": [
-    5138
+    5046
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -29,7 +29,7 @@
       "datePosted": "2026-04-24T08:00:41Z",
       "postedDate": "2026-04-24T08:00:41Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-03T09:20:10.350Z",
+      "crawledAt": "2026-12-03T14:14:05.871Z",
       "source": "company-website",
       "slug": "banca-del-sempione-global-wealth-management-private-banker-zurich-2",
       "sourceLang": "it",
@@ -46,7 +46,7 @@
       "applyUrl": "https://www.bancasempione.ch/job/global-wealth-management-private-banker-zurich-2/",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:20:10.350Z",
+      "validThrough": "2027-01-02T14:14:05.871Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -69,7 +69,7 @@
       "datePosted": "2026-04-23T08:30:00Z",
       "postedDate": "2026-04-23T08:30:00Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-03T09:20:10.350Z",
+      "crawledAt": "2026-12-03T14:14:05.871Z",
       "source": "company-website",
       "slug": "banca-del-sempione-global-wealth-management-consulente-alla-clientela-private-banker",
       "sourceLang": "it",
@@ -86,7 +86,7 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://www.bancasempione.ch/job/global-wealth-management-consulente-alla-clientela-private-banker/",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:20:10.350Z",
+      "validThrough": "2027-01-02T14:14:05.871Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -97,5 +97,5 @@
       }
     }
   ],
-  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
+  "codeCommit": "caf0bf18432fa8c7c24cf9aae7feb699f78ce52c"
 }

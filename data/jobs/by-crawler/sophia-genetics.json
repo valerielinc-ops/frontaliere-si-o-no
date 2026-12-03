@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sophia-genetics",
-  "assembledAt": "2026-12-03T09:17:35.742Z",
-  "runId": "47073776444",
+  "assembledAt": "2026-12-03T14:09:13.422Z",
+  "runId": "47121607190",
   "jobs": [
     {
       "id": "sophia-genetics-09e77f4ecb94",
@@ -34,7 +34,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/1B53D0A7AB/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:17:31.074Z",
+      "crawledAt": "2026-12-03T14:09:07.274Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -81,7 +81,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T09:17:31.074Z",
+      "validThrough": "2027-02-09T14:09:07.274Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/D2178F935F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:17:30.513Z",
+      "crawledAt": "2026-12-03T14:09:06.824Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -151,7 +151,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T09:17:30.513Z",
+      "validThrough": "2027-02-16T14:09:06.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -185,7 +185,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/2BC999723E/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:17:30.103Z",
+      "crawledAt": "2026-12-03T14:09:06.586Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -221,7 +221,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:17:30.103Z",
+      "validThrough": "2027-01-02T14:09:06.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -255,7 +255,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/8FED2C584F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:17:29.969Z",
+      "crawledAt": "2026-12-03T14:09:06.514Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -291,7 +291,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:17:29.969Z",
+      "validThrough": "2027-01-02T14:09:06.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -325,7 +325,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/AC77213E76/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:17:29.838Z",
+      "crawledAt": "2026-12-03T14:09:06.411Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -374,8 +374,81 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:17:29.838Z",
+      "validThrough": "2027-01-02T14:09:06.411Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sophia-genetics-3720e1aa6428",
+      "slug": "ngs-scientist-sophia-genetics-rolle",
+      "slugByLocale": {
+        "en": "ngs-scientist-sophia-genetics-rolle",
+        "it": "ngs-scientist-sophia-genetics-rolle",
+        "de": "ngs-scientist-sophia-genetics-rolle",
+        "fr": "ngs-scientist-sophia-genetics-rolle"
+      },
+      "company": "SOPHiA GENETICS",
+      "companyKey": "sophia-genetics",
+      "companyDomain": "sophiagenetics.com",
+      "title": "NGS Scientist",
+      "titleByLocale": {
+        "en": "NGS Scientist",
+        "it": "NGS Scientist",
+        "de": "NGS Scientist",
+        "fr": "NGS Scientist"
+      },
+      "description": "Are you an experienced NGS Scientist with strong hands-on expertise in sequencing and assay development? Ready to design and execute complex experiments that will shape the next generation of precision diagnostics?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS R&D team as our NGS Scientist, and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n The nature of this role means you can expect to be in the lab 3-5 Days PW onsite at our facility in Rolle, CH so you should live in a commutable distance.\n\nOur Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n As our NGS Scientist , you will take part in the design, development, and optimization of NGS assays and experiments that underpin our regulated and research projects. You will translate high-level project goals into robust laboratory plans. Your work will span assay setup, protocol refinement, and troubleshooting across different sample types and sequencing technologies.\n You will collaborate closely with technicians to scale and execute studies, and with bioinformaticians to ensure that experimental design and data analysis are tightly aligned. You will be responsible for interpreting results, proposing data-driven improvements to data generation workflows, and clearly communicating your findings to internal and external stakeholders. Your contributions will be central to delivering high-quality and clinically relevant NGS solutions.\n The value you add:\n\n• Design, develop, and execute NGS assays and experiments, from sample preparation to sequencing-ready libraries, in alignment with project goals and timelines.\n\n• Optimize and troubleshoot assay workflows, including selection and fine-tuning of protocols, chemistries, reagents, and enzymes, and of enrichment strategies (hybrid capture and/or amplicon-based).\n\n• Resolve performance issues across challenging sample types (e.g. FFPE, cfDNA, low-input material), using QC metrics such as on-target rate, coverage uniformity, and duplication rate to guide data-driven improvements.\n\n• Apply robust experimental design (including statistical approaches such as DoE) to evaluate assay performance, e.g. sensitivity, precision, input range, and specificity.\n\n• Evaluate protocols and data obtained from NGS experiments across different sequencing technologies.\n\n• Partner with bioinformaticians, technicians, and cross-functional stakeholders to align experimental design with data analysis and to scale and transfer validated workflows.\n\n• Analyze and synthesize experimental results into clear, well-structured reports and presentations for internal and cross-functional stakeholders, and present project progress and scientific findings with confidence.\n\n• Where relevant, support project and regulatory requirements (e.g. IVDR, design control) by contributing to experimental designs and verification and validation studies.",
+      "descriptionByLocale": {
+        "en": "Are you an experienced NGS Scientist with strong hands-on expertise in sequencing and assay development? Ready to design and execute complex experiments that will shape the next generation of precision diagnostics?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS R&D team as our NGS Scientist, and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n The nature of this role means you can expect to be in the lab 3-5 Days PW onsite at our facility in Rolle, CH so you should live in a commutable distance.\n\nOur Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n As our NGS Scientist , you will take part in the design, development, and optimization of NGS assays and experiments that underpin our regulated and research projects. You will translate high-level project goals into robust laboratory plans. Your work will span assay setup, protocol refinement, and troubleshooting across different sample types and sequencing technologies.\n You will collaborate closely with technicians to scale and execute studies, and with bioinformaticians to ensure that experimental design and data analysis are tightly aligned. You will be responsible for interpreting results, proposing data-driven improvements to data generation workflows, and clearly communicating your findings to internal and external stakeholders. Your contributions will be central to delivering high-quality and clinically relevant NGS solutions.\n The value you add:\n\n• Design, develop, and execute NGS assays and experiments, from sample preparation to sequencing-ready libraries, in alignment with project goals and timelines.\n\n• Optimize and troubleshoot assay workflows, including selection and fine-tuning of protocols, chemistries, reagents, and enzymes, and of enrichment strategies (hybrid capture and/or amplicon-based).\n\n• Resolve performance issues across challenging sample types (e.g. FFPE, cfDNA, low-input material), using QC metrics such as on-target rate, coverage uniformity, and duplication rate to guide data-driven improvements.\n\n• Apply robust experimental design (including statistical approaches such as DoE) to evaluate assay performance, e.g. sensitivity, precision, input range, and specificity.\n\n• Evaluate protocols and data obtained from NGS experiments across different sequencing technologies.\n\n• Partner with bioinformaticians, technicians, and cross-functional stakeholders to align experimental design with data analysis and to scale and transfer validated workflows.\n\n• Analyze and synthesize experimental results into clear, well-structured reports and presentations for internal and cross-functional stakeholders, and present project progress and scientific findings with confidence.\n\n• Where relevant, support project and regulatory requirements (e.g. IVDR, design control) by contributing to experimental designs and verification and validation studies.",
+        "it": "Are you an experienced NGS Scientist with strong hands-on expertise in sequencing and assay development? Ready to design and execute complex experiments that will shape the next generation of precision diagnostics?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS R&D team as our NGS Scientist, and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n The nature of this role means you can expect to be in the lab 3-5 Days PW onsite at our facility in Rolle, CH so you should live in a commutable distance.\n\nOur Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n As our NGS Scientist , you will take part in the design, development, and optimization of NGS assays and experiments that underpin our regulated and research projects. You will translate high-level project goals into robust laboratory plans. Your work will span assay setup, protocol refinement, and troubleshooting across different sample types and sequencing technologies.\n You will collaborate closely with technicians to scale and execute studies, and with bioinformaticians to ensure that experimental design and data analysis are tightly aligned. You will be responsible for interpreting results, proposing data-driven improvements to data generation workflows, and clearly communicating your findings to internal and external stakeholders. Your contributions will be central to delivering high-quality and clinically relevant NGS solutions.\n The value you add:\n\n• Design, develop, and execute NGS assays and experiments, from sample preparation to sequencing-ready libraries, in alignment with project goals and timelines.\n\n• Optimize and troubleshoot assay workflows, including selection and fine-tuning of protocols, chemistries, reagents, and enzymes, and of enrichment strategies (hybrid capture and/or amplicon-based).\n\n• Resolve performance issues across challenging sample types (e.g. FFPE, cfDNA, low-input material), using QC metrics such as on-target rate, coverage uniformity, and duplication rate to guide data-driven improvements.\n\n• Apply robust experimental design (including statistical approaches such as DoE) to evaluate assay performance, e.g. sensitivity, precision, input range, and specificity.\n\n• Evaluate protocols and data obtained from NGS experiments across different sequencing technologies.\n\n• Partner with bioinformaticians, technicians, and cross-functional stakeholders to align experimental design with data analysis and to scale and transfer validated workflows.\n\n• Analyze and synthesize experimental results into clear, well-structured reports and presentations for internal and cross-functional stakeholders, and present project progress and scientific findings with confidence.\n\n• Where relevant, support project and regulatory requirements (e.g. IVDR, design control) by contributing to experimental designs and verification and validation studies.",
+        "de": "Are you an experienced NGS Scientist with strong hands-on expertise in sequencing and assay development? Ready to design and execute complex experiments that will shape the next generation of precision diagnostics?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS R&D team as our NGS Scientist, and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n The nature of this role means you can expect to be in the lab 3-5 Days PW onsite at our facility in Rolle, CH so you should live in a commutable distance.\n\nOur Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n As our NGS Scientist , you will take part in the design, development, and optimization of NGS assays and experiments that underpin our regulated and research projects. You will translate high-level project goals into robust laboratory plans. Your work will span assay setup, protocol refinement, and troubleshooting across different sample types and sequencing technologies.\n You will collaborate closely with technicians to scale and execute studies, and with bioinformaticians to ensure that experimental design and data analysis are tightly aligned. You will be responsible for interpreting results, proposing data-driven improvements to data generation workflows, and clearly communicating your findings to internal and external stakeholders. Your contributions will be central to delivering high-quality and clinically relevant NGS solutions.\n The value you add:\n\n• Design, develop, and execute NGS assays and experiments, from sample preparation to sequencing-ready libraries, in alignment with project goals and timelines.\n\n• Optimize and troubleshoot assay workflows, including selection and fine-tuning of protocols, chemistries, reagents, and enzymes, and of enrichment strategies (hybrid capture and/or amplicon-based).\n\n• Resolve performance issues across challenging sample types (e.g. FFPE, cfDNA, low-input material), using QC metrics such as on-target rate, coverage uniformity, and duplication rate to guide data-driven improvements.\n\n• Apply robust experimental design (including statistical approaches such as DoE) to evaluate assay performance, e.g. sensitivity, precision, input range, and specificity.\n\n• Evaluate protocols and data obtained from NGS experiments across different sequencing technologies.\n\n• Partner with bioinformaticians, technicians, and cross-functional stakeholders to align experimental design with data analysis and to scale and transfer validated workflows.\n\n• Analyze and synthesize experimental results into clear, well-structured reports and presentations for internal and cross-functional stakeholders, and present project progress and scientific findings with confidence.\n\n• Where relevant, support project and regulatory requirements (e.g. IVDR, design control) by contributing to experimental designs and verification and validation studies.",
+        "fr": "Are you an experienced NGS Scientist with strong hands-on expertise in sequencing and assay development? Ready to design and execute complex experiments that will shape the next generation of precision diagnostics?\n If this sounds like you and you are driven by purpose, join the SOPHiA GENETICS R&D team as our NGS Scientist, and enable us to make a positive impact on the outcomes for cancer and rare disease patients worldwide.\n The nature of this role means you can expect to be in the lab 3-5 Days PW onsite at our facility in Rolle, CH so you should live in a commutable distance.\n\nOur Mission\n What if the work you did every day could help change someone's life?\n 1 in 2 people may face a cancer diagnosis in their life. Every day, we work towards turning data into insights that save lives.\n Our mission is simple: leverage the power of data to radically improve outcomes and enable smarter, life-impacting decisions for patients worldwide. With our cloud-native, AI-powered SOPHiA DDM Platform, you'll have direct input into making that happen.\n Your Mission\n As our NGS Scientist , you will take part in the design, development, and optimization of NGS assays and experiments that underpin our regulated and research projects. You will translate high-level project goals into robust laboratory plans. Your work will span assay setup, protocol refinement, and troubleshooting across different sample types and sequencing technologies.\n You will collaborate closely with technicians to scale and execute studies, and with bioinformaticians to ensure that experimental design and data analysis are tightly aligned. You will be responsible for interpreting results, proposing data-driven improvements to data generation workflows, and clearly communicating your findings to internal and external stakeholders. Your contributions will be central to delivering high-quality and clinically relevant NGS solutions.\n The value you add:\n\n• Design, develop, and execute NGS assays and experiments, from sample preparation to sequencing-ready libraries, in alignment with project goals and timelines.\n\n• Optimize and troubleshoot assay workflows, including selection and fine-tuning of protocols, chemistries, reagents, and enzymes, and of enrichment strategies (hybrid capture and/or amplicon-based).\n\n• Resolve performance issues across challenging sample types (e.g. FFPE, cfDNA, low-input material), using QC metrics such as on-target rate, coverage uniformity, and duplication rate to guide data-driven improvements.\n\n• Apply robust experimental design (including statistical approaches such as DoE) to evaluate assay performance, e.g. sensitivity, precision, input range, and specificity.\n\n• Evaluate protocols and data obtained from NGS experiments across different sequencing technologies.\n\n• Partner with bioinformaticians, technicians, and cross-functional stakeholders to align experimental design with data analysis and to scale and transfer validated workflows.\n\n• Analyze and synthesize experimental results into clear, well-structured reports and presentations for internal and cross-functional stakeholders, and present project progress and scientific findings with confidence.\n\n• Where relevant, support project and regulatory requirements (e.g. IVDR, design control) by contributing to experimental designs and verification and validation studies."
+      },
+      "location": "Rolle",
+      "canton": "VD",
+      "url": "https://apply.workable.com/sophia-genetics/j/FC044D8835/",
+      "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-03T14:09:06.069Z",
+      "addressLocality": "Rolle",
+      "addressRegion": "Vaud",
+      "streetAddress": "La Pièce 12",
+      "postalCode": "1180",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ricerca",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Health-Tech / Genomica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-03T00:00:00.000Z",
+      "postedDate": "2026-12-03T00:00:00.000Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://apply.workable.com/sophia-genetics/j/FC044D8835/",
+      "jobReqId": "FC044D8835",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 60500,
+      "salaryMax": 91500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 60500,
+          "maxValue": 91500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-03T14:09:06.069Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T14:09:06.069Z"
     },
     {
       "id": "sophia-genetics-6b7738d4a53f",
@@ -408,7 +481,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/5282592E1F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:17:28.907Z",
+      "crawledAt": "2026-12-03T14:09:05.757Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -444,7 +517,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:17:28.907Z",
+      "validThrough": "2027-01-26T14:09:05.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -478,7 +551,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/0AC0C60E7E/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:17:28.315Z",
+      "crawledAt": "2026-12-03T14:09:05.433Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -514,7 +587,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:17:28.315Z",
+      "validThrough": "2027-01-02T14:09:05.433Z",
       "validThroughSource": "last-observed-window"
     }
   ]
