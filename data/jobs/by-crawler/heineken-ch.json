@@ -1,7 +1,7 @@
 {
   "crawlerKey": "heineken-ch",
-  "assembledAt": "2026-12-03T09:32:27.042Z",
-  "runId": "47075358241",
+  "assembledAt": "2026-12-03T21:44:56.347Z",
+  "runId": "47206254890",
   "jobs": [
     {
       "id": "heineken-ch-a716028f91b3",
@@ -51,7 +51,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=149312&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:32:17.882Z",
+      "crawledAt": "2026-12-03T21:44:50.504Z",
       "previousSlugs": [
         "chauffeur-c-e-heineken-ch-fahrweid",
         "chauffeur-c-e-heineken-switzerland-fahrweid"
@@ -80,7 +80,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:32:17.882Z",
+      "validThrough": "2027-02-20T21:44:50.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=156187&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:32:10.537Z",
+      "crawledAt": "2026-12-03T21:44:42.657Z",
       "previousSlugs": [
         "chauffeur-kat-c-e-heineken-ch-luzern",
         "chauffeur-kat-c-e-heineken-switzerland-luzern"
@@ -158,7 +158,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:32:10.537Z",
+      "validThrough": "2027-01-06T21:44:42.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=164368&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:32:03.876Z",
+      "crawledAt": "2026-12-03T21:44:34.854Z",
       "previousSlugs": [
         "sales-market-analyst-w-m-d-heineken-ch-luzern"
       ],
@@ -234,7 +234,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:32:03.876Z",
+      "validThrough": "2027-01-02T21:44:34.854Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,14 +285,13 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=127858&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:31:53.828Z",
+      "crawledAt": "2026-12-03T21:44:26.986Z",
       "previousSlugsByLocale": {
         "de": [
           "chauffeur-kat-c-e-heineken-ch-luzern",
           "chauffeur-tankwagenfahrer-ce-gastronomie-events-m-w-d-100-heineken-ch-luzern"
         ],
         "it": [
-          "chauffeur-c-e-orion-heineken-ch-luzern",
           "chauffeur-tankwagenfahrer-ce-gastronomie-events-m-w-d-100-heineken-ch-luzern",
           "bezeichnung-chauffeur-c-e-heineken-ch-content-width-device-width",
           "driver-c-e-heineken-switzerland-warum-zu-uns",
@@ -311,7 +310,8 @@
           "driver-c-e-heineken-switzerland-content-width-device-width",
           "chauffeur-c-e-heineken-switzerland-content-width-device-width",
           "autista-cat-c-e-heineken-switzerland-luzern",
-          "autista-c-e-heineken-switzerland-warum-zu-uns"
+          "autista-c-e-heineken-switzerland-warum-zu-uns",
+          "chauffeur-c-e-orion-heineken-ch-luzern"
         ],
         "en": [
           "driver-cat-c-e-heineken-switzerland-luzern"
@@ -365,7 +365,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:31:53.828Z",
+      "validThrough": "2027-01-02T21:44:26.986Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -416,7 +416,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=164139&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:31:46.010Z",
+      "crawledAt": "2026-12-03T21:44:18.999Z",
       "previousSlugsByLocale": {
         "de": [
           "chauffeur-kat-c1-c-wintersaison-2026-27-chur-arosa-heineken-ch-arosa"
@@ -444,7 +444,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:31:46.010Z",
+      "validThrough": "2027-02-07T21:44:18.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -495,7 +495,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=168001&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:31:38.396Z",
+      "crawledAt": "2026-12-03T21:44:10.133Z",
       "previousSlugsByLocale": {
         "de": [
           "event-material-specialist-m-w-d-100-heineken-ch-luzern"
@@ -528,7 +528,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:31:38.396Z",
+      "validThrough": "2027-01-27T21:44:10.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -579,7 +579,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169100&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:31:31.897Z",
+      "crawledAt": "2026-12-03T21:44:03.521Z",
       "previousSlugs": [
         "brand-management-intern-schweizer-biermarken-m-w-d-heineken-ch-luzern",
         "praktikum-brand-management-schweizer-biermarken-m-w-d-heineken-ch-luzern"
@@ -616,7 +616,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:31:31.897Z",
+      "validThrough": "2027-02-20T21:44:03.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -667,7 +667,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169211&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:31:23.167Z",
+      "crawledAt": "2026-12-03T21:43:54.442Z",
       "previousSlugs": [
         "junior-key-account-manager-retail-w-m-d-heineken-ch-luzern"
       ],
@@ -696,7 +696,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:31:23.167Z",
+      "validThrough": "2027-02-23T21:43:54.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -747,7 +747,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169210&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:31:13.083Z",
+      "crawledAt": "2026-12-03T21:43:46.776Z",
       "previousSlugs": [
         "junior-key-account-manager-horeca-w-m-d-heineken-ch-luzern"
       ],
@@ -776,7 +776,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:31:13.083Z",
+      "validThrough": "2027-02-24T21:43:46.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,7 +827,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169299&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:31:05.848Z",
+      "crawledAt": "2026-12-03T21:43:39.585Z",
       "previousSlugs": [
         "manager-corporate-affairs-w-m-d-switzerland-heineken-ch-luzern"
       ],
@@ -852,97 +852,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:31:05.848Z",
+      "validThrough": "2027-02-24T21:43:39.585Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "heineken-ch-06d1b6fb1d09",
-      "jobReqId": "164840",
-      "slug": "specialista-warehouse-m-w-d-heineken-switzerland-luzern",
-      "slugByLocale": {
-        "it": "specialista-warehouse-m-w-d-heineken-switzerland-luzern",
-        "en": "specialist-warehouse-m-w-d-heineken-switzerland-belp",
-        "de": "specialist-warehouse-m-w-d-heineken-ch-luzern",
-        "fr": "specialiste-warehouse-m-w-d-heineken-switzerland-luzern"
-      },
-      "company": "Heineken Switzerland",
-      "companyKey": "heineken-ch",
-      "companyDomain": "theheinekencompany.com",
-      "title": "Specialist Warehouse (m/w/d)",
-      "titleByLocale": {
-        "it": "Specialista Warehouse (m/w/d)",
-        "en": "Specialist Warehouse (m/f/d)",
-        "de": "Specialist Warehouse (m/w/d)",
-        "fr": "Spécialiste Warehouse (m/w/d)"
-      },
-      "description": "Deine Verantwortungen Verantwortlich für die operative und fachliche Führung der Warenannahme und des gesamte Wareneinganges Optimierung der laufenden Prozesse aus dem Daily Business für den eigenen Bereich Sicherstellung einer reibungslosen Schnittstelle zu allen Bereichen innerhalb der Logistik aber auch zu anderen Abteilungen im Unternehmen Stellvertretung des Teamleiters Logistik Das bringst du mit Erfolgreich abgeschlossene Berufsausbildung im Bereich Logistik Ausbildung zum Logistikfachmann/frau 3-4 Jahre Berufserfahrung in der administrativen Lagerbewirtschaftung Hohe Flexibilität und Einsatzbereitschaft bei der Bewältigung vielfältiger\n• Aufgaben im Tagesgeschäft Sehr gute Anwenderkenntnisse der MS-Office-Applikationen und SAP zwingend erforderlich Sehr gute Deutschkenntnisse in Wort und Schrift",
-      "descriptionByLocale": {
-        "it": "Responsabile per la gestione operativa e professionale dell'accettazione delle merci e dell'intero ricevimento delle merci Ottimizzazione dei processi in corso dal Daily Business per la propria area Assicurare un'interfaccia liscia a tutte le aree all'interno della logistica ma anche ad altri dipartimenti della società Deputato del team leader Logistics Questo ti porta con successo completato la formazione professionale nel settore della formazione logistica allo specialista logistica / donna 3-4 anni di esperienza professionale nella gestione del magazzino amministrativo Alta flessibilità e disponibilità a far fronte a diversi\n• Compiti in attività giorno per giorno Molto buona conoscenza utente delle applicazioni MS Office e SAP assolutamente necessario Molto buona conoscenza del tedesco in parola e scrittura",
-        "en": "Your responsibilities Responsible for the operational and professional management of the acceptance of goods and the entire receipt of goods Optimization of the ongoing processes from the Daily Business for your own area Ensure a smooth interface to all areas within logistics but also to other departments in the company Deputy of the team leader Logistics This brings you with successfully completed vocational training in the area of logistics training to the logistics specialist / woman 3-4 years of professional experience in administrative warehouse management High flexibility and willingness to cope with diverse\n• Tasks in day-to-day business Very good user knowledge of MS Office applications and SAP absolutely necessary Very good knowledge of German in word and writing",
-        "de": "Deine Verantwortungen Verantwortlich für die operative und fachliche Führung der Warenannahme und des gesamte Wareneinganges Optimierung der laufenden Prozesse aus dem Daily Business für den eigenen Bereich Sicherstellung einer reibungslosen Schnittstelle zu allen Bereichen innerhalb der Logistik aber auch zu anderen Abteilungen im Unternehmen Stellvertretung des Teamleiters Logistik Das bringst du mit Erfolgreich abgeschlossene Berufsausbildung im Bereich Logistik Ausbildung zum Logistikfachmann/frau 3-4 Jahre Berufserfahrung in der administrativen Lagerbewirtschaftung Hohe Flexibilität und Einsatzbereitschaft bei der Bewältigung vielfältiger\n• Aufgaben im Tagesgeschäft Sehr gute Anwenderkenntnisse der MS-Office-Applikationen und SAP zwingend erforderlich Sehr gute Deutschkenntnisse in Wort und Schrift",
-        "fr": "Vos responsabilités Responsable de la gestion opérationnelle et professionnelle de l'acceptation des marchandises et de l'intégralité de la réception des marchandises Optimisation des processus en cours du Daily Business pour votre propre secteur Assurer une interface en douceur à tous les domaines dans la logistique mais aussi à d'autres départements dans l'entreprise Adjoint du chef d'équipe Logistique Cela vous apporte avec succès une formation professionnelle dans le domaine de la formation logistique à la spécialiste de la logistique / femme 3-4 ans d'expérience professionnelle dans la gestion administrative entrepôt\n• Tâches dans les affaires quotidiennes Très bonne connaissance utilisateur des applications MS Office et SAP absolument nécessaire Très bonne connaissance de l'allemand en paroles et en écriture"
-      },
-      "location": "Belp",
-      "canton": "BE",
-      "addressLocality": "Belp",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3123",
-      "streetAddress": "Belp, BE",
-      "category": "Logistica",
-      "sector": "Industria / Alimentare",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://careers.theheinekencompany.com/job/heineken-switzerland/switzerland/specialist-warehouse-mwd?jobid=164840",
-      "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=164840&career_ns=job_application",
-      "source": "Heineken Switzerland Dedicated Parser (Playwright)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:45:49.765Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "specialist-warehouse-m-w-d-heineken-ch-belp"
-        ],
-        "it": [
-          "specialist-warehouse-m-w-d-heineken-ch-luzern",
-          "specialist-warehouse-m-w-d-heineken-ch-belp"
-        ],
-        "en": [
-          "specialist-warehouse-m-w-d-heineken-ch-luzern"
-        ],
-        "fr": [
-          "specialist-warehouse-m-w-d-heineken-ch-luzern"
-        ]
-      },
-      "previousSlugs": [
-        "specialist-warehouse-m-w-d-heineken-ch-luzern",
-        "specialist-warehouse-m-w-d-heineken-ch-belp"
-      ],
-      "firstSeenAt": "2026-09-07T23:43:35.597Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:45:49.765Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://careers.theheinekencompany.com/job/heineken-switzerland/switzerland/specialist-warehouse-mwd?jobid=164840",
-      "crawlerMissStreak": 2
     }
   ]
 }

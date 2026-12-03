@@ -712,26 +712,26 @@
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-11T21:33:46.188Z",
-    "previousSlugs": [
-      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
-      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch-28838c27",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81",
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch"
       ],
       "en": [
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch"
-      ],
-      "de": [
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
       ],
-      "fr": [
+      "de": [
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch-28838c27"
+      ],
+      "fr": [
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
       ]
     },
     "postalCode": "3012",
@@ -745,20 +745,25 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital": "BE",
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch-28838c27": "BE"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch-28838c27": "BE",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81": "BE"
       },
       "en": {
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital": "BE"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81": "BE"
       },
       "de": {
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital": "BE",
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch-28838c27": "BE"
       },
       "fr": {
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital": "BE"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
+      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
+      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81"
+    ]
   },
   {
     "slug": "operatrice-sociosanitaria-operatore-sociosanitario-lindenhofgruppe-lindenhofspital",
