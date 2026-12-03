@@ -1305,6 +1305,13 @@
       if ((document.keywords || []).some((keyword) => normalize(keyword).length > 2 && ` ${label} `.includes(` ${normalize(keyword)} `))) return document.slot;
       if (words(document.label).filter((word) => label.includes(word)).length >= 2) return document.slot;
     }
+    // Manually requested documents may have a localized label and no keywords.
+    // Use the shared document term only when it identifies a single attachment.
+    const portfolio = /\bportfolio\b/;
+    if (portfolio.test(label)) {
+      const matches = extras.filter(document => portfolio.test(normalize(document.label)));
+      if (matches.length === 1) return matches[0].slot;
+    }
     return OTHER_DOCS_RE.test(label) ? 'extra_all' : null;
   }
 
