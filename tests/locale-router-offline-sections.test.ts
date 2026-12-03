@@ -387,7 +387,7 @@ describe('offline section origin cutoff (production default)', () => {
   });
 
   describe('article slug registry', () => {
-    const REGISTRY_HOST = 'nanakokyobashi-rgb.github.io';
+    const REGISTRY_HOST = 'consolatoliechtenstein-art.github.io';
     const COMMIT = 'e351f2d7f1a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4';
     const canton = CORPUS_SECTION_ROUTES.find((route: any) => route.section === 'canton-ti' && route.locale === 'it') as any;
     const cases: [string, string][] = [
@@ -442,7 +442,7 @@ describe('offline section origin cutoff (production default)', () => {
       return new Response('absent', { status: 404 });
     }));
     for (const path of ['/cerca-lavoro-ticino/x/', '/en/find-jobs-vaud/x/', '/articoli-ticino/x/', '/']) await get(path);
-    expect(calls.some((url) => url.includes('nanakokyobashi-rgb.github.io'))).toBe(false);
+    expect(calls.some((url) => new URL(url).pathname.endsWith('/slugs.json'))).toBe(false);
   });
 
   it('does not count a no-subrequest 503 as planned once the cutoff is off or the deadline passed', () => {

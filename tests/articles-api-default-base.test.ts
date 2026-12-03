@@ -22,8 +22,8 @@ afterEach(() => {
 });
 
 describe('articles API default base', () => {
-  it('is the CDN prefix, without a trailing slash and without a query', () => {
-    expect(DEFAULT_ARTICLES_API_BASE).toBe('https://cdn.frontaliereticino.ch/edge/articles-api');
+  it('is the corpus Pages origin, without a trailing slash and without a query', () => {
+    expect(DEFAULT_ARTICLES_API_BASE).toBe('https://consolatoliechtenstein-art.github.io/frontaliere-articles');
   });
 
   it.each(READERS_WITH_DEFAULT)('%s takes the default from the shared constant, not from a literal', (file) => {
@@ -56,8 +56,9 @@ describe('articles API default base', () => {
     expect(articlesApiBase()).toBe('http://127.0.0.1:9/fixture');
   });
 
-  // The Worker (infra/cloudflare-worker/locale-router.js) is a standalone file and
-  // changes in its own PR; once that lands its ARTICLE_SLUG_REGISTRY_URL must be
-  // `${DEFAULT_ARTICLES_API_BASE}/slugs.json` and this todo becomes an assertion.
-  it.todo('Worker ARTICLE_SLUG_REGISTRY_URL equals `${DEFAULT_ARTICLES_API_BASE}/slugs.json`');
+  it('keeps the Worker injection and alias lookup aligned with the default', () => {
+    const worker = read('infra/cloudflare-worker/locale-router.js');
+    expect(worker).toContain(`ARTICLES_API_BASE_INJECTED_URL = '${DEFAULT_ARTICLES_API_BASE}'`);
+    expect(worker).toContain('fetch(`${ARTICLES_API_BASE_INJECTED_URL}/slugs.json`');
+  });
 });

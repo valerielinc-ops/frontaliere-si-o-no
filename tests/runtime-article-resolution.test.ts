@@ -269,7 +269,7 @@ describe('resolveArticleBySlug — every failure resolves to null', () => {
 
 describe('articlesApiBase', () => {
   it('defaults to the CDN prefix that serves the corpus JSON — the contract, not a module', () => {
-    expect(articlesApiBase()).toBe('https://cdn.frontaliereticino.ch/edge/articles-api');
+    expect(articlesApiBase()).toBe('https://consolatoliechtenstein-art.github.io/frontaliere-articles');
   });
 });
 

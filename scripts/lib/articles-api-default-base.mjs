@@ -8,8 +8,8 @@
  * cannot drift apart. The Cloudflare Worker is a standalone file that cannot
  * import it; `tests/articles-api-default-base.test.ts` pins the two together.
  *
- * The API is served as static files from the CDN under a fixed prefix
+ * The corpus publisher deploys the API as static files on GitHub Pages
  * (`/manifest.json`, `/slugs.json`, `/meta-<locale>.json`, `/bodies/...`).
- * The files must be on that prefix before this value reaches production.
+ * Keep this origin aligned with the corpus publish-api deployment.
  */
-export const DEFAULT_ARTICLES_API_BASE = 'https://cdn.frontaliereticino.ch/edge/articles-api';
+export const DEFAULT_ARTICLES_API_BASE = 'https://consolatoliechtenstein-art.github.io/frontaliere-articles';

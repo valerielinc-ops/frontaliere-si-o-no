@@ -661,18 +661,18 @@ describe('recovery chain on an R2 miss', () => {
     expect(originCalls()).toHaveLength(0);
   });
 
-  it.each([false, true])('301s a CDN article alias when its target exists in R2 (Pages restored: %s)', async (pagesRestored) => {
+  it.each([false, true])('301s a corpus article alias when its target exists in R2 (Pages restored: %s)', async (pagesRestored) => {
     if (pagesRestored) router.setRestoredPagesSectionsForTests(['articolifrontaliere']);
     goLive('articolifrontaliere-de');
     put('articolifrontaliere-de', 'de/grenzgaenger-artikel/artikel/index.html');
-    extraHandler = (url) => (url.pathname === '/edge/articles-api/slugs.json'
+    extraHandler = (url) => (url.pathname === '/frontaliere-articles/slugs.json'
       ? Response.json({ blog: { 'article-id': { it: 'articolo', de: 'artikel' } }, blogReverse: { it: { articolo: 'article-id' } } })
       : undefined);
     const response = await get('/de/grenzgaenger-artikel/articolo/');
     expect(response.status).toBe(301);
     expect(response.headers.get('Location')).toBe('/de/grenzgaenger-artikel/artikel/');
-    expect(fetchCalls.some((call) => call.url.pathname === '/edge/articles-api/slugs.json')).toBe(true);
-    expect(fetchCalls.some((call) => call.url.hostname === 'consolatoliechtenstein-art.github.io')).toBe(pagesRestored);
+    expect(fetchCalls.some((call) => call.url.pathname === '/frontaliere-articles/slugs.json')).toBe(true);
+    expect(fetchCalls.some((call) => call.url.hostname === 'consolatoliechtenstein-art.github.io' && call.url.pathname !== '/frontaliere-articles/slugs.json')).toBe(pagesRestored);
     expect(fetchCalls.some((call) => call.url.hostname === 'nanakokyobashi-rgb.github.io')).toBe(false);
     expect(originCalls()).toHaveLength(0);
   });
@@ -681,8 +681,8 @@ describe('recovery chain on an R2 miss', () => {
     goLive('articolifrontaliere-de');
     const response = await get('/de/grenzgaenger-artikel/articolo/');
     expect(response.status).toBe(404);
-    expect(fetchCalls.some((call) => call.url.pathname === '/edge/articles-api/slugs.json')).toBe(true);
-    expect(fetchCalls.some((call) => call.url.hostname.includes('github.io'))).toBe(false);
+    expect(fetchCalls.some((call) => call.url.pathname === '/frontaliere-articles/slugs.json')).toBe(true);
+    expect(fetchCalls.some((call) => call.url.hostname.includes('github.io') && call.url.pathname !== '/frontaliere-articles/slugs.json')).toBe(false);
   });
 
   it('does not read the registry for an article unit that is not live, or with the switch off', async () => {
