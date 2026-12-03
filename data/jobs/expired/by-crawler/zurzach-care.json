@@ -5952,10 +5952,22 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-07-15T23:06:48.391Z",
     "previousSlugs": [
-      "ernahrungsberaterin-ernahrungsberater-30-zurzach-care-luzern"
+      "ernahrungsberaterin-ernahrungsberater-30-zurzach-care-luzern",
+      "nutrizionista-nutrizionista-30-zurzach-care-luzern",
+      "nutritionist-nutritionist-30-zurzach-care-luzern",
+      "nutritionniste-nutritionniste-30-zurzach-care-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
+        "ernahrungsberaterin-ernahrungsberater-30-zurzach-care-luzern",
+        "nutrizionista-nutrizionista-30-zurzach-care-luzern"
+      ],
+      "en": [
+        "nutritionist-nutritionist-30-zurzach-care-luzern",
+        "ernahrungsberaterin-ernahrungsberater-30-zurzach-care-luzern"
+      ],
+      "fr": [
+        "nutritionniste-nutritionniste-30-zurzach-care-luzern",
         "ernahrungsberaterin-ernahrungsberater-30-zurzach-care-luzern"
       ]
     },
@@ -5965,7 +5977,20 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://karriere.zurzachcare.ch/job/luzern-ern%c3%a4hrungsberaterin-ern%c3%a4hrungsberater-30-lu-6000/1434916233",
-    "firstSeenAt": "2026-09-08T23:16:27.366Z"
+    "firstSeenAt": "2026-09-08T23:16:27.366Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "nutrizionista-nutrizionista-30-zurzach-care-luzern": "LU"
+      },
+      "en": {
+        "nutritionist-nutritionist-30-zurzach-care-luzern": "LU",
+        "ernahrungsberaterin-ernahrungsberater-30-zurzach-care-luzern": "LU"
+      },
+      "fr": {
+        "nutritionniste-nutritionniste-30-zurzach-care-luzern": "LU",
+        "ernahrungsberaterin-ernahrungsberater-30-zurzach-care-luzern": "LU"
+      }
+    }
   },
   {
     "slug": "ergoterapista-100-con-opzione-di-responsabilita-nel-management-terapeutico-zurzach-care-baden-dattwil",

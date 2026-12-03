@@ -1,7 +1,7 @@
 {
   "crawlerKey": "parmag",
-  "assembledAt": "2026-12-03T09:19:55.836Z",
-  "runId": "47072198477",
+  "assembledAt": "2026-12-03T21:20:34.443Z",
+  "runId": "47202790817",
   "jobs": [
     {
       "id": "parmag-e93388ebfc05",
@@ -34,7 +34,7 @@
       "url": "https://parmag.ch/stellen/311?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.953Z",
+      "crawledAt": "2026-12-03T21:20:28.063Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -77,7 +77,7 @@
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.953Z",
+      "validThrough": "2027-01-02T21:20:28.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -111,7 +111,7 @@
       "url": "https://parmag.ch/stellen/303?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.953Z",
+      "crawledAt": "2026-12-03T21:20:28.063Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -165,7 +165,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.953Z",
+      "validThrough": "2027-01-02T21:20:28.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://parmag.ch/stellen/317?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.952Z",
+      "crawledAt": "2026-12-03T21:20:28.062Z",
       "addressLocality": "Bern oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -245,7 +245,7 @@
       "postalCode": "8001",
       "streetAddress": "Bern oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.952Z",
+      "validThrough": "2027-01-02T21:20:28.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -279,7 +279,7 @@
       "url": "https://parmag.ch/stellen/345?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.950Z",
+      "crawledAt": "2026-12-03T21:20:28.061Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -322,7 +322,7 @@
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.950Z",
+      "validThrough": "2027-01-02T21:20:28.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -356,7 +356,7 @@
       "url": "https://parmag.ch/stellen/322?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.950Z",
+      "crawledAt": "2026-12-03T21:20:28.061Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -410,7 +410,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.950Z",
+      "validThrough": "2027-01-02T21:20:28.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -444,7 +444,7 @@
       "url": "https://parmag.ch/stellen/353?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.948Z",
+      "crawledAt": "2026-12-03T21:20:28.060Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -487,7 +487,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.948Z",
+      "validThrough": "2027-01-02T21:20:28.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -521,7 +521,7 @@
       "url": "https://parmag.ch/stellen/352?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.948Z",
+      "crawledAt": "2026-12-03T21:20:28.060Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -564,7 +564,84 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.948Z",
+      "validThrough": "2027-01-02T21:20:28.060Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-0d892d16c31e",
+      "slug": "solution-architetto-m-w-d-ref-1283-parmag-ag-region-zurich",
+      "slugByLocale": {
+        "it": "solution-architetto-m-w-d-ref-1283-parmag-ag-region-zurich",
+        "en": "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
+        "de": "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
+        "fr": "solution-architecte-m-w-d-ref-1283-parmag-ag-region-zurich"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Solution Architect (m/w/d), Ref. 1283",
+      "titleByLocale": {
+        "it": "Solution Architetto (m/w/d), Ref. 1283",
+        "en": "Solution Architect (m/f/d), Ref. 1283",
+        "de": "Solution Architect (m/w/d), Ref. 1283",
+        "fr": "Solution Architecte (m/w/d), Ref. 1283"
+      },
+      "description": "Du bist ein Machertyp und willst eine neue Softwarelösung vorantreiben? Dann bist du hier richtig.\nUnsere Kundin, eine IT-Dienstleistungsunternehmung mit Teilbereich öffentliche Verwaltung freut sich auf ein neues Teammitglied\nIhre Herausforderung:\nDu begleitest, berätst, coachst und unterstützt die Teams in ihren Architekturentscheidungen, dabei behältst du die Kunden- sowie die IT-\n• Anforderungen im Blick. Zu deiner Hauptaufgabe gehört die Gestaltung des Produktes und legst damit den architektonischen Grundstein für die Software Lösungen. Mit dem Team erarbeitest du Vorgaben und Qualitätsstandards für das gesamte agile Entwicklungsteam und pflegst eine enge Zusammenarbeit mit deinen Kollegen der Business Analyse, der Entwicklung und den Kunden. Weiter stellst du den Status Quo in Frage und erweiterst die IT-Architektur.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik (Hochschule oder Fachhochschule) kannst du über einige Jahre Berufserfahrung blicken. Du besitzt sehr gute Kenntnisse in den Technolgien Java, Kafka, REST, Angular oder anderen Frontendframeworks und bist erfahren als Architekt beim Design und Betrieb einer komplexen Microservice Architektur. Weiter liegen deine Stärken im Leadership und in der Kommunikation, du bist ein Teamplayer und entwickelst dich immer gerne weiter. Wenn du auch noch etwas Erfahrung im Bereich DevOps mitbringst wäre dies super aber kein Muss.\nUnser Angebot:\nFreust du dich auf tolles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\nSende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
+      "descriptionByLocale": {
+        "it": "Sei un produttore e vuoi spingere una nuova soluzione software? Allora sei qui. Il nostro cliente, una società di servizi IT con una sezione di amministrazione pubblica, è impaziente di un nuovo membro del team La vostra sfida: Accompagnate, consigliate, allenate e sostenete le squadre nelle loro decisioni architettoniche, mantenendo al contempo il cliente e l'IT\n• Requisiti in vista. Uno dei vostri compiti principali è quello di progettare il prodotto e quindi porre la base architettonica per le soluzioni software. Con il team, sviluppi linee guida e standard di qualità per l'intero team di sviluppo agile e mantieni una stretta collaborazione con i tuoi colleghi nell'analisi aziendale, nello sviluppo e nei clienti. Inoltre, si mette in discussione lo status quo e si espande l'architettura IT. La vostra competenza: Dopo la laurea in informatica (università o università di scienze applicate), si può guardare indietro nel corso di diversi anni di esperienza professionale. Hai una conoscenza molto buona nelle tecnologie Java, Kafka, REST, Angular o altri framework front-end e sono esperti come architetto nella progettazione e nel funzionamento di una complessa architettura microservice. Inoltre, i tuoi punti di forza si trovano nella leadership e nella comunicazione, sei un giocatore di squadra e sempre piace sviluppare ulteriormente. Se avete anche qualche esperienza nel campo di DevOps, questo sarebbe grande ma non un must. La nostra offerta: Sei impaziente di un grande team con un sacco di libertà di progettazione? Allora niente come andare avanti, non vedo l'ora della sua applicazione. Mandami tutti i documenti oggi. CV, certificati e diplomi a patrick.brayenovitch@parmag.ch .",
+        "en": "You are a maker and want to push a new software solution? Then you're right here. Our customer, an IT service company with a section of public administration, is looking forward to a new team member Your challenge: You accompany, advise, coach and support the teams in their architectural decisions, while keeping the customer and the IT\n• Requirements in view. One of your main tasks is to design the product and thus lay the architectural foundation for the software solutions. With the team, you develop guidelines and quality standards for the entire agile development team and maintain close cooperation with your colleagues in business analysis, development and customers. Furthermore, you question the status quo and expand the IT architecture. Your competence: After graduating in computer science (university or university of applied sciences), you can look back over several years of professional experience. You have very good knowledge in the technologies Java, Kafka, REST, Angular or other front-end frameworks and are experienced as an architect in the design and operation of a complex microservice architecture. Furthermore, your strengths lie in leadership and communication, you are a team player and always like to develop further. If you also have some experience in the field of DevOps, this would be great but not a must. Our offer: Are you looking forward to a great team with a lot of design freedom? Then nothing like going on, I look forward to your application. Send me all your documents today. CV, certificates and diplomas to patrick.brayenovitch@parmag.ch .",
+        "de": "Du bist ein Machertyp und willst eine neue Softwarelösung vorantreiben? Dann bist du hier richtig.\nUnsere Kundin, eine IT-Dienstleistungsunternehmung mit Teilbereich öffentliche Verwaltung freut sich auf ein neues Teammitglied\nIhre Herausforderung:\nDu begleitest, berätst, coachst und unterstützt die Teams in ihren Architekturentscheidungen, dabei behältst du die Kunden- sowie die IT-\n• Anforderungen im Blick. Zu deiner Hauptaufgabe gehört die Gestaltung des Produktes und legst damit den architektonischen Grundstein für die Software Lösungen. Mit dem Team erarbeitest du Vorgaben und Qualitätsstandards für das gesamte agile Entwicklungsteam und pflegst eine enge Zusammenarbeit mit deinen Kollegen der Business Analyse, der Entwicklung und den Kunden. Weiter stellst du den Status Quo in Frage und erweiterst die IT-Architektur.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik (Hochschule oder Fachhochschule) kannst du über einige Jahre Berufserfahrung blicken. Du besitzt sehr gute Kenntnisse in den Technolgien Java, Kafka, REST, Angular oder anderen Frontendframeworks und bist erfahren als Architekt beim Design und Betrieb einer komplexen Microservice Architektur. Weiter liegen deine Stärken im Leadership und in der Kommunikation, du bist ein Teamplayer und entwickelst dich immer gerne weiter. Wenn du auch noch etwas Erfahrung im Bereich DevOps mitbringst wäre dies super aber kein Muss.\nUnser Angebot:\nFreust du dich auf tolles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\nSende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
+        "fr": "Vous êtes un fabricant et voulez pousser une nouvelle solution logicielle? Alors vous êtes là. Notre client, une entreprise de services informatiques avec une section de l'administration publique, attend avec impatience un nouveau membre de l'équipe Votre défi : Vous accompagnez, conseillez, coachez et soutenez les équipes dans leurs décisions architecturales, tout en gardant le client et l'informatique\n• Exigences en vue. L'une de vos tâches principales est de concevoir le produit et ainsi de jeter les bases architecturales des solutions logicielles. Avec l'équipe, vous développez des lignes directrices et des normes de qualité pour toute l'équipe de développement agile et maintenez une coopération étroite avec vos collègues dans l'analyse d'affaires, le développement et les clients. De plus, vous remettez en question le statu quo et élargissez l'architecture informatique. Votre compétence : Après avoir obtenu votre diplôme en informatique (université ou université des sciences appliquées), vous pouvez revenir sur plusieurs années d'expérience professionnelle. Vous avez de très bonnes connaissances dans les technologies Java, Kafka, REST, Angular ou d'autres cadres frontaux et sont expérimentés en tant qu'architecte dans la conception et le fonctionnement d'une architecture complexe de microservice. De plus, vos forces résident dans le leadership et la communication, vous êtes un joueur d'équipe et aimez toujours se développer davantage. Si vous avez également une certaine expérience dans le domaine de DevOps, ce serait génial mais pas un must. Notre offre: Êtes-vous impatient d'une grande équipe avec beaucoup de liberté de conception? Alors rien de tel, j'attends avec impatience votre candidature. Envoyez-moi tous vos documents aujourd'hui. CV, certificats et diplômes à patrick.brayenovitch@parmag.ch ."
+      },
+      "location": "Region Zürich",
+      "canton": "ZH",
+      "url": "https://parmag.ch/stellen/365?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-03T21:20:28.059Z",
+      "addressLocality": "Region Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/365?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-21T15:58:24.806Z",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Region Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-02T21:20:28.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -598,7 +675,7 @@
       "url": "https://parmag.ch/stellen/360?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.946Z",
+      "crawledAt": "2026-12-03T21:20:28.059Z",
       "addressLocality": "Bern oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -644,84 +721,7 @@
       "postalCode": "8001",
       "streetAddress": "Bern oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.946Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "parmag-0d892d16c31e",
-      "slug": "solution-architetto-m-w-d-ref-1283-parmag-ag-region-zurich",
-      "slugByLocale": {
-        "it": "solution-architetto-m-w-d-ref-1283-parmag-ag-region-zurich",
-        "en": "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
-        "de": "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
-        "fr": "solution-architecte-m-w-d-ref-1283-parmag-ag-region-zurich"
-      },
-      "company": "ParMag AG",
-      "companyKey": "parmag",
-      "companyDomain": "parmag.ch",
-      "title": "Solution Architect (m/w/d), Ref. 1283",
-      "titleByLocale": {
-        "it": "Solution Architetto (m/w/d), Ref. 1283",
-        "en": "Solution Architect (m/f/d), Ref. 1283",
-        "de": "Solution Architect (m/w/d), Ref. 1283",
-        "fr": "Solution Architecte (m/w/d), Ref. 1283"
-      },
-      "description": "Du bist ein Machertyp und willst eine neue Softwarelösung vorantreiben? Dann bist du hier richtig.\nUnsere Kundin, eine IT-Dienstleistungsunternehmung mit Teilbereich öffentliche Verwaltung freut sich auf ein neues Teammitglied\nIhre Herausforderung:\nDu begleitest, berätst, coachst und unterstützt die Teams in ihren Architekturentscheidungen, dabei behältst du die Kunden- sowie die IT-\n• Anforderungen im Blick. Zu deiner Hauptaufgabe gehört die Gestaltung des Produktes und legst damit den architektonischen Grundstein für die Software Lösungen. Mit dem Team erarbeitest du Vorgaben und Qualitätsstandards für das gesamte agile Entwicklungsteam und pflegst eine enge Zusammenarbeit mit deinen Kollegen der Business Analyse, der Entwicklung und den Kunden. Weiter stellst du den Status Quo in Frage und erweiterst die IT-Architektur.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik (Hochschule oder Fachhochschule) kannst du über einige Jahre Berufserfahrung blicken. Du besitzt sehr gute Kenntnisse in den Technolgien Java, Kafka, REST, Angular oder anderen Frontendframeworks und bist erfahren als Architekt beim Design und Betrieb einer komplexen Microservice Architektur. Weiter liegen deine Stärken im Leadership und in der Kommunikation, du bist ein Teamplayer und entwickelst dich immer gerne weiter. Wenn du auch noch etwas Erfahrung im Bereich DevOps mitbringst wäre dies super aber kein Muss.\nUnser Angebot:\nFreust du dich auf tolles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\nSende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
-      "descriptionByLocale": {
-        "it": "Sei un produttore e vuoi spingere una nuova soluzione software? Allora sei qui. Il nostro cliente, una società di servizi IT con una sezione di amministrazione pubblica, è impaziente di un nuovo membro del team La vostra sfida: Accompagnate, consigliate, allenate e sostenete le squadre nelle loro decisioni architettoniche, mantenendo al contempo il cliente e l'IT\n• Requisiti in vista. Uno dei vostri compiti principali è quello di progettare il prodotto e quindi porre la base architettonica per le soluzioni software. Con il team, sviluppi linee guida e standard di qualità per l'intero team di sviluppo agile e mantieni una stretta collaborazione con i tuoi colleghi nell'analisi aziendale, nello sviluppo e nei clienti. Inoltre, si mette in discussione lo status quo e si espande l'architettura IT. La vostra competenza: Dopo la laurea in informatica (università o università di scienze applicate), si può guardare indietro nel corso di diversi anni di esperienza professionale. Hai una conoscenza molto buona nelle tecnologie Java, Kafka, REST, Angular o altri framework front-end e sono esperti come architetto nella progettazione e nel funzionamento di una complessa architettura microservice. Inoltre, i tuoi punti di forza si trovano nella leadership e nella comunicazione, sei un giocatore di squadra e sempre piace sviluppare ulteriormente. Se avete anche qualche esperienza nel campo di DevOps, questo sarebbe grande ma non un must. La nostra offerta: Sei impaziente di un grande team con un sacco di libertà di progettazione? Allora niente come andare avanti, non vedo l'ora della sua applicazione. Mandami tutti i documenti oggi. CV, certificati e diplomi a patrick.brayenovitch@parmag.ch .",
-        "en": "You are a maker and want to push a new software solution? Then you're right here. Our customer, an IT service company with a section of public administration, is looking forward to a new team member Your challenge: You accompany, advise, coach and support the teams in their architectural decisions, while keeping the customer and the IT\n• Requirements in view. One of your main tasks is to design the product and thus lay the architectural foundation for the software solutions. With the team, you develop guidelines and quality standards for the entire agile development team and maintain close cooperation with your colleagues in business analysis, development and customers. Furthermore, you question the status quo and expand the IT architecture. Your competence: After graduating in computer science (university or university of applied sciences), you can look back over several years of professional experience. You have very good knowledge in the technologies Java, Kafka, REST, Angular or other front-end frameworks and are experienced as an architect in the design and operation of a complex microservice architecture. Furthermore, your strengths lie in leadership and communication, you are a team player and always like to develop further. If you also have some experience in the field of DevOps, this would be great but not a must. Our offer: Are you looking forward to a great team with a lot of design freedom? Then nothing like going on, I look forward to your application. Send me all your documents today. CV, certificates and diplomas to patrick.brayenovitch@parmag.ch .",
-        "de": "Du bist ein Machertyp und willst eine neue Softwarelösung vorantreiben? Dann bist du hier richtig.\nUnsere Kundin, eine IT-Dienstleistungsunternehmung mit Teilbereich öffentliche Verwaltung freut sich auf ein neues Teammitglied\nIhre Herausforderung:\nDu begleitest, berätst, coachst und unterstützt die Teams in ihren Architekturentscheidungen, dabei behältst du die Kunden- sowie die IT-\n• Anforderungen im Blick. Zu deiner Hauptaufgabe gehört die Gestaltung des Produktes und legst damit den architektonischen Grundstein für die Software Lösungen. Mit dem Team erarbeitest du Vorgaben und Qualitätsstandards für das gesamte agile Entwicklungsteam und pflegst eine enge Zusammenarbeit mit deinen Kollegen der Business Analyse, der Entwicklung und den Kunden. Weiter stellst du den Status Quo in Frage und erweiterst die IT-Architektur.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik (Hochschule oder Fachhochschule) kannst du über einige Jahre Berufserfahrung blicken. Du besitzt sehr gute Kenntnisse in den Technolgien Java, Kafka, REST, Angular oder anderen Frontendframeworks und bist erfahren als Architekt beim Design und Betrieb einer komplexen Microservice Architektur. Weiter liegen deine Stärken im Leadership und in der Kommunikation, du bist ein Teamplayer und entwickelst dich immer gerne weiter. Wenn du auch noch etwas Erfahrung im Bereich DevOps mitbringst wäre dies super aber kein Muss.\nUnser Angebot:\nFreust du dich auf tolles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\nSende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
-        "fr": "Vous êtes un fabricant et voulez pousser une nouvelle solution logicielle? Alors vous êtes là. Notre client, une entreprise de services informatiques avec une section de l'administration publique, attend avec impatience un nouveau membre de l'équipe Votre défi : Vous accompagnez, conseillez, coachez et soutenez les équipes dans leurs décisions architecturales, tout en gardant le client et l'informatique\n• Exigences en vue. L'une de vos tâches principales est de concevoir le produit et ainsi de jeter les bases architecturales des solutions logicielles. Avec l'équipe, vous développez des lignes directrices et des normes de qualité pour toute l'équipe de développement agile et maintenez une coopération étroite avec vos collègues dans l'analyse d'affaires, le développement et les clients. De plus, vous remettez en question le statu quo et élargissez l'architecture informatique. Votre compétence : Après avoir obtenu votre diplôme en informatique (université ou université des sciences appliquées), vous pouvez revenir sur plusieurs années d'expérience professionnelle. Vous avez de très bonnes connaissances dans les technologies Java, Kafka, REST, Angular ou d'autres cadres frontaux et sont expérimentés en tant qu'architecte dans la conception et le fonctionnement d'une architecture complexe de microservice. De plus, vos forces résident dans le leadership et la communication, vous êtes un joueur d'équipe et aimez toujours se développer davantage. Si vous avez également une certaine expérience dans le domaine de DevOps, ce serait génial mais pas un must. Notre offre: Êtes-vous impatient d'une grande équipe avec beaucoup de liberté de conception? Alors rien de tel, j'attends avec impatience votre candidature. Envoyez-moi tous vos documents aujourd'hui. CV, certificats et diplômes à patrick.brayenovitch@parmag.ch ."
-      },
-      "location": "Region Zürich",
-      "canton": "ZH",
-      "url": "https://parmag.ch/stellen/365?view=joblisting",
-      "source": "ParMag AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.944Z",
-      "addressLocality": "Region Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/365?view=joblisting",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-21T15:58:24.806Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Region Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.944Z",
+      "validThrough": "2027-01-02T21:20:28.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -755,7 +755,7 @@
       "url": "https://parmag.ch/stellen/370?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.943Z",
+      "crawledAt": "2026-12-03T21:20:28.058Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -802,7 +802,7 @@
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.943Z",
+      "validThrough": "2027-01-02T21:20:28.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -836,7 +836,7 @@
       "url": "https://parmag.ch/stellen/371?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.942Z",
+      "crawledAt": "2026-12-03T21:20:28.057Z",
       "addressLocality": "Zürich oder Bern",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -882,87 +882,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich oder Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.942Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "parmag-82e65df5cf33",
-      "slug": "data-ingegnere-m-w-d-ref-1291-parmag-ag-zurich-oder-bern",
-      "slugByLocale": {
-        "it": "data-ingegnere-m-w-d-ref-1291-parmag-ag-zurich-oder-bern",
-        "en": "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch",
-        "de": "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch",
-        "fr": "data-ingenieur-m-w-d-ref-1291-parmag-ag-zurich-oder-bern"
-      },
-      "company": "ParMag AG",
-      "companyKey": "parmag",
-      "companyDomain": "parmag.ch",
-      "title": "Data Engineer (m/w/d), Ref. 1291",
-      "titleByLocale": {
-        "it": "Data Ingegnere (m/w/d), Ref. 1291",
-        "en": "Data Engineer (m/f/d), Ref. 1291",
-        "de": "Data Engineer (m/w/d), Ref. 1291",
-        "fr": "Data Ingénieur (m/w/d), Ref. 1291"
-      },
-      "description": "• Du bist eine erfahrene Person im Data Engineering und magst die Analyse bei deiner täglichen Arbeit.\n• Unsere Kundin ist eine im Consultingbereich tätige Unternehmung und freut sich auf ein neues Teammitglied.\n• Ihre Herausforderung:\nDu bist tätig in der Beratung der Kunden im Bereich Datenmodellierung und Datenanlyse. Weiter analysiert du die Bedürfnisse und erarbeitest konkrete Lösungen. Die Unterstützung des Account Managements bei der Akquisition von Projekten runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deinem Studium konntest du schon einige Jahre Erfarhung in SQL und PL/SQL wie mit Datenbanken (Oracle, MS-SQL, etc.) sammeln. Weiter bist du erfahren mit Python und den gängigen ETL-Werkzeugen. Deine Kenntnisse mit DWH oder Big-Data kannst du anwenden wie auch die Erfahrung mit Daten(-analyse) in der Cloud (Azure, AWS, Snowflake, …). Ebenfalls kennst du dich aus mit Datenanalyse und Reporting (MS Power BI, Tableau, …) und sprichst neben der Muttersprache Deutsch auch in Englisch.\nUnser Angebot:\nInteresse geweckt? Dann nichts wie los und bewerben. Ich freue mich auf deine Unterlagen, welche du mir gleich an patrick.brayenovitch@parmag.ch senden kannst.",
-      "descriptionByLocale": {
-        "it": "• Sei una persona esperta nell'ingegneria dei dati e come l'analisi nel tuo lavoro quotidiano.\n• Il nostro cliente è una società di consulenza e non vede l'ora di un nuovo membro del team.\n• La tua sfida:\nSei attivo nel consigliare i clienti nel campo della modellazione dei dati e dell'analisi dei dati. Inoltre, si analizzano le esigenze e si sviluppano soluzioni concrete. Il supporto della gestione account nell'acquisizione di progetti completa l'emozionante area di attività.\nLa vostra competenza:\nDopo i tuoi studi, sei stato in grado di acquisire esperienza in SQL e PL/SQL come con database (Oracle, MS-SQL, ecc.). Inoltre, sei esperto con Python e gli strumenti ETL comuni. È possibile applicare la vostra conoscenza di DWH o grandi dati così come la vostra esperienza con i dati (analisi) nel cloud (Azure, AWS, Snowflake, ...). Avrai anche familiarità con l'analisi e la segnalazione dei dati (MS Power BI, Tableau, ...) e parlerà anche inglese oltre alla lingua madre tedesca.\nLa nostra offerta:\nInteressante? Allora niente come andare e fare domanda. Attendo con ansia i vostri documenti, che potete inviare a patrick.brayenovitch@parmag.ch.",
-        "en": "• You are an experienced person in data engineering and like the analysis in your daily work.\n• Our customer is a consulting company and is looking forward to a new team member.\n• Your challenge:\nYou are active in advising customers in the field of data modeling and data analysis. Furthermore, you analyze the needs and develop concrete solutions. The support of account management in the acquisition of projects round off the exciting task area.\nYour competence:\nAfter your studies, you have been able to gain experience in SQL and PL/SQL as with databases (Oracle, MS-SQL, etc.). Furthermore, you are experienced with Python and the common ETL tools. You can apply your knowledge of DWH or big data as well as your experience with data (analysis) in the cloud (Azure, AWS, Snowflake, ...). You will also be familiar with data analysis and reporting (MS Power BI, Tableau, ...) and will also speak English in addition to the mother tongue German.\nOur offer:\nInterested? Then nothing like going and applying. I look forward to your documents, which you can send to patrick.brayenovitch@parmag.ch.",
-        "de": "• Du bist eine erfahrene Person im Data Engineering und magst die Analyse bei deiner täglichen Arbeit.\n• Unsere Kundin ist eine im Consultingbereich tätige Unternehmung und freut sich auf ein neues Teammitglied.\n• Ihre Herausforderung:\nDu bist tätig in der Beratung der Kunden im Bereich Datenmodellierung und Datenanlyse. Weiter analysiert du die Bedürfnisse und erarbeitest konkrete Lösungen. Die Unterstützung des Account Managements bei der Akquisition von Projekten runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deinem Studium konntest du schon einige Jahre Erfarhung in SQL und PL/SQL wie mit Datenbanken (Oracle, MS-SQL, etc.) sammeln. Weiter bist du erfahren mit Python und den gängigen ETL-Werkzeugen. Deine Kenntnisse mit DWH oder Big-Data kannst du anwenden wie auch die Erfahrung mit Daten(-analyse) in der Cloud (Azure, AWS, Snowflake, …). Ebenfalls kennst du dich aus mit Datenanalyse und Reporting (MS Power BI, Tableau, …) und sprichst neben der Muttersprache Deutsch auch in Englisch.\nUnser Angebot:\nInteresse geweckt? Dann nichts wie los und bewerben. Ich freue mich auf deine Unterlagen, welche du mir gleich an patrick.brayenovitch@parmag.ch senden kannst.",
-        "fr": "• Vous êtes une personne expérimentée en ingénierie des données et comme l'analyse dans votre travail quotidien.\n• Notre client est une société de conseil et attend avec impatience un nouveau membre de l'équipe.\n• Votre défi :\nVous conseillez les clients dans le domaine de la modélisation des données et de l'analyse des données. De plus, vous analysez les besoins et développez des solutions concrètes. L'appui apporté à la gestion des comptes pour l'acquisition de projets complète la tâche passionnante.\nVotre compétence :\nAprès vos études, vous avez pu acquérir de l'expérience en SQL et PL/SQL comme avec les bases de données (Oracle, MS-SQL, etc.). De plus, vous êtes expérimenté avec Python et les outils ETL communs. Vous pouvez appliquer vos connaissances en DWH ou en big data ainsi que votre expérience en matière de données (analyse) dans le cloud (Azure, AWS, Snowflake, ...). Vous serez également familier avec l'analyse des données et les rapports (MS Power BI, Tableau, ...) et parlerez aussi anglais en plus de la langue maternelle allemande.\nNotre offre :\nIntéressé ? Alors rien de tel qu'aller et postuler. J'attends avec impatience vos documents, que vous pouvez envoyer à patrick.brayenovitch@parmag.ch."
-      },
-      "location": "Zürich oder Bern",
-      "canton": "ZH",
-      "url": "https://parmag.ch/stellen/373?view=joblisting",
-      "source": "ParMag AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.940Z",
-      "addressLocality": "Zürich oder Bern",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/373?view=joblisting",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
-        ],
-        "fr": [
-          "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:38:58.304Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich oder Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.940Z",
+      "validThrough": "2027-01-02T21:20:28.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -996,7 +916,7 @@
       "url": "https://parmag.ch/stellen/377?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.939Z",
+      "crawledAt": "2026-12-03T21:20:28.056Z",
       "addressLocality": "Stadt Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1050,7 +970,87 @@
       "postalCode": "8001",
       "streetAddress": "Stadt Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.939Z",
+      "validThrough": "2027-01-02T21:20:28.056Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-82e65df5cf33",
+      "slug": "data-ingegnere-m-w-d-ref-1291-parmag-ag-zurich-oder-bern",
+      "slugByLocale": {
+        "it": "data-ingegnere-m-w-d-ref-1291-parmag-ag-zurich-oder-bern",
+        "en": "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch",
+        "de": "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch",
+        "fr": "data-ingenieur-m-w-d-ref-1291-parmag-ag-zurich-oder-bern"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Data Engineer (m/w/d), Ref. 1291",
+      "titleByLocale": {
+        "it": "Data Ingegnere (m/w/d), Ref. 1291",
+        "en": "Data Engineer (m/f/d), Ref. 1291",
+        "de": "Data Engineer (m/w/d), Ref. 1291",
+        "fr": "Data Ingénieur (m/w/d), Ref. 1291"
+      },
+      "description": "• Du bist eine erfahrene Person im Data Engineering und magst die Analyse bei deiner täglichen Arbeit.\n• Unsere Kundin ist eine im Consultingbereich tätige Unternehmung und freut sich auf ein neues Teammitglied.\n• Ihre Herausforderung:\nDu bist tätig in der Beratung der Kunden im Bereich Datenmodellierung und Datenanlyse. Weiter analysiert du die Bedürfnisse und erarbeitest konkrete Lösungen. Die Unterstützung des Account Managements bei der Akquisition von Projekten runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deinem Studium konntest du schon einige Jahre Erfarhung in SQL und PL/SQL wie mit Datenbanken (Oracle, MS-SQL, etc.) sammeln. Weiter bist du erfahren mit Python und den gängigen ETL-Werkzeugen. Deine Kenntnisse mit DWH oder Big-Data kannst du anwenden wie auch die Erfahrung mit Daten(-analyse) in der Cloud (Azure, AWS, Snowflake, …). Ebenfalls kennst du dich aus mit Datenanalyse und Reporting (MS Power BI, Tableau, …) und sprichst neben der Muttersprache Deutsch auch in Englisch.\nUnser Angebot:\nInteresse geweckt? Dann nichts wie los und bewerben. Ich freue mich auf deine Unterlagen, welche du mir gleich an patrick.brayenovitch@parmag.ch senden kannst.",
+      "descriptionByLocale": {
+        "it": "• Sei una persona esperta nell'ingegneria dei dati e come l'analisi nel tuo lavoro quotidiano.\n• Il nostro cliente è una società di consulenza e non vede l'ora di un nuovo membro del team.\n• La tua sfida:\nSei attivo nel consigliare i clienti nel campo della modellazione dei dati e dell'analisi dei dati. Inoltre, si analizzano le esigenze e si sviluppano soluzioni concrete. Il supporto della gestione account nell'acquisizione di progetti completa l'emozionante area di attività.\nLa vostra competenza:\nDopo i tuoi studi, sei stato in grado di acquisire esperienza in SQL e PL/SQL come con database (Oracle, MS-SQL, ecc.). Inoltre, sei esperto con Python e gli strumenti ETL comuni. È possibile applicare la vostra conoscenza di DWH o grandi dati così come la vostra esperienza con i dati (analisi) nel cloud (Azure, AWS, Snowflake, ...). Avrai anche familiarità con l'analisi e la segnalazione dei dati (MS Power BI, Tableau, ...) e parlerà anche inglese oltre alla lingua madre tedesca.\nLa nostra offerta:\nInteressante? Allora niente come andare e fare domanda. Attendo con ansia i vostri documenti, che potete inviare a patrick.brayenovitch@parmag.ch.",
+        "en": "• You are an experienced person in data engineering and like the analysis in your daily work.\n• Our customer is a consulting company and is looking forward to a new team member.\n• Your challenge:\nYou are active in advising customers in the field of data modeling and data analysis. Furthermore, you analyze the needs and develop concrete solutions. The support of account management in the acquisition of projects round off the exciting task area.\nYour competence:\nAfter your studies, you have been able to gain experience in SQL and PL/SQL as with databases (Oracle, MS-SQL, etc.). Furthermore, you are experienced with Python and the common ETL tools. You can apply your knowledge of DWH or big data as well as your experience with data (analysis) in the cloud (Azure, AWS, Snowflake, ...). You will also be familiar with data analysis and reporting (MS Power BI, Tableau, ...) and will also speak English in addition to the mother tongue German.\nOur offer:\nInterested? Then nothing like going and applying. I look forward to your documents, which you can send to patrick.brayenovitch@parmag.ch.",
+        "de": "• Du bist eine erfahrene Person im Data Engineering und magst die Analyse bei deiner täglichen Arbeit.\n• Unsere Kundin ist eine im Consultingbereich tätige Unternehmung und freut sich auf ein neues Teammitglied.\n• Ihre Herausforderung:\nDu bist tätig in der Beratung der Kunden im Bereich Datenmodellierung und Datenanlyse. Weiter analysiert du die Bedürfnisse und erarbeitest konkrete Lösungen. Die Unterstützung des Account Managements bei der Akquisition von Projekten runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deinem Studium konntest du schon einige Jahre Erfarhung in SQL und PL/SQL wie mit Datenbanken (Oracle, MS-SQL, etc.) sammeln. Weiter bist du erfahren mit Python und den gängigen ETL-Werkzeugen. Deine Kenntnisse mit DWH oder Big-Data kannst du anwenden wie auch die Erfahrung mit Daten(-analyse) in der Cloud (Azure, AWS, Snowflake, …). Ebenfalls kennst du dich aus mit Datenanalyse und Reporting (MS Power BI, Tableau, …) und sprichst neben der Muttersprache Deutsch auch in Englisch.\nUnser Angebot:\nInteresse geweckt? Dann nichts wie los und bewerben. Ich freue mich auf deine Unterlagen, welche du mir gleich an patrick.brayenovitch@parmag.ch senden kannst.",
+        "fr": "• Vous êtes une personne expérimentée en ingénierie des données et comme l'analyse dans votre travail quotidien.\n• Notre client est une société de conseil et attend avec impatience un nouveau membre de l'équipe.\n• Votre défi :\nVous conseillez les clients dans le domaine de la modélisation des données et de l'analyse des données. De plus, vous analysez les besoins et développez des solutions concrètes. L'appui apporté à la gestion des comptes pour l'acquisition de projets complète la tâche passionnante.\nVotre compétence :\nAprès vos études, vous avez pu acquérir de l'expérience en SQL et PL/SQL comme avec les bases de données (Oracle, MS-SQL, etc.). De plus, vous êtes expérimenté avec Python et les outils ETL communs. Vous pouvez appliquer vos connaissances en DWH ou en big data ainsi que votre expérience en matière de données (analyse) dans le cloud (Azure, AWS, Snowflake, ...). Vous serez également familier avec l'analyse des données et les rapports (MS Power BI, Tableau, ...) et parlerez aussi anglais en plus de la langue maternelle allemande.\nNotre offre :\nIntéressé ? Alors rien de tel qu'aller et postuler. J'attends avec impatience vos documents, que vous pouvez envoyer à patrick.brayenovitch@parmag.ch."
+      },
+      "location": "Zürich oder Bern",
+      "canton": "ZH",
+      "url": "https://parmag.ch/stellen/373?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-03T21:20:28.056Z",
+      "addressLocality": "Zürich oder Bern",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/373?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
+        ],
+        "fr": [
+          "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-23T23:38:58.304Z",
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich oder Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-02T21:20:28.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1084,7 +1084,7 @@
       "url": "https://parmag.ch/stellen/384?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.938Z",
+      "crawledAt": "2026-12-03T21:20:28.055Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1127,7 +1127,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.938Z",
+      "validThrough": "2027-01-02T21:20:28.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1161,7 +1161,7 @@
       "url": "https://parmag.ch/stellen/385?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.937Z",
+      "crawledAt": "2026-12-03T21:20:28.054Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1204,7 +1204,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.937Z",
+      "validThrough": "2027-01-02T21:20:28.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,7 +1238,7 @@
       "url": "https://parmag.ch/stellen/386?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.936Z",
+      "crawledAt": "2026-12-03T21:20:28.053Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1291,7 +1291,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.936Z",
+      "validThrough": "2027-01-02T21:20:28.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1325,7 +1325,7 @@
       "url": "https://parmag.ch/stellen/387?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:19:49.935Z",
+      "crawledAt": "2026-12-03T21:20:28.052Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1379,7 +1379,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:19:49.935Z",
+      "validThrough": "2027-01-02T21:20:28.052Z",
       "validThroughSource": "last-observed-window"
     }
   ]

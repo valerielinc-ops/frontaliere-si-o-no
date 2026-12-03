@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-limmattal",
-  "assembledAt": "2026-12-03T09:18:27.278Z",
-  "runId": "47072198477",
+  "assembledAt": "2026-12-03T21:15:15.559Z",
+  "runId": "47202790817",
   "jobs": [
     {
       "id": "spital-limmattal-e683bd6fddc4",
@@ -35,7 +35,7 @@
       "url": "https://apply.refline.ch/486538/0627/pub/6/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:16.925Z",
+      "crawledAt": "2026-12-03T21:15:08.118Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:16.925Z",
+      "validThrough": "2027-01-02T21:15:08.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://apply.refline.ch/486538/0919/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:16.433Z",
+      "crawledAt": "2026-12-03T21:15:07.671Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -171,7 +171,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:18:16.433Z",
+      "validThrough": "2027-03-01T21:15:07.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://apply.refline.ch/486538/0918/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:15.949Z",
+      "crawledAt": "2026-12-03T21:15:07.219Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -248,7 +248,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T09:18:15.949Z",
+      "validThrough": "2027-02-25T21:15:07.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://apply.refline.ch/486538/0639/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:15.451Z",
+      "crawledAt": "2026-12-03T21:15:06.767Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -332,7 +332,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:15.451Z",
+      "validThrough": "2027-01-02T21:15:06.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -367,7 +367,7 @@
       "url": "https://apply.refline.ch/486538/0917/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:13.770Z",
+      "crawledAt": "2026-12-03T21:15:06.320Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -416,7 +416,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:18:13.770Z",
+      "validThrough": "2027-02-23T21:15:06.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +451,7 @@
       "url": "https://apply.refline.ch/486538/0915/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:13.279Z",
+      "crawledAt": "2026-12-03T21:15:05.873Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -500,7 +500,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:18:13.279Z",
+      "validThrough": "2027-02-21T21:15:05.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -535,7 +535,7 @@
       "url": "https://apply.refline.ch/486538/0909/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:12.780Z",
+      "crawledAt": "2026-12-03T21:15:05.425Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -584,7 +584,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:18:12.780Z",
+      "validThrough": "2027-02-17T21:15:05.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -619,7 +619,7 @@
       "url": "https://apply.refline.ch/486538/0906/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:12.294Z",
+      "crawledAt": "2026-12-03T21:15:03.983Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -671,7 +671,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:18:12.294Z",
+      "validThrough": "2027-02-17T21:15:03.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -706,7 +706,7 @@
       "url": "https://apply.refline.ch/486538/0916/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:11.811Z",
+      "crawledAt": "2026-12-03T21:15:03.537Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -758,7 +758,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:18:11.811Z",
+      "validThrough": "2027-02-21T21:15:03.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -793,7 +793,7 @@
       "url": "https://apply.refline.ch/486538/0880/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:11.323Z",
+      "crawledAt": "2026-12-03T21:15:03.087Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -847,7 +847,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:18:11.323Z",
+      "validThrough": "2027-01-04T21:15:03.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -882,7 +882,7 @@
       "url": "https://apply.refline.ch/486538/0579/pub/9/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:10.839Z",
+      "crawledAt": "2026-12-03T21:15:02.639Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -934,7 +934,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:10.839Z",
+      "validThrough": "2027-01-02T21:15:02.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -968,7 +968,7 @@
       "url": "https://apply.refline.ch/486538/0913/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:10.352Z",
+      "crawledAt": "2026-12-03T21:15:02.190Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1017,7 +1017,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:18:10.352Z",
+      "validThrough": "2027-02-18T21:15:02.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1052,7 +1052,7 @@
       "url": "https://apply.refline.ch/486538/0783/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:09.863Z",
+      "crawledAt": "2026-12-03T21:15:01.742Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1103,7 +1103,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:09.863Z",
+      "validThrough": "2027-01-02T21:15:01.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1138,7 +1138,7 @@
       "url": "https://apply.refline.ch/486538/0730/pub/8/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:09.378Z",
+      "crawledAt": "2026-12-03T21:15:01.292Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1201,7 +1201,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:09.378Z",
+      "validThrough": "2027-01-02T21:15:01.292Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1236,7 +1236,7 @@
       "url": "https://apply.refline.ch/486538/0912/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:08.896Z",
+      "crawledAt": "2026-12-03T21:15:00.843Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1285,7 +1285,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:18:08.896Z",
+      "validThrough": "2027-02-18T21:15:00.843Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1320,7 +1320,7 @@
       "url": "https://apply.refline.ch/486538/0616/pub/11/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:08.411Z",
+      "crawledAt": "2026-12-03T21:15:00.390Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1372,7 +1372,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-hf-fh-im-flex-pool-spital-limmattal-ch",
           "dipl-pflegefachperson-hf-o-fh-pflegezentrum-spital-limmattal-schlieren",
           "dipl-pflegefachperson-hf-oder-fh-pflegezentrum-spital-limmattal-ch",
           "dipl-centro-di-assistenza-professionale-hf-o-fh-spital-limmattal-schlieren",
@@ -1391,7 +1390,8 @@
           "infirmiere-diplomee-hf-fh-spital-limmattal-schlieren",
           "dipl-pflegefachperson-hf-o-fh-pflegezentrum-spital-limmattal-schlieren-aw7zuz",
           "dipl-pflegefachperson-hf-o-fh-pflegezentrum-spital-limmattal-schlieren-f5xdl5",
-          "dipl-infermiera-hf-fh-nella-piscina-flex-spital-limmattal-schlieren"
+          "dipl-infermiera-hf-fh-nella-piscina-flex-spital-limmattal-schlieren",
+          "dipl-pflegefachperson-hf-fh-im-flex-pool-spital-limmattal-ch"
         ],
         "en": [
           "dipl-pflegefachperson-hf-oder-fh-pflegezentrum-spital-limmattal-ch"
@@ -1417,7 +1417,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:08.411Z",
+      "validThrough": "2027-01-02T21:15:00.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1452,7 +1452,7 @@
       "url": "https://apply.refline.ch/486538/0904/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:07.924Z",
+      "crawledAt": "2026-12-03T21:14:59.941Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1501,7 +1501,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:18:07.924Z",
+      "validThrough": "2027-02-15T21:14:59.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1536,7 +1536,7 @@
       "url": "https://apply.refline.ch/486538/0905/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:07.438Z",
+      "crawledAt": "2026-12-03T21:14:59.492Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1585,7 +1585,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:18:07.438Z",
+      "validThrough": "2027-02-15T21:14:59.492Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1620,7 +1620,7 @@
       "url": "https://apply.refline.ch/486538/0824/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:06.941Z",
+      "crawledAt": "2026-12-03T21:14:59.044Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1663,7 +1663,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:06.941Z",
+      "validThrough": "2027-01-02T21:14:59.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1698,7 +1698,7 @@
       "url": "https://apply.refline.ch/486538/0856/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:06.457Z",
+      "crawledAt": "2026-12-03T21:14:58.584Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1752,7 +1752,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:06.457Z",
+      "validThrough": "2027-01-02T21:14:58.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1786,7 +1786,7 @@
       "url": "https://apply.refline.ch/486538/0901/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:05.968Z",
+      "crawledAt": "2026-12-03T21:14:58.134Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1840,7 +1840,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:18:05.968Z",
+      "validThrough": "2027-02-03T21:14:58.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1875,7 +1875,7 @@
       "url": "https://apply.refline.ch/486538/0900/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:05.483Z",
+      "crawledAt": "2026-12-03T21:14:57.687Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1927,7 +1927,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:18:05.483Z",
+      "validThrough": "2027-02-02T21:14:57.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1962,7 +1962,7 @@
       "url": "https://apply.refline.ch/486538/0307/pub/6/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:04.998Z",
+      "crawledAt": "2026-12-03T21:14:57.237Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2011,7 +2011,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:04.998Z",
+      "validThrough": "2027-01-02T21:14:57.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2046,7 +2046,7 @@
       "url": "https://apply.refline.ch/486538/0897/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:03.846Z",
+      "crawledAt": "2026-12-03T21:14:56.787Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2100,7 +2100,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T09:18:03.846Z",
+      "validThrough": "2027-01-28T21:14:56.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2135,7 +2135,7 @@
       "url": "https://apply.refline.ch/486538/0762/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:03.346Z",
+      "crawledAt": "2026-12-03T21:14:56.338Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2184,7 +2184,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:03.346Z",
+      "validThrough": "2027-01-02T21:14:56.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2219,7 +2219,7 @@
       "url": "https://apply.refline.ch/486538/0895/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:02.858Z",
+      "crawledAt": "2026-12-03T21:14:55.888Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2268,7 +2268,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:18:02.858Z",
+      "validThrough": "2027-01-26T21:14:55.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2303,7 +2303,7 @@
       "url": "https://apply.refline.ch/486538/0894/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:02.374Z",
+      "crawledAt": "2026-12-03T21:14:55.427Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2355,7 +2355,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:18:02.374Z",
+      "validThrough": "2027-01-26T21:14:55.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2390,7 +2390,7 @@
       "url": "https://apply.refline.ch/486538/0888/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:01.886Z",
+      "crawledAt": "2026-12-03T21:14:53.964Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2444,7 +2444,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T09:18:01.886Z",
+      "validThrough": "2027-01-18T21:14:53.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2478,7 +2478,7 @@
       "url": "https://apply.refline.ch/486538/0749/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:01.401Z",
+      "crawledAt": "2026-12-03T21:14:53.514Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2526,7 +2526,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachfrau-mann-gesundheit-cfc-per-eine-medizinische-o-chirurgische-bettenstation-spital-limmattal-schlieren-4132b47e",
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-5d04f9e1",
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital",
           "operatrice-operatore-sociosanitario-afc-per-un-reparto-di-degenza-medica-o-chirurgica-spital-limmattal-schlieren",
@@ -2545,7 +2544,8 @@
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-19430d90",
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-7b44558d",
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-1e7ac960",
-          "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-e0ebf562"
+          "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-e0ebf562",
+          "fachfrau-mann-gesundheit-cfc-per-eine-medizinische-o-chirurgische-bettenstation-spital-limmattal-schlieren-4132b47e"
         ],
         "en": [
           "healthcare-specialist-efz-for-a-medical-or-surgical-inpatient-ward-spital-limmattal-schlieren",
@@ -2577,7 +2577,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:01.401Z",
+      "validThrough": "2027-01-02T21:14:53.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2612,7 +2612,7 @@
       "url": "https://apply.refline.ch/486538/0711/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:00.911Z",
+      "crawledAt": "2026-12-03T21:14:53.067Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2661,7 +2661,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:18:00.911Z",
+      "validThrough": "2027-01-02T21:14:53.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2696,7 +2696,7 @@
       "url": "https://apply.refline.ch/486538/0887/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:18:00.423Z",
+      "crawledAt": "2026-12-03T21:14:52.619Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2763,7 +2763,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-08T09:18:00.423Z",
+      "validThrough": "2027-01-07T21:14:52.619Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2798,7 +2798,7 @@
       "url": "https://apply.refline.ch/486538/0883/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:59.934Z",
+      "crawledAt": "2026-12-03T21:14:52.164Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2847,7 +2847,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:17:59.934Z",
+      "validThrough": "2027-01-06T21:14:52.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2882,7 +2882,7 @@
       "url": "https://apply.refline.ch/486538/0882/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:59.449Z",
+      "crawledAt": "2026-12-03T21:14:51.715Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2931,7 +2931,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:17:59.449Z",
+      "validThrough": "2027-01-06T21:14:51.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2966,7 +2966,7 @@
       "url": "https://apply.refline.ch/486538/0886/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:58.964Z",
+      "crawledAt": "2026-12-03T21:14:51.266Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3015,7 +3015,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:17:58.964Z",
+      "validThrough": "2027-01-06T21:14:51.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3050,7 +3050,7 @@
       "url": "https://apply.refline.ch/486538/0885/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:58.478Z",
+      "crawledAt": "2026-12-03T21:14:50.815Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3099,7 +3099,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:17:58.478Z",
+      "validThrough": "2027-01-06T21:14:50.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3134,7 +3134,7 @@
       "url": "https://apply.refline.ch/486538/0884/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:57.980Z",
+      "crawledAt": "2026-12-03T21:14:50.365Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3183,7 +3183,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:17:57.980Z",
+      "validThrough": "2027-01-06T21:14:50.365Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3217,7 +3217,7 @@
       "url": "https://apply.refline.ch/486538/0868/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:57.479Z",
+      "crawledAt": "2026-12-03T21:14:49.916Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3266,7 +3266,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:57.479Z",
+      "validThrough": "2027-01-02T21:14:49.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3301,7 +3301,7 @@
       "url": "https://apply.refline.ch/486538/0860/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:56.987Z",
+      "crawledAt": "2026-12-03T21:14:49.467Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3353,7 +3353,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:56.987Z",
+      "validThrough": "2027-01-02T21:14:49.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3388,7 +3388,7 @@
       "url": "https://apply.refline.ch/486538/0859/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:56.493Z",
+      "crawledAt": "2026-12-03T21:14:49.020Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3455,7 +3455,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:56.493Z",
+      "validThrough": "2027-01-02T21:14:49.020Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3490,7 +3490,7 @@
       "url": "https://apply.refline.ch/486538/0854/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:56.001Z",
+      "crawledAt": "2026-12-03T21:14:48.571Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3571,7 +3571,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:56.001Z",
+      "validThrough": "2027-01-02T21:14:48.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3605,7 +3605,7 @@
       "url": "https://apply.refline.ch/486538/0851/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:55.515Z",
+      "crawledAt": "2026-12-03T21:14:48.124Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3654,7 +3654,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:55.515Z",
+      "validThrough": "2027-01-02T21:14:48.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3689,7 +3689,7 @@
       "url": "https://apply.refline.ch/486538/0853/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:55.020Z",
+      "crawledAt": "2026-12-03T21:14:47.674Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3741,7 +3741,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:55.020Z",
+      "validThrough": "2027-01-02T21:14:47.674Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3775,7 +3775,7 @@
       "url": "https://apply.refline.ch/486538/0708/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:53.766Z",
+      "crawledAt": "2026-12-03T21:14:47.226Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3831,7 +3831,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:53.766Z",
+      "validThrough": "2027-01-02T21:14:47.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3866,7 +3866,7 @@
       "url": "https://apply.refline.ch/486538/0803/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:53.282Z",
+      "crawledAt": "2026-12-03T21:14:46.777Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3918,7 +3918,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:53.282Z",
+      "validThrough": "2027-01-02T21:14:46.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3953,7 +3953,7 @@
       "url": "https://apply.refline.ch/486538/0694/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:52.794Z",
+      "crawledAt": "2026-12-03T21:14:46.329Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4009,7 +4009,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:52.794Z",
+      "validThrough": "2027-01-02T21:14:46.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4044,7 +4044,7 @@
       "url": "https://apply.refline.ch/486538/0835/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:52.309Z",
+      "crawledAt": "2026-12-03T21:14:45.881Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4118,7 +4118,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:52.309Z",
+      "validThrough": "2027-01-02T21:14:45.881Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4153,7 +4153,7 @@
       "url": "https://apply.refline.ch/486538/0836/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:51.826Z",
+      "crawledAt": "2026-12-03T21:14:45.433Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4206,7 +4206,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:51.826Z",
+      "validThrough": "2027-01-02T21:14:45.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4240,7 +4240,7 @@
       "url": "https://apply.refline.ch/486538/0819/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:51.341Z",
+      "crawledAt": "2026-12-03T21:14:44.983Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4293,7 +4293,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:51.341Z",
+      "validThrough": "2027-01-02T21:14:44.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4328,7 +4328,7 @@
       "url": "https://apply.refline.ch/486538/0410/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:50.851Z",
+      "crawledAt": "2026-12-03T21:14:43.724Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4384,7 +4384,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:50.851Z",
+      "validThrough": "2027-01-02T21:14:43.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4419,7 +4419,7 @@
       "url": "https://apply.refline.ch/486538/0831/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:50.364Z",
+      "crawledAt": "2026-12-03T21:14:43.269Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4471,7 +4471,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:50.364Z",
+      "validThrough": "2027-01-02T21:14:43.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4506,7 +4506,7 @@
       "url": "https://apply.refline.ch/486538/0738/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:49.871Z",
+      "crawledAt": "2026-12-03T21:14:42.818Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4572,7 +4572,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:49.871Z",
+      "validThrough": "2027-01-02T21:14:42.818Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4607,7 +4607,7 @@
       "url": "https://apply.refline.ch/486538/0710/pub/4/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:49.381Z",
+      "crawledAt": "2026-12-03T21:14:42.366Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4656,7 +4656,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:49.381Z",
+      "validThrough": "2027-01-02T21:14:42.366Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4691,7 +4691,7 @@
       "url": "https://apply.refline.ch/486538/0624/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:48.898Z",
+      "crawledAt": "2026-12-03T21:14:41.916Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4749,7 +4749,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:48.898Z",
+      "validThrough": "2027-01-02T21:14:41.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4783,7 +4783,7 @@
       "url": "https://apply.refline.ch/486538/0748/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:48.412Z",
+      "crawledAt": "2026-12-03T21:14:41.459Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4861,7 +4861,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:48.412Z",
+      "validThrough": "2027-01-02T21:14:41.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4896,7 +4896,7 @@
       "url": "https://apply.refline.ch/486538/0552/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:47.921Z",
+      "crawledAt": "2026-12-03T21:14:40.995Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4961,7 +4961,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:47.921Z",
+      "validThrough": "2027-01-02T21:14:40.995Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4996,7 +4996,7 @@
       "url": "https://apply.refline.ch/486538/0665/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:47.436Z",
+      "crawledAt": "2026-12-03T21:14:40.542Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5060,7 +5060,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:47.436Z",
+      "validThrough": "2027-01-02T21:14:40.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5095,7 +5095,7 @@
       "url": "https://apply.refline.ch/486538/0551/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:46.948Z",
+      "crawledAt": "2026-12-03T21:14:40.090Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5159,7 +5159,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:46.948Z",
+      "validThrough": "2027-01-02T21:14:40.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5194,7 +5194,7 @@
       "url": "https://apply.refline.ch/486538/0550/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:46.459Z",
+      "crawledAt": "2026-12-03T21:14:39.638Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5259,7 +5259,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:46.459Z",
+      "validThrough": "2027-01-02T21:14:39.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5294,7 +5294,7 @@
       "url": "https://apply.refline.ch/486538/0549/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:45.967Z",
+      "crawledAt": "2026-12-03T21:14:39.187Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5385,7 +5385,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:45.967Z",
+      "validThrough": "2027-01-02T21:14:39.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5420,7 +5420,7 @@
       "url": "https://apply.refline.ch/486538/0492/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:45.482Z",
+      "crawledAt": "2026-12-03T21:14:38.729Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5483,7 +5483,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:45.482Z",
+      "validThrough": "2027-01-02T21:14:38.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5518,7 +5518,7 @@
       "url": "https://apply.refline.ch/486538/0484/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:43.783Z",
+      "crawledAt": "2026-12-03T21:14:38.250Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5581,7 +5581,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:43.783Z",
+      "validThrough": "2027-01-02T21:14:38.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5670,7 +5670,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T14:49:43.064Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "spital-limmattal-7c2f69f792da",
@@ -5756,282 +5756,6 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T14:49:31.324Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
-    },
-    {
-      "id": "spital-limmattal-82025db6002c",
-      "slug": "collaboratore-trice-del-centro-diurno-e-dell-attivazione-lunedi-giovedi-a-tempo-determinato-per-6-mesi-50-60-spital-limmattal-597cb7379d",
-      "slugByLocale": {
-        "it": "collaboratore-trice-del-centro-diurno-e-dell-attivazione-lunedi-giovedi-a-tempo-determinato-per-6-mesi-50-60-spital-limmattal-597cb7379d",
-        "en": "staff-member-day-center-activities-monday-thursday-fixed-term-for-6-months-50-60-spital-limmattal-schlieren",
-        "de": "mitarbeiter-in-tageszentrum-aktivierung-montag-donnerstag-befristet-fur-6-monate-50-60",
-        "fr": "collaborateur-trice-du-centre-de-jour-activation-lundi-jeudi-en-contrat-a-duree-determinee-de-6-mois-50-60-spital"
-      },
-      "company": "Spital Limmattal",
-      "companyKey": "spital-limmattal",
-      "companyDomain": "spital-limmattal.ch",
-      "title": "Mitarbeiter/in Tageszentrum & Aktivierung (Montag – Donnerstag) befristet für 6 Monate 50 - 60%",
-      "titleByLocale": {
-        "it": "Collaboratore/trice del centro diurno e dell'attivazione (lunedì – giovedì) a tempo determinato per 6 mesi 50 - 60%",
-        "en": "Staff Member Day Center & Activities (Monday – Thursday) fixed-term for 6 months 50 - 60%",
-        "de": "Mitarbeiter/in Tageszentrum & Aktivierung (Montag – Donnerstag) befristet für 6 Monate 50 - 60%",
-        "fr": "Collaborateur/trice du centre de jour & activation (lundi – jeudi) en contrat à durée déterminée de 6 mois 50 - 60%"
-      },
-      "description": "Nach Vereinbarung\nWir betreuen unsere Bewohnenden und ihre Angehörigen mit Fachkompetenz und viel menschlichem Engagement in oftmals komplexen Situationen. Die Behandlung, Pflege und Betreuung in hoher Qualität erfordern daher spezifische Kenntnisse im Bereich Geriatrie sowie individuell angepasste Unterstützung in gesundheitlichen, sozialen oder seelischen Belangen.\nDarum arbeitet unser multiprofessionelles Team eng zusammen. Es besteht aus Ärzt:innen, Pflegefachpersonen, einer Sozialarbeiterin, Aktivierungsfachpersonen, Therapeut:innen sowie Seelsorgenden.\nDirektbewerbungen werden bevorzugt, externe Stellenvermittlungsbüros werden nicht berücksichtigt.\nHier engagieren Sie sich\n• in individuellen, oft niederschwelligen angepassten Gruppen- und Einzelangeboten\n• in der selbstständigen Planung, Organisation und Durchführung von abwechslungsreichen Aktivierungs-, Beschäftigungs- und Alltagsgestaltungen\n• im Fördern der Ressourcen\n• in der Mitgestaltung der aktiven Lebenssituation, Interaktion und Beziehungsgestaltung\n• in leicht pflegerischen und hauswirtschaftlichen Verrichtungen\nSie\n• verfügen über eine abgeschlossene Ausbildung als Fachperson Betreuung oder Aktivierungsfachperson\n• arbeiten engagiert mit Professionalität und hoher Wertschätzung\n• haben ein vielseitiges handwerkliches, hauswirtschaftliches und kognitives Können in der Aktivierungs- und Alltagsgestaltung\n• handeln initiativ und haben ein hohes Verantwortungsbewusstsein\n• sind ein unkompliziertes, flexibles und humorvolles Teammitglied\nIhr neuer Arbeitsort\nUnsere Top-Lage (Limmattalbahn, 4 S-Bahnen, 1 Buslinie in unmittelbarer Nähe) wird durch das LIMMI-Mobilitätskonzept ergänzt:\n• vergünstigte Mitarbeitenden-Parkplätze\n• Motorradparkplätze, abschliessbare Veloparkplätze\n• Wir bieten mit dem ZVV-Bonus Pass / Z-Bonus Pass ein attraktives ÖV-Abonnement für Mitarbeitende an\ns'LIMMI: Ihr Partner fürs Leben\nAls grösstes Pflegezentrum im Westen von Zürich bieten wir ein stationäres Zuhause für 126 betreuungs- und pflegebedürftige Menschen. Unser umfassendes und interprofessionelles Angebot beinhaltet die Langzeitpflege, Rehabilitation, Begleitung von demenzkranken Menschen sowie ein Tageszentrum. Dank der direkten Anbindung an das Akutspital Limmattal ist die medizinische Betreuung rund um die Uhr gewährleistet. Das Pflegezentrum Spital Limmattal befindet sich in unmittelbarer Stadtnähe von Zürich, nur drei S-Bahn-Stationen vom Hauptbahnhof entfernt.",
-      "descriptionByLocale": {
-        "it": "Accordo\nCi occupiamo dei nostri residenti e dei loro parenti con esperienza e un sacco di impegno umano in situazioni spesso complesse. Il trattamento, la cura e la cura in alta qualità richiedono quindi conoscenze specifiche nel campo della geriatria, nonché il supporto adattato individualmente in materia di salute, sociale o mentale.\nEcco perché il nostro team multi-professionale lavora a stretto contatto. Si compone di medici:donne, infermieri, un assistente sociale, specialisti di attivazione, terapista:donne e operatori pastorali.\nLe domande dirette sono preferite, gli uffici di reclutamento esterni non sono considerati.\nQui si impegnano\n• in individuale, spesso a bassa soglia gruppo adattato e offerte individuali\n• nella pianificazione indipendente, organizzazione e attuazione di varie disposizioni di attivazione, occupazione e vita quotidiana\n• Promozione delle risorse\n• nella co-creazione della situazione di vita attiva, interazione e formazione dei rapporti\n• Servizi in allattamento e domestici\nVedi anche:\n• hanno completato la formazione come supervisore professionale o specialista di attivazione\n• lavoro impegnato con professionalità e grande apprezzamento\n• hanno un'artigianato versatile, la pulizia e le competenze cognitive nell'attivazione e nel design quotidiano\n• agire proattivamente e avere un alto senso di responsabilità\n• sono un membro del team semplice, flessibile e divertente\nIl tuo nuovo posto di lavoro\nLa nostra posizione top (Limmattalbahn, 4 S-Bahn, 1 linea bus nelle immediate vicinanze) è completata dal concetto di mobilità LIMMI:\n• Parcheggio ridotto dei dipendenti\n• Parcheggio moto, parcheggio biciclette chiuso\n• Con ZVV Bonus Pass / Z-Bonus Pass offriamo un attraente abbonamento di trasporto pubblico per i dipendenti\ns'LIMMI: Il tuo partner per la vita\nCome il più grande centro di assistenza a Zurigo occidentale, offriamo una casa stazionaria per 126 persone bisognose di cure. La nostra offerta completa e interprofessionale comprende cure a lungo termine, riabilitazione, supporto per le persone con demenza e un centro diurno. Grazie al collegamento diretto con l'ospedale Limmattal Acute, l'assistenza medica è garantita tutto il giorno. Il Care Centre Spital Limmattal si trova nelle immediate vicinanze di Zurigo, a soli tre stazioni S-Bahn dalla stazione centrale.",
-        "en": "By agreement\nWe look after our residents and their relatives with expertise and a lot of human commitment in often complex situations. The treatment, care and care in high quality therefore require specific knowledge in the field of geriatrics as well as individually adapted support in health, social or mental matters.\nThis is why our multi-professional team works closely together. It consists of doctors:women, nurses, a social worker, activation specialists, therapist:women and pastoral workers.\nDirect applications are preferred, external recruitment offices are not considered.\nHere they engage\n• in individual, often low-threshold adapted group and individual offers\n• in the independent planning, organization and implementation of varied activation, employment and everyday life arrangements\n• Promoting resources\n• in the co-creation of the active life situation, interaction and relationship formation\n• In easily nursing and domestic services\nSize\n• have completed training as a professional supervisor or activation specialist\n• work engaged with professionalism and high appreciation\n• have a versatile craftsmanship, housekeeping and cognitive skills in activation and everyday design\n• act proactively and have a high sense of responsibility\n• are an uncomplicated, flexible and humorous team member\nYour new place of work\nOur top location (Limmattalbahn, 4 S-Bahn, 1 bus line in the immediate vicinity) is complemented by the LIMMI mobility concept:\n• Reduced employee parking\n• Motorcycle parking, lockable bicycle parking\n• With the ZVV Bonus Pass / Z-Bonus Pass we offer an attractive public transport subscription for employees\ns'LIMMI: Your partner for life\nAs the largest care center in western Zurich, we offer a stationary home for 126 people in need of care. Our comprehensive and interprofessional offer includes long-term care, rehabilitation, support for people with dementia and a day centre. Thanks to the direct connection to the Limmattal Acute Hospital, medical care is guaranteed around the clock. The Care Centre Spital Limmattal is located in the immediate vicinity of Zurich, just three S-Bahn stations from the main station.",
-        "de": "Nach Vereinbarung\nWir betreuen unsere Bewohnenden und ihre Angehörigen mit Fachkompetenz und viel menschlichem Engagement in oftmals komplexen Situationen. Die Behandlung, Pflege und Betreuung in hoher Qualität erfordern daher spezifische Kenntnisse im Bereich Geriatrie sowie individuell angepasste Unterstützung in gesundheitlichen, sozialen oder seelischen Belangen.\nDarum arbeitet unser multiprofessionelles Team eng zusammen. Es besteht aus Ärzt:innen, Pflegefachpersonen, einer Sozialarbeiterin, Aktivierungsfachpersonen, Therapeut:innen sowie Seelsorgenden.\nDirektbewerbungen werden bevorzugt, externe Stellenvermittlungsbüros werden nicht berücksichtigt.\nHier engagieren Sie sich\n• in individuellen, oft niederschwelligen angepassten Gruppen- und Einzelangeboten\n• in der selbstständigen Planung, Organisation und Durchführung von abwechslungsreichen Aktivierungs-, Beschäftigungs- und Alltagsgestaltungen\n• im Fördern der Ressourcen\n• in der Mitgestaltung der aktiven Lebenssituation, Interaktion und Beziehungsgestaltung\n• in leicht pflegerischen und hauswirtschaftlichen Verrichtungen\nSie\n• verfügen über eine abgeschlossene Ausbildung als Fachperson Betreuung oder Aktivierungsfachperson\n• arbeiten engagiert mit Professionalität und hoher Wertschätzung\n• haben ein vielseitiges handwerkliches, hauswirtschaftliches und kognitives Können in der Aktivierungs- und Alltagsgestaltung\n• handeln initiativ und haben ein hohes Verantwortungsbewusstsein\n• sind ein unkompliziertes, flexibles und humorvolles Teammitglied\nIhr neuer Arbeitsort\nUnsere Top-Lage (Limmattalbahn, 4 S-Bahnen, 1 Buslinie in unmittelbarer Nähe) wird durch das LIMMI-Mobilitätskonzept ergänzt:\n• vergünstigte Mitarbeitenden-Parkplätze\n• Motorradparkplätze, abschliessbare Veloparkplätze\n• Wir bieten mit dem ZVV-Bonus Pass / Z-Bonus Pass ein attraktives ÖV-Abonnement für Mitarbeitende an\ns'LIMMI: Ihr Partner fürs Leben\nAls grösstes Pflegezentrum im Westen von Zürich bieten wir ein stationäres Zuhause für 126 betreuungs- und pflegebedürftige Menschen. Unser umfassendes und interprofessionelles Angebot beinhaltet die Langzeitpflege, Rehabilitation, Begleitung von demenzkranken Menschen sowie ein Tageszentrum. Dank der direkten Anbindung an das Akutspital Limmattal ist die medizinische Betreuung rund um die Uhr gewährleistet. Das Pflegezentrum Spital Limmattal befindet sich in unmittelbarer Stadtnähe von Zürich, nur drei S-Bahn-Stationen vom Hauptbahnhof entfernt.",
-        "fr": "Par accord\nNous nous occupons de nos résidents et de leurs proches avec expertise et beaucoup d'engagement humain dans des situations souvent complexes. Le traitement, les soins et les soins de haute qualité nécessitent donc des connaissances spécifiques dans le domaine de la gériatrie ainsi qu'un soutien individuel adapté en matière de santé, sociale ou mentale.\nC'est pourquoi notre équipe multiprofessionnelle travaille en étroite collaboration. Il se compose de médecins : femmes, infirmières, assistante sociale, spécialistes de l'activation, thérapeute : femmes et travailleurs pastoraux.\nLes candidatures directes sont privilégiées, les bureaux de recrutement externes ne sont pas pris en considération.\nIci ils s'engagent\n• dans des offres individuelles, souvent adaptées à un bas seuil\n• dans la planification, l'organisation et la mise en œuvre indépendantes de divers arrangements d'activation, d'emploi et de vie quotidienne\n• Promotion des ressources\n• dans la co-création de la situation de vie active, de l'interaction et de la formation de relations\n• En soins infirmiers et en services domestiques\nTaille\n• avoir suivi une formation de superviseur professionnel ou de spécialiste de l'activation\n• travail engagé avec professionnalisme et haute appréciation\n• posséder un savoir-faire polyvalent en artisanat, ménagère et cognitive en activation et conception quotidienne\n• agir de manière proactive et avoir un haut sens des responsabilités\n• sont un membre d'équipe simple, flexible et humoristique\nVotre nouveau lieu de travail\nNotre top emplacement (Limmattalbahn, 4 S-Bahn, 1 ligne de bus dans les environs immédiats) est complété par le concept de mobilité LIMMI:\n• Stationnement réduit des employés\n• Parking moto, parking vélo verrouillable\n• Avec le ZVV Bonus Pass / Z-Bonus Pass nous offrons un abonnement de transport public attrayant pour les employés\ns'LIMMI: Votre partenaire pour la vie\nEn tant que plus grand centre de soins dans l'ouest de Zurich, nous offrons une maison fixe pour 126 personnes ayant besoin de soins. Notre offre complète et interprofessionnelle comprend des soins de longue durée, la réadaptation, le soutien aux personnes atteintes de démence et un centre de jour. Grâce à la connexion directe avec l'hôpital aigu de Limmattal, les soins médicaux sont garantis 24 heures sur 24. Le centre de soins Spital Limmattal est situé à proximité immédiate de Zurich, à seulement trois stations de S-Bahn de la station principale."
-      },
-      "needsRetranslation": false,
-      "location": "Schlieren",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/486538/0893/pub/3/index.html",
-      "source": "Spital Limmattal Dedicated Parser (Refline)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:15:39.644Z",
-      "addressLocality": "Schlieren",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8952",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-21T11:23:52.577277+00:00",
-      "postedDate": "2026-10-21T11:23:52.577277+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/486538/0893/pub/3/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "pensumMin": 50,
-      "pensumMax": 60,
-      "pensum": "50 - 60%",
-      "previousSlugs": [
-        "mitarbeiter-in-tageszentrum-aktivierung-montag-donnerstag-befristet-fur-6-monate-50-60",
-        "collaboratore-trice-del-centro-diurno-e-dell-attivazione-lunedi-giovedi-a-tempo-determinato-per-6-mesi-50-60-spital",
-        "collaboratore-trice-centro-diurno-attivita-lunedi-giovedi-a-tempo-determinato-per-6-mesi-50-60-spital-limmattal",
-        "collaboratore-trice-tageszentrum-aktivierung-montag-donnerstag-befristet-per-6-monate-50-60-spital-limmattal-schlieren",
-        "collaboratore-trice-del-centro-diurno-e-dell-attivazione-lunedi-giovedi-a-tempo-determinato-per-6-mesi-50-60-spital-limmattal-6cdf2effd4",
-        "day-centre-activation-staff-member-monday-thursday-fixed-term-for-6-months-50-60-spital-limmattal-schlieren",
-        "collaborateur-trice-du-centre-de-jour-activation-lundi-jeudi-a-duree-determinee-pour-6-mois-50-60-spital-limmattal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-tageszentrum-aktivierung-montag-donnerstag-befristet-fur-6-monate-50-60",
-          "collaboratore-trice-del-centro-diurno-e-dell-attivazione-lunedi-giovedi-a-tempo-determinato-per-6-mesi-50-60-spital",
-          "collaboratore-trice-centro-diurno-attivita-lunedi-giovedi-a-tempo-determinato-per-6-mesi-50-60-spital-limmattal",
-          "collaboratore-trice-tageszentrum-aktivierung-montag-donnerstag-befristet-per-6-monate-50-60-spital-limmattal-schlieren",
-          "collaboratore-trice-del-centro-diurno-e-dell-attivazione-lunedi-giovedi-a-tempo-determinato-per-6-mesi-50-60-spital-limmattal-6cdf2effd4"
-        ],
-        "en": [
-          "mitarbeiter-in-tageszentrum-aktivierung-montag-donnerstag-befristet-fur-6-monate-50-60",
-          "day-centre-activation-staff-member-monday-thursday-fixed-term-for-6-months-50-60-spital-limmattal-schlieren"
-        ],
-        "fr": [
-          "mitarbeiter-in-tageszentrum-aktivierung-montag-donnerstag-befristet-fur-6-monate-50-60",
-          "collaborateur-trice-du-centre-de-jour-activation-lundi-jeudi-a-duree-determinee-pour-6-mois-50-60-spital-limmattal"
-        ]
-      },
-      "firstSeenAt": "2026-10-23T09:16:08.338Z",
-      "salaryMin": 54900,
-      "salaryMax": 76800,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 54900,
-          "maxValue": 76800,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Schlieren",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:15:39.644Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
-    },
-    {
-      "id": "spital-limmattal-6f47ec5b6c50",
-      "slug": "specialista-di-farmacia-afc-dispensazione-di-medicamenti-60-100-spital-limmattal-schlieren",
-      "slugByLocale": {
-        "it": "specialista-di-farmacia-afc-dispensazione-di-medicamenti-60-100-spital-limmattal-schlieren",
-        "en": "specialist-pharmacy-efz-medication-delivery-60-100-spital-limmattal-schlieren",
-        "de": "fachperson-apotheke-efz-medikamentenabgabe-60-100-spital-limmattal-ch",
-        "fr": "pharmacie-specialisee-efz-livraison-de-medicaments-60-100-spital-limmattal-schlieren"
-      },
-      "company": "Spital Limmattal",
-      "companyKey": "spital-limmattal",
-      "companyDomain": "spital-limmattal.ch",
-      "title": "Fachperson Apotheke EFZ – Medikamentenabgabe, 60–100 %",
-      "titleByLocale": {
-        "it": "Specialista in farmacia AFC – Erogazione di farmaci, 60–100%",
-        "en": "Specialist Pharmacy EFZ – medication delivery, 60-100%",
-        "de": "Fachperson Apotheke EFZ – Medikamentenabgabe, 60–100 %",
-        "fr": "Pharmacie spécialisée EFZ – livraison de médicaments, 60-100%"
-      },
-      "description": "Ab April 2027 oder nach Vereinbarung | Kein Wochenenddienst\nWir erweitern unsere interne Medikamentenabgabestelle für ambulante und austretende Patientinnen und Patienten. Als zentraler Pfeiler im Spital Limmattal und im Pflegezentrum sorgen wir für eine wirksame, sichere und ökonomische Medikation – von der Selektion der Arzneimittel und der Distribution im Haus über den Richt- und Applikationsprozess auf den Stationen bis zum Spitalaustritt. Zur Verstärkung unseres eingespielten Teams suchen wir eine engagierte, kommunikative Persönlichkeit mit Freude an der Patientenberatung.\nDirektbewerbungen werden bevorzugt, externe Stellenvermittlungsbüros werden nicht prioritär behandelt.\nHier engagieren Sie sich\n• Versorgung und fachkundige Beratung ambulanter sowie austretender Patientinnen und Patienten in unserer Medikamentenabgabe\n• Bewirtschaften und Pflege des Arzneimittellagers in der Abgabestelle\n• Kompetente Ansprechperson für Anfragen der Ärzteschaft und der Pflegefachpersonen\n• Entwerfen und Aktualisieren von Arbeitsanweisungen und Mitgestalten des erweiterten Bereichs\nSie\n• Abgeschlossene Ausbildung als Fachperson Apotheke EFZ (ehem. Pharma-Assistent/in EFZ)\n• Idealerweise Berufserfahrung in der Offizin- oder Spitalpharmazie\n• Selbständige, strukturierte und exakte Arbeitsweise – auch wenn es einmal hektisch wird\n• Sehr gute IT-Kenntnisse und Interesse an der interdisziplinären Zusammenarbeit\nIhr neuer Arbeitsort\nUnsere Top-Lage (Limmattalbahn, 4 S-Bahnen, 1 Buslinie in unmittelbarer Nähe) wird durch das LIMMI-Mobilitätskonzept ergänzt:\n• vergünstigte Mitarbeitenden-Parkplätze\n• Motorradparkplätze, abschliessbare Veloparkplätze\n• Wir bieten mit dem ZVV-Bonus Pass / Z-Bonus Pass ein attraktives ÖV-Abonnement für Mitarbeitende an\ns'LIMMI: Ihr Partner fürs Leben\nAls bedeutender Gesundheitspartner mit umfassendem Ausbildungsauftrag übernimmt der Spitalverband Limmattal die erweiterte medizinische Grundversorgung von über 100’000 Patientinnen und Patienten jährlich, in allen Lebensphasen. Das LIMMI ist breit spezialisiert und bietet eine qualitativ hochstehende medizinische Versorgung sowie vertieftes Expertenwissen in zahlreichen chirurgischen, medizinischen und pflegerischen Fach- und Spezialdisziplinen. Der Spitalverband verfügt über 188 Betten im Akutbereich, 126 Betten in der Langzeitpflege, einen spitalgebundenen Rettungsdienst sowie neun Operationssäle und acht Intensivpflegeplätze. Mehr als 1’700 Mitarbeitende aus 58 Nationen erbringen täglich ausgezeichnete und vielfältige Leistungen.",
-      "descriptionByLocale": {
-        "it": "Da aprile 2027 o su appuntamento | Nessun servizio week-end\nStiamo espandendo il nostro ufficio di somministrazione di farmaci interni per pazienti estranei e usciti. Come pilastro centrale nell'ospedale Limmattal e nel centro di assistenza, garantiamo farmaci efficaci, sicuri ed economici – dalla selezione dei farmaci e dalla distribuzione in-house attraverso il processo direzionale e di applicazione sulle stazioni all'uscita dell'ospedale. Per rafforzare il nostro team consolidato, stiamo cercando una personalità impegnata e comunicativa con piacere nella consulenza paziente.\nLe domande dirette sono preferite, gli uffici di reclutamento esterni non sono trattati come una priorità.\nQui si impegnano\n• Assistenza e consulenza esperta di pazienti estranei e uscenti nella nostra consegna di farmaci\n• Gestione e manutenzione del magazzino farmaceutico al punto di consegna\n• Persona di contatto competente per le indagini mediche e di cura\n• Progettazione e aggiornamento delle istruzioni di lavoro e contribuire a modellare l'area estesa\nVedi anche:\n• Formazione completa come specialista Farmacia EFZ (ex Assistente Farmaco)\n• Idealmente, esperienza professionale in farmacia ufficiale o ospedaliera\n• Metodo di lavoro indipendente, strutturato ed esatto – anche se diventa frenetico\n• Conoscenza e interesse IT molto buoni nella cooperazione interdisciplinare\nIl tuo nuovo posto di lavoro\nLa nostra posizione top (Limmattalbahn, 4 S-Bahn, 1 linea bus nelle immediate vicinanze) è completata dal concetto di mobilità LIMMI:\n• Parcheggio ridotto dei dipendenti\n• Parcheggio moto, parcheggio biciclette chiuso\n• Con ZVV Bonus Pass / Z-Bonus Pass offriamo un attraente abbonamento di trasporto pubblico per i dipendenti\ns'LIMMI: Il tuo partner per la vita\nCome importante partner sanitario con un mandato di formazione completo, l'Associazione Ospedale Limmattal assume l'assistenza medica di base estesa di oltre 100.000 pazienti all'anno, in tutte le fasi della vita. Il LIMMI è ampiamente specializzato e offre cure mediche di alta qualità, nonché una conoscenza approfondita di esperti in numerose discipline chirurgiche, mediche e infermieristiche e specialistiche. L'associazione ospedaliera ha 188 posti letto nel settore della cura acuta, 126 posti letto in assistenza a lungo termine, un servizio di emergenza ospedaliero e nove sale operatorie e otto strutture di assistenza intensiva. Più di 1.700 dipendenti da 58 nazioni forniscono servizi eccellenti e diversificati ogni giorno.",
-        "en": "From April 2027 or by appointment | No weekend service\nWe are expanding our internal medication delivery office for outpatient and exiting patients. As a central pillar in the hospital Limmattal and in the care center, we ensure effective, safe and economical medication – from the selection of medicines and the distribution in-house via the directional and application process on the stations to the hospital exit. To strengthen our well-established team, we are looking for a committed, communicative personality with pleasure in patient counselling.\nDirect applications are preferred, external recruitment offices are not treated as a priority.\nHere they engage\n• Care and expert advice of outpatient and outgoing patients in our medication delivery\n• Management and maintenance of the pharmaceutical warehouse at the delivery point\n• Competent contact person for medical and nursing inquiries\n• Designing and updating work instructions and helping to shape the extended area\nSize\n• Completed training as a specialist Pharmacy EFZ (former Pharma Assistant)\n• Ideally, professional experience in official or hospital pharmacy\n• Independent, structured and exact working method – even if it gets hectic\n• Very good IT knowledge and interest in interdisciplinary cooperation\nYour new place of work\nOur top location (Limmattalbahn, 4 S-Bahn, 1 bus line in the immediate vicinity) is complemented by the LIMMI mobility concept:\n• Reduced employee parking\n• Motorcycle parking, lockable bicycle parking\n• With the ZVV Bonus Pass / Z-Bonus Pass we offer an attractive public transport subscription for employees\ns'LIMMI: Your partner for life\nAs an important health partner with a comprehensive training mandate, the Hospital Association Limmattal takes over the extended basic medical care of more than 100,000 patients annually, in all phases of life. The LIMMI is broadly specialized and offers high-quality medical care as well as in-depth expert knowledge in numerous surgical, medical and nursing specialist and specialist disciplines. The hospital association has 188 beds in the acute care sector, 126 beds in long-term care, a hospital-bound emergency service as well as nine operating rooms and eight intensive care facilities. More than 1,700 employees from 58 nations provide excellent and diverse services every day.",
-        "de": "Ab April 2027 oder nach Vereinbarung | Kein Wochenenddienst\nWir erweitern unsere interne Medikamentenabgabestelle für ambulante und austretende Patientinnen und Patienten. Als zentraler Pfeiler im Spital Limmattal und im Pflegezentrum sorgen wir für eine wirksame, sichere und ökonomische Medikation – von der Selektion der Arzneimittel und der Distribution im Haus über den Richt- und Applikationsprozess auf den Stationen bis zum Spitalaustritt. Zur Verstärkung unseres eingespielten Teams suchen wir eine engagierte, kommunikative Persönlichkeit mit Freude an der Patientenberatung.\nDirektbewerbungen werden bevorzugt, externe Stellenvermittlungsbüros werden nicht prioritär behandelt.\nHier engagieren Sie sich\n• Versorgung und fachkundige Beratung ambulanter sowie austretender Patientinnen und Patienten in unserer Medikamentenabgabe\n• Bewirtschaften und Pflege des Arzneimittellagers in der Abgabestelle\n• Kompetente Ansprechperson für Anfragen der Ärzteschaft und der Pflegefachpersonen\n• Entwerfen und Aktualisieren von Arbeitsanweisungen und Mitgestalten des erweiterten Bereichs\nSie\n• Abgeschlossene Ausbildung als Fachperson Apotheke EFZ (ehem. Pharma-Assistent/in EFZ)\n• Idealerweise Berufserfahrung in der Offizin- oder Spitalpharmazie\n• Selbständige, strukturierte und exakte Arbeitsweise – auch wenn es einmal hektisch wird\n• Sehr gute IT-Kenntnisse und Interesse an der interdisziplinären Zusammenarbeit\nIhr neuer Arbeitsort\nUnsere Top-Lage (Limmattalbahn, 4 S-Bahnen, 1 Buslinie in unmittelbarer Nähe) wird durch das LIMMI-Mobilitätskonzept ergänzt:\n• vergünstigte Mitarbeitenden-Parkplätze\n• Motorradparkplätze, abschliessbare Veloparkplätze\n• Wir bieten mit dem ZVV-Bonus Pass / Z-Bonus Pass ein attraktives ÖV-Abonnement für Mitarbeitende an\ns'LIMMI: Ihr Partner fürs Leben\nAls bedeutender Gesundheitspartner mit umfassendem Ausbildungsauftrag übernimmt der Spitalverband Limmattal die erweiterte medizinische Grundversorgung von über 100’000 Patientinnen und Patienten jährlich, in allen Lebensphasen. Das LIMMI ist breit spezialisiert und bietet eine qualitativ hochstehende medizinische Versorgung sowie vertieftes Expertenwissen in zahlreichen chirurgischen, medizinischen und pflegerischen Fach- und Spezialdisziplinen. Der Spitalverband verfügt über 188 Betten im Akutbereich, 126 Betten in der Langzeitpflege, einen spitalgebundenen Rettungsdienst sowie neun Operationssäle und acht Intensivpflegeplätze. Mehr als 1’700 Mitarbeitende aus 58 Nationen erbringen täglich ausgezeichnete und vielfältige Leistungen.",
-        "fr": "A partir d'avril 2027 ou sur rendez-vous\nNous élargissons notre bureau interne de distribution de médicaments aux patients externes et sortants. En tant que pilier central de l'hôpital Limmattal et du centre de soins, nous assurons des médicaments efficaces, sûrs et économiques – de la sélection des médicaments et de la distribution en interne via le processus directionnel et d'application sur les stations à la sortie de l'hôpital. Pour renforcer notre équipe bien établie, nous recherchons une personnalité engagée et communicative avec plaisir dans le conseil aux patients.\nLes candidatures directes sont privilégiées, les bureaux de recrutement externes ne sont pas considérés comme prioritaires.\nIci ils s'engagent\n• Soins et conseils d'experts des patients externes et sortants dans notre distribution de médicaments\n• Gestion et entretien de l'entrepôt pharmaceutique au point de livraison\n• Personne-ressource compétente pour les demandes de renseignements médicaux et infirmiers\n• Conception et mise à jour des instructions de travail et aide à façonner la zone étendue\nTaille\n• Formation complète en pharmacie EFZ (anciennement Assistant Pharma)\n• Idéalement, expérience professionnelle en pharmacie officielle ou hospitalière\n• Méthode de travail indépendante, structurée et exacte – même si elle devient agitée\n• Très bonne connaissance et intérêt pour la coopération interdisciplinaire\nVotre nouveau lieu de travail\nNotre top emplacement (Limmattalbahn, 4 S-Bahn, 1 ligne de bus dans les environs immédiats) est complété par le concept de mobilité LIMMI:\n• Stationnement réduit des employés\n• Parking moto, parking vélo verrouillable\n• Avec le ZVV Bonus Pass / Z-Bonus Pass nous offrons un abonnement de transport public attrayant pour les employés\ns'LIMMI: Votre partenaire pour la vie\nEn tant que partenaire important de la santé ayant un mandat de formation complet, l'Association hospitalière Limmattal prend en charge les soins médicaux de base prolongés de plus de 100 000 patients chaque année, à toutes les phases de la vie. Le LIMMI est largement spécialisé et offre des soins médicaux de haute qualité ainsi que des connaissances spécialisées approfondies dans de nombreuses disciplines spécialisées en chirurgie, médecine et soins infirmiers. L'association hospitalière compte 188 lits dans le secteur des soins actifs, 126 lits dans les soins de longue durée, un service d'urgence en milieu hospitalier ainsi que neuf salles d'opération et huit centres de soins intensifs. Plus de 1 700 employés de 58 pays offrent chaque jour des services excellents et diversifiés."
-      },
-      "needsRetranslation": false,
-      "location": "Schlieren",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/486538/0907/pub/1/index.html",
-      "source": "Spital Limmattal Dedicated Parser (Refline)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:15:38.799Z",
-      "addressLocality": "Schlieren",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8952",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-19T11:46:04.967004+00:00",
-      "postedDate": "2026-11-19T11:46:04.967004+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/486538/0907/pub/1/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "pensumMin": 60,
-      "pensumMax": 100,
-      "pensum": "60 - 100%",
-      "previousSlugs": [
-        "fachperson-apotheke-efz-medikamentenabgabe-60-100-spital-limmattal-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachperson-apotheke-efz-medikamentenabgabe-60-100-spital-limmattal-ch"
-        ],
-        "en": [
-          "fachperson-apotheke-efz-medikamentenabgabe-60-100-spital-limmattal-ch"
-        ],
-        "fr": [
-          "fachperson-apotheke-efz-medikamentenabgabe-60-100-spital-limmattal-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-20T09:18:38.909Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Schlieren",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:15:38.799Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
-    },
-    {
-      "id": "spital-limmattal-3146d5d0a34b",
-      "slug": "testa-di-controllo-medico-80-100-spital-limmattal-schlieren",
-      "slugByLocale": {
-        "it": "testa-di-controllo-medico-80-100-spital-limmattal-schlieren",
-        "en": "head-of-medical-control-80-100-spital-limmattal-schlieren",
-        "de": "leitung-medizincontrolling-80-100-spital-limmattal-ch",
-        "fr": "responsable-du-controle-medical-80-100-spital-limmattal-schlieren"
-      },
-      "company": "Spital Limmattal",
-      "companyKey": "spital-limmattal",
-      "companyDomain": "spital-limmattal.ch",
-      "title": "Leitung Medizincontrolling 80 - 100 %",
-      "titleByLocale": {
-        "it": "Testa di controllo medico 80 - 100%",
-        "en": "Head of Medical Control 80 - 100%",
-        "de": "Leitung Medizincontrolling 80 - 100 %",
-        "fr": "Responsable du contrôle médical 80 - 100%"
-      },
-      "description": "per sofort oder nach Vereinbarung\nGemeinsam mit den drei Teamleitungen der Bereiche medizinische Kodierung, ambulantes Leistungsmanagement und Rückweisungsmanagement stellen Sie sicher, dass medizinische Leistungen vollständig, korrekt und wirtschaftlich abgebildet werden. Dabei verbinden Sie Führungsstärke mit analytischem Denken und treiben die Weiterentwicklung unserer Prozesse aktiv voran.\nIhr fachlicher Schwerpunkt liegt im Medizincontrolling. Gleichzeitig haben Sie die Möglichkeit, abhängig von Ihrer Erfahrung und Ihren Interessen, schrittweise die Verantwortung für das gesamte Ertragsmanagement zu übernehmen. Die konkrete Ausgestaltung dieser Funktion entwickeln wir gemeinsam mit Ihnen.\nHier engagieren Sie sich\n• im operativem Medizincontrolling des gesamten Spitals Limmattal und Analyse von Leistungen, Erlösen und Deckungsbeiträgen entlang des gesamten Leistungserfassungs- und Abrechnungsprozesses\n• in der Analyse von Auffälligkeiten und Entwicklungen in Leistungs- und Erlösdaten sowie Ableitung konkreter Handlungsempfehlungen\n• im Erstellen von aussagekräftigen Analysen und Reports für die Spitalleitung und unsere Kliniken\n• in der Aufbereitung von Datensätzen und Simulationen\n• in enger Zusammenarbeit mit Schnittstellen bzw. anderen Abteilungen wie die medizinische Kodierung, Leistungsmanagement, Patientenmanagement und Finanzen\n• in der Mitarbeit der Weiterentwicklung von Prozessen im Umfeld der Tarifsysteme SwissDRG, TARDOC und ambulante Pauschalen\n• in der Mitarbeit von bereichsübergreifenden Projekten sowie bei der Weiterentwicklung des Medizincontrollings\nSie\n• verfügen über Berufserfahrung im Medizincontrolling eines Spitals (von Vorteil mit dem BI-Tool HCe®)\n• bringen ausgeprägte analytische und statistische Fähigkeiten sowie Freude am Umgang mit komplexen Daten mit\n• haben Kenntnisse im SwissDRG, ambulantes Tarifsystem und REKOLE\n• können komplexe medizinökonomische Zusammenhänge verständlich aufbereiten und adressatengerecht vermitteln\n• arbeiten selbstständig, strukturiert und lösungsorientiert und schätzen die Zusammenarbeit mit unterschiedlichen Berufsgruppen\nIhr neuer Arbeitsort\nUnsere Top-Lage (Limmattalbahn, 4 S-Bahnen, 1 Buslinie in unmittelbarer Nähe) wird durch das LIMMI-Mobilitätskonzept ergänzt:\n• vergünstigte Mitarbeitenden-Parkplätze\n• Motorradparkplätze, abschliessbare Veloparkplätze\n• Wir bieten mit dem ZVV-Bonus Pass / Z-Bonus Pass ein attraktives ÖV-Abonnement für Mitarbeitende an\ns'LIMMI: Ihr Partner fürs Leben\nAls bedeutender Gesundheitspartner mit umfassendem Ausbildungsauftrag übernimmt der Spitalverband Limmattal die erweiterte medizinische Grundversorgung von über 100’000 Patientinnen und Patienten jährlich, in allen Lebensphasen. Das LIMMI ist breit spezialisiert und bietet eine qualitativ hochstehende medizinische Versorgung sowie vertieftes Expertenwissen in zahlreichen chirurgischen, medizinischen und pflegerischen Fach- und Spezialdisziplinen. Der Spitalverband verfügt über 188 Betten im Akutbereich, 126 Betten in der Langzeitpflege, einen spitalgebundenen Rettungsdienst sowie neun Operationssäle und acht Intensivpflegeplätze. Mehr als 1’700 Mitarbeitende aus 58 Nationen erbringen täglich ausgezeichnete und vielfältige Leistungen.\nDirektbewerbungen werden bevorzugt, externe Stellenvermittlungsbüros werden nicht prioritär behandelt.",
-      "descriptionByLocale": {
-        "it": "immediatamente o con accordo\nInsieme ai tre team leader nei settori della codifica medica, della gestione delle prestazioni e della gestione dei rifiuti ambulatoriali, si assicura che i servizi medici siano pienamente, correttamente ed economicamente rappresentati. Unisci la leadership con il pensiero analitico e guida attivamente l'ulteriore sviluppo dei nostri processi.\nIl suo obiettivo principale è il controllo medico. Allo stesso tempo, a seconda della vostra esperienza e dei vostri interessi, avete la possibilità di assumervi gradualmente la responsabilità per l'intera gestione del reddito. Sviluppiamo il design concreto di questa funzione insieme a voi.\nQui si impegnano\n• nel controllo medico operativo dell'intero ospedale Limmattal e analisi di servizi, ricavi e margini di contributi lungo l'intero processo di registrazione e fatturazione delle prestazioni\n• nell'analisi delle anomalie e degli sviluppi nei dati delle prestazioni e dei ricavi, nonché nella derivazione di raccomandazioni concrete per l'azione\n• creare analisi e report significativi per la gestione ospedaliera e le nostre cliniche\n• nella preparazione di set di dati e simulazioni\n• in stretta collaborazione con interfacce o altri dipartimenti, quali codifica medica, gestione delle prestazioni, gestione del paziente e finanza\n• in collaborazione con l'ulteriore sviluppo di processi relativi ai sistemi tariffari SwissDRG, TARDOC e pacchetti ambulatori\n• nell'ambito della cooperazione di progetti transfrontalieri, nonché nell'ulteriore sviluppo del controllo medico\nVedi anche:\n• avere esperienza professionale nel controllo medico in un ospedale (vantaggio con lo strumento BI HCe®)\n• porta forti capacità analitiche e statistiche e il piacere di trattare i dati complessi\n• avere conoscenza della SwissDRG, sistema tariffario ambulatorio e REKOLE\n• può elaborare relazioni economiche mediche complesse in modo comprensibile e comunicarle adeguatamente al destinatario\n• lavorare in modo indipendente, strutturato e orientato alla soluzione e apprezzare la collaborazione con diversi gruppi professionali\nIl tuo nuovo posto di lavoro\nLa nostra posizione top (Limmattalbahn, 4 S-Bahn, 1 linea bus nelle immediate vicinanze) è completata dal concetto di mobilità LIMMI:\n• Parcheggio ridotto dei dipendenti\n• Parcheggio moto, parcheggio biciclette chiuso\n• Con ZVV Bonus Pass / Z-Bonus Pass offriamo un attraente abbonamento di trasporto pubblico per i dipendenti\ns'LIMMI: Il tuo partner per la vita\nCome importante partner sanitario con un mandato di formazione completo, l'Associazione Ospedale Limmattal assume l'assistenza medica di base estesa di oltre 100.000 pazienti all'anno, in tutte le fasi della vita. L'LIMMI è ampiamente specializzato e offre cure mediche di alta qualità, nonché conoscenze approfondite di esperti in numerose discipline chirurgiche, mediche e infermieristiche e specialistiche. L'associazione ospedaliera ha 188 posti letto nel settore della cura acuta, 126 posti letto in assistenza a lungo termine, un servizio di emergenza ospedaliero e nove sale operatorie e otto strutture di assistenza intensiva. Più di 1.700 dipendenti da 58 nazioni forniscono servizi eccellenti e diversificati ogni giorno.\nLe domande dirette sono preferite, gli uffici di reclutamento esterni non sono trattati come una priorità.",
-        "en": "immediately or by agreement\nTogether with the three team leaders in the areas of medical coding, outpatient performance management and rejection management, you ensure that medical services are fully, correctly and economically represented. You combine leadership with analytical thinking and actively drive the further development of our processes.\nHer main focus is on medical controlling. At the same time, depending on your experience and interests, you have the opportunity to gradually take responsibility for the entire income management. We develop the concrete design of this function together with you.\nHere they engage\n• in the operative medical controlling of the entire Limmattal hospital and analysis of services, revenues and contributions margins along the entire performance recording and billing process\n• in the analysis of abnormalities and developments in performance and revenue data as well as the derivation of concrete recommendations for action\n• creating meaningful analyses and reports for hospital management and our clinics\n• in the preparation of data sets and simulations\n• in close cooperation with interfaces or other departments such as medical coding, performance management, patient management and finance\n• in cooperation with the further development of processes relating to the SwissDRG, TARDOC and ambulatory packages tariff systems\n• in the cooperation of cross-divisional projects as well as in the further development of medical controlling\nSee also:\n• have professional experience in medical controlling at a hospital (advantage with the BI tool HCe®)\n• brings strong analytical and statistical skills as well as pleasure in dealing with complex data\n• have knowledge of the SwissDRG, ambulatory tariff system and REKOLE\n• can process complex medical economic relationships in an understandable way and communicate them appropriately to the addressee\n• work independently, structured and solution-oriented and appreciate cooperation with different professional groups\nYour new place of work\nOur top location (Limmattalbahn, 4 S-Bahn, 1 bus line in the immediate vicinity) is complemented by the LIMMI mobility concept:\n• Reduced employee parking\n• Motorcycle parking, lockable bicycle parking\n• With the ZVV Bonus Pass / Z-Bonus Pass we offer an attractive public transport subscription for employees\ns'LIMMI: Your partner for life\nAs an important health partner with a comprehensive training mandate, the Hospital Association Limmattal takes over the extended basic medical care of more than 100,000 patients annually, in all phases of life. The LIMMI is broadly specialized and offers high-quality medical care as well as in-depth expert knowledge in numerous surgical, medical and nursing specialist and specialist disciplines. The hospital association has 188 beds in the acute care sector, 126 beds in long-term care, a hospital-bound emergency service as well as nine operating rooms and eight intensive care facilities. More than 1,700 employees from 58 nations provide excellent and diverse services every day.\nDirect applications are preferred, external recruitment offices are not treated as a priority.",
-        "de": "per sofort oder nach Vereinbarung\nGemeinsam mit den drei Teamleitungen der Bereiche medizinische Kodierung, ambulantes Leistungsmanagement und Rückweisungsmanagement stellen Sie sicher, dass medizinische Leistungen vollständig, korrekt und wirtschaftlich abgebildet werden. Dabei verbinden Sie Führungsstärke mit analytischem Denken und treiben die Weiterentwicklung unserer Prozesse aktiv voran.\nIhr fachlicher Schwerpunkt liegt im Medizincontrolling. Gleichzeitig haben Sie die Möglichkeit, abhängig von Ihrer Erfahrung und Ihren Interessen, schrittweise die Verantwortung für das gesamte Ertragsmanagement zu übernehmen. Die konkrete Ausgestaltung dieser Funktion entwickeln wir gemeinsam mit Ihnen.\nHier engagieren Sie sich\n• im operativem Medizincontrolling des gesamten Spitals Limmattal und Analyse von Leistungen, Erlösen und Deckungsbeiträgen entlang des gesamten Leistungserfassungs- und Abrechnungsprozesses\n• in der Analyse von Auffälligkeiten und Entwicklungen in Leistungs- und Erlösdaten sowie Ableitung konkreter Handlungsempfehlungen\n• im Erstellen von aussagekräftigen Analysen und Reports für die Spitalleitung und unsere Kliniken\n• in der Aufbereitung von Datensätzen und Simulationen\n• in enger Zusammenarbeit mit Schnittstellen bzw. anderen Abteilungen wie die medizinische Kodierung, Leistungsmanagement, Patientenmanagement und Finanzen\n• in der Mitarbeit der Weiterentwicklung von Prozessen im Umfeld der Tarifsysteme SwissDRG, TARDOC und ambulante Pauschalen\n• in der Mitarbeit von bereichsübergreifenden Projekten sowie bei der Weiterentwicklung des Medizincontrollings\nSie\n• verfügen über Berufserfahrung im Medizincontrolling eines Spitals (von Vorteil mit dem BI-Tool HCe®)\n• bringen ausgeprägte analytische und statistische Fähigkeiten sowie Freude am Umgang mit komplexen Daten mit\n• haben Kenntnisse im SwissDRG, ambulantes Tarifsystem und REKOLE\n• können komplexe medizinökonomische Zusammenhänge verständlich aufbereiten und adressatengerecht vermitteln\n• arbeiten selbstständig, strukturiert und lösungsorientiert und schätzen die Zusammenarbeit mit unterschiedlichen Berufsgruppen\nIhr neuer Arbeitsort\nUnsere Top-Lage (Limmattalbahn, 4 S-Bahnen, 1 Buslinie in unmittelbarer Nähe) wird durch das LIMMI-Mobilitätskonzept ergänzt:\n• vergünstigte Mitarbeitenden-Parkplätze\n• Motorradparkplätze, abschliessbare Veloparkplätze\n• Wir bieten mit dem ZVV-Bonus Pass / Z-Bonus Pass ein attraktives ÖV-Abonnement für Mitarbeitende an\ns'LIMMI: Ihr Partner fürs Leben\nAls bedeutender Gesundheitspartner mit umfassendem Ausbildungsauftrag übernimmt der Spitalverband Limmattal die erweiterte medizinische Grundversorgung von über 100’000 Patientinnen und Patienten jährlich, in allen Lebensphasen. Das LIMMI ist breit spezialisiert und bietet eine qualitativ hochstehende medizinische Versorgung sowie vertieftes Expertenwissen in zahlreichen chirurgischen, medizinischen und pflegerischen Fach- und Spezialdisziplinen. Der Spitalverband verfügt über 188 Betten im Akutbereich, 126 Betten in der Langzeitpflege, einen spitalgebundenen Rettungsdienst sowie neun Operationssäle und acht Intensivpflegeplätze. Mehr als 1’700 Mitarbeitende aus 58 Nationen erbringen täglich ausgezeichnete und vielfältige Leistungen.\nDirektbewerbungen werden bevorzugt, externe Stellenvermittlungsbüros werden nicht prioritär behandelt.",
-        "fr": "immédiatement ou par accord\nAvec les trois chefs d'équipe dans les domaines du codage médical, de la gestion du rendement des patients externes et de la gestion du rejet, vous assurez que les services médicaux sont pleinement, correctement et économiquement représentés. Vous combinez leadership et réflexion analytique et dirigez activement le développement de nos processus.\nSon principal objectif est le contrôle médical. En même temps, en fonction de votre expérience et de vos intérêts, vous avez la possibilité d'assumer progressivement la responsabilité de l'ensemble de la gestion du revenu. Nous développons avec vous la conception concrète de cette fonction.\nIci ils s'engagent\n• dans le contrôle médical opérationnel de l'ensemble de l'hôpital Limmattal et l'analyse des marges de services, revenus et contributions tout au long du processus d'enregistrement et de facturation des performances\n• dans l'analyse des anomalies et de l'évolution des données sur les performances et les recettes ainsi que dans l'élaboration de recommandations d'action concrètes\n• créer des analyses et des rapports significatifs pour la gestion des hôpitaux et nos cliniques\n• dans la préparation des ensembles de données et des simulations\n• en étroite collaboration avec des interfaces ou d'autres services tels que le codage médical, la gestion des performances, la gestion des patients et les finances\n• en coopération avec la poursuite du développement des processus relatifs aux systèmes tarifaires SwissDRG, TARDOC et packs ambulatoires\n• à la coopération de projets interdivisions ainsi qu'au développement\nVoir aussi:\n• avoir une expérience professionnelle dans le contrôle médical à l'hôpital (avantage avec l'outil BI HCe®)\n• apporte de solides compétences analytiques et statistiques ainsi que plaisir à traiter des données complexes\n• avoir une connaissance du SwissDRG, du système tarifaire ambulatoire et du REKOLE\n• peut traiter les relations économiques médicales complexes d'une manière compréhensible et les communiquer de manière appropriée au destinataire\n• travailler de manière indépendante, structurée et orientée vers la solution et apprécier la coopération avec différents groupes professionnels\nVotre nouveau lieu de travail\nNotre emplacement privilégié (Limmattalbahn, 4 S-Bahn, 1 ligne de bus à proximité immédiate) est complété par le concept de mobilité LIMMI :\n• Stationnement réduit des employés\n• Parking moto, parking vélo verrouillable\n• Avec le ZVV Bonus Pass / Z-Bonus Pass nous offrons un abonnement de transport public attrayant pour les employés\ns'LIMMI: Votre partenaire pour la vie\nEn tant que partenaire important de la santé ayant un mandat de formation complet, l'Association hospitalière Limmattal prend en charge les soins médicaux de base prolongés de plus de 100 000 patients chaque année, à toutes les phases de la vie. Le LIMMI est largement spécialisé et offre des soins médicaux de haute qualité ainsi que des connaissances spécialisées approfondies dans de nombreuses disciplines spécialisées en chirurgie, médecine et soins infirmiers. L'association hospitalière compte 188 lits dans le secteur des soins actifs, 126 lits dans les soins de longue durée, un service d'urgence en milieu hospitalier ainsi que neuf salles d'opération et huit centres de soins intensifs. Plus de 1 700 employés de 58 pays offrent chaque jour des services excellents et diversifiés.\nLes candidatures directes sont privilégiées, les bureaux de recrutement externes ne sont pas considérés comme prioritaires."
-      },
-      "needsRetranslation": false,
-      "location": "Schlieren",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/486538/0840/pub/4/index.html",
-      "source": "Spital Limmattal Dedicated Parser (Refline)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:15:29.705Z",
-      "addressLocality": "Schlieren",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8952",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-14T09:04:24.479777+00:00",
-      "postedDate": "2026-08-14T09:04:24.479777+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/486538/0840/pub/4/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "previousSlugs": [
-        "leitung-medizincontrolling-80-100-spital-limmattal-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "leitung-medizincontrolling-80-100-spital-limmattal-ch"
-        ],
-        "en": [
-          "leitung-medizincontrolling-80-100-spital-limmattal-ch"
-        ],
-        "fr": [
-          "leitung-medizincontrolling-80-100-spital-limmattal-ch"
-        ]
-      },
-      "firstSeenAt": "2026-10-12T09:12:58.419Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Schlieren",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T21:15:29.705Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2
     }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-im-hasel",
-  "assembledAt": "2026-12-03T09:21:15.330Z",
-  "runId": "47072198477",
+  "assembledAt": "2026-12-03T21:17:39.122Z",
+  "runId": "47202790817",
   "jobs": [
     {
       "id": "klinik-im-hasel-b4882cfaff23",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/330/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:21:08.744Z",
+      "crawledAt": "2026-12-03T21:17:32.585Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -105,7 +105,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T09:21:08.744Z",
+      "validThrough": "2027-01-02T21:17:32.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -140,7 +140,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/475/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:21:07.955Z",
+      "crawledAt": "2026-12-03T21:17:31.883Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T09:21:07.955Z",
+      "validThrough": "2027-01-02T21:17:31.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -234,7 +234,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/490/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:21:07.165Z",
+      "crawledAt": "2026-12-03T21:17:31.156Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -295,7 +295,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T09:21:07.165Z",
+      "validThrough": "2027-01-25T21:17:31.156Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -330,7 +330,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/493/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:21:06.600Z",
+      "crawledAt": "2026-12-03T21:17:30.450Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -391,7 +391,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T09:21:06.600Z",
+      "validThrough": "2027-02-10T21:17:30.450Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -426,7 +426,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/496/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:21:05.806Z",
+      "crawledAt": "2026-12-03T21:17:29.705Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -489,7 +489,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T09:21:05.806Z",
+      "validThrough": "2027-02-23T21:17:29.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -524,7 +524,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/413/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:21:05.029Z",
+      "crawledAt": "2026-12-03T21:17:28.983Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -595,7 +595,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T09:21:05.029Z",
+      "validThrough": "2027-01-02T21:17:28.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -694,7 +694,7 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-01T14:49:42.143Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
