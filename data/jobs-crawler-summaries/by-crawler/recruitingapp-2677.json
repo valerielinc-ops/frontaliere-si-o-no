@@ -1,9 +1,9 @@
 {
   "key": "recruitingapp-2677",
   "label": "E-Recruiting LLB-Gruppe Stellen",
-  "generatedAt": "2026-12-02T15:00:30.186Z",
+  "generatedAt": "2026-12-03T09:21:15.137Z",
   "total": 5,
-  "discovered": 25,
+  "discovered": 24,
   "parsed": 5,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 53961,
-  "avgDurationMs": 53961,
+  "durationMs": 64973,
+  "avgDurationMs": 64973,
   "durationHistory": [
-    53961
+    64973
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "recruitingapp-2677-53ea76f7de87",
-      "slug": "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch",
+      "slug": "assistente-alla-consulenza-clienti-private-banking-e-recruiting-llb-gruppe-stellen-winterthur",
       "company": "E-Recruiting LLB-Gruppe Stellen",
       "companyKey": "recruitingapp-2677",
       "companyDomain": "recruitingapp-2677.umantis.com",
@@ -35,7 +36,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2019/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:59:52.243Z",
+      "crawledAt": "2026-12-03T09:20:22.761Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -51,26 +52,24 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-2677.umantis.com/Vacancies/2019/Description/1",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-02T14:59:52.243Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T14:59:52.243Z",
+      "validThrough": "2027-03-03T09:20:22.761Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:52.243Z",
-      "_qualityScore": 82,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -85,7 +84,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2013/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:59:53.454Z",
+      "crawledAt": "2026-12-03T09:20:23.980Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -108,7 +107,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T14:59:53.454Z",
+      "validThrough": "2027-02-04T09:20:23.980Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -130,7 +129,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2022/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:59:53.150Z",
+      "crawledAt": "2026-12-03T09:20:23.674Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -153,7 +152,7 @@
       "postalCode": "8853",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T14:59:53.150Z",
+      "validThrough": "2027-02-24T09:20:23.674Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -175,7 +174,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:59:52.848Z",
+      "crawledAt": "2026-12-03T09:20:23.370Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -198,7 +197,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T14:59:52.848Z",
+      "validThrough": "2027-02-24T09:20:23.370Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -220,7 +219,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:59:52.546Z",
+      "crawledAt": "2026-12-03T09:20:23.064Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -243,7 +242,7 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T14:59:52.546Z",
+      "validThrough": "2027-02-25T09:20:23.064Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -254,5 +253,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

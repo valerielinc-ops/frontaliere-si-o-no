@@ -1,22 +1,64 @@
 {
   "key": "prada",
   "label": "Prada Group",
-  "generatedAt": "2026-11-28T22:03:36.662Z",
-  "total": 2,
+  "generatedAt": "2026-12-03T09:21:12.818Z",
+  "total": 1,
   "parsed": 1,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 5148,
-  "avgDurationMs": 5148,
+  "removedCount": 2,
+  "unchangedCount": 0,
+  "durationMs": 4962,
+  "avgDurationMs": 4962,
   "durationHistory": [
-    5148
+    4962
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "id": "prada-06499e9a80c6",
+      "slug": "prada-client-advisor-geneva-prada-group-geneve",
+      "company": "Prada Group",
+      "companyKey": "prada-group",
+      "companyDomain": "pradagroup.com",
+      "title": "PRADA Client Advisor Geneva",
+      "location": "Geneve",
+      "canton": "GE",
+      "addressRegion": "GE",
+      "addressLocality": "Genève",
+      "streetAddress": "Rue de l'Hôtel-de-Ville 2",
+      "postalCode": "1201",
+      "addressCountry": "CH",
+      "category": "fashion",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/",
+      "source": "Prada Group Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-03T09:20:55.572Z",
+      "firstSeenAt": "2026-10-28T20:17:18.740Z",
+      "salaryMin": 60500,
+      "salaryMax": 91500,
+      "salarySource": "estimated",
+      "applyUrl": "https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-27T09:20:55.572Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 91,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 25,
+        "completeness": 23
+      }
+    }
+  ],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "id": "prada-06499e9a80c6",
       "slug": "prada-client-advisor-geneva-prada-group-geneve",
@@ -104,5 +146,6 @@
       }
     }
   ],
-  "codeCommit": "e60bb477e02fc78f2385473075e1dff5d9e2799a"
+  "unchangedJobs": [],
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }
