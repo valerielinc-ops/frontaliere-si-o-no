@@ -5487,7 +5487,9 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mitarbeiter-in-wareneingang-hornbach-affoltern-am-albis"
+        "mitarbeiter-in-wareneingang-hornbach-affoltern-am-albis",
+        "collaborateur-trice-wareneingang-hornbach-affoltern-am-albis",
+        "associate-wareneingang-hornbach-affoltern-am-albis"
       ],
       "en": [
         "mitarbeiter-in-wareneingang-hornbach-affoltern-am-albis"
@@ -5516,7 +5518,13 @@
         "firstSeenAt": "2026-09-19T22:54:52.081Z",
         "title": "Mitarbeiter:in Wareneingang"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "collaborateur-trice-wareneingang-hornbach-affoltern-am-albis": "ZH",
+        "associate-wareneingang-hornbach-affoltern-am-albis": "ZH"
+      }
+    }
   },
   {
     "slug": "collaboratore-trice-wareneingang-hornbach-luzern-littau-ewnatu",
@@ -6899,7 +6907,8 @@
       "mitarbeiter-in-holzzuschnitt-hornbach-luzern-littau",
       "collaborateur-trice-holzzuschnitt-hornbach-luzern-littau",
       "associate-wareneingang-hornbach-luzern-littau",
-      "collaborateur-trice-wareneingang-hornbach-luzern-littau"
+      "collaborateur-trice-wareneingang-hornbach-luzern-littau",
+      "mitarbeiter-in-wareneingang-hornbach-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -7889,7 +7898,9 @@
         "collaboratore-trice-holzzuschnitt-hornbach-luzern-littau",
         "associate-holzzuschnitt-hornbach-luzern-littau",
         "mitarbeiter-in-holzzuschnitt-hornbach-luzern-littau",
-        "collaborateur-trice-holzzuschnitt-hornbach-luzern-littau"
+        "collaborateur-trice-holzzuschnitt-hornbach-luzern-littau",
+        "collaboratore-trice-wareneingang-hornbach-luzern-littau",
+        "mitarbeiter-in-wareneingang-hornbach-luzern"
       ],
       "en": [
         "associate-holzzuschnitt-hornbach-luzern-littau-f4eaee4d",
@@ -8501,7 +8512,8 @@
         "mitarbeiter-in-wareneingang-hornbach-luzern-littau-26747530",
         "mitarbeiter-in-wareneingang-hornbach-luzern-littau-1202b536",
         "mitarbeiter-in-wareneingang-hornbach-luzern-littau-243fa781",
-        "mitarbeiter-in-wareneingang-hornbach-luzern-littau"
+        "mitarbeiter-in-wareneingang-hornbach-luzern-littau",
+        "mitarbeiter-in-wareneingang-hornbach-luzern"
       ],
       "fr": [
         "collaborateur-trice-holzzuschnitt-hornbach-luzern-littau-d33642e4",
@@ -8952,7 +8964,16 @@
         "firstSeenAt": "2026-07-21T11:20:39.857Z",
         "title": "Mitarbeiter:in Wareneingang"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "collaboratore-trice-wareneingang-hornbach-luzern-littau": "LU",
+        "mitarbeiter-in-wareneingang-hornbach-luzern": "LU"
+      },
+      "de": {
+        "mitarbeiter-in-wareneingang-hornbach-luzern": "LU"
+      }
+    }
   },
   {
     "slug": "praktikum-wms-risorse-umane-hornbach-sursee",
