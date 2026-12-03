@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "tg-109886",
+      "id": "tg-110019",
       "sourceKey": "TG",
-      "sourceRecordId": "109886",
+      "sourceRecordId": "110019",
       "canton": "Turgovia",
       "platePrefix": "TG",
       "plateNumber": "821970",
@@ -13,17 +13,17 @@
       "vehicleType": "car",
       "auctionStatus": "closed",
       "currentBidChf": 600,
-      "bidCount": 0,
-      "endsAt": "2026-11-04T18:00:00.000Z",
-      "closedAt": "2026-10-30T05:45:57.743Z",
+      "bidCount": 1,
+      "endsAt": "2026-12-02T18:00:00.000Z",
+      "closedAt": "2026-12-02T18:00:00.000Z",
       "officialAuctionUrl": "https://auktion.tg.ch/de/",
-      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109886",
-      "sourceFetchedAt": "2026-10-30T05:45:57.743Z",
-      "lastVerifiedAt": "2026-10-30T05:45:57.743Z",
-      "firstSeenAt": "2026-10-22T17:12:02.218Z",
-      "lastSeenAt": "2026-10-30T05:45:57.743Z",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110019",
+      "sourceFetchedAt": "2026-12-02T02:20:31.163Z",
+      "lastVerifiedAt": "2026-12-02T02:20:31.163Z",
+      "firstSeenAt": "2026-11-25T21:44:43.026Z",
+      "lastSeenAt": "2026-12-02T02:20:31.163Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "7bc146f4773f"
+      "rawSnapshotHash": "9b99973eb6eb"
     }
   ]
 }

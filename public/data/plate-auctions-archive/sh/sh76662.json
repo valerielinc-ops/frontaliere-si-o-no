@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "sh-69896",
+      "sourceKey": "SH",
+      "sourceRecordId": "69896",
+      "canton": "Sciaffusa",
+      "platePrefix": "SH",
+      "plateNumber": "76662",
+      "normalizedPlate": "SH76662",
+      "listingType": "auction",
+      "vehicleType": "trailer",
+      "auctionStatus": "closed",
+      "currentBidChf": 100,
+      "bidCount": 0,
+      "endsAt": "2026-12-02T21:00:00.000Z",
+      "closedAt": "2026-12-02T21:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion-stva.sh.ch/de/",
+      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69896",
+      "sourceFetchedAt": "2026-12-02T02:19:55.636Z",
+      "lastVerifiedAt": "2026-12-02T02:19:55.636Z",
+      "firstSeenAt": "2026-11-26T08:21:08.706Z",
+      "lastSeenAt": "2026-12-02T02:19:55.636Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "ab3b6d8624fe"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43840",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43840",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "21877",
+      "normalizedPlate": "ZH21877",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 1650,
+      "bidCount": 46,
+      "endsAt": "2026-12-02T18:00:00.000Z",
+      "closedAt": "2026-12-02T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43840",
+      "sourceFetchedAt": "2026-12-02T02:20:41.740Z",
+      "lastVerifiedAt": "2026-12-02T02:20:41.740Z",
+      "firstSeenAt": "2026-11-26T08:21:52.816Z",
+      "lastSeenAt": "2026-12-02T02:20:41.740Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "0e94e79ae73f"
+    }
+  ]
+}

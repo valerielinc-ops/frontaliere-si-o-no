@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110002",
+      "sourceKey": "TG",
+      "sourceRecordId": "110002",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "260784",
+      "normalizedPlate": "TG260784",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 1,
+      "endsAt": "2026-12-02T18:00:00.000Z",
+      "closedAt": "2026-12-02T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110002",
+      "sourceFetchedAt": "2026-12-02T02:20:31.163Z",
+      "lastVerifiedAt": "2026-12-02T02:20:31.163Z",
+      "firstSeenAt": "2026-11-23T23:55:03.165Z",
+      "lastSeenAt": "2026-12-02T02:20:31.163Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "fe41b4abce75"
+    }
+  ]
+}

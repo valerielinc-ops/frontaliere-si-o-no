@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43850",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43850",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "50033",
+      "normalizedPlate": "ZH50033",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 1820,
+      "bidCount": 71,
+      "endsAt": "2026-12-02T18:00:00.000Z",
+      "closedAt": "2026-12-02T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43850",
+      "sourceFetchedAt": "2026-12-02T02:20:41.740Z",
+      "lastVerifiedAt": "2026-12-02T02:20:41.740Z",
+      "firstSeenAt": "2026-11-26T08:21:52.816Z",
+      "lastSeenAt": "2026-12-02T02:20:41.740Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "94756a9ff45f"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "lu-motorcycle-catalogue-2910",
+      "sourceKey": "LU",
+      "sourceRecordId": "motorcycle-catalogue-2910",
+      "canton": "Lucerna",
+      "platePrefix": "LU",
+      "plateNumber": "2910",
+      "normalizedPlate": "LU2910",
+      "listingType": "fixed-price",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "startingPriceChf": 200,
+      "closedAt": "2026-12-02T02:19:49.616Z",
+      "officialAuctionUrl": "https://strassenverkehrsamt.lu.ch/strassenverkehr/fahrzeug/kontrollschilderboerse_wunschkontrollschild",
+      "officialDetailUrl": "https://strassenverkehrsamt.lu.ch/downloads/strassenverkehrsamt/kontrollschilder/wunschschilder.pdf",
+      "sourceFetchedAt": "2026-12-02T02:19:49.616Z",
+      "lastVerifiedAt": "2026-12-02T02:19:49.616Z",
+      "firstSeenAt": "2026-11-11T14:18:32.791Z",
+      "lastSeenAt": "2026-12-02T02:19:49.616Z",
+      "sourceCategory": "fixed-price-catalogue",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "52f3fea82fad"
+    }
+  ]
+}

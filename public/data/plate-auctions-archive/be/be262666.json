@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-231755",
+      "sourceKey": "BE",
+      "sourceRecordId": "231755",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "262666",
+      "normalizedPlate": "BE262666",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 490,
+      "bidCount": 0,
+      "endsAt": "2026-12-02T20:00:00.000Z",
+      "closedAt": "2026-12-02T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/231755",
+      "sourceFetchedAt": "2026-12-02T02:19:19.957Z",
+      "lastVerifiedAt": "2026-12-02T02:19:19.957Z",
+      "firstSeenAt": "2026-11-26T08:20:25.858Z",
+      "lastSeenAt": "2026-12-02T02:19:19.957Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "cab1610e4f29"
+    }
+  ]
+}

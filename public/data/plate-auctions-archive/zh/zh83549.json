@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43859",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43859",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "83549",
+      "normalizedPlate": "ZH83549",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 580,
+      "bidCount": 19,
+      "endsAt": "2026-12-02T18:00:00.000Z",
+      "closedAt": "2026-12-02T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43859",
+      "sourceFetchedAt": "2026-12-02T02:20:41.740Z",
+      "lastVerifiedAt": "2026-12-02T02:20:41.740Z",
+      "firstSeenAt": "2026-11-26T08:21:52.816Z",
+      "lastSeenAt": "2026-12-02T02:20:41.740Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "cdd89c9b01d3"
+    }
+  ]
+}
