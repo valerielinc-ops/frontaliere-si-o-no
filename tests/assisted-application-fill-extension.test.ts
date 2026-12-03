@@ -1515,7 +1515,8 @@ describe('fill extension: other portals', () => {
     const portfolioPrompt = 'A portfolio demonstrating relevant creative development and hands-on art direction experience across different formats is required.';
     const { F, document, window } = page(`<form>
       <label for="cv"><svg><desc>SVGs not supported by this browser.</desc></svg></label>
-      <input id="cv" type="file" aria-label="Resume" required>
+      <div id="resume-icon"><svg><text>SVGs not supported by this browser.</text></svg></div>
+      <input id="cv" type="file" aria-describedby="resume-icon" name="Resume" required>
       <svg><desc id="upload-icon">SVGs not supported by this browser.</desc></svg>
       <input id="portfolio" type="file" aria-labelledby="upload-icon" aria-label="${portfolioPrompt}" required>
     </form>`, 'https://apply.workable.com/acme/j/example/apply/');

@@ -435,9 +435,10 @@ function nativeQuestionText(value, counter = null) {
         ambiguous = true;
         continue;
       }
-      const text = clean(fileCaptionText(nodes[0], element));
-      if (!text && element.type === 'file' && nodes[0].closest('svg')
-        && /^SVGs not supported by this browser\.?$/i.test(clean(nodes[0].textContent))) continue;
+      const source = nodes[0];
+      const text = clean(fileCaptionText(source, element));
+      // An empty result from removing known SVG fallback is not a missing reference.
+      if (!text && clean(source.innerText || source.textContent)) continue;
       if (!text) ambiguous = true;
       else values.push(text);
     }
