@@ -1588,10 +1588,8 @@ function nativeQuestionText(value, counter = null) {
       ? (native.length === 1 && native[0].tagName === 'SELECT' ? native[0] : null)
       : identifiedElements.get(field.id);
     const form = node?.form || node?.closest?.('form');
-    if (form) {
-      field.form = forms.indexOf(form);
-      field.formId = idFor(form);
-    }
+    field.form = form ? forms.indexOf(form) : -1;
+    field.formId = form ? idFor(form) : '';
   }
   let pinpointApplicantBinding = applyPinpointApplicantAddressOwnership();
   if (pinpointApplicantBinding?.fieldIds?.length) {
