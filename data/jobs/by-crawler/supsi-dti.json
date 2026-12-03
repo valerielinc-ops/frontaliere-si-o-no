@@ -1,7 +1,7 @@
 {
   "crawlerKey": "supsi-dti",
-  "assembledAt": "2026-12-03T09:39:43.597Z",
-  "runId": "47075003809",
+  "assembledAt": "2026-12-03T21:28:40.262Z",
+  "runId": "47205880791",
   "jobs": [
     {
       "id": "company-l4ti2z",
@@ -35,7 +35,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T09:38:41.507Z",
+      "crawledAt": "2026-12-03T21:27:26.124Z",
       "firstSeenAt": "2026-09-01T07:37:53.290Z",
       "slugByLocale": {
         "it": "concorso-generale-personale-educativo-servizio-prima-infanzia-2026-supsi-dti-ticino",
@@ -140,7 +140,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:38:41.507Z",
+      "validThrough": "2027-01-02T21:27:26.124Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.supsi.ch/bando26_4001"
     },
@@ -174,7 +174,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T09:38:41.507Z",
+      "crawledAt": "2026-12-03T21:27:26.124Z",
       "firstSeenAt": "2026-09-04T13:40:19.667Z",
       "titleByLocale": {
         "it": "Stagista 52 settimane",
@@ -259,7 +259,7 @@
         "stagista-52-settimane-supsi-dti-manno"
       ],
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:38:41.507Z",
+      "validThrough": "2027-01-02T21:27:26.124Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-"
     },
@@ -304,7 +304,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T09:38:41.507Z",
+      "crawledAt": "2026-12-03T21:27:26.124Z",
       "firstSeenAt": "2026-10-28T09:37:15.628Z",
       "titleByLocale": {
         "it": "Dottoranda / Dottorando in Intelligenza Artificiale – Modellazione causale e sistemi multi-agente",
@@ -411,7 +411,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:38:41.507Z",
+      "validThrough": "2027-01-26T21:27:26.124Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "it": [
@@ -429,148 +429,6 @@
         "dottoranda-dottorando-in-intelligenza-artificiale-modellazione-causale-e-sistemi-multi-agente-supsi-dti-manno"
       ],
       "sourceIdentity": "url:https://www.supsi.ch/bando26_5044"
-    },
-    {
-      "id": "company-l4rl5f",
-      "slug": "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
-      "company": "SUPSI / DTI",
-      "title": "Assistente con Bachelor o Master per il Corso di laurea in Architettura",
-      "location": "Mendrisio",
-      "canton": "TI",
-      "category": "other",
-      "contract": "full-time",
-      "currency": "CHF",
-      "description": "# Assistente con Bachelor o Master per il Corso di laurea in Architettura\n\n• Assistente con Bachelor o Master per il Corso di laurea in Architettura (SUPSI 26_1017)\n• Lavora con noi\n• Assistente con Bachelor o Master per il Corso di laurea in Architettura\n• 5 novembre 2026\n• Condividi\n• FB\n• X\n• LI\n• Si è verificato un errore inatteso.\n• Link\n• Formulario di candidatura\n• Bachelor of Arts in Architettura\n• Documenti utili\n• Docuware Documents List\n• Informativa trattamento dati candidati\n• Nascosta\n• Hidden Widget",
-      "requirements": [
-        "Bachelor o Master in Architettura SUP/ETH/USI (o titolo affine) con meno di 3 anni di esperienza professionale dopo la fine degli studi.",
-        "Auspicata conoscenza del contesto delle SUP.",
-        "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
-        "Ottime conoscenze dei programmi Office e comprovate esperienze nell’utilizzo dei programmi CAD e di preferenza anche BIM (Revit, Archicad).",
-        "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
-        "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
-        "Disponibilità e flessibilità per il raggiungimento degli obiettivi.",
-        "Buona conoscenza della lingua italiana. La conoscenza di una seconda lingua nazionale e dell'inglese costituisce titolo preferenziale."
-      ],
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.supsi.ch/bando26_1017",
-      "applyUrl": "https://www.supsi.ch/bando26_1017",
-      "source": "Company Careers Crawler",
-      "_targetScope": {
-        "type": "adapter_seed_meta",
-        "location": "Mendrisio",
-        "canton": "TI"
-      },
-      "companyKey": "supsi-dti",
-      "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T09:38:41.507Z",
-      "firstSeenAt": "2026-11-05T09:41:40.749Z",
-      "titleByLocale": {
-        "it": "Assistente con Bachelor o Master per il Corso di laurea in Architettura",
-        "en": "Assistant with Bachelor or Master degree in Architecture",
-        "de": "Assistent mit Bachelor- oder Master-Abschluss in Architektur",
-        "fr": "Assistant avec baccalauréat ou maîtrise en architecture"
-      },
-      "descriptionByLocale": {
-        "it": "# Assistente con Bachelor o Master per il Corso di laurea in Architettura\n\n• Assistente con Bachelor o Master per il Corso di laurea in Architettura (SUPSI 26_1017)\n• Lavora con noi\n• Assistente con Bachelor o Master per il Corso di laurea in Architettura\n• 5 novembre 2026\n• Condividi\n• FB\n• X\n• LI\n• Si è verificato un errore inatteso.\n• Link\n• Formulario di candidatura\n• Bachelor of Arts in Architettura\n• Documenti utili\n• Docuware Documents List\n• Informativa trattamento dati candidati\n• Nascosta\n• Hidden Widget",
-        "en": "# Assistant with Bachelor or Master degree in Architecture\n\n• Assistant with Bachelor or Master degree in Architecture (SUPSI 26 1017)\n• Work with us\n• Assistant with Bachelor or Master degree in Architecture\n• 5 November 2026\n• Share\n• FB\n• X\n• ♪\n• An unexpected error occurred.\n• Link\n• Application form\n• Bachelor of Arts in Architecture\n• Useful documents\n• Docuware Documents List\n• Applicant data processing information\n• Hidden\n• Hidden Widget",
-        "de": "# Assistent mit Bachelor- oder Master-Abschluss in Architektur\n\n• Assistent mit Bachelor- oder Master-Abschluss in Architektur (SUPSI 26 1017)\n• Arbeiten Sie mit uns\n• Assistent mit Bachelor- oder Master-Abschluss in Architektur\n• 5. November 2026\n• Anteil\n• FB\n• X\n• ♪\n• Es ist ein unerwarteter Fehler aufgetreten.\n• Link\n• Antragsformular\n• Bachelor of Arts in Architektur\n• Nützliche Dokumente\n• Docuware Dokumentenliste\n• Datenverarbeitungsinformationen des Antragstellers\n• Versteckt\n• Versteckte Widgets",
-        "fr": "# Assistant avec baccalauréat ou maîtrise en architecture\n\n• Assistant avec baccalauréat ou maîtrise en architecture (SUPSI 26 1017)\n• Travaillez avec nous\n• Assistant avec baccalauréat ou maîtrise en architecture\n• 5 novembre 2026\n• Partager\n• FB\n• X\n• ♪\n• Une erreur inattendue s'est produite.\n• Lien\n• Formulaire de demande\n• Baccalauréat en architecture\n• Documents utiles\n• Liste des documents docuware\n• Informations sur le traitement des données par le demandeur\n• Caché\n• Widget caché"
-      },
-      "slugByLocale": {
-        "it": "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
-        "en": "assistant-with-bachelor-or-master-degree-in-architecture-supsi-dti-manno",
-        "de": "assistent-mit-bachelor-oder-master-abschluss-in-architektur-supsi-dti-manno",
-        "fr": "assistant-avec-baccalaureat-ou-maitrise-en-architecture-supsi-dti-manno"
-      },
-      "requirementsByLocale": {
-        "it": [
-          "Auspicata conoscenza del contesto delle SUP.",
-          "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
-          "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
-          "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
-          "Disponibilità e flessibilità per il raggiungimento degli obiettivi."
-        ],
-        "en": [
-          "Bachelor o Master in Architettura SUP/ETH/USI (o titolo affine) con meno di 3 anni di esperienza professionale dopo la fine degli studi.",
-          "Auspicata conoscenza del contesto delle SUP.",
-          "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
-          "Ottime conoscenze dei programmi Office e comprovate esperienze nell’utilizzo dei programmi CAD e di preferenza anche BIM (Revit, Archicad).",
-          "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
-          "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
-          "Disponibilità e flessibilità per il raggiungimento degli obiettivi.",
-          "Buona conoscenza della lingua italiana. La conoscenza di una seconda lingua nazionale e dell'inglese costituisce titolo preferenziale."
-        ],
-        "de": [
-          "Bachelor o Master in Architettura SUP/ETH/USI (o titolo affine) con meno di 3 anni di esperienza professionale dopo la fine degli studi.",
-          "Auspicata conoscenza del contesto delle SUP.",
-          "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
-          "Ottime conoscenze dei programmi Office e comprovate esperienze nell’utilizzo dei programmi CAD e di preferenza anche BIM (Revit, Archicad).",
-          "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
-          "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
-          "Disponibilità e flessibilità per il raggiungimento degli obiettivi.",
-          "Buona conoscenza della lingua italiana. La conoscenza di una seconda lingua nazionale e dell'inglese costituisce titolo preferenziale."
-        ],
-        "fr": [
-          "Bachelor o Master in Architettura SUP/ETH/USI (o titolo affine) con meno di 3 anni di esperienza professionale dopo la fine degli studi.",
-          "Auspicata conoscenza del contesto delle SUP.",
-          "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
-          "Ottime conoscenze dei programmi Office e comprovate esperienze nell’utilizzo dei programmi CAD e di preferenza anche BIM (Revit, Archicad).",
-          "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
-          "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
-          "Disponibilità e flessibilità per il raggiungimento degli obiettivi.",
-          "Buona conoscenza della lingua italiana. La conoscenza di una seconda lingua nazionale e dell'inglese costituisce titolo preferenziale."
-        ]
-      },
-      "country": "CH",
-      "sourceLang": "it",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
-      "salarySource": "reported",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Mendrisio",
-      "postalCode": "6850",
-      "addressLocality": "Mendrisio",
-      "addressRegion": "TI",
-      "employmentType": "FULL_TIME",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:38:41.507Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "it": [
-          "assistant-avec-baccalaureat-ou-maitrise-en-architecture-supsi-dti-manno",
-          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio"
-        ],
-        "en": [
-          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
-          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio"
-        ],
-        "de": [
-          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
-          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio"
-        ],
-        "fr": [
-          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
-          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio"
-        ]
-      },
-      "previousSlugs": [
-        "assistant-avec-baccalaureat-ou-maitrise-en-architecture-supsi-dti-manno",
-        "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
-        "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio"
-      ],
-      "sourceIdentity": "url:https://www.supsi.ch/bando26_1017"
     },
     {
       "id": "company-l4u563",
@@ -610,7 +468,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T09:38:41.507Z",
+      "crawledAt": "2026-12-03T21:27:26.124Z",
       "firstSeenAt": "2026-10-26T21:41:57.634Z",
       "slugByLocale": {
         "it": "responsabile-della-formazione-di-base-per-il-dipartimento-tecnologie-innovative-dti-supsi-lugano-l4u563",
@@ -713,7 +571,7 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:38:41.507Z",
+      "validThrough": "2027-01-25T21:27:26.124Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.supsi.ch/bando26_5046",
       "needsRetranslation": true
@@ -767,7 +625,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T09:38:41.507Z",
+      "crawledAt": "2026-12-03T21:27:26.124Z",
       "firstSeenAt": "2026-11-03T21:58:42.784Z",
       "slugByLocale": {
         "it": "professore-professoressa-supsi-open-rank-ordinario-a-o-associato-a-presso-l-istituto-sistemi-e-elettronica-applicata-supsi-dti-lugano-grado",
@@ -916,131 +774,125 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:38:41.507Z",
+      "validThrough": "2027-02-02T21:27:26.124Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.supsi.ch/bando26_5047"
     },
     {
-      "id": "company-l4ti3z",
-      "slug": "collaboratore-collaboratrice-tecnico-a-facility-management-supsi-dti-manno",
+      "id": "company-l4ti41",
+      "slug": "responsabile-di-sede-supsinido-manno-supsi-dti-manno",
       "company": "SUPSI / DTI",
-      "title": "Scuola universitaria professionale della Svizzera italiana",
+      "title": "Responsabile di sede SUPSInido Manno",
       "location": "Manno",
       "canton": "TI",
-      "category": "tech",
-      "contract": "full-time",
+      "category": "finance",
+      "contract": "part-time",
       "currency": "CHF",
-      "description": "# Scuola universitaria professionale della Svizzera italiana\n\n• Scuola universitaria professionale della Svizzera italiana\n• La pagina che stavi cercando non esiste o è stata rimossa.\n• Hidden Widget",
+      "description": "# Responsabile di sede SUPSInido Manno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio prima infanzia\n, mette a concorso una posizione di\n\n## Responsabile di sede del SUPSInido Manno\n. Grado di occupazione del 100%. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Manno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua Lavoro sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Collaborare con il DEASS allo sviluppo di pratiche educative innovative all’interno del nido, valorizzando le opportunità di integrazione tra formazione universitaria e pratica educativa offerte dalla futura aula universitaria prevista in prossimità dell’agorà del nido.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).\n- Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione delle candidate e dei candidati selezionati per un colloquio sul fatto che, per verificarne la buona reputazione, i loro dati personali saranno trasmessi all’autorità cantonale di vigilanza (UFaG), che richiederà l’estratto del casellario giudiziale direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione).",
       "requirements": [
-        "Attestato federale di capacità (AFC) quale Operatore/trice di edifici e infrastrutture o in un ambito artigianale o tecnico affine (es. elettricista, installatore/trice sanitario/a, falegname, giardiniere/a, meccanico/a); i profili con esperienza professionale analoga saranno valutati su dossier.",
-        "Spiccate capacità manuali ed esperienza pratica nella manutenzione e nella riparazione.",
-        "Autonomia nell’organizzazione del lavoro e nella risoluzione di problemi tecnici semplici.",
-        "Spirito di servizio, affidabilità e attitudine al lavoro in team.",
-        "Conoscenze informatiche di base.",
-        "Ottima conoscenza della lingua italiana.",
-        "Licenza di condurre cat. B.",
-        "Disponibilità a spostarsi tra le sedi SUPSI.",
-        "Disponibilità a prestare occasionalmente servizio al di fuori dell’orario ordinario (eventi, traslochi, situazioni straordinarie).",
-        "Costituiscono titolo preferenziale",
-        "Attestato professionale federale (APF) di Custode d’immobili.",
-        "Formazioni in sicurezza sul lavoro, antincendio o gestione delle emergenze.",
-        "Esperienza con sistemi di controllo accessi o software di gestione della manutenzione.",
-        "La conoscenza di una seconda lingua nazionale e/o dell’inglese."
+        "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).",
+        "Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.",
+        "Esperienza nella conduzione di un team.",
+        "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+        "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+        "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+        "Capacità di adattamento e flessibilità.",
+        "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+        "Ottima padronanza della lingua italiana."
       ],
       "featured": false,
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "url": "https://www.supsi.ch/bando26_4016",
-      "applyUrl": "https://www.supsi.ch/bando26_4016",
+      "url": "https://www.supsi.ch/bando26_4018",
+      "applyUrl": "https://www.supsi.ch/bando26_4018",
       "source": "Company Careers Crawler",
       "_targetScope": {
         "type": "adapter_seed_meta",
-        "location": "Manno",
+        "location": "Servizio prima infanzia",
         "canton": "TI"
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-11-28T21:36:14.334Z",
-      "firstSeenAt": "2026-10-03T09:31:58.588Z",
+      "crawledAt": "2026-12-03T21:27:26.124Z",
+      "firstSeenAt": "2026-12-03T21:27:26.124Z",
       "titleByLocale": {
-        "it": "Scuola universitaria professionale della Svizzera italiana",
-        "en": "Facility Management Technical Associate",
-        "de": "Technische/r Mitarbeiter/in im Facility Management",
-        "fr": "Collaboratore / Collaboratrice Technicien/a Facility Management"
+        "it": "Responsabile di sede SUPSInido Manno",
+        "en": "Manager di sede SUPSInido Manno",
+        "de": "Verantwortlicher di sede SUPSInido Manno",
+        "fr": "Responsable di sede SUPSInido Manno"
       },
       "descriptionByLocale": {
-        "it": "# Scuola universitaria professionale della Svizzera italiana\n\n• Scuola universitaria professionale della Svizzera italiana\n• La pagina che stavi cercando non esiste o è stata rimossa.\n• Hidden Widget",
-        "en": "# Collaborator / Technical Collaborator / Facility Management\n\nThe Professional University School of Italian Switzerland (SUPSI) puts in competition a position of\n\n## Collaborator/Technical Machine/Facility Management\nat the\n\n## Real Estate & Facility Management Service (RE& FM)\n, with a degree of employment of 100% and entered service in February 2027 or date to be agreed. The selected person will contribute to the daily management of the SUPSI offices of Luganese, with a task mainly on the field of custody, ordinary maintenance and logistic support.\n\n## Main responsibility\n- Perform small maintenance, repair, installation and assembly.\n- Perform periodic checks on buildings and technical installations, perform preventive maintenance and report anomalies that require specialist interventions.\n- Check the opening and closing of the buildings and collaborate on access management.\n- Set up and reconfigure classrooms, offices, laboratories and event spaces; move furniture, materials and equipment.\n- Manage warehouses, warehouses and consumables.\n- Collaboration with the care of external spaces and waste management.\n- Provide operational support to external companies.\n\n## Requirements\n- Federal certificate of capacity (AFC) as an operator/processor of buildings and infrastructures or in an artisanal or technical field (e.g. electrician, installer/health machine, carpenter, gardener, mechanic/a); profiles with similar professional experience will be evaluated on dossiers.\n- Explain manual skills and practical experience in maintenance and repair.\n- Autonomy in the organization of work and in the resolution of simple technical problems.\n- Spirit of service, reliability and attitude to teamwork.\n- Basic computer knowledge.\n- Excellent knowledge of the Italian language.\n- License to conduct cat. B.\n- Availability to move between SUPSI locations.\n- Availability to occasionally serve outside ordinary hours (events, movings, extraordinary situations).\n\nConstitute preferential title\n- Federal Professional Certificate (APF) of Housing.\n- Safety training at work, fire or emergency management.\n- Experience with access control systems or maintenance management software.\n- Knowledge of a second national language and/or English.\n\n## We offer\n- Indefinite contract.\n- The position is in Group 2 of the SUPSI collective labour agreement (CCLSUPSI).\n- Activities vary in a university context, within a team dedicated to managing the SUPSI real estate.\n- Possibility of continuing training.\n\n## Application\nApplications must be submitted within\n\n## 29 November 2026\nvia the online form, attaching motivation letter, curriculum vitae, copies of diplomas and certificates and certificates of work. Incomplete applications, sent to other addresses or beyond the agreed deadline will not be considered.\nFor information contact\nLivio Berardo\n, Responsible for Real Estate & Facility Management of SUPSI.",
-        "de": "# Mitarbeiter / Technischer Mitarbeiter / Facility Management\n\nDie Professional University School of Italian Switzerland (SUPSI) stellt im Wettbewerb eine Position von\n\n## Mitarbeiter/Technische Maschine/Facility Management\nam\n\n## Real Estate & Facility Management Service (RE& FM)\n, mit einem Beschäftigungsgrad von 100% und in Dienst im Februar 2027 oder Datum vereinbart werden. Die ausgewählte Person wird zur täglichen Verwaltung der SUPSI-Büros von Luganese beitragen, mit einer Aufgabe, die hauptsächlich auf dem Gebiet der Verwahrung, der ordentlichen Wartung und der logistischen Unterstützung liegt.\n\n## Hauptverantwortung\n- Führen Sie kleine Wartung, Reparatur, Installation und Montage durch.\n- Führen Sie regelmäßige Überprüfungen von Gebäuden und technischen Anlagen durch, führen Sie vorbeugende Wartungen durch und melden Sie Anomalien, die spezielle Eingriffe erfordern.\n- Überprüfen Sie die Öffnung und Schließung der Gebäude und arbeiten Sie am Zugangsmanagement mit.\n- Einrichtung und Rekonfiguration von Klassenzimmern, Büros, Labors und Veranstaltungsräumen; Bewegen Sie Möbel, Materialien und Ausrüstung.\n- Verwalten Sie Lagerhallen, Lagerhallen und Verbrauchsmaterialien.\n- Zusammenarbeit mit der Pflege von Außenräumen und Abfallwirtschaft.\n- Bereitstellung operativer Unterstützung für externe Unternehmen.\n\n## Anforderungen\n- Federal Certificate of Capacity (AFC) als Betreiber/Verarbeiter von Gebäuden und Infrastrukturen oder in einem handwerklichen oder technischen Bereich (z. B. Elektriker, Installateur/Gesundheitsmaschine, Schreiner, Gärtner, Mechaniker/a); Profile mit ähnlicher Berufserfahrung werden auf Dossiers bewertet.\n- Erklären Sie manuelle Fähigkeiten und praktische Erfahrung in der Wartung und Reparatur.\n- Autonomie bei der Organisation der Arbeit und bei der Lösung einfacher technischer Probleme.\n- Servicegeist, Zuverlässigkeit und Einstellung zur Teamarbeit.\n- Grundlegende Computerkenntnisse.\n- Hervorragende Kenntnisse der italienischen Sprache.\n- Lizenz zum Führen von Katzen. B.\n- Verfügbarkeit für den Wechsel zwischen SUPSI-Standorten.\n- Verfügbarkeit gelegentlich außerhalb der üblichen Stunden (Ereignisse, Umzüge, außergewöhnliche Situationen).\n\nPräferenztitel\n- Federal Professional Certificate (APF) für Wohnungsbau.\n- Sicherheitsschulung am Arbeitsplatz, Brand- oder Notfallmanagement.\n- Erfahrung mit Zutrittskontrollsystemen oder Wartungsmanagementsoftware.\n- Kenntnisse einer zweiten Landessprache und/oder Englisch.\n\n## Wir bieten\n- Unbefristeter Vertrag.\n- Die Position ist in Gruppe 2 des SUPSI-Kollektivarbeitsvertrags (CCLSUPSI).\n- Die Aktivitäten variieren im universitären Kontext innerhalb eines Teams, das sich der Verwaltung der SUPSI-Immobilien widmet.\n- Möglichkeit der Weiterbildung.\n\n## Antragstellung\nAnträge müssen eingereicht werden innerhalb\n\n## 29. November 2026\nüber das Online-Formular, dem Motivationsschreiben, dem Lebenslauf, den Kopien der Diplome und Bescheinigungen und der Arbeitszeugnisse beigefügt. Unvollständige Anträge, die an andere Adressen oder über die vereinbarte Frist hinaus gesendet werden, werden nicht berücksichtigt.\nFür den Informationskontakt\nLivio Berardo\n, Verantwortlich für Real Estate & Facility Management von SUPSI.",
-        "fr": "# Collaborateur / Collaborateur technique / Gestion des installations\n\nL'Ecole Universitaire Professionnelle de Suisse Italienne (SUPSI) met en compétition un poste de\n\n## Collaborateur/machine technique/gestion des installations\nau\n\n## Service de gestion de l'immobilier et des installations\n, avec un degré d'emploi de 100% et entré en service en février 2027 ou date à convenir. La personne sélectionnée contribuera à la gestion quotidienne des bureaux SUPSI de Luganèse, avec une tâche principalement dans le domaine de la garde, l'entretien ordinaire et le soutien logistique.\n\n## Responsabilité principale\n- Effectuer de petits travaux d'entretien, de réparation, d'installation et de montage.\n- Effectuer des contrôles périodiques des bâtiments et des installations techniques, effectuer des travaux d'entretien préventif et signaler les anomalies nécessitant des interventions spécialisées.\n- Vérifier l'ouverture et la fermeture des bâtiments et collaborer à la gestion de l'accès.\n- Mettre en place et reconfigurer des salles de classe, des bureaux, des laboratoires et des espaces d'événements; déplacer le mobilier, les matériaux et l'équipement.\n- Gérer les entrepôts, les entrepôts et les consommables.\n- Collaboration avec le soin des espaces extérieurs et la gestion des déchets.\n- Fournir un soutien opérationnel aux entreprises externes.\n\n## Exigences\n- Certificat fédéral de capacité (AFC) en tant qu'opérateur/processeur de bâtiments et d'infrastructures ou dans un domaine artisanal ou technique (p. ex. électricien, installateur/machine de santé, charpentier, jardinier, mécanicien/a); les profils ayant une expérience professionnelle similaire seront évalués sur des dossiers.\n- Expliquer les compétences manuelles et l'expérience pratique dans l'entretien et la réparation.\n- Autonomie dans l'organisation du travail et dans la résolution de problèmes techniques simples.\n- Esprit de service, fiabilité et attitude envers le travail d'équipe.\n- Connaissances informatiques de base.\n- Excellente connaissance de la langue italienne.\n- Permis de conduire le chat. B.\n- Disponibilité pour se déplacer entre les emplacements SUPSI.\n- Disponibilité pour servir occasionnellement en dehors des heures normales (événements, déménagements, situations extraordinaires).\n\nConstituer un titre préférentiel\n- Certificat professionnel fédéral de logement.\n- Formation à la sécurité au travail, à la gestion des incendies ou des urgences.\n- Expérience des systèmes de contrôle d'accès ou du logiciel de gestion de la maintenance.\n- Connaissance d'une deuxième langue nationale et/ou de l'anglais.\n\n## Nous offrons\n- Contrat indéfini.\n- La position est dans le groupe 2 de la convention collective SUPSI (CCLSUPSI).\n- Les activités varient dans un contexte universitaire, au sein d'une équipe dédiée à la gestion de l'immobilier SUPSI.\n- Possibilité de formation continue.\n\n## Demande\nLes demandes doivent être présentées dans les\n\n## 29 novembre 2026\npar l'intermédiaire du formulaire en ligne, en y joignant une lettre de motivation, un curriculum vitae, des copies de diplômes et de certificats de travail. Les demandes incomplètes, envoyées à d'autres adresses ou au-delà du délai convenu ne seront pas prises en considération.\nPour information, contacter\nLivio Berardo\n, Responsable de la gestion immobilière et des installations de SUPSI."
+        "it": "# Responsabile di sede SUPSInido Manno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio prima infanzia\n, mette a concorso una posizione di\n\n## Responsabile di sede del SUPSInido Manno\n. Grado di occupazione del 100%. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Manno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua Lavoro sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Collaborare con il DEASS allo sviluppo di pratiche educative innovative all’interno del nido, valorizzando le opportunità di integrazione tra formazione universitaria e pratica educativa offerte dalla futura aula universitaria prevista in prossimità dell’agorà del nido.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).\n- Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione delle candidate e dei candidati selezionati per un colloquio sul fatto che, per verificarne la buona reputazione, i loro dati personali saranno trasmessi all’autorità cantonale di vigilanza (UFaG), che richiederà l’estratto del casellario giudiziale direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione).",
+        "en": "# Responsabile di sede SUPSInido Manno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio prima infanzia\n, mette a concorso una posizione di\n\n## Responsabile di sede del SUPSInido Manno\n. Grado di occupazione del 100%. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Manno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua Lavoro sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Collaborare con il DEASS allo sviluppo di pratiche educative innovative all’interno del nido, valorizzando le opportunità di integrazione tra formazione universitaria e pratica educativa offerte dalla futura aula universitaria prevista in prossimità dell’agorà del nido.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).\n- Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione delle candidate e dei candidati selezionati per un colloquio sul fatto che, per verificarne la buona reputazione, i loro dati personali saranno trasmessi all’autorità cantonale di vigilanza (UFaG), che richiederà l’estratto del casellario giudiziale direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione).",
+        "de": "# Responsabile di sede SUPSInido Manno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio prima infanzia\n, mette a concorso una posizione di\n\n## Responsabile di sede del SUPSInido Manno\n. Grado di occupazione del 100%. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Manno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua Lavoro sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Collaborare con il DEASS allo sviluppo di pratiche educative innovative all’interno del nido, valorizzando le opportunità di integrazione tra formazione universitaria e pratica educativa offerte dalla futura aula universitaria prevista in prossimità dell’agorà del nido.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).\n- Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione delle candidate e dei candidati selezionati per un colloquio sul fatto che, per verificarne la buona reputazione, i loro dati personali saranno trasmessi all’autorità cantonale di vigilanza (UFaG), che richiederà l’estratto del casellario giudiziale direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione).",
+        "fr": "# Responsabile di sede SUPSInido Manno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio prima infanzia\n, mette a concorso una posizione di\n\n## Responsabile di sede del SUPSInido Manno\n. Grado di occupazione del 100%. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Manno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua Lavoro sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Collaborare con il DEASS allo sviluppo di pratiche educative innovative all’interno del nido, valorizzando le opportunità di integrazione tra formazione universitaria e pratica educativa offerte dalla futura aula universitaria prevista in prossimità dell’agorà del nido.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).\n- Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione delle candidate e dei candidati selezionati per un colloquio sul fatto che, per verificarne la buona reputazione, i loro dati personali saranno trasmessi all’autorità cantonale di vigilanza (UFaG), che richiederà l’estratto del casellario giudiziale direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione)."
       },
+      "needsRetranslation": true,
       "slugByLocale": {
-        "it": "collaboratore-collaboratrice-tecnico-a-facility-management-supsi-dti-manno",
-        "en": "technical-facility-management-associate-supsi-dti-manno",
-        "de": "technischer-mitarbeiter-technische-mitarbeiterin-im-facility-management-supsi-dti-manno",
-        "fr": "collaboratore-collaboratrice-technicien-a-facility-management-supsi-dti-manno"
+        "it": "responsabile-di-sede-supsinido-manno-supsi-dti-manno",
+        "en": "responsabile-di-sede-supsinido-manno-supsi-dti-manno",
+        "de": "responsabile-di-sede-supsinido-manno-supsi-dti-manno",
+        "fr": "responsabile-di-sede-supsinido-manno-supsi-dti-manno"
       },
       "requirementsByLocale": {
         "it": [
-          "Attestato federale di capacità (AFC) quale Operatore/trice di edifici e infrastrutture o in un ambito artigianale o tecnico affine (es. elettricista, installatore/trice sanitario/a, falegname, giardiniere/a, meccanico/a); i profili con esperienza professionale analoga saranno valutati su dossier.",
-          "Spiccate capacità manuali ed esperienza pratica nella manutenzione e nella riparazione.",
-          "Autonomia nell’organizzazione del lavoro e nella risoluzione di problemi tecnici semplici.",
-          "Spirito di servizio, affidabilità e attitudine al lavoro in team.",
-          "Conoscenze informatiche di base.",
-          "Ottima conoscenza della lingua italiana.",
-          "Licenza di condurre cat. B.",
-          "Disponibilità a spostarsi tra le sedi SUPSI.",
-          "Disponibilità a prestare occasionalmente servizio al di fuori dell’orario ordinario (eventi, traslochi, situazioni straordinarie).",
-          "Costituiscono titolo preferenziale",
-          "Attestato professionale federale (APF) di Custode d’immobili.",
-          "Formazioni in sicurezza sul lavoro, antincendio o gestione delle emergenze.",
-          "Esperienza con sistemi di controllo accessi o software di gestione della manutenzione.",
-          "La conoscenza di una seconda lingua nazionale e/o dell’inglese."
+          "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).",
+          "Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.",
+          "Esperienza nella conduzione di un team.",
+          "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+          "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+          "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+          "Capacità di adattamento e flessibilità.",
+          "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+          "Ottima padronanza della lingua italiana."
         ],
         "en": [
-          "Spiccate capacità manuali ed esperienza pratica nella manutenzione e nella riparazione.",
-          "Autonomia nell’organizzazione del lavoro e nella risoluzione di problemi tecnici semplici.",
-          "Spirito di servizio, affidabilità e attitudine al lavoro in team.",
-          "Conoscenze informatiche di base.",
-          "Ottima conoscenza della lingua italiana.",
-          "Licenza di condurre cat. B.",
-          "Disponibilità a spostarsi tra le sedi SUPSI.",
-          "Costituiscono titolo preferenziale"
+          "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).",
+          "Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.",
+          "Esperienza nella conduzione di un team.",
+          "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+          "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+          "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+          "Capacità di adattamento e flessibilità.",
+          "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+          "Ottima padronanza della lingua italiana."
         ],
         "de": [
-          "Spiccate capacità manuali ed esperienza pratica nella manutenzione e nella riparazione.",
-          "Autonomia nell’organizzazione del lavoro e nella risoluzione di problemi tecnici semplici.",
-          "Spirito di servizio, affidabilità e attitudine al lavoro in team.",
-          "Conoscenze informatiche di base.",
-          "Ottima conoscenza della lingua italiana.",
-          "Licenza di condurre cat. B.",
-          "Disponibilità a spostarsi tra le sedi SUPSI.",
-          "Costituiscono titolo preferenziale"
+          "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).",
+          "Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.",
+          "Esperienza nella conduzione di un team.",
+          "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+          "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+          "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+          "Capacità di adattamento e flessibilità.",
+          "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+          "Ottima padronanza della lingua italiana."
         ],
         "fr": [
-          "Spiccate capacità manuali ed esperienza pratica nella manutenzione e nella riparazione.",
-          "Autonomia nell’organizzazione del lavoro e nella risoluzione di problemi tecnici semplici.",
-          "Spirito di servizio, affidabilità e attitudine al lavoro in team.",
-          "Conoscenze informatiche di base.",
-          "Ottima conoscenza della lingua italiana.",
-          "Licenza di condurre cat. B.",
-          "Disponibilità a spostarsi tra le sedi SUPSI.",
-          "Costituiscono titolo preferenziale"
+          "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (titoli riconosciuti dall’UFaG; per i titoli esteri è richiesto il riconoscimento del titolo presso le autorità competenti di riferimento).",
+          "Esperienza professionale di almeno 2 anni nel campo educativo, maturata negli ultimi 5 anni, di cui almeno uno con bambini da 0 a 4 anni.",
+          "Esperienza nella conduzione di un team.",
+          "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+          "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+          "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+          "Capacità di adattamento e flessibilità.",
+          "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+          "Ottima padronanza della lingua italiana."
         ]
       },
       "country": "CH",
       "sourceLang": "it",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 142000,
+      "salaryMax": 249500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 142000,
+          "maxValue": 249500,
           "unitText": "YEAR"
         }
       },
@@ -1050,32 +902,160 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-01T21:36:14.334Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
+      "validThrough": "2027-03-03T21:27:26.124Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "company-l4rl5f",
+      "slug": "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
+      "company": "SUPSI / DTI",
+      "title": "Scuola universitaria professionale della Svizzera italiana",
+      "location": "Mendrisio",
+      "canton": "TI",
+      "category": "other",
+      "contract": "full-time",
+      "currency": "CHF",
+      "description": "# Scuola universitaria professionale della Svizzera italiana\n\n• Scuola universitaria professionale della Svizzera italiana\n• La pagina che stavi cercando non esiste o è stata rimossa.\n• Hidden Widget",
+      "requirements": [
+        "Bachelor o Master in Architettura SUP/ETH/USI (o titolo affine) con meno di 3 anni di esperienza professionale dopo la fine degli studi.",
+        "Auspicata conoscenza del contesto delle SUP.",
+        "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
+        "Ottime conoscenze dei programmi Office e comprovate esperienze nell’utilizzo dei programmi CAD e di preferenza anche BIM (Revit, Archicad).",
+        "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
+        "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
+        "Disponibilità e flessibilità per il raggiungimento degli obiettivi.",
+        "Buona conoscenza della lingua italiana. La conoscenza di una seconda lingua nazionale e dell'inglese costituisce titolo preferenziale."
+      ],
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.supsi.ch/bando26_1017",
+      "applyUrl": "https://www.supsi.ch/bando26_1017",
+      "source": "Company Careers Crawler",
+      "_targetScope": {
+        "type": "adapter_seed_meta",
+        "location": "Mendrisio",
+        "canton": "TI"
+      },
+      "companyKey": "supsi-dti",
+      "companyDomain": "supsi.ch",
+      "crawledAt": "2026-12-03T09:38:41.507Z",
+      "firstSeenAt": "2026-11-05T09:41:40.749Z",
+      "titleByLocale": {
+        "it": "Scuola universitaria professionale della Svizzera italiana",
+        "en": "Assistant with Bachelor or Master degree in Architecture",
+        "de": "Assistent mit Bachelor- oder Master-Abschluss in Architektur",
+        "fr": "Assistant avec baccalauréat ou maîtrise en architecture"
+      },
+      "descriptionByLocale": {
+        "it": "# Scuola universitaria professionale della Svizzera italiana\n\n• Scuola universitaria professionale della Svizzera italiana\n• La pagina che stavi cercando non esiste o è stata rimossa.\n• Hidden Widget",
+        "en": "# Assistant with Bachelor or Master degree in Architecture\n\n• Assistant with Bachelor or Master degree in Architecture (SUPSI 26 1017)\n• Work with us\n• Assistant with Bachelor or Master degree in Architecture\n• 5 November 2026\n• Share\n• FB\n• X\n• ♪\n• An unexpected error occurred.\n• Link\n• Application form\n• Bachelor of Arts in Architecture\n• Useful documents\n• Docuware Documents List\n• Applicant data processing information\n• Hidden\n• Hidden Widget",
+        "de": "# Assistent mit Bachelor- oder Master-Abschluss in Architektur\n\n• Assistent mit Bachelor- oder Master-Abschluss in Architektur (SUPSI 26 1017)\n• Arbeiten Sie mit uns\n• Assistent mit Bachelor- oder Master-Abschluss in Architektur\n• 5. November 2026\n• Anteil\n• FB\n• X\n• ♪\n• Es ist ein unerwarteter Fehler aufgetreten.\n• Link\n• Antragsformular\n• Bachelor of Arts in Architektur\n• Nützliche Dokumente\n• Docuware Dokumentenliste\n• Datenverarbeitungsinformationen des Antragstellers\n• Versteckt\n• Versteckte Widgets",
+        "fr": "# Assistant avec baccalauréat ou maîtrise en architecture\n\n• Assistant avec baccalauréat ou maîtrise en architecture (SUPSI 26 1017)\n• Travaillez avec nous\n• Assistant avec baccalauréat ou maîtrise en architecture\n• 5 novembre 2026\n• Partager\n• FB\n• X\n• ♪\n• Une erreur inattendue s'est produite.\n• Lien\n• Formulaire de demande\n• Baccalauréat en architecture\n• Documents utiles\n• Liste des documents docuware\n• Informations sur le traitement des données par le demandeur\n• Caché\n• Widget caché"
+      },
+      "slugByLocale": {
+        "it": "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
+        "en": "assistant-with-bachelor-or-master-degree-in-architecture-supsi-dti-manno",
+        "de": "assistent-mit-bachelor-oder-master-abschluss-in-architektur-supsi-dti-manno",
+        "fr": "assistant-avec-baccalaureat-ou-maitrise-en-architecture-supsi-dti-manno"
+      },
+      "requirementsByLocale": {
+        "it": [
+          "Auspicata conoscenza del contesto delle SUP.",
+          "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
+          "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
+          "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
+          "Disponibilità e flessibilità per il raggiungimento degli obiettivi."
+        ],
         "en": [
-          "collaboratore-collaboratrice-tecnico-a-facility-management-supsi-dti-manno",
-          "collaboratore-collaboratrice-technician-a-facility-management-supsi-dti-manno"
+          "Bachelor o Master in Architettura SUP/ETH/USI (o titolo affine) con meno di 3 anni di esperienza professionale dopo la fine degli studi.",
+          "Auspicata conoscenza del contesto delle SUP.",
+          "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
+          "Ottime conoscenze dei programmi Office e comprovate esperienze nell’utilizzo dei programmi CAD e di preferenza anche BIM (Revit, Archicad).",
+          "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
+          "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
+          "Disponibilità e flessibilità per il raggiungimento degli obiettivi.",
+          "Buona conoscenza della lingua italiana. La conoscenza di una seconda lingua nazionale e dell'inglese costituisce titolo preferenziale."
         ],
         "de": [
-          "collaboratore-collaboratrice-tecnico-a-facility-management-supsi-dti-manno",
-          "collaboratore-collaboratrice-techniker-a-facility-management-supsi-dti-manno"
-        ],
-        "it": [
-          "scuola-universitaria-professionale-della-svizzera-italiana-supsi-dti-manno"
+          "Bachelor o Master in Architettura SUP/ETH/USI (o titolo affine) con meno di 3 anni di esperienza professionale dopo la fine degli studi.",
+          "Auspicata conoscenza del contesto delle SUP.",
+          "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
+          "Ottime conoscenze dei programmi Office e comprovate esperienze nell’utilizzo dei programmi CAD e di preferenza anche BIM (Revit, Archicad).",
+          "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
+          "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
+          "Disponibilità e flessibilità per il raggiungimento degli obiettivi.",
+          "Buona conoscenza della lingua italiana. La conoscenza di una seconda lingua nazionale e dell'inglese costituisce titolo preferenziale."
         ],
         "fr": [
-          "collaboratore-collaboratrice-tecnico-a-facility-management-supsi-dti-manno"
+          "Bachelor o Master in Architettura SUP/ETH/USI (o titolo affine) con meno di 3 anni di esperienza professionale dopo la fine degli studi.",
+          "Auspicata conoscenza del contesto delle SUP.",
+          "Auspicate conoscenze e interesse per i temi legati al progetto, costruzione e sostenibilità dell'architettura.",
+          "Ottime conoscenze dei programmi Office e comprovate esperienze nell’utilizzo dei programmi CAD e di preferenza anche BIM (Revit, Archicad).",
+          "Attitudine al lavoro di gruppo, con forte orientamento alla collaborazione.",
+          "Capacità di lavorare in autonomia rispettando le scadenze stabilite.",
+          "Disponibilità e flessibilità per il raggiungimento degli obiettivi.",
+          "Buona conoscenza della lingua italiana. La conoscenza di una seconda lingua nazionale e dell'inglese costituisce titolo preferenziale."
+        ]
+      },
+      "country": "CH",
+      "sourceLang": "it",
+      "salaryMin": 58000,
+      "salaryMax": 88000,
+      "salarySource": "reported",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 58000,
+          "maxValue": 88000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Mendrisio",
+      "postalCode": "6850",
+      "addressLocality": "Mendrisio",
+      "addressRegion": "TI",
+      "employmentType": "FULL_TIME",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-04T09:38:41.507Z",
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-avec-baccalaureat-ou-maitrise-en-architecture-supsi-dti-manno",
+          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio",
+          "scuola-universitaria-professionale-della-svizzera-italiana-supsi-dti-mendrisio"
+        ],
+        "en": [
+          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
+          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio",
+          "assistant-with-bachelor-or-master-degree-in-architecture-supsi-dti-mendrisio"
+        ],
+        "de": [
+          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
+          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio",
+          "assistent-mit-bachelor-oder-master-abschluss-in-architektur-supsi-dti-mendrisio"
+        ],
+        "fr": [
+          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
+          "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio",
+          "assistant-avec-baccalaureat-ou-maitrise-en-architecture-supsi-dti-mendrisio"
         ]
       },
       "previousSlugs": [
-        "collaboratore-collaboratrice-tecnico-a-facility-management-supsi-dti-manno",
-        "scuola-universitaria-professionale-della-svizzera-italiana-supsi-dti-manno",
-        "collaboratore-collaboratrice-technician-a-facility-management-supsi-dti-manno",
-        "collaboratore-collaboratrice-techniker-a-facility-management-supsi-dti-manno"
+        "assistant-avec-baccalaureat-ou-maitrise-en-architecture-supsi-dti-manno",
+        "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-manno",
+        "assistente-con-bachelor-o-master-per-il-corso-di-laurea-in-architettura-supsi-dti-mendrisio",
+        "scuola-universitaria-professionale-della-svizzera-italiana-supsi-dti-mendrisio",
+        "assistant-with-bachelor-or-master-degree-in-architecture-supsi-dti-mendrisio",
+        "assistent-mit-bachelor-oder-master-abschluss-in-architektur-supsi-dti-mendrisio",
+        "assistant-avec-baccalaureat-ou-maitrise-en-architecture-supsi-dti-mendrisio"
       ],
-      "sourceIdentity": "url:https://www.supsi.ch/bando26_4016",
-      "crawlerMissStreak": 2
+      "sourceIdentity": "url:https://www.supsi.ch/bando26_1017",
+      "crawlerMissStreak": 1,
+      "needsRetranslation": true
     }
   ]
 }
