@@ -1,11 +1,11 @@
 {
   "crawlerKey": "alpiq",
-  "assembledAt": "2026-12-02T15:06:40.337Z",
-  "runId": "46908784288",
+  "assembledAt": "2026-12-03T09:35:32.917Z",
+  "runId": "47074827372",
   "jobs": [
     {
       "id": "alpiq-f05066085344",
-      "slug": "trader-senior-del-gas-per-conto-proprio-alpiq-olten",
+      "slug": "senior-gas-prop-trader-alpiq-olten",
       "slugByLocale": {
         "it": "trader-senior-del-gas-per-conto-proprio-alpiq-olten",
         "en": "senior-gas-prop-trader-alpiq-olten",
@@ -50,7 +50,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=281&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T15:06:33.610Z",
+      "crawledAt": "2026-12-03T09:35:00.745Z",
       "firstSeenAt": "2026-10-30T09:47:47.856Z",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -64,7 +64,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T15:06:33.610Z",
+      "validThrough": "2027-01-29T09:35:00.745Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 130000,
       "salaryMax": 198000,
@@ -78,19 +78,11 @@
           "maxValue": 198000,
           "unitText": "YEAR"
         }
-      },
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-gas-prop-trader-alpiq-olten"
-        ]
-      },
-      "previousSlugs": [
-        "senior-gas-prop-trader-alpiq-olten"
-      ]
+      }
     },
     {
       "id": "alpiq-722140b8ffd5",
-      "slug": "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
+      "slug": "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen",
       "slugByLocale": {
         "it": "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
         "en": "technical-operations-employee-at-gosgen-hydroelectric-power-plant-alpiq-niedergosgen",
@@ -135,14 +127,14 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=311&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:06:33.613Z",
+      "crawledAt": "2026-12-03T09:35:00.748Z",
       "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
       "retranslationAttempts": 52,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:06:33.613Z",
+      "validThrough": "2027-01-02T09:35:00.748Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -156,22 +148,14 @@
           "maxValue": 140000,
           "unitText": "YEAR"
         }
-      },
-      "previousSlugsByLocale": {
-        "it": [
-          "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen"
-        ]
-      },
-      "previousSlugs": [
-        "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen"
-      ]
+      }
     },
     {
       "id": "alpiq-f196c2eca833",
-      "slug": "gestione-delle-applicazioni-senior-alpiq-lausanne",
+      "slug": "senior-application-operation-manager-alpiq-switzerland",
       "slugByLocale": {
-        "en": "senior-application-operation-manager-alpiq-switzerland",
         "it": "gestione-delle-applicazioni-senior-alpiq-lausanne",
+        "en": "senior-application-operation-manager-alpiq-switzerland",
         "de": "senior-application-operation-manager-alpiq-switzerland",
         "fr": "gestionnaire-principal-des-operations-d-application-alpiq-lausanne"
       },
@@ -180,22 +164,20 @@
       "companyDomain": "alpiq.com",
       "title": "Senior Application Operation Manager",
       "titleByLocale": {
-        "en": "Senior Application Operation Manager",
         "it": "Gestione delle applicazioni senior",
+        "en": "Senior Application Operation Manager",
         "de": "Senior Application Operations Manager",
         "fr": "Gestionnaire principal des opérations d'application"
       },
       "description": "Mission\n\nAs Senior IAM/IGA Expert & Application Responsible, you will ensure reliable operation of our current Identity Governance and Administration platform while helping shape and deliver its replacement with a modern, cloud-based IGA solution. Following onboarding and platform-specific training, you will combine hands-on operations, solution expertise and lifecycle ownership to strengthen identity governance and automate joiner, mover and leaver processes across the organization.\n\nYour main responsibilities\n\n• Support, monitor and continuously improve the current IAM/IGA platform after the required onboarding and knowledge transfer.\n\n• Investigate incidents and problems, coordinate resolution with internal teams and external partners, and maintain operational documentation and runbooks.\n\n• Contribute as a technical and functional expert to the selection, design, implementation, migration and rollout of a new cloud-based IGA platform.\n\n• Translate business, security, compliance and operational needs into sustainable IGA requirements, processes and technical designs.\n\n• Design and improve joiner, mover and leaver processes, including identity data flows, provisioning, deprovisioning, approvals, access requests and exception handling.\n\n• Support integration with authoritative HR sources such as SAP HCM and Workday, as well as directories, business applications and cloud services.\n\n• Contribute to role and entitlement governance, access reviews and recertification, segregation of duties, account aggregation and orphan-account management.\n\n• Plan and execute testing, cutover, migration and production-readiness activities, with appropriate controls, rollback considerations and stakeholder communication.\n\n• Act as Application Responsible for the new IGA platform after go-live, ensuring service quality, security, compliance, vendor coordination, roadmap management and lifecycle planning.\n\n• Coordinate platform changes, upgrades and enhancements and contribute to future development of the IGA service.\n\n• Participate in the on-call organization where required and perform planned changes outside standard business hours, including nights or weekends.\nYour impact\n\n• Maintain continuity and operational stability of a business-critical identity platform during a period of transition.\n\n• Help replace a highly customized legacy environment with a modern, maintainable and scalable IGA platform.\n\n• Increase automation and control across identity lifecycle processes, reducing manual effort and access-related risk.\n\n• Establish clear long-term ownership of the IGA application, its operations, roadmap and lifecycle.\n\n• Improve collaboration between HR, IT, security, application owners, compliance teams and implementation partners.\n\nYour profile\n\n• University degree in computer science, information systems, cybersecurity or a comparable field, or equivalent professional experience.\n\n• More than 8 years of professional experience in IAM and IGA, including substantial hands-on responsibility for enterprise-grade identity lifecycle and governance solutions.\n\n• Mandatory expertise with at least one modern, cloud-based IGA platform, such as Saviynt, SailPoint, One Identity or an equivalent solution.\n\n• Strong knowledge of joiner, mover and leaver processes and their implementation across identity sources, directories and target applications.\n\n• Practical experience integrating IAM/IGA platforms with HR systems such as SAP HCM and/or Workday.\n\n• Good understanding of provisioning and deprovisioning, access requests and approvals, RBAC, entitlement governance, access certification and segregation of duties.\n\n• Experience in application operations or application ownership, including incident, problem, change, release, vendor and lifecycle management.\n\n• Knowledge of DirX suite from Eviden/Atos is a strong advantage.\n\n• Experience with hybrid environments, including on-premises directories and cloud services, is highly desirable.\n\n• Strong analytical and troubleshooting skills, combined with a pragmatic, structured and risk-aware approach.\n\n• Ability to communicate effectively with technical teams, business stakeholders, auditors and external delivery partners.\n\n• Very good command of English; knowledge of German or French is an advantage.\n\n• Willingness to participate in on-call duty and to perform planned work outside standard business hours when required.",
       "descriptionByLocale": {
-        "en": "Mission\n\nAs Senior IAM/IGA Expert & Application Responsible, you will ensure reliable operation of our current Identity Governance and Administration platform while helping shape and deliver its replacement with a modern, cloud-based IGA solution. Following onboarding and platform-specific training, you will combine hands-on operations, solution expertise and lifecycle ownership to strengthen identity governance and automate joiner, mover and leaver processes across the organization.\n\nYour main responsibilities\n\n• Support, monitor and continuously improve the current IAM/IGA platform after the required onboarding and knowledge transfer.\n\n• Investigate incidents and problems, coordinate resolution with internal teams and external partners, and maintain operational documentation and runbooks.\n\n• Contribute as a technical and functional expert to the selection, design, implementation, migration and rollout of a new cloud-based IGA platform.\n\n• Translate business, security, compliance and operational needs into sustainable IGA requirements, processes and technical designs.\n\n• Design and improve joiner, mover and leaver processes, including identity data flows, provisioning, deprovisioning, approvals, access requests and exception handling.\n\n• Support integration with authoritative HR sources such as SAP HCM and Workday, as well as directories, business applications and cloud services.\n\n• Contribute to role and entitlement governance, access reviews and recertification, segregation of duties, account aggregation and orphan-account management.\n\n• Plan and execute testing, cutover, migration and production-readiness activities, with appropriate controls, rollback considerations and stakeholder communication.\n\n• Act as Application Responsible for the new IGA platform after go-live, ensuring service quality, security, compliance, vendor coordination, roadmap management and lifecycle planning.\n\n• Coordinate platform changes, upgrades and enhancements and contribute to future development of the IGA service.\n\n• Participate in the on-call organization where required and perform planned changes outside standard business hours, including nights or weekends.\nYour impact\n\n• Maintain continuity and operational stability of a business-critical identity platform during a period of transition.\n\n• Help replace a highly customized legacy environment with a modern, maintainable and scalable IGA platform.\n\n• Increase automation and control across identity lifecycle processes, reducing manual effort and access-related risk.\n\n• Establish clear long-term ownership of the IGA application, its operations, roadmap and lifecycle.\n\n• Improve collaboration between HR, IT, security, application owners, compliance teams and implementation partners.\n\nYour profile\n\n• University degree in computer science, information systems, cybersecurity or a comparable field, or equivalent professional experience.\n\n• More than 8 years of professional experience in IAM and IGA, including substantial hands-on responsibility for enterprise-grade identity lifecycle and governance solutions.\n\n• Mandatory expertise with at least one modern, cloud-based IGA platform, such as Saviynt, SailPoint, One Identity or an equivalent solution.\n\n• Strong knowledge of joiner, mover and leaver processes and their implementation across identity sources, directories and target applications.\n\n• Practical experience integrating IAM/IGA platforms with HR systems such as SAP HCM and/or Workday.\n\n• Good understanding of provisioning and deprovisioning, access requests and approvals, RBAC, entitlement governance, access certification and segregation of duties.\n\n• Experience in application operations or application ownership, including incident, problem, change, release, vendor and lifecycle management.\n\n• Knowledge of DirX suite from Eviden/Atos is a strong advantage.\n\n• Experience with hybrid environments, including on-premises directories and cloud services, is highly desirable.\n\n• Strong analytical and troubleshooting skills, combined with a pragmatic, structured and risk-aware approach.\n\n• Ability to communicate effectively with technical teams, business stakeholders, auditors and external delivery partners.\n\n• Very good command of English; knowledge of German or French is an advantage.\n\n• Willingness to participate in on-call duty and to perform planned work outside standard business hours when required.",
         "it": "Missione\n\nIn qualità di Senior IAM/IGA Expert & Application Responsible, garantirai un funzionamento affidabile della nostra attuale piattaforma Identity Governance and Administration, aiutando la forma e la sua sostituzione con una soluzione IGA moderna e basata su cloud. A seguito di formazione onboarding e specifica piattaforma, si combinano operazioni hands-on, competenze di soluzione e la proprietà del ciclo di vita per rafforzare la governance dell'identità e automatizzare i processi di joiner, mover e lievito in tutta l'organizzazione.\n\nLe tue principali responsabilità\n\n• Supporto, monitoraggio e miglioramento continuo della piattaforma IAM/IGA attuale dopo il trasferimento di conoscenze e di bordo richiesto.\n\n• Indagare incidenti e problemi, coordinare la risoluzione con i team interni e i partner esterni, e mantenere la documentazione operativa e i runbook.\n\n• Contribuisci come esperto tecnico e funzionale alla selezione, progettazione, implementazione, migrazione e rollout di una nuova piattaforma IGA basata su cloud.\n\n• Tradurre business, sicurezza, conformità e esigenze operative in requisiti IGA sostenibili, processi e progetti tecnici.\n\n• Progettare e migliorare i processi di affiliazione, di trasloco e di lievitazione, inclusi flussi di dati di identità, provisioning, deprovisioning, approvazioni, richieste di accesso e gestione delle eccezioni.\n\n• Supporta l'integrazione con fonti HR autorevoli come SAP HCM e Workday, nonché directory, applicazioni aziendali e servizi cloud.\n\n• Contribuire al ruolo e alla governance del diritto, alle recensioni di accesso e alla rettifica, alla segregazione dei doveri, all'aggregazione dei conti e alla gestione dei conti orfani.\n\n• Pianificare ed eseguire attività di test, cutover, migrazione e prontezza di produzione, con controlli appropriati, considerazioni di rollback e comunicazione degli stakeholder.\n\n• Atto come Responsabile Applicazione per la nuova piattaforma IGA dopo il go-live, assicurando qualità del servizio, sicurezza, conformità, coordinamento del fornitore, gestione roadmap e pianificazione del ciclo di vita.\n\n• Coordinare modifiche, aggiornamenti e miglioramenti della piattaforma e contribuire allo sviluppo futuro del servizio IGA.\n\n• Partecipare all'organizzazione on-call dove richiesto ed eseguire modifiche pianificate al di fuori dell'orario di lavoro standard, comprese le notti o i fine settimana.\nIl tuo impatto\n\n• Mantenere continuità e stabilità operativa di una piattaforma di identità business-critical durante un periodo di transizione.\n\n• Aiuta a sostituire un ambiente legacy altamente personalizzato con una piattaforma IGA moderna, mantenibile e scalabile.\n\n• Aumentare l'automazione e il controllo nei processi del ciclo di vita dell'identità, riducendo lo sforzo manuale e il rischio connesso all'accesso.\n\n• Stabilire chiara proprietà a lungo termine dell'applicazione IGA, le sue operazioni, roadmap e ciclo di vita.\n\n• Migliorare la collaborazione tra HR, IT, sicurezza, proprietari di applicazioni, team di conformità e partner di implementazione.\n\nIl tuo profilo\n\n• Laurea in informatica, sistemi informativi, sicurezza informatica o un campo comparabile, o equivalente esperienza professionale.\n\n• Più di 8 anni di esperienza professionale in IAM e IGA, tra cui sostanziale responsabilità hands-on per le soluzioni di vita e governance dell'identità di livello aziendale.\n\n• Competenze obbligatorie con almeno una moderna piattaforma IGA basata su cloud, come Saviynt, SailPoint, One Identity o una soluzione equivalente.\n\n• Forte conoscenza dei processi di congiunzione, di trasloco e di lievitazione e la loro attuazione attraverso fonti di identità, directory e applicazioni di destinazione.\n\n• Esperienza pratica che integra piattaforme IAM/IGA con sistemi HR come SAP HCM e/o Workday.\n\n• Buona comprensione del provisioning e deprovisioning, richieste di accesso e approvazioni, RBAC, governance del diritto, certificazione di accesso e segregazione dei doveri.\n\n• Esperienza nelle operazioni di applicazione o di proprietà delle applicazioni, tra cui incidente, problema, cambiamento, rilascio, venditore e gestione del ciclo di vita.\n\n• La conoscenza della suite DirX da Eviden/Atos è un forte vantaggio.\n\n• L'esperienza con ambienti ibridi, tra cui directory on-premise e servizi cloud, è altamente auspicabile.\n\n• Forte capacità analitiche e di risoluzione dei problemi, combinato con un approccio pragmatico, strutturato e attento al rischio.\n\n• Possibilità di comunicare efficacemente con team tecnici, stakeholder aziendali, revisori e partner esterni.\n\n• Ottimo comando dell'inglese; la conoscenza del tedesco o del francese è un vantaggio.\n\n• Volontà di partecipare al dovere on-call e di eseguire il lavoro pianificato al di fuori delle ore di lavoro standard quando necessario.",
+        "en": "Mission\n\nAs Senior IAM/IGA Expert & Application Responsible, you will ensure reliable operation of our current Identity Governance and Administration platform while helping shape and deliver its replacement with a modern, cloud-based IGA solution. Following onboarding and platform-specific training, you will combine hands-on operations, solution expertise and lifecycle ownership to strengthen identity governance and automate joiner, mover and leaver processes across the organization.\n\nYour main responsibilities\n\n• Support, monitor and continuously improve the current IAM/IGA platform after the required onboarding and knowledge transfer.\n\n• Investigate incidents and problems, coordinate resolution with internal teams and external partners, and maintain operational documentation and runbooks.\n\n• Contribute as a technical and functional expert to the selection, design, implementation, migration and rollout of a new cloud-based IGA platform.\n\n• Translate business, security, compliance and operational needs into sustainable IGA requirements, processes and technical designs.\n\n• Design and improve joiner, mover and leaver processes, including identity data flows, provisioning, deprovisioning, approvals, access requests and exception handling.\n\n• Support integration with authoritative HR sources such as SAP HCM and Workday, as well as directories, business applications and cloud services.\n\n• Contribute to role and entitlement governance, access reviews and recertification, segregation of duties, account aggregation and orphan-account management.\n\n• Plan and execute testing, cutover, migration and production-readiness activities, with appropriate controls, rollback considerations and stakeholder communication.\n\n• Act as Application Responsible for the new IGA platform after go-live, ensuring service quality, security, compliance, vendor coordination, roadmap management and lifecycle planning.\n\n• Coordinate platform changes, upgrades and enhancements and contribute to future development of the IGA service.\n\n• Participate in the on-call organization where required and perform planned changes outside standard business hours, including nights or weekends.\nYour impact\n\n• Maintain continuity and operational stability of a business-critical identity platform during a period of transition.\n\n• Help replace a highly customized legacy environment with a modern, maintainable and scalable IGA platform.\n\n• Increase automation and control across identity lifecycle processes, reducing manual effort and access-related risk.\n\n• Establish clear long-term ownership of the IGA application, its operations, roadmap and lifecycle.\n\n• Improve collaboration between HR, IT, security, application owners, compliance teams and implementation partners.\n\nYour profile\n\n• University degree in computer science, information systems, cybersecurity or a comparable field, or equivalent professional experience.\n\n• More than 8 years of professional experience in IAM and IGA, including substantial hands-on responsibility for enterprise-grade identity lifecycle and governance solutions.\n\n• Mandatory expertise with at least one modern, cloud-based IGA platform, such as Saviynt, SailPoint, One Identity or an equivalent solution.\n\n• Strong knowledge of joiner, mover and leaver processes and their implementation across identity sources, directories and target applications.\n\n• Practical experience integrating IAM/IGA platforms with HR systems such as SAP HCM and/or Workday.\n\n• Good understanding of provisioning and deprovisioning, access requests and approvals, RBAC, entitlement governance, access certification and segregation of duties.\n\n• Experience in application operations or application ownership, including incident, problem, change, release, vendor and lifecycle management.\n\n• Knowledge of DirX suite from Eviden/Atos is a strong advantage.\n\n• Experience with hybrid environments, including on-premises directories and cloud services, is highly desirable.\n\n• Strong analytical and troubleshooting skills, combined with a pragmatic, structured and risk-aware approach.\n\n• Ability to communicate effectively with technical teams, business stakeholders, auditors and external delivery partners.\n\n• Very good command of English; knowledge of German or French is an advantage.\n\n• Willingness to participate in on-call duty and to perform planned work outside standard business hours when required.",
         "de": "Mission\n\nAls Senior IAM/IGA Expert & Application Responsible sorgen Sie für den zuverlässigen Betrieb unserer aktuellen Identity Governance- und Administrationsplattform und tragen gleichzeitig zur Gestaltung und Ablösung durch eine moderne, cloudbasierte IGA-Lösung bei. Nach Onboarding und plattformspezifischen Schulungen kombinieren Sie praktische Operationen, Lösungskompetenz und Lifecycle-Eigentum, um die Identitäts-Governance zu stärken und Joiner-, Mover- und Leaver-Prozesse im gesamten Unternehmen zu automatisieren.\n\nIhre Hauptaufgaben\n\n• Unterstützung, Überwachung und kontinuierliche Verbesserung der aktuellen IAM/IGA Plattform nach dem erforderlichen Onboarding und Wissenstransfer.\n\n• Untersuchen Sie Vorfälle und Probleme, koordinieren Sie die Lösung mit internen Teams und externen Partnern und pflegen Sie die Betriebsdokumentation und die Laufbücher.\n\n• Tragen Sie als technischer und funktionaler Experte zur Auswahl, Gestaltung, Implementierung, Migration und Einführung einer neuen Cloud-basierten IGA-Plattform bei.\n\n• Übersetzen Sie Geschäfts-, Sicherheits-, Compliance- und Betriebsanforderungen in nachhaltige IGA-Anforderungen, Prozesse und technische Designs.\n\n• Design und Verbesserung von Joiner-, Mover- und Leaver-Prozessen, einschließlich Identitätsdatenflüssen, Provisioning, Deprovisioning, Genehmigungen, Zugriffsanforderungen und Ausnahmebehandlung.\n\n• Unterstützung der Integration mit maßgeblichen HR-Quellen wie SAP HCM und Workday sowie Verzeichnissen, Geschäftsanwendungen und Cloud-Services.\n\n• Beitrag zur Rollen- und Berechtigungs-Governance, zur Überprüfung und Neuzertifizierung des Zugangs, zur Aufgabentrennung, zur Aggregation von Konten und zur Verwaltung von verwaisten Konten.\n\n• Planung und Durchführung von Test-, Cutover-, Migrations- und Produktionsbereitschaftsaktivitäten mit geeigneten Kontrollen, Rollback-Überlegungen und Stakeholder-Kommunikation.\n\n• Handeln Sie als Application Responsible für die neue IGA-Plattform nach dem Go-Live und gewährleisten Sie Servicequalität, Sicherheit, Compliance, Anbieterkoordination, Roadmap-Management und Lifecycle-Planung.\n\n• Koordinieren Sie Plattformänderungen, Upgrades und Verbesserungen und tragen Sie zur zukünftigen Entwicklung des IGA-Service bei.\n\n• Nehmen Sie bei Bedarf an der Bereitschaftsorganisation teil und führen Sie geplante Änderungen außerhalb der üblichen Geschäftszeiten, einschließlich Nächten oder Wochenenden, durch.\nIhre Wirkung\n\n• Wahrung der Kontinuität und operativen Stabilität einer geschäftskritischen Identitätsplattform während einer Übergangszeit.\n\n• Ersetzen Sie eine hochgradig angepasste Legacy-Umgebung durch eine moderne, wartbare und skalierbare IGA-Plattform.\n\n• Erhöhen Sie die Automatisierung und Kontrolle über Identitätslebenszyklusprozesse hinweg und reduzieren Sie den manuellen Aufwand und das mit dem Zugriff verbundene Risiko.\n\n• Etablieren Sie eine klare langfristige Eigentümerschaft der IGA-Anwendung, ihres Betriebs, ihrer Roadmap und ihres Lebenszyklus.\n\n• Verbesserung der Zusammenarbeit zwischen HR, IT, Security, Application Ownern, Compliance-Teams und Implementierungspartnern.\n\nDein Profil\n\n• Universitätsabschluss in Informatik, Informationssystemen, Cybersicherheit oder einem vergleichbaren Bereich oder gleichwertige Berufserfahrung.\n\n• Mehr als 8 Jahre Berufserfahrung in IAM und IGA, einschließlich einer umfassenden praktischen Verantwortung für Identitätslebenszyklus- und Governance-Lösungen für Unternehmen.\n\n• Obligatorisches Know-how mit mindestens einer modernen, cloudbasierten IGA-Plattform wie Saviynt, SailPoint, One Identity oder einer gleichwertigen Lösung.\n\n• Ein fundiertes Wissen über Joiner-, Mover- und Leaver-Prozesse und deren Implementierung in Identitätsquellen, Verzeichnissen und Zielanwendungen.\n\n• Praxiserfahrung in der Integration von IAM/IGA-Plattformen mit HR-Systemen wie SAP HCM und/oder Workday.\n\n• Gutes Verständnis von Provisioning und Deprovisioning, Zugangsanfragen und -genehmigungen, RBAC, Rights Governance, Zugangszertifizierung und Aufgabentrennung.\n\n• Erfahrung im Anwendungsbetrieb oder im Application Ownership, einschließlich Incident, Problem, Change, Release, Vendor und Lifecycle Management.\n\n• Die Kenntnis der DirX Suite von Eviden/Atos ist ein großer Vorteil.\n\n• Erfahrung mit hybriden Umgebungen, einschließlich lokaler Verzeichnisse und Cloud-Dienste, ist sehr wünschenswert.\n\n• Starke analytische Fähigkeiten und Fähigkeiten zur Fehlerbehebung, kombiniert mit einem pragmatischen, strukturierten und risikobewussten Ansatz.\n\n• Fähigkeit, effektiv mit technischen Teams, geschäftlichen Stakeholdern, Auditoren und externen Lieferpartnern zu kommunizieren.\n\n• Sehr gute Englischkenntnisse; Deutsch- oder Französischkenntnisse sind von Vorteil.\n\n• Bereitschaft, an Bereitschaftsdiensten teilzunehmen und geplante Arbeiten bei Bedarf außerhalb der üblichen Geschäftszeiten durchzuführen.",
         "fr": "Mission\n\nEn tant que Senior IAM/IGA Expert & Application Responsible, vous assurerez un fonctionnement fiable de notre plateforme Identity Governance and Administration tout en aidant à façonner et à fournir son remplacement avec une solution IGA moderne basée sur le cloud. Après une formation à bord et une formation spécifique à la plate-forme, vous combinerez les opérations pratiques, l'expertise de la solution et la propriété du cycle de vie pour renforcer la gouvernance de l'identité et automatiser les processus de menuiser, de déplacer et de laisser dans l'ensemble de l'organisation.\n\nVos principales responsabilités\n\n• Soutenir, surveiller et améliorer en permanence la plate-forme IAM/IGA actuelle après l'embarquement et le transfert de connaissances requis.\n\n• Enquêter sur les incidents et les problèmes, coordonner la résolution avec les équipes internes et les partenaires externes et tenir à jour la documentation opérationnelle et les manuels d'exécution.\n\n• Contribuer en tant qu'expert technique et fonctionnel à la sélection, la conception, la mise en œuvre, la migration et le déploiement d'une nouvelle plateforme IGA basée sur le cloud.\n\n• Traduire les besoins commerciaux, de sécurité, de conformité et opérationnels en exigences, processus et conceptions techniques durables de l'IGA.\n\n• Concevoir et améliorer les processus de menuisier, de déménageur et d'abandon, y compris les flux de données d'identité, la fourniture, la déprovision, les approbations, les demandes d'accès et le traitement des exceptions.\n\n• Soutenir l'intégration avec des sources RH faisant autorité telles que SAP HCM et Workday, ainsi que des répertoires, des applications d'affaires et des services cloud.\n\n• Contribuer à la gouvernance du rôle et des droits, à l'examen et à la recertification de l'accès, à la séparation des tâches, à l'agrégation des comptes et à la gestion des comptes orphelins.\n\n• Planifier et exécuter des essais, des réductions, des migrations et des activités de préparation à la production, avec des contrôles appropriés, des considérations de recul et une communication avec les intervenants.\n\n• Agir en tant qu'application Responsable de la nouvelle plateforme IGA après sa mise en service, assurant la qualité du service, la sécurité, la conformité, la coordination des fournisseurs, la gestion de la feuille de route et la planification du cycle de vie.\n\n• Coordonner les changements, les mises à niveau et les améliorations de la plateforme et contribuer au développement futur du service IGA.\n\n• Participer à l'organisme de garde au besoin et effectuer les changements prévus en dehors des heures normales d'ouverture, y compris les nuits ou les fins de semaine.\nVotre impact\n\n• Maintenir la continuité et la stabilité opérationnelle d'une plate-forme d'identité critique au cours d'une période de transition.\n\n• Aidez à remplacer un environnement legs hautement personnalisé par une plate-forme IGA moderne, durable et évolutive.\n\n• Accroître l'automatisation et le contrôle des processus du cycle de vie de l'identité, en réduisant l'effort manuel et les risques liés à l'accès.\n\n• Établir clairement la propriété à long terme de l'application IGA, de ses opérations, de sa feuille de route et de son cycle de vie.\n\n• Améliorer la collaboration entre les RH, les TI, la sécurité, les propriétaires d'applications, les équipes de conformité et les partenaires de mise en oeuvre.\n\nVotre profil\n\n• Diplôme universitaire en informatique, systèmes d'information, cybersécurité ou domaine comparable, ou expérience professionnelle équivalente.\n\n• Plus de 8 ans d'expérience professionnelle dans le domaine de l'IAM et de l'IGA, y compris une importante responsabilité pratique pour le cycle de vie de l'identité de qualité d'entreprise et les solutions de gouvernance.\n\n• Expertise obligatoire avec au moins une plate-forme IGA moderne basée sur le cloud, comme Saviynt, SailPoint, One Identity ou une solution équivalente.\n\n• Forte connaissance des processus de menuisier, de déménageur et d'abandon et de leur mise en œuvre dans les sources d'identité, les répertoires et les applications cibles.\n\n• Expérience pratique intégrant les plates-formes IAM/IGA à des systèmes RH tels que SAP HCM et/ou Workday.\n\n• Bonne compréhension de la fourniture et de la fourniture, des demandes d'accès et des approbations, du CCRA, de la gouvernance des droits, de la certification de l'accès et de la séparation des tâches.\n\n• Expérience des opérations d'application ou de la propriété de l'application, y compris l'incident, le problème, le changement, la libération, le fournisseur et la gestion du cycle de vie.\n\n• La connaissance de la suite DirX d'Eviden/Atos est un avantage important.\n\n• L'expérience des environnements hybrides, y compris les répertoires sur site et les services cloud, est hautement souhaitable.\n\n• Forte capacité d'analyse et de dépannage, combinée à une approche pragmatique, structurée et consciente des risques.\n\n• Capacité de communiquer efficacement avec les équipes techniques, les intervenants commerciaux, les vérificateurs et les partenaires externes.\n\n• Très bonne maîtrise de l'anglais; la connaissance de l'allemand ou du français est un avantage.\n\n• Volonté de participer au service de garde et d'effectuer le travail prévu en dehors des heures normales de bureau au besoin."
       },
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "location": "Lausanne",
       "canton": "VD",
       "postalCode": "1003",
@@ -215,9 +197,18 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=360&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T15:06:33.616Z",
+      "crawledAt": "2026-12-03T09:35:00.750Z",
+      "previousSlugs": [
+        "senior-application-operation-manager-alpiq-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-application-operation-manager-alpiq-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T15:06:33.616Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T15:06:33.616Z",
+      "validThrough": "2027-03-03T09:35:00.750Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -231,23 +222,11 @@
           "maxValue": 179500,
           "unitText": "YEAR"
         }
-      },
-      "firstSeenAt": "2026-12-02T15:06:33.616Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-application-operation-manager-alpiq-switzerland"
-        ],
-        "fr": [
-          "senior-application-operation-manager-alpiq-switzerland"
-        ]
-      },
-      "previousSlugs": [
-        "senior-application-operation-manager-alpiq-switzerland"
-      ]
+      }
     },
     {
       "id": "alpiq-d4b7d5a85b98",
-      "slug": "commercio-di-opzione-senior-alpiq-lausanne",
+      "slug": "senior-option-trader-alpiq-lausanne",
       "slugByLocale": {
         "it": "commercio-di-opzione-senior-alpiq-lausanne",
         "en": "senior-option-trader-alpiq-lausanne",
@@ -290,7 +269,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=379&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T15:06:33.617Z",
+      "crawledAt": "2026-12-03T09:35:00.751Z",
       "previousSlugs": [
         "senior-option-trader-alpiq-lausanne"
       ],
@@ -300,15 +279,12 @@
         ],
         "fr": [
           "senior-option-trader-alpiq-lausanne"
-        ],
-        "it": [
-          "senior-option-trader-alpiq-lausanne"
         ]
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-24T09:38:16.296Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T15:06:33.617Z",
+      "validThrough": "2027-02-23T09:35:00.751Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -322,8 +298,7 @@
           "maxValue": 179500,
           "unitText": "YEAR"
         }
-      },
-      "retranslationAttempts": 1
+      }
     },
     {
       "id": "alpiq-fb57e3fc766f",
@@ -372,10 +347,10 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=399&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T15:06:33.618Z",
+      "crawledAt": "2026-12-03T09:35:00.753Z",
       "firstSeenAt": "2026-11-23T09:47:46.733Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T15:06:33.618Z",
+      "validThrough": "2027-02-22T09:35:00.753Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -436,7 +411,10 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=417&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T15:06:33.619Z",
+      "crawledAt": "2026-12-03T09:35:00.753Z",
+      "previousSlugs": [
+        "asset-trader-alpiq-lausanne"
+      ],
       "previousSlugsByLocale": {
         "de": [
           "asset-trader-alpiq-lausanne"
@@ -445,13 +423,10 @@
           "asset-trader-alpiq-lausanne"
         ]
       },
-      "previousSlugs": [
-        "asset-trader-alpiq-lausanne"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-25T21:49:30.032Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T15:06:33.619Z",
+      "validThrough": "2027-02-24T09:35:00.753Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
       "salaryMax": 127000,
@@ -469,10 +444,10 @@
     },
     {
       "id": "alpiq-dc5e43985fb9",
-      "slug": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
+      "slug": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
       "slugByLocale": {
-        "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
         "it": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
+        "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
         "fr": "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
       },
       "company": "Alpiq",
@@ -480,21 +455,19 @@
       "companyDomain": "alpiq.com",
       "title": "Quantitative Engineer — Quantitative Systems Engineer",
       "titleByLocale": {
-        "en": "Quantitative Engineer — Quantitative Systems Engineer",
         "it": "Ingegnere quantitativo — Ingegnere di sistemi quantitativi",
+        "en": "Quantitative Engineer — Quantitative Systems Engineer",
         "fr": "Ingénieur quantitative — Ingénieur en systèmes quantitatifs"
       },
       "description": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland",
       "descriptionByLocale": {
-        "en": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland",
         "it": "Missione\n\nSiamo molto entusiasti di reclutare per questa vacanza, che fa parte del nostro viaggio di trasformazione nel trading. Questo ruolo appena creato si riferirà direttamente al nostro Capo di Ingegneria Quantitativa e svolgerà un ruolo chiave nello sviluppo di sistemi e piattaforme ad alte prestazioni per la finanza quantitativa, l'ottimizzazione e il trading energetico. Offre un'opportunità unica per un professionista esperto di integrare la modellazione quantitativa, la scienza computazionale e l'ingegneria software in soluzioni pratiche e ad alto impatto. Questa posizione si trova a Losanna, in Svizzera, con supporto di trasferimento fornito.\n\nLe tue principali responsabilità\n\n• Progettazione, sviluppo e manutenzione di sistemi robusti e ad alte prestazioni che supportano analisi e ottimizzazione quantitative, flussi di lavoro di trading e gestione dei rischi\n\n• Implementare e ottimizzare i modelli per i prezzi, l'ottimizzazione degli asset e i calcoli dei rischi, con l'accento sulle prestazioni e sull'affidabilità\n\n• Gestire il mercato in tempo reale e i flussi di dati operativi per alimentare sistemi di analisi e decision-making\n\n• Collabora a stretto contatto con i team Trading, Structuring, Risk, IT e Quant per fornire soluzioni pratiche e pronte alla produzione\n\n• Seguire i progetti dal concepimento attraverso l'implementazione e il miglioramento continuo\n\n• Assicurare l'affidabilità operativa, il monitoraggio, CI/CD e la manutenbilità dei sistemi e delle infrastrutture critiche, collaborando a stretto contatto con l'IT\n\n• Contribuire alle migliori pratiche ingegneristiche, condividere le conoscenze con i membri del team e sostenere il miglioramento continuo\n\nIl tuo profilo\n\n• Laurea universitaria, idealmente Master o PhD, in Ingegneria, Informatica, Matematica, Fisica, o una disciplina correlata\n\n• Esperienza di ingegneria del software solido attraverso backend, frontend, database, API e infrastrutture\n\n• Esperienza nei flussi di lavoro computazionalmente intensivi, elaborazione dati in tempo reale e sistemi critici per le prestazioni\n\n• Esperienza con finanza quantitativa, mercati energetici, dati di mercato, asset modeling\n\n• Proficienza in Python e lingue compilate moderne con esperienza di ottimizzazione a basso livello, compresa l'esperienza con framework di calcolo numerico\n\n• Forte capacità di progettazione del sistema con focus su affidabilità, manutenbilità e prestazioni\n\n• Buone capacità di comunicazione e capacità di collaborare tra team di front-office e cross-funzionali\n\n• Inglese fluente, lingue aggiuntive a plus\n\n• Capacità/volontà di trasferirsi a Losanna, Svizzera",
+        "en": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland",
         "de": "Mission\n\nWir freuen uns sehr, für diese Vakanz zu rekrutieren, die Teil unserer Transformationsreise im Handel ist. Diese neu geschaffene Rolle wird direkt an unseren Head of Quantitative Engineering berichten und eine Schlüsselrolle bei der Entwicklung leistungsstarker Systeme und Plattformen für quantitative Finanzen, Optimierung und Energiehandel spielen. Es bietet eine einzigartige Gelegenheit für einen erfahrenen Fachmann, quantitative Modellierung, Computational Science und Software Engineering in praktische, wirkungsvolle Lösungen zu integrieren. Diese Position hat ihren Sitz in Lausanne, Schweiz, mit Umzugsunterstützung.\n\nIhre Hauptaufgaben\n\n• Design, Entwicklung und Wartung robuster, leistungsstarker Systeme, die quantitative Analysen und Optimierungen, Trading-Workflows und Risikomanagement unterstützen\n\n• Implementieren und Optimieren von Modellen für Preisgestaltung, Vermögensoptimierung und Risikoberechnungen mit Schwerpunkt auf Leistung und Zuverlässigkeit\n\n• Umgang mit Markt- und Betriebsdatenströmen in Echtzeit, um Analyse- und Entscheidungssysteme zu füttern\n\n• Enge Zusammenarbeit mit Trading-, Strukturierungs-, Risiko-, IT- und Quant-Teams, um produktionsfähige, praktische Lösungen zu liefern\n\n• Nachverfolgung von Projekten von der Konzeption bis zur Umsetzung und kontinuierlichen Verbesserung\n\n• Gewährleistung der Betriebszuverlässigkeit, Überwachung, CI/CD und Wartbarkeit kritischer Systeme und Infrastruktur in enger Zusammenarbeit mit der IT\n\n• Tragen Sie zu Best Practices bei, teilen Sie Wissen mit Teammitgliedern und unterstützen Sie kontinuierliche Verbesserungen\n\nDein Profil\n\n• Universitätsabschluss, idealerweise Master oder PhD, in Ingenieurwissenschaften, Informatik, Mathematik, Physik oder einer verwandten Disziplin\n\n• Solide Software Engineering Erfahrung in Backend, Frontend, Datenbanken, APIs und Infrastruktur\n\n• Erfahrung in rechenintensiven Workflows, Echtzeit-Datenverarbeitung und leistungskritischen Systemen\n\n• Erfahrung mit quantitativen Finanzierungen, Energiemärkten, Marktdaten, Vermögensmodellierung\n\n• Kenntnisse in Python und modernen kompilierten Sprachen mit Low-Level-Optimierungserfahrung, einschließlich Erfahrung mit numerischen Computer-Frameworks\n\n• Starke Systemdesignfähigkeiten mit Fokus auf Zuverlässigkeit, Wartbarkeit und Leistung\n\n• Gute Kommunikationsfähigkeiten und die Fähigkeit, über Front-Office- und Cross-Funktionsteams hinweg zusammenzuarbeiten\n\n• fließendes Englisch, zusätzliche Sprachen ein Plus\n\n• Fähigkeit / Bereitschaft, nach Lausanne, Schweiz, umzuziehen",
         "fr": "Mission\n\nNous sommes très heureux de recruter pour cette vacance, qui fait partie de notre parcours de transformation dans le commerce. Ce nouveau rôle relèvera directement de notre responsable de l'ingénierie quantitative et jouera un rôle clé dans le développement de systèmes et de plateformes de haute performance pour le financement quantitatif, l'optimisation et le commerce de l'énergie. Il offre une occasion unique à un professionnel expérimenté d'intégrer la modélisation quantitative, la science informatique et l'ingénierie logicielle dans des solutions pratiques et à fort impact. Ce poste est basé à Lausanne, en Suisse, avec un soutien à la réinstallation.\n\nVos principales responsabilités\n\n• Concevoir, développer et entretenir des systèmes robustes et performants pour l'analyse quantitative et l'optimisation, les flux de trading et la gestion des risques\n\n• Mettre en œuvre et optimiser les modèles de tarification, d'optimisation des actifs et de calcul des risques, en mettant l'accent sur la performance et la fiabilité\n\n• Gérer les flux de données en temps réel et opérationnelles pour alimenter les systèmes d'analyse et de décision\n\n• Collaborer étroitement avec les équipes Trading, Structuring, Risk, IT et Quant pour offrir des solutions pratiques et prêtes à la production\n\n• Suivi des projets depuis la conception jusqu'à la mise en œuvre et amélioration continue\n\n• Assurer la fiabilité opérationnelle, la surveillance, l'IC/DC et la maintenance des systèmes et infrastructures essentiels, en collaborant étroitement avec la TI\n\n• Contribuer à l'ingénierie des pratiques exemplaires, partager les connaissances avec les membres de l'équipe et soutenir l'amélioration continue\n\nVotre profil\n\n• Diplôme universitaire, idéalement maîtrise ou doctorat, en génie, informatique, mathématiques, physique ou une discipline connexe\n\n• Expérience d'ingénierie de logiciels solides à travers backend, frontend, bases de données, API et infrastructure\n\n• Expérience dans les flux de travail intensifs en calcul, le traitement des données en temps réel et les systèmes critiques en matière de performance\n\n• Expérience en matière de financement quantitatif, marchés de l'énergie, données de marché, modélisation des actifs\n\n• Compétence en Python et langages modernes compilés avec une expérience d'optimisation de bas niveau, y compris l'expérience avec les cadres de calcul numérique\n\n• Des compétences solides en conception de système, axées sur la fiabilité, la maintenance et la performance\n\n• Bonnes compétences en communication et capacité de collaboration entre les équipes de front et interfonctionnelles\n\n• Anglais courant, langues supplémentaires a plus\n\n• Capacité/volonté de déménager à Lausanne, Suisse"
       },
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "location": "Lausanne or Olten",
       "canton": "VD",
       "postalCode": "1000",
@@ -514,10 +487,22 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=469&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T15:06:33.620Z",
+      "crawledAt": "2026-12-03T09:35:00.755Z",
+      "previousSlugs": [
+        "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
+        ],
+        "fr": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
+        ]
+      },
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-02T15:06:33.620Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T15:06:33.620Z",
+      "validThrough": "2027-03-03T09:35:00.755Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
       "salaryMax": 127000,
@@ -531,22 +516,7 @@
           "maxValue": 127000,
           "unitText": "YEAR"
         }
-      },
-      "firstSeenAt": "2026-12-02T15:06:33.620Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
-        ],
-        "de": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
-        ],
-        "fr": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
-        ]
-      },
-      "previousSlugs": [
-        "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
-      ]
+      }
     },
     {
       "id": "alpiq-7bbd67c3dfa0",
@@ -565,15 +535,13 @@
       },
       "description": "Mission\n\nAs a Social Media Content Creator (m/f/d), you will actively shape Alpiq’s digital presence. Your mission is to identify compelling stories, bring them to life visually across all channels, and create content that delivers real impact, not just output.\n\nYou combine creative storytelling with efficient execution and a clear understanding of target audiences, platform dynamics and performance.\n\nYour main responsibilities\n\n• Develop and produce digital content with a strong focus on social media across all digital channels, including videos, animations and new formats\n\n• Take ownership of productions from A to Z, from developing the initial idea through filming and editing to publication\n\n• Act as a superuser for our digital channels, including social media, website and intranet\n\n• Bring your own story ideas and implement them independently, creatively and with the target audience in mind\n\n• Monitor social media and video trends and translate them into new formats and approaches\n\n• Analyse the performance of your content and use the insights to continuously optimise it\n\n• Support and mentor a Mediamatics apprentice, actively sharing your knowledge and expertise\n\n• Play an active role in the Alpiq Corporate Newsroom\n\n• Work with a cross-functional team to continuously develop and improve our digital presence\n\n• Bring “a different kind of energy”\nYour impact\n\nThrough your work, you bring Alpiq’s brand promise to life. You ensure high-quality, consistent and audience-focused content across all relevant channels.\n\nThrough data-driven optimisation, a strong instinct for trends and creative execution, you make an important contribution to the continuous development of our digital communications and content strategy, strengthening Alpiq’s positioning.\n\nYour profile\n\n• Completed apprenticeship as a Mediamatics Specialist EFZ or a degree in Multimedia Production\n\n• Initial professional experience in content or media production\n\n• Very good knowledge of Adobe Creative Suite and openness to working with new AI tools\n\n• Experience with social media, CMS platforms, ideally TYPO3, and SharePoint-based solutions\n\n• Structured and independent working style with a high level of initiative\n\n• Reliable in project execution, with strong time and deadline management skills\n\n• Team player with a positive attitude and hands-on mentality\n\n• Full professional proficiency in German and English; French is an advantage",
       "descriptionByLocale": {
-        "en": "Mission\n\nAs a Social Media Content Creator (m/f/d), you will actively shape Alpiq’s digital presence. Your mission is to identify compelling stories, bring them to life visually across all channels, and create content that delivers real impact, not just output.\n\nYou combine creative storytelling with efficient execution and a clear understanding of target audiences, platform dynamics and performance.\n\nYour main responsibilities\n\n• Develop and produce digital content with a strong focus on social media across all digital channels, including videos, animations and new formats\n\n• Take ownership of productions from A to Z, from developing the initial idea through filming and editing to publication\n\n• Act as a superuser for our digital channels, including social media, website and intranet\n\n• Bring your own story ideas and implement them independently, creatively and with the target audience in mind\n\n• Monitor social media and video trends and translate them into new formats and approaches\n\n• Analyse the performance of your content and use the insights to continuously optimise it\n\n• Support and mentor a Mediamatics apprentice, actively sharing your knowledge and expertise\n\n• Play an active role in the Alpiq Corporate Newsroom\n\n• Work with a cross-functional team to continuously develop and improve our digital presence\n\n• Bring “a different kind of energy”\nYour impact\n\nThrough your work, you bring Alpiq’s brand promise to life. You ensure high-quality, consistent and audience-focused content across all relevant channels.\n\nThrough data-driven optimisation, a strong instinct for trends and creative execution, you make an important contribution to the continuous development of our digital communications and content strategy, strengthening Alpiq’s positioning.\n\nYour profile\n\n• Completed apprenticeship as a Mediamatics Specialist EFZ or a degree in Multimedia Production\n\n• Initial professional experience in content or media production\n\n• Very good knowledge of Adobe Creative Suite and openness to working with new AI tools\n\n• Experience with social media, CMS platforms, ideally TYPO3, and SharePoint-based solutions\n\n• Structured and independent working style with a high level of initiative\n\n• Reliable in project execution, with strong time and deadline management skills\n\n• Team player with a positive attitude and hands-on mentality\n\n• Full professional proficiency in German and English; French is an advantage",
         "it": "Missione\n\nCome Social Media Content Creator (m/f/d), formerai attivamente la presenza digitale di Alpiq. La vostra missione è quella di identificare storie convincenti, portarli in vita visivamente in tutti i canali, e creare contenuti che offre un impatto reale, non solo l'output.\n\nUnisci lo storytelling creativo con un'esecuzione efficiente e una chiara comprensione del pubblico di destinazione, della dinamica della piattaforma e delle prestazioni.\n\nLe tue principali responsabilità\n\n• Sviluppare e produrre contenuti digitali con un forte focus sui social media in tutti i canali digitali, inclusi video, animazioni e nuovi formati\n\n• Prendere la proprietà delle produzioni da A a Z, da sviluppare l'idea iniziale attraverso la filmazione e la modifica alla pubblicazione\n\n• Agire come un superutente per i nostri canali digitali, compresi i social media, il sito web e intranet\n\n• Portare le proprie idee di storia e implementarle in modo indipendente, creativo e con il target in mente\n\n• Monitorare i social media e le tendenze video e tradurli in nuovi formati e approcci\n\n• Analizzare le prestazioni dei tuoi contenuti e utilizzare gli insight per ottimizzarlo continuamente\n\n• Supporto e mentore di un apprendista Mediamatics, condividendo attivamente le tue conoscenze e competenze\n\n• Partecipa a un ruolo attivo nella sala stampa aziendale Alpiq\n\n• Lavorare con un team interfunzionale per sviluppare e migliorare continuamente la nostra presenza digitale\n\n• Portare “un diverso tipo di energia”\nIl tuo impatto\n\nAttraverso il vostro lavoro, portate la promessa del marchio di Alpiq alla vita. Garantisci contenuti di alta qualità, coerenti e focalizzati sul pubblico in tutti i canali pertinenti.\n\nAttraverso l’ottimizzazione data-driven, un forte istinto per le tendenze e l’esecuzione creativa, contribuite in modo importante allo sviluppo continuo della nostra strategia di comunicazione digitale e dei contenuti, rafforzando il posizionamento di Alpiq.\n\nIl tuo profilo\n\n• Apprendistato completato come Mediamatics Specialist EFZ o una laurea in Produzione multimediale\n\n• Esperienza professionale iniziale nella produzione di contenuti o media\n\n• Ottima conoscenza di Adobe Creative Suite e apertura al lavoro con nuovi strumenti AI\n\n• Esperienza con i social media, le piattaforme CMS, idealmente TYPO3, e le soluzioni basate su SharePoint\n\n• Stile di lavoro strutturato e indipendente con un alto livello di iniziativa\n\n• Affidabile nell'esecuzione del progetto, con forti competenze di gestione del tempo e del termine\n\n• Giocatore di squadra con un atteggiamento positivo e mentalità hands-on\n\n• Completa competenza professionale in tedesco e inglese; il francese è un vantaggio",
+        "en": "Mission\n\nAs a Social Media Content Creator (m/f/d), you will actively shape Alpiq’s digital presence. Your mission is to identify compelling stories, bring them to life visually across all channels, and create content that delivers real impact, not just output.\n\nYou combine creative storytelling with efficient execution and a clear understanding of target audiences, platform dynamics and performance.\n\nYour main responsibilities\n\n• Develop and produce digital content with a strong focus on social media across all digital channels, including videos, animations and new formats\n\n• Take ownership of productions from A to Z, from developing the initial idea through filming and editing to publication\n\n• Act as a superuser for our digital channels, including social media, website and intranet\n\n• Bring your own story ideas and implement them independently, creatively and with the target audience in mind\n\n• Monitor social media and video trends and translate them into new formats and approaches\n\n• Analyse the performance of your content and use the insights to continuously optimise it\n\n• Support and mentor a Mediamatics apprentice, actively sharing your knowledge and expertise\n\n• Play an active role in the Alpiq Corporate Newsroom\n\n• Work with a cross-functional team to continuously develop and improve our digital presence\n\n• Bring “a different kind of energy”\nYour impact\n\nThrough your work, you bring Alpiq’s brand promise to life. You ensure high-quality, consistent and audience-focused content across all relevant channels.\n\nThrough data-driven optimisation, a strong instinct for trends and creative execution, you make an important contribution to the continuous development of our digital communications and content strategy, strengthening Alpiq’s positioning.\n\nYour profile\n\n• Completed apprenticeship as a Mediamatics Specialist EFZ or a degree in Multimedia Production\n\n• Initial professional experience in content or media production\n\n• Very good knowledge of Adobe Creative Suite and openness to working with new AI tools\n\n• Experience with social media, CMS platforms, ideally TYPO3, and SharePoint-based solutions\n\n• Structured and independent working style with a high level of initiative\n\n• Reliable in project execution, with strong time and deadline management skills\n\n• Team player with a positive attitude and hands-on mentality\n\n• Full professional proficiency in German and English; French is an advantage",
         "de": "Mission\n\nAls Social Media Content Creator (m/w/d) gestalten Sie die digitale Präsenz von Alpiq aktiv mit. Ihre Mission ist es, überzeugende Geschichten zu identifizieren, sie visuell über alle Kanäle zum Leben zu erwecken und Inhalte zu erstellen, die echte Auswirkungen bieten, nicht nur Output.\n\nSie kombinieren kreatives Storytelling mit effizienter Ausführung und einem klaren Verständnis von Zielgruppen, Plattformdynamik und Leistung.\n\nIhre Hauptaufgaben\n\n• Entwickeln und produzieren Sie digitale Inhalte mit einem starken Fokus auf Social Media über alle digitalen Kanäle, einschließlich Videos, Animationen und neue Formate\n\n• Übernehmen Sie die Produktionen von A bis Z, von der Entwicklung der ursprünglichen Idee über das Filmen und Bearbeiten bis hin zur Veröffentlichung\n\n• Handeln Sie als Superuser für unsere digitalen Kanäle, einschließlich Social Media, Website und Intranet\n\n• Bringen Sie Ihre eigenen Story-Ideen mit und setzen Sie diese unabhängig, kreativ und mit Blick auf die Zielgruppe um\n\n• Überwachen Sie Social Media- und Videotrends und übersetzen Sie diese in neue Formate und Ansätze\n\n• Analysieren Sie die Performance Ihrer Inhalte und nutzen Sie die Insights, um diese kontinuierlich zu optimieren\n\n• Unterstütze und betreue einen Mediamatics-Lehrling und teile aktiv dein Wissen und deine Expertise\n\n• Eine aktive Rolle im Alpiq Corporate Newsroom spielen\n\n• Arbeiten Sie mit einem funktionsübergreifenden Team zusammen, um unsere digitale Präsenz kontinuierlich weiterzuentwickeln und zu verbessern\n\n• Bringen Sie \"eine andere Art von Energie\"\nIhre Wirkung\n\nDurch Ihre Arbeit bringen Sie das Markenversprechen von Alpiq zum Leben. Sie gewährleisten qualitativ hochwertige, konsistente und zielgruppenorientierte Inhalte über alle relevanten Kanäle hinweg.\n\nDurch datengetriebene Optimierung, starke Trends und kreative Umsetzung leisten Sie einen wichtigen Beitrag zur kontinuierlichen Weiterentwicklung unserer digitalen Kommunikations- und Content-Strategie und stärken die Positionierung von Alpiq.\n\nDein Profil\n\n• Abgeschlossene Ausbildung zum Mediamatics Specialist EFZ oder Abschluss in Multimedia Production\n\n• Erste Berufserfahrung in der Content- oder Medienproduktion\n\n• Sehr gute Kenntnisse der Adobe Creative Suite und Offenheit für die Arbeit mit neuen KI-Tools\n\n• Erfahrung mit Social Media, CMS-Plattformen, idealerweise TYPO3 und SharePoint-basierten Lösungen\n\n• Strukturierter und unabhängiger Arbeitsstil mit hohem Initiativniveau\n\n• Zuverlässig in der Projektausführung, mit starken Zeit- und Terminmanagementfähigkeiten\n\n• Teamplayer mit positiver Einstellung und praktischer Mentalität\n\n• Volle fachliche Kenntnisse in Deutsch und Englisch; Französisch ist von Vorteil",
         "fr": "Mission\n\nEn tant que créateur de contenu de médias sociaux (h/f/d), vous façonnerez activement la présence numérique d'Alpiq. Votre mission est d'identifier des histoires convaincantes, de les mettre en lumière visuellement sur tous les canaux, et de créer du contenu qui offre un impact réel, pas seulement la sortie.\n\nVous combinez la narration créative avec une exécution efficace et une compréhension claire des publics cibles, de la dynamique de la plateforme et des performances.\n\nVos principales responsabilités\n\n• Développer et produire du contenu numérique en mettant fortement l'accent sur les médias sociaux dans tous les canaux numériques, y compris les vidéos, les animations et les nouveaux formats\n\n• Prendre en charge les productions de A à Z, du développement de l'idée initiale au tournage et à l'édition à la publication\n\n• Agir en tant que superutilisateur pour nos canaux numériques, y compris les médias sociaux, le site Web et l'intranet\n\n• Apportez vos propres idées d'histoire et les mettre en œuvre de façon indépendante, créative et avec le public cible à l'esprit\n\n• Surveiller les tendances des médias sociaux et des vidéos et les traduire en nouveaux formats et approches\n\n• Analyser les performances de votre contenu et utiliser les informations pour l'optimiser en permanence\n\n• Soutenir et encadrer un apprenti en médiamatique, partager activement vos connaissances et votre expertise\n\n• Jouer un rôle actif dans l'Alpiq Corporate Newsroom\n\n• Travailler avec une équipe interfonctionnelle pour développer et améliorer continuellement notre présence numérique\n\n• Apportez une énergie différente\nVotre impact\n\nGrâce à votre travail, vous donnez vie à la promesse de la marque Alpiq. Vous assurez un contenu de haute qualité, cohérent et axé sur le public sur tous les canaux pertinents.\n\nGrâce à une optimisation basée sur les données, un fort instinct pour les tendances et l'exécution créative, vous contribuez de manière importante au développement continu de notre stratégie de communication et de contenu numériques, renforçant ainsi le positionnement d'Alpiq.\n\nVotre profil\n\n• Achevé l'apprentissage en tant que spécialiste en médiamatique EFZ ou diplôme en production multimédia\n\n• Expérience professionnelle initiale dans la production de contenus ou de médias\n\n• Très bonne connaissance d'Adobe Creative Suite et ouverture à travailler avec de nouveaux outils d'IA\n\n• Expérience avec les médias sociaux, les plateformes CMS, idéalement TYPO3 et les solutions basées sur SharePoint\n\n• Style de travail structuré et indépendant avec un haut niveau d'initiative\n\n• Fiable dans l'exécution du projet, avec de solides compétences en gestion du temps et des délais\n\n• Joueur d'équipe avec une attitude positive et une mentalité pratique\n\n• Compétence professionnelle complète en allemand et en anglais; le français est un avantage"
       },
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "location": "Lausanne",
       "canton": "VD",
       "postalCode": "1003",
@@ -593,10 +561,19 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=482&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T15:06:33.621Z",
+      "crawledAt": "2026-12-03T09:35:00.756Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "social-media-content-creator-alpiq-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "social-media-content-creator-alpiq-switzerland"
+      ],
       "needsRetranslation": true,
+      "firstSeenAt": "2026-11-23T21:46:17.450Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T15:06:33.621Z",
+      "validThrough": "2027-02-22T09:35:00.756Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
       "salaryMax": 127000,
@@ -610,12 +587,6 @@
           "maxValue": 127000,
           "unitText": "YEAR"
         }
-      },
-      "firstSeenAt": "2026-11-23T21:46:17.450Z",
-      "previousSlugsByLocale": {
-        "fr": [
-          "social-media-content-creator-alpiq-switzerland"
-        ]
       }
     },
     {
@@ -692,7 +663,7 @@
         "ot-network-system-engineer-alpiq-switzerland"
       ],
       "sourceIdentity": "url:https://www.alpiq.com/career/open-jobs/your-application/283",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "alpiq-c2c4ff785d39",
@@ -762,7 +733,7 @@
         ]
       },
       "sourceIdentity": "url:https://www.alpiq.com/career/open-jobs/your-application/427",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "key": "sune-egge",
   "label": "Fachspital Sune-Egge",
-  "generatedAt": "2026-12-02T15:11:22.844Z",
+  "generatedAt": "2026-12-03T09:35:50.602Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 5716,
-  "avgDurationMs": 5716,
+  "durationMs": 32933,
+  "avgDurationMs": 32933,
   "durationHistory": [
-    5716
+    32933
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "sune-egge-0e1c8dca288b",
-      "slug": "dipl-pflegefachperson-hf-60-100-sune-egge-zurich",
+      "slug": "dipl-professionista-hf-60-100-fachspital-sune-egge-zurich",
       "company": "Fachspital Sune-Egge",
       "companyKey": "sune-egge",
       "companyDomain": "swsieber.ch",
@@ -35,7 +36,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2904410",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:11:02.329Z",
+      "crawledAt": "2026-12-03T09:35:03.763Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -52,25 +53,24 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://swsieber.jobs.personio.com/job/2904410",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
+      "firstSeenAt": "2026-12-02T15:11:02.329Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T15:11:02.329Z",
+      "validThrough": "2027-03-03T09:35:03.763Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:11:02.329Z",
-      "_qualityScore": 86,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -85,7 +85,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2814735",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:11:01.804Z",
+      "crawledAt": "2026-12-03T09:35:03.076Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:11:01.804Z",
+      "validThrough": "2027-01-02T09:35:03.076Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2763228",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:11:01.303Z",
+      "crawledAt": "2026-12-03T09:35:02.668Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:11:01.303Z",
+      "validThrough": "2027-01-02T09:35:02.668Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -176,7 +176,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2610155",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:11:00.838Z",
+      "crawledAt": "2026-12-03T09:35:01.998Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:11:00.838Z",
+      "validThrough": "2027-01-02T09:35:01.998Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -211,5 +211,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }
