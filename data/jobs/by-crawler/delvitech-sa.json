@@ -2790,15 +2790,15 @@
       "description": "This position is for everyone interested in Delvitech for whom there is currently no open position on our website. If none of our open positions matches your profile, you can apply here to send us your CV. Whenever possible, we invite you to apply to a specific open position.",
       "titleByLocale": {
         "en": "Spontaneous Application",
-        "it": "Spontaneous Application",
-        "de": "Spontaneous Application",
-        "fr": "Spontaneous Application"
+        "it": "Applicazione spontanea",
+        "de": "Spontane Anwendung",
+        "fr": "Demande spontanée"
       },
       "descriptionByLocale": {
         "en": "This position is for everyone interested in Delvitech for whom there is currently no open position on our website. If none of our open positions matches your profile, you can apply here to send us your CV. Whenever possible, we invite you to apply to a specific open position.",
-        "it": "This position is for everyone interested in Delvitech for whom there is currently no open position on our website. If none of our open positions matches your profile, you can apply here to send us your CV. Whenever possible, we invite you to apply to a specific open position.",
-        "de": "This position is for everyone interested in Delvitech for whom there is currently no open position on our website. If none of our open positions matches your profile, you can apply here to send us your CV. Whenever possible, we invite you to apply to a specific open position.",
-        "fr": "This position is for everyone interested in Delvitech for whom there is currently no open position on our website. If none of our open positions matches your profile, you can apply here to send us your CV. Whenever possible, we invite you to apply to a specific open position."
+        "it": "Questa posizione è per tutti gli interessati a Delvitech per i quali attualmente non c'è alcuna posizione aperta sul nostro sito web. Se nessuna delle nostre posizioni aperte corrisponde al tuo profilo, puoi richiedere qui per inviarci il tuo CV. Quando possibile, vi invitiamo a candidarvi a una specifica posizione aperta.",
+        "de": "Diese Position ist für alle, die sich für Delvitech interessieren, für die es derzeit keine offene Position auf unserer Website gibt. Wenn keine unserer offenen Positionen zu Ihrem Profil passt, können Sie sich hier bewerben, um uns Ihren Lebenslauf zu senden. Wann immer möglich, laden wir Sie ein, sich auf eine bestimmte offene Stelle zu bewerben.",
+        "fr": "Cette position est pour tous ceux qui s'intéressent à Delvitech pour qui il n'y a actuellement aucune position ouverte sur notre site. Si aucun de nos postes ouverts ne correspond à votre profil, vous pouvez postuler ici pour nous envoyer votre CV. Dans la mesure du possible, nous vous invitons à postuler à un poste ouvert spécifique."
       },
       "slugByLocale": {
         "en": "spontaneous-application-delvitech-mendrisio-ticino-svizzera",
@@ -2808,7 +2808,6 @@
       },
       "contactEmail": "career@delvi.tech",
       "id": "delvitech-sa-1a721117df43",
-      "needsRetranslation": true,
       "salaryMin": 49500,
       "salaryMax": 75000,
       "currency": "CHF",
