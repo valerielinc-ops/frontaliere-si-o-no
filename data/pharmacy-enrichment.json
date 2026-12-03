@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T10:14:05.288Z",
+  "generatedAt": "2026-12-03T04:02:58.139Z",
   "records": {
     "it-msal-3907": {
-      "checkedAt": "2026-12-02T10:14:05.288Z",
+      "checkedAt": "2026-12-03T04:02:58.139Z",
       "phone": "+390332227362",
       "openingHours": [
         {
@@ -82,15 +82,6 @@
           "status": "verified"
         },
         {
-          "url": "https://www.google.com/maps",
-          "label": "Google Maps",
-          "sourceType": "google_business_profile",
-          "checkedAt": "2026-11-02T12:36:56.280Z",
-          "fields": [],
-          "placeId": "ChIJTyMvHid_hkcRGsfc2a7YeOc",
-          "status": "verified"
-        },
-        {
           "url": "https://comune.casciago.va.it/vivere-il-comune/luoghi/farmacia-internazionale-di-casciago/",
           "label": "Comune di Casciago",
           "sourceType": "official",
@@ -108,7 +99,7 @@
           "url": "https://www.ats-insubria.it/documentazione?catid=1048&id=3760&m=0&task=download.send",
           "label": "ATS Insubria — elenco farmacie (luglio 2025)",
           "sourceType": "official",
-          "checkedAt": "2026-12-02T10:14:05.288Z",
+          "checkedAt": "2026-12-03T04:02:58.139Z",
           "fields": [
             "phone"
           ],
@@ -118,21 +109,32 @@
           "url": "https://atoka.io/public/it/azienda/farmacia-internazionale-di-casciago-del-dott-massimo-de-bernardi-c-sas/7601ad2f09a8",
           "label": "Atoka — scheda impresa pubblica",
           "sourceType": "directory",
-          "checkedAt": "2026-12-02T10:14:05.288Z",
+          "checkedAt": "2026-12-03T04:02:58.139Z",
           "fields": [
             "vatNumber"
           ],
+          "status": "verified"
+        },
+        {
+          "url": "https://www.google.com/maps",
+          "label": "Google Maps",
+          "sourceType": "google_business_profile",
+          "checkedAt": "2026-12-03T04:02:58.139Z",
+          "fields": [],
+          "placeId": "ChIJTyMvHid_hkcRGsfc2a7YeOc",
           "status": "verified"
         }
       ],
       "googlePlaceId": "ChIJTyMvHid_hkcRGsfc2a7YeOc"
     }
   },
-  "warnings": [],
+  "warnings": [
+    "casciago-municipality: Failed to fetch https://comune.casciago.va.it/vivere-il-comune/luoghi/farmacia-internazionale-di-casciago/ (timeout): fetch failed"
+  ],
   "providerUsage": {
     "month": "2026-12",
     "googlePlaces": {
-      "requests": 0
+      "requests": 1
     }
   }
 }
