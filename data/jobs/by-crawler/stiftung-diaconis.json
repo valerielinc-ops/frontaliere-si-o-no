@@ -720,12 +720,12 @@
     },
     {
       "id": "stiftung-diaconis-9a8d846a-315e-39d7-faf3-a33ba76da13d",
-      "slug": "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern",
+      "slug": "dipl-specialista-di-attivazione-hf-specialista-di-attivazione-hf-50-80-stiftung-diaconis-bern",
       "slugByLocale": {
         "de": "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern",
-        "it": "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern",
-        "en": "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern",
-        "fr": "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern"
+        "it": "dipl-specialista-di-attivazione-hf-specialista-di-attivazione-hf-50-80-stiftung-diaconis-bern",
+        "en": "dipl-activation-specialist-hf-activation-specialist-hf-50-80-stiftung-diaconis-bern",
+        "fr": "dipl-specialiste-de-l-activation-hf-specialiste-de-l-activation-hf-50-80-stiftung-diaconis-bern"
       },
       "company": "Stiftung Diaconis",
       "companyKey": "stiftung-diaconis",
@@ -787,7 +787,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T09:16:21.007Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:16:21.007Z"
+      "firstSeenAt": "2026-12-03T09:16:21.007Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern"
+        ],
+        "en": [
+          "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern"
+        ],
+        "fr": [
+          "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern"
+      ]
     }
   ]
 }

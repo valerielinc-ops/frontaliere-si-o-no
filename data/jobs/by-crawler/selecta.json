@@ -1406,7 +1406,7 @@
         "de": "business-development-manager-b2b-sales-hunter-selecta-region-zurich",
         "it": "business-development-manager-b2b-sales-hunter-selecta-region-zurich",
         "en": "business-development-manager-b2b-sales-hunter-selecta-region-zurich",
-        "fr": "business-development-manager-b2b-sales-hunter-selecta-region-zurich"
+        "fr": "directeur-du-developpement-des-affaires-b2b-chasseur-de-ventes-selecta-zurich"
       },
       "company": "Selecta",
       "companyKey": "selecta",
@@ -1475,7 +1475,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:21:33.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:21:33.364Z"
+      "firstSeenAt": "2026-12-03T09:21:33.364Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "business-development-manager-b2b-sales-hunter-selecta-region-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "business-development-manager-b2b-sales-hunter-selecta-region-zurich"
+      ]
     }
   ]
 }

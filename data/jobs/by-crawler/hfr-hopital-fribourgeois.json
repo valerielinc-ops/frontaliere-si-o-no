@@ -1884,12 +1884,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-daef213804f3",
-      "slug": "chef-fe-de-clinique-adjoint-e-hopital-fribourgeois-hfr-fribourg",
+      "slug": "capo-della-clinica-aggiunto-hopital-fribourgeois-hfr-fribourg-switzerland-68bc0c",
       "slugByLocale": {
         "fr": "chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg",
-        "it": "chef-fe-de-clinique-adjoint-e-hopital-fribourgeois-hfr-fribourg",
-        "en": "chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg",
-        "de": "chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg"
+        "it": "capo-della-clinica-aggiunto-hopital-fribourgeois-hfr-fribourg-switzerland-68bc0c",
+        "en": "deputy-head-of-clinic-hopital-fribourgeois-hfr-fribourg-switzerland-68bc0c",
+        "de": "stellvertretender-leiter-der-klinik-hopital-fribourgeois-hfr-fribourg-switzerland-68bc0c"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -1939,11 +1939,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg",
+          "chef-fe-de-clinique-adjoint-e-hopital-fribourgeois-hfr-fribourg"
+        ],
+        "en": [
+          "chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "de": [
           "chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg"
         ]
       },
       "previousSlugs": [
-        "chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg"
+        "chef-fe-de-clinique-adjoint-e-hfr-hopital-fribourgeois-fribourg",
+        "chef-fe-de-clinique-adjoint-e-hopital-fribourgeois-hfr-fribourg"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

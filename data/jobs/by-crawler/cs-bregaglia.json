@@ -89,9 +89,9 @@
       "slug": "medico-specialista-in-urologia-cs-bregaglia-promontogno",
       "slugByLocale": {
         "it": "medico-specialista-in-urologia-cs-bregaglia-promontogno",
-        "en": "medico-specialista-in-urologia-cs-bregaglia-promontogno",
-        "de": "medico-specialista-in-urologia-cs-bregaglia-promontogno",
-        "fr": "medico-specialista-in-urologia-cs-bregaglia-promontogno"
+        "en": "medical-specialist-in-urology-centro-sanitario-bregaglia-promontogno",
+        "de": "medizinischer-spezialist-fur-urologie-centro-sanitario-bregaglia-promontogno",
+        "fr": "specialiste-medical-en-urologie-centro-sanitario-bregaglia-promontogno"
       },
       "company": "Centro Sanitario Bregaglia",
       "companyKey": "cs-bregaglia",
@@ -164,7 +164,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T09:20:43.255Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:20:43.255Z"
+      "firstSeenAt": "2026-12-03T09:20:43.255Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "medico-specialista-in-urologia-cs-bregaglia-promontogno"
+        ],
+        "de": [
+          "medico-specialista-in-urologia-cs-bregaglia-promontogno"
+        ],
+        "fr": [
+          "medico-specialista-in-urologia-cs-bregaglia-promontogno"
+        ]
+      },
+      "previousSlugs": [
+        "medico-specialista-in-urologia-cs-bregaglia-promontogno"
+      ]
     }
   ]
 }

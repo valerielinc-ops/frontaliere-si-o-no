@@ -1366,10 +1366,10 @@
     },
     {
       "id": "marriott-f837f200d114",
-      "slug": "temporary-staff-banquets-and-kitchen-marriott-zurich",
+      "slug": "banquets-di-personale-temporaneo-e-cucina-marriott-international-zurich",
       "slugByLocale": {
         "en": "temporary-staff-banquets-and-kitchen-marriott-zurich",
-        "it": "temporary-staff-banquets-and-kitchen-marriott-zurich",
+        "it": "banquets-di-personale-temporaneo-e-cucina-marriott-international-zurich",
         "de": "temporary-staff-banquets-and-kitchen-marriott-zurich",
         "fr": "temporary-staff-banquets-and-kitchen-marriott-zurich"
       },
@@ -1442,14 +1442,22 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-05T09:29:19.207Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T22:02:57.823Z"
+      "firstSeenAt": "2026-11-06T22:02:57.823Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "temporary-staff-banquets-and-kitchen-marriott-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "temporary-staff-banquets-and-kitchen-marriott-zurich"
+      ]
     },
     {
       "id": "marriott-bcf14b1180b9",
-      "slug": "technical-allrounder-marriott-zurich",
+      "slug": "allrounder-tecnico-marriott-international-zurich",
       "slugByLocale": {
         "en": "technical-allrounder-marriott-zurich",
-        "it": "technical-allrounder-marriott-zurich",
+        "it": "allrounder-tecnico-marriott-international-zurich",
         "de": "technical-allrounder-marriott-zurich",
         "fr": "technical-allrounder-marriott-zurich"
       },
@@ -1522,7 +1530,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T09:29:19.206Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T21:52:51.334Z"
+      "firstSeenAt": "2026-10-29T21:52:51.334Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-allrounder-marriott-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "technical-allrounder-marriott-zurich"
+      ]
     },
     {
       "id": "marriott-a010cb0dfe17",

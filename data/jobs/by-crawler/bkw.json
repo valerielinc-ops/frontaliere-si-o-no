@@ -3801,8 +3801,7 @@
         "specialiste-en-genie-tous-bkw-oberkirch",
         "specialista-in-ingegneria-tutti-bkw-oberkirch",
         "specialist-engineering-all-bkw-oberkirch",
-        "specialiste-en-ingenierie-tous-bkw-oberkirch",
-        "spezialist-in-engineering-alle-bkw-ch-06j0xi"
+        "specialiste-en-ingenierie-tous-bkw-oberkirch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3823,8 +3822,7 @@
           "specialist-engineering-all-bkw-oberkirch"
         ],
         "de": [
-          "spezialist-in-engineering-alle-bkw-ch-wzuyga",
-          "spezialist-in-engineering-alle-bkw-ch-06j0xi"
+          "spezialist-in-engineering-alle-bkw-ch-wzuyga"
         ],
         "fr": [
           "specialiste-en-ingenierie-tous-bkw-oberkirch",
@@ -27067,12 +27065,12 @@
     },
     {
       "id": "bkw-9c57347d9d59",
-      "slug": "comptable-tous-genres-100-bulle-et-lausanne-bkw-ch",
+      "slug": "contabile-tutti-i-generi-100-bulle-e-losanna-bkw-bulle",
       "slugByLocale": {
         "fr": "comptable-tous-genres-100-bulle-et-lausanne-bkw-ch",
-        "it": "comptable-tous-genres-100-bulle-et-lausanne-bkw-ch",
-        "en": "comptable-tous-genres-100-bulle-et-lausanne-bkw-ch",
-        "de": "comptable-tous-genres-100-bulle-et-lausanne-bkw-ch"
+        "it": "contabile-tutti-i-generi-100-bulle-e-losanna-bkw-bulle",
+        "en": "accountant-all-genres-100-bulle-and-lausanne-bkw-bulle",
+        "de": "buchhalter-alle-genres-100-bulle-und-lausanne-bkw-bulle"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27134,7 +27132,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T09:18:01.613Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:18:01.613Z"
+      "firstSeenAt": "2026-12-03T09:18:01.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "comptable-tous-genres-100-bulle-et-lausanne-bkw-ch"
+        ],
+        "en": [
+          "comptable-tous-genres-100-bulle-et-lausanne-bkw-ch"
+        ],
+        "de": [
+          "comptable-tous-genres-100-bulle-et-lausanne-bkw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "comptable-tous-genres-100-bulle-et-lausanne-bkw-ch"
+      ]
     },
     {
       "id": "bkw-14cd4380eb48",
@@ -27142,8 +27154,8 @@
       "slugByLocale": {
         "de": "bim-konstrukteur-in-fachrichtung-architektur-bkw-ch",
         "it": "bim-konstrukteur-in-specializzazione-architektur-bkw-bern",
-        "en": "bim-konstrukteur-in-fachrichtung-architektur-bkw-ch",
-        "fr": "bim-konstrukteur-in-fachrichtung-architektur-bkw-ch"
+        "en": "bim-designer-specializing-in-architecture-bkw-bern",
+        "fr": "concepteur-trice-bim-specialite-architecture-bkw-bern"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27191,6 +27203,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bim-konstrukteur-in-fachrichtung-architektur-bkw-ch"
+        ],
+        "en": [
+          "bim-konstrukteur-in-fachrichtung-architektur-bkw-ch"
+        ],
+        "fr": [
           "bim-konstrukteur-in-fachrichtung-architektur-bkw-ch"
         ]
       },

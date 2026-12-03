@@ -8810,8 +8810,7 @@
         "consulente-alla-vendita-garden-jumbo-kusnacht-c3949bda",
         "vendite-advisor-garden-jumbo-kusnacht",
         "verkaufsberater-in-garden-jumbo-kusnacht-5ilynz",
-        "conseiller-en-ventes-jardin-jumbo-kusnacht",
-        "verkaufsberater-in-garden-jumbo-kusnacht-16fynl"
+        "conseiller-en-ventes-jardin-jumbo-kusnacht"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8835,8 +8834,7 @@
           "conseiller-ere-de-vente-garden-jumbo-kusnacht-6a315c90"
         ],
         "de": [
-          "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5",
-          "verkaufsberater-in-garden-jumbo-kusnacht-16fynl"
+          "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5"
         ]
       },
       "firstSeenAt": "2026-09-08T23:25:12.107Z",
@@ -13922,8 +13920,7 @@
       "previousSlugs": [
         "verkaufsberater-in-deco-jumbo-chur",
         "verkaufsberater-in-deco-jumbo-chur-2",
-        "verkaufsberater-in-deco-jumbo-chur-9wn2vr",
-        "verkaufsberater-in-deco-jumbo-chur-cn57u7"
+        "verkaufsberater-in-deco-jumbo-chur-9wn2vr"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -13939,8 +13936,7 @@
           "verkaufsberater-in-deco-jumbo-chur-2"
         ],
         "de": [
-          "verkaufsberater-in-deco-jumbo-chur-9wn2vr",
-          "verkaufsberater-in-deco-jumbo-chur-cn57u7"
+          "verkaufsberater-in-deco-jumbo-chur-9wn2vr"
         ]
       },
       "firstSeenAt": "2026-09-23T23:42:44.350Z",
@@ -21104,12 +21100,12 @@
     },
     {
       "id": "jumbo-2be416d9-d95",
-      "slug": "rayonleiter-in-garden-jumbo-thalwil",
+      "slug": "responsabile-del-reparto-giardinaggio-jumbo-thalwil",
       "slugByLocale": {
         "de": "rayonleiter-in-garden-jumbo-thalwil",
-        "it": "rayonleiter-in-garden-jumbo-thalwil",
+        "it": "responsabile-del-reparto-giardinaggio-jumbo-thalwil",
         "en": "rayonleiter-in-garden-jumbo-thalwil",
-        "fr": "rayonleiter-in-garden-jumbo-thalwil"
+        "fr": "responsable-du-rayon-garden-jumbo-thalwil"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -21185,7 +21181,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-02T09:19:44.435Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-06T22:52:27.427Z"
+      "firstSeenAt": "2026-09-06T22:52:27.427Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rayonleiter-in-garden-jumbo-thalwil"
+        ],
+        "fr": [
+          "rayonleiter-in-garden-jumbo-thalwil"
+        ]
+      },
+      "previousSlugs": [
+        "rayonleiter-in-garden-jumbo-thalwil"
+      ]
     },
     {
       "id": "jumbo-14920298-106",
@@ -21582,7 +21589,7 @@
     },
     {
       "id": "jumbo-9d04a4f8-d4b",
-      "slug": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach-5d079b3c80",
+      "slug": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach",
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach",
         "it": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach",
@@ -21651,11 +21658,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach"
+        "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach",
+        "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach-5d079b3c80"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach"
+          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach",
+          "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach-5d079b3c80"
         ]
       },
       "firstSeenAt": "2026-10-06T09:18:16.315Z",
@@ -21872,7 +21881,7 @@
     },
     {
       "id": "jumbo-329fac78-9cf",
-      "slug": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-rickenbach-7b52b039ea",
+      "slug": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-rickenbach",
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-rickenbach",
         "it": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-rickenbach",
@@ -21944,12 +21953,14 @@
       "_enrichedFromDetail": true,
       "previousSlugs": [
         "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-rickenbach",
-        "addetto-a-alle-vendite-administration-e-kundendienst-jumbo-rickenbach"
+        "addetto-a-alle-vendite-administration-e-kundendienst-jumbo-rickenbach",
+        "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-rickenbach-7b52b039ea"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-rickenbach",
-          "addetto-a-alle-vendite-administration-e-kundendienst-jumbo-rickenbach"
+          "addetto-a-alle-vendite-administration-e-kundendienst-jumbo-rickenbach",
+          "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-rickenbach-7b52b039ea"
         ],
         "en": [
           "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-rickenbach"
@@ -21979,7 +21990,7 @@
     },
     {
       "id": "jumbo-554851b2-4bc",
-      "slug": "consulente-di-vendita-garden-jumbo-rickenbach-40b0239723",
+      "slug": "consulente-di-vendita-garden-jumbo-rickenbach",
       "slugByLocale": {
         "de": "verkaufsberater-in-garden-jumbo-rickenbach",
         "it": "consulente-di-vendita-garden-jumbo-rickenbach",
@@ -22045,11 +22056,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "verkaufsberater-in-garden-jumbo-rickenbach"
+        "verkaufsberater-in-garden-jumbo-rickenbach",
+        "consulente-di-vendita-garden-jumbo-rickenbach-40b0239723"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-in-garden-jumbo-rickenbach"
+          "verkaufsberater-in-garden-jumbo-rickenbach",
+          "consulente-di-vendita-garden-jumbo-rickenbach-40b0239723"
         ],
         "en": [
           "verkaufsberater-in-garden-jumbo-rickenbach"
@@ -22079,7 +22092,7 @@
     },
     {
       "id": "jumbo-d5c26e8e-30d",
-      "slug": "addetto-a-alla-logistica-jumbo-arbon-166bd92e83",
+      "slug": "addetto-a-alla-logistica-jumbo-arbon",
       "slugByLocale": {
         "de": "mitarbeiter-in-logistik-jumbo-arbon",
         "it": "addetto-a-alla-logistica-jumbo-arbon",
@@ -22147,11 +22160,13 @@
       },
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "mitarbeiter-in-logistik-jumbo-arbon"
+        "mitarbeiter-in-logistik-jumbo-arbon",
+        "addetto-a-alla-logistica-jumbo-arbon-166bd92e83"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-logistik-jumbo-arbon"
+          "mitarbeiter-in-logistik-jumbo-arbon",
+          "addetto-a-alla-logistica-jumbo-arbon-166bd92e83"
         ],
         "en": [
           "mitarbeiter-in-logistik-jumbo-arbon"
@@ -22275,7 +22290,7 @@
     },
     {
       "id": "jumbo-6647a863-4d9",
-      "slug": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-kriens-85f8110e93",
+      "slug": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-kriens",
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-kriens",
         "it": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-kriens",
@@ -22340,11 +22355,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-kriens"
+        "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-kriens",
+        "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-kriens-85f8110e93"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-kriens"
+          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-kriens",
+          "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-kriens-85f8110e93"
         ]
       },
       "firstSeenAt": "2026-10-05T21:28:50.179Z",
@@ -22469,7 +22486,7 @@
     },
     {
       "id": "jumbo-81da5534-292",
-      "slug": "dipendenti-vendite-amministrazione-e-servizio-clienti-jumbo-stans-1eaa5b0956",
+      "slug": "dipendenti-vendite-amministrazione-e-servizio-clienti-jumbo-stans",
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-stans",
         "it": "dipendenti-vendite-amministrazione-e-servizio-clienti-jumbo-stans",
@@ -22536,11 +22553,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-stans"
+        "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-stans",
+        "dipendenti-vendite-amministrazione-e-servizio-clienti-jumbo-stans-1eaa5b0956"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-stans"
+          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-stans",
+          "dipendenti-vendite-amministrazione-e-servizio-clienti-jumbo-stans-1eaa5b0956"
         ]
       },
       "firstSeenAt": "2026-10-05T09:16:59.215Z",

@@ -425,6 +425,14 @@ function nativeQuestionText(value, counter = null) {
         && (linked.length > 0 || oneQuestion);
     });
   };
+  const fileCaptionText = (node, element, source = node) => {
+    const text = node?.innerText || node?.textContent || '';
+    // Workable upload icons contain SVG fallback copy. It is not a field
+    // label, even when textContent exposes it inside an ARIA reference.
+    if (element?.type !== 'file' || !source?.matches
+      || !(source.closest('svg') || source.querySelector('svg'))) return text;
+    return text.replace(/\bSVGs not supported by this browser\.?/gi, '');
+  };
   const accessibleDescriptionFor = (element) => {
     const values = [];
     const direct = clean(element.getAttribute('aria-description'));
@@ -437,7 +445,10 @@ function nativeQuestionText(value, counter = null) {
         ambiguous = true;
         continue;
       }
-      const text = clean(nodes[0].innerText || nodes[0].textContent);
+      const source = nodes[0];
+      const text = clean(fileCaptionText(source, element));
+      // An empty result from removing known SVG fallback is not a missing reference.
+      if (!text && clean(source.innerText || source.textContent)) continue;
       if (!text) ambiguous = true;
       else values.push(text);
     }
@@ -447,17 +458,17 @@ function nativeQuestionText(value, counter = null) {
   // the label. Its button name is an action, not part of the field caption;
   // keeping it in the caption hides the password words from the semantic
   // classifier when the control is temporarily rendered as `type=text`.
-  const captionTextWithoutInteractiveControls = (node) => {
+  const captionTextWithoutInteractiveControls = (node, element) => {
     if (!node) return '';
     const clone = typeof node.cloneNode === 'function' ? node.cloneNode(true) : null;
-    if (!clone) return nativeQuestionText(node.innerText || node.textContent || '');
+    if (!clone) return nativeQuestionText(fileCaptionText(node, element));
     for (const control of clone.querySelectorAll?.('button, [role="button"]') || []) control.remove();
-    return nativeQuestionText(clone.innerText || clone.textContent || '');
+    return nativeQuestionText(fileCaptionText(clone, element, node));
   };
   // Only a counter leaf belonging unambiguously to this control may lose
   // its live numerator. Requirements containing ratios remain literal text.
   const captionText = (node, element) => {
-    let text = captionTextWithoutInteractiveControls(node);
+    let text = captionTextWithoutInteractiveControls(node, element);
     const maximum = element?.getAttribute('maxlength');
     if (!node || !element || !/^\d{1,6}$/.test(maximum || '') || typeof element.value !== 'string') return text;
     const unique = id => [...document.querySelectorAll('[id]')].filter(candidate => candidate.id === id).length === 1;
@@ -514,7 +525,7 @@ function nativeQuestionText(value, counter = null) {
     // Last resort: the closest container's own text before the control.
     const container = element.closest('li, .field, .form-group, [class*="question"], [class*="field"]');
     const text = container && ownContext && (!group || container === group || container.closest(QUESTION_GROUP_SELECTOR) === group)
-      ? clean((container.innerText || '').split('\n')[0]) : '';
+      ? clean((element.type === 'file' ? fileCaptionText(container, element) : container.innerText || '').split('\n')[0]) : '';
     if (text) return text;
     // The first of name and id that is not generated ("input-7" never hides "email-address").
     const names = [element.getAttribute('name'), element.id].map(clean).filter(Boolean);
@@ -994,6 +1005,7 @@ function nativeQuestionText(value, counter = null) {
           const siblingWalker = document.createTreeWalker(sibling, 4);
           const siblingParts = [];
           for (let siblingText = siblingWalker.nextNode(); siblingText; siblingText = siblingWalker.nextNode()) {
+            if (file && siblingText.parentElement?.closest('svg')) continue;
             if (siblingText.parentElement?.closest(`${QUESTION_CONTROL_SELECTOR}, select, option, textarea, [role="listbox"], [role="option"], h1, h2, h3, h4, legend`)) continue;
             siblingParts.push(siblingText.textContent || '');
           }
@@ -1018,6 +1030,7 @@ function nativeQuestionText(value, counter = null) {
       for (let text = walker.nextNode(); text; text = walker.nextNode()) {
         // Never from inside a control: a select's first option is an answer, not a question.
         const owner = text.parentElement;
+        if (file && owner?.closest('svg')) continue;
         if (owner?.closest(`${QUESTION_CONTROL_SELECTOR}, select, option, textarea, [role="listbox"], [role="option"], h1, h2, h3, h4, legend`)) continue;
         if (questionSiblings.some((sibling) => sibling.contains(owner))) continue;
         const value = clean(text.textContent);

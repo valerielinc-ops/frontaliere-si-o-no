@@ -7094,12 +7094,12 @@
     },
     {
       "id": "epfl-cd062aef6263",
-      "slug": "chef-de-projets-mcr-mesure-commande-regulation-epfl-lausanne",
+      "slug": "mcr-project-leader-measurement-comando-regolamento-epfl-lausanne",
       "slugByLocale": {
         "fr": "chef-de-projets-mcr-mesure-commande-regulation-epfl-lausanne",
-        "it": "chef-de-projets-mcr-mesure-commande-regulation-epfl-lausanne",
-        "en": "chef-de-projets-mcr-mesure-commande-regulation-epfl-lausanne",
-        "de": "chef-de-projets-mcr-mesure-commande-regulation-epfl-lausanne"
+        "it": "mcr-project-leader-measurement-comando-regolamento-epfl-lausanne",
+        "en": "mcr-project-leader-measurement-command-regulation-epfl-lausanne",
+        "de": "mcr-projektleiter-measurement-command-regulation-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7164,16 +7164,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:23:57.506Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:57.506Z"
+      "firstSeenAt": "2026-12-03T09:23:57.506Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projets-mcr-mesure-commande-regulation-epfl-lausanne"
+        ],
+        "en": [
+          "chef-de-projets-mcr-mesure-commande-regulation-epfl-lausanne"
+        ],
+        "de": [
+          "chef-de-projets-mcr-mesure-commande-regulation-epfl-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "chef-de-projets-mcr-mesure-commande-regulation-epfl-lausanne"
+      ]
     },
     {
       "id": "epfl-9bf8aaf4330e",
-      "slug": "chef-fe-de-projet-cvc-senior-reseaux-thermiques-epfl-lausanne",
+      "slug": "senior-hvac-project-manager-reti-termali-epfl-lausanne",
       "slugByLocale": {
         "fr": "chef-fe-de-projet-cvc-senior-reseaux-thermiques-epfl-lausanne",
-        "it": "chef-fe-de-projet-cvc-senior-reseaux-thermiques-epfl-lausanne",
-        "en": "chef-fe-de-projet-cvc-senior-reseaux-thermiques-epfl-lausanne",
-        "de": "chef-fe-de-projet-cvc-senior-reseaux-thermiques-epfl-lausanne"
+        "it": "senior-hvac-project-manager-reti-termali-epfl-lausanne",
+        "en": "senior-hvac-project-manager-thermal-networks-epfl-lausanne",
+        "de": "senior-hvac-project-manager-thermische-netze-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7238,16 +7252,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:23:56.884Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:56.884Z"
+      "firstSeenAt": "2026-12-03T09:23:56.884Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-cvc-senior-reseaux-thermiques-epfl-lausanne"
+        ],
+        "en": [
+          "chef-fe-de-projet-cvc-senior-reseaux-thermiques-epfl-lausanne"
+        ],
+        "de": [
+          "chef-fe-de-projet-cvc-senior-reseaux-thermiques-epfl-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-projet-cvc-senior-reseaux-thermiques-epfl-lausanne"
+      ]
     },
     {
       "id": "epfl-5569ac717897",
-      "slug": "chef-fe-de-projet-sanitaire-gaz-techniques-et-sprinkler-epfl-lausanne",
+      "slug": "responsabile-del-progetto-salute-gas-tecnico-e-sprinkler-epfl-lausanne",
       "slugByLocale": {
         "fr": "chef-fe-de-projet-sanitaire-gaz-techniques-et-sprinkler-epfl-lausanne",
-        "it": "chef-fe-de-projet-sanitaire-gaz-techniques-et-sprinkler-epfl-lausanne",
-        "en": "chef-fe-de-projet-sanitaire-gaz-techniques-et-sprinkler-epfl-lausanne",
-        "de": "chef-fe-de-projet-sanitaire-gaz-techniques-et-sprinkler-epfl-lausanne"
+        "it": "responsabile-del-progetto-salute-gas-tecnico-e-sprinkler-epfl-lausanne",
+        "en": "head-of-health-technical-gas-and-sprinkler-project-epfl-lausanne",
+        "de": "leiterin-gesundheit-technisches-gas-und-sprinklerprojekt-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7312,7 +7340,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:23:56.223Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:56.223Z"
+      "firstSeenAt": "2026-12-03T09:23:56.223Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-sanitaire-gaz-techniques-et-sprinkler-epfl-lausanne"
+        ],
+        "en": [
+          "chef-fe-de-projet-sanitaire-gaz-techniques-et-sprinkler-epfl-lausanne"
+        ],
+        "de": [
+          "chef-fe-de-projet-sanitaire-gaz-techniques-et-sprinkler-epfl-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-projet-sanitaire-gaz-techniques-et-sprinkler-epfl-lausanne"
+      ]
     },
     {
       "id": "epfl-8ece23d70ed4",

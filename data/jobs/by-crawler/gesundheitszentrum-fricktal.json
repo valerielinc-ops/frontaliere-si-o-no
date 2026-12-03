@@ -369,8 +369,7 @@
         "dipl-pflegefachperson-hf-40-100-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
         "dipl-care-professional-hf-40-100-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
         "dipl-soins-professionnels-hf-40-100-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89u9b0",
-        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89u9b0"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -392,8 +391,7 @@
           "infermiere-diplomata-hf-u-m-d-gesundheitszentrum-fricktal-rheinfelden",
           "dipl-pflegefachperson-hf-w-m-d-gesundheitszentrum-fricktal-rheinfelden",
           "dipl-pflegefachperson-hf-40-100-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-          "dipl-nurse-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
+          "dipl-nurse-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden"
         ],
         "en": [
           "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
@@ -1315,9 +1313,7 @@
         "medical-practice-assistant-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden-1d156a",
         "assistant-e-medical-e-am-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
         "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "assistant-e-medical-e-au-cabinet-medical-mpa-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
-        "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uami",
-        "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-89uami"
+        "assistant-e-medical-e-au-cabinet-medical-mpa-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1336,9 +1332,7 @@
           "assistant-medical-r-in-mpa-efz-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
           "assistant-de-pratique-medicale-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
           "assistente-di-studio-medico-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-          "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
-          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uami",
-          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-89uami"
+          "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden"
         ],
         "en": [
           "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden-2",
@@ -3476,12 +3470,12 @@
     },
     {
       "id": "gesundheitszentrum-fricktal-224207584e40",
-      "slug": "oberarztin-oberarzt-notfallmedizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "medico-senior-medicina-di-emergenza-senior-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-notfallmedizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "oberarztin-oberarzt-notfallmedizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "oberarztin-oberarzt-notfallmedizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "oberarztin-oberarzt-notfallmedizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "medico-senior-medicina-di-emergenza-senior-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "senior-physician-senior-physician-emergency-medicine-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "medecin-principal-medecin-principal-medecine-d-urgence-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -3554,16 +3548,30 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T09:17:29.414Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:17:29.414Z"
+      "firstSeenAt": "2026-12-03T09:17:29.414Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-notfallmedizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "oberarztin-oberarzt-notfallmedizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-notfallmedizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-notfallmedizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      ]
     },
     {
       "id": "gesundheitszentrum-fricktal-2d01ca87d22b",
-      "slug": "leitung-aemp-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "linea-aemp-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "leitung-aemp-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "leitung-aemp-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "leitung-aemp-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "leitung-aemp-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "linea-aemp-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "line-aemp-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "ligne-aemp-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -3636,7 +3644,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T09:17:28.295Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:17:28.295Z"
+      "firstSeenAt": "2026-12-03T09:17:28.295Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-aemp-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "leitung-aemp-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "leitung-aemp-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "leitung-aemp-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      ]
     },
     {
       "id": "gesundheitszentrum-fricktal-7389cb34bec7",
@@ -3740,12 +3762,12 @@
     },
     {
       "id": "gesundheitszentrum-fricktal-f1456bc8f28d",
-      "slug": "biomed-analytiker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "analista-biomedico-a-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "biomed-analytiker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "biomed-analytiker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "biomed-analytiker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "biomed-analytiker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "analista-biomedico-a-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "biomedical-analyst-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "analyste-biomedical-e-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -3819,16 +3841,30 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T09:17:26.046Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:17:26.046Z"
+      "firstSeenAt": "2026-12-03T09:17:26.046Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "biomed-analytiker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "biomed-analytiker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "biomed-analytiker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "biomed-analytiker-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      ]
     },
     {
       "id": "gesundheitszentrum-fricktal-3ba6fb216764",
-      "slug": "radiologiefachperson-med-praxisassistentin-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "specialista-di-radiologia-med-assistente-pratico-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "radiologiefachperson-med-praxisassistentin-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "radiologiefachperson-med-praxisassistentin-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "radiologiefachperson-med-praxisassistentin-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "radiologiefachperson-med-praxisassistentin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "specialista-di-radiologia-med-assistente-pratico-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "radiology-specialist-med-practical-assistant-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "specialiste-de-radiologie-med-assistant-pratique-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -3902,7 +3938,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T09:17:25.082Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:17:25.082Z"
+      "firstSeenAt": "2026-12-03T09:17:25.082Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "radiologiefachperson-med-praxisassistentin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "radiologiefachperson-med-praxisassistentin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "radiologiefachperson-med-praxisassistentin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "radiologiefachperson-med-praxisassistentin-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      ]
     },
     {
       "id": "gesundheitszentrum-fricktal-4887f7d65cd8",
@@ -3910,8 +3960,8 @@
       "slugByLocale": {
         "de": "biomedizinische-r-analytiker-in-hf-mit-hoherer-fach-und-fuhrungsausbildung",
         "it": "biomedizinische-r-analytiker-in-hf-con-hoherer-fach-e-fuhrungsausbildung-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "biomedizinische-r-analytiker-in-hf-mit-hoherer-fach-und-fuhrungsausbildung",
-        "fr": "biomedizinische-r-analytiker-in-hf-mit-hoherer-fach-und-fuhrungsausbildung"
+        "en": "biomedical-analyst-hf-with-advanced-professional-and-management-training-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "analyste-biomedical-e-es-avec-une-formation-superieure-specialisee-et-en-management-gesundheitszentrum-fricktal"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -3958,6 +4008,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "biomedizinische-r-analytiker-in-hf-mit-hoherer-fach-und-fuhrungsausbildung"
+        ],
+        "en": [
+          "biomedizinische-r-analytiker-in-hf-mit-hoherer-fach-und-fuhrungsausbildung"
+        ],
+        "fr": [
           "biomedizinische-r-analytiker-in-hf-mit-hoherer-fach-und-fuhrungsausbildung"
         ]
       },

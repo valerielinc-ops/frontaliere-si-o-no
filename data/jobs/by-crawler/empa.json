@@ -1672,12 +1672,12 @@
     },
     {
       "id": "empa-903459806c1d",
-      "slug": "phd-in-high-throughput-development-of-ductile-refractory-alloys-empa-thun",
+      "slug": "phd-in-sviluppo-ad-alto-rendimento-di-leghe-refrattarie-duttili-empa-thun",
       "slugByLocale": {
         "en": "phd-in-high-throughput-development-of-ductile-refractory-alloys-empa-thun",
-        "it": "phd-in-high-throughput-development-of-ductile-refractory-alloys-empa-thun",
-        "de": "phd-in-high-throughput-development-of-ductile-refractory-alloys-empa-thun",
-        "fr": "phd-in-high-throughput-development-of-ductile-refractory-alloys-empa-thun"
+        "it": "phd-in-sviluppo-ad-alto-rendimento-di-leghe-refrattarie-duttili-empa-thun",
+        "de": "phd-in-der-hochdurchsatzentwicklung-von-duktilen-feuerfesten-legierungen-empa-thun",
+        "fr": "doctorat-en-developpement-a-haut-debit-d-alliages-refractaires-ductiles-empa-thun"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -1741,16 +1741,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T09:23:23.003Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:23.003Z"
+      "firstSeenAt": "2026-12-03T09:23:23.003Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "phd-in-high-throughput-development-of-ductile-refractory-alloys-empa-thun"
+        ],
+        "de": [
+          "phd-in-high-throughput-development-of-ductile-refractory-alloys-empa-thun"
+        ],
+        "fr": [
+          "phd-in-high-throughput-development-of-ductile-refractory-alloys-empa-thun"
+        ]
+      },
+      "previousSlugs": [
+        "phd-in-high-throughput-development-of-ductile-refractory-alloys-empa-thun"
+      ]
     },
     {
       "id": "empa-30f86f326f43",
-      "slug": "phd-student-in-the-field-of-plasticity-homology-in-wurtzite-semiconductors-empa-dubendorf",
+      "slug": "phd-student-nel-campo-dell-homologia-della-plasticita-in-semiconduttori-wurtzite-empa-dubendorf",
       "slugByLocale": {
         "en": "phd-student-in-the-field-of-plasticity-homology-in-wurtzite-semiconductors-empa-dubendorf",
-        "it": "phd-student-in-the-field-of-plasticity-homology-in-wurtzite-semiconductors-empa-dubendorf",
-        "de": "phd-student-in-the-field-of-plasticity-homology-in-wurtzite-semiconductors-empa-dubendorf",
-        "fr": "phd-student-in-the-field-of-plasticity-homology-in-wurtzite-semiconductors-empa-dubendorf"
+        "it": "phd-student-nel-campo-dell-homologia-della-plasticita-in-semiconduttori-wurtzite-empa-dubendorf",
+        "de": "phd-student-auf-dem-gebiet-der-plastizitat-homologie-in-wurtzite-halbleiter-empa-dubendorf",
+        "fr": "doctorant-dans-le-domaine-de-la-plasticite-homologie-en-wurtzite-semiconductors-empa-dubendorf"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -1815,15 +1829,29 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T09:23:23.000Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:23.000Z"
+      "firstSeenAt": "2026-12-03T09:23:23.000Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "phd-student-in-the-field-of-plasticity-homology-in-wurtzite-semiconductors-empa-dubendorf"
+        ],
+        "de": [
+          "phd-student-in-the-field-of-plasticity-homology-in-wurtzite-semiconductors-empa-dubendorf"
+        ],
+        "fr": [
+          "phd-student-in-the-field-of-plasticity-homology-in-wurtzite-semiconductors-empa-dubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "phd-student-in-the-field-of-plasticity-homology-in-wurtzite-semiconductors-empa-dubendorf"
+      ]
     },
     {
       "id": "empa-6e06521d01b7",
-      "slug": "postdoc-to-study-anion-uptake-in-ldh-and-zeolites-empa-dubendorf",
+      "slug": "postdoc-per-studiare-l-assorbimento-di-anione-in-ldh-e-zeoliti-empa-dubendorf",
       "slugByLocale": {
         "en": "postdoc-to-study-anion-uptake-in-ldh-and-zeolites-empa-dubendorf",
-        "it": "postdoc-to-study-anion-uptake-in-ldh-and-zeolites-empa-dubendorf",
-        "de": "postdoc-to-study-anion-uptake-in-ldh-and-zeolites-empa-dubendorf",
+        "it": "postdoc-per-studiare-l-assorbimento-di-anione-in-ldh-e-zeoliti-empa-dubendorf",
+        "de": "postdoc-zur-untersuchung-der-anionenaufnahme-in-ldh-und-zeolithen-empa-dubendorf",
         "fr": "postdoc-to-study-anion-uptake-in-ldh-and-zeolites-empa-dubendorf"
       },
       "company": "Empa",
@@ -1888,7 +1916,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T09:23:22.992Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:22.992Z"
+      "firstSeenAt": "2026-12-03T09:23:22.992Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoc-to-study-anion-uptake-in-ldh-and-zeolites-empa-dubendorf"
+        ],
+        "de": [
+          "postdoc-to-study-anion-uptake-in-ldh-and-zeolites-empa-dubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "postdoc-to-study-anion-uptake-in-ldh-and-zeolites-empa-dubendorf"
+      ]
     },
     {
       "id": "empa-e5605f1e4107",

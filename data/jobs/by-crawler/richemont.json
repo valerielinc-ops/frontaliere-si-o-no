@@ -257,12 +257,12 @@
     },
     {
       "id": "richemont-c29bd876c467",
-      "slug": "assistant-e-de-direction-richemont-buttes",
+      "slug": "assistente-di-gestione-senior-valfleurier-buttes",
       "slugByLocale": {
         "fr": "assistant-e-de-direction-richemont-buttes",
-        "it": "assistant-e-de-direction-richemont-buttes",
-        "en": "assistant-e-de-direction-richemont-buttes",
-        "de": "assistant-e-de-direction-richemont-buttes"
+        "it": "assistente-di-gestione-senior-valfleurier-buttes",
+        "en": "senior-management-assistant-valfleurier-buttes",
+        "de": "assistent-e-de-direction-valfleurier-buttes"
       },
       "company": "ValFleurier",
       "companyKey": "richemont",
@@ -324,7 +324,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-02T09:33:12.496Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.496Z"
+      "firstSeenAt": "2026-12-03T09:33:12.496Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-de-direction-richemont-buttes"
+        ],
+        "en": [
+          "assistant-e-de-direction-richemont-buttes"
+        ],
+        "de": [
+          "assistant-e-de-direction-richemont-buttes"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-e-de-direction-richemont-buttes"
+      ]
     },
     {
       "id": "richemont-19084f19ef35",
@@ -12637,8 +12651,8 @@
       "slugByLocale": {
         "en": "intl-e-commerce-category-development-project-manager-richemont-meyrin",
         "it": "intl-e-commerce-category-development-project-manager-richemont-meyrin",
-        "de": "intl-e-commerce-category-development-project-manager-richemont-meyrin",
-        "fr": "intl-e-commerce-category-development-project-manager-richemont-meyrin"
+        "de": "intl-e-commerce-kategorie-entwicklung-projektmanager-cartier-meyrin",
+        "fr": "intl-directeur-du-projet-de-developpement-de-la-categorie-commerce-electronique-cartier-meyrin"
       },
       "company": "Cartier",
       "companyKey": "richemont",
@@ -12715,7 +12729,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T09:33:12.244Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.244Z"
+      "firstSeenAt": "2026-12-03T09:33:12.244Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "intl-e-commerce-category-development-project-manager-richemont-meyrin"
+        ],
+        "fr": [
+          "intl-e-commerce-category-development-project-manager-richemont-meyrin"
+        ]
+      },
+      "previousSlugs": [
+        "intl-e-commerce-category-development-project-manager-richemont-meyrin"
+      ]
     },
     {
       "id": "richemont-439923333361",
@@ -13967,12 +13992,12 @@
     },
     {
       "id": "richemont-fbb06803eb05",
-      "slug": "bpo-logistics-richemont-villars-sur-glane",
+      "slug": "bpo-logistica-richemont-villars-sur-glane",
       "slugByLocale": {
         "en": "bpo-logistics-richemont-villars-sur-glane",
-        "it": "bpo-logistics-richemont-villars-sur-glane",
-        "de": "bpo-logistics-richemont-villars-sur-glane",
-        "fr": "bpo-logistics-richemont-villars-sur-glane"
+        "it": "bpo-logistica-richemont-villars-sur-glane",
+        "de": "bpo-logistik-richemont-villars-sur-glane",
+        "fr": "bpo-logistique-richemont-villars-sur-glane"
       },
       "company": "Richemont",
       "companyKey": "richemont",
@@ -14036,7 +14061,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T09:33:12.223Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.223Z"
+      "firstSeenAt": "2026-12-03T09:33:12.223Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bpo-logistics-richemont-villars-sur-glane"
+        ],
+        "de": [
+          "bpo-logistics-richemont-villars-sur-glane"
+        ],
+        "fr": [
+          "bpo-logistics-richemont-villars-sur-glane"
+        ]
+      },
+      "previousSlugs": [
+        "bpo-logistics-richemont-villars-sur-glane"
+      ]
     },
     {
       "id": "richemont-f2960de36239",
@@ -14542,12 +14581,12 @@
     },
     {
       "id": "richemont-77ede74ef8cb",
-      "slug": "head-of-manufacturing-le-brassus-richemont-le-brassus",
+      "slug": "responsabile-manufacturing-le-brassus-vacheron-constantin-le-brassus",
       "slugByLocale": {
         "fr": "head-of-manufacturing-le-brassus-richemont-le-brassus",
-        "it": "head-of-manufacturing-le-brassus-richemont-le-brassus",
+        "it": "responsabile-manufacturing-le-brassus-vacheron-constantin-le-brassus",
         "en": "head-of-manufacturing-le-brassus-richemont-le-brassus",
-        "de": "head-of-manufacturing-le-brassus-richemont-le-brassus"
+        "de": "leiter-manufacturing-le-brassus-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -14609,7 +14648,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T09:33:12.211Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.211Z"
+      "firstSeenAt": "2026-12-03T09:33:12.211Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-manufacturing-le-brassus-richemont-le-brassus"
+        ],
+        "de": [
+          "head-of-manufacturing-le-brassus-richemont-le-brassus"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-manufacturing-le-brassus-richemont-le-brassus"
+      ]
     },
     {
       "id": "richemont-4c151d53829f",
@@ -14879,12 +14929,12 @@
     },
     {
       "id": "richemont-32aaafe80a27",
-      "slug": "physical-security-manager-richemont-meyrin",
+      "slug": "responsabile-della-sicurezza-fisica-cartier-meyrin",
       "slugByLocale": {
         "en": "physical-security-manager-richemont-meyrin",
-        "it": "physical-security-manager-richemont-meyrin",
-        "de": "physical-security-manager-richemont-meyrin",
-        "fr": "physical-security-manager-richemont-meyrin"
+        "it": "responsabile-della-sicurezza-fisica-cartier-meyrin",
+        "de": "physischer-sicherheitsmanager-cartier-meyrin",
+        "fr": "gestionnaire-de-la-securite-physique-cartier-meyrin"
       },
       "company": "Cartier",
       "companyKey": "richemont",
@@ -14961,7 +15011,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-18T09:33:12.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.202Z"
+      "firstSeenAt": "2026-12-03T09:33:12.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physical-security-manager-richemont-meyrin"
+        ],
+        "de": [
+          "physical-security-manager-richemont-meyrin"
+        ],
+        "fr": [
+          "physical-security-manager-richemont-meyrin"
+        ]
+      },
+      "previousSlugs": [
+        "physical-security-manager-richemont-meyrin"
+      ]
     },
     {
       "id": "richemont-6d901da02171",
@@ -15214,11 +15278,11 @@
     },
     {
       "id": "richemont-010f0e75a783",
-      "slug": "data-engineer-richemont-villars-sur-glane",
+      "slug": "data-ingegnere-cartier-villars-sur-glane",
       "slugByLocale": {
         "en": "data-engineer-richemont-villars-sur-glane",
-        "it": "data-engineer-richemont-villars-sur-glane",
-        "de": "data-engineer-richemont-villars-sur-glane",
+        "it": "data-ingegnere-cartier-villars-sur-glane",
+        "de": "data-ingenieur-cartier-villars-sur-glane",
         "fr": "data-engineer-richemont-villars-sur-glane"
       },
       "company": "Cartier",
@@ -15282,7 +15346,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T09:33:12.194Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.194Z"
+      "firstSeenAt": "2026-12-03T09:33:12.194Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "data-engineer-richemont-villars-sur-glane"
+        ],
+        "de": [
+          "data-engineer-richemont-villars-sur-glane"
+        ]
+      },
+      "previousSlugs": [
+        "data-engineer-richemont-villars-sur-glane"
+      ]
     },
     {
       "id": "richemont-03b674406e67",
@@ -15457,12 +15532,12 @@
     },
     {
       "id": "richemont-3e51456135cb",
-      "slug": "chef-de-projet-developpement-mouvements-richemont-le-brassus",
+      "slug": "movimenti-di-sviluppo-del-leader-del-progetto-vacheron-constantin-le-brassus",
       "slugByLocale": {
         "fr": "chef-de-projet-developpement-mouvements-richemont-le-brassus",
-        "it": "chef-de-projet-developpement-mouvements-richemont-le-brassus",
-        "en": "chef-de-projet-developpement-mouvements-richemont-le-brassus",
-        "de": "chef-de-projet-developpement-mouvements-richemont-le-brassus"
+        "it": "movimenti-di-sviluppo-del-leader-del-progetto-vacheron-constantin-le-brassus",
+        "en": "project-leader-development-movements-vacheron-constantin-le-brassus",
+        "de": "projektleiter-entwicklungsbewegungen-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -15524,7 +15599,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T09:33:12.189Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.189Z"
+      "firstSeenAt": "2026-12-03T09:33:12.189Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projet-developpement-mouvements-richemont-le-brassus"
+        ],
+        "en": [
+          "chef-de-projet-developpement-mouvements-richemont-le-brassus"
+        ],
+        "de": [
+          "chef-de-projet-developpement-mouvements-richemont-le-brassus"
+        ]
+      },
+      "previousSlugs": [
+        "chef-de-projet-developpement-mouvements-richemont-le-brassus"
+      ]
     },
     {
       "id": "richemont-fccbe8f78350",
@@ -15943,7 +16032,7 @@
       "slugByLocale": {
         "en": "human-resources-product-owner-people-development-7-months-fixed-term-richemont-meyrin",
         "it": "human-resources-product-owner-people-development-7-months-fixed-term-richemont-meyrin",
-        "de": "human-resources-product-owner-people-development-7-months-fixed-term-richemont-meyrin",
+        "de": "product-owner-personalwesen-personalentwicklung-7-monate-befristet-richemont-meyrin",
         "fr": "human-resources-product-owner-people-development-7-months-fixed-term-richemont-meyrin"
       },
       "company": "Richemont",
@@ -16007,7 +16096,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T09:33:12.174Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.174Z"
+      "firstSeenAt": "2026-12-03T09:33:12.174Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "human-resources-product-owner-people-development-7-months-fixed-term-richemont-meyrin"
+        ]
+      },
+      "previousSlugs": [
+        "human-resources-product-owner-people-development-7-months-fixed-term-richemont-meyrin"
+      ]
     },
     {
       "id": "richemont-9c7474c82a74",
@@ -16251,12 +16348,12 @@
     },
     {
       "id": "richemont-c55ce9cb600e",
-      "slug": "technicien-assurance-qualite-manufacturing-rouages-h-f-richemont-plan-les-ouates",
+      "slug": "technician-quality-assurance-manufacturing-wheels-m-f-vacheron-constantin-plan-les-ouates",
       "slugByLocale": {
         "fr": "technicien-assurance-qualite-manufacturing-rouages-h-f-richemont-plan-les-ouates",
-        "it": "technicien-assurance-qualite-manufacturing-rouages-h-f-richemont-plan-les-ouates",
+        "it": "technician-quality-assurance-manufacturing-wheels-m-f-vacheron-constantin-plan-les-ouates",
         "en": "technicien-assurance-qualite-manufacturing-rouages-h-f-richemont-plan-les-ouates",
-        "de": "technicien-assurance-qualite-manufacturing-rouages-h-f-richemont-plan-les-ouates"
+        "de": "techniker-qualitatssicherung-fertigung-rader-m-w-vacheron-constantin-plan-les-ouates"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -16319,16 +16416,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:33:12.169Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.169Z"
+      "firstSeenAt": "2026-12-03T09:33:12.169Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-assurance-qualite-manufacturing-rouages-h-f-richemont-plan-les-ouates"
+        ],
+        "de": [
+          "technicien-assurance-qualite-manufacturing-rouages-h-f-richemont-plan-les-ouates"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-assurance-qualite-manufacturing-rouages-h-f-richemont-plan-les-ouates"
+      ]
     },
     {
       "id": "richemont-91997de82589",
-      "slug": "talent-intern-richemont-geneva",
+      "slug": "talent-tirocinante-van-cleef-arpels-geneva",
       "slugByLocale": {
         "en": "talent-intern-richemont-geneva",
-        "it": "talent-intern-richemont-geneva",
-        "de": "talent-intern-richemont-geneva",
-        "fr": "talent-intern-richemont-geneva"
+        "it": "talent-tirocinante-van-cleef-arpels-geneva",
+        "de": "talent-praktikant-van-cleef-arpels-geneva",
+        "fr": "talent-stagiaire-van-cleef-arpels-geneva"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -16391,7 +16499,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T09:33:12.168Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.168Z"
+      "firstSeenAt": "2026-12-03T09:33:12.168Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "talent-intern-richemont-geneva"
+        ],
+        "de": [
+          "talent-intern-richemont-geneva"
+        ],
+        "fr": [
+          "talent-intern-richemont-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "talent-intern-richemont-geneva"
+      ]
     },
     {
       "id": "richemont-a1a03b96510c",
@@ -16484,7 +16606,7 @@
         "fr": "supply-chain-planner-h-f-richemont-geneva",
         "it": "supply-chain-planner-h-f-richemont-geneva",
         "en": "supply-chain-planner-h-f-richemont-geneva",
-        "de": "supply-chain-planner-h-f-richemont-geneva"
+        "de": "lieferkette-planner-h-f-van-cleef-arpels-geneva"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -16547,16 +16669,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T09:33:12.166Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.166Z"
+      "firstSeenAt": "2026-12-03T09:33:12.166Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "supply-chain-planner-h-f-richemont-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "supply-chain-planner-h-f-richemont-geneva"
+      ]
     },
     {
       "id": "richemont-86811112587b",
-      "slug": "boutique-assistant-intern-richemont-geneva",
+      "slug": "boutique-assistant-tirocinante-vacheron-constantin-geneva",
       "slugByLocale": {
         "fr": "boutique-assistant-intern-richemont-geneva",
-        "it": "boutique-assistant-intern-richemont-geneva",
-        "en": "boutique-assistant-intern-richemont-geneva",
-        "de": "boutique-assistant-intern-richemont-geneva"
+        "it": "boutique-assistant-tirocinante-vacheron-constantin-geneva",
+        "en": "boutique-assistant-internal-vacheron-constantin-geneva",
+        "de": "boutique-assistent-praktikant-vacheron-constantin-geneva"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -16618,16 +16748,30 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T09:33:12.165Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "boutique-assistant-intern-richemont-geneva"
+        ],
+        "en": [
+          "boutique-assistant-intern-richemont-geneva"
+        ],
+        "de": [
+          "boutique-assistant-intern-richemont-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "boutique-assistant-intern-richemont-geneva"
+      ]
     },
     {
       "id": "richemont-95b096c2fe41",
-      "slug": "apprenti-termineur-en-habillage-horloger-cfc-richemont-plan-les-ouates",
+      "slug": "apprentice-cfc-watchmaker-clothes-terminator-piaget-plan-les-ouates",
       "slugByLocale": {
         "fr": "apprenti-termineur-en-habillage-horloger-cfc-richemont-plan-les-ouates",
-        "it": "apprenti-termineur-en-habillage-horloger-cfc-richemont-plan-les-ouates",
+        "it": "apprentice-cfc-watchmaker-clothes-terminator-piaget-plan-les-ouates",
         "en": "apprenti-termineur-en-habillage-horloger-cfc-richemont-plan-les-ouates",
-        "de": "apprenti-termineur-en-habillage-horloger-cfc-richemont-plan-les-ouates"
+        "de": "lehrling-cfc-uhrmacher-kleidung-terminator-piaget-plan-les-ouates"
       },
       "company": "Piaget",
       "companyKey": "richemont",
@@ -16690,7 +16834,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T09:33:12.164Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.164Z"
+      "firstSeenAt": "2026-12-03T09:33:12.164Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-termineur-en-habillage-horloger-cfc-richemont-plan-les-ouates"
+        ],
+        "de": [
+          "apprenti-termineur-en-habillage-horloger-cfc-richemont-plan-les-ouates"
+        ]
+      },
+      "previousSlugs": [
+        "apprenti-termineur-en-habillage-horloger-cfc-richemont-plan-les-ouates"
+      ]
     },
     {
       "id": "richemont-5065cb957023",
@@ -16851,12 +17006,12 @@
     },
     {
       "id": "richemont-7b702587a50b",
-      "slug": "chef-de-projet-maintenance-richemont-glovelier",
+      "slug": "manutenzione-di-project-manager-richemont-glovelier",
       "slugByLocale": {
         "fr": "chef-de-projet-maintenance-richemont-glovelier",
-        "it": "chef-de-projet-maintenance-richemont-glovelier",
-        "en": "chef-de-projet-maintenance-richemont-glovelier",
-        "de": "chef-de-projet-maintenance-richemont-glovelier"
+        "it": "manutenzione-di-project-manager-richemont-glovelier",
+        "en": "project-manager-maintenance-richemont-glovelier",
+        "de": "projektmanager-wartung-richemont-glovelier"
       },
       "company": "Richemont",
       "companyKey": "richemont",
@@ -16918,7 +17073,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T09:33:12.161Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.161Z"
+      "firstSeenAt": "2026-12-03T09:33:12.161Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projet-maintenance-richemont-glovelier"
+        ],
+        "en": [
+          "chef-de-projet-maintenance-richemont-glovelier"
+        ],
+        "de": [
+          "chef-de-projet-maintenance-richemont-glovelier"
+        ]
+      },
+      "previousSlugs": [
+        "chef-de-projet-maintenance-richemont-glovelier"
+      ]
     },
     {
       "id": "richemont-42d6802ee8d9",
@@ -16927,7 +17096,7 @@
         "en": "senior-copywriter-michelangelo-foundation-richemont-geneva",
         "it": "senior-copywriter-michelangelo-foundation-richemont-geneva",
         "de": "senior-copywriter-michelangelo-foundation-richemont-geneva",
-        "fr": "senior-copywriter-michelangelo-foundation-richemont-geneva"
+        "fr": "redacteur-principal-fondation-michelangelo-michelangelo-foundation-geneva"
       },
       "company": "Michelangelo Foundation",
       "companyKey": "richemont",
@@ -16990,16 +17159,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T09:33:12.157Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.157Z"
+      "firstSeenAt": "2026-12-03T09:33:12.157Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-copywriter-michelangelo-foundation-richemont-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "senior-copywriter-michelangelo-foundation-richemont-geneva"
+      ]
     },
     {
       "id": "richemont-cf2c81878b53",
-      "slug": "international-business-development-manager-richemont-geneva",
+      "slug": "direttore-internazionale-dello-sviluppo-aziendale-fondation-de-la-haute-horlogerie-geneva",
       "slugByLocale": {
         "en": "international-business-development-manager-richemont-geneva",
-        "it": "international-business-development-manager-richemont-geneva",
-        "de": "international-business-development-manager-richemont-geneva",
-        "fr": "international-business-development-manager-richemont-geneva"
+        "it": "direttore-internazionale-dello-sviluppo-aziendale-fondation-de-la-haute-horlogerie-geneva",
+        "de": "manager-fur-internationale-geschaftsentwicklung-fondation-de-la-haute-horlogerie-geneva",
+        "fr": "directeur-du-developpement-des-affaires-internationales-fondation-de-la-haute-horlogerie-geneva"
       },
       "company": "Fondation de la Haute Horlogerie",
       "companyKey": "richemont",
@@ -17062,16 +17239,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T09:33:12.156Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.156Z"
+      "firstSeenAt": "2026-12-03T09:33:12.156Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "international-business-development-manager-richemont-geneva"
+        ],
+        "de": [
+          "international-business-development-manager-richemont-geneva"
+        ],
+        "fr": [
+          "international-business-development-manager-richemont-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "international-business-development-manager-richemont-geneva"
+      ]
     },
     {
       "id": "richemont-404db39cbb62",
-      "slug": "stagiaire-supply-chain-richemont-les-breuleux",
+      "slug": "fornitura-a-catena-traino-donze-baume-les-breuleux",
       "slugByLocale": {
         "fr": "stagiaire-supply-chain-richemont-les-breuleux",
-        "it": "stagiaire-supply-chain-richemont-les-breuleux",
-        "en": "stagiaire-supply-chain-richemont-les-breuleux",
-        "de": "stagiaire-supply-chain-richemont-les-breuleux"
+        "it": "fornitura-a-catena-traino-donze-baume-les-breuleux",
+        "en": "supply-chain-trainee-donze-baume-les-breuleux",
+        "de": "supply-chain-praktikant-donze-baume-les-breuleux"
       },
       "company": "Donzé Baume",
       "companyKey": "richemont",
@@ -17134,16 +17325,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T09:33:12.154Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.154Z"
+      "firstSeenAt": "2026-12-03T09:33:12.154Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-supply-chain-richemont-les-breuleux"
+        ],
+        "en": [
+          "stagiaire-supply-chain-richemont-les-breuleux"
+        ],
+        "de": [
+          "stagiaire-supply-chain-richemont-les-breuleux"
+        ]
+      },
+      "previousSlugs": [
+        "stagiaire-supply-chain-richemont-les-breuleux"
+      ]
     },
     {
       "id": "richemont-3c716072e34f",
-      "slug": "retail-applications-project-manager-h-f-richemont-geneva",
+      "slug": "applicazioni-al-dettaglio-project-manager-m-f-van-cleef-arpels-geneva",
       "slugByLocale": {
         "en": "retail-applications-project-manager-h-f-richemont-geneva",
-        "it": "retail-applications-project-manager-h-f-richemont-geneva",
-        "de": "retail-applications-project-manager-h-f-richemont-geneva",
-        "fr": "retail-applications-project-manager-h-f-richemont-geneva"
+        "it": "applicazioni-al-dettaglio-project-manager-m-f-van-cleef-arpels-geneva",
+        "de": "retail-applications-projektmanager-m-w-van-cleef-arpels-geneva",
+        "fr": "gestionnaire-de-projet-des-applications-de-detail-h-f-van-cleef-arpels-geneva"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -17206,15 +17411,29 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:33:12.150Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.150Z"
+      "firstSeenAt": "2026-12-03T09:33:12.150Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "retail-applications-project-manager-h-f-richemont-geneva"
+        ],
+        "de": [
+          "retail-applications-project-manager-h-f-richemont-geneva"
+        ],
+        "fr": [
+          "retail-applications-project-manager-h-f-richemont-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "retail-applications-project-manager-h-f-richemont-geneva"
+      ]
     },
     {
       "id": "richemont-c702301a2ccb",
-      "slug": "stagiaire-bureau-technique-richemont-buttes",
+      "slug": "ufficio-tecnico-del-tirocinante-valfleurier-buttes",
       "slugByLocale": {
         "fr": "stagiaire-bureau-technique-richemont-buttes",
-        "it": "stagiaire-bureau-technique-richemont-buttes",
-        "en": "stagiaire-bureau-technique-richemont-buttes",
+        "it": "ufficio-tecnico-del-tirocinante-valfleurier-buttes",
+        "en": "trainee-technical-office-valfleurier-buttes",
         "de": "stagiaire-bureau-technique-richemont-buttes"
       },
       "company": "ValFleurier",
@@ -17277,7 +17496,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:33:12.147Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.147Z"
+      "firstSeenAt": "2026-12-03T09:33:12.147Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-bureau-technique-richemont-buttes"
+        ],
+        "en": [
+          "stagiaire-bureau-technique-richemont-buttes"
+        ]
+      },
+      "previousSlugs": [
+        "stagiaire-bureau-technique-richemont-buttes"
+      ]
     },
     {
       "id": "richemont-196cfd446d02",

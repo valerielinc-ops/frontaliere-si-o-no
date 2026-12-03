@@ -2743,12 +2743,12 @@
     },
     {
       "id": "etat-de-vaud-6240",
-      "slug": "secretaire-d-unite-etat-de-vaud-vevey",
+      "slug": "segretario-dell-unita-etat-de-vaud-administration-cantonale-vaudoise-vevey",
       "slugByLocale": {
         "fr": "secretaire-d-unite-etat-de-vaud-vevey",
-        "it": "secretaire-d-unite-etat-de-vaud-vevey",
-        "en": "secretaire-d-unite-etat-de-vaud-vevey",
-        "de": "secretaire-d-unite-etat-de-vaud-vevey"
+        "it": "segretario-dell-unita-etat-de-vaud-administration-cantonale-vaudoise-vevey",
+        "en": "secretary-of-unit-etat-de-vaud-administration-cantonale-vaudoise-vevey",
+        "de": "referatssekretar-etat-de-vaud-administration-cantonale-vaudoise-vevey"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -2810,7 +2810,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:22:16.504Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-05T11:43:14.929Z"
+      "firstSeenAt": "2026-07-05T11:43:14.929Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-d-unite-etat-de-vaud-vevey"
+        ],
+        "en": [
+          "secretaire-d-unite-etat-de-vaud-vevey"
+        ],
+        "de": [
+          "secretaire-d-unite-etat-de-vaud-vevey"
+        ]
+      },
+      "previousSlugs": [
+        "secretaire-d-unite-etat-de-vaud-vevey"
+      ]
     },
     {
       "id": "etat-de-vaud-6180",

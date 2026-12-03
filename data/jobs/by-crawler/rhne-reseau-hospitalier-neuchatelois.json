@@ -257,11 +257,11 @@
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-7ba8500787d6",
-      "slug": "assistant-e-s-en-soins-et-sante-communautaire-assc-a-80-rhne-reseau-hospitalier",
+      "slug": "assistente-per-la-salute-e-la-cura-della-comunita-chs-all-80-reseau-hospitalier-neuchatelois-rhne-neuchatel",
       "slugByLocale": {
         "fr": "assistant-e-s-en-soins-et-sante-communautaire-assc-a-80-rhne-reseau-hospitalier",
-        "it": "assistant-e-s-en-soins-et-sante-communautaire-assc-a-80-rhne-reseau-hospitalier",
-        "en": "assistant-e-s-en-soins-et-sante-communautaire-assc-a-80-rhne-reseau-hospitalier",
+        "it": "assistente-per-la-salute-e-la-cura-della-comunita-chs-all-80-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "en": "community-health-and-care-assistant-chs-at-80-reseau-hospitalier-neuchatelois-rhne-neuchatel",
         "de": "assistant-e-s-en-soins-et-sante-communautaire-assc-a-80-rhne-reseau-hospitalier"
       },
       "company": "Réseau hospitalier neuchâtelois (RHNE)",
@@ -325,7 +325,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:25:28.235Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:25:28.235Z"
+      "firstSeenAt": "2026-12-03T09:25:28.235Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-s-en-soins-et-sante-communautaire-assc-a-80-rhne-reseau-hospitalier"
+        ],
+        "en": [
+          "assistant-e-s-en-soins-et-sante-communautaire-assc-a-80-rhne-reseau-hospitalier"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-e-s-en-soins-et-sante-communautaire-assc-a-80-rhne-reseau-hospitalier"
+      ]
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-483519be3354",

@@ -12031,12 +12031,12 @@
     },
     {
       "id": "eth-zurich-f90ec2be861d",
-      "slug": "fachspezialist-in-kanzlei-studienadministration-m-w-d-eth-zurich-ch",
+      "slug": "specialista-di-segreteria-per-l-amministrazione-degli-studi-m-f-d-eth-zurich-zurich",
       "slugByLocale": {
         "de": "fachspezialist-in-kanzlei-studienadministration-m-w-d-eth-zurich-ch",
-        "it": "fachspezialist-in-kanzlei-studienadministration-m-w-d-eth-zurich-ch",
-        "en": "fachspezialist-in-kanzlei-studienadministration-m-w-d-eth-zurich-ch",
-        "fr": "fachspezialist-in-kanzlei-studienadministration-m-w-d-eth-zurich-ch"
+        "it": "specialista-di-segreteria-per-l-amministrazione-degli-studi-m-f-d-eth-zurich-zurich",
+        "en": "specialist-student-administration-office-m-f-d-eth-zurich-zurich",
+        "fr": "specialiste-du-secretariat-de-l-administration-des-etudes-h-f-d-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12098,16 +12098,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:34:53.401Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:34:53.401Z"
+      "firstSeenAt": "2026-12-03T09:34:53.401Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-kanzlei-studienadministration-m-w-d-eth-zurich-ch"
+        ],
+        "en": [
+          "fachspezialist-in-kanzlei-studienadministration-m-w-d-eth-zurich-ch"
+        ],
+        "fr": [
+          "fachspezialist-in-kanzlei-studienadministration-m-w-d-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fachspezialist-in-kanzlei-studienadministration-m-w-d-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-a1a70f598063",
-      "slug": "projektleitung-sensibilisierungskampagne-up4mint-m-w-d-eth-zurich-ch",
+      "slug": "campagna-di-sensibilizzazione-alla-gestione-del-progetto-up4mint-m-f-d-eth-zurich-zurich",
       "slugByLocale": {
         "de": "projektleitung-sensibilisierungskampagne-up4mint-m-w-d-eth-zurich-ch",
-        "it": "projektleitung-sensibilisierungskampagne-up4mint-m-w-d-eth-zurich-ch",
-        "en": "projektleitung-sensibilisierungskampagne-up4mint-m-w-d-eth-zurich-ch",
-        "fr": "projektleitung-sensibilisierungskampagne-up4mint-m-w-d-eth-zurich-ch"
+        "it": "campagna-di-sensibilizzazione-alla-gestione-del-progetto-up4mint-m-f-d-eth-zurich-zurich",
+        "en": "project-management-awareness-campaign-up4mint-m-f-d-eth-zurich-zurich",
+        "fr": "campagne-de-sensibilisation-a-la-gestion-de-projet-up4mint-h-f-d-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12169,7 +12183,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:34:52.921Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:34:52.921Z"
+      "firstSeenAt": "2026-12-03T09:34:52.921Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektleitung-sensibilisierungskampagne-up4mint-m-w-d-eth-zurich-ch"
+        ],
+        "en": [
+          "projektleitung-sensibilisierungskampagne-up4mint-m-w-d-eth-zurich-ch"
+        ],
+        "fr": [
+          "projektleitung-sensibilisierungskampagne-up4mint-m-w-d-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "projektleitung-sensibilisierungskampagne-up4mint-m-w-d-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-3a8a1157a4de",

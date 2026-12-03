@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "spruengli-33a5a63bc059",
-      "slug": "backer-konditor-in-abteilung-feinbackerei-in-der-spatschicht-100-spruengli-dietikon",
+      "slug": "panettiere-a-pasticciere-a-reparto-di-panificazione-fine-turno-serale-100-confiserie-sprungli-ag-dietikon",
       "slugByLocale": {
         "de": "backer-konditor-in-abteilung-feinbackerei-in-der-spatschicht-100-spruengli-dietikon",
-        "it": "backer-konditor-in-abteilung-feinbackerei-in-der-spatschicht-100-spruengli-dietikon",
-        "en": "backer-konditor-in-abteilung-feinbackerei-in-der-spatschicht-100-spruengli-dietikon",
-        "fr": "backer-konditor-in-abteilung-feinbackerei-in-der-spatschicht-100-spruengli-dietikon"
+        "it": "panettiere-a-pasticciere-a-reparto-di-panificazione-fine-turno-serale-100-confiserie-sprungli-ag-dietikon",
+        "en": "baker-confectioner-in-the-fine-bakery-department-on-the-late-shift-100-confiserie-sprungli-ag-dietikon",
+        "fr": "boulanger-patissier-ere-departement-boulangerie-fine-en-equipe-du-soir-100-confiserie-sprungli-ag-dietikon"
       },
       "company": "Confiserie Sprüngli AG",
       "companyKey": "spruengli",
@@ -74,7 +74,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:21:35.943Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:21:35.943Z"
+      "firstSeenAt": "2026-12-03T09:21:35.943Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "backer-konditor-in-abteilung-feinbackerei-in-der-spatschicht-100-spruengli-dietikon"
+        ],
+        "en": [
+          "backer-konditor-in-abteilung-feinbackerei-in-der-spatschicht-100-spruengli-dietikon"
+        ],
+        "fr": [
+          "backer-konditor-in-abteilung-feinbackerei-in-der-spatschicht-100-spruengli-dietikon"
+        ]
+      },
+      "previousSlugs": [
+        "backer-konditor-in-abteilung-feinbackerei-in-der-spatschicht-100-spruengli-dietikon"
+      ]
     },
     {
       "id": "spruengli-9b2c2d549e3f",

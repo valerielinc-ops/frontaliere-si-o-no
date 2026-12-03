@@ -262,12 +262,12 @@
     },
     {
       "id": "implenia-74d32dc8bf71",
-      "slug": "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch",
+      "slug": "proprieta-commerciale-m-f-d-basilea-stucki-park-60-implenia-basilea-citta",
       "slugByLocale": {
         "de": "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch",
-        "it": "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch",
-        "en": "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch",
-        "fr": "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch"
+        "it": "proprieta-commerciale-m-f-d-basilea-stucki-park-60-implenia-basilea-citta",
+        "en": "commercial-property-m-f-d-basel-stucki-park-60-implenia-basilea-citta",
+        "fr": "propriete-commerciale-h-f-d-bale-parc-stucki-60-implenia-basilea-citta"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -330,7 +330,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:24:03.529Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:24:03.529Z"
+      "firstSeenAt": "2026-12-03T09:24:03.529Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch"
+        ],
+        "en": [
+          "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch"
+      ]
     },
     {
       "id": "implenia-3a76461e4480",
@@ -743,12 +757,12 @@
     },
     {
       "id": "implenia-5a63b9e0dbb4",
-      "slug": "projektleiter-m-w-d-grossprojekt-umbau-opfikon-implenia-glattpark-opfikon",
+      "slug": "project-manager-m-f-d-conversione-di-progetto-maggiore-opfikon-implenia-glattpark-opfikon",
       "slugByLocale": {
         "de": "projektleiter-umbau-w-m-d-implenia-ch",
         "en": "project-manager-conversion-m-f-d-implenia-glattpark-opfikon",
         "fr": "conversion-du-gestionnaire-de-projet-h-f-d-implenia-glattpark-opfikon",
-        "it": "projektleiter-m-w-d-grossprojekt-umbau-opfikon-implenia-glattpark-opfikon"
+        "it": "project-manager-m-f-d-conversione-di-progetto-maggiore-opfikon-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -797,13 +811,15 @@
       "previousSlugs": [
         "projektleiter-umbau-w-m-d-implenia-ch",
         "projektleiter-umbau-m-w-d-implenia-glattpark-opfikon",
-        "projektleiter-w-m-d-grossprojekt-umbau-opfikon-implenia-ch"
+        "projektleiter-w-m-d-grossprojekt-umbau-opfikon-implenia-ch",
+        "projektleiter-m-w-d-grossprojekt-umbau-opfikon-implenia-glattpark-opfikon"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-umbau-w-m-d-implenia-ch",
           "projektleiter-umbau-m-w-d-implenia-glattpark-opfikon",
-          "projektleiter-w-m-d-grossprojekt-umbau-opfikon-implenia-ch"
+          "projektleiter-w-m-d-grossprojekt-umbau-opfikon-implenia-ch",
+          "projektleiter-m-w-d-grossprojekt-umbau-opfikon-implenia-glattpark-opfikon"
         ],
         "en": [
           "projektleiter-umbau-w-m-d-implenia-ch"
@@ -1084,12 +1100,12 @@
     },
     {
       "id": "implenia-48d949c281b3",
-      "slug": "senior-project-manager-data-center-m-f-d-opfikon-80-100-implenia-ch",
+      "slug": "responsabile-senior-di-progetto-centro-dati-m-f-d-opfikon-80-100-implenia-glattpark-opfikon",
       "slugByLocale": {
         "en": "senior-project-manager-data-center-m-f-d-opfikon-80-100-implenia-ch",
-        "it": "senior-project-manager-data-center-m-f-d-opfikon-80-100-implenia-ch",
-        "de": "senior-project-manager-data-center-m-f-d-opfikon-80-100-implenia-ch",
-        "fr": "senior-project-manager-data-center-m-f-d-opfikon-80-100-implenia-ch"
+        "it": "responsabile-senior-di-progetto-centro-dati-m-f-d-opfikon-80-100-implenia-glattpark-opfikon",
+        "de": "senior-projektmanager-rechenzentrum-m-w-d-opfikon-80-100-implenia-glattpark-opfikon",
+        "fr": "gestionnaire-de-projet-principal-centre-de-donnees-h-f-d-opfikon-80-100-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -1151,16 +1167,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:23:59.570Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:59.570Z"
+      "firstSeenAt": "2026-12-03T09:23:59.570Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-project-manager-data-center-m-f-d-opfikon-80-100-implenia-ch"
+        ],
+        "de": [
+          "senior-project-manager-data-center-m-f-d-opfikon-80-100-implenia-ch"
+        ],
+        "fr": [
+          "senior-project-manager-data-center-m-f-d-opfikon-80-100-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-project-manager-data-center-m-f-d-opfikon-80-100-implenia-ch"
+      ]
     },
     {
       "id": "implenia-51c0319ddba8",
-      "slug": "projektleiter-m-w-d-baumeister-opfikon-implenia-glattpark-opfikon",
+      "slug": "responsabile-del-progetto-m-f-d-baumeister-opfikon-implenia-glattpark-opfikon",
       "slugByLocale": {
         "de": "projektleiter-baumeister-opfikon-w-m-d-implenia-ch",
         "en": "project-manager-baumeister-opfikon-m-f-d-implenia-glattpark-opfikon",
         "fr": "directeur-de-projet-baumeister-opfikon-h-f-d-implenia-glattpark-opfikon",
-        "it": "projektleiter-m-w-d-baumeister-opfikon-implenia-glattpark-opfikon"
+        "it": "responsabile-del-progetto-m-f-d-baumeister-opfikon-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -1209,13 +1239,15 @@
       "previousSlugs": [
         "projektleiter-baumeister-opfikon-w-m-d-implenia-ch",
         "projektleiter-baumeister-opfikon-m-w-d-implenia-glattpark-opfikon",
-        "projektleiter-w-m-d-baumeister-opfikon-implenia-ch"
+        "projektleiter-w-m-d-baumeister-opfikon-implenia-ch",
+        "projektleiter-m-w-d-baumeister-opfikon-implenia-glattpark-opfikon"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-baumeister-opfikon-w-m-d-implenia-ch",
           "projektleiter-baumeister-opfikon-m-w-d-implenia-glattpark-opfikon",
-          "projektleiter-w-m-d-baumeister-opfikon-implenia-ch"
+          "projektleiter-w-m-d-baumeister-opfikon-implenia-ch",
+          "projektleiter-m-w-d-baumeister-opfikon-implenia-glattpark-opfikon"
         ],
         "de": [
           "projektleiter-w-m-d-baumeister-opfikon-implenia-ch"

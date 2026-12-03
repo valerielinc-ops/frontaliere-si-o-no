@@ -3288,10 +3288,10 @@
     },
     {
       "id": "lindenhofgruppe-d000537a5e65",
-      "slug": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
+      "slug": "assistente-di-cura-presso-il-centro-di-emergenza-lindenhofgruppe-lindenhofspital",
       "slugByLocale": {
         "de": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
-        "it": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
+        "it": "assistente-di-cura-presso-il-centro-di-emergenza-lindenhofgruppe-lindenhofspital",
         "en": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
         "fr": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
       },
@@ -3340,11 +3340,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch"
+          "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
+          "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
         ]
       },
       "previousSlugs": [
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

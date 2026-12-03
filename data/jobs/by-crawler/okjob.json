@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "okjob-9f490b359b48",
-      "slug": "lkw-chauffeur-ce-3-achser-anhangerzug-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35",
+      "slug": "camion-autista-ce-3-assi-rimorchio-treno-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35",
       "slugByLocale": {
         "de": "lkw-chauffeur-ce-3-achser-anhangerzug-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35",
-        "it": "lkw-chauffeur-ce-3-achser-anhangerzug-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35",
-        "en": "lkw-chauffeur-ce-3-achser-anhangerzug-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35",
-        "fr": "lkw-chauffeur-ce-3-achser-anhangerzug-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35"
+        "it": "camion-autista-ce-3-assi-rimorchio-treno-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35",
+        "en": "truck-chauffeur-ce-3-axle-trailer-train-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35",
+        "fr": "chauffeur-de-camion-ce-3-essieux-train-remorque-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35"
       },
       "slugDisambiguator": "9f490b35",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -73,16 +73,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:33:58.268Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:58.268Z"
+      "firstSeenAt": "2026-12-03T09:33:58.268Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lkw-chauffeur-ce-3-achser-anhangerzug-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35"
+        ],
+        "en": [
+          "lkw-chauffeur-ce-3-achser-anhangerzug-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35"
+        ],
+        "fr": [
+          "lkw-chauffeur-ce-3-achser-anhangerzug-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35"
+        ]
+      },
+      "previousSlugs": [
+        "lkw-chauffeur-ce-3-achser-anhangerzug-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-9f490b35"
+      ]
     },
     {
       "id": "okjob-4a206f646363",
-      "slug": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
+      "slug": "addetto-a-nell-industria-alimentare-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
       "slugByLocale": {
         "de": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
-        "it": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
-        "en": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
-        "fr": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64"
+        "it": "addetto-a-nell-industria-alimentare-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
+        "en": "production-worker-in-the-food-industry-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
+        "fr": "collaborateur-trice-d-exploitation-dans-l-industrie-alimentaire-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4a206f64"
       },
       "slugDisambiguator": "4a206f64",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -145,16 +159,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:33:58.267Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:58.267Z"
+      "firstSeenAt": "2026-12-03T09:33:58.267Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64"
+        ],
+        "en": [
+          "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64"
+        ],
+        "fr": [
+          "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64"
+        ]
+      },
+      "previousSlugs": [
+        "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64"
+      ]
     },
     {
       "id": "okjob-6c03f538ec0f",
-      "slug": "bauprofile-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538",
+      "slug": "profili-di-costruzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538",
       "slugByLocale": {
         "de": "bauprofile-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538",
-        "it": "bauprofile-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538",
-        "en": "bauprofile-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538",
-        "fr": "bauprofile-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538"
+        "it": "profili-di-costruzione-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538",
+        "en": "building-profiles-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538",
+        "fr": "profils-de-construction-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538"
       },
       "slugDisambiguator": "6c03f538",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -217,16 +245,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:33:58.266Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:58.266Z"
+      "firstSeenAt": "2026-12-03T09:33:58.266Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauprofile-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538"
+        ],
+        "en": [
+          "bauprofile-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538"
+        ],
+        "fr": [
+          "bauprofile-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538"
+        ]
+      },
+      "previousSlugs": [
+        "bauprofile-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-6c03f538"
+      ]
     },
     {
       "id": "okjob-56ff36466dbd",
-      "slug": "milchtechnologe-in-efz-kaser-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646",
+      "slug": "tecnologo-a-del-latte-afc-casaro-a-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646",
       "slugByLocale": {
         "de": "milchtechnologe-in-efz-kaser-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646",
-        "it": "milchtechnologe-in-efz-kaser-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646",
-        "en": "milchtechnologe-in-efz-kaser-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646",
-        "fr": "milchtechnologe-in-efz-kaser-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646"
+        "it": "tecnologo-a-del-latte-afc-casaro-a-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646",
+        "en": "dairy-technologist-efz-cheesemaker-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646",
+        "fr": "technologue-du-lait-cfc-fromager-ere-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646"
       },
       "slugDisambiguator": "56ff3646",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -289,16 +331,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:33:58.265Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:58.265Z"
+      "firstSeenAt": "2026-12-03T09:33:58.265Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "milchtechnologe-in-efz-kaser-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646"
+        ],
+        "en": [
+          "milchtechnologe-in-efz-kaser-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646"
+        ],
+        "fr": [
+          "milchtechnologe-in-efz-kaser-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646"
+        ]
+      },
+      "previousSlugs": [
+        "milchtechnologe-in-efz-kaser-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-56ff3646"
+      ]
     },
     {
       "id": "okjob-3e19a1547b18",
-      "slug": "landmaschinenmechaniker-o-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne",
+      "slug": "meccanico-a-di-macchine-agricole-o-di-camion-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154",
       "slugByLocale": {
         "de": "landmaschinenmechaniker-oder-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154",
-        "it": "landmaschinenmechaniker-o-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne",
-        "en": "landmaschinenmechaniker-oder-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154",
-        "fr": "landmaschinenmechaniker-oder-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154"
+        "it": "meccanico-a-di-macchine-agricole-o-di-camion-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154",
+        "en": "agricultural-machinery-mechanic-or-truck-mechanic-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154",
+        "fr": "mecanicien-de-machines-agricoles-ou-mecanicien-de-camions-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-3e19a154"
       },
       "slugDisambiguator": "3e19a154",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -346,11 +402,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "landmaschinenmechaniker-oder-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154",
+          "landmaschinenmechaniker-o-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne"
+        ],
+        "en": [
+          "landmaschinenmechaniker-oder-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154"
+        ],
+        "fr": [
           "landmaschinenmechaniker-oder-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154"
         ]
       },
       "previousSlugs": [
-        "landmaschinenmechaniker-oder-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154"
+        "landmaschinenmechaniker-oder-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3e19a154",
+        "landmaschinenmechaniker-o-lkw-mechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -373,12 +437,12 @@
     },
     {
       "id": "okjob-67605305a55a",
-      "slug": "automatiker-in-elektromechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305",
+      "slug": "tecnico-a-di-automazione-elettromeccanico-a-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305",
       "slugByLocale": {
         "de": "automatiker-in-elektromechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305",
-        "it": "automatiker-in-elektromechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305",
-        "en": "automatiker-in-elektromechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305",
-        "fr": "automatiker-in-elektromechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305"
+        "it": "tecnico-a-di-automazione-elettromeccanico-a-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305",
+        "en": "automation-technician-electromechanic-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305",
+        "fr": "automaticien-ne-electromecanicien-ne-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305"
       },
       "slugDisambiguator": "67605305",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -441,16 +505,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:33:58.263Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:58.263Z"
+      "firstSeenAt": "2026-12-03T09:33:58.263Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-elektromechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305"
+        ],
+        "en": [
+          "automatiker-in-elektromechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305"
+        ],
+        "fr": [
+          "automatiker-in-elektromechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305"
+        ]
+      },
+      "previousSlugs": [
+        "automatiker-in-elektromechaniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-67605305"
+      ]
     },
     {
       "id": "okjob-81eb58cdcf22",
-      "slug": "sachbearbeiter-in-vendita-servizio-interno-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne",
+      "slug": "impiegato-a-commerciale-back-office-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd",
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkauf-innendienst-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd",
-        "it": "sachbearbeiter-in-vendita-servizio-interno-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne",
-        "en": "sachbearbeiter-in-verkauf-innendienst-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd",
-        "fr": "sachbearbeiter-in-verkauf-innendienst-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd"
+        "it": "impiegato-a-commerciale-back-office-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd",
+        "en": "internal-sales-administrator-80-to-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd",
+        "fr": "assistant-e-commercial-e-vente-interne-80-a-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd"
       },
       "slugDisambiguator": "81eb58cd",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -498,11 +576,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-verkauf-innendienst-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd",
+          "sachbearbeiter-in-vendita-servizio-interno-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne"
+        ],
+        "en": [
+          "sachbearbeiter-in-verkauf-innendienst-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd"
+        ],
+        "fr": [
           "sachbearbeiter-in-verkauf-innendienst-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-verkauf-innendienst-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd"
+        "sachbearbeiter-in-verkauf-innendienst-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-81eb58cd",
+        "sachbearbeiter-in-vendita-servizio-interno-80-bis-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -525,12 +611,12 @@
     },
     {
       "id": "okjob-deffacc3869c",
-      "slug": "fachperson-finanz-e-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-bienne",
+      "slug": "specialista-in-finanza-e-contabilita-diventa-consulente-abacus-100-ok-job-sa-succursale-di-mendrisio-2501-deffacc3",
       "slugByLocale": {
         "de": "fachperson-finanz-und-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-2501-bienne-deffacc3",
-        "it": "fachperson-finanz-e-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-bienne",
-        "en": "fachperson-finanz-und-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-2501-bienne-deffacc3",
-        "fr": "fachperson-finanz-und-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-2501-bienne-deffacc3"
+        "it": "specialista-in-finanza-e-contabilita-diventa-consulente-abacus-100-ok-job-sa-succursale-di-mendrisio-2501-deffacc3",
+        "en": "finance-and-accounting-specialist-become-an-abacus-consultant-100-ok-job-sa-succursale-di-mendrisio-2501-bienne-deffacc3",
+        "fr": "specialiste-en-finance-et-comptabilite-devenez-conseiller-conseillere-abacus-100-ok-job-sa-succursale-di-deffacc3"
       },
       "slugDisambiguator": "deffacc3",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -578,11 +664,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-finanz-und-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-2501-bienne-deffacc3",
+          "fachperson-finanz-e-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-bienne"
+        ],
+        "en": [
+          "fachperson-finanz-und-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-2501-bienne-deffacc3"
+        ],
+        "fr": [
           "fachperson-finanz-und-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-2501-bienne-deffacc3"
         ]
       },
       "previousSlugs": [
-        "fachperson-finanz-und-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-2501-bienne-deffacc3"
+        "fachperson-finanz-und-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-2501-bienne-deffacc3",
+        "fachperson-finanz-e-rechnungswesen-werde-abacus-berater-in-100-ok-job-sa-succursale-di-mendrisio-bienne"
       ],
       "salaryMin": 105500,
       "salaryMax": 185000,

@@ -188,8 +188,7 @@
         "vendeur-euse-paye-e-a-l-heure-denner-grosswangen",
         "verkaufer-in-im-stundenlohn-denner-a78wb6",
         "verkaufer-in-im-stundenlohn-denner-12",
-        "verkaufer-in-im-stundenlohn-denner-11",
-        "verkaufer-in-im-stundenlohn-denner-z9yo3u"
+        "verkaufer-in-im-stundenlohn-denner-11"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -200,8 +199,7 @@
           "venditore-trice-con-salario-orario-denner-grosswangen",
           "verkaufer-in-im-stundenlohn-denner-a78wb6",
           "verkaufer-in-im-stundenlohn-denner-12",
-          "verkaufer-in-im-stundenlohn-denner-11",
-          "verkaufer-in-im-stundenlohn-denner-z9yo3u"
+          "verkaufer-in-im-stundenlohn-denner-11"
         ],
         "en": [
           "verkaufer-in-im-stundenlohn-denner-grosswangen",
@@ -27060,8 +27058,7 @@
       "previousSlugsByLocale": {
         "de": [
           "verkaufer-in-denner-worb",
-          "verkaufer-in-denner-9d0cuj",
-          "verkaufer-in-denner-k5mgo5"
+          "verkaufer-in-denner-9d0cuj"
         ],
         "it": [
           "verkaufer-in-denner",
@@ -27103,8 +27100,7 @@
         "shop-assistant-denner-worb",
         "salesperson-denner-worb-675a07",
         "vendeur-euse-denner-worb-675a07",
-        "verkaufer-in-denner-9d0cuj",
-        "verkaufer-in-denner-k5mgo5"
+        "verkaufer-in-denner-9d0cuj"
       ],
       "firstSeenAt": "2026-07-10T23:02:40.827Z",
       "salaryMin": 77500,
@@ -27547,7 +27543,7 @@
         "de": "teamleiter-in-opc-demand-planning-80-denner",
         "it": "teamleiter-in-opc-demand-planning-80-denner",
         "en": "teamleiter-in-opc-demand-planning-80-denner",
-        "fr": "teamleiter-in-opc-demand-planning-80-denner"
+        "fr": "chef-fe-d-equipe-opc-planification-de-la-demande-80-denner-zurich"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27619,11 +27615,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:18:48.247Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:18:48.247Z"
+      "firstSeenAt": "2026-12-03T09:18:48.247Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "teamleiter-in-opc-demand-planning-80-denner"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-in-opc-demand-planning-80-denner"
+      ]
     },
     {
       "id": "denner-07eb73b231be",
-      "slug": "stv-filialleiter-in-denner-balsthal",
+      "slug": "vice-responsabile-di-filiale-denner-balsthal",
       "titleByLocale": {
         "de": "Stv. Filialleiter*in",
         "it": "Vice responsabile di filiale",
@@ -27632,9 +27636,9 @@
       },
       "slugByLocale": {
         "de": "stv-filialleiter-in-denner-balsthal",
-        "it": "stv-filialleiter-in-denner-balsthal",
-        "en": "stv-filialleiter-in-denner-balsthal",
-        "fr": "stv-filialleiter-in-denner-balsthal"
+        "it": "vice-responsabile-di-filiale-denner-balsthal",
+        "en": "deputy-branch-manager-denner-balsthal",
+        "fr": "gerant-e-adjoint-e-de-succursale-denner-balsthal"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -27691,15 +27695,23 @@
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-3"
+          "stv-filialleiter-in-denner-3",
+          "stv-filialleiter-in-denner-balsthal"
         ],
         "de": [
           "stv-filialleiter-in-denner"
+        ],
+        "en": [
+          "stv-filialleiter-in-denner-balsthal"
+        ],
+        "fr": [
+          "stv-filialleiter-in-denner-balsthal"
         ]
       },
       "previousSlugs": [
         "stv-filialleiter-in-denner-3",
-        "stv-filialleiter-in-denner"
+        "stv-filialleiter-in-denner",
+        "stv-filialleiter-in-denner-balsthal"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,

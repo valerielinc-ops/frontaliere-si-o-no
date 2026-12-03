@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "caritas-schweiz-224a49ccf7f0",
-      "slug": "vorpraktikum-soziale-arbeit-60-caritas-schweiz-bremgarten",
+      "slug": "pre-internship-social-work-60-caritas-schweiz-bremgarten",
       "slugByLocale": {
         "de": "vorpraktikum-soziale-arbeit-60-caritas-schweiz-bremgarten",
-        "it": "vorpraktikum-soziale-arbeit-60-caritas-schweiz-bremgarten",
+        "it": "pre-internship-social-work-60-caritas-schweiz-bremgarten",
         "en": "vorpraktikum-soziale-arbeit-60-caritas-schweiz-bremgarten",
-        "fr": "vorpraktikum-soziale-arbeit-60-caritas-schweiz-bremgarten"
+        "fr": "pre-internat-travail-social-60-caritas-schweiz-bremgarten"
       },
       "company": "Caritas Schweiz",
       "companyKey": "caritas-schweiz",
@@ -75,16 +75,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:22:28.997Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:22:28.997Z"
+      "firstSeenAt": "2026-12-03T09:22:28.997Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vorpraktikum-soziale-arbeit-60-caritas-schweiz-bremgarten"
+        ],
+        "fr": [
+          "vorpraktikum-soziale-arbeit-60-caritas-schweiz-bremgarten"
+        ]
+      },
+      "previousSlugs": [
+        "vorpraktikum-soziale-arbeit-60-caritas-schweiz-bremgarten"
+      ]
     },
     {
       "id": "caritas-schweiz-07f62a63571d",
-      "slug": "praktikum-soziale-arbeit-sozialberatung-60-caritas-schweiz-bremgarten",
+      "slug": "internship-social-work-consulenza-sociale-60-caritas-schweiz-bremgarten",
       "slugByLocale": {
         "de": "praktikum-soziale-arbeit-sozialberatung-60-caritas-schweiz-bremgarten",
-        "it": "praktikum-soziale-arbeit-sozialberatung-60-caritas-schweiz-bremgarten",
-        "en": "praktikum-soziale-arbeit-sozialberatung-60-caritas-schweiz-bremgarten",
-        "fr": "praktikum-soziale-arbeit-sozialberatung-60-caritas-schweiz-bremgarten"
+        "it": "internship-social-work-consulenza-sociale-60-caritas-schweiz-bremgarten",
+        "en": "internship-social-work-social-counselling-60-caritas-schweiz-bremgarten",
+        "fr": "stage-travail-social-conseil-social-60-caritas-schweiz-bremgarten"
       },
       "company": "Caritas Schweiz",
       "companyKey": "caritas-schweiz",
@@ -149,16 +160,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:22:28.492Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:22:28.492Z"
+      "firstSeenAt": "2026-12-03T09:22:28.492Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-soziale-arbeit-sozialberatung-60-caritas-schweiz-bremgarten"
+        ],
+        "en": [
+          "praktikum-soziale-arbeit-sozialberatung-60-caritas-schweiz-bremgarten"
+        ],
+        "fr": [
+          "praktikum-soziale-arbeit-sozialberatung-60-caritas-schweiz-bremgarten"
+        ]
+      },
+      "previousSlugs": [
+        "praktikum-soziale-arbeit-sozialberatung-60-caritas-schweiz-bremgarten"
+      ]
     },
     {
       "id": "caritas-schweiz-a94c1406c817",
-      "slug": "praktikum-soziale-arbeit-projektarbeit-60-caritas-schweiz-bremgarten",
+      "slug": "internship-lavoro-sociale-lavoro-di-progetto-60-caritas-schweiz-bremgarten",
       "slugByLocale": {
         "de": "praktikum-soziale-arbeit-projektarbeit-60-caritas-schweiz-bremgarten",
-        "it": "praktikum-soziale-arbeit-projektarbeit-60-caritas-schweiz-bremgarten",
-        "en": "praktikum-soziale-arbeit-projektarbeit-60-caritas-schweiz-bremgarten",
-        "fr": "praktikum-soziale-arbeit-projektarbeit-60-caritas-schweiz-bremgarten"
+        "it": "internship-lavoro-sociale-lavoro-di-progetto-60-caritas-schweiz-bremgarten",
+        "en": "internship-social-work-project-work-60-caritas-schweiz-bremgarten",
+        "fr": "stage-travail-social-travail-de-projet-60-caritas-schweiz-bremgarten"
       },
       "company": "Caritas Schweiz",
       "companyKey": "caritas-schweiz",
@@ -223,16 +248,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:22:27.997Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:22:27.997Z"
+      "firstSeenAt": "2026-12-03T09:22:27.997Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-soziale-arbeit-projektarbeit-60-caritas-schweiz-bremgarten"
+        ],
+        "en": [
+          "praktikum-soziale-arbeit-projektarbeit-60-caritas-schweiz-bremgarten"
+        ],
+        "fr": [
+          "praktikum-soziale-arbeit-projektarbeit-60-caritas-schweiz-bremgarten"
+        ]
+      },
+      "previousSlugs": [
+        "praktikum-soziale-arbeit-projektarbeit-60-caritas-schweiz-bremgarten"
+      ]
     },
     {
       "id": "caritas-schweiz-cda4296b068d",
-      "slug": "eine-engagierte-praktikantin-m-w-d-caritas-schweiz-baden",
+      "slug": "uno-stage-dedicato-m-f-d-caritas-schweiz-baden",
       "slugByLocale": {
         "de": "eine-engagierte-praktikantin-m-w-d-caritas-schweiz-baden",
-        "it": "eine-engagierte-praktikantin-m-w-d-caritas-schweiz-baden",
-        "en": "eine-engagierte-praktikantin-m-w-d-caritas-schweiz-baden",
-        "fr": "eine-engagierte-praktikantin-m-w-d-caritas-schweiz-baden"
+        "it": "uno-stage-dedicato-m-f-d-caritas-schweiz-baden",
+        "en": "a-dedicated-intern-m-f-d-caritas-schweiz-baden",
+        "fr": "un-interne-dedie-h-f-d-caritas-schweiz-baden"
       },
       "company": "Caritas Schweiz",
       "companyKey": "caritas-schweiz",
@@ -297,7 +336,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:22:27.472Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:22:27.472Z"
+      "firstSeenAt": "2026-12-03T09:22:27.472Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "eine-engagierte-praktikantin-m-w-d-caritas-schweiz-baden"
+        ],
+        "en": [
+          "eine-engagierte-praktikantin-m-w-d-caritas-schweiz-baden"
+        ],
+        "fr": [
+          "eine-engagierte-praktikantin-m-w-d-caritas-schweiz-baden"
+        ]
+      },
+      "previousSlugs": [
+        "eine-engagierte-praktikantin-m-w-d-caritas-schweiz-baden"
+      ]
     },
     {
       "id": "caritas-schweiz-41d37a49c14d",

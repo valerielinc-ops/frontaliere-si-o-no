@@ -3110,7 +3110,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-manutenzione-degli-impianti-di-ventilazione-schweizer-paraplegiker-gruppe-nottwil",
         "en": "ventilation-systems-maintenance-technician-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "mitarbeiter-in-unterhalt-luftungsanlagen-paraplegie-nottwil",
+        "de": "mitarbeiter-in-unterhalt-luftungsanlagen-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "collaborateur-rice-charge-e-de-la-maintenance-des-installations-de-ventilation-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3171,6 +3171,9 @@
         ],
         "fr": [
           "mitarbeiter-in-unterhalt-luftungsanlagen-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "de": [
+          "mitarbeiter-in-unterhalt-luftungsanlagen-paraplegie-nottwil"
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:16.857Z",
@@ -3197,7 +3200,7 @@
       "slugByLocale": {
         "it": "responsabile-marketing-e-comunicazione-schweizer-paraplegiker-gruppe-nottwil",
         "en": "marketing-and-communications-manager-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "verantwortliche-r-marketing-und-kommunikation-paraplegie-nottwil",
+        "de": "verantwortliche-r-marketing-und-kommunikation-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "responsable-marketing-et-communication-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3258,6 +3261,9 @@
         ],
         "fr": [
           "verantwortliche-r-marketing-und-kommunikation-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "de": [
+          "verantwortliche-r-marketing-und-kommunikation-paraplegie-nottwil"
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:16.846Z",
@@ -3280,12 +3286,12 @@
     },
     {
       "id": "paraplegie-a33b91065898",
-      "slug": "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil",
+      "slug": "segretario-a-medico-a-di-chirurgia-vertebrale-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
         "de": "arztsekretar-in-wirbelsaulenchirurgie-paraplegie-nottwil",
-        "it": "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil",
-        "en": "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil",
-        "fr": "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil"
+        "it": "segretario-a-medico-a-di-chirurgia-vertebrale-schweizer-paraplegiker-gruppe-nottwil",
+        "en": "medical-secretary-for-spinal-surgery-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "secretaire-medical-e-en-chirurgie-du-rachis-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -3333,11 +3339,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "arztsekretar-in-wirbelsaulenchirurgie-paraplegie-nottwil"
+          "arztsekretar-in-wirbelsaulenchirurgie-paraplegie-nottwil",
+          "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "en": [
+          "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "fr": [
+          "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil"
         ]
       },
       "previousSlugs": [
-        "arztsekretar-in-wirbelsaulenchirurgie-paraplegie-nottwil"
+        "arztsekretar-in-wirbelsaulenchirurgie-paraplegie-nottwil",
+        "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,

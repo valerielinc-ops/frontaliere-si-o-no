@@ -589,8 +589,8 @@
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-frauenfeld",
         "it": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld",
-        "en": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld",
-        "fr": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld"
+        "en": "sales-associate-with-all-round-responsibilities-otto-s-ag-frauenfeld",
+        "fr": "collaborateur-trice-de-vente-avec-fonction-polyvalente-otto-s-ag-frauenfeld"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -643,10 +643,17 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-frauenfeld"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld"
         ]
       },
       "previousSlugs": [
-        "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-frauenfeld"
+        "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-frauenfeld",
+        "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -4651,7 +4658,7 @@
       "slugByLocale": {
         "it": "responsabile-di-reparto-tessile-sport-otto-s-ag-sursee",
         "en": "department-head-textiles-sport-otto-s-ag-sursee",
-        "de": "abteilungsleiter-in-textil-sport-ottos-sursee",
+        "de": "abteilungsleiter-in-textil-sport-otto-s-ag-sursee",
         "fr": "responsable-de-departement-textile-sport-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
@@ -4715,6 +4722,9 @@
         ],
         "fr": [
           "abteilungsleiter-in-textil-sport-otto-s-ag-sursee"
+        ],
+        "de": [
+          "abteilungsleiter-in-textil-sport-ottos-sursee"
         ]
       },
       "firstSeenAt": "2026-12-02T15:06:57.664Z",
@@ -5407,7 +5417,7 @@
       "slugByLocale": {
         "it": "cassiere-a-otto-s-ag-wimmis",
         "en": "cashier-otto-s-ag-wimmis",
-        "de": "kassierer-in-ottos-wimmis",
+        "de": "kassierer-in-otto-s-ag-wimmis",
         "fr": "caissier-caissiere-otto-s-ag-wimmis"
       },
       "company": "OTTO'S AG",
@@ -5468,6 +5478,9 @@
           "kassierer-in-ottos-wimmis"
         ],
         "fr": [
+          "kassierer-in-ottos-wimmis"
+        ],
+        "de": [
           "kassierer-in-ottos-wimmis"
         ]
       },

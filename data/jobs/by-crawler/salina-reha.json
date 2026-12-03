@@ -335,12 +335,12 @@
     },
     {
       "id": "salina-reha-5e2671b526bb",
-      "slug": "med-praxisassistenz-salina-rheinfelden",
+      "slug": "med-assistenza-pratica-salina-rehaklinik-rheinfelden-rheinfelden",
       "slugByLocale": {
         "de": "med-praxisassistenz-salina-rheinfelden",
-        "it": "med-praxisassistenz-salina-rheinfelden",
-        "en": "med-praxisassistenz-salina-rheinfelden",
-        "fr": "med-praxisassistenz-salina-rheinfelden"
+        "it": "med-assistenza-pratica-salina-rehaklinik-rheinfelden-rheinfelden",
+        "en": "med-practical-assistance-salina-rehaklinik-rheinfelden-rheinfelden",
+        "fr": "medicament-assistance-pratique-salina-rehaklinik-rheinfelden-rheinfelden"
       },
       "company": "Salina Rehaklinik Rheinfelden",
       "companyKey": "salina-reha",
@@ -402,7 +402,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T09:17:55.228Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:17:55.228Z"
+      "firstSeenAt": "2026-12-03T09:17:55.228Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "med-praxisassistenz-salina-rheinfelden"
+        ],
+        "en": [
+          "med-praxisassistenz-salina-rheinfelden"
+        ],
+        "fr": [
+          "med-praxisassistenz-salina-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "med-praxisassistenz-salina-rheinfelden"
+      ]
     },
     {
       "id": "salina-reha-282e4ea67fd3",
@@ -524,12 +538,12 @@
     },
     {
       "id": "salina-reha-135e8fb34536",
-      "slug": "pflegehilfe-assistenz-gesundheit-e-soziales-pool-salina-rehaklinik-rheinfelden",
+      "slug": "aiuto-infermieristico-assistente-alla-salute-e-agli-affari-sociali-pool-salina-rehaklinik-rheinfelden-rheinfelden",
       "slugByLocale": {
         "de": "pflegehilfe-assistenz-gesundheit-und-soziales-pool-salina-rheinfelden",
-        "it": "pflegehilfe-assistenz-gesundheit-e-soziales-pool-salina-rehaklinik-rheinfelden",
-        "en": "pflegehilfe-assistenz-gesundheit-und-soziales-pool-salina-rheinfelden",
-        "fr": "pflegehilfe-assistenz-gesundheit-und-soziales-pool-salina-rheinfelden"
+        "it": "aiuto-infermieristico-assistente-alla-salute-e-agli-affari-sociali-pool-salina-rehaklinik-rheinfelden-rheinfelden",
+        "en": "care-assistance-assistance-health-and-social-pool-salina-rehaklinik-rheinfelden-rheinfelden",
+        "fr": "aide-aux-soins-aide-sante-et-pool-social-salina-rehaklinik-rheinfelden-rheinfelden"
       },
       "company": "Salina Rehaklinik Rheinfelden",
       "companyKey": "salina-reha",
@@ -576,11 +590,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegehilfe-assistenz-gesundheit-und-soziales-pool-salina-rheinfelden",
+          "pflegehilfe-assistenz-gesundheit-e-soziales-pool-salina-rehaklinik-rheinfelden"
+        ],
+        "en": [
+          "pflegehilfe-assistenz-gesundheit-und-soziales-pool-salina-rheinfelden"
+        ],
+        "fr": [
           "pflegehilfe-assistenz-gesundheit-und-soziales-pool-salina-rheinfelden"
         ]
       },
       "previousSlugs": [
-        "pflegehilfe-assistenz-gesundheit-und-soziales-pool-salina-rheinfelden"
+        "pflegehilfe-assistenz-gesundheit-und-soziales-pool-salina-rheinfelden",
+        "pflegehilfe-assistenz-gesundheit-e-soziales-pool-salina-rehaklinik-rheinfelden"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -603,12 +625,12 @@
     },
     {
       "id": "salina-reha-780d9825b991",
-      "slug": "ergotherapeut-in-salina-rheinfelden",
+      "slug": "terapista-occupazionale-salina-rehaklinik-rheinfelden-rheinfelden",
       "slugByLocale": {
         "de": "ergotherapeut-in-salina-rheinfelden",
-        "it": "ergotherapeut-in-salina-rheinfelden",
-        "en": "ergotherapeut-in-salina-rheinfelden",
-        "fr": "ergotherapeut-in-salina-rheinfelden"
+        "it": "terapista-occupazionale-salina-rehaklinik-rheinfelden-rheinfelden",
+        "en": "occupational-therapist-salina-rehaklinik-rheinfelden-rheinfelden",
+        "fr": "ergotherapeute-salina-rehaklinik-rheinfelden-rheinfelden"
       },
       "company": "Salina Rehaklinik Rheinfelden",
       "companyKey": "salina-reha",
@@ -670,7 +692,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:17:47.353Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:17:47.353Z"
+      "firstSeenAt": "2026-12-03T09:17:47.353Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ergotherapeut-in-salina-rheinfelden"
+        ],
+        "en": [
+          "ergotherapeut-in-salina-rheinfelden"
+        ],
+        "fr": [
+          "ergotherapeut-in-salina-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "ergotherapeut-in-salina-rheinfelden"
+      ]
     },
     {
       "id": "salina-reha-a5ca4094c6a8",

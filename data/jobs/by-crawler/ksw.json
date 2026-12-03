@@ -3222,12 +3222,12 @@
     },
     {
       "id": "ksw-32472c1deb5b",
-      "slug": "neuropsychologin-fsp-neuropsychologe-fsp-ksw-ch",
+      "slug": "neuropsicologo-fsp-neuropsicologo-fsp-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "neuropsychologin-fsp-neuropsychologe-fsp-ksw-ch",
-        "it": "neuropsychologin-fsp-neuropsychologe-fsp-ksw-ch",
-        "en": "neuropsychologin-fsp-neuropsychologe-fsp-ksw-ch",
-        "fr": "neuropsychologin-fsp-neuropsychologe-fsp-ksw-ch"
+        "it": "neuropsicologo-fsp-neuropsicologo-fsp-kantonsspital-winterthur-ksw-winterthur",
+        "en": "neuropsychologist-fsp-neuropsychologist-fsp-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "neuropsychologue-fsp-neuropsychologue-fsp-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -3290,7 +3290,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:14:48.241Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:14:48.241Z"
+      "firstSeenAt": "2026-12-03T09:14:48.241Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "neuropsychologin-fsp-neuropsychologe-fsp-ksw-ch"
+        ],
+        "en": [
+          "neuropsychologin-fsp-neuropsychologe-fsp-ksw-ch"
+        ],
+        "fr": [
+          "neuropsychologin-fsp-neuropsychologe-fsp-ksw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "neuropsychologin-fsp-neuropsychologe-fsp-ksw-ch"
+      ]
     },
     {
       "id": "ksw-a196f83bda9f",
@@ -3852,9 +3866,7 @@
         "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-ed989b",
         "infermiera-nurse-professionale-kantonsspital-winterthur-ksw-winterthur-553464",
         "nurse-nurse-professional-kantonsspital-winterthur-ksw-winterthur-553464",
-        "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-553464",
-        "pflegefachfrau-pflegefachmann-ksw-ch-b6y85y",
-        "pflegefachfrau-pflegefachmann-ksw-ch-b6wxjs"
+        "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur-553464"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3891,9 +3903,7 @@
         ],
         "de": [
           "pflegefachfrau-pflegefachmann-kantonsspital-winterthur-ksw-winterthur",
-          "pflegefachfrau-pflegefachmann-ksw-ch-b6fiyt",
-          "pflegefachfrau-pflegefachmann-ksw-ch-b6y85y",
-          "pflegefachfrau-pflegefachmann-ksw-ch-b6wxjs"
+          "pflegefachfrau-pflegefachmann-ksw-ch-b6fiyt"
         ],
         "fr": [
           "pflegefachfrau-pflegefachmann-ksw-ch",
@@ -5964,12 +5974,12 @@
     },
     {
       "id": "ksw-f75e645246b6",
-      "slug": "dipl-psychologin-dipl-psychologe-ksw-ch",
+      "slug": "dipl-psicologo-dipl-psicologo-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "dipl-psychologin-dipl-psychologe-ksw-ch",
-        "it": "dipl-psychologin-dipl-psychologe-ksw-ch",
-        "en": "dipl-psychologin-dipl-psychologe-ksw-ch",
-        "fr": "dipl-psychologin-dipl-psychologe-ksw-ch"
+        "it": "dipl-psicologo-dipl-psicologo-kantonsspital-winterthur-ksw-winterthur",
+        "en": "dipl-psychologist-dipl-psychologist-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "dipl-psychologue-dipl-psychologue-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -6032,7 +6042,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:14:48.238Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:14:48.238Z"
+      "firstSeenAt": "2026-12-03T09:14:48.238Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-psychologin-dipl-psychologe-ksw-ch"
+        ],
+        "en": [
+          "dipl-psychologin-dipl-psychologe-ksw-ch"
+        ],
+        "fr": [
+          "dipl-psychologin-dipl-psychologe-ksw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-psychologin-dipl-psychologe-ksw-ch"
+      ]
     },
     {
       "id": "ksw-ced35a106662",
@@ -6765,7 +6789,7 @@
     },
     {
       "id": "ksw-f2326e4b9b94",
-      "slug": "infermieristica-professionale-infermieristica-in-piscina-medica-kantonsspital-winterthur-ksw-winterthur-455d97543f",
+      "slug": "infermieristica-professionale-infermieristica-in-piscina-medica-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "it": "infermieristica-professionale-infermieristica-in-piscina-medica-kantonsspital-winterthur-ksw-winterthur",
         "en": "nursing-professional-nursing-professional-in-the-medical-pool-kantonsspital-winterthur-ksw-winterthur",
@@ -6815,11 +6839,13 @@
       "requirementsByLocale": {},
       "department": "Pflege Medizin",
       "previousSlugs": [
-        "pflegefachfrau-pflegefachmann-im-medizinischen-pool-ksw-ch"
+        "pflegefachfrau-pflegefachmann-im-medizinischen-pool-ksw-ch",
+        "infermieristica-professionale-infermieristica-in-piscina-medica-kantonsspital-winterthur-ksw-winterthur-455d97543f"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachfrau-pflegefachmann-im-medizinischen-pool-ksw-ch"
+          "pflegefachfrau-pflegefachmann-im-medizinischen-pool-ksw-ch",
+          "infermieristica-professionale-infermieristica-in-piscina-medica-kantonsspital-winterthur-ksw-winterthur-455d97543f"
         ],
         "en": [
           "pflegefachfrau-pflegefachmann-im-medizinischen-pool-ksw-ch"

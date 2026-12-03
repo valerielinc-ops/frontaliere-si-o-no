@@ -270,12 +270,12 @@
     },
     {
       "id": "hpjob-ch-44d4bc002f12",
-      "slug": "servicetechniker-con-elektro-know-how-hp-job-gmbh-altstatten",
+      "slug": "tecnico-di-assistenza-con-competenze-elettriche-hp-job-gmbh-altstatten-st-gallen",
       "slugByLocale": {
         "de": "servicetechniker-mit-elektro-know-how-altstatten-st-gallen-hpjob-ch-ch",
-        "it": "servicetechniker-con-elektro-know-how-hp-job-gmbh-altstatten",
-        "en": "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten",
-        "fr": "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
+        "it": "tecnico-di-assistenza-con-competenze-elettriche-hp-job-gmbh-altstatten-st-gallen",
+        "en": "service-technician-with-electrical-know-how-hp-job-gmbh-altstatten-st-gallen",
+        "fr": "technicien-de-service-avec-savoir-faire-electrique-hp-job-gmbh-altstatten-st-gallen"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -323,11 +323,20 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-mit-elektro-know-how-altstatten-st-gallen-hpjob-ch-ch"
+          "servicetechniker-mit-elektro-know-how-altstatten-st-gallen-hpjob-ch-ch",
+          "servicetechniker-con-elektro-know-how-hp-job-gmbh-altstatten"
+        ],
+        "en": [
+          "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
+        ],
+        "fr": [
+          "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-mit-elektro-know-how-altstatten-st-gallen-hpjob-ch-ch"
+        "servicetechniker-mit-elektro-know-how-altstatten-st-gallen-hpjob-ch-ch",
+        "servicetechniker-con-elektro-know-how-hp-job-gmbh-altstatten",
+        "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,

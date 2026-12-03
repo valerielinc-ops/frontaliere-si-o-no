@@ -480,12 +480,12 @@
     },
     {
       "id": "tally-weijl-0ee8cef2be84",
-      "slug": "store-manager-100-tally-weijl-biel-bienne",
+      "slug": "gestione-del-negozio-100-tally-weijl-biel-bienne",
       "slugByLocale": {
         "de": "store-manager-100-tally-weijl-biel-bienne",
-        "it": "store-manager-100-tally-weijl-biel-bienne",
-        "en": "store-manager-100-tally-weijl-biel-bienne",
-        "fr": "store-manager-100-tally-weijl-biel-bienne"
+        "it": "gestione-del-negozio-100-tally-weijl-biel-bienne",
+        "en": "store-manager-full-time-tally-weijl-biel-bienne",
+        "fr": "gestionnaire-de-magasins-100-tally-weijl-biel-bienne"
       },
       "company": "TALLY WEiJL",
       "companyKey": "tally-weijl",
@@ -547,16 +547,30 @@
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:21:17.694Z"
+      "firstSeenAt": "2026-12-03T09:21:17.694Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "store-manager-100-tally-weijl-biel-bienne"
+        ],
+        "en": [
+          "store-manager-100-tally-weijl-biel-bienne"
+        ],
+        "fr": [
+          "store-manager-100-tally-weijl-biel-bienne"
+        ]
+      },
+      "previousSlugs": [
+        "store-manager-100-tally-weijl-biel-bienne"
+      ]
     },
     {
       "id": "tally-weijl-9e8b156cb006",
-      "slug": "flexible-aushilfe-40-50-tally-weijl-chur",
+      "slug": "aiuto-flessibile-40-50-tally-weijl-chur",
       "slugByLocale": {
         "de": "flexible-aushilfe-40-50-tally-weijl-chur",
-        "it": "flexible-aushilfe-40-50-tally-weijl-chur",
-        "en": "flexible-aushilfe-40-50-tally-weijl-chur",
-        "fr": "flexible-aushilfe-40-50-tally-weijl-chur"
+        "it": "aiuto-flessibile-40-50-tally-weijl-chur",
+        "en": "flexible-help-40-50-tally-weijl-chur",
+        "fr": "aide-flexible-40-a-50-tally-weijl-chur"
       },
       "company": "TALLY WEiJL",
       "companyKey": "tally-weijl",
@@ -618,7 +632,21 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:21:17.174Z"
+      "firstSeenAt": "2026-12-03T09:21:17.174Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "flexible-aushilfe-40-50-tally-weijl-chur"
+        ],
+        "en": [
+          "flexible-aushilfe-40-50-tally-weijl-chur"
+        ],
+        "fr": [
+          "flexible-aushilfe-40-50-tally-weijl-chur"
+        ]
+      },
+      "previousSlugs": [
+        "flexible-aushilfe-40-50-tally-weijl-chur"
+      ]
     },
     {
       "id": "tally-weijl-3cf82a6d8fe9",
@@ -1729,8 +1757,7 @@
         "flexible-aushilfe-tally-weijl-bern",
         "aiuti-flessibile-tally-weijl-bern",
         "flexible-aid-tally-weijl-bern",
-        "aides-flexibles-tally-weijl-bern",
-        "flexible-aushilfe-tally-weijl-bern-bh52ku"
+        "aides-flexibles-tally-weijl-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1744,9 +1771,6 @@
         "fr": [
           "flexible-aushilfe-tally-weijl-bern",
           "aides-flexibles-tally-weijl-bern"
-        ],
-        "de": [
-          "flexible-aushilfe-tally-weijl-bern-bh52ku"
         ]
       },
       "firstSeenAt": "2026-08-03T12:35:19.101Z",

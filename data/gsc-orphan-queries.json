@@ -2,38 +2,38 @@
   "case-anziani": [
     {
       "query": "case anziani ticino offerte di lavoro",
-      "clicks": 125,
-      "impressions": 1489
+      "clicks": 126,
+      "impressions": 1516
     },
     {
       "query": "offerte di lavoro casa di riposo svizzera",
-      "clicks": 106,
-      "impressions": 973
+      "clicks": 107,
+      "impressions": 977
     },
     {
       "query": "offerte lavoro casa di riposo svizzera",
-      "clicks": 88,
-      "impressions": 909
+      "clicks": 89,
+      "impressions": 922
     },
     {
       "query": "case anziani lugano posti di lavoro",
-      "clicks": 42,
-      "impressions": 487
+      "clicks": 43,
+      "impressions": 493
     },
     {
       "query": "casa anziani comunale bellinzona offerte di lavoro",
       "clicks": 23,
-      "impressions": 309
+      "impressions": 310
     },
     {
       "query": "offerte lavoro casa anziani ticino",
       "clicks": 33,
-      "impressions": 306
+      "impressions": 309
     },
     {
       "query": "offerte di lavoro casa anziani ticino",
-      "clicks": 35,
-      "impressions": 292
+      "clicks": 37,
+      "impressions": 298
     },
     {
       "query": "casa anziani chiasso lavoro",
@@ -43,7 +43,12 @@
     {
       "query": "case di riposo ticino lavora con noi",
       "clicks": 22,
-      "impressions": 180
+      "impressions": 182
+    },
+    {
+      "query": "casa anziani offerte di lavoro",
+      "clicks": 10,
+      "impressions": 148
     },
     {
       "query": "casa anziani mendrisio lavoro",
@@ -51,14 +56,9 @@
       "impressions": 147
     },
     {
-      "query": "casa anziani offerte di lavoro",
-      "clicks": 10,
-      "impressions": 142
-    },
-    {
       "query": "casa anziani paradiso offerta lavoro",
       "clicks": 3,
-      "impressions": 134
+      "impressions": 135
     },
     {
       "query": "\"das\" \"assicurazione\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
@@ -78,17 +78,17 @@
     {
       "query": "concorso casa anziani bellinzona",
       "clicks": 6,
-      "impressions": 55
+      "impressions": 57
     },
     {
       "query": "casa anziani giornico lavoro",
       "clicks": 6,
-      "impressions": 40
+      "impressions": 41
     },
     {
       "query": "offerte di lavoro centri diurni ticino",
       "clicks": 1,
-      "impressions": 26
+      "impressions": 27
     },
     {
       "query": "assistente di cura ticino lavoro",
@@ -264,7 +264,7 @@
     {
       "query": "educatore sociale offerte lavoro ticino",
       "clicks": 24,
-      "impressions": 138
+      "impressions": 139
     },
     {
       "query": "offerte di lavoro educatrice svizzera italiana",
@@ -317,14 +317,14 @@
       "impressions": 28
     },
     {
-      "query": "lavoro educatore ticino",
+      "query": "educatore ticino",
       "clicks": 0,
       "impressions": 28
     },
     {
-      "query": "educatore ticino",
+      "query": "lavoro educatore ticino",
       "clicks": 0,
-      "impressions": 27
+      "impressions": 28
     },
     {
       "query": "offerte di lavoro educatrice ticino",
@@ -357,9 +357,9 @@
       "impressions": 20
     },
     {
-      "query": "offerte di lavoro centri diurni ticino",
-      "clicks": 1,
-      "impressions": 18
+      "query": "educatrice ticino",
+      "clicks": 3,
+      "impressions": 19
     }
   ],
   "lugano": [
@@ -371,7 +371,7 @@
     {
       "query": "recrutement lugano",
       "clicks": 0,
-      "impressions": 84
+      "impressions": 86
     },
     {
       "query": "offre d'emploi tessin",
@@ -381,12 +381,12 @@
     {
       "query": "offre d'emploi lugano",
       "clicks": 0,
-      "impressions": 37
+      "impressions": 39
     },
     {
       "query": "emploi lugano",
       "clicks": 0,
-      "impressions": 26
+      "impressions": 29
     },
     {
       "query": "agence de recrutement lugano",
@@ -396,12 +396,17 @@
     {
       "query": "stellen lugano",
       "clicks": 0,
-      "impressions": 16
+      "impressions": 18
     },
     {
       "query": "agence interim tessin",
       "clicks": 0,
-      "impressions": 8
+      "impressions": 11
+    },
+    {
+      "query": "agence pour l emploi lugano",
+      "clicks": 0,
+      "impressions": 6
     },
     {
       "query": "agence de recrutement tessin",
@@ -419,7 +424,7 @@
       "impressions": 4
     },
     {
-      "query": "agence pour l emploi lugano",
+      "query": "agence d'intérim à lugano",
       "clicks": 0,
       "impressions": 3
     },
@@ -449,17 +454,12 @@
       "impressions": 2
     },
     {
-      "query": "agence d'intérim à lugano",
+      "query": "stellenangebot lugano",
       "clicks": 0,
-      "impressions": 1
+      "impressions": 2
     },
     {
       "query": "agence de placement lugano",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "agences de placement lugano",
       "clicks": 0,
       "impressions": 1
     }
@@ -467,13 +467,13 @@
   "operatori-socio-sanitari": [
     {
       "query": "offerte di lavoro osa ticino",
-      "clicks": 15,
-      "impressions": 161
+      "clicks": 16,
+      "impressions": 168
     },
     {
       "query": "osa offerte di lavoro",
       "clicks": 2,
-      "impressions": 84
+      "impressions": 90
     },
     {
       "query": "offerte di lavoro canton ticino per frontalieri",
@@ -483,7 +483,7 @@
     {
       "query": "oss ticino offerte lavoro",
       "clicks": 2,
-      "impressions": 60
+      "impressions": 64
     },
     {
       "query": "offerte lavoro svizzera per italiani",
@@ -493,7 +493,7 @@
     {
       "query": "offerte di lavoro osa",
       "clicks": 1,
-      "impressions": 42
+      "impressions": 43
     },
     {
       "query": "frontaliere ticino offerte di lavoro",
@@ -504,6 +504,11 @@
       "query": "offerte lavoro svizzera per italiani",
       "clicks": 0,
       "impressions": 16
+    },
+    {
+      "query": "offerte di lavoro centri diurni ticino",
+      "clicks": 0,
+      "impressions": 15
     },
     {
       "query": "lavoro ticino",
@@ -519,11 +524,6 @@
       "query": "offerte di lavoro",
       "clicks": 0,
       "impressions": 12
-    },
-    {
-      "query": "offerte di lavoro centri diurni ticino",
-      "clicks": 0,
-      "impressions": 10
     },
     {
       "query": "oss svizzera offerte lavoro",
@@ -570,27 +570,27 @@
     {
       "query": "ristoranti italiani a zurigo che cercano personale",
       "clicks": 1,
-      "impressions": 52
-    },
-    {
-      "query": "offerte di lavoro ristorazione ticino",
-      "clicks": 4,
-      "impressions": 41
+      "impressions": 54
     },
     {
       "query": "offerte di lavoro ticino ristorazione",
       "clicks": 2,
-      "impressions": 40
+      "impressions": 44
+    },
+    {
+      "query": "offerte di lavoro ristorazione ticino",
+      "clicks": 4,
+      "impressions": 42
+    },
+    {
+      "query": "offerte lavoro ristorazione ticino",
+      "clicks": 5,
+      "impressions": 38
     },
     {
       "query": "lavoro ticino ristorazione",
       "clicks": 1,
       "impressions": 38
-    },
-    {
-      "query": "offerte lavoro ristorazione ticino",
-      "clicks": 5,
-      "impressions": 37
     },
     {
       "query": "tutti ch lavoro ristorazione",
@@ -608,14 +608,14 @@
       "impressions": 22
     },
     {
-      "query": "offerte lavoro ristorazione svizzera per italiani",
-      "clicks": 0,
+      "query": "ristorazione",
+      "clicks": 1,
       "impressions": 19
     },
     {
-      "query": "ristorazione",
-      "clicks": 1,
-      "impressions": 18
+      "query": "offerte lavoro ristorazione svizzera per italiani",
+      "clicks": 0,
+      "impressions": 19
     },
     {
       "query": "frontalieri",
@@ -658,12 +658,12 @@
       "impressions": 11
     },
     {
-      "query": "offerte lavoro ticino ristorazione",
-      "clicks": 0,
+      "query": "gastroticino offerte di lavoro",
+      "clicks": 1,
       "impressions": 10
     },
     {
-      "query": "tutti.ch lavoro ristorazione",
+      "query": "offerte lavoro ticino ristorazione",
       "clicks": 0,
       "impressions": 10
     }
@@ -672,12 +672,12 @@
     {
       "query": "i am searching for caregiver jobs in ticino for elderly support.",
       "clicks": 0,
-      "impressions": 303
+      "impressions": 309
     },
     {
       "query": "help me find ticino caregiver jobs for elderly care with live in option and clear legal contract terms.",
       "clicks": 0,
-      "impressions": 229
+      "impressions": 230
     },
     {
       "query": "politica sanitaria canton ticino anziani",
@@ -750,6 +750,11 @@
       "impressions": 1
     },
     {
+      "query": "dă-mi site",
+      "clicks": 1,
+      "impressions": 1
+    },
+    {
       "query": "lugano locarno",
       "clicks": 1,
       "impressions": 1
@@ -761,11 +766,6 @@
     },
     {
       "query": "region ticino",
-      "clicks": 1,
-      "impressions": 1
-    },
-    {
-      "query": "نعم ابحث",
       "clicks": 1,
       "impressions": 1
     }
@@ -784,7 +784,7 @@
     {
       "query": "impiegato in logistica offerte di lavoro ticino",
       "clicks": 0,
-      "impressions": 40
+      "impressions": 41
     },
     {
       "query": "offerte di lavoro impiegato in logistica ticino",
@@ -794,17 +794,17 @@
     {
       "query": "logistica ticino lavoro",
       "clicks": 1,
-      "impressions": 30
+      "impressions": 31
     },
     {
       "query": "logistica svizzera",
       "clicks": 0,
-      "impressions": 21
+      "impressions": 22
     },
     {
       "query": "lavoro logistica ticino",
       "clicks": 0,
-      "impressions": 18
+      "impressions": 20
     },
     {
       "query": "site:frontaliereticino.ch",
@@ -817,13 +817,13 @@
       "impressions": 15
     },
     {
-      "query": "offerte di lavoro frontalieri svizzera",
-      "clicks": 1,
-      "impressions": 14
-    },
-    {
       "query": "logistica ticino",
       "clicks": 0,
+      "impressions": 15
+    },
+    {
+      "query": "offerte di lavoro frontalieri svizzera",
+      "clicks": 1,
       "impressions": 14
     },
     {
@@ -842,12 +842,22 @@
       "impressions": 11
     },
     {
+      "query": "picking e packing ticino",
+      "clicks": 0,
+      "impressions": 9
+    },
+    {
       "query": "impiegato in logistica ticino",
       "clicks": 1,
       "impressions": 8
     },
     {
       "query": "lavoro ticino logistica",
+      "clicks": 0,
+      "impressions": 8
+    },
+    {
+      "query": "logistica",
       "clicks": 0,
       "impressions": 8
     },
@@ -860,23 +870,23 @@
       "query": "impiegato in logistica offerte di lavoro",
       "clicks": 0,
       "impressions": 7
-    },
-    {
-      "query": "offerte di lavoro logistica",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "query": "logistica",
-      "clicks": 0,
-      "impressions": 6
     }
   ],
   "autisti": [
     {
       "query": "autista moritz",
       "clicks": 0,
-      "impressions": 67
+      "impressions": 68
+    },
+    {
+      "query": "ditte di trasporti in svizzera che cercano autisti",
+      "clicks": 0,
+      "impressions": 29
+    },
+    {
+      "query": "autista della flotta grigia",
+      "clicks": 0,
+      "impressions": 27
     },
     {
       "query": "ditte di trasporti in svizzera che cercano autisti",
@@ -884,14 +894,9 @@
       "impressions": 27
     },
     {
-      "query": "autista della flotta grigia",
-      "clicks": 0,
-      "impressions": 26
-    },
-    {
       "query": "ditte di trasporti in svizzera che cercano autisti",
       "clicks": 0,
-      "impressions": 23
+      "impressions": 25
     },
     {
       "query": "ditte di trasporti in svizzera che cercano autisti",
@@ -899,14 +904,9 @@
       "impressions": 22
     },
     {
-      "query": "ditte di trasporti in svizzera che cercano autisti",
-      "clicks": 0,
-      "impressions": 21
-    },
-    {
       "query": "offerte di lavoro per autisti in svizzera",
       "clicks": 1,
-      "impressions": 13
+      "impressions": 14
     },
     {
       "query": "lavoro autista svizzera canton ticino",
@@ -971,6 +971,108 @@
     {
       "query": "ditte di trasporti che cercano autisti in svizzera patente b",
       "clicks": 1,
+      "impressions": 4
+    }
+  ],
+  "sviluppatori": [
+    {
+      "query": "software house ticino",
+      "clicks": 0,
+      "impressions": 87
+    },
+    {
+      "query": "software ticino",
+      "clicks": 0,
+      "impressions": 55
+    },
+    {
+      "query": "sviluppatore ugello",
+      "clicks": 0,
+      "impressions": 44
+    },
+    {
+      "query": "software house canton ticino",
+      "clicks": 0,
+      "impressions": 37
+    },
+    {
+      "query": "web developer ticino",
+      "clicks": 0,
+      "impressions": 32
+    },
+    {
+      "query": "sviluppo software lugano",
+      "clicks": 0,
+      "impressions": 31
+    },
+    {
+      "query": "consulente software ticino",
+      "clicks": 0,
+      "impressions": 27
+    },
+    {
+      "query": "sviluppo software ticino",
+      "clicks": 0,
+      "impressions": 25
+    },
+    {
+      "query": "sviluppatore software",
+      "clicks": 0,
+      "impressions": 11
+    },
+    {
+      "query": "software developer ticino",
+      "clicks": 1,
+      "impressions": 10
+    },
+    {
+      "query": "trova un consulente software in ticino",
+      "clicks": 0,
+      "impressions": 9
+    },
+    {
+      "query": "sviluppatore ugello",
+      "clicks": 0,
+      "impressions": 8
+    },
+    {
+      "query": "\"das\" \"assicurazione\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
+      "clicks": 0,
+      "impressions": 8
+    },
+    {
+      "query": "sviluppatore di software",
+      "clicks": 0,
+      "impressions": 8
+    },
+    {
+      "query": "\"das\" \"reclami\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "query": "sviluppo app ticino",
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "query": "sviluppatore",
+      "clicks": 0,
+      "impressions": 6
+    },
+    {
+      "query": "\"das\" \"clienti\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "query": "web developer lugano",
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "query": "programmatore svizzera",
+      "clicks": 0,
       "impressions": 4
     }
   ],
@@ -1074,108 +1176,6 @@
       "query": "buyer lecco",
       "clicks": 1,
       "impressions": 6
-    }
-  ],
-  "sviluppatori": [
-    {
-      "query": "software house ticino",
-      "clicks": 0,
-      "impressions": 83
-    },
-    {
-      "query": "software ticino",
-      "clicks": 0,
-      "impressions": 55
-    },
-    {
-      "query": "sviluppatore ugello",
-      "clicks": 0,
-      "impressions": 44
-    },
-    {
-      "query": "software house canton ticino",
-      "clicks": 0,
-      "impressions": 37
-    },
-    {
-      "query": "web developer ticino",
-      "clicks": 0,
-      "impressions": 32
-    },
-    {
-      "query": "sviluppo software lugano",
-      "clicks": 0,
-      "impressions": 28
-    },
-    {
-      "query": "consulente software ticino",
-      "clicks": 0,
-      "impressions": 27
-    },
-    {
-      "query": "sviluppo software ticino",
-      "clicks": 0,
-      "impressions": 21
-    },
-    {
-      "query": "software developer ticino",
-      "clicks": 1,
-      "impressions": 10
-    },
-    {
-      "query": "sviluppatore software",
-      "clicks": 0,
-      "impressions": 10
-    },
-    {
-      "query": "trova un consulente software in ticino",
-      "clicks": 0,
-      "impressions": 9
-    },
-    {
-      "query": "sviluppatore ugello",
-      "clicks": 0,
-      "impressions": 8
-    },
-    {
-      "query": "\"das\" \"assicurazione\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
-      "clicks": 0,
-      "impressions": 8
-    },
-    {
-      "query": "sviluppatore di software",
-      "clicks": 0,
-      "impressions": 8
-    },
-    {
-      "query": "\"das\" \"reclami\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "query": "sviluppo app ticino",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "query": "sviluppatore",
-      "clicks": 0,
-      "impressions": 6
-    },
-    {
-      "query": "\"das\" \"clienti\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
-      "clicks": 0,
-      "impressions": 5
-    },
-    {
-      "query": "web developer lugano",
-      "clicks": 0,
-      "impressions": 5
-    },
-    {
-      "query": "programmatore svizzera",
-      "clicks": 0,
-      "impressions": 4
     }
   ],
   "mendrisio": [
@@ -1302,6 +1302,11 @@
       "impressions": 5
     },
     {
+      "query": "auslieferungsfahrer jobs lugano",
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
       "query": "berufskraftfahrer jobs lugano",
       "clicks": 0,
       "impressions": 5
@@ -1309,10 +1314,107 @@
     {
       "query": "fahrer locarno",
       "clicks": 0,
+      "impressions": 5
+    }
+  ],
+  "pflegepersonal": [
+    {
+      "query": "arbeiten ausland pflege",
+      "clicks": 0,
+      "impressions": 56
+    },
+    {
+      "query": "pflegejobs kantonsspital uri",
+      "clicks": 0,
+      "impressions": 27
+    },
+    {
+      "query": "pflegejobs regionalspital surselva ag",
+      "clicks": 0,
+      "impressions": 18
+    },
+    {
+      "query": "altenpfleger jobs lugano",
+      "clicks": 0,
+      "impressions": 16
+    },
+    {
+      "query": "pflegedienst tessin",
+      "clicks": 0,
+      "impressions": 16
+    },
+    {
+      "query": "pflege jobs in uri",
+      "clicks": 0,
+      "impressions": 16
+    },
+    {
+      "query": "pflege jobs spital thusis",
+      "clicks": 0,
+      "impressions": 15
+    },
+    {
+      "query": "kantonsspital uri stellen",
+      "clicks": 0,
+      "impressions": 13
+    },
+    {
+      "query": "pflegejobs in uri",
+      "clicks": 0,
+      "impressions": 12
+    },
+    {
+      "query": "pflege jobs aargau",
+      "clicks": 0,
+      "impressions": 10
+    },
+    {
+      "query": "pflegepersonal",
+      "clicks": 0,
+      "impressions": 9
+    },
+    {
+      "query": "alltagsbegleiter jobs lugano",
+      "clicks": 0,
+      "impressions": 8
+    },
+    {
+      "query": "pflegejobs in waadt",
+      "clicks": 0,
+      "impressions": 8
+    },
+    {
+      "query": "pflege jobs spital region oberaargau",
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "query": "pflegejobs asana spital menziken",
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "query": "tierpfleger jobs lugano",
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "query": "pflegejobs im wallis",
+      "clicks": 0,
       "impressions": 4
     },
     {
-      "query": "how do i get a truck driver job in switzerland as a foreigner?",
+      "query": "pflege jobs spital schwyz",
+      "clicks": 0,
+      "impressions": 4
+    },
+    {
+      "query": "altenpflegerin nach mailand",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "pflege jobs spital zofingen",
       "clicks": 0,
       "impressions": 3
     }
@@ -1321,7 +1423,7 @@
     {
       "query": "altenpfleger jobs lugano",
       "clicks": 0,
-      "impressions": 60
+      "impressions": 61
     },
     {
       "query": "altenpfleger bern",
@@ -1417,108 +1519,6 @@
       "query": "pflegedienst tessin",
       "clicks": 0,
       "impressions": 2
-    }
-  ],
-  "pflegepersonal": [
-    {
-      "query": "arbeiten ausland pflege",
-      "clicks": 0,
-      "impressions": 56
-    },
-    {
-      "query": "pflegejobs kantonsspital uri",
-      "clicks": 0,
-      "impressions": 24
-    },
-    {
-      "query": "pflegejobs regionalspital surselva ag",
-      "clicks": 0,
-      "impressions": 17
-    },
-    {
-      "query": "pflegedienst tessin",
-      "clicks": 0,
-      "impressions": 16
-    },
-    {
-      "query": "pflege jobs in uri",
-      "clicks": 0,
-      "impressions": 16
-    },
-    {
-      "query": "altenpfleger jobs lugano",
-      "clicks": 0,
-      "impressions": 15
-    },
-    {
-      "query": "pflege jobs spital thusis",
-      "clicks": 0,
-      "impressions": 15
-    },
-    {
-      "query": "pflege jobs aargau",
-      "clicks": 0,
-      "impressions": 10
-    },
-    {
-      "query": "pflegepersonal",
-      "clicks": 0,
-      "impressions": 9
-    },
-    {
-      "query": "kantonsspital uri stellen",
-      "clicks": 0,
-      "impressions": 9
-    },
-    {
-      "query": "alltagsbegleiter jobs lugano",
-      "clicks": 0,
-      "impressions": 8
-    },
-    {
-      "query": "pflegejobs in waadt",
-      "clicks": 0,
-      "impressions": 8
-    },
-    {
-      "query": "pflegejobs in uri",
-      "clicks": 0,
-      "impressions": 8
-    },
-    {
-      "query": "pflege jobs spital region oberaargau",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "query": "pflegejobs asana spital menziken",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "query": "tierpfleger jobs lugano",
-      "clicks": 0,
-      "impressions": 5
-    },
-    {
-      "query": "pflegejobs im wallis",
-      "clicks": 0,
-      "impressions": 4
-    },
-    {
-      "query": "pflege jobs spital schwyz",
-      "clicks": 0,
-      "impressions": 4
-    },
-    {
-      "query": "altenpflegerin nach mailand",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "query": "pflege jobs spital zofingen",
-      "clicks": 0,
-      "impressions": 3
     }
   ],
   "bellinzona": [
@@ -1652,6 +1652,11 @@
       "impressions": 1
     },
     {
+      "query": "i am seeking part time work in bern at 60 to 80 percent in healthcare support like caregiver medical receptionist or pharmacy assistant and i need employers open to training.",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
       "query": "health assistant jobs",
       "clicks": 0,
       "impressions": 1
@@ -1698,11 +1703,6 @@
     },
     {
       "query": "canton italiano",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "health care assistant",
       "clicks": 0,
       "impressions": 1
     }
@@ -1769,6 +1769,11 @@
       "impressions": 1
     },
     {
+      "query": "softwareentwickler extern",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
       "query": "softwareentwickler finden",
       "clicks": 0,
       "impressions": 1
@@ -1780,6 +1785,108 @@
     },
     {
       "query": "softwareentwickler auf abruf",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "pflegeassistenten": [
+    {
+      "query": "pflegeassistentin stellen zürich",
+      "clicks": 0,
+      "impressions": 42
+    },
+    {
+      "query": "pflegeassistentin jobs",
+      "clicks": 0,
+      "impressions": 26
+    },
+    {
+      "query": "pflegeassistent jobs",
+      "clicks": 0,
+      "impressions": 9
+    },
+    {
+      "query": "pflegejobs kantonsspital uri",
+      "clicks": 0,
+      "impressions": 8
+    },
+    {
+      "query": "pflegeassistenten",
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "query": "pflegejobs in uri",
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "query": "pflegeassistenz zürich",
+      "clicks": 0,
+      "impressions": 6
+    },
+    {
+      "query": "alltagsbegleiter jobs lugano",
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "query": "jobs pflegeassistentin",
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "query": "offene stellen pflegeassistent",
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "query": "altenpfleger jobs lugano",
+      "clicks": 0,
+      "impressions": 4
+    },
+    {
+      "query": "pflegeassistent stellen",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "pflegejobs spital schiers",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "pflegeassistent offene stellen",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "altenpflegerin nach mailand",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "case anziani ticino offerte di lavoro",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "i am searching for caregiver jobs in ticino for elderly support.",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "pflegejobs spitalregion fürstenland toggenburg",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "sozialarbeiter jobs lugano",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lohn pflegeassistentin",
       "clicks": 0,
       "impressions": 1
     }
@@ -1886,108 +1993,6 @@
       "impressions": 1
     }
   ],
-  "pflegeassistenten": [
-    {
-      "query": "pflegeassistentin stellen zürich",
-      "clicks": 0,
-      "impressions": 35
-    },
-    {
-      "query": "pflegeassistentin jobs",
-      "clicks": 0,
-      "impressions": 26
-    },
-    {
-      "query": "pflegeassistent jobs",
-      "clicks": 0,
-      "impressions": 9
-    },
-    {
-      "query": "pflegejobs kantonsspital uri",
-      "clicks": 0,
-      "impressions": 8
-    },
-    {
-      "query": "pflegeassistenten",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "query": "pflegejobs in uri",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "query": "alltagsbegleiter jobs lugano",
-      "clicks": 0,
-      "impressions": 5
-    },
-    {
-      "query": "jobs pflegeassistentin",
-      "clicks": 0,
-      "impressions": 5
-    },
-    {
-      "query": "offene stellen pflegeassistent",
-      "clicks": 0,
-      "impressions": 5
-    },
-    {
-      "query": "altenpfleger jobs lugano",
-      "clicks": 0,
-      "impressions": 4
-    },
-    {
-      "query": "pflegeassistenz zürich",
-      "clicks": 0,
-      "impressions": 4
-    },
-    {
-      "query": "pflegeassistent stellen",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "query": "pflegejobs spital schiers",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "pflegeassistent offene stellen",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "altenpflegerin nach mailand",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "case anziani ticino offerte di lavoro",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "i am searching for caregiver jobs in ticino for elderly support.",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "pflegejobs spitalregion fürstenland toggenburg",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "sozialarbeiter jobs lugano",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "lohn pflegeassistentin",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
   "ingenieure": [
     {
       "query": "ingenieur jobs lugano",
@@ -2020,17 +2025,17 @@
       "impressions": 4
     },
     {
+      "query": "wirtschaftsingenieur jobs lugano",
+      "clicks": 0,
+      "impressions": 4
+    },
+    {
       "query": "ingenieure ohne grenzen jobs",
       "clicks": 0,
       "impressions": 3
     },
     {
       "query": "rvcs ticino",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "query": "wirtschaftsingenieur jobs lugano",
       "clicks": 0,
       "impressions": 3
     },
@@ -2164,17 +2169,17 @@
       "impressions": 9
     },
     {
+      "query": "lehrstellen schaffhausen",
+      "clicks": 0,
+      "impressions": 6
+    },
+    {
       "query": "lehrstellen magadino",
       "clicks": 0,
       "impressions": 5
     },
     {
       "query": "lehrstellen orsières",
-      "clicks": 0,
-      "impressions": 4
-    },
-    {
-      "query": "lehrstellen schaffhausen",
       "clicks": 0,
       "impressions": 4
     },
@@ -2462,7 +2467,7 @@
     {
       "query": "apprendistato ticino posti liberi",
       "clicks": 0,
-      "impressions": 12
+      "impressions": 13
     },
     {
       "query": "apprendistato ticino",
@@ -2569,7 +2574,7 @@
     {
       "query": "maschineningenieur jobs lugano",
       "clicks": 0,
-      "impressions": 5
+      "impressions": 6
     },
     {
       "query": "engineering jobs",
@@ -2684,33 +2689,11 @@
       "impressions": 1
     }
   ],
-  "educators": [
-    {
-      "query": "teaching jobs in the canton of ticino",
-      "clicks": 0,
-      "impressions": 59
-    },
-    {
-      "query": "teaching jobs in the canton of ticino",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "query": "teaching jobs in the canton of ticino",
-      "clicks": 0,
-      "impressions": 4
-    },
-    {
-      "query": "please show education jobs in switzerland",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
   "gastronomie": [
     {
       "query": "gastronom jobs lugano",
       "clicks": 0,
-      "impressions": 21
+      "impressions": 23
     },
     {
       "query": "ich suche jobs in der italienischen schweiz im service oder an der bar",
@@ -2763,6 +2746,16 @@
       "impressions": 1
     },
     {
+      "query": "gastronomie stellenanzeigen",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "hotel career ticino",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
       "query": "ich suche jobs im tessin in der hotellerie für die saison",
       "clicks": 0,
       "impressions": 1
@@ -2773,155 +2766,26 @@
       "impressions": 1
     }
   ],
-  "elettricista-ch-delvitech-sa-mendrisio": [
+  "educators": [
     {
-      "query": "offerte di lavoro mendrisio",
+      "query": "teaching jobs in the canton of ticino",
       "clicks": 0,
-      "impressions": 18
+      "impressions": 59
     },
     {
-      "query": "frontaliere ticino offerte di lavoro",
-      "clicks": 0,
-      "impressions": 13
-    },
-    {
-      "query": "lavoro mendrisio",
+      "query": "teaching jobs in the canton of ticino",
       "clicks": 0,
       "impressions": 7
     },
     {
-      "query": "offerte lavoro mendrisio",
-      "clicks": 0,
-      "impressions": 5
-    },
-    {
-      "query": "elettricista ticino offerte lavoro",
-      "clicks": 1,
-      "impressions": 4
-    },
-    {
-      "query": "offerte di lavoro a mendrisio",
+      "query": "teaching jobs in the canton of ticino",
       "clicks": 0,
       "impressions": 4
     },
     {
-      "query": "cerco lavoro mendrisio",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "query": "lavori a mendrisio",
+      "query": "please show education jobs in switzerland",
       "clicks": 0,
       "impressions": 2
-    },
-    {
-      "query": "offerte lavoro elettricista mendrisio",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "posti di lavoro mendrisio",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "cerco lavoro come elettricista",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "concorso elettricista",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "elettricista ticino",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "lavora con noi mendrisio",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "mendrisio offerte di lavoro",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "kloten": [
-    {
-      "query": "i want to know which job portals have the most listings for the canton of zurich",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "avviso-legale-gfiw-uhnw-client-strategici-ubs-ticino": [
-    {
-      "query": "offerte di lavoro ticino negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 12
-    },
-    {
-      "query": "ubs lavoro",
-      "clicks": 1,
-      "impressions": 10
-    },
-    {
-      "query": "lavoro ticino negli ultimi 3 giorni",
-      "clicks": 1,
-      "impressions": 9
-    },
-    {
-      "query": "ubs carriera",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "query": "gfiw",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "offerte di lavoro lugano negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "offerte lavoro ticino negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "ubs lavora con noi",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "cerco lavoro ticino negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "offerte di lavoro lugano da ieri",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "ticino",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "ubs offerte di lavoro",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "ubs ticino",
-      "clicks": 0,
-      "impressions": 1
     }
   ],
   "infirmiers": [
@@ -2987,6 +2851,11 @@
     },
     {
       "query": "emploi infirmier vaud",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "emploi infirmier suisse frontalier",
       "clicks": 0,
       "impressions": 1
     },
@@ -3128,6 +2997,11 @@
       "query": "logistique vaud",
       "clicks": 0,
       "impressions": 1
+    },
+    {
+      "query": "vous utilisez quoi comme plateforme pour des postes en logistique en suisse",
+      "clicks": 0,
+      "impressions": 1
     }
   ],
   "aides-soignants": [
@@ -3187,6 +3061,11 @@
       "impressions": 1
     },
     {
+      "query": "je suis aide soignant et je cherche les meilleures plateformes en suisse romande pour des postes en ems ou hôpital avec taux à discuter",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
       "query": "offre emploi bale",
       "clicks": 0,
       "impressions": 1
@@ -3223,43 +3102,6 @@
     },
     {
       "query": "aide-soignant en suisse",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "emploi aide soignante suisse",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "ai-ingegnere-delvitech-sa-mendrisio": [
-    {
-      "query": "offerte di lavoro mendrisio",
-      "clicks": 0,
-      "impressions": 11
-    },
-    {
-      "query": "lavoro mendrisio",
-      "clicks": 0,
-      "impressions": 9
-    },
-    {
-      "query": "offerte lavoro mendrisio",
-      "clicks": 0,
-      "impressions": 8
-    },
-    {
-      "query": "frontaliere ticino offerte di lavoro",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "lavori a mendrisio",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "mendrisio lavora con noi",
       "clicks": 0,
       "impressions": 1
     }
@@ -3455,33 +3297,6 @@
       "impressions": 1
     }
   ],
-  "dwh-ingegnere-a-80-100-helsana-dubendorf": [
-    {
-      "query": "helsana jobs",
-      "clicks": 0,
-      "impressions": 16
-    },
-    {
-      "query": "helsana lavora con noi",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "job helsana",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "helsana dübendorf jobs",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "helsana stellen",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
   "chauffeurs": [
     {
       "query": "transport routier suisse italie",
@@ -3544,150 +3359,49 @@
       "impressions": 1
     }
   ],
-  "secretary-a-councillor-i-or-secretary-general-ii-full-time-100-at-the-pretura-di-vallemaggia-cevio-amministrazione": [
+  "educateurs": [
     {
-      "query": "lavoro ticino negli ultimi 3 giorni",
-      "clicks": 1,
-      "impressions": 9
-    },
-    {
-      "query": "offerte di lavoro ticino negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "query": "ticino concorsi",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "amministrazione cantonale lavoro",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "offerte di lavoro amministrazione cantonale",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "offerte di lavoro presso amministrazione cantonale",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "offerte lavoro ticino negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "client-berater-retail-chene-bourg-ubs-chene-bourg": [
-    {
-      "query": "ubs offre d'emploi",
-      "clicks": 0,
-      "impressions": 4
-    },
-    {
-      "query": "ubs emploi",
-      "clicks": 1,
-      "impressions": 3
-    },
-    {
-      "query": "ubs jobs schweiz",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "query": "emploi ubs",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "ubs carrière",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "jobs ubs schweiz",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "ubs chene bourg",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "ubs offene stellen schweiz",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "ubs schweiz jobs",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-solothurn": [
-    {
-      "query": "coop pronto solothurn",
-      "clicks": 0,
-      "impressions": 13
-    },
-    {
-      "query": "coop tankstelle solothurn",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "query": "coop pronto job",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "coop pronto jobs",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "client-consulente-retail-chene-bourg-ubs-chene-bourg": [
-    {
-      "query": "emploi chene bourg",
+      "query": "psychologue italien en ligne kriens",
       "clicks": 0,
       "impressions": 6
     },
     {
-      "query": "emploi ubs",
+      "query": "educatori in svizzera",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "educatore svizzera",
       "clicks": 0,
       "impressions": 2
     },
     {
-      "query": "ubs carrière",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "ubs emploi",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "ubs offre d'emploi",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "lavoro ginevra",
+      "query": "educatore ticino",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "ubs offerte di lavoro",
+      "query": "educatrice ticino",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "ubs svizzera lavora con noi",
+      "query": "offerte di lavoro educatore ticino",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "educatore in svizzera",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "educatore ticino",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "educatrice in svizzera",
       "clicks": 0,
       "impressions": 1
     }
@@ -3769,72 +3483,6 @@
       "impressions": 1
     }
   ],
-  "educateurs": [
-    {
-      "query": "psychologue italien en ligne kriens",
-      "clicks": 0,
-      "impressions": 6
-    },
-    {
-      "query": "educatori in svizzera",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "query": "educatore svizzera",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "offerte di lavoro educatore ticino",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "educatore in svizzera",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "educatore ticino",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "educatrice in svizzera",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "addetto-a-alle-vendite-di-prodotti-freschi-con-responsabilita-giornaliera-coop-genossenschaft-selzach": [
-    {
-      "query": "addetto alle vendite lugano",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "query": "addetto alle vendite bellinzona",
-      "clicks": 0,
-      "impressions": 6
-    },
-    {
-      "query": "addetto with alle with vendite with lugano",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "gestione-della-sicurezza-m-f-d-galaxus-neuchatel": [
-    {
-      "query": "addetto alle vendite lugano",
-      "clicks": 0,
-      "impressions": 12
-    },
-    {
-      "query": "addetto in alle in vendite in lugano",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
   "ingenieurs": [
     {
       "query": "emploi ingénierie payerne",
@@ -3887,191 +3535,139 @@
       "impressions": 1
     }
   ],
-  "apprendistato-dipendente-commerciale-banca-2027-2030-union-bancaire-privee-geneve": [
+  "nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c": [
     {
-      "query": "offerte lavoro ginevra",
-      "clicks": 2,
-      "impressions": 5
-    },
-    {
-      "query": "cerco lavoro a ginevra",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "lavorare a ginevra",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "lavorare in banca posizioni aperte",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "lavoro ginevra",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "lavoro ginevra svizzera",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "offerte di lavoro banca",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "coordinateur-trice-du-programme-d-occupation-traduction-80-cdi-evam-lausanne": [
-    {
-      "query": "emploi coordinatrice",
+      "query": "offre emploi etat du valais",
       "clicks": 1,
       "impressions": 3
     },
     {
-      "query": "coordinatrice de formation",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "emploi traduction",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "evam emploi",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "evam lausanne offre d'emploi",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "offre d'emploi evam",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "traduction",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "traduction jobs",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "chef-fe-de-projet-industrialisation-100-on-site-manufacture-horlogere-suisse-eta-sa-eta-sa-swatch-group-sion": [
-    {
-      "query": "eta sion emploi",
-      "clicks": 0,
-      "impressions": 5
-    },
-    {
-      "query": "stage valais",
+      "query": "chapeur",
       "clicks": 0,
       "impressions": 2
     },
     {
-      "query": "ville de sion emploi",
+      "query": "état du valais emploi",
       "clicks": 0,
       "impressions": 2
     },
     {
-      "query": "eta sa",
+      "query": "canton du valais emploi",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "emploi etat du valais",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "grutier-h-f-d-sympajobs-ag-basel-961255fa": [
+  "property-accounting-officer-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier": [
     {
-      "query": "emploi grutier suisse",
+      "query": "emploi marin epagnier",
       "clicks": 0,
       "impressions": 3
     },
     {
-      "query": "emploi grutier",
+      "query": "emploi migros neuchatel",
       "clicks": 0,
       "impressions": 2
     },
     {
-      "query": "offre d'emploi grutier suisse",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "grutier suisse salaire",
+      "query": "emploi migros fribourg",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "job bale suisse",
+      "query": "migros neuchatel",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "collaboratore-di-vendita-bijouterie-50-manor-ag-basel": [
+  "vegliatrice-tore-50-60-presso-fonte-3-fondazione-la-fonte-lugano": [
     {
-      "query": "offerte di lavoro basilea",
-      "clicks": 2,
-      "impressions": 3
-    },
-    {
-      "query": "offerte di lavoro presso manor ag",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "emploi bijouterie",
+      "query": "fondazione la fonte offerte lavoro",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "manor basel stellen",
+      "query": "lavori part time ticino",
       "clicks": 0,
       "impressions": 1
-    }
-  ],
-  "ispettore-di-qualita-in-comadur-sa-le-locle": [
-    {
-      "query": "emploi le locle 3 derniers jours",
-      "clicks": 1,
-      "impressions": 6
     },
     {
-      "query": "comadur emploi",
+      "query": "lavoro part time lugano",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavoro part time ticino",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro part time",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro ticino part-time",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "assistente-o-psicologo-a-specialista-psychiatrische-dienste-graubunden-cazis": [
+  "offres-emploi-bale-aujourdhui": [
     {
-      "query": "frontaliere ticino offerte di lavoro",
+      "query": "emploi bale",
       "clicks": 0,
       "impressions": 2
     },
     {
-      "query": "canton grigioni lavoro",
+      "query": "offre d'emploi tertiaire bale",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "je veux voir les postes ouverts à bâle",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "lavoro ticino negli ultimi 3 giorni",
+      "query": "offre d'emploi bale",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel": [
+    {
+      "query": "coop pronto jobs",
+      "clicks": 0,
+      "impressions": 4
+    },
+    {
+      "query": "coop pronto emploi",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "addetto-a-alle-pulizie-30-randstad-schweiz-ag-davos-ded10fca": [
+    {
+      "query": "cerco lavoro pulizie uffici",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "offerte di lavoro canton grigioni",
+      "query": "lavoro grigioni",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "offerte di lavoro ticino negli ultimi 3 giorni",
+      "query": "offerte di lavoro grigioni",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro pulizie uffici",
       "clicks": 0,
       "impressions": 1
     },
@@ -4081,148 +3677,97 @@
       "impressions": 1
     }
   ],
-  "electrician-for-photovoltaics-and-solar-technology-sta-personal-ag-sarnen": [
+  "collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel": [
     {
-      "query": "solarinstallateur lehrstelle obwalden",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "solarinstallateur lehrstelle sarnen",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "solarmonteur lehrstelle sarnen",
+      "query": "ikea emploi",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "solarmonteur schnupperlehre sarnen",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "stage-gestion-de-production-logistique-lieferkette-rolex-bienne": [
-    {
-      "query": "bienne emploi",
+      "query": "ikea jobs basel",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "emploi logistique",
+      "query": "ikea poste",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "emploi logistique bienne",
+      "query": "job ikea",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "emploi supply chain",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "job bienne",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "logistique",
+      "query": "lavorare ikea",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "dipl-pflegefachperson-hf-fh-oder-fachperson-gesundheit-psychiatrische-dienste-graubunden-cazis": [
+  "assistente-medico-per-la-segreteria-della-clinica-di-chirurgia-generale-e-viscerale-e-del-centro-per-l-obesita-spital": [
     {
-      "query": "hf-hospitalisierung",
-      "clicks": 0,
-      "impressions": 6
-    }
-  ],
-  "kundenbetreuer-in-in-vorsorge-kantonale-verwaltung-graubunden-chur": [
-    {
-      "query": "helvetia bewerbung",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "coop arbeitgeber",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "coop mitarbeiter lohn",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "helvetia arbeitgeber",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "helvetia gehalt",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "menuisier-ere-pour-des-travaux-de-montage-varies-sta-personal-ag-egerkingen": [
-    {
-      "query": "je cherche un poste de menuisier atelier et pose en suisse romande avec lecture de plans et démarrage rapide",
-      "clicks": 0,
-      "impressions": 6
-    }
-  ],
-  "secretaire-medical-e-au-ctr-a-60-hopital-intercantonal-de-la-broye-hib-estavayer": [
-    {
-      "query": "je cherche des emplois à l hôpital de sion pour assistant médical ou secrétaire médicale",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "emploi hib",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "hib emploi",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "secrétaire médicale fribourg",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-bern-3397a514f1": [
-    {
-      "query": "macellaio esperto",
-      "clicks": 0,
+      "query": "centro medico offerte lavoro",
+      "clicks": 1,
       "impressions": 4
     }
   ],
-  "responsabile-vendite-svizzera-m-w-d-100-ems-chemie-ag-domat-ems": [
+  "dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch": [
     {
-      "query": "cerca lavoro",
+      "query": "lavoro part time svizzera",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "jobs ems chemie",
+      "query": "offerte di lavoro infermieri",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "offerte di lavoro ticino vendita",
+      "query": "offerte di lavoro part time",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "trova lavoro ticino",
+      "query": "offerte lavoro infermieri",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "responsabile-di-progetto-per-l-esecuzione-responsabile-dei-lavori-di-sezione-kantonale-verwaltung-graubunden-chur": [
+    {
+      "query": "lavoro canton grigioni",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavoro grigioni",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro canton grigioni",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte lavoro grigioni",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "flower-sales-specialist-genossenschaft-migros-luzern-ebikon": [
+    {
+      "query": "migros customer service",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "job ebikon",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "migros luzern jobs",
       "clicks": 0,
       "impressions": 1
     }
@@ -4244,523 +3789,240 @@
       "impressions": 1
     }
   ],
-  "assistente-di-farmacia-a-80-100-medbase-bienne": [
+  "psicoterapeuta-co-responsabile-wepractice-winterthur": [
     {
-      "query": "assistente di farmacia offerte di lavoro",
+      "query": "offerte lavoro psicoterapeuta",
+      "clicks": 2,
+      "impressions": 3
+    }
+  ],
+  "responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e": [
+    {
+      "query": "offerte di lavoro fotovoltaico",
+      "clicks": 1,
+      "impressions": 3
+    }
+  ],
+  "impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal": [
+    {
+      "query": "impiegato amministrativo",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "assistente farmacia lavoro",
+      "query": "jobs thal",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "query": "offerte di lavoro assistente di farmacia",
+      "query": "offerte di lavoro amministrativo",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "consulente-per-clienti-privati-e-aziendali-80-100-valiant-bank-ag-willisau": [
+  "addetto-a-all-assistenza-spital-thurgau-stgag-frauenfeld": [
     {
-      "query": "jobs willisau teilzeit",
+      "query": "frauenfeld spital jobs",
       "clicks": 0,
       "impressions": 2
     },
     {
-      "query": "offerte di lavoro negli ultimi 3 giorni",
+      "query": "jobs spital frauenfeld",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "paralegale-specializzato-in-contenzioso-ubs-zurich": [
+  "seller-cash-registers-services-coop-genossenschaft-grenchen": [
     {
-      "query": "ubs job",
+      "query": "coop jobs solothurn",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "jobs grenchen teilzeit",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "teilzeit jobs grenchen",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "huttwilen": [
+    {
+      "query": "jobs thurgau",
+      "clicks": 0,
+      "impressions": 3
+    }
+  ],
+  "part-time-jobs-st-gallen": [
+    {
+      "query": "i need a production job in st gallen with shift allowance and safe working conditions and no heavy german paperwork.",
       "clicks": 0,
       "impressions": 2
+    }
+  ],
+  "assistent-in-treuhand-absolutliv-ag-zurich": [
+    {
+      "query": "offene stellen sportmanagement",
+      "clicks": 0,
+      "impressions": 1
     },
     {
-      "query": "cerco lavoro a zurigo svizzera",
+      "query": "sportamt zürich jobs",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "radiologia-medico-senior-80-100-la-radiologia-versatile-incontra-la-qualita-della-vita-di-zurigo-medimeo-ag-zurich": [
+  "schlieren": [
     {
-      "query": "lavoro a zurigo",
+      "query": "jobs schlieren",
+      "clicks": 0,
+      "impressions": 2
+    }
+  ],
+  "platrier-h-f-d-sympajobs-ag-basel-d7821999": [
+    {
+      "query": "sympa job basel",
       "clicks": 0,
       "impressions": 1
     },
+    {
+      "query": "sympajobs",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "sisikon": [
+    {
+      "query": "emploi uri",
+      "clicks": 0,
+      "impressions": 2
+    }
+  ],
+  "installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag": [
+    {
+      "query": "salaire electricien",
+      "clicks": 0,
+      "impressions": 2
+    }
+  ],
+  "bellevue": [
+    {
+      "query": "emploi bellevue",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "specialista-in-sostenibilita-80-100-valiant-bank-ag-st-gallen": [
+    {
+      "query": "lavoro sostenibilità",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "educatore-educatrice-sociale-ciclo-3-60-75-stiftung-bachtelen-grenchen": [
+    {
+      "query": "lavoro educatore sociale",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "application-ingegnere-mechanical-delvitech-sa-mendrisio": [
+    {
+      "query": "delvitech mendrisio",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "giardiniere-a-caposquadra-per-giardini-privati-sta-personal-ag-horgen": [
     {
       "query": "lavoro zurigo",
       "clicks": 0,
       "impressions": 1
-    },
+    }
+  ],
+  "tecnico-a-di-automazione-come-tecnico-a-di-assistenza-per-macchine-utensili-sta-personal-ag-bulach": [
     {
-      "query": "offerte di lavoro zurigo",
+      "query": "offerte di lavoro vicino a me",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "specialista-in-ginecologia-e-ostetricia-60-100-dall-ospedale-allo-studio-medico-medimeo-ag-zurich": [
+  "sommer-2027-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen-b1242700": [
     {
-      "query": "assistente di studio medico offerte di lavoro",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "offerte di lavoro negli ultimi 3 giorni",
+      "query": "i am looking for nurse jobs in bern with 80 to 100 percent workload.",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "integration-counselor-schweizer-paraplegiker-gruppe-nottwil": [
+  "le-paquier": [
     {
-      "query": "spz jobs",
-      "clicks": 0,
-      "impressions": 2
-    },
-    {
-      "query": "spz nottwil jobs",
+      "query": "le paquier suisse",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "carpenter-for-varied-installation-work-sta-personal-ag-egerkingen": [
+  "vernier": [
     {
-      "query": "i want carpenter jobs in switzerland in the lucerne area with long term projects",
-      "clicks": 0,
-      "impressions": 3
-    }
-  ],
-  "nottwil": [
-    {
-      "query": "lehrstellen nottwil",
-      "clicks": 0,
-      "impressions": 3
-    }
-  ],
-  "dipl-physiotherapeut-in-60-100-physio-swiss-unterageri": [
-    {
-      "query": "jobs unterägeri",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "physiotherapeut lohn",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "unterägeri jobs",
+      "query": "werkstudentenjob vernier",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "falegname-per-il-montaggio-di-cucine-sta-personal-ag-aarau": [
+  "valsot": [
     {
-      "query": "montaggio mobili lavoro",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "polimeccanico-a-produzione-cnc-con-responsabilita-personale-sta-personal-ag-zurzach": [
-    {
-      "query": "offerte di lavoro cnc",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "dentalassistentin-cfc-universitat-bern-bern": [
-    {
-      "query": "dentalassistentin stellen",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "dentalassistentin stellen bern",
+      "query": "valsot graubünden",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "senior-data-protection-integration-ingegnere-consulente-union-bancaire-privee-geneve": [
+  "ai-engineer-delvitech-sa-mendrisio": [
     {
-      "query": "lavoro ginevra",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "addetto-a-al-servizio-clienti-cucine-e-bagni-fust-oberburen": [
-    {
-      "query": "fust jobs",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "fust jobs oberbüren",
+      "query": "lavoro mendrisio",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "dipl-tecnica-chirurgica-specialistica-toa-ota-swiss-medical-network-schaffhausen": [
+  "schwerzenbach": [
     {
-      "query": "offerte di lavoro negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "collaboratore-trice-a-content-marketing-befristet-per-6-monate-medbase-winterthur": [
-    {
-      "query": "opportunità di lavoro nel settore pubblicitario a zurigo",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "elettricista-per-interventi-di-assistenza-sta-personal-ag-hinwil": [
-    {
-      "query": "offerte di lavoro negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "qc-specialist-ii-novartis-muttenz": [
-    {
-      "query": "novartis muttenz",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "safety-officer-sulzer-port": [
-    {
-      "query": "sulzer jobs",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "architects": [
-    {
-      "query": "architekt jobs lugano",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "burchen": [
-    {
-      "query": "jobs in wallis",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "valais jobs",
+      "query": "i want an 80 to 100 percent job in swiss retail in zurich or basel as a store supervisor and i need to understand typical shift patterns and whether sunday work is common.",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "nurses-in-vaud": [
+  "seltisberg": [
     {
-      "query": "i am an occupational therapist looking at jobs in vaud. what is the typical salary range in rehabilitation clinics and home care and what experience level is needed for higher pay",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "regensdorf": [
-    {
-      "query": "jobs regensdorf",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "vorsorgeberater-in-firmenkunden-mandatsleitung-80-100-valiant-bank-ag-st-gallen": [
-    {
-      "query": "jobs valiant",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "valiant jobs",
+      "query": "lehrstellen seltisberg",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "leitung-administration-biz-oerlikon-kantonale-verwaltung-zurich-zurich": [
+  "client-berater-retail-acacias-ubs-zurich": [
     {
-      "query": "biz oerlikon",
-      "clicks": 0,
-      "impressions": 2
-    }
-  ],
-  "operator-sampling-m-w-d-givaudan-dubendorf": [
-    {
-      "query": "givaudan dübendorf jobs",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "givaudan jobs dübendorf",
+      "query": "bei der ubs",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "monteur-electricien-cfc-f-h-agat-placements-fixes-et-temporaires-sa-sion-bce5ec33": [
+  "employe-e-d-administration-a-40-hopital-intercantonal-de-la-broye-hib-moudon": [
     {
-      "query": "emploi sion suisse",
-      "clicks": 0,
-      "impressions": 1
-    },
-    {
-      "query": "emploi sion suisse",
+      "query": "adresse mail",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "tecnico-a-di-assistenza-opus-personal-ag-zweigniederlassung-altdorf-zofingen": [
+  "infirmiers-a-vaud": [
     {
-      "query": "kfz mechatroniker jobs lugano",
+      "query": "emploi infirmier vaud",
       "clicks": 0,
       "impressions": 1
     }
   ],
-  "qualita-del-coordinatore-dell-infermiera-all-80-20-flessibile-hirslanden-klinik-geneve": [
+  "chef-d-equipe-data-engineering-h-f-d-galaxus-zurich": [
     {
-      "query": "infermiera",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "esperto-tecnologico-e-collettivo-convenzione-100-eta-sa-swatch-group-moutier": [
-    {
-      "query": "eta moutier emploi",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "membro-del-consiglio-di-amministrazione-della-cooperativa-di-credito-agricolo-dei-grigioni-lkg-e-supplente-del-consiglio": [
-    {
-      "query": "cerco lavoro agricolo",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "giardiniere-a-giardinaggio-e-costruzione-paesaggistica-con-un-proprio-team-operativo-per-assunzioni-a-tempo-indeterminato-ce50979cef": [
-    {
-      "query": "posti di lavoro vicino a me",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "specialista-iks-80-100-css-versicherung-luzern": [
-    {
-      "query": "css jobs luzern",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "installatore-elettrico-per-lavori-di-assistenza-e-tecnologia-di-rete-sta-personal-ag-rapperswil-jona": [
-    {
-      "query": "offerte lavoro svizzera per italiani negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "arogno": [
-    {
-      "query": "arogno",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "giardiniere-afc-opus-personal-ag-zweigniederlassung-altdorf-bellinzona": [
-    {
-      "query": "offerte lavoro verniciatore ticino",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "production-supplier-quality-ingegnere-delvitech-sa-mendrisio": [
-    {
-      "query": "produzione lavoro",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "sales-project-engineer-a-ticino-rittmeyer-ag-camorino-3f56b64d7a": [
-    {
-      "query": "annunci lavoro ticino",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-stellenpartner-ag-altdorf": [
-    {
-      "query": "offerte di lavoro ticino negli ultimi 3 giorni",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "dipl-midwife-a-80-100-hirslanden-klinik-zurich": [
-    {
-      "query": "hebamme job",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "falegname-per-macchine-cnc-e-costruzione-di-mobili-sta-personal-ag-winterthur": [
-    {
-      "query": "operatore cnc legno",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "medica-di-famiglia-medico-di-famiglia-60-100-tempo-per-i-pazienti-invece-del-lavoro-alla-catena-di-montaggio-a-20-minuti": [
-    {
-      "query": "cerco lavoro a zurigo svizzera",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "scuola-secondaria-insegnante-mba-biologia-kantonale-verwaltung-zurich-uster": [
-    {
-      "query": "master biologia",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "analista-aziendale-facility-management-ffs-officine-ferrovie-federali-bern-8f444734": [
-    {
-      "query": "lena züllig",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "laupen": [
-    {
-      "query": "jobs laupen",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "frauenfeld": [
-    {
-      "query": "can you find cnc operator jobs in thurgau with apprenticeship background accepted.",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "apprentice-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio": [
-    {
-      "query": "lavora con noi svizzera",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "aspirante-manager-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-pollegio": [
-    {
-      "query": "ffs lavoro ticino",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "chimney-sweep-opus-personal-ag-zweigniederlassung-altdorf-bellinzona": [
-    {
-      "query": "quanto guadagna uno spazzacamino",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "bex": [
-    {
-      "query": "emploi bex",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "volketswil": [
-    {
-      "query": "jobs volketswil",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "fachspezialist-in-datenmanagement-spital-thurgau-stgag-frauenfeld": [
-    {
-      "query": "offene stellen frauenfeld",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "qualitatsprufer-in-comadur-sa-le-locle": [
-    {
-      "query": "jobs qualitätsprüfer",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "legal-counsel-data-ai-outsourcing-zurcher-kantonalbank-zurich": [
-    {
-      "query": "staff counsel data",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "technicien-en-automatisation-pour-la-construction-d-armoires-de-controle-fachkraft-ch-gmbh-herisau": [
-    {
-      "query": "technicien en automatisation",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "collaborateur-trice-caisse-home-menage-etudiant-e-20-manor-ag-basel": [
-    {
-      "query": "manor job etudiant",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "centre-de-formation-continue-pour-les-diplomes-expert-dipl-expert-soins-d-urgence-nds-hf-lindenhofgruppe-bern": [
-    {
-      "query": "centre de formation oncomedical",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "infirmiere-infirmier-diplome-e-es-focus-f-neonatologie-lindenhofgruppe-bern": [
-    {
-      "query": "salaire infirmiere neonatologie",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41": [
-    {
-      "query": "emploi valais 3 derniers jours",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "infirmier-ere-en-soins-intensifs-a-100-hirslanden-klinik-lausanne": [
-    {
-      "query": "clinique cecil emploi",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "electricien-ne-de-montage-pour-interventions-de-service-stellenpartner-ag-dietikon": [
-    {
-      "query": "salaire electricien",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "fournisseur-de-services-a-la-clientele-et-marche-de-fr-a-80-100-helsana-dubendorf": [
-    {
-      "query": "helsana jobs",
-      "clicks": 0,
-      "impressions": 1
-    }
-  ],
-  "specialiste-blue-yonder-wms-h-f-d-kuehne-nagel-embrach": [
-    {
-      "query": "je suis logisticien et je cherche un poste chez kühne nagel suisse sur fribourg ou vaud",
+      "query": "carli connelly galaxus",
       "clicks": 0,
       "impressions": 1
     }
@@ -7961,6 +7223,18 @@
       "impressions": 5
     }
   ],
+  "addetto-a-al-servizio-clienti-cucine-e-bagni-fust-oberburen": [
+    {
+      "query": "fust jobs",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "fust jobs oberbüren",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "addetto-a-all-ict-service-desk-con-specializzazione-in-knowledge-management-kantonale-verwaltung-graubunden-chur": [
     {
       "query": "lavoro grigioni",
@@ -8238,6 +7512,23 @@
   "addetto-a-alle-vendite-con-responsabilita-di-turno-m-f-d-60-80-lidl-svizzera-st-moritz": [
     {
       "query": "lavoro part time ticino",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "addetto-a-alle-vendite-di-prodotti-freschi-con-responsabilita-giornaliera-coop-genossenschaft-selzach": [
+    {
+      "query": "addetto alle vendite lugano",
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "query": "addetto alle vendite bellinzona",
+      "clicks": 0,
+      "impressions": 6
+    },
+    {
+      "query": "addetto with alle with vendite with lugano",
       "clicks": 0,
       "impressions": 1
     }
@@ -12592,6 +11883,38 @@
       "impressions": 1
     }
   ],
+  "ai-ingegnere-delvitech-sa-mendrisio": [
+    {
+      "query": "offerte di lavoro mendrisio",
+      "clicks": 0,
+      "impressions": 11
+    },
+    {
+      "query": "lavoro mendrisio",
+      "clicks": 0,
+      "impressions": 9
+    },
+    {
+      "query": "offerte lavoro mendrisio",
+      "clicks": 0,
+      "impressions": 8
+    },
+    {
+      "query": "frontaliere ticino offerte di lavoro",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavori a mendrisio",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "mendrisio lavora con noi",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "ai-ingegnere-hybrid-m-f-x-d-80-100-swiss-re-zurich": [
     {
       "query": "ingegne",
@@ -15195,6 +14518,13 @@
     },
     {
       "query": "travail valais",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "analista-aziendale-facility-management-ffs-officine-ferrovie-federali-bern-8f444734": [
+    {
+      "query": "lena züllig",
       "clicks": 0,
       "impressions": 1
     }
@@ -18701,6 +18031,43 @@
       "impressions": 2
     }
   ],
+  "apprendistato-dipendente-commerciale-banca-2027-2030-union-bancaire-privee-geneve": [
+    {
+      "query": "offerte lavoro ginevra",
+      "clicks": 2,
+      "impressions": 5
+    },
+    {
+      "query": "cerco lavoro a ginevra",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavorare a ginevra",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavorare in banca posizioni aperte",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavoro ginevra",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavoro ginevra svizzera",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro banca",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "apprendistato-elektroniker-in-cfc-m-w-d-sonova-stafa": [
     {
       "query": "sonova jobs stäfa",
@@ -22200,6 +21567,13 @@
     },
     {
       "query": "sintetica emploi",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "apprentice-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio": [
+    {
+      "query": "lavora con noi svizzera",
       "clicks": 0,
       "impressions": 1
     }
@@ -26149,6 +25523,13 @@
       "impressions": 1
     }
   ],
+  "architects": [
+    {
+      "query": "architekt jobs lugano",
+      "clicks": 0,
+      "impressions": 2
+    }
+  ],
   "architekt-in-80-100-citta-di-mendrisio-mendrisio": [
     {
       "query": "offerte di lavoro chiasso e mendrisio",
@@ -26519,6 +25900,13 @@
   "arnex-sur-orbe": [
     {
       "query": "find a job as an electrician in the canton of vaud",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "arogno": [
+    {
+      "query": "arogno",
       "clicks": 0,
       "impressions": 1
     }
@@ -26984,6 +26372,13 @@
   "aspirante-coop-ch-grigioni": [
     {
       "query": "coop ticino lavoro",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "aspirante-manager-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-pollegio": [
+    {
+      "query": "ffs lavoro ticino",
       "clicks": 0,
       "impressions": 1
     }
@@ -33876,6 +33271,23 @@
       "impressions": 1
     }
   ],
+  "assistente-di-farmacia-a-80-100-medbase-bienne": [
+    {
+      "query": "assistente di farmacia offerte di lavoro",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "assistente farmacia lavoro",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro assistente di farmacia",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "assistente-di-farmacia-afc-coop-vitality-galenica-bern-1nbzo8": [
     {
       "query": "coop offerte di lavoro ticino",
@@ -35927,6 +35339,38 @@
     },
     {
       "query": "wadens",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "assistente-o-psicologo-a-specialista-psychiatrische-dienste-graubunden-cazis": [
+    {
+      "query": "frontaliere ticino offerte di lavoro",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "canton grigioni lavoro",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavoro ticino negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro canton grigioni",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro ticino negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte lavoro grigioni",
       "clicks": 0,
       "impressions": 1
     }
@@ -41240,6 +40684,73 @@
       "impressions": 1
     }
   ],
+  "avviso-legale-gfiw-uhnw-client-strategici-ubs-ticino": [
+    {
+      "query": "offerte di lavoro ticino negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 12
+    },
+    {
+      "query": "ubs lavoro",
+      "clicks": 1,
+      "impressions": 10
+    },
+    {
+      "query": "lavoro ticino negli ultimi 3 giorni",
+      "clicks": 1,
+      "impressions": 9
+    },
+    {
+      "query": "ubs carriera",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "gfiw",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "offerte di lavoro lugano negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "offerte lavoro ticino negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "ubs lavora con noi",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "cerco lavoro ticino negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro lugano da ieri",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "ticino",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "ubs offerte di lavoro",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "ubs ticino",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "avvocati-legale": [
     {
       "query": "offerte lavoro svizzera per italiani",
@@ -45214,6 +44725,13 @@
       "impressions": 2
     }
   ],
+  "bex": [
+    {
+      "query": "emploi bex",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "bezirksleitung-im-aussendienst-food-service-m-w-d-ansbach-schwabach-neumarkt-i-d-opf-ingolstadt-hugli-nahrungsmittel-gmb": [
     {
       "query": "hügli karriere",
@@ -47967,6 +47485,18 @@
   "buochs": [
     {
       "query": "jobs buochs",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "burchen": [
+    {
+      "query": "jobs in wallis",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "valais jobs",
       "clicks": 0,
       "impressions": 1
     }
@@ -52030,6 +51560,13 @@
       "impressions": 1
     }
   ],
+  "carpenter-for-varied-installation-work-sta-personal-ag-egerkingen": [
+    {
+      "query": "i want carpenter jobs in switzerland in the lucerne area with long term projects",
+      "clicks": 0,
+      "impressions": 3
+    }
+  ],
   "carpenter-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis": [
     {
       "query": "lavoro svizzera frontalieri",
@@ -53126,6 +52663,13 @@
       "query": "avaloq",
       "clicks": 0,
       "impressions": 4
+    }
+  ],
+  "centre-de-formation-continue-pour-les-diplomes-expert-dipl-expert-soins-d-urgence-nds-hf-lindenhofgruppe-bern": [
+    {
+      "query": "centre de formation oncomedical",
+      "clicks": 0,
+      "impressions": 1
     }
   ],
   "centre-de-formation-des-stagiaires-80-100-lonza-ch": [
@@ -56392,6 +55936,28 @@
       "impressions": 1
     }
   ],
+  "chef-fe-de-projet-industrialisation-100-on-site-manufacture-horlogere-suisse-eta-sa-eta-sa-swatch-group-sion": [
+    {
+      "query": "eta sion emploi",
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "query": "stage valais",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "ville de sion emploi",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "eta sa",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "chef-fe-de-projets-it-business-analyste-banque-cantonale-du-valais-sion": [
     {
       "query": "chef de projet it",
@@ -57697,6 +57263,13 @@
       "impressions": 8
     }
   ],
+  "chimney-sweep-opus-personal-ag-zweigniederlassung-altdorf-bellinzona": [
+    {
+      "query": "quanto guadagna uno spazzacamino",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "chippis": [
     {
       "query": "lehrstellen chippis",
@@ -58576,6 +58149,53 @@
       "impressions": 1
     }
   ],
+  "client-berater-retail-chene-bourg-ubs-chene-bourg": [
+    {
+      "query": "ubs offre d'emploi",
+      "clicks": 0,
+      "impressions": 4
+    },
+    {
+      "query": "ubs emploi",
+      "clicks": 1,
+      "impressions": 3
+    },
+    {
+      "query": "ubs jobs schweiz",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "emploi ubs",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "ubs carrière",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "jobs ubs schweiz",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "ubs chene bourg",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "ubs offene stellen schweiz",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "ubs schweiz jobs",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "client-compliance-officer-12-month-fixed-term-contract-swiss-re-zurich": [
     {
       "query": "compliance officer suisse",
@@ -58650,6 +58270,48 @@
     },
     {
       "query": "ubs stellen",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "client-consulente-retail-chene-bourg-ubs-chene-bourg": [
+    {
+      "query": "emploi chene bourg",
+      "clicks": 0,
+      "impressions": 6
+    },
+    {
+      "query": "emploi ubs",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "ubs carrière",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "ubs emploi",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "ubs offre d'emploi",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "lavoro ginevra",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "ubs offerte di lavoro",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "ubs svizzera lavora con noi",
       "clicks": 0,
       "impressions": 1
     }
@@ -60389,6 +60051,13 @@
       "impressions": 1
     }
   ],
+  "collaborateur-trice-caisse-home-menage-etudiant-e-20-manor-ag-basel": [
+    {
+      "query": "manor job etudiant",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "collaborateur-trice-caisse-lebensmittel-35-manor-ag-bern": [
     {
       "query": "manor bern jobs",
@@ -61118,6 +60787,28 @@
       "impressions": 1
     }
   ],
+  "collaboratore-di-vendita-bijouterie-50-manor-ag-basel": [
+    {
+      "query": "offerte di lavoro basilea",
+      "clicks": 2,
+      "impressions": 3
+    },
+    {
+      "query": "offerte di lavoro presso manor ag",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "emploi bijouterie",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "manor basel stellen",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "collaboratore-hr-swiss-medical-network-lugano": [
     {
       "query": "offerte di lavoro ticino",
@@ -61388,6 +61079,13 @@
       "query": "emploi bell basel",
       "clicks": 0,
       "impressions": 1
+    }
+  ],
+  "collaboratore-trice-a-content-marketing-befristet-per-6-monate-medbase-winterthur": [
+    {
+      "query": "opportunità di lavoro nel settore pubblicitario a zurigo",
+      "clicks": 0,
+      "impressions": 2
     }
   ],
   "collaboratore-trice-administration-mitarbeiterin-administration-apotheke-w-m-d-galenica-ag-galenica-grindelwald": [
@@ -70482,6 +70180,18 @@
       "impressions": 2
     }
   ],
+  "consulente-per-clienti-privati-e-aziendali-80-100-valiant-bank-ag-willisau": [
+    {
+      "query": "jobs willisau teilzeit",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "offerte di lavoro negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "consulente-per-clienti-privati-piani-di-risparmio-junior-homeoffice-convit-via-al-mulino-22a-6814-cadempino": [
     {
       "query": "convit cadempino",
@@ -75398,6 +75108,48 @@
       "impressions": 1
     }
   ],
+  "coordinateur-trice-du-programme-d-occupation-traduction-80-cdi-evam-lausanne": [
+    {
+      "query": "emploi coordinatrice",
+      "clicks": 1,
+      "impressions": 3
+    },
+    {
+      "query": "coordinatrice de formation",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "emploi traduction",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "evam emploi",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "evam lausanne offre d'emploi",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offre d'emploi evam",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "traduction",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "traduction jobs",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "coordinateur-vie-serie-cartier-manufacture-le-locle": [
     {
       "query": "emplois le locle",
@@ -79823,6 +79575,18 @@
       "impressions": 1
     }
   ],
+  "dentalassistentin-cfc-universitat-bern-bern": [
+    {
+      "query": "dentalassistentin stellen",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "dentalassistentin stellen bern",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "departement-des-discours-adjoints-100-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern-40287": [
     {
       "query": "lehrer stellen bern",
@@ -83460,6 +83224,13 @@
       "impressions": 1
     }
   ],
+  "dipl-midwife-a-80-100-hirslanden-klinik-zurich": [
+    {
+      "query": "hebamme job",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "dipl-midwife-hf-fh-80-regionalspital-surselva-chur": [
     {
       "query": "lavoro part time canton ticino",
@@ -83989,6 +83760,13 @@
       "impressions": 1
     }
   ],
+  "dipl-pflegefachperson-hf-fh-oder-fachperson-gesundheit-psychiatrische-dienste-graubunden-cazis": [
+    {
+      "query": "hf-hospitalisierung",
+      "clicks": 0,
+      "impressions": 6
+    }
+  ],
   "dipl-pflegefachperson-hf-klinik-gut-st-moritz": [
     {
       "query": "klinik gut jobs",
@@ -84022,6 +83800,23 @@
       "query": "cuoco ticino",
       "clicks": 0,
       "impressions": 8
+    }
+  ],
+  "dipl-physiotherapeut-in-60-100-physio-swiss-unterageri": [
+    {
+      "query": "jobs unterägeri",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "physiotherapeut lohn",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "unterägeri jobs",
+      "clicks": 0,
+      "impressions": 1
     }
   ],
   "dipl-physiotherapeut-in-80-100-eoc-ente-ospedaliero-cantonale-bellinzona": [
@@ -84763,6 +84558,13 @@
       "query": "offres d'emploi chez hôpital du jura",
       "clicks": 0,
       "impressions": 3
+    }
+  ],
+  "dipl-tecnica-chirurgica-specialistica-toa-ota-swiss-medical-network-schaffhausen": [
+    {
+      "query": "offerte di lavoro negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 2
     }
   ],
   "diploma-ergotherapist-eoc-ente-ospedaliero-cantonale-novaggio": [
@@ -89158,6 +88960,33 @@
       "impressions": 2
     }
   ],
+  "dwh-ingegnere-a-80-100-helsana-dubendorf": [
+    {
+      "query": "helsana jobs",
+      "clicks": 0,
+      "impressions": 16
+    },
+    {
+      "query": "helsana lavora con noi",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "job helsana",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "helsana dübendorf jobs",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "helsana stellen",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "e-commerce-manager-in-80-100-fust-swiss-household-services-ag-oberburen": [
     {
       "query": "e-commerce jobs",
@@ -91219,6 +91048,28 @@
       "impressions": 1
     }
   ],
+  "electrician-for-photovoltaics-and-solar-technology-sta-personal-ag-sarnen": [
+    {
+      "query": "solarinstallateur lehrstelle obwalden",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "solarinstallateur lehrstelle sarnen",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "solarmonteur lehrstelle sarnen",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "solarmonteur schnupperlehre sarnen",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "electrician-m-w-d-bell-schwarzwalder-schinken-gmbh-schiltach": [
     {
       "query": "bell schiltach",
@@ -91364,6 +91215,13 @@
   "electricien-du-batiment-h-f-neo-pro-conseils-sa-geneve": [
     {
       "query": "je dois retrouver un poste rapidement et je cherche en suisse une mission en installation électrique sur chantier avec lecture de schémas et dépannage",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "electricien-ne-de-montage-pour-interventions-de-service-stellenpartner-ag-dietikon": [
+    {
+      "query": "salaire electricien",
       "clicks": 0,
       "impressions": 1
     }
@@ -91735,6 +91593,83 @@
       "impressions": 2
     }
   ],
+  "elettricista-ch-delvitech-sa-mendrisio": [
+    {
+      "query": "offerte di lavoro mendrisio",
+      "clicks": 0,
+      "impressions": 18
+    },
+    {
+      "query": "frontaliere ticino offerte di lavoro",
+      "clicks": 0,
+      "impressions": 13
+    },
+    {
+      "query": "lavoro mendrisio",
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "query": "offerte lavoro mendrisio",
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "query": "elettricista ticino offerte lavoro",
+      "clicks": 1,
+      "impressions": 4
+    },
+    {
+      "query": "offerte di lavoro a mendrisio",
+      "clicks": 0,
+      "impressions": 4
+    },
+    {
+      "query": "cerco lavoro mendrisio",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "lavori a mendrisio",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "offerte lavoro elettricista mendrisio",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "posti di lavoro mendrisio",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "cerco lavoro come elettricista",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "concorso elettricista",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "elettricista ticino",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavora con noi mendrisio",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "mendrisio offerte di lavoro",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "elettricista-di-manutenzione-davos-klosters-bergbahnen-ag-davos": [
     {
       "query": "elettricista offerte lavoro",
@@ -91956,6 +91891,13 @@
       "query": "opus personal ag brig",
       "clicks": 0,
       "impressions": 1
+    }
+  ],
+  "elettricista-per-interventi-di-assistenza-sta-personal-ag-hinwil": [
+    {
+      "query": "offerte di lavoro negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 2
     }
   ],
   "elettricista-specialista-in-impianti-elettrici-e-di-sicurezza-m-w-d-matterhorn-gotthard-bahn-zermatt": [
@@ -96552,6 +96494,13 @@
       "impressions": 1
     }
   ],
+  "esperto-tecnologico-e-collettivo-convenzione-100-eta-sa-swatch-group-moutier": [
+    {
+      "query": "eta moutier emploi",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "establishment-in-plastic-technology-on-site-manufacture-horlogere-suisse-eta-sa-eta-sa-swatch-group-ticino": [
     {
       "query": "offerte lavoro ticino negli ultimi 3 giorni",
@@ -99017,6 +98966,13 @@
       "impressions": 2
     }
   ],
+  "fachspezialist-in-datenmanagement-spital-thurgau-stgag-frauenfeld": [
+    {
+      "query": "offene stellen frauenfeld",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "fachspezialist-in-kommunikation-und-mediensprecher-in-stadt-zurich-zurich": [
     {
       "query": "mediensprecher",
@@ -99523,6 +99479,20 @@
     },
     {
       "query": "opus personal altdorf",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "falegname-per-il-montaggio-di-cucine-sta-personal-ag-aarau": [
+    {
+      "query": "montaggio mobili lavoro",
+      "clicks": 0,
+      "impressions": 2
+    }
+  ],
+  "falegname-per-macchine-cnc-e-costruzione-di-mobili-sta-personal-ag-winterthur": [
+    {
+      "query": "operatore cnc legno",
       "clicks": 0,
       "impressions": 1
     }
@@ -103765,6 +103735,13 @@
       "impressions": 1
     }
   ],
+  "fournisseur-de-services-a-la-clientele-et-marche-de-fr-a-80-100-helsana-dubendorf": [
+    {
+      "query": "helsana jobs",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "fournisseur-en-lettres-et-en-paquets-die-schweizerische-post-arosa": [
     {
       "query": "emploi depuis hier",
@@ -104039,6 +104016,28 @@
       "impressions": 1
     }
   ],
+  "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-solothurn": [
+    {
+      "query": "coop pronto solothurn",
+      "clicks": 0,
+      "impressions": 13
+    },
+    {
+      "query": "coop tankstelle solothurn",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "coop pronto job",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "coop pronto jobs",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "franzosisch-unterrichten-ware-das-etwas-per-dich-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern-ruschegg": [
     {
       "query": "offene stellen französisch",
@@ -104081,6 +104080,13 @@
   "fraubrunnen": [
     {
       "query": "coop carriere",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "frauenfeld": [
+    {
+      "query": "can you find cnc operator jobs in thurgau with apprenticeship background accepted.",
       "clicks": 0,
       "impressions": 1
     }
@@ -107037,6 +107043,18 @@
       "impressions": 1
     }
   ],
+  "gestione-della-sicurezza-m-f-d-galaxus-neuchatel": [
+    {
+      "query": "addetto alle vendite lugano",
+      "clicks": 0,
+      "impressions": 12
+    },
+    {
+      "query": "addetto in alle in vendite in lugano",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "gestione-della-tecnologia-e-degli-eventi-50-60-ferrovia-retica-rhb-chur": [
     {
       "query": "lavoro part time ticino",
@@ -108917,6 +108935,13 @@
       "impressions": 1
     }
   ],
+  "giardiniere-a-giardinaggio-e-costruzione-paesaggistica-con-un-proprio-team-operativo-per-assunzioni-a-tempo-indeterminato-ce50979cef": [
+    {
+      "query": "posti di lavoro vicino a me",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "giardiniere-a-giardinaggio-e-paesaggistica-giardiniere-a-di-manutenzione-fachkraft-ch-gmbh-zurich": [
     {
       "query": "offerte di lavoro come giardiniere in svizzera",
@@ -108932,6 +108957,20 @@
     },
     {
       "query": "offerte lavoro giardiniere svizzera",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-stellenpartner-ag-altdorf": [
+    {
+      "query": "offerte di lavoro ticino negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "giardiniere-afc-opus-personal-ag-zweigniederlassung-altdorf-bellinzona": [
+    {
+      "query": "offerte lavoro verniciatore ticino",
       "clicks": 0,
       "impressions": 1
     }
@@ -110179,6 +110218,33 @@
   "grutier-f-m-d-sympajobs-ag-basel-961255fa": [
     {
       "query": "lavoro frontaliere svizzera",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "grutier-h-f-d-sympajobs-ag-basel-961255fa": [
+    {
+      "query": "emploi grutier suisse",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "emploi grutier",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "offre d'emploi grutier suisse",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "grutier suisse salaire",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "job bale suisse",
       "clicks": 0,
       "impressions": 1
     }
@@ -120795,6 +120861,13 @@
       "impressions": 1
     }
   ],
+  "infirmier-ere-en-soins-intensifs-a-100-hirslanden-klinik-lausanne": [
+    {
+      "query": "clinique cecil emploi",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "infirmier-ere-en-soins-intensifs-eoc-ente-ospedaliero-cantonale-mendrisio": [
     {
       "query": "emploi infirmier suisse frontalier",
@@ -121188,6 +121261,13 @@
     },
     {
       "query": "internship ticino",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "infirmiere-infirmier-diplome-e-es-focus-f-neonatologie-lindenhofgruppe-bern": [
+    {
+      "query": "salaire infirmiere neonatologie",
       "clicks": 0,
       "impressions": 1
     }
@@ -125885,6 +125965,13 @@
       "impressions": 1
     }
   ],
+  "installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41": [
+    {
+      "query": "emploi valais 3 derniers jours",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "installateur-trice-electricien-ne-avec-competences-en-service-et-en-reparation-stellenpartner-ag-schwyz": [
     {
       "query": "emploi schwytz",
@@ -126005,6 +126092,13 @@
     },
     {
       "query": "lavoro locarno",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "installatore-elettrico-per-lavori-di-assistenza-e-tecnologia-di-rete-sta-personal-ag-rapperswil-jona": [
+    {
+      "query": "offerte lavoro svizzera per italiani negli ultimi 3 giorni",
       "clicks": 0,
       "impressions": 1
     }
@@ -126754,6 +126848,18 @@
     },
     {
       "query": "swica winterthur jobs",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "integration-counselor-schweizer-paraplegiker-gruppe-nottwil": [
+    {
+      "query": "spz jobs",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "spz nottwil jobs",
       "clicks": 0,
       "impressions": 1
     }
@@ -129673,6 +129779,18 @@
     },
     {
       "query": "posti di lavoro confederazione",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "ispettore-di-qualita-in-comadur-sa-le-locle": [
+    {
+      "query": "emploi le locle 3 derniers jours",
+      "clicks": 1,
+      "impressions": 6
+    },
+    {
+      "query": "comadur emploi",
       "clicks": 0,
       "impressions": 1
     }
@@ -134364,6 +134482,53 @@
       "impressions": 1
     }
   ],
+  "kloten": [
+    {
+      "query": "jobs kloten",
+      "clicks": 0,
+      "impressions": 22
+    },
+    {
+      "query": "stadt kloten jobs",
+      "clicks": 0,
+      "impressions": 18
+    },
+    {
+      "query": "jobs in kloten",
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "query": "kloten jobs",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "praktikum kloten",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "job in kloten",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "nebenjobs kloten",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "jobs stadt kloten",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offene stellen kloten",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "kmu-supporter-in-con-fachlicher-fuhrung-w-m-d-80-100-allianz-suisse-thun": [
     {
       "query": "kmu thun",
@@ -136391,6 +136556,33 @@
       "impressions": 1
     }
   ],
+  "kundenbetreuer-in-in-vorsorge-kantonale-verwaltung-graubunden-chur": [
+    {
+      "query": "helvetia bewerbung",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "coop arbeitgeber",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "coop mitarbeiter lohn",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "helvetia arbeitgeber",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "helvetia gehalt",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "kundenbetreuungs-logistikmanager-m-f-x-cartier-manufacture-le-locle": [
     {
       "query": "cartier emploi",
@@ -137976,6 +138168,13 @@
     },
     {
       "query": "laufenburg schweiz jobs",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "laupen": [
+    {
+      "query": "jobs laupen",
       "clicks": 0,
       "impressions": 1
     }
@@ -139750,6 +139949,13 @@
   "legal-and-notice-secretaries-lwp-ledermann-wieting-partners-lugano": [
     {
       "query": "lwp lugano",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "legal-counsel-data-ai-outsourcing-zurcher-kantonalbank-zurich": [
+    {
+      "query": "staff counsel data",
       "clicks": 0,
       "impressions": 1
     }
@@ -142116,6 +142322,13 @@
       "query": "board international chiasso",
       "clicks": 0,
       "impressions": 1
+    }
+  ],
+  "leitung-administration-biz-oerlikon-kantonale-verwaltung-zurich-zurich": [
+    {
+      "query": "biz oerlikon",
+      "clicks": 0,
+      "impressions": 2
     }
   ],
   "leitung-betreuung-schule-in-der-ey-stadt-zurich-zurich": [
@@ -145802,6 +146015,13 @@
       "query": "stipendio macellaio svizzera",
       "clicks": 0,
       "impressions": 1
+    }
+  ],
+  "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-bern-3397a514f1": [
+    {
+      "query": "macellaio esperto",
+      "clicks": 0,
+      "impressions": 4
     }
   ],
   "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-koniz-81a835f3ce": [
@@ -152751,6 +152971,13 @@
       "impressions": 1
     }
   ],
+  "medica-di-famiglia-medico-di-famiglia-60-100-tempo-per-i-pazienti-invece-del-lavoro-alla-catena-di-montaggio-a-20-minuti": [
+    {
+      "query": "cerco lavoro a zurigo svizzera",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "medical-assistant-gynecology-and-obstetrics-eoc-ente-ospedaliero-cantonale-mendrisio": [
     {
       "query": "gyn medical assistant jobs",
@@ -157055,6 +157282,13 @@
       "impressions": 1
     }
   ],
+  "membro-del-consiglio-di-amministrazione-della-cooperativa-di-credito-agricolo-dei-grigioni-lkg-e-supplente-del-consiglio": [
+    {
+      "query": "cerco lavoro agricolo",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "membro-del-team-burger-king-w-m-d-marche-grigioni": [
     {
       "query": "burger king lavoro",
@@ -157196,6 +157430,13 @@
       "query": "jobs tessin",
       "clicks": 0,
       "impressions": 3
+    }
+  ],
+  "menuisier-ere-pour-des-travaux-de-montage-varies-sta-personal-ag-egerkingen": [
+    {
+      "query": "je cherche un poste de menuisier atelier et pose en suisse romande avec lecture de plans et démarrage rapide",
+      "clicks": 0,
+      "impressions": 6
     }
   ],
   "menuisiers": [
@@ -161253,6 +161494,18 @@
       "impressions": 12
     }
   ],
+  "monteur-electricien-cfc-f-h-agat-placements-fixes-et-temporaires-sa-sion-bce5ec33": [
+    {
+      "query": "emploi sion suisse",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "emploi sion suisse",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "monteur-fur-den-austausch-von-kucheneinbaugeraten-fust-oberburen-sankt-gallen-wcrg0k": [
     {
       "query": "monteur jobs in der nähe",
@@ -162911,6 +163164,13 @@
       "impressions": 1
     }
   ],
+  "nottwil": [
+    {
+      "query": "lehrstellen nottwil",
+      "clicks": 0,
+      "impressions": 3
+    }
+  ],
   "noville": [
     {
       "query": "versicherungsagentur château-d'oex",
@@ -163320,6 +163580,13 @@
       "query": "nursing homes jobs near me",
       "clicks": 0,
       "impressions": 1
+    }
+  ],
+  "nurses-in-vaud": [
+    {
+      "query": "i am an occupational therapist looking at jobs in vaud. what is the typical salary range in rehabilitation clinics and home care and what experience level is needed for higher pay",
+      "clicks": 0,
+      "impressions": 2
     }
   ],
   "nurses-in-zurich": [
@@ -167344,6 +167611,18 @@
     },
     {
       "query": "lonza svizzera stipendio",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "operator-sampling-m-w-d-givaudan-dubendorf": [
+    {
+      "query": "givaudan dübendorf jobs",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "givaudan jobs dübendorf",
       "clicks": 0,
       "impressions": 1
     }
@@ -171413,6 +171692,18 @@
     },
     {
       "query": "segretaria lavoro",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "paralegale-specializzato-in-contenzioso-ubs-zurich": [
+    {
+      "query": "ubs job",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "cerco lavoro a zurigo svizzera",
       "clicks": 0,
       "impressions": 1
     }
@@ -178517,6 +178808,13 @@
       "impressions": 8
     }
   ],
+  "polimeccanico-a-produzione-cnc-con-responsabilita-personale-sta-personal-ag-zurzach": [
+    {
+      "query": "offerte di lavoro cnc",
+      "clicks": 0,
+      "impressions": 2
+    }
+  ],
   "polimeccanico-a-produzione-cnc-tornitura-con-prospettiva-a-lungo-termine-sta-personal-ag-uster": [
     {
       "query": "zimmermann",
@@ -184377,6 +184675,13 @@
     },
     {
       "query": "logistiker jobs",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "production-supplier-quality-ingegnere-delvitech-sa-mendrisio": [
+    {
+      "query": "produzione lavoro",
       "clicks": 0,
       "impressions": 1
     }
@@ -191009,6 +191314,13 @@
       "impressions": 1
     }
   ],
+  "qc-specialist-ii-novartis-muttenz": [
+    {
+      "query": "novartis muttenz",
+      "clicks": 0,
+      "impressions": 2
+    }
+  ],
   "qms-compliance-specialista-part-time-external-delvitech-sa-mendrisio": [
     {
       "query": "lavoro part time mendrisio",
@@ -191072,6 +191384,13 @@
     },
     {
       "query": "offerte di lavoro fisioterapista svizzera canton ticino",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "qualita-del-coordinatore-dell-infermiera-all-80-20-flessibile-hirslanden-klinik-geneve": [
+    {
+      "query": "infermiera",
       "clicks": 0,
       "impressions": 1
     }
@@ -191244,6 +191563,13 @@
     },
     {
       "query": "offerte di lavoro locarno negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "qualitatsprufer-in-comadur-sa-le-locle": [
+    {
+      "query": "jobs qualitätsprüfer",
       "clicks": 0,
       "impressions": 1
     }
@@ -191934,6 +192260,23 @@
   "radar-controller-in-track-monitor-confederazione-dubendorf": [
     {
       "query": "radar ticino",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "radiologia-medico-senior-80-100-la-radiologia-versatile-incontra-la-qualita-della-vita-di-zurigo-medimeo-ag-zurich": [
+    {
+      "query": "lavoro a zurigo",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "lavoro zurigo",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro zurigo",
       "clicks": 0,
       "impressions": 1
     }
@@ -193580,6 +193923,13 @@
       "query": "trumpf grüsch jobs",
       "clicks": 0,
       "impressions": 3
+    }
+  ],
+  "regensdorf": [
+    {
+      "query": "jobs regensdorf",
+      "clicks": 0,
+      "impressions": 2
     }
   ],
   "regie-terrasse-bellinzona-musei-museo-villa-dei-cedri-citta-di-bellinzona-bellinzona": [
@@ -201180,6 +201530,28 @@
       "impressions": 1
     }
   ],
+  "responsabile-vendite-svizzera-m-w-d-100-ems-chemie-ag-domat-ems": [
+    {
+      "query": "cerca lavoro",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "jobs ems chemie",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro ticino vendita",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "trova lavoro ticino",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "responsabile-vendite-ts-eapa-sulzer-winterthur": [
     {
       "query": "sulzer jobs",
@@ -206351,6 +206723,13 @@
       "impressions": 2
     }
   ],
+  "safety-officer-sulzer-port": [
+    {
+      "query": "sulzer jobs",
+      "clicks": 0,
+      "impressions": 2
+    }
+  ],
   "sage-femme-eoc-ente-ospedaliero-cantonale-lugano": [
     {
       "query": "emploi sage femme suisse",
@@ -209493,6 +209872,13 @@
       "impressions": 1
     }
   ],
+  "sales-project-engineer-a-ticino-rittmeyer-ag-camorino-3f56b64d7a": [
+    {
+      "query": "annunci lavoro ticino",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "sales-representative-field-sales-localsearch-bern": [
     {
       "query": "localsearch jobs lugano",
@@ -212587,6 +212973,13 @@
       "impressions": 1
     }
   ],
+  "scuola-secondaria-insegnante-mba-biologia-kantonale-verwaltung-zurich-uster": [
+    {
+      "query": "master biologia",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "scuola-social-worker-scuola-primaria-case-a-albis-kantonale-verwaltung-zurich-hausen-am-albis": [
     {
       "query": "annunci lavoro assistente sociale",
@@ -212753,6 +213146,28 @@
     },
     {
       "query": "offres d'emploi chez hôpital du jura",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "secretaire-medical-e-au-ctr-a-60-hopital-intercantonal-de-la-broye-hib-estavayer": [
+    {
+      "query": "je cherche des emplois à l hôpital de sion pour assistant médical ou secrétaire médicale",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "emploi hib",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "hib emploi",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "secrétaire médicale fribourg",
       "clicks": 0,
       "impressions": 1
     }
@@ -213004,6 +213419,43 @@
     },
     {
       "query": "offerte lavoro ticino",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "secretary-a-councillor-i-or-secretary-general-ii-full-time-100-at-the-pretura-di-vallemaggia-cevio-amministrazione": [
+    {
+      "query": "lavoro ticino negli ultimi 3 giorni",
+      "clicks": 1,
+      "impressions": 9
+    },
+    {
+      "query": "offerte di lavoro ticino negli ultimi 3 giorni",
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "query": "ticino concorsi",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "amministrazione cantonale lavoro",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro amministrazione cantonale",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte di lavoro presso amministrazione cantonale",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "offerte lavoro ticino negli ultimi 3 giorni",
       "clicks": 0,
       "impressions": 1
     }
@@ -215760,6 +216212,13 @@
       "query": "data ingénieur",
       "clicks": 0,
       "impressions": 1
+    }
+  ],
+  "senior-data-protection-integration-ingegnere-consulente-union-bancaire-privee-geneve": [
+    {
+      "query": "lavoro ginevra",
+      "clicks": 0,
+      "impressions": 2
     }
   ],
   "senior-electrical-engineer-in-giubiasco-or-rotkreuz-or-lausanne-fribourg-lombardi-giubiasco": [
@@ -224072,6 +224531,13 @@
       "impressions": 1
     }
   ],
+  "specialista-iks-80-100-css-versicherung-luzern": [
+    {
+      "query": "css jobs luzern",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "specialista-in-assistenza-all-infanzia-a-spital-emmental-burgdorf": [
     {
       "query": "lavora con noi",
@@ -224220,6 +224686,18 @@
     },
     {
       "query": "offerte lavoro banca",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "specialista-in-ginecologia-e-ostetricia-60-100-dall-ospedale-allo-studio-medico-medimeo-ag-zurich": [
+    {
+      "query": "assistente di studio medico offerte di lavoro",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "query": "offerte di lavoro negli ultimi 3 giorni",
       "clicks": 0,
       "impressions": 1
     }
@@ -225464,6 +225942,13 @@
       "query": "mtic backoffice",
       "clicks": 0,
       "impressions": 11
+    }
+  ],
+  "specialiste-blue-yonder-wms-h-f-d-kuehne-nagel-embrach": [
+    {
+      "query": "je suis logisticien et je cherche un poste chez kühne nagel suisse sur fribourg ou vaud",
+      "clicks": 0,
+      "impressions": 1
     }
   ],
   "specialiste-comptabilite-financiere-lwp-ledermann-wieting-partners-lugano": [
@@ -229575,6 +230060,38 @@
     },
     {
       "query": "supsi posizioni aperte",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "stage-gestion-de-production-logistique-lieferkette-rolex-bienne": [
+    {
+      "query": "bienne emploi",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "emploi logistique",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "emploi logistique bienne",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "emploi supply chain",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "job bienne",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "logistique",
       "clicks": 0,
       "impressions": 1
     }
@@ -239846,6 +240363,13 @@
       "impressions": 2
     }
   ],
+  "technicien-en-automatisation-pour-la-construction-d-armoires-de-controle-fachkraft-ch-gmbh-herisau": [
+    {
+      "query": "technicien en automatisation",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "technicien-en-centre-de-donnees-lucerne-sur-place-reboot-monkey-lucerne-2f8633": [
     {
       "query": "lucerna lavoro",
@@ -241354,6 +241878,13 @@
     },
     {
       "query": "agie charmilles lavora con noi",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "tecnico-a-di-assistenza-opus-personal-ag-zweigniederlassung-altdorf-zofingen": [
+    {
+      "query": "kfz mechatroniker jobs lugano",
       "clicks": 0,
       "impressions": 1
     }
@@ -262653,6 +263184,13 @@
       "impressions": 1
     }
   ],
+  "volketswil": [
+    {
+      "query": "jobs volketswil",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
   "vollzeit-praktikant-in-im-digitalen-kulturerbe-und-analyseburo-bellinzona-amministrazione-cantonale-ticino-bellinzona": [
     {
       "query": "praktikum bellinzona",
@@ -263048,6 +263586,18 @@
     },
     {
       "query": "offerte di lavoro assicurazione",
+      "clicks": 0,
+      "impressions": 1
+    }
+  ],
+  "vorsorgeberater-in-firmenkunden-mandatsleitung-80-100-valiant-bank-ag-st-gallen": [
+    {
+      "query": "jobs valiant",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "query": "valiant jobs",
       "clicks": 0,
       "impressions": 1
     }

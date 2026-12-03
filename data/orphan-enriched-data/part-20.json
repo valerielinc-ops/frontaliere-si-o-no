@@ -1209,10 +1209,10 @@
         "it": "addetto-a-alle-vendite-prodotti-freschi-coop-genossenschaft-niederrohrdorf"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/addetto-a-alle-vendite-prodotti-freschi-coop-genossenschaft-niederrohrdorf",
-        "en": "/en/find-jobs-bern/addetto-a-alle-vendite-prodotti-freschi-coop-genossenschaft-niederrohrdorf",
+        "it": "/cerca-lavoro-friburgo/addetto-a-alle-vendite-prodotti-freschi-coop-genossenschaft-niederrohrdorf",
+        "en": "/en/find-jobs-fribourg/addetto-a-alle-vendite-prodotti-freschi-coop-genossenschaft-niederrohrdorf",
         "de": "/de/jobs-im-solothurn/addetto-a-alle-vendite-prodotti-freschi-coop-genossenschaft-niederrohrdorf",
-        "fr": "/fr/trouver-emploi-berne/addetto-a-alle-vendite-prodotti-freschi-coop-genossenschaft-niederrohrdorf"
+        "fr": "/fr/trouver-emploi-fribourg/addetto-a-alle-vendite-prodotti-freschi-coop-genossenschaft-niederrohrdorf"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -3692,10 +3692,10 @@
         "fr": "anwendungstechniker-technische-fasern-m-w-d-100-ems-chemie-domat-ems"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/anwendungstechniker-technische-fasern-m-w-d-100-ems-chemie-domat-ems",
-        "en": "/en/find-jobs-ticino/anwendungstechniker-technische-fasern-m-w-d-100-ems-chemie-domat-ems",
-        "de": "/de/jobs-im-tessin/anwendungstechniker-technische-fasern-m-w-d-100-ems-chemie-domat-ems",
-        "fr": "/fr/trouver-emploi-tessin/anwendungstechniker-technische-fasern-m-w-d-100-ems-chemie-domat-ems"
+        "it": "/cerca-lavoro-grigioni/anwendungstechniker-technische-fasern-m-w-d-100-ems-chemie-domat-ems",
+        "en": "/en/find-jobs-graubunden/anwendungstechniker-technische-fasern-m-w-d-100-ems-chemie-domat-ems",
+        "de": "/de/jobs-in-graubunden/anwendungstechniker-technische-fasern-m-w-d-100-ems-chemie-domat-ems",
+        "fr": "/fr/trouver-emploi-grisons/anwendungstechniker-technische-fasern-m-w-d-100-ems-chemie-domat-ems"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -8367,6 +8367,69 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "assistent-in-treuhand-absolutliv-ag-zurich",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/assistent-in-treuhand-absolutliv-ag-zurich/",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/assistent-in-treuhand-absolutliv-ag-zurich/"
+      },
+      "queries": [
+        {
+          "query": "offene stellen sportmanagement",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "sportamt zürich jobs",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "offene stellen sportmanagement",
+      "title": "Assistent in treuhand absolutliv ag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "assistent-in-treuhand-absolutliv-ag-zurich",
+        "en": "assistent-in-treuhand-absolutliv-ag-zurich",
+        "de": "assistent-in-treuhand-absolutliv-ag-zurich",
+        "fr": "assistent-in-treuhand-absolutliv-ag-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/assistent-in-treuhand-absolutliv-ag-zurich",
+        "en": "/en/find-jobs-zurich/assistent-in-treuhand-absolutliv-ag-zurich",
+        "de": "/de/jobs-im-zurich/assistent-in-treuhand-absolutliv-ag-zurich",
+        "fr": "/fr/trouver-emploi-zurich/assistent-in-treuhand-absolutliv-ag-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -19610,10 +19673,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "construction-machinery-mechanic-for-commercial-vehicle-superstructures-fachkraft-ch-gmbh-sarnen",
+        "it": "meccanico-a-di-macchine-edili-per-allestimenti-di-veicoli-utilitari-fachkraft-ch-gmbh-sarnen",
         "en": "construction-machinery-mechanic-for-commercial-vehicle-superstructures-fachkraft-ch-gmbh-sarnen",
-        "de": "construction-machinery-mechanic-for-commercial-vehicle-superstructures-fachkraft-ch-gmbh-sarnen",
-        "fr": "construction-machinery-mechanic-for-commercial-vehicle-superstructures-fachkraft-ch-gmbh-sarnen"
+        "de": "baumaschinenmechaniker-in-fur-nutzfahrzeugaufbauten-sarnen-obwalden-fachkraft-ch",
+        "fr": "mecanicien-ne-de-machines-de-chantier-pour-les-superstructures-de-vehicules-utilitaires-fachkraft-ch-gmbh-sarnen"
       },
       "localePaths": {
         "it": "/cerca-lavoro-obvaldo/construction-machinery-mechanic-for-commercial-vehicle-superstructures-fachkraft-ch-gmbh-sarnen",
@@ -19621,12 +19684,13 @@
         "de": "/de/jobs-im-obwalden/construction-machinery-mechanic-for-commercial-vehicle-superstructures-fachkraft-ch-gmbh-sarnen",
         "fr": "/fr/trouver-emploi-obwald/construction-machinery-mechanic-for-commercial-vehicle-superstructures-fachkraft-ch-gmbh-sarnen"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.fachkraft.ch/stellen/baumaschinenmechaniker-in-sarnen-dauerstelle-318335",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -31886,10 +31950,10 @@
         "fr": "food-sales-assistant-coop-genossenschaft-killwangen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-argovia/food-sales-assistant-coop-genossenschaft-killwangen",
-        "en": "/en/find-jobs-aargau/food-sales-assistant-coop-genossenschaft-killwangen",
-        "de": "/de/jobs-im-aargau/food-sales-assistant-coop-genossenschaft-killwangen",
-        "fr": "/fr/trouver-emploi-argovie/food-sales-assistant-coop-genossenschaft-killwangen"
+        "it": "/cerca-lavoro-zugo/food-sales-assistant-coop-genossenschaft-killwangen",
+        "en": "/en/find-jobs-zug/food-sales-assistant-coop-genossenschaft-killwangen",
+        "de": "/de/jobs-in-zug/food-sales-assistant-coop-genossenschaft-killwangen",
+        "fr": "/fr/trouver-emploi-zoug/food-sales-assistant-coop-genossenschaft-killwangen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -40293,17 +40357,17 @@
           "impressions": 4
         },
         {
+          "query": "wirtschaftsingenieur jobs lugano",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
           "query": "ingenieure ohne grenzen jobs",
           "clicks": 0,
           "impressions": 3
         },
         {
           "query": "rvcs ticino",
-          "clicks": 0,
-          "impressions": 3
-        },
-        {
-          "query": "wirtschaftsingenieur jobs lugano",
           "clicks": 0,
           "impressions": 3
         },
@@ -40348,7 +40412,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 107,
+      "totalImpressions": 108,
       "totalClicks": 0,
       "topQuery": "ingenieur jobs lugano",
       "title": "Ingenieure",
@@ -41846,10 +41910,10 @@
         "fr": "insurance-consultant-for-the-general-agency-bulach-axa-svizzera-bulach"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-sciaffusa/insurance-consultant-for-the-general-agency-bulach-axa-svizzera-bulach",
-        "en": "/en/find-jobs-schaffhausen/insurance-consultant-for-the-general-agency-bulach-axa-svizzera-bulach",
-        "de": "/de/jobs-in-schaffhausen/insurance-consultant-for-the-general-agency-bulach-axa-svizzera-bulach",
-        "fr": "/fr/trouver-emploi-schaffhouse/insurance-consultant-for-the-general-agency-bulach-axa-svizzera-bulach"
+        "it": "/cerca-lavoro-zurigo/insurance-consultant-for-the-general-agency-bulach-axa-svizzera-bulach",
+        "en": "/en/find-jobs-zurich/insurance-consultant-for-the-general-agency-bulach-axa-svizzera-bulach",
+        "de": "/de/jobs-in-zurich/insurance-consultant-for-the-general-agency-bulach-axa-svizzera-bulach",
+        "fr": "/fr/trouver-emploi-zurich/insurance-consultant-for-the-general-agency-bulach-axa-svizzera-bulach"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -51199,10 +51263,10 @@
         "fr": "macellaio-specialista-della-carne-coop-genossenschaft-schaffhausen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-sciaffusa/macellaio-specialista-della-carne-coop-genossenschaft-schaffhausen",
-        "en": "/en/find-jobs-schaffhausen/macellaio-specialista-della-carne-coop-genossenschaft-schaffhausen",
+        "it": "/cerca-lavoro-san-gallo/macellaio-specialista-della-carne-coop-genossenschaft-schaffhausen",
+        "en": "/en/find-jobs-st-gallen/macellaio-specialista-della-carne-coop-genossenschaft-schaffhausen",
         "de": "/de/jobs-im-zug/macellaio-specialista-della-carne-coop-genossenschaft-schaffhausen",
-        "fr": "/fr/trouver-emploi-schaffhouse/macellaio-specialista-della-carne-coop-genossenschaft-schaffhausen"
+        "fr": "/fr/trouver-emploi-saint-gall/macellaio-specialista-della-carne-coop-genossenschaft-schaffhausen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -54140,9 +54204,9 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "medico-senior-80-100-universitats-kinderspital-zurich-kispi-zurich",
-        "en": "medico-senior-80-100-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "medico-senior-80-100-universitats-kinderspital-zurich-kispi-zurich",
-        "fr": "medico-senior-80-100-universitats-kinderspital-zurich-kispi-zurich"
+        "en": "senior-physician-80-100-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "oberarztin-oberarzt-80-100-kispi-zurich-zurich",
+        "fr": "medecin-aine-80-100-universitats-kinderspital-zurich-kispi-zurich"
       },
       "localePaths": {
         "it": "/cerca-lavoro-zurigo/medico-senior-80-100-universitats-kinderspital-zurich-kispi-zurich",
@@ -54156,6 +54220,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -71008,10 +71073,10 @@
         "fr": "retailer-mann-efz-creating-shopping-experiences-jumbo-dietlikon-528788"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/retailer-mann-efz-creating-shopping-experiences-jumbo-dietlikon-528788",
-        "en": "/en/find-jobs-ticino/retailer-mann-efz-creating-shopping-experiences-jumbo-dietlikon-528788",
-        "de": "/de/jobs-im-tessin/retailer-mann-efz-creating-shopping-experiences-jumbo-dietlikon-528788",
-        "fr": "/fr/trouver-emploi-tessin/retailer-mann-efz-creating-shopping-experiences-jumbo-dietlikon-528788"
+        "it": "/cerca-lavoro-zurigo/retailer-mann-efz-creating-shopping-experiences-jumbo-dietlikon-528788",
+        "en": "/en/find-jobs-zurich/retailer-mann-efz-creating-shopping-experiences-jumbo-dietlikon-528788",
+        "de": "/de/jobs-in-zurich/retailer-mann-efz-creating-shopping-experiences-jumbo-dietlikon-528788",
+        "fr": "/fr/trouver-emploi-zurich/retailer-mann-efz-creating-shopping-experiences-jumbo-dietlikon-528788"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -71211,27 +71276,27 @@
         {
           "query": "ristoranti italiani a zurigo che cercano personale",
           "clicks": 1,
-          "impressions": 52
-        },
-        {
-          "query": "offerte di lavoro ristorazione ticino",
-          "clicks": 4,
-          "impressions": 41
+          "impressions": 54
         },
         {
           "query": "offerte di lavoro ticino ristorazione",
           "clicks": 2,
-          "impressions": 40
+          "impressions": 44
+        },
+        {
+          "query": "offerte di lavoro ristorazione ticino",
+          "clicks": 4,
+          "impressions": 42
+        },
+        {
+          "query": "offerte lavoro ristorazione ticino",
+          "clicks": 5,
+          "impressions": 38
         },
         {
           "query": "lavoro ticino ristorazione",
           "clicks": 1,
           "impressions": 38
-        },
-        {
-          "query": "offerte lavoro ristorazione ticino",
-          "clicks": 5,
-          "impressions": 37
         },
         {
           "query": "tutti ch lavoro ristorazione",
@@ -71249,14 +71314,14 @@
           "impressions": 22
         },
         {
-          "query": "offerte lavoro ristorazione svizzera per italiani",
-          "clicks": 0,
+          "query": "ristorazione",
+          "clicks": 1,
           "impressions": 19
         },
         {
-          "query": "ristorazione",
-          "clicks": 1,
-          "impressions": 18
+          "query": "offerte lavoro ristorazione svizzera per italiani",
+          "clicks": 0,
+          "impressions": 19
         },
         {
           "query": "frontalieri",
@@ -71299,18 +71364,18 @@
           "impressions": 11
         },
         {
-          "query": "offerte lavoro ticino ristorazione",
-          "clicks": 0,
+          "query": "gastroticino offerte di lavoro",
+          "clicks": 1,
           "impressions": 10
         },
         {
-          "query": "tutti.ch lavoro ristorazione",
+          "query": "offerte lavoro ticino ristorazione",
           "clicks": 0,
           "impressions": 10
         }
       ],
-      "totalImpressions": 740,
-      "totalClicks": 26,
+      "totalImpressions": 766,
+      "totalClicks": 27,
       "topQuery": "ristoranti italiani a zurigo che cercano personale",
       "title": "Ristorazione",
       "titleByLocale": {
@@ -71865,7 +71930,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "de": "sachbearbeiter-in-kanton-gr-ch"
+        "it": "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur",
+        "en": "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur",
+        "de": "sachbearbeiter-in-kanton-gr-ch",
+        "fr": "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur"
       },
       "localePaths": {
         "it": "/cerca-lavoro-grigioni/sachbearbeiter-in-kantonale-verwaltung-graubunden-chur",
@@ -71873,7 +71941,7 @@
         "de": "/de/jobs-in-graubunden/sachbearbeiter-in-kantonale-verwaltung-graubunden-chur",
         "fr": "/fr/trouver-emploi-grisons/sachbearbeiter-in-kantonale-verwaltung-graubunden-chur"
       },
-      "sourceUrl": "https://apply.refline.ch/514915/2867/pub/1/index.html",
+      "sourceUrl": "https://apply.refline.ch/514915/2936/pub/1/index.html",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
@@ -77461,10 +77529,10 @@
         "fr": "senior-physician-kardiopsychosomatik-universitatsspital-basel-basel"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/senior-physician-kardiopsychosomatik-universitatsspital-basel-basel",
-        "en": "/en/find-jobs-ticino/senior-physician-kardiopsychosomatik-universitatsspital-basel-basel",
-        "de": "/de/jobs-im-tessin/senior-physician-kardiopsychosomatik-universitatsspital-basel-basel",
-        "fr": "/fr/trouver-emploi-tessin/senior-physician-kardiopsychosomatik-universitatsspital-basel-basel"
+        "it": "/cerca-lavoro-basilea/senior-physician-kardiopsychosomatik-universitatsspital-basel-basel",
+        "en": "/en/find-jobs-basel/senior-physician-kardiopsychosomatik-universitatsspital-basel-basel",
+        "de": "/de/jobs-in-basel/senior-physician-kardiopsychosomatik-universitatsspital-basel-basel",
+        "fr": "/fr/trouver-emploi-bale/senior-physician-kardiopsychosomatik-universitatsspital-basel-basel"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -87410,10 +87478,10 @@
         "fr": "tecnico-data-center-svizzera-frauenfeld-on-site-reboot-monkey-frauenfeld"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/tecnico-data-center-svizzera-frauenfeld-on-site-reboot-monkey-frauenfeld",
-        "en": "/en/find-jobs-ticino/tecnico-data-center-svizzera-frauenfeld-on-site-reboot-monkey-frauenfeld",
-        "de": "/de/jobs-im-tessin/tecnico-data-center-svizzera-frauenfeld-on-site-reboot-monkey-frauenfeld",
-        "fr": "/fr/trouver-emploi-tessin/tecnico-data-center-svizzera-frauenfeld-on-site-reboot-monkey-frauenfeld"
+        "it": "/cerca-lavoro-turgovia/tecnico-data-center-svizzera-frauenfeld-on-site-reboot-monkey-frauenfeld",
+        "en": "/en/find-jobs-thurgau/tecnico-data-center-svizzera-frauenfeld-on-site-reboot-monkey-frauenfeld",
+        "de": "/de/jobs-im-thurgau/tecnico-data-center-svizzera-frauenfeld-on-site-reboot-monkey-frauenfeld",
+        "fr": "/fr/trouver-emploi-thurgovie/tecnico-data-center-svizzera-frauenfeld-on-site-reboot-monkey-frauenfeld"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -95356,10 +95424,10 @@
         "fr": "verkaufer-in-frischprodukte-coop-genossenschaft-niederrohrdorf"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/verkaufer-in-frischprodukte-coop-genossenschaft-niederrohrdorf",
-        "en": "/en/find-jobs-bern/verkaufer-in-frischprodukte-coop-genossenschaft-niederrohrdorf",
+        "it": "/cerca-lavoro-friburgo/verkaufer-in-frischprodukte-coop-genossenschaft-niederrohrdorf",
+        "en": "/en/find-jobs-fribourg/verkaufer-in-frischprodukte-coop-genossenschaft-niederrohrdorf",
         "de": "/de/jobs-im-luzern/verkaufer-in-frischprodukte-coop-genossenschaft-niederrohrdorf",
-        "fr": "/fr/trouver-emploi-berne/verkaufer-in-frischprodukte-coop-genossenschaft-niederrohrdorf"
+        "fr": "/fr/trouver-emploi-fribourg/verkaufer-in-frischprodukte-coop-genossenschaft-niederrohrdorf"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

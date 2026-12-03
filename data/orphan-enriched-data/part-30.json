@@ -689,10 +689,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "a-great-cheerful-team-is-looking-for-you-physiotherapist-40-100-available-immediately-deputy-possible-physio-swiss-bern",
+        "de": "top-frohliches-team-sucht-dich-per-sofort-moglich-physio-40-100-stv-mogl-3018-bern",
+        "it": "una-squadra-allegra-ti-sta-cercando-da-subito-possibile-fisioterapia-40-100-sostituto-possibile-physio-swiss-bern",
         "en": "a-great-cheerful-team-is-looking-for-you-physiotherapist-40-100-available-immediately-deputy-possible-physio-swiss-bern",
-        "de": "a-great-cheerful-team-is-looking-for-you-physiotherapist-40-100-available-immediately-deputy-possible-physio-swiss-bern",
-        "fr": "a-great-cheerful-team-is-looking-for-you-physiotherapist-40-100-available-immediately-deputy-possible-physio-swiss-bern"
+        "fr": "une-equipe-super-joyeuse-te-cherche-des-maintenant-possible-physio-40-100-suppleant-possible-physio-swiss-bern"
       },
       "localePaths": {
         "it": "/cerca-lavoro-berna/a-great-cheerful-team-is-looking-for-you-physiotherapist-40-100-available-immediately-deputy-possible-physio-swiss-bern",
@@ -700,12 +700,13 @@
         "de": "/de/jobs-im-bern/a-great-cheerful-team-is-looking-for-you-physiotherapist-40-100-available-immediately-deputy-possible-physio-swiss-bern",
         "fr": "/fr/trouver-emploi-berne/a-great-cheerful-team-is-looking-for-you-physiotherapist-40-100-available-immediately-deputy-possible-physio-swiss-bern"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://physioswiss.ch/stelleninserate/163102/top-froehliches-team-sucht-dich-per-sofort-moeglich-physio-40-100-stv-moegl",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -1015,10 +1016,10 @@
         "fr": "addetto-a-alla-vendita-food-coop-genossenschaft-kerns"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zurigo/addetto-a-alla-vendita-food-coop-genossenschaft-kerns",
-        "en": "/en/find-jobs-zurich/addetto-a-alla-vendita-food-coop-genossenschaft-kerns",
+        "it": "/cerca-lavoro-zugo/addetto-a-alla-vendita-food-coop-genossenschaft-kerns",
+        "en": "/en/find-jobs-zug/addetto-a-alla-vendita-food-coop-genossenschaft-kerns",
         "de": "/de/jobs-im-zurich/addetto-a-alla-vendita-food-coop-genossenschaft-kerns",
-        "fr": "/fr/trouver-emploi-zurich/addetto-a-alla-vendita-food-coop-genossenschaft-kerns"
+        "fr": "/fr/trouver-emploi-zoug/addetto-a-alla-vendita-food-coop-genossenschaft-kerns"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -4659,10 +4660,10 @@
         "fr": "apprendistato-installatore-trice-elettrico-a-in-alle-bkw-dietikon"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zurigo/apprendistato-installatore-trice-elettrico-a-in-alle-bkw-dietikon",
-        "en": "/en/find-jobs-zurich/apprendistato-installatore-trice-elettrico-a-in-alle-bkw-dietikon",
+        "it": "/cerca-lavoro-friburgo/apprendistato-installatore-trice-elettrico-a-in-alle-bkw-dietikon",
+        "en": "/en/find-jobs-fribourg/apprendistato-installatore-trice-elettrico-a-in-alle-bkw-dietikon",
         "de": "/de/jobs-im-bern/apprendistato-installatore-trice-elettrico-a-in-alle-bkw-dietikon",
-        "fr": "/fr/trouver-emploi-zurich/apprendistato-installatore-trice-elettrico-a-in-alle-bkw-dietikon"
+        "fr": "/fr/trouver-emploi-fribourg/apprendistato-installatore-trice-elettrico-a-in-alle-bkw-dietikon"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -15169,10 +15170,10 @@
         "fr": "cable-car-mechatronics-technician-parsenn-100-davos-klosters-bergbahnen-ag-davos-802ccb"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/cable-car-mechatronics-technician-parsenn-100-davos-klosters-bergbahnen-ag-davos-802ccb",
-        "en": "/en/find-jobs-ticino/cable-car-mechatronics-technician-parsenn-100-davos-klosters-bergbahnen-ag-davos-802ccb",
-        "de": "/de/jobs-im-tessin/cable-car-mechatronics-technician-parsenn-100-davos-klosters-bergbahnen-ag-davos-802ccb",
-        "fr": "/fr/trouver-emploi-tessin/cable-car-mechatronics-technician-parsenn-100-davos-klosters-bergbahnen-ag-davos-802ccb"
+        "it": "/cerca-lavoro-grigioni/cable-car-mechatronics-technician-parsenn-100-davos-klosters-bergbahnen-ag-davos-802ccb",
+        "en": "/en/find-jobs-graubunden/cable-car-mechatronics-technician-parsenn-100-davos-klosters-bergbahnen-ag-davos-802ccb",
+        "de": "/de/jobs-in-graubunden/cable-car-mechatronics-technician-parsenn-100-davos-klosters-bergbahnen-ag-davos-802ccb",
+        "fr": "/fr/trouver-emploi-grisons/cable-car-mechatronics-technician-parsenn-100-davos-klosters-bergbahnen-ag-davos-802ccb"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -16914,6 +16915,64 @@
       "source": [
         "gsc",
         "slug-registry",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "chef-d-equipe-data-engineering-h-f-d-galaxus-zurich",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-zurich/chef-d-equipe-data-engineering-h-f-d-galaxus-zurich/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-zurich/chef-d-equipe-data-engineering-h-f-d-galaxus-zurich/"
+      },
+      "queries": [
+        {
+          "query": "carli connelly galaxus",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "carli connelly galaxus",
+      "title": "Chef equipe data engineering h galaxus",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "chef-d-equipe-data-engineering-h-f-d-galaxus-zurich",
+        "en": "chef-d-equipe-data-engineering-h-f-d-galaxus-zurich",
+        "de": "chef-d-equipe-data-engineering-h-f-d-galaxus-zurich",
+        "fr": "chef-d-equipe-data-engineering-h-f-d-galaxus-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/chef-d-equipe-data-engineering-h-f-d-galaxus-zurich",
+        "en": "/en/find-jobs-zurich/chef-d-equipe-data-engineering-h-f-d-galaxus-zurich",
+        "de": "/de/jobs-im-zurich/chef-d-equipe-data-engineering-h-f-d-galaxus-zurich",
+        "fr": "/fr/trouver-emploi-zurich/chef-d-equipe-data-engineering-h-f-d-galaxus-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -22105,10 +22164,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "en": "senior-legal-privacy-counsel-for-sensitive-data-in-human-research-epfl-lausanne",
         "it": "consulente-legale-senior-per-la-privacy-e-i-dati-sensibili-nella-ricerca-umana-epfl-lausanne",
-        "en": "consulente-legale-senior-per-la-privacy-e-i-dati-sensibili-nella-ricerca-umana-epfl-lausanne",
-        "de": "consulente-legale-senior-per-la-privacy-e-i-dati-sensibili-nella-ricerca-umana-epfl-lausanne",
-        "fr": "consulente-legale-senior-per-la-privacy-e-i-dati-sensibili-nella-ricerca-umana-epfl-lausanne"
+        "de": "senior-counsel-fur-recht-und-datenschutz-bei-sensiblen-daten-in-der-humanforschung-epfl-lausanne",
+        "fr": "conseiller-juridique-senior-en-droit-et-protection-des-donnees-sensibles-en-recherche-impliquant-des-etres-humains-epfl"
       },
       "localePaths": {
         "it": "/cerca-lavoro-vaud/consulente-legale-senior-per-la-privacy-e-i-dati-sensibili-nella-ricerca-umana-epfl-lausanne",
@@ -22122,6 +22181,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -23420,10 +23480,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "fr": "couche-au-sol-h-f-yellowshark-ag-schwyz",
-        "it": "couche-au-sol-h-f-yellowshark-ag-schwyz",
-        "de": "couche-au-sol-h-f-yellowshark-ag-schwyz",
-        "en": "couche-au-sol-h-f-yellowshark-ag-schwyz"
+        "de": "bodenleger-m-w-schwyz-sz-yellowshark-ch",
+        "it": "strato-terra-m-f-yellowshark-ag-schwyz",
+        "en": "ground-layer-m-f-yellowshark-ag-schwyz",
+        "fr": "couche-au-sol-h-f-yellowshark-ag-schwyz"
       },
       "localePaths": {
         "fr": "/fr/trouver-emploi-schwytz/couche-au-sol-h-f-yellowshark-ag-schwyz",
@@ -23431,12 +23491,13 @@
         "de": "/de/jobs-im-schwyz/couche-au-sol-h-f-yellowshark-ag-schwyz",
         "en": "/en/find-jobs-schwyz/couche-au-sol-h-f-yellowshark-ag-schwyz"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://jobs.yellowshark.com/job/sa056633",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -28162,10 +28223,10 @@
         "fr": "directeur-de-branche-en-formation-denner-wadenswil"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-lucerna/directeur-de-branche-en-formation-denner-wadenswil",
-        "en": "/en/find-jobs-lucerne/directeur-de-branche-en-formation-denner-wadenswil",
-        "de": "/de/jobs-in-luzern/directeur-de-branche-en-formation-denner-wadenswil",
-        "fr": "/fr/trouver-emploi-lucerne/directeur-de-branche-en-formation-denner-wadenswil"
+        "it": "/cerca-lavoro-basilea/directeur-de-branche-en-formation-denner-wadenswil",
+        "en": "/en/find-jobs-basel/directeur-de-branche-en-formation-denner-wadenswil",
+        "de": "/de/jobs-in-basel/directeur-de-branche-en-formation-denner-wadenswil",
+        "fr": "/fr/trouver-emploi-bale/directeur-de-branche-en-formation-denner-wadenswil"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -36043,10 +36104,10 @@
         "fr": "fresh-produce-salesperson-coop-genossenschaft-wattenwil"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-san-gallo/fresh-produce-salesperson-coop-genossenschaft-wattenwil",
-        "en": "/en/find-jobs-st-gallen/fresh-produce-salesperson-coop-genossenschaft-wattenwil",
+        "it": "/cerca-lavoro-berna/fresh-produce-salesperson-coop-genossenschaft-wattenwil",
+        "en": "/en/find-jobs-bern/fresh-produce-salesperson-coop-genossenschaft-wattenwil",
         "de": "/de/jobs-im-st-gallen/fresh-produce-salesperson-coop-genossenschaft-wattenwil",
-        "fr": "/fr/trouver-emploi-saint-gall/fresh-produce-salesperson-coop-genossenschaft-wattenwil"
+        "fr": "/fr/trouver-emploi-berne/fresh-produce-salesperson-coop-genossenschaft-wattenwil"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -36098,10 +36159,10 @@
         "fr": "fresh-produce-salesperson-coop-genossenschaft-zurich-1ewa3f"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/fresh-produce-salesperson-coop-genossenschaft-zurich-1ewa3f",
-        "en": "/en/find-jobs-ticino/fresh-produce-salesperson-coop-genossenschaft-zurich-1ewa3f",
-        "de": "/de/jobs-im-tessin/fresh-produce-salesperson-coop-genossenschaft-zurich-1ewa3f",
-        "fr": "/fr/trouver-emploi-tessin/fresh-produce-salesperson-coop-genossenschaft-zurich-1ewa3f"
+        "it": "/cerca-lavoro-zurigo/fresh-produce-salesperson-coop-genossenschaft-zurich-1ewa3f",
+        "en": "/en/find-jobs-zurich/fresh-produce-salesperson-coop-genossenschaft-zurich-1ewa3f",
+        "de": "/de/jobs-in-zurich/fresh-produce-salesperson-coop-genossenschaft-zurich-1ewa3f",
+        "fr": "/fr/trouver-emploi-zurich/fresh-produce-salesperson-coop-genossenschaft-zurich-1ewa3f"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -38106,10 +38167,10 @@
         "fr": "greffier-du-bureau-de-laufen-axa-svizzera-laufen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/greffier-du-bureau-de-laufen-axa-svizzera-laufen",
-        "en": "/en/find-jobs-ticino/greffier-du-bureau-de-laufen-axa-svizzera-laufen",
-        "de": "/de/jobs-im-tessin/greffier-du-bureau-de-laufen-axa-svizzera-laufen",
-        "fr": "/fr/trouver-emploi-tessin/greffier-du-bureau-de-laufen-axa-svizzera-laufen"
+        "it": "/cerca-lavoro-basilea/greffier-du-bureau-de-laufen-axa-svizzera-laufen",
+        "en": "/en/find-jobs-basel/greffier-du-bureau-de-laufen-axa-svizzera-laufen",
+        "de": "/de/jobs-in-basel/greffier-du-bureau-de-laufen-axa-svizzera-laufen",
+        "fr": "/fr/trouver-emploi-bale/greffier-du-bureau-de-laufen-axa-svizzera-laufen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -40153,10 +40214,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "de": "idraulico-impianti-riscaldamento-pemsa-mendrisio",
-        "en": "idraulico-impianti-riscaldamento-pemsa-mendrisio",
-        "fr": "idraulico-impianti-riscaldamento-pemsa-mendrisio",
-        "it": "impianti-idraulici-riscaldamento-pemsa-mendrisio"
+        "it": "idraulico-impianti-riscaldamento-pemsa-mendrisio",
+        "en": "implementations-pemsa-mendrisio",
+        "de": "durchfuhrungen-pemsa-mendrisio",
+        "fr": "mise-en-uvre-pemsa-mendrisio"
       },
       "localePaths": {
         "it": "/cerca-lavoro-ticino/idraulico-impianti-riscaldamento-pemsa-mendrisio",
@@ -40164,7 +40225,7 @@
         "de": "/de/jobs-im-tessin/idraulico-impianti-riscaldamento-pemsa-mendrisio",
         "fr": "/fr/trouver-emploi-tessin/idraulico-impianti-riscaldamento-pemsa-mendrisio"
       },
-      "sourceUrl": "https://www.pemsa.ch/it/job/idraulico-impianti-riscaldamento-2666994",
+      "sourceUrl": "https://www.pemsa.ch/it/job/idraulico-impianti-riscaldamento-2704822",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
@@ -58289,10 +58350,10 @@
         "fr": "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-bischofszell"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-turgovia/metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-bischofszell",
-        "en": "/en/find-jobs-thurgau/metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-bischofszell",
-        "de": "/de/jobs-im-thurgau/metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-bischofszell",
-        "fr": "/fr/trouver-emploi-thurgovie/metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-bischofszell"
+        "it": "/cerca-lavoro-zurigo/metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-bischofszell",
+        "en": "/en/find-jobs-zurich/metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-bischofszell",
+        "de": "/de/jobs-in-zurich/metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-bischofszell",
+        "fr": "/fr/trouver-emploi-zurich/metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-bischofszell"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -59123,10 +59184,10 @@
         "fr": "mitarbeiter-verkauf-m-w-d-aldi-suisse-6"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-lucerna/mitarbeiter-verkauf-m-w-d-aldi-suisse-6",
-        "en": "/en/find-jobs-lucerne/mitarbeiter-verkauf-m-w-d-aldi-suisse-6",
-        "de": "/de/jobs-in-luzern/mitarbeiter-verkauf-m-w-d-aldi-suisse-6",
-        "fr": "/fr/trouver-emploi-lucerne/mitarbeiter-verkauf-m-w-d-aldi-suisse-6"
+        "it": "/cerca-lavoro-zurigo/mitarbeiter-verkauf-m-w-d-aldi-suisse-6",
+        "en": "/en/find-jobs-zurich/mitarbeiter-verkauf-m-w-d-aldi-suisse-6",
+        "de": "/de/jobs-in-zurich/mitarbeiter-verkauf-m-w-d-aldi-suisse-6",
+        "fr": "/fr/trouver-emploi-zurich/mitarbeiter-verkauf-m-w-d-aldi-suisse-6"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -59904,9 +59965,9 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-frauenfeld",
-        "en": "muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-frauenfeld",
-        "de": "muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-frauenfeld",
-        "fr": "muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-frauenfeld"
+        "en": "mason-for-new-construction-and-renovation-work-fachkraft-ch-gmbh-frauenfeld",
+        "de": "maurer-in-fur-neu-und-umbauten-frauenfeld-thurgau-fachkraft-ch",
+        "fr": "macon-ne-pour-des-constructions-neuves-et-des-transformations-fachkraft-ch-gmbh-frauenfeld"
       },
       "localePaths": {
         "it": "/cerca-lavoro-turgovia/muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-frauenfeld",
@@ -59914,12 +59975,13 @@
         "de": "/de/jobs-im-thurgau/muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-frauenfeld",
         "fr": "/fr/trouver-emploi-thurgovie/muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-frauenfeld"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.fachkraft.ch/stellen/maurer-in-frauenfeld-dauerstelle-315169",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -62580,10 +62642,10 @@
         "fr": "personnel-de-bureau-secretaire-confederazione-svizzera-lausanne"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-lucerna/personnel-de-bureau-secretaire-confederazione-svizzera-lausanne",
-        "en": "/en/find-jobs-lucerne/personnel-de-bureau-secretaire-confederazione-svizzera-lausanne",
+        "it": "/cerca-lavoro-vaud/personnel-de-bureau-secretaire-confederazione-svizzera-lausanne",
+        "en": "/en/find-jobs-vaud/personnel-de-bureau-secretaire-confederazione-svizzera-lausanne",
         "de": "/de/jobs-im-waadt/personnel-de-bureau-secretaire-confederazione-svizzera-lausanne",
-        "fr": "/fr/trouver-emploi-lucerne/personnel-de-bureau-secretaire-confederazione-svizzera-lausanne"
+        "fr": "/fr/trouver-emploi-vaud/personnel-de-bureau-secretaire-confederazione-svizzera-lausanne"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -76618,10 +76680,10 @@
         "fr": "seller-in-denner-rubigen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/seller-in-denner-rubigen",
-        "en": "/en/find-jobs-bern/seller-in-denner-rubigen",
-        "de": "/de/jobs-in-bern/seller-in-denner-rubigen",
-        "fr": "/fr/trouver-emploi-berne/seller-in-denner-rubigen"
+        "it": "/cerca-lavoro-basilea/seller-in-denner-rubigen",
+        "en": "/en/find-jobs-basel/seller-in-denner-rubigen",
+        "de": "/de/jobs-in-basel/seller-in-denner-rubigen",
+        "fr": "/fr/trouver-emploi-bale/seller-in-denner-rubigen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -96472,10 +96534,10 @@
         "fr": "verkaufer-in-denner-sulgen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-turgovia/verkaufer-in-denner-sulgen",
-        "en": "/en/find-jobs-thurgau/verkaufer-in-denner-sulgen",
-        "de": "/de/jobs-im-thurgau/verkaufer-in-denner-sulgen",
-        "fr": "/fr/trouver-emploi-thurgovie/verkaufer-in-denner-sulgen"
+        "it": "/cerca-lavoro-basilea/verkaufer-in-denner-sulgen",
+        "en": "/en/find-jobs-basel/verkaufer-in-denner-sulgen",
+        "de": "/de/jobs-in-basel/verkaufer-in-denner-sulgen",
+        "fr": "/fr/trouver-emploi-bale/verkaufer-in-denner-sulgen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -96527,10 +96589,10 @@
         "fr": "vendeur-denner-zug-fb89b2"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zugo/verkaufer-in-denner-zug",
-        "en": "/en/find-jobs-zug/verkaufer-in-denner-zug",
+        "it": "/cerca-lavoro-basilea/verkaufer-in-denner-zug",
+        "en": "/en/find-jobs-basel/verkaufer-in-denner-zug",
         "de": "/de/jobs-im-bern/verkaufer-in-denner-zug",
-        "fr": "/fr/trouver-emploi-zoug/verkaufer-in-denner-zug"
+        "fr": "/fr/trouver-emploi-bale/verkaufer-in-denner-zug"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

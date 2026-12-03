@@ -1390,10 +1390,10 @@
     },
     {
       "id": "migrolino-9232fb2f97c2",
-      "slug": "verkaufsmitarbeiter-in-migrolino-volketswil",
+      "slug": "addetto-a-alle-vendite-migrolino-volketswil",
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-migrolino-volketswil",
-        "it": "verkaufsmitarbeiter-in-migrolino-volketswil",
+        "it": "addetto-a-alle-vendite-migrolino-volketswil",
         "en": "verkaufsmitarbeiter-in-migrolino-volketswil",
         "fr": "verkaufsmitarbeiter-in-migrolino-volketswil"
       },
@@ -1457,7 +1457,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:22:57.969Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-04T11:34:42.347Z"
+      "firstSeenAt": "2026-08-04T11:34:42.347Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-in-migrolino-volketswil"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-migrolino-volketswil"
+      ]
     },
     {
       "id": "migrolino-6d5311278299",

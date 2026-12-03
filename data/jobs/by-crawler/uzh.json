@@ -7995,12 +7995,12 @@
     },
     {
       "id": "uzh-603a70369688",
-      "slug": "postdoctoral-researcher-uzh-zurich",
+      "slug": "ricercatore-post-dottorato-universitat-zurich-zurich",
       "slugByLocale": {
         "en": "postdoctoral-researcher-uzh-zurich",
-        "it": "postdoctoral-researcher-uzh-zurich",
-        "de": "postdoctoral-researcher-uzh-zurich",
-        "fr": "postdoctoral-researcher-uzh-zurich"
+        "it": "ricercatore-post-dottorato-universitat-zurich-zurich",
+        "de": "postdoktorand-universitat-zurich-zurich",
+        "fr": "chercheur-postdoctoral-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8062,16 +8062,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:22:03.838Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:22:03.838Z"
+      "firstSeenAt": "2026-12-03T09:22:03.838Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-researcher-uzh-zurich"
+        ],
+        "de": [
+          "postdoctoral-researcher-uzh-zurich"
+        ],
+        "fr": [
+          "postdoctoral-researcher-uzh-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-researcher-uzh-zurich"
+      ]
     },
     {
       "id": "uzh-29176018b3b9",
-      "slug": "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich",
+      "slug": "custode-di-animali-universita-di-zurigo-stazione-per-cani-universitat-zurich-einzugsgebiet-flughafen-zurich",
       "slugByLocale": {
         "de": "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich",
-        "it": "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich",
-        "en": "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich",
-        "fr": "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
+        "it": "custode-di-animali-universita-di-zurigo-stazione-per-cani-universitat-zurich-einzugsgebiet-flughafen-zurich",
+        "en": "animal-caretaker-university-of-zurich-dog-station-universitat-zurich-einzugsgebiet-flughafen-zurich",
+        "fr": "soigneur-euse-animalier-ere-universitat-zurich-station-pour-chiens-universitat-zurich-einzugsgebiet-flughafen-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8133,7 +8147,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:22:03.812Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-19T09:44:38.393Z"
+      "firstSeenAt": "2026-08-19T09:44:38.393Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
+        ],
+        "en": [
+          "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
+        ],
+        "fr": [
+          "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
+      ]
     },
     {
       "id": "uzh-472052cfbffe",

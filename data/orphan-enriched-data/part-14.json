@@ -1055,10 +1055,10 @@
         "fr": "addetto-a-alla-vendita-food-coop-genossenschaft-freienbach"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-svitto/addetto-a-alla-vendita-food-coop-genossenschaft-freienbach",
-        "en": "/en/find-jobs-schwyz/addetto-a-alla-vendita-food-coop-genossenschaft-freienbach",
+        "it": "/cerca-lavoro-zugo/addetto-a-alla-vendita-food-coop-genossenschaft-freienbach",
+        "en": "/en/find-jobs-zug/addetto-a-alla-vendita-food-coop-genossenschaft-freienbach",
         "de": "/de/jobs-im-zurich/addetto-a-alla-vendita-food-coop-genossenschaft-freienbach",
-        "fr": "/fr/trouver-emploi-schwytz/addetto-a-alla-vendita-food-coop-genossenschaft-freienbach"
+        "fr": "/fr/trouver-emploi-zoug/addetto-a-alla-vendita-food-coop-genossenschaft-freienbach"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -6201,10 +6201,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "aspirante-manager-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-pollegio",
+        "it": "aspirante-responsabile-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-ticino",
         "en": "aspirante-manager-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-pollegio",
-        "de": "aspirante-manager-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-pollegio",
-        "fr": "aspirante-manager-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-pollegio"
+        "de": "aspirante-verantwortlicher-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-pollegio",
+        "fr": "aspirante-responsable-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-pollegio"
       },
       "localePaths": {
         "it": "/cerca-lavoro-ticino/aspirante-manager-circolazione-treni-m-f-d-ffs-officine-ferrovie-federali-pollegio",
@@ -6218,6 +6218,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -11293,9 +11294,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "automaticien-ne-pour-la-construction-d-armoires-electriques-fachkraft-ch-gmbh-herisau",
-        "en": "automaticien-ne-pour-la-construction-d-armoires-electriques-fachkraft-ch-gmbh-herisau",
-        "de": "automaticien-ne-pour-la-construction-d-armoires-electriques-fachkraft-ch-gmbh-herisau",
+        "it": "tecnico-a-di-automazione-per-la-costruzione-di-quadri-elettrici-fachkraft-ch-gmbh-herisau",
+        "en": "automation-technician-for-control-cabinet-construction-fachkraft-ch-gmbh-herisau-appenzell-ausserrhoden-27499a",
+        "de": "automatiker-in-fur-schaltschrankbau-herisau-appenzell-ausserrhoden-fachkraft-ch",
         "fr": "automaticien-ne-pour-la-construction-d-armoires-electriques-fachkraft-ch-gmbh-herisau"
       },
       "localePaths": {
@@ -11304,12 +11305,13 @@
         "de": "/de/jobs-im-appenzell/automaticien-ne-pour-la-construction-d-armoires-electriques-fachkraft-ch-gmbh-herisau",
         "fr": "/fr/trouver-emploi-appenzell/automaticien-ne-pour-la-construction-d-armoires-electriques-fachkraft-ch-gmbh-herisau"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.fachkraft.ch/stellen/automatiker-in-herisau-dauerstelle-317793",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -25478,6 +25480,78 @@
       ]
     },
     {
+      "slug": "dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch",
+      "locale": "it",
+      "path": "/cerca-lavoro-berna/dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-berna/dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch/"
+      },
+      "queries": [
+        {
+          "query": "lavoro part time svizzera",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offerte di lavoro infermieri",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offerte di lavoro part time",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offerte lavoro infermieri",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 4,
+      "totalClicks": 0,
+      "topQuery": "lavoro part time svizzera",
+      "title": "Dipl infermiera infermiera specialista hf spitex rebeno ag meikirch",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch",
+        "en": "dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch",
+        "de": "dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch",
+        "fr": "dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch",
+        "en": "/en/find-jobs-bern/dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch",
+        "de": "/de/jobs-im-bern/dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch",
+        "fr": "/fr/trouver-emploi-berne/dipl-infermiera-infermiera-specialista-hf-spitex-rebeno-ag-meikirch"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "dipl-infermieristica-professionale-hf-fh-80-100-in-dietikon-e-dintorni-il-vostro-impegno-fa-la-differenza-medipersonal",
       "locale": "it",
       "path": "/cerca-lavoro-zurigo/dipl-infermieristica-professionale-hf-fh-80-100-in-dietikon-e-dintorni-il-vostro-impegno-fa-la-differenza-medipersonal/",
@@ -38985,6 +39059,74 @@
         "en": "/en/find-jobs-ticino/imp-installer-sanitaries-and-heating-pemsa-rivera",
         "de": "/de/jobs-im-tessin/imp-installer-sanitaries-and-heating-pemsa-rivera",
         "fr": "/fr/trouver-emploi-tessin/imp-installer-sanitaries-and-heating-pemsa-rivera"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal",
+      "locale": "it",
+      "path": "/cerca-lavoro-san-gallo/impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-san-gallo/impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal/"
+      },
+      "queries": [
+        {
+          "query": "impiegato amministrativo",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "jobs thal",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offerte di lavoro amministrativo",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 3,
+      "totalClicks": 0,
+      "topQuery": "impiegato amministrativo",
+      "title": "Impiegato amministrativo addetto ai pignoramenti kanton thal",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Solothurn",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal",
+        "en": "impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal",
+        "de": "impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal",
+        "fr": "impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-san-gallo/impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal",
+        "en": "/en/find-jobs-st-gallen/impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal",
+        "de": "/de/jobs-im-st-gallen/impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal",
+        "fr": "/fr/trouver-emploi-saint-gall/impiegato-a-amministrativo-a-addetto-a-ai-pignoramenti-100-kanton-solothurn-thal"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -57641,10 +57783,10 @@
         "fr": "nachwuchskader-vente-coop-genossenschaft-landquart"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/nachwuchskader-vente-coop-genossenschaft-landquart",
-        "en": "/en/find-jobs-ticino/nachwuchskader-vente-coop-genossenschaft-landquart",
-        "de": "/de/jobs-im-tessin/nachwuchskader-vente-coop-genossenschaft-landquart",
-        "fr": "/fr/trouver-emploi-tessin/nachwuchskader-vente-coop-genossenschaft-landquart"
+        "it": "/cerca-lavoro-grigioni/nachwuchskader-vente-coop-genossenschaft-landquart",
+        "en": "/en/find-jobs-graubunden/nachwuchskader-vente-coop-genossenschaft-landquart",
+        "de": "/de/jobs-in-graubunden/nachwuchskader-vente-coop-genossenschaft-landquart",
+        "fr": "/fr/trouver-emploi-grisons/nachwuchskader-vente-coop-genossenschaft-landquart"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -58128,6 +58270,83 @@
         "en": "/en/find-jobs-ticino/nonfood-sales-associate-coop-genossenschaft-zurich-h9qxvu",
         "de": "/de/jobs-im-tessin/nonfood-sales-associate-coop-genossenschaft-zurich-h9qxvu",
         "fr": "/fr/trouver-emploi-tessin/nonfood-sales-associate-coop-genossenschaft-zurich-h9qxvu"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-valais/nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-valais/nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c/"
+      },
+      "queries": [
+        {
+          "query": "offre emploi etat du valais",
+          "clicks": 1,
+          "impressions": 3
+        },
+        {
+          "query": "chapeur",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "état du valais emploi",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "canton du valais emploi",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "emploi etat du valais",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 9,
+      "totalClicks": 1,
+      "topQuery": "offre emploi etat du valais",
+      "title": "Nous recherchons des chapeurs agat placements fixes et temporaires sa chablais valaisan da5fb62c",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c",
+        "en": "nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c",
+        "de": "nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c",
+        "fr": "nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-vallese/nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c",
+        "en": "/en/find-jobs-valais/nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c",
+        "de": "/de/jobs-im-wallis/nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c",
+        "fr": "/fr/trouver-emploi-valais/nous-recherchons-des-chapeurs-agat-placements-fixes-et-temporaires-sa-chablais-valaisan-da5fb62c"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -60691,10 +60910,10 @@
         "fr": "personnel-de-bureau-secretaire-confederazione-svizzera-lausanne"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-lucerna/personale-di-ufficio-segretario-confederazione-svizzera-lausanne",
-        "en": "/en/find-jobs-lucerne/personale-di-ufficio-segretario-confederazione-svizzera-lausanne",
+        "it": "/cerca-lavoro-vaud/personale-di-ufficio-segretario-confederazione-svizzera-lausanne",
+        "en": "/en/find-jobs-vaud/personale-di-ufficio-segretario-confederazione-svizzera-lausanne",
         "de": "/de/jobs-im-waadt/personale-di-ufficio-segretario-confederazione-svizzera-lausanne",
-        "fr": "/fr/trouver-emploi-lucerne/personale-di-ufficio-segretario-confederazione-svizzera-lausanne"
+        "fr": "/fr/trouver-emploi-vaud/personale-di-ufficio-segretario-confederazione-svizzera-lausanne"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -66334,10 +66553,10 @@
         "fr": "project-manager-m-w-d-100-ems-chemie-ag-domat-ems"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/project-manager-m-w-d-100-ems-chemie-ag-domat-ems",
-        "en": "/en/find-jobs-ticino/project-manager-m-w-d-100-ems-chemie-ag-domat-ems",
-        "de": "/de/jobs-im-tessin/project-manager-m-w-d-100-ems-chemie-ag-domat-ems",
-        "fr": "/fr/trouver-emploi-tessin/project-manager-m-w-d-100-ems-chemie-ag-domat-ems"
+        "it": "/cerca-lavoro-grigioni/project-manager-m-w-d-100-ems-chemie-ag-domat-ems",
+        "en": "/en/find-jobs-graubunden/project-manager-m-w-d-100-ems-chemie-ag-domat-ems",
+        "de": "/de/jobs-in-graubunden/project-manager-m-w-d-100-ems-chemie-ag-domat-ems",
+        "fr": "/fr/trouver-emploi-grisons/project-manager-m-w-d-100-ems-chemie-ag-domat-ems"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -66496,10 +66715,10 @@
         "fr": "project-manager-prove-materiali-m-f-d-100-domat-ems-ems-chemie-ag-domat-ems-ems-chemie-ag-domat-ems"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/project-manager-prove-materiali-m-f-d-100-domat-ems-ems-chemie-ag-domat-ems-ems-chemie-ag-domat-ems",
-        "en": "/en/find-jobs-ticino/project-manager-prove-materiali-m-f-d-100-domat-ems-ems-chemie-ag-domat-ems-ems-chemie-ag-domat-ems",
-        "de": "/de/jobs-im-tessin/project-manager-prove-materiali-m-f-d-100-domat-ems-ems-chemie-ag-domat-ems-ems-chemie-ag-domat-ems",
-        "fr": "/fr/trouver-emploi-tessin/project-manager-prove-materiali-m-f-d-100-domat-ems-ems-chemie-ag-domat-ems-ems-chemie-ag-domat-ems"
+        "it": "/cerca-lavoro-grigioni/project-manager-prove-materiali-m-f-d-100-domat-ems-ems-chemie-ag-domat-ems-ems-chemie-ag-domat-ems",
+        "en": "/en/find-jobs-graubunden/project-manager-prove-materiali-m-f-d-100-domat-ems-ems-chemie-ag-domat-ems-ems-chemie-ag-domat-ems",
+        "de": "/de/jobs-in-graubunden/project-manager-prove-materiali-m-f-d-100-domat-ems-ems-chemie-ag-domat-ems-ems-chemie-ag-domat-ems",
+        "fr": "/fr/trouver-emploi-grisons/project-manager-prove-materiali-m-f-d-100-domat-ems-ems-chemie-ag-domat-ems-ems-chemie-ag-domat-ems"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -67110,10 +67329,10 @@
         "fr": "projektmanagement-m-w-d-otis-sa-reinach"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/projektmanagement-m-w-d-otis-sa-reinach",
-        "en": "/en/find-jobs-ticino/projektmanagement-m-w-d-otis-sa-reinach",
-        "de": "/de/jobs-im-tessin/projektmanagement-m-w-d-otis-sa-reinach",
-        "fr": "/fr/trouver-emploi-tessin/projektmanagement-m-w-d-otis-sa-reinach"
+        "it": "/cerca-lavoro-basilea/projektmanagement-m-w-d-otis-sa-reinach",
+        "en": "/en/find-jobs-basel/projektmanagement-m-w-d-otis-sa-reinach",
+        "de": "/de/jobs-in-basel/projektmanagement-m-w-d-otis-sa-reinach",
+        "fr": "/fr/trouver-emploi-bale/projektmanagement-m-w-d-otis-sa-reinach"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -68489,10 +68708,10 @@
         "fr": "regleur-h-f-rolex-bienne"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-san-gallo/regleur-h-f-rolex-bienne",
-        "en": "/en/find-jobs-st-gallen/regleur-h-f-rolex-bienne",
+        "it": "/cerca-lavoro-berna/regleur-h-f-rolex-bienne",
+        "en": "/en/find-jobs-bern/regleur-h-f-rolex-bienne",
         "de": "/de/jobs-im-st-gallen/regleur-h-f-rolex-bienne",
-        "fr": "/fr/trouver-emploi-saint-gall/regleur-h-f-rolex-bienne"
+        "fr": "/fr/trouver-emploi-berne/regleur-h-f-rolex-bienne"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -70771,10 +70990,10 @@
         "fr": "responsable-de-filiale-en-formation-denner-buchs-sg"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/responsable-de-filiale-en-formation-denner-buchs-sg",
-        "en": "/en/find-jobs-ticino/responsable-de-filiale-en-formation-denner-buchs-sg",
-        "de": "/de/jobs-im-tessin/responsable-de-filiale-en-formation-denner-buchs-sg",
-        "fr": "/fr/trouver-emploi-tessin/responsable-de-filiale-en-formation-denner-buchs-sg"
+        "it": "/cerca-lavoro-basilea/responsable-de-filiale-en-formation-denner-buchs-sg",
+        "en": "/en/find-jobs-basel/responsable-de-filiale-en-formation-denner-buchs-sg",
+        "de": "/de/jobs-in-basel/responsable-de-filiale-en-formation-denner-buchs-sg",
+        "fr": "/fr/trouver-emploi-bale/responsable-de-filiale-en-formation-denner-buchs-sg"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -74354,10 +74573,10 @@
         "fr": "salesperson-denner-ag-interlaken"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/salesperson-denner-ag-interlaken",
-        "en": "/en/find-jobs-bern/salesperson-denner-ag-interlaken",
-        "de": "/de/jobs-in-bern/salesperson-denner-ag-interlaken",
-        "fr": "/fr/trouver-emploi-berne/salesperson-denner-ag-interlaken"
+        "it": "/cerca-lavoro-basilea/salesperson-denner-ag-interlaken",
+        "en": "/en/find-jobs-basel/salesperson-denner-ag-interlaken",
+        "de": "/de/jobs-in-basel/salesperson-denner-ag-interlaken",
+        "fr": "/fr/trouver-emploi-bale/salesperson-denner-ag-interlaken"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -76605,10 +76824,10 @@
         "fr": "seller-in-denner-sulgen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-turgovia/seller-in-denner-sulgen",
-        "en": "/en/find-jobs-thurgau/seller-in-denner-sulgen",
-        "de": "/de/jobs-im-thurgau/seller-in-denner-sulgen",
-        "fr": "/fr/trouver-emploi-thurgovie/seller-in-denner-sulgen"
+        "it": "/cerca-lavoro-basilea/seller-in-denner-sulgen",
+        "en": "/en/find-jobs-basel/seller-in-denner-sulgen",
+        "de": "/de/jobs-in-basel/seller-in-denner-sulgen",
+        "fr": "/fr/trouver-emploi-bale/seller-in-denner-sulgen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -88716,10 +88935,10 @@
         "fr": "technicien-en-centre-de-donnees-suisse-linthal-sur-place-reboot-monkey-linthal"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/technicien-en-centre-de-donnees-suisse-linthal-sur-place-reboot-monkey-linthal",
-        "en": "/en/find-jobs-ticino/technicien-en-centre-de-donnees-suisse-linthal-sur-place-reboot-monkey-linthal",
-        "de": "/de/jobs-im-tessin/technicien-en-centre-de-donnees-suisse-linthal-sur-place-reboot-monkey-linthal",
-        "fr": "/fr/trouver-emploi-tessin/technicien-en-centre-de-donnees-suisse-linthal-sur-place-reboot-monkey-linthal"
+        "it": "/cerca-lavoro-glarona/technicien-en-centre-de-donnees-suisse-linthal-sur-place-reboot-monkey-linthal",
+        "en": "/en/find-jobs-glarus/technicien-en-centre-de-donnees-suisse-linthal-sur-place-reboot-monkey-linthal",
+        "de": "/de/jobs-in-glarus/technicien-en-centre-de-donnees-suisse-linthal-sur-place-reboot-monkey-linthal",
+        "fr": "/fr/trouver-emploi-glaris/technicien-en-centre-de-donnees-suisse-linthal-sur-place-reboot-monkey-linthal"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -91906,10 +92125,10 @@
         "fr": "vendeur-denner-luzern"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/vendeur-denner-luzern",
-        "en": "/en/find-jobs-bern/vendeur-denner-luzern",
-        "de": "/de/jobs-in-bern/vendeur-denner-luzern",
-        "fr": "/fr/trouver-emploi-berne/vendeur-denner-luzern"
+        "it": "/cerca-lavoro-lucerna/vendeur-denner-luzern",
+        "en": "/en/find-jobs-lucerne/vendeur-denner-luzern",
+        "de": "/de/jobs-in-luzern/vendeur-denner-luzern",
+        "fr": "/fr/trouver-emploi-lucerne/vendeur-denner-luzern"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -92344,10 +92563,10 @@
         "fr": "vendeur-euse-food-coop-genossenschaft-meisterschwanden-ace799"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/vendeur-euse-food-coop-genossenschaft-meisterschwanden-ace799",
-        "en": "/en/find-jobs-ticino/vendeur-euse-food-coop-genossenschaft-meisterschwanden-ace799",
-        "de": "/de/jobs-im-tessin/vendeur-euse-food-coop-genossenschaft-meisterschwanden-ace799",
-        "fr": "/fr/trouver-emploi-tessin/vendeur-euse-food-coop-genossenschaft-meisterschwanden-ace799"
+        "it": "/cerca-lavoro-argovia/vendeur-euse-food-coop-genossenschaft-meisterschwanden-ace799",
+        "en": "/en/find-jobs-aargau/vendeur-euse-food-coop-genossenschaft-meisterschwanden-ace799",
+        "de": "/de/jobs-im-aargau/vendeur-euse-food-coop-genossenschaft-meisterschwanden-ace799",
+        "fr": "/fr/trouver-emploi-argovie/vendeur-euse-food-coop-genossenschaft-meisterschwanden-ace799"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -93127,10 +93346,10 @@
         "fr": "vendeur-vendeuse-en-alimentation-coop-genossenschaft-wangen-an-der-aare-bd268b"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/vendeur-vendeuse-en-alimentation-coop-genossenschaft-wangen-an-der-aare-bd268b",
-        "en": "/en/find-jobs-ticino/vendeur-vendeuse-en-alimentation-coop-genossenschaft-wangen-an-der-aare-bd268b",
-        "de": "/de/jobs-im-tessin/vendeur-vendeuse-en-alimentation-coop-genossenschaft-wangen-an-der-aare-bd268b",
-        "fr": "/fr/trouver-emploi-tessin/vendeur-vendeuse-en-alimentation-coop-genossenschaft-wangen-an-der-aare-bd268b"
+        "it": "/cerca-lavoro-berna/vendeur-vendeuse-en-alimentation-coop-genossenschaft-wangen-an-der-aare-bd268b",
+        "en": "/en/find-jobs-bern/vendeur-vendeuse-en-alimentation-coop-genossenschaft-wangen-an-der-aare-bd268b",
+        "de": "/de/jobs-in-bern/vendeur-vendeuse-en-alimentation-coop-genossenschaft-wangen-an-der-aare-bd268b",
+        "fr": "/fr/trouver-emploi-berne/vendeur-vendeuse-en-alimentation-coop-genossenschaft-wangen-an-der-aare-bd268b"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -98429,10 +98648,10 @@
         "fr": "directeur-trice-adjoint-e-de-succursale-denner-emmenbrucke"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/vice-direttoredifiliale-denner-emmenbrucke",
-        "en": "/en/find-jobs-ticino/vice-direttoredifiliale-denner-emmenbrucke",
-        "de": "/de/jobs-im-tessin/vice-direttoredifiliale-denner-emmenbrucke",
-        "fr": "/fr/trouver-emploi-tessin/vice-direttoredifiliale-denner-emmenbrucke"
+        "it": "/cerca-lavoro-zurigo/vice-direttoredifiliale-denner-emmenbrucke",
+        "en": "/en/find-jobs-zurich/vice-direttoredifiliale-denner-emmenbrucke",
+        "de": "/de/jobs-in-zurich/vice-direttoredifiliale-denner-emmenbrucke",
+        "fr": "/fr/trouver-emploi-zurich/vice-direttoredifiliale-denner-emmenbrucke"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

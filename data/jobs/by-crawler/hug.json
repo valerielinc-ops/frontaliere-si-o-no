@@ -6387,10 +6387,10 @@
     },
     {
       "id": "hug-98598c754352",
-      "slug": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-80-a-100-hug-puplinge",
+      "slug": "responsabile-clinica-con-o-senza-titolo-di-specialita-80-al-100-hug-puplinge",
       "slugByLocale": {
         "fr": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-80-a-100-hug-puplinge",
-        "it": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-80-a-100-hug-puplinge",
+        "it": "responsabile-clinica-con-o-senza-titolo-di-specialita-80-al-100-hug-puplinge",
         "en": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-80-a-100-hug-puplinge",
         "de": "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-80-a-100-hug-puplinge"
       },
@@ -6455,16 +6455,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:23:39.095Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:19:16.155Z"
+      "firstSeenAt": "2026-09-28T21:19:16.155Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-80-a-100-hug-puplinge"
+        ]
+      },
+      "previousSlugs": [
+        "chef-ou-cheffe-de-clinique-avec-ou-sans-titre-de-specialite-80-a-100-hug-puplinge"
+      ]
     },
     {
       "id": "hug-d3f9dfc7812d",
-      "slug": "commis-ou-commise-administrative-programmation-au-departement-de-chirurgie-100-hug-geneve",
+      "slug": "operaio-di-programmazione-o-impiegato-amministrativo-presso-il-dipartimento-di-chirurgia-100-hug-geneve",
       "slugByLocale": {
         "fr": "commis-ou-commise-administrative-programmation-au-departement-de-chirurgie-100-hug-geneve",
-        "it": "commis-ou-commise-administrative-programmation-au-departement-de-chirurgie-100-hug-geneve",
-        "en": "commis-ou-commise-administrative-programmation-au-departement-de-chirurgie-100-hug-geneve",
-        "de": "commis-ou-commise-administrative-programmation-au-departement-de-chirurgie-100-hug-geneve"
+        "it": "operaio-di-programmazione-o-impiegato-amministrativo-presso-il-dipartimento-di-chirurgia-100-hug-geneve",
+        "en": "programming-clerk-or-administrative-clerk-at-the-department-of-surgery-100-hug-geneve",
+        "de": "programmieren-angestellter-oder-verwaltungsangestellter-in-der-abteilung-fur-chirurgie-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6527,7 +6535,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:23:39.083Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:39.083Z"
+      "firstSeenAt": "2026-12-03T09:23:39.083Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commis-ou-commise-administrative-programmation-au-departement-de-chirurgie-100-hug-geneve"
+        ],
+        "en": [
+          "commis-ou-commise-administrative-programmation-au-departement-de-chirurgie-100-hug-geneve"
+        ],
+        "de": [
+          "commis-ou-commise-administrative-programmation-au-departement-de-chirurgie-100-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "commis-ou-commise-administrative-programmation-au-departement-de-chirurgie-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-559545e3d5fa",

@@ -346,8 +346,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "it": "addetto-a-alle-vendite-m-w-d-aldi-suisse-frauenfeld",
-        "en": "mitarbeiter-verkauf-m-w-d-aldi-suisse",
-        "fr": "mitarbeiter-verkauf-m-w-d-aldi-suisse"
+        "en": "sales-associate-m-w-d-aldi-suisse-frauenfeld",
+        "fr": "vendeur-se-m-w-d-aldi-suisse-frauenfeld"
       },
       "company": "ALDI SUISSE",
       "companyKey": "aldi-suisse",
@@ -427,6 +427,12 @@
       "crawledAt": "2026-12-03T09:23:02.399Z",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-verkauf-m-w-d-aldi-suisse"
+        ],
+        "en": [
+          "mitarbeiter-verkauf-m-w-d-aldi-suisse"
+        ],
+        "fr": [
           "mitarbeiter-verkauf-m-w-d-aldi-suisse"
         ]
       },
@@ -5999,8 +6005,8 @@
       "slugByLocale": {
         "de": "collaboratore-vendita-m-f-x-aldi-suisse",
         "it": "collaboratore-vendita-m-f-x-aldi-suisse",
-        "en": "collaboratore-vendita-m-f-x-aldi-suisse",
-        "fr": "collaboratore-vendita-m-f-x-aldi-suisse"
+        "en": "collaboratore-sales-m-f-x-aldi-suisse-giubiasco",
+        "fr": "collaboratore-vente-m-f-x-aldi-suisse-giubiasco"
       },
       "company": "ALDI SUISSE",
       "companyKey": "aldi-suisse",
@@ -6094,7 +6100,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T09:22:54.486Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-12T10:39:01.563Z"
+      "firstSeenAt": "2026-08-12T10:39:01.563Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "collaboratore-vendita-m-f-x-aldi-suisse"
+        ],
+        "fr": [
+          "collaboratore-vendita-m-f-x-aldi-suisse"
+        ]
+      },
+      "previousSlugs": [
+        "collaboratore-vendita-m-f-x-aldi-suisse"
+      ]
     },
     {
       "id": "aldi-suisse-9bfd15eb8630",
