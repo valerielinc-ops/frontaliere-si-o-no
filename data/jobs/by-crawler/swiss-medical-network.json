@@ -611,20 +611,26 @@
       "previousSlugs": [
         "optometriste-swiss-medical-network",
         "optometriste-swiss-medical-network-lausanne-7252f4ec42",
-        "optometriste-swiss-medical-network-5xhxk1"
+        "optometriste-swiss-medical-network-5xhxk1",
+        "optometria-swiss-medical-network-lausanne",
+        "optometrist-swiss-medical-network-lausanne",
+        "optometriker-swiss-medical-network-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "optometriste-swiss-medical-network",
-          "optometriste-swiss-medical-network-lausanne-7252f4ec42"
+          "optometriste-swiss-medical-network-lausanne-7252f4ec42",
+          "optometria-swiss-medical-network-lausanne"
         ],
         "en": [
           "optometriste-swiss-medical-network-lausanne-7252f4ec42",
-          "optometriste-swiss-medical-network"
+          "optometriste-swiss-medical-network",
+          "optometrist-swiss-medical-network-lausanne"
         ],
         "de": [
           "optometriste-swiss-medical-network-lausanne-7252f4ec42",
-          "optometriste-swiss-medical-network"
+          "optometriste-swiss-medical-network",
+          "optometriker-swiss-medical-network-lausanne"
         ],
         "fr": [
           "optometriste-swiss-medical-network-5xhxk1"
@@ -2013,10 +2019,9 @@
         "location": "Chiasso"
       },
       "sourceLang": "it",
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3530,
-      "retranslationAttempts": 40,
+      "retranslationAttempts": 41,
       "firstSeenAt": "2026-11-19T21:25:53.861Z",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
@@ -2035,7 +2040,8 @@
           "maxValue": 103000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162488479-team-lead-hr-administration-payroll-it",
