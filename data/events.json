@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T16:04:35.843Z",
+  "generatedAt": "2026-12-03T17:14:52.100Z",
   "totalEvents": 19470,
   "events": [
     {
@@ -578705,7 +578705,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Katholische Kirchgemeinde Arosa; comune: Arosa; cantone: GR; categoria: Altro servizio; data: 2026-12-07; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Katholische Kirchgemeinde Arosa; comune: Arosa; cantone: GR; categoria: Altro servizio; data: 2026-12-07; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Katholische Kirchgemeinde Arosa; municipality: Arosa; canton: GR; category: Altro servizio; date: 2026-12-07; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Katholische Kirchgemeinde Arosa; gemeinde: Arosa; kanton: GR; kategorie: Altro servizio; datum: 2026-12-07; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Katholische Kirchgemeinde Arosa; commune: Arosa; canton: GR; catégorie: Altro servizio; date: 2026-12-07; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ABxDA2R",
@@ -610176,7 +610184,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La celebrazione cattolica ad Arosa è dedicata alla terza domenica di Avvento. È prevista una raccolta a sostegno dell’Elisabethenwerk.",
+      "descriptionByLocale": {
+        "it": "La celebrazione cattolica ad Arosa è dedicata alla terza domenica di Avvento. È prevista una raccolta a sostegno dell’Elisabethenwerk.",
+        "en": "The Catholic service in Arosa is held for the third Sunday of Advent. A collection is planned to support the Elisabethenwerk.",
+        "de": "In Arosa findet ein katholischer Gottesdienst zum dritten Adventssonntag statt. Die Kollekte ist für das Elisabethenwerk bestimmt.",
+        "fr": "À Arosa, une célébration catholique est consacrée au troisième dimanche de l’Avent. Une collecte est prévue en faveur de l’Elisabethenwerk."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:b4ecf5cfaa684ff99ef9b5348a32cac3",
@@ -634392,7 +634408,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "È un pellegrinaggio d’Avvento diretto alla chiesa di St. Chrischona, a Bettingen. La descrizione presenta il cammino condiviso come un’occasione per fermarsi, ritrovare quiete e rivolgere l’attenzione al Natale; il percorso verso la chiesa, il procedere insieme e il riferimento alla stagione dell’Avvento delineano il carattere dell’incontro, collocandolo nel tempo che precede le festività natalizie.",
+      "descriptionByLocale": {
+        "it": "È un pellegrinaggio d’Avvento diretto alla chiesa di St. Chrischona, a Bettingen. La descrizione presenta il cammino condiviso come un’occasione per fermarsi, ritrovare quiete e rivolgere l’attenzione al Natale; il percorso verso la chiesa, il procedere insieme e il riferimento alla stagione dell’Avvento delineano il carattere dell’incontro, collocandolo nel tempo che precede le festività natalizie.",
+        "en": "This is an Advent pilgrimage heading to Church St. Chrischona in Bettingen. The description presents the shared journey as a chance to pause, find quiet, and direct attention toward Christmas; travelling together, the church named as the destination, and the Advent setting shape the event, placing it in the period before the Christmas season.",
+        "de": "Es handelt sich um einen Pilgerweg im Advent, der zur Kirche St. Chrischona in Bettingen führt. Die Beschreibung stellt das gemeinsame Unterwegssein als Anlass zum Innehalten, zur Ruhe und zur Ausrichtung auf Weihnachten dar; der Weg, die Kirche als Ziel und der jahreszeitliche Bezug prägen die Veranstaltung und ordnen sie der Zeit vor dem Weihnachtsfest zu.",
+        "fr": "Il s’agit d’un pèlerinage de l’Avent qui mène à l’église St. Chrischona, à Bettingen. La description présente la marche en commun comme une occasion de s’arrêter, de retrouver le calme et de se tourner vers Noël; le trajet partagé, l’église désignée comme destination et la période de l’Avent donnent son caractère à l’événement et le situent avant les fêtes de Noël."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AJmcrAa",
@@ -649864,7 +649888,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Katholische Kirchgemeinde Arosa; comune: Arosa; cantone: GR; categoria: Servizio catolica romana; partecipante: Eucharistischem Segen; data: 2026-12-31; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Katholische Kirchgemeinde Arosa; comune: Arosa; cantone: GR; categoria: Servizio catolica romana; partecipante: Eucharistischem Segen; data: 2026-12-31; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Katholische Kirchgemeinde Arosa; municipality: Arosa; canton: GR; category: Servizio catolica romana; participant: Eucharistischem Segen; date: 2026-12-31; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Katholische Kirchgemeinde Arosa; gemeinde: Arosa; kanton: GR; kategorie: Servizio catolica romana; mitwirkender: Eucharistischem Segen; datum: 2026-12-31; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Katholische Kirchgemeinde Arosa; commune: Arosa; canton: GR; catégorie: Servizio catolica romana; participant: Eucharistischem Segen; date: 2026-12-31; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AQQMa4K",
@@ -653138,7 +653170,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Katholische Kirchgemeinde Arosa; comune: Arosa; cantone: GR; categoria: Servizio catolica romana; data: 2027-01-01; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Katholische Kirchgemeinde Arosa; comune: Arosa; cantone: GR; categoria: Servizio catolica romana; data: 2027-01-01; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Katholische Kirchgemeinde Arosa; municipality: Arosa; canton: GR; category: Servizio catolica romana; date: 2027-01-01; time: 10:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Katholische Kirchgemeinde Arosa; gemeinde: Arosa; kanton: GR; kategorie: Servizio catolica romana; datum: 2027-01-01; uhrzeit: 10:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Katholische Kirchgemeinde Arosa; commune: Arosa; canton: GR; catégorie: Servizio catolica romana; date: 2027-01-01; heure: 10:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:4ddd6583fa3b43e089e8662326eab510",
@@ -655882,7 +655922,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: ThiK Theater im Kornhaus; comune: Baden; cantone: AG; categoria: Filosofia; partecipante: Ökonomin Mascha Madörin; data: 2027-01-03; ora: 11:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: ThiK Theater im Kornhaus; comune: Baden; cantone: AG; categoria: Filosofia; partecipante: Ökonomin Mascha Madörin; data: 2027-01-03; ora: 11:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: ThiK Theater im Kornhaus; municipality: Baden; canton: AG; category: Filosofia; participant: Ökonomin Mascha Madörin; date: 2027-01-03; time: 11:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: ThiK Theater im Kornhaus; gemeinde: Baden; kanton: AG; kategorie: Filosofia; mitwirkender: Ökonomin Mascha Madörin; datum: 2027-01-03; uhrzeit: 11:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: ThiK Theater im Kornhaus; commune: Baden; canton: AG; catégorie: Filosofia; participant: Ökonomin Mascha Madörin; date: 2027-01-03; heure: 11:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AgYU9FP",
@@ -688544,7 +688592,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Uster è in programma un corso di autodifesa per donne, con contenuti teorici ed esercitazioni pratiche. Si trattano il riconoscimento di possibili segnali di rischio, la gestione delle minacce verbali e tecniche di base per reagire a un’aggressione.",
+      "descriptionByLocale": {
+        "it": "A Uster è in programma un corso di autodifesa per donne, con contenuti teorici ed esercitazioni pratiche. Si trattano il riconoscimento di possibili segnali di rischio, la gestione delle minacce verbali e tecniche di base per reagire a un’aggressione.",
+        "en": "A self-defence course for women in Uster combines theory with practical exercises. Topics include recognizing potential danger signs, handling verbal threats and basic techniques for responding to an assault.",
+        "de": "In Uster findet ein Selbstverteidigungskurs für Frauen mit theoretischen Inhalten und praktischen Übungen statt. Behandelt werden das Erkennen möglicher Gefahrenzeichen, der Umgang mit verbalen Bedrohungen und grundlegende Abwehrtechniken.",
+        "fr": "À Uster, un cours d’autodéfense pour femmes associe des éléments théoriques à des exercices pratiques. Les thèmes abordés comprennent le repérage de signes de danger, la gestion des menaces verbales et des techniques élémentaires de défense."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:ec8b275b7e144cf09643500b9af2a1e0",
