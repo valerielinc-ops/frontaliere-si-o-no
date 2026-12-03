@@ -712,7 +712,7 @@
     }
   },
   {
-    "slug": "autista-postauto-postauto-ag-uznach",
+    "slug": "autista-postauto-postauto-ag-uznach-c8b65987",
     "title": "PostAuto-Fahrer:in",
     "titleByLocale": {
       "it": "Autista PostAuto",
@@ -731,7 +731,7 @@
       "fr": "Vous aimez les contacts personnels avec les clients et recherchez une tâche où vous êtes en toute indépendance sur la route? Apportez-vous une qualification pour la conduite en autobus ? Ensuite, nous cherchons exactement vous, car avec vous au volant nos passagers arrivent à temps et en toute sécurité à leur destination.\n\nTu peux le faire.\n\n- Sur nos lignes régionales variées, vous apportez nos passagers à leur destination du lundi au dimanche.\n\n- Vous êtes l'hôte: dans nos bus postaux et conseillez nos clients sur les questions de tarif et d'horaire.\n\n- Le contact quotidien avec vos passagers enrichit votre vie quotidienne de rencontres passionnantes et vous créez des expériences positives pour nos clients.\n\n- En tant que conducteur, vous déplacez beaucoup plus que votre véhicule sur la route. En contact direct avec le client, vous ressentez des situations nouvelles et variées chaque jour.\n\n- Vous vendez des billets et soutenez nos passagers avec des questions de tarif et de calendrier.\n\nApporte ça avec toi.\n\n- Vous pratiquez la conduite dans le transport de passagers et profitez de la variété que les horaires de travail irréguliers (y compris le dimanche et les jours fériés) apportent avec eux.\n\n- Pour ce travail, vous avez besoin d'un permis de conduire de catégorie D et d'un certificat de qualification de conducteur valide.\n\n- Fiabilité et plaisir du contact quotidien avec le client sont parmi vos points forts.\n\n- Vous avez une bonne connaissance de l'allemand et vous connaissez bien l'utilisation des appareils numériques."
     },
     "slugByLocale": {
-      "it": "autista-postauto-postauto-ag-uznach",
+      "it": "autista-postauto-postauto-ag-uznach-c8b65987",
       "en": "postauto-driver-postauto-ag-uznach",
       "de": "postauto-fahrer-in-postauto-uznach-73222946",
       "fr": "chauffeur-euse-postauto-postauto-ag-uznach"
@@ -740,14 +740,13 @@
     "expiredAt": "2026-11-13T09:53:19.150Z",
     "previousSlugsByLocale": {
       "it": [
-        "postauto-fahrer-in-postauto-uznach-73222946",
-        "postauto-fahrer-in-postauto-uznach"
+        "postauto-fahrer-in-postauto-uznach-73222946"
       ],
       "en": [
-        "postauto-fahrer-in-postauto-uznach"
+        "postauto-fahrer-in-postauto-uznach-73222946"
       ],
       "fr": [
-        "postauto-fahrer-in-postauto-uznach"
+        "postauto-fahrer-in-postauto-uznach-73222946"
       ],
       "de": [
         "postauto-fahrer-in-postauto-uznach-73222946"
@@ -764,21 +763,19 @@
     "canton": "SG",
     "previousSlugCantonByLocale": {
       "it": {
-        "postauto-fahrer-in-postauto-uznach-73222946": "SG"
+        "postauto-fahrer-in-postauto-uznach-73222946": "SG",
+        "autista-postauto-postauto-ag-uznach-c8b65987": "SG"
       },
       "en": {
-        "postauto-fahrer-in-postauto-uznach": "SG"
+        "postauto-fahrer-in-postauto-uznach-73222946": "SG"
       },
       "fr": {
-        "postauto-fahrer-in-postauto-uznach": "SG"
+        "postauto-fahrer-in-postauto-uznach-73222946": "SG"
       },
       "de": {
         "postauto-fahrer-in-postauto-uznach-73222946": "SG"
       }
-    },
-    "previousSlugs": [
-      "postauto-fahrer-in-postauto-uznach"
-    ]
+    }
   },
   {
     "slug": "driver-carpostal-50-thierrens-echallens-postauto-ag-echallens",
@@ -1360,21 +1357,23 @@
     },
     "slugByLocale": {
       "it": "conducente-di-autopostale-postauto-ag-schiers",
-      "en": "postauto-driver-postauto-ag-schiers",
+      "en": "postauto-driver-postauto-ag-schiers-8cad46e8",
       "de": "postauto-fahrer-in-postauto-schiers",
       "fr": "conducteur-conductrice-carpostal-postauto-ag-schiers"
     },
     "sector": "Trasporti pubblici / Autobus",
     "expiredAt": "2026-10-31T09:49:53.330Z",
     "previousSlugs": [
-      "postauto-fahrer-in-postauto-schiers"
+      "postauto-fahrer-in-postauto-schiers",
+      "postauto-driver-postauto-ag-schiers"
     ],
     "previousSlugsByLocale": {
       "it": [
         "postauto-fahrer-in-postauto-schiers"
       ],
       "en": [
-        "postauto-fahrer-in-postauto-schiers"
+        "postauto-fahrer-in-postauto-schiers",
+        "postauto-driver-postauto-ag-schiers"
       ],
       "fr": [
         "postauto-fahrer-in-postauto-schiers"
@@ -1393,7 +1392,8 @@
         "postauto-fahrer-in-postauto-schiers": "GR"
       },
       "en": {
-        "postauto-fahrer-in-postauto-schiers": "GR"
+        "postauto-fahrer-in-postauto-schiers": "GR",
+        "postauto-driver-postauto-ag-schiers-8cad46e8": "GR"
       },
       "fr": {
         "postauto-fahrer-in-postauto-schiers": "GR"

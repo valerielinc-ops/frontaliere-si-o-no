@@ -1,7 +1,7 @@
 {
   "crawlerKey": "postauto",
-  "assembledAt": "2026-12-02T15:25:51.412Z",
-  "runId": "46909674062",
+  "assembledAt": "2026-12-03T09:40:09.408Z",
+  "runId": "47075533125",
   "jobs": [
     {
       "id": "postauto-d95f40df02dd",
@@ -34,7 +34,7 @@
       "url": "https://job.post.ch/default/job/Auxiliaire-ConductriceConducteur-CarPostal-Transport-scolaire%2C-Aubonne/75188-fr_FR",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:24:47.835Z",
+      "crawledAt": "2026-12-03T09:39:26.149Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -121,7 +121,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75118-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:46.802Z",
+      "crawledAt": "2026-12-03T09:39:24.970Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "streetAddress": "Bad Ragaz",
@@ -206,7 +206,7 @@
       "url": "https://job.post.ch/default/job/Fachspezialistin-Kundenservice-Inkasso/75246-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:45.757Z",
+      "crawledAt": "2026-12-03T09:39:23.700Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -305,7 +305,7 @@
       "url": "https://job.post.ch/default/job/Teamleiterin-Fahrpersonal/75248-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:44.752Z",
+      "crawledAt": "2026-12-03T09:39:22.571Z",
       "addressLocality": "Freienbach",
       "addressRegion": "SZ",
       "streetAddress": "Freienbach",
@@ -390,7 +390,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75305-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:43.730Z",
+      "crawledAt": "2026-12-03T09:39:21.408Z",
       "addressLocality": "Hausen am Albis",
       "addressRegion": "ZH",
       "streetAddress": "Hausen am Albis",
@@ -475,7 +475,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75309-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:42.528Z",
+      "crawledAt": "2026-12-03T09:39:20.238Z",
       "addressLocality": "Balsthal",
       "addressRegion": "SO",
       "streetAddress": "Balsthal",
@@ -560,7 +560,7 @@
       "url": "https://job.post.ch/default/job/Ticketkontrolleurin-und-Kundenberatung/75337-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:41.484Z",
+      "crawledAt": "2026-12-03T09:39:19.067Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "streetAddress": "Interlaken",
@@ -583,10 +583,12 @@
       "jobReqId": "75337",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ticketkontrolleur-in-und-kundenberatung-postauto-bern",
+        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken",
+        "ticketkontrolleur-in-e-kundenberatung-postauto-ag-bern"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "ticketkontrolleur-in-und-kundenberatung-postauto-bern"
-        ],
         "it": [
           "ticketkontrolleur-in-und-kundenberatung-postauto-bern",
           "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken",
@@ -595,15 +597,13 @@
         "en": [
           "ticketkontrolleur-in-und-kundenberatung-postauto-bern"
         ],
+        "de": [
+          "ticketkontrolleur-in-und-kundenberatung-postauto-bern"
+        ],
         "fr": [
           "ticketkontrolleur-in-und-kundenberatung-postauto-bern"
         ]
       },
-      "previousSlugs": [
-        "ticketkontrolleur-in-und-kundenberatung-postauto-bern",
-        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken",
-        "ticketkontrolleur-in-e-kundenberatung-postauto-ag-bern"
-      ],
       "firstSeenAt": "2026-08-03T22:23:10.749Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -652,7 +652,7 @@
       "url": "https://job.post.ch/default/job/Quereinsteigerin-als-PostAuto-Fahrerin/75338-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:40.449Z",
+      "crawledAt": "2026-12-03T09:39:17.938Z",
       "addressLocality": "Reichenburg",
       "addressRegion": "SZ",
       "streetAddress": "Reichenburg",
@@ -739,7 +739,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75339-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:39.544Z",
+      "crawledAt": "2026-12-03T09:39:16.781Z",
       "addressLocality": "Reichenburg",
       "addressRegion": "SZ",
       "streetAddress": "Reichenburg",
@@ -822,7 +822,7 @@
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75304-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:37.182Z",
+      "crawledAt": "2026-12-03T09:39:13.848Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Wankdorfallee 4",
@@ -894,9 +894,9 @@
       "id": "postauto-e386d1060831",
       "slug": "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
       "slugByLocale": {
-        "de": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
         "it": "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
         "en": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+        "de": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
         "fr": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
       },
       "company": "PostAuto AG",
@@ -904,16 +904,16 @@
       "companyDomain": "postauto.ch",
       "title": "Mitarbeiter:in Kundenservice öffentlicher Verkehr",
       "titleByLocale": {
-        "de": "Mitarbeiter:in Kundenservice öffentlicher Verkehr",
         "it": "Servizio clienti Impiegato dei trasporti pubblici",
         "en": "Customer Service Public Transport Employee",
+        "de": "Mitarbeiter:in Kundenservice öffentlicher Verkehr",
         "fr": "Service client Employé des transports publics"
       },
       "description": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
       "descriptionByLocale": {
-        "de": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
         "it": "Sei interessato a un servizio clienti eccellente e vuoi plasmare attivamente le moderne soluzioni digitali? Sei entusiasta di affrontare efficacemente le preoccupazioni dei clienti e allo stesso tempo identificare il potenziale di ottimizzazione? In questa funzione di dodici mesi, si combinano consigli personali con il lavoro guidato dai dati e acquisiscono una preziosa esperienza in un ambiente di trasporto pubblico dinamico. Con te, creiamo un servizio clienti che non solo reagisce, ma pensa avanti.\n\nPuoi farlo.\n\n- Si prende cura dei nostri passeggeri professionalmente ed empaticamente al punto di vendita, al telefono e per iscritto e rispondere a domande su orari, tariffe e offerte.\n\n- Inoltre, si controllano le preoccupazioni dei clienti sulla propria responsabilità e in modo orientato alla soluzione, coordinano la cooperazione con gli organismi interni e prendono decisioni informate anche in caso di complesse indagini, che danno un importante contributo alla soddisfazione del cliente.\n\n- L'utente documenta le interazioni dei clienti nel sistema CRM, valuta le richieste di buona volontà nell'ambito delle proprie competenze e analizza le preoccupazioni ricorrenti.\n\n- Inoltre, lavorerai a stretto contatto con diverse aree specializzate e avvierai miglioramenti sostenibili ai nostri servizi, che porteranno il tuo know-how alla tabella.\n\n- Si utilizzano moderni strumenti digitali e applicazioni AI per ottimizzare i processi, trovare soluzioni più velocemente e guidare l'innovazione.\n\n- Inoltre, si assume la responsabilità nelle operazioni a turni nei fine settimana e nei giorni festivi e beneficia di un modello di tempo di lavoro equo che consente di avere week-end gratuiti regolarmente.\n\nLo porti con te.\n\n- Hai una formazione di base commerciale completa nei trasporti pubblici o un apprendistato come specialista. Dialogo professionale del cliente e portare esperienza pratica nella consulenza del cliente o nella gestione dei reclami.\n\n- Inoltre, si utilizza MS Office, in particolare Excel con formule, filtri e tabelle pivot, in modo sicuro per analisi e valutazioni, utilizzando i tuoi punti di forza in modo ottimale.\n\n- Pensi analiticamente, riconoscere le connessioni rapidamente e derivare raccomandazioni sonore per l'azione da dati e feedback dei clienti.\n\n- Inoltre, si utilizzano sistemi CRM e piattaforme di comunicazione digitale in modo sicuro e sono entusiasti delle nuove tecnologie e applicazioni AI, che ci convince.\n\n- Si mantiene la calma anche in situazioni frenetiche, godere di lavorare in una squadra e convincere attraverso un servizio pronunciato e l'orientamento del cliente.\n\n- Comunichi molto bene verbalmente e per iscritto in tedesco e hai una buona conoscenza dell'italiano. Qualsiasi altra lingua nazionale è benefica.",
         "en": "Are you interested in excellent customer service and do you want to actively shape modern digital solutions? Are you enthusiastic about efficiently addressing customer concerns and at the same time identifying potential for optimization? In this twelve-month function, you combine personal advice with data-driven work and gain valuable experience in a dynamic public transport environment. With you, we create a customer service that not only reacts, but thinks ahead.\n\nYou can do that.\n\n- You look after our passengers professionally and empathetically at the point of sale, on the phone and in writing and answer questions about timetables, fares and offers.\n\n- In addition, you control customer concerns on your own responsibility and in a solution-oriented manner, coordinate cooperation with internal bodies and make informed decisions even in the case of complex inquiries, which makes an important contribution to customer satisfaction.\n\n- You document customer interactions in the CRM system, assess goodwill requests within your competence framework and analyze recurring concerns.\n\n- In addition, you will work closely with different specialist areas and initiate sustainable improvements to our services, which will bring your know-how to the table.\n\n- You use modern digital tools and AI applications to optimize processes, find solutions faster and drive innovation.\n\n- In addition, you take on responsibility in shift operations on weekends and public holidays and benefit from a fair working time model that allows you to have free weekends on a regular basis.\n\nYou bring that with you\n\n- You have a completed commercial basic education in public transport or an apprenticeship as a specialist. Professional customer dialogue and bring practical experience in customer consulting or complaint management.\n\n- In addition, you use MS Office, especially Excel with formulas, filters and pivot tables, safely for analyses and evaluations, using your strengths optimally.\n\n- You think analytically, recognize connections quickly and derive sound recommendations for action from data and customer feedback.\n\n- In addition, you use CRM systems and digital communication platforms safely and are enthusiastic about new technologies and AI applications, which convinces us.\n\n- You keep calm even in hectic situations, enjoy working in a team and convince through a pronounced service and customer orientation.\n\n- You communicate very well verbally and in writing in German and have very good knowledge of Italian. Any other national language is beneficial.",
+        "de": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
         "fr": "Êtes-vous intéressé par un excellent service à la clientèle et voulez-vous façonner activement des solutions numériques modernes? Êtes-vous enthousiaste à l'idée de répondre efficacement aux préoccupations des clients tout en identifiant le potentiel d'optimisation? Dans cette fonction de douze mois, vous combinez des conseils personnels avec des travaux axés sur les données et gagnez une expérience précieuse dans un environnement de transport public dynamique. Avec vous, nous créons un service client qui non seulement réagit, mais pense à l'avenir.\n\nTu peux le faire.\n\n- Vous prenez soin de nos passagers de manière professionnelle et empathique au point de vente, au téléphone et par écrit et répondez aux questions sur les horaires, les tarifs et les offres.\n\n- En outre, vous contrôlez les préoccupations des clients sur votre propre responsabilité et d'une manière orientée vers la solution, coordonnez la coopération avec les organismes internes et prenez des décisions éclairées, même dans le cas des enquêtes complexes, qui apportent une contribution importante à la satisfaction des clients.\n\n- Vous documentez les interactions client dans le système CRM, évaluez les demandes de bonne volonté dans votre cadre de compétence et analysez les préoccupations récurrentes.\n\n- En outre, vous travaillerez en étroite collaboration avec différents domaines spécialisés et lancerez des améliorations durables à nos services, ce qui apportera votre savoir-faire à la table.\n\n- Vous utilisez des outils numériques modernes et des applications d'IA pour optimiser les processus, trouver des solutions plus rapidement et stimuler l'innovation.\n\n- En outre, vous assumez la responsabilité dans les opérations de quart les week-ends et jours fériés et profitez d'un modèle de temps de travail équitable qui vous permet d'avoir des week-ends gratuits sur une base régulière.\n\nApporte ça avec toi.\n\n- Vous avez une formation de base commerciale dans les transports publics ou un apprentissage en tant que spécialiste. Dialogue professionnel client et d'apporter une expérience pratique dans le conseil client ou la gestion des plaintes.\n\n- En outre, vous utilisez MS Office, en particulier Excel avec des formules, des filtres et des tables de pivot, en toute sécurité pour les analyses et les évaluations, en utilisant vos forces de manière optimale.\n\n- Vous pensez analytiquement, reconnaître les connexions rapidement et obtenir des recommandations solides pour l'action à partir de données et de la rétroaction des clients.\n\n- En outre, vous utilisez des systèmes CRM et des plateformes de communication numérique en toute sécurité et êtes enthousiastes à l'égard des nouvelles technologies et applications d'IA, ce qui nous convainc.\n\n- Vous restez calme même dans des situations agitées, aimez travailler en équipe et convaincre par un service prononcé et l'orientation client.\n\n- Vous communiquez très bien verbalement et par écrit en allemand et avez une très bonne connaissance de l'italien. Toute autre langue nationale est bénéfique."
       },
       "location": "Bern",
@@ -921,7 +921,7 @@
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75344-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:36.173Z",
+      "crawledAt": "2026-12-03T09:39:12.835Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Wankdorfallee 4",
@@ -943,19 +943,18 @@
       "applyUrl": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75344-de_DE",
       "jobReqId": "75344",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
           "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
-      ],
+      "firstSeenAt": "2026-11-25T21:47:14.900Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -970,8 +969,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-11-25T21:47:14.900Z"
+      "validThroughSource": "source"
     },
     {
       "id": "postauto-17bc607eec90",
@@ -1004,7 +1002,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75357-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:35.143Z",
+      "crawledAt": "2026-12-03T09:39:11.818Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "streetAddress": "Sarnen",
@@ -1060,9 +1058,9 @@
       "id": "postauto-4a548801b477",
       "slug": "autista-di-autopostale-postauto-ag-schiers",
       "slugByLocale": {
-        "de": "postauto-chauffeur-in-postauto-schiers",
         "it": "autista-di-autopostale-postauto-ag-schiers",
         "en": "postauto-driver-postauto-ag-schiers",
+        "de": "postauto-chauffeur-in-postauto-schiers",
         "fr": "chauffeur-chauffeuse-de-carpostal-postauto-ag-schiers"
       },
       "company": "PostAuto AG",
@@ -1070,16 +1068,16 @@
       "companyDomain": "postauto.ch",
       "title": "PostAuto Chauffeur:in",
       "titleByLocale": {
-        "de": "PostAuto Chauffeur:in",
         "it": "Autista di AutoPostale",
         "en": "PostAuto Driver",
+        "de": "PostAuto Chauffeur:in",
         "fr": "Chauffeur/chauffeuse de CarPostal"
       },
       "description": "Möchtest du ganz vorne links Platz nehmen und als PostAuto-Fahrer:in bei uns einsteigen? Willst du Teil der gelben Klasse werden und dich mit deinem aktiven Beitrag täglich am Erfolg von PostAuto beteiligen? Dann bewirb dich bei uns, denn mit dir am Steuer kommen unsere Fahrgäste pünktlich, sicher und komfortabel ans Ziel.\n\nDas kannst du bewirken\n\n- Auf unseren abwechslungsreichen regionalen Linien bringst du unsere Fahrgäste von Montag bis Sonntag an ihr Ziel.\n\n- Du bist Gastgeber:in in unseren Postautos und berätst unsere Kundschaft in Tarif- und Fahrplanfragen.\n\n- Der tägliche Kontakt mit deinen Fahrgästen bereichert deinen Alltag mit spannenden Begegnungen und du schaffst positive Erlebnisse für unsere Kundschaft.\n\n- Als Chauffeur:in bewegst du weit mehr als nur dein Fahrzeug auf der Strasse. Im direkten Kundenkontakt erlebst du jeden Tag neue und abwechslungsreiche Situationen.\n\nDas bringst du mit\n\n- Du verfügst über Fahrpraxis im Personentransport und geniesst die Abwechslung, die unregelmässige Arbeitszeiten (inkl. Sonn- und Feiertage) mit sich bringen.\n\n- Für diese Stelle benötigst du einen Führerausweis der Kategorie D und einen gültigen Fahrerqualifizierungsnachweis.\n\n- Zuverlässigkeit und Freude am täglichen Kundenkontakt gehören zu deinen Stärken.\n\n- Du verfügst über gute Deutschkenntnisse und bist versiert im Umgang mit digitalen Geräten.",
       "descriptionByLocale": {
-        "de": "Möchtest du ganz vorne links Platz nehmen und als PostAuto-Fahrer:in bei uns einsteigen? Willst du Teil der gelben Klasse werden und dich mit deinem aktiven Beitrag täglich am Erfolg von PostAuto beteiligen? Dann bewirb dich bei uns, denn mit dir am Steuer kommen unsere Fahrgäste pünktlich, sicher und komfortabel ans Ziel.\n\nDas kannst du bewirken\n\n- Auf unseren abwechslungsreichen regionalen Linien bringst du unsere Fahrgäste von Montag bis Sonntag an ihr Ziel.\n\n- Du bist Gastgeber:in in unseren Postautos und berätst unsere Kundschaft in Tarif- und Fahrplanfragen.\n\n- Der tägliche Kontakt mit deinen Fahrgästen bereichert deinen Alltag mit spannenden Begegnungen und du schaffst positive Erlebnisse für unsere Kundschaft.\n\n- Als Chauffeur:in bewegst du weit mehr als nur dein Fahrzeug auf der Strasse. Im direkten Kundenkontakt erlebst du jeden Tag neue und abwechslungsreiche Situationen.\n\nDas bringst du mit\n\n- Du verfügst über Fahrpraxis im Personentransport und geniesst die Abwechslung, die unregelmässige Arbeitszeiten (inkl. Sonn- und Feiertage) mit sich bringen.\n\n- Für diese Stelle benötigst du einen Führerausweis der Kategorie D und einen gültigen Fahrerqualifizierungsnachweis.\n\n- Zuverlässigkeit und Freude am täglichen Kundenkontakt gehören zu deinen Stärken.\n\n- Du verfügst über gute Deutschkenntnisse und bist versiert im Umgang mit digitalen Geräten.",
         "it": "Vuoi sederti davanti a sinistra e unirti a noi come autista PostBus? Vuoi diventare parte della classe gialla e partecipare al successo di PostBus ogni giorno con il tuo contributo attivo? Poi applicare con noi, perché con voi al volante i nostri passeggeri arrivano in tempo, in modo sicuro e confortevole.\n\nPuoi farlo.\n\n- Nelle nostre varie linee regionali porti i nostri passeggeri a destinazione da lunedì a domenica.\n\n- Lei è l'ospite: nei nostri autobus postali e consiglia i nostri clienti su questioni tariffarie e orari.\n\n- Il contatto quotidiano con i vostri passeggeri arricchisce la vostra vita quotidiana con incontri emozionanti e crei esperienze positive per i nostri clienti.\n\n- Come autista: ti muovi molto di più del tuo veicolo sulla strada. In contatto diretto con il cliente, si verificano situazioni nuove e varie ogni giorno.\n\nLo porti con te.\n\n- Hai la pratica di guida nel trasporto passeggeri e godere della varietà che ore di lavoro irregolari (comprese le domeniche e festivi) portare con loro.\n\n- Per questo lavoro, è necessario una licenza del driver di categoria D e un certificato di qualifica del conducente valido.\n\n- Affidabilità e godimento del contatto quotidiano del cliente sono tra i vostri punti di forza.\n\n- Hai una buona conoscenza del tedesco e sono ben versi nell'uso di dispositivi digitali.",
         "en": "Would you like to sit at the front left and join us as a PostBus driver? Do you want to become part of the yellow class and participate in the success of PostBus every day with your active contribution? Then apply with us, because with you at the wheel our passengers arrive on time, safely and comfortably.\n\nYou can do that.\n\n- On our varied regional lines you bring our passengers to their destination from Monday to Sunday.\n\n- You are the host: in our post buses and advise our customers on tariff and timetable issues.\n\n- The daily contact with your passengers enriches your everyday life with exciting encounters and you create positive experiences for our customers.\n\n- As a chauffeur: you move much more than just your vehicle on the road. In direct customer contact, you experience new and varied situations every day.\n\nYou bring that with you\n\n- You have driving practice in passenger transport and enjoy the variety that irregular working hours (including Sundays and public holidays) bring with them.\n\n- For this job, you need a category D driver’s license and a valid driver qualification certificate.\n\n- Reliability and enjoyment of daily customer contact are among your strengths.\n\n- You have a good knowledge of German and are well versed in using digital devices.",
+        "de": "Möchtest du ganz vorne links Platz nehmen und als PostAuto-Fahrer:in bei uns einsteigen? Willst du Teil der gelben Klasse werden und dich mit deinem aktiven Beitrag täglich am Erfolg von PostAuto beteiligen? Dann bewirb dich bei uns, denn mit dir am Steuer kommen unsere Fahrgäste pünktlich, sicher und komfortabel ans Ziel.\n\nDas kannst du bewirken\n\n- Auf unseren abwechslungsreichen regionalen Linien bringst du unsere Fahrgäste von Montag bis Sonntag an ihr Ziel.\n\n- Du bist Gastgeber:in in unseren Postautos und berätst unsere Kundschaft in Tarif- und Fahrplanfragen.\n\n- Der tägliche Kontakt mit deinen Fahrgästen bereichert deinen Alltag mit spannenden Begegnungen und du schaffst positive Erlebnisse für unsere Kundschaft.\n\n- Als Chauffeur:in bewegst du weit mehr als nur dein Fahrzeug auf der Strasse. Im direkten Kundenkontakt erlebst du jeden Tag neue und abwechslungsreiche Situationen.\n\nDas bringst du mit\n\n- Du verfügst über Fahrpraxis im Personentransport und geniesst die Abwechslung, die unregelmässige Arbeitszeiten (inkl. Sonn- und Feiertage) mit sich bringen.\n\n- Für diese Stelle benötigst du einen Führerausweis der Kategorie D und einen gültigen Fahrerqualifizierungsnachweis.\n\n- Zuverlässigkeit und Freude am täglichen Kundenkontakt gehören zu deinen Stärken.\n\n- Du verfügst über gute Deutschkenntnisse und bist versiert im Umgang mit digitalen Geräten.",
         "fr": "Voulez-vous vous asseoir à l'avant à gauche et nous rejoindre en tant que pilote PostBus ? Voulez-vous faire partie de la classe jaune et participer au succès de PostBus chaque jour avec votre contribution active? Puis appliquez avec nous, car avec vous au volant nos passagers arrivent à l'heure, en toute sécurité et confortablement.\n\nTu peux le faire.\n\n- Sur nos lignes régionales variées, vous amènez nos passagers à destination du lundi au dimanche.\n\n- Vous êtes l'hôte: dans nos bus postaux et conseillez nos clients sur les questions de tarif et d'horaire.\n\n- Le contact quotidien avec vos passagers enrichit votre vie quotidienne de rencontres passionnantes et vous créez des expériences positives pour nos clients.\n\n- En tant que chauffeur, vous déplacez bien plus que votre véhicule sur la route. En contact direct avec le client, vous ressentez des situations nouvelles et variées chaque jour.\n\nApporte ça avec toi.\n\n- Vous pratiquez la conduite dans le transport de voyageurs et profitez de la variété que les horaires irréguliers (y compris le dimanche et les jours fériés) apportent avec eux.\n\n- Pour ce travail, vous avez besoin d'un permis de conduire de catégorie D et d'un certificat de qualification valide.\n\n- La fiabilité et la jouissance du contact quotidien avec le client sont parmi vos points forts.\n\n- Vous avez une bonne connaissance de l'allemand et vous connaissez bien l'utilisation des appareils numériques."
       },
       "location": "Schiers",
@@ -1087,7 +1085,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75394-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:34.141Z",
+      "crawledAt": "2026-12-03T09:39:10.691Z",
       "addressLocality": "Schiers",
       "addressRegion": "GR",
       "streetAddress": "Schiers",
@@ -1109,9 +1107,22 @@
       "applyUrl": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75394-de_DE",
       "jobReqId": "75394",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "postauto-chauffeur-in-postauto-schiers"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "postauto-chauffeur-in-postauto-schiers"
+        ],
+        "en": [
+          "postauto-chauffeur-in-postauto-schiers"
+        ],
+        "fr": [
+          "postauto-chauffeur-in-postauto-schiers"
+        ]
       },
+      "firstSeenAt": "2026-12-02T15:24:34.141Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -1126,30 +1137,15 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:24:34.141Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "postauto-chauffeur-in-postauto-schiers"
-        ],
-        "en": [
-          "postauto-chauffeur-in-postauto-schiers"
-        ],
-        "fr": [
-          "postauto-chauffeur-in-postauto-schiers"
-        ]
-      },
-      "previousSlugs": [
-        "postauto-chauffeur-in-postauto-schiers"
-      ]
+      "validThroughSource": "source"
     },
     {
       "id": "postauto-e915a52694f4",
       "slug": "autista-postauto-postauto-ag-uznach",
       "slugByLocale": {
-        "de": "postauto-fahrer-in-postauto-uznach",
         "it": "autista-postauto-postauto-ag-uznach",
         "en": "postauto-fahrer-in-postauto-uznach",
+        "de": "postauto-fahrer-in-postauto-uznach",
         "fr": "postauto-fahrer-in-postauto-uznach"
       },
       "company": "PostAuto AG",
@@ -1157,16 +1153,16 @@
       "companyDomain": "postauto.ch",
       "title": "PostAuto-Fahrer:in",
       "titleByLocale": {
-        "de": "PostAuto-Fahrer:in",
         "it": "Autista PostAuto",
         "en": "PostAuto Driver",
+        "de": "PostAuto-Fahrer:in",
         "fr": "Conducteur·rice de PostAuto"
       },
       "description": "Hast du Freude am persönlichen Kundenkontakt und suchst eine Aufgabe, bei der du eigenständig unterwegs bist? Bringst du eine Qualifikation zum Busfahren mit? Dann suchen wir genau dich, denn mit dir am Steuer kommen unsere Fahrgäste pünktlich und sicher ans Ziel.\n\nDas kannst du bewirken\n\n- Auf unseren abwechslungsreichen regionalen Linien bringst du unsere Fahrgäste von Montag bis Sonntag an ihr Ziel.\n\n- Du bist Gastgeber:in in unseren Postautos und berätst unsere Kundschaft in Tarif- und Fahrplanfragen.\n\n- Der tägliche Kontakt mit deinen Fahrgästen bereichert deinen Alltag mit spannenden Begegnungen und du schaffst positive Erlebnisse für unsere Kundschaft.\n\n- Als Fahrer:in bewegst du weit mehr als nur dein Fahrzeug auf der Strasse. Im direkten Kundenkontakt erlebst du jeden Tag neue und abwechslungsreiche Situationen.\n\n- Du verkaufst Billette und unterstützt unsere Fahrgäste bei Tarif- und Fahrplanfragen.\n\nDas bringst du mit\n\n- Du verfügst über Fahrpraxis im Personentransport und geniesst die Abwechslung, die unregelmässige Arbeitszeiten (inkl. Sonn- und Feiertage) mit sich bringen.\n\n- Für diese Stelle benötigst du einen Führerausweis der Kategorie D und einen gültigen Fahrerqualifizierungsnachweis.\n\n- Zuverlässigkeit und Freude am täglichen Kundenkontakt gehören zu deinen Stärken.\n\n- Du verfügst über gute Deutschkenntnisse und bist versiert im Umgang mit digitalen Geräten.",
       "descriptionByLocale": {
-        "de": "Hast du Freude am persönlichen Kundenkontakt und suchst eine Aufgabe, bei der du eigenständig unterwegs bist? Bringst du eine Qualifikation zum Busfahren mit? Dann suchen wir genau dich, denn mit dir am Steuer kommen unsere Fahrgäste pünktlich und sicher ans Ziel.\n\nDas kannst du bewirken\n\n- Auf unseren abwechslungsreichen regionalen Linien bringst du unsere Fahrgäste von Montag bis Sonntag an ihr Ziel.\n\n- Du bist Gastgeber:in in unseren Postautos und berätst unsere Kundschaft in Tarif- und Fahrplanfragen.\n\n- Der tägliche Kontakt mit deinen Fahrgästen bereichert deinen Alltag mit spannenden Begegnungen und du schaffst positive Erlebnisse für unsere Kundschaft.\n\n- Als Fahrer:in bewegst du weit mehr als nur dein Fahrzeug auf der Strasse. Im direkten Kundenkontakt erlebst du jeden Tag neue und abwechslungsreiche Situationen.\n\n- Du verkaufst Billette und unterstützt unsere Fahrgäste bei Tarif- und Fahrplanfragen.\n\nDas bringst du mit\n\n- Du verfügst über Fahrpraxis im Personentransport und geniesst die Abwechslung, die unregelmässige Arbeitszeiten (inkl. Sonn- und Feiertage) mit sich bringen.\n\n- Für diese Stelle benötigst du einen Führerausweis der Kategorie D und einen gültigen Fahrerqualifizierungsnachweis.\n\n- Zuverlässigkeit und Freude am täglichen Kundenkontakt gehören zu deinen Stärken.\n\n- Du verfügst über gute Deutschkenntnisse und bist versiert im Umgang mit digitalen Geräten.",
         "it": "Ti piace il contatto personale del cliente e stai cercando un compito in cui sei indipendente sulla strada? Porti una qualifica per la guida degli autobus? Allora stiamo cercando esattamente voi, perché con voi al volante i nostri passeggeri arrivano in tempo e in modo sicuro alla loro destinazione.\n\nPuoi farlo.\n\n- Nelle nostre varie linee regionali porti i nostri passeggeri a destinazione da lunedì a domenica.\n\n- Lei è l'ospite: nei nostri autobus postali e consiglia i nostri clienti su questioni tariffarie e orari.\n\n- Il contatto quotidiano con i vostri passeggeri arricchisce la vostra vita quotidiana con incontri emozionanti e crei esperienze positive per i nostri clienti.\n\n- Come autista: ti muovi molto di più del tuo veicolo sulla strada. In contatto diretto con il cliente, si verificano situazioni nuove e varie ogni giorno.\n\n- Si vendono biglietti e supportano i nostri passeggeri con problemi tariffari e orari.\n\nLo porti con te.\n\n- Hai la pratica di guida nel trasporto passeggeri e godere della varietà che ore di lavoro irregolari (comprese le domeniche e festivi) portare con loro.\n\n- Per questo lavoro, è necessario una licenza del driver di categoria D e un certificato di qualifica del conducente valido.\n\n- Affidabilità e godimento del contatto quotidiano del cliente sono tra i vostri punti di forza.\n\n- Hai una buona conoscenza del tedesco e sono ben versi nell'uso di dispositivi digitali.",
         "en": "Do you enjoy personal customer contact and are looking for a task where you are independently on the road? Do you bring a qualification for bus driving? Then we are looking for exactly you, because with you at the wheel our passengers arrive on time and safely to their destination.\n\nYou can do that.\n\n- On our varied regional lines you bring our passengers to their destination from Monday to Sunday.\n\n- You are the host: in our post buses and advise our customers on tariff and timetable issues.\n\n- The daily contact with your passengers enriches your everyday life with exciting encounters and you create positive experiences for our customers.\n\n- As a driver: you move much more than just your vehicle on the road. In direct customer contact, you experience new and varied situations every day.\n\n- You sell tickets and support our passengers with tariff and timetable issues.\n\nYou bring that with you\n\n- You have driving practice in passenger transport and enjoy the variety that irregular working hours (including Sundays and public holidays) bring with them.\n\n- For this job, you need a category D driver’s license and a valid driver qualification certificate.\n\n- Reliability and enjoyment of daily customer contact are among your strengths.\n\n- You have a good knowledge of German and are well versed in using digital devices.",
+        "de": "Hast du Freude am persönlichen Kundenkontakt und suchst eine Aufgabe, bei der du eigenständig unterwegs bist? Bringst du eine Qualifikation zum Busfahren mit? Dann suchen wir genau dich, denn mit dir am Steuer kommen unsere Fahrgäste pünktlich und sicher ans Ziel.\n\nDas kannst du bewirken\n\n- Auf unseren abwechslungsreichen regionalen Linien bringst du unsere Fahrgäste von Montag bis Sonntag an ihr Ziel.\n\n- Du bist Gastgeber:in in unseren Postautos und berätst unsere Kundschaft in Tarif- und Fahrplanfragen.\n\n- Der tägliche Kontakt mit deinen Fahrgästen bereichert deinen Alltag mit spannenden Begegnungen und du schaffst positive Erlebnisse für unsere Kundschaft.\n\n- Als Fahrer:in bewegst du weit mehr als nur dein Fahrzeug auf der Strasse. Im direkten Kundenkontakt erlebst du jeden Tag neue und abwechslungsreiche Situationen.\n\n- Du verkaufst Billette und unterstützt unsere Fahrgäste bei Tarif- und Fahrplanfragen.\n\nDas bringst du mit\n\n- Du verfügst über Fahrpraxis im Personentransport und geniesst die Abwechslung, die unregelmässige Arbeitszeiten (inkl. Sonn- und Feiertage) mit sich bringen.\n\n- Für diese Stelle benötigst du einen Führerausweis der Kategorie D und einen gültigen Fahrerqualifizierungsnachweis.\n\n- Zuverlässigkeit und Freude am täglichen Kundenkontakt gehören zu deinen Stärken.\n\n- Du verfügst über gute Deutschkenntnisse und bist versiert im Umgang mit digitalen Geräten.",
         "fr": "Vous aimez les contacts personnels avec les clients et êtes à la recherche d'une tâche où vous êtes indépendant sur la route? Apportez-vous une qualification pour la conduite en autobus ? Ensuite, nous recherchons exactement vous, car avec vous au volant nos passagers arrivent à temps et en toute sécurité à leur destination.\n\nTu peux le faire.\n\n- Sur nos lignes régionales variées, vous amènez nos passagers à destination du lundi au dimanche.\n\n- Vous êtes l'hôte: dans nos bus postaux et conseillez nos clients sur les questions de tarif et d'horaire.\n\n- Le contact quotidien avec vos passagers enrichit votre vie quotidienne de rencontres passionnantes et vous créez des expériences positives pour nos clients.\n\n- En tant que conducteur, vous déplacez beaucoup plus que votre véhicule sur la route. En contact direct avec le client, vous ressentez des situations nouvelles et variées chaque jour.\n\n- Vous vendez des billets et soutenez nos passagers avec des questions de tarif et de calendrier.\n\nApporte ça avec toi.\n\n- Vous pratiquez la conduite dans le transport de voyageurs et profitez de la variété que les horaires irréguliers (y compris le dimanche et les jours fériés) apportent avec eux.\n\n- Pour ce travail, vous avez besoin d'un permis de conduire de catégorie D et d'un certificat de qualification valide.\n\n- La fiabilité et la jouissance du contact quotidien avec le client sont parmi vos points forts.\n\n- Vous avez une bonne connaissance de l'allemand et vous connaissez bien l'utilisation des appareils numériques."
       },
       "location": "Uznach",
@@ -1174,7 +1170,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75404-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:24:33.133Z",
+      "crawledAt": "2026-12-03T09:39:09.573Z",
       "addressLocality": "Uznach",
       "addressRegion": "SG",
       "streetAddress": "Uznach",
@@ -1196,9 +1192,20 @@
       "applyUrl": "https://job.post.ch/default/job/PostAuto-Fahrerin/75404-de_DE",
       "jobReqId": "75404",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "postauto-fahrer-in-postauto-uznach",
+        "postauto-driver-postauto-ag-uznach"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "postauto-fahrer-in-postauto-uznach"
+        ],
+        "en": [
+          "postauto-driver-postauto-ag-uznach"
+        ]
       },
+      "firstSeenAt": "2026-10-20T21:42:44.924Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -1213,16 +1220,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-10-20T21:42:44.924Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "postauto-fahrer-in-postauto-uznach"
-        ]
-      },
-      "previousSlugs": [
-        "postauto-fahrer-in-postauto-uznach"
-      ]
+      "validThroughSource": "source"
     },
     {
       "id": "postauto-96f8a42aad22",
@@ -1308,7 +1306,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "postauto-a5b0be4bb5ea",
@@ -1418,7 +1416,7 @@
           "conseiller-conseillere-a-la-clientele-transports-publics-sion-postauto-ag-sion-5ea30b96": "VS"
         }
       },
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "postauto-c9dfc5cd0bb6",
@@ -1506,7 +1504,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "postauto-b7094063a992",
@@ -1592,7 +1590,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "postauto-3fd5df3f5448",
@@ -1678,7 +1676,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
