@@ -1,0 +1,24 @@
+{
+  "companyKey": "axelcare-ch",
+  "companyName": "AxelCare SA",
+  "companyHost": "axelcare.ch",
+  "verifiedEmployerDomain": "axelcare.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://axelcare.ch/carrieres/"
+  ],
+  "detailTemplate": "/carrieres/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Une ou Un Spécialiste Patients Nutrition Orale 100%",
+    "Une ou Un ASSC Thérapies Respiratoires et Nutrition entérale 80-100 %"
+  ],
+  "canton": "AG",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-03T05:42:27.235Z",
+  "candidateKey": "axelcare@bevaix"
+}
