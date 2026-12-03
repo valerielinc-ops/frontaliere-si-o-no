@@ -1511,6 +1511,30 @@ describe('fill extension: other portals', () => {
     expect({ ok, pressed, fileName: input.files?.[0]?.name }).toEqual({ ok: true, pressed: ['upload'], fileName: 'CV.pdf' });
   });
 
+  it('uploads the CV and portfolio when the native label points at Workable SVG fallback text', async () => {
+    const { F, document, window } = page(`<form>
+      <label for="cv"><svg><desc>SVGs not supported by this browser.</desc></svg></label>
+      <input id="cv" type="file" aria-label="Resume" required>
+      <svg><desc id="upload-icon">SVGs not supported by this browser.</desc></svg>
+      <input id="portfolio" type="file" aria-labelledby="upload-icon" aria-label="Portfolio" required>
+    </form>`, 'https://apply.workable.com/acme/j/example/apply/');
+    nativeFieldReading(window);
+    const docsKit = { ...kit, documents: { cv: { url: 'cv', fileName: 'CV.pdf' },
+      extra: [{ slot: 'extra_1', label: 'Portfolio', keywords: ['portfolio'] }] } };
+    (window as any).DataTransfer = class { files: File[] = []; items = { add: (file: File) => this.files.push(file) }; };
+    for (const [id, slot, fileName] of [['cv', 'cv', 'CV.pdf'], ['portfolio', 'extra_1', 'Portfolio.pdf']]) {
+      const input = document.getElementById(id) as HTMLInputElement;
+      Object.defineProperty(input, 'files', { value: null, writable: true });
+      const entry = F.collect(document).find((item: any) => item.element === input);
+      const answer = F.answerFor(entry, docsKit);
+      expect(entry.label).toBe(id === 'cv' ? 'Resume' : 'Portfolio');
+      expect(answer).toEqual({ document: slot });
+      const file = new window.File(['%PDF-1.4'], fileName, { type: 'application/pdf' });
+      expect(await F.fillEntry(entry, answer, { getFiles: async () => [file] })).toBe(true);
+      expect(input.files?.[0]?.name).toBe(fileName);
+    }
+  });
+
   // Rolex 2026-10-02: the posting asks for school reports and aptitude test results besides the CV.
   it('attaches the requested documents to their own fields, and all of them to a generic attachments field', async () => {
     const { F, document, window } = page(`<form>
