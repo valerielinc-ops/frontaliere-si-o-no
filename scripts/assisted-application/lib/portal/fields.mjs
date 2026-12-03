@@ -1617,13 +1617,13 @@ function nativeQuestionText(value, counter = null) {
     if (/^(?:zip(?: code)?|post\s*code|postal code|cap|code postal|plz|npa)$/i.test(caption)) return 'postalCode';
     return '';
   };
-  const unrelatedAddress = /\b(?:emergency|billing|shipping|delivery|reference|referee|employer|company|guardian|corrispondenza|fatturazione|emergenza|datore|azienda|referenze|facturation|employeur|arbeitgeber|notfall|rechnung)\b/i;
+  const unrelatedAddress = /\b(?:emergency|billing|shipping|delivery|references?|referees?|employer|company|guardian|corrispondenza|fatturazione|emergenza|datore|azienda|referenze|facturation|employeur|arbeitgeber|notfall|rechnung)\b/i;
   for (const [formIndex] of forms.entries()) {
     const group = fields.filter(field => field.form === formIndex);
     if (!['given', 'family', 'email'].every(kind =>
       group.filter(field => pinpointIdentityField(field, kind)).length === 1)) continue;
     if (!group.some(field => field.kind === 'file'
-      && /\b(?:cv|resume|résumé|curriculum|lebenslauf)\b/i.test(field.label || ''))) continue;
+      && /\b(?:cv|resume|curriculum|lebenslauf)\b/i.test(normalizeInstructionText(field.label)))) continue;
     const address = group.map((field, index) => ({ field, index, role: addressRole(field) })).filter(item => item.role);
     if (!['street', 'city', 'postalCode'].every(role => address.filter(item => item.role === role).length === 1)) continue;
     if (address.filter(item => item.role === 'house').length > 1 || address.at(-1).index - address[0].index > 6) continue;
@@ -1633,7 +1633,8 @@ function nativeQuestionText(value, counter = null) {
     if (address.some(({ field }) => {
       const contract = field.addressContext;
       return !contract || contract.unknown || (contract.owners || []).length > 0
-        || unrelatedAddress.test([field.label, field.name, field.section, field.sectionGroup, contract.section, field.autocomplete].join(' '));
+        || unrelatedAddress.test(normalizeInstructionText(
+          [field.label, field.name, field.section, field.sectionGroup, contract.section, field.autocomplete].join(' ')));
     })) continue;
     for (const { field } of address) {
       if (field.required) field.addressContext = { ...field.addressContext, owners: ['Personal information'] };

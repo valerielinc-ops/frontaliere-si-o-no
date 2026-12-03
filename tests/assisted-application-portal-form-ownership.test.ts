@@ -66,13 +66,15 @@ it('recognizes one applicant address block across native forms without a vendor 
   const address = (prefix: string) => input(prefix + 'a', 'Address') + input(prefix + 'c', 'City') + input(prefix + 'z', 'ZIP Code');
   for (const [html, expected] of [
     [`<form>${contact}${address('own')}</form>`, true],
+    [`<form>${contact.replace('>CV<', '>Votre résumé<')}${address('own')}</form>`, true],
+    [`<form>${contact}<fieldset><legend>Références</legend>${address('ref')}</fieldset></form>`, false],
     [`<form>${contact}</form><form>${address('separate')}</form>`, false],
     [`<form>${contact}<fieldset><legend>Previous employer</legend>${address('work')}</fieldset></form>`, false],
     [`<form>${contact}${address('first')}${address('second')}</form>`, false],
   ] as const) {
     const { fields } = snapshot(html);
     const controls = fields.filter((field: { label: string }) => /^(Address|City|ZIP Code)$/.test(field.label));
-    if (expected) expect(controls).toHaveLength(3);
+    expect(controls).toHaveLength(html.includes('id="seconda"') ? 6 : 3);
     expect(controls.map((field: { addressContext?: { owners?: string[] } }) =>
       field.addressContext?.owners?.includes('Personal information') ?? false)).toEqual(controls.map(() => expected));
   }
