@@ -5566,7 +5566,7 @@
     }
   },
   {
-    "slug": "assistente-amministrativo-ve-epfl-sion",
+    "slug": "assistente-amministrativo-ve-epfl-sion-409b5603",
     "title": "Assistant.e Administratif.ve au Service de Promotion des Sciences Valais (40%)",
     "titleByLocale": {
       "it": "Assistente amministrativo.ve presso il Servizio di Promozione della Scienza del Vallese (40%)",
@@ -5586,30 +5586,29 @@
     },
     "slugByLocale": {
       "fr": "assistant-e-administratif-ve-epfl-sion-fd3d00dd",
-      "it": "assistente-amministrativo-ve-epfl-sion",
+      "it": "assistente-amministrativo-ve-epfl-sion-409b5603",
       "en": "administrative-assistant-ve-epfl-sion",
       "de": "assistent-e-administratif-ve-epfl-sion"
     },
     "sector": "education",
     "expiredAt": "2026-10-22T09:33:03.508Z",
     "previousSlugs": [
-      "assistant-e-administratif-ve-au-service-de-promotion-des-sciences-valais-40-epfl-sion",
-      "assistant-e-administratif-ve-epfl-sion"
+      "assistant-e-administratif-ve-au-service-de-promotion-des-sciences-valais-40-epfl-sion"
     ],
     "previousSlugsByLocale": {
       "it": [
         "assistant-e-administratif-ve-au-service-de-promotion-des-sciences-valais-40-epfl-sion",
-        "assistant-e-administratif-ve-epfl-sion-fd3d00dd",
-        "assistant-e-administratif-ve-epfl-sion"
+        "assistant-e-administratif-ve-epfl-sion-fd3d00dd"
       ],
       "fr": [
-        "assistant-e-administratif-ve-au-service-de-promotion-des-sciences-valais-40-epfl-sion"
+        "assistant-e-administratif-ve-au-service-de-promotion-des-sciences-valais-40-epfl-sion",
+        "assistant-e-administratif-ve-epfl-sion-fd3d00dd"
       ],
       "en": [
-        "assistant-e-administratif-ve-epfl-sion"
+        "assistant-e-administratif-ve-epfl-sion-fd3d00dd"
       ],
       "de": [
-        "assistant-e-administratif-ve-epfl-sion"
+        "assistant-e-administratif-ve-epfl-sion-fd3d00dd"
       ]
     },
     "postalCode": "1950",
@@ -5635,17 +5634,18 @@
     "previousSlugCantonByLocale": {
       "it": {
         "assistant-e-administratif-ve-au-service-de-promotion-des-sciences-valais-40-epfl-sion": "VS",
-        "assistant-e-administratif-ve-epfl-sion-fd3d00dd": "VS"
+        "assistant-e-administratif-ve-epfl-sion-fd3d00dd": "VS",
+        "assistente-amministrativo-ve-epfl-sion-409b5603": "VS"
       },
       "fr": {
         "assistant-e-administratif-ve-au-service-de-promotion-des-sciences-valais-40-epfl-sion": "VS",
         "assistant-e-administratif-ve-epfl-sion-fd3d00dd": "VS"
       },
       "en": {
-        "assistant-e-administratif-ve-epfl-sion": "VS"
+        "assistant-e-administratif-ve-epfl-sion-fd3d00dd": "VS"
       },
       "de": {
-        "assistant-e-administratif-ve-epfl-sion": "VS"
+        "assistant-e-administratif-ve-epfl-sion-fd3d00dd": "VS"
       }
     }
   },
@@ -9943,7 +9943,7 @@
     },
     "slugByLocale": {
       "it": "esperienza-partner-laurea-medica-dei-dipendenti-epfl-lausanne",
-      "en": "partner-experience-employee-doctoral-degree-epfl-lausanne",
+      "en": "partner-experience-employee-doctoral-degree-epfl-lausanne-2d0df0a3",
       "de": "partner-experience-mitarbeiter-promotion-epfl-lausanne",
       "fr": "partenaire-experience-employe-es-doctorant-es-epfl-lausanne"
     },
@@ -9954,7 +9954,8 @@
       "esperienza-dei-partner-epfl-lausanne",
       "partinaire-experience-employe-es-epfl-lausanne",
       "partinaire-experience-employe-epfl-lausanne",
-      "partenaire-experience-employe-es-epfl-lausanne"
+      "partenaire-experience-employe-es-epfl-lausanne",
+      "partner-experience-employee-doctoral-degree-epfl-lausanne"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9967,7 +9968,8 @@
       "en": [
         "partenaire-experience-employe-es-doctorant-es-epfl-lausanne",
         "partinaire-experience-employe-es-epfl-lausanne",
-        "partenaire-experience-employe-es-epfl-lausanne"
+        "partenaire-experience-employe-es-epfl-lausanne",
+        "partner-experience-employee-doctoral-degree-epfl-lausanne"
       ],
       "de": [
         "partenaire-experience-employe-es-doctorant-es-epfl-lausanne",
@@ -10008,7 +10010,8 @@
       "en": {
         "partenaire-experience-employe-es-doctorant-es-epfl-lausanne": "VD",
         "partinaire-experience-employe-es-epfl-lausanne": "VD",
-        "partenaire-experience-employe-es-epfl-lausanne": "VD"
+        "partenaire-experience-employe-es-epfl-lausanne": "VD",
+        "partner-experience-employee-doctoral-degree-epfl-lausanne-2d0df0a3": "VD"
       },
       "de": {
         "partenaire-experience-employe-es-doctorant-es-epfl-lausanne": "VD",
