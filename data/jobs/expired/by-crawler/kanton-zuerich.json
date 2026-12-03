@@ -878,15 +878,17 @@
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2026-11-28T09:44:19.089Z",
     "previousSlugs": [
-      "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf",
       "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-8a8684ba",
       "milieutherapeut-in-befristet-kanton-zuerich-regensdorf",
-      "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf"
+      "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf",
+      "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf",
+      "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf-63e687d3"
     ],
     "previousSlugsByLocale": {
       "it": [
         "milieutherapeut-in-befristet-kanton-zuerich-regensdorf-b330ad09",
-        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-8a8684ba"
+        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-8a8684ba",
+        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf"
       ],
       "en": [
         "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf",
@@ -894,12 +896,14 @@
         "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf"
       ],
       "de": [
-        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf",
-        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf"
+        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf-63e687d3",
+        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf",
+        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf"
       ],
       "fr": [
         "milieutherapeut-in-befristet-kanton-zuerich-regensdorf",
-        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf"
+        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf",
+        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -915,8 +919,8 @@
       },
       "de": {
         "milieutherapeut-in-befristet-kanton-zuerich-regensdorf-b330ad09": "ZH",
-        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf": "ZH",
-        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf": "ZH"
+        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf": "ZH",
+        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf-63e687d3": "ZH"
       },
       "fr": {
         "therapeute-en-milieu-de-vie-duree-limitee-kantonale-verwaltung-zurich-regensdorf-2ef524d4": "ZH",
@@ -1039,8 +1043,8 @@
       "surnumeraire-cdd-kantonale-verwaltung-zurich-regensdorf",
       "springer-in-befristet-kanton-zuerich-regensdorf",
       "springer-springer-temporaire-kantonale-verwaltung-zurich-regensdorf-4717f1",
-      "springer-temporaneo-kantonale-verwaltung-zurich-regensdorf",
-      "springer-temporaneo-kantonale-verwaltung-zurich-regensdorf-5dd6d10b"
+      "springer-temporaneo-kantonale-verwaltung-zurich-regensdorf-5dd6d10b",
+      "springer-temporaneo-kantonale-verwaltung-zurich-regensdorf"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -11634,15 +11638,17 @@
     },
     "slugByLocale": {
       "it": "tirocinante-in-ambito-giuridico-kantonale-verwaltung-zurich-zurich",
-      "en": "legal-intern-kantonale-verwaltung-zurich-zurich",
+      "en": "legal-intern-kantonale-verwaltung-zurich-zurich-bc5e4200",
       "de": "juristische-r-praktikant-in-kanton-zuerich-zurich-babbd7f8",
-      "fr": "stagiaire-juridique-kantonale-verwaltung-zurich-zurich"
+      "fr": "stagiaire-juridique-kantonale-verwaltung-zurich-zurich-e8e55fa4"
     },
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2026-11-08T09:38:37.985Z",
     "previousSlugs": [
       "juristische-r-praktikant-in-kantonale-verwaltung-zurich-zurich",
-      "juristische-r-praktikant-in-kanton-zuerich-zurich"
+      "juristische-r-praktikant-in-kanton-zuerich-zurich",
+      "legal-intern-kantonale-verwaltung-zurich-zurich",
+      "stagiaire-juridique-kantonale-verwaltung-zurich-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -11651,7 +11657,8 @@
       ],
       "en": [
         "juristische-r-praktikant-in-kanton-zuerich-zurich-babbd7f8",
-        "juristische-r-praktikant-in-kanton-zuerich-zurich"
+        "juristische-r-praktikant-in-kanton-zuerich-zurich",
+        "legal-intern-kantonale-verwaltung-zurich-zurich"
       ],
       "de": [
         "juristische-r-praktikant-in-kantonale-verwaltung-zurich-zurich",
@@ -11659,7 +11666,8 @@
       ],
       "fr": [
         "juristische-r-praktikant-in-kanton-zuerich-zurich-babbd7f8",
-        "juristische-r-praktikant-in-kanton-zuerich-zurich"
+        "juristische-r-praktikant-in-kanton-zuerich-zurich",
+        "stagiaire-juridique-kantonale-verwaltung-zurich-zurich"
       ]
     },
     "postalCode": "8001",
@@ -11676,14 +11684,16 @@
         "juristische-r-praktikant-in-kanton-zuerich-zurich-babbd7f8": "ZH"
       },
       "en": {
-        "juristische-r-praktikant-in-kanton-zuerich-zurich-babbd7f8": "ZH"
+        "juristische-r-praktikant-in-kanton-zuerich-zurich-babbd7f8": "ZH",
+        "legal-intern-kantonale-verwaltung-zurich-zurich-bc5e4200": "ZH"
       },
       "de": {
         "juristische-r-praktikant-in-kantonale-verwaltung-zurich-zurich": "ZH",
         "juristische-r-praktikant-in-kanton-zuerich-zurich-babbd7f8": "ZH"
       },
       "fr": {
-        "juristische-r-praktikant-in-kanton-zuerich-zurich-babbd7f8": "ZH"
+        "juristische-r-praktikant-in-kanton-zuerich-zurich-babbd7f8": "ZH",
+        "stagiaire-juridique-kantonale-verwaltung-zurich-zurich-e8e55fa4": "ZH"
       }
     }
   },
@@ -14985,7 +14995,11 @@
     "expiredAt": "2026-10-29T21:38:06.980Z",
     "previousSlugs": [
       "hauswart-in-kanton-zuerich-winterthur-wulflingen-354d479e",
-      "custode-kantonale-verwaltung-zurich-winterthur-wulflingen-f7f8f074"
+      "custode-kantonale-verwaltung-zurich-winterthur-wulflingen-f7f8f074",
+      "caretaker-kantonale-verwaltung-zurich-winterthur-wulflingen",
+      "concierge-e-kantonale-verwaltung-zurich-winterthur-wulflingen",
+      "hauswart-in-kanton-zuerich-winterthur-wulflingen",
+      "custode-kantonale-verwaltung-zurich-winterthur-wulflingen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -15822,7 +15836,6 @@
       "milieutherapeut-in-befristet-kanton-zuerich-regensdorf-18bef2b5",
       "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-7bb1b6d1",
       "environmental-therapist-temporary-kantonale-verwaltung-zurich-regensdorf",
-      "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf",
       "therapeute-en-milieu-de-vie-duree-limitee-kantonale-verwaltung-zurich-regensdorf",
       "milieutherapeut-in-befristet-kanton-zuerich-regensdorf",
       "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf"
@@ -15832,7 +15845,6 @@
         "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf-3806bc0e",
         "milieutherapeut-in-befristet-kanton-zuerich-regensdorf-18bef2b5",
         "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-7bb1b6d1",
-        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf",
         "therapeute-en-milieu-de-vie-duree-limitee-kantonale-verwaltung-zurich-regensdorf",
         "milieutherapeut-in-befristet-kanton-zuerich-regensdorf",
         "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf"
@@ -15843,7 +15855,6 @@
       ],
       "fr": [
         "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf-3806bc0e",
-        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf",
         "therapeute-en-milieu-de-vie-duree-limitee-kantonale-verwaltung-zurich-regensdorf-1efd4252",
         "therapeute-en-milieu-de-vie-duree-limitee-kantonale-verwaltung-zurich-regensdorf"
       ],
@@ -15862,9 +15873,9 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf": "ZH",
         "milieutherapeut-in-befristet-kanton-zuerich-regensdorf-18bef2b5": "ZH",
-        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-7bb1b6d1": "ZH"
+        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-7bb1b6d1": "ZH",
+        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf-3806bc0e": "ZH"
       },
       "en": {
         "environmental-therapist-temporary-kantonale-verwaltung-zurich-regensdorf": "ZH",
@@ -15878,10 +15889,10 @@
         "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-7bb1b6d1": "ZH"
       },
       "fr": {
-        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf": "ZH",
         "therapeute-en-milieu-de-vie-duree-limitee-kantonale-verwaltung-zurich-regensdorf-1efd4252": "ZH",
         "milieutherapeut-in-befristet-kanton-zuerich-regensdorf-18bef2b5": "ZH",
-        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-7bb1b6d1": "ZH"
+        "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf-7bb1b6d1": "ZH",
+        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf-3806bc0e": "ZH"
       }
     }
   },
