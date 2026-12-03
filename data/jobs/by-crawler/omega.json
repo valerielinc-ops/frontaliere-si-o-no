@@ -1,7 +1,7 @@
 {
   "crawlerKey": "omega",
-  "assembledAt": "2026-12-02T16:08:29.220Z",
-  "runId": "46909214464",
+  "assembledAt": "2026-12-03T10:01:31.306Z",
+  "runId": "47075184420",
   "jobs": [
     {
       "id": "omega-34191",
@@ -34,7 +34,7 @@
       "url": "https://www.swatchgroup.com/fr/job/34191",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T16:08:23.572Z",
+      "crawledAt": "2026-12-03T10:01:26.993Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -96,7 +96,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T16:08:23.572Z",
+      "validThrough": "2027-02-12T10:01:26.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -130,7 +130,7 @@
       "url": "https://www.swatchgroup.com/de/job/34231",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T16:06:52.950Z",
+      "crawledAt": "2026-12-03T09:59:55.806Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -192,7 +192,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T16:06:52.950Z",
+      "validThrough": "2027-02-14T09:59:55.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +226,7 @@
       "url": "https://www.swatchgroup.com/de/job/34226",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T16:05:21.837Z",
+      "crawledAt": "2026-12-03T09:58:26.304Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -311,7 +311,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T16:05:21.837Z",
+      "validThrough": "2027-02-14T09:58:26.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -345,7 +345,7 @@
       "url": "https://www.swatchgroup.com/fr/job/34386",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T16:03:51.839Z",
+      "crawledAt": "2026-12-03T09:56:55.898Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -422,7 +422,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T16:03:51.839Z",
+      "validThrough": "2027-02-17T09:56:55.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -456,7 +456,7 @@
       "url": "https://www.swatchgroup.com/fr/job/34846",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T16:02:22.037Z",
+      "crawledAt": "2026-12-03T09:55:25.236Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -525,7 +525,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T16:02:22.037Z",
+      "validThrough": "2027-02-25T09:55:25.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -559,7 +559,7 @@
       "url": "https://www.swatchgroup.com/de/job/34856",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T16:00:51.064Z",
+      "crawledAt": "2026-12-03T09:53:50.383Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -620,7 +620,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T16:00:51.064Z",
+      "validThrough": "2027-02-25T09:53:50.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -825,7 +825,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T22:17:21.443Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "omega-33741",
@@ -943,7 +943,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T22:15:51.102Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "omega-34261",
@@ -1037,7 +1037,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T22:09:50.731Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }

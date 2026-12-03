@@ -1,10 +1,10 @@
 {
   "key": "ricola",
   "label": "Ricola",
-  "generatedAt": "2026-12-02T15:29:12.448Z",
+  "generatedAt": "2026-12-03T09:28:02.749Z",
   "total": 3,
   "discovered": null,
-  "parsed": 3,
+  "parsed": 2,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 5974,
-  "avgDurationMs": 5974,
+  "durationMs": 5723,
+  "avgDurationMs": 5723,
   "durationHistory": [
-    5974
+    5723
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://career.ricola.com/Vacancies/1062/Description/2",
       "source": "Ricola Dedicated Parser (Umantis listing tenant 2747)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T15:28:55.311Z",
+      "crawledAt": "2026-12-03T09:27:46.652Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "streetAddress": "Baselstrasse 31",
@@ -61,7 +61,7 @@
       "salaryMax": 103600,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-01T15:28:55.311Z",
+      "validThrough": "2027-01-02T09:27:46.652Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 89,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://career.ricola.com/Vacancies/1065/Description/2",
       "source": "Ricola Dedicated Parser (Umantis listing tenant 2747)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T15:28:54.906Z",
+      "crawledAt": "2026-12-03T09:27:46.229Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "streetAddress": "Baselstrasse 31",
@@ -107,7 +107,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T15:28:54.906Z",
+      "validThrough": "2027-01-06T09:27:46.229Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -155,6 +155,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T15:28:54.544Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -164,5 +165,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }
