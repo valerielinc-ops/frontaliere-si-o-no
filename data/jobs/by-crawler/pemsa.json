@@ -240,9 +240,9 @@
       },
       "slugByLocale": {
         "it": "aiuto-carpentiere-pemsa-payerne",
-        "en": "aiuto-carpentiere-pemsa-payerne",
-        "de": "aiuto-carpentiere-pemsa-payerne",
-        "fr": "aiuto-carpentiere-pemsa-payerne"
+        "en": "carpentry-aid-pemsa-payerne",
+        "de": "schreinereibeihilfe-pemsa-payerne",
+        "fr": "aides-a-la-menuiserie-pemsa-payerne"
       },
       "id": "pemsa-9ecc777e19f3",
       "salaryMin": 74500,
@@ -265,7 +265,21 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:32:43.186Z"
+      "firstSeenAt": "2026-12-03T09:32:43.186Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "aiuto-carpentiere-pemsa-payerne"
+        ],
+        "de": [
+          "aiuto-carpentiere-pemsa-payerne"
+        ],
+        "fr": [
+          "aiuto-carpentiere-pemsa-payerne"
+        ]
+      },
+      "previousSlugs": [
+        "aiuto-carpentiere-pemsa-payerne"
+      ]
     },
     {
       "title": "Carpentiere del legno",
@@ -306,9 +320,9 @@
       },
       "slugByLocale": {
         "it": "carpentiere-del-legno-pemsa-payerne",
-        "en": "carpentiere-del-legno-pemsa-payerne",
-        "de": "carpentiere-del-legno-pemsa-payerne",
-        "fr": "carpentiere-del-legno-pemsa-payerne"
+        "en": "wooden-carpenters-pemsa-payerne",
+        "de": "holztischler-pemsa-payerne",
+        "fr": "charpentiers-en-bois-pemsa-payerne"
       },
       "id": "pemsa-976849b56b86",
       "salaryMin": 74500,
@@ -331,7 +345,21 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:32:43.186Z"
+      "firstSeenAt": "2026-12-03T09:32:43.186Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "carpentiere-del-legno-pemsa-payerne"
+        ],
+        "de": [
+          "carpentiere-del-legno-pemsa-payerne"
+        ],
+        "fr": [
+          "carpentiere-del-legno-pemsa-payerne"
+        ]
+      },
+      "previousSlugs": [
+        "carpentiere-del-legno-pemsa-payerne"
+      ]
     },
     {
       "title": "Installatore di impianti di riscaldamento AFC (m/f/d)",
@@ -372,9 +400,9 @@
       },
       "slugByLocale": {
         "it": "installatore-di-impianti-di-riscaldamento-afc-m-f-d-pemsa-aesch-bl",
-        "en": "installatore-di-impianti-di-riscaldamento-afc-m-f-d-pemsa-aesch-bl",
-        "de": "installatore-di-impianti-di-riscaldamento-afc-m-f-d-pemsa-aesch-bl",
-        "fr": "installatore-di-impianti-di-riscaldamento-afc-m-f-d-pemsa-aesch-bl"
+        "en": "afc-m-f-d-heating-system-installer-pemsa-aesch-bl",
+        "de": "afc-m-w-d-heizsysteminstallateur-pemsa-aesch-bl",
+        "fr": "installation-du-systeme-de-chauffage-afc-h-f-d-pemsa-aesch-bl"
       },
       "id": "pemsa-b313dd6b0784",
       "salaryMin": 72500,
@@ -396,7 +424,21 @@
       "streetAddress": "Aesch BL",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:32:43.186Z"
+      "firstSeenAt": "2026-12-03T09:32:43.186Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-di-impianti-di-riscaldamento-afc-m-f-d-pemsa-aesch-bl"
+        ],
+        "de": [
+          "installatore-di-impianti-di-riscaldamento-afc-m-f-d-pemsa-aesch-bl"
+        ],
+        "fr": [
+          "installatore-di-impianti-di-riscaldamento-afc-m-f-d-pemsa-aesch-bl"
+        ]
+      },
+      "previousSlugs": [
+        "installatore-di-impianti-di-riscaldamento-afc-m-f-d-pemsa-aesch-bl"
+      ]
     },
     {
       "title": "Idraulico AFC / AEP (m/f/d)",
@@ -569,9 +611,9 @@
       },
       "slugByLocale": {
         "it": "operatore-operatrice-in-lavanderia-industriale-m-f-d-pemsa-geneve",
-        "en": "operatore-operatrice-in-lavanderia-industriale-m-f-d-pemsa-geneve",
-        "de": "operatore-operatrice-in-lavanderia-industriale-m-f-d-pemsa-geneve",
-        "fr": "operatore-operatrice-in-lavanderia-industriale-m-f-d-pemsa-geneve"
+        "en": "operator-operator-in-industrial-laundry-m-f-d-pemsa-geneve",
+        "de": "betreiber-betreiber-in-der-industriellen-wascherei-m-w-d-pemsa-geneve",
+        "fr": "operateur-operateur-dans-le-linge-industriel-h-f-d-pemsa-geneve"
       },
       "id": "pemsa-a2da460821bb",
       "salaryMin": 74500,
@@ -594,7 +636,21 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:32:43.186Z"
+      "firstSeenAt": "2026-12-03T09:32:43.186Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatore-operatrice-in-lavanderia-industriale-m-f-d-pemsa-geneve"
+        ],
+        "de": [
+          "operatore-operatrice-in-lavanderia-industriale-m-f-d-pemsa-geneve"
+        ],
+        "fr": [
+          "operatore-operatrice-in-lavanderia-industriale-m-f-d-pemsa-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "operatore-operatrice-in-lavanderia-industriale-m-f-d-pemsa-geneve"
+      ]
     },
     {
       "title": "Idraulico impianti Riscaldamento",
@@ -3122,9 +3178,9 @@
       },
       "slugByLocale": {
         "it": "metalcostruttore-pemsa-lugano",
-        "en": "metalcostruttore-pemsa-lugano",
-        "de": "metalcostruttore-pemsa-lugano",
-        "fr": "metalcostruttore-pemsa-lugano"
+        "en": "metal-constructor-pemsa-lugano",
+        "de": "metallkonstruktion-pemsa-lugano",
+        "fr": "constructeur-de-metaux-pemsa-lugano"
       },
       "id": "pemsa-c91317830e2a",
       "salaryMin": 55500,
@@ -3147,7 +3203,21 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:32:43.186Z"
+      "firstSeenAt": "2026-12-03T09:32:43.186Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "metalcostruttore-pemsa-lugano"
+        ],
+        "de": [
+          "metalcostruttore-pemsa-lugano"
+        ],
+        "fr": [
+          "metalcostruttore-pemsa-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "metalcostruttore-pemsa-lugano"
+      ]
     },
     {
       "title": "Metalcostruttore",
@@ -3188,9 +3258,9 @@
       },
       "slugByLocale": {
         "it": "metalcostruttore-pemsa-bellinzona",
-        "en": "metalcostruttore-pemsa-bellinzona",
-        "de": "metalcostruttore-pemsa-bellinzona",
-        "fr": "metalcostruttore-pemsa-bellinzona"
+        "en": "metal-constructor-pemsa-bellinzona",
+        "de": "metallkonstruktion-pemsa-bellinzona",
+        "fr": "constructeur-de-metaux-pemsa-bellinzona"
       },
       "id": "pemsa-653e7fe604f0",
       "salaryMin": 55500,
@@ -3213,7 +3283,21 @@
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-10-12T21:25:20.417Z"
+      "firstSeenAt": "2026-10-12T21:25:20.417Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "metalcostruttore-pemsa-bellinzona"
+        ],
+        "de": [
+          "metalcostruttore-pemsa-bellinzona"
+        ],
+        "fr": [
+          "metalcostruttore-pemsa-bellinzona"
+        ]
+      },
+      "previousSlugs": [
+        "metalcostruttore-pemsa-bellinzona"
+      ]
     },
     {
       "title": "Carpentiere",
@@ -4456,9 +4540,9 @@
       },
       "slugByLocale": {
         "it": "installatore-idraulico-pemsa-balerna",
-        "en": "installatore-idraulico-pemsa-balerna",
-        "de": "installatore-idraulico-pemsa-balerna",
-        "fr": "installatore-idraulico-pemsa-balerna"
+        "en": "hydraulic-installer-pemsa-balerna",
+        "de": "hydraulikinstallateur-pemsa-balerna",
+        "fr": "installation-hydraulique-pemsa-balerna"
       },
       "id": "pemsa-4d4ebe70c446",
       "salaryMin": 58000,
@@ -4481,7 +4565,21 @@
       "streetAddress": "Balerna",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:32:43.186Z"
+      "firstSeenAt": "2026-12-03T09:32:43.186Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-idraulico-pemsa-balerna"
+        ],
+        "de": [
+          "installatore-idraulico-pemsa-balerna"
+        ],
+        "fr": [
+          "installatore-idraulico-pemsa-balerna"
+        ]
+      },
+      "previousSlugs": [
+        "installatore-idraulico-pemsa-balerna"
+      ]
     },
     {
       "title": "IDRAULICO",

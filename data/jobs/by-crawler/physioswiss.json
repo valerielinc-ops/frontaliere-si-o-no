@@ -18608,9 +18608,9 @@
       "slug": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
       "slugByLocale": {
         "it": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
-        "en": "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "en": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau",
         "de": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "fr": "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+        "fr": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18654,17 +18654,18 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+        "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss"
         ],
         "en": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau"
         ],
         "fr": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
         ]
       },
       "firstSeenAt": "2026-12-02T15:23:09.589Z",
@@ -23361,12 +23362,12 @@
     },
     {
       "id": "physioswiss-bc266db4745d",
-      "slug": "physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht-9000-st-gallen",
+      "slug": "cercasi-fisioterapista-40-100-presso-uno-studio-integrativo-a-horn-physio-swiss-9000-st-gallen",
       "slugByLocale": {
         "de": "physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht-9000-st-gallen",
-        "it": "physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht-9000-st-gallen",
-        "en": "physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht-9000-st-gallen",
-        "fr": "physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht-9000-st-gallen"
+        "it": "cercasi-fisioterapista-40-100-presso-uno-studio-integrativo-a-horn-physio-swiss-9000-st-gallen",
+        "en": "pediatric-physiotherapist-40-100-sought-for-an-integrative-practice-in-horn-physio-swiss-9000-st-gallen",
+        "fr": "physiotherapeute-recherche-e-a-40-100-dans-un-cabinet-integratif-a-horn-physio-swiss-9000-st-gallen"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -23428,7 +23429,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:37:00.819Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:37:00.819Z"
+      "firstSeenAt": "2026-12-03T09:37:00.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht-9000-st-gallen"
+        ],
+        "en": [
+          "physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht-9000-st-gallen"
+        ],
+        "fr": [
+          "physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht-9000-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht-9000-st-gallen"
+      ]
     },
     {
       "id": "physioswiss-55c179e1b5da",
@@ -23436,8 +23451,8 @@
       "slugByLocale": {
         "de": "dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung-3018-bern-physioswiss-ch",
         "it": "dipl-physiotherapeut-in-bern-ab-1-4-27-o-nach-vereinbarung-physio-swiss-bern",
-        "en": "dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung-physio-swiss-bern",
-        "fr": "dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung-physio-swiss-bern"
+        "en": "qualified-physiotherapist-bern-from-1-april-2027-or-by-agreement-physio-swiss-3018-bern",
+        "fr": "physiotherapeute-diplome-e-berne-a-partir-du-1er-avril-2027-ou-selon-accord-physio-swiss-3018-bern"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -23485,10 +23500,17 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung-3018-bern-physioswiss-ch"
+        ],
+        "en": [
+          "dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung-physio-swiss-bern"
+        ],
+        "fr": [
+          "dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung-physio-swiss-bern"
         ]
       },
       "previousSlugs": [
-        "dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung-3018-bern-physioswiss-ch"
+        "dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung-3018-bern-physioswiss-ch",
+        "dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung-physio-swiss-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -23511,12 +23533,12 @@
     },
     {
       "id": "physioswiss-98266de2b7c0",
-      "slug": "kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstarkung",
+      "slug": "fisioterapista-pediatrico-a-40-100-presso-uno-studio-integrativo-nella-citta-di-san-gallo-per-potenziamento-physio-swiss",
       "slugByLocale": {
         "de": "kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstarkung",
-        "it": "kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstarkung",
-        "en": "kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstarkung",
-        "fr": "kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstarkung"
+        "it": "fisioterapista-pediatrico-a-40-100-presso-uno-studio-integrativo-nella-citta-di-san-gallo-per-potenziamento-physio-swiss",
+        "en": "pediatric-physiotherapist-40-100-in-an-integrative-practice-in-the-city-of-st-gallen-to-strengthen-the-team-physio-swiss",
+        "fr": "physiotherapeute-pediatrique-40-100-dans-un-cabinet-integratif-a-saint-gall-en-renfort-physio-swiss-9000-st-gallen"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -23578,7 +23600,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:37:00.814Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:37:00.814Z"
+      "firstSeenAt": "2026-12-03T09:37:00.814Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstarkung"
+        ],
+        "en": [
+          "kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstarkung"
+        ],
+        "fr": [
+          "kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstarkung"
+        ]
+      },
+      "previousSlugs": [
+        "kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstarkung"
+      ]
     }
   ]
 }

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "asanti-ch-86cf5e363e2f",
-      "slug": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
+      "slug": "autista-notturno-ce-m-f-100-asanti-ag-8105-regensdorf",
       "slugByLocale": {
         "de": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
-        "it": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
-        "en": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
-        "fr": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
+        "it": "autista-notturno-ce-m-f-100-asanti-ag-8105-regensdorf",
+        "en": "night-chauffeur-ce-m-f-100-asanti-ag-8105-regensdorf",
+        "fr": "chauffeur-de-nuit-ce-h-f-100-asanti-ag-8105-regensdorf"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -72,7 +72,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T09:33:59.320Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:59.320Z"
+      "firstSeenAt": "2026-12-03T09:33:59.320Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
+        ],
+        "en": [
+          "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
+        ],
+        "fr": [
+          "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
+      ]
     },
     {
       "id": "asanti-ch-8365f1c4f2cc",
@@ -321,11 +335,11 @@
     },
     {
       "id": "asanti-ch-eb3dfd7e43d5",
-      "slug": "m-f-d-asanti-ag-8000-zurich-aarau",
+      "slug": "m-f-d-asanti-ag-8000-zurich",
       "slugByLocale": {
-        "it": "m-f-d-asanti-ag-8000-zurich-aarau",
+        "it": "m-f-d-asanti-ag-8000-zurich",
         "en": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "de": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
+        "de": "plattenleger-m-w-d-asanti-ag-zurich",
         "fr": "h-f-d-asanti-ag-8000-zurich-aarau"
       },
       "company": "Asanti AG",
@@ -370,14 +384,19 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "plattenleger-m-w-d-8000-zurich-asanti-ch-ch"
+        "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
+        "m-f-d-asanti-ag-8000-zurich-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-          "plattenleger-m-w-d-8000-zurich-asanti-ch-ch"
+          "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
+          "m-f-d-asanti-ag-8000-zurich-aarau"
         ],
         "fr": [
+          "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch"
+        ],
+        "de": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch"
         ]
       },

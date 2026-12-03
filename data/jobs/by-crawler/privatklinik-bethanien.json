@@ -1285,7 +1285,7 @@
       "slugByLocale": {
         "it": "direzione-assistenza-privatklinik-bethanien-zurich",
         "en": "directorate-assistance-privatklinik-bethanien-zurich",
-        "de": "direktionsassistenz-privatklinik-bethanien",
+        "de": "direktionsassistenz-privatklinik-bethanien-zurich",
         "fr": "assistance-de-la-direction-privatklinik-bethanien-zurich"
       },
       "company": "Privatklinik Bethanien",
@@ -1344,6 +1344,9 @@
         ],
         "fr": [
           "direktionsassistenz-privatklinik-bethanien-zurich"
+        ],
+        "de": [
+          "direktionsassistenz-privatklinik-bethanien"
         ]
       },
       "firstSeenAt": "2026-12-02T15:02:39.623Z",

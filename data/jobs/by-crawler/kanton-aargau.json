@@ -6981,12 +6981,12 @@
     },
     {
       "id": "kanton-aargau-2cc9c89f5ac6",
-      "slug": "stv-kantonsarztin-stv-kantonsarzt-100-kanton-aargau-ch",
+      "slug": "vice-medico-cantonale-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "stv-kantonsarztin-stv-kantonsarzt-100-kanton-aargau-ch",
-        "it": "stv-kantonsarztin-stv-kantonsarzt-100-kanton-aargau-ch",
-        "en": "stv-kantonsarztin-stv-kantonsarzt-100-kanton-aargau-ch",
-        "fr": "stv-kantonsarztin-stv-kantonsarzt-100-kanton-aargau-ch"
+        "it": "vice-medico-cantonale-100-kanton-aargau-aarau",
+        "en": "deputy-cantonal-physician-100-kanton-aargau-aarau",
+        "fr": "medecin-cantonal-e-adjoint-e-a-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -7049,7 +7049,21 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:28:51.941Z"
+      "firstSeenAt": "2026-12-03T09:28:51.941Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-kantonsarztin-stv-kantonsarzt-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "stv-kantonsarztin-stv-kantonsarzt-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "stv-kantonsarztin-stv-kantonsarzt-100-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "stv-kantonsarztin-stv-kantonsarzt-100-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-a08f583b1f0a",

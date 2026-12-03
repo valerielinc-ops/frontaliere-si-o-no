@@ -348,12 +348,12 @@
     },
     {
       "id": "atec-personal-fc8e0744fde9",
-      "slug": "betriebsleitung-gastronomie-a-bern-be-atec-personal-ch",
+      "slug": "gestione-della-ristorazione-a-atec-personal-ag-bern-be",
       "slugByLocale": {
         "de": "betriebsleitung-gastronomie-a-bern-be-atec-personal-ch",
-        "it": "betriebsleitung-gastronomie-a-bern-be-atec-personal-ch",
-        "en": "betriebsleitung-gastronomie-a-bern-be-atec-personal-ch",
-        "fr": "betriebsleitung-gastronomie-a-bern-be-atec-personal-ch"
+        "it": "gestione-della-ristorazione-a-atec-personal-ag-bern-be",
+        "en": "management-of-catering-a-atec-personal-ag-bern-be",
+        "fr": "gestion-de-la-restauration-a-atec-personal-ag-bern-be"
       },
       "company": "ATEC Personal AG",
       "companyKey": "atec-personal",
@@ -415,7 +415,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:21:29.012Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:21:29.012Z"
+      "firstSeenAt": "2026-12-03T09:21:29.012Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsleitung-gastronomie-a-bern-be-atec-personal-ch"
+        ],
+        "en": [
+          "betriebsleitung-gastronomie-a-bern-be-atec-personal-ch"
+        ],
+        "fr": [
+          "betriebsleitung-gastronomie-a-bern-be-atec-personal-ch"
+        ]
+      },
+      "previousSlugs": [
+        "betriebsleitung-gastronomie-a-bern-be-atec-personal-ch"
+      ]
     },
     {
       "id": "atec-personal-92ecd51c8b6c",

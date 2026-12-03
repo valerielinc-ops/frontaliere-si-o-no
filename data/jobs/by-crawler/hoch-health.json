@@ -16720,8 +16720,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-50-60-hoch-health-st-gallen",
         "it": "dipl-pflegefachfrau-mann-50-60-hoch-health-ostschweiz-st-gallen",
-        "en": "dipl-pflegefachfrau-mann-50-60-hoch-health-st-gallen",
-        "fr": "dipl-pflegefachfrau-mann-50-60-hoch-health-st-gallen"
+        "en": "diploma-qualified-nurse-50-60-hoch-health-ostschweiz-st-gallen",
+        "fr": "infirmier-ere-diplome-e-50-60-hoch-health-ostschweiz-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16768,6 +16768,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-50-60-hoch-health-st-gallen"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-50-60-hoch-health-st-gallen"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-50-60-hoch-health-st-gallen"
         ]
       },

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1379145957",
-      "slug": "marketing-specialist-bei-zurich-invest-ag-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "specialista-marketing-presso-zurich-invest-ag-m-f-d-zurich-insurance-zurich-1379145957",
       "slugByLocale": {
         "de": "marketing-specialist-bei-zurich-invest-ag-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "marketing-specialist-bei-zurich-invest-ag-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "it": "specialista-marketing-presso-zurich-invest-ag-m-f-d-zurich-insurance-zurich-1379145957",
         "en": "marketing-specialist-bei-zurich-invest-ag-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "marketing-specialist-bei-zurich-invest-ag-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "fr": "specialiste-marketing-chez-zurich-invest-ag-h-f-d-zurich-insurance-zurich-1379145957"
       },
       "slugDisambiguator": "1379145957",
       "company": "Zurich Insurance",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T09:25:01.052Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:25:01.052Z"
+      "firstSeenAt": "2026-12-03T09:25:01.052Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "marketing-specialist-bei-zurich-invest-ag-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "marketing-specialist-bei-zurich-invest-ag-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "marketing-specialist-bei-zurich-invest-ag-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ]
     },
     {
       "id": "zurich-insurance-sede-ticino-1379075257",
@@ -81,7 +92,7 @@
       "slugByLocale": {
         "en": "senior-actuarial-analyst-economic-modelling-statistics-m-f-d-zurich-insurance-sede-ticino",
         "it": "senior-actuarial-analyst-economic-modelling-statistics-m-f-d-zurich-insurance-sede-ticino",
-        "de": "senior-actuarial-analyst-economic-modelling-statistics-m-f-d-zurich-insurance-sede-ticino",
+        "de": "senior-actuarial-analyst-wirtschaftsmodellierung-statistik-m-w-d-zurich-insurance-zurich-1379075257",
         "fr": "senior-actuarial-analyst-economic-modelling-statistics-m-f-d-zurich-insurance-sede-ticino"
       },
       "slugDisambiguator": "1379075257",
@@ -145,7 +156,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:25:01.052Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:25:01.052Z"
+      "firstSeenAt": "2026-12-03T09:25:01.052Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-actuarial-analyst-economic-modelling-statistics-m-f-d-zurich-insurance-sede-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "senior-actuarial-analyst-economic-modelling-statistics-m-f-d-zurich-insurance-sede-ticino"
+      ]
     },
     {
       "id": "zurich-insurance-sede-ticino-1379064557",

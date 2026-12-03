@@ -4996,12 +4996,12 @@
     },
     {
       "id": "unibe-9a38775d849b",
-      "slug": "risorse-umane-fachspezialist-in-professuren-e-dozenturen-universitat-bern",
+      "slug": "specialista-hr-per-cattedre-e-docenze-universitat-bern-bern",
       "slugByLocale": {
         "de": "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern",
-        "it": "risorse-umane-fachspezialist-in-professuren-e-dozenturen-universitat-bern",
-        "en": "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern",
-        "fr": "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern"
+        "it": "specialista-hr-per-cattedre-e-docenze-universitat-bern-bern",
+        "en": "hr-specialist-professorships-and-lectureships-universitat-bern-bern",
+        "fr": "specialiste-rh-des-postes-de-professeur-et-de-charge-de-cours-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5049,11 +5049,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern",
+          "risorse-umane-fachspezialist-in-professuren-e-dozenturen-universitat-bern"
+        ],
+        "en": [
+          "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern"
+        ],
+        "fr": [
           "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern"
         ]
       },
       "previousSlugs": [
-        "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern"
+        "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern",
+        "risorse-umane-fachspezialist-in-professuren-e-dozenturen-universitat-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,

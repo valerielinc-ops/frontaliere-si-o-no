@@ -9277,12 +9277,12 @@
     },
     {
       "id": "kliniken-valens-36669ab24fcd",
-      "slug": "assistenz-neuropsycholog-in-m-w-a-80-90-kliniken-valens-wald-zh",
+      "slug": "assistente-neuropsicologo-a-m-w-a-80-90-kliniken-valens-wald-zh",
       "slugByLocale": {
         "de": "assistenz-neuropsycholog-in-m-w-a-80-90-kliniken-valens-wald-zh",
-        "it": "assistenz-neuropsycholog-in-m-w-a-80-90-kliniken-valens-wald-zh",
-        "en": "assistenz-neuropsycholog-in-m-w-a-80-90-kliniken-valens-wald-zh",
-        "fr": "assistenz-neuropsycholog-in-m-w-a-80-90-kliniken-valens-wald-zh"
+        "it": "assistente-neuropsicologo-a-m-w-a-80-90-kliniken-valens-wald-zh",
+        "en": "assistant-neuropsychologist-m-f-a-80-90-kliniken-valens-wald-zh",
+        "fr": "neuropsychologue-assistant-e-h-f-autre-80-90-kliniken-valens-wald-zh"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9344,16 +9344,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:32:39.728Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:32:39.728Z"
+      "firstSeenAt": "2026-12-03T09:32:39.728Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenz-neuropsycholog-in-m-w-a-80-90-kliniken-valens-wald-zh"
+        ],
+        "en": [
+          "assistenz-neuropsycholog-in-m-w-a-80-90-kliniken-valens-wald-zh"
+        ],
+        "fr": [
+          "assistenz-neuropsycholog-in-m-w-a-80-90-kliniken-valens-wald-zh"
+        ]
+      },
+      "previousSlugs": [
+        "assistenz-neuropsycholog-in-m-w-a-80-90-kliniken-valens-wald-zh"
+      ]
     },
     {
       "id": "kliniken-valens-337bf9e4abcf",
-      "slug": "neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a-80-90-kliniken-valens",
+      "slug": "neuropsicologo-a-vice-responsabile-del-team-di-psicologia-m-w-a-80-90-kliniken-valens-wald-zh",
       "slugByLocale": {
         "de": "neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a-80-90-kliniken-valens",
-        "it": "neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a-80-90-kliniken-valens",
-        "en": "neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a-80-90-kliniken-valens",
-        "fr": "neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a-80-90-kliniken-valens"
+        "it": "neuropsicologo-a-vice-responsabile-del-team-di-psicologia-m-w-a-80-90-kliniken-valens-wald-zh",
+        "en": "neuropsychologist-deputy-team-leader-psychology-m-f-a-80-90-kliniken-valens-wald-zh",
+        "fr": "neuropsychologue-responsable-adjoint-e-de-l-equipe-de-psychologie-h-f-autre-80-90-kliniken-valens-wald-zh"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9415,7 +9429,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:32:39.689Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:32:39.689Z"
+      "firstSeenAt": "2026-12-03T09:32:39.689Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a-80-90-kliniken-valens"
+        ],
+        "en": [
+          "neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a-80-90-kliniken-valens"
+        ],
+        "fr": [
+          "neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a-80-90-kliniken-valens"
+        ]
+      },
+      "previousSlugs": [
+        "neuropsycholog-in-stellvertretende-r-teamleiter-in-psychologie-m-w-a-80-90-kliniken-valens"
+      ]
     },
     {
       "id": "kliniken-valens-0187d9d0fbef",

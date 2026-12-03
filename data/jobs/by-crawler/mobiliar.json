@@ -123,12 +123,12 @@
     },
     {
       "id": "mobiliar-f79322a12360",
-      "slug": "aushilfe-jurist-jurline-w-m-d-mobiliar-ch",
+      "slug": "da-avvocato-jurline-m-f-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "aushilfe-jurist-jurline-w-m-d-mobiliar-ch",
-        "it": "aushilfe-jurist-jurline-w-m-d-mobiliar-ch",
-        "en": "aushilfe-jurist-jurline-w-m-d-mobiliar-ch",
-        "fr": "aushilfe-jurist-jurline-w-m-d-mobiliar-ch"
+        "it": "da-avvocato-jurline-m-f-d-die-mobiliar-bern",
+        "en": "by-lawyer-jurline-m-f-d-die-mobiliar-bern",
+        "fr": "par-avocat-jurline-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -202,7 +202,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:24:54.033Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:24:54.033Z"
+      "firstSeenAt": "2026-12-03T09:24:54.033Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-jurist-jurline-w-m-d-mobiliar-ch"
+        ],
+        "en": [
+          "aushilfe-jurist-jurline-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
+          "aushilfe-jurist-jurline-w-m-d-mobiliar-ch"
+        ]
+      },
+      "previousSlugs": [
+        "aushilfe-jurist-jurline-w-m-d-mobiliar-ch"
+      ]
     },
     {
       "id": "mobiliar-42c5b5cbd9c5",

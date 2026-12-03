@@ -708,12 +708,12 @@
     },
     {
       "id": "vista-1d2ed0b26be2",
-      "slug": "collaboratore-trice-patientenempfang-m-w-d-50-70-vista-augenpraxen-kliniken-burgdorf",
+      "slug": "addetto-a-all-accoglienza-dei-pazienti-m-f-50-70-vista-augenpraxen-kliniken-burgdorf",
       "slugByLocale": {
         "de": "mitarbeiter-in-patientenempfang-m-w-50-70-vista-burgdorf",
-        "it": "collaboratore-trice-patientenempfang-m-w-d-50-70-vista-augenpraxen-kliniken-burgdorf",
-        "en": "mitarbeiter-in-patientenempfang-m-w-50-70-vista-burgdorf",
-        "fr": "mitarbeiter-in-patientenempfang-m-w-50-70-vista-burgdorf"
+        "it": "addetto-a-all-accoglienza-dei-pazienti-m-f-50-70-vista-augenpraxen-kliniken-burgdorf",
+        "en": "patient-reception-employee-m-f-50-70-vista-augenpraxen-kliniken-burgdorf",
+        "fr": "employe-e-a-l-accueil-des-patients-h-f-50-70-vista-augenpraxen-kliniken-burgdorf"
       },
       "company": "Vista Augenpraxen & Kliniken",
       "companyKey": "vista",
@@ -765,11 +765,19 @@
       "pensumMax": 70,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-patientenempfang-m-w-50-70-vista-burgdorf",
+          "collaboratore-trice-patientenempfang-m-w-d-50-70-vista-augenpraxen-kliniken-burgdorf"
+        ],
+        "en": [
+          "mitarbeiter-in-patientenempfang-m-w-50-70-vista-burgdorf"
+        ],
+        "fr": [
           "mitarbeiter-in-patientenempfang-m-w-50-70-vista-burgdorf"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-patientenempfang-m-w-50-70-vista-burgdorf"
+        "mitarbeiter-in-patientenempfang-m-w-50-70-vista-burgdorf",
+        "collaboratore-trice-patientenempfang-m-w-d-50-70-vista-augenpraxen-kliniken-burgdorf"
       ],
       "salaryMin": 59500,
       "salaryMax": 83300,
@@ -791,12 +799,12 @@
     },
     {
       "id": "vista-d485a4906b42",
-      "slug": "pflegefachperson-hf-fage-patientenvorbereitung-60-vista-thun",
+      "slug": "cura-professionale-hf-fage-paziente-preparazione-60-vista-augenpraxen-kliniken-thun",
       "slugByLocale": {
         "de": "pflegefachperson-hf-fage-patientenvorbereitung-60-vista-thun",
-        "it": "pflegefachperson-hf-fage-patientenvorbereitung-60-vista-thun",
-        "en": "pflegefachperson-hf-fage-patientenvorbereitung-60-vista-thun",
-        "fr": "pflegefachperson-hf-fage-patientenvorbereitung-60-vista-thun"
+        "it": "cura-professionale-hf-fage-paziente-preparazione-60-vista-augenpraxen-kliniken-thun",
+        "en": "care-professional-hf-fage-patient-preparation-60-vista-augenpraxen-kliniken-thun",
+        "fr": "soins-professionnels-hf-fage-preparation-du-patient-60-vista-augenpraxen-kliniken-thun"
       },
       "company": "Vista Augenpraxen & Kliniken",
       "companyKey": "vista",
@@ -862,7 +870,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T09:17:18.566Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:17:18.566Z"
+      "firstSeenAt": "2026-12-03T09:17:18.566Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachperson-hf-fage-patientenvorbereitung-60-vista-thun"
+        ],
+        "en": [
+          "pflegefachperson-hf-fage-patientenvorbereitung-60-vista-thun"
+        ],
+        "fr": [
+          "pflegefachperson-hf-fage-patientenvorbereitung-60-vista-thun"
+        ]
+      },
+      "previousSlugs": [
+        "pflegefachperson-hf-fage-patientenvorbereitung-60-vista-thun"
+      ]
     },
     {
       "id": "vista-30b14da984c7",

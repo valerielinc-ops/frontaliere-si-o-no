@@ -778,8 +778,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-automaten-sandwiches-service-60-sodexo-schaffhausen",
         "it": "collaboratore-trice-automaten-sandwiches-service-60-sodexo-suisse-sa-schaffhausen",
-        "en": "mitarbeiter-in-automaten-sandwiches-service-60-sodexo-schaffhausen",
-        "fr": "mitarbeiter-in-automaten-sandwiches-service-60-sodexo-schaffhausen"
+        "en": "employee-vending-machines-sandwiches-service-60-sodexo-suisse-sa-schaffhausen",
+        "fr": "collaborateur-collaboratrice-distributeurs-automatiques-sandwichs-service-60-sodexo-suisse-sa-schaffhausen"
       },
       "company": "Sodexo (Suisse) SA",
       "companyKey": "sodexo",
@@ -827,6 +827,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-automaten-sandwiches-service-60-sodexo-schaffhausen"
+        ],
+        "en": [
+          "mitarbeiter-in-automaten-sandwiches-service-60-sodexo-schaffhausen"
+        ],
+        "fr": [
           "mitarbeiter-in-automaten-sandwiches-service-60-sodexo-schaffhausen"
         ]
       },

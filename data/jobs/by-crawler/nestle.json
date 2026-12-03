@@ -88,10 +88,10 @@
     },
     {
       "id": "nestle-1462682133",
-      "slug": "gestionnaire-magasin-technique-nestle-orbe",
+      "slug": "manager-technical-store-nestle-orbe",
       "slugByLocale": {
         "fr": "gestionnaire-magasin-technique-nestle-ch",
-        "it": "gestionnaire-magasin-technique-nestle-orbe",
+        "it": "manager-technical-store-nestle-orbe",
         "en": "gestionnaire-magasin-technique-nestle-ch",
         "de": "gestionnaire-magasin-technique-nestle-ch"
       },
@@ -138,11 +138,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-magasin-technique-nestle-ch"
+          "gestionnaire-magasin-technique-nestle-ch",
+          "gestionnaire-magasin-technique-nestle-orbe"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-magasin-technique-nestle-ch"
+        "gestionnaire-magasin-technique-nestle-ch",
+        "gestionnaire-magasin-technique-nestle-orbe"
       ],
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -2466,12 +2468,12 @@
     },
     {
       "id": "nestle-1462859533",
-      "slug": "facility-maintenance-employee-nestle-ch",
+      "slug": "facility-manutenzione-dipendenti-nestle-vevey",
       "slugByLocale": {
         "fr": "facility-maintenance-employee-nestle-ch",
-        "it": "facility-maintenance-employee-nestle-ch",
+        "it": "facility-manutenzione-dipendenti-nestle-vevey",
         "en": "facility-maintenance-employee-nestle-ch",
-        "de": "facility-maintenance-employee-nestle-ch"
+        "de": "mitarbeiter-fur-instandhaltungsarbeiten-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -2533,7 +2535,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:39:32.797Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:39:32.797Z"
+      "firstSeenAt": "2026-12-03T09:39:32.797Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facility-maintenance-employee-nestle-ch"
+        ],
+        "de": [
+          "facility-maintenance-employee-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "facility-maintenance-employee-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1449992633",

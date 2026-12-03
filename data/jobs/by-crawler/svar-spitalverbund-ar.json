@@ -264,10 +264,10 @@
     },
     {
       "id": "svar-spitalverbund-ar-b9343328ab86",
-      "slug": "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "med-assistenza-pratica-pneumologia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "med-assistenza-pratica-pneumologia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau",
         "fr": "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau"
       },
@@ -332,16 +332,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-02T09:16:26.298Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-03T09:10:39.861Z"
+      "firstSeenAt": "2026-10-03T09:10:39.861Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      },
+      "previousSlugs": [
+        "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau"
+      ]
     },
     {
       "id": "svar-spitalverbund-ar-56d320be1f46",
-      "slug": "oberarzt-oberarztin-mbf-orthopadie-traumatologie-schwerpunkt-spezialisierte-traumatologie",
+      "slug": "medico-a-capoclinica-con-funzione-speciale-in-ortopedia-e-traumatologia-specializzazione-in-traumatologia-specialistica",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-mbf-orthopadie-traumatologie-schwerpunkt-spezialisierte-traumatologie",
-        "it": "oberarzt-oberarztin-mbf-orthopadie-traumatologie-schwerpunkt-spezialisierte-traumatologie",
-        "en": "oberarzt-oberarztin-mbf-orthopadie-traumatologie-schwerpunkt-spezialisierte-traumatologie",
-        "fr": "oberarzt-oberarztin-mbf-orthopadie-traumatologie-schwerpunkt-spezialisierte-traumatologie"
+        "it": "medico-a-capoclinica-con-funzione-speciale-in-ortopedia-e-traumatologia-specializzazione-in-traumatologia-specialistica",
+        "en": "senior-physician-mbf-orthopaedics-traumatology-focus-on-specialized-traumatology-spitalverbund-appenzell-ausserrhoden",
+        "fr": "medecin-principal-mbf-orthopedie-et-traumatologie-focus-sur-la-traumatologie-specialisee-spitalverbund-appenzell"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -404,14 +412,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:16:25.457Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:16:25.457Z"
+      "firstSeenAt": "2026-12-03T09:16:25.457Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarzt-oberarztin-mbf-orthopadie-traumatologie-schwerpunkt-spezialisierte-traumatologie"
+        ],
+        "en": [
+          "oberarzt-oberarztin-mbf-orthopadie-traumatologie-schwerpunkt-spezialisierte-traumatologie"
+        ],
+        "fr": [
+          "oberarzt-oberarztin-mbf-orthopadie-traumatologie-schwerpunkt-spezialisierte-traumatologie"
+        ]
+      },
+      "previousSlugs": [
+        "oberarzt-oberarztin-mbf-orthopadie-traumatologie-schwerpunkt-spezialisierte-traumatologie"
+      ]
     },
     {
       "id": "svar-spitalverbund-ar-4d57ac4f778b",
-      "slug": "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "manager-delle-applicazioni-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "manager-delle-applicazioni-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau",
         "fr": "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau"
       },
@@ -476,16 +498,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-02T09:16:24.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-09T23:04:31.479Z"
+      "firstSeenAt": "2026-09-09T23:04:31.479Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      },
+      "previousSlugs": [
+        "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau"
+      ]
     },
     {
       "id": "svar-spitalverbund-ar-307bbc152851",
-      "slug": "oberarzt-oberarztin-mbf-o-leitender-arzt-leitende-arztin-orthopala-e-traumatologie-con-schwerpunkt-schulterorthopala-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "slug": "medico-a-capoclinica-con-funzione-speciale-o-medico-a-dirigente-in-ortopedia-e-traumatologia-con-specializzazione-in",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-mbf-oder-leitender-arzt-leitende-arztin-orthopadie-und-traumatologie",
-        "it": "oberarzt-oberarztin-mbf-o-leitender-arzt-leitende-arztin-orthopala-e-traumatologie-con-schwerpunkt-schulterorthopala-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "oberarzt-oberarztin-mbf-oder-leitender-arzt-leitende-arztin-orthopadie-und-traumatologie",
-        "fr": "oberarzt-oberarztin-mbf-oder-leitender-arzt-leitende-arztin-orthopadie-und-traumatologie"
+        "it": "medico-a-capoclinica-con-funzione-speciale-o-medico-a-dirigente-in-ortopedia-e-traumatologia-con-specializzazione-in",
+        "en": "senior-physician-senior-physician-mbf-or-senior-physician-senior-physician-orthopaedics-and-traumatology-with-focus-on",
+        "fr": "medecin-superieur-medecin-superieur-mbf-ou-medecin-superieur-medecin-superieur-orthopedie-et-traumatologie-avec-accent"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -533,11 +563,19 @@
       "externalId": "4110392",
       "previousSlugsByLocale": {
         "it": [
+          "oberarzt-oberarztin-mbf-oder-leitender-arzt-leitende-arztin-orthopadie-und-traumatologie",
+          "oberarzt-oberarztin-mbf-o-leitender-arzt-leitende-arztin-orthopala-e-traumatologie-con-schwerpunkt-schulterorthopala-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "en": [
+          "oberarzt-oberarztin-mbf-oder-leitender-arzt-leitende-arztin-orthopadie-und-traumatologie"
+        ],
+        "fr": [
           "oberarzt-oberarztin-mbf-oder-leitender-arzt-leitende-arztin-orthopadie-und-traumatologie"
         ]
       },
       "previousSlugs": [
-        "oberarzt-oberarztin-mbf-oder-leitender-arzt-leitende-arztin-orthopadie-und-traumatologie"
+        "oberarzt-oberarztin-mbf-oder-leitender-arzt-leitende-arztin-orthopadie-und-traumatologie",
+        "oberarzt-oberarztin-mbf-o-leitender-arzt-leitende-arztin-orthopala-e-traumatologie-con-schwerpunkt-schulterorthopala-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       ],
       "salaryMin": 81000,
       "salaryMax": 113000,
@@ -560,12 +598,12 @@
     },
     {
       "id": "svar-spitalverbund-ar-bec92293c9f6",
-      "slug": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "mpa-segretario-medico-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
-        "en": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
-        "fr": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
+        "it": "mpa-segretario-medico-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "en": "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fr": "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -628,16 +666,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:16:23.173Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:16:23.173Z"
+      "firstSeenAt": "2026-12-03T09:16:23.173Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
+        ],
+        "en": [
+          "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
+          "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      },
+      "previousSlugs": [
+        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
+      ]
     },
     {
       "id": "svar-spitalverbund-ar-eed983c77f7e",
-      "slug": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
+      "slug": "tecnico-a-di-sala-operatoria-sss-con-funzione-aggiuntiva-di-formazione-professionale-spitalverbund-appenzell",
       "slugByLocale": {
         "de": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
-        "it": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
-        "en": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
-        "fr": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        "it": "tecnico-a-di-sala-operatoria-sss-con-funzione-aggiuntiva-di-formazione-professionale-spitalverbund-appenzell",
+        "en": "specialist-operations-engineering-hf-with-additional-function-vocational-training-spitalverbund-appenzell-ausserrhoden",
+        "fr": "specialiste-des-operations-ingenierie-hf-avec-fonction-supplementaire-formation-professionnelle-spitalverbund-appenzell"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -700,16 +752,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:16:22.317Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:16:22.317Z"
+      "firstSeenAt": "2026-12-03T09:16:22.317Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        ],
+        "en": [
+          "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        ],
+        "fr": [
+          "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+      ]
     },
     {
       "id": "svar-spitalverbund-ar-8e57e4903411",
-      "slug": "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "slug": "medico-a-assistente-di-reparto-generale-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau",
-        "it": "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau",
-        "fr": "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
+        "it": "medico-a-assistente-di-reparto-generale-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "en": "assistant-doctor-assistant-general-station-or-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fr": "medecin-adjoint-poste-d-assistant-general-ou-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -757,11 +823,19 @@
       "externalId": "4110416",
       "previousSlugsByLocale": {
         "it": [
+          "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau",
+          "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "en": [
+          "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
           "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
         ]
       },
       "previousSlugs": [
-        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
+        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau",
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       ],
       "salaryMin": 81000,
       "salaryMax": 113000,

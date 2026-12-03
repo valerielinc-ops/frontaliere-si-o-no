@@ -167,9 +167,9 @@
     },
     {
       "id": "medimeo-e53a6c1a36bc",
-      "slug": "specialista-in-ginecologia-e-ostetricia-50-100-dall-ospedale-allo-studio-medico-nel-cuore-di-basilea-medimeo-ag-region",
+      "slug": "specialista-in-ginecologia-e-ostetricia-50-100-dall-ospedale-allo-studio-medico-nel-cuore-di-basilea-medimeo-ag-basel",
       "slugByLocale": {
-        "it": "specialista-in-ginecologia-e-ostetricia-50-100-dall-ospedale-allo-studio-medico-nel-cuore-di-basilea-medimeo-ag-region",
+        "it": "specialista-in-ginecologia-e-ostetricia-50-100-dall-ospedale-allo-studio-medico-nel-cuore-di-basilea-medimeo-ag-basel",
         "en": "specialist-gynecology-and-obstetrics-50-100-from-hospital-to-practice-in-the-middle-of-basel-medimeo-ag-region-basel",
         "de": "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in",
         "fr": "specialiste-gynecologie-et-obstetrique-50-a-100-de-l-hopital-a-la-pratique-au-milieu-de-bale-medimeo-ag-region-basel"
@@ -216,12 +216,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in",
-        "facharztin-facharzt-gynakologie-e-geburtshilfe-50-100-vom-spital-in-la-praxis-mitten-in-basel-medimeo-ag-basel"
+        "facharztin-facharzt-gynakologie-e-geburtshilfe-50-100-vom-spital-in-la-praxis-mitten-in-basel-medimeo-ag-basel",
+        "specialista-in-ginecologia-e-ostetricia-50-100-dall-ospedale-allo-studio-medico-nel-cuore-di-basilea-medimeo-ag-region"
       ],
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in",
-          "facharztin-facharzt-gynakologie-e-geburtshilfe-50-100-vom-spital-in-la-praxis-mitten-in-basel-medimeo-ag-basel"
+          "facharztin-facharzt-gynakologie-e-geburtshilfe-50-100-vom-spital-in-la-praxis-mitten-in-basel-medimeo-ag-basel",
+          "specialista-in-ginecologia-e-ostetricia-50-100-dall-ospedale-allo-studio-medico-nel-cuore-di-basilea-medimeo-ag-region"
         ],
         "en": [
           "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in"
@@ -256,7 +258,7 @@
       "slugByLocale": {
         "it": "professionista-generale-professionista-generale-squadra-familiare-nella-regione-alpina-medimeo-ag-region-bern-berner",
         "en": "general-practitioner-general-practitioner-family-team-in-alpine-region-medimeo-ag-region-bern-berner-oberland-emmental",
-        "de": "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-region-bern-berner",
+        "de": "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern",
         "fr": "omnipraticien-omnipraticien-equipe-familiale-dans-la-region-alpine-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
@@ -313,6 +315,9 @@
         ],
         "fr": [
           "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern"
+        ],
+        "de": [
+          "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-region-bern-berner"
         ]
       },
       "firstSeenAt": "2026-12-02T14:56:31.270Z",
@@ -417,12 +422,12 @@
     },
     {
       "id": "medimeo-d2d3f28dfae4",
-      "slug": "oberarzt-oberarztin-notfall-ohne-nachtdienste-60-80-region-basel-medimeo-ch",
+      "slug": "emergenza-medico-senior-senza-servizi-notturni-60-80-medimeo-ag-region-basel",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-notfall-ohne-nachtdienste-60-80-region-basel-medimeo-ch",
-        "it": "oberarzt-oberarztin-notfall-ohne-nachtdienste-60-80-region-basel-medimeo-ch",
-        "en": "oberarzt-oberarztin-notfall-ohne-nachtdienste-60-80-region-basel-medimeo-ch",
-        "fr": "oberarzt-oberarztin-notfall-ohne-nachtdienste-60-80-region-basel-medimeo-ch"
+        "it": "emergenza-medico-senior-senza-servizi-notturni-60-80-medimeo-ag-region-basel",
+        "en": "senior-physician-emergency-without-night-services-60-80-medimeo-ag-region-basel",
+        "fr": "medecin-principal-urgence-sans-services-de-nuit-60-80-medimeo-ag-region-basel"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -484,16 +489,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:20:04.585Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:20:04.585Z"
+      "firstSeenAt": "2026-12-03T09:20:04.585Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarzt-oberarztin-notfall-ohne-nachtdienste-60-80-region-basel-medimeo-ch"
+        ],
+        "en": [
+          "oberarzt-oberarztin-notfall-ohne-nachtdienste-60-80-region-basel-medimeo-ch"
+        ],
+        "fr": [
+          "oberarzt-oberarztin-notfall-ohne-nachtdienste-60-80-region-basel-medimeo-ch"
+        ]
+      },
+      "previousSlugs": [
+        "oberarzt-oberarztin-notfall-ohne-nachtdienste-60-80-region-basel-medimeo-ch"
+      ]
     },
     {
       "id": "medimeo-e7e348b03365",
-      "slug": "oberarztin-oberarzt-alterspsychiatrie-80-100-universitar-mit-forschung-bis-zur",
+      "slug": "medico-a-capoclinica-in-psichiatria-geriatrica-80-100-in-ambito-universitario-con-attivita-di-ricerca-fino-all",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-alterspsychiatrie-80-100-universitar-mit-forschung-bis-zur",
-        "it": "oberarztin-oberarzt-alterspsychiatrie-80-100-universitar-mit-forschung-bis-zur",
-        "en": "oberarztin-oberarzt-alterspsychiatrie-80-100-universitar-mit-forschung-bis-zur",
-        "fr": "oberarztin-oberarzt-alterspsychiatrie-80-100-universitar-mit-forschung-bis-zur"
+        "it": "medico-a-capoclinica-in-psichiatria-geriatrica-80-100-in-ambito-universitario-con-attivita-di-ricerca-fino-all",
+        "en": "senior-doctor-senior-physician-in-old-age-psychiatry-80-100-university-with-research-up-to-habilitation-medimeo-ag",
+        "fr": "medecin-senior-medecin-senior-en-psychiatrie-de-vieillesse-80-100-universite-avec-recherche-jusqu-a-l-habilitation"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -555,16 +574,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:20:04.583Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:20:04.583Z"
+      "firstSeenAt": "2026-12-03T09:20:04.583Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-alterspsychiatrie-80-100-universitar-mit-forschung-bis-zur"
+        ],
+        "en": [
+          "oberarztin-oberarzt-alterspsychiatrie-80-100-universitar-mit-forschung-bis-zur"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-alterspsychiatrie-80-100-universitar-mit-forschung-bis-zur"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-alterspsychiatrie-80-100-universitar-mit-forschung-bis-zur"
+      ]
     },
     {
       "id": "medimeo-b9f60179ec26",
-      "slug": "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr",
+      "slug": "clinica-diurna-psicoterapeutica-senior-60-80-la-tua-squadra-i-tuoi-concetti-il-tuo-lavoro-serale-medimeo-ag-region-basel",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr",
-        "it": "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr",
-        "en": "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr",
-        "fr": "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr"
+        "it": "clinica-diurna-psicoterapeutica-senior-60-80-la-tua-squadra-i-tuoi-concetti-il-tuo-lavoro-serale-medimeo-ag-region-basel",
+        "en": "senior-physician-senior-psychotherapeutic-day-clinic-60-80-your-team-your-concepts-your-evening-work-medimeo-ag-region",
+        "fr": "medecin-principal-clinique-de-jour-psychotherapeutique-senior-60-80-votre-equipe-vos-concepts-votre-travail-en-soiree"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -626,7 +659,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:20:04.580Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:20:04.580Z"
+      "firstSeenAt": "2026-12-03T09:20:04.580Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr"
+        ],
+        "en": [
+          "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr"
+      ]
     },
     {
       "id": "medimeo-f68efe8e2483",

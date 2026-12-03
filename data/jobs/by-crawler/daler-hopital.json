@@ -333,12 +333,12 @@
     },
     {
       "id": "daler-hopital-c8b12aad760f",
-      "slug": "technicien-ne-en-salle-d-operation-tso-daler-hopital-fribourg",
+      "slug": "tecnico-della-sala-operatoria-tso-hopital-daler-fribourg",
       "slugByLocale": {
         "fr": "technicien-ne-en-salle-d-operation-tso-daler-hopital-fribourg",
-        "it": "technicien-ne-en-salle-d-operation-tso-daler-hopital-fribourg",
-        "en": "technicien-ne-en-salle-d-operation-tso-daler-hopital-fribourg",
-        "de": "technicien-ne-en-salle-d-operation-tso-daler-hopital-fribourg"
+        "it": "tecnico-della-sala-operatoria-tso-hopital-daler-fribourg",
+        "en": "operating-room-technician-tso-hopital-daler-fribourg",
+        "de": "operationssaaltechniker-tso-hopital-daler-fribourg"
       },
       "company": "Hôpital Daler",
       "companyKey": "daler-hopital",
@@ -401,7 +401,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:27:22.236Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:27:22.236Z"
+      "firstSeenAt": "2026-12-03T09:27:22.236Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-ne-en-salle-d-operation-tso-daler-hopital-fribourg"
+        ],
+        "en": [
+          "technicien-ne-en-salle-d-operation-tso-daler-hopital-fribourg"
+        ],
+        "de": [
+          "technicien-ne-en-salle-d-operation-tso-daler-hopital-fribourg"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-ne-en-salle-d-operation-tso-daler-hopital-fribourg"
+      ]
     }
   ]
 }

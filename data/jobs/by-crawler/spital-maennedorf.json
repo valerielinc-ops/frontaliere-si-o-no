@@ -4173,12 +4173,12 @@
     },
     {
       "id": "spital-maennedorf-e4b018749720",
-      "slug": "fachfrau-gesundheit-fage-come-stationskoordinatorin-privatstation-40-60-m-w-d-spital-mannedorf",
+      "slug": "operatrice-sociosanitaria-oss-come-coordinatrice-di-reparto-reparto-privato-40-60-m-f-d-spital-mannedorf-mannedorf",
       "slugByLocale": {
         "de": "fachfrau-gesundheit-fage-als-stationskoordinatorin-privatstation-40-60-m-w-d-spital",
-        "it": "fachfrau-gesundheit-fage-come-stationskoordinatorin-privatstation-40-60-m-w-d-spital-mannedorf",
-        "en": "fachfrau-gesundheit-fage-als-stationskoordinatorin-privatstation-40-60-m-w-d-spital",
-        "fr": "fachfrau-gesundheit-fage-als-stationskoordinatorin-privatstation-40-60-m-w-d-spital"
+        "it": "operatrice-sociosanitaria-oss-come-coordinatrice-di-reparto-reparto-privato-40-60-m-f-d-spital-mannedorf-mannedorf",
+        "en": "specialist-health-fage-as-station-coordinator-private-station-40-60-m-f-d-spital-mannedorf-mannedorf",
+        "fr": "specialiste-de-la-sante-fage-en-tant-que-coordonnateur-de-station-station-privee-40-60-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
       "companyKey": "spital-maennedorf",
@@ -4228,11 +4228,19 @@
       "pensum": "40 - 60%",
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-gesundheit-fage-als-stationskoordinatorin-privatstation-40-60-m-w-d-spital",
+          "fachfrau-gesundheit-fage-come-stationskoordinatorin-privatstation-40-60-m-w-d-spital-mannedorf"
+        ],
+        "en": [
+          "fachfrau-gesundheit-fage-als-stationskoordinatorin-privatstation-40-60-m-w-d-spital"
+        ],
+        "fr": [
           "fachfrau-gesundheit-fage-als-stationskoordinatorin-privatstation-40-60-m-w-d-spital"
         ]
       },
       "previousSlugs": [
-        "fachfrau-gesundheit-fage-als-stationskoordinatorin-privatstation-40-60-m-w-d-spital"
+        "fachfrau-gesundheit-fage-als-stationskoordinatorin-privatstation-40-60-m-w-d-spital",
+        "fachfrau-gesundheit-fage-come-stationskoordinatorin-privatstation-40-60-m-w-d-spital-mannedorf"
       ],
       "salaryMin": 54900,
       "salaryMax": 76800,

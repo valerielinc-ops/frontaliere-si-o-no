@@ -3971,8 +3971,8 @@
       "slugByLocale": {
         "en": "solution-marketing-manager-m-w-d-coopers-zug",
         "it": "solution-marketing-manager-m-w-d-coopers-zug",
-        "de": "solution-marketing-manager-m-w-d-coopers-zug",
-        "fr": "solution-marketing-manager-m-w-d-coopers-zug"
+        "de": "manager-fur-losungsmarketing-m-w-d-coopers-group-ag-zug",
+        "fr": "gestionnaire-de-marketing-de-solutions-h-f-d-coopers-group-ag-zug"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -4046,16 +4046,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T09:23:53.491Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:53.491Z"
+      "firstSeenAt": "2026-12-03T09:23:53.491Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "solution-marketing-manager-m-w-d-coopers-zug"
+        ],
+        "fr": [
+          "solution-marketing-manager-m-w-d-coopers-zug"
+        ]
+      },
+      "previousSlugs": [
+        "solution-marketing-manager-m-w-d-coopers-zug"
+      ]
     },
     {
       "id": "coopers-2fdd2ef379ff",
-      "slug": "kundenberater-in-einzelleben-versicherungen-m-w-d-coopers-basel-region",
+      "slug": "consulente-clienti-vita-individuale-assicurazioni-m-f-d-coopers-group-ag-basel-region",
       "slugByLocale": {
         "de": "kundenberater-in-einzelleben-versicherungen-m-w-d-coopers-basel-region",
-        "it": "kundenberater-in-einzelleben-versicherungen-m-w-d-coopers-basel-region",
-        "en": "kundenberater-in-einzelleben-versicherungen-m-w-d-coopers-basel-region",
-        "fr": "kundenberater-in-einzelleben-versicherungen-m-w-d-coopers-basel-region"
+        "it": "consulente-clienti-vita-individuale-assicurazioni-m-f-d-coopers-group-ag-basel-region",
+        "en": "customer-advisor-individual-life-insurance-m-f-d-coopers-group-ag-basel-region",
+        "fr": "conseiller-ere-clientele-assurance-vie-individuelle-assurances-h-f-d-coopers-group-ag-basel-region"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -4131,7 +4142,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T09:23:52.497Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:52.497Z"
+      "firstSeenAt": "2026-12-03T09:23:52.497Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-in-einzelleben-versicherungen-m-w-d-coopers-basel-region"
+        ],
+        "en": [
+          "kundenberater-in-einzelleben-versicherungen-m-w-d-coopers-basel-region"
+        ],
+        "fr": [
+          "kundenberater-in-einzelleben-versicherungen-m-w-d-coopers-basel-region"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberater-in-einzelleben-versicherungen-m-w-d-coopers-basel-region"
+      ]
     },
     {
       "id": "coopers-7258ef9063e3",

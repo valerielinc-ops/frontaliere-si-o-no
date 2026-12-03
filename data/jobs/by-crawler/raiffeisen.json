@@ -12085,8 +12085,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen",
         "it": "collaboratore-trice-kreditverarbeitung-m-w-d-raiffeisen-st-gallen",
-        "en": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen",
-        "fr": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen"
+        "en": "employee-credit-processing-m-f-d-raiffeisen-st-gallen",
+        "fr": "traitement-du-credit-des-employes-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -12134,6 +12134,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen"
+        ],
+        "en": [
+          "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
           "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen"
         ]
       },

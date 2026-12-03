@@ -6800,12 +6800,12 @@
     },
     {
       "id": "pdag-78955c0f0781",
-      "slug": "instandhaltungsfachperson-gebaudetechnik-w-m-br-infrastruktur-gebaudetechnik-pdag-windisch",
+      "slug": "specialista-di-manutenzione-building-technology-m-f-infrastrutture-tecnologia-di-costruzione-psychiatrische-dienste",
       "slugByLocale": {
         "de": "instandhaltungsfachperson-gebaudetechnik-w-m-br-infrastruktur-gebaudetechnik-pdag-windisch",
-        "it": "instandhaltungsfachperson-gebaudetechnik-w-m-br-infrastruktur-gebaudetechnik-pdag-windisch",
-        "en": "instandhaltungsfachperson-gebaudetechnik-w-m-br-infrastruktur-gebaudetechnik-pdag-windisch",
-        "fr": "instandhaltungsfachperson-gebaudetechnik-w-m-br-infrastruktur-gebaudetechnik-pdag-windisch"
+        "it": "specialista-di-manutenzione-building-technology-m-f-infrastrutture-tecnologia-di-costruzione-psychiatrische-dienste",
+        "en": "maintenance-specialist-building-technology-m-f-br-infrastructure-building-technology-psychiatrische-dienste-aargau-pdag",
+        "fr": "specialiste-de-l-entretien-technologie-du-batiment-h-f-br-infrastructure-batir-des-technologies-psychiatrische-dienste"
       },
       "company": "Psychiatrische Dienste Aargau (PDAG)",
       "companyKey": "pdag",
@@ -6867,7 +6867,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:25:44.309Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:25:44.309Z"
+      "firstSeenAt": "2026-12-03T09:25:44.309Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "instandhaltungsfachperson-gebaudetechnik-w-m-br-infrastruktur-gebaudetechnik-pdag-windisch"
+        ],
+        "en": [
+          "instandhaltungsfachperson-gebaudetechnik-w-m-br-infrastruktur-gebaudetechnik-pdag-windisch"
+        ],
+        "fr": [
+          "instandhaltungsfachperson-gebaudetechnik-w-m-br-infrastruktur-gebaudetechnik-pdag-windisch"
+        ]
+      },
+      "previousSlugs": [
+        "instandhaltungsfachperson-gebaudetechnik-w-m-br-infrastruktur-gebaudetechnik-pdag-windisch"
+      ]
     },
     {
       "id": "pdag-14cb145a228e",

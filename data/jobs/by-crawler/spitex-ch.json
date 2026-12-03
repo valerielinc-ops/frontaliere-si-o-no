@@ -3962,12 +3962,12 @@
     },
     {
       "id": "spitex-ch-bc230827bcf5",
-      "slug": "fachperson-gesundheit-efz-ab-10-spitex-ch-windisch",
+      "slug": "operatore-sociosanitario-afc-a-partire-dal-10-spitex-region-brugg-ag-windisch",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-ab-10-spitex-ch-windisch",
-        "it": "fachperson-gesundheit-efz-ab-10-spitex-ch-windisch",
-        "en": "fachperson-gesundheit-efz-ab-10-spitex-ch-windisch",
-        "fr": "fachperson-gesundheit-efz-ab-10-spitex-ch-windisch"
+        "it": "operatore-sociosanitario-afc-a-partire-dal-10-spitex-region-brugg-ag-windisch",
+        "en": "health-professional-efz-from-10-spitex-region-brugg-ag-windisch",
+        "fr": "efz-professionnel-de-la-sante-a-partir-de-10-spitex-region-brugg-ag-windisch"
       },
       "company": "Spitex Region Brugg AG",
       "companyKey": "spitex-ch",
@@ -4030,16 +4030,30 @@
       "streetAddress": "Windisch",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:17:12.366Z"
+      "firstSeenAt": "2026-12-03T09:17:12.366Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-ab-10-spitex-ch-windisch"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-ab-10-spitex-ch-windisch"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-ab-10-spitex-ch-windisch"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-gesundheit-efz-ab-10-spitex-ch-windisch"
+      ]
     },
     {
       "id": "spitex-ch-b354dd0953fa",
-      "slug": "assistenz-gesundheit-soziales-ab-20-spitex-ch-windisch",
+      "slug": "assistenza-salute-e-sociale-dal-20-spitex-region-brugg-ag-windisch",
       "slugByLocale": {
         "de": "assistenz-gesundheit-soziales-ab-20-spitex-ch-windisch",
-        "it": "assistenz-gesundheit-soziales-ab-20-spitex-ch-windisch",
-        "en": "assistenz-gesundheit-soziales-ab-20-spitex-ch-windisch",
-        "fr": "assistenz-gesundheit-soziales-ab-20-spitex-ch-windisch"
+        "it": "assistenza-salute-e-sociale-dal-20-spitex-region-brugg-ag-windisch",
+        "en": "assistance-health-social-from-20-spitex-region-brugg-ag-windisch",
+        "fr": "assistance-sante-social-a-partir-de-20-spitex-region-brugg-ag-windisch"
       },
       "company": "Spitex Region Brugg AG",
       "companyKey": "spitex-ch",
@@ -4102,7 +4116,21 @@
       "streetAddress": "Windisch",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:17:11.632Z"
+      "firstSeenAt": "2026-12-03T09:17:11.632Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenz-gesundheit-soziales-ab-20-spitex-ch-windisch"
+        ],
+        "en": [
+          "assistenz-gesundheit-soziales-ab-20-spitex-ch-windisch"
+        ],
+        "fr": [
+          "assistenz-gesundheit-soziales-ab-20-spitex-ch-windisch"
+        ]
+      },
+      "previousSlugs": [
+        "assistenz-gesundheit-soziales-ab-20-spitex-ch-windisch"
+      ]
     },
     {
       "id": "spitex-ch-5048070d952f",
@@ -4345,10 +4373,10 @@
     },
     {
       "id": "spitex-ch-67363732f963",
-      "slug": "fachfrau-fachmann-gesundheit-psychiatrie-spitex-ch-zollikofen",
+      "slug": "psichiatria-professionale-salute-spitex-rebeno-ag-zollikofen",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-psychiatrie-spitex-ch-zollikofen",
-        "it": "fachfrau-fachmann-gesundheit-psychiatrie-spitex-ch-zollikofen",
+        "it": "psichiatria-professionale-salute-spitex-rebeno-ag-zollikofen",
         "en": "fachfrau-fachmann-gesundheit-psychiatrie-spitex-ch-zollikofen",
         "fr": "fachfrau-fachmann-gesundheit-psychiatrie-spitex-ch-zollikofen"
       },
@@ -4426,14 +4454,22 @@
       "streetAddress": "Bernstrasse 162",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-02T21:52:26.790Z"
+      "firstSeenAt": "2026-11-02T21:52:26.790Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-psychiatrie-spitex-ch-zollikofen"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-psychiatrie-spitex-ch-zollikofen"
+      ]
     },
     {
       "id": "spitex-ch-d1cc98a9b6e7",
-      "slug": "fachperson-gesundheit-efz-60-80-spitex-ch-effretikon",
+      "slug": "specialista-sanitario-efz-60-80-spitex-kempt-effretikon",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-60-80-spitex-ch-effretikon",
-        "it": "fachperson-gesundheit-efz-60-80-spitex-ch-effretikon",
+        "it": "specialista-sanitario-efz-60-80-spitex-kempt-effretikon",
         "en": "fachperson-gesundheit-efz-60-80-spitex-ch-effretikon",
         "fr": "fachperson-gesundheit-efz-60-80-spitex-ch-effretikon"
       },
@@ -4498,16 +4534,24 @@
       "streetAddress": "Effretikon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-02T21:52:24.399Z"
+      "firstSeenAt": "2026-11-02T21:52:24.399Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-60-80-spitex-ch-effretikon"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-gesundheit-efz-60-80-spitex-ch-effretikon"
+      ]
     },
     {
       "id": "spitex-ch-f5465b6f7d07",
-      "slug": "fachfrau-mann-gesundheit-70-spitex-stadt-winterthur",
+      "slug": "operatrice-operatore-sociosanitario-70-spitex-spitex-stadt-winterthur-winterthur",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-70-spitex-spitex-ch-winterthur",
-        "it": "fachfrau-mann-gesundheit-70-spitex-stadt-winterthur",
-        "en": "fachfrau-mann-gesundheit-70-spitex-spitex-ch-winterthur",
-        "fr": "fachfrau-mann-gesundheit-70-spitex-spitex-ch-winterthur"
+        "it": "operatrice-operatore-sociosanitario-70-spitex-spitex-stadt-winterthur-winterthur",
+        "en": "healthcare-professional-70-spitex-spitex-stadt-winterthur-winterthur",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-70-spitex-spitex-stadt-winterthur-winterthur"
       },
       "company": "Spitex Stadt Winterthur",
       "companyKey": "spitex-ch",
@@ -4555,11 +4599,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-70-spitex-spitex-ch-winterthur",
+          "fachfrau-mann-gesundheit-70-spitex-stadt-winterthur"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-70-spitex-spitex-ch-winterthur"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-70-spitex-spitex-ch-winterthur"
         ]
       },
       "previousSlugs": [
-        "fachfrau-mann-gesundheit-70-spitex-spitex-ch-winterthur"
+        "fachfrau-mann-gesundheit-70-spitex-spitex-ch-winterthur",
+        "fachfrau-mann-gesundheit-70-spitex-stadt-winterthur"
       ],
       "salaryMin": 64000,
       "salaryMax": 89600,
@@ -4581,12 +4633,12 @@
     },
     {
       "id": "spitex-ch-174a2b2d72c1",
-      "slug": "pflegeexpertin-pflegeexperte-a-apn-60-80-spitex-ch-ehrendingen",
+      "slug": "esperto-di-allattamento-a-apn-60-80-spitex-nord-ost-aargau-noa-ag-ehrendingen",
       "slugByLocale": {
         "de": "pflegeexpertin-pflegeexperte-a-apn-60-80-spitex-ch-ehrendingen",
-        "it": "pflegeexpertin-pflegeexperte-a-apn-60-80-spitex-ch-ehrendingen",
-        "en": "pflegeexpertin-pflegeexperte-a-apn-60-80-spitex-ch-ehrendingen",
-        "fr": "pflegeexpertin-pflegeexperte-a-apn-60-80-spitex-ch-ehrendingen"
+        "it": "esperto-di-allattamento-a-apn-60-80-spitex-nord-ost-aargau-noa-ag-ehrendingen",
+        "en": "nursing-expert-a-apn-60-80-spitex-nord-ost-aargau-noa-ag-ehrendingen",
+        "fr": "expert-en-soins-infirmiers-a-apn-60-80-spitex-nord-ost-aargau-noa-ag-ehrendingen"
       },
       "company": "Spitex Nord Ost Aargau (NOA) AG",
       "companyKey": "spitex-ch",
@@ -4648,14 +4700,28 @@
       "streetAddress": "Ehrendingen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:17:06.576Z"
+      "firstSeenAt": "2026-12-03T09:17:06.576Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegeexpertin-pflegeexperte-a-apn-60-80-spitex-ch-ehrendingen"
+        ],
+        "en": [
+          "pflegeexpertin-pflegeexperte-a-apn-60-80-spitex-ch-ehrendingen"
+        ],
+        "fr": [
+          "pflegeexpertin-pflegeexperte-a-apn-60-80-spitex-ch-ehrendingen"
+        ]
+      },
+      "previousSlugs": [
+        "pflegeexpertin-pflegeexperte-a-apn-60-80-spitex-ch-ehrendingen"
+      ]
     },
     {
       "id": "spitex-ch-32cdcbbdb5bf",
-      "slug": "fachfrau-fachmann-gesundheit-efz-40-60-spitex-ch-tobel",
+      "slug": "operatrice-operatore-sociosanitario-afc-40-60-spitex-lauchetal-tobel",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-40-60-spitex-ch-tobel",
-        "it": "fachfrau-fachmann-gesundheit-efz-40-60-spitex-ch-tobel",
+        "it": "operatrice-operatore-sociosanitario-afc-40-60-spitex-lauchetal-tobel",
         "en": "fachfrau-fachmann-gesundheit-efz-40-60-spitex-ch-tobel",
         "fr": "fachfrau-fachmann-gesundheit-efz-40-60-spitex-ch-tobel"
       },
@@ -4719,7 +4785,15 @@
       "streetAddress": "Tobel",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-11T09:24:55.567Z"
+      "firstSeenAt": "2026-11-11T09:24:55.567Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-40-60-spitex-ch-tobel"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-efz-40-60-spitex-ch-tobel"
+      ]
     },
     {
       "id": "spitex-ch-74a6107e1e0d",
@@ -4727,8 +4801,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-80-befristet-mit-option-auf-festanstellung-spitex-spitex-ch",
         "it": "dipl-pflegefachperson-hf-fh-80-befristet-con-option-auf-festanstellung-spitex-stadt-winterthur",
-        "en": "dipl-pflegefachperson-hf-fh-80-befristet-mit-option-auf-festanstellung-spitex-spitex-ch",
-        "fr": "dipl-pflegefachperson-hf-fh-80-befristet-mit-option-auf-festanstellung-spitex-spitex-ch"
+        "en": "dipl-nurse-hf-fh-80-temporary-with-permanent-employment-option-spitex-spitex-stadt-winterthur-winterthur",
+        "fr": "infirmiere-diplomee-hf-fh-80-temporaire-avec-option-d-emploi-permanent-spitex-spitex-stadt-winterthur-winterthur"
       },
       "company": "Spitex Stadt Winterthur",
       "companyKey": "spitex-ch",
@@ -4777,6 +4851,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-80-befristet-mit-option-auf-festanstellung-spitex-spitex-ch"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-80-befristet-mit-option-auf-festanstellung-spitex-spitex-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-80-befristet-mit-option-auf-festanstellung-spitex-spitex-ch"
         ]
       },
       "previousSlugs": [
@@ -4806,8 +4886,8 @@
       "slugByLocale": {
         "de": "1-2-pflegefachpersonen-hf-oder-wundexpertin-wex-60-100-spitex-ch-nafels",
         "it": "1-2-pflegefachpersonen-hf-o-wundexpertin-wex-60-100-spitex-glarus-nord-nafels",
-        "en": "1-2-pflegefachpersonen-hf-oder-wundexpertin-wex-60-100-spitex-ch-nafels",
-        "fr": "1-2-pflegefachpersonen-hf-oder-wundexpertin-wex-60-100-spitex-ch-nafels"
+        "en": "1-2-care-professionals-hf-or-wound-expert-wex-60-100-spitex-glarus-nord-nafels",
+        "fr": "1-2-professionnels-de-soins-hf-ou-expert-de-blessure-wex-60-100-spitex-glarus-nord-nafels"
       },
       "company": "Spitex Glarus Nord",
       "companyKey": "spitex-ch",
@@ -4855,6 +4935,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "1-2-pflegefachpersonen-hf-oder-wundexpertin-wex-60-100-spitex-ch-nafels"
+        ],
+        "en": [
+          "1-2-pflegefachpersonen-hf-oder-wundexpertin-wex-60-100-spitex-ch-nafels"
+        ],
+        "fr": [
           "1-2-pflegefachpersonen-hf-oder-wundexpertin-wex-60-100-spitex-ch-nafels"
         ]
       },

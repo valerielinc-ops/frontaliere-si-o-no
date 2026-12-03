@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "tertianum-aa9c286f0eac",
-      "slug": "pflegehelferin-pflegehelfer-srk-60-100-im-tagdienst-tertianum-berg",
+      "slug": "assistente-infermieristico-srk-60-100-in-servizio-giornaliero-tertianum-berg",
       "slugByLocale": {
         "de": "pflegehelferin-pflegehelfer-srk-60-100-im-tagdienst-tertianum-berg",
-        "it": "pflegehelferin-pflegehelfer-srk-60-100-im-tagdienst-tertianum-berg",
-        "en": "pflegehelferin-pflegehelfer-srk-60-100-im-tagdienst-tertianum-berg",
-        "fr": "pflegehelferin-pflegehelfer-srk-60-100-im-tagdienst-tertianum-berg"
+        "it": "assistente-infermieristico-srk-60-100-in-servizio-giornaliero-tertianum-berg",
+        "en": "nursing-assistant-srk-60-100-in-day-service-tertianum-berg",
+        "fr": "assistant-infirmier-srk-60-100-en-service-de-jour-tertianum-berg"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -72,7 +72,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:25:10.146Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:25:10.146Z"
+      "firstSeenAt": "2026-12-03T09:25:10.146Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelferin-pflegehelfer-srk-60-100-im-tagdienst-tertianum-berg"
+        ],
+        "en": [
+          "pflegehelferin-pflegehelfer-srk-60-100-im-tagdienst-tertianum-berg"
+        ],
+        "fr": [
+          "pflegehelferin-pflegehelfer-srk-60-100-im-tagdienst-tertianum-berg"
+        ]
+      },
+      "previousSlugs": [
+        "pflegehelferin-pflegehelfer-srk-60-100-im-tagdienst-tertianum-berg"
+      ]
     },
     {
       "id": "tertianum-271b5c02670b",
@@ -16597,12 +16611,12 @@
     },
     {
       "id": "tertianum-c5ca34f7f686",
-      "slug": "hris-spezialistin-spezialist-50-70-tertianum-dubendorf",
+      "slug": "specialista-hris-specialista-50-70-tertianum-dubendorf",
       "slugByLocale": {
         "de": "hris-spezialistin-spezialist-50-70-tertianum-dubendorf",
-        "it": "hris-spezialistin-spezialist-50-70-tertianum-dubendorf",
-        "en": "hris-spezialistin-spezialist-50-70-tertianum-dubendorf",
-        "fr": "hris-spezialistin-spezialist-50-70-tertianum-dubendorf"
+        "it": "specialista-hris-specialista-50-70-tertianum-dubendorf",
+        "en": "hris-specialist-specialist-50-70-tertianum-dubendorf",
+        "fr": "specialiste-du-hris-50-70-tertianum-dubendorf"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -16679,7 +16693,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T09:23:13.827Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:13.827Z"
+      "firstSeenAt": "2026-12-03T09:23:13.827Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hris-spezialistin-spezialist-50-70-tertianum-dubendorf"
+        ],
+        "en": [
+          "hris-spezialistin-spezialist-50-70-tertianum-dubendorf"
+        ],
+        "fr": [
+          "hris-spezialistin-spezialist-50-70-tertianum-dubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "hris-spezialistin-spezialist-50-70-tertianum-dubendorf"
+      ]
     },
     {
       "id": "tertianum-680d1c5525ae",
@@ -18556,12 +18584,12 @@
     },
     {
       "id": "tertianum-38a9f86e29b6",
-      "slug": "fachfrau-mann-gesundheit-60-100-tertianum-solothurn",
+      "slug": "operatore-trice-sociosanitario-a-60-100-tertianum-solothurn",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-60-100-tertianum-solothurn",
-        "it": "fachfrau-mann-gesundheit-60-100-tertianum-solothurn",
-        "en": "fachfrau-mann-gesundheit-60-100-tertianum-solothurn",
-        "fr": "fachfrau-mann-gesundheit-60-100-tertianum-solothurn"
+        "it": "operatore-trice-sociosanitario-a-60-100-tertianum-solothurn",
+        "en": "healthcare-specialist-60-100-tertianum-solothurn",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-60-100-tertianum-solothurn"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -18623,7 +18651,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:22:59.712Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:22:59.712Z"
+      "firstSeenAt": "2026-12-03T09:22:59.712Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-mann-gesundheit-60-100-tertianum-solothurn"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-60-100-tertianum-solothurn"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-60-100-tertianum-solothurn"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-mann-gesundheit-60-100-tertianum-solothurn"
+      ]
     },
     {
       "id": "tertianum-45881ff7136e",

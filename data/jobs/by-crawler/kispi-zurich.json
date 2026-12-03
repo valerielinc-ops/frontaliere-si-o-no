@@ -4061,12 +4061,12 @@
     },
     {
       "id": "kispi-zurich-5fc78350079a",
-      "slug": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
+      "slug": "segretario-medico-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
         "de": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
-        "it": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
-        "en": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
-        "fr": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
+        "it": "segretario-medico-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
+        "en": "medical-secretary-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
+        "fr": "secretaire-medical-h-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
       "companyKey": "kispi-zurich",
@@ -4128,16 +4128,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:19:23.890Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:19:23.890Z"
+      "firstSeenAt": "2026-12-03T09:19:23.890Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
+        ],
+        "en": [
+          "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
+      ]
     },
     {
       "id": "kispi-zurich-979167d64818",
-      "slug": "arztsekretarin-20-m-w-d-kispi-zurich-zurich",
+      "slug": "segretario-medico-20-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
         "de": "arztsekretarin-20-m-w-d-kispi-zurich-zurich",
-        "it": "arztsekretarin-20-m-w-d-kispi-zurich-zurich",
-        "en": "arztsekretarin-20-m-w-d-kispi-zurich-zurich",
-        "fr": "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
+        "it": "segretario-medico-20-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
+        "en": "medical-secretary-20-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
+        "fr": "secretaire-medical-20-h-f-d-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
       "companyKey": "kispi-zurich",
@@ -4199,16 +4213,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:19:22.998Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:19:22.998Z"
+      "firstSeenAt": "2026-12-03T09:19:22.998Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
+        ],
+        "en": [
+          "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
+      ]
     },
     {
       "id": "kispi-zurich-f1656769d872",
-      "slug": "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich",
+      "slug": "medico-senior-m-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich",
-        "it": "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich",
-        "en": "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich",
-        "fr": "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich"
+        "it": "medico-senior-m-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich",
+        "en": "senior-physician-m-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich",
+        "fr": "medecin-principal-h-f-d-80-100-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
       "companyKey": "kispi-zurich",
@@ -4270,7 +4298,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:19:22.110Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:19:22.110Z"
+      "firstSeenAt": "2026-12-03T09:19:22.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich"
+        ],
+        "en": [
+          "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-m-w-d-80-100-kispi-zurich-zurich"
+      ]
     },
     {
       "id": "kispi-zurich-9bde70c0823e",

@@ -13794,12 +13794,12 @@
     },
     {
       "id": "spital-thurgau-51a2de5ee994",
-      "slug": "assistenzarzt-arztin-o-psychologen-in-fortgeschrittener-weiterbildung-spital-thurgau-stgag-munsterlingen",
+      "slug": "medico-assistente-o-psicologo-in-formazione-avanzata-spital-thurgau-stgag-munsterlingen",
       "slugByLocale": {
         "de": "assistenzarzt-arztin-oder-psychologen-in-in-fortgeschrittener-weiterbildung-stgag-ch",
-        "it": "assistenzarzt-arztin-o-psychologen-in-fortgeschrittener-weiterbildung-spital-thurgau-stgag-munsterlingen",
-        "en": "assistenzarzt-arztin-oder-psychologen-in-in-fortgeschrittener-weiterbildung-stgag-ch",
-        "fr": "assistenzarzt-arztin-oder-psychologen-in-in-fortgeschrittener-weiterbildung-stgag-ch"
+        "it": "medico-assistente-o-psicologo-in-formazione-avanzata-spital-thurgau-stgag-munsterlingen",
+        "en": "resident-physician-or-psychologist-in-advanced-training-spital-thurgau-stgag-munsterlingen",
+        "fr": "medecin-assistant-e-ou-psychologue-en-formation-postgraduee-avancee-spital-thurgau-stgag-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -13848,11 +13848,19 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "assistenzarzt-arztin-oder-psychologen-in-in-fortgeschrittener-weiterbildung-stgag-ch",
+          "assistenzarzt-arztin-o-psychologen-in-fortgeschrittener-weiterbildung-spital-thurgau-stgag-munsterlingen"
+        ],
+        "en": [
+          "assistenzarzt-arztin-oder-psychologen-in-in-fortgeschrittener-weiterbildung-stgag-ch"
+        ],
+        "fr": [
           "assistenzarzt-arztin-oder-psychologen-in-in-fortgeschrittener-weiterbildung-stgag-ch"
         ]
       },
       "previousSlugs": [
-        "assistenzarzt-arztin-oder-psychologen-in-in-fortgeschrittener-weiterbildung-stgag-ch"
+        "assistenzarzt-arztin-oder-psychologen-in-in-fortgeschrittener-weiterbildung-stgag-ch",
+        "assistenzarzt-arztin-o-psychologen-in-fortgeschrittener-weiterbildung-spital-thurgau-stgag-munsterlingen"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,

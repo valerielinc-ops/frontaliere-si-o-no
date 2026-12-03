@@ -733,12 +733,12 @@
     },
     {
       "id": "matterhorn-gotthard-bahn-3f6558d35a03",
-      "slug": "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
+      "slug": "magazzino-diagnostico-m-f-d-matterhorn-gotthard-bahn-brig",
       "slugByLocale": {
         "de": "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
-        "it": "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
-        "en": "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch",
-        "fr": "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        "it": "magazzino-diagnostico-m-f-d-matterhorn-gotthard-bahn-brig",
+        "en": "diagnostic-rolling-stock-m-f-d-matterhorn-gotthard-bahn-brig",
+        "fr": "materiel-roulant-diagnostique-h-f-d-matterhorn-gotthard-bahn-brig"
       },
       "company": "Matterhorn Gotthard Bahn",
       "companyKey": "matterhorn-gotthard-bahn",
@@ -817,7 +817,21 @@
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-03T09:24:55.913Z"
+      "firstSeenAt": "2026-12-03T09:24:55.913Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        ],
+        "en": [
+          "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        ],
+        "fr": [
+          "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+        ]
+      },
+      "previousSlugs": [
+        "diagnostiker-rollmaterial-m-w-d-matterhorn-gotthard-bahn-ch"
+      ]
     },
     {
       "id": "matterhorn-gotthard-bahn-062e2c43af0e",

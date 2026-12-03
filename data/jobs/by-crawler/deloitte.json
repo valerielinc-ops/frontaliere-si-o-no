@@ -387,7 +387,7 @@
         "en": "senior-manager-director-finance-transformation-banking-technology-transformation-deloitte",
         "it": "senior-manager-director-finance-transformation-banking-technology-transformation-deloitte",
         "de": "senior-manager-director-finance-transformation-banking-technology-transformation-deloitte",
-        "fr": "senior-manager-director-finance-transformation-banking-technology-transformation-deloitte"
+        "fr": "responsable-principal-directeur-transformation-de-la-fonction-finance-banque-technologie-et-transformation-deloitte"
       },
       "company": "Deloitte",
       "companyKey": "deloitte",
@@ -451,7 +451,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T09:21:03.188Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:21:03.188Z"
+      "firstSeenAt": "2026-12-03T09:21:03.188Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-manager-director-finance-transformation-banking-technology-transformation-deloitte"
+        ]
+      },
+      "previousSlugs": [
+        "senior-manager-director-finance-transformation-banking-technology-transformation-deloitte"
+      ]
     },
     {
       "id": "deloitte-104b937c81f2",
@@ -5152,7 +5160,7 @@
         "en": "consultant-customer-strategy-deloitte-zurich",
         "it": "consultant-customer-strategy-deloitte-zurich",
         "de": "consultant-customer-strategy-deloitte-zurich",
-        "fr": "consultant-customer-strategy-deloitte-zurich"
+        "fr": "consultant-strategie-client-deloitte-zurich"
       },
       "company": "Deloitte",
       "companyKey": "deloitte",
@@ -5216,7 +5224,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T09:21:03.110Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:21:03.110Z"
+      "firstSeenAt": "2026-12-03T09:21:03.110Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "consultant-customer-strategy-deloitte-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "consultant-customer-strategy-deloitte-zurich"
+      ]
     },
     {
       "id": "deloitte-2c581adbffd7",

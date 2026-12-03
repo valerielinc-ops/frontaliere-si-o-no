@@ -2212,10 +2212,10 @@
     },
     {
       "id": "swissquote-54c3e9213cca",
-      "slug": "client-service-representative-6-mois-swissquote-gland",
+      "slug": "servizio-di-rappresentanza-clienti-6-mesi-swissquote-gland",
       "slugByLocale": {
         "fr": "client-service-representative-6-mois-swissquote-gland",
-        "it": "client-service-representative-6-mois-swissquote-gland",
+        "it": "servizio-di-rappresentanza-clienti-6-mesi-swissquote-gland",
         "en": "client-service-representative-6-mois-swissquote-gland",
         "de": "client-service-representative-6-mois-swissquote-gland"
       },
@@ -2280,16 +2280,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:33:41.590Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:41.590Z"
+      "firstSeenAt": "2026-12-03T09:33:41.590Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "client-service-representative-6-mois-swissquote-gland"
+        ]
+      },
+      "previousSlugs": [
+        "client-service-representative-6-mois-swissquote-gland"
+      ]
     },
     {
       "id": "swissquote-3c0160c72eb5",
-      "slug": "market-surveillance-associate-swissquote-gland",
+      "slug": "sorveglianza-di-mercato-associate-swissquote-gland",
       "slugByLocale": {
         "en": "market-surveillance-associate-swissquote-gland",
-        "it": "market-surveillance-associate-swissquote-gland",
-        "de": "market-surveillance-associate-swissquote-gland",
-        "fr": "market-surveillance-associate-swissquote-gland"
+        "it": "sorveglianza-di-mercato-associate-swissquote-gland",
+        "de": "marktuberwachungsbeauftragter-swissquote-gland",
+        "fr": "associe-a-la-surveillance-des-marches-swissquote-gland"
       },
       "company": "Swissquote",
       "companyKey": "swissquote",
@@ -2352,7 +2360,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:33:41.574Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:41.574Z"
+      "firstSeenAt": "2026-12-03T09:33:41.574Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "market-surveillance-associate-swissquote-gland"
+        ],
+        "de": [
+          "market-surveillance-associate-swissquote-gland"
+        ],
+        "fr": [
+          "market-surveillance-associate-swissquote-gland"
+        ]
+      },
+      "previousSlugs": [
+        "market-surveillance-associate-swissquote-gland"
+      ]
     },
     {
       "id": "swissquote-aa5a38ed8bdb",

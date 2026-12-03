@@ -693,12 +693,12 @@
     },
     {
       "id": "epi-geneve-b16bf03588d8",
-      "slug": "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve",
+      "slug": "un-assistente-socio-educativo-esa-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration",
       "slugByLocale": {
         "fr": "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve",
-        "it": "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve",
-        "en": "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve",
-        "de": "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve"
+        "it": "un-assistente-socio-educativo-esa-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration",
+        "en": "a-socio-educational-assistant-esa-pool-of-reinforcement-service-b-80-cdi-etablissements-publics-pour-l-integration",
+        "de": "fachperson-betreuung-fabe-verstarkungspool-bereich-b-80-unbefristet-etablissements-publics-pour-l-integration-collonge"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -761,16 +761,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:16:09.646Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:16:09.646Z"
+      "firstSeenAt": "2026-12-03T09:16:09.646Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve"
+        ],
+        "en": [
+          "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve"
+        ],
+        "de": [
+          "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "un-e-assistant-e-socio-educatif-tive-ase-pool-de-renforcement-service-b-80-cdi-epi-geneve"
+      ]
     },
     {
       "id": "epi-geneve-168254dc0fa3",
-      "slug": "un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80",
+      "slug": "a-community-health-and-care-assistant-chs-piscina-di-rafforzamento-servizio-b-80-cdi-etablissements-publics-pour-l",
       "slugByLocale": {
         "fr": "un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80",
-        "it": "un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80",
-        "en": "un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80",
-        "de": "un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80"
+        "it": "a-community-health-and-care-assistant-chs-piscina-di-rafforzamento-servizio-b-80-cdi-etablissements-publics-pour-l",
+        "en": "a-community-health-and-care-assistant-chs-pool-of-strengthening-service-b-80-cdi-etablissements-publics-pour-l",
+        "de": "fachperson-gesundheit-fage-verstarkungspool-bereich-b-80-unbefristet-etablissements-publics-pour-l-integration-geneve-ge"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -833,7 +847,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:16:09.634Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:16:09.634Z"
+      "firstSeenAt": "2026-12-03T09:16:09.634Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80"
+        ],
+        "en": [
+          "un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80"
+        ],
+        "de": [
+          "un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80"
+        ]
+      },
+      "previousSlugs": [
+        "un-e-assistant-e-en-soins-et-sante-communautaire-assc-pool-de-renforcement-service-b-80"
+      ]
     },
     {
       "id": "epi-geneve-1a90e2354379",
@@ -921,11 +949,11 @@
     },
     {
       "id": "epi-geneve-eb5f680ecb75",
-      "slug": "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge",
+      "slug": "infermiere-di-una-laurea-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration-geneve-ge",
       "slugByLocale": {
         "fr": "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge",
-        "it": "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge",
-        "en": "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge",
+        "it": "infermiere-di-una-laurea-piscina-di-rinforzo-servizio-b-80-cdi-etablissements-publics-pour-l-integration-geneve-ge",
+        "en": "one-one-graduate-nurse-pool-of-reinforcement-service-b-80-cdi-etablissements-publics-pour-l-integration-geneve-ge",
         "de": "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge"
       },
       "company": "Établissements publics pour l'intégration",
@@ -989,7 +1017,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:16:09.614Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:16:09.614Z"
+      "firstSeenAt": "2026-12-03T09:16:09.614Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge"
+        ],
+        "en": [
+          "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge"
+        ]
+      },
+      "previousSlugs": [
+        "un-une-infirmier-ere-diplome-e-pool-de-renforcement-service-b-80-cdi-epi-geneve-geneve-ge"
+      ]
     }
   ]
 }

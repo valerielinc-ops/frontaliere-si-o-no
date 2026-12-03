@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "laderach-2e021b1e752c",
-      "slug": "filialleiter-chocolaterie-chur-w-m-d-laderach-chur",
+      "slug": "testa-di-chocolaterie-chur-m-f-d-laderach-schweiz-ag-chur",
       "slugByLocale": {
         "de": "filialleiter-chocolaterie-chur-w-m-d-laderach-chur",
-        "it": "filialleiter-chocolaterie-chur-w-m-d-laderach-chur",
-        "en": "filialleiter-chocolaterie-chur-w-m-d-laderach-chur",
-        "fr": "filialleiter-chocolaterie-chur-w-m-d-laderach-chur"
+        "it": "testa-di-chocolaterie-chur-m-f-d-laderach-schweiz-ag-chur",
+        "en": "head-of-chocolaterie-chur-m-f-d-laderach-schweiz-ag-chur",
+        "fr": "tete-de-chocolaterie-chur-h-f-d-laderach-schweiz-ag-chur"
       },
       "company": "Läderach (Schweiz) AG",
       "companyKey": "laderach-schweiz-ag",
@@ -69,7 +69,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:26:10.940Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:26:10.940Z"
+      "firstSeenAt": "2026-12-03T09:26:10.940Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "filialleiter-chocolaterie-chur-w-m-d-laderach-chur"
+        ],
+        "en": [
+          "filialleiter-chocolaterie-chur-w-m-d-laderach-chur"
+        ],
+        "fr": [
+          "filialleiter-chocolaterie-chur-w-m-d-laderach-chur"
+        ]
+      },
+      "previousSlugs": [
+        "filialleiter-chocolaterie-chur-w-m-d-laderach-chur"
+      ]
     },
     {
       "id": "laderach-8bb5e0b40a88",
@@ -1074,7 +1088,7 @@
     },
     {
       "id": "laderach-d638f6ff59b7",
-      "slug": "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b",
+      "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
       "slugByLocale": {
         "it": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
         "en": "apprenticeship-in-the-retail-trade-efz-2027-m-f-d-laderach-schweiz-ag-zurich",
@@ -1131,7 +1145,8 @@
         "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
         "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
-        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn89f"
+        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn89f",
+        "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1147,7 +1162,8 @@
           "posto-di-apprendistato-nel-commercio-al-dettaglio-afc-2027-m-f-d-laderach-schweiz-ag-zurich-90a927428a",
           "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
-          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn89f"
+          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn89f",
+          "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b"
         ],
         "en": [
           "lehrstelle-im-retail-efz-2027-w-m-d-laderach-schweiz-ag-zurich",
@@ -1272,9 +1288,9 @@
     },
     {
       "id": "laderach-b632c366aa12",
-      "slug": "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
+      "slug": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
       "slugByLocale": {
-        "it": "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00",
+        "it": "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich",
         "en": "lehrstelle-im-retail-efz-2027-w-m-d-laderach-schweiz-ag-zurich",
         "de": "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "fr": "lehrstelle-im-commerce-de-detail-efz-2027-w-m-d-laderach-schweiz-ag-zurich"
@@ -1318,14 +1334,14 @@
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
-        "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
+        "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
           "apprendistato-im-commercio-al-dettaglio-cfc-2027-w-m-d-laderach-schweiz-ag-zurich-df5b8569df",
-          "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich"
+          "apprendistato-nell-efz-nel-commercio-al-dettaglio-2027-m-f-d-laderach-schweiz-ag-zurich-5f24e28c00"
         ]
       },
       "firstSeenAt": "2026-09-05T12:44:43.974Z",

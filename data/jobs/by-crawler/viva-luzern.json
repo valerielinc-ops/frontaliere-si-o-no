@@ -2642,12 +2642,12 @@
     },
     {
       "id": "viva-luzern-a170f552d703",
-      "slug": "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern",
+      "slug": "infermiere-a-diplomato-a-hf-rubin-3-ovest-cure-palliative-viva-luzern-luzern",
       "slugByLocale": {
         "de": "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern-luzern",
-        "it": "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern",
+        "it": "infermiere-a-diplomato-a-hf-rubin-3-ovest-cure-palliative-viva-luzern-luzern",
         "en": "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern-luzern",
-        "fr": "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern-luzern"
+        "fr": "infirmier-ere-diplome-e-es-rubin-3-ouest-soins-palliatifs-viva-luzern-luzern"
       },
       "company": "Viva Luzern",
       "companyKey": "viva-luzern",
@@ -2695,11 +2695,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern-luzern",
+          "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern"
+        ],
+        "fr": [
           "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern-luzern"
         ]
       },
       "previousSlugs": [
-        "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern-luzern"
+        "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern-luzern",
+        "pflegefachfrau-mann-hf-rubin-3-west-palliative-care-viva-luzern"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,

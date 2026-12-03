@@ -2572,12 +2572,12 @@
     },
     {
       "id": "spital-zofingen-b164ad93123b",
-      "slug": "fachfrau-fachmann-gesundheit-palliative-care-spital-zofingen-zofingen",
+      "slug": "salute-professionale-cura-pallitiva-spital-zofingen-zofingen",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-palliative-care-spital-zofingen-zofingen",
-        "it": "fachfrau-fachmann-gesundheit-palliative-care-spital-zofingen-zofingen",
-        "en": "fachfrau-fachmann-gesundheit-palliative-care-spital-zofingen-zofingen",
-        "fr": "fachfrau-fachmann-gesundheit-palliative-care-spital-zofingen-zofingen"
+        "it": "salute-professionale-cura-pallitiva-spital-zofingen-zofingen",
+        "en": "professional-health-palliative-care-spital-zofingen-zofingen",
+        "fr": "sante-professionnelle-soins-palliatifs-spital-zofingen-zofingen"
       },
       "company": "Spital Zofingen",
       "companyKey": "spital-zofingen",
@@ -2639,7 +2639,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:21:02.947Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:21:02.947Z"
+      "firstSeenAt": "2026-12-03T09:21:02.947Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-palliative-care-spital-zofingen-zofingen"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-palliative-care-spital-zofingen-zofingen"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-palliative-care-spital-zofingen-zofingen"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-palliative-care-spital-zofingen-zofingen"
+      ]
     },
     {
       "id": "spital-zofingen-210a2a80666b",

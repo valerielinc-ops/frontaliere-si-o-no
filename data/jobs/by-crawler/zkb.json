@@ -4025,12 +4025,12 @@
     },
     {
       "id": "zkb-7d87d654d060",
-      "slug": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich",
+      "slug": "specialista-in-rischi-informatici-e-cyber-m-f-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich",
-        "it": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich",
+        "it": "specialista-in-rischi-informatici-e-cyber-m-f-d-zurcher-kantonalbank-zurich",
         "en": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich",
-        "fr": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich"
+        "fr": "specialiste-en-information-et-risque-cyber-h-f-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -4093,7 +4093,18 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-03T09:24:32.097Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:24:32.097Z"
+      "firstSeenAt": "2026-12-03T09:24:32.097Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich"
+        ],
+        "fr": [
+          "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-34f8bf5d654e",

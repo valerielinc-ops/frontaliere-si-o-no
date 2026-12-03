@@ -591,12 +591,12 @@
     },
     {
       "id": "pictet-c1d968321800",
-      "slug": "risk-manager-pictet-geneva",
+      "slug": "responsabile-del-rischio-pictet-group-geneva",
       "slugByLocale": {
         "en": "risk-manager-pictet-geneva",
-        "it": "risk-manager-pictet-geneva",
-        "de": "risk-manager-pictet-geneva",
-        "fr": "risk-manager-pictet-geneva"
+        "it": "responsabile-del-rischio-pictet-group-geneva",
+        "de": "risikomanager-pictet-group-geneva",
+        "fr": "gestionnaire-des-risques-pictet-group-geneva"
       },
       "company": "Pictet Group",
       "companyKey": "pictet",
@@ -659,7 +659,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:21:20.510Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:21:20.510Z"
+      "firstSeenAt": "2026-12-03T09:21:20.510Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "risk-manager-pictet-geneva"
+        ],
+        "de": [
+          "risk-manager-pictet-geneva"
+        ],
+        "fr": [
+          "risk-manager-pictet-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "risk-manager-pictet-geneva"
+      ]
     },
     {
       "id": "pictet-5963ff3c43bb",
