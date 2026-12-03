@@ -1080,7 +1080,8 @@
     "previousSlugs": [
       "finanzberater-in-vbv-oder-iaf-opfikon-zurich-ch-ch",
       "finanzberater-in-vbv-o-iaf-global-sana-opfikon",
-      "finanzberater-in-vbv-oder-iaf-global-sana-opfikon"
+      "finanzberater-in-vbv-oder-iaf-global-sana-opfikon",
+      "consulente-finanziario-a-vbv-o-iaf-global-sana-opfikon"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1088,7 +1089,8 @@
       ],
       "it": [
         "finanzberater-in-vbv-oder-iaf-opfikon-zurich-ch-ch",
-        "finanzberater-in-vbv-o-iaf-global-sana-opfikon"
+        "finanzberater-in-vbv-o-iaf-global-sana-opfikon",
+        "consulente-finanziario-a-vbv-o-iaf-global-sana-opfikon"
       ],
       "en": [
         "finanzberater-in-vbv-oder-iaf-opfikon-zurich-ch-ch"
@@ -1104,7 +1106,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://ch.talent.com/view?id=638820208470328979&trigger_from=related_jobs",
-    "firstSeenAt": "2026-11-19T21:24:57.503Z"
+    "firstSeenAt": "2026-11-19T21:24:57.503Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "consulente-finanziario-a-vbv-o-iaf-global-sana-opfikon": "ZH"
+      }
+    }
   },
   {
     "id": "ch-22ab05c1cec4",
