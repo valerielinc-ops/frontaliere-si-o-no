@@ -170,12 +170,12 @@
     },
     {
       "id": "gesundheitsnetz-kuesnacht-2198cc503551",
-      "slug": "hauptverantwortliche-berufsbildner-in-hf-fh-o-fage-gesundheitsnetz-kusnacht-ag-kusnacht",
+      "slug": "responsabile-principale-della-formazione-professionale-sss-sup-o-fage-gesundheitsnetz-kusnacht-ag-kusnacht",
       "slugByLocale": {
         "de": "hauptverantwortliche-berufsbildner-in-hf-fh-oder-fage-gesundheitsnetz-kuesnacht-kusnacht",
-        "it": "hauptverantwortliche-berufsbildner-in-hf-fh-o-fage-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "en": "hauptverantwortliche-berufsbildner-in-hf-fh-oder-fage-gesundheitsnetz-kuesnacht-kusnacht",
-        "fr": "hauptverantwortliche-berufsbildner-in-hf-fh-oder-fage-gesundheitsnetz-kuesnacht-kusnacht"
+        "it": "responsabile-principale-della-formazione-professionale-sss-sup-o-fage-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "en": "lead-vocational-trainer-hf-fh-or-fage-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "fr": "formateur-trice-professionnel-le-principal-e-es-hes-ou-assc-gesundheitsnetz-kusnacht-ag-kusnacht"
       },
       "company": "Gesundheitsnetz Küsnacht AG",
       "companyKey": "gesundheitsnetz-kuesnacht",
@@ -227,11 +227,19 @@
       "pensum": "80%",
       "previousSlugsByLocale": {
         "it": [
+          "hauptverantwortliche-berufsbildner-in-hf-fh-oder-fage-gesundheitsnetz-kuesnacht-kusnacht",
+          "hauptverantwortliche-berufsbildner-in-hf-fh-o-fage-gesundheitsnetz-kusnacht-ag-kusnacht"
+        ],
+        "en": [
+          "hauptverantwortliche-berufsbildner-in-hf-fh-oder-fage-gesundheitsnetz-kuesnacht-kusnacht"
+        ],
+        "fr": [
           "hauptverantwortliche-berufsbildner-in-hf-fh-oder-fage-gesundheitsnetz-kuesnacht-kusnacht"
         ]
       },
       "previousSlugs": [
-        "hauptverantwortliche-berufsbildner-in-hf-fh-oder-fage-gesundheitsnetz-kuesnacht-kusnacht"
+        "hauptverantwortliche-berufsbildner-in-hf-fh-oder-fage-gesundheitsnetz-kuesnacht-kusnacht",
+        "hauptverantwortliche-berufsbildner-in-hf-fh-o-fage-gesundheitsnetz-kusnacht-ag-kusnacht"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -504,12 +512,12 @@
     },
     {
       "id": "gesundheitsnetz-kuesnacht-8d19e9669eef",
-      "slug": "stv-abteilungsleiter-in-technik-e-sicherheit-berufsbildner-in-gesundheitsnetz-kusnacht-ag-kusnacht",
+      "slug": "vice-responsabile-del-reparto-tecnica-e-sicurezza-e-formatore-trice-professionale-gesundheitsnetz-kusnacht-ag-kusnacht",
       "slugByLocale": {
         "de": "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kuesnacht",
-        "it": "stv-abteilungsleiter-in-technik-e-sicherheit-berufsbildner-in-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "en": "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "fr": "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kusnacht-ag-kusnacht"
+        "it": "vice-responsabile-del-reparto-tecnica-e-sicurezza-e-formatore-trice-professionale-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "en": "deputy-head-of-technology-and-security-vocational-trainer-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "fr": "adjoint-e-au-a-la-chef-fe-du-departement-technique-et-securite-formateur-trice-professionnel-le-gesundheitsnetz-kusnacht"
       },
       "company": "Gesundheitsnetz Küsnacht AG",
       "companyKey": "gesundheitsnetz-kuesnacht",
@@ -561,11 +569,20 @@
       "pensum": "80%",
       "previousSlugsByLocale": {
         "it": [
-          "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kuesnacht"
+          "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kuesnacht",
+          "stv-abteilungsleiter-in-technik-e-sicherheit-berufsbildner-in-gesundheitsnetz-kusnacht-ag-kusnacht"
+        ],
+        "en": [
+          "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kusnacht-ag-kusnacht"
+        ],
+        "fr": [
+          "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kusnacht-ag-kusnacht"
         ]
       },
       "previousSlugs": [
-        "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kuesnacht"
+        "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kuesnacht",
+        "stv-abteilungsleiter-in-technik-e-sicherheit-berufsbildner-in-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "stv-abteilungsleiter-in-technik-und-sicherheit-berufsbildner-in-gesundheitsnetz-kusnacht-ag-kusnacht"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

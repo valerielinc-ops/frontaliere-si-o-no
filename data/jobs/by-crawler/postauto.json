@@ -892,10 +892,10 @@
     },
     {
       "id": "postauto-e386d1060831",
-      "slug": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+      "slug": "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
       "slugByLocale": {
         "de": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
-        "it": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+        "it": "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
         "en": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
         "fr": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
       },
@@ -948,11 +948,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+          "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+          "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -1056,12 +1058,12 @@
     },
     {
       "id": "postauto-4a548801b477",
-      "slug": "postauto-chauffeur-in-postauto-schiers",
+      "slug": "autista-di-autopostale-postauto-ag-schiers",
       "slugByLocale": {
         "de": "postauto-chauffeur-in-postauto-schiers",
-        "it": "postauto-chauffeur-in-postauto-schiers",
-        "en": "postauto-chauffeur-in-postauto-schiers",
-        "fr": "postauto-chauffeur-in-postauto-schiers"
+        "it": "autista-di-autopostale-postauto-ag-schiers",
+        "en": "postauto-driver-postauto-ag-schiers",
+        "fr": "chauffeur-chauffeuse-de-carpostal-postauto-ag-schiers"
       },
       "company": "PostAuto AG",
       "companyKey": "postauto",
@@ -1125,7 +1127,21 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:24:34.141Z"
+      "firstSeenAt": "2026-12-02T15:24:34.141Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postauto-chauffeur-in-postauto-schiers"
+        ],
+        "en": [
+          "postauto-chauffeur-in-postauto-schiers"
+        ],
+        "fr": [
+          "postauto-chauffeur-in-postauto-schiers"
+        ]
+      },
+      "previousSlugs": [
+        "postauto-chauffeur-in-postauto-schiers"
+      ]
     },
     {
       "id": "postauto-e915a52694f4",

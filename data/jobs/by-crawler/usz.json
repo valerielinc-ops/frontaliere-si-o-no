@@ -16731,12 +16731,12 @@
     },
     {
       "id": "usz-3fc4b0e10245",
-      "slug": "arztsekretar-in-mpa-da-come-disponent-in-radiologie-60-universitatsspital-zurich-usz-zurich",
+      "slug": "segretario-a-medico-a-mpa-da-come-addetto-a-alla-pianificazione-in-radiologia-60-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "arztsekretar-in-mpa-da-als-disponent-in-radiologie-60-usz-ch",
-        "it": "arztsekretar-in-mpa-da-come-disponent-in-radiologie-60-universitatsspital-zurich-usz-zurich",
-        "en": "arztsekretar-in-mpa-da-als-disponent-in-radiologie-60-usz-ch",
-        "fr": "arztsekretar-in-mpa-da-als-disponent-in-radiologie-60-usz-ch"
+        "it": "segretario-a-medico-a-mpa-da-come-addetto-a-alla-pianificazione-in-radiologia-60-universitatsspital-zurich-usz-zurich",
+        "en": "medical-secretary-mpa-da-as-radiology-scheduler-60-universitatsspital-zurich-usz-zurich",
+        "fr": "secretaire-medical-e-assistant-e-medical-e-da-en-tant-que-coordinateur-rice-en-radiologie-60-universitatsspital-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -16783,11 +16783,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "arztsekretar-in-mpa-da-als-disponent-in-radiologie-60-usz-ch",
+          "arztsekretar-in-mpa-da-come-disponent-in-radiologie-60-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "arztsekretar-in-mpa-da-als-disponent-in-radiologie-60-usz-ch"
+        ],
+        "fr": [
           "arztsekretar-in-mpa-da-als-disponent-in-radiologie-60-usz-ch"
         ]
       },
       "previousSlugs": [
-        "arztsekretar-in-mpa-da-als-disponent-in-radiologie-60-usz-ch"
+        "arztsekretar-in-mpa-da-als-disponent-in-radiologie-60-usz-ch",
+        "arztsekretar-in-mpa-da-come-disponent-in-radiologie-60-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 44100,
       "salaryMax": 66900,
@@ -16897,10 +16905,10 @@
     },
     {
       "id": "usz-6c898beff8f7",
-      "slug": "fachexperte-fachexpertin-mpa-m-w-d-per-das-ambulatorium-am-usz-campus-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "esperto-a-specializzato-a-mpa-m-f-d-per-l-ambulatorio-presso-il-campus-usz-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "fachexperte-fachexpertin-mpa-w-m-d-fur-das-ambulatorium-am-usz-campus-80-100-usz-ch",
-        "it": "fachexperte-fachexpertin-mpa-m-w-d-per-das-ambulatorium-am-usz-campus-80-100-universitatsspital-zurich-usz-zurich",
+        "it": "esperto-a-specializzato-a-mpa-m-f-d-per-l-ambulatorio-presso-il-campus-usz-80-100-universitatsspital-zurich-usz-zurich",
         "en": "fachexperte-fachexpertin-mpa-w-m-d-fur-das-ambulatorium-am-usz-campus-80-100-usz-ch",
         "fr": "fachexperte-fachexpertin-mpa-w-m-d-fur-das-ambulatorium-am-usz-campus-80-100-usz-ch"
       },
@@ -16949,11 +16957,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "fachexperte-fachexpertin-mpa-w-m-d-fur-das-ambulatorium-am-usz-campus-80-100-usz-ch"
+          "fachexperte-fachexpertin-mpa-w-m-d-fur-das-ambulatorium-am-usz-campus-80-100-usz-ch",
+          "fachexperte-fachexpertin-mpa-m-w-d-per-das-ambulatorium-am-usz-campus-80-100-universitatsspital-zurich-usz-zurich"
         ]
       },
       "previousSlugs": [
-        "fachexperte-fachexpertin-mpa-w-m-d-fur-das-ambulatorium-am-usz-campus-80-100-usz-ch"
+        "fachexperte-fachexpertin-mpa-w-m-d-fur-das-ambulatorium-am-usz-campus-80-100-usz-ch",
+        "fachexperte-fachexpertin-mpa-m-w-d-per-das-ambulatorium-am-usz-campus-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -17302,12 +17312,12 @@
     },
     {
       "id": "usz-61cacd9189ce",
-      "slug": "radiologiefachperson-nuklearmedizin-80-100-usz-ch",
+      "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "radiologiefachperson-nuklearmedizin-80-100-usz-ch",
-        "it": "radiologiefachperson-nuklearmedizin-80-100-usz-ch",
-        "en": "radiologiefachperson-nuklearmedizin-80-100-usz-ch",
-        "fr": "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        "it": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "radiology-specialist-nuclear-medicine-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "specialiste-en-radiologie-medecine-nucleaire-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17369,7 +17379,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:56:04.140Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T21:20:31.535Z"
+      "firstSeenAt": "2026-11-05T21:20:31.535Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        ],
+        "en": [
+          "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        ],
+        "fr": [
+          "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        ]
+      },
+      "previousSlugs": [
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+      ]
     },
     {
       "id": "usz-c6a22d3607a7",
@@ -17529,12 +17553,12 @@
     },
     {
       "id": "usz-a68bf5618631",
-      "slug": "responsabile-administration-e-prozesse-per-la-klinik-per-plastische-chirurgie-e-handchirurgie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "responsabile-amministrativo-a-e-dei-processi-per-la-clinica-di-chirurgia-plastica-e-chirurgia-della-mano-80-100",
       "slugByLocale": {
         "de": "leiter-in-administration-und-prozesse-fur-die-klinik-fur-plastische-chirurgie-und",
-        "it": "responsabile-administration-e-prozesse-per-la-klinik-per-plastische-chirurgie-e-handchirurgie-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "leiter-in-administration-und-prozesse-fur-die-klinik-fur-plastische-chirurgie-und",
-        "fr": "leiter-in-administration-und-prozesse-fur-die-klinik-fur-plastische-chirurgie-und"
+        "it": "responsabile-amministrativo-a-e-dei-processi-per-la-clinica-di-chirurgia-plastica-e-chirurgia-della-mano-80-100",
+        "en": "head-of-administration-and-processes-department-of-plastic-surgery-and-hand-surgery-80-100-universitatsspital-zurich-usz",
+        "fr": "responsable-de-l-administration-et-des-processus-pour-la-clinique-de-chirurgie-plastique-et-de-chirurgie-de-la-main-80"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17581,11 +17605,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-administration-und-prozesse-fur-die-klinik-fur-plastische-chirurgie-und",
+          "responsabile-administration-e-prozesse-per-la-klinik-per-plastische-chirurgie-e-handchirurgie-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "leiter-in-administration-und-prozesse-fur-die-klinik-fur-plastische-chirurgie-und"
+        ],
+        "fr": [
           "leiter-in-administration-und-prozesse-fur-die-klinik-fur-plastische-chirurgie-und"
         ]
       },
       "previousSlugs": [
-        "leiter-in-administration-und-prozesse-fur-die-klinik-fur-plastische-chirurgie-und"
+        "leiter-in-administration-und-prozesse-fur-die-klinik-fur-plastische-chirurgie-und",
+        "responsabile-administration-e-prozesse-per-la-klinik-per-plastische-chirurgie-e-handchirurgie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -17685,12 +17717,12 @@
     },
     {
       "id": "usz-5b97368b62da",
-      "slug": "pflegefachperson-per-la-bettenstation-gynakologie-e-urologie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "infermiere-a-professionale-per-il-reparto-di-degenza-di-ginecologia-e-urologia-80-100-universitatsspital-zurich-usz",
       "slugByLocale": {
         "de": "pflegefachperson-fur-die-bettenstation-gynakologie-und-urologie-80-100-usz-ch",
-        "it": "pflegefachperson-per-la-bettenstation-gynakologie-e-urologie-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "pflegefachperson-fur-die-bettenstation-gynakologie-und-urologie-80-100-usz-ch",
-        "fr": "pflegefachperson-fur-die-bettenstation-gynakologie-und-urologie-80-100-usz-ch"
+        "it": "infermiere-a-professionale-per-il-reparto-di-degenza-di-ginecologia-e-urologia-80-100-universitatsspital-zurich-usz",
+        "en": "care-specialist-for-the-bedside-gynecology-and-urology-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "specialiste-des-soins-pour-la-gynecologie-et-l-urologie-du-chevet-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17737,11 +17769,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-fur-die-bettenstation-gynakologie-und-urologie-80-100-usz-ch",
+          "pflegefachperson-per-la-bettenstation-gynakologie-e-urologie-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "pflegefachperson-fur-die-bettenstation-gynakologie-und-urologie-80-100-usz-ch"
+        ],
+        "fr": [
           "pflegefachperson-fur-die-bettenstation-gynakologie-und-urologie-80-100-usz-ch"
         ]
       },
       "previousSlugs": [
-        "pflegefachperson-fur-die-bettenstation-gynakologie-und-urologie-80-100-usz-ch"
+        "pflegefachperson-fur-die-bettenstation-gynakologie-und-urologie-80-100-usz-ch",
+        "pflegefachperson-per-la-bettenstation-gynakologie-e-urologie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -17935,12 +17975,12 @@
     },
     {
       "id": "usz-b3b384dcee40",
-      "slug": "studentische-hilfskrafte-m-w-d-per-la-klinik-per-herzchirurgie-universitatsspital-zurich-usz-zurich",
+      "slug": "assistenti-studenteschi-m-f-d-per-la-clinica-di-cardiochirurgia-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "studentische-hilfskrafte-w-m-d-fur-die-klinik-fur-herzchirurgie-usz-ch",
-        "it": "studentische-hilfskrafte-m-w-d-per-la-klinik-per-herzchirurgie-universitatsspital-zurich-usz-zurich",
-        "en": "studentische-hilfskrafte-w-m-d-fur-die-klinik-fur-herzchirurgie-usz-ch",
-        "fr": "studentische-hilfskrafte-w-m-d-fur-die-klinik-fur-herzchirurgie-usz-ch"
+        "it": "assistenti-studenteschi-m-f-d-per-la-clinica-di-cardiochirurgia-universitatsspital-zurich-usz-zurich",
+        "en": "student-assistants-m-f-d-for-the-clinic-for-heart-surgery-universitatsspital-zurich-usz-zurich",
+        "fr": "assistants-etudiants-h-f-d-pour-la-clinique-de-chirurgie-cardiaque-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17987,11 +18027,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "studentische-hilfskrafte-w-m-d-fur-die-klinik-fur-herzchirurgie-usz-ch",
+          "studentische-hilfskrafte-m-w-d-per-la-klinik-per-herzchirurgie-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "studentische-hilfskrafte-w-m-d-fur-die-klinik-fur-herzchirurgie-usz-ch"
+        ],
+        "fr": [
           "studentische-hilfskrafte-w-m-d-fur-die-klinik-fur-herzchirurgie-usz-ch"
         ]
       },
       "previousSlugs": [
-        "studentische-hilfskrafte-w-m-d-fur-die-klinik-fur-herzchirurgie-usz-ch"
+        "studentische-hilfskrafte-w-m-d-fur-die-klinik-fur-herzchirurgie-usz-ch",
+        "studentische-hilfskrafte-m-w-d-per-la-klinik-per-herzchirurgie-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -18014,12 +18062,12 @@
     },
     {
       "id": "usz-41c10ccb09dd",
-      "slug": "arztsekretar-in-klinik-per-plastische-chirurgie-e-handchirurgie-60-80-universitatsspital-zurich-usz-zurich",
+      "slug": "segretario-a-medico-a-presso-la-clinica-di-chirurgia-plastica-e-chirurgia-della-mano-60-80-universitatsspital-zurich-usz",
       "slugByLocale": {
         "de": "arztsekretar-in-klinik-fur-plastische-chirurgie-und-handchirurgie-60-80-usz-ch",
-        "it": "arztsekretar-in-klinik-per-plastische-chirurgie-e-handchirurgie-60-80-universitatsspital-zurich-usz-zurich",
-        "en": "arztsekretar-in-klinik-fur-plastische-chirurgie-und-handchirurgie-60-80-usz-ch",
-        "fr": "arztsekretar-in-klinik-fur-plastische-chirurgie-und-handchirurgie-60-80-usz-ch"
+        "it": "segretario-a-medico-a-presso-la-clinica-di-chirurgia-plastica-e-chirurgia-della-mano-60-80-universitatsspital-zurich-usz",
+        "en": "medical-secretary-department-of-plastic-surgery-and-hand-surgery-60-80-universitatsspital-zurich-usz-zurich",
+        "fr": "secretaire-medical-e-clinique-de-chirurgie-plastique-et-de-chirurgie-de-la-main-60-80-universitatsspital-zurich-usz"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18066,11 +18114,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "arztsekretar-in-klinik-fur-plastische-chirurgie-und-handchirurgie-60-80-usz-ch",
+          "arztsekretar-in-klinik-per-plastische-chirurgie-e-handchirurgie-60-80-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "arztsekretar-in-klinik-fur-plastische-chirurgie-und-handchirurgie-60-80-usz-ch"
+        ],
+        "fr": [
           "arztsekretar-in-klinik-fur-plastische-chirurgie-und-handchirurgie-60-80-usz-ch"
         ]
       },
       "previousSlugs": [
-        "arztsekretar-in-klinik-fur-plastische-chirurgie-und-handchirurgie-60-80-usz-ch"
+        "arztsekretar-in-klinik-fur-plastische-chirurgie-und-handchirurgie-60-80-usz-ch",
+        "arztsekretar-in-klinik-per-plastische-chirurgie-e-handchirurgie-60-80-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 58800,
       "salaryMax": 89200,
@@ -18170,12 +18226,12 @@
     },
     {
       "id": "usz-0a27a5646082",
-      "slug": "scientific-programmer-w-m-d-80-100-usz-ch",
+      "slug": "programmatore-scientifico-m-f-d-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "scientific-programmer-w-m-d-80-100-usz-ch",
-        "it": "scientific-programmer-w-m-d-80-100-usz-ch",
+        "it": "programmatore-scientifico-m-f-d-80-100-universitatsspital-zurich-usz-zurich",
         "en": "scientific-programmer-w-m-d-80-100-usz-ch",
-        "fr": "scientific-programmer-w-m-d-80-100-usz-ch"
+        "fr": "programmeur-scientifique-h-f-d-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18237,16 +18293,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:56:04.127Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:04.127Z"
+      "firstSeenAt": "2026-12-02T14:56:04.127Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scientific-programmer-w-m-d-80-100-usz-ch"
+        ],
+        "fr": [
+          "scientific-programmer-w-m-d-80-100-usz-ch"
+        ]
+      },
+      "previousSlugs": [
+        "scientific-programmer-w-m-d-80-100-usz-ch"
+      ]
     },
     {
       "id": "usz-10afe83fca9c",
-      "slug": "ergotherapeut-in-fh-chirurgie-60-80-usz-ch",
+      "slug": "ergoterapista-fh-chirurgia-60-80-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "ergotherapeut-in-fh-chirurgie-60-80-usz-ch",
-        "it": "ergotherapeut-in-fh-chirurgie-60-80-usz-ch",
-        "en": "ergotherapeut-in-fh-chirurgie-60-80-usz-ch",
-        "fr": "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
+        "it": "ergoterapista-fh-chirurgia-60-80-universitatsspital-zurich-usz-zurich",
+        "en": "occupational-therapist-fh-surgery-60-80-universitatsspital-zurich-usz-zurich",
+        "fr": "ergotherapie-en-chirurgie-fh-60-80-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18308,7 +18375,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:56:04.126Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:04.126Z"
+      "firstSeenAt": "2026-12-02T14:56:04.126Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
+        ],
+        "en": [
+          "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
+        ],
+        "fr": [
+          "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
+        ]
+      },
+      "previousSlugs": [
+        "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
+      ]
     },
     {
       "id": "usz-878c9ec74767",
@@ -18316,8 +18397,8 @@
       "slugByLocale": {
         "de": "controller-w-m-d-mit-fundierten-sap-fi-co-kenntnissen-80-100-usz-ch",
         "it": "controller-w-m-d-mit-fundierten-sap-fi-co-kenntnissen-80-100-usz-ch",
-        "en": "controller-w-m-d-mit-fundierten-sap-fi-co-kenntnissen-80-100-usz-ch",
-        "fr": "controller-w-m-d-mit-fundierten-sap-fi-co-kenntnissen-80-100-usz-ch"
+        "en": "controller-m-f-d-with-in-depth-sap-fi-co-knowledge-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "controleur-h-f-d-avec-connaissances-sap-fi-co-en-profondeur-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18379,7 +18460,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:56:04.124Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:04.124Z"
+      "firstSeenAt": "2026-12-02T14:56:04.124Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "controller-w-m-d-mit-fundierten-sap-fi-co-kenntnissen-80-100-usz-ch"
+        ],
+        "fr": [
+          "controller-w-m-d-mit-fundierten-sap-fi-co-kenntnissen-80-100-usz-ch"
+        ]
+      },
+      "previousSlugs": [
+        "controller-w-m-d-mit-fundierten-sap-fi-co-kenntnissen-80-100-usz-ch"
+      ]
     },
     {
       "id": "usz-a35ce213fe25",
@@ -18387,8 +18479,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-labor-und-qualitatsmanagement-hornhautbank-augenklinik-80-100-usz-ch",
         "it": "collaboratore-trice-labor-e-qualitatsmanagement-hornhautbank-augenklinik-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "mitarbeiter-in-labor-und-qualitatsmanagement-hornhautbank-augenklinik-80-100-usz-ch",
-        "fr": "mitarbeiter-in-labor-und-qualitatsmanagement-hornhautbank-augenklinik-80-100-usz-ch"
+        "en": "laboratory-and-quality-management-employee-cornea-bank-ophthalmology-clinic-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "collaborateur-rice-au-laboratoire-et-a-la-gestion-de-la-qualite-banque-de-cornees-clinique-ophtalmologique-80-100"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18437,6 +18529,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-labor-und-qualitatsmanagement-hornhautbank-augenklinik-80-100-usz-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-labor-und-qualitatsmanagement-hornhautbank-augenklinik-80-100-usz-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-labor-und-qualitatsmanagement-hornhautbank-augenklinik-80-100-usz-ch"
         ]
       },
       "previousSlugs": [
@@ -18463,12 +18561,12 @@
     },
     {
       "id": "usz-d87a170345d7",
-      "slug": "pflegefachperson-per-la-klinik-per-pneumologie-60-universitatsspital-zurich-usz-zurich",
+      "slug": "infermiere-a-per-la-clinica-di-pneumologia-60-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "pflegefachperson-fur-die-klinik-fur-pneumologie-60-usz-ch",
-        "it": "pflegefachperson-per-la-klinik-per-pneumologie-60-universitatsspital-zurich-usz-zurich",
-        "en": "pflegefachperson-fur-die-klinik-fur-pneumologie-60-usz-ch",
-        "fr": "pflegefachperson-fur-die-klinik-fur-pneumologie-60-usz-ch"
+        "it": "infermiere-a-per-la-clinica-di-pneumologia-60-universitatsspital-zurich-usz-zurich",
+        "en": "nurse-for-the-clinic-of-pneumology-60-universitatsspital-zurich-usz-zurich",
+        "fr": "infirmiere-a-la-clinique-de-pneumologie-60-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18515,11 +18613,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-fur-die-klinik-fur-pneumologie-60-usz-ch",
+          "pflegefachperson-per-la-klinik-per-pneumologie-60-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "pflegefachperson-fur-die-klinik-fur-pneumologie-60-usz-ch"
+        ],
+        "fr": [
           "pflegefachperson-fur-die-klinik-fur-pneumologie-60-usz-ch"
         ]
       },
       "previousSlugs": [
-        "pflegefachperson-fur-die-klinik-fur-pneumologie-60-usz-ch"
+        "pflegefachperson-fur-die-klinik-fur-pneumologie-60-usz-ch",
+        "pflegefachperson-per-la-klinik-per-pneumologie-60-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 44100,
       "salaryMax": 66900,
@@ -18542,12 +18648,12 @@
     },
     {
       "id": "usz-2c8a74e021bd",
-      "slug": "studienkoordinator-in-klinische-forschung-dermatoonkologie-80-100-usz-ch",
+      "slug": "coordinatore-coordinatrice-di-studi-per-la-ricerca-clinica-in-dermato-oncologia-80-100-universitatsspital-zurich-usz",
       "slugByLocale": {
         "de": "studienkoordinator-in-klinische-forschung-dermatoonkologie-80-100-usz-ch",
-        "it": "studienkoordinator-in-klinische-forschung-dermatoonkologie-80-100-usz-ch",
-        "en": "studienkoordinator-in-klinische-forschung-dermatoonkologie-80-100-usz-ch",
-        "fr": "studienkoordinator-in-klinische-forschung-dermatoonkologie-80-100-usz-ch"
+        "it": "coordinatore-coordinatrice-di-studi-per-la-ricerca-clinica-in-dermato-oncologia-80-100-universitatsspital-zurich-usz",
+        "en": "study-coordinator-clinical-research-dermato-oncology-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "coordinateur-rice-d-etudes-en-recherche-clinique-en-dermato-oncologie-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18609,7 +18715,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:56:04.119Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:04.119Z"
+      "firstSeenAt": "2026-12-02T14:56:04.119Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "studienkoordinator-in-klinische-forschung-dermatoonkologie-80-100-usz-ch"
+        ],
+        "en": [
+          "studienkoordinator-in-klinische-forschung-dermatoonkologie-80-100-usz-ch"
+        ],
+        "fr": [
+          "studienkoordinator-in-klinische-forschung-dermatoonkologie-80-100-usz-ch"
+        ]
+      },
+      "previousSlugs": [
+        "studienkoordinator-in-klinische-forschung-dermatoonkologie-80-100-usz-ch"
+      ]
     },
     {
       "id": "usz-e9683642b187",

@@ -17482,11 +17482,11 @@
     },
     {
       "id": "physioswiss-86cb75ed5666",
-      "slug": "physiotherapeut-in-80-100-in-zurich-altstetten-physio-swiss-zurich",
+      "slug": "fisioterapista-80-100-a-zurigo-altstetten-physio-swiss-8048-zurich",
       "slugByLocale": {
         "de": "physiotherapeut-in-80-100-in-zurich-altstetten-8048-zurich-physioswiss-ch",
-        "it": "physiotherapeut-in-80-100-in-zurich-altstetten-physio-swiss-zurich",
-        "en": "physiotherapeut-in-80-100-in-zurich-altstetten-physio-swiss-zurich",
+        "it": "fisioterapista-80-100-a-zurigo-altstetten-physio-swiss-8048-zurich",
+        "en": "physical-therapist-80-100-in-zurich-altstetten-physio-swiss-8048-zurich",
         "fr": "physiotherapeut-in-80-100-in-zurich-altstetten-physio-swiss-zurich"
       },
       "company": "Physio swiss",
@@ -17534,11 +17534,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapeut-in-80-100-in-zurich-altstetten-8048-zurich-physioswiss-ch"
+          "physiotherapeut-in-80-100-in-zurich-altstetten-8048-zurich-physioswiss-ch",
+          "physiotherapeut-in-80-100-in-zurich-altstetten-physio-swiss-zurich"
+        ],
+        "en": [
+          "physiotherapeut-in-80-100-in-zurich-altstetten-physio-swiss-zurich"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-80-100-in-zurich-altstetten-8048-zurich-physioswiss-ch"
+        "physiotherapeut-in-80-100-in-zurich-altstetten-8048-zurich-physioswiss-ch",
+        "physiotherapeut-in-80-100-in-zurich-altstetten-physio-swiss-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -17719,12 +17724,12 @@
     },
     {
       "id": "physioswiss-ea898ffb3905",
-      "slug": "stellenanzeige-physio-40-100-gesucht-urdorf-zurich-affoltern-dietikon-sehr-guter-lohn",
+      "slug": "annuncio-di-lavoro-physio-40-100-voluto-urdorf-affiliati-di-zurigo-dietikon-ottimo-pagamento-ore-di-lavoro-flessibili",
       "slugByLocale": {
         "de": "stellenanzeige-physio-40-100-gesucht-urdorf-zurich-affoltern-dietikon-sehr-guter-lohn",
-        "it": "stellenanzeige-physio-40-100-gesucht-urdorf-zurich-affoltern-dietikon-sehr-guter-lohn",
-        "en": "stellenanzeige-physio-40-100-gesucht-urdorf-zurich-affoltern-dietikon-sehr-guter-lohn",
-        "fr": "stellenanzeige-physio-40-100-gesucht-urdorf-zurich-affoltern-dietikon-sehr-guter-lohn"
+        "it": "annuncio-di-lavoro-physio-40-100-voluto-urdorf-affiliati-di-zurigo-dietikon-ottimo-pagamento-ore-di-lavoro-flessibili",
+        "en": "job-advertisement-physio-40-100-wanted-urdorf-zurich-affiliates-dietikon-very-good-pay-flexible-working-hours-holidays",
+        "fr": "annonce-d-emploi-physio-40-100-recherches-urdorf-zurich-affilies-dietikon-physio-swiss-8902-urdorf"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -17786,7 +17791,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:23:09.600Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:23:09.600Z"
+      "firstSeenAt": "2026-12-02T15:23:09.600Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellenanzeige-physio-40-100-gesucht-urdorf-zurich-affoltern-dietikon-sehr-guter-lohn"
+        ],
+        "en": [
+          "stellenanzeige-physio-40-100-gesucht-urdorf-zurich-affoltern-dietikon-sehr-guter-lohn"
+        ],
+        "fr": [
+          "stellenanzeige-physio-40-100-gesucht-urdorf-zurich-affoltern-dietikon-sehr-guter-lohn"
+        ]
+      },
+      "previousSlugs": [
+        "stellenanzeige-physio-40-100-gesucht-urdorf-zurich-affoltern-dietikon-sehr-guter-lohn"
+      ]
     },
     {
       "id": "physioswiss-702eec2a7b3b",
@@ -17795,7 +17814,7 @@
         "fr": "recherche-physiotherapeute-independant-ou-salarie-1093-la-conversion-physioswiss-ch",
         "it": "recherche-physiotherapeute-independant-ou-salarie-physio-swiss-la-conversion",
         "en": "recherche-physiotherapeute-independant-ou-salarie-physio-swiss-la-conversion",
-        "de": "recherche-physiotherapeute-independant-ou-salarie-1093-la-conversion-physioswiss-ch"
+        "de": "forschung-selbstandiger-oder-angestellter-physiotherapeut-physio-swiss-1093-la-conversion"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -17842,6 +17861,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "recherche-physiotherapeute-independant-ou-salarie-1093-la-conversion-physioswiss-ch"
+        ],
+        "de": [
           "recherche-physiotherapeute-independant-ou-salarie-1093-la-conversion-physioswiss-ch"
         ]
       },
@@ -17952,8 +17974,8 @@
       "slugByLocale": {
         "de": "physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht-8162",
         "it": "physiotherapeut-in-40-100-in-steinmaur-per-1-27-o-nach-vereinbarung-gesucht-physio-swiss-steinmaur",
-        "en": "physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht-physio-swiss-steinmaur",
-        "fr": "physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht-physio-swiss-steinmaur"
+        "en": "seeking-a-physical-therapist-40-100-in-steinmaur-starting-january-1-2027-or-as-agreed-physio-swiss-8162-steinmaur",
+        "fr": "recherche-kinesitherapeute-h-f-a-temps-partiel-40-a-100-a-steinmaur-a-compter-du-1er-janvier-2027-ou-a-convenir-physio"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18001,10 +18023,17 @@
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht-8162"
+        ],
+        "en": [
+          "physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht-physio-swiss-steinmaur"
+        ],
+        "fr": [
+          "physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht-physio-swiss-steinmaur"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht-8162"
+        "physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht-8162",
+        "physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht-physio-swiss-steinmaur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -18191,12 +18220,12 @@
     },
     {
       "id": "physioswiss-42541d33fbe5",
-      "slug": "vielseitig-flexibel-fair-physio-20-80-in-neuer-charmanter-praxis-in-der-stadt-bern-3012",
+      "slug": "versatile-flessibile-fiera-physio-20-80-in-una-nuova-affascinante-pratica-nella-citta-di-berna-physio-swiss-3012-bern",
       "slugByLocale": {
         "de": "vielseitig-flexibel-fair-physio-20-80-in-neuer-charmanter-praxis-in-der-stadt-bern-3012",
-        "it": "vielseitig-flexibel-fair-physio-20-80-in-neuer-charmanter-praxis-in-der-stadt-bern-3012",
-        "en": "vielseitig-flexibel-fair-physio-20-80-in-neuer-charmanter-praxis-in-der-stadt-bern-3012",
-        "fr": "vielseitig-flexibel-fair-physio-20-80-in-neuer-charmanter-praxis-in-der-stadt-bern-3012"
+        "it": "versatile-flessibile-fiera-physio-20-80-in-una-nuova-affascinante-pratica-nella-citta-di-berna-physio-swiss-3012-bern",
+        "en": "versatile-flexible-fair-physio-20-80-in-a-new-charming-practice-in-the-city-of-bern-physio-swiss-3012-bern",
+        "fr": "polyvalent-flexible-equitable-physio-20-80-dans-une-nouvelle-pratique-de-charme-dans-la-ville-de-berne-physio-swiss-3012"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18258,7 +18287,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:23:09.594Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:23:09.594Z"
+      "firstSeenAt": "2026-12-02T15:23:09.594Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vielseitig-flexibel-fair-physio-20-80-in-neuer-charmanter-praxis-in-der-stadt-bern-3012"
+        ],
+        "en": [
+          "vielseitig-flexibel-fair-physio-20-80-in-neuer-charmanter-praxis-in-der-stadt-bern-3012"
+        ],
+        "fr": [
+          "vielseitig-flexibel-fair-physio-20-80-in-neuer-charmanter-praxis-in-der-stadt-bern-3012"
+        ]
+      },
+      "previousSlugs": [
+        "vielseitig-flexibel-fair-physio-20-80-in-neuer-charmanter-praxis-in-der-stadt-bern-3012"
+      ]
     },
     {
       "id": "physioswiss-eb4c8d3ecdbd",
@@ -18650,12 +18693,12 @@
     },
     {
       "id": "physioswiss-0a4ccd0fc1bb",
-      "slug": "physio-gesucht-zurich-hauptbahnhof-bahnhofplatz-3-8001-zurich-physioswiss-ch",
+      "slug": "fisio-ricercato-stazione-centrale-di-zurigo-physio-swiss-bahnhofplatz-3-8001-zurich",
       "slugByLocale": {
         "de": "physio-gesucht-zurich-hauptbahnhof-bahnhofplatz-3-8001-zurich-physioswiss-ch",
-        "it": "physio-gesucht-zurich-hauptbahnhof-bahnhofplatz-3-8001-zurich-physioswiss-ch",
-        "en": "physio-gesucht-zurich-hauptbahnhof-bahnhofplatz-3-8001-zurich-physioswiss-ch",
-        "fr": "physio-gesucht-zurich-hauptbahnhof-bahnhofplatz-3-8001-zurich-physioswiss-ch"
+        "it": "fisio-ricercato-stazione-centrale-di-zurigo-physio-swiss-bahnhofplatz-3-8001-zurich",
+        "en": "physio-sought-zurich-central-station-physio-swiss-bahnhofplatz-3-8001-zurich",
+        "fr": "physio-recherche-gare-centrale-de-zurich-physio-swiss-bahnhofplatz-3-8001-zurich"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18717,7 +18760,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:23:09.588Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:23:09.588Z"
+      "firstSeenAt": "2026-12-02T15:23:09.588Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physio-gesucht-zurich-hauptbahnhof-bahnhofplatz-3-8001-zurich-physioswiss-ch"
+        ],
+        "en": [
+          "physio-gesucht-zurich-hauptbahnhof-bahnhofplatz-3-8001-zurich-physioswiss-ch"
+        ],
+        "fr": [
+          "physio-gesucht-zurich-hauptbahnhof-bahnhofplatz-3-8001-zurich-physioswiss-ch"
+        ]
+      },
+      "previousSlugs": [
+        "physio-gesucht-zurich-hauptbahnhof-bahnhofplatz-3-8001-zurich-physioswiss-ch"
+      ]
     },
     {
       "id": "physioswiss-9b1610032600",
@@ -18800,12 +18857,12 @@
     },
     {
       "id": "physioswiss-e7ff5d220f6b",
-      "slug": "stellenanzeige-zur-verstarkung-unseres-teams-sind-wir-per-1-1-2027-auf-der-suche-nach",
+      "slug": "annuncio-di-lavoro-per-rafforzare-il-nostro-team-cerchiamo-a-partire-dal-1-gennaio-2027-un-a-fisioterapista-diplomato-a",
       "slugByLocale": {
         "de": "stellenanzeige-zur-verstarkung-unseres-teams-sind-wir-per-1-1-2027-auf-der-suche-nach",
-        "it": "stellenanzeige-zur-verstarkung-unseres-teams-sind-wir-per-1-1-2027-auf-der-suche-nach",
-        "en": "stellenanzeige-zur-verstarkung-unseres-teams-sind-wir-per-1-1-2027-auf-der-suche-nach",
-        "fr": "stellenanzeige-zur-verstarkung-unseres-teams-sind-wir-per-1-1-2027-auf-der-suche-nach"
+        "it": "annuncio-di-lavoro-per-rafforzare-il-nostro-team-cerchiamo-a-partire-dal-1-gennaio-2027-un-a-fisioterapista-diplomato-a",
+        "en": "job-posting-to-strengthen-our-team-we-are-looking-for-a-certified-physical-therapist-fh-hf-to-join-us-as-of-january-1",
+        "fr": "offre-d-emploi-afin-de-renforcer-notre-equipe-nous-recherchons-a-compter-du-1er-janvier-2027-un-e-kinesitherapeute"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18867,7 +18924,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:23:09.582Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:23:09.582Z"
+      "firstSeenAt": "2026-12-02T15:23:09.582Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellenanzeige-zur-verstarkung-unseres-teams-sind-wir-per-1-1-2027-auf-der-suche-nach"
+        ],
+        "en": [
+          "stellenanzeige-zur-verstarkung-unseres-teams-sind-wir-per-1-1-2027-auf-der-suche-nach"
+        ],
+        "fr": [
+          "stellenanzeige-zur-verstarkung-unseres-teams-sind-wir-per-1-1-2027-auf-der-suche-nach"
+        ]
+      },
+      "previousSlugs": [
+        "stellenanzeige-zur-verstarkung-unseres-teams-sind-wir-per-1-1-2027-auf-der-suche-nach"
+      ]
     },
     {
       "id": "physioswiss-a327c3846780",
@@ -19108,12 +19179,12 @@
     },
     {
       "id": "physioswiss-5a0ecc5ae8e5",
-      "slug": "recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel",
+      "slug": "reclutatore-reclutatrice-account-manager-e-coordinatore-coordinatrice-delle-attivita-nel-settore-delle-terapie-100-sede",
       "slugByLocale": {
         "de": "recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel",
-        "it": "recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel",
-        "en": "recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel",
-        "fr": "recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel"
+        "it": "reclutatore-reclutatrice-account-manager-e-coordinatore-coordinatrice-delle-attivita-nel-settore-delle-terapie-100-sede",
+        "en": "recruiter-account-manager-and-deployment-coordinator-in-the-therapies-division-full-time-100-based-in-basel-or-bern",
+        "fr": "recruteur-euse-gestionnaire-de-comptes-et-coordinateur-rice-des-affectations-dans-le-domaine-des-therapies-100-site-de"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -19175,7 +19246,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:23:09.577Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:23:09.577Z"
+      "firstSeenAt": "2026-12-02T15:23:09.577Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel"
+        ],
+        "en": [
+          "recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel"
+        ],
+        "fr": [
+          "recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel"
+        ]
+      },
+      "previousSlugs": [
+        "recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel"
+      ]
     },
     {
       "id": "physioswiss-85518ae0333f",
@@ -19513,8 +19598,8 @@
       "slugByLocale": {
         "de": "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-8413",
         "it": "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-o-nach-vereinbarung-gesucht-physio-swiss-neftenbach",
-        "en": "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-physio-swiss-neftenbach",
-        "fr": "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-physio-swiss-neftenbach"
+        "en": "physiotherapist-40-100-in-neftenbach-wanted-from-february-1-2027-or-by-agreement-physio-swiss-8413-neftenbach",
+        "fr": "physiotherapeute-a-40-100-a-neftenbach-des-le-1er-fevrier-2027-ou-a-convenir-physio-swiss-8413-neftenbach"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -19562,10 +19647,17 @@
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-8413"
+        ],
+        "en": [
+          "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-physio-swiss-neftenbach"
+        ],
+        "fr": [
+          "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-physio-swiss-neftenbach"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-8413"
+        "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-8413",
+        "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-physio-swiss-neftenbach"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -19672,7 +19764,7 @@
         "fr": "physiotherapeute-independant-e-2735-malleray-physioswiss-ch",
         "it": "physiotherapeute-independant-e-physio-swiss-malleray",
         "en": "physiotherapeute-independant-e-physio-swiss-malleray",
-        "de": "physiotherapeute-independant-e-2735-malleray-physioswiss-ch"
+        "de": "unabhangiger-physiotherapeut-physio-swiss-2735-malleray"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -19719,6 +19811,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "physiotherapeute-independant-e-2735-malleray-physioswiss-ch"
+        ],
+        "de": [
           "physiotherapeute-independant-e-2735-malleray-physioswiss-ch"
         ]
       },
@@ -19988,8 +20083,8 @@
       "slugByLocale": {
         "de": "physiotherapeut-in-oder-sporttherapeut-in-mit-zusatzausbildung-herztherapeut-in-scprs-m-w",
         "it": "physiotherapeut-in-o-sporttherapeut-in-con-zusatzausbildung-herztherapeut-in-scprs-m-w-a-40-physio-swiss-zurich",
-        "en": "physiotherapeut-in-oder-sporttherapeut-in-mit-zusatzausbildung-herztherapeut-in-scprs-m-w",
-        "fr": "physiotherapeut-in-oder-sporttherapeut-in-mit-zusatzausbildung-herztherapeut-in-scprs-m-w"
+        "en": "physiotherapist-or-sports-therapist-with-additional-training-as-a-heart-therapist-scprs-m-f-a-40-physio-swiss-8055",
+        "fr": "physiotherapeute-ou-therapeute-du-sport-avec-formation-complementaire-de-therapeute-cardiaque-scprs-h-f-a-40-physio"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20036,6 +20131,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "physiotherapeut-in-oder-sporttherapeut-in-mit-zusatzausbildung-herztherapeut-in-scprs-m-w"
+        ],
+        "en": [
+          "physiotherapeut-in-oder-sporttherapeut-in-mit-zusatzausbildung-herztherapeut-in-scprs-m-w"
+        ],
+        "fr": [
           "physiotherapeut-in-oder-sporttherapeut-in-mit-zusatzausbildung-herztherapeut-in-scprs-m-w"
         ]
       },

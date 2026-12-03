@@ -10262,7 +10262,7 @@
         "de": "senior-sap-logistik-berater-w-m-d-s-4hana-on-premises-amp-cloud-raiffeisen-st-gallen",
         "it": "senior-sap-logistik-berater-w-m-d-s-4hana-on-premises-amp-cloud-raiffeisen-st-gallen",
         "en": "senior-sap-logistik-berater-w-m-d-s-4hana-on-premises-amp-cloud-raiffeisen-st-gallen",
-        "fr": "senior-sap-logistik-berater-w-m-d-s-4hana-on-premises-amp-cloud-raiffeisen-st-gallen"
+        "fr": "consultant-principal-en-logistique-sap-h-f-d-s-4hana-sur-site-et-cloud-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10324,7 +10324,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:56:03.879Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.879Z"
+      "firstSeenAt": "2026-12-02T14:56:03.879Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-sap-logistik-berater-w-m-d-s-4hana-on-premises-amp-cloud-raiffeisen-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "senior-sap-logistik-berater-w-m-d-s-4hana-on-premises-amp-cloud-raiffeisen-st-gallen"
+      ]
     },
     {
       "id": "raiffeisen-669b10e83807",
@@ -10410,7 +10418,7 @@
         "de": "senior-compliance-officer-fcc-w-m-d-raiffeisen-zurich",
         "it": "senior-compliance-officer-fcc-w-m-d-raiffeisen-zurich",
         "en": "senior-compliance-officer-fcc-w-m-d-raiffeisen-zurich",
-        "fr": "senior-compliance-officer-fcc-w-m-d-raiffeisen-zurich"
+        "fr": "agent-principal-de-conformite-fac-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10472,16 +10480,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:56:03.864Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.864Z"
+      "firstSeenAt": "2026-12-02T14:56:03.864Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-compliance-officer-fcc-w-m-d-raiffeisen-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-compliance-officer-fcc-w-m-d-raiffeisen-zurich"
+      ]
     },
     {
       "id": "raiffeisen-9b78633e3bc3",
-      "slug": "senior-sales-produits-structures-suisse-romande-f-h-d-raiffeisen-lausanne",
+      "slug": "senior-sales-prodotti-strutturati-svizzera-romanda-m-f-d-raiffeisen-lausanne",
       "slugByLocale": {
         "fr": "senior-sales-produits-structures-suisse-romande-f-h-d-raiffeisen-lausanne",
-        "it": "senior-sales-produits-structures-suisse-romande-f-h-d-raiffeisen-lausanne",
-        "en": "senior-sales-produits-structures-suisse-romande-f-h-d-raiffeisen-lausanne",
-        "de": "senior-sales-produits-structures-suisse-romande-f-h-d-raiffeisen-lausanne"
+        "it": "senior-sales-prodotti-strutturati-svizzera-romanda-m-f-d-raiffeisen-lausanne",
+        "en": "senior-sales-structured-products-western-switzerland-m-f-d-raiffeisen-lausanne",
+        "de": "senior-sales-strukturierte-produkte-westschweiz-m-w-d-raiffeisen-lausanne"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10543,16 +10559,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:56:03.861Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.861Z"
+      "firstSeenAt": "2026-12-02T14:56:03.861Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-sales-produits-structures-suisse-romande-f-h-d-raiffeisen-lausanne"
+        ],
+        "en": [
+          "senior-sales-produits-structures-suisse-romande-f-h-d-raiffeisen-lausanne"
+        ],
+        "de": [
+          "senior-sales-produits-structures-suisse-romande-f-h-d-raiffeisen-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "senior-sales-produits-structures-suisse-romande-f-h-d-raiffeisen-lausanne"
+      ]
     },
     {
       "id": "raiffeisen-8683c05b91aa",
-      "slug": "senior-sales-structured-products-w-m-d-romandie-raiffeisen-lausanne",
+      "slug": "prodotti-strutturati-per-vendite-senior-m-f-d-romandie-raiffeisen-lausanne",
       "slugByLocale": {
         "de": "senior-sales-structured-products-w-m-d-romandie-raiffeisen-lausanne",
-        "it": "senior-sales-structured-products-w-m-d-romandie-raiffeisen-lausanne",
-        "en": "senior-sales-structured-products-w-m-d-romandie-raiffeisen-lausanne",
-        "fr": "senior-sales-structured-products-w-m-d-romandie-raiffeisen-lausanne"
+        "it": "prodotti-strutturati-per-vendite-senior-m-f-d-romandie-raiffeisen-lausanne",
+        "en": "senior-sales-representative-structured-products-m-f-d-french-speaking-switzerland-raiffeisen-lausanne",
+        "fr": "produits-structures-de-ventes-seniors-h-f-d-romandie-raiffeisen-lausanne"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10614,14 +10644,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:56:03.859Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.859Z"
+      "firstSeenAt": "2026-12-02T14:56:03.859Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-sales-structured-products-w-m-d-romandie-raiffeisen-lausanne"
+        ],
+        "en": [
+          "senior-sales-structured-products-w-m-d-romandie-raiffeisen-lausanne"
+        ],
+        "fr": [
+          "senior-sales-structured-products-w-m-d-romandie-raiffeisen-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "senior-sales-structured-products-w-m-d-romandie-raiffeisen-lausanne"
+      ]
     },
     {
       "id": "raiffeisen-fe8d029bbef7",
-      "slug": "kundenberater-in-4-tage-woche-38h-bei-100-lohn-raiffeisen-herisau",
+      "slug": "consulente-clienti-settimana-di-4-giorni-38h-con-retribuzione-al-100-raiffeisen-herisau",
       "slugByLocale": {
         "de": "kundenberater-in-4-tage-woche-38h-bei-100-lohn-raiffeisen-herisau",
-        "it": "kundenberater-in-4-tage-woche-38h-bei-100-lohn-raiffeisen-herisau",
+        "it": "consulente-clienti-settimana-di-4-giorni-38h-con-retribuzione-al-100-raiffeisen-herisau",
         "en": "kundenberater-in-4-tage-woche-38h-bei-100-lohn-raiffeisen-herisau",
         "fr": "kundenberater-in-4-tage-woche-38h-bei-100-lohn-raiffeisen-herisau"
       },
@@ -10684,16 +10728,24 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:56:03.856Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-in-4-tage-woche-38h-bei-100-lohn-raiffeisen-herisau"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberater-in-4-tage-woche-38h-bei-100-lohn-raiffeisen-herisau"
+      ]
     },
     {
       "id": "raiffeisen-9fc20862699a",
-      "slug": "kundenberater-basis-w-m-d-raiffeisen-altnau",
+      "slug": "consulente-clienti-basis-m-f-d-raiffeisen-altnau",
       "slugByLocale": {
         "de": "kundenberater-basis-w-m-d-raiffeisen-altnau",
-        "it": "kundenberater-basis-w-m-d-raiffeisen-altnau",
-        "en": "kundenberater-basis-w-m-d-raiffeisen-altnau",
-        "fr": "kundenberater-basis-w-m-d-raiffeisen-altnau"
+        "it": "consulente-clienti-basis-m-f-d-raiffeisen-altnau",
+        "en": "customer-advisor-basis-m-f-d-raiffeisen-altnau",
+        "fr": "base-du-conseiller-client-h-f-d-raiffeisen-altnau"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10755,16 +10807,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:56:03.855Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.855Z"
+      "firstSeenAt": "2026-12-02T14:56:03.855Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-basis-w-m-d-raiffeisen-altnau"
+        ],
+        "en": [
+          "kundenberater-basis-w-m-d-raiffeisen-altnau"
+        ],
+        "fr": [
+          "kundenberater-basis-w-m-d-raiffeisen-altnau"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberater-basis-w-m-d-raiffeisen-altnau"
+      ]
     },
     {
       "id": "raiffeisen-fd3ae4ccc465",
-      "slug": "marketing-experte-w-m-d-raiffeisen-bulach",
+      "slug": "esperto-di-marketing-m-f-d-raiffeisen-bulach",
       "slugByLocale": {
         "de": "marketing-experte-w-m-d-raiffeisen-bulach",
-        "it": "marketing-experte-w-m-d-raiffeisen-bulach",
-        "en": "marketing-experte-w-m-d-raiffeisen-bulach",
-        "fr": "marketing-experte-w-m-d-raiffeisen-bulach"
+        "it": "esperto-di-marketing-m-f-d-raiffeisen-bulach",
+        "en": "marketing-expert-m-f-d-raiffeisen-bulach",
+        "fr": "expert-en-marketing-h-f-d-raiffeisen-bulach"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10826,7 +10892,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:56:03.847Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.847Z"
+      "firstSeenAt": "2026-12-02T14:56:03.847Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "marketing-experte-w-m-d-raiffeisen-bulach"
+        ],
+        "en": [
+          "marketing-experte-w-m-d-raiffeisen-bulach"
+        ],
+        "fr": [
+          "marketing-experte-w-m-d-raiffeisen-bulach"
+        ]
+      },
+      "previousSlugs": [
+        "marketing-experte-w-m-d-raiffeisen-bulach"
+      ]
     },
     {
       "id": "raiffeisen-ec974031103b",
@@ -10906,7 +10986,7 @@
         "de": "mitarbeiter-leasing-operations-amp-support-w-m-d-raiffeisen-st-gallen",
         "it": "collaboratore-trice-leasing-operations-support-m-w-d-raiffeisen-st-gallen",
         "en": "mitarbeiter-leasing-operations-amp-support-w-m-d-raiffeisen-st-gallen",
-        "fr": "mitarbeiter-leasing-operations-amp-support-w-m-d-raiffeisen-st-gallen"
+        "fr": "operations-de-location-et-de-soutien-des-employes-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10955,6 +11035,9 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-leasing-operations-amp-support-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "mitarbeiter-leasing-operations-amp-support-w-m-d-raiffeisen-st-gallen"
         ]
       },
       "previousSlugs": [
@@ -10984,8 +11067,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-zurich",
         "it": "collaboratore-trice-kreditverarbeitung-m-w-d-raiffeisen-zurich",
-        "en": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-zurich",
-        "fr": "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-zurich"
+        "en": "employee-credit-processing-m-f-d-raiffeisen-zurich",
+        "fr": "traitement-du-credit-des-employes-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11033,6 +11116,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-zurich"
+        ],
+        "en": [
+          "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-zurich"
+        ],
+        "fr": [
           "mitarbeiter-kreditverarbeitung-w-m-d-raiffeisen-zurich"
         ]
       },
@@ -11138,12 +11227,12 @@
     },
     {
       "id": "raiffeisen-bdc77f0d94ff",
-      "slug": "firmenkundenberater-w-m-d-raiffeisen-zufikon",
+      "slug": "consulente-clienti-aziendale-m-f-d-raiffeisen-zufikon",
       "slugByLocale": {
         "de": "firmenkundenberater-w-m-d-raiffeisen-zufikon",
-        "it": "firmenkundenberater-w-m-d-raiffeisen-zufikon",
-        "en": "firmenkundenberater-w-m-d-raiffeisen-zufikon",
-        "fr": "firmenkundenberater-w-m-d-raiffeisen-zufikon"
+        "it": "consulente-clienti-aziendale-m-f-d-raiffeisen-zufikon",
+        "en": "corporate-client-advisor-m-f-d-raiffeisen-zufikon",
+        "fr": "conseiller-client-d-entreprise-h-f-d-raiffeisen-zufikon"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11205,16 +11294,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T14:56:03.832Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.832Z"
+      "firstSeenAt": "2026-12-02T14:56:03.832Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "firmenkundenberater-w-m-d-raiffeisen-zufikon"
+        ],
+        "en": [
+          "firmenkundenberater-w-m-d-raiffeisen-zufikon"
+        ],
+        "fr": [
+          "firmenkundenberater-w-m-d-raiffeisen-zufikon"
+        ]
+      },
+      "previousSlugs": [
+        "firmenkundenberater-w-m-d-raiffeisen-zufikon"
+      ]
     },
     {
       "id": "raiffeisen-3eea4e832116",
-      "slug": "privatkundenberater-w-m-d-raiffeisen-kussnacht-sz",
+      "slug": "consulente-clienti-privato-m-f-d-raiffeisen-kussnacht-sz",
       "slugByLocale": {
         "de": "privatkundenberater-w-m-d-raiffeisen-kussnacht-sz",
-        "it": "privatkundenberater-w-m-d-raiffeisen-kussnacht-sz",
-        "en": "privatkundenberater-w-m-d-raiffeisen-kussnacht-sz",
-        "fr": "privatkundenberater-w-m-d-raiffeisen-kussnacht-sz"
+        "it": "consulente-clienti-privato-m-f-d-raiffeisen-kussnacht-sz",
+        "en": "private-client-advisor-m-f-d-raiffeisen-kussnacht-sz",
+        "fr": "conseiller-client-prive-h-f-d-raiffeisen-kussnacht-sz"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11276,16 +11379,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:56:03.827Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.827Z"
+      "firstSeenAt": "2026-12-02T14:56:03.827Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "privatkundenberater-w-m-d-raiffeisen-kussnacht-sz"
+        ],
+        "en": [
+          "privatkundenberater-w-m-d-raiffeisen-kussnacht-sz"
+        ],
+        "fr": [
+          "privatkundenberater-w-m-d-raiffeisen-kussnacht-sz"
+        ]
+      },
+      "previousSlugs": [
+        "privatkundenberater-w-m-d-raiffeisen-kussnacht-sz"
+      ]
     },
     {
       "id": "raiffeisen-6f7e39cda85c",
-      "slug": "senior-mediaplaner-w-m-d-raiffeisen-st-gallen",
+      "slug": "senior-media-planner-m-f-d-raiffeisen-st-gallen",
       "slugByLocale": {
         "de": "senior-mediaplaner-w-m-d-raiffeisen-st-gallen",
-        "it": "senior-mediaplaner-w-m-d-raiffeisen-st-gallen",
+        "it": "senior-media-planner-m-f-d-raiffeisen-st-gallen",
         "en": "senior-mediaplaner-w-m-d-raiffeisen-st-gallen",
-        "fr": "senior-mediaplaner-w-m-d-raiffeisen-st-gallen"
+        "fr": "senior-media-planner-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11347,16 +11464,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T14:56:03.820Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.820Z"
+      "firstSeenAt": "2026-12-02T14:56:03.820Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-mediaplaner-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "senior-mediaplaner-w-m-d-raiffeisen-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "senior-mediaplaner-w-m-d-raiffeisen-st-gallen"
+      ]
     },
     {
       "id": "raiffeisen-843d5f432b9a",
-      "slug": "collaborateur-trice-compliance-raiffeisen-puidoux",
+      "slug": "compliance-dei-collaboratori-raiffeisen-puidoux",
       "slugByLocale": {
         "fr": "collaborateur-trice-compliance-raiffeisen-puidoux",
-        "it": "collaborateur-trice-compliance-raiffeisen-puidoux",
-        "en": "collaborateur-trice-compliance-raiffeisen-puidoux",
-        "de": "collaborateur-trice-compliance-raiffeisen-puidoux"
+        "it": "compliance-dei-collaboratori-raiffeisen-puidoux",
+        "en": "collaborator-compliance-raiffeisen-puidoux",
+        "de": "compliance-der-mitarbeiter-raiffeisen-puidoux"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11418,7 +11546,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:56:03.807Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.807Z"
+      "firstSeenAt": "2026-12-02T14:56:03.807Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-compliance-raiffeisen-puidoux"
+        ],
+        "en": [
+          "collaborateur-trice-compliance-raiffeisen-puidoux"
+        ],
+        "de": [
+          "collaborateur-trice-compliance-raiffeisen-puidoux"
+        ]
+      },
+      "previousSlugs": [
+        "collaborateur-trice-compliance-raiffeisen-puidoux"
+      ]
     },
     {
       "id": "raiffeisen-c77ca6f19370",
@@ -11511,8 +11653,8 @@
       "slugByLocale": {
         "de": "senior-rechtskonsulent-fur-finanztransaktionen-im-firmenkundengeschaft-w-m-d-raiffeisen",
         "it": "senior-rechtskonsulent-per-finanztransaktionen-im-firmenkundengeschaft-m-w-d-raiffeisen-lausanne",
-        "en": "senior-rechtskonsulent-fur-finanztransaktionen-im-firmenkundengeschaft-w-m-d-raiffeisen",
-        "fr": "senior-rechtskonsulent-fur-finanztransaktionen-im-firmenkundengeschaft-w-m-d-raiffeisen"
+        "en": "senior-legal-consultant-for-financial-transactions-in-corporate-banking-m-f-d-raiffeisen-lausanne",
+        "fr": "conseiller-juridique-principal-pour-les-transactions-financieres-dans-les-banques-d-entreprise-h-f-d-raiffeisen-lausanne"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11561,6 +11703,12 @@
       "previousSlugsByLocale": {
         "it": [
           "senior-rechtskonsulent-fur-finanztransaktionen-im-firmenkundengeschaft-w-m-d-raiffeisen"
+        ],
+        "en": [
+          "senior-rechtskonsulent-fur-finanztransaktionen-im-firmenkundengeschaft-w-m-d-raiffeisen"
+        ],
+        "fr": [
+          "senior-rechtskonsulent-fur-finanztransaktionen-im-firmenkundengeschaft-w-m-d-raiffeisen"
         ]
       },
       "previousSlugs": [
@@ -11586,12 +11734,12 @@
     },
     {
       "id": "raiffeisen-a9c4a3e962a2",
-      "slug": "kundenberater-basis-w-m-d-raiffeisen-fislisbach-niederrohrdorf-zufikon",
+      "slug": "consulente-clienti-basis-m-f-d-raiffeisen-fislisbach-niederrohrdorf-zufikon",
       "slugByLocale": {
         "de": "kundenberater-basis-w-m-d-raiffeisen-fislisbach-niederrohrdorf-zufikon",
-        "it": "kundenberater-basis-w-m-d-raiffeisen-fislisbach-niederrohrdorf-zufikon",
-        "en": "kundenberater-basis-w-m-d-raiffeisen-fislisbach-niederrohrdorf-zufikon",
-        "fr": "kundenberater-basis-w-m-d-raiffeisen-fislisbach-niederrohrdorf-zufikon"
+        "it": "consulente-clienti-basis-m-f-d-raiffeisen-fislisbach-niederrohrdorf-zufikon",
+        "en": "customer-advisor-basis-m-f-d-raiffeisen-fislisbach-niederrohrdorf-zufikon",
+        "fr": "base-du-conseiller-client-h-f-d-raiffeisen-fislisbach-niederrohrdorf-zufikon"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11653,7 +11801,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:56:03.797Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.797Z"
+      "firstSeenAt": "2026-12-02T14:56:03.797Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-basis-w-m-d-raiffeisen-fislisbach-niederrohrdorf-zufikon"
+        ],
+        "en": [
+          "kundenberater-basis-w-m-d-raiffeisen-fislisbach-niederrohrdorf-zufikon"
+        ],
+        "fr": [
+          "kundenberater-basis-w-m-d-raiffeisen-fislisbach-niederrohrdorf-zufikon"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberater-basis-w-m-d-raiffeisen-fislisbach-niederrohrdorf-zufikon"
+      ]
     },
     {
       "id": "raiffeisen-2b132e6edc1d",
@@ -11737,9 +11899,9 @@
       "slug": "consulente-centro-servizio-clienti-m-f-d-raiffeisen-savosa",
       "slugByLocale": {
         "it": "consulente-centro-servizio-clienti-m-f-d-raiffeisen-savosa",
-        "en": "consulente-centro-servizio-clienti-m-f-d-raiffeisen-savosa",
-        "de": "consulente-centro-servizio-clienti-m-f-d-raiffeisen-savosa",
-        "fr": "consulente-centro-servizio-clienti-m-f-d-raiffeisen-savosa"
+        "en": "customer-service-center-m-f-d-raiffeisen-savosa",
+        "de": "kundenservice-center-m-w-d-raiffeisen-savosa",
+        "fr": "centre-de-service-a-la-clientele-h-f-d-raiffeisen-savosa"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11801,7 +11963,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:56:03.766Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:03.766Z"
+      "firstSeenAt": "2026-12-02T14:56:03.766Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "consulente-centro-servizio-clienti-m-f-d-raiffeisen-savosa"
+        ],
+        "de": [
+          "consulente-centro-servizio-clienti-m-f-d-raiffeisen-savosa"
+        ],
+        "fr": [
+          "consulente-centro-servizio-clienti-m-f-d-raiffeisen-savosa"
+        ]
+      },
+      "previousSlugs": [
+        "consulente-centro-servizio-clienti-m-f-d-raiffeisen-savosa"
+      ]
     },
     {
       "id": "raiffeisen-3f48d715f3cd",
@@ -11967,7 +12143,7 @@
         "de": "mitarbeiter-in-credit-office-raiffeisen-schanis",
         "it": "collaboratore-trice-credit-office-raiffeisen-schanis",
         "en": "mitarbeiter-in-credit-office-raiffeisen-schanis",
-        "fr": "mitarbeiter-in-credit-office-raiffeisen-schanis"
+        "fr": "collaborateur-rice-du-service-du-credit-raiffeisen-schanis"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -12015,6 +12191,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-credit-office-raiffeisen-schanis"
+        ],
+        "fr": [
           "mitarbeiter-in-credit-office-raiffeisen-schanis"
         ]
       },

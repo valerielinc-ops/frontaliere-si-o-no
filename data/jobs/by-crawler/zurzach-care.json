@@ -5912,12 +5912,12 @@
     },
     {
       "id": "zurzach-care-0c350c981345",
-      "slug": "werkstudentin-werkstudent-legal-compliance-20-40-zurzach-care-bad-zurzach",
+      "slug": "studente-di-lavoro-studente-di-lavoro-legale-compliance-20-40-zurzach-care-bad-zurzach",
       "slugByLocale": {
         "de": "werkstudentin-werkstudent-legal-compliance-20-40-zurzach-care-bad-zurzach",
-        "it": "werkstudentin-werkstudent-legal-compliance-20-40-zurzach-care-bad-zurzach",
-        "en": "werkstudentin-werkstudent-legal-compliance-20-40-zurzach-care-bad-zurzach",
-        "fr": "werkstudentin-werkstudent-legal-compliance-20-40-zurzach-care-bad-zurzach"
+        "it": "studente-di-lavoro-studente-di-lavoro-legale-compliance-20-40-zurzach-care-bad-zurzach",
+        "en": "working-student-working-student-legal-compliance-20-40-zurzach-care-bad-zurzach",
+        "fr": "etudiante-au-travail-etudiante-au-travail-droit-et-conformite-20-40-zurzach-care-bad-zurzach"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -5993,16 +5993,30 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T14:53:19.631Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:19.631Z"
+      "firstSeenAt": "2026-12-02T14:53:19.631Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkstudentin-werkstudent-legal-compliance-20-40-zurzach-care-bad-zurzach"
+        ],
+        "en": [
+          "werkstudentin-werkstudent-legal-compliance-20-40-zurzach-care-bad-zurzach"
+        ],
+        "fr": [
+          "werkstudentin-werkstudent-legal-compliance-20-40-zurzach-care-bad-zurzach"
+        ]
+      },
+      "previousSlugs": [
+        "werkstudentin-werkstudent-legal-compliance-20-40-zurzach-care-bad-zurzach"
+      ]
     },
     {
       "id": "zurzach-care-a79b6039861e",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-nachtwache-80-100-zurzach-care-schlieren",
+      "slug": "dipl-infermiera-infermiera-guardia-notturna-80-100-zurzach-care-schlieren",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-nachtwache-80-100-zurzach-care-schlieren",
-        "it": "dipl-pflegefachfrau-pflegefachmann-nachtwache-80-100-zurzach-care-schlieren",
-        "en": "dipl-pflegefachfrau-pflegefachmann-nachtwache-80-100-zurzach-care-schlieren",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-nachtwache-80-100-zurzach-care-schlieren"
+        "it": "dipl-infermiera-infermiera-guardia-notturna-80-100-zurzach-care-schlieren",
+        "en": "dipl-nurse-nurse-night-watch-80-100-zurzach-care-schlieren",
+        "fr": "dipl-infirmiere-infirmiere-veille-de-nuit-80-100-zurzach-care-schlieren"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6064,7 +6078,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:53:18.950Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:18.950Z"
+      "firstSeenAt": "2026-12-02T14:53:18.950Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-nachtwache-80-100-zurzach-care-schlieren"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-nachtwache-80-100-zurzach-care-schlieren"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-nachtwache-80-100-zurzach-care-schlieren"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-nachtwache-80-100-zurzach-care-schlieren"
+      ]
     },
     {
       "id": "zurzach-care-27afc2f7f077",
@@ -6072,8 +6100,8 @@
       "slugByLocale": {
         "de": "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-15-januar-15-april-2027",
         "it": "service-mitarbeiterin-service-collaboratore-trice-100-befristet-vom-15-januar-15-april-2027-zurzach-care-baden-dattwil",
-        "en": "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-15-januar-15-april-2027",
-        "fr": "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-15-januar-15-april-2027"
+        "en": "service-employee-service-employee-100-temporary-from-january-15-15-april-2027-zurzach-care-baden-dattwil",
+        "fr": "employe-de-service-employe-de-service-100-temporaire-du-15-au-15-janvier-zurzach-care-baden-dattwil"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6121,6 +6149,12 @@
       "previousSlugsByLocale": {
         "it": [
           "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-15-januar-15-april-2027"
+        ],
+        "en": [
+          "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-15-januar-15-april-2027"
+        ],
+        "fr": [
+          "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-15-januar-15-april-2027"
         ]
       },
       "previousSlugs": [
@@ -6151,8 +6185,8 @@
       "slugByLocale": {
         "de": "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-1-januar-30-juni-2027-zurzach",
         "it": "service-mitarbeiterin-service-collaboratore-trice-100-befristet-vom-1-januar-30-juni-2027-zurzach-care-baden-dattwil",
-        "en": "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-1-januar-30-juni-2027-zurzach",
-        "fr": "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-1-januar-30-juni-2027-zurzach"
+        "en": "service-employee-service-employee-100-temporary-from-january-1-30-june-2027-zurzach-care-baden-dattwil",
+        "fr": "employe-de-service-employe-de-service-100-temporaire-du-1er-au-30-janvier-juin-2027-zurzach-care-baden-dattwil"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6199,6 +6233,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-1-januar-30-juni-2027-zurzach"
+        ],
+        "en": [
+          "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-1-januar-30-juni-2027-zurzach"
+        ],
+        "fr": [
           "service-mitarbeiterin-service-mitarbeiter-100-befristet-vom-1-januar-30-juni-2027-zurzach"
         ]
       },
@@ -6408,12 +6448,12 @@
     },
     {
       "id": "zurzach-care-8f1f1e8fdc65",
-      "slug": "physiotherapeutin-physiotherapeut-60-100-zurzach-care-baden-dattwil",
+      "slug": "terapeuta-fisica-60-100-zurzach-care-baden-dattwil",
       "slugByLocale": {
         "de": "physiotherapeutin-physiotherapeut-60-100-zurzach-care-baden-dattwil",
-        "it": "physiotherapeutin-physiotherapeut-60-100-zurzach-care-baden-dattwil",
-        "en": "physiotherapeutin-physiotherapeut-60-100-zurzach-care-baden-dattwil",
-        "fr": "physiotherapeutin-physiotherapeut-60-100-zurzach-care-baden-dattwil"
+        "it": "terapeuta-fisica-60-100-zurzach-care-baden-dattwil",
+        "en": "physical-therapist-60-100-zurzach-care-baden-dattwil",
+        "fr": "physiotherapeute-60-100-zurzach-care-baden-dattwil"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6475,16 +6515,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:53:15.525Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:15.525Z"
+      "firstSeenAt": "2026-12-02T14:53:15.525Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeutin-physiotherapeut-60-100-zurzach-care-baden-dattwil"
+        ],
+        "en": [
+          "physiotherapeutin-physiotherapeut-60-100-zurzach-care-baden-dattwil"
+        ],
+        "fr": [
+          "physiotherapeutin-physiotherapeut-60-100-zurzach-care-baden-dattwil"
+        ]
+      },
+      "previousSlugs": [
+        "physiotherapeutin-physiotherapeut-60-100-zurzach-care-baden-dattwil"
+      ]
     },
     {
       "id": "zurzach-care-62fb32275580",
-      "slug": "dipl-pflegefachleute-berufsbildner-80-100-zurzach-care-luzern",
+      "slug": "dipl-infermieri-formatori-professionali-80-100-zurzach-care-luzern",
       "slugByLocale": {
         "de": "dipl-pflegefachleute-berufsbildner-80-100-zurzach-care-luzern",
-        "it": "dipl-pflegefachleute-berufsbildner-80-100-zurzach-care-luzern",
-        "en": "dipl-pflegefachleute-berufsbildner-80-100-zurzach-care-luzern",
-        "fr": "dipl-pflegefachleute-berufsbildner-80-100-zurzach-care-luzern"
+        "it": "dipl-infermieri-formatori-professionali-80-100-zurzach-care-luzern",
+        "en": "dipl-nursing-professionals-vocational-trainers-80-100-zurzach-care-luzern",
+        "fr": "dipl-professionnels-des-soins-infirmiers-formateurs-professionnels-80-100-zurzach-care-luzern"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6546,7 +6600,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:53:14.932Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:14.932Z"
+      "firstSeenAt": "2026-12-02T14:53:14.932Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachleute-berufsbildner-80-100-zurzach-care-luzern"
+        ],
+        "en": [
+          "dipl-pflegefachleute-berufsbildner-80-100-zurzach-care-luzern"
+        ],
+        "fr": [
+          "dipl-pflegefachleute-berufsbildner-80-100-zurzach-care-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachleute-berufsbildner-80-100-zurzach-care-luzern"
+      ]
     },
     {
       "id": "zurzach-care-88b4c270a37f",

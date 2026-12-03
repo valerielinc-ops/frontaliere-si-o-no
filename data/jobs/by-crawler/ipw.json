@@ -699,12 +699,12 @@
     },
     {
       "id": "ipw-8f17cc5e170b",
-      "slug": "vikarin-vikar-sekundarlehrperson-shp-ipw-winterthur",
+      "slug": "vicar-vicar-insegnante-secondario-shp-integrierte-psychiatrie-winterthur-ipw-winterthur",
       "slugByLocale": {
         "de": "vikarin-vikar-sekundarlehrperson-shp-ipw-winterthur",
-        "it": "vikarin-vikar-sekundarlehrperson-shp-ipw-winterthur",
-        "en": "vikarin-vikar-sekundarlehrperson-shp-ipw-winterthur",
-        "fr": "vikarin-vikar-sekundarlehrperson-shp-ipw-winterthur"
+        "it": "vicar-vicar-insegnante-secondario-shp-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "en": "vicar-vicar-secondary-teacher-shp-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "fr": "vicaire-professeur-de-vicaire-shp-integrierte-psychiatrie-winterthur-ipw-winterthur"
       },
       "company": "Integrierte Psychiatrie Winterthur (ipw)",
       "companyKey": "ipw",
@@ -770,7 +770,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:02:33.991Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:02:33.991Z"
+      "firstSeenAt": "2026-12-02T15:02:33.991Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vikarin-vikar-sekundarlehrperson-shp-ipw-winterthur"
+        ],
+        "en": [
+          "vikarin-vikar-sekundarlehrperson-shp-ipw-winterthur"
+        ],
+        "fr": [
+          "vikarin-vikar-sekundarlehrperson-shp-ipw-winterthur"
+        ]
+      },
+      "previousSlugs": [
+        "vikarin-vikar-sekundarlehrperson-shp-ipw-winterthur"
+      ]
     },
     {
       "id": "ipw-703b06648b72",

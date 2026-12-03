@@ -28,9 +28,11 @@
         "fr": "Agent administratif des RH"
       },
       "slugByLocale": {
-        "de": "hr-administration-agent-swiss-medical-network"
+        "de": "hr-administration-agent-swiss-medical-network",
+        "it": "agente-di-amministrazione-hr-swiss-medical-network-zurich",
+        "fr": "agent-administratif-des-rh-swiss-medical-network-zurich"
       },
-      "slug": "hr-administration-agent-swiss-medical-network",
+      "slug": "agente-di-amministrazione-hr-swiss-medical-network-zurich",
       "category": "admin",
       "datePosted": "2026-12-02T07:39:38.482Z",
       "postedDate": "2026-12-02T07:39:38.482Z",
@@ -65,7 +67,21 @@
         }
       },
       "firstSeenAt": "2026-12-02T14:57:05.985Z",
-      "retranslationAttempts": 2
+      "retranslationAttempts": 2,
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-administration-agent-swiss-medical-network"
+        ],
+        "en": [
+          "hr-administration-agent-swiss-medical-network"
+        ],
+        "fr": [
+          "hr-administration-agent-swiss-medical-network"
+        ]
+      },
+      "previousSlugs": [
+        "hr-administration-agent-swiss-medical-network"
+      ]
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000164552307-allgemeinmediziner-in-50-bis-100-",
@@ -270,11 +286,11 @@
       },
       "slugByLocale": {
         "fr": "infirmier-ere-instrumentiste-swiss-medical-network",
-        "it": "infirmier-ere-instrumentiste-swiss-medical-network",
-        "en": "infirmier-ere-instrumentiste-swiss-medical-network",
-        "de": "infirmier-ere-instrumentiste-swiss-medical-network"
+        "it": "infermiere-strumentali-swiss-medical-network-saint-imier",
+        "en": "instrumental-nurse-swiss-medical-network-saint-imier",
+        "de": "instrumentale-krankenschwester-swiss-medical-network-saint-imier"
       },
-      "slug": "infirmier-ere-instrumentiste-swiss-medical-network",
+      "slug": "infermiere-strumentali-swiss-medical-network-saint-imier",
       "category": "healthcare",
       "datePosted": "2026-12-01T08:33:08.164Z",
       "postedDate": "2026-12-01T08:33:08.164Z",
@@ -307,7 +323,21 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-08-24T21:40:26.997Z"
+      "firstSeenAt": "2026-08-24T21:40:26.997Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-instrumentiste-swiss-medical-network"
+        ],
+        "en": [
+          "infirmier-ere-instrumentiste-swiss-medical-network"
+        ],
+        "de": [
+          "infirmier-ere-instrumentiste-swiss-medical-network"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-instrumentiste-swiss-medical-network"
+      ]
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000164045442-aide-soignante-a-domicile-en-contrat-horaire-poste-a-50-100-",
@@ -495,9 +525,12 @@
         "de": "Optometriker"
       },
       "slugByLocale": {
-        "fr": "optometriste-swiss-medical-network"
+        "fr": "optometriste-swiss-medical-network",
+        "it": "optometria-swiss-medical-network-lausanne",
+        "en": "optometrist-swiss-medical-network-lausanne",
+        "de": "optometriker-swiss-medical-network-lausanne"
       },
-      "slug": "optometriste-swiss-medical-network",
+      "slug": "optometria-swiss-medical-network-lausanne",
       "category": "healthcare",
       "datePosted": "2026-11-27T07:39:29.554Z",
       "postedDate": "2026-11-27T07:39:29.554Z",
@@ -530,7 +563,21 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-11-27T09:17:28.957Z"
+      "firstSeenAt": "2026-11-27T09:17:28.957Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "optometriste-swiss-medical-network"
+        ],
+        "en": [
+          "optometriste-swiss-medical-network"
+        ],
+        "de": [
+          "optometriste-swiss-medical-network"
+        ]
+      },
+      "previousSlugs": [
+        "optometriste-swiss-medical-network"
+      ]
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163973620-optometriste",

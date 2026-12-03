@@ -3863,7 +3863,7 @@
         "de": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau",
         "it": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
         "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
+        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -3917,12 +3917,12 @@
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
         "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -7340,7 +7340,7 @@
         "de": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau",
         "it": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-5",
         "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-5",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2-9zvgm1"
+        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -7394,12 +7394,12 @@
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
         "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2-9zvgm1"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2-9zvgm1"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -8186,12 +8186,12 @@
     },
     {
       "id": "ksa-e560effed5b6",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-per-das-herzkatheterlabor-e-la-cpu-chest-pain-unit-kantonsspital-aarau-ksa-aarau",
+      "slug": "infermiera-diplomata-infermiere-diplomato-per-il-laboratorio-di-cateterismo-cardiaco-e-la-cpu-chest-pain-unit",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-fur-das-herzkatheterlabor-und-die-cpu-chest-pain-unit",
-        "it": "dipl-pflegefachfrau-pflegefachmann-per-das-herzkatheterlabor-e-la-cpu-chest-pain-unit-kantonsspital-aarau-ksa-aarau",
-        "en": "dipl-pflegefachfrau-pflegefachmann-fur-das-herzkatheterlabor-und-die-cpu-chest-pain-unit",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-fur-das-herzkatheterlabor-und-die-cpu-chest-pain-unit"
+        "it": "infermiera-diplomata-infermiere-diplomato-per-il-laboratorio-di-cateterismo-cardiaco-e-la-cpu-chest-pain-unit",
+        "en": "dipl-nursing-specialist-for-the-heart-catheter-laboratory-and-the-cpu-chest-pain-unit-kantonsspital-aarau-ksa-aarau",
+        "fr": "dipl-specialiste-des-soins-infirmiers-pour-le-laboratoire-du-catheter-cardiaque-et-le-cpu-unite-de-douleur-du-c-ur"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -8239,11 +8239,19 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-pflegefachmann-fur-das-herzkatheterlabor-und-die-cpu-chest-pain-unit",
+          "dipl-pflegefachfrau-pflegefachmann-per-das-herzkatheterlabor-e-la-cpu-chest-pain-unit-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-fur-das-herzkatheterlabor-und-die-cpu-chest-pain-unit"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-pflegefachmann-fur-das-herzkatheterlabor-und-die-cpu-chest-pain-unit"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-fur-das-herzkatheterlabor-und-die-cpu-chest-pain-unit"
+        "dipl-pflegefachfrau-pflegefachmann-fur-das-herzkatheterlabor-und-die-cpu-chest-pain-unit",
+        "dipl-pflegefachfrau-pflegefachmann-per-das-herzkatheterlabor-e-la-cpu-chest-pain-unit-kantonsspital-aarau-ksa-aarau"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -8266,12 +8274,12 @@
     },
     {
       "id": "ksa-edc428d369b2",
-      "slug": "fachspezialist-in-wissenschaftliches-informationsmanagement-e-forschungsunterstutzung-kantonsspital-aarau-ksa-aarau",
+      "slug": "specialista-nella-gestione-delle-informazioni-scientifiche-e-nel-supporto-alla-ricerca-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "fachspezialist-in-wissenschaftliches-informationsmanagement-und-forschungsunterstutzung",
-        "it": "fachspezialist-in-wissenschaftliches-informationsmanagement-e-forschungsunterstutzung-kantonsspital-aarau-ksa-aarau",
-        "en": "fachspezialist-in-wissenschaftliches-informationsmanagement-und-forschungsunterstutzung",
-        "fr": "fachspezialist-in-wissenschaftliches-informationsmanagement-und-forschungsunterstutzung"
+        "it": "specialista-nella-gestione-delle-informazioni-scientifiche-e-nel-supporto-alla-ricerca-kantonsspital-aarau-ksa-aarau",
+        "en": "specialist-in-scientific-information-management-and-research-support-kantonsspital-aarau-ksa-aarau",
+        "fr": "specialiste-en-gestion-de-l-information-scientifique-et-soutien-a-la-recherche-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -8319,11 +8327,19 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugsByLocale": {
         "it": [
+          "fachspezialist-in-wissenschaftliches-informationsmanagement-und-forschungsunterstutzung",
+          "fachspezialist-in-wissenschaftliches-informationsmanagement-e-forschungsunterstutzung-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "fachspezialist-in-wissenschaftliches-informationsmanagement-und-forschungsunterstutzung"
+        ],
+        "fr": [
           "fachspezialist-in-wissenschaftliches-informationsmanagement-und-forschungsunterstutzung"
         ]
       },
       "previousSlugs": [
-        "fachspezialist-in-wissenschaftliches-informationsmanagement-und-forschungsunterstutzung"
+        "fachspezialist-in-wissenschaftliches-informationsmanagement-und-forschungsunterstutzung",
+        "fachspezialist-in-wissenschaftliches-informationsmanagement-e-forschungsunterstutzung-kantonsspital-aarau-ksa-aarau"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -8346,12 +8362,12 @@
     },
     {
       "id": "ksa-59955f408c77",
-      "slug": "sachbearbeiter-in-con-front-desk-funktion-im-institut-per-radiologie-kantonsspital-aarau-ksa-aarau",
+      "slug": "addetto-a-amministrativo-a-con-funzione-di-front-desk-presso-l-istituto-di-radiologia-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "sachbearbeiter-in-mit-front-desk-funktion-im-institut-fur-radiologie-ksa-ch",
-        "it": "sachbearbeiter-in-con-front-desk-funktion-im-institut-per-radiologie-kantonsspital-aarau-ksa-aarau",
-        "en": "sachbearbeiter-in-mit-front-desk-funktion-im-institut-fur-radiologie-ksa-ch",
-        "fr": "sachbearbeiter-in-mit-front-desk-funktion-im-institut-fur-radiologie-ksa-ch"
+        "it": "addetto-a-amministrativo-a-con-funzione-di-front-desk-presso-l-istituto-di-radiologia-kantonsspital-aarau-ksa-aarau",
+        "en": "administrative-assistant-with-front-desk-duties-at-the-institute-of-radiology-kantonsspital-aarau-ksa-aarau",
+        "fr": "employe-e-administratif-ve-avec-fonction-d-accueil-a-l-institut-de-radiologie-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -8399,11 +8415,19 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-mit-front-desk-funktion-im-institut-fur-radiologie-ksa-ch",
+          "sachbearbeiter-in-con-front-desk-funktion-im-institut-per-radiologie-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "sachbearbeiter-in-mit-front-desk-funktion-im-institut-fur-radiologie-ksa-ch"
+        ],
+        "fr": [
           "sachbearbeiter-in-mit-front-desk-funktion-im-institut-fur-radiologie-ksa-ch"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-mit-front-desk-funktion-im-institut-fur-radiologie-ksa-ch"
+        "sachbearbeiter-in-mit-front-desk-funktion-im-institut-fur-radiologie-ksa-ch",
+        "sachbearbeiter-in-con-front-desk-funktion-im-institut-per-radiologie-kantonsspital-aarau-ksa-aarau"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -9273,7 +9297,7 @@
         "de": "dipl-hydrich-hydrich-hydrich-hydrich-hydrich-hydrich-hydrich-hydrich-hydrich-hydrich-hydrich-hydrich-hydrich-hydrich",
         "en": "dipl-pflegefachfrau-pflegefachmann-oder-dipl-expertin-experte-notfallpflege-ksa-ch",
         "it": "dipl-pflegefachfrau-pflegefachmann-o-dipl-expertin-experte-notfallpflege-kantonsspital-aarau-ksa-aarau",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-oder-dipl-expertin-experte-notfallpflege-ksa-ch"
+        "fr": "dipl-professionnels-des-soins-infirmiers-ou-dipl-expert-expert-soins-d-urgence-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -9325,6 +9349,9 @@
         ],
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-oder-dipl-expertin-experte-notfallpflege-ksa-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-oder-dipl-expertin-experte-notfallpflege-ksa-ch"
         ]
       },
       "previousSlugs": [
@@ -9356,7 +9383,7 @@
         "de": "case-manager-in-ksa-ch",
         "it": "case-manager-in-ksa-ch",
         "en": "case-manager-in-ksa-ch",
-        "fr": "case-manager-in-ksa-ch"
+        "fr": "gestionnaire-de-cas-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -9419,7 +9446,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:53:56.428Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:56.428Z"
+      "firstSeenAt": "2026-12-02T14:53:56.428Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "case-manager-in-ksa-ch"
+        ]
+      },
+      "previousSlugs": [
+        "case-manager-in-ksa-ch"
+      ]
     },
     {
       "id": "ksa-f360db5a8dff",

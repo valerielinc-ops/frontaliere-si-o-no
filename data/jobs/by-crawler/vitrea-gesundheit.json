@@ -762,12 +762,12 @@
     },
     {
       "id": "vitrea-gesundheit-250ffdd72067",
-      "slug": "mitarbeiterin-patientenadministration-a-30-40-vitrea-gesundheit-seewis-im-prattigau",
+      "slug": "dipendenti-nell-amministrazione-dei-pazienti-a-30-40-vitrea-gesundheit-seewis-im-prattigau",
       "slugByLocale": {
         "de": "mitarbeiterin-patientenadministration-a-30-40-vitrea-gesundheit-seewis-im-prattigau",
-        "it": "mitarbeiterin-patientenadministration-a-30-40-vitrea-gesundheit-seewis-im-prattigau",
-        "en": "mitarbeiterin-patientenadministration-a-30-40-vitrea-gesundheit-seewis-im-prattigau",
-        "fr": "mitarbeiterin-patientenadministration-a-30-40-vitrea-gesundheit-seewis-im-prattigau"
+        "it": "dipendenti-nell-amministrazione-dei-pazienti-a-30-40-vitrea-gesundheit-seewis-im-prattigau",
+        "en": "employeein-patient-administration-a-30-40-vitrea-gesundheit-seewis-im-prattigau",
+        "fr": "employe-en-administration-du-patient-a-30-40-vitrea-gesundheit-seewis-im-prattigau"
       },
       "company": "Vitrea Gesundheit",
       "companyKey": "vitrea-gesundheit",
@@ -829,7 +829,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:53:48.081Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:48.081Z"
+      "firstSeenAt": "2026-12-02T14:53:48.081Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-patientenadministration-a-30-40-vitrea-gesundheit-seewis-im-prattigau"
+        ],
+        "en": [
+          "mitarbeiterin-patientenadministration-a-30-40-vitrea-gesundheit-seewis-im-prattigau"
+        ],
+        "fr": [
+          "mitarbeiterin-patientenadministration-a-30-40-vitrea-gesundheit-seewis-im-prattigau"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiterin-patientenadministration-a-30-40-vitrea-gesundheit-seewis-im-prattigau"
+      ]
     },
     {
       "id": "vitrea-gesundheit-e6144cb6b4cf",

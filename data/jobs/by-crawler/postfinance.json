@@ -2125,12 +2125,12 @@
         "en": "Head of Risk Services (m/f/d)",
         "fr": "Chef des services de gestion des risques (h/f/d)"
       },
-      "slug": "head-risk-services-w-m-d-postfinance",
+      "slug": "responsabile-servizi-di-rischio-m-f-d-postfinance-bern",
       "slugByLocale": {
         "de": "head-risk-services-w-m-d-postfinance",
-        "it": "head-risk-services-w-m-d-postfinance",
+        "it": "responsabile-servizi-di-rischio-m-f-d-postfinance-bern",
         "en": "head-risk-services-w-m-d-postfinance",
-        "fr": "head-risk-services-w-m-d-postfinance"
+        "fr": "chef-des-services-de-gestion-des-risques-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2174,7 +2174,18 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:20:09.763Z"
+      "firstSeenAt": "2026-12-02T15:20:09.763Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-risk-services-w-m-d-postfinance"
+        ],
+        "fr": [
+          "head-risk-services-w-m-d-postfinance"
+        ]
+      },
+      "previousSlugs": [
+        "head-risk-services-w-m-d-postfinance"
+      ]
     },
     {
       "url": "https://jobs.postfinance.ch/job/Head-ICT%2C-Cyber-&-Data-Risk-Control-CIRO-%28wmd%29/75408-de_DE",
@@ -2203,7 +2214,7 @@
         "de": "head-ict-cyber-data-risk-control-ciro-w-m-d-postfinance",
         "it": "head-ict-cyber-data-risk-control-ciro-w-m-d-postfinance",
         "en": "head-ict-cyber-data-risk-control-ciro-w-m-d-postfinance",
-        "fr": "head-ict-cyber-data-risk-control-ciro-w-m-d-postfinance"
+        "fr": "controle-des-risques-informatiques-et-informatiques-ciro-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2248,7 +2259,15 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:20:09.035Z"
+      "firstSeenAt": "2026-12-02T15:20:09.035Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "head-ict-cyber-data-risk-control-ciro-w-m-d-postfinance"
+        ]
+      },
+      "previousSlugs": [
+        "head-ict-cyber-data-risk-control-ciro-w-m-d-postfinance"
+      ]
     },
     {
       "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Privatkunden-mit-Schwerpunkt-Anlegen/75288-de_DE",
@@ -2272,12 +2291,12 @@
         "en": "Customer Advisor Private Clients with a focus on investing",
         "fr": "Conseiller/Conseillère à la clientèle privée, spécialisé(e) dans les placements"
       },
-      "slug": "kundenberater-in-privatkunden-mit-schwerpunkt-anlegen-postfinance",
+      "slug": "consulente-clienti-privati-con-specializzazione-negli-investimenti-postfinance-zurich-oerlikon",
       "slugByLocale": {
         "de": "kundenberater-in-privatkunden-mit-schwerpunkt-anlegen-postfinance",
-        "it": "kundenberater-in-privatkunden-mit-schwerpunkt-anlegen-postfinance",
-        "en": "kundenberater-in-privatkunden-mit-schwerpunkt-anlegen-postfinance",
-        "fr": "kundenberater-in-privatkunden-mit-schwerpunkt-anlegen-postfinance"
+        "it": "consulente-clienti-privati-con-specializzazione-negli-investimenti-postfinance-zurich-oerlikon",
+        "en": "customer-advisor-private-clients-with-a-focus-on-investing-postfinance-zurich-oerlikon",
+        "fr": "conseiller-conseillere-a-la-clientele-privee-specialise-e-dans-les-placements-postfinance-zurich-oerlikon"
       },
       "sourceLang": "de",
       "department": [
@@ -2321,7 +2340,21 @@
       "streetAddress": "Zürich-Oerlikon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:20:07.146Z"
+      "firstSeenAt": "2026-12-02T15:20:07.146Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-in-privatkunden-mit-schwerpunkt-anlegen-postfinance"
+        ],
+        "en": [
+          "kundenberater-in-privatkunden-mit-schwerpunkt-anlegen-postfinance"
+        ],
+        "fr": [
+          "kundenberater-in-privatkunden-mit-schwerpunkt-anlegen-postfinance"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberater-in-privatkunden-mit-schwerpunkt-anlegen-postfinance"
+      ]
     },
     {
       "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Sales-Zone-&-PostFinance-Corner/75436-de_DE",
@@ -2345,12 +2378,12 @@
         "en": "Customer Advisor Sales Zone & PostFinance Corner",
         "fr": "Conseiller/Conseillère à la clientèle Sales Zone & PostFinance Corner"
       },
-      "slug": "kundenberater-in-sales-zone-postfinance-corner-postfinance",
+      "slug": "consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
       "slugByLocale": {
         "de": "kundenberater-in-sales-zone-postfinance-corner-postfinance",
-        "it": "kundenberater-in-sales-zone-postfinance-corner-postfinance",
+        "it": "consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
         "en": "kundenberater-in-sales-zone-postfinance-corner-postfinance",
-        "fr": "kundenberater-in-sales-zone-postfinance-corner-postfinance"
+        "fr": "conseiller-conseillere-a-la-clientele-sales-zone-postfinance-corner-postfinance-schaffhausen"
       },
       "sourceLang": "de",
       "department": [
@@ -2394,7 +2427,18 @@
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:20:06.464Z"
+      "firstSeenAt": "2026-12-02T15:20:06.464Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-in-sales-zone-postfinance-corner-postfinance"
+        ],
+        "fr": [
+          "kundenberater-in-sales-zone-postfinance-corner-postfinance"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberater-in-sales-zone-postfinance-corner-postfinance"
+      ]
     },
     {
       "url": "https://jobs.postfinance.ch/job/Kundenberaterin-PostFinance-Corner/75006-de_DE",

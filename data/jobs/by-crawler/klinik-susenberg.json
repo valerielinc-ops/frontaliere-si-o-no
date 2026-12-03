@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "klinik-susenberg-25f93c0bc1d5",
-      "slug": "assistentin-gesundheit-e-soziales-afp-70-100-klinik-susenberg-zurich",
+      "slug": "assistente-in-ambito-sanitario-e-sociale-eba-70-100-klinik-susenberg-zurich",
       "slugByLocale": {
         "de": "assistentin-gesundheit-und-soziales-eba-70-100-klinik-susenberg-zurich",
-        "it": "assistentin-gesundheit-e-soziales-afp-70-100-klinik-susenberg-zurich",
-        "en": "assistentin-gesundheit-und-soziales-eba-70-100-klinik-susenberg-zurich",
-        "fr": "assistentin-gesundheit-und-soziales-eba-70-100-klinik-susenberg-zurich"
+        "it": "assistente-in-ambito-sanitario-e-sociale-eba-70-100-klinik-susenberg-zurich",
+        "en": "assistant-health-and-social-eba-70-100-klinik-susenberg-zurich",
+        "fr": "assistant-sante-et-social-eba-70-100-klinik-susenberg-zurich"
       },
       "company": "Klinik Susenberg",
       "companyKey": "klinik-susenberg",
@@ -59,11 +59,19 @@
       "department": "Pflege",
       "previousSlugsByLocale": {
         "it": [
+          "assistentin-gesundheit-und-soziales-eba-70-100-klinik-susenberg-zurich",
+          "assistentin-gesundheit-e-soziales-afp-70-100-klinik-susenberg-zurich"
+        ],
+        "en": [
+          "assistentin-gesundheit-und-soziales-eba-70-100-klinik-susenberg-zurich"
+        ],
+        "fr": [
           "assistentin-gesundheit-und-soziales-eba-70-100-klinik-susenberg-zurich"
         ]
       },
       "previousSlugs": [
-        "assistentin-gesundheit-und-soziales-eba-70-100-klinik-susenberg-zurich"
+        "assistentin-gesundheit-und-soziales-eba-70-100-klinik-susenberg-zurich",
+        "assistentin-gesundheit-e-soziales-afp-70-100-klinik-susenberg-zurich"
       ],
       "salaryMin": 79000,
       "salaryMax": 134500,
@@ -85,12 +93,12 @@
     },
     {
       "id": "klinik-susenberg-9984ebe25321",
-      "slug": "dipl-pflegefachperson-hf-fh-40-100-klinik-susenberg-zurich",
+      "slug": "infermiera-hf-fh-40-100-klinik-susenberg-zurich",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-40-100-klinik-susenberg-zurich",
-        "it": "dipl-pflegefachperson-hf-fh-40-100-klinik-susenberg-zurich",
+        "it": "infermiera-hf-fh-40-100-klinik-susenberg-zurich",
         "en": "dipl-pflegefachperson-hf-fh-40-100-klinik-susenberg-zurich",
-        "fr": "dipl-pflegefachperson-hf-fh-40-100-klinik-susenberg-zurich"
+        "fr": "infirmiere-hf-fh-40-100-klinik-susenberg-zurich"
       },
       "company": "Klinik Susenberg",
       "companyKey": "klinik-susenberg",
@@ -153,7 +161,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:08:28.622Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:08:28.622Z"
+      "firstSeenAt": "2026-12-02T15:08:28.622Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-40-100-klinik-susenberg-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-40-100-klinik-susenberg-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-40-100-klinik-susenberg-zurich"
+      ]
     },
     {
       "id": "klinik-susenberg-57637f18a2c8",

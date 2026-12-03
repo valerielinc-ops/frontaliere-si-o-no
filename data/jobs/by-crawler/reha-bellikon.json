@@ -1016,12 +1016,12 @@
     },
     {
       "id": "reha-bellikon-e03e3813d101",
-      "slug": "mitarbeiterin-collaboratore-trice-reinigung-rehaklinik-bellikon",
+      "slug": "pulizia-dei-dipendenti-rehaklinik-bellikon-bellikon",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon",
-        "it": "mitarbeiterin-collaboratore-trice-reinigung-rehaklinik-bellikon",
-        "en": "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon",
-        "fr": "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
+        "it": "pulizia-dei-dipendenti-rehaklinik-bellikon-bellikon",
+        "en": "employee-employee-cleaning-rehaklinik-bellikon-bellikon",
+        "fr": "nettoyage-des-employes-rehaklinik-bellikon-bellikon"
       },
       "company": "Rehaklinik Bellikon",
       "companyKey": "reha-bellikon",
@@ -1073,11 +1073,20 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon"
+          "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon",
+          "mitarbeiterin-collaboratore-trice-reinigung-rehaklinik-bellikon"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
+        ],
+        "fr": [
+          "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon"
+        "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon",
+        "mitarbeiterin-collaboratore-trice-reinigung-rehaklinik-bellikon",
+        "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,

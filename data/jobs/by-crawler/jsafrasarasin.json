@@ -766,12 +766,12 @@
     },
     {
       "id": "jsafrasarasin-f1786027f753",
-      "slug": "regulatory-tax-compliance-officer-jsafrasarasin-ch",
+      "slug": "ufficiale-di-conformita-fiscale-regolamentare-j-safra-sarasin-geneva-ch",
       "slugByLocale": {
         "en": "regulatory-tax-compliance-officer-jsafrasarasin-ch",
-        "it": "regulatory-tax-compliance-officer-jsafrasarasin-ch",
-        "de": "regulatory-tax-compliance-officer-jsafrasarasin-ch",
-        "fr": "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+        "it": "ufficiale-di-conformita-fiscale-regolamentare-j-safra-sarasin-geneva-ch",
+        "de": "beauftragte-r-fur-die-einhaltung-steuerrechtlicher-vorschriften-j-safra-sarasin-geneva-ch",
+        "fr": "agent-de-conformite-fiscale-reglementaire-j-safra-sarasin-geneva-ch"
       },
       "company": "J. Safra Sarasin",
       "companyKey": "jsafrasarasin",
@@ -833,7 +833,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:54:11.131Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:11.131Z"
+      "firstSeenAt": "2026-12-02T14:54:11.131Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+        ],
+        "de": [
+          "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+        ],
+        "fr": [
+          "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+        ]
+      },
+      "previousSlugs": [
+        "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+      ]
     },
     {
       "id": "jsafrasarasin-0d10247f8cdc",

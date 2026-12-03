@@ -139,7 +139,7 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e",
-        "en": "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e",
+        "en": "junior-construction-accountant-csc-costruzioni-sa-lugano",
         "de": "junior-buchhalter-di-cantiere-csc-costruzioni-sa-lugano-sja65e",
         "fr": "junior-comptable-di-cantiere-csc-costruzioni-sa-lugano-sja65e"
       },
@@ -147,10 +147,14 @@
       "previousSlugsByLocale": {
         "it": [
           "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano"
+        ],
+        "en": [
+          "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e"
         ]
       },
       "previousSlugs": [
-        "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano"
+        "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano",
+        "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e"
       ],
       "salaryMin": 59500,
       "salaryMax": 104000,

@@ -264,12 +264,12 @@
     },
     {
       "id": "klinik-adelheid-2fdfbc7255cb-r350d1a41",
-      "slug": "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri",
+      "slug": "segretario-medico-capo-80-100-klinik-adelheid-unterageri",
       "slugByLocale": {
         "de": "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri",
-        "it": "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri",
-        "en": "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri",
-        "fr": "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
+        "it": "segretario-medico-capo-80-100-klinik-adelheid-unterageri",
+        "en": "chief-medical-secretary-80-100-klinik-adelheid-unterageri",
+        "fr": "secretaire-medical-principal-80-100-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
       "companyKey": "klinik-adelheid",
@@ -317,11 +317,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri"
+          "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri",
+          "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
+        ],
+        "en": [
+          "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
+        ],
+        "fr": [
+          "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
         ]
       },
       "previousSlugs": [
-        "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri"
+        "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri",
+        "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,

@@ -414,12 +414,12 @@
     },
     {
       "id": "hopital-de-moutier-7d1825dca23c",
-      "slug": "medecin-cadre-en-medecine-interne-h-f-hopital-de-moutier",
+      "slug": "senior-medical-officer-in-medicina-interna-m-f-hopital-de-moutier-moutier",
       "slugByLocale": {
         "fr": "medecin-cadre-en-medecine-interne-h-f-hopital-de-moutier",
-        "it": "medecin-cadre-en-medecine-interne-h-f-hopital-de-moutier",
-        "en": "medecin-cadre-en-medecine-interne-h-f-hopital-de-moutier",
-        "de": "medecin-cadre-en-medecine-interne-h-f-hopital-de-moutier"
+        "it": "senior-medical-officer-in-medicina-interna-m-f-hopital-de-moutier-moutier",
+        "en": "senior-medical-officer-in-internal-medicine-m-f-hopital-de-moutier-moutier",
+        "de": "senior-medical-officer-fur-innere-medizin-m-w-hopital-de-moutier-moutier"
       },
       "company": "Hôpital de Moutier",
       "companyKey": "hopital-de-moutier",
@@ -480,7 +480,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T15:01:24.122Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:24.122Z"
+      "firstSeenAt": "2026-12-02T15:01:24.122Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-cadre-en-medecine-interne-h-f-hopital-de-moutier"
+        ],
+        "en": [
+          "medecin-cadre-en-medecine-interne-h-f-hopital-de-moutier"
+        ],
+        "de": [
+          "medecin-cadre-en-medecine-interne-h-f-hopital-de-moutier"
+        ]
+      },
+      "previousSlugs": [
+        "medecin-cadre-en-medecine-interne-h-f-hopital-de-moutier"
+      ]
     },
     {
       "id": "hopital-de-moutier-a039ec46ef89",

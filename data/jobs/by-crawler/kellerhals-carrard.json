@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "kellerhals-carrard-5bf9f9d50697",
-      "slug": "assistant-e-administratif-ve-et-juridique-100-cdd-kellerhals-carrard-geneve",
+      "slug": "assistente-amministrativo-e-giuridico-100-csd-kellerhals-carrard-geneve",
       "slugByLocale": {
         "fr": "assistant-e-administratif-ve-et-juridique-100-cdd-kellerhals-carrard-geneve",
-        "it": "assistant-e-administratif-ve-et-juridique-100-cdd-kellerhals-carrard-geneve",
-        "en": "assistant-e-administratif-ve-et-juridique-100-cdd-kellerhals-carrard-geneve",
+        "it": "assistente-amministrativo-e-giuridico-100-csd-kellerhals-carrard-geneve",
+        "en": "administrative-and-legal-assistant-100-csd-kellerhals-carrard-geneve",
         "de": "assistant-e-administratif-ve-et-juridique-100-cdd-kellerhals-carrard-geneve"
       },
       "company": "Kellerhals Carrard",
@@ -72,7 +72,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:33:37.719Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:33:37.719Z"
+      "firstSeenAt": "2026-12-02T15:33:37.719Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-administratif-ve-et-juridique-100-cdd-kellerhals-carrard-geneve"
+        ],
+        "en": [
+          "assistant-e-administratif-ve-et-juridique-100-cdd-kellerhals-carrard-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-e-administratif-ve-et-juridique-100-cdd-kellerhals-carrard-geneve"
+      ]
     },
     {
       "id": "kellerhals-carrard-e824b41bf862",

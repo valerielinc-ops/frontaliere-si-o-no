@@ -77,12 +77,12 @@
     },
     {
       "id": "straumann-e6f6b1f5ba27",
-      "slug": "mecanicien-de-maintenance-machines-speciales-straumann-ch",
+      "slug": "macchine-speciali-dell-ingegnere-di-manutenzione-straumann-villeret",
       "slugByLocale": {
         "fr": "mecanicien-de-maintenance-machines-speciales-straumann-ch",
-        "it": "mecanicien-de-maintenance-machines-speciales-straumann-ch",
-        "en": "mecanicien-de-maintenance-machines-speciales-straumann-ch",
-        "de": "mecanicien-de-maintenance-machines-speciales-straumann-ch"
+        "it": "macchine-speciali-dell-ingegnere-di-manutenzione-straumann-villeret",
+        "en": "maintenance-engineer-special-machines-straumann-villeret",
+        "de": "wartungsingenieur-spezialmaschinen-straumann-villeret"
       },
       "company": "Straumann",
       "companyKey": "straumann",
@@ -145,7 +145,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:55:47.168Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:47.168Z"
+      "firstSeenAt": "2026-12-02T14:55:47.168Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-de-maintenance-machines-speciales-straumann-ch"
+        ],
+        "en": [
+          "mecanicien-de-maintenance-machines-speciales-straumann-ch"
+        ],
+        "de": [
+          "mecanicien-de-maintenance-machines-speciales-straumann-ch"
+        ]
+      },
+      "previousSlugs": [
+        "mecanicien-de-maintenance-machines-speciales-straumann-ch"
+      ]
     },
     {
       "id": "straumann-2c9a17a16b45",

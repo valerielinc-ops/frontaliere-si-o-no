@@ -320,9 +320,9 @@
       },
       "slugByLocale": {
         "it": "consulente-del-personale-settore-delle-finiture-pemsa-corminboeuf",
-        "en": "consulente-del-personale-settore-delle-finiture-pemsa-corminboeuf",
-        "de": "consulente-del-personale-settore-delle-finiture-pemsa-corminboeuf",
-        "fr": "consulente-del-personale-settore-delle-finiture-pemsa-corminboeuf"
+        "en": "personal-consultant-finishing-sector-pemsa-corminboeuf",
+        "de": "personlicher-berater-finishing-sektor-pemsa-corminboeuf",
+        "fr": "consultant-personnel-secteur-de-la-finition-pemsa-corminboeuf"
       },
       "id": "pemsa-c1777d6f61cd",
       "salaryMin": 76500,
@@ -345,7 +345,21 @@
       "streetAddress": "Corminboeuf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "consulente-del-personale-settore-delle-finiture-pemsa-corminboeuf"
+        ],
+        "de": [
+          "consulente-del-personale-settore-delle-finiture-pemsa-corminboeuf"
+        ],
+        "fr": [
+          "consulente-del-personale-settore-delle-finiture-pemsa-corminboeuf"
+        ]
+      },
+      "previousSlugs": [
+        "consulente-del-personale-settore-delle-finiture-pemsa-corminboeuf"
+      ]
     },
     {
       "title": "Meccanico / Addetto alla riparazione di macchine edili",
@@ -453,8 +467,8 @@
       "slugByLocale": {
         "it": "gioielliere-m-f-pemsa-delemont",
         "en": "gioielliere-m-f-pemsa-delemont",
-        "de": "gioielliere-m-f-pemsa-delemont",
-        "fr": "gioielliere-m-f-pemsa-delemont"
+        "de": "m-w-pemsa-delemont",
+        "fr": "h-f-pemsa-delemont"
       },
       "id": "pemsa-8e9dad55bfa4",
       "salaryMin": 74000,
@@ -477,7 +491,18 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "gioielliere-m-f-pemsa-delemont"
+        ],
+        "fr": [
+          "gioielliere-m-f-pemsa-delemont"
+        ]
+      },
+      "previousSlugs": [
+        "gioielliere-m-f-pemsa-delemont"
+      ]
     },
     {
       "title": "VISITATORE (M/F)",
@@ -519,8 +544,8 @@
       "slugByLocale": {
         "it": "visitatore-m-f-pemsa-delemont",
         "en": "visitatore-m-f-pemsa-delemont",
-        "de": "visitatore-m-f-pemsa-delemont",
-        "fr": "visitatore-m-f-pemsa-delemont"
+        "de": "m-w-pemsa-delemont-91ce45",
+        "fr": "h-f-pemsa-delemont-91ce45"
       },
       "id": "pemsa-4a073c28247f",
       "salaryMin": 74000,
@@ -543,7 +568,18 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "visitatore-m-f-pemsa-delemont"
+        ],
+        "fr": [
+          "visitatore-m-f-pemsa-delemont"
+        ]
+      },
+      "previousSlugs": [
+        "visitatore-m-f-pemsa-delemont"
+      ]
     },
     {
       "title": "ADDETTO/A ALLA LUCIDATURA (M/F)",
@@ -650,9 +686,9 @@
       },
       "slugByLocale": {
         "it": "responsabile-della-lucidatura-m-f-pemsa-court",
-        "en": "manager-della-lucidatura-m-f-pemsa-court",
-        "de": "verantwortlicher-della-lucidatura-m-f-pemsa-court",
-        "fr": "responsable-della-lucidatura-m-f-pemsa-court"
+        "en": "polishing-supervisor-m-f-pemsa-court",
+        "de": "verantwortlicher-fur-das-polieren-m-w-pemsa-court",
+        "fr": "responsable-du-polissage-h-f-pemsa-court"
       },
       "id": "pemsa-1a351935e23a",
       "salaryMin": 102500,
@@ -678,17 +714,23 @@
       "firstSeenAt": "2026-12-02T15:02:32.924Z",
       "previousSlugsByLocale": {
         "en": [
-          "responsabile-della-lucidatura-m-f-pemsa-court"
+          "responsabile-della-lucidatura-m-f-pemsa-court",
+          "manager-della-lucidatura-m-f-pemsa-court"
         ],
         "de": [
-          "responsabile-della-lucidatura-m-f-pemsa-court"
+          "responsabile-della-lucidatura-m-f-pemsa-court",
+          "verantwortlicher-della-lucidatura-m-f-pemsa-court"
         ],
         "fr": [
-          "responsabile-della-lucidatura-m-f-pemsa-court"
+          "responsabile-della-lucidatura-m-f-pemsa-court",
+          "responsable-della-lucidatura-m-f-pemsa-court"
         ]
       },
       "previousSlugs": [
-        "responsabile-della-lucidatura-m-f-pemsa-court"
+        "responsabile-della-lucidatura-m-f-pemsa-court",
+        "manager-della-lucidatura-m-f-pemsa-court",
+        "verantwortlicher-della-lucidatura-m-f-pemsa-court",
+        "responsable-della-lucidatura-m-f-pemsa-court"
       ]
     },
     {
@@ -994,9 +1036,9 @@
       },
       "slugByLocale": {
         "it": "installatore-di-impianti-di-riscaldamento-afc-aec-m-f-d-pemsa-basel",
-        "en": "installatore-di-impianti-di-riscaldamento-afc-aec-m-f-d-pemsa-basel",
-        "de": "installatore-di-impianti-di-riscaldamento-afc-aec-m-f-d-pemsa-basel",
-        "fr": "installatore-di-impianti-di-riscaldamento-afc-aec-m-f-d-pemsa-basel"
+        "en": "afc-aec-m-f-d-heating-system-installer-pemsa-basel",
+        "de": "afc-aec-m-w-d-heizsystem-installateur-pemsa-basel",
+        "fr": "installation-du-systeme-de-chauffage-afc-aec-h-f-d-pemsa-basel"
       },
       "id": "pemsa-bafe0bf0f63a",
       "salaryMin": 72500,
@@ -1019,7 +1061,21 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-di-impianti-di-riscaldamento-afc-aec-m-f-d-pemsa-basel"
+        ],
+        "de": [
+          "installatore-di-impianti-di-riscaldamento-afc-aec-m-f-d-pemsa-basel"
+        ],
+        "fr": [
+          "installatore-di-impianti-di-riscaldamento-afc-aec-m-f-d-pemsa-basel"
+        ]
+      },
+      "previousSlugs": [
+        "installatore-di-impianti-di-riscaldamento-afc-aec-m-f-d-pemsa-basel"
+      ]
     },
     {
       "title": "INSTALLATORE DI PAVIMENTI RISCALDATI",
@@ -1060,9 +1116,9 @@
       },
       "slugByLocale": {
         "it": "installatore-di-pavimenti-riscaldati-pemsa-geneve",
-        "en": "installatore-di-pavimenti-riscaldati-pemsa-geneve",
-        "de": "installatore-di-pavimenti-riscaldati-pemsa-geneve",
-        "fr": "installatore-di-pavimenti-riscaldati-pemsa-geneve"
+        "en": "underfloor-heating-installer-pemsa-geneve",
+        "de": "installateur-fur-fussbodenheizungen-pemsa-geneve",
+        "fr": "installateur-de-sols-chauffants-pemsa-geneve"
       },
       "id": "pemsa-43c151611ae0",
       "salaryMin": 74500,
@@ -1085,7 +1141,21 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-di-pavimenti-riscaldati-pemsa-geneve"
+        ],
+        "de": [
+          "installatore-di-pavimenti-riscaldati-pemsa-geneve"
+        ],
+        "fr": [
+          "installatore-di-pavimenti-riscaldati-pemsa-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "installatore-di-pavimenti-riscaldati-pemsa-geneve"
+      ]
     },
     {
       "title": "Tecnico di strumentazione per il vuoto (M/F/D) – URGENTE",
@@ -1192,9 +1262,9 @@
       },
       "slugByLocale": {
         "it": "meccanico-di-macchine-edili-pemsa-locarno",
-        "en": "meccanico-di-macchine-edili-pemsa-locarno",
-        "de": "meccanico-di-macchine-edili-pemsa-locarno",
-        "fr": "meccanico-di-macchine-edili-pemsa-locarno"
+        "en": "machinery-pemsa-locarno",
+        "de": "maschinen-pemsa-locarno",
+        "fr": "machinerie-pemsa-locarno"
       },
       "id": "pemsa-8d4450b47b7a",
       "salaryMin": 61000,
@@ -1228,7 +1298,21 @@
       "streetAddress": "Via Stazione 4",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccanico-di-macchine-edili-pemsa-locarno"
+        ],
+        "de": [
+          "meccanico-di-macchine-edili-pemsa-locarno"
+        ],
+        "fr": [
+          "meccanico-di-macchine-edili-pemsa-locarno"
+        ]
+      },
+      "previousSlugs": [
+        "meccanico-di-macchine-edili-pemsa-locarno"
+      ]
     },
     {
       "title": "GESSATORE / INTONACATORE",
@@ -1577,9 +1661,9 @@
       },
       "slugByLocale": {
         "it": "progettista-disegnatore-elettrico-pemsa-rivera",
-        "en": "progettista-disegnatore-elettrico-pemsa-rivera",
-        "de": "progettista-disegnatore-elettrico-pemsa-rivera",
-        "fr": "progettista-disegnatore-elettrico-pemsa-rivera"
+        "en": "electrical-projectives-pemsa-rivera",
+        "de": "elektrische-vorhaben-pemsa-rivera",
+        "fr": "projets-electriques-pemsa-rivera"
       },
       "id": "pemsa-f5557003a0a4",
       "salaryMin": 61000,
@@ -1602,7 +1686,21 @@
       "streetAddress": "Rivera",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "progettista-disegnatore-elettrico-pemsa-rivera"
+        ],
+        "de": [
+          "progettista-disegnatore-elettrico-pemsa-rivera"
+        ],
+        "fr": [
+          "progettista-disegnatore-elettrico-pemsa-rivera"
+        ]
+      },
+      "previousSlugs": [
+        "progettista-disegnatore-elettrico-pemsa-rivera"
+      ]
     },
     {
       "title": "Autista di betoniera",
@@ -2133,9 +2231,9 @@
       },
       "slugByLocale": {
         "it": "posatore-di-serramenti-pemsa-lugano",
-        "en": "posatore-di-serramenti-pemsa-lugano",
-        "de": "posatore-di-serramenti-pemsa-lugano",
-        "fr": "posatore-di-serramenti-pemsa-lugano"
+        "en": "clamp-dispenser-pemsa-lugano",
+        "de": "klammerspender-pemsa-lugano",
+        "fr": "distributeur-de-pinces-pemsa-lugano"
       },
       "id": "pemsa-a8fc34d34589",
       "salaryMin": 61000,
@@ -2158,7 +2256,21 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "posatore-di-serramenti-pemsa-lugano"
+        ],
+        "de": [
+          "posatore-di-serramenti-pemsa-lugano"
+        ],
+        "fr": [
+          "posatore-di-serramenti-pemsa-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "posatore-di-serramenti-pemsa-lugano"
+      ]
     },
     {
       "title": "Posatore di serramenti",
@@ -2199,9 +2311,9 @@
       },
       "slugByLocale": {
         "it": "posatore-di-serramenti-pemsa-bellinzona",
-        "en": "posatore-di-serramenti-pemsa-bellinzona",
-        "de": "posatore-di-serramenti-pemsa-bellinzona",
-        "fr": "posatore-di-serramenti-pemsa-bellinzona"
+        "en": "clamp-dispenser-pemsa-bellinzona",
+        "de": "klammerspender-pemsa-bellinzona",
+        "fr": "distributeur-de-pinces-pemsa-bellinzona"
       },
       "id": "pemsa-3a091c2dd18d",
       "salaryMin": 61000,
@@ -2224,7 +2336,21 @@
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "posatore-di-serramenti-pemsa-bellinzona"
+        ],
+        "de": [
+          "posatore-di-serramenti-pemsa-bellinzona"
+        ],
+        "fr": [
+          "posatore-di-serramenti-pemsa-bellinzona"
+        ]
+      },
+      "previousSlugs": [
+        "posatore-di-serramenti-pemsa-bellinzona"
+      ]
     },
     {
       "title": "Carpentiere",
@@ -2397,9 +2523,9 @@
       },
       "slugByLocale": {
         "it": "aiuto-muratore-pemsa-bellinzona",
-        "en": "aiuto-muratore-pemsa-bellinzona",
-        "de": "aiuto-muratore-pemsa-bellinzona",
-        "fr": "aiuto-muratore-pemsa-bellinzona"
+        "en": "murder-aid-pemsa-bellinzona",
+        "de": "mordbeihilfe-pemsa-bellinzona",
+        "fr": "aide-au-meurtre-pemsa-bellinzona"
       },
       "id": "pemsa-9542e019817d",
       "salaryMin": 61000,
@@ -2422,7 +2548,21 @@
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "aiuto-muratore-pemsa-bellinzona"
+        ],
+        "de": [
+          "aiuto-muratore-pemsa-bellinzona"
+        ],
+        "fr": [
+          "aiuto-muratore-pemsa-bellinzona"
+        ]
+      },
+      "previousSlugs": [
+        "aiuto-muratore-pemsa-bellinzona"
+      ]
     },
     {
       "title": "Aiuto muratore",
@@ -7081,9 +7221,9 @@
       },
       "slugByLocale": {
         "it": "giardiniere-afc-progettazione-di-giardini-e-architettura-del-paesaggio-m-f-d-pemsa-aesch-bl",
-        "en": "giardiniere-afc-progettazione-di-giardini-e-architettura-del-paesaggio-m-f-d-pemsa-aesch-bl",
-        "de": "giardiniere-afc-progettazione-di-giardini-e-architettura-del-paesaggio-m-f-d-pemsa-aesch-bl",
-        "fr": "giardiniere-afc-progettazione-di-giardini-e-architettura-del-paesaggio-m-f-d-pemsa-aesch-bl"
+        "en": "afc-gardens-design-of-gardens-and-landscape-architecture-m-f-d-pemsa-aesch-bl",
+        "de": "afc-gardens-gestaltung-von-garten-und-landschaftsarchitektur-m-w-d-pemsa-aesch-bl",
+        "fr": "jardins-afc-conception-de-jardins-et-architecture-paysagere-h-f-d-pemsa-aesch-bl"
       },
       "id": "pemsa-5f79bc34eb10",
       "salaryMin": 76000,
@@ -7105,7 +7245,21 @@
       "streetAddress": "Aesch BL",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "giardiniere-afc-progettazione-di-giardini-e-architettura-del-paesaggio-m-f-d-pemsa-aesch-bl"
+        ],
+        "de": [
+          "giardiniere-afc-progettazione-di-giardini-e-architettura-del-paesaggio-m-f-d-pemsa-aesch-bl"
+        ],
+        "fr": [
+          "giardiniere-afc-progettazione-di-giardini-e-architettura-del-paesaggio-m-f-d-pemsa-aesch-bl"
+        ]
+      },
+      "previousSlugs": [
+        "giardiniere-afc-progettazione-di-giardini-e-architettura-del-paesaggio-m-f-d-pemsa-aesch-bl"
+      ]
     },
     {
       "title": "Installatore di impianti solari AFC / ABI – Impianti solari e installazione su tetto (m/f/d)",

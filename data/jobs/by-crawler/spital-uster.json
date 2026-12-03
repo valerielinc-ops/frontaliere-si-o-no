@@ -4631,10 +4631,10 @@
     },
     {
       "id": "spital-uster-86a6c631afa3",
-      "slug": "medizinische-r-praxisassistent-in-20-notfallpraxis-spital-uster-ch",
+      "slug": "assistente-di-studio-medico-20-ambulatorio-di-emergenza-spital-uster-uster",
       "slugByLocale": {
         "de": "medizinische-r-praxisassistent-in-20-notfallpraxis-spital-uster-ch",
-        "it": "medizinische-r-praxisassistent-in-20-notfallpraxis-spital-uster-ch",
+        "it": "assistente-di-studio-medico-20-ambulatorio-di-emergenza-spital-uster-uster",
         "en": "medizinische-r-praxisassistent-in-20-notfallpraxis-spital-uster-ch",
         "fr": "medizinische-r-praxisassistent-in-20-notfallpraxis-spital-uster-ch"
       },
@@ -4713,16 +4713,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-28T15:05:10.816Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:05:10.816Z"
+      "firstSeenAt": "2026-12-02T15:05:10.816Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistent-in-20-notfallpraxis-spital-uster-ch"
+        ]
+      },
+      "previousSlugs": [
+        "medizinische-r-praxisassistent-in-20-notfallpraxis-spital-uster-ch"
+      ]
     },
     {
       "id": "spital-uster-bf4376d102d6",
-      "slug": "arztsekretarin-arztsekretar-50-chirurgie-spital-uster-ch",
+      "slug": "segretario-medico-segretario-medico-50-chirurgia-spital-uster-uster",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-50-chirurgie-spital-uster-ch",
-        "it": "arztsekretarin-arztsekretar-50-chirurgie-spital-uster-ch",
-        "en": "arztsekretarin-arztsekretar-50-chirurgie-spital-uster-ch",
-        "fr": "arztsekretarin-arztsekretar-50-chirurgie-spital-uster-ch"
+        "it": "segretario-medico-segretario-medico-50-chirurgia-spital-uster-uster",
+        "en": "medical-secretary-medical-secretary-50-surgery-spital-uster-uster",
+        "fr": "secretaire-medical-secretaire-medical-50-chirurgie-spital-uster-uster"
       },
       "company": "Spital Uster",
       "companyKey": "spital-uster",
@@ -4799,7 +4807,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:05:10.812Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:05:10.812Z"
+      "firstSeenAt": "2026-12-02T15:05:10.812Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-50-chirurgie-spital-uster-ch"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-50-chirurgie-spital-uster-ch"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-50-chirurgie-spital-uster-ch"
+        ]
+      },
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-50-chirurgie-spital-uster-ch"
+      ]
     },
     {
       "id": "spital-uster-07a7d5fda245",

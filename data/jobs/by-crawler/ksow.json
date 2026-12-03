@@ -1129,12 +1129,12 @@
     },
     {
       "id": "ksow-33fb34b3b48f",
-      "slug": "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen",
+      "slug": "fisioterapista-sup-a-80-100-kantonsspital-obwalden-sarnen",
       "slugByLocale": {
         "de": "physiotherapeut-in-fh-a-80-100-ksow-sarnen",
-        "it": "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen",
-        "en": "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen",
-        "fr": "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen"
+        "it": "fisioterapista-sup-a-80-100-kantonsspital-obwalden-sarnen",
+        "en": "physiotherapist-fh-a-80-100-kantonsspital-obwalden-sarnen",
+        "fr": "physiotherapeute-hes-a-80-100-kantonsspital-obwalden-sarnen"
       },
       "company": "Kantonsspital Obwalden",
       "companyKey": "ksow",
@@ -1181,11 +1181,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapeut-in-fh-a-80-100-ksow-sarnen"
+          "physiotherapeut-in-fh-a-80-100-ksow-sarnen",
+          "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen"
+        ],
+        "en": [
+          "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen"
+        ],
+        "fr": [
+          "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-fh-a-80-100-ksow-sarnen"
+        "physiotherapeut-in-fh-a-80-100-ksow-sarnen",
+        "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,

@@ -328,12 +328,12 @@
     },
     {
       "id": "recruitingapp-2677-53ea76f7de87",
-      "slug": "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch",
+      "slug": "assistente-alla-consulenza-clienti-private-banking-e-recruiting-llb-gruppe-stellen-winterthur",
       "slugByLocale": {
         "de": "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch",
-        "it": "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch",
-        "en": "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch",
-        "fr": "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+        "it": "assistente-alla-consulenza-clienti-private-banking-e-recruiting-llb-gruppe-stellen-winterthur",
+        "en": "private-banking-customer-advisor-assistant-e-recruiting-llb-gruppe-stellen-winterthur",
+        "fr": "assistant-e-au-conseil-a-la-clientele-private-banking-e-recruiting-llb-gruppe-stellen-winterthur"
       },
       "company": "E-Recruiting LLB-Gruppe Stellen",
       "companyKey": "recruitingapp-2677",
@@ -395,7 +395,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:59:52.243Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:52.243Z"
+      "firstSeenAt": "2026-12-02T14:59:52.243Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+        ],
+        "en": [
+          "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+        ],
+        "fr": [
+          "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+        ]
+      },
+      "previousSlugs": [
+        "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+      ]
     }
   ]
 }

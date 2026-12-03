@@ -4742,12 +4742,12 @@
     },
     {
       "id": "see-spital-69e830e11527",
-      "slug": "perioperative-assistenz-see-spital-ch",
+      "slug": "assistenza-perioperativa-see-spital-horgen",
       "slugByLocale": {
         "de": "perioperative-assistenz-see-spital-ch",
-        "it": "perioperative-assistenz-see-spital-ch",
-        "en": "perioperative-assistenz-see-spital-ch",
-        "fr": "perioperative-assistenz-see-spital-ch"
+        "it": "assistenza-perioperativa-see-spital-horgen",
+        "en": "perioperative-assistance-see-spital-horgen",
+        "fr": "aide-perioperatoire-see-spital-horgen"
       },
       "company": "See-Spital",
       "companyKey": "see-spital",
@@ -4825,7 +4825,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:00:34.589Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:34.589Z"
+      "firstSeenAt": "2026-12-02T15:00:34.589Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "perioperative-assistenz-see-spital-ch"
+        ],
+        "en": [
+          "perioperative-assistenz-see-spital-ch"
+        ],
+        "fr": [
+          "perioperative-assistenz-see-spital-ch"
+        ]
+      },
+      "previousSlugs": [
+        "perioperative-assistenz-see-spital-ch"
+      ]
     }
   ]
 }

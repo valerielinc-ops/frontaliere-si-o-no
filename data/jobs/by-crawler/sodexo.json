@@ -690,12 +690,12 @@
     },
     {
       "id": "sodexo-b19d01e304f4",
-      "slug": "rezeptionist-in-80-5-tage-woche-m-w-d-sodexo-zug",
+      "slug": "addetto-a-alla-reception-80-5-giorni-settimana-m-f-d-sodexo-suisse-sa-zug",
       "slugByLocale": {
         "de": "rezeptionist-in-80-5-tage-woche-m-w-d-sodexo-zug",
-        "it": "rezeptionist-in-80-5-tage-woche-m-w-d-sodexo-zug",
-        "en": "rezeptionist-in-80-5-tage-woche-m-w-d-sodexo-zug",
-        "fr": "rezeptionist-in-80-5-tage-woche-m-w-d-sodexo-zug"
+        "it": "addetto-a-alla-reception-80-5-giorni-settimana-m-f-d-sodexo-suisse-sa-zug",
+        "en": "receptionist-80-5-days-week-m-f-d-sodexo-suisse-sa-zug",
+        "fr": "receptionniste-80-5-jours-semaine-h-f-d-sodexo-suisse-sa-zug"
       },
       "company": "Sodexo (Suisse) SA",
       "companyKey": "sodexo",
@@ -757,7 +757,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T14:49:19.222Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:49:19.222Z"
+      "firstSeenAt": "2026-12-02T14:49:19.222Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rezeptionist-in-80-5-tage-woche-m-w-d-sodexo-zug"
+        ],
+        "en": [
+          "rezeptionist-in-80-5-tage-woche-m-w-d-sodexo-zug"
+        ],
+        "fr": [
+          "rezeptionist-in-80-5-tage-woche-m-w-d-sodexo-zug"
+        ]
+      },
+      "previousSlugs": [
+        "rezeptionist-in-80-5-tage-woche-m-w-d-sodexo-zug"
+      ]
     }
   ]
 }

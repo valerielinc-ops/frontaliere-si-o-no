@@ -89,12 +89,12 @@
     },
     {
       "id": "spital-zollikerberg-335b64ec3e72",
-      "slug": "augenoptiker-augenoptikerin-o-mpa-con-erfahrung-in-der-ophthalmologie-50-60-pflege-support-e-administration-spital-zollikerberg",
+      "slug": "ottico-a-o-mpa-con-esperienza-in-oftalmologia-50-60-supporto-infermieristico-e-amministrazione-spital-zollikerberg",
       "slugByLocale": {
         "de": "augenoptiker-augenoptikerin-oder-mpa-mit-erfahrung-in-der-ophthalmologie-50-60-pflege",
-        "it": "augenoptiker-augenoptikerin-o-mpa-con-erfahrung-in-der-ophthalmologie-50-60-pflege-support-e-administration-spital-zollikerberg",
-        "en": "augenoptiker-augenoptikerin-oder-mpa-mit-erfahrung-in-der-ophthalmologie-50-60-pflege",
-        "fr": "augenoptiker-augenoptikerin-oder-mpa-mit-erfahrung-in-der-ophthalmologie-50-60-pflege"
+        "it": "ottico-a-o-mpa-con-esperienza-in-oftalmologia-50-60-supporto-infermieristico-e-amministrazione-spital-zollikerberg",
+        "en": "optometrist-or-mpa-with-experience-in-ophthalmology-50-60-care-support-and-administration-spital-zollikerberg",
+        "fr": "optometriste-ou-mpa-ayant-une-experience-en-ophtalmologie-50-60-soutien-et-administration-des-soins-spital-zollikerberg"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -141,11 +141,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "augenoptiker-augenoptikerin-oder-mpa-mit-erfahrung-in-der-ophthalmologie-50-60-pflege",
+          "augenoptiker-augenoptikerin-o-mpa-con-erfahrung-in-der-ophthalmologie-50-60-pflege-support-e-administration-spital-zollikerberg"
+        ],
+        "en": [
+          "augenoptiker-augenoptikerin-oder-mpa-mit-erfahrung-in-der-ophthalmologie-50-60-pflege"
+        ],
+        "fr": [
           "augenoptiker-augenoptikerin-oder-mpa-mit-erfahrung-in-der-ophthalmologie-50-60-pflege"
         ]
       },
       "previousSlugs": [
-        "augenoptiker-augenoptikerin-oder-mpa-mit-erfahrung-in-der-ophthalmologie-50-60-pflege"
+        "augenoptiker-augenoptikerin-oder-mpa-mit-erfahrung-in-der-ophthalmologie-50-60-pflege",
+        "augenoptiker-augenoptikerin-o-mpa-con-erfahrung-in-der-ophthalmologie-50-60-pflege-support-e-administration-spital-zollikerberg"
       ],
       "salaryMin": 54900,
       "salaryMax": 76800,
@@ -168,12 +176,12 @@
     },
     {
       "id": "spital-zollikerberg-8fbf22443b46",
-      "slug": "arztsekretarin-arztsekretar-frauenklinik-middle-office-spital-zollikerberg-zollikerberg",
+      "slug": "segretario-medico-segretario-medico-frauenklinik-middle-office-spital-zollikerberg-zollikerberg",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-frauenklinik-middle-office-spital-zollikerberg-zollikerberg",
-        "it": "arztsekretarin-arztsekretar-frauenklinik-middle-office-spital-zollikerberg-zollikerberg",
-        "en": "arztsekretarin-arztsekretar-frauenklinik-middle-office-spital-zollikerberg-zollikerberg",
-        "fr": "arztsekretarin-arztsekretar-frauenklinik-middle-office-spital-zollikerberg-zollikerberg"
+        "it": "segretario-medico-segretario-medico-frauenklinik-middle-office-spital-zollikerberg-zollikerberg",
+        "en": "medical-secretary-medical-secretary-frauenklinik-middle-office-spital-zollikerberg-zollikerberg",
+        "fr": "secretaire-medical-secretaire-medical-frauenklinik-middle-office-spital-zollikerberg-zollikerberg"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -235,16 +243,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:49:51.472Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:49:51.472Z"
+      "firstSeenAt": "2026-12-02T14:49:51.472Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-frauenklinik-middle-office-spital-zollikerberg-zollikerberg"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-frauenklinik-middle-office-spital-zollikerberg-zollikerberg"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-frauenklinik-middle-office-spital-zollikerberg-zollikerberg"
+        ]
+      },
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-frauenklinik-middle-office-spital-zollikerberg-zollikerberg"
+      ]
     },
     {
       "id": "spital-zollikerberg-b2cdcac03266",
-      "slug": "arztsekretarin-arztsekretar-mpa-im-bereich-empfang-ambulatorium-frauenklinik-middle-office",
+      "slug": "segretario-medico-segretario-medico-mpa-nella-zona-reception-ambulatorium-frauenklinik-middle-office-amministrazione",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-mpa-im-bereich-empfang-ambulatorium-frauenklinik-middle-office",
-        "it": "arztsekretarin-arztsekretar-mpa-im-bereich-empfang-ambulatorium-frauenklinik-middle-office",
-        "en": "arztsekretarin-arztsekretar-mpa-im-bereich-empfang-ambulatorium-frauenklinik-middle-office",
-        "fr": "arztsekretarin-arztsekretar-mpa-im-bereich-empfang-ambulatorium-frauenklinik-middle-office"
+        "it": "segretario-medico-segretario-medico-mpa-nella-zona-reception-ambulatorium-frauenklinik-middle-office-amministrazione",
+        "en": "medical-secretary-medical-secretary-mpa-in-the-area-reception-ambulatorium-frauenklinik-middle-office-administration",
+        "fr": "secretaire-medical-secretaire-medical-mpa-dans-la-region-reception-ambulateurium-frauenklinik-middle-office"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -306,16 +328,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:49:51.471Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:49:51.471Z"
+      "firstSeenAt": "2026-12-02T14:49:51.471Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-mpa-im-bereich-empfang-ambulatorium-frauenklinik-middle-office"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-mpa-im-bereich-empfang-ambulatorium-frauenklinik-middle-office"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-mpa-im-bereich-empfang-ambulatorium-frauenklinik-middle-office"
+        ]
+      },
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-mpa-im-bereich-empfang-ambulatorium-frauenklinik-middle-office"
+      ]
     },
     {
       "id": "spital-zollikerberg-cf02e572f8c1",
-      "slug": "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik",
+      "slug": "segretario-medico-segretario-medico-mpa-nell-area-del-servizio-telefonico-ambulatorium-frauenklinik-medical-engineering",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik",
-        "it": "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik",
-        "en": "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik",
-        "fr": "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik"
+        "it": "segretario-medico-segretario-medico-mpa-nell-area-del-servizio-telefonico-ambulatorium-frauenklinik-medical-engineering",
+        "en": "medical-secretary-medical-secretary-mpa-in-the-area-of-telephone-service-ambulatorium-frauenklinik-medical-engineering",
+        "fr": "secretaire-medical-secretaire-medical-mpa-dans-le-domaine-du-service-telephonique-ambulatorium-frauenklinik-secteurs-du"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -378,7 +414,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:49:51.469Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:49:51.469Z"
+      "firstSeenAt": "2026-12-02T14:49:51.469Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik"
+        ]
+      },
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-mpa-im-bereich-telefondienst-ambulatorium-frauenklinik"
+      ]
     },
     {
       "id": "spital-zollikerberg-d348c5a2f7de",
@@ -386,8 +436,8 @@
       "slugByLocale": {
         "de": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort",
         "it": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-collaboratore-trice-fort-e-weiterbildung-middle-office-spital-zollikerberg",
-        "en": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort",
-        "fr": "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
+        "en": "foundation-diakoniewerk-neumunster-pedagogical-employee-pedagogical-employee-further-and-further-education-middle-office",
+        "fr": "fondation-diakoniewerk-neumunster-salarie-pedagogique-salarie-pedagogique-enseignement-complementaire-et-superieur"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -435,6 +485,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
+        ],
+        "en": [
+          "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
+        ],
+        "fr": [
           "stiftung-diakoniewerk-neumunster-padagogische-mitarbeiterin-padagogischer-mitarbeiter-fort"
         ]
       },

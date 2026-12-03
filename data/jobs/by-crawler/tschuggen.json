@@ -1167,12 +1167,12 @@
     },
     {
       "id": "tschuggen-b7c205eadc90",
-      "slug": "laundry-attendant-wintersaison-w-2026-2027-tschuggen-ch",
+      "slug": "lavanderia-assistente-stagione-invernale-w-2026-2027-tschuggen-collection-arosa",
       "slugByLocale": {
         "de": "laundry-attendant-wintersaison-w-2026-2027-tschuggen-ch",
-        "it": "laundry-attendant-wintersaison-w-2026-2027-tschuggen-ch",
+        "it": "lavanderia-assistente-stagione-invernale-w-2026-2027-tschuggen-collection-arosa",
         "en": "laundry-attendant-wintersaison-w-2026-2027-tschuggen-ch",
-        "fr": "laundry-attendant-wintersaison-w-2026-2027-tschuggen-ch"
+        "fr": "lave-linge-de-la-saison-d-hiver-w-2026-2027-tschuggen-collection-arosa"
       },
       "company": "Tschuggen Collection",
       "companyKey": "tschuggen",
@@ -1250,16 +1250,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T14:56:35.921Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:35.921Z"
+      "firstSeenAt": "2026-12-02T14:56:35.921Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "laundry-attendant-wintersaison-w-2026-2027-tschuggen-ch"
+        ],
+        "fr": [
+          "laundry-attendant-wintersaison-w-2026-2027-tschuggen-ch"
+        ]
+      },
+      "previousSlugs": [
+        "laundry-attendant-wintersaison-w-2026-2027-tschuggen-ch"
+      ]
     },
     {
       "id": "tschuggen-9bd68c205e41",
-      "slug": "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+      "slug": "tecnico-nella-stagione-m-f-d-tschuggen-collection-ascona",
       "slugByLocale": {
         "de": "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "it": "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
-        "en": "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
-        "fr": "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+        "it": "tecnico-nella-stagione-m-f-d-tschuggen-collection-ascona",
+        "en": "technician-in-season-m-f-d-tschuggen-collection-ascona",
+        "fr": "technicien-en-saison-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
       "companyKey": "tschuggen",
@@ -1306,11 +1317,19 @@
       "hotelName": "Hotel Eden Roc",
       "previousSlugsByLocale": {
         "it": [
-          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+        ],
+        "en": [
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+        ],
+        "fr": [
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ]
       },
       "previousSlugs": [
-        "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
+        "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
       ],
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -1339,7 +1358,7 @@
         "de": "fitness-yoga-coach-in-saisonanstellung-m-w-d-tschuggen-ch",
         "it": "fitness-yoga-coach-in-saisonanstellung-m-w-d-tschuggen-ch",
         "en": "fitness-yoga-coach-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "fr": "fitness-yoga-coach-in-saisonanstellung-m-w-d-tschuggen-ch"
+        "fr": "entraineur-de-fitness-et-de-yoga-en-saison-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
       "companyKey": "tschuggen",
@@ -1403,7 +1422,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:56:34.148Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:34.148Z"
+      "firstSeenAt": "2026-12-02T14:56:34.148Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "fitness-yoga-coach-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fitness-yoga-coach-in-saisonanstellung-m-w-d-tschuggen-ch"
+      ]
     }
   ]
 }

@@ -582,12 +582,12 @@
     },
     {
       "id": "nord-anglia-d72a0f43e761",
-      "slug": "after-school-care-assistant-nord-anglia-aubonne",
+      "slug": "dopo-l-assistente-di-cura-della-scuola-nord-anglia-education-switzerland-aubonne",
       "slugByLocale": {
         "en": "after-school-care-assistant-nord-anglia-aubonne",
-        "it": "after-school-care-assistant-nord-anglia-aubonne",
+        "it": "dopo-l-assistente-di-cura-della-scuola-nord-anglia-education-switzerland-aubonne",
         "de": "after-school-care-assistant-nord-anglia-aubonne",
-        "fr": "after-school-care-assistant-nord-anglia-aubonne"
+        "fr": "assistant-de-soins-postscolaires-nord-anglia-education-switzerland-aubonne"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -650,16 +650,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:59:12.361Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:12.361Z"
+      "firstSeenAt": "2026-12-02T14:59:12.361Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "after-school-care-assistant-nord-anglia-aubonne"
+        ],
+        "fr": [
+          "after-school-care-assistant-nord-anglia-aubonne"
+        ]
+      },
+      "previousSlugs": [
+        "after-school-care-assistant-nord-anglia-aubonne"
+      ]
     },
     {
       "id": "nord-anglia-6cdc8b6e9062",
-      "slug": "infirmier-ere-scolaire-80-nord-anglia-pully",
+      "slug": "infermiere-di-scuola-80-nord-anglia-education-switzerland-pully",
       "slugByLocale": {
         "fr": "infirmier-ere-scolaire-80-nord-anglia-pully",
-        "it": "infirmier-ere-scolaire-80-nord-anglia-pully",
-        "en": "infirmier-ere-scolaire-80-nord-anglia-pully",
-        "de": "infirmier-ere-scolaire-80-nord-anglia-pully"
+        "it": "infermiere-di-scuola-80-nord-anglia-education-switzerland-pully",
+        "en": "school-nurse-80-nord-anglia-education-switzerland-pully",
+        "de": "schulkrankenschwester-80-nord-anglia-education-switzerland-pully"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -722,7 +733,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:59:12.355Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:12.355Z"
+      "firstSeenAt": "2026-12-02T14:59:12.355Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-scolaire-80-nord-anglia-pully"
+        ],
+        "en": [
+          "infirmier-ere-scolaire-80-nord-anglia-pully"
+        ],
+        "de": [
+          "infirmier-ere-scolaire-80-nord-anglia-pully"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-scolaire-80-nord-anglia-pully"
+      ]
     },
     {
       "id": "nord-anglia-7f13815d476b",

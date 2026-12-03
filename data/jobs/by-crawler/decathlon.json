@@ -3078,12 +3078,12 @@
     },
     {
       "id": "decathlon-8f4f8de79e37",
-      "slug": "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-basel",
+      "slug": "consulente-commerciale-m-f-d-temporary-60-80-da-marzo-a-agosto-basel-dreispitz-decathlon-basel",
       "slugByLocale": {
         "de": "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-ch",
-        "it": "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-basel",
-        "en": "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-ch",
-        "fr": "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-ch"
+        "it": "consulente-commerciale-m-f-d-temporary-60-80-da-marzo-a-agosto-basel-dreispitz-decathlon-basel",
+        "en": "sales-consultant-m-f-d-temporary-60-80-march-to-august-basel-dreispitz-decathlon-basel",
+        "fr": "consultant-en-ventes-h-f-d-temporaire-60-80-mars-a-aout-bale-dreispitz-decathlon-basel"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3130,11 +3130,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-ch",
+          "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-basel"
+        ],
+        "en": [
+          "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-ch"
+        ],
+        "fr": [
           "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-ch"
         ]
       },
       "previousSlugs": [
-        "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-ch"
+        "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-ch",
+        "verkaufsberater-m-w-d-befristet-60-80-marz-bis-august-basel-dreispitz-decathlon-basel"
       ],
       "salaryMin": 59200,
       "salaryMax": 90800,
@@ -3157,12 +3165,12 @@
     },
     {
       "id": "decathlon-3758de0fe4f2",
-      "slug": "sport-leader-m-w-d-80-decathlon-basel-winter-wassersport-decathlon-ch",
+      "slug": "sport-leader-m-f-d-80-decathlon-basel-inverno-sport-acquatici-decathlon-basel",
       "slugByLocale": {
         "de": "sport-leader-m-w-d-80-decathlon-basel-winter-wassersport-decathlon-ch",
-        "it": "sport-leader-m-w-d-80-decathlon-basel-winter-wassersport-decathlon-ch",
+        "it": "sport-leader-m-f-d-80-decathlon-basel-inverno-sport-acquatici-decathlon-basel",
         "en": "sport-leader-m-w-d-80-decathlon-basel-winter-wassersport-decathlon-ch",
-        "fr": "sport-leader-m-w-d-80-decathlon-basel-winter-wassersport-decathlon-ch"
+        "fr": "sport-leader-h-f-d-80-decathlon-bale-hiver-sports-nautiques-decathlon-basel"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3223,16 +3231,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:03:57.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:57.762Z"
+      "firstSeenAt": "2026-12-02T15:03:57.762Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sport-leader-m-w-d-80-decathlon-basel-winter-wassersport-decathlon-ch"
+        ],
+        "fr": [
+          "sport-leader-m-w-d-80-decathlon-basel-winter-wassersport-decathlon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sport-leader-m-w-d-80-decathlon-basel-winter-wassersport-decathlon-ch"
+      ]
     },
     {
       "id": "decathlon-c834d045aa94",
-      "slug": "verkaufsberater-in-50-fahrrad-teamsport-fitness-running-decathlon-ch",
+      "slug": "consulente-alle-vendite-50-biciclette-sport-di-squadra-fitness-running-decathlon-schaffhausen",
       "slugByLocale": {
         "de": "verkaufsberater-in-50-fahrrad-teamsport-fitness-running-decathlon-ch",
-        "it": "verkaufsberater-in-50-fahrrad-teamsport-fitness-running-decathlon-ch",
-        "en": "verkaufsberater-in-50-fahrrad-teamsport-fitness-running-decathlon-ch",
-        "fr": "verkaufsberater-in-50-fahrrad-teamsport-fitness-running-decathlon-ch"
+        "it": "consulente-alle-vendite-50-biciclette-sport-di-squadra-fitness-running-decathlon-schaffhausen",
+        "en": "sales-advisor-50-bicycle-team-sports-fitness-running-decathlon-schaffhausen",
+        "fr": "conseiller-ere-de-vente-50-velo-sports-d-equipe-fitness-course-a-pied-decathlon-schaffhausen"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3293,16 +3312,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:03:56.992Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:56.992Z"
+      "firstSeenAt": "2026-12-02T15:03:56.992Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-50-fahrrad-teamsport-fitness-running-decathlon-ch"
+        ],
+        "en": [
+          "verkaufsberater-in-50-fahrrad-teamsport-fitness-running-decathlon-ch"
+        ],
+        "fr": [
+          "verkaufsberater-in-50-fahrrad-teamsport-fitness-running-decathlon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsberater-in-50-fahrrad-teamsport-fitness-running-decathlon-ch"
+      ]
     },
     {
       "id": "decathlon-400a5f126f03",
-      "slug": "conseiller-ere-sportif-cycle-workshop-h-f-cdi-80-lausanne-bel-air-decathlon-ch",
+      "slug": "consulente-sportivo-ciclo-workshop-m-f-cdi-80-lausanne-bel-air-decathlon-lausanne",
       "slugByLocale": {
         "fr": "conseiller-ere-sportif-cycle-workshop-h-f-cdi-80-lausanne-bel-air-decathlon-ch",
-        "it": "conseiller-ere-sportif-cycle-workshop-h-f-cdi-80-lausanne-bel-air-decathlon-ch",
+        "it": "consulente-sportivo-ciclo-workshop-m-f-cdi-80-lausanne-bel-air-decathlon-lausanne",
         "en": "conseiller-ere-sportif-cycle-workshop-h-f-cdi-80-lausanne-bel-air-decathlon-ch",
-        "de": "conseiller-ere-sportif-cycle-workshop-h-f-cdi-80-lausanne-bel-air-decathlon-ch"
+        "de": "sportberater-zyklus-werkstatt-m-w-cdi-80-lausanne-bel-air-decathlon-lausanne"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3363,16 +3396,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:03:56.312Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:56.312Z"
+      "firstSeenAt": "2026-12-02T15:03:56.312Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-sportif-cycle-workshop-h-f-cdi-80-lausanne-bel-air-decathlon-ch"
+        ],
+        "de": [
+          "conseiller-ere-sportif-cycle-workshop-h-f-cdi-80-lausanne-bel-air-decathlon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "conseiller-ere-sportif-cycle-workshop-h-f-cdi-80-lausanne-bel-air-decathlon-ch"
+      ]
     },
     {
       "id": "decathlon-9231eb16c075",
-      "slug": "conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-decathlon-ch",
+      "slug": "consulente-sportivo-we-20-al-60-cdd-ski-cycle-rental-decathlon-yverdon-decathlon-montagny-pres-yverdon",
       "slugByLocale": {
         "fr": "conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-decathlon-ch",
-        "it": "conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-decathlon-ch",
-        "en": "conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-decathlon-ch",
-        "de": "conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-decathlon-ch"
+        "it": "consulente-sportivo-we-20-al-60-cdd-ski-cycle-rental-decathlon-yverdon-decathlon-montagny-pres-yverdon",
+        "en": "sports-advisor-we-20-to-60-cdd-ski-cycle-rental-decathlon-yverdon-decathlon-montagny-pres-yverdon",
+        "de": "sportberater-wir-20-bis-60-cdd-ski-cycle-rental-decathlon-yverdon-decathlon-montagny-pres-yverdon"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3433,16 +3477,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:03:55.583Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:55.583Z"
+      "firstSeenAt": "2026-12-02T15:03:55.583Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-decathlon-ch"
+        ],
+        "en": [
+          "conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-decathlon-ch"
+        ],
+        "de": [
+          "conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-decathlon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-decathlon-ch"
+      ]
     },
     {
       "id": "decathlon-0b7db39c817c",
-      "slug": "conseiller-ere-cycle-atelier-location-h-f-contrat-horaire-40-martigny-decathlon-ch",
+      "slug": "ciclo-officina-noleggio-m-f-contratto-orario-40-martigny-decathlon-martigny",
       "slugByLocale": {
         "fr": "conseiller-ere-cycle-atelier-location-h-f-contrat-horaire-40-martigny-decathlon-ch",
-        "it": "conseiller-ere-cycle-atelier-location-h-f-contrat-horaire-40-martigny-decathlon-ch",
-        "en": "conseiller-ere-cycle-atelier-location-h-f-contrat-horaire-40-martigny-decathlon-ch",
-        "de": "conseiller-ere-cycle-atelier-location-h-f-contrat-horaire-40-martigny-decathlon-ch"
+        "it": "ciclo-officina-noleggio-m-f-contratto-orario-40-martigny-decathlon-martigny",
+        "en": "consultant-cycle-workshop-rental-m-f-hourly-contract-40-martigny-decathlon-martigny",
+        "de": "beraterzyklus-werkstatt-miete-m-w-stundenvertrag-40-martigny-decathlon-martigny"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3503,7 +3561,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:03:54.954Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:54.954Z"
+      "firstSeenAt": "2026-12-02T15:03:54.954Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-cycle-atelier-location-h-f-contrat-horaire-40-martigny-decathlon-ch"
+        ],
+        "en": [
+          "conseiller-ere-cycle-atelier-location-h-f-contrat-horaire-40-martigny-decathlon-ch"
+        ],
+        "de": [
+          "conseiller-ere-cycle-atelier-location-h-f-contrat-horaire-40-martigny-decathlon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "conseiller-ere-cycle-atelier-location-h-f-contrat-horaire-40-martigny-decathlon-ch"
+      ]
     },
     {
       "id": "decathlon-f1534f0f3f8a",

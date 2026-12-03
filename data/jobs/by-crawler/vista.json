@@ -708,12 +708,12 @@
     },
     {
       "id": "vista-30b14da984c7",
-      "slug": "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag",
+      "slug": "fage-dipl-professionista-di-cura-60-m-f-vista-augenpraxen-kliniken-dattwil-ag",
       "slugByLocale": {
         "de": "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag",
-        "it": "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag",
-        "en": "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag",
-        "fr": "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag"
+        "it": "fage-dipl-professionista-di-cura-60-m-f-vista-augenpraxen-kliniken-dattwil-ag",
+        "en": "fage-dipl-care-professional-60-m-f-vista-augenpraxen-kliniken-dattwil-ag",
+        "fr": "fage-dipl-professionnel-de-soins-60-h-f-vista-augenpraxen-kliniken-dattwil-ag"
       },
       "company": "Vista Augenpraxen & Kliniken",
       "companyKey": "vista",
@@ -779,7 +779,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:56:56.230Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:56.230Z"
+      "firstSeenAt": "2026-12-02T14:56:56.230Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag"
+        ],
+        "en": [
+          "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag"
+        ],
+        "fr": [
+          "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag"
+        ]
+      },
+      "previousSlugs": [
+        "fage-dipl-pflegefachperson-60-m-w-vista-dattwil-ag"
+      ]
     },
     {
       "id": "vista-2c054a8a4d0e",
@@ -788,7 +802,7 @@
         "de": "mitarbeiter-in-service-centre-80-vista-basel",
         "it": "collaboratore-trice-service-centre-80-vista-augenpraxen-kliniken-basel",
         "en": "mitarbeiter-in-service-centre-80-vista-basel",
-        "fr": "mitarbeiter-in-service-centre-80-vista-basel"
+        "fr": "collaborateur-rice-au-service-centre-80-vista-augenpraxen-kliniken-basel"
       },
       "company": "Vista Augenpraxen & Kliniken",
       "companyKey": "vista",
@@ -840,6 +854,9 @@
       "pensumMax": 80,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-service-centre-80-vista-basel"
+        ],
+        "fr": [
           "mitarbeiter-in-service-centre-80-vista-basel"
         ]
       },

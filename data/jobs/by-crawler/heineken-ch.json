@@ -11,7 +11,7 @@
         "de": "chauffeur-c-e-heineken-ch-fahrweid",
         "it": "chauffeur-c-e-heineken-switzerland-fahrweid",
         "en": "driver-c-e-heineken-switzerland-fahrweid",
-        "fr": "chauffeur-c-e-heineken-switzerland-fahrweid"
+        "fr": "pilote-c-e-heineken-switzerland-fahrweid"
       },
       "company": "Heineken Switzerland",
       "companyKey": "heineken-ch",
@@ -55,10 +55,14 @@
       "previousSlugsByLocale": {
         "it": [
           "chauffeur-c-e-heineken-ch-fahrweid"
+        ],
+        "fr": [
+          "chauffeur-c-e-heineken-switzerland-fahrweid"
         ]
       },
       "previousSlugs": [
-        "chauffeur-c-e-heineken-ch-fahrweid"
+        "chauffeur-c-e-heineken-ch-fahrweid",
+        "chauffeur-c-e-heineken-switzerland-fahrweid"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,

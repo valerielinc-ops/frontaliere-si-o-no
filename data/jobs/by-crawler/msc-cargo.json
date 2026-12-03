@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "msc-cargo-c41fb991f757",
-      "slug": "revenue-management-data-scientist-msc-geneva",
+      "slug": "gestione-delle-entrate-data-scientist-msc-group-geneva",
       "slugByLocale": {
         "en": "revenue-management-data-scientist-msc-geneva",
-        "it": "revenue-management-data-scientist-msc-geneva",
+        "it": "gestione-delle-entrate-data-scientist-msc-group-geneva",
         "de": "revenue-management-data-scientist-msc-geneva",
-        "fr": "revenue-management-data-scientist-msc-geneva"
+        "fr": "scientifique-des-donnees-sur-la-gestion-des-recettes-msc-group-geneva"
       },
       "company": "MSC Group",
       "companyKey": "msc-cargo",
@@ -73,16 +73,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:05:28.624Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:05:28.624Z"
+      "firstSeenAt": "2026-12-02T15:05:28.624Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "revenue-management-data-scientist-msc-geneva"
+        ],
+        "fr": [
+          "revenue-management-data-scientist-msc-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "revenue-management-data-scientist-msc-geneva"
+      ]
     },
     {
       "id": "msc-cargo-8e3f610a8a47",
-      "slug": "revenue-management-senior-manager-msc-geneva",
+      "slug": "gestione-delle-entrate-senior-manager-msc-group-geneva",
       "slugByLocale": {
         "en": "revenue-management-senior-manager-msc-geneva",
-        "it": "revenue-management-senior-manager-msc-geneva",
-        "de": "revenue-management-senior-manager-msc-geneva",
-        "fr": "revenue-management-senior-manager-msc-geneva"
+        "it": "gestione-delle-entrate-senior-manager-msc-group-geneva",
+        "de": "senior-manager-fur-ertragsmanagement-msc-group-geneva",
+        "fr": "gestion-des-recettes-gestionnaire-principal-msc-group-geneva"
       },
       "company": "MSC Group",
       "companyKey": "msc-cargo",
@@ -145,16 +156,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:05:25.875Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:05:25.875Z"
+      "firstSeenAt": "2026-12-02T15:05:25.875Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "revenue-management-senior-manager-msc-geneva"
+        ],
+        "de": [
+          "revenue-management-senior-manager-msc-geneva"
+        ],
+        "fr": [
+          "revenue-management-senior-manager-msc-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "revenue-management-senior-manager-msc-geneva"
+      ]
     },
     {
       "id": "msc-cargo-cfe1ac9a8218",
-      "slug": "commercial-performance-and-optimisation-manager-msc-geneva",
+      "slug": "gestione-delle-prestazioni-e-dell-ottimizzazione-commerciale-msc-group-geneva",
       "slugByLocale": {
         "en": "commercial-performance-and-optimisation-manager-msc-geneva",
-        "it": "commercial-performance-and-optimisation-manager-msc-geneva",
-        "de": "commercial-performance-and-optimisation-manager-msc-geneva",
-        "fr": "commercial-performance-and-optimisation-manager-msc-geneva"
+        "it": "gestione-delle-prestazioni-e-dell-ottimizzazione-commerciale-msc-group-geneva",
+        "de": "kommerzielle-performance-und-optimierung-manager-msc-group-geneva",
+        "fr": "gestionnaire-de-performance-commerciale-et-d-optimisation-msc-group-geneva"
       },
       "company": "MSC Group",
       "companyKey": "msc-cargo",
@@ -217,7 +242,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-01T15:05:24.376Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:05:24.376Z"
+      "firstSeenAt": "2026-12-02T15:05:24.376Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commercial-performance-and-optimisation-manager-msc-geneva"
+        ],
+        "de": [
+          "commercial-performance-and-optimisation-manager-msc-geneva"
+        ],
+        "fr": [
+          "commercial-performance-and-optimisation-manager-msc-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "commercial-performance-and-optimisation-manager-msc-geneva"
+      ]
     },
     {
       "id": "msc-cargo-400d845df79c",

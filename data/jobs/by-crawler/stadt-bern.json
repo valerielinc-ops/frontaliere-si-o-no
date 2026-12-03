@@ -2411,12 +2411,12 @@
     },
     {
       "id": "stadt-bern-4fc61f58e487",
-      "slug": "chauffeur-in-logistiker-in-stadt-bern",
+      "slug": "autista-addetto-a-alla-logistica-stadt-bern-bern",
       "slugByLocale": {
         "de": "chauffeur-in-logistiker-in-stadt-bern-bern",
-        "it": "chauffeur-in-logistiker-in-stadt-bern",
-        "en": "chauffeur-in-logistiker-in-stadt-bern-bern",
-        "fr": "chauffeur-in-logistiker-in-stadt-bern-bern"
+        "it": "autista-addetto-a-alla-logistica-stadt-bern-bern",
+        "en": "driver-logistics-specialist-stadt-bern-bern",
+        "fr": "conducteur-rice-logisticien-ne-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -2464,11 +2464,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "chauffeur-in-logistiker-in-stadt-bern-bern",
+          "chauffeur-in-logistiker-in-stadt-bern"
+        ],
+        "en": [
+          "chauffeur-in-logistiker-in-stadt-bern-bern"
+        ],
+        "fr": [
           "chauffeur-in-logistiker-in-stadt-bern-bern"
         ]
       },
       "previousSlugs": [
-        "chauffeur-in-logistiker-in-stadt-bern-bern"
+        "chauffeur-in-logistiker-in-stadt-bern-bern",
+        "chauffeur-in-logistiker-in-stadt-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -2490,12 +2498,12 @@
     },
     {
       "id": "stadt-bern-2753097aa233",
-      "slug": "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern",
+      "slug": "addetto-a-amministrativo-a-alle-procedure-di-autorizzazione-br-edilizia-stadt-bern-bern",
       "slugByLocale": {
         "de": "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern",
-        "it": "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern",
-        "en": "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern",
-        "fr": "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
+        "it": "addetto-a-amministrativo-a-alle-procedure-di-autorizzazione-br-edilizia-stadt-bern-bern",
+        "en": "building-permit-process-administrator-stadt-bern-bern",
+        "fr": "gestionnaire-des-procedures-d-autorisation-br-de-construire-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -2557,16 +2565,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:51:17.428Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:51:17.428Z"
+      "firstSeenAt": "2026-12-02T14:51:17.428Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
+        ],
+        "en": [
+          "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
+        ],
+        "fr": [
+          "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
+      ]
     },
     {
       "id": "stadt-bern-3a8c12e50761",
-      "slug": "fachleiter-in-waschsalon-stadt-bern-bern",
+      "slug": "responsabile-del-reparto-lavanderia-stadt-bern-bern",
       "slugByLocale": {
         "de": "fachleiter-in-waschsalon-stadt-bern-bern",
-        "it": "fachleiter-in-waschsalon-stadt-bern-bern",
-        "en": "fachleiter-in-waschsalon-stadt-bern-bern",
-        "fr": "fachleiter-in-waschsalon-stadt-bern-bern"
+        "it": "responsabile-del-reparto-lavanderia-stadt-bern-bern",
+        "en": "laundry-department-supervisor-stadt-bern-bern",
+        "fr": "responsable-de-laverie-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -2628,7 +2650,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:51:17.426Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:51:17.426Z"
+      "firstSeenAt": "2026-12-02T14:51:17.426Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachleiter-in-waschsalon-stadt-bern-bern"
+        ],
+        "en": [
+          "fachleiter-in-waschsalon-stadt-bern-bern"
+        ],
+        "fr": [
+          "fachleiter-in-waschsalon-stadt-bern-bern"
+        ]
+      },
+      "previousSlugs": [
+        "fachleiter-in-waschsalon-stadt-bern-bern"
+      ]
     },
     {
       "id": "stadt-bern-f9d7256b35cc",

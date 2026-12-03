@@ -2161,7 +2161,7 @@
         "fr": "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland",
         "it": "stagiaire-servizio-clienti-excellence-audemars-piguet-le-brassus-vd-switzerland",
         "en": "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland",
-        "de": "stagiaire-kundendienst-excellence-audemars-piguet-le-brassus-vd-switzerland"
+        "de": "praktikant-im-bereich-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland"
       },
       "company": "Audemars Piguet",
       "companyKey": "audemars-piguet",
@@ -2230,19 +2230,21 @@
           "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland"
         ],
         "de": [
-          "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland"
+          "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland",
+          "stagiaire-kundendienst-excellence-audemars-piguet-le-brassus-vd-switzerland"
         ]
       },
       "previousSlugs": [
-        "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland"
+        "stagiaire-customer-service-excellence-audemars-piguet-le-brassus-vd-switzerland",
+        "stagiaire-kundendienst-excellence-audemars-piguet-le-brassus-vd-switzerland"
       ]
     },
     {
       "id": "audemars-piguet-88f2dfa3f9d6",
-      "slug": "stagiaire-mediamaticien-audemars-piguet-le-brassus-vd-switzerland",
+      "slug": "media-trainee-audemars-piguet-le-brassus-vd-switzerland",
       "slugByLocale": {
         "fr": "stagiaire-mediamaticien-audemars-piguet-le-brassus-vd-switzerland",
-        "it": "stagiaire-mediamaticien-audemars-piguet-le-brassus-vd-switzerland",
+        "it": "media-trainee-audemars-piguet-le-brassus-vd-switzerland",
         "en": "stagiaire-mediamaticien-audemars-piguet-le-brassus-vd-switzerland",
         "de": "stagiaire-mediamaticien-audemars-piguet-le-brassus-vd-switzerland"
       },
@@ -2307,7 +2309,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:59:53.302Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:53.302Z"
+      "firstSeenAt": "2026-12-02T14:59:53.302Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-mediamaticien-audemars-piguet-le-brassus-vd-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "stagiaire-mediamaticien-audemars-piguet-le-brassus-vd-switzerland"
+      ]
     },
     {
       "id": "audemars-piguet-fa7aafafc411",
@@ -2471,12 +2481,12 @@
     },
     {
       "id": "audemars-piguet-0043c51bca89",
-      "slug": "horloger-complications-service-client-audemars-piguet-le-brassus-vaud-switzerland",
+      "slug": "complicazioni-dell-orologio-servizio-clienti-audemars-piguet-le-brassus-vaud-switzerland",
       "slugByLocale": {
         "fr": "horloger-complications-service-client-audemars-piguet-le-brassus-vaud-switzerland",
-        "it": "horloger-complications-service-client-audemars-piguet-le-brassus-vaud-switzerland",
-        "en": "horloger-complications-service-client-audemars-piguet-le-brassus-vaud-switzerland",
-        "de": "horloger-complications-service-client-audemars-piguet-le-brassus-vaud-switzerland"
+        "it": "complicazioni-dell-orologio-servizio-clienti-audemars-piguet-le-brassus-vaud-switzerland",
+        "en": "clock-complications-customer-service-audemars-piguet-le-brassus-vaud-switzerland",
+        "de": "clock-komplikationen-kundenservice-audemars-piguet-le-brassus-vaud-switzerland"
       },
       "company": "Audemars Piguet",
       "companyKey": "audemars-piguet",
@@ -2539,16 +2549,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:59:53.249Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:53.249Z"
+      "firstSeenAt": "2026-12-02T14:59:53.249Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "horloger-complications-service-client-audemars-piguet-le-brassus-vaud-switzerland"
+        ],
+        "en": [
+          "horloger-complications-service-client-audemars-piguet-le-brassus-vaud-switzerland"
+        ],
+        "de": [
+          "horloger-complications-service-client-audemars-piguet-le-brassus-vaud-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "horloger-complications-service-client-audemars-piguet-le-brassus-vaud-switzerland"
+      ]
     },
     {
       "id": "audemars-piguet-78df5b30ab5f",
-      "slug": "horloger-atelier-du-temps-mouvements-audemars-piguet-le-brassus-vaud-switzerland",
+      "slug": "guarda-officina-del-tempo-movimenti-audemars-piguet-le-brassus-vaud-switzerland",
       "slugByLocale": {
         "fr": "horloger-atelier-du-temps-mouvements-audemars-piguet-le-brassus-vaud-switzerland",
-        "it": "horloger-atelier-du-temps-mouvements-audemars-piguet-le-brassus-vaud-switzerland",
-        "en": "horloger-atelier-du-temps-mouvements-audemars-piguet-le-brassus-vaud-switzerland",
-        "de": "horloger-atelier-du-temps-mouvements-audemars-piguet-le-brassus-vaud-switzerland"
+        "it": "guarda-officina-del-tempo-movimenti-audemars-piguet-le-brassus-vaud-switzerland",
+        "en": "watch-time-workshop-movements-audemars-piguet-le-brassus-vaud-switzerland",
+        "de": "uhr-zeitworkshop-bewegungen-audemars-piguet-le-brassus-vaud-switzerland"
       },
       "company": "Audemars Piguet",
       "companyKey": "audemars-piguet",
@@ -2612,7 +2636,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:59:53.244Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:53.244Z"
+      "firstSeenAt": "2026-12-02T14:59:53.244Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "horloger-atelier-du-temps-mouvements-audemars-piguet-le-brassus-vaud-switzerland"
+        ],
+        "en": [
+          "horloger-atelier-du-temps-mouvements-audemars-piguet-le-brassus-vaud-switzerland"
+        ],
+        "de": [
+          "horloger-atelier-du-temps-mouvements-audemars-piguet-le-brassus-vaud-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "horloger-atelier-du-temps-mouvements-audemars-piguet-le-brassus-vaud-switzerland"
+      ]
     },
     {
       "id": "audemars-piguet-686bc2c19c0a",

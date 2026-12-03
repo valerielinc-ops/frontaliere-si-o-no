@@ -3243,12 +3243,12 @@
     },
     {
       "id": "hopital-du-valais-1e72f654df99",
-      "slug": "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais",
+      "slug": "infermiere-al-100-per-un-cdd-di-6-mesi-per-il-reparto-ginecologia-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais",
-        "it": "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais",
-        "en": "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais",
-        "de": "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
+        "it": "infermiere-al-100-per-un-cdd-di-6-mesi-per-il-reparto-ginecologia-hopital-du-valais-sion",
+        "en": "100-nurse-for-a-6-month-cdd-for-the-gynaecology-department-hopital-du-valais-sion",
+        "de": "100-krankenschwester-fur-eine-6-monatige-cdd-fur-die-gynakologie-abteilung-hopital-du-valais-sion"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3311,16 +3311,30 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:03:30.105Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
+        ],
+        "en": [
+          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
+        ],
+        "de": [
+          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
+      ]
     },
     {
       "id": "hopital-du-valais-46b3b886b8b5",
-      "slug": "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de",
+      "slug": "personale-di-funzione-polmonare-medicina-del-sonno-al-100-per-il-reparto-pneumonologia-centro-di-sonno-hopital-du-valais",
       "slugByLocale": {
         "fr": "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de",
-        "it": "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de",
-        "en": "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de",
-        "de": "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
+        "it": "personale-di-funzione-polmonare-medicina-del-sonno-al-100-per-il-reparto-pneumonologia-centro-di-sonno-hopital-du-valais",
+        "en": "pulmonary-function-technician-100-sleep-medicine-for-the-pneumonology-department-center-of-sleep-hopital-du-valais",
+        "de": "lungenfunktionstechniker-100-schlafmedizin-fur-die-abteilung-pneumonologie-schlafzentrum-hopital-du-valais-martigny"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3384,7 +3398,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:03:29.745Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:29.745Z"
+      "firstSeenAt": "2026-12-02T15:03:29.745Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
+        ],
+        "en": [
+          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
+        ],
+        "de": [
+          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
+      ]
     },
     {
       "id": "hopital-du-valais-216a2c0af30f",

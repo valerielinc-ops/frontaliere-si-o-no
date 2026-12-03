@@ -359,12 +359,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-392144471367",
-      "slug": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2",
+      "slug": "capo-della-clinica-hopital-fribourgeois-hfr-fribourg-switzerland-cea670",
       "slugByLocale": {
         "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg",
-        "it": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2",
-        "en": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2",
-        "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2"
+        "it": "capo-della-clinica-hopital-fribourgeois-hfr-fribourg-switzerland-cea670",
+        "en": "head-of-clinic-hopital-fribourgeois-hfr-fribourg-switzerland-cea670",
+        "de": "leiter-der-klinik-hopital-fribourgeois-hfr-fribourg-switzerland-cea670"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -428,7 +428,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T15:10:43.331Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T22:04:58.243Z"
+      "firstSeenAt": "2026-11-06T22:04:58.243Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2"
+        ],
+        "en": [
+          "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2"
+        ],
+        "de": [
+          "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2"
+      ]
     },
     {
       "id": "hfr-hopital-fribourgeois-0fc4713bc8fd",
@@ -1291,10 +1305,10 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-b15f20fbf03b",
-      "slug": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
+      "slug": "capo-della-clinica-hopital-fribourgeois-hfr-riaz-switzerland-ac9b51",
       "slugByLocale": {
         "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz",
-        "it": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
+        "it": "capo-della-clinica-hopital-fribourgeois-hfr-riaz-switzerland-ac9b51",
         "en": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
         "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2"
       },
@@ -1360,7 +1374,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T15:10:35.605Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:42:58.586Z"
+      "firstSeenAt": "2026-11-13T21:42:58.586Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2"
+      ]
     },
     {
       "id": "hfr-hopital-fribourgeois-1e6bbcb48efb",
@@ -1535,12 +1557,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-33d8351effa7",
-      "slug": "administrateur-trice-du-departement-de-medecine-et-specialites-hfr-hopital-fribourgeois",
+      "slug": "direttore-del-dipartimento-di-medicina-e-specialita-hopital-fribourgeois-hfr-fribourg-switzerland",
       "slugByLocale": {
         "fr": "administrateur-trice-du-departement-de-medecine-et-specialites-hfr-hopital-fribourgeois",
-        "it": "administrateur-trice-du-departement-de-medecine-et-specialites-hfr-hopital-fribourgeois",
-        "en": "administrateur-trice-du-departement-de-medecine-et-specialites-hfr-hopital-fribourgeois",
-        "de": "administrateur-trice-du-departement-de-medecine-et-specialites-hfr-hopital-fribourgeois"
+        "it": "direttore-del-dipartimento-di-medicina-e-specialita-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "en": "director-of-the-department-of-medicine-and-specialties-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "de": "direktor-der-abteilung-fur-medizin-und-spezialitaten-hopital-fribourgeois-hfr-fribourg-switzerland"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -1604,15 +1626,29 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:10:33.410Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:10:33.410Z"
+      "firstSeenAt": "2026-12-02T15:10:33.410Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "administrateur-trice-du-departement-de-medecine-et-specialites-hfr-hopital-fribourgeois"
+        ],
+        "en": [
+          "administrateur-trice-du-departement-de-medecine-et-specialites-hfr-hopital-fribourgeois"
+        ],
+        "de": [
+          "administrateur-trice-du-departement-de-medecine-et-specialites-hfr-hopital-fribourgeois"
+        ]
+      },
+      "previousSlugs": [
+        "administrateur-trice-du-departement-de-medecine-et-specialites-hfr-hopital-fribourgeois"
+      ]
     },
     {
       "id": "hfr-hopital-fribourgeois-7c6d37714ae7",
-      "slug": "medecin-assistant-e-hfr-hopital-fribourgeois-tafers",
+      "slug": "assistente-medico-hopital-fribourgeois-hfr-tafers-switzerland-ae0bdd",
       "slugByLocale": {
         "fr": "medecin-assistant-e-hfr-hopital-fribourgeois-tafers",
-        "it": "medecin-assistant-e-hfr-hopital-fribourgeois-tafers",
-        "en": "medecin-assistant-e-hfr-hopital-fribourgeois-tafers",
+        "it": "assistente-medico-hopital-fribourgeois-hfr-tafers-switzerland-ae0bdd",
+        "en": "assistant-physician-hopital-fribourgeois-hfr-tafers-switzerland",
         "de": "medecin-assistent-e-hopital-fribourgeois-hfr-tafers-switzerland"
       },
       "company": "Hôpital fribourgeois (HFR)",
@@ -1681,6 +1717,12 @@
       "previousSlugsByLocale": {
         "de": [
           "medecin-assistant-e-hfr-hopital-fribourgeois-tafers"
+        ],
+        "it": [
+          "medecin-assistant-e-hfr-hopital-fribourgeois-tafers"
+        ],
+        "en": [
+          "medecin-assistant-e-hfr-hopital-fribourgeois-tafers"
         ]
       },
       "previousSlugs": [
@@ -1689,12 +1731,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-7d34f7158e89",
-      "slug": "infirmier-ere-instrumentiste-iso-ou-technicien-ne-en-salle-d-operation-tso-hfr-hopital",
+      "slug": "infermiera-strumentale-iso-o-sala-operatoria-tecnico-tso-hopital-fribourgeois-hfr-fribourg-switzerland",
       "slugByLocale": {
         "fr": "infirmier-ere-instrumentiste-iso-ou-technicien-ne-en-salle-d-operation-tso-hfr-hopital",
-        "it": "infirmier-ere-instrumentiste-iso-ou-technicien-ne-en-salle-d-operation-tso-hfr-hopital",
-        "en": "infirmier-ere-instrumentiste-iso-ou-technicien-ne-en-salle-d-operation-tso-hfr-hopital",
-        "de": "infirmier-ere-instrumentiste-iso-ou-technicien-ne-en-salle-d-operation-tso-hfr-hopital"
+        "it": "infermiera-strumentale-iso-o-sala-operatoria-tecnico-tso-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "en": "instrumentary-nurse-iso-or-operating-room-technician-tso-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "de": "instrumentary-nurse-iso-oder-operationssaaltechniker-tso-hopital-fribourgeois-hfr-fribourg-switzerland"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -1758,7 +1800,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:10:31.723Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:10:31.723Z"
+      "firstSeenAt": "2026-12-02T15:10:31.723Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-instrumentiste-iso-ou-technicien-ne-en-salle-d-operation-tso-hfr-hopital"
+        ],
+        "en": [
+          "infirmier-ere-instrumentiste-iso-ou-technicien-ne-en-salle-d-operation-tso-hfr-hopital"
+        ],
+        "de": [
+          "infirmier-ere-instrumentiste-iso-ou-technicien-ne-en-salle-d-operation-tso-hfr-hopital"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-instrumentiste-iso-ou-technicien-ne-en-salle-d-operation-tso-hfr-hopital"
+      ]
     },
     {
       "id": "hfr-hopital-fribourgeois-e152bc15065f",

@@ -2325,12 +2325,12 @@
     },
     {
       "id": "six-group-a10f0623794f",
-      "slug": "internship-m-a-six-group-zurich",
+      "slug": "stage-m-a-six-group-zurich",
       "slugByLocale": {
         "en": "internship-m-a-six-group-zurich",
-        "it": "internship-m-a-six-group-zurich",
-        "de": "internship-m-a-six-group-zurich",
-        "fr": "internship-m-a-six-group-zurich"
+        "it": "stage-m-a-six-group-zurich",
+        "de": "praktikum-m-a-six-group-zurich",
+        "fr": "m-a-des-stagiaires-six-group-zurich"
       },
       "company": "SIX Group",
       "companyKey": "six-group",
@@ -2392,16 +2392,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:32:04.624Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:04.624Z"
+      "firstSeenAt": "2026-12-02T15:32:04.624Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-m-a-six-group-zurich"
+        ],
+        "de": [
+          "internship-m-a-six-group-zurich"
+        ],
+        "fr": [
+          "internship-m-a-six-group-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "internship-m-a-six-group-zurich"
+      ]
     },
     {
       "id": "six-group-f67d6010abda",
-      "slug": "senior-people-development-manager-six-group-zurich",
+      "slug": "responsabile-senior-dello-sviluppo-del-personale-six-group-zurich",
       "slugByLocale": {
         "en": "senior-people-development-manager-six-group-zurich",
-        "it": "senior-people-development-manager-six-group-zurich",
-        "de": "senior-people-development-manager-six-group-zurich",
-        "fr": "senior-people-development-manager-six-group-zurich"
+        "it": "responsabile-senior-dello-sviluppo-del-personale-six-group-zurich",
+        "de": "leitende-leiter-fur-personalentwicklung-six-group-zurich",
+        "fr": "gestionnaire-du-developpement-des-personnes-agees-six-group-zurich"
       },
       "company": "SIX Group",
       "companyKey": "six-group",
@@ -2463,7 +2477,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:32:04.073Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:04.073Z"
+      "firstSeenAt": "2026-12-02T15:32:04.073Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-people-development-manager-six-group-zurich"
+        ],
+        "de": [
+          "senior-people-development-manager-six-group-zurich"
+        ],
+        "fr": [
+          "senior-people-development-manager-six-group-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-people-development-manager-six-group-zurich"
+      ]
     },
     {
       "id": "six-group-0e2f0652e70c",

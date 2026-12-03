@@ -1660,8 +1660,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-services-claraspital-basel",
         "it": "collaboratore-trice-services-st-claraspital-basel",
-        "en": "mitarbeiter-in-services-claraspital-basel",
-        "fr": "mitarbeiter-in-services-claraspital-basel"
+        "en": "services-employee-st-claraspital-basel",
+        "fr": "employe-e-aux-services-st-claraspital-basel"
       },
       "company": "St. Claraspital",
       "companyKey": "claraspital",
@@ -1709,6 +1709,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-services-claraspital-basel"
+        ],
+        "en": [
+          "mitarbeiter-in-services-claraspital-basel"
+        ],
+        "fr": [
           "mitarbeiter-in-services-claraspital-basel"
         ]
       },

@@ -3702,7 +3702,7 @@
       "slugByLocale": {
         "de": "junior-exchange-operations-specialist-m-w-d-zkb-zurich",
         "it": "junior-exchange-operations-specialist-m-w-d-zkb-zurich",
-        "en": "junior-exchange-operations-specialist-m-w-d-zkb-zurich",
+        "en": "quality-assurance-specialist-m-f-d-zurcher-kantonalbank-zurich-6d649a",
         "fr": "junior-exchange-operations-specialist-m-w-d-zkb-zurich"
       },
       "company": "Zürcher Kantonalbank",
@@ -3766,7 +3766,15 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-02T15:01:11.793Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:11.793Z"
+      "firstSeenAt": "2026-12-02T15:01:11.793Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "junior-exchange-operations-specialist-m-w-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "junior-exchange-operations-specialist-m-w-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-a92616d7fc53",
@@ -3930,12 +3938,12 @@
     },
     {
       "id": "zkb-9f0aa2196f66",
-      "slug": "analyst-in-data-leakage-prevention-zkb-zurich",
+      "slug": "analista-della-prevenzione-della-perdita-di-dati-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "analyst-in-data-leakage-prevention-zkb-zurich",
-        "it": "analyst-in-data-leakage-prevention-zkb-zurich",
+        "it": "analista-della-prevenzione-della-perdita-di-dati-zurcher-kantonalbank-zurich",
         "en": "analyst-in-data-leakage-prevention-zkb-zurich",
-        "fr": "analyst-in-data-leakage-prevention-zkb-zurich"
+        "fr": "analyste-en-prevention-des-fuites-de-donnees-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -3999,7 +4007,18 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-02T15:01:10.414Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:10.414Z"
+      "firstSeenAt": "2026-12-02T15:01:10.414Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "analyst-in-data-leakage-prevention-zkb-zurich"
+        ],
+        "fr": [
+          "analyst-in-data-leakage-prevention-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "analyst-in-data-leakage-prevention-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-02188fe672f7",
@@ -4007,8 +4026,8 @@
       "slugByLocale": {
         "de": "leiter-in-unternehmens-kommunikation-zkb-zurich",
         "it": "responsabile-unternehmens-kommunikation-zurcher-kantonalbank-zurich",
-        "en": "leiter-in-unternehmens-kommunikation-zkb-zurich",
-        "fr": "leiter-in-unternehmens-kommunikation-zkb-zurich"
+        "en": "head-of-corporate-communications-zurcher-kantonalbank-zurich",
+        "fr": "responsable-de-la-communication-d-entreprise-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -4056,6 +4075,12 @@
       "externalId": "135",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-unternehmens-kommunikation-zkb-zurich"
+        ],
+        "en": [
+          "leiter-in-unternehmens-kommunikation-zkb-zurich"
+        ],
+        "fr": [
           "leiter-in-unternehmens-kommunikation-zkb-zurich"
         ]
       },

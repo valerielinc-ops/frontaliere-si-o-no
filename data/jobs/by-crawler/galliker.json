@@ -245,8 +245,8 @@
       "slugByLocale": {
         "de": "hauswart-und-allrounder-a-landquart-galliker-landquart",
         "it": "hauswart-e-allrounder-a-landquart-galliker-transport-ag-landquart",
-        "en": "hauswart-und-allrounder-a-landquart-galliker-landquart",
-        "fr": "hauswart-und-allrounder-a-landquart-galliker-landquart"
+        "en": "housekeeper-and-allrounder-a-landquart-galliker-transport-ag-landquart",
+        "fr": "menage-et-allrounder-a-landquart-galliker-transport-ag-landquart"
       },
       "company": "Galliker Transport AG",
       "companyKey": "galliker",
@@ -295,6 +295,12 @@
       "externalId": "0490",
       "previousSlugsByLocale": {
         "it": [
+          "hauswart-und-allrounder-a-landquart-galliker-landquart"
+        ],
+        "en": [
+          "hauswart-und-allrounder-a-landquart-galliker-landquart"
+        ],
+        "fr": [
           "hauswart-und-allrounder-a-landquart-galliker-landquart"
         ]
       },

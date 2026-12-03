@@ -2723,7 +2723,7 @@
       "slugByLocale": {
         "de": "temporaire-au-service-clientele-international-fr-de-t-80-100-1er-janvier-au-31-mars-2027",
         "it": "temporaire-au-service-clientele-international-fr-de-t-80-100-1er-janvier-au-31-mars-2027-helsana-dubendorf-stettbach",
-        "en": "temporaire-au-service-clientele-international-fr-de-t-80-100-1er-janvier-au-31-mars-2027",
+        "en": "temporary-at-international-customer-service-fr-de-t-80-100-january-1-to-march-31-2027-helsana-dubendorf-stettbach",
         "fr": "temporaire-au-service-clientele-international-fr-de-t-80-100-1er-janvier-au-31-mars-2027"
       },
       "company": "Helsana",
@@ -2772,6 +2772,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "temporaire-au-service-clientele-international-fr-de-t-80-100-1er-janvier-au-31-mars-2027"
+        ],
+        "en": [
           "temporaire-au-service-clientele-international-fr-de-t-80-100-1er-janvier-au-31-mars-2027"
         ]
       },
@@ -2963,12 +2966,12 @@
     },
     {
       "id": "helsana-994d54a3c8f6",
-      "slug": "verkaufsleiter-a-80-100-helsana-uster",
+      "slug": "responsabile-vendite-a-80-100-helsana-uster",
       "slugByLocale": {
         "de": "verkaufsleiter-a-80-100-helsana-uster",
-        "it": "verkaufsleiter-a-80-100-helsana-uster",
-        "en": "verkaufsleiter-a-80-100-helsana-uster",
-        "fr": "verkaufsleiter-a-80-100-helsana-uster"
+        "it": "responsabile-vendite-a-80-100-helsana-uster",
+        "en": "sales-manager-a-80-100-helsana-uster",
+        "fr": "directeur-des-ventes-a-80-100-helsana-uster"
       },
       "company": "Helsana",
       "companyKey": "helsana",
@@ -3030,7 +3033,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:57:05.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:57:05.802Z"
+      "firstSeenAt": "2026-12-02T14:57:05.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsleiter-a-80-100-helsana-uster"
+        ],
+        "en": [
+          "verkaufsleiter-a-80-100-helsana-uster"
+        ],
+        "fr": [
+          "verkaufsleiter-a-80-100-helsana-uster"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsleiter-a-80-100-helsana-uster"
+      ]
     },
     {
       "id": "helsana-b8be0db82786",

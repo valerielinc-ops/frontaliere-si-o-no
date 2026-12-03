@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "mobiliar-f44128319a13",
-      "slug": "jurist-rechtsanwalt-haftpflicht-e-versicherungsrecht-m-w-d-die-mobiliar-bern",
+      "slug": "giurista-avvocato-specializzato-in-diritto-della-responsabilita-civile-e-delle-assicurazioni-m-f-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "jurist-rechtsanwalt-haftpflicht-und-versicherungsrecht-w-m-d-mobiliar-ch",
-        "it": "jurist-rechtsanwalt-haftpflicht-e-versicherungsrecht-m-w-d-die-mobiliar-bern",
-        "en": "jurist-rechtsanwalt-haftpflicht-und-versicherungsrecht-w-m-d-mobiliar-ch",
-        "fr": "jurist-rechtsanwalt-haftpflicht-und-versicherungsrecht-w-m-d-mobiliar-ch"
+        "it": "giurista-avvocato-specializzato-in-diritto-della-responsabilita-civile-e-delle-assicurazioni-m-f-d-die-mobiliar-bern",
+        "en": "lawyer-lawyer-liability-and-insurance-law-m-f-d-die-mobiliar-bern",
+        "fr": "avocat-droit-de-la-responsabilite-juridique-et-de-l-assurance-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -69,11 +69,19 @@
       "sfJobId": "1458328574",
       "previousSlugsByLocale": {
         "it": [
+          "jurist-rechtsanwalt-haftpflicht-und-versicherungsrecht-w-m-d-mobiliar-ch",
+          "jurist-rechtsanwalt-haftpflicht-e-versicherungsrecht-m-w-d-die-mobiliar-bern"
+        ],
+        "en": [
+          "jurist-rechtsanwalt-haftpflicht-und-versicherungsrecht-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
           "jurist-rechtsanwalt-haftpflicht-und-versicherungsrecht-w-m-d-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "jurist-rechtsanwalt-haftpflicht-und-versicherungsrecht-w-m-d-mobiliar-ch"
+        "jurist-rechtsanwalt-haftpflicht-und-versicherungsrecht-w-m-d-mobiliar-ch",
+        "jurist-rechtsanwalt-haftpflicht-e-versicherungsrecht-m-w-d-die-mobiliar-bern"
       ],
       "salaryMin": 78500,
       "salaryMax": 134500,
@@ -1488,10 +1496,10 @@
     },
     {
       "id": "mobiliar-8114b4369fb4",
-      "slug": "collaboratore-trice-service-vertrieb-verkaufssupport-m-w-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
+      "slug": "impiegato-del-servizio-di-supporto-alle-vendite-vendite-m-f-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
       "slugByLocale": {
         "de": "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar",
-        "it": "collaboratore-trice-service-vertrieb-verkaufssupport-m-w-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
+        "it": "impiegato-del-servizio-di-supporto-alle-vendite-vendite-m-f-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
         "en": "service-and-sales-sales-support-employee-m-f-d-general-agency-seetal-rontal-die-mobiliar-hochdorf",
         "fr": "collaborateur-rice-service-ventes-support-commercial-h-f-d-agence-generale-seetal-rontal-die-mobiliar-hochdorf"
       },
@@ -1553,7 +1561,8 @@
       "sfJobId": "1164412455",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
+          "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2",
+          "collaboratore-trice-service-vertrieb-verkaufssupport-m-w-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf"
         ],
         "en": [
           "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
@@ -1563,7 +1572,8 @@
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
+        "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2",
+        "collaboratore-trice-service-vertrieb-verkaufssupport-m-w-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf"
       ],
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -1688,9 +1698,9 @@
       "slug": "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch",
       "slugByLocale": {
         "it": "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch",
-        "en": "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch",
-        "de": "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch",
-        "fr": "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch"
+        "en": "foreign-left-collaborator-m-f-d-die-mobiliar-xpertcenter-ag",
+        "de": "foreign-left-mitarbeiter-m-w-d-die-mobiliar-xpertcenter-ag",
+        "fr": "collaborateur-de-gauche-etranger-h-f-d-die-mobiliar-xpertcenter-ag"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -1755,7 +1765,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:55:05.741Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:05.741Z"
+      "firstSeenAt": "2026-12-02T14:55:05.741Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch"
+        ],
+        "de": [
+          "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch"
+        ],
+        "fr": [
+          "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch"
+        ]
+      },
+      "previousSlugs": [
+        "collaboratore-sinistri-esteri-f-m-d-mobiliar-ch"
+      ]
     },
     {
       "id": "mobiliar-a562062aab67",
@@ -3366,12 +3390,12 @@
     },
     {
       "id": "mobiliar-d8b9e0071da6",
-      "slug": "jurist-rechtsanwalt-arbeitsrecht-w-m-d-mobiliar-ch",
+      "slug": "avvocato-avvocato-del-lavoro-m-f-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "jurist-rechtsanwalt-arbeitsrecht-w-m-d-mobiliar-ch",
-        "it": "jurist-rechtsanwalt-arbeitsrecht-w-m-d-mobiliar-ch",
-        "en": "jurist-rechtsanwalt-arbeitsrecht-w-m-d-mobiliar-ch",
-        "fr": "jurist-rechtsanwalt-arbeitsrecht-w-m-d-mobiliar-ch"
+        "it": "avvocato-avvocato-del-lavoro-m-f-d-die-mobiliar-bern",
+        "en": "lawyer-labour-lawyer-m-f-d-die-mobiliar-bern",
+        "fr": "avocat-avocat-du-travail-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -3448,7 +3472,21 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:54:50.278Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "jurist-rechtsanwalt-arbeitsrecht-w-m-d-mobiliar-ch"
+        ],
+        "en": [
+          "jurist-rechtsanwalt-arbeitsrecht-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
+          "jurist-rechtsanwalt-arbeitsrecht-w-m-d-mobiliar-ch"
+        ]
+      },
+      "previousSlugs": [
+        "jurist-rechtsanwalt-arbeitsrecht-w-m-d-mobiliar-ch"
+      ]
     },
     {
       "id": "mobiliar-d400811338c5",

@@ -14764,8 +14764,8 @@
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-fur-abendeinsatze-bis-60-senevita-bs-bl-basel",
         "it": "pflegehelfer-in-srk-per-abendeinsatze-bis-60-senevita-bs-bl-basel",
-        "en": "pflegehelfer-in-srk-fur-abendeinsatze-bis-60-senevita-bs-bl-basel",
-        "fr": "pflegehelfer-in-srk-fur-abendeinsatze-bis-60-senevita-bs-bl-basel"
+        "en": "srk-care-assistant-for-evening-shifts-up-to-60-senevita-bs-bl-basel",
+        "fr": "auxiliaire-de-soins-srk-pour-des-missions-en-soiree-jusqu-a-60-senevita-bs-bl-basel"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -14813,6 +14813,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegehelfer-in-srk-fur-abendeinsatze-bis-60-senevita-bs-bl-basel"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-fur-abendeinsatze-bis-60-senevita-bs-bl-basel"
+        ],
+        "fr": [
           "pflegehelfer-in-srk-fur-abendeinsatze-bis-60-senevita-bs-bl-basel"
         ]
       },
@@ -17483,12 +17489,12 @@
     },
     {
       "id": "senevita-d76d7d604422",
-      "slug": "wohnbereichsleitung-80-100-senevita-tg-islikon",
+      "slug": "linea-di-soggiorno-80-100-senevita-tg-islikon",
       "slugByLocale": {
         "de": "wohnbereichsleitung-80-100-senevita-tg-islikon",
-        "it": "wohnbereichsleitung-80-100-senevita-tg-islikon",
-        "en": "wohnbereichsleitung-80-100-senevita-tg-islikon",
-        "fr": "wohnbereichsleitung-80-100-senevita-tg-islikon"
+        "it": "linea-di-soggiorno-80-100-senevita-tg-islikon",
+        "en": "living-area-line-80-100-senevita-tg-islikon",
+        "fr": "ligne-de-surface-habitable-80-100-senevita-tg-islikon"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -17550,7 +17556,21 @@
       "streetAddress": "TG Islikon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:57:54.088Z"
+      "firstSeenAt": "2026-12-02T14:57:54.088Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wohnbereichsleitung-80-100-senevita-tg-islikon"
+        ],
+        "en": [
+          "wohnbereichsleitung-80-100-senevita-tg-islikon"
+        ],
+        "fr": [
+          "wohnbereichsleitung-80-100-senevita-tg-islikon"
+        ]
+      },
+      "previousSlugs": [
+        "wohnbereichsleitung-80-100-senevita-tg-islikon"
+      ]
     },
     {
       "id": "senevita-023b4b859885",

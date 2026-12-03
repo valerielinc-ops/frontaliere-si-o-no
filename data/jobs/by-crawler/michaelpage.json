@@ -1176,12 +1176,12 @@
     },
     {
       "id": "michaelpage-ea826aa9065e",
-      "slug": "directeur-general-du-signal-de-bougy-h-f-michael-page-vaud-switzerland-ea826aa9",
+      "slug": "direttore-generale-del-segnale-di-bougy-m-f-michael-page-vaud-switzerland-ea826aa9",
       "slugByLocale": {
         "fr": "directeur-general-du-signal-de-bougy-h-f-michael-page-vaud-switzerland-ea826aa9",
-        "it": "directeur-general-du-signal-de-bougy-h-f-michael-page-vaud-switzerland-ea826aa9",
+        "it": "direttore-generale-del-segnale-di-bougy-m-f-michael-page-vaud-switzerland-ea826aa9",
         "en": "directeur-general-du-signal-de-bougy-h-f-michael-page-vaud-switzerland-ea826aa9",
-        "de": "directeur-general-du-signal-de-bougy-h-f-michael-page-vaud-switzerland-ea826aa9"
+        "de": "generaldirektor-des-signal-of-bougy-m-w-michael-page-vaud-switzerland-ea826aa9"
       },
       "slugDisambiguator": "ea826aa9",
       "company": "Michael Page",
@@ -1244,16 +1244,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:34:22.566Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:34:22.566Z"
+      "firstSeenAt": "2026-12-02T15:34:22.566Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "directeur-general-du-signal-de-bougy-h-f-michael-page-vaud-switzerland-ea826aa9"
+        ],
+        "de": [
+          "directeur-general-du-signal-de-bougy-h-f-michael-page-vaud-switzerland-ea826aa9"
+        ]
+      },
+      "previousSlugs": [
+        "directeur-general-du-signal-de-bougy-h-f-michael-page-vaud-switzerland-ea826aa9"
+      ]
     },
     {
       "id": "michaelpage-084ec4c514d6",
-      "slug": "chief-hospitality-private-estate-officer-michael-page-geneva-switzerland-084ec4c5",
+      "slug": "responsabile-dell-ospitalita-e-delle-proprieta-private-michael-page-geneva-switzerland-084ec4c5",
       "slugByLocale": {
         "en": "chief-hospitality-private-estate-officer-michael-page-geneva-switzerland-084ec4c5",
-        "it": "chief-hospitality-private-estate-officer-michael-page-geneva-switzerland-084ec4c5",
-        "de": "chief-hospitality-private-estate-officer-michael-page-geneva-switzerland-084ec4c5",
-        "fr": "chief-hospitality-private-estate-officer-michael-page-geneva-switzerland-084ec4c5"
+        "it": "responsabile-dell-ospitalita-e-delle-proprieta-private-michael-page-geneva-switzerland-084ec4c5",
+        "de": "leiter-der-hotellerie-und-des-privatbesitzes-michael-page-geneva-switzerland-084ec4c5",
+        "fr": "chef-de-l-accueil-et-de-la-propriete-privee-michael-page-geneva-switzerland-084ec4c5"
       },
       "slugDisambiguator": "084ec4c5",
       "company": "Michael Page",
@@ -1316,7 +1327,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:34:22.564Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:34:22.564Z"
+      "firstSeenAt": "2026-12-02T15:34:22.564Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chief-hospitality-private-estate-officer-michael-page-geneva-switzerland-084ec4c5"
+        ],
+        "de": [
+          "chief-hospitality-private-estate-officer-michael-page-geneva-switzerland-084ec4c5"
+        ],
+        "fr": [
+          "chief-hospitality-private-estate-officer-michael-page-geneva-switzerland-084ec4c5"
+        ]
+      },
+      "previousSlugs": [
+        "chief-hospitality-private-estate-officer-michael-page-geneva-switzerland-084ec4c5"
+      ]
     },
     {
       "id": "michaelpage-a4c0a57b483f",

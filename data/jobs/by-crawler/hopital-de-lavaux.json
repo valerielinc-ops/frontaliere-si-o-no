@@ -683,12 +683,12 @@
     },
     {
       "id": "hopital-de-lavaux-ae409e3fc146",
-      "slug": "dieteticien-ne-a-50-hopital-de-lavaux-bourg-en-lavaux",
+      "slug": "50-di-eticista-hopital-de-lavaux-bourg-en-lavaux",
       "slugByLocale": {
         "fr": "dieteticien-ne-a-50-hopital-de-lavaux-bourg-en-lavaux",
-        "it": "dieteticien-ne-a-50-hopital-de-lavaux-bourg-en-lavaux",
-        "en": "dieteticien-ne-a-50-hopital-de-lavaux-bourg-en-lavaux",
-        "de": "dieteticien-ne-a-50-hopital-de-lavaux-bourg-en-lavaux"
+        "it": "50-di-eticista-hopital-de-lavaux-bourg-en-lavaux",
+        "en": "50-dietician-hopital-de-lavaux-bourg-en-lavaux",
+        "de": "50-diatassistent-hopital-de-lavaux-bourg-en-lavaux"
       },
       "company": "Hôpital de Lavaux",
       "companyKey": "hopital-de-lavaux",
@@ -751,7 +751,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:02:12.805Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:02:12.805Z"
+      "firstSeenAt": "2026-12-02T15:02:12.805Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dieteticien-ne-a-50-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "en": [
+          "dieteticien-ne-a-50-hopital-de-lavaux-bourg-en-lavaux"
+        ],
+        "de": [
+          "dieteticien-ne-a-50-hopital-de-lavaux-bourg-en-lavaux"
+        ]
+      },
+      "previousSlugs": [
+        "dieteticien-ne-a-50-hopital-de-lavaux-bourg-en-lavaux"
+      ]
     }
   ]
 }

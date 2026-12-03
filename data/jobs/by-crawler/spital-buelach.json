@@ -3826,12 +3826,12 @@
     },
     {
       "id": "spital-buelach-32cb898bebd5",
-      "slug": "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach",
+      "slug": "specialista-in-endoscopia-dipl-nursing-specialist-o-mpa-spital-bulach-bulach",
       "slugByLocale": {
         "de": "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach",
-        "it": "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach",
-        "en": "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach",
-        "fr": "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach"
+        "it": "specialista-in-endoscopia-dipl-nursing-specialist-o-mpa-spital-bulach-bulach",
+        "en": "specialist-endoscopy-dipl-nurse-or-mpa-spital-bulach-bulach",
+        "fr": "endoscopie-specialisee-infirmiere-diplomee-ou-mpa-spital-bulach-bulach"
       },
       "company": "Spital Bülach",
       "companyKey": "spital-buelach",
@@ -3879,11 +3879,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach",
+          "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach"
+        ],
+        "en": [
+          "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach"
+        ],
+        "fr": [
           "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach"
         ]
       },
       "previousSlugs": [
-        "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach"
+        "fachperson-endoskopie-dipl-pflegefachperson-oder-mpa-spital-buelach-bulach",
+        "fachperson-endoskopie-dipl-pflegefachperson-o-mpa-spital-bulach"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

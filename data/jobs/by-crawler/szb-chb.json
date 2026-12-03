@@ -5864,8 +5864,8 @@
       "slugByLocale": {
         "de": "toa-technische-r-operationsassistent-in-oder-iddo-instrumentierende-pflegefachperson-40-50",
         "it": "toa-technische-r-operationsassistent-in-o-iddo-instrumentierende-pflegefachperson-40-50-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
-        "en": "toa-technische-r-operationsassistent-in-oder-iddo-instrumentierende-pflegefachperson-40-50",
-        "fr": "toa-technische-r-operationsassistent-in-oder-iddo-instrumentierende-pflegefachperson-40-50"
+        "en": "toa-surgical-technologist-or-iddo-scrub-nurse-40-50-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+        "fr": "toa-assistant-e-technique-operatoire-ou-iddo-infirmier-ere-diplome-e-instrumentiste-40-50-spitalzentrum-biel-centre"
       },
       "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
       "companyKey": "szb-chb",
@@ -5913,6 +5913,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "toa-technische-r-operationsassistent-in-oder-iddo-instrumentierende-pflegefachperson-40-50"
+        ],
+        "en": [
+          "toa-technische-r-operationsassistent-in-oder-iddo-instrumentierende-pflegefachperson-40-50"
+        ],
+        "fr": [
           "toa-technische-r-operationsassistent-in-oder-iddo-instrumentierende-pflegefachperson-40-50"
         ]
       },

@@ -418,12 +418,12 @@
     },
     {
       "id": "benu-131319b0b7e1",
-      "slug": "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch",
+      "slug": "assistente-farmaceutico-m-f-80-100-benu-murten-benu-murten-fribourg",
       "slugByLocale": {
         "de": "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch",
-        "it": "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch",
-        "en": "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch",
-        "fr": "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch"
+        "it": "assistente-farmaceutico-m-f-80-100-benu-murten-benu-murten-fribourg",
+        "en": "pharmaceutical-assistant-m-f-80-100-benu-murten-benu-murten-fribourg",
+        "fr": "assistant-pharmaceutique-h-f-80-100-benu-murten-benu-murten-fribourg"
       },
       "company": "benu",
       "companyKey": "benu",
@@ -485,16 +485,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:01:38.578Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:38.578Z"
+      "firstSeenAt": "2026-12-02T15:01:38.578Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch"
+        ],
+        "en": [
+          "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch"
+        ],
+        "fr": [
+          "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch"
+        ]
+      },
+      "previousSlugs": [
+        "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch"
+      ]
     },
     {
       "id": "benu-20bc680b75e1",
-      "slug": "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch",
+      "slug": "impiegato-a-contabilita-fornitori-m-f-80-benu-koniz-berne",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch",
-        "it": "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch",
-        "en": "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch",
-        "fr": "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch"
+        "it": "impiegato-a-contabilita-fornitori-m-f-80-benu-koniz-berne",
+        "en": "accounts-payable-clerk-m-f-80-benu-koniz-berne",
+        "fr": "gestionnaire-des-comptes-fournisseurs-h-f-80-benu-koniz-berne"
       },
       "company": "benu",
       "companyKey": "benu",
@@ -556,7 +570,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-01T15:01:38.575Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:38.575Z"
+      "firstSeenAt": "2026-12-02T15:01:38.575Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch"
+      ]
     }
   ]
 }

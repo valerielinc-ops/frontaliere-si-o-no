@@ -189,12 +189,12 @@
     },
     {
       "id": "marriott-2716347a33c9",
-      "slug": "sales-manager-senior-marriott-geneva",
+      "slug": "responsabile-vendite-senior-marriott-international-geneva",
       "slugByLocale": {
         "en": "sales-manager-senior-marriott-geneva",
-        "it": "sales-manager-senior-marriott-geneva",
-        "de": "sales-manager-senior-marriott-geneva",
-        "fr": "sales-manager-senior-marriott-geneva"
+        "it": "responsabile-vendite-senior-marriott-international-geneva",
+        "de": "vertriebsleiter-senior-marriott-international-geneva",
+        "fr": "directeur-des-ventes-marriott-international-geneva"
       },
       "company": "Marriott International",
       "companyKey": "marriott",
@@ -265,7 +265,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:34:21.333Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:34:21.333Z"
+      "firstSeenAt": "2026-12-02T15:34:21.333Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-manager-senior-marriott-geneva"
+        ],
+        "de": [
+          "sales-manager-senior-marriott-geneva"
+        ],
+        "fr": [
+          "sales-manager-senior-marriott-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "sales-manager-senior-marriott-geneva"
+      ]
     },
     {
       "id": "marriott-0a1549786a1b",
@@ -553,7 +567,7 @@
         "en": "commis-de-salle-marriott-geneva",
         "it": "commis-di-sala-marriott-international-geneva",
         "de": "servicekraft-marriott-international-geneva",
-        "fr": "commis-de-salle-marriott-geneva"
+        "fr": "commission-de-salle-marriott-international-geneva"
       },
       "company": "Marriott International",
       "companyKey": "marriott",
@@ -630,6 +644,9 @@
           "commis-de-salle-marriott-geneva"
         ],
         "de": [
+          "commis-de-salle-marriott-geneva"
+        ],
+        "fr": [
           "commis-de-salle-marriott-geneva"
         ]
       },
@@ -720,12 +737,12 @@
     },
     {
       "id": "marriott-bedb4758ae39",
-      "slug": "barman-maid-marriott-geneva",
+      "slug": "barista-cameriera-marriott-international-geneva",
       "slugByLocale": {
         "en": "barman-maid-marriott-geneva",
-        "it": "barman-maid-marriott-geneva",
-        "de": "barman-maid-marriott-geneva",
-        "fr": "barman-maid-marriott-geneva"
+        "it": "barista-cameriera-marriott-international-geneva",
+        "de": "barmann-dienstmadchen-marriott-international-geneva",
+        "fr": "barman-madame-marriott-international-geneva"
       },
       "company": "Marriott International",
       "companyKey": "marriott",
@@ -796,7 +813,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:34:21.321Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:34:21.321Z"
+      "firstSeenAt": "2026-12-02T15:34:21.321Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "barman-maid-marriott-geneva"
+        ],
+        "de": [
+          "barman-maid-marriott-geneva"
+        ],
+        "fr": [
+          "barman-maid-marriott-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "barman-maid-marriott-geneva"
+      ]
     },
     {
       "id": "marriott-b2ed74739a7d",

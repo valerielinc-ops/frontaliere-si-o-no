@@ -6579,10 +6579,10 @@
     },
     {
       "id": "epfl-ec1112aaee33",
-      "slug": "assistant-e-administratif-ve-epfl-sion",
+      "slug": "assistente-amministrativo-ve-epfl-sion",
       "slugByLocale": {
         "fr": "assistant-e-administratif-ve-epfl-sion",
-        "it": "assistant-e-administratif-ve-epfl-sion",
+        "it": "assistente-amministrativo-ve-epfl-sion",
         "en": "assistant-e-administratif-ve-epfl-sion",
         "de": "assistant-e-administratif-ve-epfl-sion"
       },
@@ -6649,16 +6649,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:58:13.793Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:13.793Z"
+      "firstSeenAt": "2026-12-02T14:58:13.793Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-administratif-ve-epfl-sion"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-e-administratif-ve-epfl-sion"
+      ]
     },
     {
       "id": "epfl-b3b2cef439ba",
-      "slug": "partenaire-experience-employe-e-epfl-lausanne",
+      "slug": "esperienza-partner-dipendenti-epfl-lausanne",
       "slugByLocale": {
         "fr": "partenaire-experience-employe-e-epfl-lausanne",
-        "it": "partenaire-experience-employe-e-epfl-lausanne",
-        "en": "partenaire-experience-employe-e-epfl-lausanne",
-        "de": "partenaire-experience-employe-e-epfl-lausanne"
+        "it": "esperienza-partner-dipendenti-epfl-lausanne",
+        "en": "partner-experience-employee-epfl-lausanne",
+        "de": "partner-experience-mitarbeiter-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6723,16 +6731,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:58:13.219Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:13.219Z"
+      "firstSeenAt": "2026-12-02T14:58:13.219Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "partenaire-experience-employe-e-epfl-lausanne"
+        ],
+        "en": [
+          "partenaire-experience-employe-e-epfl-lausanne"
+        ],
+        "de": [
+          "partenaire-experience-employe-e-epfl-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "partenaire-experience-employe-e-epfl-lausanne"
+      ]
     },
     {
       "id": "epfl-2701a0b434d3",
-      "slug": "charge-e-de-communication-epfl-neuro-institute-epfl-geneve",
+      "slug": "responsabile-delle-comunicazioni-epfl-neuro-institute-epfl-geneve",
       "slugByLocale": {
         "fr": "charge-e-de-communication-epfl-neuro-institute-epfl-geneve",
-        "it": "charge-e-de-communication-epfl-neuro-institute-epfl-geneve",
-        "en": "charge-e-de-communication-epfl-neuro-institute-epfl-geneve",
-        "de": "charge-e-de-communication-epfl-neuro-institute-epfl-geneve"
+        "it": "responsabile-delle-comunicazioni-epfl-neuro-institute-epfl-geneve",
+        "en": "communications-officer-epfl-neuro-institute-epfl-geneve",
+        "de": "kommunikationsbeauftragte-epfl-neuro-institute-epfl-geneve"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6797,16 +6819,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:58:12.648Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:12.648Z"
+      "firstSeenAt": "2026-12-02T14:58:12.648Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-e-de-communication-epfl-neuro-institute-epfl-geneve"
+        ],
+        "en": [
+          "charge-e-de-communication-epfl-neuro-institute-epfl-geneve"
+        ],
+        "de": [
+          "charge-e-de-communication-epfl-neuro-institute-epfl-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "charge-e-de-communication-epfl-neuro-institute-epfl-geneve"
+      ]
     },
     {
       "id": "epfl-412ba8ba72cc",
-      "slug": "partenaire-experience-employe-e-pole-doctorant-es-epfl-lausanne",
+      "slug": "partner-experience-dipendente-laurea-in-dottorato-epfl-lausanne",
       "slugByLocale": {
         "fr": "partenaire-experience-employe-e-pole-doctorant-es-epfl-lausanne",
-        "it": "partenaire-experience-employe-e-pole-doctorant-es-epfl-lausanne",
-        "en": "partenaire-experience-employe-e-pole-doctorant-es-epfl-lausanne",
-        "de": "partenaire-experience-employe-e-pole-doctorant-es-epfl-lausanne"
+        "it": "partner-experience-dipendente-laurea-in-dottorato-epfl-lausanne",
+        "en": "partner-experience-employee-doctoral-degree-epfl-lausanne",
+        "de": "partner-experience-mitarbeiter-doktortitel-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6871,7 +6907,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:58:12.064Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:12.064Z"
+      "firstSeenAt": "2026-12-02T14:58:12.064Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "partenaire-experience-employe-e-pole-doctorant-es-epfl-lausanne"
+        ],
+        "en": [
+          "partenaire-experience-employe-e-pole-doctorant-es-epfl-lausanne"
+        ],
+        "de": [
+          "partenaire-experience-employe-e-pole-doctorant-es-epfl-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "partenaire-experience-employe-e-pole-doctorant-es-epfl-lausanne"
+      ]
     },
     {
       "id": "epfl-e56f03f7c46f",

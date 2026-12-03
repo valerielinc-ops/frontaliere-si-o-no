@@ -2965,12 +2965,12 @@
     },
     {
       "id": "sika-d448336b65e2",
-      "slug": "business-it-supporter-inkl-vip-support-w-m-d-sika-ch",
+      "slug": "supporto-it-aziendale-incl-supporto-vip-m-f-d-sika-baar-canton-of-zug",
       "slugByLocale": {
         "de": "business-it-supporter-inkl-vip-support-w-m-d-sika-ch",
-        "it": "business-it-supporter-inkl-vip-support-w-m-d-sika-ch",
+        "it": "supporto-it-aziendale-incl-supporto-vip-m-f-d-sika-baar-canton-of-zug",
         "en": "business-it-supporter-inkl-vip-support-w-m-d-sika-ch",
-        "fr": "business-it-supporter-inkl-vip-support-w-m-d-sika-ch"
+        "fr": "support-informatique-d-affaires-y-compris-le-support-vip-h-f-d-sika-baar-canton-of-zug"
       },
       "company": "Sika",
       "companyKey": "sika",
@@ -3046,16 +3046,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-26T14:55:16.120Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:16.120Z"
+      "firstSeenAt": "2026-12-02T14:55:16.120Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-it-supporter-inkl-vip-support-w-m-d-sika-ch"
+        ],
+        "fr": [
+          "business-it-supporter-inkl-vip-support-w-m-d-sika-ch"
+        ]
+      },
+      "previousSlugs": [
+        "business-it-supporter-inkl-vip-support-w-m-d-sika-ch"
+      ]
     },
     {
       "id": "sika-035063b9e246",
-      "slug": "verkaufsleiter-roofing-m-w-d-region-ost-sika-ch",
+      "slug": "responsabile-vendite-roofing-m-f-d-east-region-sika-schlieren-zurich",
       "slugByLocale": {
         "de": "verkaufsleiter-roofing-m-w-d-region-ost-sika-ch",
-        "it": "verkaufsleiter-roofing-m-w-d-region-ost-sika-ch",
-        "en": "verkaufsleiter-roofing-m-w-d-region-ost-sika-ch",
-        "fr": "verkaufsleiter-roofing-m-w-d-region-ost-sika-ch"
+        "it": "responsabile-vendite-roofing-m-f-d-east-region-sika-schlieren-zurich",
+        "en": "sales-manager-roofing-m-f-d-east-region-sika-schlieren-zurich",
+        "fr": "directeur-des-ventes-toiture-h-f-d-region-est-sika-schlieren-zurich"
       },
       "company": "Sika",
       "companyKey": "sika",
@@ -3117,7 +3128,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T14:55:14.288Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:14.288Z"
+      "firstSeenAt": "2026-12-02T14:55:14.288Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsleiter-roofing-m-w-d-region-ost-sika-ch"
+        ],
+        "en": [
+          "verkaufsleiter-roofing-m-w-d-region-ost-sika-ch"
+        ],
+        "fr": [
+          "verkaufsleiter-roofing-m-w-d-region-ost-sika-ch"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsleiter-roofing-m-w-d-region-ost-sika-ch"
+      ]
     },
     {
       "id": "sika-e25cd1e297d6",

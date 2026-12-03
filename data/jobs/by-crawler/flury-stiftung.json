@@ -737,12 +737,12 @@
     },
     {
       "id": "flury-stiftung-27f6ec6c7c61",
-      "slug": "assistenzperson-pflege-srk-50-100-altersheim-jenaz-flury-stiftung-ch",
+      "slug": "assistant-care-srk-50-100-casa-di-riposo-jenaz-flury-stiftung-jenaz",
       "slugByLocale": {
         "de": "assistenzperson-pflege-srk-50-100-altersheim-jenaz-flury-stiftung-ch",
-        "it": "assistenzperson-pflege-srk-50-100-altersheim-jenaz-flury-stiftung-ch",
-        "en": "assistenzperson-pflege-srk-50-100-altersheim-jenaz-flury-stiftung-ch",
-        "fr": "assistenzperson-pflege-srk-50-100-altersheim-jenaz-flury-stiftung-ch"
+        "it": "assistant-care-srk-50-100-casa-di-riposo-jenaz-flury-stiftung-jenaz",
+        "en": "assistant-care-srk-50-100-retirement-home-jenaz-flury-stiftung-jenaz",
+        "fr": "soins-auxiliaires-srk-50-100-maison-de-retraite-jenaz-flury-stiftung-jenaz"
       },
       "company": "Flury Stiftung",
       "companyKey": "flury-stiftung",
@@ -807,7 +807,21 @@
       "streetAddress": "Jenaz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:34:55.314Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzperson-pflege-srk-50-100-altersheim-jenaz-flury-stiftung-ch"
+        ],
+        "en": [
+          "assistenzperson-pflege-srk-50-100-altersheim-jenaz-flury-stiftung-ch"
+        ],
+        "fr": [
+          "assistenzperson-pflege-srk-50-100-altersheim-jenaz-flury-stiftung-ch"
+        ]
+      },
+      "previousSlugs": [
+        "assistenzperson-pflege-srk-50-100-altersheim-jenaz-flury-stiftung-ch"
+      ]
     },
     {
       "id": "flury-stiftung-1fcbb4730196",

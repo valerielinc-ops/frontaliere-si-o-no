@@ -2491,12 +2491,12 @@
     },
     {
       "id": "etat-de-vaud-6185",
-      "slug": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-morges",
+      "slug": "collaboratore-di-un-ufficio-per-l-accusa-etat-de-vaud-administration-cantonale-vaudoise-morges",
       "slugByLocale": {
         "fr": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-morges",
-        "it": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-morges",
-        "en": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-morges",
-        "de": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-morges"
+        "it": "collaboratore-di-un-ufficio-per-l-accusa-etat-de-vaud-administration-cantonale-vaudoise-morges",
+        "en": "collaborator-of-a-prosecution-office-etat-de-vaud-administration-cantonale-vaudoise-morges",
+        "de": "mitarbeiter-einer-staatsanwaltschaft-etat-de-vaud-administration-cantonale-vaudoise-morges"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -2558,15 +2558,29 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T15:12:47.138Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:12:47.138Z"
+      "firstSeenAt": "2026-12-02T15:12:47.138Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-morges"
+        ],
+        "en": [
+          "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-morges"
+        ],
+        "de": [
+          "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-morges"
+        ]
+      },
+      "previousSlugs": [
+        "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-morges"
+      ]
     },
     {
       "id": "etat-de-vaud-6156",
-      "slug": "assistant-e-en-gestion-comptable-domaine-judiciaire-etat-de-vaud-nyon",
+      "slug": "assistente-nella-gestione-contabile-giustizia-etat-de-vaud-administration-cantonale-vaudoise-nyon",
       "slugByLocale": {
         "fr": "assistant-e-en-gestion-comptable-domaine-judiciaire-etat-de-vaud-nyon",
-        "it": "assistant-e-en-gestion-comptable-domaine-judiciaire-etat-de-vaud-nyon",
-        "en": "assistant-e-en-gestion-comptable-domaine-judiciaire-etat-de-vaud-nyon",
+        "it": "assistente-nella-gestione-contabile-giustizia-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "en": "assistant-in-accounting-management-judicial-etat-de-vaud-administration-cantonale-vaudoise-nyon",
         "de": "assistant-e-en-gestion-comptable-domaine-judiciaire-etat-de-vaud-nyon"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
@@ -2629,16 +2643,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T15:12:46.693Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:12:46.693Z"
+      "firstSeenAt": "2026-12-02T15:12:46.693Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-en-gestion-comptable-domaine-judiciaire-etat-de-vaud-nyon"
+        ],
+        "en": [
+          "assistant-e-en-gestion-comptable-domaine-judiciaire-etat-de-vaud-nyon"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-e-en-gestion-comptable-domaine-judiciaire-etat-de-vaud-nyon"
+      ]
     },
     {
       "id": "etat-de-vaud-6230",
-      "slug": "charge-e-de-projet-communication-et-accompagnement-du-changement-etat-de-vaud-renens-vd",
+      "slug": "project-manager-supporto-comunicazione-e-cambiamento-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
       "slugByLocale": {
         "fr": "charge-e-de-projet-communication-et-accompagnement-du-changement-etat-de-vaud-renens-vd",
-        "it": "charge-e-de-projet-communication-et-accompagnement-du-changement-etat-de-vaud-renens-vd",
-        "en": "charge-e-de-projet-communication-et-accompagnement-du-changement-etat-de-vaud-renens-vd",
-        "de": "charge-e-de-projet-communication-et-accompagnement-du-changement-etat-de-vaud-renens-vd"
+        "it": "project-manager-supporto-comunicazione-e-cambiamento-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+        "en": "project-manager-communication-and-change-support-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+        "de": "projektmanager-kommunikation-und-change-support-etat-de-vaud-administration-cantonale-vaudoise-renens-vd"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -2700,16 +2725,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T15:12:46.249Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:12:46.249Z"
+      "firstSeenAt": "2026-12-02T15:12:46.249Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-e-de-projet-communication-et-accompagnement-du-changement-etat-de-vaud-renens-vd"
+        ],
+        "en": [
+          "charge-e-de-projet-communication-et-accompagnement-du-changement-etat-de-vaud-renens-vd"
+        ],
+        "de": [
+          "charge-e-de-projet-communication-et-accompagnement-du-changement-etat-de-vaud-renens-vd"
+        ]
+      },
+      "previousSlugs": [
+        "charge-e-de-projet-communication-et-accompagnement-du-changement-etat-de-vaud-renens-vd"
+      ]
     },
     {
       "id": "etat-de-vaud-6231",
-      "slug": "chef-fe-de-projet-organisation-et-transformation-numerique-etat-de-vaud-renens-vd",
+      "slug": "project-manager-organizzazione-e-trasformazione-digitale-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
       "slugByLocale": {
         "fr": "chef-fe-de-projet-organisation-et-transformation-numerique-etat-de-vaud-renens-vd",
-        "it": "chef-fe-de-projet-organisation-et-transformation-numerique-etat-de-vaud-renens-vd",
-        "en": "chef-fe-de-projet-organisation-et-transformation-numerique-etat-de-vaud-renens-vd",
-        "de": "chef-fe-de-projet-organisation-et-transformation-numerique-etat-de-vaud-renens-vd"
+        "it": "project-manager-organizzazione-e-trasformazione-digitale-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+        "en": "project-manager-organization-and-digital-transformation-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+        "de": "projektleiter-organisation-und-digitale-transformation-etat-de-vaud-administration-cantonale-vaudoise-renens-vd"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -2771,7 +2810,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T15:12:45.812Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:12:45.812Z"
+      "firstSeenAt": "2026-12-02T15:12:45.812Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-organisation-et-transformation-numerique-etat-de-vaud-renens-vd"
+        ],
+        "en": [
+          "chef-fe-de-projet-organisation-et-transformation-numerique-etat-de-vaud-renens-vd"
+        ],
+        "de": [
+          "chef-fe-de-projet-organisation-et-transformation-numerique-etat-de-vaud-renens-vd"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-projet-organisation-et-transformation-numerique-etat-de-vaud-renens-vd"
+      ]
     },
     {
       "id": "etat-de-vaud-6236",
@@ -2864,8 +2917,8 @@
       "slugByLocale": {
         "fr": "gestionnaire-de-dossiers-chambre-famille-etat-de-vaud-vevey",
         "it": "gestionnaire-de-dossiers-chambre-famille-etat-de-vaud-administration-cantonale-vaudoise-vevey",
-        "en": "gestionnaire-de-dossiers-chambre-famille-etat-de-vaud-vevey",
-        "de": "gestionnaire-de-dossiers-chambre-famille-etat-de-vaud-vevey"
+        "en": "file-manager-family-room-etat-de-vaud-administration-cantonale-vaudoise-vevey",
+        "de": "file-manager-familienzimmer-etat-de-vaud-administration-cantonale-vaudoise-vevey"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -2914,6 +2967,12 @@
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-dossiers-chambre-famille-etat-de-vaud-vevey"
+        ],
+        "en": [
+          "gestionnaire-de-dossiers-chambre-famille-etat-de-vaud-vevey"
+        ],
+        "de": [
+          "gestionnaire-de-dossiers-chambre-famille-etat-de-vaud-vevey"
         ]
       },
       "previousSlugs": [
@@ -2939,12 +2998,12 @@
     },
     {
       "id": "etat-de-vaud-6232",
-      "slug": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-renens-vd",
+      "slug": "collaboratore-di-un-ufficio-per-l-accusa-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
       "slugByLocale": {
         "fr": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-renens-vd",
-        "it": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-renens-vd",
-        "en": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-renens-vd",
-        "de": "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-renens-vd"
+        "it": "collaboratore-di-un-ufficio-per-l-accusa-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+        "en": "collaborator-of-a-prosecution-office-etat-de-vaud-administration-cantonale-vaudoise-renens-vd",
+        "de": "mitarbeiter-einer-staatsanwaltschaft-etat-de-vaud-administration-cantonale-vaudoise-renens-vd"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3006,7 +3065,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:12:44.473Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:12:44.473Z"
+      "firstSeenAt": "2026-12-02T15:12:44.473Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-renens-vd"
+        ],
+        "en": [
+          "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-renens-vd"
+        ],
+        "de": [
+          "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-renens-vd"
+        ]
+      },
+      "previousSlugs": [
+        "collaborateur-trice-d-un-office-des-poursuites-etat-de-vaud-renens-vd"
+      ]
     },
     {
       "id": "etat-de-vaud-6063",

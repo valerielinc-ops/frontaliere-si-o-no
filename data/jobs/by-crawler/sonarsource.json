@@ -639,12 +639,12 @@
     },
     {
       "id": "sonarsource-4edbeba0959e",
-      "slug": "sr-information-security-governance-manager-sonarsource-ch",
+      "slug": "sr-gestione-della-governance-della-sicurezza-delle-informazioni-sonarsource-sonar-geneva",
       "slugByLocale": {
         "en": "sr-information-security-governance-manager-sonarsource-ch",
-        "it": "sr-information-security-governance-manager-sonarsource-ch",
-        "de": "sr-information-security-governance-manager-sonarsource-ch",
-        "fr": "sr-information-security-governance-manager-sonarsource-ch"
+        "it": "sr-gestione-della-governance-della-sicurezza-delle-informazioni-sonarsource-sonar-geneva",
+        "de": "senior-manager-fur-informationssicherheits-governance-sonarsource-sonar-geneva",
+        "fr": "directeur-de-la-gouvernance-de-la-securite-de-l-information-sonarsource-sonar-geneva"
       },
       "company": "SonarSource (Sonar)",
       "companyKey": "sonarsource",
@@ -706,7 +706,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:59:49.060Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:49.060Z"
+      "firstSeenAt": "2026-12-02T14:59:49.060Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sr-information-security-governance-manager-sonarsource-ch"
+        ],
+        "de": [
+          "sr-information-security-governance-manager-sonarsource-ch"
+        ],
+        "fr": [
+          "sr-information-security-governance-manager-sonarsource-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sr-information-security-governance-manager-sonarsource-ch"
+      ]
     },
     {
       "id": "sonarsource-f7791787b010",

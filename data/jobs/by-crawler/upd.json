@@ -9469,8 +9469,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-nachtwache-stationen-saxer-und-flugel-upd-bern",
         "it": "dipl-pflegefachperson-nachtwache-stationen-saxer-e-flugel-universitare-psychiatrische-dienste-bern-upd-bern",
-        "en": "dipl-pflegefachperson-nachtwache-stationen-saxer-und-flugel-upd-bern",
-        "fr": "dipl-pflegefachperson-nachtwache-stationen-saxer-und-flugel-upd-bern"
+        "en": "dipl-caregiver-night-watch-stations-saxer-and-wings-universitare-psychiatrische-dienste-bern-upd-bern",
+        "fr": "dipl-stations-de-veille-de-nuit-pour-aidants-saxer-et-wings-universitare-psychiatrische-dienste-bern-upd-bern"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -9520,6 +9520,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-nachtwache-stationen-saxer-und-flugel-upd-bern"
+        ],
+        "en": [
+          "dipl-pflegefachperson-nachtwache-stationen-saxer-und-flugel-upd-bern"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-nachtwache-stationen-saxer-und-flugel-upd-bern"
         ]
       },
       "previousSlugs": [
@@ -9549,8 +9555,8 @@
       "slugByLocale": {
         "de": "fachperson-gesundheit-als-dauernachtwache-station-pam-upd-munsingen",
         "it": "fachperson-gesundheit-come-dauernachtwache-station-pam-universitare-psychiatrische-dienste-bern-upd-munsingen",
-        "en": "fachperson-gesundheit-als-dauernachtwache-station-pam-upd-munsingen",
-        "fr": "fachperson-gesundheit-als-dauernachtwache-station-pam-upd-munsingen"
+        "en": "health-professional-as-permanent-night-watch-station-pam-universitare-psychiatrische-dienste-bern-upd-munsingen",
+        "fr": "professionnels-de-la-sante-comme-station-permanente-de-veille-nocturne-pam-universitare-psychiatrische-dienste-bern-upd"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -9599,6 +9605,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachperson-gesundheit-als-dauernachtwache-station-pam-upd-munsingen"
+        ],
+        "en": [
+          "fachperson-gesundheit-als-dauernachtwache-station-pam-upd-munsingen"
+        ],
+        "fr": [
+          "fachperson-gesundheit-als-dauernachtwache-station-pam-upd-munsingen"
         ]
       },
       "previousSlugs": [
@@ -9628,8 +9640,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-nachtdienst-demenz-und-delir-upd-munsingen",
         "it": "dipl-pflegefachperson-nachtdienst-demenz-e-delir-universitare-psychiatrische-dienste-bern-upd-munsingen",
-        "en": "dipl-pflegefachperson-nachtdienst-demenz-und-delir-upd-munsingen",
-        "fr": "dipl-pflegefachperson-nachtdienst-demenz-und-delir-upd-munsingen"
+        "en": "dipl-nurse-night-service-dementia-and-delirium-universitare-psychiatrische-dienste-bern-upd-munsingen",
+        "fr": "dipl-demence-et-delire-chez-les-infirmieres-de-nuit-universitare-psychiatrische-dienste-bern-upd-munsingen"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -9678,6 +9690,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-nachtdienst-demenz-und-delir-upd-munsingen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-nachtdienst-demenz-und-delir-upd-munsingen"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-nachtdienst-demenz-und-delir-upd-munsingen"
         ]
       },
       "previousSlugs": [
@@ -9707,8 +9725,8 @@
       "slugByLocale": {
         "de": "fachperson-gesundheit-nachtwache-station-demenz-und-delir-upd-munsingen",
         "it": "fachperson-gesundheit-nachtwache-station-demenz-e-delir-universitare-psychiatrische-dienste-bern-upd-munsingen",
-        "en": "fachperson-gesundheit-nachtwache-station-demenz-und-delir-upd-munsingen",
-        "fr": "fachperson-gesundheit-nachtwache-station-demenz-und-delir-upd-munsingen"
+        "en": "professional-health-night-watch-station-dementia-and-delirity-universitare-psychiatrische-dienste-bern-upd-munsingen",
+        "fr": "sante-professionnelle-station-de-veille-nocturne-demence-et-delirite-universitare-psychiatrische-dienste-bern-upd"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -9756,6 +9774,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-gesundheit-nachtwache-station-demenz-und-delir-upd-munsingen"
+        ],
+        "en": [
+          "fachperson-gesundheit-nachtwache-station-demenz-und-delir-upd-munsingen"
+        ],
+        "fr": [
           "fachperson-gesundheit-nachtwache-station-demenz-und-delir-upd-munsingen"
         ]
       },
@@ -9947,12 +9971,12 @@
     },
     {
       "id": "upd-b3277941278a",
-      "slug": "musiktherapeutin-musiktherapeut-upd-munsingen",
+      "slug": "terapista-musicale-terapista-musicale-universitare-psychiatrische-dienste-bern-upd-munsingen",
       "slugByLocale": {
         "de": "musiktherapeutin-musiktherapeut-upd-munsingen",
-        "it": "musiktherapeutin-musiktherapeut-upd-munsingen",
-        "en": "musiktherapeutin-musiktherapeut-upd-munsingen",
-        "fr": "musiktherapeutin-musiktherapeut-upd-munsingen"
+        "it": "terapista-musicale-terapista-musicale-universitare-psychiatrische-dienste-bern-upd-munsingen",
+        "en": "music-therapist-music-therapist-universitare-psychiatrische-dienste-bern-upd-munsingen",
+        "fr": "therapeute-de-musique-therapeute-de-musique-universitare-psychiatrische-dienste-bern-upd-munsingen"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -10014,7 +10038,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:55:32.277Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:32.277Z"
+      "firstSeenAt": "2026-12-02T14:55:32.277Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "musiktherapeutin-musiktherapeut-upd-munsingen"
+        ],
+        "en": [
+          "musiktherapeutin-musiktherapeut-upd-munsingen"
+        ],
+        "fr": [
+          "musiktherapeutin-musiktherapeut-upd-munsingen"
+        ]
+      },
+      "previousSlugs": [
+        "musiktherapeutin-musiktherapeut-upd-munsingen"
+      ]
     },
     {
       "id": "upd-1905a433b9c5",
@@ -10022,8 +10060,8 @@
       "slugByLocale": {
         "de": "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-sachbearbeiterin",
         "it": "medizinische-praxisassistentin-medizinischer-praxisassistent-o-sachbearbeiterin-sachbearbeiter-backoffice-universitare-psychiatrische-dienste-bern-upd-bern",
-        "en": "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-sachbearbeiterin",
-        "fr": "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-sachbearbeiterin"
+        "en": "medical-practice-assistant-medical-practice-assistant-or-clerk-clerk-backoffice-universitare-psychiatrische-dienste-bern",
+        "fr": "assistant-de-pratique-medicale-assistant-de-pratique-medicale-ou-commis-commis-backoffice-universitare-psychiatrische"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -10071,6 +10109,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-sachbearbeiterin"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-sachbearbeiterin"
+        ],
+        "fr": [
           "medizinische-praxisassistentin-medizinischer-praxisassistent-oder-sachbearbeiterin"
         ]
       },

@@ -5392,12 +5392,12 @@
     },
     {
       "id": "kanton-basel-landschaft-98610495de6b",
-      "slug": "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
+      "slug": "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
       "slugByLocale": {
         "de": "klassenlehrperson-kanton-basel-landschaft-arlesheim",
-        "it": "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
-        "en": "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
-        "fr": "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim"
+        "it": "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
+        "en": "class-instructor-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
+        "fr": "instructeur-de-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -5445,18 +5445,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2"
+          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2",
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim"
         ],
         "en": [
-          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx"
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx",
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim"
         ],
         "fr": [
-          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx"
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx",
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim"
         ]
       },
       "previousSlugs": [
         "klassenlehrperson-kanton-basel-landschaft-arlesheim-2",
-        "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx"
+        "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx",
+        "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -5482,8 +5486,8 @@
       "slugByLocale": {
         "de": "lehrperson-fur-physik-kanton-basel-landschaft-laufen",
         "it": "lehrperson-per-physik-kantonale-verwaltung-basel-landschaft-laufen",
-        "en": "lehrperson-fur-physik-kanton-basel-landschaft-laufen",
-        "fr": "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
+        "en": "physics-teacher-kantonale-verwaltung-basel-landschaft-laufen",
+        "fr": "professeur-de-physique-kantonale-verwaltung-basel-landschaft-laufen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -5532,6 +5536,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
+        ],
+        "en": [
+          "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
+        ],
+        "fr": [
           "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
         ]
       },
@@ -5644,12 +5654,12 @@
     },
     {
       "id": "kanton-basel-landschaft-705f0c828314",
-      "slug": "workplace-manager-kanton-basel-landschaft-liestal",
+      "slug": "responsabile-del-posto-di-lavoro-kantonale-verwaltung-basel-landschaft-liestal",
       "slugByLocale": {
         "de": "workplace-manager-kanton-basel-landschaft-liestal",
-        "it": "workplace-manager-kanton-basel-landschaft-liestal",
-        "en": "workplace-manager-kanton-basel-landschaft-liestal",
-        "fr": "workplace-manager-kanton-basel-landschaft-liestal"
+        "it": "responsabile-del-posto-di-lavoro-kantonale-verwaltung-basel-landschaft-liestal",
+        "en": "workplace-managers-kantonale-verwaltung-basel-landschaft-liestal",
+        "fr": "gestionnaire-du-lieu-de-travail-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -5711,16 +5721,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:55:23.060Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:23.060Z"
+      "firstSeenAt": "2026-12-02T14:55:23.060Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "workplace-manager-kanton-basel-landschaft-liestal"
+        ],
+        "en": [
+          "workplace-manager-kanton-basel-landschaft-liestal"
+        ],
+        "fr": [
+          "workplace-manager-kanton-basel-landschaft-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "workplace-manager-kanton-basel-landschaft-liestal"
+      ]
     },
     {
       "id": "kanton-basel-landschaft-e65c892679ef",
-      "slug": "mitarbeiterin-collaboratore-trice-baulicher-unterhalt-kantonale-verwaltung-basel-landschaft-sissach",
+      "slug": "addetta-addetto-alla-manutenzione-edile-kantonale-verwaltung-basel-landschaft-sissach",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-baulicher-unterhalt-kanton-basel-landschaft-sissach",
-        "it": "mitarbeiterin-collaboratore-trice-baulicher-unterhalt-kantonale-verwaltung-basel-landschaft-sissach",
-        "en": "mitarbeiterin-mitarbeiter-baulicher-unterhalt-kanton-basel-landschaft-sissach",
-        "fr": "mitarbeiterin-mitarbeiter-baulicher-unterhalt-kanton-basel-landschaft-sissach"
+        "it": "addetta-addetto-alla-manutenzione-edile-kantonale-verwaltung-basel-landschaft-sissach",
+        "en": "structural-maintenance-employee-kantonale-verwaltung-basel-landschaft-sissach",
+        "fr": "employe-d-entretien-structurel-kantonale-verwaltung-basel-landschaft-sissach"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -5768,11 +5792,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-baulicher-unterhalt-kanton-basel-landschaft-sissach",
+          "mitarbeiterin-collaboratore-trice-baulicher-unterhalt-kantonale-verwaltung-basel-landschaft-sissach"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-baulicher-unterhalt-kanton-basel-landschaft-sissach"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-baulicher-unterhalt-kanton-basel-landschaft-sissach"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-baulicher-unterhalt-kanton-basel-landschaft-sissach"
+        "mitarbeiterin-mitarbeiter-baulicher-unterhalt-kanton-basel-landschaft-sissach",
+        "mitarbeiterin-collaboratore-trice-baulicher-unterhalt-kantonale-verwaltung-basel-landschaft-sissach"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -5794,12 +5826,12 @@
     },
     {
       "id": "kanton-basel-landschaft-271b34ded225",
-      "slug": "schulleitung-kanton-basel-landschaft-lampenberg",
+      "slug": "gestione-della-scuola-kantonale-verwaltung-basel-landschaft-lampenberg",
       "slugByLocale": {
         "de": "schulleitung-kanton-basel-landschaft-lampenberg",
-        "it": "schulleitung-kanton-basel-landschaft-lampenberg",
-        "en": "schulleitung-kanton-basel-landschaft-lampenberg",
-        "fr": "schulleitung-kanton-basel-landschaft-lampenberg"
+        "it": "gestione-della-scuola-kantonale-verwaltung-basel-landschaft-lampenberg",
+        "en": "school-management-kantonale-verwaltung-basel-landschaft-lampenberg",
+        "fr": "gestion-des-ecoles-kantonale-verwaltung-basel-landschaft-lampenberg"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -5861,16 +5893,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:55:23.056Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:23.056Z"
+      "firstSeenAt": "2026-12-02T14:55:23.056Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schulleitung-kanton-basel-landschaft-lampenberg"
+        ],
+        "en": [
+          "schulleitung-kanton-basel-landschaft-lampenberg"
+        ],
+        "fr": [
+          "schulleitung-kanton-basel-landschaft-lampenberg"
+        ]
+      },
+      "previousSlugs": [
+        "schulleitung-kanton-basel-landschaft-lampenberg"
+      ]
     },
     {
       "id": "kanton-basel-landschaft-d51534926670",
-      "slug": "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg",
+      "slug": "insegnante-3a-e-4a-classe-kantonale-verwaltung-basel-landschaft-runenberg",
       "slugByLocale": {
         "de": "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg",
-        "it": "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg",
-        "en": "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg",
-        "fr": "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
+        "it": "insegnante-3a-e-4a-classe-kantonale-verwaltung-basel-landschaft-runenberg",
+        "en": "teacher-3rd-4th-class-kantonale-verwaltung-basel-landschaft-runenberg",
+        "fr": "enseignant-3e-et-4e-classes-kantonale-verwaltung-basel-landschaft-runenberg"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -5933,7 +5979,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:55:23.055Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:23.055Z"
+      "firstSeenAt": "2026-12-02T14:55:23.055Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
+        ],
+        "en": [
+          "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
+        ],
+        "fr": [
+          "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
+        ]
+      },
+      "previousSlugs": [
+        "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
+      ]
     },
     {
       "id": "kanton-basel-landschaft-4e396df3b286",
@@ -5941,8 +6001,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach",
         "it": "mitarbeiterin-collaboratore-trice-betrieblicher-unterhalt-kantonale-verwaltung-basel-landschaft-sissach",
-        "en": "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach",
-        "fr": "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach"
+        "en": "employee-operator-of-operational-maintenance-kantonale-verwaltung-basel-landschaft-sissach",
+        "fr": "employe-exploitant-de-maintenance-operationnelle-kantonale-verwaltung-basel-landschaft-sissach"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -5991,6 +6051,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach"
         ]
       },
@@ -6102,12 +6168,12 @@
     },
     {
       "id": "kanton-basel-landschaft-2259ba3e1e6e",
-      "slug": "leitung-musikschulchor-kanton-basel-landschaft-allschwil",
+      "slug": "capo-della-scuola-di-musica-coro-kantonale-verwaltung-basel-landschaft-allschwil",
       "slugByLocale": {
         "de": "leitung-musikschulchor-kanton-basel-landschaft-allschwil",
-        "it": "leitung-musikschulchor-kanton-basel-landschaft-allschwil",
-        "en": "leitung-musikschulchor-kanton-basel-landschaft-allschwil",
-        "fr": "leitung-musikschulchor-kanton-basel-landschaft-allschwil"
+        "it": "capo-della-scuola-di-musica-coro-kantonale-verwaltung-basel-landschaft-allschwil",
+        "en": "head-of-music-school-choir-kantonale-verwaltung-basel-landschaft-allschwil",
+        "fr": "chef-de-la-chorale-de-l-ecole-de-musique-kantonale-verwaltung-basel-landschaft-allschwil"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6169,16 +6235,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T14:55:23.052Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:23.052Z"
+      "firstSeenAt": "2026-12-02T14:55:23.052Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-musikschulchor-kanton-basel-landschaft-allschwil"
+        ],
+        "en": [
+          "leitung-musikschulchor-kanton-basel-landschaft-allschwil"
+        ],
+        "fr": [
+          "leitung-musikschulchor-kanton-basel-landschaft-allschwil"
+        ]
+      },
+      "previousSlugs": [
+        "leitung-musikschulchor-kanton-basel-landschaft-allschwil"
+      ]
     },
     {
       "id": "kanton-basel-landschaft-077314a5f1eb",
-      "slug": "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil",
+      "slug": "maestro-canto-classico-pop-kantonale-verwaltung-basel-landschaft-allschwil",
       "slugByLocale": {
         "de": "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil",
-        "it": "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil",
-        "en": "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil",
-        "fr": "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil"
+        "it": "maestro-canto-classico-pop-kantonale-verwaltung-basel-landschaft-allschwil",
+        "en": "teacher-singing-classical-pop-kantonale-verwaltung-basel-landschaft-allschwil",
+        "fr": "enseignant-chanter-classique-pop-kantonale-verwaltung-basel-landschaft-allschwil"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6240,16 +6320,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:55:23.051Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:23.051Z"
+      "firstSeenAt": "2026-12-02T14:55:23.051Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil"
+        ],
+        "en": [
+          "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil"
+        ],
+        "fr": [
+          "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil"
+        ]
+      },
+      "previousSlugs": [
+        "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil"
+      ]
     },
     {
       "id": "kanton-basel-landschaft-feeac2d2ed1c",
-      "slug": "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen",
+      "slug": "educatore-sociale-educatore-sociale-kantonale-verwaltung-basel-landschaft-binningen",
       "slugByLocale": {
         "de": "sozialpadagogin-sozialpadagogen-kanton-basel-landschaft-binningen",
-        "it": "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen",
-        "en": "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen",
-        "fr": "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen"
+        "it": "educatore-sociale-educatore-sociale-kantonale-verwaltung-basel-landschaft-binningen",
+        "en": "social-educator-social-educator-kantonale-verwaltung-basel-landschaft-binningen",
+        "fr": "educateur-social-educateur-social-kantonale-verwaltung-basel-landschaft-binningen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6297,11 +6391,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "sozialpadagogin-sozialpadagogen-kanton-basel-landschaft-binningen"
+          "sozialpadagogin-sozialpadagogen-kanton-basel-landschaft-binningen",
+          "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen"
+        ],
+        "en": [
+          "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen"
+        ],
+        "fr": [
+          "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen"
         ]
       },
       "previousSlugs": [
-        "sozialpadagogin-sozialpadagogen-kanton-basel-landschaft-binningen"
+        "sozialpadagogin-sozialpadagogen-kanton-basel-landschaft-binningen",
+        "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -6323,12 +6425,12 @@
     },
     {
       "id": "kanton-basel-landschaft-73817b4aa731",
-      "slug": "teamleiterin-teamleiter-beschaffungs-e-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal",
+      "slug": "responsabile-del-team-di-gestione-degli-acquisti-e-dei-contratti-kantonale-verwaltung-basel-landschaft-liestal",
       "slugByLocale": {
         "de": "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kanton-basel-landschaft",
-        "it": "teamleiterin-teamleiter-beschaffungs-e-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal",
-        "en": "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal",
-        "fr": "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal"
+        "it": "responsabile-del-team-di-gestione-degli-acquisti-e-dei-contratti-kantonale-verwaltung-basel-landschaft-liestal",
+        "en": "team-leader-procurement-and-contract-management-kantonale-verwaltung-basel-landschaft-liestal",
+        "fr": "chef-d-equipe-gestion-des-achats-et-des-contrats-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6376,11 +6478,20 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kanton-basel-landschaft"
+          "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kanton-basel-landschaft",
+          "teamleiterin-teamleiter-beschaffungs-e-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "en": [
+          "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "fr": [
+          "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal"
         ]
       },
       "previousSlugs": [
-        "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kanton-basel-landschaft"
+        "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kanton-basel-landschaft",
+        "teamleiterin-teamleiter-beschaffungs-e-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal",
+        "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -6402,12 +6513,12 @@
     },
     {
       "id": "kanton-basel-landschaft-21df3ddb764a",
-      "slug": "mitglied-per-la-kommission-per-denkmal-e-heimatschutz-kantonale-verwaltung-basel-landschaft-liestal",
+      "slug": "membro-della-commissione-per-la-tutela-dei-monumenti-e-del-patrimonio-locale-kantonale-verwaltung-basel-landschaft",
       "slugByLocale": {
         "de": "mitglied-fur-die-kommission-fur-denkmal-und-heimatschutz-kanton-basel-landschaft-liestal",
-        "it": "mitglied-per-la-kommission-per-denkmal-e-heimatschutz-kantonale-verwaltung-basel-landschaft-liestal",
-        "en": "mitglied-fur-die-kommission-fur-denkmal-und-heimatschutz-kanton-basel-landschaft-liestal",
-        "fr": "mitglied-fur-die-kommission-fur-denkmal-und-heimatschutz-kanton-basel-landschaft-liestal"
+        "it": "membro-della-commissione-per-la-tutela-dei-monumenti-e-del-patrimonio-locale-kantonale-verwaltung-basel-landschaft",
+        "en": "member-of-the-commission-for-heritage-and-homeland-security-kantonale-verwaltung-basel-landschaft-liestal",
+        "fr": "membre-de-la-commission-du-patrimoine-et-de-la-securite-interieure-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6455,11 +6566,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitglied-fur-die-kommission-fur-denkmal-und-heimatschutz-kanton-basel-landschaft-liestal",
+          "mitglied-per-la-kommission-per-denkmal-e-heimatschutz-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "en": [
+          "mitglied-fur-die-kommission-fur-denkmal-und-heimatschutz-kanton-basel-landschaft-liestal"
+        ],
+        "fr": [
           "mitglied-fur-die-kommission-fur-denkmal-und-heimatschutz-kanton-basel-landschaft-liestal"
         ]
       },
       "previousSlugs": [
-        "mitglied-fur-die-kommission-fur-denkmal-und-heimatschutz-kanton-basel-landschaft-liestal"
+        "mitglied-fur-die-kommission-fur-denkmal-und-heimatschutz-kanton-basel-landschaft-liestal",
+        "mitglied-per-la-kommission-per-denkmal-e-heimatschutz-kantonale-verwaltung-basel-landschaft-liestal"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -6481,12 +6600,12 @@
     },
     {
       "id": "kanton-basel-landschaft-a42a274413b1",
-      "slug": "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal",
+      "slug": "assistente-chimico-presso-la-high-school-liestal-kantonale-verwaltung-basel-landschaft-liestal",
       "slugByLocale": {
         "de": "chemieassistenz-am-gymnasium-liestal-kanton-basel-landschaft-liestal",
-        "it": "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal",
-        "en": "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal",
-        "fr": "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal"
+        "it": "assistente-chimico-presso-la-high-school-liestal-kantonale-verwaltung-basel-landschaft-liestal",
+        "en": "chemical-assistant-at-the-high-school-liestal-kantonale-verwaltung-basel-landschaft-liestal",
+        "fr": "assistant-en-chimie-au-lycee-liestal-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6534,11 +6653,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "chemieassistenz-am-gymnasium-liestal-kanton-basel-landschaft-liestal"
+          "chemieassistenz-am-gymnasium-liestal-kanton-basel-landschaft-liestal",
+          "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "en": [
+          "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "fr": [
+          "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal"
         ]
       },
       "previousSlugs": [
-        "chemieassistenz-am-gymnasium-liestal-kanton-basel-landschaft-liestal"
+        "chemieassistenz-am-gymnasium-liestal-kanton-basel-landschaft-liestal",
+        "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -6560,12 +6687,12 @@
     },
     {
       "id": "kanton-basel-landschaft-bf30c680fa51",
-      "slug": "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
+      "slug": "maestro-2a-classe-kantonale-verwaltung-basel-landschaft-therwil",
       "slugByLocale": {
         "de": "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
-        "it": "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
-        "en": "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
-        "fr": "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
+        "it": "maestro-2a-classe-kantonale-verwaltung-basel-landschaft-therwil",
+        "en": "teacher-2nd-class-kantonale-verwaltung-basel-landschaft-therwil",
+        "fr": "enseignant-2e-classe-kantonale-verwaltung-basel-landschaft-therwil"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6627,7 +6754,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:55:23.040Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:23.040Z"
+      "firstSeenAt": "2026-12-02T14:55:23.040Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
+        ],
+        "en": [
+          "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
+        ],
+        "fr": [
+          "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
+        ]
+      },
+      "previousSlugs": [
+        "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
+      ]
     },
     {
       "id": "kanton-basel-landschaft-7e177ebf1cb7",

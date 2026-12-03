@@ -7257,12 +7257,12 @@
     },
     {
       "id": "emmi-6b4fbf6e44df",
-      "slug": "teamleiter-flussig-emmi-ch",
+      "slug": "leader-di-squadra-liquido-emmi-suhr-aargau",
       "slugByLocale": {
         "de": "teamleiter-flussig-emmi-ch",
-        "it": "teamleiter-flussig-emmi-ch",
-        "en": "teamleiter-flussig-emmi-ch",
-        "fr": "teamleiter-flussig-emmi-ch"
+        "it": "leader-di-squadra-liquido-emmi-suhr-aargau",
+        "en": "team-leader-liquid-emmi-suhr-aargau",
+        "fr": "chef-d-equipe-liquide-emmi-suhr-aargau"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7339,16 +7339,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T15:00:25.067Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:25.067Z"
+      "firstSeenAt": "2026-12-02T15:00:25.067Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-flussig-emmi-ch"
+        ],
+        "en": [
+          "teamleiter-flussig-emmi-ch"
+        ],
+        "fr": [
+          "teamleiter-flussig-emmi-ch"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-flussig-emmi-ch"
+      ]
     },
     {
       "id": "emmi-84a3281dd01e",
-      "slug": "avor-leitstand-100-emmi-ch",
+      "slug": "camera-di-controllo-avor-100-emmi-emmen-luzern",
       "slugByLocale": {
         "de": "avor-leitstand-100-emmi-ch",
-        "it": "avor-leitstand-100-emmi-ch",
-        "en": "avor-leitstand-100-emmi-ch",
-        "fr": "avor-leitstand-100-emmi-ch"
+        "it": "camera-di-controllo-avor-100-emmi-emmen-luzern",
+        "en": "avor-control-room-100-emmi-emmen-luzern",
+        "fr": "salle-de-controle-avor-100-emmi-emmen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7423,16 +7437,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T15:00:25.065Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:25.065Z"
+      "firstSeenAt": "2026-12-02T15:00:25.065Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "avor-leitstand-100-emmi-ch"
+        ],
+        "en": [
+          "avor-leitstand-100-emmi-ch"
+        ],
+        "fr": [
+          "avor-leitstand-100-emmi-ch"
+        ]
+      },
+      "previousSlugs": [
+        "avor-leitstand-100-emmi-ch"
+      ]
     },
     {
       "id": "emmi-0809cc67fbf4",
-      "slug": "collaboratore-trice-spedition-konfektionierung-emmi-landquart",
+      "slug": "addetto-alle-spedizioni-al-confezionamento-emmi-landquart-graubunden",
       "slugByLocale": {
         "de": "mitarbeiter-spedition-konfektionierung-emmi-ch",
-        "it": "collaboratore-trice-spedition-konfektionierung-emmi-landquart",
-        "en": "mitarbeiter-spedition-konfektionierung-emmi-ch",
-        "fr": "mitarbeiter-spedition-konfektionierung-emmi-ch"
+        "it": "addetto-alle-spedizioni-al-confezionamento-emmi-landquart-graubunden",
+        "en": "employee-forwarding-assembly-emmi-landquart-graubunden",
+        "fr": "envoi-assemblage-des-employes-emmi-landquart-graubunden"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7493,11 +7521,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-spedition-konfektionierung-emmi-ch",
+          "collaboratore-trice-spedition-konfektionierung-emmi-landquart"
+        ],
+        "en": [
+          "mitarbeiter-spedition-konfektionierung-emmi-ch"
+        ],
+        "fr": [
           "mitarbeiter-spedition-konfektionierung-emmi-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-spedition-konfektionierung-emmi-ch"
+        "mitarbeiter-spedition-konfektionierung-emmi-ch",
+        "collaboratore-trice-spedition-konfektionierung-emmi-landquart"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -7519,12 +7555,12 @@
     },
     {
       "id": "emmi-224128dbe2f1",
-      "slug": "mitarbeiterin-vendita-emmi-emmen",
+      "slug": "addetta-alle-vendite-emmi-emmen-luzern",
       "slugByLocale": {
         "de": "mitarbeiterin-verkauf-emmi-ch",
-        "it": "mitarbeiterin-vendita-emmi-emmen",
-        "en": "mitarbeiterin-sales-emmi-emmen-luzern",
-        "fr": "mitarbeiterin-vente-emmi-emmen-luzern"
+        "it": "addetta-alle-vendite-emmi-emmen-luzern",
+        "en": "sales-assistant-emmi-emmen-luzern",
+        "fr": "collaboratrice-de-vente-emmi-emmen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7585,18 +7621,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-verkauf-emmi-ch"
+          "mitarbeiterin-verkauf-emmi-ch",
+          "mitarbeiterin-vendita-emmi-emmen"
         ],
         "en": [
-          "mitarbeiterin-verkauf-emmi-emmen"
+          "mitarbeiterin-verkauf-emmi-emmen",
+          "mitarbeiterin-sales-emmi-emmen-luzern"
         ],
         "fr": [
-          "mitarbeiterin-verkauf-emmi-emmen"
+          "mitarbeiterin-verkauf-emmi-emmen",
+          "mitarbeiterin-vente-emmi-emmen-luzern"
         ]
       },
       "previousSlugs": [
         "mitarbeiterin-verkauf-emmi-ch",
-        "mitarbeiterin-verkauf-emmi-emmen"
+        "mitarbeiterin-verkauf-emmi-emmen",
+        "mitarbeiterin-vendita-emmi-emmen",
+        "mitarbeiterin-sales-emmi-emmen-luzern",
+        "mitarbeiterin-vente-emmi-emmen-luzern"
       ],
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -7618,12 +7660,12 @@
     },
     {
       "id": "emmi-71a436ba793b",
-      "slug": "milchtechnologe-milchtechnologin-emmi-landquart",
+      "slug": "tecnologo-del-latte-tecnologo-del-latte-emmi-landquart-graubunden",
       "slugByLocale": {
         "de": "milchtechnologe-milchtechnologin-emmi-ch",
-        "it": "milchtechnologe-milchtechnologin-emmi-landquart",
-        "en": "milchtechnologe-milchtechnologin-emmi-landquart",
-        "fr": "milchtechnologe-milchtechnologin-emmi-landquart"
+        "it": "tecnologo-del-latte-tecnologo-del-latte-emmi-landquart-graubunden",
+        "en": "milk-technologist-milk-technologist-emmi-landquart-graubunden",
+        "fr": "technologue-technologue-du-lait-emmi-landquart-graubunden"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7684,11 +7726,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "milchtechnologe-milchtechnologin-emmi-ch"
+          "milchtechnologe-milchtechnologin-emmi-ch",
+          "milchtechnologe-milchtechnologin-emmi-landquart"
+        ],
+        "en": [
+          "milchtechnologe-milchtechnologin-emmi-landquart"
+        ],
+        "fr": [
+          "milchtechnologe-milchtechnologin-emmi-landquart"
         ]
       },
       "previousSlugs": [
-        "milchtechnologe-milchtechnologin-emmi-ch"
+        "milchtechnologe-milchtechnologin-emmi-ch",
+        "milchtechnologe-milchtechnologin-emmi-landquart"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -7710,12 +7760,12 @@
     },
     {
       "id": "emmi-30c06aa10672",
-      "slug": "business-process-champion-maintenance-emmi-ch",
+      "slug": "manutenzione-del-campione-del-processo-di-affari-emmi-luzern-luzern",
       "slugByLocale": {
         "de": "business-process-champion-maintenance-emmi-ch",
-        "it": "business-process-champion-maintenance-emmi-ch",
+        "it": "manutenzione-del-campione-del-processo-di-affari-emmi-luzern-luzern",
         "en": "business-process-champion-maintenance-emmi-ch",
-        "fr": "business-process-champion-maintenance-emmi-ch"
+        "fr": "entretien-des-champions-des-processus-operationnels-emmi-luzern-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7791,7 +7841,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:00:25.053Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:25.053Z"
+      "firstSeenAt": "2026-12-02T15:00:25.053Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-process-champion-maintenance-emmi-ch"
+        ],
+        "fr": [
+          "business-process-champion-maintenance-emmi-ch"
+        ]
+      },
+      "previousSlugs": [
+        "business-process-champion-maintenance-emmi-ch"
+      ]
     },
     {
       "id": "emmi-245864c8c3ad",

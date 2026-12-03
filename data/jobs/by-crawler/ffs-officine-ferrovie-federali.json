@@ -244,9 +244,9 @@
       "slug": "cambio-carriera-kundenbegleiter-in-ffs-officine-ferrovie-federali-basel",
       "slugByLocale": {
         "it": "cambio-carriera-kundenbegleiter-in-ffs-officine-ferrovie-federali-basel",
-        "en": "quereinstieg-kundenbegleiter-in-ffs-officine-ferrovie-federali-basel",
+        "en": "career-change-to-customer-attendant-ffs-officine-ferrovie-federali-basel",
         "de": "quereinstieg-kundenbegleiter-in-ffs-officine-ferrovie-federali-basel",
-        "fr": "quereinstieg-kundenbegleiter-in-ffs-officine-ferrovie-federali-basel"
+        "fr": "reconversion-comme-accompagnateur-rice-clientele-ffs-officine-ferrovie-federali-basel"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -311,6 +311,12 @@
       "firstSeenAt": "2026-12-02T14:58:12.824Z",
       "previousSlugsByLocale": {
         "it": [
+          "quereinstieg-kundenbegleiter-in-ffs-officine-ferrovie-federali-basel"
+        ],
+        "en": [
+          "quereinstieg-kundenbegleiter-in-ffs-officine-ferrovie-federali-basel"
+        ],
+        "fr": [
           "quereinstieg-kundenbegleiter-in-ffs-officine-ferrovie-federali-basel"
         ]
       },
@@ -707,11 +713,11 @@
     },
     {
       "id": "sbb-cdb651b105ef",
-      "slug": "administrateur-trice-de-projets-sap-ffs-officine-ferrovie-federali-bern",
+      "slug": "sap-project-manager-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "administrateur-trice-de-projets-sap-ffs-officine-ferrovie-federali-bern",
+        "it": "sap-project-manager-ffs-officine-ferrovie-federali-bern",
         "en": "administrateur-trice-de-projets-sap-ffs-officine-ferrovie-federali-bern",
-        "de": "administrateur-trice-de-projets-sap-ffs-officine-ferrovie-federali-bern",
+        "de": "sap-projektmanager-ffs-officine-ferrovie-federali-bern",
         "fr": "administrateur-trice-de-projets-sap-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -774,7 +780,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:13.130Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:13.130Z"
+      "firstSeenAt": "2026-12-02T14:58:13.130Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "administrateur-trice-de-projets-sap-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "administrateur-trice-de-projets-sap-ffs-officine-ferrovie-federali-bern"
+        ]
+      },
+      "previousSlugs": [
+        "administrateur-trice-de-projets-sap-ffs-officine-ferrovie-federali-bern"
+      ]
     },
     {
       "id": "sbb-7fa6067069fe",
@@ -861,9 +878,9 @@
       "slug": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
         "it": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino",
-        "en": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino",
-        "de": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino",
-        "fr": "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino"
+        "en": "capoteam-revision-it-and-digital-transformation-ffs-officine-ferrovie-federali-ticino",
+        "de": "capoteam-revision-it-und-digitale-transformation-ffs-officine-ferrovie-federali-ticino",
+        "fr": "revision-capoteam-it-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -925,15 +942,29 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:13.149Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:13.149Z"
+      "firstSeenAt": "2026-12-02T14:58:13.149Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "de": [
+          "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
+          "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "capoteam-revisione-it-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-c0d11b5cc87a",
-      "slug": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino",
+      "slug": "team-leader-controllo-computer-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino",
-        "en": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino",
-        "de": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino",
+        "it": "team-leader-controllo-computer-e-trasformazione-digitale-ffs-officine-ferrovie-federali-ticino",
+        "en": "team-leader-computer-audit-and-digital-transformation-ffs-officine-ferrovie-federali-ticino",
+        "de": "teamleiter-computer-audit-und-digitale-transformation-ffs-officine-ferrovie-federali-ticino",
         "fr": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -996,15 +1027,29 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:13.194Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:13.194Z"
+      "firstSeenAt": "2026-12-02T14:58:13.194Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "de": [
+          "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-005a973b7cc9",
-      "slug": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino",
+      "slug": "audit-operativo-del-team-leader-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino",
-        "en": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino",
-        "de": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino",
+        "it": "audit-operativo-del-team-leader-ffs-officine-ferrovie-federali-ticino",
+        "en": "team-leader-operational-audit-ffs-officine-ferrovie-federali-ticino",
+        "de": "teamleiter-operational-audit-ffs-officine-ferrovie-federali-ticino",
         "fr": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -1067,7 +1112,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:13.217Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:13.217Z"
+      "firstSeenAt": "2026-12-02T14:58:13.217Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "de": [
+          "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-44f48b5fdc29",
@@ -1315,7 +1374,7 @@
         "it": "it-service-manager-vip-service-m-w-d-ffs-officine-ferrovie-federali-ticino",
         "en": "it-service-manager-vip-service-m-w-d-ffs-officine-ferrovie-federali-ticino",
         "de": "it-service-manager-vip-service-m-w-d-ffs-officine-ferrovie-federali-ticino",
-        "fr": "it-service-manager-vip-service-m-w-d-ffs-officine-ferrovie-federali-ticino"
+        "fr": "gestionnaire-de-services-informatiques-service-vip-h-f-d-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -1377,7 +1436,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:13.483Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:13.483Z"
+      "firstSeenAt": "2026-12-02T14:58:13.483Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "it-service-manager-vip-service-m-w-d-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "it-service-manager-vip-service-m-w-d-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-e2b920295b2f",
@@ -2057,12 +2124,12 @@
     },
     {
       "id": "sbb-6973d76eaffb",
-      "slug": "projektadministrator-in-sap-ffs-officine-ferrovie-federali-bern",
+      "slug": "amministratore-trice-di-progetto-sap-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "projektadministrator-in-sap-ffs-officine-ferrovie-federali-bern",
-        "en": "projektadministrator-in-sap-ffs-officine-ferrovie-federali-bern",
+        "it": "amministratore-trice-di-progetto-sap-ffs-officine-ferrovie-federali-bern",
+        "en": "sap-project-administrator-ffs-officine-ferrovie-federali-bern",
         "de": "projektadministrator-in-sap-ffs-officine-ferrovie-federali-bern",
-        "fr": "projektadministrator-in-sap-ffs-officine-ferrovie-federali-bern"
+        "fr": "administrateur-rice-de-projet-sap-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2124,7 +2191,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:14.013Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:14.013Z"
+      "firstSeenAt": "2026-12-02T14:58:14.013Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektadministrator-in-sap-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "projektadministrator-in-sap-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "projektadministrator-in-sap-ffs-officine-ferrovie-federali-bern"
+        ]
+      },
+      "previousSlugs": [
+        "projektadministrator-in-sap-ffs-officine-ferrovie-federali-bern"
+      ]
     },
     {
       "id": "sbb-e2be1ca19061",
@@ -2698,9 +2779,9 @@
       "slug": "stage-come-spezialist-in-aussenhandel-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
         "it": "stage-come-spezialist-in-aussenhandel-ffs-officine-ferrovie-federali-ticino",
-        "en": "stage-als-spezialist-in-aussenhandel-ffs-officine-ferrovie-federali-ticino",
+        "en": "internship-as-foreign-trade-specialist-ffs-officine-ferrovie-federali-ticino",
         "de": "stage-als-spezialist-in-aussenhandel-ffs-officine-ferrovie-federali-ticino",
-        "fr": "stage-als-spezialist-in-aussenhandel-ffs-officine-ferrovie-federali-ticino"
+        "fr": "stage-de-specialiste-du-commerce-exterieur-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2743,6 +2824,12 @@
       "crawledAt": "2026-12-02T14:58:14.389Z",
       "previousSlugsByLocale": {
         "it": [
+          "stage-als-spezialist-in-aussenhandel-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "stage-als-spezialist-in-aussenhandel-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
           "stage-als-spezialist-in-aussenhandel-ffs-officine-ferrovie-federali-ticino"
         ]
       },
@@ -2856,12 +2943,12 @@
     },
     {
       "id": "sbb-45bbce274fca",
-      "slug": "stage-marketing-communications-manager-m-w-d-ffs-officine-ferrovie-federali-ticino",
+      "slug": "stage-responsabile-marketing-e-comunicazione-m-f-d-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "stage-marketing-communications-manager-m-w-d-ffs-officine-ferrovie-federali-ticino",
+        "it": "stage-responsabile-marketing-e-comunicazione-m-f-d-ffs-officine-ferrovie-federali-ticino",
         "en": "stage-marketing-communications-manager-m-w-d-ffs-officine-ferrovie-federali-ticino",
         "de": "stage-marketing-communications-manager-m-w-d-ffs-officine-ferrovie-federali-ticino",
-        "fr": "stage-marketing-communications-manager-m-w-d-ffs-officine-ferrovie-federali-ticino"
+        "fr": "stage-de-responsable-marketing-et-communication-h-f-d-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2923,16 +3010,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:14.441Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:14.441Z"
+      "firstSeenAt": "2026-12-02T14:58:14.441Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-marketing-communications-manager-m-w-d-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
+          "stage-marketing-communications-manager-m-w-d-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "stage-marketing-communications-manager-m-w-d-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-4a9bf6097324",
       "slug": "teamleiter-in-it-revision-e-digitale-transformation-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
         "it": "teamleiter-in-it-revision-e-digitale-transformation-ffs-officine-ferrovie-federali-ticino",
-        "en": "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-ticino",
+        "en": "team-leader-it-audit-and-digital-transformation-ffs-officine-ferrovie-federali-ticino",
         "de": "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-ticino",
-        "fr": "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-ticino"
+        "fr": "chef-fe-d-equipe-audit-informatique-et-transformation-numerique-ffs-officine-ferrovie-federali-ticino-170647"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2976,6 +3074,12 @@
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
+          "teamleiter-in-it-revision-und-digitale-transformation-ffs-officine-ferrovie-federali-ticino"
         ]
       },
       "previousSlugs": [
@@ -3006,12 +3110,12 @@
     },
     {
       "id": "sbb-37d1e68b85fa",
-      "slug": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-ticino",
+      "slug": "responsabile-del-team-di-audit-operativo-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-ticino",
-        "en": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-ticino",
+        "it": "responsabile-del-team-di-audit-operativo-ffs-officine-ferrovie-federali-ticino",
+        "en": "team-leader-operational-audit-ffs-officine-ferrovie-federali-ticino-b0c94a",
         "de": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-ticino",
-        "fr": "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-ticino"
+        "fr": "chef-fe-d-equipe-audit-operationnel-ffs-officine-ferrovie-federali-ticino-b0c94a"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -3073,7 +3177,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:14.629Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:14.629Z"
+      "firstSeenAt": "2026-12-02T14:58:14.629Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
+          "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-in-operational-audit-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-7e0465139a19",
@@ -3162,11 +3280,11 @@
     },
     {
       "id": "sbb-06a427e06f60",
-      "slug": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-ticino",
+      "slug": "capo-dei-trasporti-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-ticino",
-        "en": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-ticino",
-        "de": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-ticino",
+        "it": "capo-dei-trasporti-ffs-officine-ferrovie-federali-ticino",
+        "en": "head-of-shift-transport-ffs-officine-ferrovie-federali-ticino",
+        "de": "leiter-schichtverkehr-ffs-officine-ferrovie-federali-ticino",
         "fr": "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -3229,7 +3347,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:14.690Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:14.690Z"
+      "firstSeenAt": "2026-12-02T14:58:14.690Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "de": [
+          "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-quart-transport-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-27236800c671",
@@ -3318,11 +3450,11 @@
     },
     {
       "id": "sbb-2d6719fccbc6",
-      "slug": "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne",
+      "slug": "assistente-incaricato-del-controllo-dei-documenti-di-trasporto-conversione-professionale-1-ffs-officine-ferrovie",
       "slugByLocale": {
-        "it": "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne",
-        "en": "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne",
-        "de": "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne",
+        "it": "assistente-incaricato-del-controllo-dei-documenti-di-trasporto-conversione-professionale-1-ffs-officine-ferrovie",
+        "en": "customer-assistant-in-charge-of-checking-transport-documents-professional-conversion-1-ffs-officine-ferrovie-federali",
+        "de": "kundenbetreuer-in-fur-die-fahrscheinkontrolle-berufliche-neuorientierung-1-ffs-officine-ferrovie-federali-biel-bienne",
         "fr": "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -3385,7 +3517,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:14.751Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:14.751Z"
+      "firstSeenAt": "2026-12-02T14:58:14.751Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne"
+        ],
+        "en": [
+          "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne"
+        ],
+        "de": [
+          "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne"
+      ]
     },
     {
       "id": "sbb-3b6fe6ddabb2",
@@ -8087,9 +8233,9 @@
       "slug": "fachleiter-in-arbeitssicherheit-e-gesundheitsschutz-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
         "it": "fachleiter-in-arbeitssicherheit-e-gesundheitsschutz-ffs-officine-ferrovie-federali-ticino",
-        "en": "fachleiter-in-arbeitssicherheit-und-gesundheitsschutz-ffs-officine-ferrovie-federali-ticino",
+        "en": "occupational-safety-and-health-specialist-lead-ffs-officine-ferrovie-federali-ticino",
         "de": "fachleiter-in-arbeitssicherheit-und-gesundheitsschutz-ffs-officine-ferrovie-federali-ticino",
-        "fr": "fachleiter-in-arbeitssicherheit-und-gesundheitsschutz-ffs-officine-ferrovie-federali-ticino"
+        "fr": "responsable-specialise-e-en-securite-au-travail-et-protection-de-la-sante-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -8132,6 +8278,12 @@
       "crawledAt": "2026-12-02T14:58:17.638Z",
       "previousSlugsByLocale": {
         "it": [
+          "fachleiter-in-arbeitssicherheit-und-gesundheitsschutz-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "fachleiter-in-arbeitssicherheit-und-gesundheitsschutz-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
           "fachleiter-in-arbeitssicherheit-und-gesundheitsschutz-ffs-officine-ferrovie-federali-ticino"
         ]
       },
@@ -9669,11 +9821,11 @@
     },
     {
       "id": "sbb-7a22e3875768",
-      "slug": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-ticino",
+      "slug": "attuazione-del-responsabile-del-progetto-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-ticino",
-        "en": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-ticino",
-        "de": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-ticino",
+        "it": "attuazione-del-responsabile-del-progetto-ffs-officine-ferrovie-federali-ticino",
+        "en": "project-manager-implementation-ffs-officine-ferrovie-federali-ticino",
+        "de": "projektmanager-implementierung-ffs-officine-ferrovie-federali-ticino",
         "fr": "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -9736,7 +9888,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:18.563Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:18.563Z"
+      "firstSeenAt": "2026-12-02T14:58:18.563Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "de": [
+          "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-projet-execution-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-4167a6eed301",
@@ -9826,11 +9992,11 @@
     },
     {
       "id": "sbb-b1795e03a6f9",
-      "slug": "chef-fe-de-projet-technique-ffs-officine-ferrovie-federali-ticino",
+      "slug": "leader-del-progetto-tecnico-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "chef-fe-de-projet-technique-ffs-officine-ferrovie-federali-ticino",
-        "en": "chef-fe-de-projet-technique-ffs-officine-ferrovie-federali-ticino",
-        "de": "chef-fe-de-projet-technique-ffs-officine-ferrovie-federali-ticino",
+        "it": "leader-del-progetto-tecnico-ffs-officine-ferrovie-federali-ticino",
+        "en": "technical-project-leader-ffs-officine-ferrovie-federali-ticino",
+        "de": "technischer-projektleiter-ffs-officine-ferrovie-federali-ticino",
         "fr": "chef-fe-de-projet-technique-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -9893,7 +10059,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:18.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:18.645Z"
+      "firstSeenAt": "2026-12-02T14:58:18.645Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-technique-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "chef-fe-de-projet-technique-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "de": [
+          "chef-fe-de-projet-technique-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-projet-technique-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-623393cfd73b",
@@ -10298,11 +10478,11 @@
     },
     {
       "id": "sbb-7a8cd8380c2f",
-      "slug": "stage-de-chef-fe-de-projet-telecom-ffs-officine-ferrovie-federali-ticino",
+      "slug": "gestione-del-progetto-telecom-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "stage-de-chef-fe-de-projet-telecom-ffs-officine-ferrovie-federali-ticino",
-        "en": "stage-de-chef-fe-de-projet-telecom-ffs-officine-ferrovie-federali-ticino",
-        "de": "stage-de-chef-fe-de-projet-telecom-ffs-officine-ferrovie-federali-ticino",
+        "it": "gestione-del-progetto-telecom-ffs-officine-ferrovie-federali-ticino",
+        "en": "telecom-project-managership-ffs-officine-ferrovie-federali-ticino",
+        "de": "telekommunikationsprojektmanager-ffs-officine-ferrovie-federali-ticino",
         "fr": "stage-de-chef-fe-de-projet-telecom-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -10365,7 +10545,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:18.939Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:18.939Z"
+      "firstSeenAt": "2026-12-02T14:58:18.939Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-de-chef-fe-de-projet-telecom-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "stage-de-chef-fe-de-projet-telecom-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "de": [
+          "stage-de-chef-fe-de-projet-telecom-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "stage-de-chef-fe-de-projet-telecom-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-d1836c54aa4b",
@@ -12122,12 +12316,12 @@
     },
     {
       "id": "sbb-6ff698a9c4c8",
-      "slug": "operative-r-datenmanager-in-gebaude-ffs-officine-ferrovie-federali-ticino",
+      "slug": "data-manager-operativo-a-degli-edifici-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "operative-r-datenmanager-in-gebaude-ffs-officine-ferrovie-federali-ticino",
-        "en": "operative-r-datenmanager-in-gebaude-ffs-officine-ferrovie-federali-ticino",
+        "it": "data-manager-operativo-a-degli-edifici-ffs-officine-ferrovie-federali-ticino",
+        "en": "operational-building-data-manager-ffs-officine-ferrovie-federali-ticino",
         "de": "operative-r-datenmanager-in-gebaude-ffs-officine-ferrovie-federali-ticino",
-        "fr": "operative-r-datenmanager-in-gebaude-ffs-officine-ferrovie-federali-ticino"
+        "fr": "gestionnaire-operationnel-le-des-donnees-du-batiment-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -12190,16 +12384,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:20.123Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:20.123Z"
+      "firstSeenAt": "2026-12-02T14:58:20.123Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operative-r-datenmanager-in-gebaude-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "operative-r-datenmanager-in-gebaude-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
+          "operative-r-datenmanager-in-gebaude-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "operative-r-datenmanager-in-gebaude-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-33b4b8058af6",
       "slug": "responsabile-di-progetto-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
         "it": "responsabile-di-progetto-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-ticino",
-        "en": "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-ticino",
+        "en": "project-manager-technical-systems-electrical-systems-50hz-ffs-officine-ferrovie-federali-ticino",
         "de": "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-ticino",
-        "fr": "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-ticino"
+        "fr": "chef-fe-de-projet-installations-techniques-installations-electriques-50hz-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -12242,6 +12450,12 @@
       "crawledAt": "2026-12-02T14:58:20.140Z",
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
           "projektleiter-in-technische-anlagen-elektroanlagen-50hz-ffs-officine-ferrovie-federali-ticino"
         ]
       },
@@ -13101,12 +13315,12 @@
     },
     {
       "id": "sbb-19acb40bd1e0",
-      "slug": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-ticino",
+      "slug": "macchinista-di-manovra-cat-a40-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
-        "it": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-ticino",
-        "en": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-ticino",
+        "it": "macchinista-di-manovra-cat-a40-ffs-officine-ferrovie-federali-ticino",
+        "en": "shunting-train-driver-cat-a40-ffs-officine-ferrovie-federali-ticino",
         "de": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-ticino",
-        "fr": "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-ticino"
+        "fr": "conducteur-trice-de-locomotive-de-man-uvre-cat-a40-ffs-officine-ferrovie-federali-ticino"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -13168,7 +13382,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:20.676Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:20.676Z"
+      "firstSeenAt": "2026-12-02T14:58:20.676Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
+          "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-ticino"
+        ]
+      },
+      "previousSlugs": [
+        "lokfuhrer-in-rangier-kat-a40-ffs-officine-ferrovie-federali-ticino"
+      ]
     },
     {
       "id": "sbb-777fc8e32d60",
@@ -15304,12 +15532,12 @@
     },
     {
       "id": "sbb-a01b08ae284d",
-      "slug": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-zurich",
+      "slug": "responsabile-del-team-di-direzione-lavori-gestione-dei-lavori-settore-specialistico-rete-di-cavi-regione-est-ffs",
       "slugByLocale": {
-        "it": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-zurich",
-        "en": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-zurich",
+        "it": "responsabile-del-team-di-direzione-lavori-gestione-dei-lavori-settore-specialistico-rete-di-cavi-regione-est-ffs",
+        "en": "team-leader-construction-management-site-management-cable-network-division-eastern-region-ffs-officine-ferrovie-federali",
         "de": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-zurich",
-        "fr": "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-zurich"
+        "fr": "chef-fe-d-equipe-en-direction-des-travaux-conduite-de-chantier-domaine-specialise-reseau-cable-region-est-ffs-officine"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -15371,7 +15599,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:21.884Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:21.884Z"
+      "firstSeenAt": "2026-12-02T14:58:21.884Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-zurich"
+        ],
+        "en": [
+          "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-zurich"
+        ],
+        "fr": [
+          "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-in-bauleitung-baufuhrung-fachbereich-kabelnetz-region-ost-ffs-officine-ferrovie-federali-zurich"
+      ]
     },
     {
       "id": "sbb-fed9394dc62c",

@@ -4007,12 +4007,12 @@
     },
     {
       "id": "balgrist-438a0bcab2c0",
-      "slug": "arztsekretarin-arztsekretar-60-90-technische-orthopadie-balgrist-zurich",
+      "slug": "segretaria-o-medico-60-90-ortopedia-tecnica-universitatsklinik-balgrist-zurich",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-60-90-technische-orthopadie-balgrist-zurich",
-        "it": "arztsekretarin-arztsekretar-60-90-technische-orthopadie-balgrist-zurich",
-        "en": "arztsekretarin-arztsekretar-60-90-technische-orthopadie-balgrist-zurich",
-        "fr": "arztsekretarin-arztsekretar-60-90-technische-orthopadie-balgrist-zurich"
+        "it": "segretaria-o-medico-60-90-ortopedia-tecnica-universitatsklinik-balgrist-zurich",
+        "en": "medical-secretary-60-90-technical-orthopaedics-universitatsklinik-balgrist-zurich",
+        "fr": "secretaire-medical-60-90-orthopedie-technique-universitatsklinik-balgrist-zurich"
       },
       "company": "Universitätsklinik Balgrist",
       "companyKey": "balgrist",
@@ -4074,7 +4074,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:18.065Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:18.065Z"
+      "firstSeenAt": "2026-12-02T14:58:18.065Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-60-90-technische-orthopadie-balgrist-zurich"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-60-90-technische-orthopadie-balgrist-zurich"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-60-90-technische-orthopadie-balgrist-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-60-90-technische-orthopadie-balgrist-zurich"
+      ]
     },
     {
       "id": "balgrist-76114dc26f65",

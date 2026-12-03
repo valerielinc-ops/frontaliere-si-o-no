@@ -1447,12 +1447,12 @@
     },
     {
       "id": "patek-philippe-31b4e2d71d8d",
-      "slug": "apprenti-sertisseur-de-pierres-precieuses-h-f-patek-philippe-la-chaux-de-fonds",
+      "slug": "prezioso-fertilizzante-in-pietra-m-f-patek-philippe-la-chaux-de-fonds",
       "slugByLocale": {
         "fr": "apprenti-sertisseur-de-pierres-precieuses-h-f-patek-philippe-la-chaux-de-fonds",
-        "it": "apprenti-sertisseur-de-pierres-precieuses-h-f-patek-philippe-la-chaux-de-fonds",
-        "en": "apprenti-sertisseur-de-pierres-precieuses-h-f-patek-philippe-la-chaux-de-fonds",
-        "de": "apprenti-sertisseur-de-pierres-precieuses-h-f-patek-philippe-la-chaux-de-fonds"
+        "it": "prezioso-fertilizzante-in-pietra-m-f-patek-philippe-la-chaux-de-fonds",
+        "en": "apprentice-precious-stone-fertilizer-m-f-patek-philippe-la-chaux-de-fonds",
+        "de": "lehrling-edelsteindunger-m-w-patek-philippe-la-chaux-de-fonds"
       },
       "company": "Patek Philippe",
       "companyKey": "patek-philippe",
@@ -1515,7 +1515,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T14:54:11.961Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:11.961Z"
+      "firstSeenAt": "2026-12-02T14:54:11.961Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-sertisseur-de-pierres-precieuses-h-f-patek-philippe-la-chaux-de-fonds"
+        ],
+        "en": [
+          "apprenti-sertisseur-de-pierres-precieuses-h-f-patek-philippe-la-chaux-de-fonds"
+        ],
+        "de": [
+          "apprenti-sertisseur-de-pierres-precieuses-h-f-patek-philippe-la-chaux-de-fonds"
+        ]
+      },
+      "previousSlugs": [
+        "apprenti-sertisseur-de-pierres-precieuses-h-f-patek-philippe-la-chaux-de-fonds"
+      ]
     },
     {
       "id": "patek-philippe-d20884e1117f",

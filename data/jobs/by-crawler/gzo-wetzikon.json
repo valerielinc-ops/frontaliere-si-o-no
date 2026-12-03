@@ -1358,12 +1358,12 @@
     },
     {
       "id": "gzo-wetzikon-72f597206972",
-      "slug": "wundexpertin-wundexperte-mit-fachverantwortung-50-80-gzo-wetzikon-ch",
+      "slug": "esperto-a-in-cura-delle-ferite-con-responsabilita-specialistica-50-80-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
         "de": "wundexpertin-wundexperte-mit-fachverantwortung-50-80-gzo-wetzikon-ch",
-        "it": "wundexpertin-wundexperte-mit-fachverantwortung-50-80-gzo-wetzikon-ch",
-        "en": "wundexpertin-wundexperte-mit-fachverantwortung-50-80-gzo-wetzikon-ch",
-        "fr": "wundexpertin-wundexperte-mit-fachverantwortung-50-80-gzo-wetzikon-ch"
+        "it": "esperto-a-in-cura-delle-ferite-con-responsabilita-specialistica-50-80-gzo-spital-wetzikon-wetzikon",
+        "en": "wound-expert-with-professional-responsibility-50-80-gzo-spital-wetzikon-wetzikon",
+        "fr": "expert-blesse-a-responsabilite-professionnelle-50-80-gzo-spital-wetzikon-wetzikon"
       },
       "company": "GZO Spital Wetzikon",
       "companyKey": "gzo-wetzikon",
@@ -1428,16 +1428,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:00:45.496Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:45.496Z"
+      "firstSeenAt": "2026-12-02T15:00:45.496Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wundexpertin-wundexperte-mit-fachverantwortung-50-80-gzo-wetzikon-ch"
+        ],
+        "en": [
+          "wundexpertin-wundexperte-mit-fachverantwortung-50-80-gzo-wetzikon-ch"
+        ],
+        "fr": [
+          "wundexpertin-wundexperte-mit-fachverantwortung-50-80-gzo-wetzikon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "wundexpertin-wundexperte-mit-fachverantwortung-50-80-gzo-wetzikon-ch"
+      ]
     },
     {
       "id": "gzo-wetzikon-86359dd04284",
-      "slug": "wundexpertin-wundexperte-40-80-gzo-wetzikon-ch",
+      "slug": "esperto-di-tessuto-40-80-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
         "de": "wundexpertin-wundexperte-40-80-gzo-wetzikon-ch",
-        "it": "wundexpertin-wundexperte-40-80-gzo-wetzikon-ch",
-        "en": "wundexpertin-wundexperte-40-80-gzo-wetzikon-ch",
-        "fr": "wundexpertin-wundexperte-40-80-gzo-wetzikon-ch"
+        "it": "esperto-di-tessuto-40-80-gzo-spital-wetzikon-wetzikon",
+        "en": "wound-expert-40-80-gzo-spital-wetzikon-wetzikon",
+        "fr": "expert-blesse-40-80-gzo-spital-wetzikon-wetzikon"
       },
       "company": "GZO Spital Wetzikon",
       "companyKey": "gzo-wetzikon",
@@ -1502,16 +1516,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:00:44.811Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:44.811Z"
+      "firstSeenAt": "2026-12-02T15:00:44.811Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wundexpertin-wundexperte-40-80-gzo-wetzikon-ch"
+        ],
+        "en": [
+          "wundexpertin-wundexperte-40-80-gzo-wetzikon-ch"
+        ],
+        "fr": [
+          "wundexpertin-wundexperte-40-80-gzo-wetzikon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "wundexpertin-wundexperte-40-80-gzo-wetzikon-ch"
+      ]
     },
     {
       "id": "gzo-wetzikon-6c97d229813a",
-      "slug": "studierende-r-pflege-hf-diplomausbildung-pflege-hf-direktanstellung-100-gzo-wetzikon-ch",
+      "slug": "studente-ssa-in-cure-infermieristiche-sss-formazione-diplomante-in-cure-infermieristiche-sss-assunzione-diretta-100-gzo",
       "slugByLocale": {
         "de": "studierende-r-pflege-hf-diplomausbildung-pflege-hf-direktanstellung-100-gzo-wetzikon-ch",
-        "it": "studierende-r-pflege-hf-diplomausbildung-pflege-hf-direktanstellung-100-gzo-wetzikon-ch",
-        "en": "studierende-r-pflege-hf-diplomausbildung-pflege-hf-direktanstellung-100-gzo-wetzikon-ch",
-        "fr": "studierende-r-pflege-hf-diplomausbildung-pflege-hf-direktanstellung-100-gzo-wetzikon-ch"
+        "it": "studente-ssa-in-cure-infermieristiche-sss-formazione-diplomante-in-cure-infermieristiche-sss-assunzione-diretta-100-gzo",
+        "en": "nursing-student-hf-diploma-program-in-nursing-hf-direct-employment-100-gzo-spital-wetzikon-wetzikon",
+        "fr": "etudiant-e-en-soins-infirmiers-es-formation-diplomante-en-soins-infirmiers-es-engagement-direct-100-gzo-spital-wetzikon"
       },
       "company": "GZO Spital Wetzikon",
       "companyKey": "gzo-wetzikon",
@@ -1576,16 +1604,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:00:44.077Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:44.077Z"
+      "firstSeenAt": "2026-12-02T15:00:44.077Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "studierende-r-pflege-hf-diplomausbildung-pflege-hf-direktanstellung-100-gzo-wetzikon-ch"
+        ],
+        "en": [
+          "studierende-r-pflege-hf-diplomausbildung-pflege-hf-direktanstellung-100-gzo-wetzikon-ch"
+        ],
+        "fr": [
+          "studierende-r-pflege-hf-diplomausbildung-pflege-hf-direktanstellung-100-gzo-wetzikon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "studierende-r-pflege-hf-diplomausbildung-pflege-hf-direktanstellung-100-gzo-wetzikon-ch"
+      ]
     },
     {
       "id": "gzo-wetzikon-c7e19253978d",
-      "slug": "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo-spital-wetzikon",
+      "slug": "formatore-trice-professionale-junior-in-cure-infermieristiche-in-sala-operatoria-tecnico-a-diplomato-a-in-tecniche",
       "slugByLocale": {
         "de": "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo",
-        "it": "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo-spital-wetzikon",
-        "en": "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo",
-        "fr": "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo"
+        "it": "formatore-trice-professionale-junior-in-cure-infermieristiche-in-sala-operatoria-tecnico-a-diplomato-a-in-tecniche",
+        "en": "junior-vocational-trainer-operating-room-nursing-diploma-qualified-operating-theatre-technician-hf-80-100-gzo-spital",
+        "fr": "formateur-formatrice-junior-en-soins-infirmiers-au-bloc-operatoire-technicien-ne-diplome-e-en-salle-d-operation-es-80"
       },
       "company": "GZO Spital Wetzikon",
       "companyKey": "gzo-wetzikon",
@@ -1634,11 +1676,19 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "it": [
+          "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo",
+          "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo-spital-wetzikon"
+        ],
+        "en": [
+          "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo"
+        ],
+        "fr": [
           "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo"
         ]
       },
       "previousSlugs": [
-        "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo"
+        "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo",
+        "junior-berufsbildner-in-op-pflege-dipl-fachfrau-mann-operationstechnik-hf-80-100-gzo-spital-wetzikon"
       ],
       "salaryMin": 82000,
       "salaryMax": 114500,
@@ -1662,12 +1712,12 @@
     },
     {
       "id": "gzo-wetzikon-3a5ff2e763ed",
-      "slug": "studierende-r-pflege-hf-berufsbegleitend-60-gzo-wetzikon-ch",
+      "slug": "gli-studenti-curano-hf-part-time-60-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
         "de": "studierende-r-pflege-hf-berufsbegleitend-60-gzo-wetzikon-ch",
-        "it": "studierende-r-pflege-hf-berufsbegleitend-60-gzo-wetzikon-ch",
-        "en": "studierende-r-pflege-hf-berufsbegleitend-60-gzo-wetzikon-ch",
-        "fr": "studierende-r-pflege-hf-berufsbegleitend-60-gzo-wetzikon-ch"
+        "it": "gli-studenti-curano-hf-part-time-60-gzo-spital-wetzikon-wetzikon",
+        "en": "students-care-hf-part-time-60-gzo-spital-wetzikon-wetzikon",
+        "fr": "les-etudiants-s-occupent-de-hf-a-temps-partiel-60-gzo-spital-wetzikon-wetzikon"
       },
       "company": "GZO Spital Wetzikon",
       "companyKey": "gzo-wetzikon",
@@ -1732,7 +1782,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:00:42.661Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:42.661Z"
+      "firstSeenAt": "2026-12-02T15:00:42.661Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "studierende-r-pflege-hf-berufsbegleitend-60-gzo-wetzikon-ch"
+        ],
+        "en": [
+          "studierende-r-pflege-hf-berufsbegleitend-60-gzo-wetzikon-ch"
+        ],
+        "fr": [
+          "studierende-r-pflege-hf-berufsbegleitend-60-gzo-wetzikon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "studierende-r-pflege-hf-berufsbegleitend-60-gzo-wetzikon-ch"
+      ]
     },
     {
       "id": "gzo-wetzikon-91433d8c0723",
@@ -1819,12 +1883,12 @@
     },
     {
       "id": "gzo-wetzikon-fa753d004480",
-      "slug": "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-spital-wetzikon",
+      "slug": "infermiere-a-diplomato-a-sss-sup-dialisi-60-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-wetzikon-ch",
-        "it": "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-spital-wetzikon",
-        "en": "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-wetzikon-ch",
-        "fr": "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-wetzikon-ch"
+        "it": "infermiere-a-diplomato-a-sss-sup-dialisi-60-gzo-spital-wetzikon-wetzikon",
+        "en": "diploma-qualified-nurse-hf-fh-dialysis-60-gzo-spital-wetzikon-wetzikon",
+        "fr": "infirmier-ere-diplome-e-es-hes-en-dialyse-60-gzo-spital-wetzikon-wetzikon"
       },
       "company": "GZO Spital Wetzikon",
       "companyKey": "gzo-wetzikon",
@@ -1873,11 +1937,19 @@
       "pensum": "60%",
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-wetzikon-ch",
+          "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-spital-wetzikon"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-wetzikon-ch"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-wetzikon-ch"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-wetzikon-ch"
+        "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-wetzikon-ch",
+        "dipl-pflegefachfrau-mann-hf-fh-dialyse-60-gzo-spital-wetzikon"
       ],
       "salaryMin": 54900,
       "salaryMax": 76800,

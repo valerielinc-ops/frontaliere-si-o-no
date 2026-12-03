@@ -2195,7 +2195,7 @@
       "slugByLocale": {
         "en": "expansion-performance-and-insights-analyst-tether-ch",
         "it": "expansion-performance-and-insights-analyst-tether-ch",
-        "de": "expansion-performance-and-insights-analyst-tether-ch",
+        "de": "analyst-fur-expansionsleistung-und-erkenntnisse-tether-operations-lugano-ticino",
         "fr": "expansion-performance-and-insights-analyst-tether-ch"
       },
       "company": "Tether Operations",
@@ -2260,16 +2260,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:55:52.175Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:52.175Z"
+      "firstSeenAt": "2026-12-02T14:55:52.175Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "expansion-performance-and-insights-analyst-tether-ch"
+        ]
+      },
+      "previousSlugs": [
+        "expansion-performance-and-insights-analyst-tether-ch"
+      ]
     },
     {
       "id": "tether-2abf2bc84079",
-      "slug": "technical-product-manager-p2p-core-100-remote-tether-ch",
+      "slug": "responsabile-del-prodotto-tecnico-p2p-core-100-remote-tether-operations-lugano-ticino",
       "slugByLocale": {
         "en": "technical-product-manager-p2p-core-100-remote-tether-ch",
-        "it": "technical-product-manager-p2p-core-100-remote-tether-ch",
-        "de": "technical-product-manager-p2p-core-100-remote-tether-ch",
-        "fr": "technical-product-manager-p2p-core-100-remote-tether-ch"
+        "it": "responsabile-del-prodotto-tecnico-p2p-core-100-remote-tether-operations-lugano-ticino",
+        "de": "technischer-produktmanager-p2p-core-100-remote-tether-operations-lugano-ticino",
+        "fr": "responsable-produit-technique-p2p-core-100-a-distance-tether-operations-lugano-ticino"
       },
       "company": "Tether Operations",
       "companyKey": "tether",
@@ -2333,7 +2341,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:55:52.130Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:52.130Z"
+      "firstSeenAt": "2026-12-02T14:55:52.130Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-product-manager-p2p-core-100-remote-tether-ch"
+        ],
+        "de": [
+          "technical-product-manager-p2p-core-100-remote-tether-ch"
+        ],
+        "fr": [
+          "technical-product-manager-p2p-core-100-remote-tether-ch"
+        ]
+      },
+      "previousSlugs": [
+        "technical-product-manager-p2p-core-100-remote-tether-ch"
+      ]
     }
   ]
 }

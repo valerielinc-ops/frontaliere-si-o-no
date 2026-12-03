@@ -1578,12 +1578,12 @@
     },
     {
       "id": "livit-c7990f00c671",
-      "slug": "immobilienbewirtschafter-in-geschaftsflachen-livit-st-gallen",
+      "slug": "property-manager-spazi-commerciali-livit-ag-st-gallen",
       "slugByLocale": {
         "de": "immobilienbewirtschafter-in-geschaftsflachen-livit-st-gallen",
-        "it": "immobilienbewirtschafter-in-geschaftsflachen-livit-st-gallen",
-        "en": "immobilienbewirtschafter-in-geschaftsflachen-livit-st-gallen",
-        "fr": "immobilienbewirtschafter-in-geschaftsflachen-livit-st-gallen"
+        "it": "property-manager-spazi-commerciali-livit-ag-st-gallen",
+        "en": "property-manager-commercial-spaces-livit-ag-st-gallen",
+        "fr": "gestionnaire-immobilier-espaces-commerciaux-livit-ag-st-gallen"
       },
       "company": "Livit AG",
       "companyKey": "livit",
@@ -1656,16 +1656,30 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-28T15:29:15.189Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:29:15.189Z"
+      "firstSeenAt": "2026-12-02T15:29:15.189Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "immobilienbewirtschafter-in-geschaftsflachen-livit-st-gallen"
+        ],
+        "en": [
+          "immobilienbewirtschafter-in-geschaftsflachen-livit-st-gallen"
+        ],
+        "fr": [
+          "immobilienbewirtschafter-in-geschaftsflachen-livit-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "immobilienbewirtschafter-in-geschaftsflachen-livit-st-gallen"
+      ]
     },
     {
       "id": "livit-2c9ae8c8404e",
-      "slug": "immobilienbewirtschafter-in-60-livit-st-gallen",
+      "slug": "gestore-immobiliare-60-livit-ag-st-gallen",
       "slugByLocale": {
         "de": "immobilienbewirtschafter-in-60-livit-st-gallen",
-        "it": "immobilienbewirtschafter-in-60-livit-st-gallen",
-        "en": "immobilienbewirtschafter-in-60-livit-st-gallen",
-        "fr": "immobilienbewirtschafter-in-60-livit-st-gallen"
+        "it": "gestore-immobiliare-60-livit-ag-st-gallen",
+        "en": "property-manager-60-livit-ag-st-gallen",
+        "fr": "gestionnaire-immobilier-60-livit-ag-st-gallen"
       },
       "company": "Livit AG",
       "companyKey": "livit",
@@ -1738,16 +1752,30 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:29:15.183Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:29:15.183Z"
+      "firstSeenAt": "2026-12-02T15:29:15.183Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "immobilienbewirtschafter-in-60-livit-st-gallen"
+        ],
+        "en": [
+          "immobilienbewirtschafter-in-60-livit-st-gallen"
+        ],
+        "fr": [
+          "immobilienbewirtschafter-in-60-livit-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "immobilienbewirtschafter-in-60-livit-st-gallen"
+      ]
     },
     {
       "id": "livit-6a42e200a1ec",
-      "slug": "sachbearbeiter-in-team-bewirtschaftung-60-livit-zurich",
+      "slug": "membro-del-personale-amministrativo-60-livit-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-team-bewirtschaftung-60-livit-zurich",
-        "it": "sachbearbeiter-in-team-bewirtschaftung-60-livit-zurich",
-        "en": "sachbearbeiter-in-team-bewirtschaftung-60-livit-zurich",
-        "fr": "sachbearbeiter-in-team-bewirtschaftung-60-livit-zurich"
+        "it": "membro-del-personale-amministrativo-60-livit-ag-zurich",
+        "en": "administrative-staff-member-60-livit-ag-zurich",
+        "fr": "membre-du-personnel-administratif-60-livit-ag-zurich"
       },
       "company": "Livit AG",
       "companyKey": "livit",
@@ -1809,7 +1837,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:29:15.158Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:29:15.158Z"
+      "firstSeenAt": "2026-12-02T15:29:15.158Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-team-bewirtschaftung-60-livit-zurich"
+        ],
+        "en": [
+          "sachbearbeiter-in-team-bewirtschaftung-60-livit-zurich"
+        ],
+        "fr": [
+          "sachbearbeiter-in-team-bewirtschaftung-60-livit-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-team-bewirtschaftung-60-livit-zurich"
+      ]
     },
     {
       "id": "livit-590aeebd3eab",

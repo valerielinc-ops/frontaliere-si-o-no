@@ -9158,12 +9158,12 @@
     },
     {
       "id": "ksbl-628dc0313c5b",
-      "slug": "dipl-rettungssanitaterin-rettungssanitater-hf-in-ausbildung-a-ksbl-liestal",
+      "slug": "dipl-emergency-rescue-rescue-hf-in-formazione-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "dipl-rettungssanitaterin-rettungssanitater-hf-in-ausbildung-a-ksbl-liestal",
-        "it": "dipl-rettungssanitaterin-rettungssanitater-hf-in-ausbildung-a-ksbl-liestal",
-        "en": "dipl-rettungssanitaterin-rettungssanitater-hf-in-ausbildung-a-ksbl-liestal",
-        "fr": "dipl-rettungssanitaterin-rettungssanitater-hf-in-ausbildung-a-ksbl-liestal"
+        "it": "dipl-emergency-rescue-rescue-hf-in-formazione-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "dipl-emergency-rescue-rescue-hf-in-training-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "dipl-d-urgence-sauvetage-sauvetage-hf-en-formation-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -9225,16 +9225,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:28:10.743Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:28:10.743Z"
+      "firstSeenAt": "2026-12-02T15:28:10.743Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-rettungssanitaterin-rettungssanitater-hf-in-ausbildung-a-ksbl-liestal"
+        ],
+        "en": [
+          "dipl-rettungssanitaterin-rettungssanitater-hf-in-ausbildung-a-ksbl-liestal"
+        ],
+        "fr": [
+          "dipl-rettungssanitaterin-rettungssanitater-hf-in-ausbildung-a-ksbl-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-rettungssanitaterin-rettungssanitater-hf-in-ausbildung-a-ksbl-liestal"
+      ]
     },
     {
       "id": "ksbl-a3062d1bb37c",
-      "slug": "kliniksekretarin-kliniksekretar-chirurgie-a-ksbl-liestal",
+      "slug": "chirurgia-del-segretario-clinico-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "kliniksekretarin-kliniksekretar-chirurgie-a-ksbl-liestal",
-        "it": "kliniksekretarin-kliniksekretar-chirurgie-a-ksbl-liestal",
-        "en": "kliniksekretarin-kliniksekretar-chirurgie-a-ksbl-liestal",
-        "fr": "kliniksekretarin-kliniksekretar-chirurgie-a-ksbl-liestal"
+        "it": "chirurgia-del-segretario-clinico-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "clinical-secretary-surgery-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "secretaire-clinique-chirurgie-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -9296,7 +9310,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:28:09.887Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:28:09.887Z"
+      "firstSeenAt": "2026-12-02T15:28:09.887Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kliniksekretarin-kliniksekretar-chirurgie-a-ksbl-liestal"
+        ],
+        "en": [
+          "kliniksekretarin-kliniksekretar-chirurgie-a-ksbl-liestal"
+        ],
+        "fr": [
+          "kliniksekretarin-kliniksekretar-chirurgie-a-ksbl-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "kliniksekretarin-kliniksekretar-chirurgie-a-ksbl-liestal"
+      ]
     },
     {
       "id": "ksbl-f6744a816954",

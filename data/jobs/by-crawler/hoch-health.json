@@ -2595,12 +2595,12 @@
     },
     {
       "id": "hoch-health-df0f5dafb931",
-      "slug": "apotheker-in-80-100-campus-apotheke-hoch-health-st-gallen",
+      "slug": "farmacista-80-100-farmacia-del-campus-hoch-health-ostschweiz-st-gallen",
       "slugByLocale": {
         "de": "apotheker-in-80-100-campus-apotheke-hoch-health-st-gallen",
-        "it": "apotheker-in-80-100-campus-apotheke-hoch-health-st-gallen",
-        "en": "apotheker-in-80-100-campus-apotheke-hoch-health-st-gallen",
-        "fr": "apotheker-in-80-100-campus-apotheke-hoch-health-st-gallen"
+        "it": "farmacista-80-100-farmacia-del-campus-hoch-health-ostschweiz-st-gallen",
+        "en": "pharmacist-80-100-campus-pharmacy-hoch-health-ostschweiz-st-gallen",
+        "fr": "pharmacien-80-100-pharmacie-du-campus-hoch-health-ostschweiz-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -2662,7 +2662,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T15:34:30.374Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-09T21:39:25.178Z"
+      "firstSeenAt": "2026-10-09T21:39:25.178Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apotheker-in-80-100-campus-apotheke-hoch-health-st-gallen"
+        ],
+        "en": [
+          "apotheker-in-80-100-campus-apotheke-hoch-health-st-gallen"
+        ],
+        "fr": [
+          "apotheker-in-80-100-campus-apotheke-hoch-health-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "apotheker-in-80-100-campus-apotheke-hoch-health-st-gallen"
+      ]
     },
     {
       "id": "hoch-health-40820c2d49d6",
@@ -12386,11 +12400,11 @@
     },
     {
       "id": "hoch-health-6fb2ba4aa077",
-      "slug": "unterassistent-in-2029-hoch-health-wil",
+      "slug": "assistente-assistente-2029-hoch-health-ostschweiz-wil",
       "slugByLocale": {
         "de": "unterassistent-in-2029-hoch-health-wil",
-        "it": "unterassistent-in-2029-hoch-health-wil",
-        "en": "unterassistent-in-2029-hoch-health-wil",
+        "it": "assistente-assistente-2029-hoch-health-ostschweiz-wil",
+        "en": "assistant-assistant-2029-hoch-health-ostschweiz-wil",
         "fr": "unterassistent-in-2029-hoch-health-wil"
       },
       "company": "HOCH Health Ostschweiz",
@@ -12453,15 +12467,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T15:33:37.580Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:33:37.580Z"
+      "firstSeenAt": "2026-12-02T15:33:37.580Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterassistent-in-2029-hoch-health-wil"
+        ],
+        "en": [
+          "unterassistent-in-2029-hoch-health-wil"
+        ]
+      },
+      "previousSlugs": [
+        "unterassistent-in-2029-hoch-health-wil"
+      ]
     },
     {
       "id": "hoch-health-e688579548ce",
-      "slug": "unterassistent-in-2029-hoch-health-uznach",
+      "slug": "assistente-assistente-2029-hoch-health-ostschweiz-uznach",
       "slugByLocale": {
         "de": "unterassistent-in-2029-hoch-health-uznach",
-        "it": "unterassistent-in-2029-hoch-health-uznach",
-        "en": "unterassistent-in-2029-hoch-health-uznach",
+        "it": "assistente-assistente-2029-hoch-health-ostschweiz-uznach",
+        "en": "assistant-assistant-2029-hoch-health-ostschweiz-uznach",
         "fr": "unterassistent-in-2029-hoch-health-uznach"
       },
       "company": "HOCH Health Ostschweiz",
@@ -12524,15 +12549,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T15:33:37.099Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:33:37.099Z"
+      "firstSeenAt": "2026-12-02T15:33:37.099Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterassistent-in-2029-hoch-health-uznach"
+        ],
+        "en": [
+          "unterassistent-in-2029-hoch-health-uznach"
+        ]
+      },
+      "previousSlugs": [
+        "unterassistent-in-2029-hoch-health-uznach"
+      ]
     },
     {
       "id": "hoch-health-7a66c8e118a7",
-      "slug": "unterassistent-in-2029-hoch-health-st-gallen",
+      "slug": "assistente-assistente-2029-hoch-health-ostschweiz-st-gallen",
       "slugByLocale": {
         "de": "unterassistent-in-2029-hoch-health-st-gallen",
-        "it": "unterassistent-in-2029-hoch-health-st-gallen",
-        "en": "unterassistent-in-2029-hoch-health-st-gallen",
+        "it": "assistente-assistente-2029-hoch-health-ostschweiz-st-gallen",
+        "en": "assistant-assistant-2029-hoch-health-ostschweiz-st-gallen",
         "fr": "unterassistent-in-2029-hoch-health-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
@@ -12595,15 +12631,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T15:33:36.596Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:33:36.596Z"
+      "firstSeenAt": "2026-12-02T15:33:36.596Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterassistent-in-2029-hoch-health-st-gallen"
+        ],
+        "en": [
+          "unterassistent-in-2029-hoch-health-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "unterassistent-in-2029-hoch-health-st-gallen"
+      ]
     },
     {
       "id": "hoch-health-e3ce82ca6071",
-      "slug": "unterassistent-in-2029-hoch-health-grabs",
+      "slug": "assistente-assistente-2029-hoch-health-ostschweiz-grabs",
       "slugByLocale": {
         "de": "unterassistent-in-2029-hoch-health-grabs",
-        "it": "unterassistent-in-2029-hoch-health-grabs",
-        "en": "unterassistent-in-2029-hoch-health-grabs",
+        "it": "assistente-assistente-2029-hoch-health-ostschweiz-grabs",
+        "en": "assistant-assistant-2029-hoch-health-ostschweiz-grabs",
         "fr": "unterassistent-in-2029-hoch-health-grabs"
       },
       "company": "HOCH Health Ostschweiz",
@@ -12666,7 +12713,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T15:33:36.150Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:33:36.150Z"
+      "firstSeenAt": "2026-12-02T15:33:36.150Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterassistent-in-2029-hoch-health-grabs"
+        ],
+        "en": [
+          "unterassistent-in-2029-hoch-health-grabs"
+        ]
+      },
+      "previousSlugs": [
+        "unterassistent-in-2029-hoch-health-grabs"
+      ]
     },
     {
       "id": "hoch-health-9eeec9dde4dd",
@@ -16881,12 +16939,12 @@
     },
     {
       "id": "hoch-health-6da4c9e1e674",
-      "slug": "oberarztin-arzt-radiologie-80-100-hoch-health-st-gallen",
+      "slug": "radiologia-medico-senior-80-100-hoch-health-ostschweiz-st-gallen",
       "slugByLocale": {
         "de": "oberarztin-arzt-radiologie-80-100-hoch-health-st-gallen",
-        "it": "oberarztin-arzt-radiologie-80-100-hoch-health-st-gallen",
-        "en": "oberarztin-arzt-radiologie-80-100-hoch-health-st-gallen",
-        "fr": "oberarztin-arzt-radiologie-80-100-hoch-health-st-gallen"
+        "it": "radiologia-medico-senior-80-100-hoch-health-ostschweiz-st-gallen",
+        "en": "senior-physician-radiology-80-100-hoch-health-ostschweiz-st-gallen",
+        "fr": "radiologie-medecin-senior-80-100-hoch-health-ostschweiz-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16948,7 +17006,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:33:11.783Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:33:11.783Z"
+      "firstSeenAt": "2026-12-02T15:33:11.783Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-arzt-radiologie-80-100-hoch-health-st-gallen"
+        ],
+        "en": [
+          "oberarztin-arzt-radiologie-80-100-hoch-health-st-gallen"
+        ],
+        "fr": [
+          "oberarztin-arzt-radiologie-80-100-hoch-health-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-arzt-radiologie-80-100-hoch-health-st-gallen"
+      ]
     },
     {
       "id": "hoch-health-09dc8c6d1a13",

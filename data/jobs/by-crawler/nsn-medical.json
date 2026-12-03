@@ -1097,8 +1097,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-op-und-bettendisposition-80-100-nsn-medical-zurich",
         "it": "collaboratore-trice-op-e-bettendisposition-80-100-nsn-medical-group-zurich",
-        "en": "mitarbeiter-in-op-und-bettendisposition-80-100-nsn-medical-zurich",
-        "fr": "mitarbeiter-in-op-und-bettendisposition-80-100-nsn-medical-zurich"
+        "en": "operating-room-and-bed-allocation-staff-member-80-100-nsn-medical-group-zurich",
+        "fr": "agent-e-charge-e-de-la-planification-du-bloc-operatoire-et-des-lits-80-100-nsn-medical-group-zurich"
       },
       "company": "NSN Medical Group",
       "companyKey": "nsn-medical",
@@ -1146,6 +1146,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-op-und-bettendisposition-80-100-nsn-medical-zurich"
+        ],
+        "en": [
+          "mitarbeiter-in-op-und-bettendisposition-80-100-nsn-medical-zurich"
+        ],
+        "fr": [
           "mitarbeiter-in-op-und-bettendisposition-80-100-nsn-medical-zurich"
         ]
       },

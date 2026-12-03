@@ -311,9 +311,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "responsabile-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr",
-        "en": "leiter-in-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr",
+        "en": "head-of-the-cfc-militia-department-swiss-armed-forces-vtg-bern",
         "de": "leiter-in-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr",
-        "fr": "leiter-in-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr"
+        "fr": "chef-du-departement-de-la-milice-cfc-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "postalCode": "3004",
@@ -326,18 +326,21 @@
           "leiter-in-fachbereich-miliz-cfc-confederazione-bern"
         ],
         "en": [
-          "leiter-in-fachbereich-miliz-cfc-confederazione-bern"
+          "leiter-in-fachbereich-miliz-cfc-confederazione-bern",
+          "leiter-in-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr"
         ],
         "de": [
           "leiter-in-fachbereich-miliz-cfc-confederazione-bern"
         ],
         "fr": [
-          "leiter-in-fachbereich-miliz-cfc-confederazione-bern"
+          "leiter-in-fachbereich-miliz-cfc-confederazione-bern",
+          "leiter-in-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr"
         ]
       },
       "previousSlugs": [
         "leiter-in-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern",
-        "leiter-in-fachbereich-miliz-cfc-confederazione-bern"
+        "leiter-in-fachbereich-miliz-cfc-confederazione-bern",
+        "leiter-in-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr"
       ],
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -400,9 +403,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np",
-        "en": "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np",
+        "en": "building-operations-employee-swiss-armed-forces-vtg-la-lecherette-vd",
         "de": "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np",
-        "fr": "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np"
+        "fr": "collaborateur-collaboratrice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette-vd"
       },
       "sourceLang": "de",
       "postalCode": "1660",
@@ -412,10 +415,17 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd"
+        ],
+        "en": [
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np"
+        ],
+        "fr": [
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd"
+        "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd",
+        "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -437,7 +447,7 @@
     },
     {
       "id": "company-vh1p0q",
-      "slug": "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q",
+      "slug": "responsabile-del-magazzino-periferico-swiss-armed-forces-vtg-elgg",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Chef/-in Vorortlager",
       "location": "Elgg",
@@ -477,10 +487,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q",
-        "en": "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q",
+        "it": "responsabile-del-magazzino-periferico-swiss-armed-forces-vtg-elgg",
+        "en": "suburban-warehouse-manager-swiss-armed-forces-vtg-elgg",
         "de": "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q",
-        "fr": "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q"
+        "fr": "responsable-de-l-entrepot-de-banlieue-swiss-armed-forces-vtg-elgg"
       },
       "sourceLang": "de",
       "postalCode": "8353",
@@ -489,11 +499,19 @@
       "streetAddress": "Chatzenackerstrasse 3",
       "previousSlugsByLocale": {
         "it": [
-          "chef-in-vorortlager-swiss-armed-forces-vtg-elgg"
+          "chef-in-vorortlager-swiss-armed-forces-vtg-elgg",
+          "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q"
+        ],
+        "en": [
+          "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q"
+        ],
+        "fr": [
+          "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q"
         ]
       },
       "previousSlugs": [
-        "chef-in-vorortlager-swiss-armed-forces-vtg-elgg"
+        "chef-in-vorortlager-swiss-armed-forces-vtg-elgg",
+        "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

@@ -3276,12 +3276,12 @@
     },
     {
       "id": "coopers-5ad6c691a12c",
-      "slug": "business-analyst-in-test-analyst-in-energy-billing-m-w-d-coopers-bern",
+      "slug": "business-analyst-test-analyst-fatturazione-energetica-m-f-d-coopers-group-ag-bern",
       "slugByLocale": {
         "de": "business-analyst-in-test-analyst-in-energy-billing-m-w-d-coopers-bern",
-        "it": "business-analyst-in-test-analyst-in-energy-billing-m-w-d-coopers-bern",
+        "it": "business-analyst-test-analyst-fatturazione-energetica-m-f-d-coopers-group-ag-bern",
         "en": "business-analyst-in-test-analyst-in-energy-billing-m-w-d-coopers-bern",
-        "fr": "business-analyst-in-test-analyst-in-energy-billing-m-w-d-coopers-bern"
+        "fr": "analyste-metier-analyste-de-tests-facturation-de-l-energie-h-f-d-coopers-group-ag-bern"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -3359,7 +3359,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T14:59:07.840Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:07.840Z"
+      "firstSeenAt": "2026-12-02T14:59:07.840Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-analyst-in-test-analyst-in-energy-billing-m-w-d-coopers-bern"
+        ],
+        "fr": [
+          "business-analyst-in-test-analyst-in-energy-billing-m-w-d-coopers-bern"
+        ]
+      },
+      "previousSlugs": [
+        "business-analyst-in-test-analyst-in-energy-billing-m-w-d-coopers-bern"
+      ]
     },
     {
       "id": "coopers-dd71c0fddb41",
@@ -3462,12 +3473,12 @@
     },
     {
       "id": "coopers-096b7a975186",
-      "slug": "senior-clinical-data-manager-m-f-d-coopers-basel-stadt",
+      "slug": "responsabile-dei-dati-clinici-senior-m-f-d-coopers-group-ag-basel-stadt",
       "slugByLocale": {
         "en": "senior-clinical-data-manager-m-f-d-coopers-basel-stadt",
-        "it": "senior-clinical-data-manager-m-f-d-coopers-basel-stadt",
-        "de": "senior-clinical-data-manager-m-f-d-coopers-basel-stadt",
-        "fr": "senior-clinical-data-manager-m-f-d-coopers-basel-stadt"
+        "it": "responsabile-dei-dati-clinici-senior-m-f-d-coopers-group-ag-basel-stadt",
+        "de": "leitender-datenmanager-fur-klinische-studien-m-w-d-coopers-group-ag-basel-stadt",
+        "fr": "gestionnaire-principal-des-donnees-cliniques-h-f-d-coopers-group-ag-basel-stadt"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -3543,7 +3554,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T14:59:05.759Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:05.759Z"
+      "firstSeenAt": "2026-12-02T14:59:05.759Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-clinical-data-manager-m-f-d-coopers-basel-stadt"
+        ],
+        "de": [
+          "senior-clinical-data-manager-m-f-d-coopers-basel-stadt"
+        ],
+        "fr": [
+          "senior-clinical-data-manager-m-f-d-coopers-basel-stadt"
+        ]
+      },
+      "previousSlugs": [
+        "senior-clinical-data-manager-m-f-d-coopers-basel-stadt"
+      ]
     },
     {
       "id": "coopers-6219e37b79ac",
@@ -3630,12 +3655,12 @@
     },
     {
       "id": "coopers-087f01da7fca",
-      "slug": "security-architekt-in-m-w-d-coopers-bern",
+      "slug": "architetto-a-della-sicurezza-m-f-d-coopers-group-ag-bern",
       "slugByLocale": {
         "de": "security-architekt-in-m-w-d-coopers-bern",
-        "it": "security-architekt-in-m-w-d-coopers-bern",
-        "en": "security-architekt-in-m-w-d-coopers-bern",
-        "fr": "security-architekt-in-m-w-d-coopers-bern"
+        "it": "architetto-a-della-sicurezza-m-f-d-coopers-group-ag-bern",
+        "en": "security-architect-m-f-d-coopers-group-ag-bern",
+        "fr": "architecte-de-securite-dans-h-f-d-coopers-group-ag-bern"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -3713,7 +3738,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T14:59:03.703Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:03.703Z"
+      "firstSeenAt": "2026-12-02T14:59:03.703Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "security-architekt-in-m-w-d-coopers-bern"
+        ],
+        "en": [
+          "security-architekt-in-m-w-d-coopers-bern"
+        ],
+        "fr": [
+          "security-architekt-in-m-w-d-coopers-bern"
+        ]
+      },
+      "previousSlugs": [
+        "security-architekt-in-m-w-d-coopers-bern"
+      ]
     },
     {
       "id": "coopers-0dea10fc0c03",
@@ -3816,12 +3855,12 @@
     },
     {
       "id": "coopers-fb83a5e2698c",
-      "slug": "senior-it-integrationsmanager-in-m-w-d-coopers-bern",
+      "slug": "senior-responsabile-delle-integrazioni-it-m-f-d-coopers-group-ag-bern",
       "slugByLocale": {
         "de": "senior-it-integrationsmanager-in-m-w-d-coopers-bern",
-        "it": "senior-it-integrationsmanager-in-m-w-d-coopers-bern",
-        "en": "senior-it-integrationsmanager-in-m-w-d-coopers-bern",
-        "fr": "senior-it-integrationsmanager-in-m-w-d-coopers-bern"
+        "it": "senior-responsabile-delle-integrazioni-it-m-f-d-coopers-group-ag-bern",
+        "en": "senior-it-integration-manager-m-f-d-coopers-group-ag-bern",
+        "fr": "responsable-senior-de-l-integration-informatique-h-f-d-coopers-group-ag-bern"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -3901,16 +3940,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T14:59:01.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:01.665Z"
+      "firstSeenAt": "2026-12-02T14:59:01.665Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-it-integrationsmanager-in-m-w-d-coopers-bern"
+        ],
+        "en": [
+          "senior-it-integrationsmanager-in-m-w-d-coopers-bern"
+        ],
+        "fr": [
+          "senior-it-integrationsmanager-in-m-w-d-coopers-bern"
+        ]
+      },
+      "previousSlugs": [
+        "senior-it-integrationsmanager-in-m-w-d-coopers-bern"
+      ]
     },
     {
       "id": "coopers-6a3211d9f36b",
-      "slug": "senior-teilprojektleiter-in-ikt-m-w-d-coopers-bern",
+      "slug": "senior-responsabile-di-sottoprogetto-ict-m-f-d-coopers-group-ag-bern",
       "slugByLocale": {
         "de": "senior-teilprojektleiter-in-ikt-m-w-d-coopers-bern",
-        "it": "senior-teilprojektleiter-in-ikt-m-w-d-coopers-bern",
-        "en": "senior-teilprojektleiter-in-ikt-m-w-d-coopers-bern",
-        "fr": "senior-teilprojektleiter-in-ikt-m-w-d-coopers-bern"
+        "it": "senior-responsabile-di-sottoprogetto-ict-m-f-d-coopers-group-ag-bern",
+        "en": "senior-ict-subproject-manager-m-f-d-coopers-group-ag-bern",
+        "fr": "responsable-senior-de-sous-projet-tic-h-f-d-coopers-group-ag-bern"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -3986,7 +4039,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T14:59:00.634Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:00.634Z"
+      "firstSeenAt": "2026-12-02T14:59:00.634Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-teilprojektleiter-in-ikt-m-w-d-coopers-bern"
+        ],
+        "en": [
+          "senior-teilprojektleiter-in-ikt-m-w-d-coopers-bern"
+        ],
+        "fr": [
+          "senior-teilprojektleiter-in-ikt-m-w-d-coopers-bern"
+        ]
+      },
+      "previousSlugs": [
+        "senior-teilprojektleiter-in-ikt-m-w-d-coopers-bern"
+      ]
     },
     {
       "id": "coopers-3b7e5a8e2e2c",
@@ -4085,12 +4152,12 @@
     },
     {
       "id": "coopers-8a9aa47e2f07",
-      "slug": "controller-in-logistiksysteme-ad-interim-m-w-d-coopers-aargau",
+      "slug": "controller-dei-sistemi-logistici-ad-interim-m-f-d-coopers-group-ag-aargau",
       "slugByLocale": {
         "de": "controller-in-logistiksysteme-ad-interim-m-w-d-coopers-aargau",
-        "it": "controller-in-logistiksysteme-ad-interim-m-w-d-coopers-aargau",
-        "en": "controller-in-logistiksysteme-ad-interim-m-w-d-coopers-aargau",
-        "fr": "controller-in-logistiksysteme-ad-interim-m-w-d-coopers-aargau"
+        "it": "controller-dei-sistemi-logistici-ad-interim-m-f-d-coopers-group-ag-aargau",
+        "en": "logistics-systems-controller-interim-m-f-d-coopers-group-ag-aargau",
+        "fr": "controleur-euse-des-systemes-logistiques-a-titre-interimaire-h-f-d-coopers-group-ag-aargau"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -4164,7 +4231,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T14:58:58.560Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:58.560Z"
+      "firstSeenAt": "2026-12-02T14:58:58.560Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controller-in-logistiksysteme-ad-interim-m-w-d-coopers-aargau"
+        ],
+        "en": [
+          "controller-in-logistiksysteme-ad-interim-m-w-d-coopers-aargau"
+        ],
+        "fr": [
+          "controller-in-logistiksysteme-ad-interim-m-w-d-coopers-aargau"
+        ]
+      },
+      "previousSlugs": [
+        "controller-in-logistiksysteme-ad-interim-m-w-d-coopers-aargau"
+      ]
     },
     {
       "id": "coopers-7258ef9063e3",
@@ -4252,12 +4333,12 @@
     },
     {
       "id": "coopers-eb7f83e7ca45",
-      "slug": "configuration-manager-m-f-d-coopers-luzern",
+      "slug": "gestione-configurazione-m-f-d-coopers-group-ag-luzern",
       "slugByLocale": {
         "en": "configuration-manager-m-f-d-coopers-luzern",
-        "it": "configuration-manager-m-f-d-coopers-luzern",
-        "de": "configuration-manager-m-f-d-coopers-luzern",
-        "fr": "configuration-manager-m-f-d-coopers-luzern"
+        "it": "gestione-configurazione-m-f-d-coopers-group-ag-luzern",
+        "de": "konfigurationsmanager-m-w-d-coopers-group-ag-luzern",
+        "fr": "gestionnaire-de-configuration-h-f-d-coopers-group-ag-luzern"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -4333,7 +4414,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T14:58:56.472Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:56.472Z"
+      "firstSeenAt": "2026-12-02T14:58:56.472Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "configuration-manager-m-f-d-coopers-luzern"
+        ],
+        "de": [
+          "configuration-manager-m-f-d-coopers-luzern"
+        ],
+        "fr": [
+          "configuration-manager-m-f-d-coopers-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "configuration-manager-m-f-d-coopers-luzern"
+      ]
     },
     {
       "id": "coopers-963709e57e85",

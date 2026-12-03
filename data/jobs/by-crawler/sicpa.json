@@ -104,12 +104,12 @@
     },
     {
       "id": "sicpa-d3ea6f4502ec",
-      "slug": "physical-security-officer-sicpa-lausanne",
+      "slug": "responsabile-della-sicurezza-fisica-sicpa-sa-lausanne",
       "slugByLocale": {
         "en": "physical-security-officer-sicpa-lausanne",
-        "it": "physical-security-officer-sicpa-lausanne",
-        "de": "physical-security-officer-sicpa-lausanne",
-        "fr": "physical-security-officer-sicpa-lausanne"
+        "it": "responsabile-della-sicurezza-fisica-sicpa-sa-lausanne",
+        "de": "physischer-sicherheitsbeauftragter-sicpa-sa-lausanne",
+        "fr": "agent-de-securite-physique-sicpa-sa-lausanne"
       },
       "company": "SICPA SA",
       "companyKey": "sicpa",
@@ -171,7 +171,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:21:02.907Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:21:02.907Z"
+      "firstSeenAt": "2026-12-02T15:21:02.907Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physical-security-officer-sicpa-lausanne"
+        ],
+        "de": [
+          "physical-security-officer-sicpa-lausanne"
+        ],
+        "fr": [
+          "physical-security-officer-sicpa-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "physical-security-officer-sicpa-lausanne"
+      ]
     },
     {
       "id": "sicpa-d6762f53407c",

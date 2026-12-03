@@ -1368,12 +1368,12 @@
     },
     {
       "id": "bachtelen-15f2ea8ae5b4",
-      "slug": "lehrer-in-2-4-lektionen-bachtelen-grenchen",
+      "slug": "insegnante-2-4-lezioni-stiftung-bachtelen-grenchen",
       "slugByLocale": {
         "de": "lehrer-in-2-4-lektionen-bachtelen-grenchen",
-        "it": "lehrer-in-2-4-lektionen-bachtelen-grenchen",
-        "en": "lehrer-in-2-4-lektionen-bachtelen-grenchen",
-        "fr": "lehrer-in-2-4-lektionen-bachtelen-grenchen"
+        "it": "insegnante-2-4-lezioni-stiftung-bachtelen-grenchen",
+        "en": "teacher-2-4-lessons-stiftung-bachtelen-grenchen",
+        "fr": "enseignant-2-4-lecons-stiftung-bachtelen-grenchen"
       },
       "company": "Stiftung Bachtelen",
       "companyKey": "bachtelen",
@@ -1435,7 +1435,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:30:20.721Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:30:20.721Z"
+      "firstSeenAt": "2026-12-02T15:30:20.721Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrer-in-2-4-lektionen-bachtelen-grenchen"
+        ],
+        "en": [
+          "lehrer-in-2-4-lektionen-bachtelen-grenchen"
+        ],
+        "fr": [
+          "lehrer-in-2-4-lektionen-bachtelen-grenchen"
+        ]
+      },
+      "previousSlugs": [
+        "lehrer-in-2-4-lektionen-bachtelen-grenchen"
+      ]
     },
     {
       "id": "bachtelen-077ea542274c",

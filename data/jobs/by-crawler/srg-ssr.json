@@ -3526,8 +3526,8 @@
       "slugByLocale": {
         "it": "una-un-system-manager-srg-ssr-lugano",
         "en": "una-un-system-manager-srg-ssr-lugano",
-        "de": "una-un-system-manager-srg-ssr-lugano",
-        "fr": "una-un-system-manager-srg-ssr-lugano"
+        "de": "ein-systemmanager-srg-ssr-lugano",
+        "fr": "un-gestionnaire-de-systeme-srg-ssr-lugano"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3622,16 +3622,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:01:01.262Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:01.262Z"
+      "firstSeenAt": "2026-12-02T15:01:01.262Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "una-un-system-manager-srg-ssr-lugano"
+        ],
+        "fr": [
+          "una-un-system-manager-srg-ssr-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "una-un-system-manager-srg-ssr-lugano"
+      ]
     },
     {
       "id": "srg-ssr-906ea8a4e891",
-      "slug": "manager-in-angebotspartnerschaften-srg-ssr-zurich",
+      "slug": "responsabile-delle-partnership-commerciali-srg-ssr-zurich",
       "slugByLocale": {
         "de": "manager-in-angebotspartnerschaften-srg-ssr-zurich",
-        "it": "manager-in-angebotspartnerschaften-srg-ssr-zurich",
-        "en": "manager-in-angebotspartnerschaften-srg-ssr-zurich",
-        "fr": "manager-in-angebotspartnerschaften-srg-ssr-zurich"
+        "it": "responsabile-delle-partnership-commerciali-srg-ssr-zurich",
+        "en": "offer-partnerships-manager-srg-ssr-zurich",
+        "fr": "gestionnaire-des-partenariats-d-offres-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3714,16 +3725,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T15:01:00.613Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:00.613Z"
+      "firstSeenAt": "2026-12-02T15:01:00.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manager-in-angebotspartnerschaften-srg-ssr-zurich"
+        ],
+        "en": [
+          "manager-in-angebotspartnerschaften-srg-ssr-zurich"
+        ],
+        "fr": [
+          "manager-in-angebotspartnerschaften-srg-ssr-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "manager-in-angebotspartnerschaften-srg-ssr-zurich"
+      ]
     },
     {
       "id": "srg-ssr-ae1780bb7a85",
-      "slug": "monteuse-ou-monteur-pour-l-39-information-rts-srg-ssr-lausanne",
+      "slug": "mounter-o-mounter-per-informazioni-rts-srg-ssr-lausanne",
       "slugByLocale": {
         "fr": "monteuse-ou-monteur-pour-l-39-information-rts-srg-ssr-lausanne",
-        "it": "monteuse-ou-monteur-pour-l-39-information-rts-srg-ssr-lausanne",
-        "en": "monteuse-ou-monteur-pour-l-39-information-rts-srg-ssr-lausanne",
-        "de": "monteuse-ou-monteur-pour-l-39-information-rts-srg-ssr-lausanne"
+        "it": "mounter-o-mounter-per-informazioni-rts-srg-ssr-lausanne",
+        "en": "mounter-or-mounter-for-rts-information-srg-ssr-lausanne",
+        "de": "mounter-oder-mounter-fur-rts-informationen-srg-ssr-lausanne"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3814,16 +3839,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:00:59.986Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:59.986Z"
+      "firstSeenAt": "2026-12-02T15:00:59.986Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteuse-ou-monteur-pour-l-39-information-rts-srg-ssr-lausanne"
+        ],
+        "en": [
+          "monteuse-ou-monteur-pour-l-39-information-rts-srg-ssr-lausanne"
+        ],
+        "de": [
+          "monteuse-ou-monteur-pour-l-39-information-rts-srg-ssr-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "monteuse-ou-monteur-pour-l-39-information-rts-srg-ssr-lausanne"
+      ]
     },
     {
       "id": "srg-ssr-84afdf84013a",
-      "slug": "realisator-in-srf-impact-srg-ssr-zurich",
+      "slug": "realizzatore-trice-srf-impact-srg-ssr-zurich",
       "slugByLocale": {
         "de": "realisator-in-srf-impact-srg-ssr-zurich",
-        "it": "realisator-in-srf-impact-srg-ssr-zurich",
+        "it": "realizzatore-trice-srf-impact-srg-ssr-zurich",
         "en": "realisator-in-srf-impact-srg-ssr-zurich",
-        "fr": "realisator-in-srf-impact-srg-ssr-zurich"
+        "fr": "realisateur-rice-srf-impact-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -3902,7 +3941,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T15:00:59.361Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:59.361Z"
+      "firstSeenAt": "2026-12-02T15:00:59.361Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "realisator-in-srf-impact-srg-ssr-zurich"
+        ],
+        "fr": [
+          "realisator-in-srf-impact-srg-ssr-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "realisator-in-srf-impact-srg-ssr-zurich"
+      ]
     },
     {
       "id": "srg-ssr-41a2dd4353dd",
@@ -3984,12 +4034,12 @@
     },
     {
       "id": "srg-ssr-9f19199c40ca",
-      "slug": "chef-fe-de-projet-it-initiative-owner-srg-ssr-comano",
+      "slug": "leader-del-progetto-it-iniziativa-del-proprietario-srg-ssr-comano",
       "slugByLocale": {
         "fr": "chef-fe-de-projet-it-initiative-owner-srg-ssr-comano",
-        "it": "chef-fe-de-projet-it-initiative-owner-srg-ssr-comano",
-        "en": "chef-fe-de-projet-it-initiative-owner-srg-ssr-comano",
-        "de": "chef-fe-de-projet-it-initiative-owner-srg-ssr-comano"
+        "it": "leader-del-progetto-it-iniziativa-del-proprietario-srg-ssr-comano",
+        "en": "it-project-leader-owner-initiative-srg-ssr-comano",
+        "de": "it-projektleiter-owner-initiative-srg-ssr-comano"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
@@ -4058,7 +4108,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:00:58.079Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:58.079Z"
+      "firstSeenAt": "2026-12-02T15:00:58.079Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-it-initiative-owner-srg-ssr-comano"
+        ],
+        "en": [
+          "chef-fe-de-projet-it-initiative-owner-srg-ssr-comano"
+        ],
+        "de": [
+          "chef-fe-de-projet-it-initiative-owner-srg-ssr-comano"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-projet-it-initiative-owner-srg-ssr-comano"
+      ]
     },
     {
       "id": "srg-ssr-16e36b42cb4b",

@@ -7086,12 +7086,12 @@
     },
     {
       "id": "liebherr-61f25a7f4e7b",
-      "slug": "young-talent-mil-sil-development-m-f-x-liebherr-bulle",
+      "slug": "giovani-talenti-mil-sil-sviluppo-m-f-x-liebherr-bulle",
       "slugByLocale": {
         "en": "young-talent-mil-sil-development-m-f-x-liebherr-bulle",
-        "it": "young-talent-mil-sil-development-m-f-x-liebherr-bulle",
-        "de": "young-talent-mil-sil-development-m-f-x-liebherr-bulle",
-        "fr": "young-talent-mil-sil-development-m-f-x-liebherr-bulle"
+        "it": "giovani-talenti-mil-sil-sviluppo-m-f-x-liebherr-bulle",
+        "de": "junge-talente-mil-sil-entwicklung-m-w-x-liebherr-bulle",
+        "fr": "jeunes-talents-developpement-mil-sil-h-f-x-liebherr-bulle"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -7156,7 +7156,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:31:19.658Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:31:19.658Z"
+      "firstSeenAt": "2026-12-02T15:31:19.658Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "young-talent-mil-sil-development-m-f-x-liebherr-bulle"
+        ],
+        "de": [
+          "young-talent-mil-sil-development-m-f-x-liebherr-bulle"
+        ],
+        "fr": [
+          "young-talent-mil-sil-development-m-f-x-liebherr-bulle"
+        ]
+      },
+      "previousSlugs": [
+        "young-talent-mil-sil-development-m-f-x-liebherr-bulle"
+      ]
     }
   ]
 }

@@ -2404,8 +2404,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-kasse-check-in-und-checkout-transgourmet-langenthal",
         "it": "mitarbeiterin-addetto-a-alle-vendite-kasse-check-in-e-checkout-transgourmet-langenthal",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-kasse-check-in-und-checkout-transgourmet-langenthal",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-kasse-check-in-und-checkout-transgourmet-langenthal"
+        "en": "sales-associate-cash-desk-check-in-and-checkout-transgourmet-langenthal",
+        "fr": "employee-employe-de-vente-caisse-enregistrement-et-passage-en-caisse-transgourmet-langenthal"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2468,6 +2468,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-kasse-check-in-und-checkout-transgourmet-langenthal"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-kasse-check-in-und-checkout-transgourmet-langenthal"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-verkauf-kasse-check-in-und-checkout-transgourmet-langenthal"
         ]
       },

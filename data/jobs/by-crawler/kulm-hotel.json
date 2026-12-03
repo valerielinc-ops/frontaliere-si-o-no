@@ -9,8 +9,8 @@
       "slugByLocale": {
         "en": "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz",
         "it": "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz",
-        "de": "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz",
-        "fr": "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz"
+        "de": "teamassistenz-concierge-und-gasteservice-wintersaison-m-w-d-kulm-hotel-st-moritz-st-moritz-024cd9",
+        "fr": "assistant-d-equipe-services-de-concierge-et-d-invites-saison-hivernale-h-f-d-kulm-hotel-st-moritz-st-moritz-024cd9"
       },
       "company": "Kulm Hotel St. Moritz",
       "companyKey": "kulm-hotel",
@@ -76,7 +76,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:05:37.338Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:05:37.338Z"
+      "firstSeenAt": "2026-12-02T15:05:37.338Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz"
+        ],
+        "fr": [
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz"
+        ]
+      },
+      "previousSlugs": [
+        "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz"
+      ]
     },
     {
       "id": "kulm-hotel-875c16e64568",
@@ -295,12 +306,12 @@
     },
     {
       "id": "kulm-hotel-d1eee8755e2f",
-      "slug": "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz",
+      "slug": "employee-kids-club-gennaio-aprile-m-f-d-kulm-hotel-st-moritz-st-moritz-436f7e",
       "slugByLocale": {
         "en": "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz",
-        "it": "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz",
+        "it": "employee-kids-club-gennaio-aprile-m-f-d-kulm-hotel-st-moritz-st-moritz-436f7e",
         "de": "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz",
-        "fr": "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz"
+        "fr": "club-des-enfants-des-employes-janvier-a-avril-h-f-d-kulm-hotel-st-moritz-st-moritz-436f7e"
       },
       "company": "Kulm Hotel St. Moritz",
       "companyKey": "kulm-hotel",
@@ -366,16 +377,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:05:35.234Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:05:35.234Z"
+      "firstSeenAt": "2026-12-02T15:05:35.234Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz"
+        ],
+        "fr": [
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz"
+        ]
+      },
+      "previousSlugs": [
+        "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz"
+      ]
     },
     {
       "id": "kulm-hotel-61c6dd8b3352",
-      "slug": "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz",
+      "slug": "commissione-di-rang-per-immediata-m-f-d-kulm-hotel-st-moritz-st-moritz-dec703",
       "slugByLocale": {
         "en": "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz",
-        "it": "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz",
+        "it": "commissione-di-rang-per-immediata-m-f-d-kulm-hotel-st-moritz-st-moritz-dec703",
         "de": "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz",
-        "fr": "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz"
+        "fr": "commission-de-rang-par-h-f-d-immediat-kulm-hotel-st-moritz-st-moritz-dec703"
       },
       "company": "Kulm Hotel St. Moritz",
       "companyKey": "kulm-hotel",
@@ -441,7 +463,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:05:34.281Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:05:34.281Z"
+      "firstSeenAt": "2026-12-02T15:05:34.281Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz"
+        ],
+        "fr": [
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz"
+        ]
+      },
+      "previousSlugs": [
+        "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz"
+      ]
     },
     {
       "id": "kulm-hotel-849d4022cc45",

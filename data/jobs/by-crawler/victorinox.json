@@ -654,12 +654,12 @@
     },
     {
       "id": "victorinox-8f02ef8719fb",
-      "slug": "it-supporter-m-w-d-victorinox-ibach-schwyz",
+      "slug": "supporto-it-m-f-d-victorinox-ibach-schwyz",
       "slugByLocale": {
         "de": "it-supporter-m-w-d-victorinox-ibach-schwyz",
-        "it": "it-supporter-m-w-d-victorinox-ibach-schwyz",
+        "it": "supporto-it-m-f-d-victorinox-ibach-schwyz",
         "en": "it-supporter-m-w-d-victorinox-ibach-schwyz",
-        "fr": "it-supporter-m-w-d-victorinox-ibach-schwyz"
+        "fr": "support-informatique-h-f-d-victorinox-ibach-schwyz"
       },
       "company": "Victorinox",
       "companyKey": "victorinox",
@@ -723,7 +723,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:52:15.165Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:52:15.165Z"
+      "firstSeenAt": "2026-12-02T14:52:15.165Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-supporter-m-w-d-victorinox-ibach-schwyz"
+        ],
+        "fr": [
+          "it-supporter-m-w-d-victorinox-ibach-schwyz"
+        ]
+      },
+      "previousSlugs": [
+        "it-supporter-m-w-d-victorinox-ibach-schwyz"
+      ]
     },
     {
       "id": "victorinox-dbdf0464b9ce",

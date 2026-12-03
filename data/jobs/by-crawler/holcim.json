@@ -102,12 +102,12 @@
     },
     {
       "id": "holcim-4ff888a64fd8",
-      "slug": "adoption-amp-operation-expert-logistik-holcim-ch",
+      "slug": "adozione-e-gestione-della-logistica-degli-esperti-holcim-group-zurich",
       "slugByLocale": {
         "de": "adoption-amp-operation-expert-logistik-holcim-ch",
-        "it": "adoption-amp-operation-expert-logistik-holcim-ch",
+        "it": "adozione-e-gestione-della-logistica-degli-esperti-holcim-group-zurich",
         "en": "adoption-amp-operation-expert-logistik-holcim-ch",
-        "fr": "adoption-amp-operation-expert-logistik-holcim-ch"
+        "fr": "adoption-et-fonctionnement-expert-logistique-holcim-group-zurich"
       },
       "company": "Holcim Group",
       "companyKey": "holcim",
@@ -169,7 +169,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:03:12.963Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:12.963Z"
+      "firstSeenAt": "2026-12-02T15:03:12.963Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "adoption-amp-operation-expert-logistik-holcim-ch"
+        ],
+        "fr": [
+          "adoption-amp-operation-expert-logistik-holcim-ch"
+        ]
+      },
+      "previousSlugs": [
+        "adoption-amp-operation-expert-logistik-holcim-ch"
+      ]
     },
     {
       "id": "holcim-54e8fbae85ff",

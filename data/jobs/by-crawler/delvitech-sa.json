@@ -2765,7 +2765,7 @@
     },
     {
       "title": "Spontaneous Application",
-      "slug": "spontaneous-application-delvitech-mendrisio-ticino-svizzera",
+      "slug": "applicazione-spontanea-delvitech-sa-mendrisio-ticino-svizzera",
       "url": "https://delvi.zohorecruit.eu/jobs/Careers/96667000000669019/Spontaneous-Application?source=CareerSite",
       "applyUrl": "https://delvi.zohorecruit.eu/jobs/Careers/96667000000669019/Spontaneous-Application?source=CareerSite",
       "company": "Delvitech SA",
@@ -2802,9 +2802,9 @@
       },
       "slugByLocale": {
         "en": "spontaneous-application-delvitech-mendrisio-ticino-svizzera",
-        "it": "spontaneous-application-delvitech-mendrisio-ticino-svizzera",
-        "de": "spontaneous-application-delvitech-mendrisio-ticino-svizzera",
-        "fr": "spontaneous-application-delvitech-mendrisio-ticino-svizzera"
+        "it": "applicazione-spontanea-delvitech-sa-mendrisio-ticino-svizzera",
+        "de": "spontane-anwendung-delvitech-sa-mendrisio-ticino-svizzera",
+        "fr": "demande-spontanee-delvitech-sa-mendrisio-ticino-svizzera"
       },
       "contactEmail": "career@delvi.tech",
       "id": "delvitech-sa-1a721117df43",
@@ -2828,7 +2828,21 @@
       "streetAddress": "Mendrisio, Ticino, Svizzera",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:02:10.500Z"
+      "firstSeenAt": "2026-12-02T15:02:10.500Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spontaneous-application-delvitech-mendrisio-ticino-svizzera"
+        ],
+        "de": [
+          "spontaneous-application-delvitech-mendrisio-ticino-svizzera"
+        ],
+        "fr": [
+          "spontaneous-application-delvitech-mendrisio-ticino-svizzera"
+        ]
+      },
+      "previousSlugs": [
+        "spontaneous-application-delvitech-mendrisio-ticino-svizzera"
+      ]
     }
   ]
 }

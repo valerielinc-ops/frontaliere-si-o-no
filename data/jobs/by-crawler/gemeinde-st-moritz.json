@@ -111,12 +111,12 @@
     },
     {
       "id": "gemeinde-st-moritz-d9ebb7e772d2",
-      "slug": "bauleiter-genio-civile-100-m-w-d-gemeinde-st-moritz",
+      "slug": "capo-cantiere-nel-settore-del-genio-civile-100-m-f-gemeinde-st-moritz-st-moritz",
       "slugByLocale": {
         "de": "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch",
-        "it": "bauleiter-genio-civile-100-m-w-d-gemeinde-st-moritz",
-        "en": "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch",
-        "fr": "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch"
+        "it": "capo-cantiere-nel-settore-del-genio-civile-100-m-f-gemeinde-st-moritz-st-moritz",
+        "en": "civil-engineering-manager-100-m-f-gemeinde-st-moritz-st-moritz",
+        "fr": "directeur-du-genie-civil-100-h-f-gemeinde-st-moritz-st-moritz"
       },
       "company": "Gemeinde St. Moritz",
       "companyKey": "gemeinde-st-moritz",
@@ -162,11 +162,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch",
+          "bauleiter-genio-civile-100-m-w-d-gemeinde-st-moritz"
+        ],
+        "en": [
+          "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch"
+        ],
+        "fr": [
           "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch"
         ]
       },
       "previousSlugs": [
-        "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch"
+        "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch",
+        "bauleiter-genio-civile-100-m-w-d-gemeinde-st-moritz"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,

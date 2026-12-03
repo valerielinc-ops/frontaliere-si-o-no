@@ -8864,12 +8864,12 @@
     },
     {
       "id": "kliniken-valens-0e7c1e18f437",
-      "slug": "fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a-80-100-kliniken-valens",
+      "slug": "specialista-in-gestione-della-salute-aziendale-bgm-m-w-a-80-100-kliniken-valens-sargans",
       "slugByLocale": {
         "de": "fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a-80-100-kliniken-valens",
-        "it": "fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a-80-100-kliniken-valens",
-        "en": "fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a-80-100-kliniken-valens",
-        "fr": "fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a-80-100-kliniken-valens"
+        "it": "specialista-in-gestione-della-salute-aziendale-bgm-m-w-a-80-100-kliniken-valens-sargans",
+        "en": "corporate-health-management-specialist-bgm-m-f-a-80-100-kliniken-valens-sargans",
+        "fr": "specialiste-en-gestion-de-la-sante-en-entreprise-gse-h-f-x-80-100-kliniken-valens-sargans"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -8931,7 +8931,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:06:08.449Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:06:08.449Z"
+      "firstSeenAt": "2026-12-02T15:06:08.449Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a-80-100-kliniken-valens"
+        ],
+        "en": [
+          "fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a-80-100-kliniken-valens"
+        ],
+        "fr": [
+          "fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a-80-100-kliniken-valens"
+        ]
+      },
+      "previousSlugs": [
+        "fachspezialist-in-betriebliches-gesundheitsmanagement-bgm-m-w-a-80-100-kliniken-valens"
+      ]
     },
     {
       "id": "kliniken-valens-b2e0906ef49e",
@@ -9181,12 +9195,12 @@
     },
     {
       "id": "kliniken-valens-82b45c0eb26a",
-      "slug": "physiotherapeut-in-m-w-a-80-kliniken-valens-zurich",
+      "slug": "fisioterapista-m-w-a-80-kliniken-valens-zurich",
       "slugByLocale": {
         "de": "physiotherapeut-in-m-w-a-80-kliniken-valens-zurich",
-        "it": "physiotherapeut-in-m-w-a-80-kliniken-valens-zurich",
-        "en": "physiotherapeut-in-m-w-a-80-kliniken-valens-zurich",
-        "fr": "physiotherapeut-in-m-w-a-80-kliniken-valens-zurich"
+        "it": "fisioterapista-m-w-a-80-kliniken-valens-zurich",
+        "en": "physiotherapist-m-f-a-80-kliniken-valens-zurich",
+        "fr": "physiotherapeute-h-f-x-80-kliniken-valens-zurich"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9248,7 +9262,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:06:08.393Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:06:08.393Z"
+      "firstSeenAt": "2026-12-02T15:06:08.393Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeut-in-m-w-a-80-kliniken-valens-zurich"
+        ],
+        "en": [
+          "physiotherapeut-in-m-w-a-80-kliniken-valens-zurich"
+        ],
+        "fr": [
+          "physiotherapeut-in-m-w-a-80-kliniken-valens-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "physiotherapeut-in-m-w-a-80-kliniken-valens-zurich"
+      ]
     },
     {
       "id": "kliniken-valens-0187d9d0fbef",

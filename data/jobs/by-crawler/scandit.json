@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "scandit-1ff3bd6dc0de",
-      "slug": "senior-backend-engineer-python-computer-vision-platform-scandit-ch",
+      "slug": "senior-backend-engineer-python-piattaforma-di-visione-artificiale-scandit-ag-zurich",
       "slugByLocale": {
         "en": "senior-backend-engineer-python-computer-vision-platform-scandit-ch",
-        "it": "senior-backend-engineer-python-computer-vision-platform-scandit-ch",
+        "it": "senior-backend-engineer-python-piattaforma-di-visione-artificiale-scandit-ag-zurich",
         "de": "senior-backend-engineer-python-computer-vision-platform-scandit-ch",
-        "fr": "senior-backend-engineer-python-computer-vision-platform-scandit-ch"
+        "fr": "ingenieur-backend-senior-python-plateforme-de-vision-par-ordinateur-scandit-ag-zurich"
       },
       "company": "Scandit AG",
       "companyKey": "scandit",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:30:14.961Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:30:14.961Z"
+      "firstSeenAt": "2026-12-02T15:30:14.961Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-backend-engineer-python-computer-vision-platform-scandit-ch"
+        ],
+        "fr": [
+          "senior-backend-engineer-python-computer-vision-platform-scandit-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-backend-engineer-python-computer-vision-platform-scandit-ch"
+      ]
     },
     {
       "id": "scandit-08ee2b53999e",

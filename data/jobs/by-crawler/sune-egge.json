@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-60-100-sune-egge-zurich",
         "it": "dipl-pflegefachperson-hf-60-100-sune-egge-zurich",
-        "en": "dipl-pflegefachperson-hf-60-100-sune-egge-zurich",
-        "fr": "dipl-pflegefachperson-hf-60-100-sune-egge-zurich"
+        "en": "dipl-care-professional-hf-60-100-fachspital-sune-egge-zurich",
+        "fr": "dipl-professionnel-de-soins-hf-60-100-fachspital-sune-egge-zurich"
       },
       "company": "Fachspital Sune-Egge",
       "companyKey": "sune-egge",
@@ -72,7 +72,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:11:02.329Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:11:02.329Z"
+      "firstSeenAt": "2026-12-02T15:11:02.329Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "dipl-pflegefachperson-hf-60-100-sune-egge-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-60-100-sune-egge-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-60-100-sune-egge-zurich"
+      ]
     },
     {
       "id": "sune-egge-7c8cadfd59a2",

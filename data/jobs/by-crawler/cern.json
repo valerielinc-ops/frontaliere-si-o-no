@@ -4385,12 +4385,12 @@
     },
     {
       "id": "cern-0a1f6ae65aca",
-      "slug": "pension-fund-assistant-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland",
+      "slug": "assistente-del-fondo-pensione-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "pension-fund-assistant-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland",
-        "it": "pension-fund-assistant-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland",
+        "it": "assistente-del-fondo-pensione-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland",
         "de": "pension-fund-assistant-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland",
-        "fr": "pension-fund-assistant-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland"
+        "fr": "assistant-a-la-caisse-des-pensions-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4453,16 +4453,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:58:22.733Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:22.733Z"
+      "firstSeenAt": "2026-12-02T14:58:22.733Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pension-fund-assistant-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland"
+        ],
+        "fr": [
+          "pension-fund-assistant-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "pension-fund-assistant-pf-op-bs-2026-230-ld-cern-geneva-geneva-switzerland"
+      ]
     },
     {
       "id": "cern-0ae592ba9147",
-      "slug": "science-gateway-development-lead-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland",
+      "slug": "leader-per-lo-sviluppo-del-gateway-scientifico-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland",
       "slugByLocale": {
         "en": "science-gateway-development-lead-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland",
-        "it": "science-gateway-development-lead-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland",
+        "it": "leader-per-lo-sviluppo-del-gateway-scientifico-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland",
         "de": "science-gateway-development-lead-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland",
-        "fr": "science-gateway-development-lead-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland"
+        "fr": "responsable-du-developpement-de-la-passerelle-scientifique-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -4525,7 +4536,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T14:58:22.729Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:22.729Z"
+      "firstSeenAt": "2026-12-02T14:58:22.729Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "science-gateway-development-lead-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland"
+        ],
+        "fr": [
+          "science-gateway-development-lead-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "science-gateway-development-lead-sr-eco-2026-232-ld-cern-geneva-geneva-switzerland"
+      ]
     },
     {
       "id": "cern-70d33926d55e",

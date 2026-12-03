@@ -7830,12 +7830,12 @@
     },
     {
       "id": "uzh-83c7f73f9cd0",
-      "slug": "research-assistant-with-or-without-bachelors-degree-or-academic-associate-temporary",
+      "slug": "assistente-di-ricerca-con-o-senza-laurea-triennale-o-collaboratore-accademico-supporto-temporaneo-alla-ricerca-e-alla",
       "slugByLocale": {
         "en": "research-assistant-with-or-without-bachelors-degree-or-academic-associate-temporary",
-        "it": "research-assistant-with-or-without-bachelors-degree-or-academic-associate-temporary",
-        "de": "research-assistant-with-or-without-bachelors-degree-or-academic-associate-temporary",
-        "fr": "research-assistant-with-or-without-bachelors-degree-or-academic-associate-temporary"
+        "it": "assistente-di-ricerca-con-o-senza-laurea-triennale-o-collaboratore-accademico-supporto-temporaneo-alla-ricerca-e-alla",
+        "de": "wissenschaftliche-assistenz-mit-oder-ohne-bachelorabschluss-oder-akademische-r-mitarbeiter-in-befristete-unterstutzung",
+        "fr": "assistant-de-recherche-avec-ou-sans-diplome-de-licence-ou-associe-academique-soutien-temporaire-a-la-recherche-et-a-l"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7897,7 +7897,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T14:56:50.343Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:50.343Z"
+      "firstSeenAt": "2026-12-02T14:56:50.343Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "research-assistant-with-or-without-bachelors-degree-or-academic-associate-temporary"
+        ],
+        "de": [
+          "research-assistant-with-or-without-bachelors-degree-or-academic-associate-temporary"
+        ],
+        "fr": [
+          "research-assistant-with-or-without-bachelors-degree-or-academic-associate-temporary"
+        ]
+      },
+      "previousSlugs": [
+        "research-assistant-with-or-without-bachelors-degree-or-academic-associate-temporary"
+      ]
     },
     {
       "id": "uzh-6c058c45ad4a",
@@ -7905,8 +7919,8 @@
       "slugByLocale": {
         "de": "leiter-in-abteilung-it-infrastruktur-uzh-zurich",
         "it": "leiter-in-abteilung-it-infrastruktur-universitat-zurich",
-        "en": "leiter-in-abteilung-it-infrastruktur-uzh-zurich",
-        "fr": "leiter-in-abteilung-it-infrastruktur-uzh-zurich"
+        "en": "head-of-it-infrastructure-department-universitat-zurich-zurich",
+        "fr": "responsable-du-departement-infrastructure-informatique-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -7955,6 +7969,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-abteilung-it-infrastruktur-uzh-zurich"
+        ],
+        "en": [
+          "leiter-in-abteilung-it-infrastruktur-uzh-zurich"
+        ],
+        "fr": [
+          "leiter-in-abteilung-it-infrastruktur-uzh-zurich"
         ]
       },
       "previousSlugs": [
@@ -7985,7 +8005,7 @@
         "en": "finance-manager-uzh-zurich",
         "it": "finanza-manager-universitat-zurich-zurich",
         "de": "finanzen-manager-universitat-zurich-zurich",
-        "fr": "finance-manager-uzh-zurich"
+        "fr": "directeur-des-finances-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8054,6 +8074,9 @@
         ],
         "de": [
           "finance-manager-uzh-zurich"
+        ],
+        "fr": [
+          "finance-manager-uzh-zurich"
         ]
       },
       "previousSlugs": [
@@ -8066,8 +8089,8 @@
       "slugByLocale": {
         "de": "phd-stelle-im-globalen-forschungsnetzwerk-levante-uzh-zurich",
         "it": "phd-stelle-im-globalen-forschungsnetzwerk-levante-universitat-zurich",
-        "en": "phd-stelle-im-globalen-forschungsnetzwerk-levante-uzh-zurich",
-        "fr": "phd-stelle-im-globalen-forschungsnetzwerk-levante-uzh-zurich"
+        "en": "phd-position-in-the-global-research-network-levante-universitat-zurich-zurich",
+        "fr": "doctorat-au-reseau-mondial-de-recherche-levante-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8115,6 +8138,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "phd-stelle-im-globalen-forschungsnetzwerk-levante-uzh-zurich"
+        ],
+        "en": [
+          "phd-stelle-im-globalen-forschungsnetzwerk-levante-uzh-zurich"
+        ],
+        "fr": [
           "phd-stelle-im-globalen-forschungsnetzwerk-levante-uzh-zurich"
         ]
       },

@@ -89,12 +89,12 @@
     },
     {
       "id": "ksw-6cf8b6a76424",
-      "slug": "systemverantwortliche-r-itsm-plattform-ksw-ch",
+      "slug": "piattaforma-itsm-responsabile-del-sistema-kantonsspital-winterthur-ksw-winterthur-d58fbe",
       "slugByLocale": {
         "de": "systemverantwortliche-r-itsm-plattform-ksw-ch",
-        "it": "systemverantwortliche-r-itsm-plattform-ksw-ch",
-        "en": "systemverantwortliche-r-itsm-plattform-ksw-ch",
-        "fr": "systemverantwortliche-r-itsm-plattform-ksw-ch"
+        "it": "piattaforma-itsm-responsabile-del-sistema-kantonsspital-winterthur-ksw-winterthur-d58fbe",
+        "en": "system-responsible-itsm-platform-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "plateforme-de-gestion-integree-des-systemes-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -157,7 +157,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:53:01.846Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:01.846Z"
+      "firstSeenAt": "2026-12-02T14:53:01.846Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "systemverantwortliche-r-itsm-plattform-ksw-ch"
+        ],
+        "en": [
+          "systemverantwortliche-r-itsm-plattform-ksw-ch"
+        ],
+        "fr": [
+          "systemverantwortliche-r-itsm-plattform-ksw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "systemverantwortliche-r-itsm-plattform-ksw-ch"
+      ]
     },
     {
       "id": "ksw-feae39e25559",

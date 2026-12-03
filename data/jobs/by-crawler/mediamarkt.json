@@ -1026,12 +1026,12 @@
     },
     {
       "id": "mediamarkt-101579",
-      "slug": "samstagsaushilfe-vendita-20-m-w-d-mediamarkt-steinhausen",
+      "slug": "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen",
       "slugByLocale": {
         "de": "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
-        "it": "samstagsaushilfe-vendita-20-m-w-d-mediamarkt-steinhausen",
-        "en": "samstagsaushilfe-sales-20-m-w-d-mediamarkt-steinhausen",
-        "fr": "samstagsaushilfe-vente-20-m-w-d-mediamarkt-steinhausen"
+        "it": "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen",
+        "en": "saturday-sales-assistant-20-m-f-d-mediamarkt-steinhausen",
+        "fr": "auxiliaire-de-vente-le-samedi-20-h-f-d-mediamarkt-steinhausen"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1081,17 +1081,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
+          "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
+          "samstagsaushilfe-vendita-20-m-w-d-mediamarkt-steinhausen"
         ],
         "en": [
-          "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
+          "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
+          "samstagsaushilfe-sales-20-m-w-d-mediamarkt-steinhausen"
         ],
         "fr": [
-          "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
+          "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
+          "samstagsaushilfe-vente-20-m-w-d-mediamarkt-steinhausen"
         ]
       },
       "previousSlugs": [
-        "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
+        "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
+        "samstagsaushilfe-vendita-20-m-w-d-mediamarkt-steinhausen",
+        "samstagsaushilfe-sales-20-m-w-d-mediamarkt-steinhausen",
+        "samstagsaushilfe-vente-20-m-w-d-mediamarkt-steinhausen"
       ],
       "salaryMin": 15800,
       "salaryMax": 24300,
@@ -1277,12 +1283,12 @@
     },
     {
       "id": "mediamarkt-101603",
-      "slug": "teamleiter-in-vendita-mediamarkt-winterthur",
+      "slug": "responsabile-del-team-vendite-mediamarkt-winterthur",
       "slugByLocale": {
         "de": "teamleiter-in-verkauf-mediamarkt-winterthur-ch",
-        "it": "teamleiter-in-vendita-mediamarkt-winterthur",
-        "en": "teamleiter-in-sales-mediamarkt-winterthur",
-        "fr": "teamleiter-in-vente-mediamarkt-winterthur"
+        "it": "responsabile-del-team-vendite-mediamarkt-winterthur",
+        "en": "sales-team-leader-mediamarkt-winterthur",
+        "fr": "chef-fe-d-equipe-de-vente-mediamarkt-winterthur"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1332,17 +1338,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "teamleiter-in-verkauf-mediamarkt-winterthur-ch"
+          "teamleiter-in-verkauf-mediamarkt-winterthur-ch",
+          "teamleiter-in-vendita-mediamarkt-winterthur"
         ],
         "en": [
-          "teamleiter-in-verkauf-mediamarkt-winterthur-ch"
+          "teamleiter-in-verkauf-mediamarkt-winterthur-ch",
+          "teamleiter-in-sales-mediamarkt-winterthur"
         ],
         "fr": [
-          "teamleiter-in-verkauf-mediamarkt-winterthur-ch"
+          "teamleiter-in-verkauf-mediamarkt-winterthur-ch",
+          "teamleiter-in-vente-mediamarkt-winterthur"
         ]
       },
       "previousSlugs": [
-        "teamleiter-in-verkauf-mediamarkt-winterthur-ch"
+        "teamleiter-in-verkauf-mediamarkt-winterthur-ch",
+        "teamleiter-in-vendita-mediamarkt-winterthur",
+        "teamleiter-in-sales-mediamarkt-winterthur",
+        "teamleiter-in-vente-mediamarkt-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -1364,12 +1376,12 @@
     },
     {
       "id": "mediamarkt-101624",
-      "slug": "verkaufsberater-in-60-100-mediamarkt-gumligen-ch",
+      "slug": "consulente-di-vendita-60-100-mediamarkt-gumligen",
       "slugByLocale": {
         "de": "verkaufsberater-in-60-100-mediamarkt-gumligen-ch",
-        "it": "verkaufsberater-in-60-100-mediamarkt-gumligen-ch",
-        "en": "verkaufsberater-in-60-100-mediamarkt-gumligen-ch",
-        "fr": "verkaufsberater-in-60-100-mediamarkt-gumligen-ch"
+        "it": "consulente-di-vendita-60-100-mediamarkt-gumligen",
+        "en": "sales-advisor-60-100-mediamarkt-gumligen",
+        "fr": "conseiller-ere-de-vente-60-100-mediamarkt-gumligen"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1433,16 +1445,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:22:12.310Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:22:12.310Z"
+      "firstSeenAt": "2026-12-02T15:22:12.310Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-60-100-mediamarkt-gumligen-ch"
+        ],
+        "en": [
+          "verkaufsberater-in-60-100-mediamarkt-gumligen-ch"
+        ],
+        "fr": [
+          "verkaufsberater-in-60-100-mediamarkt-gumligen-ch"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsberater-in-60-100-mediamarkt-gumligen-ch"
+      ]
     },
     {
       "id": "mediamarkt-101623",
-      "slug": "teamleiter-in-vendita-100-mediamarkt-gumligen",
+      "slug": "responsabile-del-team-vendite-100-mediamarkt-gumligen",
       "slugByLocale": {
         "de": "teamleiter-in-verkauf-100-mediamarkt-gumligen-ch",
-        "it": "teamleiter-in-vendita-100-mediamarkt-gumligen",
-        "en": "teamleiter-in-verkauf-100-mediamarkt-gumligen-ch",
-        "fr": "teamleiter-in-verkauf-100-mediamarkt-gumligen-ch"
+        "it": "responsabile-del-team-vendite-100-mediamarkt-gumligen",
+        "en": "sales-team-leader-100-mediamarkt-gumligen",
+        "fr": "chef-fe-d-equipe-de-vente-100-mediamarkt-gumligen"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1492,11 +1518,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "teamleiter-in-verkauf-100-mediamarkt-gumligen-ch",
+          "teamleiter-in-vendita-100-mediamarkt-gumligen"
+        ],
+        "en": [
+          "teamleiter-in-verkauf-100-mediamarkt-gumligen-ch"
+        ],
+        "fr": [
           "teamleiter-in-verkauf-100-mediamarkt-gumligen-ch"
         ]
       },
       "previousSlugs": [
-        "teamleiter-in-verkauf-100-mediamarkt-gumligen-ch"
+        "teamleiter-in-verkauf-100-mediamarkt-gumligen-ch",
+        "teamleiter-in-vendita-100-mediamarkt-gumligen"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -1518,12 +1552,12 @@
     },
     {
       "id": "mediamarkt-101627",
-      "slug": "collaboratore-trice-in-kasse-kundendienst-60-100-mediamarkt-gumligen",
+      "slug": "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen",
       "slugByLocale": {
         "de": "mitarbeiter-in-kasse-kundendienst-60-100-mediamarkt-gumligen-ch",
-        "it": "collaboratore-trice-in-kasse-kundendienst-60-100-mediamarkt-gumligen",
-        "en": "mitarbeiter-in-kasse-kundendienst-60-100-mediamarkt-gumligen-ch",
-        "fr": "mitarbeiter-in-kasse-kundendienst-60-100-mediamarkt-gumligen-ch"
+        "it": "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen",
+        "en": "cashier-customer-service-associate-60-100-mediamarkt-gumligen",
+        "fr": "employe-e-de-caisse-et-de-service-clientele-60-100-mediamarkt-gumligen"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1573,11 +1607,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-kasse-kundendienst-60-100-mediamarkt-gumligen-ch",
+          "collaboratore-trice-in-kasse-kundendienst-60-100-mediamarkt-gumligen"
+        ],
+        "en": [
+          "mitarbeiter-in-kasse-kundendienst-60-100-mediamarkt-gumligen-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-kasse-kundendienst-60-100-mediamarkt-gumligen-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-kasse-kundendienst-60-100-mediamarkt-gumligen-ch"
+        "mitarbeiter-in-kasse-kundendienst-60-100-mediamarkt-gumligen-ch",
+        "collaboratore-trice-in-kasse-kundendienst-60-100-mediamarkt-gumligen"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,

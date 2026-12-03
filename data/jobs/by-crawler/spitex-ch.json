@@ -706,8 +706,8 @@
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
         "it": "fachperson-gesundheit-cfc-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-        "en": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf",
-        "fr": "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+        "en": "health-professional-efz-spitex-gesundheitszentrum-dielsdorf-regensdorf-e19a62",
+        "fr": "professionnels-de-la-sante-efz-spitex-gesundheitszentrum-dielsdorf-regensdorf-e19a62"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -773,6 +773,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-spitex-spitex-ch-regensdorf"
         ]
       },
       "previousSlugs": [
@@ -785,8 +791,8 @@
       "slugByLocale": {
         "de": "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf",
         "it": "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-        "en": "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf",
-        "fr": "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
+        "en": "nursing-studies-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
+        "fr": "etudes-d-infirmier-ere-es-spitex-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -834,6 +840,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
+        ],
+        "en": [
+          "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
+        ],
+        "fr": [
           "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
         ]
       },
@@ -949,8 +961,8 @@
       "slugByLocale": {
         "de": "pflegefachfrau-mann-hf-fur-das-zentrum-hinwil-pensum-wahlbar-spitex-ch-hinwil",
         "it": "pflegefachfrau-mann-hf-per-das-zentrum-hinwil-pensum-wahlbar-spitex-bachtel-ag-hinwil",
-        "en": "pflegefachfrau-mann-hf-fur-das-zentrum-hinwil-pensum-wahlbar-spitex-ch-hinwil",
-        "fr": "pflegefachfrau-mann-hf-fur-das-zentrum-hinwil-pensum-wahlbar-spitex-ch-hinwil"
+        "en": "qualified-nurse-hf-for-hinwil-center-workload-selectable-spitex-bachtel-ag-hinwil",
+        "fr": "infirmier-ere-diplome-e-es-pour-le-centre-de-hinwil-taux-d-activite-au-choix-spitex-bachtel-ag-hinwil"
       },
       "company": "Spitex Bachtel AG",
       "companyKey": "spitex-ch",
@@ -998,6 +1010,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachfrau-mann-hf-fur-das-zentrum-hinwil-pensum-wahlbar-spitex-ch-hinwil"
+        ],
+        "en": [
+          "pflegefachfrau-mann-hf-fur-das-zentrum-hinwil-pensum-wahlbar-spitex-ch-hinwil"
+        ],
+        "fr": [
           "pflegefachfrau-mann-hf-fur-das-zentrum-hinwil-pensum-wahlbar-spitex-ch-hinwil"
         ]
       },
@@ -1183,12 +1201,12 @@
     },
     {
       "id": "spitex-ch-78a93293990b",
-      "slug": "fachfrau-fachmann-gesundheit-20-100-spitex-ch-wohlen-ag",
+      "slug": "salute-professionale-20-100-spitex-freiamt-wohlen-ag",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-20-100-spitex-ch-wohlen-ag",
-        "it": "fachfrau-fachmann-gesundheit-20-100-spitex-ch-wohlen-ag",
-        "en": "fachfrau-fachmann-gesundheit-20-100-spitex-ch-wohlen-ag",
-        "fr": "fachfrau-fachmann-gesundheit-20-100-spitex-ch-wohlen-ag"
+        "it": "salute-professionale-20-100-spitex-freiamt-wohlen-ag",
+        "en": "professional-health-20-100-spitex-freiamt-wohlen-ag",
+        "fr": "sante-professionnelle-20-100-spitex-freiamt-wohlen-ag"
       },
       "company": "Spitex Freiamt",
       "companyKey": "spitex-ch",
@@ -1250,7 +1268,21 @@
       "streetAddress": "Wohlen AG",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:22.122Z"
+      "firstSeenAt": "2026-12-02T14:58:22.122Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-20-100-spitex-ch-wohlen-ag"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-20-100-spitex-ch-wohlen-ag"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-20-100-spitex-ch-wohlen-ag"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-20-100-spitex-ch-wohlen-ag"
+      ]
     },
     {
       "id": "spitex-ch-e251cdd22c2a",
@@ -1258,8 +1290,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-hf-psychiatrie-40-60-spitex-ch-appenzell",
         "it": "dipl-pflegefachfrau-mann-hf-psychiatrie-40-60-spitex-appenzell-innerrhoden-appenzell",
-        "en": "dipl-pflegefachfrau-mann-hf-psychiatrie-40-60-spitex-ch-appenzell",
-        "fr": "dipl-pflegefachfrau-mann-hf-psychiatrie-40-60-spitex-ch-appenzell"
+        "en": "qualified-nurse-hf-psychiatry-40-60-spitex-appenzell-innerrhoden-appenzell",
+        "fr": "infirmiere-infirmier-diplome-e-es-en-psychiatrie-40-60-spitex-appenzell-innerrhoden-appenzell"
       },
       "company": "Spitex Appenzell Innerrhoden",
       "companyKey": "spitex-ch",
@@ -1308,6 +1340,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-hf-psychiatrie-40-60-spitex-ch-appenzell"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-psychiatrie-40-60-spitex-ch-appenzell"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-hf-psychiatrie-40-60-spitex-ch-appenzell"
         ]
       },
       "previousSlugs": [
@@ -1337,8 +1375,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-einsatzplanung-mit-spitex-erfahrung-60-80-spitex-ch-muttenz",
         "it": "collaboratore-trice-in-einsatzplanung-con-spitex-erfahrung-60-80-spitex-muttenz-ag-muttenz",
-        "en": "mitarbeiter-in-einsatzplanung-mit-spitex-erfahrung-60-80-spitex-ch-muttenz",
-        "fr": "mitarbeiter-in-einsatzplanung-mit-spitex-erfahrung-60-80-spitex-ch-muttenz"
+        "en": "scheduling-coordinator-with-spitex-experience-60-80-spitex-muttenz-ag-muttenz",
+        "fr": "collaborateur-trice-a-la-planification-des-interventions-avec-experience-spitex-60-80-spitex-muttenz-ag-muttenz"
       },
       "company": "Spitex Muttenz AG",
       "companyKey": "spitex-ch",
@@ -1388,6 +1426,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-einsatzplanung-mit-spitex-erfahrung-60-80-spitex-ch-muttenz"
+        ],
+        "en": [
+          "mitarbeiter-in-einsatzplanung-mit-spitex-erfahrung-60-80-spitex-ch-muttenz"
+        ],
+        "fr": [
+          "mitarbeiter-in-einsatzplanung-mit-spitex-erfahrung-60-80-spitex-ch-muttenz"
         ]
       },
       "previousSlugs": [
@@ -1427,12 +1471,12 @@
     },
     {
       "id": "spitex-ch-fcdc6c5d0790",
-      "slug": "fachfrau-fachmann-gesundheit-fage-40-90-spitex-ch-muttenz",
+      "slug": "salute-professionale-fage-40-90-spitex-muttenz-ag-muttenz",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-fage-40-90-spitex-ch-muttenz",
-        "it": "fachfrau-fachmann-gesundheit-fage-40-90-spitex-ch-muttenz",
-        "en": "fachfrau-fachmann-gesundheit-fage-40-90-spitex-ch-muttenz",
-        "fr": "fachfrau-fachmann-gesundheit-fage-40-90-spitex-ch-muttenz"
+        "it": "salute-professionale-fage-40-90-spitex-muttenz-ag-muttenz",
+        "en": "professional-health-fage-40-90-spitex-muttenz-ag-muttenz",
+        "fr": "sante-professionnelle-fage-40-90-spitex-muttenz-ag-muttenz"
       },
       "company": "Spitex Muttenz AG",
       "companyKey": "spitex-ch",
@@ -1509,16 +1553,30 @@
       "streetAddress": "Freidorf 151",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:19.467Z"
+      "firstSeenAt": "2026-12-02T14:58:19.467Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-fage-40-90-spitex-ch-muttenz"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-fage-40-90-spitex-ch-muttenz"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-fage-40-90-spitex-ch-muttenz"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-fage-40-90-spitex-ch-muttenz"
+      ]
     },
     {
       "id": "spitex-ch-309ac1701f8c",
-      "slug": "dipl-pflegefachperson-dn-ii-hf-fh-60-80-niederbipp-spitex-ch-niederbipp",
+      "slug": "infermiera-dn-ii-hf-fh-60-80-niederbipp-spitex-genossenschaft-oberaargau-land-niederbipp",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-dn-ii-hf-fh-60-80-niederbipp-spitex-ch-niederbipp",
-        "it": "dipl-pflegefachperson-dn-ii-hf-fh-60-80-niederbipp-spitex-ch-niederbipp",
-        "en": "dipl-pflegefachperson-dn-ii-hf-fh-60-80-niederbipp-spitex-ch-niederbipp",
-        "fr": "dipl-pflegefachperson-dn-ii-hf-fh-60-80-niederbipp-spitex-ch-niederbipp"
+        "it": "infermiera-dn-ii-hf-fh-60-80-niederbipp-spitex-genossenschaft-oberaargau-land-niederbipp",
+        "en": "dipl-nurse-dn-ii-hf-fh-60-80-niederbipp-spitex-genossenschaft-oberaargau-land-niederbipp",
+        "fr": "infirmiere-diplomee-dn-ii-hf-fh-60-80-niederbipp-spitex-genossenschaft-oberaargau-land-niederbipp"
       },
       "company": "SPITEX Genossenschaft Oberaargau Land",
       "companyKey": "spitex-ch",
@@ -1580,16 +1638,30 @@
       "streetAddress": "Niederbipp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:18.581Z"
+      "firstSeenAt": "2026-12-02T14:58:18.581Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-dn-ii-hf-fh-60-80-niederbipp-spitex-ch-niederbipp"
+        ],
+        "en": [
+          "dipl-pflegefachperson-dn-ii-hf-fh-60-80-niederbipp-spitex-ch-niederbipp"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-dn-ii-hf-fh-60-80-niederbipp-spitex-ch-niederbipp"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-dn-ii-hf-fh-60-80-niederbipp-spitex-ch-niederbipp"
+      ]
     },
     {
       "id": "spitex-ch-283ad30af8ba",
-      "slug": "fachfrau-gesundheit-fachmann-gesundheit-60-100-spitex-ch-laupen-be",
+      "slug": "salute-professionale-salute-professionale-60-100-betagtenzentrum-spitexdienste-laupen-laupen-be",
       "slugByLocale": {
         "de": "fachfrau-gesundheit-fachmann-gesundheit-60-100-spitex-ch-laupen-be",
-        "it": "fachfrau-gesundheit-fachmann-gesundheit-60-100-spitex-ch-laupen-be",
-        "en": "fachfrau-gesundheit-fachmann-gesundheit-60-100-spitex-ch-laupen-be",
-        "fr": "fachfrau-gesundheit-fachmann-gesundheit-60-100-spitex-ch-laupen-be"
+        "it": "salute-professionale-salute-professionale-60-100-betagtenzentrum-spitexdienste-laupen-laupen-be",
+        "en": "professional-health-professional-health-60-100-betagtenzentrum-spitexdienste-laupen-laupen-be",
+        "fr": "sante-professionnelle-sante-professionnelle-60-100-betagtenzentrum-spitexdienste-laupen-laupen-be"
       },
       "company": "Betagtenzentrum & Spitexdienste Laupen",
       "companyKey": "spitex-ch",
@@ -1651,7 +1723,21 @@
       "streetAddress": "Laupen BE",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:18.037Z"
+      "firstSeenAt": "2026-12-02T14:58:18.037Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-gesundheit-fachmann-gesundheit-60-100-spitex-ch-laupen-be"
+        ],
+        "en": [
+          "fachfrau-gesundheit-fachmann-gesundheit-60-100-spitex-ch-laupen-be"
+        ],
+        "fr": [
+          "fachfrau-gesundheit-fachmann-gesundheit-60-100-spitex-ch-laupen-be"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-gesundheit-fachmann-gesundheit-60-100-spitex-ch-laupen-be"
+      ]
     },
     {
       "id": "spitex-ch-96f3ea63d160",
@@ -1739,12 +1825,12 @@
     },
     {
       "id": "spitex-ch-9eb7d5d4418c",
-      "slug": "fachperson-gesundheit-efz-spitex-50-80-spitex-ch-pfaffikon-zh",
+      "slug": "operatore-operatrice-sociosanitario-a-afc-assistenza-domiciliare-50-80-sophie-guyer-alterszentrum-pfaffikon-zh",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-spitex-50-80-spitex-ch-pfaffikon-zh",
-        "it": "fachperson-gesundheit-efz-spitex-50-80-spitex-ch-pfaffikon-zh",
-        "en": "fachperson-gesundheit-efz-spitex-50-80-spitex-ch-pfaffikon-zh",
-        "fr": "fachperson-gesundheit-efz-spitex-50-80-spitex-ch-pfaffikon-zh"
+        "it": "operatore-operatrice-sociosanitario-a-afc-assistenza-domiciliare-50-80-sophie-guyer-alterszentrum-pfaffikon-zh",
+        "en": "health-efz-spitex-50-80-sophie-guyer-alterszentrum-pfaffikon-zh",
+        "fr": "efz-sante-spitex-50-80-sophie-guyer-alterszentrum-pfaffikon-zh"
       },
       "company": "Sophie Guyer Alterszentrum",
       "companyKey": "spitex-ch",
@@ -1806,7 +1892,21 @@
       "streetAddress": "Pfäffikon ZH",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:16.587Z"
+      "firstSeenAt": "2026-12-02T14:58:16.587Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-spitex-50-80-spitex-ch-pfaffikon-zh"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-spitex-50-80-spitex-ch-pfaffikon-zh"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-spitex-50-80-spitex-ch-pfaffikon-zh"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-gesundheit-efz-spitex-50-80-spitex-ch-pfaffikon-zh"
+      ]
     },
     {
       "id": "spitex-ch-d2b3957783b7",
@@ -1972,12 +2072,12 @@
     },
     {
       "id": "spitex-ch-ba3e3a4d6b91",
-      "slug": "fachfrau-fachmann-gesundheit-efz-spitex-ch-solothurn",
+      "slug": "operatrice-operatore-sociosanitario-afc-spitex-region-solothurn-solothurn",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-spitex-ch-solothurn",
-        "it": "fachfrau-fachmann-gesundheit-efz-spitex-ch-solothurn",
-        "en": "fachfrau-fachmann-gesundheit-efz-spitex-ch-solothurn",
-        "fr": "fachfrau-fachmann-gesundheit-efz-spitex-ch-solothurn"
+        "it": "operatrice-operatore-sociosanitario-afc-spitex-region-solothurn-solothurn",
+        "en": "professional-health-efz-spitex-region-solothurn-solothurn",
+        "fr": "sante-professionnelle-efz-spitex-region-solothurn-solothurn"
       },
       "company": "Spitex Region Solothurn",
       "companyKey": "spitex-ch",
@@ -2039,7 +2139,21 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:58:14.427Z"
+      "firstSeenAt": "2026-12-02T14:58:14.427Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-spitex-ch-solothurn"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-spitex-ch-solothurn"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-spitex-ch-solothurn"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-efz-spitex-ch-solothurn"
+      ]
     },
     {
       "id": "spitex-ch-753472a4346f",

@@ -505,12 +505,12 @@
     },
     {
       "id": "epi-geneve-5be5c64f7076",
-      "slug": "un-une-chef-fe-de-secteur-service-socio-educatif-e-structures-intermediaires-intera-80-cdi",
+      "slug": "capo-settore-servizio-socio-educativo-e-strutture-intermedie-intera-80-cdi-etablissements-publics-pour-l-integration",
       "slugByLocale": {
         "fr": "un-une-chef-fe-de-secteur-service-socio-educatif-e-structures-intermediaires-intera-80-cdi",
-        "it": "un-une-chef-fe-de-secteur-service-socio-educatif-e-structures-intermediaires-intera-80-cdi",
-        "en": "un-une-chef-fe-de-secteur-service-socio-educatif-e-structures-intermediaires-intera-80-cdi",
-        "de": "un-une-chef-fe-de-secteur-service-socio-educatif-e-structures-intermediaires-intera-80-cdi"
+        "it": "capo-settore-servizio-socio-educativo-e-strutture-intermedie-intera-80-cdi-etablissements-publics-pour-l-integration",
+        "en": "one-one-head-of-sector-socio-educational-service-e-intermediate-structures-intera-80-cdi-etablissements-publics-pour-l",
+        "de": "one-one-head-of-sector-sozialpadagogischer-dienst-e-zwischenstrukturen-intera-80-cdi-etablissements-publics-pour-l"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -573,7 +573,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:53:14.076Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:14.076Z"
+      "firstSeenAt": "2026-12-02T14:53:14.076Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-une-chef-fe-de-secteur-service-socio-educatif-e-structures-intermediaires-intera-80-cdi"
+        ],
+        "en": [
+          "un-une-chef-fe-de-secteur-service-socio-educatif-e-structures-intermediaires-intera-80-cdi"
+        ],
+        "de": [
+          "un-une-chef-fe-de-secteur-service-socio-educatif-e-structures-intermediaires-intera-80-cdi"
+        ]
+      },
+      "previousSlugs": [
+        "un-une-chef-fe-de-secteur-service-socio-educatif-e-structures-intermediaires-intera-80-cdi"
+      ]
     },
     {
       "id": "epi-geneve-06c395fb09a7",

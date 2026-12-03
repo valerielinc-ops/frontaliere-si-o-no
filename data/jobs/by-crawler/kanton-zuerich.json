@@ -4667,8 +4667,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-kjz-winterthur-befristet-fur-ca-6-monate-mit-der-option-auf-verlangerung",
         "it": "sachbearbeiter-in-kjz-winterthur-befristet-per-ca-6-monate-con-der-option-auf-verlangerung-kantonale-verwaltung-zurich-winterthur",
-        "en": "sachbearbeiter-in-kjz-winterthur-befristet-fur-ca-6-monate-mit-der-option-auf-verlangerung",
-        "fr": "sachbearbeiter-in-kjz-winterthur-befristet-fur-ca-6-monate-mit-der-option-auf-verlangerung"
+        "en": "administrative-clerk-kjz-winterthur-fixed-term-for-approx-6-months-with-the-option-to-extend-kantonale-verwaltung-zurich",
+        "fr": "employe-e-administratif-administrative-au-kjz-winterthur-poste-a-duree-determinee-d-environ-6-mois-avec-possibilite-de"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -4719,6 +4719,12 @@
       "pensum": "70 - 90%",
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-kjz-winterthur-befristet-fur-ca-6-monate-mit-der-option-auf-verlangerung"
+        ],
+        "en": [
+          "sachbearbeiter-in-kjz-winterthur-befristet-fur-ca-6-monate-mit-der-option-auf-verlangerung"
+        ],
+        "fr": [
           "sachbearbeiter-in-kjz-winterthur-befristet-fur-ca-6-monate-mit-der-option-auf-verlangerung"
         ]
       },
@@ -5002,12 +5008,12 @@
     },
     {
       "id": "kanton-zuerich-dea3149f1910",
-      "slug": "fachberater-in-einzelberatung-12-monate-mit-option-auf-verlangerung-kanton-zuerich-zurich",
+      "slug": "consulente-specializzato-a-in-consulenza-individuale-12-mesi-con-possibilita-di-proroga-kantonale-verwaltung-zurich",
       "slugByLocale": {
         "de": "fachberater-in-einzelberatung-12-monate-mit-option-auf-verlangerung-kanton-zuerich-zurich",
-        "it": "fachberater-in-einzelberatung-12-monate-mit-option-auf-verlangerung-kanton-zuerich-zurich",
-        "en": "fachberater-in-einzelberatung-12-monate-mit-option-auf-verlangerung-kanton-zuerich-zurich",
-        "fr": "fachberater-in-einzelberatung-12-monate-mit-option-auf-verlangerung-kanton-zuerich-zurich"
+        "it": "consulente-specializzato-a-in-consulenza-individuale-12-mesi-con-possibilita-di-proroga-kantonale-verwaltung-zurich",
+        "en": "specialist-advisor-individual-counseling-12-months-with-option-to-extend-kantonale-verwaltung-zurich-zurich",
+        "fr": "conseiller-conseillere-specialise-e-en-consultation-individuelle-12-mois-avec-possibilite-de-prolongation-kantonale"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -5073,7 +5079,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:19:11.137Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:19:11.137Z"
+      "firstSeenAt": "2026-12-02T15:19:11.137Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachberater-in-einzelberatung-12-monate-mit-option-auf-verlangerung-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "fachberater-in-einzelberatung-12-monate-mit-option-auf-verlangerung-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "fachberater-in-einzelberatung-12-monate-mit-option-auf-verlangerung-kanton-zuerich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "fachberater-in-einzelberatung-12-monate-mit-option-auf-verlangerung-kanton-zuerich-zurich"
+      ]
     },
     {
       "id": "kanton-zuerich-6178f73a0ffc",
@@ -5614,8 +5634,8 @@
       "slugByLocale": {
         "de": "mutterschaftsvertretung-spitaldatenerhebung-befristet-von-15-februar-bis-31-mai-2027",
         "it": "mutterschaftsvertretung-spitaldatenerhebung-befristet-von-15-februar-bis-31-mai-2027-kantonale-verwaltung-zurich",
-        "en": "mutterschaftsvertretung-spitaldatenerhebung-befristet-von-15-februar-bis-31-mai-2027",
-        "fr": "mutterschaftsvertretung-spitaldatenerhebung-befristet-von-15-februar-bis-31-mai-2027"
+        "en": "maternity-representation-hospital-data-collection-limited-in-time-from-15-february-to-31-may-2027-kantonale-verwaltung",
+        "fr": "representation-de-la-maternite-collecte-de-donnees-a-l-hopital-limitee-dans-le-temps-du-15-fevrier-au-31-mai-2027"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -5667,6 +5687,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mutterschaftsvertretung-spitaldatenerhebung-befristet-von-15-februar-bis-31-mai-2027"
+        ],
+        "en": [
+          "mutterschaftsvertretung-spitaldatenerhebung-befristet-von-15-februar-bis-31-mai-2027"
+        ],
+        "fr": [
+          "mutterschaftsvertretung-spitaldatenerhebung-befristet-von-15-februar-bis-31-mai-2027"
         ]
       },
       "previousSlugs": [
@@ -5697,8 +5723,8 @@
       "slugByLocale": {
         "de": "mutter-und-vaterberater-in-im-kjz-uster-kanton-zuerich-uster",
         "it": "mutter-e-vaterberater-in-im-kjz-uster-kantonale-verwaltung-zurich-uster",
-        "en": "mutter-und-vaterberater-in-im-kjz-uster-kanton-zuerich-uster",
-        "fr": "mutter-und-vaterberater-in-im-kjz-uster-kanton-zuerich-uster"
+        "en": "mother-and-father-advisor-at-kjz-uster-kantonale-verwaltung-zurich-uster",
+        "fr": "conseiller-conseillere-pour-les-meres-et-les-peres-au-kjz-uster-kantonale-verwaltung-zurich-uster"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -5749,6 +5775,12 @@
       "pensum": "65%",
       "previousSlugsByLocale": {
         "it": [
+          "mutter-und-vaterberater-in-im-kjz-uster-kanton-zuerich-uster"
+        ],
+        "en": [
+          "mutter-und-vaterberater-in-im-kjz-uster-kanton-zuerich-uster"
+        ],
+        "fr": [
           "mutter-und-vaterberater-in-im-kjz-uster-kanton-zuerich-uster"
         ]
       },
@@ -7518,12 +7550,12 @@
     },
     {
       "id": "kanton-zuerich-fafa9f11a48a",
-      "slug": "business-process-manager-in-sap-fallmanagement-cm-sp-kanton-zuerich-zurich",
+      "slug": "responsabile-dei-processi-aziendali-per-la-gestione-dei-casi-sap-cm-sp-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "business-process-manager-in-sap-fallmanagement-cm-sp-kanton-zuerich-zurich",
-        "it": "business-process-manager-in-sap-fallmanagement-cm-sp-kanton-zuerich-zurich",
+        "it": "responsabile-dei-processi-aziendali-per-la-gestione-dei-casi-sap-cm-sp-kantonale-verwaltung-zurich-zurich",
         "en": "business-process-manager-in-sap-fallmanagement-cm-sp-kanton-zuerich-zurich",
-        "fr": "business-process-manager-in-sap-fallmanagement-cm-sp-kanton-zuerich-zurich"
+        "fr": "responsable-des-processus-metier-gestion-des-cas-sap-cm-sp-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -7590,7 +7622,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:18:55.921Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:18:55.921Z"
+      "firstSeenAt": "2026-12-02T15:18:55.921Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-process-manager-in-sap-fallmanagement-cm-sp-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "business-process-manager-in-sap-fallmanagement-cm-sp-kanton-zuerich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "business-process-manager-in-sap-fallmanagement-cm-sp-kanton-zuerich-zurich"
+      ]
     },
     {
       "id": "kanton-zuerich-a37375f4f6cb",
@@ -9778,7 +9821,7 @@
       "slugByLocale": {
         "it": "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf",
         "en": "milieu-therapist-fixed-term-kantonale-verwaltung-zurich-regensdorf",
-        "de": "milieutherapeut-in-befristet-kanton-zuerich-regensdorf",
+        "de": "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf",
         "fr": "therapeute-en-milieu-de-vie-duree-limitee-kantonale-verwaltung-zurich-regensdorf"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -9832,6 +9875,9 @@
       "previousSlugsByLocale": {
         "it": [
           "milieutherapeut-in-befristet-kanton-zuerich-regensdorf"
+        ],
+        "de": [
+          "milieutherapeut-in-befristet-kanton-zuerich-regensdorf"
         ]
       },
       "firstSeenAt": "2026-09-28T21:26:56.238Z",
@@ -9859,8 +9905,8 @@
       "slugByLocale": {
         "de": "verwaltungssekretar-in-vorladungskanzlei-einzelgericht-zivil-und-strafgericht",
         "it": "verwaltungssekretar-in-vorladungskanzlei-einzelgericht-zivil-e-strafgericht-schlichtungsbehorde-in-miet-e-pachtsachen-rechtshilfe-kantonale-verwaltung-zurich-8157-dielsdorf",
-        "en": "verwaltungssekretar-in-vorladungskanzlei-einzelgericht-zivil-und-strafgericht",
-        "fr": "verwaltungssekretar-in-vorladungskanzlei-einzelgericht-zivil-und-strafgericht"
+        "en": "administrative-secretary-summons-office-of-the-single-judge-court-civil-and-criminal-court-conciliation-authority-for",
+        "fr": "secretaire-administratif-ve-du-greffe-des-citations-du-tribunal-a-juge-unique-tribunal-civil-et-penal-de-l-autorite-de"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -9911,6 +9957,12 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
+          "verwaltungssekretar-in-vorladungskanzlei-einzelgericht-zivil-und-strafgericht"
+        ],
+        "en": [
+          "verwaltungssekretar-in-vorladungskanzlei-einzelgericht-zivil-und-strafgericht"
+        ],
+        "fr": [
           "verwaltungssekretar-in-vorladungskanzlei-einzelgericht-zivil-und-strafgericht"
         ]
       },

@@ -1332,12 +1332,12 @@
     },
     {
       "id": "hanseisenring-409ebc4a9501",
-      "slug": "kundenberatung-servicecenter-munchwilen-hanseisenring-ch",
+      "slug": "centro-assistenza-clienti-hans-eisenring-ag-munchwilen",
       "slugByLocale": {
         "de": "kundenberatung-servicecenter-munchwilen-hanseisenring-ch",
-        "it": "kundenberatung-servicecenter-munchwilen-hanseisenring-ch",
-        "en": "kundenberatung-servicecenter-munchwilen-hanseisenring-ch",
-        "fr": "kundenberatung-servicecenter-munchwilen-hanseisenring-ch"
+        "it": "centro-assistenza-clienti-hans-eisenring-ag-munchwilen",
+        "en": "customer-service-center-hans-eisenring-ag-munchwilen",
+        "fr": "centre-de-service-a-la-clientele-hans-eisenring-ag-munchwilen"
       },
       "company": "Hans Eisenring AG",
       "companyKey": "hanseisenring",
@@ -1399,16 +1399,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:06:05.616Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:06:05.616Z"
+      "firstSeenAt": "2026-12-02T15:06:05.616Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberatung-servicecenter-munchwilen-hanseisenring-ch"
+        ],
+        "en": [
+          "kundenberatung-servicecenter-munchwilen-hanseisenring-ch"
+        ],
+        "fr": [
+          "kundenberatung-servicecenter-munchwilen-hanseisenring-ch"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberatung-servicecenter-munchwilen-hanseisenring-ch"
+      ]
     },
     {
       "id": "hanseisenring-a3ed6b1f3103",
-      "slug": "fachverantwortlicher-logistik-e-disposition-sanitarapparate-hans-eisenring-ag-munchwilen",
+      "slug": "responsabile-della-logistica-e-della-pianificazione-di-apparecchi-sanitari-hans-eisenring-ag-munchwilen",
       "slugByLocale": {
         "de": "fachverantwortlicher-logistik-und-disposition-sanitarapparate-munchwilen-hanseisenring-ch",
-        "it": "fachverantwortlicher-logistik-e-disposition-sanitarapparate-hans-eisenring-ag-munchwilen",
-        "en": "fachverantwortlicher-logistik-und-disposition-sanitarapparate-hans-eisenring-ag-munchwilen",
-        "fr": "fachverantwortlicher-logistik-und-disposition-sanitarapparate-hans-eisenring-ag-munchwilen"
+        "it": "responsabile-della-logistica-e-della-pianificazione-di-apparecchi-sanitari-hans-eisenring-ag-munchwilen",
+        "en": "specialist-logistics-and-scheduling-of-sanitary-appliances-hans-eisenring-ag-munchwilen",
+        "fr": "logistique-specialisee-et-programmation-des-appareils-sanitaires-hans-eisenring-ag-munchwilen"
       },
       "company": "Hans Eisenring AG",
       "companyKey": "hanseisenring",
@@ -1454,11 +1468,20 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "fachverantwortlicher-logistik-und-disposition-sanitarapparate-munchwilen-hanseisenring-ch"
+          "fachverantwortlicher-logistik-und-disposition-sanitarapparate-munchwilen-hanseisenring-ch",
+          "fachverantwortlicher-logistik-e-disposition-sanitarapparate-hans-eisenring-ag-munchwilen"
+        ],
+        "en": [
+          "fachverantwortlicher-logistik-und-disposition-sanitarapparate-hans-eisenring-ag-munchwilen"
+        ],
+        "fr": [
+          "fachverantwortlicher-logistik-und-disposition-sanitarapparate-hans-eisenring-ag-munchwilen"
         ]
       },
       "previousSlugs": [
-        "fachverantwortlicher-logistik-und-disposition-sanitarapparate-munchwilen-hanseisenring-ch"
+        "fachverantwortlicher-logistik-und-disposition-sanitarapparate-munchwilen-hanseisenring-ch",
+        "fachverantwortlicher-logistik-e-disposition-sanitarapparate-hans-eisenring-ag-munchwilen",
+        "fachverantwortlicher-logistik-und-disposition-sanitarapparate-hans-eisenring-ag-munchwilen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,

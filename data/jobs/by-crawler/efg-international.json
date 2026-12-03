@@ -2273,7 +2273,7 @@
     },
     {
       "id": "efg-6365",
-      "slug": "senior-wealth-planner-efg-zurich",
+      "slug": "consulente-senior-per-la-pianificazione-patrimoniale-efg-international-ag-zurich",
       "company": "EFG International AG",
       "title": "Senior Wealth Planner",
       "location": "Zurich",
@@ -2413,10 +2413,10 @@
       },
       "crawledAt": "2026-12-02T14:58:57.635Z",
       "slugByLocale": {
-        "it": "senior-wealth-planner-efg-zurich",
+        "it": "consulente-senior-per-la-pianificazione-patrimoniale-efg-international-ag-zurich",
         "en": "senior-wealth-planner-efg-zurich",
         "de": "senior-wealth-planner-efg-zurich",
-        "fr": "senior-wealth-planner-efg-zurich"
+        "fr": "planificateur-de-patrimoine-senior-efg-international-ag-zurich"
       },
       "addressLocality": "Zurich",
       "addressCountry": "CH",
@@ -2451,7 +2451,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T14:58:57.635Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:57.635Z"
+      "firstSeenAt": "2026-12-02T14:58:57.635Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-wealth-planner-efg-zurich"
+        ],
+        "fr": [
+          "senior-wealth-planner-efg-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-wealth-planner-efg-zurich"
+      ]
     },
     {
       "id": "efg-6071",

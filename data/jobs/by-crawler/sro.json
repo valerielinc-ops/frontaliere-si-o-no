@@ -1131,7 +1131,7 @@
         "de": "hr-business-partner-in-60-sro-langenthal",
         "it": "hr-business-partner-in-60-sro-langenthal",
         "en": "hr-business-partner-in-60-sro-langenthal",
-        "fr": "hr-business-partner-in-60-sro-langenthal"
+        "fr": "partenaire-rh-60-sro-ag-spital-region-oberaargau-langenthal"
       },
       "company": "SRO AG (Spital Region Oberaargau)",
       "companyKey": "sro",
@@ -1197,7 +1197,15 @@
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:52:51.816Z"
+      "firstSeenAt": "2026-12-02T14:52:51.816Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "hr-business-partner-in-60-sro-langenthal"
+        ]
+      },
+      "previousSlugs": [
+        "hr-business-partner-in-60-sro-langenthal"
+      ]
     },
     {
       "id": "sro-52527b6d3cf0",
@@ -2386,12 +2394,12 @@
     },
     {
       "id": "sro-4bb128beea87",
-      "slug": "dipl-pflegefachperson-40-100-br-allgemeine-interdisziplinare-abteilung-sro-langenthal",
+      "slug": "dipl-infermiera-40-100-br-dipartimento-interdisciplinare-generale-sro-ag-spital-region-oberaargau-langenthal",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-40-100-br-allgemeine-interdisziplinare-abteilung-sro-langenthal",
-        "it": "dipl-pflegefachperson-40-100-br-allgemeine-interdisziplinare-abteilung-sro-langenthal",
-        "en": "dipl-pflegefachperson-40-100-br-allgemeine-interdisziplinare-abteilung-sro-langenthal",
-        "fr": "dipl-pflegefachperson-40-100-br-allgemeine-interdisziplinare-abteilung-sro-langenthal"
+        "it": "dipl-infermiera-40-100-br-dipartimento-interdisciplinare-generale-sro-ag-spital-region-oberaargau-langenthal",
+        "en": "dipl-nurse-40-100-br-general-interdisciplinary-department-sro-ag-spital-region-oberaargau-langenthal",
+        "fr": "dipl-infirmiere-40-100-br-departement-interdisciplinaire-general-sro-ag-spital-region-oberaargau-langenthal"
       },
       "company": "SRO AG (Spital Region Oberaargau)",
       "companyKey": "sro",
@@ -2457,7 +2465,21 @@
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:52:44.561Z"
+      "firstSeenAt": "2026-12-02T14:52:44.561Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-40-100-br-allgemeine-interdisziplinare-abteilung-sro-langenthal"
+        ],
+        "en": [
+          "dipl-pflegefachperson-40-100-br-allgemeine-interdisziplinare-abteilung-sro-langenthal"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-40-100-br-allgemeine-interdisziplinare-abteilung-sro-langenthal"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-40-100-br-allgemeine-interdisziplinare-abteilung-sro-langenthal"
+      ]
     },
     {
       "id": "sro-7ffc35cc416f",
@@ -2551,12 +2573,12 @@
     },
     {
       "id": "sro-6dfb4dc4c0af",
-      "slug": "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro-ag-spital-region-oberaargau-langenthal",
+      "slug": "infermiere-a-diplomato-a-sss-sup-40-100-nel-turno-notturno-reparto-interdisciplinare-sro-ag-spital-region-oberaargau",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro",
-        "it": "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro-ag-spital-region-oberaargau-langenthal",
-        "en": "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro",
-        "fr": "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro"
+        "it": "infermiere-a-diplomato-a-sss-sup-40-100-nel-turno-notturno-reparto-interdisciplinare-sro-ag-spital-region-oberaargau",
+        "en": "qualified-nurse-hf-fh-40-100-on-the-night-shift-interdisciplinary-department-sro-ag-spital-region-oberaargau-langenthal",
+        "fr": "infirmier-ere-diplome-e-es-hes-40-100-en-service-de-nuit-service-interdisciplinaire-sro-ag-spital-region-oberaargau"
       },
       "company": "SRO AG (Spital Region Oberaargau)",
       "companyKey": "sro",
@@ -2608,11 +2630,19 @@
       "department": "Gesundheitswesen",
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro",
+          "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro-ag-spital-region-oberaargau-langenthal"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro"
+        "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro",
+        "dipl-pflegefachfrau-mann-hf-fh-40-100-im-nachtdienst-interdisziplinare-abteilung-sro-ag-spital-region-oberaargau-langenthal"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -3506,12 +3536,12 @@
     },
     {
       "id": "sro-fc38d87a5201",
-      "slug": "assistenzarztin-assistenarzt-psychiatrische-dienste-ambulatorium-herzogenbuchsee-70-100",
+      "slug": "assistente-medico-assista-servizi-psichiatrici-ambulatorium-herzogenbuchsee-70-100-sro-ag-spital-region-oberaargau",
       "slugByLocale": {
         "de": "assistenzarztin-assistenarzt-psychiatrische-dienste-ambulatorium-herzogenbuchsee-70-100",
-        "it": "assistenzarztin-assistenarzt-psychiatrische-dienste-ambulatorium-herzogenbuchsee-70-100",
-        "en": "assistenzarztin-assistenarzt-psychiatrische-dienste-ambulatorium-herzogenbuchsee-70-100",
-        "fr": "assistenzarztin-assistenarzt-psychiatrische-dienste-ambulatorium-herzogenbuchsee-70-100"
+        "it": "assistente-medico-assista-servizi-psichiatrici-ambulatorium-herzogenbuchsee-70-100-sro-ag-spital-region-oberaargau",
+        "en": "assistant-physician-assistant-psychiatric-services-ambulatorium-herzogenbuchsee-70-100-sro-ag-spital-region-oberaargau",
+        "fr": "services-psychiatriques-auxiliaires-et-auxiliaires-ambulatorium-herzogenbuchsee-70-100-sro-ag-spital-region-oberaargau"
       },
       "company": "SRO AG (Spital Region Oberaargau)",
       "companyKey": "sro",
@@ -3577,7 +3607,21 @@
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:52:37.987Z"
+      "firstSeenAt": "2026-12-02T14:52:37.987Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenarzt-psychiatrische-dienste-ambulatorium-herzogenbuchsee-70-100"
+        ],
+        "en": [
+          "assistenzarztin-assistenarzt-psychiatrische-dienste-ambulatorium-herzogenbuchsee-70-100"
+        ],
+        "fr": [
+          "assistenzarztin-assistenarzt-psychiatrische-dienste-ambulatorium-herzogenbuchsee-70-100"
+        ]
+      },
+      "previousSlugs": [
+        "assistenzarztin-assistenarzt-psychiatrische-dienste-ambulatorium-herzogenbuchsee-70-100"
+      ]
     },
     {
       "id": "sro-a2112ffe394d",

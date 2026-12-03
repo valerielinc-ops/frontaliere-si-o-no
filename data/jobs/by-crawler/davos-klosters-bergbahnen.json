@@ -5,10 +5,10 @@
   "jobs": [
     {
       "id": "davos-klosters-bergbahnen-708b780574e3",
-      "slug": "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos",
+      "slug": "servizio-ristorante-bolgen-plaza-100-davos-klosters-bergbahnen-ag-davos",
       "slugByLocale": {
         "de": "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos",
-        "it": "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos",
+        "it": "servizio-ristorante-bolgen-plaza-100-davos-klosters-bergbahnen-ag-davos",
         "en": "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos",
         "fr": "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos"
       },
@@ -70,7 +70,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T15:04:03.244Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:04:03.244Z"
+      "firstSeenAt": "2026-12-02T15:04:03.244Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos"
+        ]
+      },
+      "previousSlugs": [
+        "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos"
+      ]
     },
     {
       "id": "davos-klosters-bergbahnen-abfcf95b4374",

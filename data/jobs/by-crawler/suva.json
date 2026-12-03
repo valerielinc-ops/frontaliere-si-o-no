@@ -1305,12 +1305,12 @@
     },
     {
       "id": "suva-f8104de0ee10",
-      "slug": "sachbearbeiter-in-servizio-clienti-center-80-100-suva-luzern-luzern-6004-schweiz",
+      "slug": "impiegato-a-del-centro-assistenza-clienti-80-100-suva-luzern-luzern-6004-schweiz",
       "slugByLocale": {
         "de": "sachbearbeiter-in-customer-service-center-80-100-suva-luzern-luzern-6004-schweiz",
-        "it": "sachbearbeiter-in-servizio-clienti-center-80-100-suva-luzern-luzern-6004-schweiz",
+        "it": "impiegato-a-del-centro-assistenza-clienti-80-100-suva-luzern-luzern-6004-schweiz",
         "en": "sachbearbeiter-in-customer-service-center-80-100-suva-luzern-luzern-6004-schweiz",
-        "fr": "sachbearbeiter-in-customer-service-center-80-100-suva-luzern-luzern-6004-schweiz"
+        "fr": "gestionnaire-du-centre-de-service-a-la-clientele-80-100-suva-luzern-luzern-6004-schweiz"
       },
       "company": "Suva",
       "companyKey": "suva",
@@ -1373,11 +1373,16 @@
       "firstSeenAt": "2026-12-02T15:03:53.337Z",
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-customer-service-center-80-100-suva-luzern-luzern-6004-schweiz",
+          "sachbearbeiter-in-servizio-clienti-center-80-100-suva-luzern-luzern-6004-schweiz"
+        ],
+        "fr": [
           "sachbearbeiter-in-customer-service-center-80-100-suva-luzern-luzern-6004-schweiz"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-customer-service-center-80-100-suva-luzern-luzern-6004-schweiz"
+        "sachbearbeiter-in-customer-service-center-80-100-suva-luzern-luzern-6004-schweiz",
+        "sachbearbeiter-in-servizio-clienti-center-80-100-suva-luzern-luzern-6004-schweiz"
       ]
     },
     {

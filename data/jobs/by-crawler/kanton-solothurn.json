@@ -1735,12 +1735,12 @@
     },
     {
       "id": "kanton-solothurn-6d56f48b652c",
-      "slug": "informatiker-in-80-100-kanton-solothurn-solothurn",
+      "slug": "informatico-a-80-100-kanton-solothurn-solothurn",
       "slugByLocale": {
         "de": "informatiker-in-80-100-kanton-solothurn-solothurn",
-        "it": "informatiker-in-80-100-kanton-solothurn-solothurn",
-        "en": "informatiker-in-80-100-kanton-solothurn-solothurn",
-        "fr": "informatiker-in-80-100-kanton-solothurn-solothurn"
+        "it": "informatico-a-80-100-kanton-solothurn-solothurn",
+        "en": "it-specialist-80-100-kanton-solothurn-solothurn",
+        "fr": "informaticien-ne-80-100-kanton-solothurn-solothurn"
       },
       "company": "Kanton Solothurn",
       "companyKey": "kanton-solothurn",
@@ -1802,7 +1802,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:03:37.809Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:37.809Z"
+      "firstSeenAt": "2026-12-02T15:03:37.809Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "informatiker-in-80-100-kanton-solothurn-solothurn"
+        ],
+        "en": [
+          "informatiker-in-80-100-kanton-solothurn-solothurn"
+        ],
+        "fr": [
+          "informatiker-in-80-100-kanton-solothurn-solothurn"
+        ]
+      },
+      "previousSlugs": [
+        "informatiker-in-80-100-kanton-solothurn-solothurn"
+      ]
     },
     {
       "id": "kanton-solothurn-1ef770d83a68",

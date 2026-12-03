@@ -2318,12 +2318,12 @@
     },
     {
       "id": "spital-muri-4ff7ebf9dc8e",
-      "slug": "unterassistenzarztin-unterassistenzarzt-innere-medizin-spital-muri-muri-ag",
+      "slug": "medicina-interna-sub-assistante-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "unterassistenzarztin-unterassistenzarzt-innere-medizin-spital-muri-muri-ag",
-        "it": "unterassistenzarztin-unterassistenzarzt-innere-medizin-spital-muri-muri-ag",
-        "en": "unterassistenzarztin-unterassistenzarzt-innere-medizin-spital-muri-muri-ag",
-        "fr": "unterassistenzarztin-unterassistenzarzt-innere-medizin-spital-muri-muri-ag"
+        "it": "medicina-interna-sub-assistante-spital-muri-muri-ag",
+        "en": "under-assistant-doctor-under-assistant-internal-medicine-spital-muri-muri-ag",
+        "fr": "medecin-sous-assistant-medecine-interne-sous-assistant-spital-muri-muri-ag"
       },
       "company": "Spital Muri",
       "companyKey": "spital-muri",
@@ -2389,16 +2389,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:57:02.789Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:57:02.789Z"
+      "firstSeenAt": "2026-12-02T14:57:02.789Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterassistenzarztin-unterassistenzarzt-innere-medizin-spital-muri-muri-ag"
+        ],
+        "en": [
+          "unterassistenzarztin-unterassistenzarzt-innere-medizin-spital-muri-muri-ag"
+        ],
+        "fr": [
+          "unterassistenzarztin-unterassistenzarzt-innere-medizin-spital-muri-muri-ag"
+        ]
+      },
+      "previousSlugs": [
+        "unterassistenzarztin-unterassistenzarzt-innere-medizin-spital-muri-muri-ag"
+      ]
     },
     {
       "id": "spital-muri-b62fb7dc5fce",
-      "slug": "med-praxisassistentin-praxisassistent-mpa-notfallpraxis-spital-muri-muri-ag",
+      "slug": "assistente-di-studio-medico-assistente-di-studio-medico-mpa-ambulatorio-di-emergenza-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "med-praxisassistentin-praxisassistent-mpa-notfallpraxis-spital-muri-muri-ag",
-        "it": "med-praxisassistentin-praxisassistent-mpa-notfallpraxis-spital-muri-muri-ag",
-        "en": "med-praxisassistentin-praxisassistent-mpa-notfallpraxis-spital-muri-muri-ag",
-        "fr": "med-praxisassistentin-praxisassistent-mpa-notfallpraxis-spital-muri-muri-ag"
+        "it": "assistente-di-studio-medico-assistente-di-studio-medico-mpa-ambulatorio-di-emergenza-spital-muri-muri-ag",
+        "en": "medical-practice-assistant-mpa-emergency-clinic-spital-muri-muri-ag",
+        "fr": "med-praxisassistantine-praxisassisant-mpa-pasfallpraxis-spital-muri-muri-ag"
       },
       "company": "Spital Muri",
       "companyKey": "spital-muri",
@@ -2464,16 +2478,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:57:02.185Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:57:02.185Z"
+      "firstSeenAt": "2026-12-02T14:57:02.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "med-praxisassistentin-praxisassistent-mpa-notfallpraxis-spital-muri-muri-ag"
+        ],
+        "en": [
+          "med-praxisassistentin-praxisassistent-mpa-notfallpraxis-spital-muri-muri-ag"
+        ],
+        "fr": [
+          "med-praxisassistentin-praxisassistent-mpa-notfallpraxis-spital-muri-muri-ag"
+        ]
+      },
+      "previousSlugs": [
+        "med-praxisassistentin-praxisassistent-mpa-notfallpraxis-spital-muri-muri-ag"
+      ]
     },
     {
       "id": "spital-muri-58169b214e81",
-      "slug": "fachfrau-fachmann-gesundheit-interdisziplinare-bettenstation-spital-muri-muri-ag",
+      "slug": "professionale-salute-stazione-di-letto-interdisciplinare-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-interdisziplinare-bettenstation-spital-muri-muri-ag",
-        "it": "fachfrau-fachmann-gesundheit-interdisziplinare-bettenstation-spital-muri-muri-ag",
-        "en": "fachfrau-fachmann-gesundheit-interdisziplinare-bettenstation-spital-muri-muri-ag",
-        "fr": "fachfrau-fachmann-gesundheit-interdisziplinare-bettenstation-spital-muri-muri-ag"
+        "it": "professionale-salute-stazione-di-letto-interdisciplinare-spital-muri-muri-ag",
+        "en": "professional-health-interdisciplinary-bed-station-spital-muri-muri-ag",
+        "fr": "poste-de-lit-interdisciplinaire-professionnel-sante-spital-muri-muri-ag"
       },
       "company": "Spital Muri",
       "companyKey": "spital-muri",
@@ -2539,7 +2567,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:57:01.448Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:57:01.448Z"
+      "firstSeenAt": "2026-12-02T14:57:01.448Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-interdisziplinare-bettenstation-spital-muri-muri-ag"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-interdisziplinare-bettenstation-spital-muri-muri-ag"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-interdisziplinare-bettenstation-spital-muri-muri-ag"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-interdisziplinare-bettenstation-spital-muri-muri-ag"
+      ]
     },
     {
       "id": "spital-muri-59673bdef39e",

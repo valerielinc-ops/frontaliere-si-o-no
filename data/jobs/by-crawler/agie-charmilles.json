@@ -297,9 +297,9 @@
       },
       "slugByLocale": {
         "it": "controller-agie-charmilles-losone",
-        "en": "controller-agie-charmilles-losone",
-        "de": "controller-agie-charmilles-losone",
-        "fr": "controller-agie-charmilles-losone"
+        "en": "controllers-agie-charmilles-sa-losone",
+        "de": "regler-agie-charmilles-sa-losone",
+        "fr": "controleur-agie-charmilles-sa-losone"
       },
       "id": "agie-charmilles-7a2370d106b7",
       "salaryMin": 58000,
@@ -322,7 +322,21 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:06.083Z"
+      "firstSeenAt": "2026-12-02T14:58:06.083Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "controller-agie-charmilles-losone"
+        ],
+        "de": [
+          "controller-agie-charmilles-losone"
+        ],
+        "fr": [
+          "controller-agie-charmilles-losone"
+        ]
+      },
+      "previousSlugs": [
+        "controller-agie-charmilles-losone"
+      ]
     },
     {
       "title": "Application Engineer",

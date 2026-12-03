@@ -500,12 +500,12 @@
     },
     {
       "id": "imad-be13bb1f5e80",
-      "slug": "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva",
+      "slug": "apprentice-cfc-servizio-fatturazione-imad-geneva",
       "slugByLocale": {
         "fr": "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva",
-        "it": "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva",
-        "en": "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva",
-        "de": "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
+        "it": "apprentice-cfc-servizio-fatturazione-imad-geneva",
+        "en": "apprentice-cfc-invoicing-service-imad-geneva",
+        "de": "lehrling-cfc-rechnungsdienst-imad-geneva"
       },
       "company": "imad",
       "companyKey": "imad",
@@ -568,7 +568,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T14:55:11.863Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:11.863Z"
+      "firstSeenAt": "2026-12-02T14:55:11.863Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
+        ],
+        "en": [
+          "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
+        ],
+        "de": [
+          "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
+      ]
     },
     {
       "id": "imad-1b5c4ca34d63",
@@ -730,12 +744,12 @@
     },
     {
       "id": "imad-7f9756b34cc7",
-      "slug": "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva",
+      "slug": "apprentice-cfc-conto-imad-geneva",
       "slugByLocale": {
         "fr": "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva",
-        "it": "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva",
-        "en": "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva",
-        "de": "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        "it": "apprentice-cfc-conto-imad-geneva",
+        "en": "apprentice-cfc-accounting-imad-geneva",
+        "de": "lehrling-cfc-buchhaltung-imad-geneva"
       },
       "company": "imad",
       "companyKey": "imad",
@@ -798,7 +812,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T14:55:11.858Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:55:11.858Z"
+      "firstSeenAt": "2026-12-02T14:55:11.858Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        ],
+        "en": [
+          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        ],
+        "de": [
+          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+      ]
     },
     {
       "id": "imad-68df35097a15",

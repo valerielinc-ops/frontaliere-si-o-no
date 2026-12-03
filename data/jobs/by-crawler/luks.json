@@ -16882,12 +16882,12 @@
     },
     {
       "id": "luks-e1aab9fdacf0",
-      "slug": "fachperson-gesundheit-op-augenklinik-standort-hirzenhof-80-100-luks-luzern",
+      "slug": "specialist-health-op-eye-clinic-hirzenhof-posizione-80-100-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "fachperson-gesundheit-op-augenklinik-standort-hirzenhof-80-100-luks-luzern",
-        "it": "fachperson-gesundheit-op-augenklinik-standort-hirzenhof-80-100-luks-luzern",
-        "en": "fachperson-gesundheit-op-augenklinik-standort-hirzenhof-80-100-luks-luzern",
-        "fr": "fachperson-gesundheit-op-augenklinik-standort-hirzenhof-80-100-luks-luzern"
+        "it": "specialist-health-op-eye-clinic-hirzenhof-posizione-80-100-luzerner-kantonsspital-luks-luzern",
+        "en": "specialist-health-op-eye-clinic-hirzenhof-location-80-100-luzerner-kantonsspital-luks-luzern",
+        "fr": "specialiste-de-la-sante-op-eye-clinic-hirzenhof-emplacement-80-100-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -16949,7 +16949,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:58:09.512Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:09.512Z"
+      "firstSeenAt": "2026-12-02T14:58:09.512Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-op-augenklinik-standort-hirzenhof-80-100-luks-luzern"
+        ],
+        "en": [
+          "fachperson-gesundheit-op-augenklinik-standort-hirzenhof-80-100-luks-luzern"
+        ],
+        "fr": [
+          "fachperson-gesundheit-op-augenklinik-standort-hirzenhof-80-100-luks-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-gesundheit-op-augenklinik-standort-hirzenhof-80-100-luks-luzern"
+      ]
     },
     {
       "id": "luks-753cf8fe4095",
@@ -17037,12 +17051,12 @@
     },
     {
       "id": "luks-9168c58b7968",
-      "slug": "ernahrungsberaterin-ernahrungsberater-bsc-hf-fh-50-60-luks-sursee",
+      "slug": "nutrizione-bsc-hf-fh-50-60-luzerner-kantonsspital-luks-sursee",
       "slugByLocale": {
         "de": "ernahrungsberaterin-ernahrungsberater-bsc-hf-fh-50-60-luks-sursee",
-        "it": "ernahrungsberaterin-ernahrungsberater-bsc-hf-fh-50-60-luks-sursee",
-        "en": "ernahrungsberaterin-ernahrungsberater-bsc-hf-fh-50-60-luks-sursee",
-        "fr": "ernahrungsberaterin-ernahrungsberater-bsc-hf-fh-50-60-luks-sursee"
+        "it": "nutrizione-bsc-hf-fh-50-60-luzerner-kantonsspital-luks-sursee",
+        "en": "nutritionist-bsc-hf-fh-50-60-luzerner-kantonsspital-luks-sursee",
+        "fr": "nutritionniste-bsc-hf-fh-50-60-luzerner-kantonsspital-luks-sursee"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17104,7 +17118,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:58:09.509Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:09.509Z"
+      "firstSeenAt": "2026-12-02T14:58:09.509Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ernahrungsberaterin-ernahrungsberater-bsc-hf-fh-50-60-luks-sursee"
+        ],
+        "en": [
+          "ernahrungsberaterin-ernahrungsberater-bsc-hf-fh-50-60-luks-sursee"
+        ],
+        "fr": [
+          "ernahrungsberaterin-ernahrungsberater-bsc-hf-fh-50-60-luks-sursee"
+        ]
+      },
+      "previousSlugs": [
+        "ernahrungsberaterin-ernahrungsberater-bsc-hf-fh-50-60-luks-sursee"
+      ]
     },
     {
       "id": "luks-2c0edd1f58b7",
@@ -17196,8 +17224,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-backoffice-klinikadministration-mpa-fage-zentrum-fur",
         "it": "mitarbeiterin-collaboratore-trice-backoffice-klinikadministration-mpa-fage-zentrum-per-intensivmedizin-erwachsene-90-100-luzerner-kantonsspital-luks-luzern",
-        "en": "mitarbeiterin-mitarbeiter-backoffice-klinikadministration-mpa-fage-zentrum-fur",
-        "fr": "mitarbeiterin-mitarbeiter-backoffice-klinikadministration-mpa-fage-zentrum-fur"
+        "en": "employee-backoffice-clinical-administration-mpa-fage-centre-for-intensive-care-adult-medicine-90-100-luzerner",
+        "fr": "centre-de-soins-intensifs-pour-adultes-90-100-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17245,6 +17273,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-backoffice-klinikadministration-mpa-fage-zentrum-fur"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-backoffice-klinikadministration-mpa-fage-zentrum-fur"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-backoffice-klinikadministration-mpa-fage-zentrum-fur"
         ]
       },
@@ -17443,12 +17477,12 @@
     },
     {
       "id": "luks-61011adb4c6f",
-      "slug": "hebamme-hf-fh-80-luks-wolhusen",
+      "slug": "midwife-hf-fh-80-luzerner-kantonsspital-luks-wolhusen",
       "slugByLocale": {
         "de": "hebamme-hf-fh-80-luks-wolhusen",
-        "it": "hebamme-hf-fh-80-luks-wolhusen",
+        "it": "midwife-hf-fh-80-luzerner-kantonsspital-luks-wolhusen",
         "en": "hebamme-hf-fh-80-luks-wolhusen",
-        "fr": "hebamme-hf-fh-80-luks-wolhusen"
+        "fr": "sage-femme-hf-fh-80-luzerner-kantonsspital-luks-wolhusen"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17510,7 +17544,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:58:09.501Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:09.501Z"
+      "firstSeenAt": "2026-12-02T14:58:09.501Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hebamme-hf-fh-80-luks-wolhusen"
+        ],
+        "fr": [
+          "hebamme-hf-fh-80-luks-wolhusen"
+        ]
+      },
+      "previousSlugs": [
+        "hebamme-hf-fh-80-luks-wolhusen"
+      ]
     },
     {
       "id": "luks-2ce6e994f6b1",
@@ -17682,7 +17727,7 @@
         "de": "database-administrator-junior-professional-senior-80-100-luks-luzern",
         "it": "database-administrator-junior-professional-senior-80-100-luks-luzern",
         "en": "database-administrator-junior-professional-senior-80-100-luks-luzern",
-        "fr": "database-administrator-junior-professional-senior-80-100-luks-luzern"
+        "fr": "administrateur-de-base-de-donnees-junior-professional-senior-80-100-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17745,7 +17790,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:58:09.496Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:09.496Z"
+      "firstSeenAt": "2026-12-02T14:58:09.496Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "database-administrator-junior-professional-senior-80-100-luks-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "database-administrator-junior-professional-senior-80-100-luks-luzern"
+      ]
     },
     {
       "id": "luks-f0e56bfbdca1",
@@ -17753,8 +17806,8 @@
       "slugByLocale": {
         "de": "biomedizinische-analytikerin-biomedizinischer-analytiker-hf-80-100-befristet-bis-31-12",
         "it": "biomedizinische-analytikerin-biomedizinischer-analytiker-hf-80-100-befristet-bis-31-12-2028-luzerner-kantonsspital-luks-luzern",
-        "en": "biomedizinische-analytikerin-biomedizinischer-analytiker-hf-80-100-befristet-bis-31-12",
-        "fr": "biomedizinische-analytikerin-biomedizinischer-analytiker-hf-80-100-befristet-bis-31-12"
+        "en": "biomedical-analyst-biomedical-analyst-hf-80-100-temporary-until-31-12-2028-luzerner-kantonsspital-luks-luzern",
+        "fr": "analyste-biomedical-analyste-biomedical-hf-80-100-temporaire-jusqu-au-31-12-2028-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17803,6 +17856,12 @@
       "previousSlugsByLocale": {
         "it": [
           "biomedizinische-analytikerin-biomedizinischer-analytiker-hf-80-100-befristet-bis-31-12"
+        ],
+        "en": [
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-hf-80-100-befristet-bis-31-12"
+        ],
+        "fr": [
+          "biomedizinische-analytikerin-biomedizinischer-analytiker-hf-80-100-befristet-bis-31-12"
         ]
       },
       "previousSlugs": [
@@ -17828,12 +17887,12 @@
     },
     {
       "id": "luks-834fcd726ef3",
-      "slug": "fachmitarbeiterin-fachmitarbeiter-pharmazie-arzneimittelversorgung-100-luks-luzern",
+      "slug": "specialista-medicinali-farmaceutici-specialistici-alimentazione-100-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "fachmitarbeiterin-fachmitarbeiter-pharmazie-arzneimittelversorgung-100-luks-luzern",
-        "it": "fachmitarbeiterin-fachmitarbeiter-pharmazie-arzneimittelversorgung-100-luks-luzern",
-        "en": "fachmitarbeiterin-fachmitarbeiter-pharmazie-arzneimittelversorgung-100-luks-luzern",
-        "fr": "fachmitarbeiterin-fachmitarbeiter-pharmazie-arzneimittelversorgung-100-luks-luzern"
+        "it": "specialista-medicinali-farmaceutici-specialistici-alimentazione-100-luzerner-kantonsspital-luks-luzern",
+        "en": "specialist-specialist-pharmaceutical-medicines-supply-100-luzerner-kantonsspital-luks-luzern",
+        "fr": "specialiste-specialiste-des-medicaments-pharmaceutiques-approvisionnement-100-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -17895,7 +17954,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T14:58:09.493Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:09.493Z"
+      "firstSeenAt": "2026-12-02T14:58:09.493Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmitarbeiterin-fachmitarbeiter-pharmazie-arzneimittelversorgung-100-luks-luzern"
+        ],
+        "en": [
+          "fachmitarbeiterin-fachmitarbeiter-pharmazie-arzneimittelversorgung-100-luks-luzern"
+        ],
+        "fr": [
+          "fachmitarbeiterin-fachmitarbeiter-pharmazie-arzneimittelversorgung-100-luks-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "fachmitarbeiterin-fachmitarbeiter-pharmazie-arzneimittelversorgung-100-luks-luzern"
+      ]
     },
     {
       "id": "luks-b5de9e5fc570",

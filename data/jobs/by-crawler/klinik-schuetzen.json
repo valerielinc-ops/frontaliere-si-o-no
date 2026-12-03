@@ -874,12 +874,12 @@
     },
     {
       "id": "klinik-schuetzen-5246da5972c5",
-      "slug": "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
+      "slug": "psicoterapeuta-psicoterapeuta-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
       "slugByLocale": {
         "de": "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
-        "it": "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
-        "en": "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
-        "fr": "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden"
+        "it": "psicoterapeuta-psicoterapeuta-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
+        "en": "psychotherapist-psychotherapist-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
+        "fr": "psychotherapie-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden"
       },
       "company": "Klinik Schützen Rheinfelden",
       "companyKey": "klinik-schuetzen",
@@ -926,14 +926,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schuetzen"
+          "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schuetzen",
+          "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden"
         ],
         "de": [
           "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schuetzen"
+        ],
+        "en": [
+          "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden"
+        ],
+        "fr": [
+          "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden"
         ]
       },
       "previousSlugs": [
-        "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schuetzen"
+        "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schuetzen",
+        "psychotherapeutin-psychotherapeut-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden"
       ],
       "salaryMin": 64500,
       "salaryMax": 110000,
@@ -956,12 +964,12 @@
     },
     {
       "id": "klinik-schuetzen-d5fa5c308985",
-      "slug": "facharztin-facharzt-per-psychiatrie-e-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden",
+      "slug": "medico-a-specialista-in-psichiatria-e-psicoterapia-60-100-ambulatorio-rheinfelden-klinik-schutzen-rheinfelden",
       "slugByLocale": {
         "de": "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
-        "it": "facharztin-facharzt-per-psychiatrie-e-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden",
-        "en": "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
-        "fr": "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden"
+        "it": "medico-a-specialista-in-psichiatria-e-psicoterapia-60-100-ambulatorio-rheinfelden-klinik-schutzen-rheinfelden",
+        "en": "specialist-in-psychiatry-and-psychotherapy-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
+        "fr": "specialiste-en-psychiatrie-et-psychotherapie-60-a-100-klinik-schutzen-rheinfelden-rheinfelden"
       },
       "company": "Klinik Schützen Rheinfelden",
       "companyKey": "klinik-schuetzen",
@@ -1008,11 +1016,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
+          "facharztin-facharzt-per-psychiatrie-e-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden"
+        ],
+        "en": [
+          "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden"
+        ],
+        "fr": [
           "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden"
+        "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
+        "facharztin-facharzt-per-psychiatrie-e-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,

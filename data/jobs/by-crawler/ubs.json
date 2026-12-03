@@ -2279,12 +2279,12 @@
     },
     {
       "id": "ubs-e214c7573cca",
-      "slug": "2027-internship-institutional-client-service-switzerland-zh-ubs-zurich",
+      "slug": "2027-stage-servizio-clienti-istituzionale-svizzera-zh-ubs-zurich",
       "slugByLocale": {
         "en": "2027-internship-institutional-client-service-switzerland-zh-ubs-zurich",
-        "it": "2027-internship-institutional-client-service-switzerland-zh-ubs-zurich",
-        "de": "2027-internship-institutional-client-service-switzerland-zh-ubs-zurich",
-        "fr": "2027-internship-institutional-client-service-switzerland-zh-ubs-zurich"
+        "it": "2027-stage-servizio-clienti-istituzionale-svizzera-zh-ubs-zurich",
+        "de": "2027-praktikum-institutioneller-kundenservice-schweiz-zh-ubs-zurich",
+        "fr": "2027-stage-service-a-la-clientele-institutionnelle-suisse-zh-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -2369,7 +2369,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T14:59:52.733Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:52.733Z"
+      "firstSeenAt": "2026-12-02T14:59:52.733Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "2027-internship-institutional-client-service-switzerland-zh-ubs-zurich"
+        ],
+        "de": [
+          "2027-internship-institutional-client-service-switzerland-zh-ubs-zurich"
+        ],
+        "fr": [
+          "2027-internship-institutional-client-service-switzerland-zh-ubs-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "2027-internship-institutional-client-service-switzerland-zh-ubs-zurich"
+      ]
     },
     {
       "id": "ubs-7a92a8a4e5b6",
@@ -10284,10 +10298,10 @@
     },
     {
       "id": "ubs-e20cc3583627",
-      "slug": "product-manager-x-asset-financing-platform-ubs-zurich-united-kingdom",
+      "slug": "product-manager-piattaforma-di-finanziamento-x-asset-ubs-zurich-united-kingdom",
       "slugByLocale": {
         "en": "product-manager-x-asset-financing-platform-ubs-zurich-united-kingdom",
-        "it": "product-manager-x-asset-financing-platform-ubs-zurich-united-kingdom",
+        "it": "product-manager-piattaforma-di-finanziamento-x-asset-ubs-zurich-united-kingdom",
         "de": "product-manager-x-asset-financing-platform-ubs-zurich-united-kingdom",
         "fr": "product-manager-x-asset-financing-platform-ubs-zurich-united-kingdom"
       },
@@ -10360,7 +10374,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T14:58:54.742Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-12T21:19:39.052Z"
+      "firstSeenAt": "2026-11-12T21:19:39.052Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-manager-x-asset-financing-platform-ubs-zurich-united-kingdom"
+        ]
+      },
+      "previousSlugs": [
+        "product-manager-x-asset-financing-platform-ubs-zurich-united-kingdom"
+      ]
     },
     {
       "id": "ubs-a5c8e6ec1412",
@@ -10463,7 +10485,7 @@
         "de": "ubs-card-center-ag-embedded-tester-100-w-m-d-ubs-zurich",
         "it": "ubs-card-center-ag-embedded-tester-100-w-m-d-ubs-zurich",
         "en": "ubs-card-center-ag-embedded-tester-100-w-m-d-ubs-zurich",
-        "fr": "ubs-card-center-ag-embedded-tester-100-w-m-d-ubs-zurich"
+        "fr": "ubs-card-center-ag-testeur-embarque-100-h-f-d-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -10549,7 +10571,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T14:58:53.445Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:53.445Z"
+      "firstSeenAt": "2026-12-02T14:58:53.445Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "ubs-card-center-ag-embedded-tester-100-w-m-d-ubs-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "ubs-card-center-ag-embedded-tester-100-w-m-d-ubs-zurich"
+      ]
     },
     {
       "id": "ubs-bd051a840bec",
@@ -10647,12 +10677,12 @@
     },
     {
       "id": "ubs-179461871986",
-      "slug": "ubs-card-center-sales-implementation-manager-100-w-m-d-ubs-zurich",
+      "slug": "ubs-card-center-responsabile-dell-implementazione-delle-vendite-100-m-f-d-ubs-zurich",
       "slugByLocale": {
         "de": "ubs-card-center-sales-implementation-manager-100-w-m-d-ubs-zurich",
-        "it": "ubs-card-center-sales-implementation-manager-100-w-m-d-ubs-zurich",
+        "it": "ubs-card-center-responsabile-dell-implementazione-delle-vendite-100-m-f-d-ubs-zurich",
         "en": "ubs-card-center-sales-implementation-manager-100-w-m-d-ubs-zurich",
-        "fr": "ubs-card-center-sales-implementation-manager-100-w-m-d-ubs-zurich"
+        "fr": "ubs-card-center-responsable-de-la-mise-en-uvre-commerciale-100-h-f-d-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -10738,7 +10768,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T14:58:52.128Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:52.128Z"
+      "firstSeenAt": "2026-12-02T14:58:52.128Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ubs-card-center-sales-implementation-manager-100-w-m-d-ubs-zurich"
+        ],
+        "fr": [
+          "ubs-card-center-sales-implementation-manager-100-w-m-d-ubs-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "ubs-card-center-sales-implementation-manager-100-w-m-d-ubs-zurich"
+      ]
     },
     {
       "id": "ubs-5cea068699e3",
@@ -10917,7 +10958,7 @@
         "en": "real-estate-business-operations-esg-support-12-month-contract-ubs-zurich",
         "it": "real-estate-business-operations-esg-support-12-month-contract-ubs-zurich",
         "de": "real-estate-business-operations-esg-support-12-month-contract-ubs-zurich",
-        "fr": "real-estate-business-operations-esg-support-12-month-contract-ubs-zurich"
+        "fr": "operations-immobilieres-et-soutien-esg-12-mois-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -11002,16 +11043,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-31T14:58:50.103Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:50.103Z"
+      "firstSeenAt": "2026-12-02T14:58:50.103Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "real-estate-business-operations-esg-support-12-month-contract-ubs-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "real-estate-business-operations-esg-support-12-month-contract-ubs-zurich"
+      ]
     },
     {
       "id": "ubs-3434a3f59c64",
-      "slug": "bank-now-head-it-platform-80-100-ubs-zurich",
+      "slug": "bank-now-responsabile-della-piattaforma-it-80-100-ubs-zurich",
       "slugByLocale": {
         "de": "bank-now-head-it-platform-80-100-ubs-zurich",
-        "it": "bank-now-head-it-platform-80-100-ubs-zurich",
+        "it": "bank-now-responsabile-della-piattaforma-it-80-100-ubs-zurich",
         "en": "bank-now-head-it-platform-80-100-ubs-zurich",
-        "fr": "bank-now-head-it-platform-80-100-ubs-zurich"
+        "fr": "banque-maintenant-plateforme-informatique-principale-80-100-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -11096,7 +11145,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T14:58:49.423Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:49.423Z"
+      "firstSeenAt": "2026-12-02T14:58:49.423Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bank-now-head-it-platform-80-100-ubs-zurich"
+        ],
+        "fr": [
+          "bank-now-head-it-platform-80-100-ubs-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "bank-now-head-it-platform-80-100-ubs-zurich"
+      ]
     },
     {
       "id": "ubs-488d33d875bc",

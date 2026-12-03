@@ -191,12 +191,12 @@
     },
     {
       "id": "puk-zuerich-82785c0d4482",
-      "slug": "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich",
+      "slug": "studenti-studenti-psychiatrische-universitatsklinik-zurich-zurich",
       "slugByLocale": {
         "de": "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich",
-        "it": "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich",
-        "en": "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich",
-        "fr": "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich"
+        "it": "studenti-studenti-psychiatrische-universitatsklinik-zurich-zurich",
+        "en": "student-interns-student-interns-psychiatrische-universitatsklinik-zurich-zurich",
+        "fr": "etudiants-stagiaires-etudiants-stagiaires-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -262,7 +262,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:50:21.235Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:50:21.235Z"
+      "firstSeenAt": "2026-12-02T14:50:21.235Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich"
+        ],
+        "en": [
+          "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich"
+        ],
+        "fr": [
+          "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich"
+      ]
     },
     {
       "id": "puk-zuerich-5ead2fd3e3b0",
@@ -625,12 +639,12 @@
     },
     {
       "id": "puk-zuerich-6a18166e469e",
-      "slug": "psychologin-psychologen-zentrum-per-kinder-e-jugendforensik-psychiatrische-universitatsklinik-zurich",
+      "slug": "psicologa-psicologo-centro-di-psichiatria-forense-dell-infanzia-e-dell-adolescenza-psychiatrische-universitatsklinik",
       "slugByLocale": {
         "de": "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
-        "it": "psychologin-psychologen-zentrum-per-kinder-e-jugendforensik-psychiatrische-universitatsklinik-zurich",
-        "en": "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
-        "fr": "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich"
+        "it": "psicologa-psicologo-centro-di-psichiatria-forense-dell-infanzia-e-dell-adolescenza-psychiatrische-universitatsklinik",
+        "en": "psychologist-center-for-children-and-youth-forensics-psychiatrische-universitatsklinik-zurich-zurich",
+        "fr": "psychologue-centre-pour-les-enfants-et-les-jeunes-medecins-legistes-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -681,11 +695,19 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
+          "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
+          "psychologin-psychologen-zentrum-per-kinder-e-jugendforensik-psychiatrische-universitatsklinik-zurich"
+        ],
+        "en": [
+          "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich"
+        ],
+        "fr": [
           "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich"
         ]
       },
       "previousSlugs": [
-        "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich"
+        "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
+        "psychologin-psychologen-zentrum-per-kinder-e-jugendforensik-psychiatrische-universitatsklinik-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -1362,12 +1384,12 @@
     },
     {
       "id": "puk-zuerich-3cfa273e0536",
-      "slug": "oberarztin-oberarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
+      "slug": "medica-capoclinica-medico-capoclinico-psichiatria-geriatrica-e-psicoterapia-psychiatrische-universitatsklinik-zurich",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
-        "it": "oberarztin-oberarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
-        "en": "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich",
-        "fr": "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
+        "it": "medica-capoclinica-medico-capoclinico-psichiatria-geriatrica-e-psicoterapia-psychiatrische-universitatsklinik-zurich",
+        "en": "senior-physician-elderly-psychiatry-and-psychotherapy-psychiatrische-universitatsklinik-zurich-zurich",
+        "fr": "medecin-principal-psychiatrie-agee-et-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -1418,11 +1440,20 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich"
+          "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
+          "oberarztin-oberarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich"
+        ],
+        "en": [
+          "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich"
+        "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
+        "oberarztin-oberarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
+        "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -3445,12 +3476,12 @@
     },
     {
       "id": "puk-zuerich-8b5a252a8b81",
-      "slug": "leitende-arztin-leitenden-arzt-o-chefarztin-chefarzt-zentrum-per-akute-psychische-erkrankungen-zape-psychiatrische-universitatsklinik-zurich",
+      "slug": "medica-dirigente-medico-dirigente-oppure-primaria-primario-centro-per-le-patologie-psichiche-acute-zape-psychiatrische",
       "slugByLocale": {
         "de": "leitende-arztin-leitenden-arzt-oder-chefarztin-chefarzt-zentrum-fur-akute-psychische",
-        "it": "leitende-arztin-leitenden-arzt-o-chefarztin-chefarzt-zentrum-per-akute-psychische-erkrankungen-zape-psychiatrische-universitatsklinik-zurich",
-        "en": "leitende-arztin-leitenden-arzt-oder-chefarztin-chefarzt-zentrum-fur-akute-psychische",
-        "fr": "leitende-arztin-leitenden-arzt-oder-chefarztin-chefarzt-zentrum-fur-akute-psychische"
+        "it": "medica-dirigente-medico-dirigente-oppure-primaria-primario-centro-per-le-patologie-psichiche-acute-zape-psychiatrische",
+        "en": "lead-doctor-or-chief-physician-centre-for-acute-mental-illness-zape-psychiatrische-universitatsklinik-zurich-zurich",
+        "fr": "medecin-chef-ou-medecin-chef-centre-de-maladie-mentale-aigue-zape-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -3501,11 +3532,19 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
+          "leitende-arztin-leitenden-arzt-oder-chefarztin-chefarzt-zentrum-fur-akute-psychische",
+          "leitende-arztin-leitenden-arzt-o-chefarztin-chefarzt-zentrum-per-akute-psychische-erkrankungen-zape-psychiatrische-universitatsklinik-zurich"
+        ],
+        "en": [
+          "leitende-arztin-leitenden-arzt-oder-chefarztin-chefarzt-zentrum-fur-akute-psychische"
+        ],
+        "fr": [
           "leitende-arztin-leitenden-arzt-oder-chefarztin-chefarzt-zentrum-fur-akute-psychische"
         ]
       },
       "previousSlugs": [
-        "leitende-arztin-leitenden-arzt-oder-chefarztin-chefarzt-zentrum-fur-akute-psychische"
+        "leitende-arztin-leitenden-arzt-oder-chefarztin-chefarzt-zentrum-fur-akute-psychische",
+        "leitende-arztin-leitenden-arzt-o-chefarztin-chefarzt-zentrum-per-akute-psychische-erkrankungen-zape-psychiatrische-universitatsklinik-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -5775,12 +5814,12 @@
     },
     {
       "id": "puk-zuerich-5a67027dd002",
-      "slug": "direktionsassistentin-direktionsassistenten-klinikdirektion-psychiatrische-universitatsklinik-zurich-zurich",
+      "slug": "direzione-assistente-direzione-assistente-direzione-clinica-psychiatrische-universitatsklinik-zurich-zurich",
       "slugByLocale": {
         "de": "direktionsassistentin-direktionsassistenten-klinikdirektion-puk-zuerich-zurich",
-        "it": "direktionsassistentin-direktionsassistenten-klinikdirektion-psychiatrische-universitatsklinik-zurich-zurich",
-        "en": "direktionsassistentin-direktionsassistenten-klinikdirektion-psychiatrische-universitatsklinik-zurich-zurich",
-        "fr": "direktionsassistentin-direktionsassistenten-klinikdirektion-psychiatrische-universitatsklinik-zurich-zurich"
+        "it": "direzione-assistente-direzione-assistente-direzione-clinica-psychiatrische-universitatsklinik-zurich-zurich",
+        "en": "directorate-assistant-directorate-assistant-clinic-directorate-psychiatrische-universitatsklinik-zurich-zurich",
+        "fr": "assistant-de-direction-assistant-de-direction-direction-des-cliniques-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -5831,11 +5870,19 @@
       "pensum": "80%",
       "previousSlugsByLocale": {
         "it": [
-          "direktionsassistentin-direktionsassistenten-klinikdirektion-puk-zuerich-zurich"
+          "direktionsassistentin-direktionsassistenten-klinikdirektion-puk-zuerich-zurich",
+          "direktionsassistentin-direktionsassistenten-klinikdirektion-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
+        "en": [
+          "direktionsassistentin-direktionsassistenten-klinikdirektion-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
+        "fr": [
+          "direktionsassistentin-direktionsassistenten-klinikdirektion-psychiatrische-universitatsklinik-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "direktionsassistentin-direktionsassistenten-klinikdirektion-puk-zuerich-zurich"
+        "direktionsassistentin-direktionsassistenten-klinikdirektion-puk-zuerich-zurich",
+        "direktionsassistentin-direktionsassistenten-klinikdirektion-psychiatrische-universitatsklinik-zurich-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

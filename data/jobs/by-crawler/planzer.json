@@ -92,10 +92,10 @@
     },
     {
       "id": "planzer-7ce1a661e2db",
-      "slug": "collaboratore-trice-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
+      "slug": "addetto-a-allo-smistamento-su-turni-m-f-d-planzer-pratteln",
       "slugByLocale": {
         "de": "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
-        "it": "collaboratore-trice-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
+        "it": "addetto-a-allo-smistamento-su-turni-m-f-d-planzer-pratteln",
         "en": "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
         "fr": "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln"
       },
@@ -146,11 +146,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln"
+          "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
+          "collaboratore-trice-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln"
+        "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
+        "collaboratore-trice-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -251,11 +253,11 @@
     },
     {
       "id": "planzer-befc8426019f",
-      "slug": "sachbearbeiter-transportadministration-m-w-d-planzer-emmen",
+      "slug": "dipartimento-amministrazione-trasporti-m-f-d-planzer-emmen",
       "slugByLocale": {
         "de": "sachbearbeiter-transportadministration-m-w-d-planzer-emmen",
-        "it": "sachbearbeiter-transportadministration-m-w-d-planzer-emmen",
-        "en": "sachbearbeiter-transportadministration-m-w-d-planzer-emmen",
+        "it": "dipartimento-amministrazione-trasporti-m-f-d-planzer-emmen",
+        "en": "transport-administration-department-m-f-d-planzer-emmen",
         "fr": "sachbearbeiter-transportadministration-m-w-d-planzer-emmen"
       },
       "company": "Planzer",
@@ -318,7 +320,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T15:06:14.498Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-transportadministration-m-w-d-planzer-emmen"
+        ],
+        "en": [
+          "sachbearbeiter-transportadministration-m-w-d-planzer-emmen"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-transportadministration-m-w-d-planzer-emmen"
+      ]
     },
     {
       "id": "planzer-fd9076100cab",
@@ -634,12 +647,12 @@
     },
     {
       "id": "planzer-5b58c4427f3d",
-      "slug": "capo-turno-umschlag-paket-m-w-d-planzer-zurich-altstetten",
+      "slug": "responsabile-di-turno-smistamento-pacchi-m-f-d-planzer-zurich-altstetten",
       "slugByLocale": {
         "de": "schichtleiter-umschlag-paket-m-w-d-planzer-zurich-altstetten",
-        "it": "capo-turno-umschlag-paket-m-w-d-planzer-zurich-altstetten",
-        "en": "shift-leader-umschlag-paket-m-w-d-planzer-zurich-altstetten",
-        "fr": "chef-d-equipe-umschlag-paket-m-w-d-planzer-zurich-altstetten"
+        "it": "responsabile-di-turno-smistamento-pacchi-m-f-d-planzer-zurich-altstetten",
+        "en": "parcel-handling-shift-supervisor-m-f-d-planzer-zurich-altstetten",
+        "fr": "chef-d-equipe-du-traitement-des-colis-h-f-d-planzer-zurich-altstetten"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -705,17 +718,23 @@
       "firstSeenAt": "2026-12-02T15:06:11.034Z",
       "previousSlugsByLocale": {
         "it": [
-          "schichtleiter-umschlag-paket-m-w-d-planzer-zurich-altstetten"
+          "schichtleiter-umschlag-paket-m-w-d-planzer-zurich-altstetten",
+          "capo-turno-umschlag-paket-m-w-d-planzer-zurich-altstetten"
         ],
         "en": [
-          "schichtleiter-umschlag-paket-m-w-d-planzer-zurich-altstetten"
+          "schichtleiter-umschlag-paket-m-w-d-planzer-zurich-altstetten",
+          "shift-leader-umschlag-paket-m-w-d-planzer-zurich-altstetten"
         ],
         "fr": [
-          "schichtleiter-umschlag-paket-m-w-d-planzer-zurich-altstetten"
+          "schichtleiter-umschlag-paket-m-w-d-planzer-zurich-altstetten",
+          "chef-d-equipe-umschlag-paket-m-w-d-planzer-zurich-altstetten"
         ]
       },
       "previousSlugs": [
-        "schichtleiter-umschlag-paket-m-w-d-planzer-zurich-altstetten"
+        "schichtleiter-umschlag-paket-m-w-d-planzer-zurich-altstetten",
+        "capo-turno-umschlag-paket-m-w-d-planzer-zurich-altstetten",
+        "shift-leader-umschlag-paket-m-w-d-planzer-zurich-altstetten",
+        "chef-d-equipe-umschlag-paket-m-w-d-planzer-zurich-altstetten"
       ]
     },
     {

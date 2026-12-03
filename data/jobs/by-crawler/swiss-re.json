@@ -1878,12 +1878,12 @@
     },
     {
       "id": "swiss-re-3c9410e30eb4",
-      "slug": "senior-auditor-p-c-actuary-hybrid-m-f-x-d-80-100-swiss-re-ch",
+      "slug": "auditore-senior-attuario-p-c-hybrid-m-f-x-d-80-100-swiss-re-zurich-ch",
       "slugByLocale": {
         "en": "senior-auditor-p-c-actuary-hybrid-m-f-x-d-80-100-swiss-re-ch",
-        "it": "senior-auditor-p-c-actuary-hybrid-m-f-x-d-80-100-swiss-re-ch",
-        "de": "senior-auditor-p-c-actuary-hybrid-m-f-x-d-80-100-swiss-re-ch",
-        "fr": "senior-auditor-p-c-actuary-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        "it": "auditore-senior-attuario-p-c-hybrid-m-f-x-d-80-100-swiss-re-zurich-ch",
+        "de": "leitender-prufer-p-c-aktuar-hybrid-m-w-x-d-80-100-swiss-re-zurich-ch",
+        "fr": "verificateur-principal-actuaire-p-c-hybrid-h-f-x-j-80-100-swiss-re-zurich-ch"
       },
       "company": "Swiss Re",
       "companyKey": "swiss-re",
@@ -1945,7 +1945,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:11.579Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:11.579Z"
+      "firstSeenAt": "2026-12-02T14:58:11.579Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-auditor-p-c-actuary-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        ],
+        "de": [
+          "senior-auditor-p-c-actuary-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        ],
+        "fr": [
+          "senior-auditor-p-c-actuary-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-auditor-p-c-actuary-hybrid-m-f-x-d-80-100-swiss-re-ch"
+      ]
     },
     {
       "id": "swiss-re-011b1c38292a",
@@ -1954,7 +1968,7 @@
         "en": "claims-expert-engineering-100-m-f-x-d-swiss-re-ch",
         "it": "claims-expert-engineering-100-m-f-x-d-swiss-re-ch",
         "de": "claims-expert-engineering-100-m-f-x-d-swiss-re-ch",
-        "fr": "claims-expert-engineering-100-m-f-x-d-swiss-re-ch"
+        "fr": "genie-expert-en-sinistres-100-h-f-x-d-swiss-re-zurich-ch"
       },
       "company": "Swiss Re",
       "companyKey": "swiss-re",
@@ -2016,7 +2030,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:58:10.874Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:10.874Z"
+      "firstSeenAt": "2026-12-02T14:58:10.874Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "claims-expert-engineering-100-m-f-x-d-swiss-re-ch"
+        ]
+      },
+      "previousSlugs": [
+        "claims-expert-engineering-100-m-f-x-d-swiss-re-ch"
+      ]
     },
     {
       "id": "swiss-re-99e409c00cc9",

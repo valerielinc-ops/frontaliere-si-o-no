@@ -1843,12 +1843,12 @@
     },
     {
       "id": "privatklinik-wyss-baffd77e8ea1",
-      "slug": "abteilungsleiter-in-pflege-m-w-d-per-unsere-akutabteilung-privatklinik-wyss-munchenbuchsee",
+      "slug": "responsabile-di-reparto-infermieristico-m-f-d-per-il-nostro-reparto-di-cure-acute-privatklinik-wyss-munchenbuchsee",
       "slugByLocale": {
         "de": "abteilungsleiter-in-pflege-w-m-d-fur-unsere-akutabteilung-privatklinik-wyss-ch",
-        "it": "abteilungsleiter-in-pflege-m-w-d-per-unsere-akutabteilung-privatklinik-wyss-munchenbuchsee",
-        "en": "abteilungsleiter-in-pflege-w-m-d-fur-unsere-akutabteilung-privatklinik-wyss-ch",
-        "fr": "abteilungsleiter-in-pflege-w-m-d-fur-unsere-akutabteilung-privatklinik-wyss-ch"
+        "it": "responsabile-di-reparto-infermieristico-m-f-d-per-il-nostro-reparto-di-cure-acute-privatklinik-wyss-munchenbuchsee",
+        "en": "head-of-nursing-department-m-f-d-for-our-acute-care-department-privatklinik-wyss-munchenbuchsee",
+        "fr": "responsable-du-departement-des-soins-h-f-d-pour-notre-service-de-soins-aigus-privatklinik-wyss-munchenbuchsee"
       },
       "company": "Privatklinik Wyss",
       "companyKey": "privatklinik-wyss",
@@ -1897,11 +1897,19 @@
       "pensum": "80 - 100%",
       "previousSlugsByLocale": {
         "it": [
+          "abteilungsleiter-in-pflege-w-m-d-fur-unsere-akutabteilung-privatklinik-wyss-ch",
+          "abteilungsleiter-in-pflege-m-w-d-per-unsere-akutabteilung-privatklinik-wyss-munchenbuchsee"
+        ],
+        "en": [
+          "abteilungsleiter-in-pflege-w-m-d-fur-unsere-akutabteilung-privatklinik-wyss-ch"
+        ],
+        "fr": [
           "abteilungsleiter-in-pflege-w-m-d-fur-unsere-akutabteilung-privatklinik-wyss-ch"
         ]
       },
       "previousSlugs": [
-        "abteilungsleiter-in-pflege-w-m-d-fur-unsere-akutabteilung-privatklinik-wyss-ch"
+        "abteilungsleiter-in-pflege-w-m-d-fur-unsere-akutabteilung-privatklinik-wyss-ch",
+        "abteilungsleiter-in-pflege-m-w-d-per-unsere-akutabteilung-privatklinik-wyss-munchenbuchsee"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

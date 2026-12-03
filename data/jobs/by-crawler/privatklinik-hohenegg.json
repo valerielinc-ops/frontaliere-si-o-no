@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "privatklinik-hohenegg-db8101c04ba7",
-      "slug": "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-60-100-privatklinik-hohenegg-ch",
+      "slug": "infermiere-a-diplomato-a-sss-con-specializzazione-in-psichiatria-60-100-privatklinik-hohenegg-meilen",
       "slugByLocale": {
         "de": "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-60-100-privatklinik-hohenegg-ch",
-        "it": "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-60-100-privatklinik-hohenegg-ch",
-        "en": "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-60-100-privatklinik-hohenegg-ch",
-        "fr": "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-60-100-privatklinik-hohenegg-ch"
+        "it": "infermiere-a-diplomato-a-sss-con-specializzazione-in-psichiatria-60-100-privatklinik-hohenegg-meilen",
+        "en": "hf-nurse-with-a-focus-on-psychiatry-60-100-privatklinik-hohenegg-meilen",
+        "fr": "infirmiere-hf-avec-un-accent-sur-la-psychiatrie-60-100-privatklinik-hohenegg-meilen"
       },
       "company": "Privatklinik Hohenegg",
       "companyKey": "privatklinik-hohenegg",
@@ -88,7 +88,21 @@
       "streetAddress": "Hohenegg 1",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-01T15:00:57.605Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-60-100-privatklinik-hohenegg-ch"
+        ],
+        "en": [
+          "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-60-100-privatklinik-hohenegg-ch"
+        ],
+        "fr": [
+          "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-60-100-privatklinik-hohenegg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "pflegefachperson-hf-mit-schwerpunkt-psychiatrie-60-100-privatklinik-hohenegg-ch"
+      ]
     },
     {
       "id": "privatklinik-hohenegg-2c9323d6be7b",

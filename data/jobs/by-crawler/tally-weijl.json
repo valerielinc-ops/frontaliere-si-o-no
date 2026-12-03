@@ -1086,12 +1086,12 @@
     },
     {
       "id": "tally-weijl-cf80ba1e2392",
-      "slug": "flexible-aushilfe-tally-weijl-ebikon",
+      "slug": "assistenza-flessibile-tally-weijl-ebikon",
       "slugByLocale": {
         "de": "flexible-aushilfe-tally-weijl-ebikon",
-        "it": "flexible-aushilfe-tally-weijl-ebikon",
-        "en": "flexible-aushilfe-tally-weijl-ebikon",
-        "fr": "flexible-aushilfe-tally-weijl-ebikon"
+        "it": "assistenza-flessibile-tally-weijl-ebikon",
+        "en": "flexible-assistance-tally-weijl-ebikon",
+        "fr": "assistance-souple-tally-weijl-ebikon"
       },
       "company": "TALLY WEiJL",
       "companyKey": "tally-weijl",
@@ -1153,7 +1153,21 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:34.352Z"
+      "firstSeenAt": "2026-12-02T14:53:34.352Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "flexible-aushilfe-tally-weijl-ebikon"
+        ],
+        "en": [
+          "flexible-aushilfe-tally-weijl-ebikon"
+        ],
+        "fr": [
+          "flexible-aushilfe-tally-weijl-ebikon"
+        ]
+      },
+      "previousSlugs": [
+        "flexible-aushilfe-tally-weijl-ebikon"
+      ]
     },
     {
       "id": "tally-weijl-59950cdafc4d",
@@ -1948,12 +1962,12 @@
     },
     {
       "id": "tally-weijl-67cfe2902000",
-      "slug": "filialleiterin-storemanagerin-100-tally-weijl-schaffhausen",
+      "slug": "branch-manager-store-manager-100-tally-weijl-schaffhausen",
       "slugByLocale": {
         "de": "filialleiterin-storemanagerin-100-tally-weijl-schaffhausen",
-        "it": "filialleiterin-storemanagerin-100-tally-weijl-schaffhausen",
+        "it": "branch-manager-store-manager-100-tally-weijl-schaffhausen",
         "en": "filialleiterin-storemanagerin-100-tally-weijl-schaffhausen",
-        "fr": "filialleiterin-storemanagerin-100-tally-weijl-schaffhausen"
+        "fr": "gestionnaire-de-succursale-gestionnaire-de-magasin-100-tally-weijl-schaffhausen"
       },
       "company": "TALLY WEiJL",
       "companyKey": "tally-weijl",
@@ -2015,7 +2029,18 @@
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:28.962Z"
+      "firstSeenAt": "2026-12-02T14:53:28.962Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "filialleiterin-storemanagerin-100-tally-weijl-schaffhausen"
+        ],
+        "fr": [
+          "filialleiterin-storemanagerin-100-tally-weijl-schaffhausen"
+        ]
+      },
+      "previousSlugs": [
+        "filialleiterin-storemanagerin-100-tally-weijl-schaffhausen"
+      ]
     },
     {
       "id": "tally-weijl-b2ab92c8758b",

@@ -1553,10 +1553,10 @@
     },
     {
       "id": "nestle-1459795733",
-      "slug": "key-account-manager-confectionery-nestle-ch",
+      "slug": "gestione-account-chiave-nestle-la-tour-de-peilz-0a28db",
       "slugByLocale": {
         "en": "key-account-manager-confectionery-nestle-ch",
-        "it": "key-account-manager-confectionery-nestle-ch",
+        "it": "gestione-account-chiave-nestle-la-tour-de-peilz-0a28db",
         "de": "key-account-manager-confectionery-nestle-ch",
         "fr": "key-account-manager-confectionery-nestle-ch"
       },
@@ -1620,7 +1620,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T15:25:06.541Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:25:06.541Z"
+      "firstSeenAt": "2026-12-02T15:25:06.541Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "key-account-manager-confectionery-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "key-account-manager-confectionery-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1160674301",
@@ -1945,12 +1953,12 @@
     },
     {
       "id": "nestle-1461807233",
-      "slug": "assistant-procurement-manager-rigid-packaging-nestle-ch",
+      "slug": "assistente-responsabile-acquisti-imballaggio-rigido-nestle-la-tour-de-peilz",
       "slugByLocale": {
         "en": "assistant-procurement-manager-rigid-packaging-nestle-ch",
-        "it": "assistant-procurement-manager-rigid-packaging-nestle-ch",
+        "it": "assistente-responsabile-acquisti-imballaggio-rigido-nestle-la-tour-de-peilz",
         "de": "assistant-procurement-manager-rigid-packaging-nestle-ch",
-        "fr": "assistant-procurement-manager-rigid-packaging-nestle-ch"
+        "fr": "gestionnaire-adjoint-des-achats-emballage-rigide-nestle-la-tour-de-peilz"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -2012,7 +2020,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:25:03.051Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:25:03.051Z"
+      "firstSeenAt": "2026-12-02T15:25:03.051Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-procurement-manager-rigid-packaging-nestle-ch"
+        ],
+        "fr": [
+          "assistant-procurement-manager-rigid-packaging-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-procurement-manager-rigid-packaging-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1429961333",
@@ -2845,12 +2864,12 @@
     },
     {
       "id": "nestle-1458795133",
-      "slug": "technicien-ne-de-maintenance-en-journee-nestle-ch",
+      "slug": "manutenzione-tecnico-in-giorno-nestle-romont",
       "slugByLocale": {
         "fr": "technicien-ne-de-maintenance-en-journee-nestle-ch",
-        "it": "technicien-ne-de-maintenance-en-journee-nestle-ch",
-        "en": "technicien-ne-de-maintenance-en-journee-nestle-ch",
-        "de": "technicien-ne-de-maintenance-en-journee-nestle-ch"
+        "it": "manutenzione-tecnico-in-giorno-nestle-romont",
+        "en": "maintenance-technician-in-daytime-nestle-romont",
+        "de": "wartungstechniker-tagsuber-nestle-romont"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -2912,7 +2931,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T15:24:55.424Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:24:55.424Z"
+      "firstSeenAt": "2026-12-02T15:24:55.424Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-ne-de-maintenance-en-journee-nestle-ch"
+        ],
+        "en": [
+          "technicien-ne-de-maintenance-en-journee-nestle-ch"
+        ],
+        "de": [
+          "technicien-ne-de-maintenance-en-journee-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-ne-de-maintenance-en-journee-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1457704933",
@@ -3076,12 +3109,12 @@
     },
     {
       "id": "nestle-1462281533",
-      "slug": "nbs-senior-project-manager-nestle-ch",
+      "slug": "responsabile-del-progetto-senior-della-nbs-nestle-vevey",
       "slugByLocale": {
         "en": "nbs-senior-project-manager-nestle-ch",
-        "it": "nbs-senior-project-manager-nestle-ch",
-        "de": "nbs-senior-project-manager-nestle-ch",
-        "fr": "nbs-senior-project-manager-nestle-ch"
+        "it": "responsabile-del-progetto-senior-della-nbs-nestle-vevey",
+        "de": "nbs-senior-projektmanager-nestle-vevey",
+        "fr": "nbs-gestionnaire-principal-de-projet-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -3143,7 +3176,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:24:53.343Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:24:53.343Z"
+      "firstSeenAt": "2026-12-02T15:24:53.343Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "nbs-senior-project-manager-nestle-ch"
+        ],
+        "de": [
+          "nbs-senior-project-manager-nestle-ch"
+        ],
+        "fr": [
+          "nbs-senior-project-manager-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "nbs-senior-project-manager-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1407947533",
@@ -6148,12 +6195,12 @@
     },
     {
       "id": "nestle-1462312233",
-      "slug": "r-d-innovation-partnerships-lead-nestle-ch",
+      "slug": "i-partenariati-per-l-innovazione-r-d-lead-nestle-vevey",
       "slugByLocale": {
         "en": "r-d-innovation-partnerships-lead-nestle-ch",
-        "it": "r-d-innovation-partnerships-lead-nestle-ch",
-        "de": "r-d-innovation-partnerships-lead-nestle-ch",
-        "fr": "r-d-innovation-partnerships-lead-nestle-ch"
+        "it": "i-partenariati-per-l-innovazione-r-d-lead-nestle-vevey",
+        "de": "f-e-innovationspartnerschaften-fuhrend-nestle-vevey",
+        "fr": "partenariats-d-innovation-en-r-d-responsable-nestle-vevey"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -6215,7 +6262,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:24:26.620Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:24:26.620Z"
+      "firstSeenAt": "2026-12-02T15:24:26.620Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "r-d-innovation-partnerships-lead-nestle-ch"
+        ],
+        "de": [
+          "r-d-innovation-partnerships-lead-nestle-ch"
+        ],
+        "fr": [
+          "r-d-innovation-partnerships-lead-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "r-d-innovation-partnerships-lead-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1442392333",
@@ -6459,12 +6520,12 @@
     },
     {
       "id": "nestle-1414150033",
-      "slug": "digital-automation-manager-nestle-ch",
+      "slug": "gestione-digitale-e-automazione-nestle-orbe",
       "slugByLocale": {
         "en": "digital-automation-manager-nestle-ch",
-        "it": "digital-automation-manager-nestle-ch",
-        "de": "digital-automation-manager-nestle-ch",
-        "fr": "digital-automation-manager-nestle-ch"
+        "it": "gestione-digitale-e-automazione-nestle-orbe",
+        "de": "manager-fur-digitalisierung-und-automatisierung-nestle-orbe",
+        "fr": "gestionnaire-numerique-automation-nestle-orbe"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -6526,7 +6587,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:24:23.787Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:24:23.787Z"
+      "firstSeenAt": "2026-12-02T15:24:23.787Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "digital-automation-manager-nestle-ch"
+        ],
+        "de": [
+          "digital-automation-manager-nestle-ch"
+        ],
+        "fr": [
+          "digital-automation-manager-nestle-ch"
+        ]
+      },
+      "previousSlugs": [
+        "digital-automation-manager-nestle-ch"
+      ]
     },
     {
       "id": "nestle-1420192233",

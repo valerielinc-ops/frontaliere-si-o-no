@@ -12419,12 +12419,12 @@
         "en": "Specialist in Corporate Taxes Post",
         "fr": "Spécialiste en poste d’impôt sur les sociétés"
       },
-      "slug": "fachspezialist-in-steuern-konzern-post-post",
+      "slug": "specialista-in-incarico-in-imposte-societarie-die-schweizerische-post-bern-olten-zurich",
       "slugByLocale": {
         "de": "fachspezialist-in-steuern-konzern-post-post",
-        "it": "fachspezialist-in-steuern-konzern-post-post",
-        "en": "fachspezialist-in-steuern-konzern-post-post",
-        "fr": "fachspezialist-in-steuern-konzern-post-post"
+        "it": "specialista-in-incarico-in-imposte-societarie-die-schweizerische-post-bern-olten-zurich",
+        "en": "specialist-in-corporate-taxes-post-die-schweizerische-post-bern-olten-zurich",
+        "fr": "specialiste-en-poste-d-impot-sur-les-societes-die-schweizerische-post-bern-olten-zurich"
       },
       "sourceLang": "de",
       "department": "",
@@ -12462,7 +12462,21 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:28:04.004Z"
+      "firstSeenAt": "2026-12-02T15:28:04.004Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-steuern-konzern-post-post"
+        ],
+        "en": [
+          "fachspezialist-in-steuern-konzern-post-post"
+        ],
+        "fr": [
+          "fachspezialist-in-steuern-konzern-post-post"
+        ]
+      },
+      "previousSlugs": [
+        "fachspezialist-in-steuern-konzern-post-post"
+      ]
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75164-de_DE",
@@ -12565,12 +12579,12 @@
         "en": "ICT Project Manager",
         "fr": "Chef de projet TIC"
       },
-      "slug": "ict-project-manager-in-post",
+      "slug": "responsabile-del-progetto-ict-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel",
       "slugByLocale": {
         "de": "ict-project-manager-in-post",
-        "it": "ict-project-manager-in-post",
+        "it": "responsabile-del-progetto-ict-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel",
         "en": "ict-project-manager-in-post",
-        "fr": "ict-project-manager-in-post"
+        "fr": "chef-de-projet-tic-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel"
       },
       "sourceLang": "de",
       "department": "",
@@ -12608,7 +12622,18 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:28:01.243Z"
+      "firstSeenAt": "2026-12-02T15:28:01.243Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-project-manager-in-post"
+        ],
+        "fr": [
+          "ict-project-manager-in-post"
+        ]
+      },
+      "previousSlugs": [
+        "ict-project-manager-in-post"
+      ]
     },
     {
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Logistik/75354-de_DE",
@@ -14439,12 +14464,12 @@
         "en": "Scrum Masters",
         "fr": "Maître de Scrum"
       },
-      "slug": "scrum-master-post",
+      "slug": "maestri-della-mischia-die-schweizerische-post-bellinzona-bern-lausanne-neuchatel",
       "slugByLocale": {
         "de": "scrum-master-post",
-        "it": "scrum-master-post",
-        "en": "scrum-master-post",
-        "fr": "scrum-master-post"
+        "it": "maestri-della-mischia-die-schweizerische-post-bellinzona-bern-lausanne-neuchatel",
+        "en": "scrum-masters-die-schweizerische-post-bellinzona-bern-lausanne-neuchatel",
+        "fr": "maitre-de-scrum-die-schweizerische-post-bellinzona-bern-lausanne-neuchatel"
       },
       "sourceLang": "de",
       "department": "",
@@ -14482,7 +14507,21 @@
       "postalCode": "2000",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:25:40.433Z"
+      "firstSeenAt": "2026-12-02T15:25:40.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scrum-master-post"
+        ],
+        "en": [
+          "scrum-master-post"
+        ],
+        "fr": [
+          "scrum-master-post"
+        ]
+      },
+      "previousSlugs": [
+        "scrum-master-post"
+      ]
     },
     {
       "url": "https://job.post.ch/default/job/Business-Partnerin-Finanzen-PostNetz/75320-de_DE",

@@ -413,12 +413,12 @@
     },
     {
       "id": "pictet-b397853791ea",
-      "slug": "fund-supervision-officer-contrat-a-duree-limitee-12-mois-pictet-geneva",
+      "slug": "agente-di-vigilanza-del-fondo-contratto-a-termine-limitato-12-mesi-pictet-group-geneva",
       "slugByLocale": {
         "fr": "fund-supervision-officer-contrat-a-duree-limitee-12-mois-pictet-geneva",
-        "it": "fund-supervision-officer-contrat-a-duree-limitee-12-mois-pictet-geneva",
-        "en": "fund-supervision-officer-contrat-a-duree-limitee-12-mois-pictet-geneva",
-        "de": "fund-supervision-officer-contrat-a-duree-limitee-12-mois-pictet-geneva"
+        "it": "agente-di-vigilanza-del-fondo-contratto-a-termine-limitato-12-mesi-pictet-group-geneva",
+        "en": "fund-supervision-officer-limited-term-contract-12-months-pictet-group-geneva",
+        "de": "fondsaufsichtsbeauftragter-befristeter-vertrag-12-monate-pictet-group-geneva"
       },
       "company": "Pictet Group",
       "companyKey": "pictet",
@@ -481,7 +481,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:00:26.599Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:26.599Z"
+      "firstSeenAt": "2026-12-02T15:00:26.599Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fund-supervision-officer-contrat-a-duree-limitee-12-mois-pictet-geneva"
+        ],
+        "en": [
+          "fund-supervision-officer-contrat-a-duree-limitee-12-mois-pictet-geneva"
+        ],
+        "de": [
+          "fund-supervision-officer-contrat-a-duree-limitee-12-mois-pictet-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "fund-supervision-officer-contrat-a-duree-limitee-12-mois-pictet-geneva"
+      ]
     },
     {
       "id": "pictet-30edf654b80e",
@@ -490,7 +504,7 @@
         "en": "finance-officer-pictet-geneva",
         "it": "finanza-officer-pictet-group-geneva",
         "de": "finanzen-officer-pictet-group-geneva",
-        "fr": "finance-officer-pictet-geneva"
+        "fr": "fonctionnaire-des-finances-pictet-group-geneva"
       },
       "company": "Pictet Group",
       "companyKey": "pictet",
@@ -559,6 +573,9 @@
           "finance-officer-pictet-geneva"
         ],
         "de": [
+          "finance-officer-pictet-geneva"
+        ],
+        "fr": [
           "finance-officer-pictet-geneva"
         ]
       },

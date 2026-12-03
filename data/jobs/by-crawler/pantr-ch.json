@@ -4505,12 +4505,12 @@
     },
     {
       "id": "pantr-ch-32a534e0707f",
-      "slug": "responsabile-buchhaltung-pantr-gmbh-benken",
+      "slug": "responsabile-della-contabilita-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
       "slugByLocale": {
         "de": "leiter-in-buchhaltung-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
-        "it": "responsabile-buchhaltung-pantr-gmbh-benken",
-        "en": "leiter-in-buchhaltung-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
-        "fr": "leiter-in-buchhaltung-pantr-gmbh-benken-sankt-gallen-32a534e0707f"
+        "it": "responsabile-della-contabilita-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
+        "en": "head-of-accounting-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
+        "fr": "responsable-de-la-comptabilite-pantr-gmbh-benken-sankt-gallen-32a534e0707f"
       },
       "slugDisambiguator": "32a534e0707f",
       "company": "Pantr GmbH",
@@ -4559,11 +4559,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-buchhaltung-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
+          "responsabile-buchhaltung-pantr-gmbh-benken"
+        ],
+        "en": [
+          "leiter-in-buchhaltung-pantr-gmbh-benken-sankt-gallen-32a534e0707f"
+        ],
+        "fr": [
           "leiter-in-buchhaltung-pantr-gmbh-benken-sankt-gallen-32a534e0707f"
         ]
       },
       "previousSlugs": [
-        "leiter-in-buchhaltung-pantr-gmbh-benken-sankt-gallen-32a534e0707f"
+        "leiter-in-buchhaltung-pantr-gmbh-benken-sankt-gallen-32a534e0707f",
+        "responsabile-buchhaltung-pantr-gmbh-benken"
       ],
       "salaryMin": 79000,
       "salaryMax": 120000,
@@ -4585,12 +4593,12 @@
     },
     {
       "id": "pantr-ch-fdbaea5d4d69",
-      "slug": "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69",
+      "slug": "impiegato-a-fiduciario-a-pantr-gmbh-uster-zurich-fdbaea5d4d69",
       "slugByLocale": {
         "de": "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69",
-        "it": "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69",
-        "en": "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69",
-        "fr": "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69"
+        "it": "impiegato-a-fiduciario-a-pantr-gmbh-uster-zurich-fdbaea5d4d69",
+        "en": "fiduciary-services-administrator-pantr-gmbh-uster-zurich-fdbaea5d4d69",
+        "fr": "gestionnaire-fiduciaire-pantr-gmbh-uster-zurich-fdbaea5d4d69"
       },
       "slugDisambiguator": "fdbaea5d4d69",
       "company": "Pantr GmbH",
@@ -4653,7 +4661,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T15:20:01.839Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:20:01.839Z"
+      "firstSeenAt": "2026-12-02T15:20:01.839Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69"
+        ],
+        "en": [
+          "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69"
+        ],
+        "fr": [
+          "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-treuhand-pantr-gmbh-uster-zurich-fdbaea5d4d69"
+      ]
     }
   ]
 }

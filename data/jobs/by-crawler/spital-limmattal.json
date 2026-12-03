@@ -94,8 +94,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-prufung-stammdaten-und-scanning-40-80-im-stundenlohn-spital-limmattal-ch",
         "it": "collaboratore-trice-prufung-stammdaten-e-scanning-40-80-im-stundenlohn-spital-limmattal-schlieren",
-        "en": "mitarbeiter-prufung-stammdaten-und-scanning-40-80-im-stundenlohn-spital-limmattal-ch",
-        "fr": "mitarbeiter-prufung-stammdaten-und-scanning-40-80-im-stundenlohn-spital-limmattal-ch"
+        "en": "employee-testing-master-data-and-scanning-40-80-in-hourly-wages-spital-limmattal-schlieren",
+        "fr": "test-des-donnees-de-base-et-balayage-des-salaires-horaires-40-80-spital-limmattal-schlieren"
       },
       "company": "Spital Limmattal",
       "companyKey": "spital-limmattal",
@@ -145,6 +145,12 @@
       "pensum": "40 - 80%",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-prufung-stammdaten-und-scanning-40-80-im-stundenlohn-spital-limmattal-ch"
+        ],
+        "en": [
+          "mitarbeiter-prufung-stammdaten-und-scanning-40-80-im-stundenlohn-spital-limmattal-ch"
+        ],
+        "fr": [
           "mitarbeiter-prufung-stammdaten-und-scanning-40-80-im-stundenlohn-spital-limmattal-ch"
         ]
       },

@@ -1039,12 +1039,12 @@
     },
     {
       "id": "strabag-da847a7e2782",
-      "slug": "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-ag-rothenburg-lu",
+      "slug": "addetto-a-alla-pianificazione-del-deposito-80-100-sede-di-rothenburg-lu-strabag-ag-rothenburg-lu",
       "slugByLocale": {
         "de": "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-rothenburg-lu",
-        "it": "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-ag-rothenburg-lu",
-        "en": "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-rothenburg-lu",
-        "fr": "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-rothenburg-lu"
+        "it": "addetto-a-alla-pianificazione-del-deposito-80-100-sede-di-rothenburg-lu-strabag-ag-rothenburg-lu",
+        "en": "works-yard-dispatcher-80-100-location-rothenburg-lu-strabag-ag-rothenburg-lu",
+        "fr": "planificateur-rice-du-centre-d-exploitation-80-100-site-de-rothenburg-lu-strabag-ag-rothenburg-lu"
       },
       "company": "STRABAG AG",
       "companyKey": "strabag",
@@ -1092,11 +1092,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-rothenburg-lu",
+          "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-ag-rothenburg-lu"
+        ],
+        "en": [
+          "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-rothenburg-lu"
+        ],
+        "fr": [
           "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-rothenburg-lu"
         ]
       },
       "previousSlugs": [
-        "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-rothenburg-lu"
+        "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-rothenburg-lu",
+        "disponent-in-werkhof-80-100-standort-rothenburg-lu-strabag-ag-rothenburg-lu"
       ],
       "salaryMin": 72000,
       "salaryMax": 97000,

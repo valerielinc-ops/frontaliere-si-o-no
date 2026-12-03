@@ -47,7 +47,7 @@
         "it": "manager-swiss-tax-consultant-pwc-lugano",
         "en": "manager-swiss-tax-consultant-pwc-lugano",
         "de": "manager-swiss-tax-consultant-pwc-lugano",
-        "fr": "manager-swiss-tax-consultant-pwc-lugano"
+        "fr": "responsable-conseiller-fiscal-suisse-pwc-switzerland-lugano"
       },
       "id": "pwc-72b36d59c498",
       "salaryMin": 142000,
@@ -66,7 +66,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:04.255Z"
+      "firstSeenAt": "2026-12-02T14:56:04.255Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "manager-swiss-tax-consultant-pwc-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "manager-swiss-tax-consultant-pwc-lugano"
+      ]
     },
     {
       "title": "Personal Assistant for Internal Firm Services",

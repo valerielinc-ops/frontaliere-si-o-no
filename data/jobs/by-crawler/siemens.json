@@ -4322,12 +4322,12 @@
     },
     {
       "id": "siemens-72864a582e83",
-      "slug": "technische-projektleitung-eisenbahnsicherungstechnik-80-100-siemens-bern",
+      "slug": "gestione-dei-progetti-tecnici-tecnologia-di-sicurezza-ferroviaria-80-100-siemens-bern",
       "slugByLocale": {
         "de": "technische-projektleitung-eisenbahnsicherungstechnik-80-100-siemens-bern",
-        "it": "technische-projektleitung-eisenbahnsicherungstechnik-80-100-siemens-bern",
-        "en": "technische-projektleitung-eisenbahnsicherungstechnik-80-100-siemens-bern",
-        "fr": "technische-projektleitung-eisenbahnsicherungstechnik-80-100-siemens-bern"
+        "it": "gestione-dei-progetti-tecnici-tecnologia-di-sicurezza-ferroviaria-80-100-siemens-bern",
+        "en": "technical-project-management-railway-safety-technology-80-100-siemens-bern",
+        "fr": "gestion-technique-de-projet-technologie-de-la-securite-ferroviaire-80-100-siemens-bern"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -4391,16 +4391,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:54:04.358Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:04.358Z"
+      "firstSeenAt": "2026-12-02T14:54:04.358Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-projektleitung-eisenbahnsicherungstechnik-80-100-siemens-bern"
+        ],
+        "en": [
+          "technische-projektleitung-eisenbahnsicherungstechnik-80-100-siemens-bern"
+        ],
+        "fr": [
+          "technische-projektleitung-eisenbahnsicherungstechnik-80-100-siemens-bern"
+        ]
+      },
+      "previousSlugs": [
+        "technische-projektleitung-eisenbahnsicherungstechnik-80-100-siemens-bern"
+      ]
     },
     {
       "id": "siemens-5e9303497e97",
-      "slug": "projekt-e-solution-ingegnere-sps-automation-bahntechnik-siemens-wallisellen",
+      "slug": "ingegnere-di-progetto-e-soluzioni-per-l-automazione-plc-nel-settore-ferroviario-siemens-wallisellen",
       "slugByLocale": {
         "de": "projekt-und-solution-engineer-sps-automation-bahntechnik-siemens-wallisellen",
-        "it": "projekt-e-solution-ingegnere-sps-automation-bahntechnik-siemens-wallisellen",
-        "en": "projekt-und-solution-engineer-sps-automation-bahntechnik-siemens-wallisellen",
-        "fr": "projekt-und-solution-engineer-sps-automation-bahntechnik-siemens-wallisellen"
+        "it": "ingegnere-di-progetto-e-soluzioni-per-l-automazione-plc-nel-settore-ferroviario-siemens-wallisellen",
+        "en": "project-and-solution-engineer-plc-automation-railway-technology-siemens-wallisellen",
+        "fr": "ingenieur-e-de-projet-et-solutions-en-automatisation-sps-pour-la-technique-ferroviaire-siemens-wallisellen"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -4450,11 +4464,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projekt-und-solution-engineer-sps-automation-bahntechnik-siemens-wallisellen",
+          "projekt-e-solution-ingegnere-sps-automation-bahntechnik-siemens-wallisellen"
+        ],
+        "en": [
+          "projekt-und-solution-engineer-sps-automation-bahntechnik-siemens-wallisellen"
+        ],
+        "fr": [
           "projekt-und-solution-engineer-sps-automation-bahntechnik-siemens-wallisellen"
         ]
       },
       "previousSlugs": [
-        "projekt-und-solution-engineer-sps-automation-bahntechnik-siemens-wallisellen"
+        "projekt-und-solution-engineer-sps-automation-bahntechnik-siemens-wallisellen",
+        "projekt-e-solution-ingegnere-sps-automation-bahntechnik-siemens-wallisellen"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -4565,7 +4587,7 @@
         "en": "working-student-finance-siemens-si-40-60-siemens-zug",
         "it": "working-student-finance-siemens-si-40-60-siemens-zug",
         "de": "working-student-finance-siemens-si-40-60-siemens-zug",
-        "fr": "working-student-finance-siemens-si-40-60-siemens-zug"
+        "fr": "financement-etudiant-en-activite-siemens-si-40-60-siemens-zug"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -4629,7 +4651,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:53:54.045Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:54.045Z"
+      "firstSeenAt": "2026-12-02T14:53:54.045Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "working-student-finance-siemens-si-40-60-siemens-zug"
+        ]
+      },
+      "previousSlugs": [
+        "working-student-finance-siemens-si-40-60-siemens-zug"
+      ]
     },
     {
       "id": "siemens-a799665be691",

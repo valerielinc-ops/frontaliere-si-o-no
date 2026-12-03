@@ -70328,8 +70328,8 @@
       "slugByLocale": {
         "de": "spezialist-fur-intelligente-gebaudesysteme-m-w-100-zurich-zh-yellowshark-ch",
         "it": "spezialist-per-intelligente-gebaudesysteme-m-w-d-100-yellowshark-ag-zurich",
-        "en": "spezialist-fur-intelligente-gebaudesysteme-m-w-100-zurich-zh-yellowshark-ch",
-        "fr": "spezialist-fur-intelligente-gebaudesysteme-m-w-100-zurich-zh-yellowshark-ch"
+        "en": "specialist-for-intelligent-building-systems-m-f-100-yellowshark-ag-zurich-zh",
+        "fr": "specialiste-pour-les-systemes-de-construction-intelligents-h-f-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70377,6 +70377,12 @@
       "previousSlugsByLocale": {
         "it": [
           "spezialist-fur-intelligente-gebaudesysteme-m-w-100-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "spezialist-fur-intelligente-gebaudesysteme-m-w-100-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "spezialist-fur-intelligente-gebaudesysteme-m-w-100-zurich-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -70407,8 +70413,8 @@
       "slugByLocale": {
         "de": "projektleiter-verfahrenstechnik-anlagenbau-80-100-m-w-eschenbach-sg-sg-yellowshark-ch",
         "it": "projektleiter-verfahrenstechnik-anlagenbau-80-100-m-w-d-yellowshark-ag-eschenbach-sg",
-        "en": "projektleiter-verfahrenstechnik-anlagenbau-80-100-m-w-eschenbach-sg-sg-yellowshark-ch",
-        "fr": "projektleiter-verfahrenstechnik-anlagenbau-80-100-m-w-eschenbach-sg-sg-yellowshark-ch"
+        "en": "project-manager-process-engineering-plant-engineering-80-100-m-f-yellowshark-ag-eschenbach-sg-sg",
+        "fr": "gestionnaire-de-projet-ingenierie-des-procedes-ingenierie-des-installations-80-100-h-f-yellowshark-ag-eschenbach-sg-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70456,6 +70462,12 @@
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-verfahrenstechnik-anlagenbau-80-100-m-w-eschenbach-sg-sg-yellowshark-ch"
+        ],
+        "en": [
+          "projektleiter-verfahrenstechnik-anlagenbau-80-100-m-w-eschenbach-sg-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "projektleiter-verfahrenstechnik-anlagenbau-80-100-m-w-eschenbach-sg-sg-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -70482,12 +70494,12 @@
     },
     {
       "id": "yellowshark-c15fe9bfc135",
-      "slug": "produktmanager-8211-energietechnik-m-w-80-100-baden-ag-yellowshark-ch",
+      "slug": "product-manager-energy-technology-m-f-80-100-yellowshark-ag-baden-ag",
       "slugByLocale": {
         "de": "produktmanager-8211-energietechnik-m-w-80-100-baden-ag-yellowshark-ch",
-        "it": "produktmanager-8211-energietechnik-m-w-80-100-baden-ag-yellowshark-ch",
+        "it": "product-manager-energy-technology-m-f-80-100-yellowshark-ag-baden-ag",
         "en": "produktmanager-8211-energietechnik-m-w-80-100-baden-ag-yellowshark-ch",
-        "fr": "produktmanager-8211-energietechnik-m-w-80-100-baden-ag-yellowshark-ch"
+        "fr": "gestionnaire-de-produits-technologie-energetique-h-f-80-100-yellowshark-ag-baden-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70549,16 +70561,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-27T15:55:23.020Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:23.020Z"
+      "firstSeenAt": "2026-12-02T15:55:23.020Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktmanager-8211-energietechnik-m-w-80-100-baden-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "produktmanager-8211-energietechnik-m-w-80-100-baden-ag-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "produktmanager-8211-energietechnik-m-w-80-100-baden-ag-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-8673d3a5b022",
-      "slug": "junior-it-systemadministrator-m-w-80-100-zuchwil-so-yellowshark-ch",
+      "slug": "amministratore-di-sistema-it-junior-m-f-80-100-yellowshark-ag-zuchwil-so",
       "slugByLocale": {
         "de": "junior-it-systemadministrator-m-w-80-100-zuchwil-so-yellowshark-ch",
-        "it": "junior-it-systemadministrator-m-w-80-100-zuchwil-so-yellowshark-ch",
-        "en": "junior-it-systemadministrator-m-w-80-100-zuchwil-so-yellowshark-ch",
-        "fr": "junior-it-systemadministrator-m-w-80-100-zuchwil-so-yellowshark-ch"
+        "it": "amministratore-di-sistema-it-junior-m-f-80-100-yellowshark-ag-zuchwil-so",
+        "en": "junior-it-system-administrator-m-f-80-100-yellowshark-ag-zuchwil-so",
+        "fr": "administrateur-du-systeme-informatique-junior-h-f-80-100-yellowshark-ag-zuchwil-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70620,7 +70643,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-27T15:55:23.019Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:23.019Z"
+      "firstSeenAt": "2026-12-02T15:55:23.019Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-it-systemadministrator-m-w-80-100-zuchwil-so-yellowshark-ch"
+        ],
+        "en": [
+          "junior-it-systemadministrator-m-w-80-100-zuchwil-so-yellowshark-ch"
+        ],
+        "fr": [
+          "junior-it-systemadministrator-m-w-80-100-zuchwil-so-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "junior-it-systemadministrator-m-w-80-100-zuchwil-so-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-fa7e75b6a9ea",
@@ -70628,8 +70665,8 @@
       "slugByLocale": {
         "de": "leiter-serviceabteilung-m-w-koniz-be-yellowshark-ch",
         "it": "leiter-serviceabteilung-m-w-d-yellowshark-ag-koniz",
-        "en": "leiter-serviceabteilung-m-w-koniz-be-yellowshark-ch",
-        "fr": "leiter-serviceabteilung-m-w-koniz-be-yellowshark-ch"
+        "en": "head-of-service-department-m-f-yellowshark-ag-koniz-be",
+        "fr": "chef-du-service-h-f-yellowshark-ag-koniz-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70677,6 +70714,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-serviceabteilung-m-w-koniz-be-yellowshark-ch"
+        ],
+        "en": [
+          "leiter-serviceabteilung-m-w-koniz-be-yellowshark-ch"
+        ],
+        "fr": [
+          "leiter-serviceabteilung-m-w-koniz-be-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -70707,8 +70750,8 @@
       "slugByLocale": {
         "de": "werkzeugmacher-polymechaniker-fur-prazisionsformen-m-w-100-bern-be-yellowshark-ch",
         "it": "werkzeugmacher-polymechaniker-per-prazisionsformen-m-w-d-100-yellowshark-ag-bern",
-        "en": "werkzeugmacher-polymechaniker-fur-prazisionsformen-m-w-100-bern-be-yellowshark-ch",
-        "fr": "werkzeugmacher-polymechaniker-fur-prazisionsformen-m-w-100-bern-be-yellowshark-ch"
+        "en": "toolmaker-polymechanic-for-precision-shapes-m-f-100-yellowshark-ag-bern-be",
+        "fr": "outilleur-polymecanique-pour-les-formes-de-precision-h-f-100-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70756,6 +70799,12 @@
       "previousSlugsByLocale": {
         "it": [
           "werkzeugmacher-polymechaniker-fur-prazisionsformen-m-w-100-bern-be-yellowshark-ch"
+        ],
+        "en": [
+          "werkzeugmacher-polymechaniker-fur-prazisionsformen-m-w-100-bern-be-yellowshark-ch"
+        ],
+        "fr": [
+          "werkzeugmacher-polymechaniker-fur-prazisionsformen-m-w-100-bern-be-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -70786,8 +70835,8 @@
       "slugByLocale": {
         "de": "fachperson-zeichnung-038-konstruktion-ingenieurbau-m-w-80-100-bern-be-yellowshark-ch",
         "it": "fachperson-zeichnung-konstruktion-ingegneria-civile-m-w-d-80-100-yellowshark-ag-bern",
-        "en": "fachperson-zeichnung-038-konstruktion-ingenieurbau-m-w-80-100-bern-be-yellowshark-ch",
-        "fr": "fachperson-zeichnung-038-konstruktion-ingenieurbau-m-w-80-100-bern-be-yellowshark-ch"
+        "en": "specialist-drawing-construction-engineering-m-f-80-100-yellowshark-ag-bern-be",
+        "fr": "specialiste-en-genie-du-dessin-et-de-la-construction-h-f-80-100-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70835,6 +70884,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachperson-zeichnung-038-konstruktion-ingenieurbau-m-w-80-100-bern-be-yellowshark-ch"
+        ],
+        "en": [
+          "fachperson-zeichnung-038-konstruktion-ingenieurbau-m-w-80-100-bern-be-yellowshark-ch"
+        ],
+        "fr": [
+          "fachperson-zeichnung-038-konstruktion-ingenieurbau-m-w-80-100-bern-be-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -70865,8 +70920,8 @@
       "slugByLocale": {
         "de": "senior-projektleiter-im-bereich-luftung-m-w-100-zurich-zh-yellowshark-ch",
         "it": "senior-projektleiter-im-bereich-luftung-m-w-d-100-yellowshark-ag-zurich",
-        "en": "senior-projektleiter-im-bereich-luftung-m-w-100-zurich-zh-yellowshark-ch",
-        "fr": "senior-projektleiter-im-bereich-luftung-m-w-100-zurich-zh-yellowshark-ch"
+        "en": "senior-project-manager-in-the-field-of-ventilation-m-f-100-yellowshark-ag-zurich-zh",
+        "fr": "directeur-de-projet-principal-dans-le-domaine-de-la-ventilation-h-f-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70914,6 +70969,12 @@
       "previousSlugsByLocale": {
         "it": [
           "senior-projektleiter-im-bereich-luftung-m-w-100-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "senior-projektleiter-im-bereich-luftung-m-w-100-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "senior-projektleiter-im-bereich-luftung-m-w-100-zurich-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -70944,8 +71005,8 @@
       "slugByLocale": {
         "de": "servicetechniker-gebaudetechnik-80-100-m-w-kriens-lu-yellowshark-ch",
         "it": "servicetechniker-gebaudetechnik-80-100-m-w-d-yellowshark-ag-kriens",
-        "en": "servicetechniker-gebaudetechnik-80-100-m-w-kriens-lu-yellowshark-ch",
-        "fr": "servicetechniker-gebaudetechnik-80-100-m-w-kriens-lu-yellowshark-ch"
+        "en": "service-technician-building-technology-80-100-m-f-yellowshark-ag-kriens-lu",
+        "fr": "technicien-de-service-technologie-du-batiment-80-100-h-f-yellowshark-ag-kriens-lu"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70993,6 +71054,12 @@
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-gebaudetechnik-80-100-m-w-kriens-lu-yellowshark-ch"
+        ],
+        "en": [
+          "servicetechniker-gebaudetechnik-80-100-m-w-kriens-lu-yellowshark-ch"
+        ],
+        "fr": [
+          "servicetechniker-gebaudetechnik-80-100-m-w-kriens-lu-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -71023,7 +71090,7 @@
       "slugByLocale": {
         "de": "senior-projekt-leiter-in-digital-ux-ui-zurich-zh-yellowshark-ch",
         "it": "senior-projekt-responsabile-digital-ux-ui-yellowshark-ag-zurich",
-        "en": "senior-projekt-leiter-in-digital-ux-ui-zurich-zh-yellowshark-ch",
+        "en": "senior-project-manager-digital-ux-ui-yellowshark-ag-zurich-zh",
         "fr": "senior-projekt-leiter-in-digital-ux-ui-zurich-zh-yellowshark-ch"
       },
       "company": "yellowshark AG",
@@ -71071,6 +71138,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "senior-projekt-leiter-in-digital-ux-ui-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
           "senior-projekt-leiter-in-digital-ux-ui-zurich-zh-yellowshark-ch"
         ]
       },
@@ -71181,8 +71251,8 @@
       "slugByLocale": {
         "de": "projektleiter-in-der-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch",
         "it": "projektleiter-in-der-gebaudetechnik-m-w-d-100-yellowshark-ag-zurich",
-        "en": "projektleiter-in-der-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch",
-        "fr": "projektleiter-in-der-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch"
+        "en": "project-manager-in-building-technology-m-f-100-yellowshark-ag-zurich-zh",
+        "fr": "gestionnaire-de-projet-en-technologie-du-batiment-h-f-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71230,6 +71300,12 @@
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-der-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "projektleiter-in-der-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "projektleiter-in-der-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -71256,12 +71332,12 @@
     },
     {
       "id": "yellowshark-2e9b00237ac6",
-      "slug": "it-systemspezialist-m-w-80-8211-100-gossau-sg-sg-yellowshark-ch",
+      "slug": "specialista-del-sistema-it-m-f-80-100-yellowshark-ag-gossau-sg-sg",
       "slugByLocale": {
         "de": "it-systemspezialist-m-w-80-8211-100-gossau-sg-sg-yellowshark-ch",
-        "it": "it-systemspezialist-m-w-80-8211-100-gossau-sg-sg-yellowshark-ch",
-        "en": "it-systemspezialist-m-w-80-8211-100-gossau-sg-sg-yellowshark-ch",
-        "fr": "it-systemspezialist-m-w-80-8211-100-gossau-sg-sg-yellowshark-ch"
+        "it": "specialista-del-sistema-it-m-f-80-100-yellowshark-ag-gossau-sg-sg",
+        "en": "it-system-specialist-m-f-80-100-yellowshark-ag-gossau-sg-sg",
+        "fr": "specialiste-du-systeme-informatique-h-f-80-100-yellowshark-ag-gossau-sg-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71323,7 +71399,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:55:23.012Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:23.012Z"
+      "firstSeenAt": "2026-12-02T15:55:23.012Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-systemspezialist-m-w-80-8211-100-gossau-sg-sg-yellowshark-ch"
+        ],
+        "en": [
+          "it-systemspezialist-m-w-80-8211-100-gossau-sg-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "it-systemspezialist-m-w-80-8211-100-gossau-sg-sg-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "it-systemspezialist-m-w-80-8211-100-gossau-sg-sg-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-5961254a7d8c",
@@ -71331,8 +71421,8 @@
       "slugByLocale": {
         "de": "leiter-produktion-038-prototypenfertigung-80-100-m-w-regensdorf-zh-yellowshark-ch",
         "it": "leiter-produktion-prototypenfertigung-80-100-m-w-d-yellowshark-ag-regensdorf",
-        "en": "leiter-produktion-038-prototypenfertigung-80-100-m-w-regensdorf-zh-yellowshark-ch",
-        "fr": "leiter-produktion-038-prototypenfertigung-80-100-m-w-regensdorf-zh-yellowshark-ch"
+        "en": "head-of-production-prototype-production-80-100-m-f-yellowshark-ag-regensdorf-zh",
+        "fr": "responsable-de-la-production-et-de-la-production-de-prototypes-80-100-h-f-yellowshark-ag-regensdorf-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71380,6 +71470,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-produktion-038-prototypenfertigung-80-100-m-w-regensdorf-zh-yellowshark-ch"
+        ],
+        "en": [
+          "leiter-produktion-038-prototypenfertigung-80-100-m-w-regensdorf-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "leiter-produktion-038-prototypenfertigung-80-100-m-w-regensdorf-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -71406,12 +71502,12 @@
     },
     {
       "id": "yellowshark-9738db891d66",
-      "slug": "fachtechniker-kundenservice-038-support-100-zurich-zh-yellowshark-ch",
+      "slug": "servizio-clienti-tecnico-supporto-100-yellowshark-ag-zurich-zh",
       "slugByLocale": {
         "de": "fachtechniker-kundenservice-038-support-100-zurich-zh-yellowshark-ch",
-        "it": "fachtechniker-kundenservice-038-support-100-zurich-zh-yellowshark-ch",
-        "en": "fachtechniker-kundenservice-038-support-100-zurich-zh-yellowshark-ch",
-        "fr": "fachtechniker-kundenservice-038-support-100-zurich-zh-yellowshark-ch"
+        "it": "servizio-clienti-tecnico-supporto-100-yellowshark-ag-zurich-zh",
+        "en": "technical-customer-service-support-100-yellowshark-ag-zurich-zh",
+        "fr": "service-technique-a-la-clientele-soutien-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71473,7 +71569,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:55:23.011Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:23.011Z"
+      "firstSeenAt": "2026-12-02T15:55:23.011Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachtechniker-kundenservice-038-support-100-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "fachtechniker-kundenservice-038-support-100-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "fachtechniker-kundenservice-038-support-100-zurich-zh-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fachtechniker-kundenservice-038-support-100-zurich-zh-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-bfebcc5f7ee4",
@@ -71548,12 +71658,12 @@
     },
     {
       "id": "yellowshark-f22d8113b4bb",
-      "slug": "automatiker-mechatroniker-m-w-80-100-schaffhausen-sh-yellowshark-ch",
+      "slug": "automatici-meccatronica-m-f-80-100-yellowshark-ag-schaffhausen-sh",
       "slugByLocale": {
         "de": "automatiker-mechatroniker-m-w-80-100-schaffhausen-sh-yellowshark-ch",
-        "it": "automatiker-mechatroniker-m-w-80-100-schaffhausen-sh-yellowshark-ch",
-        "en": "automatiker-mechatroniker-m-w-80-100-schaffhausen-sh-yellowshark-ch",
-        "fr": "automatiker-mechatroniker-m-w-80-100-schaffhausen-sh-yellowshark-ch"
+        "it": "automatici-meccatronica-m-f-80-100-yellowshark-ag-schaffhausen-sh",
+        "en": "automatics-mechatronics-m-f-80-100-yellowshark-ag-schaffhausen-sh",
+        "fr": "automatique-mecatronique-h-f-80-100-yellowshark-ag-schaffhausen-sh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71615,7 +71725,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:55:23.009Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:23.009Z"
+      "firstSeenAt": "2026-12-02T15:55:23.009Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-mechatroniker-m-w-80-100-schaffhausen-sh-yellowshark-ch"
+        ],
+        "en": [
+          "automatiker-mechatroniker-m-w-80-100-schaffhausen-sh-yellowshark-ch"
+        ],
+        "fr": [
+          "automatiker-mechatroniker-m-w-80-100-schaffhausen-sh-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "automatiker-mechatroniker-m-w-80-100-schaffhausen-sh-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-b0cb89e04c32",
@@ -71623,8 +71747,8 @@
       "slugByLocale": {
         "de": "elektrokonstrukteur-automatiker-80-bis-100-moderne-maschinen-und-automation-wohlen-ag-ag",
         "it": "elektrokonstrukteur-automatiker-80-bis-100-moderne-maschinen-e-automation-yellowshark-ag-wohlen-ag",
-        "en": "elektrokonstrukteur-automatiker-80-bis-100-moderne-maschinen-und-automation-wohlen-ag-ag",
-        "fr": "elektrokonstrukteur-automatiker-80-bis-100-moderne-maschinen-und-automation-wohlen-ag-ag"
+        "en": "electrical-designer-automatician-80-to-100-modern-machines-and-automation-yellowshark-ag-wohlen-ag-ag",
+        "fr": "designer-electrique-automatique-80-a-100-yellowshark-ag-wohlen-ag-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71671,6 +71795,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektrokonstrukteur-automatiker-80-bis-100-moderne-maschinen-und-automation-wohlen-ag-ag"
+        ],
+        "en": [
+          "elektrokonstrukteur-automatiker-80-bis-100-moderne-maschinen-und-automation-wohlen-ag-ag"
+        ],
+        "fr": [
           "elektrokonstrukteur-automatiker-80-bis-100-moderne-maschinen-und-automation-wohlen-ag-ag"
         ]
       },
@@ -71937,10 +72067,10 @@
     },
     {
       "id": "yellowshark-d6fad635a9be",
-      "slug": "produktmanager-in-8211-100-kriens-lu-yellowshark-ch",
+      "slug": "product-manager-100-yellowshark-ag-kriens-lu",
       "slugByLocale": {
         "de": "produktmanager-in-8211-100-kriens-lu-yellowshark-ch",
-        "it": "produktmanager-in-8211-100-kriens-lu-yellowshark-ch",
+        "it": "product-manager-100-yellowshark-ag-kriens-lu",
         "en": "produktmanager-in-8211-100-kriens-lu-yellowshark-ch",
         "fr": "produktmanager-in-8211-100-kriens-lu-yellowshark-ch"
       },
@@ -72004,16 +72134,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:55:23.006Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:23.006Z"
+      "firstSeenAt": "2026-12-02T15:55:23.006Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktmanager-in-8211-100-kriens-lu-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "produktmanager-in-8211-100-kriens-lu-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-0432bfd7dfae",
-      "slug": "polymechaniker-cnc-fertigung-80-100-m-w-effretikon-zh-yellowshark-ch",
+      "slug": "produzione-cnc-polimeccanica-80-100-m-f-yellowshark-ag-effretikon-zh",
       "slugByLocale": {
         "de": "polymechaniker-cnc-fertigung-80-100-m-w-effretikon-zh-yellowshark-ch",
-        "it": "polymechaniker-cnc-fertigung-80-100-m-w-effretikon-zh-yellowshark-ch",
-        "en": "polymechaniker-cnc-fertigung-80-100-m-w-effretikon-zh-yellowshark-ch",
-        "fr": "polymechaniker-cnc-fertigung-80-100-m-w-effretikon-zh-yellowshark-ch"
+        "it": "produzione-cnc-polimeccanica-80-100-m-f-yellowshark-ag-effretikon-zh",
+        "en": "polymechanic-cnc-manufacturing-80-100-m-f-yellowshark-ag-effretikon-zh",
+        "fr": "polymecanique-cnc-fabrication-80-100-h-f-yellowshark-ag-effretikon-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72075,16 +72213,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:55:23.005Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:23.005Z"
+      "firstSeenAt": "2026-12-02T15:55:23.005Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-cnc-fertigung-80-100-m-w-effretikon-zh-yellowshark-ch"
+        ],
+        "en": [
+          "polymechaniker-cnc-fertigung-80-100-m-w-effretikon-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "polymechaniker-cnc-fertigung-80-100-m-w-effretikon-zh-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "polymechaniker-cnc-fertigung-80-100-m-w-effretikon-zh-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-5c7b7a180cc7",
-      "slug": "polymechaniker-cnc-frasen-038-cad-cam-m-w-100-bern-be-yellowshark-ch",
+      "slug": "fresatura-cnc-polymechanics-cad-cam-m-f-100-yellowshark-ag-bern-be",
       "slugByLocale": {
         "de": "polymechaniker-cnc-frasen-038-cad-cam-m-w-100-bern-be-yellowshark-ch",
-        "it": "polymechaniker-cnc-frasen-038-cad-cam-m-w-100-bern-be-yellowshark-ch",
-        "en": "polymechaniker-cnc-frasen-038-cad-cam-m-w-100-bern-be-yellowshark-ch",
-        "fr": "polymechaniker-cnc-frasen-038-cad-cam-m-w-100-bern-be-yellowshark-ch"
+        "it": "fresatura-cnc-polymechanics-cad-cam-m-f-100-yellowshark-ag-bern-be",
+        "en": "polymechanics-cnc-milling-cad-cam-m-f-100-yellowshark-ag-bern-be",
+        "fr": "fraisage-cnc-en-polymecanique-cao-cam-h-f-100-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72146,16 +72298,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:55:23.005Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:23.005Z"
+      "firstSeenAt": "2026-12-02T15:55:23.005Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-cnc-frasen-038-cad-cam-m-w-100-bern-be-yellowshark-ch"
+        ],
+        "en": [
+          "polymechaniker-cnc-frasen-038-cad-cam-m-w-100-bern-be-yellowshark-ch"
+        ],
+        "fr": [
+          "polymechaniker-cnc-frasen-038-cad-cam-m-w-100-bern-be-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "polymechaniker-cnc-frasen-038-cad-cam-m-w-100-bern-be-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-d0b961507c8a",
-      "slug": "operativer-einkaufer-m-w-100-munchenstein-bl-yellowshark-ch",
+      "slug": "acquirente-operativo-m-f-100-yellowshark-ag-munchenstein-bl",
       "slugByLocale": {
         "de": "operativer-einkaufer-m-w-100-munchenstein-bl-yellowshark-ch",
-        "it": "operativer-einkaufer-m-w-100-munchenstein-bl-yellowshark-ch",
-        "en": "operativer-einkaufer-m-w-100-munchenstein-bl-yellowshark-ch",
-        "fr": "operativer-einkaufer-m-w-100-munchenstein-bl-yellowshark-ch"
+        "it": "acquirente-operativo-m-f-100-yellowshark-ag-munchenstein-bl",
+        "en": "operational-buyer-m-f-100-yellowshark-ag-munchenstein-bl",
+        "fr": "acheteur-operationnel-h-f-100-yellowshark-ag-munchenstein-bl"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72217,7 +72383,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:55:23.004Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:23.004Z"
+      "firstSeenAt": "2026-12-02T15:55:23.004Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operativer-einkaufer-m-w-100-munchenstein-bl-yellowshark-ch"
+        ],
+        "en": [
+          "operativer-einkaufer-m-w-100-munchenstein-bl-yellowshark-ch"
+        ],
+        "fr": [
+          "operativer-einkaufer-m-w-100-munchenstein-bl-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "operativer-einkaufer-m-w-100-munchenstein-bl-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-8deb20019ecd",
@@ -72296,8 +72476,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-produktionsplanung-und-arbeitsvorbereitung-avor-100-m-w-zurich-zh-yellowshark",
         "it": "collaboratore-trice-produktionsplanung-e-arbeitsvorbereitung-avor-100-m-w-d-yellowshark-ag-zurich",
-        "en": "mitarbeiter-produktionsplanung-und-arbeitsvorbereitung-avor-100-m-w-zurich-zh-yellowshark",
-        "fr": "mitarbeiter-produktionsplanung-und-arbeitsvorbereitung-avor-100-m-w-zurich-zh-yellowshark"
+        "en": "employee-production-planning-and-work-preparation-avor-100-m-f-yellowshark-ag-zurich-zh",
+        "fr": "planification-de-la-production-des-employes-et-preparation-du-travail-avor-100-h-f-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72345,6 +72525,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-produktionsplanung-und-arbeitsvorbereitung-avor-100-m-w-zurich-zh-yellowshark"
+        ],
+        "en": [
+          "mitarbeiter-produktionsplanung-und-arbeitsvorbereitung-avor-100-m-w-zurich-zh-yellowshark"
+        ],
+        "fr": [
+          "mitarbeiter-produktionsplanung-und-arbeitsvorbereitung-avor-100-m-w-zurich-zh-yellowshark"
         ]
       },
       "previousSlugs": [
@@ -72375,8 +72561,8 @@
       "slugByLocale": {
         "de": "technischer-verkauf-innendienst-m-w-80-100-winterthur-zh-yellowshark-ch",
         "it": "technischer-vendita-servizio-interno-m-w-d-80-100-yellowshark-ag-winterthur",
-        "en": "technischer-verkauf-innendienst-m-w-80-100-winterthur-zh-yellowshark-ch",
-        "fr": "technischer-verkauf-innendienst-m-w-80-100-winterthur-zh-yellowshark-ch"
+        "en": "technical-sales-internal-service-m-f-80-100-yellowshark-ag-winterthur-zh",
+        "fr": "service-interne-de-la-vente-technique-h-f-80-100-yellowshark-ag-winterthur-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72423,6 +72609,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "technischer-verkauf-innendienst-m-w-80-100-winterthur-zh-yellowshark-ch"
+        ],
+        "en": [
+          "technischer-verkauf-innendienst-m-w-80-100-winterthur-zh-yellowshark-ch"
+        ],
+        "fr": [
           "technischer-verkauf-innendienst-m-w-80-100-winterthur-zh-yellowshark-ch"
         ]
       },
@@ -72529,12 +72721,12 @@
     },
     {
       "id": "yellowshark-0bb8d7744dfd",
-      "slug": "it-systemtechniker-cloud-azure-80-8211-100-m-w-urtenen-schonbuhl-be-yellowshark-ch",
+      "slug": "tecnico-del-sistema-it-cloud-azure-80-100-m-f-yellowshark-ag-urtenen-schonbuhl-be",
       "slugByLocale": {
         "de": "it-systemtechniker-cloud-azure-80-8211-100-m-w-urtenen-schonbuhl-be-yellowshark-ch",
-        "it": "it-systemtechniker-cloud-azure-80-8211-100-m-w-urtenen-schonbuhl-be-yellowshark-ch",
-        "en": "it-systemtechniker-cloud-azure-80-8211-100-m-w-urtenen-schonbuhl-be-yellowshark-ch",
-        "fr": "it-systemtechniker-cloud-azure-80-8211-100-m-w-urtenen-schonbuhl-be-yellowshark-ch"
+        "it": "tecnico-del-sistema-it-cloud-azure-80-100-m-f-yellowshark-ag-urtenen-schonbuhl-be",
+        "en": "it-system-technician-cloud-azure-80-100-m-f-yellowshark-ag-urtenen-schonbuhl-be",
+        "fr": "technicien-du-systeme-informatique-cloud-azure-80-100-h-f-yellowshark-ag-urtenen-schonbuhl-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72596,7 +72788,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:55:22.998Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:55:22.998Z"
+      "firstSeenAt": "2026-12-02T15:55:22.998Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-systemtechniker-cloud-azure-80-8211-100-m-w-urtenen-schonbuhl-be-yellowshark-ch"
+        ],
+        "en": [
+          "it-systemtechniker-cloud-azure-80-8211-100-m-w-urtenen-schonbuhl-be-yellowshark-ch"
+        ],
+        "fr": [
+          "it-systemtechniker-cloud-azure-80-8211-100-m-w-urtenen-schonbuhl-be-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "it-systemtechniker-cloud-azure-80-8211-100-m-w-urtenen-schonbuhl-be-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-498d86a9433c",
@@ -72781,7 +72987,7 @@
         "de": "disponent-m-w-80-100-luzern-lu-yellowshark-ch",
         "it": "disponent-m-w-d-80-100-yellowshark-ag-luzern",
         "en": "disponent-m-w-80-100-luzern-lu-yellowshark-ch",
-        "fr": "disponent-m-w-80-100-luzern-lu-yellowshark-ch"
+        "fr": "composant-h-f-80-100-yellowshark-ag-luzern-lu"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72828,6 +73034,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "disponent-m-w-80-100-luzern-lu-yellowshark-ch"
+        ],
+        "fr": [
           "disponent-m-w-80-100-luzern-lu-yellowshark-ch"
         ]
       },
@@ -78971,7 +79180,7 @@
       "slug": "shell-m-f-yellowshark-ag-aarau-ag",
       "slugByLocale": {
         "it": "shell-m-f-yellowshark-ag-aarau-ag",
-        "en": "shell-m-f-yellowshark-ag-aarau-bfmt9k",
+        "en": "shell-m-f-yellowshark-ag-aarau",
         "de": "schaler-m-w-aarau-ag-yellowshark-ch",
         "fr": "shell-h-f-yellowshark-ag-aarau-ag"
       },
@@ -79018,7 +79227,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "schaler-m-w-aarau-ag-yellowshark-ch",
-        "shell-m-f-yellowshark-ag-aarau"
+        "shell-m-f-yellowshark-ag-aarau",
+        "shell-m-f-yellowshark-ag-aarau-bfmt9k"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -79026,7 +79236,8 @@
         ],
         "en": [
           "schaler-m-w-aarau-ag-yellowshark-ch",
-          "shell-m-f-yellowshark-ag-aarau"
+          "shell-m-f-yellowshark-ag-aarau",
+          "shell-m-f-yellowshark-ag-aarau-bfmt9k"
         ],
         "fr": [
           "schaler-m-w-aarau-ag-yellowshark-ch"

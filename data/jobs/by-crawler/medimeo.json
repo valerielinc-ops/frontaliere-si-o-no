@@ -258,12 +258,12 @@
     },
     {
       "id": "medimeo-e53a6c1a36bc",
-      "slug": "facharztin-facharzt-gynakologie-e-geburtshilfe-50-100-vom-spital-in-la-praxis-mitten-in-basel-medimeo-ag-basel",
+      "slug": "specialista-in-ginecologia-e-ostetricia-50-100-dall-ospedale-allo-studio-medico-nel-cuore-di-basilea-medimeo-ag-region",
       "slugByLocale": {
         "de": "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in",
-        "it": "facharztin-facharzt-gynakologie-e-geburtshilfe-50-100-vom-spital-in-la-praxis-mitten-in-basel-medimeo-ag-basel",
-        "en": "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in",
-        "fr": "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in"
+        "it": "specialista-in-ginecologia-e-ostetricia-50-100-dall-ospedale-allo-studio-medico-nel-cuore-di-basilea-medimeo-ag-region",
+        "en": "specialist-gynecology-and-obstetrics-50-100-from-hospital-to-practice-in-the-middle-of-basel-medimeo-ag-region-basel",
+        "fr": "specialiste-gynecologie-et-obstetrique-50-a-100-de-l-hopital-a-la-pratique-au-milieu-de-bale-medimeo-ag-region-basel"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -309,11 +309,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in",
+          "facharztin-facharzt-gynakologie-e-geburtshilfe-50-100-vom-spital-in-la-praxis-mitten-in-basel-medimeo-ag-basel"
+        ],
+        "en": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in"
+        ],
+        "fr": [
           "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in"
+        "facharztin-facharzt-gynakologie-und-geburtshilfe-50-100-vom-spital-in-die-praxis-mitten-in",
+        "facharztin-facharzt-gynakologie-e-geburtshilfe-50-100-vom-spital-in-la-praxis-mitten-in-basel-medimeo-ag-basel"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -337,12 +345,12 @@
     },
     {
       "id": "medimeo-7f0f46e1fe8a",
-      "slug": "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern",
+      "slug": "professionista-generale-professionista-generale-squadra-familiare-nella-regione-alpina-medimeo-ag-region-bern-berner",
       "slugByLocale": {
         "de": "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-region-bern-berner",
-        "it": "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern",
-        "en": "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern",
-        "fr": "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern"
+        "it": "professionista-generale-professionista-generale-squadra-familiare-nella-regione-alpina-medimeo-ag-region-bern-berner",
+        "en": "general-practitioner-general-practitioner-family-team-in-alpine-region-medimeo-ag-region-bern-berner-oberland-emmental",
+        "fr": "omnipraticien-omnipraticien-equipe-familiale-dans-la-region-alpine-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -388,11 +396,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-region-bern-berner"
+          "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-region-bern-berner",
+          "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern"
+        ],
+        "en": [
+          "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern"
+        ],
+        "fr": [
+          "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern"
         ]
       },
       "previousSlugs": [
-        "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-region-bern-berner"
+        "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-region-bern-berner",
+        "allgemeinmediziner-allgemeinmedizinerin-familiares-team-in-alpenregion-medimeo-ag-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -420,8 +436,8 @@
       "slugByLocale": {
         "de": "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich",
         "it": "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich",
-        "en": "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich",
-        "fr": "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich"
+        "en": "family-doctor-general-practitioner-60-80-take-the-time-to-live-medimeo-ag-region-zurich",
+        "fr": "medecin-de-famille-omnipraticien-60-80-prenez-le-temps-de-vivre-medimeo-ag-region-zurich"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -483,7 +499,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:56:31.269Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:31.269Z"
+      "firstSeenAt": "2026-12-02T14:56:31.269Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich"
+        ],
+        "fr": [
+          "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "hausarzt-allgemeinmedizinerin-60-80-nehmen-sie-sich-die-zeit-zum-leben-region-zurich"
+      ]
     },
     {
       "id": "medimeo-04b58eab3e92",

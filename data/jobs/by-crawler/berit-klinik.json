@@ -750,7 +750,7 @@
     },
     {
       "title": "Fachperson OP-Technik HF, 80%",
-      "slug": "fachperson-op-technik-hf-80-berit-klinik",
+      "slug": "o-tecnico-hf-80-berit-klinik-speicher",
       "url": "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_dipl._fachperson_op_technik__80__db527de639.pdf",
       "applyUrl": "https://www.beritklinik.ch/de/karriere-offene-stellen",
       "company": "Berit Klinik",
@@ -788,9 +788,9 @@
       },
       "slugByLocale": {
         "de": "fachperson-op-technik-hf-80-berit-klinik",
-        "it": "fachperson-op-technik-hf-80-berit-klinik",
-        "en": "fachperson-op-technik-hf-80-berit-klinik",
-        "fr": "fachperson-op-technik-hf-80-berit-klinik"
+        "it": "o-tecnico-hf-80-berit-klinik-speicher",
+        "en": "or-technician-hf-80-berit-klinik-speicher",
+        "fr": "ou-technicien-hf-80-berit-klinik-speicher"
       },
       "_meta": {
         "sourceFilename": "stelleninserat_dipl._fachperson_op_technik__80__db527de639.pdf"
@@ -826,11 +826,25 @@
       "streetAddress": "Vögelinsegg 5",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:58.483Z"
+      "firstSeenAt": "2026-12-02T15:00:58.483Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-op-technik-hf-80-berit-klinik"
+        ],
+        "en": [
+          "fachperson-op-technik-hf-80-berit-klinik"
+        ],
+        "fr": [
+          "fachperson-op-technik-hf-80-berit-klinik"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-op-technik-hf-80-berit-klinik"
+      ]
     },
     {
       "title": "Erfahrung im Aufwachraum, 100%",
-      "slug": "erfahrung-im-aufwachraum-100-berit-klinik",
+      "slug": "esperienza-nella-sala-di-recupero-100-berit-klinik-speicher",
       "url": "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_dipl._pflegefachperson_hf_im_aufwachraum_100__0bd8b6dd2e.pdf",
       "applyUrl": "https://www.beritklinik.ch/de/karriere-offene-stellen",
       "company": "Berit Klinik",
@@ -868,9 +882,9 @@
       },
       "slugByLocale": {
         "de": "erfahrung-im-aufwachraum-100-berit-klinik",
-        "it": "erfahrung-im-aufwachraum-100-berit-klinik",
-        "en": "erfahrung-im-aufwachraum-100-berit-klinik",
-        "fr": "erfahrung-im-aufwachraum-100-berit-klinik"
+        "it": "esperienza-nella-sala-di-recupero-100-berit-klinik-speicher",
+        "en": "experience-in-the-recovery-room-100-berit-klinik-speicher",
+        "fr": "experience-dans-la-salle-de-recuperation-100-berit-klinik-speicher"
       },
       "_meta": {
         "sourceFilename": "stelleninserat_dipl._pflegefachperson_hf_im_aufwachraum_100__0bd8b6dd2e.pdf"
@@ -906,7 +920,21 @@
       "streetAddress": "Vögelinsegg 5",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:58.483Z"
+      "firstSeenAt": "2026-12-02T15:00:58.483Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "erfahrung-im-aufwachraum-100-berit-klinik"
+        ],
+        "en": [
+          "erfahrung-im-aufwachraum-100-berit-klinik"
+        ],
+        "fr": [
+          "erfahrung-im-aufwachraum-100-berit-klinik"
+        ]
+      },
+      "previousSlugs": [
+        "erfahrung-im-aufwachraum-100-berit-klinik"
+      ]
     },
     {
       "title": "Praktikant:in Pflege, 100%",

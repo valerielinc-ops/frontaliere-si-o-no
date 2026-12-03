@@ -10,7 +10,7 @@
         "fr": "logisticien-polyvalent-100-f-h-d-bms-building-ch",
         "it": "logisticien-polyvalent-100-f-h-d-bms-building-ch",
         "en": "logisticien-polyvalent-100-f-h-d-bms-building-ch",
-        "de": "logisticien-polyvalent-100-f-h-d-bms-building-ch"
+        "de": "polyvalenter-logistiker-100-m-w-d-bms-building-materials-saint-legier-la-chiesaz"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -110,7 +110,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:56:52.416Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:56:52.416Z"
+      "firstSeenAt": "2026-12-02T14:56:52.416Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "logisticien-polyvalent-100-f-h-d-bms-building-ch"
+        ]
+      },
+      "previousSlugs": [
+        "logisticien-polyvalent-100-f-h-d-bms-building-ch"
+      ]
     },
     {
       "id": "bms-building-999f0a69490d",

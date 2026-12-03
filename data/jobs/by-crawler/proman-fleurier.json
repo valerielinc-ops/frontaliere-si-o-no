@@ -467,12 +467,12 @@
     },
     {
       "id": "proman-fleurier-f7da2a902679",
-      "slug": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90",
+      "slug": "controllo-qualita-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
       "slugByLocale": {
         "fr": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90",
-        "it": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90",
-        "en": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90",
-        "de": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
+        "it": "controllo-qualita-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
+        "en": "quality-controller-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
+        "de": "qualitatskontroller-m-w-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90"
       },
       "slugDisambiguator": "f7da2a90",
       "company": "PROMAN BM-EMPLOI SA — Fleurier",
@@ -533,16 +533,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:10:29.466Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:10:29.466Z"
+      "firstSeenAt": "2026-12-02T15:10:29.466Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
+        ],
+        "en": [
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
+        ],
+        "de": [
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
+        ]
+      },
+      "previousSlugs": [
+        "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
+      ]
     },
     {
       "id": "proman-fleurier-fdbbb434d1d7",
-      "slug": "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434",
+      "slug": "regolatore-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-fdbbb434",
       "slugByLocale": {
         "fr": "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434",
-        "it": "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434",
-        "en": "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434",
-        "de": "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434"
+        "it": "regolatore-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-fdbbb434",
+        "en": "m-f-regulator-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-fdbbb434",
+        "de": "m-w-regler-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-fdbbb434"
       },
       "slugDisambiguator": "fdbbb434",
       "company": "PROMAN BM-EMPLOI SA — Fleurier",
@@ -603,16 +617,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:10:29.466Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:10:29.466Z"
+      "firstSeenAt": "2026-12-02T15:10:29.466Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434"
+        ],
+        "en": [
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434"
+        ],
+        "de": [
+          "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434"
+        ]
+      },
+      "previousSlugs": [
+        "mecanicien-regleur-h-f-la-chaux-de-fonds-proman-fdbbb434"
+      ]
     },
     {
       "id": "proman-fleurier-9210281b87dc",
-      "slug": "macon-en-renovation-experimente-la-chaux-de-fonds-proman-9210281b",
+      "slug": "mason-di-ristrutturazione-esperto-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-9210281b",
       "slugByLocale": {
         "fr": "macon-en-renovation-experimente-la-chaux-de-fonds-proman-9210281b",
-        "it": "macon-en-renovation-experimente-la-chaux-de-fonds-proman-9210281b",
-        "en": "macon-en-renovation-experimente-la-chaux-de-fonds-proman-9210281b",
-        "de": "macon-en-renovation-experimente-la-chaux-de-fonds-proman-9210281b"
+        "it": "mason-di-ristrutturazione-esperto-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-9210281b",
+        "en": "experienced-renovation-mason-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-9210281b",
+        "de": "erfahrener-renovationsmaurer-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-9210281b"
       },
       "slugDisambiguator": "9210281b",
       "company": "PROMAN BM-EMPLOI SA — Fleurier",
@@ -673,16 +701,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:10:29.465Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:10:29.465Z"
+      "firstSeenAt": "2026-12-02T15:10:29.465Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-en-renovation-experimente-la-chaux-de-fonds-proman-9210281b"
+        ],
+        "en": [
+          "macon-en-renovation-experimente-la-chaux-de-fonds-proman-9210281b"
+        ],
+        "de": [
+          "macon-en-renovation-experimente-la-chaux-de-fonds-proman-9210281b"
+        ]
+      },
+      "previousSlugs": [
+        "macon-en-renovation-experimente-la-chaux-de-fonds-proman-9210281b"
+      ]
     },
     {
       "id": "proman-fleurier-750113ccc381",
-      "slug": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc",
+      "slug": "controllo-qualita-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-750113cc",
       "slugByLocale": {
         "fr": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc",
-        "it": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc",
-        "en": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc",
-        "de": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc"
+        "it": "controllo-qualita-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-750113cc",
+        "en": "quality-controller-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-750113cc",
+        "de": "qualitatskontroller-m-w-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-750113cc"
       },
       "slugDisambiguator": "750113cc",
       "company": "PROMAN BM-EMPLOI SA — Fleurier",
@@ -743,7 +785,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:10:29.464Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:10:29.464Z"
+      "firstSeenAt": "2026-12-02T15:10:29.464Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc"
+        ],
+        "en": [
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc"
+        ],
+        "de": [
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc"
+        ]
+      },
+      "previousSlugs": [
+        "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc"
+      ]
     },
     {
       "id": "proman-fleurier-2044d9997540",

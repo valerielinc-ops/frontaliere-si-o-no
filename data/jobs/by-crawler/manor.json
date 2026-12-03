@@ -637,9 +637,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-in-vendita-haushalt-multimedia-50-manor-ag-emmen",
+      "slug": "impiegato-per-vendite-domestiche-e-multimediali-50-manor-ag-emmen",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-vendita-haushalt-multimedia-50-manor-ag-emmen",
+        "it": "impiegato-per-vendite-domestiche-e-multimediali-50-manor-ag-emmen",
         "en": "sales-assistant-50-manor-ag-emmen",
         "de": "manor-mitarbeiter-in-verkauf-50-emmen-fhaz7e",
         "fr": "employe-e-vente-50-manor-ag-emmen"
@@ -661,7 +661,8 @@
           "addetto-a-alle-vendite-50-manor-ag-emmen-795c00",
           "impiegato-di-vendita-50-manor-ag-emmen",
           "addetto-a-alle-vendite-50-manor-ag-emmen",
-          "manor-mitarbeiter-in-verkauf-haushalt-multimedia-50-emmen"
+          "manor-mitarbeiter-in-verkauf-haushalt-multimedia-50-emmen",
+          "collaboratore-trice-in-vendita-haushalt-multimedia-50-manor-ag-emmen"
         ],
         "en": [
           "manor-mitarbeiter-in-verkauf-50-emmen",
@@ -693,7 +694,8 @@
         "impiegato-di-vendita-50-manor-ag-emmen",
         "employe-commercial-50-manor-ag-emmen",
         "addetto-a-alle-vendite-50-manor-ag-emmen",
-        "manor-mitarbeiter-in-verkauf-haushalt-multimedia-50-emmen"
+        "manor-mitarbeiter-in-verkauf-haushalt-multimedia-50-emmen",
+        "collaboratore-trice-in-vendita-haushalt-multimedia-50-manor-ag-emmen"
       ],
       "firstSeenAt": "2026-10-05T21:46:14.997Z",
       "salaryMin": 39500,
@@ -816,12 +818,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-in-vendita-pme-legend-20-manor-ag-zurich",
+      "slug": "addetto-a-alle-vendite-pme-legend-20-manor-ag-zurich",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-vendita-pme-legend-20-manor-ag-zurich",
-        "en": "manor-mitarbeiter-in-verkauf-pme-legend-20-zurich",
+        "it": "addetto-a-alle-vendite-pme-legend-20-manor-ag-zurich",
+        "en": "sales-associate-pme-legend-20-manor-ag-zurich",
         "de": "manor-mitarbeiter-in-verkauf-pme-legend-20-zurich",
-        "fr": "manor-mitarbeiter-in-verkauf-pme-legend-20-zurich"
+        "fr": "collaborateur-rice-de-vente-pme-legend-20-manor-ag-zurich"
       },
       "titleByLocale": {
         "it": "Addetto/a alle vendite (PME Legend) 20%",
@@ -852,11 +854,19 @@
       "firstSeenAt": "2026-12-02T15:03:45.665Z",
       "previousSlugsByLocale": {
         "it": [
+          "manor-mitarbeiter-in-verkauf-pme-legend-20-zurich",
+          "collaboratore-trice-in-vendita-pme-legend-20-manor-ag-zurich"
+        ],
+        "en": [
+          "manor-mitarbeiter-in-verkauf-pme-legend-20-zurich"
+        ],
+        "fr": [
           "manor-mitarbeiter-in-verkauf-pme-legend-20-zurich"
         ]
       },
       "previousSlugs": [
-        "manor-mitarbeiter-in-verkauf-pme-legend-20-zurich"
+        "manor-mitarbeiter-in-verkauf-pme-legend-20-zurich",
+        "collaboratore-trice-in-vendita-pme-legend-20-manor-ag-zurich"
       ]
     },
     {
@@ -1278,7 +1288,7 @@
         "it": "manor-store-manager-100-pfaffikon",
         "en": "manor-store-manager-100-pfaffikon",
         "de": "manor-store-manager-100-pfaffikon",
-        "fr": "manor-store-manager-100-pfaffikon"
+        "fr": "gestionnaire-de-magasins-100-manor-ag-pfaffikon"
       },
       "titleByLocale": {
         "it": "Store Manager 100%",
@@ -1307,7 +1317,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T15:03:45.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-20T09:41:57.285Z"
+      "firstSeenAt": "2026-11-20T09:41:57.285Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "manor-store-manager-100-pfaffikon"
+        ]
+      },
+      "previousSlugs": [
+        "manor-store-manager-100-pfaffikon"
+      ]
     },
     {
       "title": "Collaborateur/trice supermarché (Epicerie) 35%",
@@ -3980,12 +3998,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-in-vendita-50-manor-ag-emmen",
+      "slug": "impiegato-di-vendita-50-manor-ag-emmen",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-vendita-50-manor-ag-emmen",
-        "en": "mitarbeiter-in-sales-50-manor-ag-emmen",
+        "it": "impiegato-di-vendita-50-manor-ag-emmen",
+        "en": "sales-employee-50-manor-ag-emmen",
         "de": "manor-mitarbeiter-in-verkauf-50-emmen",
-        "fr": "mitarbeiter-in-vente-50-manor-ag-emmen"
+        "fr": "employe-commercial-50-manor-ag-emmen"
       },
       "titleByLocale": {
         "it": "Impiegato di vendita 50%",
@@ -4016,17 +4034,23 @@
       "firstSeenAt": "2026-10-05T21:46:14.997Z",
       "previousSlugsByLocale": {
         "it": [
-          "manor-mitarbeiter-in-verkauf-50-emmen"
+          "manor-mitarbeiter-in-verkauf-50-emmen",
+          "collaboratore-trice-in-vendita-50-manor-ag-emmen"
         ],
         "en": [
-          "manor-mitarbeiter-in-verkauf-50-emmen"
+          "manor-mitarbeiter-in-verkauf-50-emmen",
+          "mitarbeiter-in-sales-50-manor-ag-emmen"
         ],
         "fr": [
-          "manor-mitarbeiter-in-verkauf-50-emmen"
+          "manor-mitarbeiter-in-verkauf-50-emmen",
+          "mitarbeiter-in-vente-50-manor-ag-emmen"
         ]
       },
       "previousSlugs": [
-        "manor-mitarbeiter-in-verkauf-50-emmen"
+        "manor-mitarbeiter-in-verkauf-50-emmen",
+        "collaboratore-trice-in-vendita-50-manor-ag-emmen",
+        "mitarbeiter-in-sales-50-manor-ag-emmen",
+        "mitarbeiter-in-vente-50-manor-ag-emmen"
       ]
     },
     {
@@ -11727,9 +11751,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-in-vendita-20-60-manor-ag-spreitenbach",
+      "slug": "impiegato-vendite-20-60-manor-ag-spreitenbach",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-vendita-20-60-manor-ag-spreitenbach",
+        "it": "impiegato-vendite-20-60-manor-ag-spreitenbach",
         "en": "sales-associate-60-manor-ag-spreitenbach",
         "de": "manor-mitarbeiter-in-verkauf-60-spreitenbach",
         "fr": "employe-e-vente-60-manor-ag-spreitenbach"
@@ -11746,7 +11770,8 @@
         "it": [
           "manor-mitarbeiter-in-verkauf-60-spreitenbach",
           "dipendente-alle-vendite-60-manor-ag-spreitenbach",
-          "manor-mitarbeiter-in-verkauf-20-60-spreitenbach"
+          "manor-mitarbeiter-in-verkauf-20-60-spreitenbach",
+          "collaboratore-trice-in-vendita-20-60-manor-ag-spreitenbach"
         ],
         "en": [
           "manor-mitarbeiter-in-verkauf-60-spreitenbach"
@@ -11758,7 +11783,8 @@
       "previousSlugs": [
         "manor-mitarbeiter-in-verkauf-60-spreitenbach",
         "dipendente-alle-vendite-60-manor-ag-spreitenbach",
-        "manor-mitarbeiter-in-verkauf-20-60-spreitenbach"
+        "manor-mitarbeiter-in-verkauf-20-60-spreitenbach",
+        "collaboratore-trice-in-vendita-20-60-manor-ag-spreitenbach"
       ],
       "firstSeenAt": "2026-10-22T09:43:26.967Z",
       "salaryMin": 44400,
@@ -12842,12 +12868,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-in-vendita-heim-haushalt-80-manor-ag-bern",
+      "slug": "addetto-a-alle-vendite-reparto-casa-e-casalinghi-80-manor-ag-bern",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-vendita-heim-haushalt-80-manor-ag-bern",
-        "en": "manor-mitarbeiter-in-verkauf-heim-haushalt-80-bern",
+        "it": "addetto-a-alle-vendite-reparto-casa-e-casalinghi-80-manor-ag-bern",
+        "en": "home-household-sales-associate-80-manor-ag-bern",
         "de": "manor-mitarbeiter-in-verkauf-heim-haushalt-80-bern",
-        "fr": "manor-mitarbeiter-in-verkauf-heim-haushalt-80-bern"
+        "fr": "collaborateur-rice-de-vente-maison-menage-80-manor-ag-bern"
       },
       "titleByLocale": {
         "it": "Addetto/a alle vendite reparto casa e casalinghi 80%",
@@ -12878,11 +12904,19 @@
       "firstSeenAt": "2026-12-02T15:03:45.665Z",
       "previousSlugsByLocale": {
         "it": [
+          "manor-mitarbeiter-in-verkauf-heim-haushalt-80-bern",
+          "collaboratore-trice-in-vendita-heim-haushalt-80-manor-ag-bern"
+        ],
+        "en": [
+          "manor-mitarbeiter-in-verkauf-heim-haushalt-80-bern"
+        ],
+        "fr": [
           "manor-mitarbeiter-in-verkauf-heim-haushalt-80-bern"
         ]
       },
       "previousSlugs": [
-        "manor-mitarbeiter-in-verkauf-heim-haushalt-80-bern"
+        "manor-mitarbeiter-in-verkauf-heim-haushalt-80-bern",
+        "collaboratore-trice-in-vendita-heim-haushalt-80-manor-ag-bern"
       ]
     },
     {
@@ -14496,12 +14530,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-in-service-bks-50-manor-ag-chur",
+      "slug": "addetto-a-al-servizio-bks-50-manor-ag-chur",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-service-bks-50-manor-ag-chur",
+        "it": "addetto-a-al-servizio-bks-50-manor-ag-chur",
         "en": "manor-mitarbeiter-in-service-bks-50-chur",
         "de": "manor-mitarbeiter-in-service-bks-50-chur",
-        "fr": "manor-mitarbeiter-in-service-bks-50-chur"
+        "fr": "collaborateur-rice-au-service-bks-50-manor-ag-chur"
       },
       "titleByLocale": {
         "it": "Addetto/a al servizio BKS 50%",
@@ -14532,11 +14566,16 @@
       "firstSeenAt": "2026-12-02T15:03:45.665Z",
       "previousSlugsByLocale": {
         "it": [
+          "manor-mitarbeiter-in-service-bks-50-chur",
+          "collaboratore-trice-in-service-bks-50-manor-ag-chur"
+        ],
+        "fr": [
           "manor-mitarbeiter-in-service-bks-50-chur"
         ]
       },
       "previousSlugs": [
-        "manor-mitarbeiter-in-service-bks-50-chur"
+        "manor-mitarbeiter-in-service-bks-50-chur",
+        "collaboratore-trice-in-service-bks-50-manor-ag-chur"
       ]
     },
     {
@@ -14565,11 +14604,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-collaborateur-trice-caisse-jouets-20-yverdon",
+      "slug": "cassiere-a-giocattoli-20-manor-ag-yverdon",
       "slugByLocale": {
-        "it": "manor-collaborateur-trice-caisse-jouets-20-yverdon",
-        "en": "manor-collaborateur-trice-caisse-jouets-20-yverdon",
-        "de": "manor-collaborateur-trice-caisse-jouets-20-yverdon",
+        "it": "cassiere-a-giocattoli-20-manor-ag-yverdon",
+        "en": "cashier-associate-toys-20-manor-ag-yverdon",
+        "de": "mitarbeiter-in-kasse-spielwaren-20-manor-ag-yverdon",
         "fr": "manor-collaborateur-trice-caisse-jouets-20-yverdon"
       },
       "titleByLocale": {
@@ -14598,7 +14637,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:03:45.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:45.665Z"
+      "firstSeenAt": "2026-12-02T15:03:45.665Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-collaborateur-trice-caisse-jouets-20-yverdon"
+        ],
+        "en": [
+          "manor-collaborateur-trice-caisse-jouets-20-yverdon"
+        ],
+        "de": [
+          "manor-collaborateur-trice-caisse-jouets-20-yverdon"
+        ]
+      },
+      "previousSlugs": [
+        "manor-collaborateur-trice-caisse-jouets-20-yverdon"
+      ]
     },
     {
       "title": "Pâtissier/ère (Manora) 80%",
@@ -15911,12 +15964,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-in-vendita-pme-legend-20-manor-ag-basel",
+      "slug": "addetto-a-alle-vendite-pme-legend-20-manor-ag-basel",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-vendita-pme-legend-20-manor-ag-basel",
-        "en": "manor-mitarbeiter-in-verkauf-pme-legend-20-basel",
+        "it": "addetto-a-alle-vendite-pme-legend-20-manor-ag-basel",
+        "en": "sales-associate-pme-legend-20-manor-ag-basel",
         "de": "manor-mitarbeiter-in-verkauf-pme-legend-20-basel",
-        "fr": "manor-mitarbeiter-in-verkauf-pme-legend-20-basel"
+        "fr": "collaborateur-rice-de-vente-pme-legend-20-manor-ag-basel"
       },
       "titleByLocale": {
         "it": "Addetto/a alle vendite (PME Legend) 20%",
@@ -15947,11 +16000,19 @@
       "firstSeenAt": "2026-12-02T15:03:45.665Z",
       "previousSlugsByLocale": {
         "it": [
+          "manor-mitarbeiter-in-verkauf-pme-legend-20-basel",
+          "collaboratore-trice-in-vendita-pme-legend-20-manor-ag-basel"
+        ],
+        "en": [
+          "manor-mitarbeiter-in-verkauf-pme-legend-20-basel"
+        ],
+        "fr": [
           "manor-mitarbeiter-in-verkauf-pme-legend-20-basel"
         ]
       },
       "previousSlugs": [
-        "manor-mitarbeiter-in-verkauf-pme-legend-20-basel"
+        "manor-mitarbeiter-in-verkauf-pme-legend-20-basel",
+        "collaboratore-trice-in-vendita-pme-legend-20-manor-ag-basel"
       ]
     },
     {
@@ -15980,12 +16041,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-leiter-security-management-100-basel",
+      "slug": "responsabile-gestione-della-sicurezza-100-manor-ag-basel",
       "slugByLocale": {
-        "it": "manor-leiter-security-management-100-basel",
+        "it": "responsabile-gestione-della-sicurezza-100-manor-ag-basel",
         "en": "manor-leiter-security-management-100-basel",
         "de": "manor-leiter-security-management-100-basel",
-        "fr": "manor-leiter-security-management-100-basel"
+        "fr": "responsable-de-la-gestion-de-la-securite-100-manor-ag-basel"
       },
       "titleByLocale": {
         "it": "Responsabile Gestione della sicurezza 100%",
@@ -16013,7 +16074,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:03:45.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:45.665Z"
+      "firstSeenAt": "2026-12-02T15:03:45.665Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-leiter-security-management-100-basel"
+        ],
+        "fr": [
+          "manor-leiter-security-management-100-basel"
+        ]
+      },
+      "previousSlugs": [
+        "manor-leiter-security-management-100-basel"
+      ]
     },
     {
       "title": "Mitarbeiter*in Verkauf Parfümerie 30%",

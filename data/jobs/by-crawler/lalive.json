@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "lalive-49331d6053b6",
-      "slug": "international-arbitration-associate-geneva-lalive-ginevra",
+      "slug": "associato-di-arbitrazione-internazionale-geneva-lalive-ginevra",
       "slugByLocale": {
         "en": "international-arbitration-associate-geneva-lalive-ginevra",
-        "it": "international-arbitration-associate-geneva-lalive-ginevra",
-        "de": "international-arbitration-associate-geneva-lalive-ginevra",
-        "fr": "international-arbitration-associate-geneva-lalive-ginevra"
+        "it": "associato-di-arbitrazione-internazionale-geneva-lalive-ginevra",
+        "de": "assoziat-internationaler-schieden-geneva-lalive-ginevra",
+        "fr": "associat-international-d-arbitration-geneve-lalive-ginevra"
       },
       "company": "LALIVE",
       "companyKey": "lalive",
@@ -72,7 +72,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:59:29.771Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:29.771Z"
+      "firstSeenAt": "2026-12-02T14:59:29.771Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "international-arbitration-associate-geneva-lalive-ginevra"
+        ],
+        "de": [
+          "international-arbitration-associate-geneva-lalive-ginevra"
+        ],
+        "fr": [
+          "international-arbitration-associate-geneva-lalive-ginevra"
+        ]
+      },
+      "previousSlugs": [
+        "international-arbitration-associate-geneva-lalive-ginevra"
+      ]
     },
     {
       "id": "lalive-126ff90e219e",

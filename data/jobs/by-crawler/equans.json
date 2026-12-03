@@ -10030,12 +10030,12 @@
     },
     {
       "id": "equans-c9bd2516e02c",
-      "slug": "concierge-technique-a-100-canton-de-vaud-equans-localisation-la-cote-canton-de-vaud",
+      "slug": "concierge-tecnico-100-cantone-di-vaud-equans-switzerland-localisation-la-cote-canton-de-vaud",
       "slugByLocale": {
         "fr": "concierge-technique-a-100-canton-de-vaud-equans-localisation-la-cote-canton-de-vaud",
-        "it": "concierge-technique-a-100-canton-de-vaud-equans-localisation-la-cote-canton-de-vaud",
+        "it": "concierge-tecnico-100-cantone-di-vaud-equans-switzerland-localisation-la-cote-canton-de-vaud",
         "en": "concierge-technique-a-100-canton-de-vaud-equans-localisation-la-cote-canton-de-vaud",
-        "de": "concierge-technique-a-100-canton-de-vaud-equans-localisation-la-cote-canton-de-vaud"
+        "de": "technischer-concierge-100-kanton-waadt-equans-switzerland-localisation-la-cote-canton-de-vaud"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10097,7 +10097,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:57:35.911Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:57:35.911Z"
+      "firstSeenAt": "2026-12-02T14:57:35.911Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "concierge-technique-a-100-canton-de-vaud-equans-localisation-la-cote-canton-de-vaud"
+        ],
+        "de": [
+          "concierge-technique-a-100-canton-de-vaud-equans-localisation-la-cote-canton-de-vaud"
+        ]
+      },
+      "previousSlugs": [
+        "concierge-technique-a-100-canton-de-vaud-equans-localisation-la-cote-canton-de-vaud"
+      ]
     },
     {
       "id": "equans-494419dd902a",
@@ -10106,7 +10117,7 @@
         "de": "legal-amp-compliance-counsel-80-100-equans-zurich",
         "it": "legal-amp-compliance-counsel-80-100-equans-zurich",
         "en": "legal-amp-compliance-counsel-80-100-equans-zurich",
-        "fr": "legal-amp-compliance-counsel-80-100-equans-zurich"
+        "fr": "conseils-juridiques-et-de-conformite-80-100-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10169,7 +10180,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T14:57:35.907Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:57:35.907Z"
+      "firstSeenAt": "2026-12-02T14:57:35.907Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "legal-amp-compliance-counsel-80-100-equans-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "legal-amp-compliance-counsel-80-100-equans-zurich"
+      ]
     },
     {
       "id": "equans-5b1a8ae0d00a",
@@ -10253,12 +10272,12 @@
     },
     {
       "id": "equans-5c46ca916291",
-      "slug": "servicetechniker-in-elektro-equans-switzerland-basel",
+      "slug": "tecnico-a-di-assistenza-elettrica-equans-switzerland-basel",
       "slugByLocale": {
         "de": "servicetechniker-in-elektro-equans-basel",
-        "it": "servicetechniker-in-elektro-equans-switzerland-basel",
-        "en": "servicetechniker-in-elektro-equans-basel",
-        "fr": "servicetechniker-in-elektro-equans-basel"
+        "it": "tecnico-a-di-assistenza-elettrica-equans-switzerland-basel",
+        "en": "electrical-service-technician-equans-switzerland-basel",
+        "fr": "technicien-ne-de-service-en-electricite-equans-switzerland-basel"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10307,11 +10326,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-in-elektro-equans-basel",
+          "servicetechniker-in-elektro-equans-switzerland-basel"
+        ],
+        "en": [
+          "servicetechniker-in-elektro-equans-basel"
+        ],
+        "fr": [
           "servicetechniker-in-elektro-equans-basel"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-in-elektro-equans-basel"
+        "servicetechniker-in-elektro-equans-basel",
+        "servicetechniker-in-elektro-equans-switzerland-basel"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -10333,12 +10360,12 @@
     },
     {
       "id": "equans-a850c6e7ef92",
-      "slug": "teamleiter-in-gewerbliche-kaltetechnik-equans-luzern",
+      "slug": "responsabile-del-team-di-refrigerazione-commerciale-equans-switzerland-luzern",
       "slugByLocale": {
         "de": "teamleiter-in-gewerbliche-kaltetechnik-equans-luzern",
-        "it": "teamleiter-in-gewerbliche-kaltetechnik-equans-luzern",
-        "en": "teamleiter-in-gewerbliche-kaltetechnik-equans-luzern",
-        "fr": "teamleiter-in-gewerbliche-kaltetechnik-equans-luzern"
+        "it": "responsabile-del-team-di-refrigerazione-commerciale-equans-switzerland-luzern",
+        "en": "team-leader-commercial-refrigeration-technology-equans-switzerland-luzern",
+        "fr": "chef-fe-d-equipe-en-froid-commercial-equans-switzerland-luzern"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10401,7 +10428,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T14:57:35.884Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:57:35.884Z"
+      "firstSeenAt": "2026-12-02T14:57:35.884Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-gewerbliche-kaltetechnik-equans-luzern"
+        ],
+        "en": [
+          "teamleiter-in-gewerbliche-kaltetechnik-equans-luzern"
+        ],
+        "fr": [
+          "teamleiter-in-gewerbliche-kaltetechnik-equans-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-in-gewerbliche-kaltetechnik-equans-luzern"
+      ]
     },
     {
       "id": "equans-1355dc10fa3d",

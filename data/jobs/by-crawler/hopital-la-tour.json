@@ -1879,12 +1879,12 @@
     },
     {
       "id": "hopital-la-tour-37f74cc50a8c",
-      "slug": "aide-hospitalier-ere-en-medecine-interne-cdi-a-60-hopital-la-tour-meyrin",
+      "slug": "assistente-ospedaliero-in-medicina-interna-60-cdi-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "aide-hospitalier-ere-en-medecine-interne-cdi-a-60-hopital-la-tour-meyrin",
-        "it": "aide-hospitalier-ere-en-medecine-interne-cdi-a-60-hopital-la-tour-meyrin",
-        "en": "aide-hospitalier-ere-en-medecine-interne-cdi-a-60-hopital-la-tour-meyrin",
-        "de": "aide-hospitalier-ere-en-medecine-interne-cdi-a-60-hopital-la-tour-meyrin"
+        "it": "assistente-ospedaliero-in-medicina-interna-60-cdi-hopital-de-la-tour-meyrin",
+        "en": "hospital-assistant-in-internal-medicine-60-cdi-hopital-de-la-tour-meyrin",
+        "de": "krankenhausassistentin-fur-innere-medizin-60-cdi-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1957,16 +1957,30 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:03:33.831Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:33.831Z"
+      "firstSeenAt": "2026-12-02T15:03:33.831Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-hospitalier-ere-en-medecine-interne-cdi-a-60-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "aide-hospitalier-ere-en-medecine-interne-cdi-a-60-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "aide-hospitalier-ere-en-medecine-interne-cdi-a-60-hopital-la-tour-meyrin"
+        ]
+      },
+      "previousSlugs": [
+        "aide-hospitalier-ere-en-medecine-interne-cdi-a-60-hopital-la-tour-meyrin"
+      ]
     },
     {
       "id": "hopital-la-tour-6239302ab59e",
-      "slug": "infirmier-ere-jour-nuit-en-medecine-interne-cdm-6-mois-a-70-hopital-la-tour-meyrin",
+      "slug": "infermiera-giorno-notte-in-medicina-interna-cdm-6-mesi-al-70-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "infirmier-ere-jour-nuit-en-medecine-interne-cdm-6-mois-a-70-hopital-la-tour-meyrin",
-        "it": "infirmier-ere-jour-nuit-en-medecine-interne-cdm-6-mois-a-70-hopital-la-tour-meyrin",
-        "en": "infirmier-ere-jour-nuit-en-medecine-interne-cdm-6-mois-a-70-hopital-la-tour-meyrin",
-        "de": "infirmier-ere-jour-nuit-en-medecine-interne-cdm-6-mois-a-70-hopital-la-tour-meyrin"
+        "it": "infermiera-giorno-notte-in-medicina-interna-cdm-6-mesi-al-70-hopital-de-la-tour-meyrin",
+        "en": "nurse-day-night-in-internal-medicine-cdm-6-months-at-70-hopital-de-la-tour-meyrin",
+        "de": "krankenschwester-tag-nacht-in-der-inneren-medizin-cdm-6-monate-bei-70-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -2039,16 +2053,30 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:03:33.829Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:33.829Z"
+      "firstSeenAt": "2026-12-02T15:03:33.829Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-jour-nuit-en-medecine-interne-cdm-6-mois-a-70-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "infirmier-ere-jour-nuit-en-medecine-interne-cdm-6-mois-a-70-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "infirmier-ere-jour-nuit-en-medecine-interne-cdm-6-mois-a-70-hopital-la-tour-meyrin"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-jour-nuit-en-medecine-interne-cdm-6-mois-a-70-hopital-la-tour-meyrin"
+      ]
     },
     {
       "id": "hopital-la-tour-e631eb3850b7",
-      "slug": "physiotherapeute-cardio-respiratoire-a-90-cdm-12-mois-avec-possibilite-d-evolution-vers-un",
+      "slug": "90-cardio-respiratorio-fisioterapista-cdm-12-mesi-con-possibilita-di-evoluzione-a-cdi-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "physiotherapeute-cardio-respiratoire-a-90-cdm-12-mois-avec-possibilite-d-evolution-vers-un",
-        "it": "physiotherapeute-cardio-respiratoire-a-90-cdm-12-mois-avec-possibilite-d-evolution-vers-un",
-        "en": "physiotherapeute-cardio-respiratoire-a-90-cdm-12-mois-avec-possibilite-d-evolution-vers-un",
-        "de": "physiotherapeute-cardio-respiratoire-a-90-cdm-12-mois-avec-possibilite-d-evolution-vers-un"
+        "it": "90-cardio-respiratorio-fisioterapista-cdm-12-mesi-con-possibilita-di-evoluzione-a-cdi-hopital-de-la-tour-meyrin",
+        "en": "90-cardio-respiratory-physiotherapist-cdm-12-months-with-possibility-of-evolution-to-cdi-hopital-de-la-tour-meyrin",
+        "de": "90-kardiorespiratorischer-physiotherapeut-cdm-12-monate-mit-der-moglichkeit-der-evolution-zu-cdi-hopital-de-la-tour"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -2121,7 +2149,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:03:33.825Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:33.825Z"
+      "firstSeenAt": "2026-12-02T15:03:33.825Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeute-cardio-respiratoire-a-90-cdm-12-mois-avec-possibilite-d-evolution-vers-un"
+        ],
+        "en": [
+          "physiotherapeute-cardio-respiratoire-a-90-cdm-12-mois-avec-possibilite-d-evolution-vers-un"
+        ],
+        "de": [
+          "physiotherapeute-cardio-respiratoire-a-90-cdm-12-mois-avec-possibilite-d-evolution-vers-un"
+        ]
+      },
+      "previousSlugs": [
+        "physiotherapeute-cardio-respiratoire-a-90-cdm-12-mois-avec-possibilite-d-evolution-vers-un"
+      ]
     },
     {
       "id": "hopital-la-tour-8f1a2381a572",

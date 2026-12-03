@@ -1559,12 +1559,12 @@
     },
     {
       "id": "hornbach-156177",
-      "slug": "aushilfe-versandlogistik-hornbach-luzern",
+      "slug": "assistenza-logistica-dei-trasporti-hornbach-luzern",
       "slugByLocale": {
         "de": "aushilfe-versandlogistik-hornbach-luzern",
-        "it": "aushilfe-versandlogistik-hornbach-luzern",
-        "en": "aushilfe-versandlogistik-hornbach-luzern",
-        "fr": "aushilfe-versandlogistik-hornbach-luzern"
+        "it": "assistenza-logistica-dei-trasporti-hornbach-luzern",
+        "en": "transport-logistics-assistance-hornbach-luzern",
+        "fr": "aide-logistique-aux-transports-hornbach-luzern"
       },
       "company": "Hornbach",
       "companyKey": "hornbach",
@@ -1626,16 +1626,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T15:00:29.604Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:29.604Z"
+      "firstSeenAt": "2026-12-02T15:00:29.604Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-versandlogistik-hornbach-luzern"
+        ],
+        "en": [
+          "aushilfe-versandlogistik-hornbach-luzern"
+        ],
+        "fr": [
+          "aushilfe-versandlogistik-hornbach-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "aushilfe-versandlogistik-hornbach-luzern"
+      ]
     },
     {
       "id": "hornbach-156173",
-      "slug": "verkaufer-in-sanitar-hornbach-luzern",
+      "slug": "addetto-a-alle-vendite-di-articoli-sanitari-hornbach-luzern",
       "slugByLocale": {
         "de": "verkaufer-in-sanitar-hornbach-luzern",
-        "it": "verkaufer-in-sanitar-hornbach-luzern",
-        "en": "verkaufer-in-sanitar-hornbach-luzern",
-        "fr": "verkaufer-in-sanitar-hornbach-luzern"
+        "it": "addetto-a-alle-vendite-di-articoli-sanitari-hornbach-luzern",
+        "en": "sanitary-salesperson-hornbach-luzern",
+        "fr": "conseiller-ere-de-vente-sanitaire-hornbach-luzern"
       },
       "company": "Hornbach",
       "companyKey": "hornbach",
@@ -1697,7 +1711,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T15:00:29.604Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:29.604Z"
+      "firstSeenAt": "2026-12-02T15:00:29.604Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-sanitar-hornbach-luzern"
+        ],
+        "en": [
+          "verkaufer-in-sanitar-hornbach-luzern"
+        ],
+        "fr": [
+          "verkaufer-in-sanitar-hornbach-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufer-in-sanitar-hornbach-luzern"
+      ]
     },
     {
       "id": "hornbach-154503",

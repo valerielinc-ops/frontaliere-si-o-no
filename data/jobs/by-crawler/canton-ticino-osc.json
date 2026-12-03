@@ -313,9 +313,9 @@
       "slug": "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60",
       "slugByLocale": {
         "it": "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60",
-        "en": "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60",
-        "de": "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60",
-        "fr": "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60"
+        "en": "clinical-chief-physician-in-psychiatry-in-charge-of-article-15-and-16-of-gross-in-part-time-60-at-the-cantonal",
+        "de": "klinischer-chefarzt-in-der-psychiatrie-zustandig-fur-artikel-15-und-16-des-gross-in-teilzeit-60-bei-der-kantonalen",
+        "fr": "medecin-en-chef-clinique-en-psychiatrie-charge-des-articles-15-et-16-de-la-loi-gross-a-temps-partiel-60-a-l-organisation"
       },
       "company": "Organizzazione Sociopsichiatrica Cantonale (OSC) — Cantone Ticino",
       "companyKey": "canton-ticino-osc",
@@ -377,7 +377,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:54:31.274Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:31.274Z"
+      "firstSeenAt": "2026-12-02T14:54:31.274Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60"
+        ],
+        "de": [
+          "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60"
+        ],
+        "fr": [
+          "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60"
+        ]
+      },
+      "previousSlugs": [
+        "medico-capo-clinica-in-psichiatria-incaricato-a-art-15-e-16-lord-a-tempo-parziale-60"
+      ]
     },
     {
       "id": "canton-ticino-osc-4337-f381b7d6d67d",

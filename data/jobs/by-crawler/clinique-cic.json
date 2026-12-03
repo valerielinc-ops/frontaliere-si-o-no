@@ -349,11 +349,11 @@
     },
     {
       "id": "clinique-cic-825e85ba0e8d",
-      "slug": "assistant-technique-en-sterilisation-niveau-2-clinique-cic-saxon",
+      "slug": "assistente-tecnico-nella-sterilizzazione-livello-2-clinique-cic-saxon-clarens-saxon",
       "slugByLocale": {
         "fr": "assistant-technique-en-sterilisation-niveau-2-clinique-cic-saxon",
-        "it": "assistant-technique-en-sterilisation-niveau-2-clinique-cic-saxon",
-        "en": "assistant-technique-en-sterilisation-niveau-2-clinique-cic-saxon",
+        "it": "assistente-tecnico-nella-sterilizzazione-livello-2-clinique-cic-saxon-clarens-saxon",
+        "en": "technical-assistant-in-sterilization-level-2-clinique-cic-saxon-clarens-saxon",
         "de": "assistant-technique-en-sterilisation-niveau-2-clinique-cic-saxon"
       },
       "company": "Clinique CIC (Saxon & Clarens)",
@@ -419,7 +419,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:01:07.318Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:07.318Z"
+      "firstSeenAt": "2026-12-02T15:01:07.318Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-technique-en-sterilisation-niveau-2-clinique-cic-saxon"
+        ],
+        "en": [
+          "assistant-technique-en-sterilisation-niveau-2-clinique-cic-saxon"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-technique-en-sterilisation-niveau-2-clinique-cic-saxon"
+      ]
     }
   ]
 }

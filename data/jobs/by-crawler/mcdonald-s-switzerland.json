@@ -81,7 +81,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/hôte-hôtesse/job/P8-417573-1",
-      "slug": "hote-hotesse-mcdonalds-switzerland-wattwil-p8-417573-1",
+      "slug": "host-hostess-mcdonald-s-switzerland-wattwil",
       "location": "WATTWIL",
       "addressLocality": "WATTWIL",
       "addressRegion": "SG",
@@ -108,8 +108,8 @@
         "de": "Gastgeberin / Gastgeberin"
       },
       "slugByLocale": {
-        "de": "hote-hotesse-mcdonalds-switzerland-wattwil-p8-417573-1",
-        "it": "hote-hotesse-mcdonalds-switzerland-wattwil-p8-417573-1",
+        "de": "gastgeberin-gastgeberin-mcdonald-s-switzerland-wattwil",
+        "it": "host-hostess-mcdonald-s-switzerland-wattwil",
         "en": "hote-hotesse-mcdonalds-switzerland-wattwil-p8-417573-1",
         "fr": "hote-hotesse-mcdonald-s-switzerland-wattwil"
       },
@@ -137,7 +137,18 @@
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/hôte-hôtesse/job/P8-417573-1",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:18:50.871Z"
+      "firstSeenAt": "2026-12-02T15:18:50.871Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hote-hotesse-mcdonalds-switzerland-wattwil-p8-417573-1"
+        ],
+        "de": [
+          "hote-hotesse-mcdonalds-switzerland-wattwil-p8-417573-1"
+        ]
+      },
+      "previousSlugs": [
+        "hote-hotesse-mcdonalds-switzerland-wattwil-p8-417573-1"
+      ]
     },
     {
       "title": "Hôte / Hôtesse",
@@ -4164,7 +4175,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-417571-1",
-      "slug": "crew-mcdonalds-switzerland-wattwil-p8-417571-1",
+      "slug": "equipaggio-mcdonald-s-switzerland-wattwil",
       "location": "WATTWIL",
       "addressLocality": "WATTWIL",
       "addressRegion": "SG",
@@ -4191,8 +4202,8 @@
         "de": "Besatzung"
       },
       "slugByLocale": {
-        "de": "crew-mcdonalds-switzerland-wattwil-p8-417571-1",
-        "it": "crew-mcdonalds-switzerland-wattwil-p8-417571-1",
+        "de": "besatzung-mcdonald-s-switzerland-wattwil",
+        "it": "equipaggio-mcdonald-s-switzerland-wattwil",
         "en": "crew-mcdonalds-switzerland-wattwil-p8-417571-1",
         "fr": "crew-mcdonald-s-switzerland-wattwil"
       },
@@ -4221,7 +4232,18 @@
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-417571-1",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:18:50.853Z"
+      "firstSeenAt": "2026-12-02T15:18:50.853Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-wattwil-p8-417571-1"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-wattwil-p8-417571-1"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-wattwil-p8-417571-1"
+      ]
     },
     {
       "title": "Crew",
@@ -6474,7 +6496,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319429-5",
-      "slug": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
+      "slug": "equipaggio-mcdonald-s-switzerland-yvorne",
       "location": "YVORNE",
       "addressLocality": "YVORNE",
       "addressRegion": "VD",
@@ -6501,8 +6523,8 @@
         "de": "Besatzung"
       },
       "slugByLocale": {
-        "de": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
-        "it": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
+        "de": "besatzung-mcdonald-s-switzerland-yvorne",
+        "it": "equipaggio-mcdonald-s-switzerland-yvorne",
         "en": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
         "fr": "crew-mcdonald-s-switzerland-yvorne"
       },
@@ -6542,8 +6564,7 @@
         "staff-mcdonald-s-switzerland-yvorne-907b03ad",
         "crew-mcdonalds-switzerland-yvorne-p8-319430-5-03f7b464",
         "squadra-mcdonald-s-switzerland-yvorne-1dfe37fc",
-        "equipaggio-mcdonald-s-switzerland-yvorne",
-        "besatzung-mcdonald-s-switzerland-yvorne"
+        "crew-mcdonalds-switzerland-yvorne-p8-319429-5"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6565,7 +6586,7 @@
           "crew-mcdonalds-switzerland-yvorne-p8-319429-4-a14f821d",
           "crew-mcdonalds-switzerland-yvorne-p8-319430-4-7069297b",
           "crew-mcdonalds-switzerland-yvorne-p8-319430-5",
-          "equipaggio-mcdonald-s-switzerland-yvorne"
+          "crew-mcdonalds-switzerland-yvorne-p8-319429-5"
         ],
         "en": [
           "united-nations-mcdonald-s-switzerland-yvorne",
@@ -6573,7 +6594,7 @@
         ],
         "de": [
           "crew-mcdonalds-switzerland-yvorne-p8-319430-5",
-          "besatzung-mcdonald-s-switzerland-yvorne"
+          "crew-mcdonalds-switzerland-yvorne-p8-319429-5"
         ]
       },
       "id": "mcdonald-s-switzerland-9247a9a6ca90",
@@ -11108,7 +11129,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/assistant-e-manager-de-restaurant/job/P8-319884-1",
-      "slug": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-wil-p8-319884-1",
+      "slug": "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-wil",
       "location": "WIL",
       "addressLocality": "WIL",
       "addressRegion": "SG",
@@ -11136,7 +11157,7 @@
       },
       "slugByLocale": {
         "de": "assistent-e-manager-de-restaurant-mcdonald-s-switzerland-wil",
-        "it": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-wil-p8-319884-1",
+        "it": "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-wil",
         "en": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-wil-p8-319884-1",
         "fr": "assistant-e-manager-de-restaurant-mcdonald-s-switzerland-wil"
       },
@@ -11168,6 +11189,9 @@
       "previousSlugsByLocale": {
         "de": [
           "assistant-e-manager-de-restaurant-mcdonalds-switzerland-wil-p8-319884-1"
+        ],
+        "it": [
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-wil-p8-319884-1"
         ]
       },
       "previousSlugs": [
@@ -11180,7 +11204,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/assistant-e-manager-de-restaurant/job/P8-319878-1",
-      "slug": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-bern-p8-319878-1",
+      "slug": "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-bern",
       "location": "BERN",
       "addressLocality": "BERN",
       "addressRegion": "BE",
@@ -11208,7 +11232,7 @@
       },
       "slugByLocale": {
         "de": "assistent-e-manager-de-restaurant-mcdonald-s-switzerland-bern",
-        "it": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-bern-p8-319878-1",
+        "it": "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-bern",
         "en": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-bern-p8-319878-1",
         "fr": "assistant-e-manager-de-restaurant-mcdonald-s-switzerland-bern"
       },
@@ -11240,6 +11264,9 @@
       "previousSlugsByLocale": {
         "de": [
           "assistant-e-manager-de-restaurant-mcdonalds-switzerland-bern-p8-319878-1"
+        ],
+        "it": [
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-bern-p8-319878-1"
         ]
       },
       "previousSlugs": [
@@ -11252,7 +11279,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/assistant-e-manager-de-restaurant/job/P8-319885-1",
-      "slug": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1",
+      "slug": "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-zuerich",
       "location": "ZUERICH",
       "addressLocality": "ZUERICH",
       "addressRegion": "ZH",
@@ -11280,7 +11307,7 @@
       },
       "slugByLocale": {
         "de": "assistent-e-manager-de-restaurant-mcdonald-s-switzerland-zuerich",
-        "it": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1",
+        "it": "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-zuerich",
         "en": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1",
         "fr": "assistant-e-manager-de-restaurant-mcdonald-s-switzerland-zuerich"
       },
@@ -11292,7 +11319,8 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1"
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1",
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1"
         ],
         "de": [
           "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1",

@@ -489,12 +489,12 @@
     },
     {
       "id": "seiro-d83f2cd78c42",
-      "slug": "oberarztin-oberarzt-notfallmedizin-zurich-seiro-zurich-zurich-seiro-ch",
+      "slug": "medico-senior-medicina-di-emergenza-senior-zurich-seiro-seiro-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-notfallmedizin-zurich-seiro-zurich-zurich-seiro-ch",
-        "it": "oberarztin-oberarzt-notfallmedizin-zurich-seiro-zurich-zurich-seiro-ch",
-        "en": "oberarztin-oberarzt-notfallmedizin-zurich-seiro-zurich-zurich-seiro-ch",
-        "fr": "oberarztin-oberarzt-notfallmedizin-zurich-seiro-zurich-zurich-seiro-ch"
+        "it": "medico-senior-medicina-di-emergenza-senior-zurich-seiro-seiro-gmbh-zurich-zurich",
+        "en": "senior-physician-senior-physician-emergency-medicine-zurich-seiro-seiro-gmbh-zurich-zurich",
+        "fr": "medecin-senior-medecin-senior-medecine-d-urgence-zurich-seiro-seiro-gmbh-zurich-zurich"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -556,14 +556,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:58:50.006Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:50.006Z"
+      "firstSeenAt": "2026-12-02T14:58:50.006Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-notfallmedizin-zurich-seiro-zurich-zurich-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-notfallmedizin-zurich-seiro-zurich-zurich-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-notfallmedizin-zurich-seiro-zurich-zurich-seiro-ch"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-notfallmedizin-zurich-seiro-zurich-zurich-seiro-ch"
+      ]
     },
     {
       "id": "seiro-5fae1b63f22e",
-      "slug": "augenarztin-augenarzt-ophthalmologie-bern-seiro-bern-bern-seiro-ch",
+      "slug": "oculista-oftalmologo-bern-seiro-seiro-gmbh-bern-bern",
       "slugByLocale": {
         "de": "augenarztin-augenarzt-ophthalmologie-bern-seiro-bern-bern-seiro-ch",
-        "it": "augenarztin-augenarzt-ophthalmologie-bern-seiro-bern-bern-seiro-ch",
+        "it": "oculista-oftalmologo-bern-seiro-seiro-gmbh-bern-bern",
         "en": "augenarztin-augenarzt-ophthalmologie-bern-seiro-bern-bern-seiro-ch",
         "fr": "augenarztin-augenarzt-ophthalmologie-bern-seiro-bern-bern-seiro-ch"
       },
@@ -627,16 +641,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:58:50.005Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T21:24:10.490Z"
+      "firstSeenAt": "2026-10-22T21:24:10.490Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "augenarztin-augenarzt-ophthalmologie-bern-seiro-bern-bern-seiro-ch"
+        ]
+      },
+      "previousSlugs": [
+        "augenarztin-augenarzt-ophthalmologie-bern-seiro-bern-bern-seiro-ch"
+      ]
     },
     {
       "id": "seiro-4633a43a5fef",
-      "slug": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
+      "slug": "medico-senior-psichiatria-infantile-senior-winterthur-seiro-seiro-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch",
-        "it": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
-        "en": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
-        "fr": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+        "it": "medico-senior-psichiatria-infantile-senior-winterthur-seiro-seiro-gmbh-winterthur-zurich",
+        "en": "senior-physician-senior-physician-child-psychiatry-winterthur-seiro-seiro-gmbh-winterthur-zurich",
+        "fr": "medecin-superieur-medecin-superieur-pedopsychiatrie-winterthur-seiro-seiro-gmbh-winterthur-zurich"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -683,11 +705,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch"
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch",
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+        ],
+        "en": [
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
         ]
       },
       "previousSlugs": [
-        "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch"
+        "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch",
+        "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

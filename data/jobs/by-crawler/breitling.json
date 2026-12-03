@@ -5,10 +5,10 @@
   "jobs": [
     {
       "id": "breitling-d95d000fda21",
-      "slug": "movement-supply-chain-planning-senior-lead-f-m-x-breitling-la-chaux-de-fonds-ne",
+      "slug": "catena-di-alimentazione-del-movimento-pianificazione-senior-lead-m-f-x-breitling-la-chaux-de-fonds-ne",
       "slugByLocale": {
         "en": "movement-supply-chain-planning-senior-lead-f-m-x-breitling-la-chaux-de-fonds-ne",
-        "it": "movement-supply-chain-planning-senior-lead-f-m-x-breitling-la-chaux-de-fonds-ne",
+        "it": "catena-di-alimentazione-del-movimento-pianificazione-senior-lead-m-f-x-breitling-la-chaux-de-fonds-ne",
         "de": "movement-supply-chain-planning-senior-lead-f-m-x-breitling-la-chaux-de-fonds-ne",
         "fr": "movement-supply-chain-planning-senior-lead-f-m-x-breitling-la-chaux-de-fonds-ne"
       },
@@ -73,16 +73,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:52:33.014Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:52:33.014Z"
+      "firstSeenAt": "2026-12-02T14:52:33.014Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "movement-supply-chain-planning-senior-lead-f-m-x-breitling-la-chaux-de-fonds-ne"
+        ]
+      },
+      "previousSlugs": [
+        "movement-supply-chain-planning-senior-lead-f-m-x-breitling-la-chaux-de-fonds-ne"
+      ]
     },
     {
       "id": "breitling-0e4988f7a384",
-      "slug": "technicien-qualite-production-composants-mouvements-m-f-x-breitling-la-chaux-de-fonds-ne",
+      "slug": "qualita-componenti-tecnici-di-produzione-movimenti-m-f-x-breitling-la-chaux-de-fonds-ne",
       "slugByLocale": {
         "fr": "technicien-qualite-production-composants-mouvements-m-f-x-breitling-la-chaux-de-fonds-ne",
-        "it": "technicien-qualite-production-composants-mouvements-m-f-x-breitling-la-chaux-de-fonds-ne",
-        "en": "technicien-qualite-production-composants-mouvements-m-f-x-breitling-la-chaux-de-fonds-ne",
-        "de": "technicien-qualite-production-composants-mouvements-m-f-x-breitling-la-chaux-de-fonds-ne"
+        "it": "qualita-componenti-tecnici-di-produzione-movimenti-m-f-x-breitling-la-chaux-de-fonds-ne",
+        "en": "quality-technician-production-components-movements-m-f-x-breitling-la-chaux-de-fonds-ne",
+        "de": "qualitatstechniker-produktionskomponenten-uhrwerke-m-w-x-breitling-la-chaux-de-fonds-ne"
       },
       "company": "Breitling",
       "companyKey": "breitling",
@@ -145,7 +153,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T14:52:32.543Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:52:32.543Z"
+      "firstSeenAt": "2026-12-02T14:52:32.543Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-qualite-production-composants-mouvements-m-f-x-breitling-la-chaux-de-fonds-ne"
+        ],
+        "en": [
+          "technicien-qualite-production-composants-mouvements-m-f-x-breitling-la-chaux-de-fonds-ne"
+        ],
+        "de": [
+          "technicien-qualite-production-composants-mouvements-m-f-x-breitling-la-chaux-de-fonds-ne"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-qualite-production-composants-mouvements-m-f-x-breitling-la-chaux-de-fonds-ne"
+      ]
     },
     {
       "id": "breitling-4796f89f0482",

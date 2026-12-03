@@ -4666,12 +4666,12 @@
     },
     {
       "id": "unibe-aa7497a06f6d",
-      "slug": "tiermedizinische-r-praxisassistent-in-cfc-o-tierpfleger-in-cfc-universitat-bern",
+      "slug": "assistente-di-studio-veterinario-efz-o-addetto-a-alla-cura-degli-animali-efz-universitat-bern-bern",
       "slugByLocale": {
         "de": "tiermedizinische-r-praxisassistent-in-efz-oder-tierpfleger-in-efz-unibe-bern",
-        "it": "tiermedizinische-r-praxisassistent-in-cfc-o-tierpfleger-in-cfc-universitat-bern",
-        "en": "tiermedizinische-r-praxisassistent-in-efz-oder-tierpfleger-in-efz-unibe-bern",
-        "fr": "tiermedizinische-r-praxisassistent-in-efz-oder-tierpfleger-in-efz-unibe-bern"
+        "it": "assistente-di-studio-veterinario-efz-o-addetto-a-alla-cura-degli-animali-efz-universitat-bern-bern",
+        "en": "veterinary-practice-assistant-efz-or-animal-caretaker-efz-universitat-bern-bern",
+        "fr": "assistant-e-en-medecine-veterinaire-en-cabinet-cfc-ou-gardien-ne-d-animaux-cfc-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -4719,11 +4719,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "tiermedizinische-r-praxisassistent-in-efz-oder-tierpfleger-in-efz-unibe-bern",
+          "tiermedizinische-r-praxisassistent-in-cfc-o-tierpfleger-in-cfc-universitat-bern"
+        ],
+        "en": [
+          "tiermedizinische-r-praxisassistent-in-efz-oder-tierpfleger-in-efz-unibe-bern"
+        ],
+        "fr": [
           "tiermedizinische-r-praxisassistent-in-efz-oder-tierpfleger-in-efz-unibe-bern"
         ]
       },
       "previousSlugs": [
-        "tiermedizinische-r-praxisassistent-in-efz-oder-tierpfleger-in-efz-unibe-bern"
+        "tiermedizinische-r-praxisassistent-in-efz-oder-tierpfleger-in-efz-unibe-bern",
+        "tiermedizinische-r-praxisassistent-in-cfc-o-tierpfleger-in-cfc-universitat-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -4745,12 +4753,12 @@
     },
     {
       "id": "unibe-45d5e9161d21",
-      "slug": "postdoc-terrestrial-ecosystem-modelling-unibe-bern",
+      "slug": "postdoc-modellazione-dell-ecosistema-terrestre-universitat-bern-bern",
       "slugByLocale": {
         "en": "postdoc-terrestrial-ecosystem-modelling-unibe-bern",
-        "it": "postdoc-terrestrial-ecosystem-modelling-unibe-bern",
-        "de": "postdoc-terrestrial-ecosystem-modelling-unibe-bern",
-        "fr": "postdoc-terrestrial-ecosystem-modelling-unibe-bern"
+        "it": "postdoc-modellazione-dell-ecosistema-terrestre-universitat-bern-bern",
+        "de": "postdoc-modellierung-terrestrischer-okosysteme-universitat-bern-bern",
+        "fr": "postdoc-modelisation-des-ecosystemes-terrestres-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -4811,16 +4819,30 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:08:15.027Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoc-terrestrial-ecosystem-modelling-unibe-bern"
+        ],
+        "de": [
+          "postdoc-terrestrial-ecosystem-modelling-unibe-bern"
+        ],
+        "fr": [
+          "postdoc-terrestrial-ecosystem-modelling-unibe-bern"
+        ]
+      },
+      "previousSlugs": [
+        "postdoc-terrestrial-ecosystem-modelling-unibe-bern"
+      ]
     },
     {
       "id": "unibe-bbe1e071a1d8",
-      "slug": "service-manager-in-v-w-m-d-unibe-bern",
+      "slug": "responsabile-dei-servizi-v-m-f-d-universitat-bern-bern",
       "slugByLocale": {
         "de": "service-manager-in-v-w-m-d-unibe-bern",
-        "it": "service-manager-in-v-w-m-d-unibe-bern",
+        "it": "responsabile-dei-servizi-v-m-f-d-universitat-bern-bern",
         "en": "service-manager-in-v-w-m-d-unibe-bern",
-        "fr": "service-manager-in-v-w-m-d-unibe-bern"
+        "fr": "responsable-de-service-v-h-f-d-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -4882,7 +4904,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:08:15.023Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:08:15.023Z"
+      "firstSeenAt": "2026-12-02T15:08:15.023Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-manager-in-v-w-m-d-unibe-bern"
+        ],
+        "fr": [
+          "service-manager-in-v-w-m-d-unibe-bern"
+        ]
+      },
+      "previousSlugs": [
+        "service-manager-in-v-w-m-d-unibe-bern"
+      ]
     },
     {
       "id": "unibe-93e03f099f58",

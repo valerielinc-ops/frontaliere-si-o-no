@@ -8700,12 +8700,12 @@
     },
     {
       "id": "etat-de-fribourg-c7c67acb5dcb",
-      "slug": "greffier-ere-stagiaire-etat-de-fribourg-ch",
+      "slug": "registratore-tirocinante-etat-de-fribourg-estavayer-le-lac",
       "slugByLocale": {
         "fr": "greffier-ere-stagiaire-etat-de-fribourg-ch",
-        "it": "greffier-ere-stagiaire-etat-de-fribourg-ch",
-        "en": "greffier-ere-stagiaire-etat-de-fribourg-ch",
-        "de": "greffier-ere-stagiaire-etat-de-fribourg-ch"
+        "it": "registratore-tirocinante-etat-de-fribourg-estavayer-le-lac",
+        "en": "registrar-trainee-etat-de-fribourg-estavayer-le-lac",
+        "de": "registrar-praktikant-etat-de-fribourg-estavayer-le-lac"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8771,7 +8771,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:14:38.476Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T21:52:33.898Z"
+      "firstSeenAt": "2026-11-17T21:52:33.898Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "greffier-ere-stagiaire-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "greffier-ere-stagiaire-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "greffier-ere-stagiaire-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "greffier-ere-stagiaire-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-fbcae77a74da",

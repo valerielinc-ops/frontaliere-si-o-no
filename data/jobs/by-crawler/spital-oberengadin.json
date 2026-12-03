@@ -626,8 +626,8 @@
       "slugByLocale": {
         "de": "pharma-assistentin-assistenten-oder-drogist-in-oder-mpa-spital-oberengadin-samedan",
         "it": "pharma-assistentin-assistenten-o-drogist-in-o-mpa-spital-oberengadin-samedan",
-        "en": "pharma-assistentin-assistenten-oder-drogist-in-oder-mpa-spital-oberengadin-samedan",
-        "fr": "pharma-assistentin-assistenten-oder-drogist-in-oder-mpa-spital-oberengadin-samedan"
+        "en": "pharmacy-assistant-assistant-or-druggist-or-medical-practice-assistant-spital-oberengadin-samedan",
+        "fr": "assistante-assistant-en-pharmacie-ou-droguiste-ou-mpa-spital-oberengadin-samedan"
       },
       "company": "Spital Oberengadin",
       "companyKey": "spital-oberengadin",
@@ -679,6 +679,12 @@
       "previousSlugsByLocale": {
         "it": [
           "pharma-assistentin-assistenten-oder-drogist-in-oder-mpa-spital-oberengadin-samedan"
+        ],
+        "en": [
+          "pharma-assistentin-assistenten-oder-drogist-in-oder-mpa-spital-oberengadin-samedan"
+        ],
+        "fr": [
+          "pharma-assistentin-assistenten-oder-drogist-in-oder-mpa-spital-oberengadin-samedan"
         ]
       },
       "previousSlugs": [
@@ -718,12 +724,12 @@
     },
     {
       "id": "spital-oberengadin-69bcfc100a7f",
-      "slug": "risorse-umane-sachbearbeiter-in-spital-oberengadin-samedan",
+      "slug": "impiegato-a-amministrativo-a-hr-spital-oberengadin-samedan",
       "slugByLocale": {
         "de": "hr-sachbearbeiter-in-spital-oberengadin-samedan",
-        "it": "risorse-umane-sachbearbeiter-in-spital-oberengadin-samedan",
-        "en": "hr-sachbearbeiter-in-spital-oberengadin-samedan",
-        "fr": "ressources-humaines-sachbearbeiter-in-spital-oberengadin-samedan"
+        "it": "impiegato-a-amministrativo-a-hr-spital-oberengadin-samedan",
+        "en": "hr-administrator-spital-oberengadin-samedan",
+        "fr": "employe-e-administratif-ve-rh-spital-oberengadin-samedan"
       },
       "company": "Spital Oberengadin",
       "companyKey": "spital-oberengadin",
@@ -806,24 +812,31 @@
       "firstSeenAt": "2026-12-02T15:02:55.635Z",
       "previousSlugsByLocale": {
         "it": [
-          "hr-sachbearbeiter-in-spital-oberengadin-samedan"
+          "hr-sachbearbeiter-in-spital-oberengadin-samedan",
+          "risorse-umane-sachbearbeiter-in-spital-oberengadin-samedan"
         ],
         "fr": [
+          "hr-sachbearbeiter-in-spital-oberengadin-samedan",
+          "ressources-humaines-sachbearbeiter-in-spital-oberengadin-samedan"
+        ],
+        "en": [
           "hr-sachbearbeiter-in-spital-oberengadin-samedan"
         ]
       },
       "previousSlugs": [
-        "hr-sachbearbeiter-in-spital-oberengadin-samedan"
+        "hr-sachbearbeiter-in-spital-oberengadin-samedan",
+        "risorse-umane-sachbearbeiter-in-spital-oberengadin-samedan",
+        "ressources-humaines-sachbearbeiter-in-spital-oberengadin-samedan"
       ]
     },
     {
       "id": "spital-oberengadin-9bb5ad63e486",
-      "slug": "administrationsassistenz-spital-oberengadin-samedan",
+      "slug": "assistenza-amministrativa-spital-oberengadin-samedan",
       "slugByLocale": {
         "de": "administrationsassistenz-spital-oberengadin-samedan",
-        "it": "administrationsassistenz-spital-oberengadin-samedan",
-        "en": "administrationsassistenz-spital-oberengadin-samedan",
-        "fr": "administrationsassistenz-spital-oberengadin-samedan"
+        "it": "assistenza-amministrativa-spital-oberengadin-samedan",
+        "en": "administrative-assistance-spital-oberengadin-samedan",
+        "fr": "assistance-administrative-spital-oberengadin-samedan"
       },
       "company": "Spital Oberengadin",
       "companyKey": "spital-oberengadin",
@@ -903,7 +916,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T15:02:54.819Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:02:54.819Z"
+      "firstSeenAt": "2026-12-02T15:02:54.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "administrationsassistenz-spital-oberengadin-samedan"
+        ],
+        "en": [
+          "administrationsassistenz-spital-oberengadin-samedan"
+        ],
+        "fr": [
+          "administrationsassistenz-spital-oberengadin-samedan"
+        ]
+      },
+      "previousSlugs": [
+        "administrationsassistenz-spital-oberengadin-samedan"
+      ]
     },
     {
       "id": "spital-oberengadin-b6ccf156f4fb",

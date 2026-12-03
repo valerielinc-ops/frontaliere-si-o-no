@@ -269,12 +269,12 @@
     },
     {
       "id": "fondation-soins-lausanne-95c948c12691",
-      "slug": "responsable-d-equipe-h-f-taux-d-activite-80-fondation-soins-lausanne-lausanne",
+      "slug": "team-leader-m-f-tasso-di-partecipazione-80-fondation-soins-lausanne-lausanne",
       "slugByLocale": {
         "fr": "responsable-d-equipe-h-f-taux-d-activite-80-fondation-soins-lausanne-lausanne",
-        "it": "responsable-d-equipe-h-f-taux-d-activite-80-fondation-soins-lausanne-lausanne",
-        "en": "responsable-d-equipe-h-f-taux-d-activite-80-fondation-soins-lausanne-lausanne",
-        "de": "responsable-d-equipe-h-f-taux-d-activite-80-fondation-soins-lausanne-lausanne"
+        "it": "team-leader-m-f-tasso-di-partecipazione-80-fondation-soins-lausanne-lausanne",
+        "en": "team-leader-m-f-participation-rate-80-fondation-soins-lausanne-lausanne",
+        "de": "teamleiter-m-w-teilnahmequote-80-fondation-soins-lausanne-lausanne"
       },
       "company": "Fondation Soins Lausanne",
       "companyKey": "fondation-soins-lausanne",
@@ -337,7 +337,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T15:00:26.056Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:26.056Z"
+      "firstSeenAt": "2026-12-02T15:00:26.056Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-equipe-h-f-taux-d-activite-80-fondation-soins-lausanne-lausanne"
+        ],
+        "en": [
+          "responsable-d-equipe-h-f-taux-d-activite-80-fondation-soins-lausanne-lausanne"
+        ],
+        "de": [
+          "responsable-d-equipe-h-f-taux-d-activite-80-fondation-soins-lausanne-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "responsable-d-equipe-h-f-taux-d-activite-80-fondation-soins-lausanne-lausanne"
+      ]
     },
     {
       "id": "fondation-soins-lausanne-e8f8bc500ee6",
@@ -756,12 +770,12 @@
     },
     {
       "id": "fondation-soins-lausanne-3fb569dbdb5b",
-      "slug": "infirmiers-de-nuit-h-f-fondation-soins-lausanne-lausanne",
+      "slug": "infermieri-notturni-m-f-fondation-soins-lausanne-lausanne",
       "slugByLocale": {
         "fr": "infirmiers-de-nuit-h-f-fondation-soins-lausanne-lausanne",
-        "it": "infirmiers-de-nuit-h-f-fondation-soins-lausanne-lausanne",
+        "it": "infermieri-notturni-m-f-fondation-soins-lausanne-lausanne",
         "en": "infirmiers-de-nuit-h-f-fondation-soins-lausanne-lausanne",
-        "de": "infirmiers-de-nuit-h-f-fondation-soins-lausanne-lausanne"
+        "de": "nachtschwestern-m-w-fondation-soins-lausanne-lausanne"
       },
       "company": "Fondation Soins Lausanne",
       "companyKey": "fondation-soins-lausanne",
@@ -824,7 +838,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:00:21.191Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:00:21.191Z"
+      "firstSeenAt": "2026-12-02T15:00:21.191Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmiers-de-nuit-h-f-fondation-soins-lausanne-lausanne"
+        ],
+        "de": [
+          "infirmiers-de-nuit-h-f-fondation-soins-lausanne-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "infirmiers-de-nuit-h-f-fondation-soins-lausanne-lausanne"
+      ]
     },
     {
       "id": "fondation-soins-lausanne-75fa48a1f245",

@@ -1086,10 +1086,10 @@
     },
     {
       "id": "rolex-4292a3346bf0",
-      "slug": "manager-d-equipe-data-h-f-rolex-ch",
+      "slug": "gestione-del-team-di-dati-m-f-rolex-geneve",
       "slugByLocale": {
         "fr": "manager-d-equipe-data-h-f-rolex-ch",
-        "it": "manager-d-equipe-data-h-f-rolex-ch",
+        "it": "gestione-del-team-di-dati-m-f-rolex-geneve",
         "en": "manager-d-equipe-data-h-f-rolex-ch",
         "de": "manager-d-equipe-data-h-f-rolex-ch"
       },
@@ -1152,7 +1152,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T15:03:00.458Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:00.458Z"
+      "firstSeenAt": "2026-12-02T15:03:00.458Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manager-d-equipe-data-h-f-rolex-ch"
+        ]
+      },
+      "previousSlugs": [
+        "manager-d-equipe-data-h-f-rolex-ch"
+      ]
     },
     {
       "id": "rolex-5291fc126207",
@@ -11229,12 +11237,12 @@
     },
     {
       "id": "rolex-b857014e26e1",
-      "slug": "stage-contribuer-a-des-projets-qualite-en-production-rolex-ch",
+      "slug": "stage-contribuire-alla-qualita-nei-progetti-di-produzione-rolex-bienne",
       "slugByLocale": {
         "fr": "stage-contribuer-a-des-projets-qualite-en-production-rolex-ch",
-        "it": "stage-contribuer-a-des-projets-qualite-en-production-rolex-ch",
-        "en": "stage-contribuer-a-des-projets-qualite-en-production-rolex-ch",
-        "de": "stage-contribuer-a-des-projets-qualite-en-production-rolex-ch"
+        "it": "stage-contribuire-alla-qualita-nei-progetti-di-produzione-rolex-bienne",
+        "en": "internship-contribute-to-quality-in-production-projects-rolex-bienne",
+        "de": "praktikum-beitrag-zur-qualitat-in-produktionsprojekten-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -11295,16 +11303,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T15:01:50.544Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:50.544Z"
+      "firstSeenAt": "2026-12-02T15:01:50.544Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-contribuer-a-des-projets-qualite-en-production-rolex-ch"
+        ],
+        "en": [
+          "stage-contribuer-a-des-projets-qualite-en-production-rolex-ch"
+        ],
+        "de": [
+          "stage-contribuer-a-des-projets-qualite-en-production-rolex-ch"
+        ]
+      },
+      "previousSlugs": [
+        "stage-contribuer-a-des-projets-qualite-en-production-rolex-ch"
+      ]
     },
     {
       "id": "rolex-707a321882fe",
-      "slug": "technicien-de-laboratoire-r-d-h-f-couches-minces-rolex-ch",
+      "slug": "laboratorio-tecnico-m-f-strati-sottili-rolex-geneve",
       "slugByLocale": {
         "fr": "technicien-de-laboratoire-r-d-h-f-couches-minces-rolex-ch",
-        "it": "technicien-de-laboratoire-r-d-h-f-couches-minces-rolex-ch",
-        "en": "technicien-de-laboratoire-r-d-h-f-couches-minces-rolex-ch",
-        "de": "technicien-de-laboratoire-r-d-h-f-couches-minces-rolex-ch"
+        "it": "laboratorio-tecnico-m-f-strati-sottili-rolex-geneve",
+        "en": "laboratory-technician-m-f-thin-layers-rolex-geneve",
+        "de": "labortechniker-m-w-dunne-schichten-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -11365,7 +11387,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T15:01:49.947Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:49.947Z"
+      "firstSeenAt": "2026-12-02T15:01:49.947Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-laboratoire-r-d-h-f-couches-minces-rolex-ch"
+        ],
+        "en": [
+          "technicien-de-laboratoire-r-d-h-f-couches-minces-rolex-ch"
+        ],
+        "de": [
+          "technicien-de-laboratoire-r-d-h-f-couches-minces-rolex-ch"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-de-laboratoire-r-d-h-f-couches-minces-rolex-ch"
+      ]
     },
     {
       "id": "rolex-8b85b4e2eed0",

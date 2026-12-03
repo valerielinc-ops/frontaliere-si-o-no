@@ -8650,11 +8650,11 @@
     },
     {
       "id": "eth-zurich-831e80792cf2",
-      "slug": "postdoctoral-researcher-dace-ai4s-eth-zurich-ch",
+      "slug": "ricercatore-post-dottorato-dace-ai4s-eth-zurich-singapore",
       "slugByLocale": {
         "en": "postdoctoral-researcher-dace-ai4s-eth-zurich-ch",
-        "it": "postdoctoral-researcher-dace-ai4s-eth-zurich-ch",
-        "de": "postdoctoral-researcher-dace-ai4s-eth-zurich-ch",
+        "it": "ricercatore-post-dottorato-dace-ai4s-eth-zurich-singapore",
+        "de": "postdoktorand-dace-ai4s-eth-zurich-singapore",
         "fr": "postdoctoral-researcher-dace-ai4s-eth-zurich-ch"
       },
       "company": "ETH Zürich",
@@ -8715,16 +8715,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:24.129Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:24.129Z"
+      "firstSeenAt": "2026-12-02T15:32:24.129Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-researcher-dace-ai4s-eth-zurich-ch"
+        ],
+        "de": [
+          "postdoctoral-researcher-dace-ai4s-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-researcher-dace-ai4s-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-cbe7f8e2a64a",
-      "slug": "doctoral-fellowship-in-landscape-and-urban-studies-eth-zurich-ch",
+      "slug": "dottorato-in-paesaggio-e-studi-urbani-eth-zurich-zurich",
       "slugByLocale": {
         "en": "doctoral-fellowship-in-landscape-and-urban-studies-eth-zurich-ch",
-        "it": "doctoral-fellowship-in-landscape-and-urban-studies-eth-zurich-ch",
-        "de": "doctoral-fellowship-in-landscape-and-urban-studies-eth-zurich-ch",
-        "fr": "doctoral-fellowship-in-landscape-and-urban-studies-eth-zurich-ch"
+        "it": "dottorato-in-paesaggio-e-studi-urbani-eth-zurich-zurich",
+        "de": "promotionsstipendium-in-landschafts-und-urban-studies-eth-zurich-zurich",
+        "fr": "bourse-de-doctorat-en-etudes-paysageres-et-urbaines-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -8786,16 +8797,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:23.601Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:23.601Z"
+      "firstSeenAt": "2026-12-02T15:32:23.601Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-fellowship-in-landscape-and-urban-studies-eth-zurich-ch"
+        ],
+        "de": [
+          "doctoral-fellowship-in-landscape-and-urban-studies-eth-zurich-ch"
+        ],
+        "fr": [
+          "doctoral-fellowship-in-landscape-and-urban-studies-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-fellowship-in-landscape-and-urban-studies-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-3d4cc8bed241",
-      "slug": "senior-procurement-transformation-manager-m-w-d-eth-zurich-ch",
+      "slug": "responsabile-senior-della-trasformazione-degli-approvvigionamenti-m-f-d-eth-zurich-zurich",
       "slugByLocale": {
         "de": "senior-procurement-transformation-manager-m-w-d-eth-zurich-ch",
-        "it": "senior-procurement-transformation-manager-m-w-d-eth-zurich-ch",
+        "it": "responsabile-senior-della-trasformazione-degli-approvvigionamenti-m-f-d-eth-zurich-zurich",
         "en": "senior-procurement-transformation-manager-m-w-d-eth-zurich-ch",
-        "fr": "senior-procurement-transformation-manager-m-w-d-eth-zurich-ch"
+        "fr": "gestionnaire-principal-de-la-transformation-des-achats-h-f-d-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -8858,7 +8883,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:23.114Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:23.114Z"
+      "firstSeenAt": "2026-12-02T15:32:23.114Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-procurement-transformation-manager-m-w-d-eth-zurich-ch"
+        ],
+        "fr": [
+          "senior-procurement-transformation-manager-m-w-d-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-procurement-transformation-manager-m-w-d-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-fcfb1949c24a",
@@ -8866,8 +8902,8 @@
       "slugByLocale": {
         "en": "postdoc-fellow-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation",
         "it": "postdoc-fellow-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation",
-        "de": "postdoc-fellow-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation",
-        "fr": "postdoc-fellow-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation"
+        "de": "postdoc-fellow-in-recht-technologie-und-digitalen-markten-ip-privatsphare-kartellrecht-ki-regulierung-eth-zurich-zurich",
+        "fr": "postdoc-fellow-dans-le-droit-la-technologie-et-les-marches-numeriques-ip-vie-privee-antitrust-reglementation-ai-eth"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -8929,16 +8965,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:22.626Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:22.626Z"
+      "firstSeenAt": "2026-12-02T15:32:22.626Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "postdoc-fellow-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation"
+        ],
+        "fr": [
+          "postdoc-fellow-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation"
+        ]
+      },
+      "previousSlugs": [
+        "postdoc-fellow-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation"
+      ]
     },
     {
       "id": "eth-zurich-44c1bcef86f8",
-      "slug": "administrative-assistenz-am-quantum-device-lab-m-w-d-eth-zurich-ch",
+      "slug": "assistenza-amministrativa-presso-il-quantum-device-lab-m-f-d-eth-zurich-zurich",
       "slugByLocale": {
         "de": "administrative-assistenz-am-quantum-device-lab-m-w-d-eth-zurich-ch",
-        "it": "administrative-assistenz-am-quantum-device-lab-m-w-d-eth-zurich-ch",
+        "it": "assistenza-amministrativa-presso-il-quantum-device-lab-m-f-d-eth-zurich-zurich",
         "en": "administrative-assistenz-am-quantum-device-lab-m-w-d-eth-zurich-ch",
-        "fr": "administrative-assistenz-am-quantum-device-lab-m-w-d-eth-zurich-ch"
+        "fr": "assistance-administrative-au-laboratoire-quantique-h-f-d-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9000,16 +9047,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:22.144Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:22.144Z"
+      "firstSeenAt": "2026-12-02T15:32:22.144Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "administrative-assistenz-am-quantum-device-lab-m-w-d-eth-zurich-ch"
+        ],
+        "fr": [
+          "administrative-assistenz-am-quantum-device-lab-m-w-d-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "administrative-assistenz-am-quantum-device-lab-m-w-d-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-cf686a570d96",
-      "slug": "doctoral-position-in-nccr-genesis-on-the-rise-of-molecular-complexity-at-the-origin-of",
+      "slug": "posizione-di-dottorato-in-nccr-genesis-sull-ascesa-della-complessita-molecolare-all-origine-della-vita-eth-zurich-zurich",
       "slugByLocale": {
         "en": "doctoral-position-in-nccr-genesis-on-the-rise-of-molecular-complexity-at-the-origin-of",
-        "it": "doctoral-position-in-nccr-genesis-on-the-rise-of-molecular-complexity-at-the-origin-of",
-        "de": "doctoral-position-in-nccr-genesis-on-the-rise-of-molecular-complexity-at-the-origin-of",
-        "fr": "doctoral-position-in-nccr-genesis-on-the-rise-of-molecular-complexity-at-the-origin-of"
+        "it": "posizione-di-dottorato-in-nccr-genesis-sull-ascesa-della-complessita-molecolare-all-origine-della-vita-eth-zurich-zurich",
+        "de": "promotionsposition-im-nfs-genesis-uber-den-aufstieg-der-molekularen-komplexitat-am-ursprung-des-lebens-eth-zurich-zurich",
+        "fr": "position-au-doctorat-dans-la-genese-du-ccnr-sur-la-montee-de-la-complexite-moleculaire-a-l-origine-de-la-vie-eth-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9071,16 +9129,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:21.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:21.665Z"
+      "firstSeenAt": "2026-12-02T15:32:21.665Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-in-nccr-genesis-on-the-rise-of-molecular-complexity-at-the-origin-of"
+        ],
+        "de": [
+          "doctoral-position-in-nccr-genesis-on-the-rise-of-molecular-complexity-at-the-origin-of"
+        ],
+        "fr": [
+          "doctoral-position-in-nccr-genesis-on-the-rise-of-molecular-complexity-at-the-origin-of"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-in-nccr-genesis-on-the-rise-of-molecular-complexity-at-the-origin-of"
+      ]
     },
     {
       "id": "eth-zurich-34ea96413f29",
-      "slug": "studentische-hilfsassistenz-im-laborbetrieb-eth-zurich-ch",
+      "slug": "assistente-studente-nelle-operazioni-di-laboratorio-eth-zurich-zurich",
       "slugByLocale": {
         "de": "studentische-hilfsassistenz-im-laborbetrieb-eth-zurich-ch",
-        "it": "studentische-hilfsassistenz-im-laborbetrieb-eth-zurich-ch",
-        "en": "studentische-hilfsassistenz-im-laborbetrieb-eth-zurich-ch",
-        "fr": "studentische-hilfsassistenz-im-laborbetrieb-eth-zurich-ch"
+        "it": "assistente-studente-nelle-operazioni-di-laboratorio-eth-zurich-zurich",
+        "en": "student-assistant-in-laboratory-operations-eth-zurich-zurich",
+        "fr": "assistant-etudiant-dans-les-operations-de-laboratoire-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9142,7 +9214,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:21.185Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:21.185Z"
+      "firstSeenAt": "2026-12-02T15:32:21.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "studentische-hilfsassistenz-im-laborbetrieb-eth-zurich-ch"
+        ],
+        "en": [
+          "studentische-hilfsassistenz-im-laborbetrieb-eth-zurich-ch"
+        ],
+        "fr": [
+          "studentische-hilfsassistenz-im-laborbetrieb-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "studentische-hilfsassistenz-im-laborbetrieb-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-c98b600dd980",
@@ -9217,12 +9303,12 @@
     },
     {
       "id": "eth-zurich-fd455da0cf06",
-      "slug": "postdoctoral-position-in-modeling-the-circular-economy-eth-zurich-ch",
+      "slug": "posizione-post-dottorale-nella-modellazione-dell-economia-circolare-eth-zurich-zurich",
       "slugByLocale": {
         "en": "postdoctoral-position-in-modeling-the-circular-economy-eth-zurich-ch",
-        "it": "postdoctoral-position-in-modeling-the-circular-economy-eth-zurich-ch",
-        "de": "postdoctoral-position-in-modeling-the-circular-economy-eth-zurich-ch",
-        "fr": "postdoctoral-position-in-modeling-the-circular-economy-eth-zurich-ch"
+        "it": "posizione-post-dottorale-nella-modellazione-dell-economia-circolare-eth-zurich-zurich",
+        "de": "postdoc-stelle-in-modellierung-der-kreislaufwirtschaft-eth-zurich-zurich",
+        "fr": "poste-postdoctoral-dans-la-modelisation-de-l-economie-circulaire-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9284,7 +9370,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:20.226Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:20.226Z"
+      "firstSeenAt": "2026-12-02T15:32:20.226Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-in-modeling-the-circular-economy-eth-zurich-ch"
+        ],
+        "de": [
+          "postdoctoral-position-in-modeling-the-circular-economy-eth-zurich-ch"
+        ],
+        "fr": [
+          "postdoctoral-position-in-modeling-the-circular-economy-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-in-modeling-the-circular-economy-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-5ae3e4834492",
@@ -9359,12 +9459,12 @@
     },
     {
       "id": "eth-zurich-0c3e450814cc",
-      "slug": "doctoral-position-mechanics-of-crypt-morphogenesis-and-nuclear-mechanics-in-intestinal",
+      "slug": "posizione-dottorale-meccanica-della-morfogenesi-della-cripta-e-meccanica-nucleare-in-organoidi-intestinali-eth-zurich",
       "slugByLocale": {
         "en": "doctoral-position-mechanics-of-crypt-morphogenesis-and-nuclear-mechanics-in-intestinal",
-        "it": "doctoral-position-mechanics-of-crypt-morphogenesis-and-nuclear-mechanics-in-intestinal",
-        "de": "doctoral-position-mechanics-of-crypt-morphogenesis-and-nuclear-mechanics-in-intestinal",
-        "fr": "doctoral-position-mechanics-of-crypt-morphogenesis-and-nuclear-mechanics-in-intestinal"
+        "it": "posizione-dottorale-meccanica-della-morfogenesi-della-cripta-e-meccanica-nucleare-in-organoidi-intestinali-eth-zurich",
+        "de": "promotionsposition-mechanik-der-kryptomorphogenese-und-kernmechanik-in-darmorganoiden-eth-zurich-basel",
+        "fr": "position-au-doctorat-mecanique-de-la-morphogenese-de-la-crypte-et-de-la-mecanique-nucleaire-dans-les-organoides"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9426,16 +9526,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:19.272Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:19.272Z"
+      "firstSeenAt": "2026-12-02T15:32:19.272Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-mechanics-of-crypt-morphogenesis-and-nuclear-mechanics-in-intestinal"
+        ],
+        "de": [
+          "doctoral-position-mechanics-of-crypt-morphogenesis-and-nuclear-mechanics-in-intestinal"
+        ],
+        "fr": [
+          "doctoral-position-mechanics-of-crypt-morphogenesis-and-nuclear-mechanics-in-intestinal"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-mechanics-of-crypt-morphogenesis-and-nuclear-mechanics-in-intestinal"
+      ]
     },
     {
       "id": "eth-zurich-de0a75b91909",
-      "slug": "doctoral-position-continuous-evolution-and-predictive-modeling-of-bridge-recombinases-eth",
+      "slug": "posizione-dottorale-evoluzione-continua-e-modellazione-predittiva-delle-ricombinazioni-del-ponte-eth-zurich-basel",
       "slugByLocale": {
         "en": "doctoral-position-continuous-evolution-and-predictive-modeling-of-bridge-recombinases-eth",
-        "it": "doctoral-position-continuous-evolution-and-predictive-modeling-of-bridge-recombinases-eth",
-        "de": "doctoral-position-continuous-evolution-and-predictive-modeling-of-bridge-recombinases-eth",
-        "fr": "doctoral-position-continuous-evolution-and-predictive-modeling-of-bridge-recombinases-eth"
+        "it": "posizione-dottorale-evoluzione-continua-e-modellazione-predittiva-delle-ricombinazioni-del-ponte-eth-zurich-basel",
+        "de": "promotion-kontinuierliche-evolution-und-pradiktive-modellierung-von-bruckenrekombinasen-eth-zurich-basel",
+        "fr": "position-au-doctorat-evolution-continue-et-modelisation-predictive-des-recombinases-de-pont-eth-zurich-basel"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9497,16 +9611,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:18.787Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:18.787Z"
+      "firstSeenAt": "2026-12-02T15:32:18.787Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-continuous-evolution-and-predictive-modeling-of-bridge-recombinases-eth"
+        ],
+        "de": [
+          "doctoral-position-continuous-evolution-and-predictive-modeling-of-bridge-recombinases-eth"
+        ],
+        "fr": [
+          "doctoral-position-continuous-evolution-and-predictive-modeling-of-bridge-recombinases-eth"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-continuous-evolution-and-predictive-modeling-of-bridge-recombinases-eth"
+      ]
     },
     {
       "id": "eth-zurich-d00b742ce7e4",
-      "slug": "doctoral-position-small-molecules-against-intracellular-protein-interactions-eth-zurich-ch",
+      "slug": "posizione-dottorale-piccole-molecole-contro-le-interazioni-proteiche-intracellulari-eth-zurich-basel",
       "slugByLocale": {
         "en": "doctoral-position-small-molecules-against-intracellular-protein-interactions-eth-zurich-ch",
-        "it": "doctoral-position-small-molecules-against-intracellular-protein-interactions-eth-zurich-ch",
-        "de": "doctoral-position-small-molecules-against-intracellular-protein-interactions-eth-zurich-ch",
-        "fr": "doctoral-position-small-molecules-against-intracellular-protein-interactions-eth-zurich-ch"
+        "it": "posizione-dottorale-piccole-molecole-contro-le-interazioni-proteiche-intracellulari-eth-zurich-basel",
+        "de": "doktoratsstelle-kleine-molekule-gegen-intrazellulare-protein-interaktionen-eth-zurich-basel",
+        "fr": "position-au-doctorat-petites-molecules-contre-les-interactions-proteiniques-intracellulaires-eth-zurich-basel"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9568,16 +9696,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:18.309Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:18.309Z"
+      "firstSeenAt": "2026-12-02T15:32:18.309Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-small-molecules-against-intracellular-protein-interactions-eth-zurich-ch"
+        ],
+        "de": [
+          "doctoral-position-small-molecules-against-intracellular-protein-interactions-eth-zurich-ch"
+        ],
+        "fr": [
+          "doctoral-position-small-molecules-against-intracellular-protein-interactions-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-small-molecules-against-intracellular-protein-interactions-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-bddb4338d63c",
-      "slug": "postdoctoral-position-engineering-homeostatic-control-of-human-hematopoietic-stem-cells",
+      "slug": "posizione-post-dottorale-ingegneria-controllo-omeostatico-delle-cellule-staminali-ematopoietiche-umane-eth-zurich-basel",
       "slugByLocale": {
         "en": "postdoctoral-position-engineering-homeostatic-control-of-human-hematopoietic-stem-cells",
-        "it": "postdoctoral-position-engineering-homeostatic-control-of-human-hematopoietic-stem-cells",
-        "de": "postdoctoral-position-engineering-homeostatic-control-of-human-hematopoietic-stem-cells",
-        "fr": "postdoctoral-position-engineering-homeostatic-control-of-human-hematopoietic-stem-cells"
+        "it": "posizione-post-dottorale-ingegneria-controllo-omeostatico-delle-cellule-staminali-ematopoietiche-umane-eth-zurich-basel",
+        "de": "postdoc-stelle-engineering-homoostatische-kontrolle-der-menschlichen-hamatopoetischen-stammzellen-eth-zurich-basel",
+        "fr": "poste-postdoctoral-ingenierie-controle-homeostatique-des-cellules-souches-hematopoietiques-humaines-eth-zurich-basel"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9639,16 +9781,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:17.832Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:17.832Z"
+      "firstSeenAt": "2026-12-02T15:32:17.832Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-engineering-homeostatic-control-of-human-hematopoietic-stem-cells"
+        ],
+        "de": [
+          "postdoctoral-position-engineering-homeostatic-control-of-human-hematopoietic-stem-cells"
+        ],
+        "fr": [
+          "postdoctoral-position-engineering-homeostatic-control-of-human-hematopoietic-stem-cells"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-engineering-homeostatic-control-of-human-hematopoietic-stem-cells"
+      ]
     },
     {
       "id": "eth-zurich-1c4cc84dda37",
-      "slug": "doctoral-position-methods-for-inferring-dynamics-on-cell-lineages-eth-zurich-ch",
+      "slug": "posizione-dottorale-metodi-per-inferire-dinamiche-sui-lineages-cellulari-eth-zurich-basel",
       "slugByLocale": {
         "en": "doctoral-position-methods-for-inferring-dynamics-on-cell-lineages-eth-zurich-ch",
-        "it": "doctoral-position-methods-for-inferring-dynamics-on-cell-lineages-eth-zurich-ch",
-        "de": "doctoral-position-methods-for-inferring-dynamics-on-cell-lineages-eth-zurich-ch",
-        "fr": "doctoral-position-methods-for-inferring-dynamics-on-cell-lineages-eth-zurich-ch"
+        "it": "posizione-dottorale-metodi-per-inferire-dinamiche-sui-lineages-cellulari-eth-zurich-basel",
+        "de": "promotionsposition-methoden-zur-ableitung-von-dynamiken-auf-zelllinien-eth-zurich-basel",
+        "fr": "position-au-doctorat-methodes-pour-inferer-la-dynamique-sur-les-lignees-cellulaires-eth-zurich-basel"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9710,16 +9866,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:17.352Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:17.352Z"
+      "firstSeenAt": "2026-12-02T15:32:17.352Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-methods-for-inferring-dynamics-on-cell-lineages-eth-zurich-ch"
+        ],
+        "de": [
+          "doctoral-position-methods-for-inferring-dynamics-on-cell-lineages-eth-zurich-ch"
+        ],
+        "fr": [
+          "doctoral-position-methods-for-inferring-dynamics-on-cell-lineages-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-methods-for-inferring-dynamics-on-cell-lineages-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-1d24f4bca994",
-      "slug": "doctoral-position-microphysiological-human-bone-marrow-platform-for-target-validation-and",
+      "slug": "posizione-dottorale-piattaforma-microfisiologica-del-marrow-umano-per-la-convalida-e-la-valutazione-della-sicurezza-dei",
       "slugByLocale": {
         "en": "doctoral-position-microphysiological-human-bone-marrow-platform-for-target-validation-and",
-        "it": "doctoral-position-microphysiological-human-bone-marrow-platform-for-target-validation-and",
-        "de": "doctoral-position-microphysiological-human-bone-marrow-platform-for-target-validation-and",
-        "fr": "doctoral-position-microphysiological-human-bone-marrow-platform-for-target-validation-and"
+        "it": "posizione-dottorale-piattaforma-microfisiologica-del-marrow-umano-per-la-convalida-e-la-valutazione-della-sicurezza-dei",
+        "de": "doktoratsposition-mikrophysiologische-plattform-fur-menschliches-knochenmark-fur-zielvalidierung-und",
+        "fr": "fonction-de-doctorat-plateforme-microphysiologique-de-la-moelle-osseuse-humaine-pour-la-validation-des-objectifs-et-l"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9781,16 +9951,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:16.872Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:16.872Z"
+      "firstSeenAt": "2026-12-02T15:32:16.872Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-microphysiological-human-bone-marrow-platform-for-target-validation-and"
+        ],
+        "de": [
+          "doctoral-position-microphysiological-human-bone-marrow-platform-for-target-validation-and"
+        ],
+        "fr": [
+          "doctoral-position-microphysiological-human-bone-marrow-platform-for-target-validation-and"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-microphysiological-human-bone-marrow-platform-for-target-validation-and"
+      ]
     },
     {
       "id": "eth-zurich-5bffbd76315a",
-      "slug": "postdoctoral-position-transcriptformer-2-a-generative-virtual-cell-to-reconstruct-the",
+      "slug": "posizione-post-dottorale-transcriptformer-2-una-cella-virtuale-generativa-per-ricostruire-l-evoluzione-dei-tipi-di",
       "slugByLocale": {
         "en": "postdoctoral-position-transcriptformer-2-a-generative-virtual-cell-to-reconstruct-the",
-        "it": "postdoctoral-position-transcriptformer-2-a-generative-virtual-cell-to-reconstruct-the",
-        "de": "postdoctoral-position-transcriptformer-2-a-generative-virtual-cell-to-reconstruct-the",
-        "fr": "postdoctoral-position-transcriptformer-2-a-generative-virtual-cell-to-reconstruct-the"
+        "it": "posizione-post-dottorale-transcriptformer-2-una-cella-virtuale-generativa-per-ricostruire-l-evoluzione-dei-tipi-di",
+        "de": "postdoc-stelle-transcriptformer-2-eine-generative-virtuelle-zelle-zur-rekonstruktion-der-evolution-von-zelltypen-uber",
+        "fr": "position-postdoctorale-transcriptionformer-2-une-cellule-virtuelle-generatrice-pour-reconstruire-l-evolution-des-types"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9852,16 +10036,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:16.392Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:16.392Z"
+      "firstSeenAt": "2026-12-02T15:32:16.392Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-transcriptformer-2-a-generative-virtual-cell-to-reconstruct-the"
+        ],
+        "de": [
+          "postdoctoral-position-transcriptformer-2-a-generative-virtual-cell-to-reconstruct-the"
+        ],
+        "fr": [
+          "postdoctoral-position-transcriptformer-2-a-generative-virtual-cell-to-reconstruct-the"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-transcriptformer-2-a-generative-virtual-cell-to-reconstruct-the"
+      ]
     },
     {
       "id": "eth-zurich-83425c98edb5",
-      "slug": "postdoctoral-position-predicting-gene-combinations-that-reverse-autism-associated-cell",
+      "slug": "posizione-post-dottorale-predivisione-delle-combinazioni-di-geni-che-invertono-gli-stati-cellulari-associati-all-autismo",
       "slugByLocale": {
         "en": "postdoctoral-position-predicting-gene-combinations-that-reverse-autism-associated-cell",
-        "it": "postdoctoral-position-predicting-gene-combinations-that-reverse-autism-associated-cell",
-        "de": "postdoctoral-position-predicting-gene-combinations-that-reverse-autism-associated-cell",
-        "fr": "postdoctoral-position-predicting-gene-combinations-that-reverse-autism-associated-cell"
+        "it": "posizione-post-dottorale-predivisione-delle-combinazioni-di-geni-che-invertono-gli-stati-cellulari-associati-all-autismo",
+        "de": "postdoc-position-vorhersage-von-genkombinationen-die-autismus-assoziierte-zellzustande-umkehren-eth-zurich-basel",
+        "fr": "position-postdoctorale-prevoir-des-combinaisons-de-genes-qui-inversent-les-etats-cellulaires-associes-a-l-autisme-eth"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9923,16 +10121,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:15.913Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:15.913Z"
+      "firstSeenAt": "2026-12-02T15:32:15.913Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-predicting-gene-combinations-that-reverse-autism-associated-cell"
+        ],
+        "de": [
+          "postdoctoral-position-predicting-gene-combinations-that-reverse-autism-associated-cell"
+        ],
+        "fr": [
+          "postdoctoral-position-predicting-gene-combinations-that-reverse-autism-associated-cell"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-predicting-gene-combinations-that-reverse-autism-associated-cell"
+      ]
     },
     {
       "id": "eth-zurich-c09bdcba9444",
-      "slug": "doctoral-position-combinatorial-perturbations-for-understanding-and-treating-ndds-eth",
+      "slug": "posizione-di-dottorato-perturbazioni-combinatoriali-per-la-comprensione-e-il-trattamento-dei-ndd-eth-zurich-basel",
       "slugByLocale": {
         "en": "doctoral-position-combinatorial-perturbations-for-understanding-and-treating-ndds-eth",
-        "it": "doctoral-position-combinatorial-perturbations-for-understanding-and-treating-ndds-eth",
-        "de": "doctoral-position-combinatorial-perturbations-for-understanding-and-treating-ndds-eth",
-        "fr": "doctoral-position-combinatorial-perturbations-for-understanding-and-treating-ndds-eth"
+        "it": "posizione-di-dottorato-perturbazioni-combinatoriali-per-la-comprensione-e-il-trattamento-dei-ndd-eth-zurich-basel",
+        "de": "doktorandenposition-kombinatorische-storungen-zum-verstandnis-und-zur-behandlung-von-ndds-eth-zurich-basel",
+        "fr": "fonction-au-doctorat-perturbations-combinatoires-pour-comprendre-et-traiter-les-tnd-eth-zurich-basel"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -9994,16 +10206,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:15.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:15.434Z"
+      "firstSeenAt": "2026-12-02T15:32:15.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-combinatorial-perturbations-for-understanding-and-treating-ndds-eth"
+        ],
+        "de": [
+          "doctoral-position-combinatorial-perturbations-for-understanding-and-treating-ndds-eth"
+        ],
+        "fr": [
+          "doctoral-position-combinatorial-perturbations-for-understanding-and-treating-ndds-eth"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-combinatorial-perturbations-for-understanding-and-treating-ndds-eth"
+      ]
     },
     {
       "id": "eth-zurich-25f521702a73",
-      "slug": "doctoral-position-a-multi-omic-single-cell-atlas-of-early-animal-evolution-tracing-the",
+      "slug": "posizione-dottorale-atlanti-monocellulari-multi-omici-dell-evoluzione-animale-precoce-tracciare-l-origine-dei-tipi-di",
       "slugByLocale": {
         "en": "doctoral-position-a-multi-omic-single-cell-atlas-of-early-animal-evolution-tracing-the",
-        "it": "doctoral-position-a-multi-omic-single-cell-atlas-of-early-animal-evolution-tracing-the",
-        "de": "doctoral-position-a-multi-omic-single-cell-atlas-of-early-animal-evolution-tracing-the",
-        "fr": "doctoral-position-a-multi-omic-single-cell-atlas-of-early-animal-evolution-tracing-the"
+        "it": "posizione-dottorale-atlanti-monocellulari-multi-omici-dell-evoluzione-animale-precoce-tracciare-l-origine-dei-tipi-di",
+        "de": "doktorat-ein-multi-omic-einzelzellatlas-der-fruhen-tierentwicklung-die-herkunft-von-tierzelltypen-und-ihre-genregulation",
+        "fr": "position-au-doctorat-atlas-monocellulaire-multi-omique-de-l-evolution-animale-precoce-identification-de-l-origine-des"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10065,16 +10291,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:14.950Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:14.950Z"
+      "firstSeenAt": "2026-12-02T15:32:14.950Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-a-multi-omic-single-cell-atlas-of-early-animal-evolution-tracing-the"
+        ],
+        "de": [
+          "doctoral-position-a-multi-omic-single-cell-atlas-of-early-animal-evolution-tracing-the"
+        ],
+        "fr": [
+          "doctoral-position-a-multi-omic-single-cell-atlas-of-early-animal-evolution-tracing-the"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-a-multi-omic-single-cell-atlas-of-early-animal-evolution-tracing-the"
+      ]
     },
     {
       "id": "eth-zurich-fcf3c7a9ea19",
-      "slug": "doctoral-position-ai-guided-design-and-engineering-of-gene-editors-eth-zurich-ch",
+      "slug": "posizione-di-dottorato-progettazione-e-ingegneria-guidata-dall-ia-degli-editor-di-geni-eth-zurich-basel",
       "slugByLocale": {
         "en": "doctoral-position-ai-guided-design-and-engineering-of-gene-editors-eth-zurich-ch",
-        "it": "doctoral-position-ai-guided-design-and-engineering-of-gene-editors-eth-zurich-ch",
-        "de": "doctoral-position-ai-guided-design-and-engineering-of-gene-editors-eth-zurich-ch",
-        "fr": "doctoral-position-ai-guided-design-and-engineering-of-gene-editors-eth-zurich-ch"
+        "it": "posizione-di-dottorato-progettazione-e-ingegneria-guidata-dall-ia-degli-editor-di-geni-eth-zurich-basel",
+        "de": "doktorandenposition-ai-gefuhrtes-design-und-engineering-von-gen-editoren-eth-zurich-basel",
+        "fr": "fonction-de-doctorat-conception-et-ingenierie-guidees-par-l-ia-des-editeurs-de-genes-eth-zurich-basel"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10136,16 +10376,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:14.473Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:14.473Z"
+      "firstSeenAt": "2026-12-02T15:32:14.473Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-ai-guided-design-and-engineering-of-gene-editors-eth-zurich-ch"
+        ],
+        "de": [
+          "doctoral-position-ai-guided-design-and-engineering-of-gene-editors-eth-zurich-ch"
+        ],
+        "fr": [
+          "doctoral-position-ai-guided-design-and-engineering-of-gene-editors-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-ai-guided-design-and-engineering-of-gene-editors-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-cd48cfd6ba7c",
-      "slug": "postdoctoral-position-wastewater-based-pathogen-phylogenetics-eth-zurich-ch",
+      "slug": "posizione-post-dottorale-filogenetica-patogena-basata-sulle-acque-reflue-eth-zurich-basel",
       "slugByLocale": {
         "en": "postdoctoral-position-wastewater-based-pathogen-phylogenetics-eth-zurich-ch",
-        "it": "postdoctoral-position-wastewater-based-pathogen-phylogenetics-eth-zurich-ch",
-        "de": "postdoctoral-position-wastewater-based-pathogen-phylogenetics-eth-zurich-ch",
-        "fr": "postdoctoral-position-wastewater-based-pathogen-phylogenetics-eth-zurich-ch"
+        "it": "posizione-post-dottorale-filogenetica-patogena-basata-sulle-acque-reflue-eth-zurich-basel",
+        "de": "postdoc-stelle-abwasserbasierte-pathogenphylogenetik-eth-zurich-basel",
+        "fr": "position-postdoctorale-phylogenetique-des-agents-pathogenes-a-base-d-eaux-usees-eth-zurich-basel"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10207,16 +10461,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:13.990Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:13.990Z"
+      "firstSeenAt": "2026-12-02T15:32:13.990Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-wastewater-based-pathogen-phylogenetics-eth-zurich-ch"
+        ],
+        "de": [
+          "postdoctoral-position-wastewater-based-pathogen-phylogenetics-eth-zurich-ch"
+        ],
+        "fr": [
+          "postdoctoral-position-wastewater-based-pathogen-phylogenetics-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-wastewater-based-pathogen-phylogenetics-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-36bd7b58fead",
-      "slug": "doctoral-position-learning-the-regulatory-logic-of-nervous-system-regeneration-using-cross",
+      "slug": "posizione-di-dottorato-imparare-la-logica-di-regolazione-della-rigenerazione-del-sistema-nervoso-utilizzando-il",
       "slugByLocale": {
         "en": "doctoral-position-learning-the-regulatory-logic-of-nervous-system-regeneration-using-cross",
-        "it": "doctoral-position-learning-the-regulatory-logic-of-nervous-system-regeneration-using-cross",
-        "de": "doctoral-position-learning-the-regulatory-logic-of-nervous-system-regeneration-using-cross",
-        "fr": "doctoral-position-learning-the-regulatory-logic-of-nervous-system-regeneration-using-cross"
+        "it": "posizione-di-dottorato-imparare-la-logica-di-regolazione-della-rigenerazione-del-sistema-nervoso-utilizzando-il",
+        "de": "doktorandenposition-erlernen-der-regulatorischen-logik-der-regeneration-des-nervensystems-mithilfe-von",
+        "fr": "position-au-doctorat-apprentissage-de-la-logique-reglementaire-de-la-regeneration-du-systeme-nerveux-a-l-aide-de"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10278,16 +10546,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:13.510Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:13.510Z"
+      "firstSeenAt": "2026-12-02T15:32:13.510Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-learning-the-regulatory-logic-of-nervous-system-regeneration-using-cross"
+        ],
+        "de": [
+          "doctoral-position-learning-the-regulatory-logic-of-nervous-system-regeneration-using-cross"
+        ],
+        "fr": [
+          "doctoral-position-learning-the-regulatory-logic-of-nervous-system-regeneration-using-cross"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-learning-the-regulatory-logic-of-nervous-system-regeneration-using-cross"
+      ]
     },
     {
       "id": "eth-zurich-a3e2018b2052",
-      "slug": "postdoctoral-position-estimating-understanding-and-forecasting-pathogen-dynamics-using",
+      "slug": "posizione-post-dottorale-stima-comprensione-e-previsione-di-dinamiche-patogene-utilizzando-acque-reflue-eth-zurich-basel",
       "slugByLocale": {
         "en": "postdoctoral-position-estimating-understanding-and-forecasting-pathogen-dynamics-using",
-        "it": "postdoctoral-position-estimating-understanding-and-forecasting-pathogen-dynamics-using",
-        "de": "postdoctoral-position-estimating-understanding-and-forecasting-pathogen-dynamics-using",
-        "fr": "postdoctoral-position-estimating-understanding-and-forecasting-pathogen-dynamics-using"
+        "it": "posizione-post-dottorale-stima-comprensione-e-previsione-di-dinamiche-patogene-utilizzando-acque-reflue-eth-zurich-basel",
+        "de": "postdoc-position-schatzung-verstandnis-und-vorhersage-der-pathogendynamik-unter-verwendung-von-abwasser-eth-zurich-basel",
+        "fr": "position-postdoctorale-estimation-comprehension-et-prevision-de-la-dynamique-des-agents-pathogenes-a-l-aide-des-eaux"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10349,16 +10631,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:13.033Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:13.033Z"
+      "firstSeenAt": "2026-12-02T15:32:13.033Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-estimating-understanding-and-forecasting-pathogen-dynamics-using"
+        ],
+        "de": [
+          "postdoctoral-position-estimating-understanding-and-forecasting-pathogen-dynamics-using"
+        ],
+        "fr": [
+          "postdoctoral-position-estimating-understanding-and-forecasting-pathogen-dynamics-using"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-estimating-understanding-and-forecasting-pathogen-dynamics-using"
+      ]
     },
     {
       "id": "eth-zurich-94a82206c538",
-      "slug": "postdoctoral-position-ai-agents-for-biomedical-research-orchestration-and-discovery-eth",
+      "slug": "posizione-postdottorato-ai-agents-per-l-orchestrazione-e-la-scoperta-della-ricerca-biomedica-eth-zurich-basel",
       "slugByLocale": {
         "en": "postdoctoral-position-ai-agents-for-biomedical-research-orchestration-and-discovery-eth",
-        "it": "postdoctoral-position-ai-agents-for-biomedical-research-orchestration-and-discovery-eth",
-        "de": "postdoctoral-position-ai-agents-for-biomedical-research-orchestration-and-discovery-eth",
-        "fr": "postdoctoral-position-ai-agents-for-biomedical-research-orchestration-and-discovery-eth"
+        "it": "posizione-postdottorato-ai-agents-per-l-orchestrazione-e-la-scoperta-della-ricerca-biomedica-eth-zurich-basel",
+        "de": "postdoktorandenposition-ki-agenten-fur-biomedizinische-forschungsorchestrierung-und-entdeckung-eth-zurich-basel",
+        "fr": "poste-postdoctoral-agents-d-ia-pour-l-orchestration-et-la-decouverte-de-la-recherche-biomedicale-eth-zurich-basel"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10421,16 +10717,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:12.555Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:12.555Z"
+      "firstSeenAt": "2026-12-02T15:32:12.555Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-ai-agents-for-biomedical-research-orchestration-and-discovery-eth"
+        ],
+        "de": [
+          "postdoctoral-position-ai-agents-for-biomedical-research-orchestration-and-discovery-eth"
+        ],
+        "fr": [
+          "postdoctoral-position-ai-agents-for-biomedical-research-orchestration-and-discovery-eth"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-ai-agents-for-biomedical-research-orchestration-and-discovery-eth"
+      ]
     },
     {
       "id": "eth-zurich-bc18960a5dc9",
-      "slug": "doctoral-position-ai-guided-treatment-of-evolving-tumors-eth-zurich-ch",
+      "slug": "posizione-dottorale-trattamento-ai-guidato-di-tumori-in-evoluzione-eth-zurich-basel",
       "slugByLocale": {
         "en": "doctoral-position-ai-guided-treatment-of-evolving-tumors-eth-zurich-ch",
-        "it": "doctoral-position-ai-guided-treatment-of-evolving-tumors-eth-zurich-ch",
-        "de": "doctoral-position-ai-guided-treatment-of-evolving-tumors-eth-zurich-ch",
-        "fr": "doctoral-position-ai-guided-treatment-of-evolving-tumors-eth-zurich-ch"
+        "it": "posizione-dottorale-trattamento-ai-guidato-di-tumori-in-evoluzione-eth-zurich-basel",
+        "de": "doktorat-ai-gefuhrte-behandlung-von-sich-entwickelnden-tumoren-eth-zurich-basel",
+        "fr": "position-au-doctorat-traitement-guide-par-l-ia-des-tumeurs-en-evolution-eth-zurich-basel"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10492,16 +10802,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:12.077Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:12.077Z"
+      "firstSeenAt": "2026-12-02T15:32:12.077Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-ai-guided-treatment-of-evolving-tumors-eth-zurich-ch"
+        ],
+        "de": [
+          "doctoral-position-ai-guided-treatment-of-evolving-tumors-eth-zurich-ch"
+        ],
+        "fr": [
+          "doctoral-position-ai-guided-treatment-of-evolving-tumors-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-ai-guided-treatment-of-evolving-tumors-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-d9fee2cd3aa9",
-      "slug": "postdoctoral-position-linking-proteotype-to-phenotype-with-proteome-wide-de-novo",
+      "slug": "posizione-post-dottorale-collegamento-di-proteotipo-al-fenotipo-con-librerie-di-effetto-minibinder-a-livello-proteome",
       "slugByLocale": {
         "en": "postdoctoral-position-linking-proteotype-to-phenotype-with-proteome-wide-de-novo",
-        "it": "postdoctoral-position-linking-proteotype-to-phenotype-with-proteome-wide-de-novo",
-        "de": "postdoctoral-position-linking-proteotype-to-phenotype-with-proteome-wide-de-novo",
-        "fr": "postdoctoral-position-linking-proteotype-to-phenotype-with-proteome-wide-de-novo"
+        "it": "posizione-post-dottorale-collegamento-di-proteotipo-al-fenotipo-con-librerie-di-effetto-minibinder-a-livello-proteome",
+        "de": "postdoc-position-verknupfung-von-proteotyp-zu-phanotyp-mit-proteomweiten-de-novo-minibindereffektorbibliotheken-eth",
+        "fr": "position-postdoctorale-lier-le-proteotype-au-phenotype-avec-les-bibliotheques-d-effecteur-de-novo-minibinder-a-l-echelle"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10563,16 +10887,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:11.596Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:11.596Z"
+      "firstSeenAt": "2026-12-02T15:32:11.596Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-linking-proteotype-to-phenotype-with-proteome-wide-de-novo"
+        ],
+        "de": [
+          "postdoctoral-position-linking-proteotype-to-phenotype-with-proteome-wide-de-novo"
+        ],
+        "fr": [
+          "postdoctoral-position-linking-proteotype-to-phenotype-with-proteome-wide-de-novo"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-linking-proteotype-to-phenotype-with-proteome-wide-de-novo"
+      ]
     },
     {
       "id": "eth-zurich-8f65a1d508d1",
-      "slug": "doctoral-position-de-novo-designed-large-scale-peptide-registries-for-analyte-agnostic",
+      "slug": "posizione-di-dottorato-de-novo-ha-progettato-registri-di-peptide-su-larga-scala-per-lo-screening-analitico-pepregs-eth",
       "slugByLocale": {
         "en": "doctoral-position-de-novo-designed-large-scale-peptide-registries-for-analyte-agnostic",
-        "it": "doctoral-position-de-novo-designed-large-scale-peptide-registries-for-analyte-agnostic",
-        "de": "doctoral-position-de-novo-designed-large-scale-peptide-registries-for-analyte-agnostic",
-        "fr": "doctoral-position-de-novo-designed-large-scale-peptide-registries-for-analyte-agnostic"
+        "it": "posizione-di-dottorato-de-novo-ha-progettato-registri-di-peptide-su-larga-scala-per-lo-screening-analitico-pepregs-eth",
+        "de": "doktorat-de-novo-entwarf-gro-angelegte-peptidregister-fur-analyt-agnostisches-screening-pepregs-eth-zurich-basel",
+        "fr": "position-au-doctorat-de-novo-a-concu-des-registres-peptidiques-a-grande-echelle-pour-le-depistage-analyte-agnostique"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10634,16 +10972,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:11.117Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:11.117Z"
+      "firstSeenAt": "2026-12-02T15:32:11.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-de-novo-designed-large-scale-peptide-registries-for-analyte-agnostic"
+        ],
+        "de": [
+          "doctoral-position-de-novo-designed-large-scale-peptide-registries-for-analyte-agnostic"
+        ],
+        "fr": [
+          "doctoral-position-de-novo-designed-large-scale-peptide-registries-for-analyte-agnostic"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-de-novo-designed-large-scale-peptide-registries-for-analyte-agnostic"
+      ]
     },
     {
       "id": "eth-zurich-2b68fde57501",
-      "slug": "postdoctoral-position-lipid-nanoparticle-delivery-to-liver-and-intestine-guided-by",
+      "slug": "posizione-post-dottorale-nanoparticella-lipidica-consegna-al-fegato-e-all-intestino-guidata-dall-immaginazione",
       "slugByLocale": {
         "en": "postdoctoral-position-lipid-nanoparticle-delivery-to-liver-and-intestine-guided-by",
-        "it": "postdoctoral-position-lipid-nanoparticle-delivery-to-liver-and-intestine-guided-by",
-        "de": "postdoctoral-position-lipid-nanoparticle-delivery-to-liver-and-intestine-guided-by",
-        "fr": "postdoctoral-position-lipid-nanoparticle-delivery-to-liver-and-intestine-guided-by"
+        "it": "posizione-post-dottorale-nanoparticella-lipidica-consegna-al-fegato-e-all-intestino-guidata-dall-immaginazione",
+        "de": "postdoc-position-lipid-nanoparticle-lieferung-an-leber-und-darm-gefuhrt-durch-quantitative-bildgebung-eth-zurich-basel",
+        "fr": "poste-postdoctoral-livraison-de-nanoparticules-lipidiques-au-foie-et-a-l-intestin-guidee-par-l-imagerie-quantitative-eth"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10705,7 +11057,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:10.638Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:10.638Z"
+      "firstSeenAt": "2026-12-02T15:32:10.638Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-lipid-nanoparticle-delivery-to-liver-and-intestine-guided-by"
+        ],
+        "de": [
+          "postdoctoral-position-lipid-nanoparticle-delivery-to-liver-and-intestine-guided-by"
+        ],
+        "fr": [
+          "postdoctoral-position-lipid-nanoparticle-delivery-to-liver-and-intestine-guided-by"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-lipid-nanoparticle-delivery-to-liver-and-intestine-guided-by"
+      ]
     },
     {
       "id": "eth-zurich-6d2afd2e6b8b",
@@ -10780,12 +11146,12 @@
     },
     {
       "id": "eth-zurich-9152c66835db",
-      "slug": "doctoral-students-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation",
+      "slug": "dottorati-in-diritto-tecnologia-e-digital-markets-ip-privacy-antitrust-regolamento-ai-eth-zurich-zurich",
       "slugByLocale": {
         "en": "doctoral-students-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation",
-        "it": "doctoral-students-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation",
-        "de": "doctoral-students-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation",
-        "fr": "doctoral-students-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation"
+        "it": "dottorati-in-diritto-tecnologia-e-digital-markets-ip-privacy-antitrust-regolamento-ai-eth-zurich-zurich",
+        "de": "doktoranden-in-recht-technologie-und-digitalen-markten-ip-privatsphare-kartellrecht-ki-regulierung-eth-zurich-zurich",
+        "fr": "etudiants-au-doctorat-en-droit-technologie-et-marches-numeriques-ip-confidentialite-antitrust-reglementation-ai-eth"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10847,7 +11213,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:09.681Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:09.681Z"
+      "firstSeenAt": "2026-12-02T15:32:09.681Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-students-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation"
+        ],
+        "de": [
+          "doctoral-students-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation"
+        ],
+        "fr": [
+          "doctoral-students-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-students-in-law-technology-and-digital-markets-ip-privacy-antitrust-ai-regulation"
+      ]
     },
     {
       "id": "eth-zurich-ca5c80027263",
@@ -10856,7 +11236,7 @@
         "en": "program-manager-global-industrial-technology-cooperation-center-gitcc-eth-zurich-ch",
         "it": "program-manager-global-industrial-technology-cooperation-center-gitcc-eth-zurich-ch",
         "de": "program-manager-global-industrial-technology-cooperation-center-gitcc-eth-zurich-ch",
-        "fr": "program-manager-global-industrial-technology-cooperation-center-gitcc-eth-zurich-ch"
+        "fr": "gestionnaire-de-programme-centre-mondial-de-cooperation-technologique-industrielle-gctc-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -10919,7 +11299,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:09.203Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:09.203Z"
+      "firstSeenAt": "2026-12-02T15:32:09.203Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "program-manager-global-industrial-technology-cooperation-center-gitcc-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "program-manager-global-industrial-technology-cooperation-center-gitcc-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-e6569ad7bb88",
@@ -10994,12 +11382,12 @@
     },
     {
       "id": "eth-zurich-0a8b22f1f171",
-      "slug": "postdoctoral-position-on-multivariate-and-multi-objective-robot-environment-co-adaptation",
+      "slug": "posizione-post-dottorale-sulla-co-adaptazione-multivariata-e-multi-oggettiva-robot-ambiente-in-complessi-sistemi-di",
       "slugByLocale": {
         "en": "postdoctoral-position-on-multivariate-and-multi-objective-robot-environment-co-adaptation",
-        "it": "postdoctoral-position-on-multivariate-and-multi-objective-robot-environment-co-adaptation",
-        "de": "postdoctoral-position-on-multivariate-and-multi-objective-robot-environment-co-adaptation",
-        "fr": "postdoctoral-position-on-multivariate-and-multi-objective-robot-environment-co-adaptation"
+        "it": "posizione-post-dottorale-sulla-co-adaptazione-multivariata-e-multi-oggettiva-robot-ambiente-in-complessi-sistemi-di",
+        "de": "postdoc-position-zur-multivariaten-und-multi-objektiven-roboter-umgebung-co-adaption-in-komplexen-engineering-systemen",
+        "fr": "position-postdoctorale-sur-la-co-adaptation-robot-environnement-multivariee-et-multi-objectifs-dans-des-systemes-d"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11061,16 +11449,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:08.242Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:08.242Z"
+      "firstSeenAt": "2026-12-02T15:32:08.242Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-on-multivariate-and-multi-objective-robot-environment-co-adaptation"
+        ],
+        "de": [
+          "postdoctoral-position-on-multivariate-and-multi-objective-robot-environment-co-adaptation"
+        ],
+        "fr": [
+          "postdoctoral-position-on-multivariate-and-multi-objective-robot-environment-co-adaptation"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-position-on-multivariate-and-multi-objective-robot-environment-co-adaptation"
+      ]
     },
     {
       "id": "eth-zurich-d4a3a8c41149",
-      "slug": "machine-learning-engineer-network-telemetry-path-prediction-eth-zurich-ch",
+      "slug": "ingegnere-di-machine-learning-telemetria-di-rete-e-previsione-dei-percorsi-eth-zurich-zurich",
       "slugByLocale": {
         "en": "machine-learning-engineer-network-telemetry-path-prediction-eth-zurich-ch",
-        "it": "machine-learning-engineer-network-telemetry-path-prediction-eth-zurich-ch",
-        "de": "machine-learning-engineer-network-telemetry-path-prediction-eth-zurich-ch",
-        "fr": "machine-learning-engineer-network-telemetry-path-prediction-eth-zurich-ch"
+        "it": "ingegnere-di-machine-learning-telemetria-di-rete-e-previsione-dei-percorsi-eth-zurich-zurich",
+        "de": "machine-learning-engineer-netzwerktelemetrie-pfadvorhersage-eth-zurich-zurich",
+        "fr": "ingenieur-en-apprentissage-automatique-telemetrie-reseau-et-prediction-de-trajectoire-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11132,7 +11534,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:07.764Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:07.764Z"
+      "firstSeenAt": "2026-12-02T15:32:07.764Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machine-learning-engineer-network-telemetry-path-prediction-eth-zurich-ch"
+        ],
+        "de": [
+          "machine-learning-engineer-network-telemetry-path-prediction-eth-zurich-ch"
+        ],
+        "fr": [
+          "machine-learning-engineer-network-telemetry-path-prediction-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "machine-learning-engineer-network-telemetry-path-prediction-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-a0164cd99306",
@@ -11278,12 +11694,12 @@
     },
     {
       "id": "eth-zurich-4f421d60c11f",
-      "slug": "outreach-and-education-manager-eth-zurich-ch",
+      "slug": "gestione-dell-istruzione-e-dell-istruzione-eth-zurich-zurich",
       "slugByLocale": {
         "en": "outreach-and-education-manager-eth-zurich-ch",
-        "it": "outreach-and-education-manager-eth-zurich-ch",
+        "it": "gestione-dell-istruzione-e-dell-istruzione-eth-zurich-zurich",
         "de": "outreach-and-education-manager-eth-zurich-ch",
-        "fr": "outreach-and-education-manager-eth-zurich-ch"
+        "fr": "responsable-de-la-sensibilisation-et-de-l-education-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11345,16 +11761,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:06.322Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:06.322Z"
+      "firstSeenAt": "2026-12-02T15:32:06.322Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "outreach-and-education-manager-eth-zurich-ch"
+        ],
+        "fr": [
+          "outreach-and-education-manager-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "outreach-and-education-manager-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-0fe4ccf47e2a",
-      "slug": "postdoctoral-researcher-coordinator-human-building-coordination-hbc-a-shared-and",
+      "slug": "ricercatore-postdoc-e-coordinatore-coordinamento-uomo-costruzione-hbc-un-quadro-decisionale-condiviso-e-integrato-per",
       "slugByLocale": {
         "en": "postdoctoral-researcher-coordinator-human-building-coordination-hbc-a-shared-and",
-        "it": "postdoctoral-researcher-coordinator-human-building-coordination-hbc-a-shared-and",
-        "de": "postdoctoral-researcher-coordinator-human-building-coordination-hbc-a-shared-and",
-        "fr": "postdoctoral-researcher-coordinator-human-building-coordination-hbc-a-shared-and"
+        "it": "ricercatore-postdoc-e-coordinatore-coordinamento-uomo-costruzione-hbc-un-quadro-decisionale-condiviso-e-integrato-per",
+        "de": "postdoktorand-koordinator-human-building-coordination-hbc-ein-gemeinsamer-und-integrierter-entscheidungsrahmen-fur",
+        "fr": "chercheur-postdoctoral-et-coordinateur-human-building-coordination-hbc-un-cadre-decisionnel-partage-et-integre-pour-les"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11416,16 +11843,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:05.844Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:05.844Z"
+      "firstSeenAt": "2026-12-02T15:32:05.844Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-researcher-coordinator-human-building-coordination-hbc-a-shared-and"
+        ],
+        "de": [
+          "postdoctoral-researcher-coordinator-human-building-coordination-hbc-a-shared-and"
+        ],
+        "fr": [
+          "postdoctoral-researcher-coordinator-human-building-coordination-hbc-a-shared-and"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-researcher-coordinator-human-building-coordination-hbc-a-shared-and"
+      ]
     },
     {
       "id": "eth-zurich-60c651277093",
-      "slug": "doctoral-position-human-building-coordination-hbc-a-shared-and-integrated-decision-making",
+      "slug": "posizione-dottorale-coordinamento-umano-costruire-hbc-un-quadro-decisionale-condiviso-e-integrato-per-edifici",
       "slugByLocale": {
         "en": "doctoral-position-human-building-coordination-hbc-a-shared-and-integrated-decision-making",
-        "it": "doctoral-position-human-building-coordination-hbc-a-shared-and-integrated-decision-making",
-        "de": "doctoral-position-human-building-coordination-hbc-a-shared-and-integrated-decision-making",
-        "fr": "doctoral-position-human-building-coordination-hbc-a-shared-and-integrated-decision-making"
+        "it": "posizione-dottorale-coordinamento-umano-costruire-hbc-un-quadro-decisionale-condiviso-e-integrato-per-edifici",
+        "de": "promotionsposition-human-building-coordination-hbc-ein-gemeinsamer-und-integrierter-entscheidungsrahmen-fur-intelligente",
+        "fr": "position-au-doctorat-coordination-des-batiments-humains-cadre-decisionnel-partage-et-integre-pour-les-batiments"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11487,7 +11928,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T15:32:05.353Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:32:05.353Z"
+      "firstSeenAt": "2026-12-02T15:32:05.353Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-human-building-coordination-hbc-a-shared-and-integrated-decision-making"
+        ],
+        "de": [
+          "doctoral-position-human-building-coordination-hbc-a-shared-and-integrated-decision-making"
+        ],
+        "fr": [
+          "doctoral-position-human-building-coordination-hbc-a-shared-and-integrated-decision-making"
+        ]
+      },
+      "previousSlugs": [
+        "doctoral-position-human-building-coordination-hbc-a-shared-and-integrated-decision-making"
+      ]
     },
     {
       "id": "eth-zurich-3a8a1157a4de",

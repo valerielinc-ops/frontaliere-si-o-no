@@ -746,12 +746,12 @@
     },
     {
       "id": "ukbb-681b07b5d6fe",
-      "slug": "collaboratore-trice-in-leitstelle-therapien-60-universitats-kinderspital-beider-basel",
+      "slug": "collaboratore-trice-presso-la-centrale-delle-terapie-60-universitats-kinderspital-beider-basel-basel",
       "slugByLocale": {
         "de": "mitarbeiter-in-leitstelle-therapien-60-ukbb-basel",
-        "it": "collaboratore-trice-in-leitstelle-therapien-60-universitats-kinderspital-beider-basel",
-        "en": "mitarbeiter-in-leitstelle-therapien-60-universitats-kinderspital-beider-basel-basel",
-        "fr": "mitarbeiter-in-leitstelle-therapien-60-universitats-kinderspital-beider-basel-basel"
+        "it": "collaboratore-trice-presso-la-centrale-delle-terapie-60-universitats-kinderspital-beider-basel-basel",
+        "en": "therapy-control-center-staff-member-60-universitats-kinderspital-beider-basel-basel",
+        "fr": "collaborateur-trice-au-centre-de-coordination-des-therapies-60-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
       "companyKey": "ukbb",
@@ -799,11 +799,20 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-leitstelle-therapien-60-ukbb-basel"
+          "mitarbeiter-in-leitstelle-therapien-60-ukbb-basel",
+          "collaboratore-trice-in-leitstelle-therapien-60-universitats-kinderspital-beider-basel"
+        ],
+        "en": [
+          "mitarbeiter-in-leitstelle-therapien-60-universitats-kinderspital-beider-basel-basel"
+        ],
+        "fr": [
+          "mitarbeiter-in-leitstelle-therapien-60-universitats-kinderspital-beider-basel-basel"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-leitstelle-therapien-60-ukbb-basel"
+        "mitarbeiter-in-leitstelle-therapien-60-ukbb-basel",
+        "collaboratore-trice-in-leitstelle-therapien-60-universitats-kinderspital-beider-basel",
+        "mitarbeiter-in-leitstelle-therapien-60-universitats-kinderspital-beider-basel-basel"
       ],
       "salaryMin": 52800,
       "salaryMax": 73800,
@@ -2356,12 +2365,12 @@
     },
     {
       "id": "ukbb-e47b6c91fa03",
-      "slug": "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel",
+      "slug": "tecnica-tecnico-di-radiologia-diplomata-o-sss-60-80-universitats-kinderspital-beider-basel-basel",
       "slugByLocale": {
         "de": "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel",
-        "it": "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel",
-        "en": "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel",
-        "fr": "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
+        "it": "tecnica-tecnico-di-radiologia-diplomata-o-sss-60-80-universitats-kinderspital-beider-basel-basel",
+        "en": "dipl-radiology-specialist-hf-60-80-universitats-kinderspital-beider-basel-basel",
+        "fr": "technicienne-technicien-en-radiologie-medicale-diplomee-diplome-es-60-80-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
       "companyKey": "ukbb",
@@ -2409,11 +2418,20 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel"
+          "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel",
+          "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel"
+        ],
+        "en": [
+          "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
+        ],
+        "fr": [
+          "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
         ]
       },
       "previousSlugs": [
-        "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel"
+        "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel",
+        "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel",
+        "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
       ],
       "salaryMin": 70400,
       "salaryMax": 98400,

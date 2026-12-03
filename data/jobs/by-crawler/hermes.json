@@ -256,12 +256,12 @@
     },
     {
       "id": "hermes-a08ddf830bba",
-      "slug": "cdi-chef-de-projet-informatique-h-f-hermes-ch",
+      "slug": "cdi-it-project-manager-m-f-hermes-brugg-be-bern-switzerland",
       "slugByLocale": {
         "fr": "cdi-chef-de-projet-informatique-h-f-hermes-ch",
-        "it": "cdi-chef-de-projet-informatique-h-f-hermes-ch",
+        "it": "cdi-it-project-manager-m-f-hermes-brugg-be-bern-switzerland",
         "en": "cdi-chef-de-projet-informatique-h-f-hermes-ch",
-        "de": "cdi-chef-de-projet-informatique-h-f-hermes-ch"
+        "de": "cdi-it-projektmanager-m-w-hermes-brugg-be-bern-switzerland"
       },
       "company": "Hermès",
       "companyKey": "hermes",
@@ -323,16 +323,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:54:43.888Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:43.888Z"
+      "firstSeenAt": "2026-12-02T14:54:43.888Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cdi-chef-de-projet-informatique-h-f-hermes-ch"
+        ],
+        "de": [
+          "cdi-chef-de-projet-informatique-h-f-hermes-ch"
+        ]
+      },
+      "previousSlugs": [
+        "cdi-chef-de-projet-informatique-h-f-hermes-ch"
+      ]
     },
     {
       "id": "hermes-83a7919c1825",
-      "slug": "cdi-charge-de-projet-activation-presse-horlogerie-h-f-hermes-ch",
+      "slug": "cdi-project-manager-activation-press-watchmaking-m-f-hermes-brugg-be-bern-switzerland",
       "slugByLocale": {
         "fr": "cdi-charge-de-projet-activation-presse-horlogerie-h-f-hermes-ch",
-        "it": "cdi-charge-de-projet-activation-presse-horlogerie-h-f-hermes-ch",
+        "it": "cdi-project-manager-activation-press-watchmaking-m-f-hermes-brugg-be-bern-switzerland",
         "en": "cdi-charge-de-projet-activation-presse-horlogerie-h-f-hermes-ch",
-        "de": "cdi-charge-de-projet-activation-presse-horlogerie-h-f-hermes-ch"
+        "de": "cdi-projektmanager-aktivierung-press-watchmaking-m-w-hermes-brugg-be-bern-switzerland"
       },
       "company": "Hermès",
       "companyKey": "hermes",
@@ -394,16 +405,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:54:43.227Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:43.227Z"
+      "firstSeenAt": "2026-12-02T14:54:43.227Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cdi-charge-de-projet-activation-presse-horlogerie-h-f-hermes-ch"
+        ],
+        "de": [
+          "cdi-charge-de-projet-activation-presse-horlogerie-h-f-hermes-ch"
+        ]
+      },
+      "previousSlugs": [
+        "cdi-charge-de-projet-activation-presse-horlogerie-h-f-hermes-ch"
+      ]
     },
     {
       "id": "hermes-297127a13642",
-      "slug": "cdm-charge-de-donnees-techniques-h-f-hermes-ch",
+      "slug": "hom-technical-data-officer-m-f-hermes-le-noirmont-jura-switzerland",
       "slugByLocale": {
         "fr": "cdm-charge-de-donnees-techniques-h-f-hermes-ch",
-        "it": "cdm-charge-de-donnees-techniques-h-f-hermes-ch",
+        "it": "hom-technical-data-officer-m-f-hermes-le-noirmont-jura-switzerland",
         "en": "cdm-charge-de-donnees-techniques-h-f-hermes-ch",
-        "de": "cdm-charge-de-donnees-techniques-h-f-hermes-ch"
+        "de": "hom-technischer-datenoffizier-m-w-hermes-le-noirmont-jura-switzerland"
       },
       "company": "Hermès",
       "companyKey": "hermes",
@@ -465,7 +487,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T14:54:42.492Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:42.492Z"
+      "firstSeenAt": "2026-12-02T14:54:42.492Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cdm-charge-de-donnees-techniques-h-f-hermes-ch"
+        ],
+        "de": [
+          "cdm-charge-de-donnees-techniques-h-f-hermes-ch"
+        ]
+      },
+      "previousSlugs": [
+        "cdm-charge-de-donnees-techniques-h-f-hermes-ch"
+      ]
     },
     {
       "id": "hermes-fdb50403a30e",

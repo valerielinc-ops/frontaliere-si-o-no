@@ -10559,12 +10559,12 @@
     },
     {
       "id": "spital-thurgau-71a33cd89134",
-      "slug": "fachmann-frau-gesundheit-spital-thurgau-stgag-kantonsspital-munsterlingen",
+      "slug": "specialista-della-salute-spital-thurgau-stgag-kantonsspital-munsterlingen",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-stgag-ch",
-        "it": "fachmann-frau-gesundheit-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "en": "fachmann-frau-gesundheit-stgag-ch",
-        "fr": "fachmann-frau-gesundheit-stgag-ch"
+        "it": "specialista-della-salute-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "en": "health-specialist-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "fr": "specialiste-de-la-sante-spital-thurgau-stgag-kantonsspital-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -10613,11 +10613,19 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-gesundheit-stgag-ch",
+          "fachmann-frau-gesundheit-spital-thurgau-stgag-kantonsspital-munsterlingen"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-stgag-ch"
+        ],
+        "fr": [
           "fachmann-frau-gesundheit-stgag-ch"
         ]
       },
       "previousSlugs": [
-        "fachmann-frau-gesundheit-stgag-ch"
+        "fachmann-frau-gesundheit-stgag-ch",
+        "fachmann-frau-gesundheit-spital-thurgau-stgag-kantonsspital-munsterlingen"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -12392,10 +12400,10 @@
     },
     {
       "id": "spital-thurgau-c22e229f70f1",
-      "slug": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen",
+      "slug": "dipl-infermieristico-specialista-hf-fh-astinenza-farmacologica-e-terapia-spital-thurgau-stgag-munsterlingen",
       "slugByLocale": {
         "de": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch",
-        "it": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen",
+        "it": "dipl-infermieristico-specialista-hf-fh-astinenza-farmacologica-e-terapia-spital-thurgau-stgag-munsterlingen",
         "en": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen",
         "fr": "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen"
       },
@@ -12446,7 +12454,8 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch"
+          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch",
+          "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen"
         ],
         "en": [
           "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch"
@@ -12456,7 +12465,8 @@
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch"
+        "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-stgag-ch",
+        "dipl-pflegefachmann-frau-hf-fh-drogenentzug-therapie-spital-thurgau-stgag-munsterlingen"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -13448,12 +13458,12 @@
     },
     {
       "id": "spital-thurgau-736e1998cfaa",
-      "slug": "med-praxisassistenten-in-infektiologie-stgag-ch",
+      "slug": "assistente-di-studio-medico-in-infettivologia-spital-thurgau-stgag-kantonsspital-munsterlingen",
       "slugByLocale": {
         "de": "med-praxisassistenten-in-infektiologie-stgag-ch",
-        "it": "med-praxisassistenten-in-infektiologie-stgag-ch",
-        "en": "med-praxisassistenten-in-infektiologie-stgag-ch",
-        "fr": "med-praxisassistenten-in-infektiologie-stgag-ch"
+        "it": "assistente-di-studio-medico-in-infettivologia-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "en": "medical-practice-assistant-in-infectious-diseases-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "fr": "assistant-e-medical-e-en-infectiologie-spital-thurgau-stgag-kantonsspital-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -13516,16 +13526,30 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:59:24.116Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "med-praxisassistenten-in-infektiologie-stgag-ch"
+        ],
+        "en": [
+          "med-praxisassistenten-in-infektiologie-stgag-ch"
+        ],
+        "fr": [
+          "med-praxisassistenten-in-infektiologie-stgag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "med-praxisassistenten-in-infektiologie-stgag-ch"
+      ]
     },
     {
       "id": "spital-thurgau-1bf8c4bebff2",
-      "slug": "fachmann-frau-gesundheit-frauenklinik-urologie-spital-thurgau-stgag-kantonsspital-munsterlingen",
+      "slug": "professionista-sanitario-a-clinica-ginecologica-urologia-spital-thurgau-stgag-kantonsspital-munsterlingen",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-frauenklinik-urologie-stgag-ch",
-        "it": "fachmann-frau-gesundheit-frauenklinik-urologie-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "en": "fachmann-frau-gesundheit-frauenklinik-urologie-stgag-ch",
-        "fr": "fachmann-frau-gesundheit-frauenklinik-urologie-stgag-ch"
+        "it": "professionista-sanitario-a-clinica-ginecologica-urologia-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "en": "healthcare-professional-women-s-clinic-urology-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-clinique-gynecologique-urologie-spital-thurgau-stgag-kantonsspital"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -13574,11 +13598,19 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-gesundheit-frauenklinik-urologie-stgag-ch",
+          "fachmann-frau-gesundheit-frauenklinik-urologie-spital-thurgau-stgag-kantonsspital-munsterlingen"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-frauenklinik-urologie-stgag-ch"
+        ],
+        "fr": [
           "fachmann-frau-gesundheit-frauenklinik-urologie-stgag-ch"
         ]
       },
       "previousSlugs": [
-        "fachmann-frau-gesundheit-frauenklinik-urologie-stgag-ch"
+        "fachmann-frau-gesundheit-frauenklinik-urologie-stgag-ch",
+        "fachmann-frau-gesundheit-frauenklinik-urologie-spital-thurgau-stgag-kantonsspital-munsterlingen"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -13601,12 +13633,12 @@
     },
     {
       "id": "spital-thurgau-0902c33547e4",
-      "slug": "physiotherapeut-in-spital-thurgau-stgag-diessenhofen",
+      "slug": "fisioterapista-spital-thurgau-stgag-diessenhofen",
       "slugByLocale": {
         "de": "physiotherapeut-in-spital-thurgau-stgag-diessenhofen",
-        "it": "physiotherapeut-in-spital-thurgau-stgag-diessenhofen",
-        "en": "physiotherapeut-in-spital-thurgau-stgag-diessenhofen",
-        "fr": "physiotherapeut-in-spital-thurgau-stgag-diessenhofen"
+        "it": "fisioterapista-spital-thurgau-stgag-diessenhofen",
+        "en": "physiotherapist-spital-thurgau-stgag-diessenhofen",
+        "fr": "physiotherapeute-spital-thurgau-stgag-diessenhofen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -13655,14 +13687,22 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapeut-in-stgag-ch"
+          "physiotherapeut-in-stgag-ch",
+          "physiotherapeut-in-spital-thurgau-stgag-diessenhofen"
         ],
         "de": [
           "physiotherapeut-in-stgag-ch"
+        ],
+        "en": [
+          "physiotherapeut-in-spital-thurgau-stgag-diessenhofen"
+        ],
+        "fr": [
+          "physiotherapeut-in-spital-thurgau-stgag-diessenhofen"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-stgag-ch"
+        "physiotherapeut-in-stgag-ch",
+        "physiotherapeut-in-spital-thurgau-stgag-diessenhofen"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -13685,12 +13725,12 @@
     },
     {
       "id": "spital-thurgau-a1acf1806b8d",
-      "slug": "teamleiter-in-fm-prozesse-systeme-technische-services-stgag-ch",
+      "slug": "responsabile-del-team-processi-e-sistemi-fm-servizi-tecnici-spital-thurgau-stgag-kantonsspital-munsterlingen",
       "slugByLocale": {
         "de": "teamleiter-in-fm-prozesse-systeme-technische-services-stgag-ch",
-        "it": "teamleiter-in-fm-prozesse-systeme-technische-services-stgag-ch",
-        "en": "teamleiter-in-fm-prozesse-systeme-technische-services-stgag-ch",
-        "fr": "teamleiter-in-fm-prozesse-systeme-technische-services-stgag-ch"
+        "it": "responsabile-del-team-processi-e-sistemi-fm-servizi-tecnici-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "en": "team-leader-fm-processes-systems-technical-services-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "fr": "responsable-d-equipe-des-processus-et-systemes-fm-services-techniques-spital-thurgau-stgag-kantonsspital-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -13754,7 +13794,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:59:21.315Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:59:21.315Z"
+      "firstSeenAt": "2026-12-02T14:59:21.315Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-fm-prozesse-systeme-technische-services-stgag-ch"
+        ],
+        "en": [
+          "teamleiter-in-fm-prozesse-systeme-technische-services-stgag-ch"
+        ],
+        "fr": [
+          "teamleiter-in-fm-prozesse-systeme-technische-services-stgag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-in-fm-prozesse-systeme-technische-services-stgag-ch"
+      ]
     },
     {
       "id": "spital-thurgau-ba439921fcff",
