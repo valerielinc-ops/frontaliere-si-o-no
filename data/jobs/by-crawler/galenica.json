@@ -2543,7 +2543,6 @@
       },
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "id": "galenica-73572fbcc25a",
       "previousSlugsByLocale": {
         "it": [
@@ -6623,7 +6622,7 @@
         "it": "assistente-farmacista-assistente-farmacista-m-f-d-galenica-galenica-granges-paccot",
         "en": "assistant-pharmacist-assistant-pharmacist-m-f-d-galenica-galenica-granges-paccot",
         "de": "assistenzapotheker-assistenzapotheker-m-w-d-galenica-galenica-granges-paccot",
-        "fr": "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-granges-paccot"
+        "fr": "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
       },
       "titleByLocale": {
         "it": "Assistente farmacista / Assistente farmacista (m/f/d)",
@@ -6645,11 +6644,12 @@
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
         ],
         "fr": [
-          "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
+          "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-granges-paccot"
         ]
       },
       "previousSlugs": [
-        "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot"
+        "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-granges-paccot",
+        "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-granges-paccot"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -9372,7 +9372,6 @@
       },
       "datePosted": "",
       "postingDateSource": "unknown",
-      "needsRetranslation": true,
       "id": "galenica-34e120f0e75d",
       "salaryMin": 86500,
       "salaryMax": 120500,

@@ -1,113 +1,5 @@
 [
   {
-    "timestamp": "2026-11-10T00:45:14.873Z",
-    "label": "before",
-    "total": 35473,
-    "needsRetranslation": 3165,
-    "suppressed": 87,
-    "incomplete": 2943,
-    "complete": 32530,
-    "slotsPresent": 32530,
-    "flaggedAmongSlotsPresent": 636,
-    "verifiedTranslated": 31894,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 35406,
-    "languageVerified": 33707,
-    "missingByLocale": {
-      "it": 637,
-      "en": 622,
-      "de": 141,
-      "fr": 562
-    },
-    "queueAge": {
-      "count": 3165,
-      "withTimestamp": 3165,
-      "oldestAgeDays": 210.6,
-      "p50AgeDays": 26.6,
-      "p90AgeDays": 122.5,
-      "buckets": {
-        "0-1d": 592,
-        "1-2d": 89,
-        "2-7d": 246,
-        "0-7d": 927,
-        "7-30d": 718,
-        "30-90d": 991,
-        "90-180d": 512,
-        "180d+": 17
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": null,
-    "genderFormRepair": {
-      "measured": false,
-      "status": "cohort-captured",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 1015,
-      "sampled": 120,
-      "processed": 0,
-      "residual": 0,
-      "residualRate": null
-    },
-    "publicationHold": {
-      "held": 410,
-      "byCrawler": {
-        "fachkraft": 98,
-        "seco-jobroom": 266,
-        "sta": 46
-      }
-    },
-    "predicateVersion": "1be0687c93e51741",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 316,
-      "complete": 244
-    },
-    "topPending": [
-      {
-        "company": "Macelleria Bozzini Sagl",
-        "pending": 334
-      },
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 277
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 138
-      },
-      {
-        "company": "Albis Beck",
-        "pending": 120
-      },
-      {
-        "company": "Medbase",
-        "pending": 93
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 87
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 75
-      },
-      {
-        "company": "yellowshark AG",
-        "pending": 62
-      },
-      {
-        "company": "PwC Switzerland",
-        "pending": 53
-      },
-      {
-        "company": "STA Personal AG",
-        "pending": 51
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-10T03:36:56.324Z",
     "label": "after",
     "total": 35473,
@@ -28854,5 +28746,113 @@
         }
       }
     }
+  },
+  {
+    "timestamp": "2026-12-02T22:42:00.260Z",
+    "label": "before",
+    "total": 36179,
+    "needsRetranslation": 3946,
+    "suppressed": 93,
+    "incomplete": 4103,
+    "complete": 32076,
+    "slotsPresent": 32076,
+    "flaggedAmongSlotsPresent": 17,
+    "verifiedTranslated": 32059,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 36131,
+    "languageVerified": 33127,
+    "missingByLocale": {
+      "it": 1647,
+      "en": 1387,
+      "de": 341,
+      "fr": 1385
+    },
+    "queueAge": {
+      "count": 3946,
+      "withTimestamp": 3946,
+      "oldestAgeDays": 565.7,
+      "p50AgeDays": 13,
+      "p90AgeDays": 136,
+      "buckets": {
+        "0-1d": 1303,
+        "1-2d": 5,
+        "2-7d": 265,
+        "0-7d": 1573,
+        "7-30d": 995,
+        "30-90d": 671,
+        "90-180d": 583,
+        "180d+": 124
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": null,
+    "genderFormRepair": {
+      "measured": false,
+      "status": "cohort-captured",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 1492,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null
+    },
+    "publicationHold": {
+      "held": 413,
+      "byCrawler": {
+        "seco-jobroom": 277,
+        "sta": 78,
+        "stellentreff": 58
+      }
+    },
+    "predicateVersion": "4d61d2ba74312bf6",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 5,
+      "complete": 0
+    },
+    "topPending": [
+      {
+        "company": "fachkraft.ch GmbH",
+        "pending": 507
+      },
+      {
+        "company": "Le Régent International School SA",
+        "pending": 347
+      },
+      {
+        "company": "TRAVECO Transporte AG",
+        "pending": 187
+      },
+      {
+        "company": "Société coopérative Migros Vaud",
+        "pending": 120
+      },
+      {
+        "company": "STA Personal AG",
+        "pending": 108
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 102
+      },
+      {
+        "company": "Equans Switzerland",
+        "pending": 94
+      },
+      {
+        "company": "Medbase",
+        "pending": 88
+      },
+      {
+        "company": "Stadt Zürich",
+        "pending": 88
+      },
+      {
+        "company": "Stellentreff AG",
+        "pending": 69
+      }
+    ]
   }
 ]

@@ -47,7 +47,6 @@
         "fr": "projektassistent-in-confederazione-svizzera-ittigen"
       },
       "id": "confederazione-ticino-73a4739f5eb6",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "projektassistent-in-confederazione-ittigen"
@@ -356,7 +355,6 @@
         "fr": "polizeiliche-r-fachspezialist-in-ccpd-chiasso-confederazione-chiasso"
       },
       "id": "confederazione-ticino-079ea17717a1",
-      "needsRetranslation": true,
       "salaryMin": 49500,
       "salaryMax": 75000,
       "currency": "CHF",
@@ -484,16 +482,17 @@
       },
       "slugByLocale": {
         "de": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
-        "it": "elettricista-per-veicoli-blindati-confederazione-svizzera-hinwil",
-        "en": "armored-vehicle-electrician-confederazione-svizzera-hinwil",
-        "fr": "electricien-ne-pour-vehicules-blindes-confederazione-svizzera-hinwil"
+        "it": "elettricista-per-veicoli-blindati-swiss-armed-forces-vtg-hinwil",
+        "en": "armored-vehicle-electrician-swiss-armed-forces-vtg-hinwil",
+        "fr": "electricien-ne-pour-vehicules-blindes-swiss-armed-forces-vtg-hinwil"
       },
       "id": "confederazione-ticino-cf4a953cbdbe",
       "previousSlugsByLocale": {
         "en": [
           "panzerelektriker-in-confederazione-svizzera-hinwil",
           "panzerelektriker-in-confederazione-hinwil",
-          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
+          "armored-vehicle-electrician-confederazione-svizzera-hinwil"
         ],
         "de": [
           "panzerelektriker-in-confederazione-svizzera-hinwil",
@@ -502,7 +501,8 @@
         "fr": [
           "panzerelektriker-in-confederazione-svizzera-hinwil",
           "panzerelektriker-in-confederazione-hinwil",
-          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
+          "electricien-ne-pour-vehicules-blindes-confederazione-svizzera-hinwil"
         ],
         "it": [
           "panzerelektriker-in-confederazione-hinwil",
@@ -513,7 +513,9 @@
       "previousSlugs": [
         "panzerelektriker-in-confederazione-svizzera-hinwil",
         "panzerelektriker-in-confederazione-hinwil",
-        "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
+        "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
+        "armored-vehicle-electrician-confederazione-svizzera-hinwil",
+        "electricien-ne-pour-vehicules-blindes-confederazione-svizzera-hinwil"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -581,7 +583,6 @@
         "fr": "hochschulpraktikant-in-integration-confederazione-bern"
       },
       "id": "confederazione-ticino-31576f895576",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "currency": "CHF",
@@ -726,7 +727,6 @@
         "fr": "ordentliche-richterin-ordentlicher-richter-mit-hauptsprache-franzosisch-confederazione-lausanne"
       },
       "id": "confederazione-ticino-e69463947bb7",
-      "needsRetranslation": true,
       "salaryMin": 63000,
       "salaryMax": 107500,
       "currency": "CHF",
@@ -793,7 +793,6 @@
         "fr": "ict-berater-in-partnerbehorden-easygov-confederazione-bern"
       },
       "id": "confederazione-ticino-3c6cfd74f759",
-      "needsRetranslation": true,
       "salaryMin": 73000,
       "salaryMax": 124500,
       "currency": "CHF",
@@ -855,9 +854,9 @@
       },
       "slugByLocale": {
         "de": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
-        "it": "responsabile-della-sicurezza-informatica-team-di-risposta-agli-incidenti-csirt-vice-responsabile-del-cyber-fusion-center",
+        "it": "responsabile-della-sicurezza-informatica-team-di-risposta-agli-incidenti-csirt-vice-responsabile-del-cyber-fusion-b2e3e1",
         "en": "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
-        "fr": "chef-fe-de-la-securite-informatique-equipe-de-reponse-aux-incidents-csirt-chef-fe-adjoint-e-du-cyber-fusion-center"
+        "fr": "chef-fe-de-la-securite-informatique-equipe-de-reponse-aux-incidents-csirt-chef-fe-adjoint-e-du-cyber-fusion-center-swiss"
       },
       "id": "confederazione-ticino-7ed3f1befb6f",
       "needsRetranslation": true,
@@ -884,7 +883,8 @@
       "firstSeenAt": "2026-10-29T11:32:56.004Z",
       "previousSlugs": [
         "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern",
-        "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0"
+        "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
+        "chef-fe-de-la-securite-informatique-equipe-de-reponse-aux-incidents-csirt-chef-fe-adjoint-e-du-cyber-fusion-center"
       ],
       "previousSlugsByLocale": {
         "en": [
@@ -895,7 +895,8 @@
         ],
         "fr": [
           "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-confederazione-bern",
-          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0"
+          "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
+          "chef-fe-de-la-securite-informatique-equipe-de-reponse-aux-incidents-csirt-chef-fe-adjoint-e-du-cyber-fusion-center"
         ],
         "it": [
           "chef-in-computer-security-incident-response-team-csirt-stv-c-cyber-fusion-center-swiss-armed-forces-vtg-bern-q29hs0",
@@ -1022,7 +1023,6 @@
         "fr": "hochschulpraktikant-in-im-stabsbereich-recht-confederazione-bern"
       },
       "id": "confederazione-ticino-b01346aa0137",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "currency": "CHF",
@@ -1089,7 +1089,6 @@
         "fr": "losungsarchitekt-in-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-5e657baf0802",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "losungsarchitekt-in-confederazione-bern"
@@ -1243,8 +1242,8 @@
       },
       "slugByLocale": {
         "de": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
-        "it": "responsabile-comsec-asla-confederazione-svizzera-bern",
-        "en": "head-of-comsec-asla-confederazione-svizzera-bern",
+        "it": "responsabile-comsec-asla-swiss-armed-forces-vtg-bern-857784",
+        "en": "head-of-comsec-asla-swiss-armed-forces-vtg-bern-857784",
         "fr": "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
       },
       "id": "confederazione-ticino-09feb9321ea4",
@@ -1271,12 +1270,14 @@
       "firstSeenAt": "2026-10-30T21:51:24.805Z",
       "previousSlugs": [
         "chef-in-comsec-asla-confederazione-bern",
-        "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
+        "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
+        "head-of-comsec-asla-confederazione-svizzera-bern"
       ],
       "previousSlugsByLocale": {
         "en": [
           "chef-in-comsec-asla-confederazione-bern",
-          "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc"
+          "chef-in-comsec-asla-swiss-armed-forces-vtg-bern-tqasuc",
+          "head-of-comsec-asla-confederazione-svizzera-bern"
         ],
         "de": [
           "chef-in-comsec-asla-confederazione-bern"
@@ -1317,9 +1318,9 @@
       "description": "## Auf den Punkt gebracht\n\nAls engagierte Fachperson gestaltest du die Zukunft der Cybermiliz der Schweizer Armee aktiv mit. Du koordinierst Milizeinsätze, entwickelst die Cyberausbildung weiter und verbindest die Berufs- und Milizorganisation – auch über die Landesgrenzen hinaus.\n\n- Eintrittsdatum: nach Vereinbarung\n- Anstellungsart: unbefristet\n- Referenz-Nr.: JRQ$540-20832\n- Arbeitsort: Papiermühlestrasse 20, 3003 Bern\n\n## Diesen Beitrag kannst du leisten\n\n- Koordination, Planung, Durchführung und Kontrolle der Miliz Einsätze in Zusammenarbeit mit den Teams des Cyber Fusion Centers (CFC) und der Milizorganisation sicherstellen\n- Die Cyber Ausbildung der Schweizer Armee (Cyberlehrgang, Wiederholungskurse) weiterentwickeln\n- Einsatzkonzepte der Cybermiliz zugunsten der Schweizer Armee entwickeln (Fähigkeiten analysieren, Strukturen festlegen und Alimentierung sicherstellen)\n- Ausbildungsqualität und Identifikation von entsprechenden Massnahmen prüfen\n- Internationale Zusammenarbeit initialisieren und etablieren\n- Die Zusammenarbeit und Kommunikation zwischen Berufs- und Milizorganisation sicherstellen und als Bindeglied zwischen den beteiligten Stellen agieren\n\n## Das macht dich einzigartig\n\n- Hochschulabschluss im Bereich Informatik/Informationssicherheit oder Ingenieurwesen\n- Fundierte Erfahrung in einer Sicherheitsorganisation (SOC, CSIRT, CERT)\n- Durchsetzungsstarke Persönlichkeit, die andere Personen mitreisst und motiviert\n- Kenntnisse in militärischen Stabsprozessen/ -organisationen\n- Verfügt idealerweise über eine Erfahrung als Stabsoffizier/in der Schweizer Armee\n- Gute aktive Kenntnisse einer zweiten Amtssprache sowie gute Englischkenntnisse\n\n## Das bieten wir\n\n- Arbeiten für die Schweiz: Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n- Gelebte Vielfalt: Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n- Gesund am Arbeitsplatz: Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\n## Fragen zur Bewerbung\n\nSelina Gurtner\nPeople & Development Business Partnerin\n+41 58 46 66813\n\n## Dein Einsatz für Sicherheit und Freiheit\n\nDas Kommando Cyber (Kdo Cy) steht für Kompetenz in den Bereichen Cyber und Digitalisierung. Wir vereinen die Begeisterung für unsere Aufgabe mit Know-how, Innovation, modernsten Technologien und agilen Arbeitsweisen. Wir erbringen sichere, robuste und resiliente Informatikleistungen für die Schweizer Armee und unsere Partner im Sicherheitsverbund Schweiz. Damit ermöglicht das Kdo Cy der Schweizer Armee den notwendigen Wissens- und Entscheidvorsprung – für eine sichere Schweiz.\n\nDie Schweizer Armee beschäftigt über 9’000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\n## Zusätzliche Informationen\n\nEine Anstellung bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeuge dich auf armee.ch/vorteile.\nInteressiert an Jobsharing? Du kannst dich einzeln oder mit Partner/-in bewerben. Auch wenn ihr euch im Duo bewerbt: Reicht eure Bewerbungen einzeln ein und gebt den Namen der Partnerin/des Partners im Bewerbungskonto an.\nAngebote von Personalvermittlern werden nicht berücksichtigt.\n\nFrauen sind in unserer Verwaltungseinheit noch untervertreten. Ihre Bewerbungen sind daher besonders willkommen.",
       "titleByLocale": {
         "de": "Leiter/-in Fachbereich Miliz CFC",
-        "it": "Responsabile del settore Milizia CFC",
-        "en": "Head of Militia Division CFC",
-        "fr": "Responsable du domaine spécialisé Milice CFC"
+        "it": "Capo del Dipartimento della Milizia CFC",
+        "en": "Head of the CFC Militia Department",
+        "fr": "Chef du département de la milice CFC"
       },
       "descriptionByLocale": {
         "de": "## Auf den Punkt gebracht\n\nAls engagierte Fachperson gestaltest du die Zukunft der Cybermiliz der Schweizer Armee aktiv mit. Du koordinierst Milizeinsätze, entwickelst die Cyberausbildung weiter und verbindest die Berufs- und Milizorganisation – auch über die Landesgrenzen hinaus.\n\n- Eintrittsdatum: nach Vereinbarung\n- Anstellungsart: unbefristet\n- Referenz-Nr.: JRQ$540-20832\n- Arbeitsort: Papiermühlestrasse 20, 3003 Bern\n\nDiesen Beitrag kannst du leisten\n\n- Koordination, Planung, Durchführung und Kontrolle der Miliz Einsätze in Zusammenarbeit mit den Teams des Cyber Fusion Centers (CFC) und der Milizorganisation sicherstellen\n\n- Die Cyber Ausbildung der Schweizer Armee (Cyberlehrgang, Wiederholungskurse) weiterentwickeln\n\n- Einsatzkonzepte der Cybermiliz zugunsten der Schweizer Armee entwickeln (Fähigkeiten analysieren, Strukturen festlegen und Alimentierung sicherstellen)\n\n- Ausbildungsqualität und Identifikation von entsprechenden Massnahmen prüfen\n\n- Internationale Zusammenarbeit initialisieren und etablieren\n\n- Die Zusammenarbeit und Kommunikation zwischen Berufs- und Milizorganisation sicherstellen und als Bindeglied zwischen den beteiligten Stellen agieren\n\nDas macht dich einzigartig\n\n- Hochschulabschluss im Bereich Informatik/Informationssicherheit oder Ingenieurwesen\n\n- Fundierte Erfahrung in einer Sicherheitsorganisation (SOC, CSIRT, CERT)\n\n- Durchsetzungsstarke Persönlichkeit, die andere Personen mitreisst und motiviert\n\n- Kenntnisse in militärischen Stabsprozessen/ -organisationen\n\n- Verfügt idealerweise über eine Erfahrung als Stabsoffizier/in der Schweizer Armee\n\n- Gute aktive Kenntnisse einer zweiten Amtssprache sowie gute Englischkenntnisse\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nFragen zur Bewerbung\nSelina Gurtner\nPeople & Development Business Partnerin\n+41 58 46 66813\n\nDein Einsatz für Sicherheit und Freiheit\nDas Kommando Cyber (Kdo Cy) steht für Kompetenz in den Bereichen Cyber und Digitalisierung. Wir vereinen die Begeisterung für unsere Aufgabe mit Know-how, Innovation, modernsten Technologien und agilen Arbeitsweisen. Wir erbringen sichere, robuste und resiliente Informatikleistungen für die Schweizer Armee und unsere Partner im Sicherheitsverbund Schweiz. Damit ermöglicht das Kdo Cy der Schweizer Armee den notwendigen Wissens- und Entscheidvorsprung – für eine sichere Schweiz.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\n## Zusätzliche Informationen\n\nEine Anstellung bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeuge dich auf armee.ch/vorteile.\nInteressiert an Jobsharing? Du kannst dich einzeln oder mit Partner/-in bewerben. Auch wenn ihr euch im Duo bewerbt: Reicht eure Bewerbungen einzeln ein und gebt den Namen der Partnerin/des Partners im Bewerbungskonto an.\nAngebote von Personalvermittlern werden nicht berücksichtigt.\n\nFrauen sind in unserer Verwaltungseinheit noch untervertreten. Ihre Bewerbungen sind daher besonders willkommen.",
@@ -1334,11 +1335,11 @@
         "fr": "leiter-in-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr"
       },
       "id": "confederazione-ticino-08feafbf3795",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-fachbereich-miliz-cfc-confederazione-bern",
-          "responsabile-fachbereich-miliz-cfc-confederazione-svizzera-bern"
+          "responsabile-fachbereich-miliz-cfc-confederazione-svizzera-bern",
+          "responsabile-del-settore-milizia-cfc-confederazione-svizzera-bern-c55523381c"
         ],
         "en": [
           "leiter-in-fachbereich-miliz-cfc-confederazione-bern"
@@ -1352,7 +1353,8 @@
       },
       "previousSlugs": [
         "leiter-in-fachbereich-miliz-cfc-confederazione-bern",
-        "responsabile-fachbereich-miliz-cfc-confederazione-svizzera-bern"
+        "responsabile-fachbereich-miliz-cfc-confederazione-svizzera-bern",
+        "responsabile-del-settore-milizia-cfc-confederazione-svizzera-bern-c55523381c"
       ],
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -1420,7 +1422,6 @@
         "fr": "diplomatische-r-mitarbeiter-in-confederazione-bern"
       },
       "id": "confederazione-ticino-f327625ace9e",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "diplomatische-r-mitarbeiter-in-confederazione-bern"
@@ -1576,7 +1577,6 @@
         "fr": "steuerspezialist-in-ruckerstattung-verrechnungssteuer-confederazione-bern"
       },
       "id": "confederazione-ticino-7a7e0e893dfe",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "currency": "CHF",
@@ -1643,7 +1643,6 @@
         "fr": "verantwortliche-r-gewaltpravention-und-sicherheit-confederazione-boudry"
       },
       "id": "confederazione-ticino-cbbf6e930de4",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "verantwortliche-r-gewaltpravention-und-sicherheit-confederazione-boudry"
@@ -1718,7 +1717,6 @@
         "fr": "beschaffungsspezialist-in-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-4d9972b76ad6",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "beschaffungsspezialist-in-confederazione-bern"
@@ -1873,7 +1871,6 @@
         "fr": "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q"
       },
       "id": "confederazione-ticino-c44cf33d3d64",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "currency": "CHF",
@@ -1896,17 +1893,21 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:24:39.240Z",
       "previousSlugs": [
-        "chef-in-vorortlager-confederazione-elgg"
+        "chef-in-vorortlager-confederazione-elgg",
+        "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q-vh1p0q"
       ],
       "previousSlugsByLocale": {
         "en": [
-          "chef-in-vorortlager-confederazione-elgg"
+          "chef-in-vorortlager-confederazione-elgg",
+          "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q-vh1p0q"
         ],
         "de": [
-          "chef-in-vorortlager-confederazione-elgg"
+          "chef-in-vorortlager-confederazione-elgg",
+          "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q-vh1p0q"
         ],
         "fr": [
-          "chef-in-vorortlager-confederazione-elgg"
+          "chef-in-vorortlager-confederazione-elgg",
+          "chef-in-vorortlager-swiss-armed-forces-vtg-elgg-vh1p0q-vh1p0q"
         ]
       }
     },
@@ -6825,7 +6826,6 @@
         "fr": "hochschulpraktikant-in-sektion-analyse-und-forschung-abteilung-grundlagen-und-qualitat-confederazione-svizzera"
       },
       "id": "confederazione-ticino-355964cf0918",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "hochschulpraktikant-in-sektion-analyse-und-forschung-abteilung-grundlagen-und-qualitat-confederazione-zollikofen"
@@ -7719,7 +7719,6 @@
         "fr": "specialiste-en-criminalistique-informatique-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-b825e082f892",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "it-forensiker-in-confederazione-bern"
@@ -20733,11 +20732,13 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "lernende-r-elektroniker-in-efz-confederazione-payerne"
+          "lernende-r-elektroniker-in-efz-confederazione-payerne",
+          "apprendista-tecnico-elettronico-efz-confederazione-svizzera-payerne-0f0b46c2e7"
         ]
       },
       "previousSlugs": [
-        "lernende-r-elektroniker-in-efz-confederazione-payerne"
+        "lernende-r-elektroniker-in-efz-confederazione-payerne",
+        "apprendista-tecnico-elettronico-efz-confederazione-svizzera-payerne-0f0b46c2e7"
       ],
       "salaryMin": 51000,
       "salaryMax": 77500,

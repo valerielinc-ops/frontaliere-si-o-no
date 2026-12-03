@@ -1858,9 +1858,9 @@
       "slug": "pflegefachmann-frau-hf-medipersonal-granichen-ag",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-granichen-ag",
-        "it": "pflegefachmann-frau-hf-medipersonal-granichen-ag",
-        "en": "pflegefachmann-frau-hf-medipersonal-granichen-ag",
-        "fr": "pflegefachmann-frau-hf-medipersonal-granichen-ag"
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-granichen-ag",
+        "en": "nursing-professional-hf-medipersonal-granichen-ag",
+        "fr": "infirmier-diplome-es-infirmiere-diplomee-es-medipersonal-granichen-ag"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -1901,7 +1901,6 @@
       "postedDate": "2026-11-30",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-graenichen-i-2026-0081/",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -1923,10 +1922,17 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachmann-frau-hf-medipersonal-granichen"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-granichen-ag"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-granichen-ag"
         ]
       },
       "previousSlugs": [
-        "pflegefachmann-frau-hf-medipersonal-granichen"
+        "pflegefachmann-frau-hf-medipersonal-granichen",
+        "pflegefachmann-frau-hf-medipersonal-granichen-ag"
       ]
     },
     {
@@ -1934,9 +1940,9 @@
       "slug": "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz",
       "slugByLocale": {
         "de": "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz",
-        "it": "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz",
-        "en": "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz",
-        "fr": "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz"
+        "it": "segretario-a-medico-a-medipersonal-kussnacht-am-rigi-sz",
+        "en": "medical-secretary-medipersonal-kussnacht-am-rigi-sz",
+        "fr": "secretaire-medical-e-medipersonal-kussnacht-am-rigi-sz"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -1977,7 +1983,6 @@
       "postedDate": "2026-11-30",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/medizinische-r-sekretaer-in-80-kuessnacht-am-rigi-i-2026-0084/",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -1995,16 +2000,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T14:54:53.924Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:54:53.924Z"
+      "firstSeenAt": "2026-12-02T14:54:53.924Z",
+      "previousSlugs": [
+        "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz"
+        ],
+        "fr": [
+          "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz"
+        ]
+      }
     },
     {
       "id": "ipersonal-7f96a069b08e",
       "slug": "fachmann-frau-gesundheit-cfc-medipersonal-aarau-ag",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag",
-        "it": "fachmann-frau-gesundheit-cfc-medipersonal-aarau-ag",
-        "en": "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag",
-        "fr": "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag"
+        "it": "operatore-operatrice-sociosanitario-a-afc-medipersonal-aarau-ag",
+        "en": "healthcare-assistant-efz-medipersonal-aarau-ag",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-aarau-ag"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2045,11 +2061,16 @@
       "postedDate": "2026-11-30",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-aarau-i-2026-0082/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag",
           "fachmann-frau-gesundheit-cfc-medipersonal-aarau"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag"
         ]
       },
       "previousSlugs": [
@@ -2080,9 +2101,9 @@
       "slug": "fachmann-frau-gesundheit-cfc-medipersonal-granichen-ag",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag",
-        "it": "fachmann-frau-gesundheit-cfc-medipersonal-granichen-ag",
-        "en": "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag",
-        "fr": "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag"
+        "it": "operatore-operatrice-sociosanitario-a-afc-medipersonal-granichen-ag",
+        "en": "healthcare-assistant-efz-medipersonal-granichen-ag",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-granichen-ag"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2123,11 +2144,16 @@
       "postedDate": "2026-11-30",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-50-100-graenichen-i-2026-0080/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag",
           "fachmann-frau-gesundheit-cfc-medipersonal-granichen"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag"
         ]
       },
       "previousSlugs": [
@@ -2158,9 +2184,9 @@
       "slug": "pflegefachmann-frau-hf-medipersonal-ostermundigen-be",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-ostermundigen-be",
-        "it": "pflegefachmann-frau-hf-medipersonal-ostermundigen-be",
-        "en": "pflegefachmann-frau-hf-medipersonal-ostermundigen-be",
-        "fr": "pflegefachmann-frau-hf-medipersonal-ostermundigen-be"
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-ostermundigen-be",
+        "en": "nursing-professional-hf-medipersonal-ostermundigen-be",
+        "fr": "infirmier-diplome-es-infirmiere-diplomee-es-medipersonal-ostermundigen-be"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2201,7 +2227,6 @@
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-ostermundigen-i-2026-0087/",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -2223,10 +2248,17 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachmann-frau-hf-medipersonal-ostermundigen"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-ostermundigen-be"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-ostermundigen-be"
         ]
       },
       "previousSlugs": [
-        "pflegefachmann-frau-hf-medipersonal-ostermundigen"
+        "pflegefachmann-frau-hf-medipersonal-ostermundigen",
+        "pflegefachmann-frau-hf-medipersonal-ostermundigen-be"
       ]
     },
     {
@@ -2234,9 +2266,9 @@
       "slug": "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg",
-        "it": "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg",
-        "en": "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg",
-        "fr": "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg"
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-region-wil-sg-sg",
+        "en": "nursing-professional-hf-medipersonal-region-wil-sg-sg",
+        "fr": "infirmier-diplome-es-infirmiere-diplomee-es-medipersonal-region-wil-sg-sg"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2276,7 +2308,6 @@
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-wil-sg-i-2026-0085/",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -2299,10 +2330,17 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachmann-frau-hf-medipersonal-wil-sg"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg"
         ]
       },
       "previousSlugs": [
-        "pflegefachmann-frau-hf-medipersonal-wil-sg"
+        "pflegefachmann-frau-hf-medipersonal-wil-sg",
+        "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg"
       ]
     },
     {
@@ -2310,9 +2348,9 @@
       "slug": "fachmann-frau-gesundheit-cfc-medipersonal-ostermundigen-be",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be",
-        "it": "fachmann-frau-gesundheit-cfc-medipersonal-ostermundigen-be",
-        "en": "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be",
-        "fr": "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be"
+        "it": "operatore-operatrice-sociosanitario-a-afc-medipersonal-ostermundigen-be",
+        "en": "healthcare-assistant-efz-medipersonal-ostermundigen-be",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-ostermundigen-be"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2353,11 +2391,16 @@
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-ostermundigen-i-2026-0086/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be",
           "fachmann-frau-gesundheit-cfc-medipersonal-ostermundigen"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be"
         ]
       },
       "previousSlugs": [
@@ -2388,9 +2431,9 @@
       "slug": "fachmann-frau-gesundheit-cfc-medipersonal-bern-be",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-medipersonal-bern-be",
-        "it": "fachmann-frau-gesundheit-cfc-medipersonal-bern-be",
-        "en": "fachmann-frau-gesundheit-efz-medipersonal-bern-be",
-        "fr": "fachmann-frau-gesundheit-efz-medipersonal-bern-be"
+        "it": "operatore-operatrice-sociosanitario-a-afc-medipersonal-bern-be",
+        "en": "healthcare-assistant-efz-medipersonal-bern-be",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-bern-be"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2431,11 +2474,16 @@
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-60-100-bern-i-2026-0092/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-bern-be",
           "fachmann-frau-gesundheit-cfc-medipersonal-bern"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-bern-be"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-bern-be"
         ]
       },
       "previousSlugs": [
@@ -2466,9 +2514,9 @@
       "slug": "medizinische-r-praxisassistent-in-cfc-medipersonal-region-burgdorf-be",
       "slugByLocale": {
         "de": "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be",
-        "it": "medizinische-r-praxisassistent-in-cfc-medipersonal-region-burgdorf-be",
-        "en": "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be",
-        "fr": "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be"
+        "it": "assistente-di-studio-medico-afc-medipersonal-region-burgdorf-be",
+        "en": "medical-practice-assistant-efz-medipersonal-region-burgdorf-be",
+        "fr": "assistant-e-medical-e-cfc-medipersonal-region-burgdorf-be"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2508,7 +2556,6 @@
       "postedDate": "2026-12-02",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-burgdorf-i-2026-0093/",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -2530,6 +2577,12 @@
       "firstSeenAt": "2026-12-02T14:54:51.805Z",
       "previousSlugsByLocale": {
         "it": [
+          "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be"
+        ],
+        "fr": [
           "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be"
         ]
       },

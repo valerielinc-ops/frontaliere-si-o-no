@@ -12423,9 +12423,9 @@
       "slug": "logistiker-in-ipersonal-ag-untersiggenthal-ag",
       "slugByLocale": {
         "de": "logistiker-in-ipersonal-ag-untersiggenthal-ag",
-        "it": "logistiker-in-ipersonal-ag-untersiggenthal-ag",
-        "en": "logistiker-in-ipersonal-ag-untersiggenthal-ag",
-        "fr": "logistiker-in-ipersonal-ag-untersiggenthal-ag"
+        "it": "lologisticista-ipersonal-ag-untersiggenthal-ag",
+        "en": "lologistician-ipersonal-ag-untersiggenthal-ag",
+        "fr": "lologisticien-ipersonal-ag-untersiggenthal-ag"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -12466,7 +12466,6 @@
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/logistiker-in-100-untersiggenthal-i-2026-0007/",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -12488,10 +12487,17 @@
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-ipersonal-ag-untersiggenthal"
+        ],
+        "en": [
+          "logistiker-in-ipersonal-ag-untersiggenthal-ag"
+        ],
+        "fr": [
+          "logistiker-in-ipersonal-ag-untersiggenthal-ag"
         ]
       },
       "previousSlugs": [
-        "logistiker-in-ipersonal-ag-untersiggenthal"
+        "logistiker-in-ipersonal-ag-untersiggenthal",
+        "logistiker-in-ipersonal-ag-untersiggenthal-ag"
       ]
     }
   ]
