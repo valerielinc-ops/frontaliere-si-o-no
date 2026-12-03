@@ -29,7 +29,11 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-28T09:19:42.978Z",
     "previousSlugs": [
-      "oberarzt-oberarztin-chirugie-svar-spitalverbund-ar-herisau"
+      "oberarzt-oberarztin-chirugie-svar-spitalverbund-ar-herisau",
+      "oberarzt-oberarztin-chirugie-svar-spitalverbund-ar-herisau-0ee3eb31",
+      "medico-senior-medico-senior-chirugie-spitalverbund-appenzell-ausserrhoden-svar-herisau-402b824b",
+      "senior-physician-senior-physician-chirugie-spitalverbund-appenzell-ausserrhoden-svar-herisau-8379f2b6",
+      "medecin-senior-medecin-senior-chirugie-spitalverbund-appenzell-ausserrhoden-svar-herisau-807713e1"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1825,13 +1829,12 @@
     "slugByLocale": {
       "it": "med-assistenza-pratica-pneumologia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "en": "med-practical-assistance-pneumology-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "de": "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau",
+      "de": "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-6ee88f24",
       "fr": "medicament-assistance-pratique-pneumologie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-11T09:19:09.342Z",
     "previousSlugs": [
-      "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau",
       "med-assistente-di-pratica-polmonologia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "med-assistenza-pratica-pneumologia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-1f444667",
       "med-practice-assistant-pulmonology-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
@@ -1840,16 +1843,17 @@
       "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-a030bbe8",
       "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-2fcc30c4",
       "med-practical-assistance-pneumology-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-58e6e14b",
-      "medicament-assistance-pratique-pneumologie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-2610c73e"
+      "medicament-assistance-pratique-pneumologie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-2610c73e",
+      "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau",
         "med-assistente-di-pratica-polmonologia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "med-assistenza-pratica-pneumologia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-1f444667",
         "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-6ee88f24",
         "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-a030bbe8",
-        "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-2fcc30c4"
+        "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-2fcc30c4",
+        "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau"
       ],
       "en": [
         "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau",
@@ -1894,8 +1898,8 @@
     "canton": "AR",
     "previousSlugCantonByLocale": {
       "it": {
-        "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau": "AR",
-        "med-assistente-di-pratica-polmonologia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR"
+        "med-assistente-di-pratica-polmonologia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
+        "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-6ee88f24": "AR"
       },
       "en": {
         "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau": "AR",
@@ -1904,6 +1908,9 @@
       "fr": {
         "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau": "AR",
         "medicament-assistant-pratique-pulmonologie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR"
+      },
+      "de": {
+        "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-6ee88f24": "AR"
       }
     }
   },
@@ -3703,13 +3710,12 @@
     "slugByLocale": {
       "it": "responsabile-delle-applicazioni-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "en": "application-manager-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "de": "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau",
+      "de": "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-cb7edb1d",
       "fr": "gestionnaire-d-application-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-24T09:18:06.663Z",
     "previousSlugs": [
-      "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau",
       "gestione-applicazioni-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-cb7edb1d",
       "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-10f5206d",
@@ -3763,7 +3769,8 @@
       "application-manager-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-ed74732a",
       "application-manager-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-ff5cdb35",
       "application-manager-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-46da9d4f",
-      "gestionnaire-d-applications-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+      "gestionnaire-d-applications-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3776,8 +3783,8 @@
         "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-9441a49b",
         "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-10f35917",
         "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-dd427425",
-        "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau",
-        "gestione-applicazioni-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        "gestione-applicazioni-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau"
       ],
       "en": [
         "application-manager-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-47455a68",
@@ -3812,7 +3819,8 @@
         "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-10f35917",
         "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-dd427425",
         "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau"
-      ]
+      ],
+      "de": []
     },
     "postalCode": "9100",
     "salaryMin": 107000,
@@ -3836,13 +3844,16 @@
     "canton": "AR",
     "previousSlugCantonByLocale": {
       "it": {
-        "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau": "AR"
+        "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-cb7edb1d": "AR"
       },
       "en": {
         "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau": "AR"
       },
       "fr": {
         "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau": "AR"
+      },
+      "de": {
+        "applikationsmanager-in-m-w-d-svar-spitalverbund-ar-herisau-cb7edb1d": "AR"
       }
     }
   },
