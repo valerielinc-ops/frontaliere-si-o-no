@@ -1,7 +1,7 @@
 {
   "key": "elite-interim",
   "label": "Elite Interim SA",
-  "generatedAt": "2026-12-03T09:22:16.804Z",
+  "generatedAt": "2026-12-03T21:25:58.581Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 4867,
-  "avgDurationMs": 4867,
+  "durationMs": 4307,
+  "avgDurationMs": 4307,
   "durationHistory": [
-    4867
+    4307
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "applyUrl": "https://eliteinterim.ch/installateur-electricien-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:54.555Z",
+      "crawledAt": "2026-12-03T21:25:40.400Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salaryMax": 91500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:21:54.555Z",
+      "validThrough": "2027-02-15T21:25:40.400Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "applyUrl": "https://eliteinterim.ch/electricien-de-montage-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:54.555Z",
+      "crawledAt": "2026-12-03T21:25:40.400Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -109,7 +109,7 @@
       "salaryMax": 91500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:21:54.555Z",
+      "validThrough": "2027-02-15T21:25:40.400Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -120,5 +120,5 @@
       }
     }
   ],
-  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
 }
