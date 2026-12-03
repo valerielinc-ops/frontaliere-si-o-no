@@ -1,21 +1,22 @@
 {
   "key": "davos-klosters-bergbahnen",
   "label": "Davos Klosters Bergbahnen",
-  "generatedAt": "2026-12-02T15:04:14.576Z",
+  "generatedAt": "2026-12-03T09:21:58.137Z",
   "total": 7,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 3074,
-  "avgDurationMs": 3074,
+  "durationMs": 3613,
+  "avgDurationMs": 3613,
   "durationHistory": [
-    3074
+    3613
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "davos-klosters-bergbahnen-708b780574e3",
-      "slug": "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos",
+      "slug": "servizio-ristorante-bolgen-plaza-100-davos-klosters-bergbahnen-ag-davos",
       "company": "Davos Klosters Bergbahnen AG",
       "companyKey": "davos-klosters-bergbahnen-ag",
       "companyDomain": "davosklosters.ch",
@@ -35,8 +36,9 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Service-Restaurant-Bolgen-Plaza-100_j_3958627",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:04:03.244Z",
+      "crawledAt": "2026-12-03T09:21:39.510Z",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-02T15:04:03.244Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
       "salarySource": "estimated",
@@ -45,19 +47,17 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-16T15:04:03.244Z",
+      "validThrough": "2027-01-17T09:21:39.510Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:04:03.244Z",
-      "_qualityScore": 82,
+      "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 23,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -82,7 +82,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Seilbahnmechatroniker-in-Parsenn-100_j_3958639",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:04:03.059Z",
+      "crawledAt": "2026-12-03T09:21:39.334Z",
       "firstSeenAt": "2026-11-04T09:27:08.619Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -92,7 +92,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:04:03.059Z",
+      "validThrough": "2027-01-02T09:21:39.334Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -124,7 +124,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Masseur-in-Mountain-Plaza-Hotel-100_j_3987090",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:04:02.874Z",
+      "crawledAt": "2026-12-03T09:21:39.160Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-23T21:37:18.580Z",
       "salaryMin": 62000,
@@ -135,7 +135,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-08T15:04:02.874Z",
+      "validThrough": "2027-01-08T09:21:39.160Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -167,7 +167,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebselektriker-in-Immobilienunterhalt-100_j_3958640",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:04:02.694Z",
+      "crawledAt": "2026-12-03T09:21:38.986Z",
       "firstSeenAt": "2026-11-04T09:27:07.823Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -177,7 +177,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:04:02.694Z",
+      "validThrough": "2027-01-02T09:21:38.986Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -209,7 +209,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebs-Mechaniker-in-Parsenn-100_j_3958638",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:04:02.358Z",
+      "crawledAt": "2026-12-03T09:21:38.811Z",
       "firstSeenAt": "2026-11-03T21:58:55.152Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -219,7 +219,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:04:02.358Z",
+      "validThrough": "2027-01-02T09:21:38.811Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -265,7 +265,7 @@
       "validThrough": "2026-12-28T21:31:59.044Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.davosklostersmountains.ch/de/mountains/stellenangebote/service-bar-restaurant-bolgen-plaza-100_j_3958627",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -310,7 +310,7 @@
       "validThrough": "2027-01-05T21:31:58.533Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.davosklostersmountains.ch/de/mountains/stellenangebote/front-office-hotel-bernina-100_j_3981806",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -320,5 +320,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

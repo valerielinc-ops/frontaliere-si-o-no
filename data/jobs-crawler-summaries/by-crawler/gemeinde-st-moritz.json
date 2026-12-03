@@ -1,7 +1,7 @@
 {
   "key": "gemeinde-st-moritz",
   "label": "Gemeinde St. Moritz",
-  "generatedAt": "2026-12-02T14:58:36.088Z",
+  "generatedAt": "2026-12-03T09:25:59.954Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 7948,
-  "avgDurationMs": 7948,
+  "durationMs": 8472,
+  "avgDurationMs": 8472,
   "durationHistory": [
-    7948
+    8472
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "gemeinde-st-moritz-d9ebb7e772d2",
-      "slug": "bauleiter-genio-civile-100-m-w-d-gemeinde-st-moritz",
+      "slug": "capo-cantiere-nel-settore-del-genio-civile-100-m-f-gemeinde-st-moritz-st-moritz",
       "company": "Gemeinde St. Moritz",
       "companyKey": "gemeinde-st-moritz",
       "companyDomain": "gemeinde-stmoritz.ch",
@@ -35,7 +36,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:58:21.855Z",
+      "crawledAt": "2026-12-03T09:25:39.199Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -51,26 +52,24 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
-      "needsRetranslation": true,
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "firstSeenAt": "2026-12-02T14:58:21.855Z",
+      "salaryMin": 79000,
+      "salaryMax": 120000,
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T14:58:21.855Z",
+      "validThrough": "2027-03-03T09:25:39.199Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:21.855Z",
-      "_qualityScore": 89,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 19,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -85,7 +84,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/gemeindepolizist-100-m-w-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:58:23.954Z",
+      "crawledAt": "2026-12-03T09:25:41.391Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -108,7 +107,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T14:58:23.954Z",
+      "validThrough": "2027-01-02T09:25:41.391Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -119,5 +118,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }
