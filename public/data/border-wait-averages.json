@@ -1,4 +1,7 @@
 {
+  "au-lustenau": {
+    "evening": "0-2 min"
+  },
   "bardonnex": {
     "morning": "4-19 min",
     "evening": "0-8 min"
@@ -13,11 +16,11 @@
     "morning": "0-5 min"
   },
   "chiasso-brogeda": {
-    "evening": "0-2 min"
+    "evening": "0-3 min"
   },
   "chiasso-strada": {
     "morning": "0-7 min",
-    "evening": "0-4 min"
+    "evening": "0-6 min"
   },
   "ferney-voltaire-grand-saconnex": {
     "morning": "0-8 min",
@@ -27,10 +30,16 @@
     "morning": "0-5 min",
     "evening": "0-3 min"
   },
+  "grenzach-wyhlen-riehen": {
+    "evening": "0-3 min"
+  },
   "haag-bendern": {
     "evening": "0-2 min"
   },
   "konstanz-tagerwilen-gottlieber-strasse": {
+    "evening": "0-3 min"
+  },
+  "meyrin-cern": {
     "evening": "0-2 min"
   },
   "moillesulaz": {
@@ -40,24 +49,25 @@
     "morning": "0-5 min"
   },
   "ponte-tresa": {
-    "morning": "0-3 min"
+    "morning": "0-3 min",
+    "evening": "0-2 min"
   },
   "porto-ceresio-brusino": {
     "morning": "0-2 min",
-    "evening": "0-2 min"
+    "evening": "0-3 min"
   },
   "rheinfelden-rheinfelden-ag-alte-rheinbrucke": {
     "evening": "0-2 min"
   },
   "rheinfelden-rheinfelden-ag-autostrada-a861-a3": {
-    "evening": "0-2 min"
+    "evening": "0-3 min"
   },
   "st-margrethen-hochst": {
     "morning": "0-2 min"
   },
   "thonex-vallard": {
     "morning": "0-4 min",
-    "evening": "0-2 min"
+    "evening": "0-3 min"
   },
   "waldshut-tiengen-koblenz-ag": {
     "evening": "0-2 min"
