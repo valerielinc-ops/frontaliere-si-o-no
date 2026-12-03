@@ -1409,7 +1409,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-24T09:30:08.088Z"
+      "firstSeenAt": "2026-11-24T09:30:08.088Z",
+      "needsRetranslation": true
     },
     {
       "title": "Digital Audit Senior Associate - Manager - US GAAP",
@@ -3421,7 +3422,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-07T09:39:59.936Z"
+      "firstSeenAt": "2026-10-07T09:39:59.936Z",
+      "needsRetranslation": true
     },
     {
       "title": "Manager - Cloud, Data & AI - Cloud & Data Platform Architect",
