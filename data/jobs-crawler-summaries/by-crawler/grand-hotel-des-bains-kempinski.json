@@ -1,18 +1,64 @@
 {
   "key": "grand-hotel-des-bains-kempinski",
   "label": "kempinski",
-  "generatedAt": "2026-12-03T09:16:34.375Z",
-  "total": 6,
-  "newCount": 0,
+  "generatedAt": "2026-12-03T21:16:00.337Z",
+  "total": 5,
+  "newCount": 1,
   "updatedCount": 4,
-  "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 2961,
-  "avgDurationMs": 2961,
+  "removedCount": 2,
+  "unchangedCount": 0,
+  "durationMs": 56871,
+  "avgDurationMs": 56871,
   "durationHistory": [
-    2961
+    56871
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "title": "Commis de Rang (f/m/d) Crazy Pizza Restaurant",
+      "slug": "commis-de-rang-f-m-d-crazy-pizza-restaurant-631030",
+      "url": "https://kempinski.pinpointhq.com/en/postings/a582f9f3-871a-4f48-8a2f-9c8676c59b53",
+      "applyUrl": "https://kempinski.pinpointhq.com/en/postings/a582f9f3-871a-4f48-8a2f-9c8676c59b53",
+      "company": "Grand Hotel des Bains Kempinski St. Moritz",
+      "companyKey": "grand-hotel-des-bains-kempinski",
+      "companyDomain": "kempinski.com",
+      "location": "St. Moritz",
+      "addressLocality": "St. Moritz",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "canton": "GR",
+      "country": "CH",
+      "category": "Turismo & Ospitalità",
+      "sector": "Hotellerie & Gastronomia",
+      "department": "Food & Beverage",
+      "source": "kempinski-dedicated-crawler",
+      "sourceLang": "en",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "validThrough": "2027-01-02T21:14:37.896Z",
+      "employmentType": "FULL_TIME",
+      "contractType": "seasonal",
+      "crawledAt": "2026-12-03T21:14:37.896Z",
+      "id": "grand-hotel-des-bains-kempinski-a6dc2abc6ae6",
+      "needsRetranslation": true,
+      "salaryMin": 62000,
+      "salaryMax": 78000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "streetAddress": "Via Mezdi 27",
+      "postalCode": "7500",
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-08-07T21:42:15.144Z",
+      "_qualityScore": 82,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 16,
+        "completeness": 23
+      }
+    }
+  ],
   "updatedJobs": [
     {
       "title": "Cluster Assistant Marketing Manager (m/w) - Deutsch sprechend",
@@ -36,10 +82,10 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-12T09:16:10.139Z",
+      "validThrough": "2027-02-12T21:14:37.880Z",
       "employmentType": "FULL_TIME",
       "contractType": "permanent",
-      "crawledAt": "2026-12-03T09:16:10.139Z",
+      "crawledAt": "2026-12-03T21:14:37.880Z",
       "id": "grand-hotel-des-bains-kempinski-73401439a444",
       "salaryMin": 92500,
       "salaryMax": 116000,
@@ -79,10 +125,10 @@
       "source": "kempinski-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "",
-      "validThrough": "2027-01-02T09:16:10.143Z",
+      "validThrough": "2027-01-02T21:14:37.886Z",
       "employmentType": "APPRENTICE",
       "contractType": "apprenticeship",
-      "crawledAt": "2026-12-03T09:16:10.143Z",
+      "crawledAt": "2026-12-03T21:14:37.886Z",
       "id": "grand-hotel-des-bains-kempinski-f76a49b25e01",
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -124,10 +170,10 @@
       "source": "kempinski-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "",
-      "validThrough": "2027-01-02T09:16:10.144Z",
+      "validThrough": "2027-01-02T21:14:37.888Z",
       "employmentType": "APPRENTICE",
       "contractType": "apprenticeship",
-      "crawledAt": "2026-12-03T09:16:10.144Z",
+      "crawledAt": "2026-12-03T21:14:37.888Z",
       "id": "grand-hotel-des-bains-kempinski-a9bbd3ecacbf",
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -169,10 +215,10 @@
       "source": "kempinski-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "",
-      "validThrough": "2027-01-02T09:16:10.145Z",
+      "validThrough": "2027-01-02T21:14:37.895Z",
       "employmentType": "APPRENTICE",
       "contractType": "apprenticeship",
-      "crawledAt": "2026-12-03T09:16:10.145Z",
+      "crawledAt": "2026-12-03T21:14:37.895Z",
       "id": "grand-hotel-des-bains-kempinski-f5bd3c6e6c87",
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -196,8 +242,7 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "title": "Room Attendant (f/m/d)",
       "slug": "assistente-di-stanza-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz",
@@ -289,5 +334,6 @@
       }
     }
   ],
-  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
+  "unchangedJobs": [],
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
 }

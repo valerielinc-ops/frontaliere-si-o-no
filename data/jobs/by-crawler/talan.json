@@ -1,7 +1,7 @@
 {
   "crawlerKey": "talan",
-  "assembledAt": "2026-12-03T09:22:01.624Z",
-  "runId": "47072367386",
+  "assembledAt": "2026-12-03T21:18:33.318Z",
+  "runId": "47202990528",
   "jobs": [
     {
       "id": "talan-68cff378c8b2",
@@ -35,7 +35,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000137693459-qa-engineer-ebanking?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:12.731Z",
+      "crawledAt": "2026-12-03T21:18:26.076Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -79,7 +79,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:21:12.731Z",
+      "validThrough": "2027-01-02T21:18:26.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +113,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000144774739-business-analyste-core-banking?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:12.730Z",
+      "crawledAt": "2026-12-03T21:18:26.075Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -157,7 +157,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:21:12.730Z",
+      "validThrough": "2027-01-02T21:18:26.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -192,7 +192,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000151868230-consultant-power-bi-microsoft-fabric?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:12.729Z",
+      "crawledAt": "2026-12-03T21:18:26.074Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "postalCode": "1003",
@@ -252,7 +252,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:21:12.729Z",
+      "validThrough": "2027-01-02T21:18:26.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000160297069-technical-analyst-power-trading-systems?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:12.727Z",
+      "crawledAt": "2026-12-03T21:18:26.073Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -336,7 +336,95 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T09:21:12.727Z",
+      "validThrough": "2027-02-04T21:18:26.073Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-c7318f803e71",
+      "slug": "senior-business-analista-orchestrade-talan-geneva",
+      "slugByLocale": {
+        "it": "senior-business-analista-orchestrade-talan-geneva",
+        "en": "senior-business-analyst-orchestra-talan-geneva",
+        "de": "senior-business-analyst-orchester-talan-geneva",
+        "fr": "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Senior Business Analyst – Orchestrade",
+      "titleByLocale": {
+        "it": "Senior Business Analista – Orchestrade",
+        "en": "Senior Business Analyst – Orchestra",
+        "de": "Senior Business Analyst – Orchester",
+        "fr": "Senior Business Analyst – Orchestrade"
+      },
+      "description": "Contexte du poste\n Dans le cadre de la transformation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst pour accompagner ses équipes métiers et IT dans la modernisation de ses applications.\n Un projet stratégique de migration vers une nouvelle plateforme ETRM est en cours afin de remplacer le système historique par une solution moderne et évolutive.\n Vous interviendrez à l'interface entre les équipes métiers, les développeurs et les éditeurs afin de recueillir les besoins, formaliser les exigences fonctionnelles et accompagner leur implémentation.\n Responsabilités\n Analyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers.\n\n• Rédiger les spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Comprendre les processus de trading et proposer des solutions adaptées aux besoins opérationnels.\n\n• Participer au paramétrage de la plateforme ETRM : configurations, workflows, templates et pricing.\n\n• Collaborer avec les équipes techniques et les éditeurs pour assurer la bonne implémentation des solutions.\n Tests et migration\n\n• Préparer et exécuter les plans de tests fonctionnels.\n\n• Vérifier la conformité des développements avec les spécifications et besoins utilisateurs.\n\n• Participer aux phases de recette utilisateur (UAT).\n\n• Contribuer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Collaborer avec les autres Business Analysts et équipes IT sur les activités de migration.\n Gestion de projet et support\n\n• Participer à la gestion des évolutions applicatives et au suivi du backlog.\n\n• Identifier les opportunités d'amélioration des processus métiers.\n\n• Accompagner les utilisateurs dans la prise en main des solutions.\n\n• Assurer le support fonctionnel et contribuer à la résolution des incidents.\n\n• Documenter les processus et partager les connaissances avec les équipes.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM - Orchestrade obligatoire.\n\n• Bonne compréhension des marchés de l'énergie et du cycle de vie des transactions.\n\n• Connaissance des flux Front-to-Risk , des instruments physiques et financiers et des calculs de P&L .\n\n• Maîtrise du recueil des besoins, de la rédaction de spécifications fonctionnelles et des User Stories.\n\n• Expérience en tests fonctionnels, UAT et projets de migration ETRM.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Une connaissance des processus Back-Office et Finance est un plus.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants.",
+      "descriptionByLocale": {
+        "it": "Contesto\nNell'ambito della trasformazione del suo sistema di informazioni sul trading energetico, il nostro cliente sta cercando un Senior Business Analyst per supportare i suoi team di business e IT nella modernizzazione delle sue applicazioni.\nUn progetto strategico per migrare a una nuova piattaforma ETRM è in corso per sostituire il sistema storico con una soluzione moderna e scalabile.\nInterverrete all'interfaccia tra team aziendali, sviluppatori ed editori per raccogliere le esigenze, formalizzare i requisiti funzionali e supportare la loro implementazione.\nresponsabilità\nAnalisi aziendale e design funzionale\n\n• Raccogliere, analizzare e formalizzare le esigenze aziendali.\n\n• Scrivere specifiche funzionali, caratteristiche e Storie utente.\n\n• Comprendere i processi di trading e proporre soluzioni su misura per le esigenze operative.\n\n• Partecipa alle impostazioni della piattaforma ETRM: configurazioni, flussi di lavoro, modelli e prezzi.\n\n• Collabora con team tecnici ed editori per garantire la corretta implementazione delle soluzioni.\nTest e migrazione\n\n• Preparare ed eseguire piani di test funzionali.\n\n• Verificare la conformità degli sviluppi con le specifiche e i requisiti degli utenti.\n\n• Partecipa alle Fasi di Ricetta dell'Utente (UAT).\n\n• Contribuisci al progetto di migrazione alla nuova piattaforma ETRM.\n\n• Collabora con altri Business Analysts e team IT sulle attività di migrazione.\nGestione e supporto dei progetti\n\n• Partecipa alla gestione delle evoluzioni applicative e del monitoraggio backlog.\n\n• Identificare le opportunità per migliorare i processi aziendali.\n\n• Supporta gli utenti nella gestione delle soluzioni.\n\n• Fornire supporto funzionale e aiutare a risolvere gli incidenti.\n\n• Processi di documenti e condivisione delle conoscenze con i team.\n\n• Minimo 5 anni di esperienza nel settore energetico o nel Commodity Trading.\n\n• Esperienza sulle piattaforme ETRM (Orchestra, Calypso, Murex, Endur...).\n\n• Buona comprensione dei mercati energetici e del ciclo di vita delle transazioni.\n\n• Conoscenza dei flussi Front-to-Risk, strumenti fisici e finanziari e calcoli P&L.\n\n• Mastery di raccolta delle esigenze, scrittura delle specifiche funzionali e storie degli utenti.\n\n• Esperienza nei progetti di test funzionali, UAT e ETRM migrazione.\n\n• Conoscenza delle metodologie Agile e DevOps.\n\n• La conoscenza dei processi Back-Office e Finance è un plus.\n\n• Formazione avanzata di computer o ingegneria.\n\n• Inglese comune e francese.",
+        "en": "Background\nAs part of the transformation of its energy trading information system, our customer is looking for a Senior Business Analyst to support its business and IT teams in modernizing its applications.\nA strategic project to migrate to a new ETRM platform is underway to replace the historical system with a modern and scalable solution.\nYou will intervene at the interface between business teams, developers and publishers to collect needs, formalize functional requirements and support their implementation.\nResponsibilities\nBusiness analysis and functional design\n\n• Collect, analyse and formalize business needs.\n\n• Write functional specifications, features and User Stories.\n\n• Understand trading processes and propose solutions tailored to operational needs.\n\n• Participate in the ETRM platform settings: configurations, workflows, templates and pricing.\n\n• Collaborate with technical teams and publishers to ensure the correct implementation of solutions.\nTests and migration\n\n• Prepare and execute functional test plans.\n\n• Verify the compliance of developments with user specifications and requirements.\n\n• Participate in User Recipe Phases (UAT).\n\n• Contribute to the migration project to the new ETRM platform.\n\n• Collaborate with other Business Analysts and IT teams on migration activities.\nProject management and support\n\n• Participate in the management of application evolutions and backlog monitoring.\n\n• Identify opportunities for improving business processes.\n\n• Support users in the management of solutions.\n\n• Provide functional support and help resolve incidents.\n\n• Document processes and share knowledge with teams.\n\n• Minimum 5 years of experience in the energy sector or the Commodity Trading.\n\n• Experience on ETRM platforms ( Orchestra, Calypso, Murex, Endur...).\n\n• Good understanding of energy markets and transaction life cycle.\n\n• Knowledge of Front-to-Risk flows, physical and financial instruments and P&L calculations.\n\n• Mastery of needs collection, functional specification writing and User Stories.\n\n• Experience in functional testing, UAT and ETRM migration projects.\n\n• Knowledge of Agile and DevOps methodologies.\n\n• Knowledge of the Back-Office and Finance processes is a plus.\n\n• Advanced computer or engineering training.\n\n• Common English and French.",
+        "de": "Hintergrund\nIm Rahmen der Transformation seines Energiehandelsinformationssystems sucht unser Kunde einen Senior Business Analysten, der seine Geschäfts- und IT-Teams bei der Modernisierung seiner Anwendungen unterstützt.\nEin strategisches Projekt zur Migration auf eine neue ETRM-Plattform ist im Gange, um das historische System durch eine moderne und skalierbare Lösung zu ersetzen.\nSie intervenieren an der Schnittstelle zwischen Business-Teams, Entwicklern und Publishern, um Bedürfnisse zu sammeln, funktionale Anforderungen zu formalisieren und deren Umsetzung zu unterstützen.\nZuständigkeiten\nBusiness Analyse und Functional Design\n\n• Sammeln, Analysieren und Formalisieren von Geschäftsanforderungen.\n\n• Schreiben Sie funktionale Spezifikationen, Features und User Stories.\n\n• Verstehen Sie Handelsprozesse und schlagen Sie Lösungen vor, die auf die operativen Bedürfnisse zugeschnitten sind.\n\n• Nehmen Sie an den ETRM-Plattformeinstellungen teil: Konfigurationen, Workflows, Vorlagen und Preise.\n\n• Arbeiten Sie mit technischen Teams und Publishern zusammen, um die korrekte Implementierung von Lösungen sicherzustellen.\nTests und Migration\n\n• Erstellen und Ausführen von Funktionstestplänen.\n\n• Überprüfung der Übereinstimmung der Entwicklungen mit den Benutzerspezifikationen und -anforderungen.\n\n• Nehmen Sie an User Recipe Phasen (UAT) teil.\n\n• Tragen Sie zum Migrationsprojekt zur neuen ETRM-Plattform bei.\n\n• Arbeiten Sie mit anderen Business Analysten und IT-Teams bei Migrationsaktivitäten zusammen.\nProjektmanagement und Support\n\n• Beteiligen Sie sich am Management von Anwendungsentwicklungen und Backlog-Monitoring.\n\n• Identifizieren Sie Möglichkeiten zur Verbesserung von Geschäftsprozessen.\n\n• Unterstützen Sie Benutzer beim Management von Lösungen.\n\n• Bieten Sie funktionale Unterstützung und helfen Sie, Vorfälle zu lösen.\n\n• Prozesse dokumentieren und Wissen mit Teams teilen.\n\n• Mindestens 5 Jahre Erfahrung im Energiesektor oder im Rohstoffhandel.\n\n• Erfahrung auf ETRM-Plattformen (Orchester, Calypso, Murex, Endur...).\n\n• Gutes Verständnis der Energiemärkte und des Transaktionslebenszyklus.\n\n• Kenntnis von Front-to-Risk-Flows, physischen und Finanzinstrumenten und P&L-Berechnungen.\n\n• Beherrschung der Bedürfnisse Sammlung, funktionale Spezifikation Schreiben und User Stories.\n\n• Erfahrung in Funktionstests, UAT- und ETRM-Migrationsprojekten.\n\n• Kenntnisse der Agile- und DevOps-Methoden.\n\n• Die Kenntnis der Back-Office- und Finanzprozesse ist ein Plus.\n\n• Fortgeschrittene Computer- oder Ingenieurausbildung.\n\n• Englisch und Französisch.",
+        "fr": "Contexte du poste\nDans le cadre de la transformation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst pour accompagner ses équipes métiers et IT dans la modernisation de ses applications.\nUn projet stratégique de migration vers une nouvelle plateforme ETRM est en cours afin de remplacer le système historique par une solution moderne et évolutive.\nVous interviendrez à l'interface entre les équipes métiers, les développeurs et les éditeurs afin de recueillir les besoins, formaliser les exigences fonctionnelles et accompagner leur implémentation.\nResponsabilités\nAnalyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers.\n\n• Rédiger les spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Comprendre les processus de trading et proposer des solutions adaptées aux besoins opérationnels.\n\n• Participer au paramétrage de la plateforme ETRM : configurations, workflows, templates et pricing.\n\n• Collaborer avec les équipes techniques et les éditeurs pour assurer la bonne implémentation des solutions.\nTests et migration\n\n• Préparer et exécuter les plans de tests fonctionnels.\n\n• Vérifier la conformité des développements avec les spécifications et besoins utilisateurs.\n\n• Participer aux phases de recette utilisateur (UAT).\n\n• Contribuer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Collaborer avec les autres Business Analysts et équipes IT sur les activités de migration.\nGestion de projet et support\n\n• Participer à la gestion des évolutions applicatives et au suivi du backlog.\n\n• Identifier les opportunités d'amélioration des processus métiers.\n\n• Accompagner les utilisateurs dans la prise en main des solutions.\n\n• Assurer le support fonctionnel et contribuer à la résolution des incidents.\n\n• Documenter les processus et partager les connaissances avec les équipes.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM - Orchestrade obligatoire.\n\n• Bonne compréhension des marchés de l'énergie et du cycle de vie des transactions.\n\n• Connaissance des flux Front-to-Risk , des instruments physiques et financiers et des calculs de P&L .\n\n• Maîtrise du recueil des besoins, de la rédaction de spécifications fonctionnelles et des User Stories.\n\n• Expérience en tests fonctionnels, UAT et projets de migration ETRM.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Une connaissance des processus Back-Office et Finance est un plus.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants."
+      },
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000164051558-senior-business-analyst-orchestrade?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-03T21:18:26.072Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-27T14:52:07.539Z",
+      "postedDate": "2026-11-27T14:52:07.539Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164051558-senior-business-analyst-orchestrade?oga=true",
+      "jobReqId": "744000164051558",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland",
+        "senior-business-analista-orchestrade-talan-geneva-4b8f4554ad",
+        "senior-business-analista-orchestrade-talan-geneva-0d82f93a1b"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland",
+          "senior-business-analista-orchestrade-talan-geneva-4b8f4554ad",
+          "senior-business-analista-orchestrade-talan-geneva-0d82f93a1b"
+        ],
+        "en": [
+          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-11-06T21:21:13.160Z",
+      "salaryMin": 97500,
+      "salaryMax": 165500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 165500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-25T21:18:26.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -370,7 +458,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000163400415-senior-business-analyst-pricing-modelling?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:12.726Z",
+      "crawledAt": "2026-12-03T21:18:26.070Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -426,95 +514,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T09:21:12.726Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-c7318f803e71",
-      "slug": "senior-business-analista-orchestrade-talan-geneva",
-      "slugByLocale": {
-        "it": "senior-business-analista-orchestrade-talan-geneva",
-        "en": "senior-business-analyst-orchestra-talan-geneva",
-        "de": "senior-business-analyst-orchester-talan-geneva",
-        "fr": "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Senior Business Analyst – Orchestrade",
-      "titleByLocale": {
-        "it": "Senior Business Analista – Orchestrade",
-        "en": "Senior Business Analyst – Orchestra",
-        "de": "Senior Business Analyst – Orchester",
-        "fr": "Senior Business Analyst – Orchestrade"
-      },
-      "description": "Contexte du poste\n Dans le cadre de la transformation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst pour accompagner ses équipes métiers et IT dans la modernisation de ses applications.\n Un projet stratégique de migration vers une nouvelle plateforme ETRM est en cours afin de remplacer le système historique par une solution moderne et évolutive.\n Vous interviendrez à l'interface entre les équipes métiers, les développeurs et les éditeurs afin de recueillir les besoins, formaliser les exigences fonctionnelles et accompagner leur implémentation.\n Responsabilités\n Analyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers.\n\n• Rédiger les spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Comprendre les processus de trading et proposer des solutions adaptées aux besoins opérationnels.\n\n• Participer au paramétrage de la plateforme ETRM : configurations, workflows, templates et pricing.\n\n• Collaborer avec les équipes techniques et les éditeurs pour assurer la bonne implémentation des solutions.\n Tests et migration\n\n• Préparer et exécuter les plans de tests fonctionnels.\n\n• Vérifier la conformité des développements avec les spécifications et besoins utilisateurs.\n\n• Participer aux phases de recette utilisateur (UAT).\n\n• Contribuer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Collaborer avec les autres Business Analysts et équipes IT sur les activités de migration.\n Gestion de projet et support\n\n• Participer à la gestion des évolutions applicatives et au suivi du backlog.\n\n• Identifier les opportunités d'amélioration des processus métiers.\n\n• Accompagner les utilisateurs dans la prise en main des solutions.\n\n• Assurer le support fonctionnel et contribuer à la résolution des incidents.\n\n• Documenter les processus et partager les connaissances avec les équipes.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM - Orchestrade obligatoire.\n\n• Bonne compréhension des marchés de l'énergie et du cycle de vie des transactions.\n\n• Connaissance des flux Front-to-Risk , des instruments physiques et financiers et des calculs de P&L .\n\n• Maîtrise du recueil des besoins, de la rédaction de spécifications fonctionnelles et des User Stories.\n\n• Expérience en tests fonctionnels, UAT et projets de migration ETRM.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Une connaissance des processus Back-Office et Finance est un plus.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants.",
-      "descriptionByLocale": {
-        "it": "Contesto\nNell'ambito della trasformazione del suo sistema di informazioni sul trading energetico, il nostro cliente sta cercando un Senior Business Analyst per supportare i suoi team di business e IT nella modernizzazione delle sue applicazioni.\nUn progetto strategico per migrare a una nuova piattaforma ETRM è in corso per sostituire il sistema storico con una soluzione moderna e scalabile.\nInterverrete all'interfaccia tra team aziendali, sviluppatori ed editori per raccogliere le esigenze, formalizzare i requisiti funzionali e supportare la loro implementazione.\nresponsabilità\nAnalisi aziendale e design funzionale\n\n• Raccogliere, analizzare e formalizzare le esigenze aziendali.\n\n• Scrivere specifiche funzionali, caratteristiche e Storie utente.\n\n• Comprendere i processi di trading e proporre soluzioni su misura per le esigenze operative.\n\n• Partecipa alle impostazioni della piattaforma ETRM: configurazioni, flussi di lavoro, modelli e prezzi.\n\n• Collabora con team tecnici ed editori per garantire la corretta implementazione delle soluzioni.\nTest e migrazione\n\n• Preparare ed eseguire piani di test funzionali.\n\n• Verificare la conformità degli sviluppi con le specifiche e i requisiti degli utenti.\n\n• Partecipa alle Fasi di Ricetta dell'Utente (UAT).\n\n• Contribuisci al progetto di migrazione alla nuova piattaforma ETRM.\n\n• Collabora con altri Business Analysts e team IT sulle attività di migrazione.\nGestione e supporto dei progetti\n\n• Partecipa alla gestione delle evoluzioni applicative e del monitoraggio backlog.\n\n• Identificare le opportunità per migliorare i processi aziendali.\n\n• Supporta gli utenti nella gestione delle soluzioni.\n\n• Fornire supporto funzionale e aiutare a risolvere gli incidenti.\n\n• Processi di documenti e condivisione delle conoscenze con i team.\n\n• Minimo 5 anni di esperienza nel settore energetico o nel Commodity Trading.\n\n• Esperienza sulle piattaforme ETRM (Orchestra, Calypso, Murex, Endur...).\n\n• Buona comprensione dei mercati energetici e del ciclo di vita delle transazioni.\n\n• Conoscenza dei flussi Front-to-Risk, strumenti fisici e finanziari e calcoli P&L.\n\n• Mastery di raccolta delle esigenze, scrittura delle specifiche funzionali e storie degli utenti.\n\n• Esperienza nei progetti di test funzionali, UAT e ETRM migrazione.\n\n• Conoscenza delle metodologie Agile e DevOps.\n\n• La conoscenza dei processi Back-Office e Finance è un plus.\n\n• Formazione avanzata di computer o ingegneria.\n\n• Inglese comune e francese.",
-        "en": "Background\nAs part of the transformation of its energy trading information system, our customer is looking for a Senior Business Analyst to support its business and IT teams in modernizing its applications.\nA strategic project to migrate to a new ETRM platform is underway to replace the historical system with a modern and scalable solution.\nYou will intervene at the interface between business teams, developers and publishers to collect needs, formalize functional requirements and support their implementation.\nResponsibilities\nBusiness analysis and functional design\n\n• Collect, analyse and formalize business needs.\n\n• Write functional specifications, features and User Stories.\n\n• Understand trading processes and propose solutions tailored to operational needs.\n\n• Participate in the ETRM platform settings: configurations, workflows, templates and pricing.\n\n• Collaborate with technical teams and publishers to ensure the correct implementation of solutions.\nTests and migration\n\n• Prepare and execute functional test plans.\n\n• Verify the compliance of developments with user specifications and requirements.\n\n• Participate in User Recipe Phases (UAT).\n\n• Contribute to the migration project to the new ETRM platform.\n\n• Collaborate with other Business Analysts and IT teams on migration activities.\nProject management and support\n\n• Participate in the management of application evolutions and backlog monitoring.\n\n• Identify opportunities for improving business processes.\n\n• Support users in the management of solutions.\n\n• Provide functional support and help resolve incidents.\n\n• Document processes and share knowledge with teams.\n\n• Minimum 5 years of experience in the energy sector or the Commodity Trading.\n\n• Experience on ETRM platforms ( Orchestra, Calypso, Murex, Endur...).\n\n• Good understanding of energy markets and transaction life cycle.\n\n• Knowledge of Front-to-Risk flows, physical and financial instruments and P&L calculations.\n\n• Mastery of needs collection, functional specification writing and User Stories.\n\n• Experience in functional testing, UAT and ETRM migration projects.\n\n• Knowledge of Agile and DevOps methodologies.\n\n• Knowledge of the Back-Office and Finance processes is a plus.\n\n• Advanced computer or engineering training.\n\n• Common English and French.",
-        "de": "Hintergrund\nIm Rahmen der Transformation seines Energiehandelsinformationssystems sucht unser Kunde einen Senior Business Analysten, der seine Geschäfts- und IT-Teams bei der Modernisierung seiner Anwendungen unterstützt.\nEin strategisches Projekt zur Migration auf eine neue ETRM-Plattform ist im Gange, um das historische System durch eine moderne und skalierbare Lösung zu ersetzen.\nSie intervenieren an der Schnittstelle zwischen Business-Teams, Entwicklern und Publishern, um Bedürfnisse zu sammeln, funktionale Anforderungen zu formalisieren und deren Umsetzung zu unterstützen.\nZuständigkeiten\nBusiness Analyse und Functional Design\n\n• Sammeln, Analysieren und Formalisieren von Geschäftsanforderungen.\n\n• Schreiben Sie funktionale Spezifikationen, Features und User Stories.\n\n• Verstehen Sie Handelsprozesse und schlagen Sie Lösungen vor, die auf die operativen Bedürfnisse zugeschnitten sind.\n\n• Nehmen Sie an den ETRM-Plattformeinstellungen teil: Konfigurationen, Workflows, Vorlagen und Preise.\n\n• Arbeiten Sie mit technischen Teams und Publishern zusammen, um die korrekte Implementierung von Lösungen sicherzustellen.\nTests und Migration\n\n• Erstellen und Ausführen von Funktionstestplänen.\n\n• Überprüfung der Übereinstimmung der Entwicklungen mit den Benutzerspezifikationen und -anforderungen.\n\n• Nehmen Sie an User Recipe Phasen (UAT) teil.\n\n• Tragen Sie zum Migrationsprojekt zur neuen ETRM-Plattform bei.\n\n• Arbeiten Sie mit anderen Business Analysten und IT-Teams bei Migrationsaktivitäten zusammen.\nProjektmanagement und Support\n\n• Beteiligen Sie sich am Management von Anwendungsentwicklungen und Backlog-Monitoring.\n\n• Identifizieren Sie Möglichkeiten zur Verbesserung von Geschäftsprozessen.\n\n• Unterstützen Sie Benutzer beim Management von Lösungen.\n\n• Bieten Sie funktionale Unterstützung und helfen Sie, Vorfälle zu lösen.\n\n• Prozesse dokumentieren und Wissen mit Teams teilen.\n\n• Mindestens 5 Jahre Erfahrung im Energiesektor oder im Rohstoffhandel.\n\n• Erfahrung auf ETRM-Plattformen (Orchester, Calypso, Murex, Endur...).\n\n• Gutes Verständnis der Energiemärkte und des Transaktionslebenszyklus.\n\n• Kenntnis von Front-to-Risk-Flows, physischen und Finanzinstrumenten und P&L-Berechnungen.\n\n• Beherrschung der Bedürfnisse Sammlung, funktionale Spezifikation Schreiben und User Stories.\n\n• Erfahrung in Funktionstests, UAT- und ETRM-Migrationsprojekten.\n\n• Kenntnisse der Agile- und DevOps-Methoden.\n\n• Die Kenntnis der Back-Office- und Finanzprozesse ist ein Plus.\n\n• Fortgeschrittene Computer- oder Ingenieurausbildung.\n\n• Englisch und Französisch.",
-        "fr": "Contexte du poste\nDans le cadre de la transformation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst pour accompagner ses équipes métiers et IT dans la modernisation de ses applications.\nUn projet stratégique de migration vers une nouvelle plateforme ETRM est en cours afin de remplacer le système historique par une solution moderne et évolutive.\nVous interviendrez à l'interface entre les équipes métiers, les développeurs et les éditeurs afin de recueillir les besoins, formaliser les exigences fonctionnelles et accompagner leur implémentation.\nResponsabilités\nAnalyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers.\n\n• Rédiger les spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Comprendre les processus de trading et proposer des solutions adaptées aux besoins opérationnels.\n\n• Participer au paramétrage de la plateforme ETRM : configurations, workflows, templates et pricing.\n\n• Collaborer avec les équipes techniques et les éditeurs pour assurer la bonne implémentation des solutions.\nTests et migration\n\n• Préparer et exécuter les plans de tests fonctionnels.\n\n• Vérifier la conformité des développements avec les spécifications et besoins utilisateurs.\n\n• Participer aux phases de recette utilisateur (UAT).\n\n• Contribuer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Collaborer avec les autres Business Analysts et équipes IT sur les activités de migration.\nGestion de projet et support\n\n• Participer à la gestion des évolutions applicatives et au suivi du backlog.\n\n• Identifier les opportunités d'amélioration des processus métiers.\n\n• Accompagner les utilisateurs dans la prise en main des solutions.\n\n• Assurer le support fonctionnel et contribuer à la résolution des incidents.\n\n• Documenter les processus et partager les connaissances avec les équipes.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM - Orchestrade obligatoire.\n\n• Bonne compréhension des marchés de l'énergie et du cycle de vie des transactions.\n\n• Connaissance des flux Front-to-Risk , des instruments physiques et financiers et des calculs de P&L .\n\n• Maîtrise du recueil des besoins, de la rédaction de spécifications fonctionnelles et des User Stories.\n\n• Expérience en tests fonctionnels, UAT et projets de migration ETRM.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Une connaissance des processus Back-Office et Finance est un plus.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants."
-      },
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000164051558-senior-business-analyst-orchestrade?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:12.722Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27T14:52:07.539Z",
-      "postedDate": "2026-11-27T14:52:07.539Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164051558-senior-business-analyst-orchestrade?oga=true",
-      "jobReqId": "744000164051558",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland",
-        "senior-business-analista-orchestrade-talan-geneva-4b8f4554ad",
-        "senior-business-analista-orchestrade-talan-geneva-0d82f93a1b"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland",
-          "senior-business-analista-orchestrade-talan-geneva-4b8f4554ad",
-          "senior-business-analista-orchestrade-talan-geneva-0d82f93a1b"
-        ],
-        "en": [
-          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T21:21:13.160Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T09:21:12.722Z",
+      "validThrough": "2027-02-22T21:18:26.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -549,7 +549,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000164051729-tech-lead-fullstack-net-c-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:12.720Z",
+      "crawledAt": "2026-12-03T21:18:26.068Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -599,7 +599,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T09:21:12.720Z",
+      "validThrough": "2027-02-25T21:18:26.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -634,7 +634,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000164378030-consultant-e-ia-agentique-plugins-skills-mcp?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:21:12.716Z",
+      "crawledAt": "2026-12-03T21:18:26.067Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -655,7 +655,9 @@
       "jobReqId": "744000164378030",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-02T14:54:35.706Z",
+      "previousSlugs": [
+        "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
@@ -667,9 +669,7 @@
           "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
         ]
       },
-      "previousSlugs": [
-        "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
-      ],
+      "firstSeenAt": "2026-12-02T14:54:35.706Z",
       "salaryMin": 63000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -684,8 +684,81 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T09:21:12.716Z",
+      "validThrough": "2027-02-28T21:18:26.067Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-62caf13b258a",
+      "slug": "ai-deployment-specialist-talan-geneva-ge-switzerland",
+      "slugByLocale": {
+        "fr": "ai-deployment-specialist-talan-geneva-ge-switzerland",
+        "it": "ai-deployment-specialist-talan-geneva-ge-switzerland",
+        "en": "ai-deployment-specialist-talan-geneva-ge-switzerland",
+        "de": "ai-deployment-specialist-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "AI Deployment Specialist",
+      "titleByLocale": {
+        "fr": "AI Deployment Specialist",
+        "it": "AI Deployment Specialista",
+        "en": "AI Deployment Specialist",
+        "de": "AI Deployment Spezialist"
+      },
+      "description": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution.",
+      "descriptionByLocale": {
+        "fr": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution.",
+        "it": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution.",
+        "en": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution.",
+        "de": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution."
+      },
+      "needsRetranslation": true,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-03T21:18:26.061Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-03T16:07:23.909Z",
+      "postedDate": "2026-12-03T16:07:23.909Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
+      "jobReqId": "744000165080995",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "salaryMin": 63000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 63000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-03T21:18:26.061Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T21:18:26.061Z"
     },
     {
       "id": "talan-85f888f93a9c",
@@ -767,89 +840,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T14:54:35.703Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
-    },
-    {
-      "id": "talan-6f87bf1f8368",
-      "slug": "responsabile-vendite-talan-geneva-ge-switzerland",
-      "slugByLocale": {
-        "it": "responsabile-vendite-talan-geneva-ge-switzerland",
-        "en": "sales-manager-talan-geneva-ge-switzerland",
-        "de": "verkaufsleiter-talan-geneva-ge-switzerland",
-        "fr": "sales-manager-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Sales Manager",
-      "titleByLocale": {
-        "it": "Responsabile vendite",
-        "en": "Sales Manager",
-        "de": "Vertriebsleiter",
-        "fr": "Sales Manager"
-      },
-      "description": "Contexte du poste\n L'organisation commerciale est structurée par secteurs d'activité, sous la responsabilité globale de la Direction Commerciale. Le Sales Manager est le garant, sur son secteur, du développement commercial, du pilotage de son équipe et de la qualité de la relation avec les comptes stratégiques. Il/elle est un relais clé entre la Direction Commerciale, son équipe, et les autres fonctions de l'entreprise (avant-vente, practices, marketing, delivery).\n Missions et responsabilités\n 1. Pilotage stratégique et commercial du secteur\n\n• Définir, en lien avec la Direction Commerciale, la stratégie commerciale et le plan d'action annuel du secteur (objectifs, priorités, comptes cibles).\n\n• Décliner les objectifs commerciaux globaux du secteur en objectifs individuels pour chaque membre de l'équipe.\n\n• Être responsable du chiffre d'affaires et de la marge réalisés sur le secteur, et rendre compte régulièrement des résultats à la Direction Commerciale.\n\n• Identifier les tendances, enjeux et opportunités de marché sur le secteur, et ajuster le plan d'action en conséquence.\n 2. Management et animation d'équipe\n\n• Manager, animer et faire monter en compétence une équipe dédiée au secteur, pouvant être composée de Key Account Managers, Account Managers et/ou Business Developers.\n\n• Participer au recrutement, à l'intégration et à l'accompagnement des nouveaux collaborateurs de l'équipe.\n\n• Fixer les objectifs individuels, suivre la performance de chacun et conduire les entretiens de suivi et annuels.\n\n• Organiser et animer les rituels commerciaux de l'équipe (points de pipe, revues de comptes, réunions d'équipe).\n\n• Favoriser la cohésion d'équipe et diffuser les bonnes pratiques commerciales au sein du secteur.\n 3. Développement du portefeuille de comptes stratégiques\n\n• Développer et piloter personnellement un portefeuille de comptes stratégiques du secteur, en synergie avec l'équipe.\n\n• Identifier et qualifier les opportunités commerciales, en direct ou en soutien de l'équipe.\n\n• Piloter le cycle de vente complexe sur les dossiers stratégiques : qualification, réponses aux appels d'offres, négociation, closing.\n\n• Construire des propositions de valeur différenciantes en s'appuyant sur l'offre de services et les expertises internes.\n 4. Collaboration transverse\n\n• Travailler en étroite collaboration avec les autres Sales Managers de secteur et la Direction Commerciale pour partager les bonnes pratiques et assurer la cohérence de l'approche commerciale globale.\n\n• Collaborer avec les équipes avant-vente et les practices internes (consultants, architectes, chefs de projets, experts fonctionnels) pour construire la meilleure réponse aux enjeux clients.\n\n• Coordonner avec l'équipe marketing les actions de développement commercial sur le secteur (événements, contenus, campagnes).\n\n• Assurer, le cas échéant, l'interface avec les partenaires et éditeurs stratégiques du secteur.\n 5. Reporting et pilotage de la performance\n\n• Assurer le suivi rigoureux du pipe commercial de l'équipe et la fiabilité du reporting dans Salesforce.\n\n• Produire les reportings et prévisions (forecast) demandés par la Direction Commerciale.\n\n• Analyser les indicateurs de performance du secteur et proposer des plans d'action correctifs.\n Interlocuteurs clés\n\n• Direction Commerciale\n\n• Autres Sales Managers de secteur\n\n• Équipes avant-vente et practices / expertises internes\n\n• Direction Marketing\n\n• Partenaires et éditeurs stratégiques du secteur\n Indicateurs de performance clés (KPIs)\n\n• Chiffre d'affaires et marge réalisés vs objectifs du secteur.\n\n• Taux de transformation du pipe commercial.\n\n• Qualité et fiabilité du forecast (précision des prévisions dans Salesforce).\n\n• Atteinte des objectifs individuels par les membres de l'équipe.\n\n• Fidélisation et développement des comptes stratégiques du secteur.\n\n• Formation supérieure Bac+5 / Master, idéalement en commerce, management ou école de commerce.\n\n• Expérience confirmée en développement commercial B2B, idéalement dans le conseil ou les services IT.\n\n• Expérience réussie en management d’équipe commerciale\n\n• Maîtrise des cycles de vente complexes et du développement de comptes stratégiques.\n\n• Forte culture du résultat : chiffre d’affaires, marge, pipeline et forecast.\n\n• Leadership, capacité de négociation et excellent relationnel client.\n\n• Maîtrise d’un CRM, idéalement Salesforce.\n\n• Anglais bilingue\n\n• Expériences marché Suisse Obligatoire\n\nPourquoi rejoindre Talan Suisse ?\n\n• Participer à la croissance d'une practice Data & AI en forte expansion.\n\n• Jouer un rôle clé dans la structuration de notre offre Data Management.\n\n• Intervenir sur des programmes stratégiques auprès de grands comptes suisses.\n\n• Bénéficier d'un environnement entrepreneurial offrant autonomie, impact et perspectives d'évolution.\n\n• Collaborer avec des experts Data, Analytics, Gouvernance des données et Intelligence Artificielle.",
-      "descriptionByLocale": {
-        "it": "Contesto del ruolo\n\nLa funzione commerciale è strutturata per settori di attività, sotto la responsabilità generale della Direzione commerciale. Il Responsabile commerciale è garante, nel proprio settore, dello sviluppo commerciale, della gestione del proprio team e della qualità del rapporto con i clienti strategici. È un collegamento chiave tra la Direzione commerciale, il proprio team e le altre funzioni aziendali (prevendita, aree di competenza, marketing, erogazione dei servizi).\n\nCompiti e responsabilità\n\n1. Gestione strategica e commerciale del settore\n\n- Definire, in collaborazione con la Direzione commerciale, la strategia commerciale e il piano d'azione annuale del settore (obiettivi, priorità, clienti target).\n- Tradurre gli obiettivi commerciali complessivi del settore in obiettivi individuali per ciascun membro del team.\n- Essere responsabile del fatturato e del margine realizzati nel settore e riferire regolarmente i risultati alla Direzione commerciale.\n- Individuare le tendenze, le sfide e le opportunità di mercato nel settore e adeguare di conseguenza il piano d'azione.\n\n2. Gestione e coordinamento del team\n\n- Gestire, coordinare e sviluppare le competenze di un team dedicato al settore, che può essere composto da responsabili dei clienti chiave, account manager e/o sviluppatori commerciali.\n- Partecipare al reclutamento, all'inserimento e all'affiancamento dei nuovi collaboratori del team.\n- Fissare gli obiettivi individuali, monitorare le prestazioni di ciascuno e condurre i colloqui di monitoraggio e annuali.\n- Organizzare e condurre gli incontri commerciali ricorrenti del team (riunioni sulla pipeline, revisioni dei clienti, riunioni di team).\n- Favorire la coesione del team e diffondere le buone pratiche commerciali all'interno del settore.\n\n3. Sviluppo del portafoglio di clienti strategici\n\n- Sviluppare e gestire personalmente un portafoglio di clienti strategici del settore, in sinergia con il team.\n- Individuare e qualificare le opportunità commerciali, direttamente o supportando il team.\n- Gestire il ciclo di vendita complesso delle trattative strategiche: qualificazione, risposte alle gare d'appalto, negoziazione, conclusione.\n- Elaborare proposte di valore differenzianti facendo leva sull'offerta di servizi e sulle competenze interne.\n\n4. Collaborazione trasversale\n\n- Collaborare a stretto contatto con gli altri Responsabili commerciali di settore e con la Direzione commerciale per condividere le buone pratiche e garantire la coerenza dell'approccio commerciale complessivo.\n- Collaborare con i team di prevendita e le aree di competenza interne (consulenti, architetti, responsabili di progetto, esperti funzionali) per elaborare la risposta migliore alle esigenze dei clienti.\n- Coordinarsi con il team marketing per le iniziative di sviluppo commerciale nel settore (eventi, contenuti, campagne).\n- Se necessario, fungere da interfaccia con i partner e i fornitori strategici del settore.\n\n5. Reportistica e monitoraggio delle prestazioni\n\n- Assicurare un monitoraggio rigoroso della pipeline commerciale del team e l’affidabilità del reporting in Salesforce.\n- Produrre i report e le previsioni (forecast) richiesti dalla Direzione Commerciale.\n- Analizzare gli indicatori di performance del settore e proporre piani d’azione correttivi.\n\nReferenti chiave\n\n- Direzione Commerciale\n- Altri Sales Manager di settore\n- Team di prevendita e practice / competenze interne\n- Direzione Marketing\n- Partner ed editori strategici del settore\n\nIndicatori chiave di performance (KPIs)\n\n- Fatturato e margine realizzati rispetto agli obiettivi del settore.\n- Tasso di conversione della pipeline commerciale.\n- Qualità e affidabilità del forecast (precisione delle previsioni in Salesforce).\n- Raggiungimento degli obiettivi individuali da parte dei membri del team.\n- Fidelizzazione e sviluppo degli account strategici del settore.\n\nProfilo ricercato\n\n- Formazione superiore Bac+5 / Master, idealmente in ambito commerciale, management o presso una business school.\n- Esperienza consolidata nello sviluppo commerciale B2B, idealmente nella consulenza o nei servizi IT.\n- Esperienza di successo nella gestione di un team commerciale\n- Padronanza dei cicli di vendita complessi e dello sviluppo di account strategici.\n- Forte orientamento ai risultati: fatturato, margine, pipeline e forecast.\n- Leadership, capacità di negoziazione e ottime doti relazionali con i clienti.\n- Padronanza di un CRM, idealmente Salesforce.\n- Inglese bilingue\n- Esperienza nel mercato svizzero obbligatoria\n\nPerché entrare in Talan Suisse?\n\n- Contribuire alla crescita di una practice Data & AI in forte espansione.\n- Svolgere un ruolo chiave nella strutturazione della nostra offerta di Data Management.\n- Lavorare a programmi strategici per grandi clienti svizzeri.\n- Beneficiare di un ambiente imprenditoriale che offre autonomia, impatto e prospettive di crescita.\n- Collaborare con esperti di Data, Analytics, governance dei dati e intelligenza artificiale.",
-        "en": "Role context\n\nThe sales organization is structured by business sector, under the overall responsibility of Sales Management. The Sales Manager is responsible for business development in their sector, leading their team, and maintaining high-quality relationships with strategic accounts. They are a key link between Sales Management, their team, and the company’s other functions (presales, practices, marketing, delivery).\n\nDuties and responsibilities\n\n1. Strategic and commercial management of the sector\n\n- Define, in coordination with Sales Management, the sector’s sales strategy and annual action plan (objectives, priorities, target accounts).\n- Break down the sector’s overall sales objectives into individual objectives for each team member.\n- Be responsible for the revenue and margin achieved in the sector, and regularly report results to Sales Management.\n- Identify market trends, challenges, and opportunities in the sector, and adjust the action plan accordingly.\n\n2. Team management and leadership\n\n- Manage, lead, and develop the skills of a team dedicated to the sector, which may include Key Account Managers, Account Managers and/or Business Developers.\n- Participate in recruiting, onboarding, and supporting new team members.\n- Set individual objectives, monitor each person’s performance, and conduct progress reviews and annual performance reviews.\n- Organize and lead the team’s sales routines (pipeline reviews, account reviews, team meetings).\n- Foster team cohesion and promote sales best practices within the sector.\n\n3. Developing the strategic account portfolio\n\n- Personally develop and manage a portfolio of strategic accounts in the sector, in synergy with the team.\n- Identify and qualify sales opportunities, either directly or in support of the team.\n- Manage the complex sales cycle for strategic opportunities: qualification, responses to calls for tenders, negotiation, closing.\n- Build differentiated value propositions by drawing on the service offering and internal expertise.\n\n4. Cross-functional collaboration\n\n- Work closely with the other sector Sales Managers and Sales Management to share best practices and ensure consistency in the overall sales approach.\n- Collaborate with the presales teams and internal practices (consultants, architects, project managers, functional experts) to develop the best response to client needs.\n- Coordinate with the marketing team on business development activities in the sector (events, content, campaigns).\n- Where applicable, act as the point of contact for the sector’s strategic partners and publishers.\n\n5. Reporting and performance management\n\n- Rigorously monitor the team's sales pipeline and ensure the reliability of reporting in Salesforce.\n- Produce the reports and forecasts requested by Sales Management.\n- Analyze the sector's performance indicators and propose corrective action plans.\n\nKey contacts\n\n- Sales Management\n- Other sector Sales Managers\n- Pre-sales teams and internal practices / areas of expertise\n- Marketing Management\n- Strategic partners and vendors in the sector\n\nKey performance indicators (KPIs)\n\n- Revenue and margin achieved versus sector targets.\n- Sales pipeline conversion rate.\n- Forecast quality and reliability (accuracy of forecasts in Salesforce).\n- Team members' achievement of individual targets.\n- Retention and development of the sector's strategic accounts.\n\nDesired profile\n\n- Higher education degree (Master's level), ideally in sales, management, or from a business school.\n- Proven experience in B2B business development, ideally in consulting or IT services.\n- Successful experience managing a sales team\n- Expertise in complex sales cycles and strategic account development.\n- Strong results-driven mindset: revenue, margin, pipeline, and forecast.\n- Leadership, negotiation skills, and excellent client relationship skills.\n- Proficiency with a CRM, ideally Salesforce.\n- Bilingual in English\n- Experience in the Swiss market required\n\nWhy join Talan Switzerland?\n\n- Contribute to the growth of a rapidly expanding Data & AI practice.\n- Play a key role in structuring our Data Management offering.\n- Work on strategic programs with major Swiss accounts.\n- Benefit from an entrepreneurial environment offering autonomy, impact, and growth prospects.\n- Collaborate with experts in Data, Analytics, Data Governance, and Artificial Intelligence.",
-        "de": "Kontext der Position\n\nDie Vertriebsorganisation ist nach Geschäftsbereichen strukturiert und untersteht der Gesamtverantwortung der Vertriebsleitung. Als Sales Manager sind Sie in Ihrem Bereich für die Geschäftsentwicklung, die Steuerung Ihres Teams und die Qualität der Beziehungen zu den strategischen Kunden verantwortlich. Sie bilden ein wichtiges Bindeglied zwischen der Vertriebsleitung, Ihrem Team und den anderen Unternehmensfunktionen (Pre-Sales, Practices, Marketing, Delivery).\n\nAufgaben und Verantwortlichkeiten\n\n1. Strategische und vertriebliche Steuerung des Geschäftsbereichs\n\n- Gemeinsam mit der Vertriebsleitung die Vertriebsstrategie und den jährlichen Aktionsplan des Geschäftsbereichs festlegen (Ziele, Prioritäten, Zielkunden).\n- Die übergeordneten Vertriebsziele des Bereichs in individuelle Ziele für jedes Teammitglied herunterbrechen.\n- Für Umsatz und Marge im Geschäftsbereich verantwortlich sein und der Vertriebsleitung regelmäßig über die Ergebnisse berichten.\n- Markttrends, Herausforderungen und Chancen im Geschäftsbereich erkennen und den Aktionsplan entsprechend anpassen.\n\n2. Teamführung und -motivation\n\n- Ein Team für den Geschäftsbereich führen, motivieren und fachlich weiterentwickeln, das aus Key-Account-Managern, Account-Managern und/oder Business Developern bestehen kann.\n- Bei der Einstellung, Einarbeitung und Begleitung neuer Teammitglieder mitwirken.\n- Individuelle Ziele festlegen, die Leistung jedes Teammitglieds verfolgen sowie Feedback- und Jahresgespräche führen.\n- Die Vertriebsroutinen des Teams organisieren und moderieren (Pipeline-Besprechungen, Account-Reviews, Teammeetings).\n- Den Teamzusammenhalt fördern und bewährte Vertriebspraktiken im Geschäftsbereich verbreiten.\n\n3. Ausbau des Portfolios strategischer Kunden\n\n- Ein Portfolio strategischer Kunden des Geschäftsbereichs persönlich ausbauen und steuern, in enger Zusammenarbeit mit dem Team.\n- Geschäftschancen identifizieren und qualifizieren, entweder direkt oder zur Unterstützung des Teams.\n- Den komplexen Verkaufszyklus bei strategischen Projekten steuern: Qualifizierung, Beantwortung von Ausschreibungen, Verhandlung, Abschluss.\n- Differenzierende Wertangebote entwickeln und dabei auf das Serviceangebot und die internen Fachkompetenzen zurückgreifen.\n\n4. Funktionsübergreifende Zusammenarbeit\n\n- Eng mit den anderen Sales Managern des Bereichs und der Vertriebsleitung zusammenarbeiten, um Best Practices auszutauschen und die Einheitlichkeit des globalen Vertriebsansatzes sicherzustellen.\n- Mit den Pre-Sales-Teams und den internen Practices (Berater, Architekten, Projektleiter, Fachexperten) zusammenarbeiten, um die bestmögliche Antwort auf die Herausforderungen der Kunden zu entwickeln.\n- Die Maßnahmen zur Geschäftsentwicklung im Bereich (Veranstaltungen, Inhalte, Kampagnen) gemeinsam mit dem Marketingteam koordinieren.\n- Gegebenenfalls als Schnittstelle zu den strategischen Partnern und Anbietern des Bereichs fungieren.\n\n5. Berichterstattung und Leistungssteuerung\n\n- Die Vertriebspipeline des Teams sorgfältig nachverfolgen und die Zuverlässigkeit des Reportings in Salesforce sicherstellen.\n- Die von der Vertriebsleitung angeforderten Berichte und Prognosen (Forecast) erstellen.\n- Die Leistungskennzahlen des Bereichs analysieren und Korrekturmaßnahmen vorschlagen.\n\nWichtige Ansprechpartner\n\n- Vertriebsleitung\n- Andere Sales Manager des Bereichs\n- Pre-Sales-Teams und interne Practices / Fachbereiche\n- Marketingleitung\n- Strategische Partner und Verlage der Branche\n\nWichtige Leistungsindikatoren (KPIs)\n\n- Erzielter Umsatz und erzielte Marge im Vergleich zu den Branchenzielen.\n- Konversionsrate der Vertriebspipeline.\n- Qualität und Zuverlässigkeit des Forecasts (Genauigkeit der Prognosen in Salesforce).\n- Erreichung der individuellen Ziele durch die Teammitglieder.\n- Bindung und Entwicklung der strategischen Kundenkonten der Branche.\n\nGesuchtes Profil\n\n- Hochschulabschluss Bac+5 / Master, idealerweise im Handel, Management oder an einer Business School.\n- Fundierte Erfahrung in der Geschäftsentwicklung im B2B-Bereich, idealerweise in der Beratung oder im IT-Dienstleistungssektor.\n- Erfolgreiche Erfahrung in der Führung eines Vertriebsteams\n- Beherrschung komplexer Verkaufszyklen und der Entwicklung strategischer Kundenkonten.\n- Ausgeprägte Ergebnisorientierung: Umsatz, Marge, Pipeline und Forecast.\n- Führungsstärke, Verhandlungsgeschick und ausgezeichnete Kundenkommunikation.\n- Sicherer Umgang mit einem CRM, idealerweise Salesforce.\n- Zweisprachige Englischkenntnisse\n- Erfahrung auf dem Schweizer Markt erforderlich\n\nWarum bei Talan Suisse einsteigen?\n\n- Am Wachstum einer stark expandierenden Data-&-AI-Praxis mitwirken.\n- Eine Schlüsselrolle bei der Strukturierung unseres Angebots im Bereich Data Management übernehmen.\n- An strategischen Programmen für Schweizer Großkunden mitwirken.\n- Von einem unternehmerischen Umfeld profitieren, das Autonomie, Wirkung und Entwicklungsperspektiven bietet.\n- Zusammenarbeit mit Experten für Data, Analytics, Daten-Governance und künstliche Intelligenz.",
-        "fr": "Contexte du poste\nL'organisation commerciale est structurée par secteurs d'activité, sous la responsabilité globale de la Direction Commerciale. Le Sales Manager est le garant, sur son secteur, du développement commercial, du pilotage de son équipe et de la qualité de la relation avec les comptes stratégiques. Il/elle est un relais clé entre la Direction Commerciale, son équipe, et les autres fonctions de l'entreprise (avant-vente, practices, marketing, delivery).\nMissions et responsabilités\n1. Pilotage stratégique et commercial du secteur\n\n• Définir, en lien avec la Direction Commerciale, la stratégie commerciale et le plan d'action annuel du secteur (objectifs, priorités, comptes cibles).\n\n• Décliner les objectifs commerciaux globaux du secteur en objectifs individuels pour chaque membre de l'équipe.\n\n• Être responsable du chiffre d'affaires et de la marge réalisés sur le secteur, et rendre compte régulièrement des résultats à la Direction Commerciale.\n\n• Identifier les tendances, enjeux et opportunités de marché sur le secteur, et ajuster le plan d'action en conséquence.\n2. Management et animation d'équipe\n\n• Manager, animer et faire monter en compétence une équipe dédiée au secteur, pouvant être composée de Key Account Managers, Account Managers et/ou Business Developers.\n\n• Participer au recrutement, à l'intégration et à l'accompagnement des nouveaux collaborateurs de l'équipe.\n\n• Fixer les objectifs individuels, suivre la performance de chacun et conduire les entretiens de suivi et annuels.\n\n• Organiser et animer les rituels commerciaux de l'équipe (points de pipe, revues de comptes, réunions d'équipe).\n\n• Favoriser la cohésion d'équipe et diffuser les bonnes pratiques commerciales au sein du secteur.\n3. Développement du portefeuille de comptes stratégiques\n\n• Développer et piloter personnellement un portefeuille de comptes stratégiques du secteur, en synergie avec l'équipe.\n\n• Identifier et qualifier les opportunités commerciales, en direct ou en soutien de l'équipe.\n\n• Piloter le cycle de vente complexe sur les dossiers stratégiques : qualification, réponses aux appels d'offres, négociation, closing.\n\n• Construire des propositions de valeur différenciantes en s'appuyant sur l'offre de services et les expertises internes.\n4. Collaboration transverse\n\n• Travailler en étroite collaboration avec les autres Sales Managers de secteur et la Direction Commerciale pour partager les bonnes pratiques et assurer la cohérence de l'approche commerciale globale.\n\n• Collaborer avec les équipes avant-vente et les practices internes (consultants, architectes, chefs de projets, experts fonctionnels) pour construire la meilleure réponse aux enjeux clients.\n\n• Coordonner avec l'équipe marketing les actions de développement commercial sur le secteur (événements, contenus, campagnes).\n\n• Assurer, le cas échéant, l'interface avec les partenaires et éditeurs stratégiques du secteur.\n5. Reporting et pilotage de la performance\n\n• Assurer le suivi rigoureux du pipe commercial de l'équipe et la fiabilité du reporting dans Salesforce.\n\n• Produire les reportings et prévisions (forecast) demandés par la Direction Commerciale.\n\n• Analyser les indicateurs de performance du secteur et proposer des plans d'action correctifs.\nInterlocuteurs clés\n\n• Direction Commerciale\n\n• Autres Sales Managers de secteur\n\n• Équipes avant-vente et practices / expertises internes\n\n• Direction Marketing\n\n• Partenaires et éditeurs stratégiques du secteur\nIndicateurs de performance clés (KPIs)\n\n• Chiffre d'affaires et marge réalisés vs objectifs du secteur.\n\n• Taux de transformation du pipe commercial.\n\n• Qualité et fiabilité du forecast (précision des prévisions dans Salesforce).\n\n• Atteinte des objectifs individuels par les membres de l'équipe.\n\n• Fidélisation et développement des comptes stratégiques du secteur.\n\n• Formation supérieure Bac+5 / Master, idéalement en commerce, management ou école de commerce.\n\n• Expérience confirmée en développement commercial B2B, idéalement dans le conseil ou les services IT.\n\n• Expérience réussie en management d’équipe commerciale\n\n• Maîtrise des cycles de vente complexes et du développement de comptes stratégiques.\n\n• Forte culture du résultat : chiffre d’affaires, marge, pipeline et forecast.\n\n• Leadership, capacité de négociation et excellent relationnel client.\n\n• Maîtrise d’un CRM, idéalement Salesforce.\n\n• Anglais bilingue\n\n• Expériences marché Suisse Obligatoire\n\nPourquoi rejoindre Talan Suisse ?\n\n• Participer à la croissance d'une practice Data & AI en forte expansion.\n\n• Jouer un rôle clé dans la structuration de notre offre Data Management.\n\n• Intervenir sur des programmes stratégiques auprès de grands comptes suisses.\n\n• Bénéficier d'un environnement entrepreneurial offrant autonomie, impact et perspectives d'évolution.\n\n• Collaborer avec des experts Data, Analytics, Gouvernance des données et Intelligence Artificielle."
-      },
-      "needsRetranslation": true,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000161839349-sales-manager-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T21:26:59.524Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Commerciale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-16T15:15:37.379Z",
-      "postedDate": "2026-11-16T15:15:37.379Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000161839349-sales-manager-?oga=true",
-      "jobReqId": "744000161839349",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "sales-manager-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sales-manager-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "sales-manager-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-11-17T06:51:32.096Z",
-      "salaryMin": 101500,
-      "salaryMax": 156000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 156000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T21:26:59.524Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2
     }
