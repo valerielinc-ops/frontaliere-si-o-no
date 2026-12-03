@@ -1,7 +1,7 @@
 {
   "key": "benisasa-ch",
   "label": "Benisa SA",
-  "generatedAt": "2026-12-02T15:32:21.860Z",
+  "generatedAt": "2026-12-03T09:37:26.834Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -66,10 +66,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 14493,
-  "avgDurationMs": 14493,
+  "durationMs": 15011,
+  "avgDurationMs": 15011,
   "durationHistory": [
-    14493
+    15011
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -87,7 +87,7 @@
       "url": "https://www.benisasa.ch/jobs/pianificatore-elettricista-afc",
       "source": "Benisa SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-02T15:31:56.923Z",
+      "crawledAt": "2026-12-03T09:36:29.264Z",
       "addressLocality": "Cadempino",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -110,7 +110,7 @@
       "salaryMax": 75000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T15:31:56.923Z",
+      "validThrough": "2027-02-11T09:36:29.264Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -132,7 +132,7 @@
       "url": "https://www.benisasa.ch/jobs/installatore-elettricista-afc",
       "source": "Benisa SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-02T15:31:56.919Z",
+      "crawledAt": "2026-12-03T09:36:29.263Z",
       "addressLocality": "Cadempino",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -155,7 +155,7 @@
       "salaryMax": 88000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T15:31:56.919Z",
+      "validThrough": "2027-02-11T09:36:29.263Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -177,7 +177,7 @@
       "url": "https://www.benisasa.ch/jobs/capo-progetto-in-installazione-e-sicurezza",
       "source": "Benisa SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-02T15:31:56.913Z",
+      "crawledAt": "2026-12-03T09:36:29.257Z",
       "addressLocality": "Cadempino",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       "salaryMax": 88000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T15:31:56.913Z",
+      "validThrough": "2027-02-11T09:36:29.257Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -211,5 +211,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

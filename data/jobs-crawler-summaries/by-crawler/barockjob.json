@@ -1,7 +1,7 @@
 {
   "key": "barockjob",
   "label": "Barock Job AG",
-  "generatedAt": "2026-12-02T15:31:40.944Z",
+  "generatedAt": "2026-12-03T09:38:45.193Z",
   "total": 1,
   "discovered": 25,
   "parsed": 21,
@@ -135,16 +135,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 32201,
-  "avgDurationMs": 32201,
+  "unchangedCount": 1,
+  "durationMs": 34050,
+  "avgDurationMs": 34050,
   "durationHistory": [
-    32201
+    34050
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "barockjob-62794a403cfe",
       "slug": "meccanico-operativo-meccanica-di-mantenimento-barock-job-ag-olten-ch-so",
@@ -157,7 +159,7 @@
       "url": "https://barockjob.ch/jobs/2026/08/28/betriebsmechaniker-unterhaltsmechaniker",
       "source": "Barock Job AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:30:49.109Z",
+      "crawledAt": "2026-12-03T09:38:01.720Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -180,7 +182,7 @@
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:30:49.109Z",
+      "validThrough": "2027-01-02T09:38:01.720Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -191,7 +193,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

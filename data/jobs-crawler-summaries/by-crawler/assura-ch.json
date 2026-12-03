@@ -1,10 +1,10 @@
 {
   "key": "assura-ch",
   "label": "Assura, l’assicurazione malattie al suo fianco",
-  "generatedAt": "2026-12-02T15:29:26.632Z",
+  "generatedAt": "2026-12-03T09:35:50.995Z",
   "total": 3,
   "discovered": null,
-  "parsed": 2,
+  "parsed": 1,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 18698,
-  "avgDurationMs": 18698,
+  "durationMs": 15229,
+  "avgDurationMs": 15229,
   "durationHistory": [
-    18698
+    15229
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/infirmier-conseil-psy-ma",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:28:43.652Z",
+      "crawledAt": "2026-12-03T09:35:02.178Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T15:28:43.652Z",
+      "validThrough": "2027-02-07T09:35:02.178Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -108,6 +108,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T15:28:43.641Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -155,7 +156,7 @@
       "validThrough": "2027-02-06T22:04:21.002Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.assura.ch/fr/carriere/postes-a-pourvoir/business-anali-lausanne",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -165,5 +166,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

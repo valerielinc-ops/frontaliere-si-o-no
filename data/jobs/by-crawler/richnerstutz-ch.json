@@ -1,7 +1,7 @@
 {
   "crawlerKey": "richnerstutz-ch",
-  "assembledAt": "2026-12-02T15:29:44.540Z",
-  "runId": "46909884518",
+  "assembledAt": "2026-12-03T09:38:03.662Z",
+  "runId": "47075718592",
   "jobs": [
     {
       "id": "richnerstutz-ch-da5fee7ae206",
@@ -34,7 +34,7 @@
       "url": "https://richnerstutz.ch/jobs/schnupperlehre-richnerstutz",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:29:27.983Z",
+      "crawledAt": "2026-12-03T09:37:48.200Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -53,10 +53,11 @@
       "applyUrl": "https://richnerstutz.ch/jobs/schnupperlehre-richnerstutz",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "schnupperlehren-5612-villmergen-richnerstutz-ch-ch",
+        "schnupperlehren-richnerstutz-ag-villmergen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "schnupperlehren-richnerstutz-ag-villmergen"
-        ],
         "it": [
           "schnupperlehren-5612-villmergen-richnerstutz-ch-ch",
           "schnupperlehren-richnerstutz-ag-villmergen"
@@ -64,14 +65,13 @@
         "en": [
           "schnupperlehren-richnerstutz-ag-villmergen"
         ],
+        "de": [
+          "schnupperlehren-richnerstutz-ag-villmergen"
+        ],
         "fr": [
           "schnupperlehren-richnerstutz-ag-villmergen"
         ]
       },
-      "previousSlugs": [
-        "schnupperlehren-5612-villmergen-richnerstutz-ch-ch",
-        "schnupperlehren-richnerstutz-ag-villmergen"
-      ],
       "firstSeenAt": "2026-11-27T09:53:51.097Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -102,7 +102,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T15:29:27.983Z",
+      "validThrough": "2027-02-26T09:37:48.200Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -136,7 +136,7 @@
       "url": "https://richnerstutz.ch/jobs/monteur",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:29:27.982Z",
+      "crawledAt": "2026-12-03T09:37:48.194Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -155,24 +155,24 @@
       "applyUrl": "https://richnerstutz.ch/jobs/monteur",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "monteur-in-5612-villmergen-richnerstutz-ch-ch",
+        "monteur-in-richnerstutz-ag-villmergen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "monteur-in-richnerstutz-ag-villmergen"
-        ],
         "it": [
           "monteur-in-5612-villmergen-richnerstutz-ch-ch"
         ],
         "en": [
           "monteur-in-5612-villmergen-richnerstutz-ch-ch"
         ],
+        "de": [
+          "monteur-in-richnerstutz-ag-villmergen"
+        ],
         "fr": [
           "monteur-in-5612-villmergen-richnerstutz-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "monteur-in-5612-villmergen-richnerstutz-ch-ch",
-        "monteur-in-richnerstutz-ag-villmergen"
-      ],
       "firstSeenAt": "2026-11-08T09:38:33.684Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -203,7 +203,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T15:29:27.982Z",
+      "validThrough": "2027-02-07T09:37:48.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -237,7 +237,7 @@
       "url": "https://richnerstutz.ch/jobs/fachplanerin-raumgestaltung",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:29:27.980Z",
+      "crawledAt": "2026-12-03T09:37:48.192Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -300,7 +300,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T15:29:27.980Z",
+      "validThrough": "2027-02-07T09:37:48.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -334,7 +334,7 @@
       "url": "https://richnerstutz.ch/jobs/projektleiterin-werbetechnik",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:29:27.977Z",
+      "crawledAt": "2026-12-03T09:37:48.185Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -399,7 +399,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T15:29:27.977Z",
+      "validThrough": "2027-02-07T09:37:48.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -433,7 +433,7 @@
       "url": "https://richnerstutz.ch/jobs/mitarbeiterin-produktionsplanung-vid",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:29:27.971Z",
+      "crawledAt": "2026-12-03T09:37:48.176Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T15:29:27.971Z",
+      "validThrough": "2027-02-07T09:37:48.176Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +532,7 @@
       "url": "https://richnerstutz.ch/jobs/led-montagetechnikerin",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:29:27.965Z",
+      "crawledAt": "2026-12-03T09:37:48.169Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -595,7 +595,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T15:29:27.965Z",
+      "validThrough": "2027-02-15T09:37:48.169Z",
       "validThroughSource": "last-observed-window"
     }
   ]
