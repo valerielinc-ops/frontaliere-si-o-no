@@ -1,7 +1,7 @@
 {
   "key": "felfel",
   "label": "FELFEL",
-  "generatedAt": "2026-12-02T14:53:46.587Z",
+  "generatedAt": "2026-12-03T09:15:34.790Z",
   "total": 13,
   "discovered": null,
   "parsed": 12,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 12,
-  "durationMs": 12497,
-  "avgDurationMs": 12497,
+  "durationMs": 13227,
+  "avgDurationMs": 13227,
   "durationHistory": [
-    12497
+    13227
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "felfel-e5794c35a8db",
-      "slug": "brand-designer-felfel-zurich",
+      "slug": "designer-di-marca-felfel-zurich",
       "company": "FELFEL",
       "companyKey": "felfel",
       "companyDomain": "felfel.ch",
@@ -35,7 +36,7 @@
       "url": "https://felfel.jobs.personio.de/job/2915897",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:53:28.055Z",
+      "crawledAt": "2026-12-03T09:15:09.747Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -54,24 +55,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://felfel.jobs.personio.de/job/2915897",
       "jobReqId": "2915897",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-02T14:53:28.055Z",
       "salaryMin": 77000,
       "salaryMax": 136000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T14:53:28.055Z",
+      "validThrough": "2027-03-01T09:15:09.747Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:53:28.055Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -86,7 +85,7 @@
       "url": "https://felfel.jobs.personio.de/job/2898496",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:53:28.087Z",
+      "crawledAt": "2026-12-03T09:15:09.806Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -110,7 +109,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T14:53:28.087Z",
+      "validThrough": "2027-02-18T09:15:09.806Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -132,7 +131,7 @@
       "url": "https://felfel.jobs.personio.de/job/2876840",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:53:28.085Z",
+      "crawledAt": "2026-12-03T09:15:09.803Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -156,7 +155,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T14:53:28.085Z",
+      "validThrough": "2027-02-03T09:15:09.803Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -178,7 +177,7 @@
       "url": "https://felfel.jobs.personio.de/job/2798583",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:53:28.082Z",
+      "crawledAt": "2026-12-03T09:15:09.799Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -203,7 +202,7 @@
       "salaryMax": 127500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-01T14:53:28.082Z",
+      "validThrough": "2027-01-02T09:15:09.799Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -225,7 +224,7 @@
       "url": "https://felfel.jobs.personio.de/job/2816710",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:53:28.078Z",
+      "crawledAt": "2026-12-03T09:15:09.794Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -249,7 +248,7 @@
       "salaryMax": 127500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T14:53:28.078Z",
+      "validThrough": "2027-01-19T09:15:09.794Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -271,7 +270,7 @@
       "url": "https://felfel.jobs.personio.de/job/2905396",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:53:28.075Z",
+      "crawledAt": "2026-12-03T09:15:09.790Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -295,7 +294,7 @@
       "salaryMax": 206500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T14:53:28.075Z",
+      "validThrough": "2027-02-23T09:15:09.790Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -317,7 +316,7 @@
       "url": "https://felfel.jobs.personio.de/job/2842697",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:53:28.073Z",
+      "crawledAt": "2026-12-03T09:15:09.785Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -342,7 +341,7 @@
       "salaryMax": 100500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-12T14:53:28.073Z",
+      "validThrough": "2027-01-12T09:15:09.785Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -364,7 +363,7 @@
       "url": "https://felfel.jobs.personio.de/job/2910291",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:53:28.071Z",
+      "crawledAt": "2026-12-03T09:15:09.781Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -388,7 +387,7 @@
       "salaryMax": 203000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T14:53:28.071Z",
+      "validThrough": "2027-02-25T09:15:09.781Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -410,7 +409,7 @@
       "url": "https://felfel.jobs.personio.de/job/2842832",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:53:28.066Z",
+      "crawledAt": "2026-12-03T09:15:09.768Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -434,7 +433,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-13T14:53:28.066Z",
+      "validThrough": "2027-01-13T09:15:09.768Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -456,7 +455,7 @@
       "url": "https://felfel.jobs.personio.de/job/2898118",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:53:28.058Z",
+      "crawledAt": "2026-12-03T09:15:09.753Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -480,7 +479,7 @@
       "salaryMax": 127500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T14:53:28.058Z",
+      "validThrough": "2027-02-18T09:15:09.753Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -502,7 +501,7 @@
       "url": "https://felfel.jobs.personio.de/job/2626851",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:53:28.051Z",
+      "crawledAt": "2026-12-03T09:15:09.735Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
@@ -526,7 +525,7 @@
       "salaryMax": 156000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T14:53:28.051Z",
+      "validThrough": "2027-01-03T09:15:09.735Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -548,7 +547,7 @@
       "url": "https://felfel.jobs.personio.de/job/2910281",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:53:28.013Z",
+      "crawledAt": "2026-12-03T09:15:09.679Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -572,7 +571,7 @@
       "salaryMax": 112500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T14:53:28.013Z",
+      "validThrough": "2027-02-25T09:15:09.679Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -621,7 +620,7 @@
       "validThrough": "2027-01-06T21:28:23.806Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://felfel.jobs.personio.de/job/2834630",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -631,5 +630,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

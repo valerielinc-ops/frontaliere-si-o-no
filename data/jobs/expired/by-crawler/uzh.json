@@ -10475,16 +10475,23 @@
     "slugByLocale": {
       "it": "infermiera-animale-presso-l-universita-di-zurigo-stazione-dog-universitat-zurich-einzugsgebiet-flughafen-zurich",
       "en": "animal-nurse-at-the-university-of-zurich-dog-station-universitat-zurich-einzugsgebiet-flughafen-zurich",
-      "de": "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich",
+      "de": "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich-f4139022",
       "fr": "infirmiere-animale-a-l-universite-de-zurich-dog-station-universitat-zurich-einzugsgebiet-flughafen-zurich"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-10T21:18:18.114Z",
-    "previousSlugs": [
-      "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich-f4139022",
+        "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
+      ],
+      "en": [
+        "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
+      ],
+      "de": [
+        "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich-f4139022"
+      ],
+      "fr": [
         "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
       ]
     },
@@ -10499,9 +10506,15 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich": "ZH"
+        "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich-f4139022": "ZH"
+      },
+      "de": {
+        "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich-f4139022": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "tierpfleger-in-universitat-zurich-hundestation-uzh-einzugsgebiet-flughafen-zurich"
+    ]
   },
   {
     "slug": "laboratory-technician-ricerca-assistant-in-cell-and-virus-biology-universitat-zurich-zurich",

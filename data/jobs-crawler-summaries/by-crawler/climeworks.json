@@ -1,10 +1,10 @@
 {
   "key": "climeworks",
   "label": "Climeworks",
-  "generatedAt": "2026-12-02T14:58:33.700Z",
+  "generatedAt": "2026-12-03T09:24:35.489Z",
   "total": 10,
   "discovered": null,
-  "parsed": 10,
+  "parsed": 9,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 8,
-  "durationMs": 4327,
-  "avgDurationMs": 4327,
+  "durationMs": 53141,
+  "avgDurationMs": 53141,
   "durationHistory": [
-    4327
+    53141
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "climeworks-d84bc9ab4a81",
-      "slug": "payroll-specialist-100-climeworks-zurich",
+      "slug": "payroll-specialista-100-climeworks-zurich",
       "company": "Climeworks",
       "companyKey": "climeworks",
       "companyDomain": "climeworks.com",
@@ -35,7 +36,7 @@
       "url": "https://climeworks.recruitee.com/o/payroll-specialist-100",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:58:14.276Z",
+      "crawledAt": "2026-12-03T09:23:20.259Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -52,6 +53,7 @@
       "applyUrl": "https://climeworks.recruitee.com/o/payroll-specialist-100",
       "remote": true,
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-02T14:58:14.276Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -59,20 +61,19 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T14:58:14.276Z",
+      "validThrough": "2027-03-03T09:23:20.259Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:14.276Z",
-      "_qualityScore": 90,
+      "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 21,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     },
     {
       "id": "climeworks-4fc99a0029c6",
-      "slug": "research-assistant-80-100-climeworks-zurich",
+      "slug": "ricerca-assistant-80-100-climeworks-zurich",
       "company": "Climeworks",
       "companyKey": "climeworks",
       "companyDomain": "climeworks.com",
@@ -82,7 +83,7 @@
       "url": "https://climeworks.recruitee.com/o/research-assistant-80-100",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:58:14.273Z",
+      "crawledAt": "2026-12-03T09:23:20.255Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -99,6 +100,7 @@
       "applyUrl": "https://climeworks.recruitee.com/o/research-assistant-80-100",
       "remote": true,
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-02T14:58:14.273Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -106,19 +108,17 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T14:58:14.273Z",
+      "validThrough": "2027-03-03T09:23:20.255Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:58:14.273Z",
-      "_qualityScore": 90,
+      "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 21,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -133,7 +133,7 @@
       "url": "https://climeworks.recruitee.com/o/lead-electrical-engineer-100",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:58:14.300Z",
+      "crawledAt": "2026-12-03T09:23:20.288Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -157,7 +157,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-11T14:58:14.300Z",
+      "validThrough": "2027-01-11T09:23:20.288Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -179,7 +179,7 @@
       "url": "https://climeworks.recruitee.com/o/filtration-module-product-owner-80-100-101",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:58:14.297Z",
+      "crawledAt": "2026-12-03T09:23:20.283Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -203,7 +203,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T14:58:14.297Z",
+      "validThrough": "2027-01-14T09:23:20.283Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -225,7 +225,7 @@
       "url": "https://climeworks.recruitee.com/o/science-manager-nature-based-solutions-80-100-101",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:58:14.294Z",
+      "crawledAt": "2026-12-03T09:23:20.276Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -249,7 +249,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T14:58:14.294Z",
+      "validThrough": "2027-02-11T09:23:20.276Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -271,7 +271,7 @@
       "url": "https://climeworks.recruitee.com/o/principal-design-engineer-mechanical-equipment-80-100-101",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:58:14.288Z",
+      "crawledAt": "2026-12-03T09:23:20.273Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -295,7 +295,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T14:58:14.288Z",
+      "validThrough": "2027-01-02T09:23:20.273Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -317,7 +317,7 @@
       "url": "https://climeworks.recruitee.com/o/senior-konstruktionsingenieur-wmx-80-100",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:58:14.285Z",
+      "crawledAt": "2026-12-03T09:23:20.270Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -341,7 +341,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T14:58:14.285Z",
+      "validThrough": "2027-02-08T09:23:20.270Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -363,7 +363,7 @@
       "url": "https://climeworks.recruitee.com/o/human-resources-intern-recruiting-hr-projects-80-100",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:58:14.283Z",
+      "crawledAt": "2026-12-03T09:23:20.266Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -387,7 +387,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T14:58:14.283Z",
+      "validThrough": "2027-02-16T09:23:20.266Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -409,7 +409,7 @@
       "url": "https://climeworks.recruitee.com/o/development-specialist-sorbent-structures-80-100",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-02T14:58:14.281Z",
+      "crawledAt": "2026-12-03T09:23:20.264Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -433,7 +433,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T14:58:14.281Z",
+      "validThrough": "2027-02-21T09:23:20.264Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -482,6 +482,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T14:58:14.279Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -491,5 +492,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }
