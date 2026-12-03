@@ -306,6 +306,27 @@ describe('corpus account pause switch', () => {
     expect(cli.stderr).toBe('');
   });
 
+  it('resumes only the migrated Consolato synchronization workflows', () => {
+    const cli = spawnSync(process.execPath, [SWITCH, '--consolato-sync'], { encoding: 'utf8' });
+    expect(cli.status).toBe(0);
+    expect(cli.stdout.trim()).toBe('false');
+
+    for (const file of [
+      'mirror-articles-engine',
+      'sync-articles-sitemaps',
+      'sync-crawler-workflows-to-corpus',
+      'sync-loop-clock-to-corpus',
+    ]) {
+      const { document } = readWorkflow(`.github/workflows/${file}.yml`);
+      const guards = Object.values(document.jobs ?? {}).flatMap((job) => job.steps ?? [])
+        .filter((step) => step.id === 'corpus_pause');
+      expect(guards).not.toHaveLength(0);
+      for (const guard of guards) {
+        expect(guard.run).toContain('corpus-account-pause.mjs --consolato-sync');
+      }
+    }
+  });
+
   it('non permette il fallback dal corpus al token del sito durante la pausa', () => {
     const env = {
       FOLLOWUP_SITE_REPO: 'valerielinc-ops/frontaliere-si-o-no',

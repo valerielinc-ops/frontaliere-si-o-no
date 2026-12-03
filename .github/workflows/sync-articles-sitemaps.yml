@@ -137,7 +137,7 @@ jobs:
       - name: Check corpus account pause
         id: corpus_pause
         run: |
-          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --consolato-sync)"
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
           if [ "$paused" = 'true' ]; then
             echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Article corpus pull, provenance reads and publisher recovery are skipped; site-only replay jobs remain active.'
@@ -1591,7 +1591,7 @@ jobs:
       - name: Check corpus account pause for discovery snapshot
         id: corpus_pause
         run: |
-          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --consolato-sync)"
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
           if [ "$paused" = 'true' ]; then
             echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Discovery article snapshot pull and PR are skipped.'

@@ -13,6 +13,10 @@ import { fileURLToPath } from 'node:url';
 
 export const CORPUS_ACCOUNT_PAUSED = true;
 
+// The verified Consolato mirrors can resume while callers that still use
+// the legacy corpus contract remain paused.
+export const CONSOLATO_SYNC_PAUSED = false;
+
 export const CORPUS_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
 
 /**
@@ -29,5 +33,6 @@ export function filterCorpusTargets(raw, paused = CORPUS_ACCOUNT_PAUSED) {
 }
 
 if (realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1] || '')) {
-  console.log(CORPUS_ACCOUNT_PAUSED ? 'true' : 'false');
+  const paused = process.argv[2] === '--consolato-sync' ? CONSOLATO_SYNC_PAUSED : CORPUS_ACCOUNT_PAUSED;
+  console.log(paused ? 'true' : 'false');
 }
