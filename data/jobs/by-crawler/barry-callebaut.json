@@ -1,7 +1,7 @@
 {
   "crawlerKey": "barry-callebaut",
-  "assembledAt": "2026-12-03T09:22:46.335Z",
-  "runId": "47074478865",
+  "assembledAt": "2026-12-03T21:39:34.276Z",
+  "runId": "47205294309",
   "jobs": [
     {
       "id": "barry-callebaut-07e0df5dcc89",
@@ -34,7 +34,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Cocoa-Derivatives-Trader-8005/1428373800/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:22:37.775Z",
+      "crawledAt": "2026-12-03T21:39:28.393Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -89,7 +89,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:22:37.775Z",
+      "validThrough": "2027-01-02T21:39:28.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Global-Lead%2C-ESG-Integration-and-Due-Diligence-8005/1448140600/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:22:37.771Z",
+      "crawledAt": "2026-12-03T21:39:28.392Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -172,7 +172,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:22:37.771Z",
+      "validThrough": "2027-02-03T21:39:28.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Director%2C-Group-Accounting-&-Reporting-Accounting-Policies-8005/1430935500/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:22:37.765Z",
+      "crawledAt": "2026-12-03T21:39:28.389Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -249,7 +249,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:22:37.765Z",
+      "validThrough": "2027-01-02T21:39:28.389Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Senior-Legal-Counsel-8005/1441744700/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:22:37.754Z",
+      "crawledAt": "2026-12-03T21:39:28.386Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -332,7 +332,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T09:22:37.754Z",
+      "validThrough": "2027-01-18T21:39:28.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -418,7 +418,7 @@
       "validThrough": "2027-02-21T22:00:11.017Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.barry-callebaut.com/job/zurich-project-manager-8005/1452218000",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "barry-callebaut-5a770904a360",
@@ -508,7 +508,7 @@
       "validThrough": "2027-01-18T22:00:11.012Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.barry-callebaut.com/job/zurich-pricing-analyst-maternity-cover-8005/1441757900",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
