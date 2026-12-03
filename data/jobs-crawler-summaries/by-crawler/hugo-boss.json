@@ -1,24 +1,24 @@
 {
   "key": "hugo-boss",
   "label": "Hugo Boss",
-  "generatedAt": "2026-12-03T09:38:38.528Z",
+  "generatedAt": "2026-12-03T21:41:07.085Z",
   "total": 1,
-  "discovered": 766,
+  "discovered": 765,
   "parsed": 1,
   "written": 1,
   "newCount": 0,
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 5962,
-  "avgDurationMs": 5962,
+  "durationMs": 6422,
+  "avgDurationMs": 6422,
   "durationHistory": [
-    5962
+    6422
   ],
   "coverage": "complete",
   "terminationReason": null,
-  "sourceRecordsSeen": 766,
-  "sourceTotalHits": 766,
+  "sourceRecordsSeen": 765,
+  "sourceTotalHits": 765,
   "authoritativeSnapshotVerified": true,
   "newJobs": [],
   "updatedJobs": [
@@ -47,10 +47,10 @@
       "experienceLevel": "SENIOR",
       "sector": "Moda / Lusso",
       "firstSeenAt": "2026-10-17T09:51:52.899Z",
-      "crawledAt": "2026-12-03T09:38:20.259Z",
+      "crawledAt": "2026-12-03T21:40:49.789Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-16T09:38:20.259Z",
+      "validThrough": "2027-01-15T21:40:49.789Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 96000,
       "salaryMax": 147500,
@@ -67,5 +67,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
 }

@@ -1,7 +1,7 @@
 {
   "key": "christinavassalli",
   "label": "CHRISTINA VASSALLI Services, Inhaberin Denise Tschäppät",
-  "generatedAt": "2026-12-03T09:35:52.681Z",
+  "generatedAt": "2026-12-03T21:41:48.849Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -12,27 +12,24 @@
       "https://christinavassalli.ch/jobs/"
     ],
     "phase": "detail",
-    "pages": 4,
+    "pages": 3,
     "httpStatuses": [
       {
         "status": 200,
-        "url": "https://christinavassalli.ch/jobs/",
-        "proxiedBy": "jina"
-      },
-      {
-        "status": 200,
-        "url": "https://christinavassalli.ch/job/telefonistin-40-wollerau/"
+        "url": "https://christinavassalli.ch/jobs/"
       },
       {
         "status": 200,
         "url": "https://christinavassalli.ch/job/telefonistin-20-40-zuerich/"
+      },
+      {
+        "status": 200,
+        "url": "https://christinavassalli.ch/job/telefonistin-40-wollerau/"
       }
     ],
     "listingTerminalStatus": 200,
     "listingCompletion": "complete",
-    "proxiedBy": [
-      "jina"
-    ],
+    "proxiedBy": [],
     "fetchOutcome": null,
     "fetchDetail": null
   },
@@ -49,10 +46,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 112227,
-  "avgDurationMs": 112227,
+  "durationMs": 6352,
+  "avgDurationMs": 6352,
   "durationHistory": [
-    112227
+    6352
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -70,7 +67,7 @@
       "url": "https://christinavassalli.ch/job/telefonistin-40-wollerau/",
       "source": "CHRISTINA VASSALLI Services, Inhaberin Denise Tschäppät Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:35:29.937Z",
+      "crawledAt": "2026-12-03T21:41:27.141Z",
       "addressLocality": "Wollerau",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -93,7 +90,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-11-19T21:45:13.248Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:35:29.937Z",
+      "validThrough": "2027-01-02T21:41:27.141Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -115,7 +112,7 @@
       "url": "https://christinavassalli.ch/job/telefonistin-20-40-zuerich/",
       "source": "CHRISTINA VASSALLI Services, Inhaberin Denise Tschäppät Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:35:29.932Z",
+      "crawledAt": "2026-12-03T21:41:27.139Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -138,7 +135,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-09-26T14:25:57.444Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:35:29.932Z",
+      "validThrough": "2027-01-02T21:41:27.139Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -149,5 +146,5 @@
       }
     }
   ],
-  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
 }
