@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T12:31:47.501Z",
+  "generatedAt": "2026-12-03T13:44:27.392Z",
   "totalEvents": 19470,
   "events": [
     {
@@ -533271,7 +533271,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Questa esposizione a Ginevra tratta la difesa della città contro le truppe savoiarde. Presenta episodi collegati alla memoria della notte dell’Escalade.",
+      "descriptionByLocale": {
+        "it": "Questa esposizione a Ginevra tratta la difesa della città contro le truppe savoiarde. Presenta episodi collegati alla memoria della notte dell’Escalade.",
+        "en": "This exhibition in Geneva examines the city's defense against Savoyard forces. It presents episodes linked to the historical memory of the Escalade night.",
+        "de": "Die Ausstellung in Genf behandelt die Verteidigung der Stadt gegen savoyische Truppen. Sie stellt Ereignisse vor, die mit der Erinnerung an die Escalade-Nacht verbunden sind.",
+        "fr": "Cette exposition à Genève porte sur la défense de la ville face aux troupes savoyardes. Elle présente des épisodes associés au souvenir de la nuit de l’Escalade."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AedLRk5",
@@ -643247,7 +643255,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Si tratta di una celebrazione cattolica che si svolge ad Arosa. Il rito ricorda Santo Stefano, considerato il primo martire cristiano.",
+      "descriptionByLocale": {
+        "it": "Si tratta di una celebrazione cattolica che si svolge ad Arosa. Il rito ricorda Santo Stefano, considerato il primo martire cristiano.",
+        "en": "This is a Catholic service held in Arosa. It remembers St. Stephen, regarded as the first Christian martyr.",
+        "de": "Es handelt sich um einen katholischen Gottesdienst in Arosa. Er erinnert an den heiligen Stephanus, der als erster christlicher Märtyrer gilt.",
+        "fr": "Il s’agit d’un office catholique célébré à Arosa. La cérémonie rappelle saint Étienne, considéré comme le premier martyr chrétien."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:61455213ceb841f4999e161b23414e43",
@@ -676789,7 +676805,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Dorfhuus Schwenden si svolge un incontro ricorrente dedicato al caffè. L’appuntamento comprende caffè e torta.",
+      "descriptionByLocale": {
+        "it": "Al Dorfhuus Schwenden si svolge un incontro ricorrente dedicato al caffè. L’appuntamento comprende caffè e torta.",
+        "en": "This recurring gathering takes place at Dorfhuus Schwenden. Coffee and cake are part of the occasion.",
+        "de": "Im Dorfhuus Schwenden findet regelmässig ein Kaffeetreffen statt. Dazu gibt es Kaffee und Kuchen.",
+        "fr": "Le Dorfhuus Schwenden accueille un rendez-vous récurrent autour du café. Du café et du gâteau y sont proposés."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:b373bc36a8804280b6f68875ae65baa6",
@@ -750770,7 +750794,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Gonten è previsto un concerto con il BlattWerk Quintett. Klang è indicato tra gli interpreti.",
+      "descriptionByLocale": {
+        "it": "A Gonten è previsto un concerto con il BlattWerk Quintett. Klang è indicato tra gli interpreti.",
+        "en": "A concert featuring the BlattWerk Quintett is listed for Gonten. Klang is named as a performer.",
+        "de": "In Gonten findet ein Konzert mit dem BlattWerk Quintett statt. Klang ist als Interpret angegeben.",
+        "fr": "Un concert avec le BlattWerk Quintett est prévu à Gonten. Klang figure parmi les interprètes."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ACBYXMe",
