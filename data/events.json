@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T08:22:55.859Z",
+  "generatedAt": "2026-12-03T10:22:09.231Z",
   "totalEvents": 19470,
   "events": [
     {
@@ -501444,7 +501444,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zermatt; cantone: VS; categoria: Event; partecipante: Anmeldung; data: 2026-11-27. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zermatt; cantone: VS; categoria: Event; partecipante: Anmeldung; data: 2026-11-27. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Zermatt; canton: VS; category: Event; participant: Anmeldung; date: 2026-11-27. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Zermatt; kanton: VS; kategorie: Event; mitwirkender: Anmeldung; datum: 2026-11-27. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Zermatt; canton: VS; catégorie: Event; participant: Anmeldung; date: 2026-11-27. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AjPcnjs",
@@ -549351,7 +549359,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Ginevra, l’attività di scacchi associata a Cité Seniors rientra tra le animazioni per le persone anziane. Gli incontri si svolgono ogni settimana e sono aperti a partecipanti di ogni livello.",
+      "descriptionByLocale": {
+        "it": "A Ginevra, l’attività di scacchi associata a Cité Seniors rientra tra le animazioni per le persone anziane. Gli incontri si svolgono ogni settimana e sono aperti a partecipanti di ogni livello.",
+        "en": "In Geneva, the chess activity associated with Cité Seniors is part of programming for older adults. The weekly meetings welcome participants of all skill levels.",
+        "de": "In Genf gehört das Schachangebot von Cité Seniors zu den Aktivitäten für ältere Menschen. Die wöchentlichen Treffen stehen Spielenden aller Erfahrungsstufen offen.",
+        "fr": "À Genève, cette activité d’échecs associée à Cité Seniors s’inscrit dans les animations destinées aux seniors. Les rencontres ont lieu chaque semaine et accueillent des personnes de tous niveaux."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:seniors-rencontrer-tricots-coeur",
@@ -645687,7 +645703,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Presso lo studio yoga Ananda Healing nel Safiental è prevista una pratica di meditazione con elementi sonori. Si svolge come momento di quiete e recupero di energie a fine anno, e richiede l’iscrizione.",
+      "descriptionByLocale": {
+        "it": "Presso lo studio yoga Ananda Healing nel Safiental è prevista una pratica di meditazione con elementi sonori. Si svolge come momento di quiete e recupero di energie a fine anno, e richiede l’iscrizione.",
+        "en": "Ananda Healing - Yoga Studio in Safiental hosts a meditation practice with sound elements. The year-end session offers a period of quiet and renewed energy, and registration is required.",
+        "de": "Im Ananda Healing - Yoga Studio im Safiental findet eine Meditation mit Klangelementen statt. Zum Jahresabschluss dient die Sitzung der Ruhe und Erholung; eine Anmeldung ist erforderlich.",
+        "fr": "Au studio Ananda Healing - Yoga Studio, dans le Safiental, une pratique méditative s’appuie sur des sons. La séance de fin d’année est un temps de calme et de ressourcement, et l’inscription est nécessaire."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:5cd11b5d058447e5997a4637b6cc64c5",
@@ -662221,7 +662245,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Amanduskirche; comune: Maienfeld; cantone: GR; categoria: Servizio evangelico riformato; data: 2027-01-10; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Amanduskirche; comune: Maienfeld; cantone: GR; categoria: Servizio evangelico riformato; data: 2027-01-10; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Amanduskirche; municipality: Maienfeld; canton: GR; category: Servizio evangelico riformato; date: 2027-01-10; time: 10:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Amanduskirche; gemeinde: Maienfeld; kanton: GR; kategorie: Servizio evangelico riformato; datum: 2027-01-10; uhrzeit: 10:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Amanduskirche; commune: Maienfeld; canton: GR; catégorie: Servizio evangelico riformato; date: 2027-01-10; heure: 10:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ANtjbpb",
@@ -677306,7 +677338,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: cheesmeyer; comune: Sissach; cantone: BL; categoria: Domande di società; data: 2027-01-19; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: cheesmeyer; comune: Sissach; cantone: BL; categoria: Domande di società; data: 2027-01-19; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: cheesmeyer; municipality: Sissach; canton: BL; category: Domande di società; date: 2027-01-19; time: 19:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: cheesmeyer; gemeinde: Sissach; kanton: BL; kategorie: Domande di società; datum: 2027-01-19; uhrzeit: 19:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: cheesmeyer; commune: Sissach; canton: BL; catégorie: Domande di società; date: 2027-01-19; heure: 19:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:At41wXh",
@@ -690137,7 +690177,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il tema è un erbario legato a Jean-Jacques Rousseau. Al Conservatoire et Jardin Botaniques vengono presentati il percorso e le circostanze della sua realizzazione.",
+      "descriptionByLocale": {
+        "it": "Il tema è un erbario legato a Jean-Jacques Rousseau. Al Conservatoire et Jardin Botaniques vengono presentati il percorso e le circostanze della sua realizzazione.",
+        "en": "The event focuses on an herbarium associated with Jean-Jacques Rousseau. At the Conservatoire et Jardin Botaniques, it considers the background and process behind its creation.",
+        "de": "Im Mittelpunkt steht ein Herbarium, das mit Jean-Jacques Rousseau verbunden ist. Im Conservatoire et Jardin Botaniques geht es um die Entstehung und die Hintergründe seiner Anfertigung.",
+        "fr": "L’événement porte sur un herbier rattaché à Jean-Jacques Rousseau. Au Conservatoire et Jardin Botaniques, sa genèse et les circonstances de sa création sont évoquées."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:e936e9afec04495b8e8e30e8fec6eec0",
@@ -692909,7 +692957,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Schulhaus; comune: Conters im Prättigau; cantone: GR; categoria: Cristianesimo in generale; data: 2027-01-27; ora: 12:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Schulhaus; comune: Conters im Prättigau; cantone: GR; categoria: Cristianesimo in generale; data: 2027-01-27; ora: 12:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Schulhaus; municipality: Conters im Prättigau; canton: GR; category: Cristianesimo in generale; date: 2027-01-27; time: 12:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Schulhaus; gemeinde: Conters im Prättigau; kanton: GR; kategorie: Cristianesimo in generale; datum: 2027-01-27; uhrzeit: 12:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Schulhaus; commune: Conters im Prättigau; canton: GR; catégorie: Cristianesimo in generale; date: 2027-01-27; heure: 12:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AcH7hVZ",
@@ -693051,7 +693107,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’erbario legato a Jean-Jacques Rousseau è al centro dell’appuntamento. Al Conservatoire et Jardin Botaniques si ripercorrono le circostanze e le fasi della sua creazione.",
+      "descriptionByLocale": {
+        "it": "L’erbario legato a Jean-Jacques Rousseau è al centro dell’appuntamento. Al Conservatoire et Jardin Botaniques si ripercorrono le circostanze e le fasi della sua creazione.",
+        "en": "This event concerns the herbarium connected with Jean-Jacques Rousseau. At the Conservatoire et Jardin Botaniques, it looks at how the work came about and the circumstances surrounding it.",
+        "de": "Die Veranstaltung widmet sich dem Herbarium, das Jean-Jacques Rousseau zugeordnet ist. Im Conservatoire et Jardin Botaniques geht es um seine Entstehung und die damit verbundenen Hintergründe.",
+        "fr": "Cette rencontre s’intéresse à l’herbier associé à Jean-Jacques Rousseau. Au Conservatoire et Jardin Botaniques, elle aborde les circonstances et les étapes de sa création."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A4HaLZD",
@@ -701407,7 +701471,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Amanduskirche; comune: Maienfeld; cantone: GR; categoria: Servizio evangelico riformato; data: 2027-01-31; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Amanduskirche; comune: Maienfeld; cantone: GR; categoria: Servizio evangelico riformato; data: 2027-01-31; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Amanduskirche; municipality: Maienfeld; canton: GR; category: Servizio evangelico riformato; date: 2027-01-31; time: 10:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Amanduskirche; gemeinde: Maienfeld; kanton: GR; kategorie: Servizio evangelico riformato; datum: 2027-01-31; uhrzeit: 10:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Amanduskirche; commune: Maienfeld; canton: GR; catégorie: Servizio evangelico riformato; date: 2027-01-31; heure: 10:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AEpr35K",
@@ -701954,7 +702026,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il seminario si rivolge a persone che desiderano affrontare la paura dei ragni con maggiore autonomia. L’obiettivo è favorire un approccio più sereno a questi animali.",
+      "descriptionByLocale": {
+        "it": "Il seminario si rivolge a persone che desiderano affrontare la paura dei ragni con maggiore autonomia. L’obiettivo è favorire un approccio più sereno a questi animali.",
+        "en": "The seminar is for people who want spider-related fear to have less sway over them. It focuses on supporting greater independence and a calmer attitude toward the animals.",
+        "de": "Das Seminar richtet sich an Personen, die ihre Angst vor Spinnen besser in den Griff bekommen möchten. Thematisiert werden mehr Selbstbestimmung und ein ruhigeres Verhältnis zu den Tieren.",
+        "fr": "Ce séminaire s’adresse aux personnes qui souhaitent reprendre davantage de maîtrise face à leur peur des araignées. Il met l’accent sur l’autonomie et sur une relation plus apaisée avec ces animaux."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:f4eb9b8b0ce14289b80131824fe1a065",
@@ -800429,7 +800509,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kirche Maria Dreibrunnen; cantone: SG; categoria: Devozione catolica romana; data: 2027-05-18; ora: 14:15. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kirche Maria Dreibrunnen; cantone: SG; categoria: Devozione catolica romana; data: 2027-05-18; ora: 14:15. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Kirche Maria Dreibrunnen; canton: SG; category: Devozione catolica romana; date: 2027-05-18; time: 14:15. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Kirche Maria Dreibrunnen; kanton: SG; kategorie: Devozione catolica romana; datum: 2027-05-18; uhrzeit: 14:15. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Kirche Maria Dreibrunnen; canton: SG; catégorie: Devozione catolica romana; date: 2027-05-18; heure: 14:15. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AVnV89q",
@@ -817607,7 +817695,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione costeggia la Sihl fino a Dreiwässern e prosegue verso la torbiera rinaturalizzata di Enzenau. Durante il percorso si approfondiscono le famiglie botaniche, i loro componenti, gli effetti curativi e i temi della commestibilità e della tossicità; è previsto anche un pranzo alle erbe.",
+      "descriptionByLocale": {
+        "it": "L’escursione costeggia la Sihl fino a Dreiwässern e prosegue verso la torbiera rinaturalizzata di Enzenau. Durante il percorso si approfondiscono le famiglie botaniche, i loro componenti, gli effetti curativi e i temi della commestibilità e della tossicità; è previsto anche un pranzo alle erbe.",
+        "en": "The walk follows the Sihl to Dreiwässern before continuing to the restored Enzenau moor. It covers plant families, their constituents, medicinal effects, and questions of edibility and toxicity, and includes a herbal lunch.",
+        "de": "Die Route verläuft an der Sihl bis Dreiwässern und führt anschließend ins renaturierte Enzenau-Moor. Thematisiert werden Pflanzenfamilien, ihre Inhaltsstoffe, mögliche Heilwirkungen sowie Essbarkeit und Giftigkeit; außerdem ist ein Kräutermittagessen vorgesehen.",
+        "fr": "La randonnée longe la Sihl jusqu’à Dreiwässern, puis se dirige vers la tourbière renaturée d’Enzenau. Le programme aborde les familles de plantes, leurs composants, leurs effets médicinaux, ainsi que leur caractère comestible ou toxique, et comprend un repas aux herbes."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Aj6uB1h",
@@ -824559,7 +824655,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ernen; cantone: VS; categoria: Event; data: 2027-07-21. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ernen; cantone: VS; categoria: Event; data: 2027-07-21. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Ernen; canton: VS; category: Event; date: 2027-07-21. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Ernen; kanton: VS; kategorie: Event; datum: 2027-07-21. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Ernen; canton: VS; catégorie: Event; date: 2027-07-21. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ASgwsi2",
