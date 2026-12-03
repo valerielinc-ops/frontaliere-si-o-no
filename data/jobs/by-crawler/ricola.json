@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ricola",
-  "assembledAt": "2026-12-03T09:27:53.953Z",
-  "runId": "47075184420",
+  "assembledAt": "2026-12-03T21:34:16.955Z",
+  "runId": "47206066792",
   "jobs": [
     {
       "id": "ricola-6e3762cab55f",
@@ -34,7 +34,7 @@
       "url": "https://career.ricola.com/Vacancies/1062/Description/2",
       "source": "Ricola Dedicated Parser (Umantis listing tenant 2747)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:27:46.652Z",
+      "crawledAt": "2026-12-03T21:34:08.878Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "streetAddress": "Baselstrasse 31",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:27:46.652Z",
+      "validThrough": "2027-01-02T21:34:08.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://career.ricola.com/Vacancies/1065/Description/2",
       "source": "Ricola Dedicated Parser (Umantis listing tenant 2747)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-03T09:27:46.229Z",
+      "crawledAt": "2026-12-03T21:34:08.442Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "streetAddress": "Baselstrasse 31",
@@ -167,7 +167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T09:27:46.229Z",
+      "validThrough": "2027-01-05T21:34:08.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -255,7 +255,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T15:28:54.544Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }

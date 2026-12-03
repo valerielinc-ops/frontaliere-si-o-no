@@ -1,7 +1,7 @@
 {
   "key": "seniorenzentrum-engelhof",
   "label": "Seniorenzentrum Engelhof",
-  "generatedAt": "2026-12-03T09:30:12.262Z",
+  "generatedAt": "2026-12-03T21:35:11.229Z",
   "total": 3,
   "discovered": 4,
   "parsed": 3,
@@ -20,10 +20,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 8332,
-  "avgDurationMs": 8332,
+  "durationMs": 9302,
+  "avgDurationMs": 9302,
   "durationHistory": [
-    8332
+    9302
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -41,7 +41,7 @@
       "url": "https://www.sozjobs.ch/job/lernende-r-assistent-in-gesundheit-soziales-eba/J993249/partnerDetail/easypublish/widgetid/C340F41D-F9B5-4321-9E415FE28675D925",
       "source": "Seniorenzentrum Engelhof Dedicated Parser (official career board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:30:00.440Z",
+      "crawledAt": "2026-12-03T21:34:57.823Z",
       "addressLocality": "Altendorf",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -78,7 +78,7 @@
         "checkedAt": "2026-11-16T15:23:25.631Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T09:30:00.440Z",
+      "validThrough": "2027-01-19T21:34:57.823Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -100,7 +100,7 @@
       "url": "https://www.sozjobs.ch/job/pflegehelferin-pflegehelfer-srk-60-100-prozent/J983414/partnerDetail/easypublish/widgetid/FC0873CE-1182-45F0-B8F989A584E8271E",
       "source": "Seniorenzentrum Engelhof Dedicated Parser (official career board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:30:00.439Z",
+      "crawledAt": "2026-12-03T21:34:57.822Z",
       "addressLocality": "Altendorf",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -137,7 +137,7 @@
         "checkedAt": "2026-11-16T15:23:25.631Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:30:00.439Z",
+      "validThrough": "2027-01-20T21:34:57.822Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -159,7 +159,7 @@
       "url": "https://www.sozjobs.ch/job/pflegefachperson-hf-oder-fachfrau-fachmann-gesundheit-efz-40-100-prozent/J983412/partnerDetail/easypublish/widgetid/FC0873CE-1182-45F0-B8F989A584E8271E",
       "source": "Seniorenzentrum Engelhof Dedicated Parser (official career board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:30:00.438Z",
+      "crawledAt": "2026-12-03T21:34:57.820Z",
       "addressLocality": "Altendorf",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -196,7 +196,7 @@
         "checkedAt": "2026-11-16T15:23:25.631Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:30:00.438Z",
+      "validThrough": "2027-01-20T21:34:57.820Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -207,5 +207,5 @@
       }
     }
   ],
-  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
 }
