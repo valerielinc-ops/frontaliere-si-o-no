@@ -1,10 +1,10 @@
 {
   "key": "bankslm",
   "label": "Bank SLM AG",
-  "generatedAt": "2026-12-02T15:01:39.454Z",
+  "generatedAt": "2026-12-03T09:26:32.212Z",
   "total": 3,
-  "discovered": 3,
-  "parsed": 3,
+  "discovered": 2,
+  "parsed": 2,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "bankslm",
@@ -12,7 +12,7 @@
       "https://karriere.bankslm.ch/"
     ],
     "phase": "detail",
-    "pages": 4,
+    "pages": 3,
     "httpStatuses": [
       {
         "status": 200,
@@ -20,15 +20,11 @@
       },
       {
         "status": 200,
-        "url": "https://karriere.bankslm.ch/jobs/8690578-sachbearbeiter-in-risiko-compliance-40-50"
+        "url": "https://karriere.bankslm.ch/jobs/8690206-finanzplanungsspezialist-in-vorsorgekunden-60-80"
       },
       {
         "status": 200,
         "url": "https://karriere.bankslm.ch/jobs/7019430-privatkundenberater-in-basis-60"
-      },
-      {
-        "status": 200,
-        "url": "https://karriere.bankslm.ch/jobs/8690206-finanzplanungsspezialist-in-vorsorgekunden-60-80"
       }
     ],
     "listingTerminalStatus": 200,
@@ -40,7 +36,7 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 3,
-  "detailCandidates": 3,
+  "detailCandidates": 2,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
@@ -50,10 +46,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 6636,
-  "avgDurationMs": 6636,
+  "durationMs": 5292,
+  "avgDurationMs": 5292,
   "durationHistory": [
-    6636
+    5292
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -71,7 +67,7 @@
       "url": "https://karriere.bankslm.ch/jobs/7019430-privatkundenberater-in-basis-60",
       "source": "Bank SLM AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:22.662Z",
+      "crawledAt": "2026-12-03T09:26:08.141Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -94,7 +90,7 @@
       "salaryMax": 62400,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-01T15:01:22.662Z",
+      "validThrough": "2027-01-02T09:26:08.141Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -116,7 +112,7 @@
       "url": "https://karriere.bankslm.ch/jobs/8690206-finanzplanungsspezialist-in-vorsorgekunden-60-80",
       "source": "Bank SLM AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:22.660Z",
+      "crawledAt": "2026-12-03T09:26:08.139Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -139,7 +135,7 @@
       "salaryMax": 148000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T15:01:22.660Z",
+      "validThrough": "2027-02-08T09:26:08.139Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -186,6 +182,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T15:01:22.659Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -195,5 +192,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }
