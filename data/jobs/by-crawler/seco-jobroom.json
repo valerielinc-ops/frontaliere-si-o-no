@@ -245,7 +245,6 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z",
       "previousSlugsByLocale": {
         "it": [
           "culinary-chef-instructor-culinary-arts-academy-switzerland-bouveret-33d2e8fc"
@@ -253,7 +252,8 @@
       },
       "previousSlugs": [
         "culinary-chef-instructor-culinary-arts-academy-switzerland-bouveret-33d2e8fc"
-      ]
+      ],
+      "translationHoldReleasedAt": "2026-12-03T11:30:58.330Z"
     },
     {
       "id": "seco-jobroom-39027f91-1c4e-4ec8-8604-e51584eb0ae5",
@@ -424,11 +424,11 @@
     },
     {
       "id": "seco-jobroom-740cc026-9170-4958-8e1c-5c35ee8f6dc9",
-      "slug": "installatore-di-riscaldamenti-berri-impianti-sagl-biasca-740cc026",
+      "slug": "installatore-di-impianti-di-riscaldamento-berri-impianti-sagl-biasca-740cc026",
       "slugByLocale": {
         "de": "installatore-di-riscaldamenti-berri-impianti-sagl-biasca-740cc026",
-        "it": "installatore-di-riscaldamenti-berri-impianti-sagl-biasca-740cc026",
-        "en": "installatore-di-riscaldamenti-berri-impianti-sagl-biasca-740cc026",
+        "it": "installatore-di-impianti-di-riscaldamento-berri-impianti-sagl-biasca-740cc026",
+        "en": "heating-installer-berri-impianti-sagl-biasca-740cc026",
         "fr": "installateur-di-riscaldamenti-berri-impianti-sagl-biasca-740cc026"
       },
       "slugDisambiguator": "740cc026",
@@ -492,15 +492,21 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z",
       "previousSlugsByLocale": {
         "fr": [
+          "installatore-di-riscaldamenti-berri-impianti-sagl-biasca-740cc026"
+        ],
+        "it": [
+          "installatore-di-riscaldamenti-berri-impianti-sagl-biasca-740cc026"
+        ],
+        "en": [
           "installatore-di-riscaldamenti-berri-impianti-sagl-biasca-740cc026"
         ]
       },
       "previousSlugs": [
         "installatore-di-riscaldamenti-berri-impianti-sagl-biasca-740cc026"
-      ]
+      ],
+      "translationHoldReleasedAt": "2026-12-03T11:30:58.330Z"
     },
     {
       "id": "seco-jobroom-7ff097fb-5e3c-4248-abcd-aabfada62418",
@@ -1967,7 +1973,7 @@
       "slugByLocale": {
         "de": "verkaufsberater-in-mammut-store-landquart-alle-80-mammut-sports-group-ag-500bf05d",
         "it": "consulenti-di-vendita-presso-mammut-store-landquart-tutti-80-mammut-sports-group-ag-landquart-500bf05d",
-        "en": "verkaufsberater-in-mammut-store-landquart-alle-80-mammut-sports-group-ag-500bf05d",
+        "en": "sales-advisor-mammut-store-landquart-all-genders-80-mammut-sports-group-ag-landquart-500bf05d",
         "fr": "consultants-commerciaux-dans-mammut-store-landquart-tous-80-mammut-sports-group-ag-landquart-500bf05d"
       },
       "slugDisambiguator": "500bf05d",
@@ -2031,18 +2037,21 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z",
       "previousSlugsByLocale": {
         "it": [
           "verkaufsberater-in-mammut-store-landquart-alle-80-mammut-sports-group-ag-500bf05d"
         ],
         "fr": [
           "verkaufsberater-in-mammut-store-landquart-alle-80-mammut-sports-group-ag-500bf05d"
+        ],
+        "en": [
+          "verkaufsberater-in-mammut-store-landquart-alle-80-mammut-sports-group-ag-500bf05d"
         ]
       },
       "previousSlugs": [
         "verkaufsberater-in-mammut-store-landquart-alle-80-mammut-sports-group-ag-500bf05d"
-      ]
+      ],
+      "translationHoldReleasedAt": "2026-12-03T11:30:58.330Z"
     },
     {
       "id": "seco-jobroom-5c654ac4-059d-4d35-adf8-34b8d17c6710",
@@ -4198,9 +4207,9 @@
       "id": "seco-jobroom-88cce613-446f-4ba8-9782-031bddce941d",
       "slug": "enseignant-e-d-allemand-70-al-100-agosto-2027-le-regent-international-school-sa-crans-montana-88cce613",
       "slugByLocale": {
-        "it": "enseignant-e-d-allemand-70-al-100-agosto-2027-le-regent-international-school-sa-crans-montana-88cce613",
         "en": "enseignant-e-d-allemand-70-a-100-aout-2027-le-regent-international-school-sa-88cce613",
-        "de": "enseignant-e-d-allemand-70-a-100-aout-2027-le-regent-international-school-sa-88cce613",
+        "it": "enseignant-e-d-allemand-70-al-100-agosto-2027-le-regent-international-school-sa-crans-montana-88cce613",
+        "de": "lehrkraft-fur-deutsch-70-bis-100-august-2027-le-regent-international-school-sa-crans-montana-88cce613",
         "fr": "enseignant-e-d-allemand-70-a-100-aout-2027-le-regent-international-school-sa-88cce613"
       },
       "slugDisambiguator": "88cce613",
@@ -4264,15 +4273,18 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z",
       "previousSlugsByLocale": {
         "it": [
+          "enseignant-e-d-allemand-70-a-100-aout-2027-le-regent-international-school-sa-88cce613"
+        ],
+        "de": [
           "enseignant-e-d-allemand-70-a-100-aout-2027-le-regent-international-school-sa-88cce613"
         ]
       },
       "previousSlugs": [
         "enseignant-e-d-allemand-70-a-100-aout-2027-le-regent-international-school-sa-88cce613"
-      ]
+      ],
+      "translationHoldReleasedAt": "2026-12-03T11:30:58.330Z"
     },
     {
       "id": "seco-jobroom-9a66b311-b4a9-4a39-8615-403627bfce4a",
@@ -4872,11 +4884,11 @@
     },
     {
       "id": "seco-jobroom-dbede180-1de3-4e4a-9ebd-6e7f0c47990f",
-      "slug": "montatore-di-avvolgibili-pemsa-sa-succursale-di-locarno-muralto-dbede180",
+      "slug": "installatore-di-tapparelle-pemsa-sa-succursale-di-locarno-muralto-dbede180",
       "slugByLocale": {
         "de": "montatore-di-avvolgibili-pemsa-sa-succursale-di-locarno-muralto-dbede180",
-        "it": "montatore-di-avvolgibili-pemsa-sa-succursale-di-locarno-muralto-dbede180",
-        "en": "montatore-di-avvolgibili-pemsa-sa-succursale-di-locarno-muralto-dbede180",
+        "it": "installatore-di-tapparelle-pemsa-sa-succursale-di-locarno-muralto-dbede180",
+        "en": "roller-shutter-installer-pemsa-sa-succursale-di-locarno-muralto-dbede180",
         "fr": "montateur-d-avvolgibili-pemsa-sa-succursale-di-locarno-muralto-dbede180"
       },
       "slugDisambiguator": "dbede180",
@@ -4940,15 +4952,21 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z",
       "previousSlugsByLocale": {
         "fr": [
+          "montatore-di-avvolgibili-pemsa-sa-succursale-di-locarno-muralto-dbede180"
+        ],
+        "it": [
+          "montatore-di-avvolgibili-pemsa-sa-succursale-di-locarno-muralto-dbede180"
+        ],
+        "en": [
           "montatore-di-avvolgibili-pemsa-sa-succursale-di-locarno-muralto-dbede180"
         ]
       },
       "previousSlugs": [
         "montatore-di-avvolgibili-pemsa-sa-succursale-di-locarno-muralto-dbede180"
-      ]
+      ],
+      "translationHoldReleasedAt": "2026-12-03T11:30:58.330Z"
     },
     {
       "id": "seco-jobroom-efe25cfe-b32a-46d3-b1ee-29658a4194a7",
@@ -7017,8 +7035,8 @@
       "slug": "agente-di-vendita-martigny-cristal-50-sunrise-martigny-19c88e77",
       "slugByLocale": {
         "it": "agente-di-vendita-martigny-cristal-50-sunrise-martigny-19c88e77",
-        "en": "sales-agent-martigny-cristal-50-sunrise-martigny-19c88e77",
-        "de": "sales-agent-martigny-cristal-50-sunrise-martigny-19c88e77",
+        "en": "sales-agent-martigny-cristal-50-sunrise-martigny",
+        "de": "sales-agent-martigny-cristal-50-sunrise-martigny",
         "fr": "sales-agent-martigny-cristal-50-sunrise-martigny-19c88e77"
       },
       "slugDisambiguator": "19c88e77",
@@ -7070,6 +7088,12 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "sales-agent-martigny-cristal-50-sunrise-martigny-19c88e77"
+        ],
+        "en": [
+          "sales-agent-martigny-cristal-50-sunrise-martigny-19c88e77"
+        ],
+        "de": [
           "sales-agent-martigny-cristal-50-sunrise-martigny-19c88e77"
         ]
       },
@@ -30942,8 +30966,8 @@
       "slugByLocale": {
         "de": "lavoratore-edile-edilizia-principale-il-team-sa-sigirino-4f3e7c47",
         "it": "lavoratore-edile-edilizia-principale-il-team-sa-sigirino-4f3e7c47",
-        "en": "lavoratore-edile-edilizia-principale-il-team-sa-sigirino-4f3e7c47",
-        "fr": "lavoratore-edile-edilizia-principale-il-team-sa-sigirino-4f3e7c47"
+        "en": "construction-worker-in-the-main-construction-industry-il-team-sa-sigirino-4f3e7c47",
+        "fr": "ouvrier-du-batiment-gros-uvre-il-team-sa-sigirino-4f3e7c47"
       },
       "slugDisambiguator": "4f3e7c47",
       "company": "il team sa",
@@ -31006,7 +31030,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-03T11:30:58.330Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "lavoratore-edile-edilizia-principale-il-team-sa-sigirino-4f3e7c47"
+        ],
+        "fr": [
+          "lavoratore-edile-edilizia-principale-il-team-sa-sigirino-4f3e7c47"
+        ]
+      },
+      "previousSlugs": [
+        "lavoratore-edile-edilizia-principale-il-team-sa-sigirino-4f3e7c47"
+      ]
     },
     {
       "id": "seco-jobroom-500bdff0-e164-4485-b6e2-101ef2d1a1a7",
@@ -31099,8 +31134,8 @@
       "slugByLocale": {
         "de": "cuoco-ristorante-la-brace-manno-543816ab",
         "it": "cuoco-ristorante-la-brace-manno-543816ab",
-        "en": "cuoco-ristorante-la-brace-manno-543816ab",
-        "fr": "cuoco-ristorante-la-brace-manno-543816ab"
+        "en": "cook-ristorante-la-brace-manno-543816ab",
+        "fr": "cuisinier-ristorante-la-brace-manno-543816ab"
       },
       "slugDisambiguator": "543816ab",
       "company": "Ristorante La Brace",
@@ -31163,7 +31198,18 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-03T11:30:58.330Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cuoco-ristorante-la-brace-manno-543816ab"
+        ],
+        "fr": [
+          "cuoco-ristorante-la-brace-manno-543816ab"
+        ]
+      },
+      "previousSlugs": [
+        "cuoco-ristorante-la-brace-manno-543816ab"
+      ]
     },
     {
       "id": "seco-jobroom-5659ec66-9697-4361-982c-9b96075cde12",
@@ -35070,7 +35116,7 @@
         "de": "chef-de-service-ristorante-il-pino-ronco-sopra-ascona-ec5243dc",
         "it": "capo-servizio-ristorante-il-pino-ronco-sopra-ascona-ec5243dc",
         "en": "head-of-service-ristorante-il-pino-ronco-sopra-ascona-ec5243dc",
-        "fr": "chef-de-service-ristorante-il-pino-ronco-sopra-ascona-ec5243dc"
+        "fr": "maitre-d-hotel-ristorante-il-pino-ronco-sopra-ascona-ec5243dc"
       },
       "slugDisambiguator": "ec5243dc",
       "company": "Ristorante Il Pino",
@@ -35133,18 +35179,21 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z",
       "previousSlugsByLocale": {
         "it": [
           "chef-de-service-ristorante-il-pino-ronco-sopra-ascona-ec5243dc"
         ],
         "en": [
           "chef-de-service-ristorante-il-pino-ronco-sopra-ascona-ec5243dc"
+        ],
+        "fr": [
+          "chef-de-service-ristorante-il-pino-ronco-sopra-ascona-ec5243dc"
         ]
       },
       "previousSlugs": [
         "chef-de-service-ristorante-il-pino-ronco-sopra-ascona-ec5243dc"
-      ]
+      ],
+      "translationHoldReleasedAt": "2026-12-03T11:30:58.330Z"
     },
     {
       "id": "seco-jobroom-ef014549-f742-41cf-be3e-33ecd6aa5a12",

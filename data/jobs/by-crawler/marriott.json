@@ -652,12 +652,12 @@
     },
     {
       "id": "marriott-e1b7b91c2402",
-      "slug": "chef-de-rang-marriott-geneva",
+      "slug": "capo-cameriere-marriott-international-geneva",
       "slugByLocale": {
         "en": "chef-de-rang-marriott-geneva",
-        "it": "chef-de-rang-marriott-geneva",
+        "it": "capo-cameriere-marriott-international-geneva",
         "de": "chef-de-rang-marriott-geneva",
-        "fr": "chef-de-rang-marriott-geneva"
+        "fr": "cheffe-de-rang-marriott-international-geneva"
       },
       "company": "Marriott International",
       "companyKey": "marriott",
@@ -726,7 +726,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:29:19.199Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:34:21.326Z"
+      "firstSeenAt": "2026-12-02T15:34:21.326Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-rang-marriott-geneva"
+        ],
+        "fr": [
+          "chef-de-rang-marriott-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "chef-de-rang-marriott-geneva"
+      ]
     },
     {
       "id": "marriott-bedb4758ae39",

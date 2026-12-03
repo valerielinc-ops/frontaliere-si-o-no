@@ -2084,10 +2084,10 @@
       "id": "etat-de-vaud-6212",
       "slug": "assistente-contabile-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
+        "fr": "assistant-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "it": "assistente-contabile-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "accounting-assistant-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "de": "assistent-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "fr": "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
+        "de": "assistent-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -2131,15 +2131,17 @@
       "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6212",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
+        ],
+        "fr": [
+          "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
         ]
       },
-      "firstSeenAt": "2026-07-05T11:43:20.041Z",
+      "previousSlugs": [
+        "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
+      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -2155,7 +2157,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T09:22:20.532Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-05T11:43:20.041Z"
     },
     {
       "id": "etat-de-vaud-6185",

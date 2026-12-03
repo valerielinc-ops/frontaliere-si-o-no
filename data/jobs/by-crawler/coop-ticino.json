@@ -768,7 +768,7 @@
     },
     {
       "id": "company-33gyni",
-      "slug": "polydesigner-in-3d-cfc-styling-coop-city-aarau-33gyni",
+      "slug": "designer-polivalente-3d-afc-styling-coop-city-aarau",
       "company": "Coop City",
       "title": "Polydesigner:in 3D EFZ \"Styling\"",
       "location": "Aarau",
@@ -807,7 +807,7 @@
       },
       "needsRetranslation": true,
       "slugByLocale": {
-        "it": "polydesigner-in-3d-cfc-styling-coop-city-aarau-33gyni",
+        "it": "designer-polivalente-3d-afc-styling-coop-city-aarau",
         "en": "polydesigner-in-3d-efz-styling-coop-city-aarau-33gyni",
         "de": "polydesigner-in-3d-efz-styling-coop-city-aarau-33gyni",
         "fr": "polydesigner-in-3d-efz-styling-coop-city-aarau-33gyni"
@@ -834,11 +834,13 @@
         }
       },
       "previousSlugs": [
-        "polydesigner-in-3d-efz-styling-coop-city-aarau"
+        "polydesigner-in-3d-efz-styling-coop-city-aarau",
+        "polydesigner-in-3d-cfc-styling-coop-city-aarau-33gyni"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "polydesigner-in-3d-efz-styling-coop-city-aarau"
+          "polydesigner-in-3d-efz-styling-coop-city-aarau",
+          "polydesigner-in-3d-cfc-styling-coop-city-aarau-33gyni"
         ]
       }
     },
@@ -4092,7 +4094,7 @@
       "slugByLocale": {
         "it": "addetti-e-alle-vendite-40-80-turno-serale-coop-genossenschaft-reichenbach-im-kandertal",
         "en": "sales-assistants-40-80-late-shift-coop-genossenschaft-reichenbach-im-kandertal",
-        "de": "mitarbeiter-innen-verkauf-40-80-spatschicht-coop-pronto-reichenbach-im-kandertal-sdqjay",
+        "de": "mitarbeiter-innen-verkauf-40-80-spatschicht-coop-genossenschaft-reichenbach-im-kandertal",
         "fr": "collaborateur-rice-de-vente-40-80-equipe-du-soir-coop-genossenschaft-reichenbach-im-kandertal"
       },
       "requirementsByLocale": {},
@@ -4124,12 +4126,16 @@
         ],
         "fr": [
           "mitarbeiter-innen-vente-40-80-spatschicht-coop-pronto-reichenbach-im-kandertal-sdqjay"
+        ],
+        "de": [
+          "mitarbeiter-innen-verkauf-40-80-spatschicht-coop-pronto-reichenbach-im-kandertal-sdqjay"
         ]
       },
       "previousSlugs": [
         "collaboratore-trice-innen-vendita-40-80-spatschicht-coop-pronto-reichenbach-im-kandertal-sdqjay",
         "mitarbeiter-innen-sales-40-80-spatschicht-coop-pronto-reichenbach-im-kandertal-sdqjay",
-        "mitarbeiter-innen-vente-40-80-spatschicht-coop-pronto-reichenbach-im-kandertal-sdqjay"
+        "mitarbeiter-innen-vente-40-80-spatschicht-coop-pronto-reichenbach-im-kandertal-sdqjay",
+        "mitarbeiter-innen-verkauf-40-80-spatschicht-coop-pronto-reichenbach-im-kandertal-sdqjay"
       ],
       "salaryMin": 54800,
       "salaryMax": 83200

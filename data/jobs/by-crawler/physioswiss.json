@@ -12191,7 +12191,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-40-100-anche-con-diploma-in-linfodrenaggio-physio-swiss-8406-winterthur",
         "en": "qualified-physiotherapist-40-100-preferably-also-with-a-lymphatic-drainage-qualification-physio-swiss-8406-winterthur",
-        "de": "dipl-physiotherapeut-in-40-60-8406-winterthur-physioswiss-ch",
+        "de": "dipl-physiotherapeut-in-40-60-physio-swiss-winterthur",
         "fr": "kinesitherapeute-diplome-e-40-100-egalement-avec-un-diplome-en-drainage-lymphatique-physio-swiss-8406-winterthur"
       },
       "company": "Physio swiss",
@@ -12235,11 +12235,11 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/161531/dipl-physiotherapeut-in-40-60/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-physiotherapeut-in-40-100-gerne-auch-mit-lymphdrainagediplom-8406-winterthur",
-        "dipl-physiotherapeut-in-40-60-8406-winterthur-physioswiss-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-physiotherapeut-in-40-100-gerne-auch-mit-lymphdrainagediplom-8406-winterthur",
+          "dipl-physiotherapeut-in-40-60-8406-winterthur-physioswiss-ch"
+        ],
         "it": [
           "dipl-physiotherapeut-in-40-100-gerne-auch-mit-lymphdrainagediplom-8406-winterthur",
           "dipl-physiotherapeut-in-40-60-8406-winterthur-physioswiss-ch"
@@ -12247,13 +12247,14 @@
         "en": [
           "dipl-physiotherapeut-in-40-100-gerne-auch-mit-lymphdrainagediplom-8406-winterthur"
         ],
-        "de": [
-          "dipl-physiotherapeut-in-40-100-gerne-auch-mit-lymphdrainagediplom-8406-winterthur"
-        ],
         "fr": [
           "dipl-physiotherapeut-in-40-100-gerne-auch-mit-lymphdrainagediplom-8406-winterthur"
         ]
       },
+      "previousSlugs": [
+        "dipl-physiotherapeut-in-40-100-gerne-auch-mit-lymphdrainagediplom-8406-winterthur",
+        "dipl-physiotherapeut-in-40-60-8406-winterthur-physioswiss-ch"
+      ],
       "firstSeenAt": "2026-11-18T09:57:06.050Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
