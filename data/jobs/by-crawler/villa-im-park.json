@@ -1,7 +1,7 @@
 {
   "crawlerKey": "villa-im-park",
-  "assembledAt": "2026-12-03T09:18:03.257Z",
-  "runId": "47072714944",
+  "assembledAt": "2026-12-03T21:24:48.857Z",
+  "runId": "47203374174",
   "jobs": [
     {
       "id": "villa-im-park-9753ceb06164",
@@ -34,7 +34,7 @@
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000152345671-dipl-experte-expertin-anasthesiepflege-nds-hf-50-100-",
       "source": "Privatklinik Villa im Park Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:58.979Z",
+      "crawledAt": "2026-12-03T21:24:44.085Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "streetAddress": "Rothrist",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T09:17:58.979Z",
+      "validThrough": "2027-01-02T21:24:44.085Z",
       "validThroughSource": "last-observed-window"
     }
   ]
