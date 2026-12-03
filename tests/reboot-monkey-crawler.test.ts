@@ -168,6 +168,22 @@ describe('Reboot Monkey public offers', () => {
     expect(fetch.mock.calls.map(([url]) => url)).toEqual([endpoint, offer.careers_url]);
   });
 
+  it('keeps a Swiss vacancy without a city and applies the existing headquarters fallback', async () => {
+    const fetch = vi.fn(async (url: string) => url === endpoint
+      ? Response.json({ offers: [
+        offer,
+        { ...offer, id: 2, city: null, careers_url: offer.careers_url + '-2' },
+      ] })
+      : new Response('', { status: 404 }));
+    vi.stubGlobal('fetch', fetch);
+
+    const jobs = await fetchAllRebootMonkeyJobs();
+
+    expect(jobs).toHaveLength(2);
+    expect(jobs[0]).toMatchObject({ location: 'Bellinzona', canton: 'TI' });
+    expect(jobs[1]).toMatchObject({ country: 'CH', location: 'Visp', canton: 'VS' });
+  });
+
   it('rejects incomplete Swiss offers before fetching individual vacancies', async () => {
     const fetch = vi.fn(async () => Response.json({
       offers: [offer, { ...offer, id: 2, careers_url: undefined }],

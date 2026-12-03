@@ -158,7 +158,7 @@ async function fetchJobListings() {
     !Number.isSafeInteger(offer.id)
     || typeof offer.title !== 'string'
     || offer.title.trim().length < 3
-    || typeof offer.city !== 'string'
+    || (offer.city != null && typeof offer.city !== 'string')
     || typeof offer.careers_url !== 'string'
     || !offer.careers_url.startsWith(`${CAREER_URL}/o/`)
   ))) {
