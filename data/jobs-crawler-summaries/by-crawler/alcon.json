@@ -1,7 +1,7 @@
 {
   "key": "alcon",
   "label": "Alcon",
-  "generatedAt": "2026-12-02T15:32:47.841Z",
+  "generatedAt": "2026-12-03T09:29:15.152Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a",
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd",
   "workdayRateLimit": {
     "tenant": "https://alcon.wd5.myworkdayjobs.com/wday/cxs/alcon/careers_alcon",
     "firstRateLimitedAt": "2026-11-27T19:11:04.632Z",
     "lastRateLimitedAt": "2026-12-02T15:32:47.846Z",
     "consecutiveRuns": 4,
     "nextAttemptAfter": "2026-12-03T15:32:47.846Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }
