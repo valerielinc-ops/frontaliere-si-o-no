@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fondazione-san-gottardo",
-  "assembledAt": "2026-12-02T14:51:42.968Z",
-  "runId": "46905148891",
+  "assembledAt": "2026-12-03T09:13:58.907Z",
+  "runId": "47071848667",
   "jobs": [
     {
       "id": "fondazione-san-gottardo-stage-4ffe280d419e",
@@ -39,7 +39,7 @@
       "url": "https://www.fsangottardo.ch/lavoro",
       "source": "Fondazione San Gottardo Dedicated Parser (Internship Opportunity)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-02T14:51:36.999Z",
+      "crawledAt": "2026-12-03T09:13:54.659Z",
       "category": "Altro",
       "contract": "internship",
       "employmentType": "INTERN",
@@ -95,7 +95,7 @@
       },
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T14:51:36.999Z",
+      "validThrough": "2027-01-02T09:13:54.659Z",
       "validThroughSource": "last-observed-window"
     }
   ]

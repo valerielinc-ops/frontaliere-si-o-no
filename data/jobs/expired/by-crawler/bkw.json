@@ -188,14 +188,13 @@
     },
     "slugByLocale": {
       "it": "elettricista-di-rete-tutti-bkw-wangen-an-der-aare",
-      "en": "network-electrician-all-genders-bkw-wangen-an-der-aare",
+      "en": "network-electrician-all-genders-bkw-wangen-an-der-aare-25e92db2",
       "de": "netzelektriker-in-alle-bkw-wangen-an-der-aare",
-      "fr": "electricien-ne-de-reseau-tous-genres-bkw-wangen-an-der-aare"
+      "fr": "electricien-ne-de-reseau-tous-genres-bkw-wangen-an-der-aare-30347b1e"
     },
     "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
     "expiredAt": "2026-11-26T09:17:47.518Z",
     "previousSlugs": [
-      "netzelektriker-in-alle-bkw-ch",
       "elettricista-di-rete-tutti-bkw-urdorf",
       "netzelektriker-in-alle-bkw-ch-9kx9pe",
       "grid-electrician-in-all-bkw-wangen-an-der-aare",
@@ -230,7 +229,11 @@
       "netzelektriker-in-alle-bkw-ch-dfaf4ef3",
       "elettricista-di-rete-tutti-bkw-wangen-an-der-aare-709ebb52",
       "netzelektriker-in-alle-bkw-ch-bec3ec8c",
-      "netzelektriker-in-alle-bkw-ch-lx53vf"
+      "netzelektriker-in-alle-bkw-ch-lx53vf",
+      "netzelektriker-in-alle-bkw-ch",
+      "netzelektriker-in-alle-bkw-ch-a35faedc",
+      "network-electrician-all-genders-bkw-wangen-an-der-aare",
+      "electricien-ne-de-reseau-tous-genres-bkw-wangen-an-der-aare"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -281,7 +284,7 @@
         "netzelektriker-in-alle-bkw-ch-2"
       ],
       "en": [
-        "netzelektriker-in-alle-bkw-ch",
+        "netzelektriker-in-alle-bkw-ch-a35faedc",
         "network-electrician-all-bkw-wangen-an-der-aare",
         "netzelektriker-in-alle-bkw-ch-bec3ec8c",
         "elettricista-di-rete-tutti-bkw-wangen-an-der-aare-709ebb52",
@@ -299,10 +302,12 @@
         "elettricista-di-rete-tutti-bkw-urdorf-cdc2ece20a",
         "elettricista-di-rete-tutti-bkw-urdorf-a20138bd",
         "netzelektriker-in-alle-bkw-ch-9185ccb2",
-        "netzelektriker-in-alle-bkw-ch-2"
+        "netzelektriker-in-alle-bkw-ch-2",
+        "netzelektriker-in-alle-bkw-ch",
+        "network-electrician-all-genders-bkw-wangen-an-der-aare"
       ],
       "fr": [
-        "netzelektriker-in-alle-bkw-ch",
+        "netzelektriker-in-alle-bkw-ch-a35faedc",
         "electricien-reseau-tous-bkw-wangen-an-der-aare",
         "netzelektriker-in-alle-bkw-ch-bec3ec8c",
         "elettricista-di-rete-tutti-bkw-wangen-an-der-aare-709ebb52",
@@ -320,7 +325,9 @@
         "elettricista-di-rete-tutti-bkw-urdorf-cdc2ece20a",
         "elettricista-di-rete-tutti-bkw-urdorf-a20138bd",
         "netzelektriker-in-alle-bkw-ch-9185ccb2",
-        "netzelektriker-in-alle-bkw-ch-2"
+        "netzelektriker-in-alle-bkw-ch-2",
+        "netzelektriker-in-alle-bkw-ch",
+        "electricien-ne-de-reseau-tous-genres-bkw-wangen-an-der-aare"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -364,7 +371,6 @@
         "netzelektriker-in-alle-bkw-ch-bec3ec8c": "BE",
         "elettricista-di-rete-tutti-bkw-wangen-an-der-aare-709ebb52": "BE",
         "netzelektriker-in-alle-bkw-ch-be5lnw": "BE",
-        "netzelektriker-in-alle-bkw-ch": "BE",
         "network-electrician-all-bkw-wangen-an-der-aare": "BE",
         "grid-electrician-in-all-bkw-urdorf": "ZH",
         "netzelektriker-in-alle-bkw-urdorf": "ZH",
@@ -387,7 +393,9 @@
         "netzelektriker-in-alle-bkw-ch-e72d29e8": "BE",
         "netzelektriker-in-alle-bkw-ch-40a3bb3f": "BE",
         "netzelektriker-in-alle-bkw-ch-fe59db47": "BE",
-        "netzelektriker-in-alle-bkw-ch-dfaf4ef3": "BE"
+        "netzelektriker-in-alle-bkw-ch-dfaf4ef3": "BE",
+        "network-electrician-all-genders-bkw-wangen-an-der-aare-25e92db2": "BE",
+        "netzelektriker-in-alle-bkw-ch-a35faedc": "BE"
       },
       "de": {
         "netzelektriker-in-alle-bkw-ch-bec3ec8c": "BE",
@@ -420,7 +428,6 @@
         "netzelektriker-in-alle-bkw-ch-bec3ec8c": "BE",
         "elettricista-di-rete-tutti-bkw-wangen-an-der-aare-709ebb52": "BE",
         "netzelektriker-in-alle-bkw-ch-be5lnw": "BE",
-        "netzelektriker-in-alle-bkw-ch": "BE",
         "electricien-reseau-tous-bkw-wangen-an-der-aare": "BE",
         "electricien-du-reseau-en-tous-bkw-urdorf": "ZH",
         "netzelektriker-in-alle-bkw-urdorf": "ZH",
@@ -443,7 +450,9 @@
         "netzelektriker-in-alle-bkw-ch-e72d29e8": "BE",
         "netzelektriker-in-alle-bkw-ch-40a3bb3f": "BE",
         "netzelektriker-in-alle-bkw-ch-fe59db47": "BE",
-        "netzelektriker-in-alle-bkw-ch-dfaf4ef3": "BE"
+        "netzelektriker-in-alle-bkw-ch-dfaf4ef3": "BE",
+        "electricien-ne-de-reseau-tous-genres-bkw-wangen-an-der-aare-30347b1e": "BE",
+        "netzelektriker-in-alle-bkw-ch-a35faedc": "BE"
       }
     },
     "postalCode": "3380",
@@ -120222,9 +120231,11 @@
         "servicetechniker-in-sanitar-alle-bkw-ch"
       ],
       "en": [
+        "servicetechniker-in-sanitar-alle-bkw-ch-2425a023",
         "servicetechniker-in-sanitar-alle-bkw-ch"
       ],
       "fr": [
+        "servicetechniker-in-sanitar-alle-bkw-ch-2425a023",
         "servicetechniker-in-sanitar-alle-bkw-ch"
       ],
       "de": [
@@ -120246,10 +120257,10 @@
         "servicetechniker-in-sanitar-alle-bkw-ch-2425a023": "ZH"
       },
       "en": {
-        "servicetechniker-in-sanitar-alle-bkw-ch": "ZH"
+        "servicetechniker-in-sanitar-alle-bkw-ch-2425a023": "ZH"
       },
       "fr": {
-        "servicetechniker-in-sanitar-alle-bkw-ch": "ZH"
+        "servicetechniker-in-sanitar-alle-bkw-ch-2425a023": "ZH"
       },
       "de": {
         "servicetechniker-in-sanitar-alle-bkw-ch-2425a023": "ZH"
@@ -125362,9 +125373,11 @@
         "bim-koordinator-in-alle-bkw-ch"
       ],
       "en": [
+        "bim-koordinator-in-alle-bkw-ch-1c419124",
         "bim-koordinator-in-alle-bkw-ch"
       ],
       "fr": [
+        "bim-koordinator-in-alle-bkw-ch-1c419124",
         "bim-koordinator-in-alle-bkw-ch"
       ],
       "de": [
@@ -125385,10 +125398,10 @@
         "bim-koordinator-in-alle-bkw-ch-1c419124": "BE"
       },
       "en": {
-        "bim-koordinator-in-alle-bkw-ch": "BE"
+        "bim-koordinator-in-alle-bkw-ch-1c419124": "BE"
       },
       "fr": {
-        "bim-koordinator-in-alle-bkw-ch": "BE"
+        "bim-koordinator-in-alle-bkw-ch-1c419124": "BE"
       },
       "de": {
         "bim-koordinator-in-alle-bkw-ch-1c419124": "BE"
@@ -142086,12 +142099,14 @@
         "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch"
       ],
       "en": [
+        "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch-a1965da7",
         "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch"
       ],
       "de": [
         "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch-a1965da7"
       ],
       "fr": [
+        "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch-a1965da7",
         "sachbearbeiter-in-energieabrechnungen-alle-bkw-ch"
       ]
     },
@@ -142276,12 +142291,14 @@
         "fachspezialist-in-energieabrechnungen-alle-bkw-ch"
       ],
       "en": [
+        "fachspezialist-in-energieabrechnungen-alle-bkw-ch-bdb16575",
         "fachspezialist-in-energieabrechnungen-alle-bkw-ch"
       ],
       "de": [
         "fachspezialist-in-energieabrechnungen-alle-bkw-ch-bdb16575"
       ],
       "fr": [
+        "fachspezialist-in-energieabrechnungen-alle-bkw-ch-bdb16575",
         "fachspezialist-in-energieabrechnungen-alle-bkw-ch"
       ]
     },
