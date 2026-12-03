@@ -5671,26 +5671,26 @@
     },
     "sector": "Altro",
     "expiredAt": "2026-11-06T21:29:25.236Z",
-    "previousSlugs": [
-      "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
-      "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental-c73d771f",
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern-93f8684e",
         "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
         "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
       ],
       "en": [
-        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
-        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern-93f8684e",
+        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental",
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
       ],
       "fr": [
-        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
-        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern-93f8684e",
+        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental",
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
       ],
       "de": [
-        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental-c73d771f"
+        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental-c73d771f",
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
       ]
     },
     "postalCode": "3004",
@@ -5704,19 +5704,24 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern": "BE",
-        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental-c73d771f": "BE"
+        "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental-c73d771f": "BE",
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern-93f8684e": "BE"
       },
       "en": {
-        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern": "BE"
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern-93f8684e": "BE"
       },
       "fr": {
-        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern": "BE"
+        "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern-93f8684e": "BE"
       },
       "de": {
         "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental-c73d771f": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
+      "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental",
+      "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern-93f8684e"
+    ]
   },
   {
     "slug": "medico-di-medicina-generale-medica-di-base-60-80-piu-tempo-per-una-maggiore-qualita-della-vita-medimeo-ag-region-zurich",
@@ -6135,9 +6140,11 @@
         "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen"
       ],
       "en": [
+        "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen-1a71415e",
         "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen"
       ],
       "fr": [
+        "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen-1a71415e",
         "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen"
       ],
       "de": [
@@ -6158,10 +6165,10 @@
         "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen-1a71415e": "SO"
       },
       "en": {
-        "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen": "SO"
+        "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen-1a71415e": "SO"
       },
       "fr": {
-        "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen": "SO"
+        "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen-1a71415e": "SO"
       },
       "de": {
         "oberarztin-oberarzt-allgemeine-innere-medizin-80-100-breite-innere-medizin-mit-allen-1a71415e": "SO"
@@ -6428,24 +6435,26 @@
     },
     "sector": "Altro",
     "expiredAt": "2026-10-31T09:21:16.073Z",
-    "previousSlugs": [
-      "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern",
-      "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992",
+        "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern-90b9b9b6",
         "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern",
         "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
       ],
       "en": [
+        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992",
+        "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern",
         "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
       ],
       "fr": [
+        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992",
+        "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern",
         "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
       ],
       "de": [
-        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992"
+        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992",
+        "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern"
       ]
     },
     "postalCode": "3004",
@@ -6458,19 +6467,24 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern": "BE",
-        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992": "BE"
+        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992": "BE",
+        "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern-90b9b9b6": "BE"
       },
       "en": {
-        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner": "BE"
+        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992": "BE"
       },
       "fr": {
-        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner": "BE"
+        "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992": "BE"
       },
       "de": {
         "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner-98e75992": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern",
+      "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner",
+      "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern-90b9b9b6"
+    ]
   },
   {
     "slug": "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-region-basel-36ede13a",
@@ -6568,20 +6582,28 @@
     "previousSlugsByLocale": {
       "it": [
         "oberarztin-oberarzt-psychiatrie-und-psychotherapie-80-100-ambulante-erwachsenen-und-ac3ed707",
-        "oberarztin-oberarzt-psychiatrie-e-psychotherapie-80-100-ambulante-erwachsenen-e-alterspsychiatrie-con-option-776d2eda"
+        "oberarztin-oberarzt-psychiatrie-e-psychotherapie-80-100-ambulante-erwachsenen-e-alterspsychiatrie-con-option-776d2eda",
+        "senior-physician-psychiatry-and-psychotherapy-80-100-outpatient-adult-and-old-age-psychiatry-with-option-on-the-focus",
+        "medecin-senior-psychiatrie-et-psychotherapie-80-100-patient-externe-psychiatrie-adulte-et-vieillesse-avec-option-sur-le"
       ],
       "en": [
         "oberarztin-oberarzt-psychiatrie-und-psychotherapie-80-100-ambulante-erwachsenen-und-ac3ed707",
         "oberarztin-oberarzt-psychiatrie-e-psychotherapie-80-100-ambulante-erwachsenen-e-alterspsychiatrie-con-option-auf-den-schwerpunkttitel-medimeo-ag-basel",
+        "senior-physician-psychiatry-and-psychotherapy-80-100-outpatient-adult-and-old-age-psychiatry-with-option-on-the-9f860511",
+        "medecin-senior-psychiatrie-et-psychotherapie-80-100-patient-externe-psychiatrie-adulte-et-vieillesse-avec-option-sur-le",
         "senior-physician-psychiatry-and-psychotherapy-80-100-outpatient-adult-and-old-age-psychiatry-with-option-on-the-focus"
       ],
       "fr": [
         "oberarztin-oberarzt-psychiatrie-und-psychotherapie-80-100-ambulante-erwachsenen-und-ac3ed707",
         "oberarztin-oberarzt-psychiatrie-e-psychotherapie-80-100-ambulante-erwachsenen-e-alterspsychiatrie-con-option-auf-den-schwerpunkttitel-medimeo-ag-basel",
+        "medecin-senior-psychiatrie-et-psychotherapie-80-100-patient-externe-psychiatrie-adulte-et-vieillesse-avec-12f1bbc5",
+        "senior-physician-psychiatry-and-psychotherapy-80-100-outpatient-adult-and-old-age-psychiatry-with-option-on-the-focus",
         "medecin-senior-psychiatrie-et-psychotherapie-80-100-patient-externe-psychiatrie-adulte-et-vieillesse-avec-option-sur-le"
       ],
       "de": [
-        "oberarztin-oberarzt-psychiatrie-e-psychotherapie-80-100-ambulante-erwachsenen-e-alterspsychiatrie-con-option-auf-den-schwerpunkttitel-medimeo-ag-basel"
+        "oberarztin-oberarzt-psychiatrie-e-psychotherapie-80-100-ambulante-erwachsenen-e-alterspsychiatrie-con-option-auf-den-schwerpunkttitel-medimeo-ag-basel",
+        "senior-physician-psychiatry-and-psychotherapy-80-100-outpatient-adult-and-old-age-psychiatry-with-option-on-the-focus",
+        "medecin-senior-psychiatrie-et-psychotherapie-80-100-patient-externe-psychiatrie-adulte-et-vieillesse-avec-option-sur-le"
       ]
     },
     "postalCode": "4001",

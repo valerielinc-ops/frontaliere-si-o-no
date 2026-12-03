@@ -6495,7 +6495,6 @@
       "bodywork-plumber-emil-frey-safenwil",
       "plombier-carrosserie-emil-frey-safenwil",
       "bodywork-plumber-emil-frey-safenwil-3bc7bb01",
-      "fahrzeugschlosser-in-80-100-emil-frey-safenwil",
       "carrozzeriepengler-in-emil-frey-safenwil",
       "progetto-manager-emil-frey-safenwil",
       "projektleiter-in-emil-frey-safenwil",
@@ -6517,6 +6516,7 @@
       "carrosserielackierer-in-emil-frey-safenwil-1da8f6f6",
       "pengler-de-carrosseries-emil-frey-safenwil",
       "peintre-in-emil-frey-safenwil-bbf248bb",
+      "fahrzeugschlosser-in-80-100-emil-frey-safenwil",
       "vehicle-fitter-80-100-emil-frey-safenwil"
     ],
     "previousSlugsByLocale": {
@@ -6703,7 +6703,7 @@
         "peintre-in-emil-frey-safenwil",
         "carrosserielackierer-in-emil-frey-safenwil-24c34dd0",
         "carrosserie-painter-in-emil-frey-safenwil-a4e7d69b",
-        "fahrzeugschlosser-in-80-100-emil-frey-safenwil",
+        "fahrzeugschlosser-in-80-100-emil-frey-safenwil-b0316de3",
         "carrozzeriepengler-in-emil-frey-safenwil",
         "progetto-manager-emil-frey-safenwil",
         "projektleiter-in-emil-frey-safenwil",
@@ -6722,6 +6722,7 @@
         "project-manager-emil-frey-safenwil",
         "vehicle-fitter-80-100-emil-frey-safenwil-466c5fbd",
         "automobile-salesperson-emil-frey-safenwil",
+        "fahrzeugschlosser-in-80-100-emil-frey-safenwil",
         "vehicle-fitter-80-100-emil-frey-safenwil"
       ],
       "de": [
@@ -6750,8 +6751,9 @@
         "carrosserie-pittore-in-emil-frey-safenwil-66c750c8",
         "carrosserielackierer-in-emil-frey-safenwil-1da8f6f6",
         "projektleiter-in-emil-frey-safenwil",
-        "fahrzeugschlosser-in-80-100-emil-frey-safenwil",
+        "fahrzeugschlosser-in-80-100-emil-frey-safenwil-b0316de3",
         "automobilverkaufer-in-emil-frey-safenwil",
+        "fahrzeugschlosser-in-80-100-emil-frey-safenwil",
         "vehicle-fitter-80-100-emil-frey-safenwil"
       ],
       "fr": [
@@ -6839,7 +6841,7 @@
         "carrosserie-painter-in-emil-frey-safenwil",
         "carrosserielackierer-in-emil-frey-safenwil-24c34dd0",
         "peintre-in-emil-frey-safenwil-e70e8ef0",
-        "fahrzeugschlosser-in-80-100-emil-frey-safenwil",
+        "fahrzeugschlosser-in-80-100-emil-frey-safenwil-b0316de3",
         "carrozzeriepengler-in-emil-frey-safenwil",
         "progetto-manager-emil-frey-safenwil",
         "project-manager-emil-frey-safenwil",
@@ -6858,6 +6860,7 @@
         "projektleiter-in-emil-frey-safenwil",
         "serrurier-serruriere-sur-vehicule-80-100-emil-frey-safenwil",
         "vendeur-vendeuse-de-voitures-emil-frey-safenwil",
+        "fahrzeugschlosser-in-80-100-emil-frey-safenwil",
         "vehicle-fitter-80-100-emil-frey-safenwil"
       ]
     },
@@ -7194,7 +7197,7 @@
     },
     "slugByLocale": {
       "it": "rappresentante-del-servizio-clienti-80-geneve-aeroport-emil-frey-geneve",
-      "en": "customer-service-representative-80-geneve-aeroport-emil-frey-geneve",
+      "en": "customer-service-representative-80-geneve-aeroport-emil-frey-geneve-38214892",
       "de": "kundendienstmitarbeiter-80-geneve-aeroport-emil-frey-geneve",
       "fr": "customer-service-representative-80-geneve-aeroport-emil-frey-geneve-38214892"
     },
@@ -7205,9 +7208,11 @@
         "customer-service-representative-80-geneve-aeroport-emil-frey-geneve-38214892"
       ],
       "en": [
+        "customer-service-representative-80-geneve-aeroport-emil-frey-geneve-38214892",
         "customer-service-representative-80-geneve-aeroport-emil-frey-geneve"
       ],
       "de": [
+        "customer-service-representative-80-geneve-aeroport-emil-frey-geneve-38214892",
         "customer-service-representative-80-geneve-aeroport-emil-frey-geneve"
       ],
       "fr": [
@@ -7229,8 +7234,17 @@
       },
       "fr": {
         "customer-service-representative-80-geneve-aeroport-emil-frey-geneve-38214892": "GE"
+      },
+      "en": {
+        "customer-service-representative-80-geneve-aeroport-emil-frey-geneve-38214892": "GE"
+      },
+      "de": {
+        "customer-service-representative-80-geneve-aeroport-emil-frey-geneve-38214892": "GE"
       }
-    }
+    },
+    "previousSlugs": [
+      "customer-service-representative-80-geneve-aeroport-emil-frey-geneve"
+    ]
   },
   {
     "slug": "specialista-in-leasing-test-di-applicazione-emil-frey-glattbrugg",
