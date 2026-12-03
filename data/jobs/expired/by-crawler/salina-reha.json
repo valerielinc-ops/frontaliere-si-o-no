@@ -50,6 +50,7 @@
         "mitarbeiter-in-technischer-dienst-salina-rheinfelden",
         "collaboratore-trice-del-servizio-tecnico-salina-rehaklinik-rheinfelden-rheinfelden",
         "collaborateur-rice-du-service-technique-salina-rehaklinik-rheinfelden-rheinfelden",
+        "technical-services-employee-salina-rehaklinik-rheinfelden-rheinfelden-4c5a435d",
         "technical-services-employee-salina-rehaklinik-rheinfelden-rheinfelden"
       ],
       "fr": [
@@ -57,6 +58,7 @@
         "mitarbeiter-in-technischer-dienst-salina-rheinfelden",
         "collaboratore-trice-del-servizio-tecnico-salina-rehaklinik-rheinfelden-rheinfelden",
         "technical-services-employee-salina-rehaklinik-rheinfelden-rheinfelden",
+        "collaborateur-rice-du-service-technique-salina-rehaklinik-rheinfelden-rheinfelden-cf1c85eb",
         "collaborateur-rice-du-service-technique-salina-rehaklinik-rheinfelden-rheinfelden"
       ],
       "de": [
@@ -230,25 +232,29 @@
     "slugByLocale": {
       "it": "dipendenti-in-terapia-disposizione-salina-rehaklinik-rheinfelden-rheinfelden",
       "en": "employee-in-therapy-disposition-salina-rehaklinik-rheinfelden-rheinfelden",
-      "de": "mitarbeiter-in-therapiedisposition-salina-rheinfelden",
+      "de": "mitarbeiter-in-therapiedisposition-salina-rheinfelden-abe1f662",
       "fr": "employe-en-traitement-salina-rehaklinik-rheinfelden-rheinfelden"
     },
     "sector": "Sanità",
     "expiredAt": "2026-09-25T14:40:56.158Z",
     "previousSlugs": [
-      "mitarbeiter-in-therapiedisposition-salina-rheinfelden",
-      "collaboratore-trice-in-therapiedisposition-salina-rehaklinik-rheinfelden"
+      "collaboratore-trice-in-therapiedisposition-salina-rehaklinik-rheinfelden",
+      "mitarbeiter-in-therapiedisposition-salina-rheinfelden"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mitarbeiter-in-therapiedisposition-salina-rheinfelden",
-        "collaboratore-trice-in-therapiedisposition-salina-rehaklinik-rheinfelden"
+        "mitarbeiter-in-therapiedisposition-salina-rheinfelden-abe1f662",
+        "collaboratore-trice-in-therapiedisposition-salina-rehaklinik-rheinfelden",
+        "mitarbeiter-in-therapiedisposition-salina-rheinfelden"
       ],
       "en": [
         "mitarbeiter-in-therapiedisposition-salina-rheinfelden"
       ],
       "fr": [
         "mitarbeiter-in-therapiedisposition-salina-rheinfelden"
+      ],
+      "de": [
+        "mitarbeiter-in-therapiedisposition-salina-rheinfelden-abe1f662"
       ]
     },
     "postalCode": "4310",
@@ -261,14 +267,17 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "mitarbeiter-in-therapiedisposition-salina-rheinfelden": "AG",
-        "collaboratore-trice-in-therapiedisposition-salina-rehaklinik-rheinfelden": "AG"
+        "collaboratore-trice-in-therapiedisposition-salina-rehaklinik-rheinfelden": "AG",
+        "mitarbeiter-in-therapiedisposition-salina-rheinfelden-abe1f662": "AG"
       },
       "en": {
         "mitarbeiter-in-therapiedisposition-salina-rheinfelden": "AG"
       },
       "fr": {
         "mitarbeiter-in-therapiedisposition-salina-rheinfelden": "AG"
+      },
+      "de": {
+        "mitarbeiter-in-therapiedisposition-salina-rheinfelden-abe1f662": "AG"
       }
     }
   },

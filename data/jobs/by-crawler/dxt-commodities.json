@@ -1,7 +1,7 @@
 {
   "crawlerKey": "dxt-commodities",
-  "assembledAt": "2026-12-03T09:22:07.110Z",
-  "runId": "47072892806",
+  "assembledAt": "2026-12-03T21:25:29.881Z",
+  "runId": "47203563158",
   "jobs": [
     {
       "url": "https://dxt.com/careers/?panel=24059_1#offset_24059_1",
@@ -36,7 +36,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-03T09:22:01.930Z",
+      "crawledAt": "2026-12-03T21:25:25.598Z",
       "source": "dxt-careers-crawler",
       "sourceLang": "en",
       "employmentType": "FULL_TIME",
@@ -51,13 +51,13 @@
         "database-administrator-postgresql-dxt"
       ],
       "previousSlugsByLocale": {
+        "it": [
+          "database-administrator-postgresql-dxt"
+        ],
         "de": [
           "database-administrator-postgresql-dxt"
         ],
         "fr": [
-          "database-administrator-postgresql-dxt"
-        ],
-        "it": [
           "database-administrator-postgresql-dxt"
         ]
       },
@@ -81,7 +81,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:22:01.930Z",
+      "validThrough": "2027-03-02T21:25:25.598Z",
       "validThroughSource": "last-observed-window"
     }
   ]
