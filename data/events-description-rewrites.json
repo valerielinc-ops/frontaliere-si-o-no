@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-03T12:17:57.447Z",
+  "generatedAt": "2026-12-03T13:31:00.438Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -18962,6 +18962,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-10T06:16:09.066Z"
     },
+    "ge-agenda:nuit-escalade-2026::400079d20b89dbb88025bd0cf8303d82710c24116571a616ce94fa6027143839": {
+      "id": "ge-agenda:nuit-escalade-2026",
+      "sourceDescriptionHash": "400079d20b89dbb88025bd0cf8303d82710c24116571a616ce94fa6027143839",
+      "description": "Questa esposizione a Ginevra tratta la difesa della città contro le truppe savoiarde. Presenta episodi collegati alla memoria della notte dell’Escalade.",
+      "descriptionByLocale": {
+        "it": "Questa esposizione a Ginevra tratta la difesa della città contro le truppe savoiarde. Presenta episodi collegati alla memoria della notte dell’Escalade.",
+        "en": "This exhibition in Geneva examines the city's defense against Savoyard forces. It presents episodes linked to the historical memory of the Escalade night.",
+        "de": "Die Ausstellung in Genf behandelt die Verteidigung der Stadt gegen savoyische Truppen. Sie stellt Ereignisse vor, die mit der Erinnerung an die Escalade-Nacht verbunden sind.",
+        "fr": "Cette exposition à Genève porte sur la défense de la ville face aux troupes savoyardes. Elle présente des épisodes associés au souvenir de la nuit de l’Escalade."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-03T13:23:38.379Z"
+    },
     "ge-agenda:nuit-oiseau::cba0c10f2a04a6df3deda36480189858d66d72f4f1b42dbadd1a27e8399be2c9": {
       "id": "ge-agenda:nuit-oiseau",
       "sourceDescriptionHash": "cba0c10f2a04a6df3deda36480189858d66d72f4f1b42dbadd1a27e8399be2c9",
@@ -27823,6 +27837,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T07:18:12.815Z"
+    },
+    "guidle:A1MYDUx::cc4e8082824f189dfcf3525c8ebc4b457348500580bd930d5a4ec0c6083995bf": {
+      "id": "guidle:A1MYDUx",
+      "sourceDescriptionHash": "cc4e8082824f189dfcf3525c8ebc4b457348500580bd930d5a4ec0c6083995bf",
+      "description": "Al Dorfhuus Schwenden si svolge un incontro ricorrente dedicato al caffè. L’appuntamento comprende caffè e torta.",
+      "descriptionByLocale": {
+        "it": "Al Dorfhuus Schwenden si svolge un incontro ricorrente dedicato al caffè. L’appuntamento comprende caffè e torta.",
+        "en": "This recurring gathering takes place at Dorfhuus Schwenden. Coffee and cake are part of the occasion.",
+        "de": "Im Dorfhuus Schwenden findet regelmässig ein Kaffeetreffen statt. Dazu gibt es Kaffee und Kuchen.",
+        "fr": "Le Dorfhuus Schwenden accueille un rendez-vous récurrent autour du café. Du café et du gâteau y sont proposés."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-03T12:51:08.363Z"
     },
     "guidle:A1NwkCP::1e10ca7e6fb1ee45442f65e32fa4422fac332c46c4d150c48c6df272e5d0521c": {
       "id": "guidle:A1NwkCP",
@@ -57083,6 +57111,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T18:24:26.720Z"
+    },
+    "guidle:ALUxdq8::eb1777be42fba813d18ffef83ab97e23783c2949798427c6c21f2c8796cb1e67": {
+      "id": "guidle:ALUxdq8",
+      "sourceDescriptionHash": "eb1777be42fba813d18ffef83ab97e23783c2949798427c6c21f2c8796cb1e67",
+      "description": "Si tratta di una celebrazione cattolica che si svolge ad Arosa. Il rito ricorda Santo Stefano, considerato il primo martire cristiano.",
+      "descriptionByLocale": {
+        "it": "Si tratta di una celebrazione cattolica che si svolge ad Arosa. Il rito ricorda Santo Stefano, considerato il primo martire cristiano.",
+        "en": "This is a Catholic service held in Arosa. It remembers St. Stephen, regarded as the first Christian martyr.",
+        "de": "Es handelt sich um einen katholischen Gottesdienst in Arosa. Er erinnert an den heiligen Stephanus, der als erster christlicher Märtyrer gilt.",
+        "fr": "Il s’agit d’un office catholique célébré à Arosa. La cérémonie rappelle saint Étienne, considéré comme le premier martyr chrétien."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-03T13:01:17.891Z"
     },
     "guidle:ALWqaHB::34a5b16b1832d320784a8f57116f3c444e5dfe378777cefa056918c46c852208": {
       "id": "guidle:ALWqaHB",
@@ -163148,6 +163190,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T09:32:26.392Z"
     },
+    "myswitzerland:b4bf96a43be0484fa6261f3252bd9410::0ed9997af87c3f12e1b2beebe7d86c36e3ecbe4296720fa099cef8410f100d9e": {
+      "id": "myswitzerland:b4bf96a43be0484fa6261f3252bd9410",
+      "sourceDescriptionHash": "0ed9997af87c3f12e1b2beebe7d86c36e3ecbe4296720fa099cef8410f100d9e",
+      "description": "A Gonten è previsto un concerto con il BlattWerk Quintett. Klang è indicato tra gli interpreti.",
+      "descriptionByLocale": {
+        "it": "A Gonten è previsto un concerto con il BlattWerk Quintett. Klang è indicato tra gli interpreti.",
+        "en": "A concert featuring the BlattWerk Quintett is listed for Gonten. Klang is named as a performer.",
+        "de": "In Gonten findet ein Konzert mit dem BlattWerk Quintett statt. Klang ist als Interpret angegeben.",
+        "fr": "Un concert avec le BlattWerk Quintett est prévu à Gonten. Klang figure parmi les interprètes."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-03T12:59:12.083Z"
+    },
     "myswitzerland:b4c34dc2d7164ceda8481c402975b7d0::25ae62fce3dcf0ce73f2eb58ae100dfdbac6a5cf15c80e3061f8e70e87f93878": {
       "id": "myswitzerland:b4c34dc2d7164ceda8481c402975b7d0",
       "sourceDescriptionHash": "25ae62fce3dcf0ce73f2eb58ae100dfdbac6a5cf15c80e3061f8e70e87f93878",
@@ -215811,9 +215867,9 @@
     "ge-agenda:creez-carte-voeux-vegetale::1f27b0e425af92b5e9f86c8882fa3c072fcbd3cc9cbd902f499e6047cfd699a3": {
       "id": "ge-agenda:creez-carte-voeux-vegetale",
       "sourceDescriptionHash": "1f27b0e425af92b5e9f86c8882fa3c072fcbd3cc9cbd902f499e6047cfd699a3",
-      "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:48:45.143Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T13:06:39.489Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -215829,9 +215885,9 @@
     "ge-agenda:debat-public-art-public-epreuve-temps::53e78888f0adf612121fe5874d2c4efed7ad92ab8c3fbe21b09b2b5d1d994e99": {
       "id": "ge-agenda:debat-public-art-public-epreuve-temps",
       "sourceDescriptionHash": "53e78888f0adf612121fe5874d2c4efed7ad92ab8c3fbe21b09b2b5d1d994e99",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:49:58.446Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T12:44:16.748Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -215884,8 +215940,8 @@
       "id": "ge-agenda:escape-game-speciale-escalade",
       "sourceDescriptionHash": "a272cf1639620995eb166c294f1cc0330c33a34555a73b9f7b927994258cff57",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:48:48.393Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T12:58:55.260Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216138,15 +216194,6 @@
       "code": "new-name",
       "rejectedRuns": 2,
       "lastAttemptAt": "2026-12-03T11:45:31.342Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "ge-agenda:nuit-escalade-2026::400079d20b89dbb88025bd0cf8303d82710c24116571a616ce94fa6027143839": {
-      "id": "ge-agenda:nuit-escalade-2026",
-      "sourceDescriptionHash": "400079d20b89dbb88025bd0cf8303d82710c24116571a616ce94fa6027143839",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:35:07.132Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216452,7 +216499,7 @@
       "sourceDescriptionHash": "8d8592f2d50fa20f838a4c0d7289411b3df4bfcbc57be1e2630b65f785c44f17",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:36:26.592Z",
+      "lastAttemptAt": "2026-12-03T12:59:55.636Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216479,7 +216526,7 @@
       "sourceDescriptionHash": "d0c9c4495bd7886b4e446b6ea1ef1418242a4fe319b80e055e1f1cd0657f4733",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:34:55.141Z",
+      "lastAttemptAt": "2026-12-03T13:10:31.856Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216570,6 +216617,15 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-11-21T16:08:01.783Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:A4g9T9L::e991b2dd1a475fe13c55493ddce6393834441e9757171660d2837041ed697430": {
+      "id": "guidle:A4g9T9L",
+      "sourceDescriptionHash": "e991b2dd1a475fe13c55493ddce6393834441e9757171660d2837041ed697430",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-03T13:05:07.865Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216776,7 +216832,7 @@
       "sourceDescriptionHash": "ba7bd753e5a6368e33d48530213d7db0c0cc16527f7bf772d83386da1a84a233",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:37:10.920Z",
+      "lastAttemptAt": "2026-12-03T13:25:24.614Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216879,12 +216935,21 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:A9vMebP::c64106ad95e6e2cb321ba663e008f9e258631cc8b745c65416edd92c5b686858": {
+      "id": "guidle:A9vMebP",
+      "sourceDescriptionHash": "c64106ad95e6e2cb321ba663e008f9e258631cc8b745c65416edd92c5b686858",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-03T13:03:32.287Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:A9VmjYk::2c8bb154953cbb270a473ca3a85eb1aa285a2b1fc340c223375015cd32003043": {
       "id": "guidle:A9VmjYk",
       "sourceDescriptionHash": "2c8bb154953cbb270a473ca3a85eb1aa285a2b1fc340c223375015cd32003043",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:33:22.894Z",
+      "lastAttemptAt": "2026-12-03T13:21:07.702Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216957,6 +217022,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-22T21:17:38.734Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:ABpdDmp::fc4065d14e1346c59746795e3aab1c005da3687bdaab1ff49488765d65ebfdd3": {
+      "id": "guidle:ABpdDmp",
+      "sourceDescriptionHash": "fc4065d14e1346c59746795e3aab1c005da3687bdaab1ff49488765d65ebfdd3",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-03T12:49:35.553Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217117,8 +217191,8 @@
       "id": "guidle:AdG79nK",
       "sourceDescriptionHash": "b5ea7c0e4054e223693c3da0aafd90f30e6608c6a5da4eaf2a736d2c604f95a4",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T10:00:17.504Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T12:57:14.979Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217252,8 +217326,8 @@
       "id": "guidle:AEg9Gi6",
       "sourceDescriptionHash": "228502d2235350b67380c3bd2f61b2be15e1eab8814a73d4b8f396f6d7ade2ab",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:54:08.587Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T13:02:52.669Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217352,7 +217426,7 @@
       "sourceDescriptionHash": "e5b4cb82723e99169248ad763365740a6cfcb221bdd5cbe4dfd6c44ed6e4c628",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:27:45.388Z",
+      "lastAttemptAt": "2026-12-03T13:14:04.089Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217509,6 +217583,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AgY7SfG::c682e71486eff48d26b8e44197776fc05f32789debee8f2dc03039928b5dddee": {
+      "id": "guidle:AgY7SfG",
+      "sourceDescriptionHash": "c682e71486eff48d26b8e44197776fc05f32789debee8f2dc03039928b5dddee",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-03T12:46:28.095Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:Ah4KW1R::eab06cd91befb3425a5a1264817baa7f0d2d1a5c9d86ba58084732456cddae68": {
       "id": "guidle:Ah4KW1R",
       "sourceDescriptionHash": "eab06cd91befb3425a5a1264817baa7f0d2d1a5c9d86ba58084732456cddae68",
@@ -217522,8 +217605,8 @@
       "id": "guidle:AH5d5F2",
       "sourceDescriptionHash": "8328293d53a21584f6968cdc707f9532f4e0f0ecbc4766741c842917b3fd433d",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:48:00.133Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T12:58:05.649Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217730,7 +217813,7 @@
       "sourceDescriptionHash": "84aaa0327203803cdf3ab9ff6f7b5a56448257f74477f726103366b8a24af1f8",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:21:56.035Z",
+      "lastAttemptAt": "2026-12-03T12:54:35.868Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217749,6 +217832,15 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-03T11:35:50.371Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:Ak5wUBJ::2bafba8b1047f157f3b837f8da160a8f4e2a32e3bf04cd81ac4800f7b0806188": {
+      "id": "guidle:Ak5wUBJ",
+      "sourceDescriptionHash": "2bafba8b1047f157f3b837f8da160a8f4e2a32e3bf04cd81ac4800f7b0806188",
+      "code": "sentence-count",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-03T12:46:15.541Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217792,8 +217884,8 @@
       "id": "guidle:AkLHc5y",
       "sourceDescriptionHash": "5fbfb5f9f3701980223da4878b3753ffc2e3f6fcac5fa7079514bd1feb3987db",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:27:08.959Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T12:55:34.540Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217995,15 +218087,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ALUxdq8::eb1777be42fba813d18ffef83ab97e23783c2949798427c6c21f2c8796cb1e67": {
-      "id": "guidle:ALUxdq8",
-      "sourceDescriptionHash": "eb1777be42fba813d18ffef83ab97e23783c2949798427c6c21f2c8796cb1e67",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T10:02:38.833Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AM7JyMU::798afe60d3a966cb9c1f8342a64863e38b55bc118b47cba13ec0f8e5672595ac": {
       "id": "guidle:AM7JyMU",
       "sourceDescriptionHash": "798afe60d3a966cb9c1f8342a64863e38b55bc118b47cba13ec0f8e5672595ac",
@@ -218035,8 +218118,8 @@
       "id": "guidle:AmFyH4Z",
       "sourceDescriptionHash": "3e88aebf7596c7516b053ae0e1fc503ef5357f7121ec76b1cd454e07af21f666",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:36:52.189Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T13:03:39.031Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218080,8 +218163,8 @@
       "id": "guidle:AMmqyig",
       "sourceDescriptionHash": "d21e154d7e01b58f6e74c10a6a067b6866231d132689433edab4148a1e22267c",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:49:41.982Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T13:07:25.938Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218171,7 +218254,7 @@
       "sourceDescriptionHash": "85b4eee63a2d97941070a3c78d9ef9bdafda5c26881edf73b5c4c10a221d72e1",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-03T11:28:13.740Z",
+      "lastAttemptAt": "2026-12-03T12:54:57.349Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218286,9 +218369,9 @@
     "guidle:AP59dxs::5b9a47a70e838dfd1159e7fcedcb5146c57a96e51eb3e49c0852dbdcdbc98f3b": {
       "id": "guidle:AP59dxs",
       "sourceDescriptionHash": "5b9a47a70e838dfd1159e7fcedcb5146c57a96e51eb3e49c0852dbdcdbc98f3b",
-      "code": "new-name",
+      "code": "sentence-count",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:35:55.537Z",
+      "lastAttemptAt": "2026-12-03T13:24:34.069Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218467,8 +218550,8 @@
       "id": "guidle:AqJp4mC",
       "sourceDescriptionHash": "392ddf0cba758ecd5e79064d70aa5c8234c8aada39c16826aecd5c794f090b23",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:42:51.138Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T13:08:13.155Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218532,6 +218615,15 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T13:45:46.930Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:ARGEAya::2127ff99575474a5939990fd847ba7a5df83822ac17f10d78789c84326337456": {
+      "id": "guidle:ARGEAya",
+      "sourceDescriptionHash": "2127ff99575474a5939990fd847ba7a5df83822ac17f10d78789c84326337456",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-03T12:52:17.930Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218719,8 +218811,8 @@
       "id": "guidle:ASvK9bk",
       "sourceDescriptionHash": "3c46b612b4f9e3c16746aa6dd790b597322d7d766ded6464f35dd89c41f1da83",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T10:03:33.895Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T13:02:04.620Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218958,6 +219050,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AUw5BJV::9841c22e1e85ec4a24eabf2f18e4e91f1e9acb88b91334a03ef3389812f52848": {
+      "id": "guidle:AUw5BJV",
+      "sourceDescriptionHash": "9841c22e1e85ec4a24eabf2f18e4e91f1e9acb88b91334a03ef3389812f52848",
+      "code": "sentence-count",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-03T12:47:15.027Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AuWMu7h::d5e611bf66e2995ee77fd2b06f4ae4cae348995fac442fd70ba2624d56ecb30a": {
       "id": "guidle:AuWMu7h",
       "sourceDescriptionHash": "d5e611bf66e2995ee77fd2b06f4ae4cae348995fac442fd70ba2624d56ecb30a",
@@ -218972,7 +219073,7 @@
       "sourceDescriptionHash": "cc054eede837c3e18b2bba12868db714cb05031bf73eb5c6fffd9af93c015255",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:39:33.174Z",
+      "lastAttemptAt": "2026-12-03T12:52:00.995Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219057,6 +219158,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AvPS6TC::3d08ddf7043bc39059cfdc76460811ab24201171b63235194b6334619b0b941a": {
+      "id": "guidle:AvPS6TC",
+      "sourceDescriptionHash": "3d08ddf7043bc39059cfdc76460811ab24201171b63235194b6334619b0b941a",
+      "code": "sentence-count",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-03T12:50:12.815Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AVr1BbP::fe5862a480de181f60eef2579073eeed87c9ba2f95efc53e5821cd26a4d6f123": {
       "id": "guidle:AVr1BbP",
       "sourceDescriptionHash": "fe5862a480de181f60eef2579073eeed87c9ba2f95efc53e5821cd26a4d6f123",
@@ -219114,9 +219224,9 @@
     "guidle:Aw9Xvxk::698f9fa56cc73643763e6a9d7920e936bbd05b6c66e08c681445664c9503f8e2": {
       "id": "guidle:Aw9Xvxk",
       "sourceDescriptionHash": "698f9fa56cc73643763e6a9d7920e936bbd05b6c66e08c681445664c9503f8e2",
-      "code": "sentence-count",
+      "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:30:46.329Z",
+      "lastAttemptAt": "2026-12-03T13:17:56.568Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219151,8 +219261,8 @@
       "id": "guidle:Awesucg",
       "sourceDescriptionHash": "94433485368ce71e08e6f5e884a97ec8cdc97cad66f9ca0c288cba028738ab3b",
       "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:28:37.601Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T12:56:40.423Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219216,6 +219326,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-19T23:21:20.483Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AWy5hsF::7e16a4389abb49fd372b5eb3bda4ee8794413106945fb123223012bea06d45eb": {
+      "id": "guidle:AWy5hsF",
+      "sourceDescriptionHash": "7e16a4389abb49fd372b5eb3bda4ee8794413106945fb123223012bea06d45eb",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-03T13:04:22.007Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219493,8 +219612,8 @@
       "id": "guidle:AYS8x9G",
       "sourceDescriptionHash": "610232b6a19f2ea22b448ccbaa5906aaf7f81c7554a3b0b338b8686c1f34dedb",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:56:11.226Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T12:55:20.961Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222392,7 +222511,7 @@
       "sourceDescriptionHash": "359108cd8bbef37fbe7ce4b35c4d4df07a19e04c7438ff876624186718813bd1",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:19:19.435Z",
+      "lastAttemptAt": "2026-12-03T13:21:48.430Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222402,15 +222521,6 @@
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T20:26:44.237Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:b4bf96a43be0484fa6261f3252bd9410::0ed9997af87c3f12e1b2beebe7d86c36e3ecbe4296720fa099cef8410f100d9e": {
-      "id": "myswitzerland:b4bf96a43be0484fa6261f3252bd9410",
-      "sourceDescriptionHash": "0ed9997af87c3f12e1b2beebe7d86c36e3ecbe4296720fa099cef8410f100d9e",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T11:35:45.764Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222427,8 +222537,8 @@
       "id": "myswitzerland:b4f1cdb1816742798a5eb89b10b729f7",
       "sourceDescriptionHash": "9869d50593bc1ebbe593012003a672d562bbeb611b3271b0574aed18e2d35d72",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:34:01.947Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T13:00:49.646Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224857,8 +224967,8 @@
       "id": "tio-agenda:65306",
       "sourceDescriptionHash": "bea06f9944b556b2ec08fd1b95305f6abe2d1f925030646866e8924a02715845",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T09:55:10.288Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T13:03:49.735Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
