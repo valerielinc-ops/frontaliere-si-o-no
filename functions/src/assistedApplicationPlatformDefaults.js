@@ -1661,7 +1661,7 @@ function candidateOwnsAddress(question) {
   if (contract === undefined) return true;
   // SuccessFactors can use the exact vacancy heading for its own address fields.
   // An explicit owner, a different section, or another party keeps the usual check.
-  if (contract.owners.length === 0
+  if (question.required === true && contract.owners.length === 0
     && /^Career Opportunities: .+ \(\d+\)$/i.test(contract.section)
     && fold(question.section) === fold(contract.section)
     && fold(question.context) === fold(contract.section)
