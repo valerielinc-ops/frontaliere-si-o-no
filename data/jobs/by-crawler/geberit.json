@@ -330,7 +330,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-02T09:25:30.380Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-10T09:03:19.077Z"
+      "firstSeenAt": "2026-06-10T09:03:19.077Z",
+      "needsRetranslation": true
     },
     {
       "id": "geberit-1977",
@@ -700,7 +701,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-02T09:25:30.377Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-24T00:09:27.456Z"
+      "firstSeenAt": "2026-09-24T00:09:27.456Z",
+      "needsRetranslation": true
     },
     {
       "id": "geberit-2229",
