@@ -59,7 +59,7 @@ describe('candidate facts', () => {
   it('synthesizes a street from the owner list, the same for the same candidate', () => {
     expect(PLATFORM_STREETS).toContain(facts.address.streetName);
     expect(Number(facts.address.houseNumber)).toBeGreaterThanOrEqual(1);
-    expect(Number(facts.address.houseNumber)).toBeLessThanOrEqual(100);
+    expect(Number(facts.address.houseNumber)).toBeLessThanOrEqual(101);
     const again = platformCandidateFacts({ order: { userId: 'user-1' }, profile: { location: 'Como' }, nowMs: NOW });
     expect(again.address.street).toBe(facts.address.street);
   });

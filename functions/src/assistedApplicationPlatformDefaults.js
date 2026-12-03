@@ -9,7 +9,7 @@
  *     town nor a country stated by the CV or the order, the country of residence
  *     comes from the upload answers (uploadResidenceCountry, owner 2026-11-10);
  *   - street and house number, when a form requires them and the CV has none:
- *     one of a fixed list of common Italian street names and a number 1-100,
+ *     one of a fixed list of common Italian street names and a number 1-101,
  *     chosen deterministically from the candidate so every run sends the same;
  *   - form of address: from the first name, never asked;
  *   - language levels: from the CV;
@@ -113,7 +113,7 @@ export const PLATFORM_STREETS = Object.freeze([
   'Via Alessandro Manzoni', 'Via Aldo Moro', 'Via Antonio Gramsci', 'Via Chiesa',
   'Via Vittorio Veneto', 'Via Piave', 'Via Alcide De Gasperi', 'Via Umberto I',
 ]);
-export const PLATFORM_HOUSE_NUMBER_MAX = 100;
+export const PLATFORM_HOUSE_NUMBER_MAX = 101;
 export const PLATFORM_NOTICE_MONTHS = 3;
 export const PLATFORM_WORKLOAD_PERCENT = 100;
 /** Age the candidate is assumed to have in the year of the Maturità or of the start of university. */
