@@ -9211,10 +9211,10 @@
         "fr": "assistent-in-filialleitung-denner-rotkreuz"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zurigo/assistent-in-filialleitung-denner-rotkreuz",
-        "en": "/en/find-jobs-zurich/assistent-in-filialleitung-denner-rotkreuz",
-        "de": "/de/jobs-in-zurich/assistent-in-filialleitung-denner-rotkreuz",
-        "fr": "/fr/trouver-emploi-zurich/assistent-in-filialleitung-denner-rotkreuz"
+        "it": "/cerca-lavoro-turgovia/assistent-in-filialleitung-denner-rotkreuz",
+        "en": "/en/find-jobs-thurgau/assistent-in-filialleitung-denner-rotkreuz",
+        "de": "/de/jobs-im-thurgau/assistent-in-filialleitung-denner-rotkreuz",
+        "fr": "/fr/trouver-emploi-thurgovie/assistent-in-filialleitung-denner-rotkreuz"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -12260,10 +12260,10 @@
         "fr": "boulanger-coop-genossenschaft-zug"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zurigo/baker-coop-genossenschaft-zug",
-        "en": "/en/find-jobs-zurich/baker-coop-genossenschaft-zug",
+        "it": "/cerca-lavoro-zugo/baker-coop-genossenschaft-zug",
+        "en": "/en/find-jobs-zug/baker-coop-genossenschaft-zug",
         "de": "/de/jobs-im-zurich/baker-coop-genossenschaft-zug",
-        "fr": "/fr/trouver-emploi-zurich/baker-coop-genossenschaft-zug"
+        "fr": "/fr/trouver-emploi-zoug/baker-coop-genossenschaft-zug"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -12557,6 +12557,120 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "bellevue",
+      "locale": "en",
+      "path": "/en/find-jobs-geneva/bellevue/",
+      "observedPaths": {
+        "en": "/en/find-jobs-geneva/bellevue/"
+      },
+      "queries": [
+        {
+          "query": "emploi bellevue",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "emploi bellevue",
+      "title": "Bellevue",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "bellevue",
+        "en": "bellevue",
+        "de": "bellevue",
+        "fr": "bellevue"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ginevra/bellevue",
+        "en": "/en/find-jobs-geneva/bellevue",
+        "de": "/de/jobs-im-genf/bellevue",
+        "fr": "/fr/trouver-emploi-geneve/bellevue"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "bellevue",
+      "locale": "it",
+      "path": "/cerca-lavoro-ginevra/bellevue/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-ginevra/bellevue/"
+      },
+      "queries": [
+        {
+          "query": "emploi bellevue",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "emploi bellevue",
+      "title": "Bellevue",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "bellevue",
+        "en": "bellevue",
+        "de": "bellevue",
+        "fr": "bellevue"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ginevra/bellevue",
+        "en": "/en/find-jobs-geneva/bellevue",
+        "de": "/de/jobs-im-genf/bellevue",
+        "fr": "/fr/trouver-emploi-geneve/bellevue"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -14490,10 +14604,10 @@
         "fr": "caisses-services-d-assistant-commercial-coop-genossenschaft-schwyz-k7ygu2"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/caisses-services-d-assistant-commercial-coop-genossenschaft-schwyz-k7ygu2",
-        "en": "/en/find-jobs-ticino/caisses-services-d-assistant-commercial-coop-genossenschaft-schwyz-k7ygu2",
-        "de": "/de/jobs-im-tessin/caisses-services-d-assistant-commercial-coop-genossenschaft-schwyz-k7ygu2",
-        "fr": "/fr/trouver-emploi-tessin/caisses-services-d-assistant-commercial-coop-genossenschaft-schwyz-k7ygu2"
+        "it": "/cerca-lavoro-svitto/caisses-services-d-assistant-commercial-coop-genossenschaft-schwyz-k7ygu2",
+        "en": "/en/find-jobs-schwyz/caisses-services-d-assistant-commercial-coop-genossenschaft-schwyz-k7ygu2",
+        "de": "/de/jobs-in-schwyz/caisses-services-d-assistant-commercial-coop-genossenschaft-schwyz-k7ygu2",
+        "fr": "/fr/trouver-emploi-schwytz/caisses-services-d-assistant-commercial-coop-genossenschaft-schwyz-k7ygu2"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -15893,10 +16007,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "carpenter-with-cnc-experience-fachkraft-ch-gmbh-luzern",
+        "it": "falegname-con-esperienza-cnc-fachkraft-ch-gmbh-luzern",
         "en": "carpenter-with-cnc-experience-fachkraft-ch-gmbh-luzern",
-        "de": "carpenter-with-cnc-experience-fachkraft-ch-gmbh-luzern",
-        "fr": "carpenter-with-cnc-experience-fachkraft-ch-gmbh-luzern"
+        "de": "schreiner-in-mit-cnc-erfahrung-luzern-luzern-fachkraft-ch",
+        "fr": "menuisier-menuisiere-avec-experience-cnc-fachkraft-ch-gmbh-luzern"
       },
       "localePaths": {
         "it": "/cerca-lavoro-lucerna/carpenter-with-cnc-experience-fachkraft-ch-gmbh-luzern",
@@ -15904,12 +16018,13 @@
         "de": "/de/jobs-im-luzern/carpenter-with-cnc-experience-fachkraft-ch-gmbh-luzern",
         "fr": "/fr/trouver-emploi-lucerne/carpenter-with-cnc-experience-fachkraft-ch-gmbh-luzern"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.fachkraft.ch/stellen/schreiner-in-luzern-dauerstelle-312984",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -19391,6 +19506,64 @@
         "en": "/en/find-jobs-ticino/client-advisor-bal-harbour-prada-group-miami-client-advisor-bal-harbour",
         "de": "/de/jobs-im-tessin/client-advisor-bal-harbour-prada-group-miami-client-advisor-bal-harbour",
         "fr": "/fr/trouver-emploi-tessin/client-advisor-bal-harbour-prada-group-miami-client-advisor-bal-harbour"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "client-berater-retail-acacias-ubs-zurich",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/client-berater-retail-acacias-ubs-zurich/",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/client-berater-retail-acacias-ubs-zurich/"
+      },
+      "queries": [
+        {
+          "query": "bei der ubs",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "bei der ubs",
+      "title": "Client berater retail acacias",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "UBS",
+      "companyKey": "ubs",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "client-berater-retail-acacias-ubs-zurich",
+        "en": "client-berater-retail-acacias-ubs-zurich",
+        "de": "client-berater-retail-acacias-ubs-zurich",
+        "fr": "client-berater-retail-acacias-ubs-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/client-berater-retail-acacias-ubs-zurich",
+        "en": "/en/find-jobs-zurich/client-berater-retail-acacias-ubs-zurich",
+        "de": "/de/jobs-im-zurich/client-berater-retail-acacias-ubs-zurich",
+        "fr": "/fr/trouver-emploi-zurich/client-berater-retail-acacias-ubs-zurich"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -28778,10 +28951,10 @@
         "it": "direttore-distrettuale-alimentari-di-base-coop-genossenschaft-meggen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-lucerna/direttore-distrettuale-alimentari-di-base-coop-genossenschaft-meggen",
-        "en": "/en/find-jobs-lucerne/direttore-distrettuale-alimentari-di-base-coop-genossenschaft-meggen",
+        "it": "/cerca-lavoro-svitto/direttore-distrettuale-alimentari-di-base-coop-genossenschaft-meggen",
+        "en": "/en/find-jobs-schwyz/direttore-distrettuale-alimentari-di-base-coop-genossenschaft-meggen",
         "de": "/de/jobs-im-bern/direttore-distrettuale-alimentari-di-base-coop-genossenschaft-meggen",
-        "fr": "/fr/trouver-emploi-lucerne/direttore-distrettuale-alimentari-di-base-coop-genossenschaft-meggen"
+        "fr": "/fr/trouver-emploi-schwytz/direttore-distrettuale-alimentari-di-base-coop-genossenschaft-meggen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -34044,10 +34217,10 @@
         "fr": "fachspezialist-in-hr-swiss-armed-forces-vtg-bern"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-friburgo/fachspezialist-in-hr-swiss-armed-forces-vtg-bern",
-        "en": "/en/find-jobs-fribourg/fachspezialist-in-hr-swiss-armed-forces-vtg-bern",
-        "de": "/de/jobs-in-freiburg/fachspezialist-in-hr-swiss-armed-forces-vtg-bern",
-        "fr": "/fr/trouver-emploi-fribourg/fachspezialist-in-hr-swiss-armed-forces-vtg-bern"
+        "it": "/cerca-lavoro-berna/fachspezialist-in-hr-swiss-armed-forces-vtg-bern",
+        "en": "/en/find-jobs-bern/fachspezialist-in-hr-swiss-armed-forces-vtg-bern",
+        "de": "/de/jobs-in-bern/fachspezialist-in-hr-swiss-armed-forces-vtg-bern",
+        "fr": "/fr/trouver-emploi-berne/fachspezialist-in-hr-swiss-armed-forces-vtg-bern"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -38660,10 +38833,10 @@
         "fr": "geschaftsstellenleiter-in-fur-die-geschaftsstelle-laufen-axa-laufen-7iom5j"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/geschaftsstellenleiter-in-fur-die-geschaftsstelle-laufen-axa-laufen-7iom5j",
-        "en": "/en/find-jobs-ticino/geschaftsstellenleiter-in-fur-die-geschaftsstelle-laufen-axa-laufen-7iom5j",
-        "de": "/de/jobs-im-tessin/geschaftsstellenleiter-in-fur-die-geschaftsstelle-laufen-axa-laufen-7iom5j",
-        "fr": "/fr/trouver-emploi-tessin/geschaftsstellenleiter-in-fur-die-geschaftsstelle-laufen-axa-laufen-7iom5j"
+        "it": "/cerca-lavoro-basilea/geschaftsstellenleiter-in-fur-die-geschaftsstelle-laufen-axa-laufen-7iom5j",
+        "en": "/en/find-jobs-basel/geschaftsstellenleiter-in-fur-die-geschaftsstelle-laufen-axa-laufen-7iom5j",
+        "de": "/de/jobs-in-basel/geschaftsstellenleiter-in-fur-die-geschaftsstelle-laufen-axa-laufen-7iom5j",
+        "fr": "/fr/trouver-emploi-bale/geschaftsstellenleiter-in-fur-die-geschaftsstelle-laufen-axa-laufen-7iom5j"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -40536,10 +40709,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "de": "bodenleger-m-w-schwyz-sz-yellowshark-ch",
+        "it": "strato-terra-m-f-yellowshark-ag-schwyz",
         "en": "ground-layer-m-f-yellowshark-ag-schwyz",
-        "fr": "ground-layer-m-f-yellowshark-ag-schwyz",
-        "it": "ground-layer-m-f-yellowshark-ag-schwyz",
-        "de": "ground-layer-m-f-yellowshark-ag-schwyz"
+        "fr": "couche-au-sol-h-f-yellowshark-ag-schwyz"
       },
       "localePaths": {
         "en": "/en/find-jobs-schwyz/ground-layer-m-f-yellowshark-ag-schwyz",
@@ -40547,12 +40720,13 @@
         "it": "/cerca-lavoro-svitto/ground-layer-m-f-yellowshark-ag-schwyz",
         "de": "/de/jobs-im-schwyz/ground-layer-m-f-yellowshark-ag-schwyz"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://jobs.yellowshark.com/job/sa056633",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -42102,6 +42276,63 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "huttwilen",
+      "locale": "en",
+      "path": "/en/find-jobs-thurgau/huttwilen/",
+      "observedPaths": {
+        "en": "/en/find-jobs-thurgau/huttwilen/"
+      },
+      "queries": [
+        {
+          "query": "jobs thurgau",
+          "clicks": 0,
+          "impressions": 3
+        }
+      ],
+      "totalImpressions": 3,
+      "totalClicks": 0,
+      "topQuery": "jobs thurgau",
+      "title": "Huttwilen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "huttwilen",
+        "en": "huttwilen",
+        "de": "huttwilen",
+        "fr": "huttwilen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-turgovia/huttwilen",
+        "en": "/en/find-jobs-thurgau/huttwilen",
+        "de": "/de/jobs-im-thurgau/huttwilen",
+        "fr": "/fr/trouver-emploi-thurgovie/huttwilen"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -57866,9 +58097,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "medecin-aine-80-100-universitats-kinderspital-zurich-kispi-zurich",
-        "en": "medecin-aine-80-100-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "medecin-aine-80-100-universitats-kinderspital-zurich-kispi-zurich",
+        "it": "medico-senior-80-100-universitats-kinderspital-zurich-kispi-zurich",
+        "en": "senior-physician-80-100-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "oberarztin-oberarzt-80-100-kispi-zurich-zurich",
         "fr": "medecin-aine-80-100-universitats-kinderspital-zurich-kispi-zurich"
       },
       "localePaths": {
@@ -57883,6 +58114,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -59174,10 +59406,10 @@
         "fr": "assistant-e-medical-e-80-100-dermatologie-medecine-esthetique-pallas-kliniken-olten"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zurigo/medizinische-r-praxisassistent-in-80-100-dermatologie-asthetische-medizin-pallas-kliniken",
-        "en": "/en/find-jobs-zurich/medizinische-r-praxisassistent-in-80-100-dermatologie-asthetische-medizin-pallas-kliniken",
+        "it": "/cerca-lavoro-soletta/medizinische-r-praxisassistent-in-80-100-dermatologie-asthetische-medizin-pallas-kliniken",
+        "en": "/en/find-jobs-solothurn/medizinische-r-praxisassistent-in-80-100-dermatologie-asthetische-medizin-pallas-kliniken",
         "de": "/de/jobs-im-solothurn/medizinische-r-praxisassistent-in-80-100-dermatologie-asthetische-medizin-pallas-kliniken",
-        "fr": "/fr/trouver-emploi-zurich/medizinische-r-praxisassistent-in-80-100-dermatologie-asthetische-medizin-pallas-kliniken"
+        "fr": "/fr/trouver-emploi-soleure/medizinische-r-praxisassistent-in-80-100-dermatologie-asthetische-medizin-pallas-kliniken"
       },
       "sourceUrl": "https://pallasjobs.careers.flair.hr/positions/a3ltg00000ri9tj2at",
       "googleStatus": "unknown",
@@ -59358,10 +59590,10 @@
         "fr": "membre-de-soutien-saisonnier-coop-genossenschaft-davos"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/membre-de-soutien-saisonnier-coop-genossenschaft-davos",
-        "en": "/en/find-jobs-ticino/membre-de-soutien-saisonnier-coop-genossenschaft-davos",
-        "de": "/de/jobs-im-tessin/membre-de-soutien-saisonnier-coop-genossenschaft-davos",
-        "fr": "/fr/trouver-emploi-tessin/membre-de-soutien-saisonnier-coop-genossenschaft-davos"
+        "it": "/cerca-lavoro-grigioni/membre-de-soutien-saisonnier-coop-genossenschaft-davos",
+        "en": "/en/find-jobs-graubunden/membre-de-soutien-saisonnier-coop-genossenschaft-davos",
+        "de": "/de/jobs-in-graubunden/membre-de-soutien-saisonnier-coop-genossenschaft-davos",
+        "fr": "/fr/trouver-emploi-grisons/membre-de-soutien-saisonnier-coop-genossenschaft-davos"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -64569,6 +64801,64 @@
         "en": "/en/find-jobs-bern/part-time-jobs",
         "de": "/de/jobs-im-bern/part-time-jobs",
         "fr": "/fr/trouver-emploi-berne/part-time-jobs"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "part-time-jobs-st-gallen",
+      "locale": "en",
+      "path": "/en/find-jobs-st-gallen/part-time-jobs-st-gallen/",
+      "observedPaths": {
+        "en": "/en/find-jobs-st-gallen/part-time-jobs-st-gallen/"
+      },
+      "queries": [
+        {
+          "query": "i need a production job in st gallen with shift allowance and safe working conditions and no heavy german paperwork.",
+          "clicks": 0,
+          "impressions": 2
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "i need a production job in st gallen with shift allowance and safe working conditions and no heavy german paperwork.",
+      "title": "Part jobs st gallen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "ti&m",
+      "companyKey": "tim",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "part-time-jobs-st-gallen",
+        "en": "part-time-jobs-st-gallen",
+        "de": "part-time-jobs-st-gallen",
+        "fr": "part-time-jobs-st-gallen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-san-gallo/part-time-jobs-st-gallen",
+        "en": "/en/find-jobs-st-gallen/part-time-jobs-st-gallen",
+        "de": "/de/jobs-im-st-gallen/part-time-jobs-st-gallen",
+        "fr": "/fr/trouver-emploi-saint-gall/part-time-jobs-st-gallen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -72023,10 +72313,10 @@
         "fr": "rayon-conductor-staple-food-coop-genossenschaft-uster-4f3ede"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zurigo/rayon-conductor-staple-food-coop-genossenschaft-uster-4f3ede",
-        "en": "/en/find-jobs-zurich/rayon-conductor-staple-food-coop-genossenschaft-uster-4f3ede",
+        "it": "/cerca-lavoro-svitto/rayon-conductor-staple-food-coop-genossenschaft-uster-4f3ede",
+        "en": "/en/find-jobs-schwyz/rayon-conductor-staple-food-coop-genossenschaft-uster-4f3ede",
         "de": "/de/jobs-im-zurich/rayon-conductor-staple-food-coop-genossenschaft-uster-4f3ede",
-        "fr": "/fr/trouver-emploi-zurich/rayon-conductor-staple-food-coop-genossenschaft-uster-4f3ede"
+        "fr": "/fr/trouver-emploi-schwytz/rayon-conductor-staple-food-coop-genossenschaft-uster-4f3ede"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -73489,6 +73779,64 @@
         "en": "/en/find-jobs-ticino/responsabile-del-team-di-medicina-intensiva-kantonsspital-winterthur-ksw-winterthur",
         "de": "/de/jobs-im-tessin/responsabile-del-team-di-medicina-intensiva-kantonsspital-winterthur-ksw-winterthur",
         "fr": "/fr/trouver-emploi-tessin/responsabile-del-team-di-medicina-intensiva-kantonsspital-winterthur-ksw-winterthur"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e",
+      "locale": "it",
+      "path": "/cerca-lavoro-berna/responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-berna/responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e/"
+      },
+      "queries": [
+        {
+          "query": "offerte di lavoro fotovoltaico",
+          "clicks": 1,
+          "impressions": 3
+        }
+      ],
+      "totalImpressions": 3,
+      "totalClicks": 1,
+      "topQuery": "offerte di lavoro fotovoltaico",
+      "title": "Responsabile del team fotovoltaico elektro hunziker ag 276d26c06e",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Thun",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e",
+        "en": "responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e",
+        "de": "responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e",
+        "fr": "responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e",
+        "en": "/en/find-jobs-bern/responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e",
+        "de": "/de/jobs-im-bern/responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e",
+        "fr": "/fr/trouver-emploi-berne/responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-thun-276d26c06e"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -80222,10 +80570,10 @@
         "fr": "seller-denner-interlaken"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/seller-denner-interlaken",
-        "en": "/en/find-jobs-bern/seller-denner-interlaken",
-        "de": "/de/jobs-in-bern/seller-denner-interlaken",
-        "fr": "/fr/trouver-emploi-berne/seller-denner-interlaken"
+        "it": "/cerca-lavoro-basilea/seller-denner-interlaken",
+        "en": "/en/find-jobs-basel/seller-denner-interlaken",
+        "de": "/de/jobs-in-basel/seller-denner-interlaken",
+        "fr": "/fr/trouver-emploi-bale/seller-denner-interlaken"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -91152,10 +91500,10 @@
         "fr": "tecnico-applicazioni-fibre-tecniche-100-ems-chemie-domat-ems"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/tecnico-applicazioni-fibre-tecniche-100-ems-chemie-domat-ems",
-        "en": "/en/find-jobs-ticino/tecnico-applicazioni-fibre-tecniche-100-ems-chemie-domat-ems",
-        "de": "/de/jobs-im-tessin/tecnico-applicazioni-fibre-tecniche-100-ems-chemie-domat-ems",
-        "fr": "/fr/trouver-emploi-tessin/tecnico-applicazioni-fibre-tecniche-100-ems-chemie-domat-ems"
+        "it": "/cerca-lavoro-grigioni/tecnico-applicazioni-fibre-tecniche-100-ems-chemie-domat-ems",
+        "en": "/en/find-jobs-graubunden/tecnico-applicazioni-fibre-tecniche-100-ems-chemie-domat-ems",
+        "de": "/de/jobs-in-graubunden/tecnico-applicazioni-fibre-tecniche-100-ems-chemie-domat-ems",
+        "fr": "/fr/trouver-emploi-grisons/tecnico-applicazioni-fibre-tecniche-100-ems-chemie-domat-ems"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -94208,10 +94556,10 @@
         "fr": "vendeur-dans-la-nourriture-coop-genossenschaft-killwangen-4amvdf"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-argovia/vendeur-dans-la-nourriture-coop-genossenschaft-killwangen-4amvdf",
-        "en": "/en/find-jobs-aargau/vendeur-dans-la-nourriture-coop-genossenschaft-killwangen-4amvdf",
-        "de": "/de/jobs-im-aargau/vendeur-dans-la-nourriture-coop-genossenschaft-killwangen-4amvdf",
-        "fr": "/fr/trouver-emploi-argovie/vendeur-dans-la-nourriture-coop-genossenschaft-killwangen-4amvdf"
+        "it": "/cerca-lavoro-zugo/vendeur-dans-la-nourriture-coop-genossenschaft-killwangen-4amvdf",
+        "en": "/en/find-jobs-zug/vendeur-dans-la-nourriture-coop-genossenschaft-killwangen-4amvdf",
+        "de": "/de/jobs-in-zug/vendeur-dans-la-nourriture-coop-genossenschaft-killwangen-4amvdf",
+        "fr": "/fr/trouver-emploi-zoug/vendeur-dans-la-nourriture-coop-genossenschaft-killwangen-4amvdf"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -95825,10 +96173,10 @@
         "fr": "vendeur-vendeuse-denner-basel"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-vaud/vendeur-vendeuse-denner-basel",
-        "en": "/en/find-jobs-vaud/vendeur-vendeuse-denner-basel",
-        "de": "/de/jobs-in-der-waadt/vendeur-vendeuse-denner-basel",
-        "fr": "/fr/trouver-emploi-vaud/vendeur-vendeuse-denner-basel"
+        "it": "/cerca-lavoro-basilea/vendeur-vendeuse-denner-basel",
+        "en": "/en/find-jobs-basel/vendeur-vendeuse-denner-basel",
+        "de": "/de/jobs-in-basel/vendeur-vendeuse-denner-basel",
+        "fr": "/fr/trouver-emploi-bale/vendeur-vendeuse-denner-basel"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -97425,10 +97773,10 @@
         "fr": "verkaufer-dans-les-aliments-coop-genossenschaft-wangen-an-der-aare-lfj45r"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/verkaufer-dans-les-aliments-coop-genossenschaft-wangen-an-der-aare-lfj45r",
-        "en": "/en/find-jobs-ticino/verkaufer-dans-les-aliments-coop-genossenschaft-wangen-an-der-aare-lfj45r",
-        "de": "/de/jobs-im-tessin/verkaufer-dans-les-aliments-coop-genossenschaft-wangen-an-der-aare-lfj45r",
-        "fr": "/fr/trouver-emploi-tessin/verkaufer-dans-les-aliments-coop-genossenschaft-wangen-an-der-aare-lfj45r"
+        "it": "/cerca-lavoro-berna/verkaufer-dans-les-aliments-coop-genossenschaft-wangen-an-der-aare-lfj45r",
+        "en": "/en/find-jobs-bern/verkaufer-dans-les-aliments-coop-genossenschaft-wangen-an-der-aare-lfj45r",
+        "de": "/de/jobs-in-bern/verkaufer-dans-les-aliments-coop-genossenschaft-wangen-an-der-aare-lfj45r",
+        "fr": "/fr/trouver-emploi-berne/verkaufer-dans-les-aliments-coop-genossenschaft-wangen-an-der-aare-lfj45r"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -97637,10 +97985,10 @@
         "fr": "verkaufer-in-denner-3"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/verkaufer-in-denner-3",
-        "en": "/en/find-jobs-bern/verkaufer-in-denner-3",
-        "de": "/de/jobs-in-bern/verkaufer-in-denner-3",
-        "fr": "/fr/trouver-emploi-berne/verkaufer-in-denner-3"
+        "it": "/cerca-lavoro-zurigo/verkaufer-in-denner-3",
+        "en": "/en/find-jobs-zurich/verkaufer-in-denner-3",
+        "de": "/de/jobs-in-zurich/verkaufer-in-denner-3",
+        "fr": "/fr/trouver-emploi-zurich/verkaufer-in-denner-3"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -98230,10 +98578,10 @@
         "fr": "verkaufer-in-food-coop-zernez-graubunden-63izi7"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/verkaufer-in-food-coop-zernez-graubunden-63izi7",
-        "en": "/en/find-jobs-ticino/verkaufer-in-food-coop-zernez-graubunden-63izi7",
-        "de": "/de/jobs-im-tessin/verkaufer-in-food-coop-zernez-graubunden-63izi7",
-        "fr": "/fr/trouver-emploi-tessin/verkaufer-in-food-coop-zernez-graubunden-63izi7"
+        "it": "/cerca-lavoro-grigioni/verkaufer-in-food-coop-zernez-graubunden-63izi7",
+        "en": "/en/find-jobs-graubunden/verkaufer-in-food-coop-zernez-graubunden-63izi7",
+        "de": "/de/jobs-in-graubunden/verkaufer-in-food-coop-zernez-graubunden-63izi7",
+        "fr": "/fr/trouver-emploi-grisons/verkaufer-in-food-coop-zernez-graubunden-63izi7"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -99025,10 +99373,10 @@
         "fr": "verkaufer-in-kassen-services-coop-genossenschaft-niederglatt"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/verkaufer-in-kassen-services-coop-genossenschaft-niederglatt",
-        "en": "/en/find-jobs-bern/verkaufer-in-kassen-services-coop-genossenschaft-niederglatt",
+        "it": "/cerca-lavoro-zurigo/verkaufer-in-kassen-services-coop-genossenschaft-niederglatt",
+        "en": "/en/find-jobs-zurich/verkaufer-in-kassen-services-coop-genossenschaft-niederglatt",
         "de": "/de/jobs-im-bern/verkaufer-in-kassen-services-coop-genossenschaft-niederglatt",
-        "fr": "/fr/trouver-emploi-berne/verkaufer-in-kassen-services-coop-genossenschaft-niederglatt"
+        "fr": "/fr/trouver-emploi-zurich/verkaufer-in-kassen-services-coop-genossenschaft-niederglatt"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -99076,10 +99424,10 @@
         "fr": "verkaufer-in-kassen-services-coop-genossenschaft-obfelden"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zurigo/verkaufer-in-kassen-services-coop-genossenschaft-obfelden",
-        "en": "/en/find-jobs-zurich/verkaufer-in-kassen-services-coop-genossenschaft-obfelden",
-        "de": "/de/jobs-in-zurich/verkaufer-in-kassen-services-coop-genossenschaft-obfelden",
-        "fr": "/fr/trouver-emploi-zurich/verkaufer-in-kassen-services-coop-genossenschaft-obfelden"
+        "it": "/cerca-lavoro-berna/verkaufer-in-kassen-services-coop-genossenschaft-obfelden",
+        "en": "/en/find-jobs-bern/verkaufer-in-kassen-services-coop-genossenschaft-obfelden",
+        "de": "/de/jobs-in-bern/verkaufer-in-kassen-services-coop-genossenschaft-obfelden",
+        "fr": "/fr/trouver-emploi-berne/verkaufer-in-kassen-services-coop-genossenschaft-obfelden"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
