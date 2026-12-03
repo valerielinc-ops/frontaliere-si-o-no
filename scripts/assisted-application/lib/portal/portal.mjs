@@ -13863,6 +13863,11 @@ export async function submitViaPortal(ctx) {
     const selectedPostingIsApplicationUrl = Boolean(ctx.applyUrl && ctx.postingUrl
       && (samePostingAddress(ctx.applyUrl, ctx.postingUrl) || sameBrassRingPostingAddress(ctx.applyUrl, ctx.postingUrl))
       && (samePostingAddress(postingUrl, ctx.postingUrl) || sameBrassRingPostingAddress(postingUrl, ctx.postingUrl)));
+    // An explicit title for a different role on the selected posting wins
+    // over body text and over the entry link when the page has no role heading.
+    if (selectedPostingIsApplicationUrl && !postingHeading
+      && hasExplicitFormRoleHeading(postingTitle, portalJob)
+      && !titleMatchesJob(postingTitle, portalJob)) return await handoff('posting_mismatch');
     // When the selected posting URL is the page currently open, a failed
     // vacancy-identity check is terminal. Do not let a company-only match on
     // the same page turn a stale role into an application form.

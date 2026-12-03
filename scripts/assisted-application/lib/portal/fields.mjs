@@ -1588,10 +1588,8 @@ function nativeQuestionText(value, counter = null) {
       ? (native.length === 1 && native[0].tagName === 'SELECT' ? native[0] : null)
       : identifiedElements.get(field.id);
     const form = node?.form || node?.closest?.('form');
-    if (form) {
-      field.form = forms.indexOf(form);
-      field.formId = idFor(form);
-    }
+    field.form = form ? forms.indexOf(form) : -1;
+    field.formId = form ? idFor(form) : '';
   }
   let pinpointApplicantBinding = applyPinpointApplicantAddressOwnership();
   if (pinpointApplicantBinding?.fieldIds?.length) {
@@ -1603,6 +1601,47 @@ function nativeQuestionText(value, counter = null) {
       fields.splice(0, fields.length, ...applicantFields);
     } else {
       pinpointApplicantBinding = null;
+    }
+  }
+  // A single address block in the applicant's native form can establish ownership
+  // even when its fields have generic labels and no personal-information heading.
+  const addressRole = (field) => {
+    const token = String(field.autocomplete || '').trim().split(/\s+/).at(-1);
+    if (['street-address', 'address-line1'].includes(token)) return 'street';
+    if (token === 'address-level2') return 'city';
+    if (token === 'postal-code') return 'postalCode';
+    const caption = pinpointCaption(field);
+    if (/^(?:address|street address|street|via|indirizzo|rue|adresse|stra(?:ss|ß)e)$/i.test(caption)) return 'street';
+    if (/^(?:house number|street number|civico|numero civico|hausnummer|numéro de rue)$/i.test(caption)) return 'house';
+    if (/^(?:city|town|città|comune|località|ville|stadt|ort)$/i.test(caption)) return 'city';
+    if (/^(?:zip(?: code)?|post\s*code|postal code|cap|code postal|plz|npa)$/i.test(caption)) return 'postalCode';
+    return '';
+  };
+  const applicantAddressSection = /^(?:address|postal address|residential address|home address|applicant address|indirizzo|indirizzo di residenza|adresse|adresse personnelle|adresse postale|anschrift|adresse privat|wohnadresse)$/i;
+  // Match both Référence and Références after folding each metadata value.
+  const unrelatedAddress = /\b(?:emergency|billing|shipping|delivery|references?|referees?|employer|company|office|guardian|corrispondenza|fatturazione|emergenza|datore|azienda|referenze|facturation|employeur|arbeitgeber|notfall|rechnung)\b/i;
+  for (const [formIndex] of forms.entries()) {
+    const group = fields.filter(field => field.form === formIndex);
+    if (!['given', 'family', 'email'].every(kind =>
+      group.filter(field => pinpointIdentityField(field, kind)).length === 1)) continue;
+    if (!group.some(field => field.kind === 'file'
+      && /\b(?:cv|resume|curriculum|lebenslauf)\b/i.test(normalizeInstructionText(field.label)))) continue;
+    const address = group.map((field, index) => ({ field, index, role: addressRole(field) })).filter(item => item.role);
+    if (!['street', 'city', 'postalCode'].every(role => address.filter(item => item.role === role).length === 1)) continue;
+    if (address.filter(item => item.role === 'house').length > 1 || address.at(-1).index - address[0].index > 6) continue;
+    const containers = new Set(address.map(({ field }) =>
+      identifiedElements.get(field.id)?.closest('fieldset, [role="group"]') || null));
+    if (containers.size !== 1 || new Set(address.map(({ field }) => field.sectionGroupId || '')).size !== 1) continue;
+    if (address.some(({ field }) => {
+      const contract = field.addressContext;
+      return !contract || contract.unknown || (contract.owners || []).length > 0
+        || [field.sectionGroup, contract.section].some(value => value
+          && !applicantAddressSection.test(normalizeInstructionText(value)))
+        || [field.label, field.name, field.section, field.sectionGroup, contract.section, field.autocomplete]
+          .some(value => unrelatedAddress.test(normalizeInstructionText(value)));
+    })) continue;
+    for (const { field } of address) {
+      if (field.required) field.addressContext = { ...field.addressContext, owners: ['Personal information'] };
     }
   }
   // aria-hidden is about the accessibility tree, not about what is drawn: a button with it is still one to

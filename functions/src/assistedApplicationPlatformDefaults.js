@@ -110,7 +110,8 @@ export const PLATFORM_DEFAULTS_VERSION = 'platform-defaults-v18';
 export const PLATFORM_STREETS = Object.freeze([
   'Via Roma', 'Via Garibaldi', 'Via Marconi', 'Via Mazzini', 'Via Alighieri', 'Via Cavour', 'Via Matteotti',
   'Via Verdi', 'Via IV Novembre', 'Via Castello', 'Via Papa Giovanni XXIII', 'Via Cesare Battisti',
-  'Via Alessandro Manzoni', 'Via Aldo Moro',
+  'Via Alessandro Manzoni', 'Via Aldo Moro', 'Via Antonio Gramsci', 'Via Chiesa',
+  'Via Vittorio Veneto', 'Via Piave', 'Via Alcide De Gasperi', 'Via Umberto I',
 ]);
 export const PLATFORM_HOUSE_NUMBER_MAX = 101;
 export const PLATFORM_NOTICE_MONTHS = 3;
@@ -1658,6 +1659,13 @@ function candidateOwnsAddress(question) {
   if (addressNamesOtherParty(question)) return false;
   const contract = addressContextContract(question);
   if (contract === undefined) return true;
+  // SuccessFactors can use the exact vacancy heading for its own address fields.
+  // An explicit owner, a different section, or another party keeps the usual check.
+  if (question.required === true && contract.owners.length === 0
+    && /^Career Opportunities: .+ \(\d+\)$/i.test(contract.section)
+    && fold(question.section) === fold(contract.section)
+    && fold(question.context) === fold(contract.section)
+    && /^(?:address|city|zip code|house number)$/.test(label(question))) return true;
   const owners = [contract.section, ...contract.owners].map(fold).filter(Boolean);
   // A native contract that names no party is the candidate's when a heading names their own data or an address of
   // theirs, or when the field sits among the candidate's own identity fields: Yellowshark 1EpmkrDu (2026-11-11)

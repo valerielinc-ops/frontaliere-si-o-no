@@ -64,6 +64,21 @@ describe('candidate facts', () => {
     expect(again.address.street).toBe(facts.address.street);
   });
 
+  it('answers the address fields under a SuccessFactors vacancy heading', () => {
+    const section = 'Career Opportunities: Marketing Specialist (105306)';
+    const context = { section, context: section, addressContext: { section, owners: [], unknown: false } };
+    expect(answer({ ...context, applicationQuestion: 'Address*' })).toBe(facts.address.street);
+    expect(answer({ ...context, applicationQuestion: 'City*' })).toBe('Como');
+    expect(answer({ ...context, applicationQuestion: 'Zip Code*' })).toBe('22100');
+    expect(answer({ ...context, applicationQuestion: 'House Number*' })).toBe(facts.address.houseNumber);
+    expect(answer({
+      ...context,
+      applicationQuestion: 'Address*',
+      addressContext: { ...context.addressContext, owners: ['Previous employer'] },
+    })).toBeNull();
+    expect(answer({ ...context, applicationQuestion: 'Address*', required: false })).toBeNull();
+  });
+
   it('keeps a street the CV states', () => {
     const stated = platformCandidateFacts({ profile: { address: { street: 'Via Milano 12', city: 'Varese' } }, nowMs: NOW });
     expect(stated.address).toMatchObject({ street: 'Via Milano 12', houseNumber: '12', synthesizedStreet: false, postalCode: '21100' });
