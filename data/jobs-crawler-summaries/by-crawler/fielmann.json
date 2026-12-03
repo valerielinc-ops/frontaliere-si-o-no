@@ -1,7 +1,7 @@
 {
   "key": "fielmann",
   "label": "Fielmann Group",
-  "generatedAt": "2026-12-03T09:17:57.117Z",
+  "generatedAt": "2026-12-03T21:17:05.166Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd",
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df",
   "workdayRateLimit": {
     "tenant": "https://fielmann.wd3.myworkdayjobs.com/wday/cxs/fielmann/External",
     "firstRateLimitedAt": "2026-11-27T21:16:17.475Z",
-    "lastRateLimitedAt": "2026-12-02T14:59:04.428Z",
-    "consecutiveRuns": 4,
-    "nextAttemptAfter": "2026-12-03T14:59:04.428Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-03T21:17:05.173Z",
+    "consecutiveRuns": 5,
+    "nextAttemptAfter": "2026-12-04T21:17:05.173Z",
+    "outcome": "rate-limited"
   }
 }
