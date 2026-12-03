@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-2677",
-  "assembledAt": "2026-12-03T14:12:20.166Z",
-  "runId": "47121607190",
+  "assembledAt": "2026-12-03T21:20:54.613Z",
+  "runId": "47204512440",
   "jobs": [
     {
       "id": "recruitingapp-2677-6c562fdc855c",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2013/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:49.149Z",
+      "crawledAt": "2026-12-03T21:20:28.367Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T14:11:49.149Z",
+      "validThrough": "2027-02-04T21:20:28.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2022/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:48.845Z",
+      "crawledAt": "2026-12-03T21:20:28.064Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -169,7 +169,7 @@
       "postalCode": "8853",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T14:11:48.845Z",
+      "validThrough": "2027-02-24T21:20:28.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:48.543Z",
+      "crawledAt": "2026-12-03T21:20:27.762Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -254,7 +254,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T14:11:48.543Z",
+      "validThrough": "2027-02-24T21:20:27.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -288,7 +288,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:48.240Z",
+      "crawledAt": "2026-12-03T21:20:27.458Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -323,7 +323,7 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T14:11:48.240Z",
+      "validThrough": "2027-02-25T21:20:27.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -357,7 +357,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2019/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:47.937Z",
+      "crawledAt": "2026-12-03T21:20:27.156Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -375,9 +375,6 @@
       "applyUrl": "https://recruitingapp-2677.umantis.com/Vacancies/2019/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
@@ -392,6 +389,9 @@
           "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
         ]
       },
+      "previousSlugs": [
+        "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+      ],
       "firstSeenAt": "2026-12-02T14:59:52.243Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -409,7 +409,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T14:11:47.937Z",
+      "validThrough": "2027-03-02T21:20:27.156Z",
       "validThroughSource": "last-observed-window"
     }
   ]

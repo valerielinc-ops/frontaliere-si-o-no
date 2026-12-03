@@ -1,7 +1,7 @@
 {
   "key": "recruitingapp-2677",
   "label": "E-Recruiting LLB-Gruppe Stellen",
-  "generatedAt": "2026-12-03T14:12:31.235Z",
+  "generatedAt": "2026-12-03T21:21:03.149Z",
   "total": 5,
   "discovered": 24,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 56784,
-  "avgDurationMs": 56784,
+  "durationMs": 52953,
+  "avgDurationMs": 52953,
   "durationHistory": [
-    56784
+    52953
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2013/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:49.149Z",
+      "crawledAt": "2026-12-03T21:20:28.367Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T14:11:49.149Z",
+      "validThrough": "2027-02-04T21:20:28.367Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2022/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:48.845Z",
+      "crawledAt": "2026-12-03T21:20:28.064Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "postalCode": "8853",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T14:11:48.845Z",
+      "validThrough": "2027-02-24T21:20:28.064Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:48.543Z",
+      "crawledAt": "2026-12-03T21:20:27.762Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -151,7 +151,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T14:11:48.543Z",
+      "validThrough": "2027-02-24T21:20:27.762Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -173,7 +173,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:48.240Z",
+      "crawledAt": "2026-12-03T21:20:27.458Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -196,7 +196,7 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T14:11:48.240Z",
+      "validThrough": "2027-02-25T21:20:27.458Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -218,7 +218,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2019/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:11:47.937Z",
+      "crawledAt": "2026-12-03T21:20:27.156Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -241,7 +241,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T14:11:47.937Z",
+      "validThrough": "2027-03-02T21:20:27.156Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -252,5 +252,5 @@
       }
     }
   ],
-  "codeCommit": "caf0bf18432fa8c7c24cf9aae7feb699f78ce52c"
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
 }

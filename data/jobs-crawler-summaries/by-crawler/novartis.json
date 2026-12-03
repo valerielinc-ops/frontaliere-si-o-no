@@ -1,7 +1,7 @@
 {
   "key": "novartis",
   "label": "Novartis",
-  "generatedAt": "2026-12-03T14:08:43.677Z",
+  "generatedAt": "2026-12-03T21:18:49.540Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "caf0bf18432fa8c7c24cf9aae7feb699f78ce52c",
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df",
   "workdayRateLimit": {
     "tenant": "https://novartis.wd3.myworkdayjobs.com/wday/cxs/novartis/Novartis_Careers",
     "firstRateLimitedAt": "2026-11-27T21:18:33.342Z",
-    "lastRateLimitedAt": "2026-12-02T14:57:05.887Z",
-    "consecutiveRuns": 4,
-    "nextAttemptAfter": "2026-12-03T14:57:05.887Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-03T21:18:49.548Z",
+    "consecutiveRuns": 5,
+    "nextAttemptAfter": "2026-12-04T21:18:49.548Z",
+    "outcome": "rate-limited"
   }
 }

@@ -1,7 +1,7 @@
 {
   "key": "csvp-poschiavo",
   "label": "Centro Sanitario Valposchiavo (CSVP)",
-  "generatedAt": "2026-12-03T14:10:03.581Z",
+  "generatedAt": "2026-12-03T21:21:17.793Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -15,64 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 3729,
-  "avgDurationMs": 3729,
+  "durationMs": 3238,
+  "avgDurationMs": 3238,
   "durationHistory": [
-    3729
+    3238
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "csvp-poschiavo-0843f26cd0d8",
-      "slug": "addetto-alle-cure-sociosanitarie-o-collaboratore-sanitario-crs-csvp-poschiavo-poschiavo",
-      "company": "Centro Sanitario Valposchiavo (CSVP)",
-      "companyKey": "csvp-poschiavo",
-      "companyDomain": "csvp.ch",
-      "title": "Addetto alle cure sociosanitarie o Collaboratore sanitario CRS",
-      "location": "Poschiavo",
-      "canton": "GR",
-      "url": "https://www.csvp.ch/it/lavora-con-noi/cerchiamo/948-addetto-alle-cure-sociosanitarie-o-collaboratore-sanitario-crs",
-      "source": "CSVP Dedicated Parser (Joomla HTML)",
-      "sourceLang": "it",
-      "crawledAt": "2026-11-28T22:03:04.141Z",
-      "addressLocality": "Poschiavo",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7742",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.csvp.ch/it/lavora-con-noi/cerchiamo/948-addetto-alle-cure-sociosanitarie-o-collaboratore-sanitario-crs",
-      "firstSeenAt": "2026-11-21T21:33:29.158Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "streetAddress": "Poschiavo",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:03:04.141Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://www.csvp.ch/it/lavora-con-noi/cerchiamo/948-addetto-alle-cure-sociosanitarie-o-collaboratore-sanitario-crs",
-      "crawlerMissStreak": 2,
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "csvp-poschiavo-44a8dc95f025",
@@ -87,7 +39,7 @@
       "url": "https://www.csvp.ch/it/lavora-con-noi/cerchiamo/941-medico-di-famiglia-specialista-fmh-in-medicina-interna-generale",
       "source": "CSVP Dedicated Parser (Joomla HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-03T14:09:41.901Z",
+      "crawledAt": "2026-12-03T21:21:06.199Z",
       "addressLocality": "Poschiavo",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -110,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Poschiavo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T14:09:41.901Z",
+      "validThrough": "2027-01-05T21:21:06.199Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -121,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "caf0bf18432fa8c7c24cf9aae7feb699f78ce52c"
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
 }

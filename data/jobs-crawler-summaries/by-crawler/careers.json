@@ -1,7 +1,7 @@
 {
   "key": "careers",
   "label": "lepatron",
-  "generatedAt": "2026-12-03T14:09:47.391Z",
+  "generatedAt": "2026-12-03T21:21:57.592Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 2935,
-  "avgDurationMs": 2935,
+  "durationMs": 2511,
+  "avgDurationMs": 2511,
   "durationHistory": [
-    2935
+    2511
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://careers.orior.ch/job/B%C3%B6ckten-Anlagenf%C3%BChrerin-mit-Ausbildung-KochK%C3%B6chin-oder-B%C3%A4ckerin%2C-100-BL/1434644333/",
       "source": "lepatron Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T14:09:26.224Z",
+      "crawledAt": "2026-12-03T21:21:46.088Z",
       "addressLocality": "Böckten",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "postalCode": "4461",
       "streetAddress": "Böckten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T14:09:26.224Z",
+      "validThrough": "2027-01-02T21:21:46.088Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -72,5 +72,5 @@
       }
     }
   ],
-  "codeCommit": "caf0bf18432fa8c7c24cf9aae7feb699f78ce52c"
+  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
 }
