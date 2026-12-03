@@ -81,6 +81,18 @@ describe('profile visibility inside the employer (Stadt Zürich, order fUHc8nmN)
     expect(candidateAnswerForField({ platformFacts, answers: {}, profile: {}, identity: {} }, liveVisibility)).toMatchObject({ value: DE_ALL, source: 'policy_default' });
   });
 
+  it('restricts the SuccessFactors visibility catalogue to recruiters processing the submitted applications', () => {
+    const options = [
+      'Any company recruiter worldwide',
+      'Any company recruiter in my country/region of residence',
+      'Only recruiters managing jobs I apply to',
+    ];
+    const field = { kind: 'radio', label: 'Make My Profile Visible to', required: true,
+      options: options.map((label, index) => ({ label, value: String(index) })) };
+    expect(candidateAnswerForField({ platformFacts: {}, answers: {}, profile: {}, identity: {} }, field))
+      .toMatchObject({ value: options[2], source: 'policy_default' });
+  });
+
   it('a yes/no on forwarding inside the employer is yes', () => {
     expect(platformDefaultAnswer({ question: 'Dürfen wir Ihre Bewerbung stadtintern an andere Stellen weiterleiten?', type: 'yes_no', options: ['Ja', 'Nein'] }, null, { locale: 'de' })?.value).toBe('Ja');
     expect(platformDefaultAnswer({ question: 'Rendere visibile il mio profilo ai recruiter di tutte le unità organizzative?', type: 'checkbox' }, null, { locale: 'it' })?.value).toBe('true');

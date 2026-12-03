@@ -1545,6 +1545,17 @@ function isProfileVisibilityQuestion(question) {
 /** The broadest option inside the employer, or '' when two are equally broad or none is internal. */
 function profileVisibilityOption(question) {
   const shown = optionsOf(question);
+  // A SuccessFactors recruiting account can span employers. With this
+  // exact catalogue, choose visibility tied to applications actually sent.
+  const native = (question.applicationOptions?.length === shown.length
+    ? question.applicationOptions : shown).map(option => fold(typeof option === 'string' ? option : option?.label));
+  const prompt = fold(question.applicationQuestion || question.question || question.label);
+  if (prompt === 'make my profile visible to' && native.length === 3
+    && native.includes('any company recruiter worldwide')
+    && native.includes('any company recruiter in my country region of residence')) {
+    const applied = native.indexOf('only recruiters managing jobs i apply to');
+    if (applied !== -1) return shown[applied];
+  }
   const ranked = bilingualOptions(question).map((text, index) => ({ option: shown[index], rank: internalAudienceRank(text) }))
     .filter((item) => item.rank !== null)
     .sort((left, right) => right.rank - left.rank);
