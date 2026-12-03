@@ -1310,7 +1310,7 @@
     const portfolio = /\bportfolio\b/;
     if (portfolio.test(label)) {
       const matches = extras.filter(document => portfolio.test(normalize(document.label)));
-      if (matches.length === 1) return matches[0].slot;
+      return matches.length === 1 ? matches[0].slot : null;
     }
     return OTHER_DOCS_RE.test(label) ? 'extra_all' : null;
   }
