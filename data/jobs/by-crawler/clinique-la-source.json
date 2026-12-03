@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-la-source",
-  "assembledAt": "2026-12-02T14:57:30.183Z",
-  "runId": "46905786125",
+  "assembledAt": "2026-12-03T09:21:43.233Z",
+  "runId": "47072367386",
   "jobs": [
     {
       "id": "clinique-la-source-71b89c53db19",
@@ -34,7 +34,7 @@
       "url": "https://emploi.lasource.ch/?page=advertisement_display&id=762",
       "source": "Clinique de La Source Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T14:57:22.970Z",
+      "crawledAt": "2026-12-03T09:21:34.972Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T14:57:22.970Z",
+      "validThrough": "2027-01-02T09:21:34.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://emploi.lasource.ch/?page=advertisement_display&id=791",
       "source": "Clinique de La Source Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T14:57:22.398Z",
+      "crawledAt": "2026-12-03T09:21:34.459Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -171,7 +171,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T14:57:22.398Z",
+      "validThrough": "2027-01-05T09:21:34.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://emploi.lasource.ch/?page=advertisement_display&id=783",
       "source": "Clinique de La Source Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T14:57:21.816Z",
+      "crawledAt": "2026-12-03T09:21:33.953Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -250,7 +250,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T14:57:21.816Z",
+      "validThrough": "2027-01-02T09:21:33.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -284,7 +284,7 @@
       "url": "https://emploi.lasource.ch/?page=advertisement_display&id=789",
       "source": "Clinique de La Source Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T14:57:21.239Z",
+      "crawledAt": "2026-12-03T09:21:33.462Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -346,7 +346,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T14:57:21.239Z",
+      "validThrough": "2027-01-02T09:21:33.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -381,7 +381,7 @@
       "url": "https://emploi.lasource.ch/?page=advertisement_display&id=793",
       "source": "Clinique de La Source Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T14:57:20.652Z",
+      "crawledAt": "2026-12-03T09:21:32.934Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -431,7 +431,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T14:57:20.652Z",
+      "validThrough": "2027-01-25T09:21:32.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -513,7 +513,7 @@
       "validThrough": "2027-01-04T21:25:56.203Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://emploi.lasource.ch/?page=advertisement_display&id=790",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "clinique-la-source-0715e1566420",
@@ -593,7 +593,7 @@
       "validThrough": "2026-12-28T21:25:54.902Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://emploi.lasource.ch/?page=advertisement_display&id=782",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }

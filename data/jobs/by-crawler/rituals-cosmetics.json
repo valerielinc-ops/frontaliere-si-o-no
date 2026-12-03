@@ -1,15 +1,15 @@
 {
   "crawlerKey": "rituals-cosmetics",
-  "assembledAt": "2026-12-02T14:55:47.369Z",
-  "runId": "46905786125",
+  "assembledAt": "2026-12-03T09:21:11.722Z",
+  "runId": "47072367386",
   "jobs": [
     {
       "id": "rituals-cosmetics-171913dc87c9",
       "slug": "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-r3505",
       "slugByLocale": {
-        "de": "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505",
         "it": "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-r3505",
         "en": "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-r3505",
+        "de": "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505",
         "fr": "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-r3505"
       },
       "slugDisambiguator": "r3505",
@@ -30,12 +30,13 @@
         "de": "Store: Verkaufsberater (m/w/d) Zug Metalli, ZG, Switzerland. Job ID: R3505.\n\nDeine \n• Aufgaben:\n\nUnterstützung der Kundschaft – Hilf unserer Kundschaft, die perfekten Produkte für ihre Routine zu entdecken, erreiche deine Verkaufsziele und sorge dafür, dass alle den Store mit einem Lächeln verlassen.\n\nUmsetzung der Retail-Standards – Arbeite an der Kasse, nimm Warenlieferungen entgegen und stelle sicher, dass die Boutique jederzeit ansprechend und gut bestückt ist.\n\nBrand Ambassador-Rolle – Setze die Marke perfekt in Szene, von der ansprechenden Warenpräsentation bis hin zum Tragen unserer Rituals-Kleidung, da jedes Detail zählt.",
         "fr": "Le bonheur peut être trouvé dans la plus petite des choses. C'est notre passion de transformer les routines quotidiennes en moments plus significatifs et de se connecter avec les clients et les collègues. Chez Rituals, nous mêlons une culture florissante et un talent de premier plan. Rejoignez notre marque de bien-être en croissance rapide et nourrissez une carrière impactée avec nous.\n• Assistance client: Aidez nos clients à découvrir les produits parfaits pour leur routine, atteindre vos objectifs de vente et assurez-vous que tout le monde quitte le magasin avec un sourire.\n• Mise en œuvre des normes de vente au détail: Travailler à la caisse, prendre livraison des marchandises et s'assurer que la boutique est attrayante et bien stockée en tout temps.\n• Rôle de l'ambassadeur de la marque: Définissez parfaitement la marque, de la présentation attrayante du produit au port de nos vêtements rituels, comme chaque détail compte.\n• Que vous soyez pétillant avec de l'énergie ou le calme, le type de confiance en soi: Il compte votre joie dans le contact avec le client.\n• Idéalement, vous apportez déjà de l'expérience au détail, mais aussi des débutants latéraux qui sont enthousiastes pour notre marque de bien-être et de beauté sont les bienvenus.\n• Vous apportez de la flexibilité – aussi pour les quarts de travail et les week-ends et avez un permis de travail ou de séjour valide (C, B, L ou G) ou une citoyenneté suisse.\n• Vous êtes prudent et faites attention aux détails. Le magasin semble bien avec vous et le client se sent bien. Échelle de rémunération minimale : Échelle de rémunération maximale : Heures de travail: 0 Modes de déplacement : Vous allez faire un pas passionnant dans votre voyage avec nous."
       },
+      "needsRetranslation": false,
       "location": "Zug",
       "canton": "ZG",
       "url": "https://careers.rituals.com/de-CH/jobs/verkaufsberater-m-w-d/R3505/",
       "source": "Rituals Cosmetics Switzerland Dedicated Parser (official careers)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T14:54:56.797Z",
+      "crawledAt": "2026-12-03T09:21:03.526Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -54,14 +55,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "R3505",
+      "previousSlugs": [
+        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505"
         ]
       },
-      "previousSlugs": [
-        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505"
-      ],
+      "firstSeenAt": "2026-07-03T22:47:40.146Z",
       "salaryMin": 79000,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -78,9 +80,8 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T14:54:56.797Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-03T22:47:40.146Z"
+      "validThrough": "2027-02-28T09:21:03.526Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "rituals-cosmetics-4cba29d49c4b",
@@ -201,7 +202,7 @@
       "validThrough": "2026-12-20T23:31:10.916Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/carouge-la-praille/stockiste--h-f-_r2404",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-9a2aa2731440",
@@ -323,7 +324,7 @@
       "validThrough": "2026-12-20T23:30:25.801Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/neuchatel/stockiste--h-f-_r2392",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-13e8f1bda9c2",
@@ -470,7 +471,7 @@
       "validThrough": "2026-12-20T23:29:38.582Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/genve-rue-du-marche/stockiste--h-f-_r2380",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-db73e9358f8c",
@@ -588,7 +589,7 @@
       "validThrough": "2026-12-20T23:28:50.983Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/lausanne/stockiste--h-f-_r2368",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a27beb6776ad",
@@ -713,7 +714,7 @@
       "validThrough": "2026-12-20T23:27:26.577Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/carouge-la-praille/conseiller-de-vente--h-f-_r2408",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-747656b2f74b",
@@ -840,7 +841,7 @@
       "validThrough": "2026-12-20T23:26:40.585Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/neuchatel/conseiller-de-vente--h-f-_r2396",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-7574fab58cf7",
@@ -1012,7 +1013,7 @@
       "validThrough": "2026-12-20T23:25:54.230Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/genve-rue-du-marche/conseiller-de-vente--h-f-_r2384",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-879ab8fe0dff",
@@ -1139,7 +1140,7 @@
       "validThrough": "2026-12-20T23:25:07.876Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/lausanne/conseiller-de-vente--h-f-_r2372",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4c365ed2c365",
@@ -1245,7 +1246,7 @@
       "validThrough": "2026-12-20T23:23:47.291Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/sion/assistant-responsable-de-magasin--h-f-_r2412",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4d1356d7093e",
@@ -1352,7 +1353,7 @@
       "validThrough": "2026-12-20T23:23:12.920Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/carouge-la-praille/assistant-responsable-de-magasin--h-f-_r2400",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-32001aea28cb",
@@ -1459,7 +1460,7 @@
       "validThrough": "2026-12-20T23:22:38.439Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/neuchatel/assistant-responsable-de-magasin--h-f-_r2388",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-8854ef938d71",
@@ -1593,7 +1594,7 @@
       "validThrough": "2026-12-20T23:22:11.231Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/genve-rue-du-marche/assistant-responsable-de-magasin--h-f-_r2376",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-389cc4537344",
@@ -1700,7 +1701,7 @@
       "validThrough": "2026-12-20T23:21:35.734Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/lausanne/assistant-responsable-de-magasin--h-f-_r2364",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-627ed7d67469",
@@ -1788,7 +1789,7 @@
       "validThrough": "2026-12-20T23:20:36.230Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/carouge-la-praille/aide-temporaire-de-nol-de-vente--horaire-flexible--h-f-_r2409",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-8888b9b2d11c",
@@ -1878,7 +1879,7 @@
       "validThrough": "2026-12-20T23:20:23.928Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/neuchatel/aide-temporaire-de-nol-de-vente--horaire-flexible--h-f-_r2397",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-2aa39be1f512",
@@ -1979,7 +1980,7 @@
       "validThrough": "2026-12-20T23:20:23.269Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/genve-rue-du-marche/aide-temporaire-de-nol-de-vente--horaire-flexible--h-f-_r2385",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a4383ad73b6f",
@@ -2069,7 +2070,7 @@
       "validThrough": "2026-12-20T23:20:22.592Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/lausanne/aide-temporaire-de-nol-de-vente--horaire-flexible--h-f-_r2373",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-e90ccbe7b2b1",
@@ -2187,7 +2188,7 @@
       "validThrough": "2026-12-20T23:20:08.154Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/fribourg-centre/stockiste--h-f-_r2452",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-03085d2a7d20",
@@ -2306,7 +2307,7 @@
       "validThrough": "2026-12-20T23:19:21.912Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chavannes-de-bogis-centre-manor/stockiste--h-f-_r2440",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-8f1f2ff19585",
@@ -2424,7 +2425,7 @@
       "validThrough": "2026-12-20T23:18:34.199Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/avry-centre-avry/stockiste--h-f-_r2428",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-8312bd73dc06",
@@ -2543,7 +2544,7 @@
       "validThrough": "2026-12-20T23:17:48.354Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/sion/stockiste--h-f-_r2416",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b9a14520c108",
@@ -2670,7 +2671,7 @@
       "validThrough": "2026-12-20T23:17:02.487Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/fribourg-centre/conseiller-de-vente--h-f-_r2456",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-fa706056f6a9",
@@ -2797,7 +2798,7 @@
       "validThrough": "2026-12-20T23:16:15.179Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chavannes-de-bogis-centre-manor/conseiller-de-vente--h-f-_r2444",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-dfcc3c51d7bc",
@@ -2924,7 +2925,7 @@
       "validThrough": "2026-12-20T23:15:29.823Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/avry-centre-avry/conseiller-de-vente--h-f-_r2432",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4090401d21f0",
@@ -3051,7 +3052,7 @@
       "validThrough": "2026-12-20T23:14:42.503Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/sion/conseiller-de-vente--h-f-_r2420",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-c898b3c32ebd",
@@ -3158,7 +3159,7 @@
       "validThrough": "2026-12-20T23:13:54.774Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/fribourg-centre/assistant-responsable-de-magasin--h-f-_r2448",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4c3dc6b5ef08",
@@ -3265,7 +3266,7 @@
       "validThrough": "2026-12-20T23:13:18.466Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chavannes-de-bogis-centre-manor/assistant-responsable-de-magasin--h-f-_r2436",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-213337d22744",
@@ -3372,7 +3373,7 @@
       "validThrough": "2026-12-20T23:12:43.248Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/avry-centre-avry/assistant-responsable-de-magasin--h-f-_r2424",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-0dd659a78fee",
@@ -3461,7 +3462,7 @@
       "validThrough": "2026-12-20T23:12:07.133Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/fribourg-centre/aide-temporaire-de-vente--horaire-flexible--h-f-_r2466",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-e89a1406f6b6",
@@ -3552,7 +3553,7 @@
       "validThrough": "2026-12-20T23:11:54.939Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chavannes-de-bogis-centre-manor/aide-temporaire-de-vente--horaire-flexible--h-f-_r2465",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-df14b0f56248",
@@ -3643,7 +3644,7 @@
       "validThrough": "2026-12-20T23:11:42.887Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/avry-centre-avry/aide-temporaire-de-vente--horaire-flexible--h-f-_r2464",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4eae0a2dd53c",
@@ -3734,7 +3735,7 @@
       "validThrough": "2026-12-20T23:11:31.655Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/sion/aide-temporaire-de-vente--horaire-flexible--h-f-_r2463",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-7478dd105b5d",
@@ -3825,7 +3826,7 @@
       "validThrough": "2026-12-20T23:11:18.291Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/carouge-la-praille/aide-temporaire-de-vente--horaire-flexible--h-f-_r2462",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-aab981b7f9cb",
@@ -3916,7 +3917,7 @@
       "validThrough": "2026-12-20T23:11:06.092Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/neuchatel/aide-temporaire-de-vente--horaire-flexible--h-f-_r2461",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-0eee073df8a5",
@@ -4018,7 +4019,7 @@
       "validThrough": "2026-12-20T23:10:53.983Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/genve-rue-du-marche/aide-temporaire-de-vente--horaire-flexible--h-f-_r2460",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-71ff193440b9",
@@ -4109,7 +4110,7 @@
       "validThrough": "2026-12-20T23:10:41.914Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/lausanne/aide-temporaire-de-vente--horaire-flexible--h-f-_r2459",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-3d87d2d198b6",
@@ -4201,7 +4202,7 @@
       "validThrough": "2026-12-20T23:10:18.608Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/fribourg-centre/aide-temporaire-de-nol-de-vente--horaire-flexible--h-f-_r2457",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b86238f9d79d",
@@ -4293,7 +4294,7 @@
       "validThrough": "2026-12-20T23:10:06.520Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chavannes-de-bogis-centre-manor/aide-temporaire-de-nol-de-vente--horaire-flexible--h-f-_r2445",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-7034ab86a0aa",
@@ -4385,7 +4386,7 @@
       "validThrough": "2026-12-20T23:09:54.914Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/avry-centre-avry/aide-temporaire-de-nol-de-vente--horaire-flexible--h-f-_r2433",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-f0339954ebe8",
@@ -4477,7 +4478,7 @@
       "validThrough": "2026-12-20T23:09:42.987Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/sion/aide-temporaire-de-nol-de-vente--horaire-flexible--h-f-_r2421",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-2f307d6c7e57",
@@ -4565,7 +4566,7 @@
       "validThrough": "2026-12-20T23:09:31.519Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/solothurn-hauptgasse/weihnachtsaushilfe--m-w-d-_r2478",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-3d325e1023d0",
@@ -4683,7 +4684,7 @@
       "validThrough": "2026-12-20T23:09:19.408Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/solothurn-hauptgasse/verkaufsberater--m-w-d-_r2477",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b2d32149b516",
@@ -4790,7 +4791,7 @@
       "validThrough": "2026-12-20T23:08:31.705Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/solothurn-hauptgasse/stellvertretender-filialleiter--m-w-d-_r2469",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a033c9954817",
@@ -4923,7 +4924,7 @@
       "validThrough": "2026-12-20T23:07:56.774Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/solothurn-hauptgasse/mitarbeiter-warenverrumung--m-w-d-_r2473",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-2f3f1f2359f0",
@@ -5013,7 +5014,7 @@
       "validThrough": "2026-12-20T23:07:11.588Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/glis-simplon-center/weihnachtsaushilfe--m-w-d-_r3208",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-725d9f2e6e8a",
@@ -5103,7 +5104,7 @@
       "validThrough": "2026-12-20T23:06:59.460Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-aarau/weihnachtsaushilfe--m-w-d-_r3207",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4f0c4431af83",
@@ -5222,7 +5223,7 @@
       "validThrough": "2026-12-20T23:06:49.207Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-basel-st-jakob/weihnachtsaushilfe--m-w-d-_r3206",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b18b6bc6fd68",
@@ -5332,7 +5333,7 @@
       "validThrough": "2026-12-20T23:06:36.645Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-zuerich-letzipark/weihnachtsaushilfe--m-w-d-_r3205",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-8c71c0ef8184",
@@ -5425,7 +5426,7 @@
       "validThrough": "2026-12-20T23:06:24.828Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-schoenbuehl/weihnachtsaushilfe--m-w-d-_r3204",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-1ca14f9de4c5",
@@ -5549,7 +5550,7 @@
       "validThrough": "2026-12-20T23:06:13.561Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zrich-bahnhofstrae-69a/weihnachtsaushilfe--m-w-d-_r3203",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-8cb4b08ed9a5",
@@ -5639,7 +5640,7 @@
       "validThrough": "2026-12-20T23:06:01.969Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/stans-einkaufscenter-lnderpark/weihnachtsaushilfe--m-w-d-_r3202",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-88605083ee36",
@@ -5740,7 +5741,7 @@
       "validThrough": "2026-12-20T23:05:50.288Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-winterthur/weihnachtsaushilfe--m-w-d-_r3201",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-32853293c4da",
@@ -5829,7 +5830,7 @@
       "validThrough": "2026-12-20T23:05:38.859Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/weihnachtsaushilfe--m-w-d-_r3200",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b6813790f883",
@@ -5919,7 +5920,7 @@
       "validThrough": "2026-12-20T23:05:26.934Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/landquart-fashion-outlet/weihnachtsaushilfe--m-w-d-_r3199",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a69e9da2420a",
@@ -6029,7 +6030,7 @@
       "validThrough": "2026-12-20T23:05:02.948Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/bern-spitalgasse/weihnachtsaushilfe--m-w-d-_r3197",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-d71b7df8dba5",
@@ -6119,7 +6120,7 @@
       "validThrough": "2026-12-20T23:04:52.367Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/thun-blliz/weihnachtsaushilfe--m-w-d-_r3196",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-02ae50f47afb",
@@ -6209,7 +6210,7 @@
       "validThrough": "2026-12-20T23:04:17.793Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chur-steinbock/weihnachtsaushilfe--m-w-d-_r3192",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-609acebda5eb",
@@ -6299,7 +6300,7 @@
       "validThrough": "2026-12-20T23:03:54.687Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/seedam-center-pfffikon/weihnachtsaushilfe--m-w-d-_r3190",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-49b95d0777ab",
@@ -6389,7 +6390,7 @@
       "validThrough": "2026-12-20T23:03:42.833Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/baden-schlossbergplatz/weihnachtsaushilfe--m-w-d-_r3189",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-39fef19e39f1",
@@ -6479,7 +6480,7 @@
       "validThrough": "2026-12-20T23:03:19.962Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/emmen-center/weihnachtsaushilfe--m-w-d-_r3187",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-8c1257940971",
@@ -6580,7 +6581,7 @@
       "validThrough": "2026-12-20T23:02:57.438Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/luzern-weggisgasse/weihnachtsaushilfe--m-w-d-_r3185",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b1c701eb4542",
@@ -6670,7 +6671,7 @@
       "validThrough": "2026-12-20T23:02:46.250Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zug-metalli/weihnachtsaushilfe--m-w-d-_r3184",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a73ce167ce9f",
@@ -6759,7 +6760,7 @@
       "validThrough": "2026-12-20T23:02:34.682Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/weihnachtsaushilfe--m-w-d-_r3183",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a5a926f86672",
@@ -6849,7 +6850,7 @@
       "validThrough": "2026-12-20T23:01:49.242Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/spreitenbach-shoppi-tivoli/weihnachtsaushilfe--m-w-d-_r3179",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-465f9b942abb",
@@ -6939,7 +6940,7 @@
       "validThrough": "2026-12-20T23:01:37.014Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/st-gallen-multergasse/weihnachtsaushilfe--m-w-d-_r3178",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-95e69ec7be18",
@@ -7029,7 +7030,7 @@
       "validThrough": "2026-12-20T23:01:25.076Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/wallisellen-glattzentrum/weihnachtsaushilfe--m-w-d-_r3177",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b1eca5418c76",
@@ -7140,7 +7141,7 @@
       "validThrough": "2026-12-20T23:01:02.929Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/grancia-centro-lugano-sud/stellvertretender-filialleiter--m-w-d-_r3277",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a16d159d42e0",
@@ -7317,7 +7318,7 @@
       "validThrough": "2026-12-20T23:00:29.440Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zrich-bahnhofstrae-69a/stellvertretender-filialleiter--m-w-d-_r3274",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4fedbc2da7aa",
@@ -7426,7 +7427,7 @@
       "validThrough": "2026-12-20T23:00:16.759Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/landquart-fashion-outlet/stellvertretender-filialleiter--m-w-d-_r3273",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-1ccbaa0ca681",
@@ -7550,7 +7551,7 @@
       "validThrough": "2026-12-20T22:59:18.562Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/stans-einkaufscenter-lnderpark/stellvertretender-filialleiter--m-w-d-_r3268",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-faf51886291b",
@@ -7659,7 +7660,7 @@
       "validThrough": "2026-12-20T22:59:06.773Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/winterthur/stellvertretender-filialleiter--m-w-d-_r3267",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-88dd9bf4650f",
@@ -7822,7 +7823,7 @@
       "validThrough": "2026-12-20T22:58:54.001Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/bern-spitalgasse/stellvertretender-filialleiter--m-w-d-_r3266",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-1204940f0be3",
@@ -7931,7 +7932,7 @@
       "validThrough": "2026-12-20T22:58:43.628Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/thun-blliz/stellvertretender-filialleiter--m-w-d-_r3265",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-596373381d4f",
@@ -8094,7 +8095,7 @@
       "validThrough": "2026-12-20T22:58:32.533Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/basel-sbb/stellvertretender-filialleiter--m-w-d-_r3264",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-86b3d1a48595",
@@ -8203,7 +8204,7 @@
       "validThrough": "2026-12-20T22:58:20.842Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chur-steinbock/stellvertretender-filialleiter--m-w-d-_r3262",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-9fd5f64e13b0",
@@ -8312,7 +8313,7 @@
       "validThrough": "2026-12-20T22:57:56.467Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/seedam-center-pfffikon/stellvertretender-filialleiter--m-w-d-_r3260",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-7dd331075892",
@@ -8421,7 +8422,7 @@
       "validThrough": "2026-12-20T22:57:44.284Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/baden-schlossbergplatz/stellvertretender-filialleiter--m-w-d-_r3259",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-f3bcb95fd2e0",
@@ -8530,7 +8531,7 @@
       "validThrough": "2026-12-20T22:57:21.182Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/emmen-center/stellvertretender-filialleiter--m-w-d-_r3257",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b30ed11b92f4",
@@ -8666,7 +8667,7 @@
       "validThrough": "2026-12-20T22:56:57.754Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/luzern-weggisgasse/stellvertretender-filialleiter--m-w-d-_r3255",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-42548fcee32e",
@@ -8775,7 +8776,7 @@
       "validThrough": "2026-12-20T22:56:57.063Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zug-metalli/stellvertretender-filialleiter--m-w-d-_r3254",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-077df08c4662",
@@ -8863,7 +8864,7 @@
       "validThrough": "2026-12-20T22:56:53.961Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/stellvertretender-filialleiter--m-w-d-_r3253",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-6d8ae673a473",
@@ -8972,7 +8973,7 @@
       "validThrough": "2026-12-20T22:56:17.142Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/spreitenbach-shoppi-tivoli/stellvertretender-filialleiter--m-w-d-_r3250",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-d141b81c67f0",
@@ -9081,7 +9082,7 @@
       "validThrough": "2026-12-20T22:56:05.661Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/st-gallen-multergasse/stellvertretender-filialleiter--m-w-d-_r3249",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-9382bd95fdc2",
@@ -9169,7 +9170,7 @@
       "validThrough": "2026-12-20T22:53:27.185Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/stellvertretender-filialleiter--m-w-d-_r3233",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-5e3816d76234",
@@ -9257,7 +9258,7 @@
       "validThrough": "2026-12-20T22:49:49.322Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/stellvertretender-filialleiter--m-w-d-_r3213",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-741b93ffda0c",
@@ -9425,7 +9426,7 @@
       "validThrough": "2026-12-20T22:48:49.295Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chur-steinbock/mitarbeiter-warenverrumung--m-w-d-_r3310",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b38b799ac49f",
@@ -9672,7 +9673,7 @@
       "validThrough": "2026-12-20T22:48:37.646Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/closed-jelmoli-zrich/mitarbeiter-warenverrumung--m-w-d-_r3309",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-f95aa7defb80",
@@ -9863,7 +9864,7 @@
       "validThrough": "2026-12-20T22:48:25.714Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/seedam-center-pfffikon/mitarbeiter-warenverrumung--m-w-d-_r3308",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-9a5159d4461e",
@@ -10076,7 +10077,7 @@
       "validThrough": "2026-12-20T22:48:13.910Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/baden-schlossbergplatz/mitarbeiter-warenverrumung--m-w-d-_r3307",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-585dc1245661",
@@ -10314,7 +10315,7 @@
       "validThrough": "2026-12-20T22:48:02.494Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/basel-freie-strasse/mitarbeiter-warenverrumung--m-w-d-_r3306",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-df53d557cb8d",
@@ -10476,7 +10477,7 @@
       "validThrough": "2026-12-20T22:47:50.709Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/emmen-center/mitarbeiter-warenverrumung--m-w-d-_r3305",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-c60be78aa121",
@@ -10704,7 +10705,7 @@
       "validThrough": "2026-12-20T22:47:38.529Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/bern-westside/mitarbeiter-warenverrumung--m-w-d-_r3304",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-e8a857d51579",
@@ -10896,7 +10897,7 @@
       "validThrough": "2026-12-20T22:47:37.853Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/luzern-weggisgasse/mitarbeiter-warenverrumung--m-w-d-_r3303",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-2f76081ead77",
@@ -11034,7 +11035,7 @@
       "validThrough": "2026-12-20T22:47:37.184Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zug-metalli/mitarbeiter-warenverrumung--m-w-d-_r3302",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-bdabd1e3a371",
@@ -11147,7 +11148,7 @@
       "validThrough": "2026-12-20T22:47:34.028Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/mitarbeiter-warenverrumung--m-w-d-_r3301",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-e335c5685098",
@@ -11377,7 +11378,7 @@
       "validThrough": "2026-12-20T22:46:57.845Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zuerich-bahnhofstrasse-100/mitarbeiter-warenverrumung--m-w-d-_r3298",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-65527e666297",
@@ -11575,7 +11576,7 @@
       "validThrough": "2026-12-20T22:46:47.534Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/spreitenbach-shoppi-tivoli/mitarbeiter-warenverrumung--m-w-d-_r3297",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-dd1175255917",
@@ -11713,7 +11714,7 @@
       "validThrough": "2026-12-20T22:46:36.000Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/st-gallen-multergasse/mitarbeiter-warenverrumung--m-w-d-_r3296",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-35b794d479dd",
@@ -11851,7 +11852,7 @@
       "validThrough": "2026-12-20T22:46:24.949Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/wallisellen-glattzentrum/mitarbeiter-warenverrumung--m-w-d-_r3295",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-0ef68f4d6aed",
@@ -11993,7 +11994,7 @@
       "validThrough": "2026-12-20T22:46:03.099Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/glis-simplon-center/mitarbeiter-warenverrumung--m-w-d-_r3293",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a8588c507d31",
@@ -12139,7 +12140,7 @@
       "validThrough": "2026-12-20T22:45:39.680Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-schoenbuehl/mitarbeiter-warenverrumung--m-w-d-_r3291",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-35490255df10",
@@ -12317,7 +12318,7 @@
       "validThrough": "2026-12-20T22:45:29.200Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-aarau/mitarbeiter-warenverrumung--m-w-d-_r3290",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-95a156161690",
@@ -12455,7 +12456,7 @@
       "validThrough": "2026-12-20T22:44:54.596Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/stans-einkaufscenter-lnderpark/mitarbeiter-warenverrumung--m-w-d-_r3287",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-c57ccd4e92e3",
@@ -12646,7 +12647,7 @@
       "validThrough": "2026-12-20T22:44:53.896Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-winterthur/mitarbeiter-warenverrumung--m-w-d-_r3286",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-19a20336cf90",
@@ -12739,7 +12740,7 @@
       "validThrough": "2026-12-20T22:44:43.014Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/mitarbeiter-warenverrumung--m-w-d-_r3285",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-7f76641c9003",
@@ -12895,7 +12896,7 @@
       "validThrough": "2026-12-20T22:44:31.581Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/landquart-fashion-outlet/mitarbeiter-warenverrumung--m-w-d-_r3284",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-26252bfdab3a",
@@ -13033,7 +13034,7 @@
       "validThrough": "2026-12-20T22:43:56.803Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/grancia-centro-lugano-sud/mitarbeiter-warenverrumung--m-w-d-_r3281",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-cdcfa75956c8",
@@ -13235,7 +13236,7 @@
       "validThrough": "2026-12-20T22:43:17.548Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zrich-bahnhofstrae-69a/verkaufsberater--m-w-d-_r3491",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-6ab380cee406",
@@ -13355,7 +13356,7 @@
       "validThrough": "2026-12-20T22:43:06.519Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/stans-einkaufscenter-lnderpark/verkaufsberater--m-w-d-_r3490",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-5308e7a198c9",
@@ -13511,7 +13512,7 @@
       "validThrough": "2026-12-20T22:43:05.682Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-winterthur/verkaufsberater--m-w-d-_r3489",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-5985916a8317",
@@ -13601,7 +13602,7 @@
       "validThrough": "2026-12-20T22:43:04.998Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/verkaufsberater--m-w-d-_r3488",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-78b6eafc50d4",
@@ -13721,7 +13722,7 @@
       "validThrough": "2026-12-20T22:43:04.278Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/thun-blliz/verkaufsberater--m-w-d-_r3487",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-3799b850f119",
@@ -13841,7 +13842,7 @@
       "validThrough": "2026-12-20T22:43:03.600Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/landquart-fashion-outlet/verkaufsberater--m-w-d-_r3486",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-5e021f9a24f0",
@@ -14029,7 +14030,7 @@
       "validThrough": "2026-12-20T22:42:41.156Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/bern-spitalgasse/verkaufsberater--m-w-d-_r3484",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-9a58e230a31f",
@@ -14243,7 +14244,7 @@
       "validThrough": "2026-12-20T22:42:18.366Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/basel-sbb/verkaufsberater--m-w-d-_r3482",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-d1e01053f28c",
@@ -14363,7 +14364,7 @@
       "validThrough": "2026-12-20T22:42:07.461Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chur-steinbock/verkaufsberater--m-w-d-_r3480",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a586657c6bf1",
@@ -14483,7 +14484,7 @@
       "validThrough": "2026-12-20T22:41:44.353Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/seedam-center-pfffikon/verkaufsberater--m-w-d-_r3478",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-fed3506bd4ea",
@@ -14603,7 +14604,7 @@
       "validThrough": "2026-12-20T22:41:32.413Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/baden-schlossbergplatz/verkaufsberater--m-w-d-_r3477",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-e5601306aea2",
@@ -14723,7 +14724,7 @@
       "validThrough": "2026-12-20T22:41:08.292Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/emmen-center/verkaufsberater--m-w-d-_r3475",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4cfad123d4ce",
@@ -14879,7 +14880,7 @@
       "validThrough": "2026-12-20T22:40:44.603Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/luzern-weggisgasse/verkaufsberater--m-w-d-_r3473",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-41e90e1fa43f",
@@ -14999,7 +15000,7 @@
       "validThrough": "2026-12-20T22:40:33.110Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zug-metalli/verkaufsberater--m-w-d-_r3472",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-685631a799a2",
@@ -15089,7 +15090,7 @@
       "validThrough": "2026-12-20T22:40:21.640Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/verkaufsberater--m-w-d-_r3471",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-44604c535ad5",
@@ -15277,7 +15278,7 @@
       "validThrough": "2026-12-20T22:39:45.742Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zuerich-bahnhofstrasse-100/verkaufsberater--m-w-d-_r3468",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-2396ebdbc234",
@@ -15397,7 +15398,7 @@
       "validThrough": "2026-12-20T22:39:33.538Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/spreitenbach-shoppi-tivoli/verkaufsberater--m-w-d-_r3467",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-cfa8f7da9c49",
@@ -15517,7 +15518,7 @@
       "validThrough": "2026-12-20T22:39:21.813Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/st-gallen-multergasse/verkaufsberater--m-w-d-_r3466",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-c6a7d8fbb212",
@@ -15637,7 +15638,7 @@
       "validThrough": "2026-12-20T22:39:09.688Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/wallisellen-glattzentrum/verkaufsberater--m-w-d-_r3465",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-9724c7976b6e",
@@ -15757,7 +15758,7 @@
       "validThrough": "2026-12-20T22:38:46.293Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/glis-simplon-center/verkaufsberater--m-w-d-_r3463",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-fb0b5dd36007",
@@ -15878,7 +15879,7 @@
       "validThrough": "2026-12-20T22:38:22.374Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-schoenbuehl/verkaufsberater--m-w-d-_r3461",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-074e76ccb9fe",
@@ -15998,7 +15999,7 @@
       "validThrough": "2026-12-20T22:38:11.262Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-aarau/verkaufsberater--m-w-d-_r3460",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-ba5d9ad3b818",
@@ -16088,7 +16089,7 @@
       "validThrough": "2026-12-20T22:37:13.085Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/verkaufsberater--m-w-d-_r3455",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-c1d608ccbfaf",
@@ -16178,7 +16179,7 @@
       "validThrough": "2026-12-20T22:34:06.365Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/verkaufsberater--m-w-d-_r3438",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-f5c4d3591a97",
@@ -16268,7 +16269,7 @@
       "validThrough": "2026-12-20T22:31:09.452Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/verkaufsberater--m-w-d-_r3422",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-dbf7ee495cc3",
@@ -16388,7 +16389,7 @@
       "validThrough": "2026-12-20T22:30:12.833Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/grancia-centro-lugano-sud/verkaufsberater--m-w-d-_r3417",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-937489e3e5c0",
@@ -16526,7 +16527,7 @@
       "validThrough": "2026-12-20T22:29:37.722Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/thun-blliz/mitarbeiter-warenverrumung--m-w-d-_r3413",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-5d6cc81d4134",
@@ -16619,7 +16620,7 @@
       "validThrough": "2026-12-20T22:27:15.231Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/mitarbeiter-warenverrumung--m-w-d-_r3400",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-e6577ae1d9bf",
@@ -16712,7 +16713,7 @@
       "validThrough": "2026-12-20T22:24:09.566Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/mitarbeiter-warenverrumung--m-w-d-_r3384",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b78ee0a25e12",
@@ -16805,7 +16806,7 @@
       "validThrough": "2026-12-20T22:21:01.147Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/mitarbeiter-warenverrumung--m-w-d-_r3367",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-5dfb7d1d4bf7",
@@ -16898,7 +16899,7 @@
       "validThrough": "2026-12-20T22:17:54.144Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/mitarbeiter-warenverrumung--m-w-d-_r3351",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-277f6aa30f2c",
@@ -16991,7 +16992,7 @@
       "validThrough": "2026-12-20T22:14:47.792Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/mitarbeiter-warenverrumung--m-w-d-_r3334",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-8861f411b953",
@@ -17096,7 +17097,7 @@
       "validThrough": "2026-12-20T22:12:30.124Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/mitarbeiter-warenverrumung--m-w-d-_r3318",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b8bfe5cc7830",
@@ -17186,7 +17187,7 @@
       "validThrough": "2026-12-20T22:11:09.435Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/grancia-centro-lugano-sud/weihnachtsaushilfe--m-w-d-_r3550",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-e916927e10ed",
@@ -17315,7 +17316,7 @@
       "validThrough": "2026-12-20T22:10:57.849Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zrich-bahnhofstrae-69a/verkaufsberater-beauty--m-w-d-_r3554",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-bd59d16836a3",
@@ -17405,7 +17406,7 @@
       "validThrough": "2026-12-20T22:08:16.696Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/verkaufsberater--m-w-d-_r3537",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-0caee234c499",
@@ -17495,7 +17496,7 @@
       "validThrough": "2026-12-20T22:05:29.962Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/verkaufsberater--m-w-d-_r3521",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-d7e3abb6e30d",
@@ -17585,7 +17586,7 @@
       "validThrough": "2026-12-20T22:02:41.645Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/verkaufsberater--m-w-d-_r3504",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-003f5d12ab40",
@@ -17705,7 +17706,7 @@
       "validThrough": "2026-12-20T22:01:09.787Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zrich-bahnhofstrae-69a/stellvertretender-teamleiter-beauty--m-w-d-_r3557",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-1eea1b28624a",
@@ -17792,7 +17793,7 @@
       "validThrough": "2026-12-20T22:00:34.326Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/glis-simplon-center/aushilfe-verkaufsberater--m-w-d-_r3610",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-26e71e7d2f6b",
@@ -17881,7 +17882,7 @@
       "validThrough": "2026-12-20T22:00:21.988Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-aarau/aushilfe-verkaufsberater--m-w-d-_r3609",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-cb821d1cc70e",
@@ -17999,7 +18000,7 @@
       "validThrough": "2026-12-20T22:00:10.166Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-basel-st-jakob/aushilfe-verkaufsberater--m-w-d-_r3608",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-18738f8873aa",
@@ -18108,7 +18109,7 @@
       "validThrough": "2026-12-20T21:59:58.327Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-zuerich-letzipark/aushilfe-verkaufsberater--m-w-d-_r3607",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-37f7a07a008c",
@@ -18197,7 +18198,7 @@
       "validThrough": "2026-12-20T21:59:47.022Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-schoenbuehl/aushilfe-verkaufsberater--m-w-d-_r3606",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-692e14077bcb",
@@ -18286,7 +18287,7 @@
       "validThrough": "2026-12-20T21:59:35.776Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/stans-einkaufscenter-lnderpark/aushilfe-verkaufsberater--m-w-d-_r3605",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-089d4ef797e0",
@@ -18386,7 +18387,7 @@
       "validThrough": "2026-12-20T21:59:24.048Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-winterthur/aushilfe-verkaufsberater--m-w-d-_r3604",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-5a264d2d6df8",
@@ -18474,7 +18475,7 @@
       "validThrough": "2026-12-20T21:59:10.683Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/aushilfe-verkaufsberater--m-w-d-_r3603",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-907ce8adfee2",
@@ -18567,7 +18568,7 @@
       "validThrough": "2026-12-20T21:58:58.014Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/grancia-centro-lugano-sud/aushilfe-verkaufsberater--m-w-d-_r3602",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4eda8e42ea99",
@@ -18676,7 +18677,7 @@
       "validThrough": "2026-12-20T21:58:33.926Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/bern-spitalgasse/aushilfe-verkaufsberater--m-w-d-_r3600",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-210da299a48e",
@@ -18765,7 +18766,7 @@
       "validThrough": "2026-12-20T21:58:21.946Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/thun-blliz/aushilfe-verkaufsberater--m-w-d-_r3599",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-6217a2054edd",
@@ -18888,7 +18889,7 @@
       "validThrough": "2026-12-20T21:58:09.832Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zrich-sihlcity/aushilfe-verkaufsberater--m-w-d-_r3598",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-bfb5b4b9c65a",
@@ -18977,7 +18978,7 @@
       "validThrough": "2026-12-20T21:57:45.615Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/vevey-centre-manor/aushilfe-verkaufsberater--m-w-d-_r3596",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-f3451d167061",
@@ -19066,7 +19067,7 @@
       "validThrough": "2026-12-20T21:57:34.303Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/chur-steinbock/aushilfe-verkaufsberater--m-w-d-_r3595",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a79e4c65c03e",
@@ -19155,7 +19156,7 @@
       "validThrough": "2026-12-20T21:57:09.962Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/seedam-center-pfffikon/aushilfe-verkaufsberater--m-w-d-_r3593",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-95d08509f1d9",
@@ -19244,7 +19245,7 @@
       "validThrough": "2026-12-20T21:56:57.749Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/baden-schlossbergplatz/aushilfe-verkaufsberater--m-w-d-_r3592",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-e619c764fb01",
@@ -19333,7 +19334,7 @@
       "validThrough": "2026-12-20T21:56:32.326Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/emmen-center/aushilfe-verkaufsberater--m-w-d-_r3590",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-f169ad53cd0c",
@@ -19433,7 +19434,7 @@
       "validThrough": "2026-12-20T21:56:10.110Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/luzern-weggisgasse/aushilfe-verkaufsberater--m-w-d-_r3588",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-baeeaf4032a6",
@@ -19522,7 +19523,7 @@
       "validThrough": "2026-12-20T21:55:57.387Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zug-metalli/aushilfe-verkaufsberater--m-w-d-_r3587",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-602958b80cde",
@@ -19610,7 +19611,7 @@
       "validThrough": "2026-12-20T21:55:45.691Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/biel-nidaugasse/aushilfe-verkaufsberater--m-w-d-_r3586",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-80cbc22d7c65",
@@ -19699,7 +19700,7 @@
       "validThrough": "2026-12-20T21:54:58.370Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/spreitenbach-shoppi-tivoli/aushilfe-verkaufsberater--m-w-d-_r3582",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-579955bb1841",
@@ -19788,7 +19789,7 @@
       "validThrough": "2026-12-20T21:54:46.205Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/st-gallen-multergasse/aushilfe-verkaufsberater--m-w-d-_r3581",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-352cbec48fba",
@@ -19877,7 +19878,7 @@
       "validThrough": "2026-12-20T21:54:33.740Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/wallisellen-glattzentrum/aushilfe-verkaufsberater--m-w-d-_r3580",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-20a2e2fa7646",
@@ -19966,7 +19967,7 @@
       "validThrough": "2026-12-20T21:54:08.683Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/solothurn-hauptgasse/aushilfe-verkaufsberater--m-w-d-_r3578",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-81495c05e6c2",
@@ -20055,7 +20056,7 @@
       "validThrough": "2026-12-20T21:53:45.727Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/landquart-fashion-outlet/aushilfe-verkaufsberater--m-w-d-_r3576",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-e6cbadb13dd4",
@@ -20239,7 +20240,7 @@
       "validThrough": "2026-12-20T21:53:33.951Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-aarau/assistant-counter-manager--m-w-d-_r3575",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-1d3e2dcb09a1",
@@ -20365,7 +20366,7 @@
       "validThrough": "2026-12-20T21:52:57.020Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-basel-st-jakob/assistant-counter-manager--m-w-d-_r3572",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-fc3b5e546182",
@@ -20487,7 +20488,7 @@
       "validThrough": "2026-12-20T21:52:20.199Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-zuerich-letzipark/assistant-counter-manager--m-w-d-_r3569",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-bdd15ff082e5",
@@ -20602,7 +20603,7 @@
       "validThrough": "2026-12-20T21:51:45.178Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-schoenbuehl/assistant-counter-manager--m-w-d-_r3566",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-eec0c1133c81",
@@ -20728,7 +20729,7 @@
       "validThrough": "2026-12-20T21:51:11.173Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-winterthur/assistant-counter-manager--m-w-d-_r3563",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-233f8fe36862",
@@ -20814,7 +20815,7 @@
       "validThrough": "2026-12-20T21:50:33.811Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/assistant-counter-manager--m-w-d-_r3560",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-edca6976ea5e",
@@ -20909,7 +20910,7 @@
       "validThrough": "2026-12-20T21:50:21.851Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/assistant-counter-manager--m-w-d-_r3559",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b575e153e54d",
@@ -21004,7 +21005,7 @@
       "validThrough": "2026-12-20T21:50:10.342Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/assistant-counter-manager--m-w-d-_r3558",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-a65052b41dd6",
@@ -21113,7 +21114,7 @@
       "validThrough": "2026-12-20T21:49:59.312Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/wallisellen-glattzentrum/stellvertretender-filialleiter--m-w-d-_r3693",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-6bf59749dea3",
@@ -21249,7 +21250,7 @@
       "validThrough": "2026-12-20T21:49:31.801Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zuerich-bahnhofstrasse-100/stellvertretender-filialleiter--m-w-d-_r3687",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b7c37b103952",
@@ -21358,7 +21359,7 @@
       "validThrough": "2026-12-20T21:48:24.259Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/glis-simplon-center/stellvertretender-filialleiter--m-w-d-_r3681",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-60cfa4904435",
@@ -21464,7 +21465,7 @@
       "validThrough": "2026-12-20T21:47:49.849Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-aarau/counter-manager--m-w-d-_r3726",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4a199c27c9a7",
@@ -21574,7 +21575,7 @@
       "validThrough": "2026-12-20T21:47:18.064Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-basel-st-jakob/counter-manager--m-w-d-_r3723",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-5419a8df26b3",
@@ -21682,7 +21683,7 @@
       "validThrough": "2026-12-20T21:46:43.824Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-zuerich-letzipark/counter-manager--m-w-d-_r3720",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-00aef2a11bc3",
@@ -21790,7 +21791,7 @@
       "validThrough": "2026-12-20T21:46:09.851Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-schoenbuehl/counter-manager--m-w-d-_r3717",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-d5b9a27cee35",
@@ -21898,7 +21899,7 @@
       "validThrough": "2026-12-20T21:45:34.310Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-winterthur/counter-manager--m-w-d-_r3714",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-0b2cd3108489",
@@ -21983,7 +21984,7 @@
       "validThrough": "2026-12-20T21:44:59.152Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/counter-manager--m-w-d-_r3711",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-ce125cc70907",
@@ -22068,7 +22069,7 @@
       "validThrough": "2026-12-20T21:44:47.058Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/counter-manager--m-w-d-_r3710",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-ca3a8d495045",
@@ -22153,7 +22154,7 @@
       "validThrough": "2026-12-20T21:44:46.103Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/manor-biel/counter-manager--m-w-d-_r3709",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-33960e8cfa70",
@@ -22248,7 +22249,7 @@
       "validThrough": "2026-12-20T21:42:49.884Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/schnbhl-shoppyland/weihnachtsaushilfe--m-w-d-_r3951",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-b6207dfb4f44",
@@ -22371,7 +22372,7 @@
       "validThrough": "2026-12-20T21:42:25.785Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/schnbhl-shoppyland/verkaufsberater--m-w-d-_r3944",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-258c59ad7823",
@@ -22480,7 +22481,7 @@
       "validThrough": "2026-12-20T21:40:49.423Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/schnbhl-shoppyland/stellvertretender-filialleiter--m-w-d-_r3940",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-f84083292de6",
@@ -22701,7 +22702,7 @@
       "validThrough": "2026-12-20T21:39:41.776Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/schnbhl-shoppyland/mitarbeiter-warenverrumung--m-w-d-_r3950",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-7e6f0954568e",
@@ -22792,7 +22793,7 @@
       "validThrough": "2026-12-20T21:37:51.011Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/schnbhl-shoppyland/aushilfe-verkaufsberater--m-w-d-_r3945",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-714a1d69a995",
@@ -22865,7 +22866,7 @@
       "validThrough": "2026-12-20T21:37:34.362Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/grancia-centro-lugano-sud/consulente-di-vendita--m-f-d-_r15020",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-9bc342d81525",
@@ -22938,7 +22939,7 @@
       "validThrough": "2026-12-20T21:37:21.698Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/grancia-centro-lugano-sud/consulente-di-vendita-su-base-oraria--m-f-d-_r15021",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-fbdecc1cdaaf",
@@ -23042,7 +23043,7 @@
       "validThrough": "2026-12-20T21:37:09.556Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/weihnachtsaushilfe--m-w-d-_r15177",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-bf64e352dbb9",
@@ -23222,7 +23223,7 @@
       "validThrough": "2026-12-20T21:36:44.611Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/verkaufsberater--m-w-d-_r15170",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-37079e713e96",
@@ -23408,7 +23409,7 @@
       "validThrough": "2026-12-20T21:35:06.661Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/stellvertretender-filialleiter--m-w-d-_r15166",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-bfc8b7810327",
@@ -23621,7 +23622,7 @@
       "validThrough": "2026-12-20T21:33:55.107Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/mitarbeiter-warenverrumung--m-w-d-_r15176",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-8cc908358c4f",
@@ -23735,7 +23736,7 @@
       "validThrough": "2026-12-20T21:31:56.324Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/aushilfe-verkaufsberater--m-w-d-_r15171",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-d86d5abc5de0",
@@ -23847,7 +23848,7 @@
       "validThrough": "2027-01-03T21:31:30.448Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/vevey-centre-manor/stockiste--h-f-_r28126",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-4358d03af098",
@@ -23976,7 +23977,7 @@
       "validThrough": "2027-01-03T21:30:31.443Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/vevey-centre-manor/conseiller-de-vente--h-f-_r28120",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-29a8b4ebac18",
@@ -24084,7 +24085,7 @@
       "validThrough": "2027-01-03T21:29:43.561Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/vevey-centre-manor/assistant-responsable-de-magasin--h-f-_r28116",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-524f137c29bb",
@@ -24174,7 +24175,7 @@
       "validThrough": "2027-01-03T21:29:08.018Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/vevey-centre-manor/aide-temporaire-de-vente--horaire-flexible--h-f-_r28121",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-aec65f002dd6",
@@ -24264,7 +24265,7 @@
       "validThrough": "2027-01-03T21:28:54.439Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/vevey-centre-manor/aide-temporaire-de-nol-de-vente--horaire-flexible--h-f-_r28127",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-563be75ca8d3",
@@ -24352,7 +24353,7 @@
       "validThrough": "2027-02-14T21:28:43.681Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/holiday-helper--m-w-d-_r30974",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-f7ed3bf50817",
@@ -24453,7 +24454,7 @@
       "validThrough": "2027-02-14T21:28:30.732Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/assistant-store-manager--m-w-d-_r30963",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-f4d5107d3713",
@@ -24571,7 +24572,7 @@
       "validThrough": "2027-02-14T21:27:52.369Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/addetto-a-alle-vendite--m-w-d-_r30967",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-880f58d10a42",
@@ -24658,7 +24659,7 @@
       "validThrough": "2027-02-14T21:27:03.616Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/addetto-a-alle-vendite---contratto-a-chiamata--m-w-d-_r30968",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "rituals-cosmetics-6491f1283deb",
@@ -24782,7 +24783,7 @@
       "validThrough": "2027-02-14T21:26:51.611Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/morbio-inferiore-serfontana/addetto-a-al-magazzino--m-w-d-_r30973",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
