@@ -1,10 +1,10 @@
 {
   "key": "bethesda-spital",
   "label": "Bethesda Spital",
-  "generatedAt": "2026-12-02T15:03:02.173Z",
+  "generatedAt": "2026-12-03T09:23:13.850Z",
   "total": 10,
   "discovered": null,
-  "parsed": 11,
+  "parsed": 14,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 10,
-  "durationMs": 16162,
-  "avgDurationMs": 16162,
+  "durationMs": 19880,
+  "avgDurationMs": 19880,
   "durationHistory": [
-    16162
+    19880
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://recruitingapp-2998.umantis.com/Vacancies/343/Description/1",
       "source": "Bethesda Spital Dedicated Parser (Umantis listing tenant 2998)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:02:45.834Z",
+      "crawledAt": "2026-12-03T09:22:50.462Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:02:45.834Z",
+      "validThrough": "2027-01-02T09:22:50.462Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "url": "https://recruitingapp-2998.umantis.com/Vacancies/426/Description/1",
       "source": "Bethesda Spital Dedicated Parser (Umantis listing tenant 2998)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:02:44.911Z",
+      "crawledAt": "2026-12-03T09:22:49.454Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -110,7 +110,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:02:44.911Z",
+      "validThrough": "2027-01-02T09:22:49.454Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -132,7 +132,7 @@
       "url": "https://recruitingapp-2998.umantis.com/Vacancies/444/Description/1",
       "source": "Bethesda Spital Dedicated Parser (Umantis listing tenant 2998)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:02:43.983Z",
+      "crawledAt": "2026-12-03T09:22:48.478Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -156,7 +156,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:02:43.983Z",
+      "validThrough": "2027-01-02T09:22:48.478Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -178,7 +178,7 @@
       "url": "https://recruitingapp-2998.umantis.com/Vacancies/457/Description/1",
       "source": "Bethesda Spital Dedicated Parser (Umantis listing tenant 2998)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:02:43.055Z",
+      "crawledAt": "2026-12-03T09:22:47.478Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -202,7 +202,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T15:02:43.055Z",
+      "validThrough": "2027-01-28T09:22:47.478Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -225,7 +225,7 @@
       "url": "https://recruitingapp-2998.umantis.com/Vacancies/408/Description/1",
       "source": "Bethesda Spital Dedicated Parser (Umantis listing tenant 2998)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:02:42.108Z",
+      "crawledAt": "2026-12-03T09:22:46.474Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:02:42.108Z",
+      "validThrough": "2027-01-02T09:22:46.474Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -272,7 +272,7 @@
       "url": "https://recruitingapp-2998.umantis.com/Vacancies/335/Description/1",
       "source": "Bethesda Spital Dedicated Parser (Umantis listing tenant 2998)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:02:41.189Z",
+      "crawledAt": "2026-12-03T09:22:45.469Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -296,7 +296,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:02:41.189Z",
+      "validThrough": "2027-01-02T09:22:45.469Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -318,7 +318,7 @@
       "url": "https://recruitingapp-2998.umantis.com/Vacancies/463/Description/1",
       "source": "Bethesda Spital Dedicated Parser (Umantis listing tenant 2998)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:02:37.911Z",
+      "crawledAt": "2026-12-03T09:22:42.062Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -342,7 +342,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T15:02:37.911Z",
+      "validThrough": "2027-02-08T09:22:42.062Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -364,7 +364,7 @@
       "url": "https://recruitingapp-2998.umantis.com/Vacancies/458/Description/1",
       "source": "Bethesda Spital Dedicated Parser (Umantis listing tenant 2998)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:02:36.788Z",
+      "crawledAt": "2026-12-03T09:22:41.118Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -388,7 +388,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T15:02:36.788Z",
+      "validThrough": "2027-01-28T09:22:41.118Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -438,7 +438,7 @@
       "validThrough": "2026-12-28T21:42:25.741Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2998.umantis.com/vacancies/453/description/1",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -486,7 +486,7 @@
       "validThrough": "2026-12-28T21:42:23.954Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2998.umantis.com/vacancies/323/description/1",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -496,5 +496,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

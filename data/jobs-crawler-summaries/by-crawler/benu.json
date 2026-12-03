@@ -1,7 +1,7 @@
 {
   "key": "benu",
   "label": "benu",
-  "generatedAt": "2026-12-02T15:01:57.263Z",
+  "generatedAt": "2026-12-03T09:23:45.901Z",
   "total": 7,
   "discovered": 8,
   "parsed": 7,
@@ -66,19 +66,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 12422,
-  "avgDurationMs": 12422,
+  "durationMs": 13614,
+  "avgDurationMs": 13614,
   "durationHistory": [
-    12422
+    13614
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "benu-131319b0b7e1",
-      "slug": "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch",
+      "slug": "assistente-farmaceutico-m-f-80-100-benu-murten-benu-murten-fribourg",
       "company": "benu",
       "companyKey": "benu",
       "companyDomain": "job.benu.ch",
@@ -88,7 +89,7 @@
       "url": "https://job.benu.ch/de/jobs/8829007-pharma-assistent-w-m-80-100-benu-murten",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:38.578Z",
+      "crawledAt": "2026-12-03T09:23:27.604Z",
       "addressLocality": "Murten",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -106,25 +107,24 @@
       "postedDate": "2026-12-02T14:23:47+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://job.benu.ch/de/jobs/8829007-pharma-assistent-w-m-80-100-benu-murten",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-02T15:01:38.578Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T15:01:38.578Z",
+      "validThrough": "2027-03-03T09:23:27.604Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:38.578Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     },
     {
       "id": "benu-20bc680b75e1",
-      "slug": "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch",
+      "slug": "impiegato-a-contabilita-fornitori-m-f-80-benu-koniz-berne",
       "company": "benu",
       "companyKey": "benu",
       "companyDomain": "job.benu.ch",
@@ -134,7 +134,7 @@
       "url": "https://job.benu.ch/de/jobs/7487075-sachbearbeiter-in-kreditoren-w-m-80",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:38.575Z",
+      "crawledAt": "2026-12-03T09:23:27.601Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -152,24 +152,22 @@
       "postedDate": "2026-03-30T23:01:04+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://job.benu.ch/de/jobs/7487075-sachbearbeiter-in-kreditoren-w-m-80",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-02T15:01:38.575Z",
       "salaryMin": 54800,
       "salaryMax": 83200,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:38.575Z",
+      "validThrough": "2027-01-02T09:23:27.601Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:38.575Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -184,7 +182,7 @@
       "url": "https://job.benu.ch/de/jobs/8505815-pharma-assistent-springer-w-m-60-80-benu-deutschschweiz",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:38.586Z",
+      "crawledAt": "2026-12-03T09:23:27.612Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -207,7 +205,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T15:01:38.586Z",
+      "validThrough": "2027-01-05T09:23:27.612Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -229,7 +227,7 @@
       "url": "https://job.benu.ch/de/jobs/8673824-pharma-assistent-w-m-60-benu-schwerzenbach",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:38.585Z",
+      "crawledAt": "2026-12-03T09:23:27.611Z",
       "addressLocality": "Schwerzenbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -252,7 +250,7 @@
       "salaryMax": 66900,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T15:01:38.585Z",
+      "validThrough": "2027-02-04T09:23:27.611Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -274,7 +272,7 @@
       "url": "https://job.benu.ch/de/jobs/8780750-network-specialist-engineer-workplace-infrastructure-80-100-w-m-d",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:38.584Z",
+      "crawledAt": "2026-12-03T09:23:27.610Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -298,7 +296,7 @@
       "salaryMax": 116500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T15:01:38.584Z",
+      "validThrough": "2027-02-22T09:23:27.610Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -320,7 +318,7 @@
       "url": "https://job.benu.ch/de/jobs/8786501-verantwortlicher-apotheker-w-m-80-100-benu-rotkreuz-arkadenhof",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:38.582Z",
+      "crawledAt": "2026-12-03T09:23:27.608Z",
       "addressLocality": "Risch",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -343,7 +341,7 @@
       "postalCode": "6343",
       "streetAddress": "Risch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T15:01:38.582Z",
+      "validThrough": "2027-02-22T09:23:27.608Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -365,7 +363,7 @@
       "url": "https://job.benu.ch/de/jobs/8794703-space-planning-manager-w-m-d-mutterschaftsvertretung",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:38.580Z",
+      "crawledAt": "2026-12-03T09:23:27.606Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -388,7 +386,7 @@
       "salaryMax": 143000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T15:01:38.580Z",
+      "validThrough": "2027-02-24T09:23:27.606Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -399,5 +397,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

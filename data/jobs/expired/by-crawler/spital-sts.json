@@ -85,36 +85,38 @@
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-27T09:21:35.393Z",
-    "previousSlugs": [
-      "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun",
-      "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea",
+        "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun-5b649080",
         "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun",
         "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun"
       ],
       "en": [
+        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea",
+        "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun",
         "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun"
       ],
       "fr": [
+        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea",
+        "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun",
         "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun"
       ],
       "de": [
-        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea"
+        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea",
+        "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun": "BE",
-        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea": "BE"
+        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea": "BE",
+        "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun-5b649080": "BE"
       },
       "en": {
-        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun": "BE"
+        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea": "BE"
       },
       "fr": {
-        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun": "BE"
+        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea": "BE"
       },
       "de": {
         "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea": "BE"
@@ -127,7 +129,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://ohws.prospective.ch/public/v1/redirect/6dd6f871-9209-4418-9e0f-2a804fa5041c/ats",
-    "firstSeenAt": "2026-11-06T21:30:46.352Z"
+    "firstSeenAt": "2026-11-06T21:30:46.352Z",
+    "previousSlugs": [
+      "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun",
+      "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun",
+      "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun-5b649080"
+    ]
   },
   {
     "id": "spital-sts-3bb5dd7f3c61",
@@ -776,7 +783,6 @@
       "specialista-in-radiologia-spital-sts-thun",
       "dipl-specialista-hf-fh-oncologia-spital-sts-thun",
       "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun",
-      "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
       "dipl-specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-thun-a1f331e7",
       "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun-39ee819f",
       "dipl-radiology-specialist-radiology-specialist-hf-spital-sts-thun",
@@ -796,7 +802,9 @@
       "dipl-specialiste-de-radiologie-hf-spital-sts-thun-3643fabe",
       "specialiste-en-radiologie-spital-sts-thun",
       "specialiste-en-radiologie-spital-sts-thun-cb77f585",
-      "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun"
+      "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
+      "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun",
+      "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun-c4b6b706"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -831,6 +839,7 @@
         "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen-5c345a86",
         "dipl-specialiste-de-radiologie-hf-spital-sts-thun-3643fabe",
         "specialiste-en-radiologie-spital-sts-thun-cb77f585",
+        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun-c4b6b706",
         "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun"
       ],
       "fr": [
@@ -839,7 +848,7 @@
         "dipl-specialiste-de-radiologie-hf-spital-sts-thun-3643fabe",
         "specialiste-en-radiologie-spital-sts-thun-cb77f585",
         "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun-39ee819f",
-        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
+        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun-c4b6b706",
         "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun",
         "dipl-specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-thun",
         "dipl-radiology-specialist-radiology-specialist-hf-spital-sts-thun",
@@ -848,7 +857,8 @@
         "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen-5c345a86",
         "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun-f4e3e74c",
         "dipl-specialiste-de-radiologie-hf-spital-sts-thun",
-        "specialiste-en-radiologie-spital-sts-thun"
+        "specialiste-en-radiologie-spital-sts-thun",
+        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun"
       ],
       "de": [
         "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun-39ee819f",
@@ -861,7 +871,8 @@
         "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen",
         "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun-f4e3e74c",
         "dipl-specialiste-de-radiologie-hf-spital-sts-thun-3643fabe",
-        "specialiste-en-radiologie-spital-sts-thun-cb77f585"
+        "specialiste-en-radiologie-spital-sts-thun-cb77f585",
+        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun-c4b6b706"
       ]
     },
     "postalCode": "3770",
