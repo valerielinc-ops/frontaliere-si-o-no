@@ -248,14 +248,14 @@ export async function dispatchLoopClock({
   includeGenerationSlots = false,
   entries = LOOP_CLOCK_ENTRIES,
   corpusPaused = LOOP_CLOCK_CORPUS_PAUSED,
+  generationPaused = corpusPaused,
 } = {}) {
   const tick = validDate(scheduledAt);
   validateEntries(entries);
   const slot = loopClockSlot(tick);
-  // Paused: no corpus entry, no corpus generation slot, no token read and no
-  // request to the corpus repository. Not a failure.
+  // Recurring workflows and editorial generation can resume independently.
   const due = withoutPausedCorpusEntries(dueLoopClockEntries(tick, entries), corpusPaused);
-  const readGenerationSlots = includeGenerationSlots && !corpusPaused;
+  const readGenerationSlots = includeGenerationSlots && !generationPaused;
   if (readGenerationSlots) due.push(...dueGenerationSlotEntries(tick));
   const warnings = [];
   const disabledRaw = await readRemoteConfig('LOOP_CLOCK_DISABLED', getRemoteConfigValueImpl, warnings);
