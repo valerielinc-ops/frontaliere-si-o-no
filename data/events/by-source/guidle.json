@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "guidle",
   "sourceName": "Guidle",
-  "assembledAt": "2026-12-02T00:29:58.659Z",
+  "assembledAt": "2026-12-03T05:45:01.775Z",
   "events": [
     {
       "id": "guidle:AJdd68h",
@@ -226647,6 +226647,3454 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "2b0578184518bbc795bd74a96ff79ed2a52b68f7747cca00c0661c5687a5c9f8"
+    },
+    {
+      "id": "guidle:AL6AVjh",
+      "title": "Kochen für Jung und Alt in Conters",
+      "titleByLocale": {
+        "it": "Kochen für Jung und Alt in Conters",
+        "en": "Cooking for Young and Old in Conters",
+        "de": "Trainer für Jung und Alt in Conters",
+        "fr": "Cuisiner pour petits et grands à Conters"
+      },
+      "startDate": "2027-01-27",
+      "endDate": "2027-01-27",
+      "startTime": "12:00",
+      "category": "Cristianesimo in generale",
+      "venue": "Schulhaus",
+      "comune": "Conters im Prättigau",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/conters-im-praettigau/kochen-fuer-jung-und-alt-in-conters_AL6AVjh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Ägerta 13",
+        "postalCode": "7241"
+      },
+      "geo": {
+        "lat": 46.9013,
+        "lng": 9.799569
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ed8b40e1bb18ec9c2aeac7606b95418238c41b56857db9b1a2830dd833f6fa32"
+    },
+    {
+      "id": "guidle:AK4GnYk",
+      "title": "Seniorenmittagstisch in Küblis",
+      "titleByLocale": {
+        "it": "Seniorenmittagstisch in Küblis",
+        "en": "Lunch for Seniors in Küblis",
+        "de": "Senioren-Mittagstisch in Küblis",
+        "fr": "Repas de midi pour les seniors à Küblis"
+      },
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-04",
+      "startTime": "12:00",
+      "category": "Cristianesimo in generale",
+      "venue": "Restaurant \"Bahnhöfli\" Küblis",
+      "comune": "Küblis",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/kueblis/seniorenmittagstisch-in-kueblis_AK4GnYk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Bahnhofstrass 2",
+        "postalCode": "7240"
+      },
+      "geo": {
+        "lat": 46.914005,
+        "lng": 9.771512
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4d0094debe5abc8ddde20b3771df46c171188021269241c7937070d106de8544"
+    },
+    {
+      "id": "guidle:AcyD8gA",
+      "title": "Seniorenweihnacht in Conters",
+      "titleByLocale": {
+        "it": "Seniorenweihnacht in Conters",
+        "en": "Senior Citizens' Christmas in Conters",
+        "de": "Senior Christmas in Conters",
+        "fr": "Noël des seniors à Conters"
+      },
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-09",
+      "startTime": "14:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Pfruondhuus",
+      "comune": "Conters im Prättigau",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/conters-im-praettigau/seniorenweihnacht-in-conters_AcyD8gA",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Alte Dorstrasse 27",
+        "postalCode": "7241"
+      },
+      "geo": {
+        "lat": 46.901736,
+        "lng": 9.799076
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4276045c28554dedb83079051a9e5b6c4db36ea9f84108fe48c82b84ee95602c"
+    },
+    {
+      "id": "guidle:AmRnEbM",
+      "title": "Bibelgesprächskreis",
+      "titleByLocale": {
+        "it": "Bibelgesprächskreis",
+        "en": "Bible Study Group",
+        "de": "Bibelkreis",
+        "fr": "Cercle de discussion biblique"
+      },
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-16",
+      "startTime": "20:00",
+      "category": "Ecumenismo",
+      "venue": "Martina Hansemann",
+      "comune": "Küblis",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/kueblis/bibelgespraechskreis_AmRnEbM",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Tälfsch 15",
+        "postalCode": "7240"
+      },
+      "geo": {
+        "lat": 46.91989,
+        "lng": 9.77679
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b5c4c7a40df9e414ebf49b858a97610319563768609b57cfb316fc2888df7442"
+    },
+    {
+      "id": "guidle:ArL2HQL",
+      "title": "Offenes Adventsfenster der Primarschule in der Kirche Conters",
+      "titleByLocale": {
+        "it": "Offenes Adventsfenster der Primarschule in der Kirche Conters",
+        "en": "Open Advent Window at the Elementary School in the Conters Church",
+        "de": "Offenes Adventsfenster der Grundschule in der Kirche von Conters",
+        "fr": "Fenêtre de l'Avent ouverte à l'école primaire de l'église de Conters"
+      },
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07",
+      "startTime": "19:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Reformierte Kirche Conters",
+      "comune": "Conters im Prättigau",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/conters-im-praettigau/offenes-adventsfenster-der-primarschule-in-der-kirche-conters_ArL2HQL",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Alte Dorfstrasse 9",
+        "postalCode": "7241"
+      },
+      "geo": {
+        "lat": 46.903177,
+        "lng": 9.798993
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Primarschüler:innen"
+      },
+      "sourceDescriptionHash": "10c528145ba8dfc8c380e263f32bb5897c23238ac606b2f300f6d650b342b7ec"
+    },
+    {
+      "id": "guidle:AhH3MGZ",
+      "title": "THE RELEASE - Breathwork 13.12",
+      "titleByLocale": {
+        "it": "THE RELEASE - Breathwork 13.12",
+        "en": "THE RELEASE - Breathwork 12/13",
+        "de": "THE RELEASE – Atemarbeit 13.12",
+        "fr": "THE RELEASE - Respiration consciente 13/12"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "startTime": "10:00",
+      "category": "Salute / Medicina",
+      "venue": "Serrat (u) s Studio Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/zuerich/the-release-breathwork-1312_AhH3MGZ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 49,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Zwinglistrasse 40",
+        "postalCode": "8004"
+      },
+      "geo": {
+        "lat": 47.378993,
+        "lng": 8.5277589
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Zürich"
+      },
+      "sourceDescriptionHash": "bc0b119548e130e2db508f7fb5d158f36cb5025dd852552889516b88b28b2b7b"
+    },
+    {
+      "id": "guidle:A4nYbuZ",
+      "title": "Gottesdienst zum 2. Advent - Davos Dorf",
+      "titleByLocale": {
+        "it": "Gottesdienst zum 2. Advent - Davos Dorf",
+        "en": "Worship Service for the Second Sunday of Advent - Davos Dorf",
+        "de": "Gottesdienst am 2. Advent – Davos Dorf",
+        "fr": "Office religieux du 2e dimanche de l'Avent - Davos Dorf"
+      },
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "startTime": "17:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche St. Theodul",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/davos-dorf/gottesdienst-zum-2-advent-davos-dorf_A4nYbuZ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Promenade 159",
+        "postalCode": "7260"
+      },
+      "geo": {
+        "lat": 46.8090217,
+        "lng": 9.8397452
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "108406340d45710912fccf8a20ea212ca81d439cbfa6fd10cec514e147787f57"
+    },
+    {
+      "id": "guidle:ArU49bV",
+      "title": "Gottesdienst zum 3. Advent - Davos Dorf",
+      "titleByLocale": {
+        "it": "Gottesdienst zum 3. Advent - Davos Dorf",
+        "en": "Worship Service for the Third Sunday of Advent - Davos Dorf",
+        "de": "Gottesdienst am 3. Advent – Davos Dorf",
+        "fr": "Office religieux du 3e dimanche de l'Avent - Davos Dorf"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche St. Theodul",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/davos-dorf/gottesdienst-zum-3-advent-davos-dorf_ArU49bV",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Promenade 159",
+        "postalCode": "7260"
+      },
+      "geo": {
+        "lat": 46.8090217,
+        "lng": 9.8397452
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "41ae8ceb576684a57a364e3189026b527dc3915880c5d254a2eb235c94788610"
+    },
+    {
+      "id": "guidle:AkLHc5y",
+      "title": "Familiengottesdienst - Davos Dorf",
+      "titleByLocale": {
+        "it": "Familiengottesdienst - Davos Dorf",
+        "en": "Family Service - Davos Dorf",
+        "de": "Familiengottesdienst – Davos Dorf",
+        "fr": "Messe familiale - Davos Dorf"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "startTime": "17:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche St. Theodul",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/davos-dorf/familiengottesdienst-davos-dorf_AkLHc5y",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Promenade 159",
+        "postalCode": "7260"
+      },
+      "geo": {
+        "lat": 46.8090217,
+        "lng": 9.8397452
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5fbfb5f9f3701980223da4878b3753ffc2e3f6fcac5fa7079514bd1feb3987db"
+    },
+    {
+      "id": "guidle:A4Q4Sw9",
+      "title": "Christnachtfeier - Davos Dorf",
+      "titleByLocale": {
+        "it": "Christnachtfeier - Davos Dorf",
+        "en": "Christmas Eve Celebration - Davos Dorf",
+        "de": "Christnachtfeier – Davos Dorf",
+        "fr": "Fête de Noël - Davos Dorf"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "22:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche St. Theodul",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/davos-dorf/christnachtfeier-davos-dorf_A4Q4Sw9",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Promenade 159",
+        "postalCode": "7260"
+      },
+      "geo": {
+        "lat": 46.8090217,
+        "lng": 9.8397452
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "93a5f096cc9c56474b988d32938b3d8c4a3f08a8b87100c1e34f4ed29e44e469"
+    },
+    {
+      "id": "guidle:ALF7mvc",
+      "title": "Gottesdienst zu Weihnachten - Kirche Laret",
+      "titleByLocale": {
+        "it": "Gottesdienst zu Weihnachten - Kirche Laret",
+        "en": "Christmas Service - Laret Church",
+        "de": "Weihnachtsgottesdienst – Kirche Laret",
+        "fr": "Messe de Noël - Église de Laret"
+      },
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "startTime": "20:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche Laret",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/davos-wolfgang/gottesdienst-zu-weihnachten-kirche-laret_ALF7mvc",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Lareterstrasse 4",
+        "postalCode": "7265"
+      },
+      "geo": {
+        "lat": 46.84166553857689,
+        "lng": 9.867726337265026
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "afd1c7fa1422cc52489a1225892de1fa6fe562c338afbb7d920bfb7e73d7cbfb"
+    },
+    {
+      "id": "guidle:A1w8a5w",
+      "title": "Gottesdienst am Altjahrsabend - Kirche Laret",
+      "titleByLocale": {
+        "it": "Gottesdienst am Altjahrsabend - Kirche Laret",
+        "en": "New Year's Eve Service - Laret Church",
+        "de": "Gottesdienst am Silvesterabend – Kirche Laret",
+        "fr": "Office religieux du réveillon du Nouvel An - Église de Laret"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startTime": "20:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche Laret",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/davos-wolfgang/gottesdienst-am-altjahrsabend-kirche-laret_A1w8a5w",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Lareterstrasse 4",
+        "postalCode": "7265"
+      },
+      "geo": {
+        "lat": 46.84166553857689,
+        "lng": 9.867726337265026
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e7e38503c8035a8901c99ed6ab129a563ee51a968bda931b249690fc05472c36"
+    },
+    {
+      "id": "guidle:AhuTDEa",
+      "title": "Godi Kreuzlingen - Offline",
+      "titleByLocale": {
+        "it": "Godi Kreuzlingen - Offline",
+        "en": "Enjoy Kreuzlingen - Offline",
+        "de": "Godi Kreuzlingen – Offline",
+        "fr": "Godi Kreuzlingen - Hors ligne"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "startTime": "19:00",
+      "category": "Altro servizio",
+      "venue": "Evang.-ref. Kirche Kreuzlingen",
+      "comune": "Kreuzlingen",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/kreuzlingen/godi-kreuzlingen-offline_AhuTDEa",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Bärenstrasse 9",
+        "postalCode": "8280"
+      },
+      "geo": {
+        "lat": 47.6446751,
+        "lng": 9.1730548
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a5151597ae9b79f04436c16ac5b51ee4ef35b5442a49460a19f3a970ded04deb"
+    },
+    {
+      "id": "guidle:ACe8jWE",
+      "title": "Rorate - Feier",
+      "titleByLocale": {
+        "it": "Rorate - Feier",
+        "en": "Rorate - Celebration",
+        "de": "Rorate – Feier",
+        "fr": "Rorate - Célébration"
+      },
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-05",
+      "startTime": "06:30",
+      "category": "Cristianesimo in generale",
+      "venue": "Röm.-kath. Kirche Oberengstringen",
+      "comune": "Oberengstringen",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/eventi/corpo-mente/oberengstringen/rorate-feier_ACe8jWE",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Dorfstrasse 59",
+        "postalCode": "8102"
+      },
+      "geo": {
+        "lat": 47.4093619,
+        "lng": 8.461016
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "d2e96cd860c42ba04e580fa024879e59b169dcf29e9e574e54eb17f12af05a94"
+    },
+    {
+      "id": "guidle:AS4MfEH",
+      "title": "Spinnenphobie angehen • Seminar",
+      "titleByLocale": {
+        "it": "Spinnenphobie angehen • Seminar",
+        "en": "Overcoming a Fear of Spiders • Seminar",
+        "de": "Spinnenphobie überwinden • Seminar",
+        "fr": "Surmonter la phobie des araignées • Séminaire"
+      },
+      "startDate": "2027-01-31",
+      "endDate": "2027-01-31",
+      "startTime": "13:30",
+      "category": "Psicologia",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/bern/spinnenphobie-angehen-seminar_AS4MfEH",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 275,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4fd32c69466a34e8d9b13b9e1c88c03fdac7047d6ce485033673dd3f2b9b0d16"
+    },
+    {
+      "id": "guidle:AFBpVi4",
+      "title": "Einfach da sein - Gemeinsam unterwegs",
+      "titleByLocale": {
+        "it": "Einfach da sein - Gemeinsam unterwegs",
+        "en": "Just Be There - On the Road Together",
+        "de": "Einfach da sein – Gemeinsam unterwegs",
+        "fr": "Être simplement là – En route ensemble"
+      },
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-05",
+      "startTime": "10:30",
+      "category": "Escursionismo",
+      "comune": "Regensberg",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/suche/regensberg/einfach-da-sein-gemeinsam-unterwegs_AFBpVi4",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.4822637,
+        "lng": 8.4362284
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4211e1a7def53150147af1fa01cf09b3b0d197bcc5984c60f3c3f361fbfd84b8"
+    },
+    {
+      "id": "guidle:AS1ppcN",
+      "title": "Gottesdienst zum Neujahr",
+      "titleByLocale": {
+        "it": "Gottesdienst zum Neujahr",
+        "en": "New Year's Church Service",
+        "de": "Neujahrsgottesdienst",
+        "fr": "Office religieux du Nouvel An"
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Amanduskirche",
+      "comune": "Maienfeld",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/maienfeld/gottesdienst-zum-neujahr_AS1ppcN",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Grabenstrasse 5",
+        "postalCode": "7304"
+      },
+      "geo": {
+        "lat": 47.0080109,
+        "lng": 9.53142
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0e805a80792f42521674399124314c6854e6f85fcbb0e8ee6ef86b055d3c9533"
+    },
+    {
+      "id": "guidle:APBEMeY",
+      "title": "Gottesdienst",
+      "titleByLocale": {
+        "it": "Gottesdienst",
+        "en": "Church Service",
+        "de": "Funzione religiosa",
+        "fr": "Célébration religieuse"
+      },
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Amanduskirche",
+      "comune": "Maienfeld",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/maienfeld/gottesdienst_APBEMeY",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Grabenstrasse 5",
+        "postalCode": "7304"
+      },
+      "geo": {
+        "lat": 47.0080109,
+        "lng": 9.53142
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e1c660ed2b886651abac8f87b0290cb160dc448918090b5f7d56d5e2cbed44fb"
+    },
+    {
+      "id": "guidle:A3dGiQF",
+      "title": "Herrschäftler Friedensgebet",
+      "titleByLocale": {
+        "it": "Herrschäftler Friedensgebet",
+        "en": "Herrschäftler Prayer for Peace",
+        "de": "Friedensgebet von Herrschäftler",
+        "fr": "Prière pour la paix de Herrschäftler"
+      },
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-13",
+      "startTime": "19:00",
+      "category": "Devozione ecumenico",
+      "venue": "Evang.-ref. Kirche Malans",
+      "comune": "Malans",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/malans-gr/herrschaeftler-friedensgebet_A3dGiQF",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 4",
+        "postalCode": "7208"
+      },
+      "geo": {
+        "lat": 46.9817974,
+        "lng": 9.5741062
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3bbe84df3029f1d6db21140a9681b10151ae755174c442ad70cfb5aaf657f57b"
+    },
+    {
+      "id": "guidle:AxYPtHm",
+      "title": "Ökumenischer Gottesdienst",
+      "titleByLocale": {
+        "it": "Ökumenischer Gottesdienst",
+        "en": "Ecumenical Service",
+        "de": "⑤kumenischer Gottesdienst",
+        "fr": "Célébration œcuménique"
+      },
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-17",
+      "startTime": "10:00",
+      "category": "Servizio ecumenico",
+      "venue": "Amanduskirche",
+      "comune": "Maienfeld",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/maienfeld/oekumenischer-gottesdienst_AxYPtHm",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Grabenstrasse 5",
+        "postalCode": "7304"
+      },
+      "geo": {
+        "lat": 47.0080109,
+        "lng": 9.53142
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "468bcea3c882b47880330f5086fb21eb351ea56bc7e301433cf6b7860a2ec663"
+    },
+    {
+      "id": "guidle:Amf7VZh",
+      "title": "Taizé-Andacht mit Liedern",
+      "titleByLocale": {
+        "it": "Taizé-Andacht mit Liedern",
+        "en": "Taizé Devotional Service with Songs",
+        "de": "Taizé und Fastenzeit",
+        "fr": "Prière de Taizé avec des chants"
+      },
+      "startDate": "2027-01-22",
+      "endDate": "2027-01-22",
+      "startTime": "19:30",
+      "category": "Devozione ecumenico",
+      "venue": "Amanduskirche",
+      "comune": "Maienfeld",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/maienfeld/taize-andacht-mit-liedern_Amf7VZh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Grabenstrasse 5",
+        "postalCode": "7304"
+      },
+      "geo": {
+        "lat": 47.0080109,
+        "lng": 9.53142
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "7269c25283833a4297e6df66ddc388e528a484a9b8de4cde1f2bae782d280230"
+    },
+    {
+      "id": "guidle:AhHC5Em",
+      "title": "Gottesdienst",
+      "titleByLocale": {
+        "it": "Gottesdienst",
+        "en": "Church Service",
+        "de": "Funzione religiosa",
+        "fr": "Célébration religieuse"
+      },
+      "startDate": "2027-01-31",
+      "endDate": "2027-01-31",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Amanduskirche",
+      "comune": "Maienfeld",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/maienfeld/gottesdienst_AhHC5Em",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Grabenstrasse 5",
+        "postalCode": "7304"
+      },
+      "geo": {
+        "lat": 47.0080109,
+        "lng": 9.53142
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "63201292719870f5778ae5ac64dc8388e47f3cc925bfad49f150526ca488f6f7"
+    },
+    {
+      "id": "guidle:A1MYDUx",
+      "title": "Dorfhuus-Kafi",
+      "titleByLocale": {
+        "it": "Dorfhuus-Kafi",
+        "en": "Dorfhuus-Kafi",
+        "de": "Dorfhuus-Kafi",
+        "fr": "Langue des Signes de Belgique francophone-Kafi"
+      },
+      "startDate": "2027-01-19",
+      "endDate": "2027-02-23",
+      "startTime": "09:00",
+      "category": "Fede evangelica riformata",
+      "venue": "Dorfhuus Schwenden",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/schwenden-im-diemtigtal/dorfhuus-kafi_A1MYDUx",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Geissboden 17",
+        "postalCode": "3757"
+      },
+      "geo": {
+        "lat": 46.577128,
+        "lng": 7.487854
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "cc4e8082824f189dfcf3525c8ebc4b457348500580bd930d5a4ec0c6083995bf"
+    },
+    {
+      "id": "guidle:Awesucg",
+      "title": "Maria Empfängnis",
+      "titleByLocale": {
+        "it": "Maria Empfängnis",
+        "en": "Immaculate Conception",
+        "de": "Mariä Empfängnis",
+        "fr": "L'Immaculée Conception"
+      },
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-08",
+      "startTime": "09:00",
+      "category": "Fede Cattolica Romana",
+      "canton": "AI",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/appenzell-innerrhoden-kanton/maria-empfaengnis_Awesucg",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.3161925,
+        "lng": 9.4316573
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "94433485368ce71e08e6f5e884a97ec8cdc97cad66f9ca0c288cba028738ab3b"
+    },
+    {
+      "id": "guidle:Aq56KiP",
+      "title": "Warum meditieren? Achtsamkeit und Deep Health im Hotel Maistra 160",
+      "titleByLocale": {
+        "it": "Perché meditare? Mindfulness e benessere profondo all’Hotel Maistra 160",
+        "en": "Why meditate? Mindfulness and Deep Health at Hotel Maistra 160",
+        "de": "Warum meditieren? Achtsamkeit und ganzheitliche Gesundheit im Hotel Maistra 160",
+        "fr": "Pourquoi méditer ? Pleine conscience et bien-être profond à l'Hôtel Maistra 160"
+      },
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-03",
+      "startTime": "17:00",
+      "category": "Contemplazione / Meditazione",
+      "venue": "Hotel Maistra 160",
+      "comune": "Pontresina",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/pontresina/warum-meditieren-achtsamkeit-und-deep-health-im-hotel-maistra-160_Aq56KiP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Via Maistra 160",
+        "postalCode": "7504"
+      },
+      "geo": {
+        "lat": 46.4914143,
+        "lng": 9.9037114
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "de0122bd9b7bb8f2b063292c2b4d113d194000d355cc17b9e26031908a734758"
+    },
+    {
+      "id": "guidle:A69aZLL",
+      "title": "Rosenkranz beten",
+      "titleByLocale": {
+        "it": "Recitare il rosario",
+        "en": "Praying the rosary",
+        "de": "Den Rosenkranz beten",
+        "fr": "Réciter le chapelet"
+      },
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-28",
+      "startTime": "17:00",
+      "category": "Altro servizio",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/evenements/corps-esprit/arosa/reciter-le-chapelet_A69aZLL",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "9f2c25dfba94e9273b8988a0509bac773cb39a7b688e82ddcfaf3b5eeb2de91a"
+    },
+    {
+      "id": "guidle:AfAECBX",
+      "title": "Hl. Messe zum Hochfest der Gottesmutter Maria",
+      "titleByLocale": {
+        "it": "Santa Messa per la solenne festa di Maria, Madre di Dio",
+        "en": "Holy Mass for the Solemn Feast of the Mother of God Mary",
+        "de": "Heilige Messe zum Hochfest der Gottesmutter Maria",
+        "fr": "Sainte Messe pour la fête solennelle de la Mère de Dieu Marie"
+      },
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/evenements/corps-esprit/arosa/sainte-messe-pour-la-fete-solennelle-de-la-mere-de-dieu-marie_AfAECBX",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8d7501a6f7d9bb1963baebf80331a8b408ac548d20c196e9b634761f5c43c017"
+    },
+    {
+      "id": "guidle:AYPYDSR",
+      "title": "Hl. Messe",
+      "titleByLocale": {
+        "it": "Santa Messa",
+        "en": "Holy Mass",
+        "de": "Heilige Messe",
+        "fr": "Messe St."
+      },
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-27",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/events/body-mind/arosa/holy-mass_AYPYDSR",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "05731d02a89a6902b7ff971f31e68bac387266be1bc0c7fa1c341b6f3328ea59"
+    },
+    {
+      "id": "guidle:AH5d5F2",
+      "title": "Vorabendmesse",
+      "titleByLocale": {
+        "it": "Messa di veglia",
+        "en": "Vigil mass",
+        "de": "Vigilmesse",
+        "fr": "messe de la veille"
+      },
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-19",
+      "startTime": "17:00",
+      "category": "Altro servizio",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/arosa/vorabendmesse_AH5d5F2",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "8328293d53a21584f6968cdc707f9532f4e0f0ecbc4766741c842917b3fd433d"
+    },
+    {
+      "id": "guidle:ALUxdq8",
+      "title": "Hl. Messe am Stephanstag",
+      "titleByLocale": {
+        "it": "Santa Messa nel giorno di Santo Stefano",
+        "en": "Holy Mass on St. Stephen's Day",
+        "de": "Heilige Messe am Stephanstag",
+        "fr": "Sainte Messe le jour de Saint Étienne"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/evenements/corps-esprit/arosa/sainte-messe-le-jour-de-saint-etienne_ALUxdq8",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "eb1777be42fba813d18ffef83ab97e23783c2949798427c6c21f2c8796cb1e67"
+    },
+    {
+      "id": "guidle:Au9rtE1",
+      "title": "Hl. Messe am 3. Advent",
+      "titleByLocale": {
+        "it": "Santa Messa della terza domenica di Avvento",
+        "en": "Holy Mass on the 3rd Advent",
+        "de": "Heilige Messe am 3. Adventssonntag",
+        "fr": "Sainte Messe le 3e Avent"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/evenements/corps-esprit/arosa/sainte-messe-le-3e-avent_Au9rtE1",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5c7c052d2ee55875397c811a44988a0ed7c8ad80027fc45e353fd5ab4438b42b"
+    },
+    {
+      "id": "guidle:AYS8x9G",
+      "title": "Hl. Messe am 2. Advent",
+      "titleByLocale": {
+        "it": "Hl. Messe am 2. Advent",
+        "en": "Holy Masses on the Second Sunday of Advent",
+        "de": "Heilige Messen am 2. Advent",
+        "fr": "Messes du 2e dimanche de l'Avent"
+      },
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/arosa/hl-messe-am-2-advent_AYS8x9G",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "610232b6a19f2ea22b448ccbaa5906aaf7f81c7554a3b0b338b8686c1f34dedb"
+    },
+    {
+      "id": "guidle:ASvK9bk",
+      "title": "Hl. Christmette",
+      "titleByLocale": {
+        "it": "La sacra vigilia di Natale",
+        "en": "Holy Christmas Eve",
+        "de": "Heiliger Heiligabend",
+        "fr": "Hl. Messe de Noël"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "22:00",
+      "category": "Altro servizio",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/arosa/hl-christmette_ASvK9bk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3c46b612b4f9e3c16746aa6dd790b597322d7d766ded6464f35dd89c41f1da83"
+    },
+    {
+      "id": "guidle:AFHEehN",
+      "title": "Hl. Messe",
+      "titleByLocale": {
+        "it": "Santa Messa",
+        "en": "Holy Mass",
+        "de": "Heilige Messe",
+        "fr": "Messe Hl."
+      },
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-16",
+      "startTime": "17:00",
+      "category": "Servizio catolica romana",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/events/body-mind/arosa/holy-mass_AFHEehN",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "0d9999720f40b4a9eeccd2c2e8d8bde97ab919f277e7320b1923c5aa363f7c13"
+    },
+    {
+      "id": "guidle:AKyJ8Xf",
+      "title": "Hl. Messe mit Eucharistischem Segen",
+      "titleByLocale": {
+        "it": "Santa Messa con benedizione eucaristica",
+        "en": "Holy Mass with Eucharistic Blessing",
+        "de": "Heilige Messe mit eucharistischem Segen",
+        "fr": "Messe avec bénédiction eucharistique"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startTime": "17:00",
+      "category": "Servizio catolica romana",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/events/body-mind/arosa/holy-mass-with-eucharistic-blessing_AKyJ8Xf",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Eucharistischem Segen"
+      },
+      "sourceDescriptionHash": "e7afb899f2336fc69148db357f7cf24327716127e3fc1473f76083488d66d2f7"
+    },
+    {
+      "id": "guidle:AQQZtuV",
+      "title": "Hl. Messe am 4. Advent",
+      "titleByLocale": {
+        "it": "Santa Messa della quarta domenica di Avvento",
+        "en": "Holy Mass on the 4th Advent",
+        "de": "Heilige Messe am 4. Adventssonntag",
+        "fr": "S. Messe le 4e Avent"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/evenements/corps-esprit/arosa/s-messe-le-4e-avent_AQQZtuV",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b037be32fff704b9fb57eedecc6a2c896619780d2218c6518c1ccbd320723b62"
+    },
+    {
+      "id": "guidle:AeVmUNw",
+      "title": "Hl. Messe am Hochfest der Geburt des Herrn",
+      "titleByLocale": {
+        "it": "Hl. Messe am Hochfest der Geburt des Herrn",
+        "en": "Holy Masses on the Solemnity of the Nativity of the Lord",
+        "de": "Heilige Messen am Hochfest der Geburt des Herrn",
+        "fr": "Messes solennelles pour la fête de la Nativité du Seigneur"
+      },
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Katholische Kirchgemeinde Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/evenements/corps-esprit/arosa/hl-messe-am-hochfest-der-geburt-des-herrn_AeVmUNw",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hohe Promenade 3",
+        "postalCode": "7050"
+      },
+      "geo": {
+        "lat": 46.7786923,
+        "lng": 9.6756717
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "67216c76260f281e5aa8f389e1a13fd3013f8aa7609336927df0040fe161df0e"
+    },
+    {
+      "id": "guidle:A9EwPUh",
+      "title": "Dio benedica l'America. Il ruolo della religione nella politica USA",
+      "titleByLocale": {
+        "it": "Dio benedica l'America. Il ruolo della religione nella politica USA",
+        "en": "God Bless America: The Role of Religion in U.S. Politics",
+        "de": "Gott segne Amerika. Die Rolle der Religion in der US-Politik",
+        "fr": "Que Dieu bénisse l'Amérique. Le rôle de la religion dans la politique américaine"
+      },
+      "startDate": "2027-01-26",
+      "endDate": "2027-01-26",
+      "startTime": "20:00",
+      "category": "Altra offerta religione",
+      "venue": "Aula riformata Poschiavo",
+      "comune": "Poschiavo",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/eventi/corpo-mente/poschiavo/dio-benedica-lamerica-il-ruolo-della-religione-nella-politica-usa_A9EwPUh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Via da Mezz 31",
+        "postalCode": "7742"
+      },
+      "geo": {
+        "lat": 46.3273726,
+        "lng": 10.0582342
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "eca10c453c5906b86a6e45e27a8da0551c2b8f13293ca8ecaf6528326f05e657"
+    },
+    {
+      "id": "guidle:Atybuy4",
+      "title": "Ökumenischer Silvester-Gottesdienst",
+      "titleByLocale": {
+        "it": "Ökumenischer Silvester-Gottesdienst",
+        "en": "Ecumenical New Year's Eve Service",
+        "de": "⑤kumenischer Silvester-Gottesdienst",
+        "fr": "Office œcuménique du réveillon du Nouvel An"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startTime": "17:00",
+      "category": "Servizio festivo ecumenico",
+      "venue": "Reformierte Dorfkirche",
+      "comune": "Spreitenbach",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/spreitenbach/oekumenischer-silvester-gottesdienst_Atybuy4",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8957"
+      },
+      "geo": {
+        "lat": 47.41412,
+        "lng": 8.366219
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ef933bc4ed13d1e05063d5cc861e39874498f9d2c883d463bf4d685c2b387a1a"
+    },
+    {
+      "id": "guidle:AUyYvJX",
+      "title": "Neujahrs-Festgottesdienst",
+      "titleByLocale": {
+        "it": "Neujahrs-Festgottesdienst",
+        "en": "New Year's Festive Service",
+        "de": "Neujahrsgottesdienst",
+        "fr": "Messe solennelle du Nouvel An"
+      },
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche Spreitenbach",
+      "comune": "Spreitenbach",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/spreitenbach/neujahrs-festgottesdienst_AUyYvJX",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchstrasse 20",
+        "postalCode": "8957"
+      },
+      "geo": {
+        "lat": 47.4166496,
+        "lng": 8.3663712
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Abbé Zacharie Wasuka"
+      },
+      "sourceDescriptionHash": "a81b082aa5a6470e2e96e84d1470e0898eb864546abaa40a2966358d964880a7"
+    },
+    {
+      "id": "guidle:AdG79nK",
+      "title": "Gottesdienst zum Zweiten Advent",
+      "titleByLocale": {
+        "it": "Gottesdienst zum Zweiten Advent",
+        "en": "Worship Service for the Second Sunday of Advent",
+        "de": "Gottesdienst am zweiten Adventssonntag",
+        "fr": "Office religieux du deuxième dimanche de l'Avent"
+      },
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche St. Antönien",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/st-antoenien/gottesdienst-zum-zweiten-advent_AdG79nK",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "St. Antönierstrasse 28",
+        "postalCode": "7246"
+      },
+      "geo": {
+        "lat": 46.9179402,
+        "lng": 9.7612541
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b5ea7c0e4054e223693c3da0aafd90f30e6608c6a5da4eaf2a736d2c604f95a4"
+    },
+    {
+      "id": "guidle:A8MmYJH",
+      "title": "Gottesdienst zum Zweiten Advent",
+      "titleByLocale": {
+        "it": "Gottesdienst zum Zweiten Advent",
+        "en": "Worship Service for the Second Sunday of Advent",
+        "de": "Gottesdienst am zweiten Adventssonntag",
+        "fr": "Office religieux du deuxième dimanche de l'Avent"
+      },
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche Luzein",
+      "comune": "Luzein",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/luzein/gottesdienst-zum-zweiten-advent_A8MmYJH",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Cresta",
+        "postalCode": "7242"
+      },
+      "geo": {
+        "lat": 46.9194555,
+        "lng": 9.7671559
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b5ea7c0e4054e223693c3da0aafd90f30e6608c6a5da4eaf2a736d2c604f95a4"
+    },
+    {
+      "id": "guidle:AYr43Sa",
+      "title": "Silenzi-Gottesdienst",
+      "titleByLocale": {
+        "it": "Silenzi-Gottesdienst",
+        "en": "Silent Worship Service",
+        "de": "Stille-Gottesdienst",
+        "fr": "Célébration liturgique silencieuse"
+      },
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "startTime": "19:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Ev.-ref. Kirche Tamins",
+      "comune": "Tamins",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/tamins/silenzi-gottesdienst_AYr43Sa",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchweg",
+        "postalCode": "7015"
+      },
+      "geo": {
+        "lat": 46.8295917,
+        "lng": 9.4075889
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "47cd99d7fee3236b7613dc303b9167f7b30ace3b5f91cbe635c4984b28c4db30"
+    },
+    {
+      "id": "guidle:AiHbqgb",
+      "title": "Taizé Singen",
+      "titleByLocale": {
+        "it": "Taizé Singen",
+        "en": "Taize Singen",
+        "de": "Taize Singen",
+        "fr": "Taizé Chante"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "startTime": "19:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Ev.-ref. Kirche Tamins",
+      "comune": "Tamins",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/tamins/taize-singen_AiHbqgb",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchweg",
+        "postalCode": "7015"
+      },
+      "geo": {
+        "lat": 46.8295917,
+        "lng": 9.4075889
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4a250b2d605af17866eff2fc6d83bbf65ba86110c81b98c15b5ab8dedbe171f5"
+    },
+    {
+      "id": "guidle:AyDP1CC",
+      "title": "SING-Advent mit Märchen zum 4. Advent",
+      "titleByLocale": {
+        "it": "SING-Advent mit Märchen zum 4. Advent",
+        "en": "SING-Advent with Fairy Tales for the 4th Sunday of Advent",
+        "de": "SING-Advent mit Dienstag am 4. Advent",
+        "fr": "SING-Advent avec des contes pour le 4e dimanche de l'Avent"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "startTime": "17:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Ev.-ref. Kirche Tamins",
+      "comune": "Tamins",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/tamins/sing-advent-mit-maerchen-zum-4-advent_AyDP1CC",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchweg",
+        "postalCode": "7015"
+      },
+      "geo": {
+        "lat": 46.8295917,
+        "lng": 9.4075889
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6e0c7a6393dba61900a1f30db307263571e8a340debe397e20a32182c13449a2"
+    },
+    {
+      "id": "guidle:AZbyqFJ",
+      "title": "Weihnachtsfeier für die ganze Familie",
+      "titleByLocale": {
+        "it": "Weihnachtsfeier für die ganze Familie",
+        "en": "Christmas Party for the Whole Family",
+        "de": "Franzoseihnachtfeier f Franzos die ganze Familie",
+        "fr": "Fête de Noël pour toute la famille"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "16:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Ev.-ref. Kirche Tamins",
+      "comune": "Tamins",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/tamins/weihnachtsfeier-fuer-die-ganze-familie_AZbyqFJ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchweg",
+        "postalCode": "7015"
+      },
+      "geo": {
+        "lat": 46.8295917,
+        "lng": 9.4075889
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1c177fb046658b896cc757c622eb783381174ef2cb56e5c9e34acc62edd0243b"
+    },
+    {
+      "id": "guidle:ACTCTpV",
+      "title": "Gottesdienst zum Weihnachtsfest mit Abendmahl",
+      "titleByLocale": {
+        "it": "Gottesdienst zum Weihnachtsfest mit Abendmahl",
+        "en": "Christmas Service with Holy Communion",
+        "de": "Weihnachtsgottesdienst mit Abendmahl",
+        "fr": "Célébration de Noël avec la Cène"
+      },
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Ev.-ref. Kirche Tamins",
+      "comune": "Tamins",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/tamins/gottesdienst-zum-weihnachtsfest-mit-abendmahl_ACTCTpV",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchweg",
+        "postalCode": "7015"
+      },
+      "geo": {
+        "lat": 46.8295917,
+        "lng": 9.4075889
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "AbendmahlPfarrer Stefan Schori"
+        },
+        {
+          "name": "Abendmahl Pfarrer Stefan Schori"
+        }
+      ],
+      "sourceDescriptionHash": "ac6324d0aebb6896e6a7b9d8b97ed3e523cf9e2290049e710eceb83b4688cde9"
+    },
+    {
+      "id": "guidle:AjKtU1F",
+      "title": "Gesundes Hirn, starkes Leben: Gesundheit beginnt im Kopf",
+      "titleByLocale": {
+        "it": "Gesundes Hirn, starkes Leben: Gesundheit beginnt im Kopf",
+        "en": "Gesundes Hirn, starkes Leben: Gesundheit beginnt im Kopf",
+        "de": "Gesundes Hirn, starkes Leben: Gesundheit beginnt im Kopf",
+        "fr": "Gesundes Hirn, starkes Leben: Gesundheit beginnt im Kopf"
+      },
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-14",
+      "startTime": "18:30",
+      "category": "Nutrizione / Godimento",
+      "venue": "INFORAMA Berner Oberland",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/hondrich/gesundes-hirn-starkes-leben-gesundheit-beginnt-im-kopf_AjKtU1F",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Hofstatt",
+        "postalCode": "3702"
+      },
+      "geo": {
+        "lat": 46.6738604,
+        "lng": 7.680837
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "68aadb7f26374974cd0c74251ae543aa7b61e4df1daa77ea11259d098ceff899"
+    },
+    {
+      "id": "guidle:ANTcMFm",
+      "title": "L’herbier de Jean-Jacques Rousseau",
+      "titleByLocale": {
+        "it": "L’herbier de Jean-Jacques Rousseau",
+        "en": "L’herbier de Jean-Jacques Rousseau",
+        "de": "L’herbier de Jean-Jacques Rousseau",
+        "fr": "L’herbier de Jean-Jacques Rousseau"
+      },
+      "startDate": "2027-01-27",
+      "endDate": "2027-01-27",
+      "startTime": "14:00",
+      "category": "Filosofia",
+      "venue": "Conservatoire et Jardin Botaniques",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/evenements/corps-esprit/chambesy/lherbier-de-jean-jacques-rousseau_ANTcMFm",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Chemin de l'Impératrice 1",
+        "postalCode": "1292"
+      },
+      "geo": {
+        "lat": 46.2275694,
+        "lng": 6.1468444
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d002183f8a356f529c03f855a6ca4be443cf2d244776bd9c0e9c7a6ab13f5323"
+    },
+    {
+      "id": "guidle:AAqv3bP",
+      "title": "L’herbier de Jean-Jacques Rousseau",
+      "titleByLocale": {
+        "it": "L’herbier de Jean-Jacques Rousseau",
+        "en": "L’herbier de Jean-Jacques Rousseau",
+        "de": "L’herbier de Jean-Jacques Rousseau",
+        "fr": "L’herbier de Jean-Jacques Rousseau"
+      },
+      "startDate": "2027-01-24",
+      "endDate": "2027-01-24",
+      "startTime": "15:30",
+      "category": "Filosofia",
+      "venue": "Conservatoire et Jardin Botaniques",
+      "canton": "GE",
+      "url": "https://www.guidle.com/it/evenements/corps-esprit/chambesy/lherbier-de-jean-jacques-rousseau_AAqv3bP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Chemin de l'Impératrice 1",
+        "postalCode": "1292"
+      },
+      "geo": {
+        "lat": 46.2275694,
+        "lng": 6.1468444
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d002183f8a356f529c03f855a6ca4be443cf2d244776bd9c0e9c7a6ab13f5323"
+    },
+    {
+      "id": "guidle:ALRPkpH",
+      "title": "PhiloThiK – Geld",
+      "titleByLocale": {
+        "it": "PhiloThiK – Geld",
+        "en": "PhiloThiK – Geld",
+        "de": "PhiloThiK – Geld",
+        "fr": "PhiloThiK – Geld"
+      },
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "startTime": "11:00",
+      "category": "Filosofia",
+      "venue": "ThiK Theater im Kornhaus",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/baden/philothik-geld_ALRPkpH",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kronengasse 10",
+        "postalCode": "5400"
+      },
+      "geo": {
+        "lat": 47.4730168,
+        "lng": 8.3099729
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "David Gallusser"
+        },
+        {
+          "name": "Ökonomen"
+        },
+        {
+          "name": "Lohnexperte"
+        }
+      ],
+      "sourceDescriptionHash": "5757e947976e9f9894feda1bd8981f44c2350bdb0d65e774a19bb9e4daaff4d2"
+    },
+    {
+      "id": "guidle:AZ8S7ps",
+      "title": "PhiloThiK – Geld",
+      "titleByLocale": {
+        "it": "PhiloThiK – Geld",
+        "en": "PhiloThiK – Geld",
+        "de": "PhiloThiK – Geld",
+        "fr": "PhiloThiK – Geld"
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "startTime": "11:00",
+      "category": "Filosofia",
+      "venue": "ThiK Theater im Kornhaus",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/baden/philothik-geld_AZ8S7ps",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kronengasse 10",
+        "postalCode": "5400"
+      },
+      "geo": {
+        "lat": 47.4730168,
+        "lng": 8.3099729
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Ökonomin Mascha Madörin"
+      },
+      "sourceDescriptionHash": "93b1c9f6b96199aa93d9aae9d15a198cccba32dd2b52cd1c6e6cd8a01b98d868"
+    },
+    {
+      "id": "guidle:AVgmbAJ",
+      "title": "Selbstverteidigungskurs für Frauen",
+      "titleByLocale": {
+        "it": "Selbstverteidigungskurs für Frauen",
+        "en": "Selbstverteidigungskurs für Frauen",
+        "de": "Selbstverteidigungskurs für Frauen",
+        "fr": "Selbstverteidigungskurs für Frauen"
+      },
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "startTime": "10:00",
+      "category": "Autodifesa",
+      "comune": "Uster",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/eventi/corpo-mente/uster/selbstverteidigungskurs-fuer-frauen_AVgmbAJ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 198,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.3551972,
+        "lng": 8.7094895
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5db99e7b6e0a032fd0c47863f0680e125ba0ed2c69f12acb2e3cee47bb0c77d6"
+    },
+    {
+      "id": "guidle:AtrDFFF",
+      "title": "Gottesdienst in der Kirche von St. Chrischona",
+      "titleByLocale": {
+        "it": "Gottesdienst in der Kirche von St. Chrischona",
+        "en": "Gottesdienst in der Kirche von St. Chrischona",
+        "de": "Gottesdienst in der Kirche von St. Chrischona",
+        "fr": "Gottesdienst in der Kirche von St. Chrischona"
+      },
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "startTime": "10:00",
+      "category": "Altro servizio",
+      "venue": "Kirche St. Chrischona",
+      "comune": "Bettingen",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/bettingen/gottesdienst-in-der-kirche-von-st-chrischona_AtrDFFF",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "4126"
+      },
+      "geo": {
+        "lat": 47.569137,
+        "lng": 7.669836
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e66630578ae3bcad332cf6361e13c3ddd712d0950ab273fac37b3b9f17f1f4c7"
+    },
+    {
+      "id": "guidle:A73ZcVn",
+      "title": "Advents-Pilgerweg zur Kirche St. Chrischona",
+      "titleByLocale": {
+        "it": "Advents-Pilgerweg zur Kirche St. Chrischona",
+        "en": "Advents-Pilgerweg zur Kirche St. Chrischona",
+        "de": "Advents-Pilgerweg zur Kirche St. Chrischona",
+        "fr": "Advents-Pilgerweg zur Kirche St. Chrischona"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "startTime": "09:00",
+      "category": "Altro servizio",
+      "venue": "Kirche St. Chrischona",
+      "comune": "Bettingen",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/bettingen/advents-pilgerweg-zur-kirche-st-chrischona_A73ZcVn",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "4126"
+      },
+      "geo": {
+        "lat": 47.569137,
+        "lng": 7.669836
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Diakonissen-Mutterhaus St"
+      },
+      "sourceDescriptionHash": "33ca375edec5f0ce39b319a4b90deb82237b492556fb0c25f7db87679966b027"
+    },
+    {
+      "id": "guidle:AUHCiic",
+      "title": "GRIEF CIRCLE ZÜRICH – COMMUNITY GRIEF SUPPORT, SHARING & CONNECTION",
+      "titleByLocale": {
+        "it": "GRIEF CIRCLE ZÜRICH – COMMUNITY GRIEF SUPPORT, SHARING & CONNECTION",
+        "en": "GRIEF CIRCLE ZÜRICH – COMMUNITY GRIEF SUPPORT, SHARING & CONNECTION",
+        "de": "GRIEF CIRCLE ZÜRICH – COMMUNITY GRIEF SUPPORT, SHARING & CONNECTION",
+        "fr": "GRIEF CIRCLE ZÜRICH – COMMUNITY GRIEF SUPPORT, SHARING & CONNECTION"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "startTime": "15:00",
+      "category": "Salute / Medicina",
+      "venue": "Ring at A.Kapros., Zelgenstrasse 12, 8810, Horgen",
+      "comune": "Horgen",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/events/body-mind/horgen/grief-circle-zuerich-community-grief-support-sharing-und-connection_AUHCiic",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-11-30T14:47:43+01:00",
+        "url": "https://eventfrog.ch/en/p/health-spirituality/spirituality-meditation/grief-circle-zuerich-community-grief-support-connection-horgen-7533164742690487066.html",
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "guidle",
+        "priceField": "booking-page"
+      },
+      "address": {
+        "postalCode": "8810"
+      },
+      "geo": {
+        "lat": 47.2536331,
+        "lng": 8.606302
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e52e9970ea8468777b5d7dd8a3fd7204530a413799964c9745384b94bfe1645e"
+    },
+    {
+      "id": "guidle:AgYU9FP",
+      "title": "The Power of Breath & Meditation with Punnu Wasu",
+      "titleByLocale": {
+        "it": "The Power of Breath & Meditation with Punnu Wasu",
+        "en": "The Power of Breath & Meditation with Punnu Wasu",
+        "de": "The Power of Breath & Meditation with Punnu Wasu",
+        "fr": "The Power of Breath & Meditation with Punnu Wasu"
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "startTime": "14:00",
+      "category": "Contemplazione / Meditazione",
+      "venue": "Downdog Yoga",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/events/body-mind/zurich/the-power-of-breath-und-meditation-with-punnu-wasu_AgYU9FP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 120,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "St. Jakobstrasse 39",
+        "postalCode": "8004"
+      },
+      "geo": {
+        "lat": 47.3748916,
+        "lng": 8.5292554
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Punnu Wasu"
+      },
+      "sourceDescriptionHash": "2169c53976ebfb1fd6856509f5f9a669894d5e2a16b446141f96a587025e4a3f"
+    },
+    {
+      "id": "guidle:A3dDYSv",
+      "title": "Infoabend zum Thema Hypnose",
+      "titleByLocale": {
+        "it": "Infoabend zum Thema Hypnose",
+        "en": "Infoabend zum Thema Hypnose",
+        "de": "Infoabend zum Thema Hypnose",
+        "fr": "Infoabend zum Thema Hypnose"
+      },
+      "startDate": "2027-01-08",
+      "endDate": "2027-11-05",
+      "startTime": "18:30",
+      "category": "Salute / Medicina",
+      "venue": "Hypnosetherapie Risto Gemperle",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/oey/infoabend-zum-thema-hypnose_A3dDYSv",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Haltenfure 6",
+        "postalCode": "3753"
+      },
+      "geo": {
+        "lat": 46.65667591184424,
+        "lng": 7.578448815869154
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "adb859b69f1a82924126c8980d3130921ef8b7c5237dfad1148f6bd06d22bbb7"
+    },
+    {
+      "id": "guidle:Ab1Qkt7",
+      "title": "Abend Meditation Samedan",
+      "titleByLocale": {
+        "it": "Abend Meditation Samedan",
+        "en": "Evening Meditation Samedan",
+        "de": "Abend Meditation Samedan",
+        "fr": "Abend Meditation Samedan"
+      },
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-09",
+      "startTime": "19:30",
+      "category": "Contemplazione / Meditazione",
+      "venue": "Gemeindehaus Samedan",
+      "comune": "Samedan",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/events/body-mind/samedan/evening-meditation-samedan_Ab1Qkt7",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Plazzet 4",
+        "postalCode": "7503"
+      },
+      "geo": {
+        "lat": 46.5343676,
+        "lng": 9.871119
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c0873387515a8a323a9995f05f7683e2b272e2722c9a7ec0426e63036650a1ae"
+    },
+    {
+      "id": "guidle:AaEZEug",
+      "title": "Rumi Sound Healing",
+      "titleByLocale": {
+        "it": "Rumi Sound Healing",
+        "en": "Rumi Sound Healing",
+        "de": "Rumi Sound Healing",
+        "fr": "Rumi Sound Healing"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "startTime": "19:00",
+      "category": "Salute / Medicina",
+      "venue": "Schloss Glarisegg",
+      "comune": "Steckborn",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/steckborn/rumi-sound-healing_AaEZEug",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-11-24T12:33:49+01:00",
+        "url": "https://eventfrog.ch/de/p/konzerte/weitere-musikrichtungen/rumi-sound-healing-mit-shakya-steckborn-7530953702087116401.html",
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "booking-page"
+      },
+      "address": {
+        "street": "Schloss Glarisegg 1",
+        "postalCode": "8266"
+      },
+      "geo": {
+        "lat": 47.6547153,
+        "lng": 8.9569642
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3233aad0703730197e045c0c07f3f9128d8330f48a72ad105686799abffd116c"
+    },
+    {
+      "id": "guidle:A43ucrN",
+      "title": "Frauenkreis",
+      "titleByLocale": {
+        "it": "Frauenkreis",
+        "en": "Frauenkreis",
+        "de": "Frauenkreis",
+        "fr": "Frauenkreis"
+      },
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "startTime": "19:00",
+      "category": "Altra indicazione spirituale",
+      "venue": "Herzraum",
+      "comune": "Bülach",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/museen/kinder/kurse/buelach/frauenkreis_A43ucrN",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 120,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Marktgasse 34",
+        "postalCode": "8180"
+      },
+      "geo": {
+        "lat": 47.516697,
+        "lng": 8.54122
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d4d6e798dcd0bdc32026aab5798b61699f6747f081b586659e249a235dc7d0c3"
+    },
+    {
+      "id": "guidle:AEg9Gi6",
+      "title": "Gottesdienst",
+      "titleByLocale": {
+        "it": "Gottesdienst",
+        "en": "Gottesdienst",
+        "de": "Gottesdienst",
+        "fr": "Gottesdienst"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Kirche Fideris",
+      "comune": "Fideris",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/fideris/gottesdienst_AEg9Gi6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Röza",
+        "postalCode": "7235"
+      },
+      "geo": {
+        "lat": 46.9147056,
+        "lng": 9.737302
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "228502d2235350b67380c3bd2f61b2be15e1eab8814a73d4b8f396f6d7ade2ab"
+    },
+    {
+      "id": "guidle:Ajn6JXV",
+      "title": "Neujahrskonzert mit Lesung und Besinnung",
+      "titleByLocale": {
+        "it": "Neujahrskonzert mit Lesung und Besinnung",
+        "en": "Neujahrskonzert mit Lesung und Besinnung",
+        "de": "Neujahrskonzert mit Lesung und Besinnung",
+        "fr": "Neujahrskonzert mit Lesung und Besinnung"
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "startTime": "17:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche Jenaz",
+      "comune": "Jenaz",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/jenaz/neujahrskonzert-mit-lesung-und-besinnung_Ajn6JXV",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Gareia",
+        "postalCode": "7233"
+      },
+      "geo": {
+        "lat": 46.923973,
+        "lng": 9.7225156
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Pfr"
+      },
+      "sourceDescriptionHash": "84aaa0327203803cdf3ab9ff6f7b5a56448257f74477f726103366b8a24af1f8"
+    },
+    {
+      "id": "guidle:ANtjbpb",
+      "title": "Gottesdienst",
+      "titleByLocale": {
+        "it": "Gottesdienst",
+        "en": "Gottesdienst",
+        "de": "Gottesdienst",
+        "fr": "Gottesdienst"
+      },
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche Jenaz",
+      "comune": "Jenaz",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/jenaz/gottesdienst_ANtjbpb",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Gareia",
+        "postalCode": "7233"
+      },
+      "geo": {
+        "lat": 46.923973,
+        "lng": 9.7225156
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "296b9f4da9bef323b90b924c6a00e7cb1a28bdfaf1dbf2fabe90e1cf7fd96921"
+    },
+    {
+      "id": "guidle:A9VmjYk",
+      "title": "Gottesdienst",
+      "titleByLocale": {
+        "it": "Gottesdienst",
+        "en": "Gottesdienst",
+        "de": "Gottesdienst",
+        "fr": "Gottesdienst"
+      },
+      "startDate": "2027-01-24",
+      "endDate": "2027-01-24",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche Jenaz",
+      "comune": "Jenaz",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/jenaz/gottesdienst_A9VmjYk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Gareia",
+        "postalCode": "7233"
+      },
+      "geo": {
+        "lat": 46.923973,
+        "lng": 9.7225156
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Pfr"
+      },
+      "sourceDescriptionHash": "2c8bb154953cbb270a473ca3a85eb1aa285a2b1fc340c223375015cd32003043"
+    },
+    {
+      "id": "guidle:AEpr35K",
+      "title": "Gottesdienst",
+      "titleByLocale": {
+        "it": "Gottesdienst",
+        "en": "Gottesdienst",
+        "de": "Gottesdienst",
+        "fr": "Gottesdienst"
+      },
+      "startDate": "2027-01-31",
+      "endDate": "2027-01-31",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche Jenaz",
+      "comune": "Jenaz",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/jenaz/gottesdienst_AEpr35K",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Gareia",
+        "postalCode": "7233"
+      },
+      "geo": {
+        "lat": 46.923973,
+        "lng": 9.7225156
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Pfr"
+      },
+      "sourceDescriptionHash": "84aaa0327203803cdf3ab9ff6f7b5a56448257f74477f726103366b8a24af1f8"
+    },
+    {
+      "id": "guidle:ASHJMgs",
+      "title": "Klangreise mit Meditation im Safiental",
+      "titleByLocale": {
+        "it": "Klangreise mit Meditation im Safiental",
+        "en": "Klangreise mit Meditation im Safiental",
+        "de": "Klangreise mit Meditation im Safiental",
+        "fr": "Klangreise mit Meditation im Safiental"
+      },
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
+      "startTime": "19:00",
+      "category": "Contemplazione / Meditazione",
+      "venue": "Ananda Healing - Yoga Studio",
+      "comune": "Safiental",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/safien-platz/klangreise-mit-meditation-im-safiental_ASHJMgs",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 50,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rainmatte 1",
+        "postalCode": "7107"
+      },
+      "geo": {
+        "lat": 46.7116806,
+        "lng": 9.3283058
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "71d0dc616f44e32c7bfdc22ddb26cf2dec87e6379d2da05caed65c7c61115a9b"
+    },
+    {
+      "id": "guidle:AvPS6TC",
+      "title": "Kellergespräch",
+      "titleByLocale": {
+        "it": "Kellergespräch",
+        "en": "Kellergespräch",
+        "de": "Kellergespräch",
+        "fr": "Kellergespräch"
+      },
+      "startDate": "2027-01-21",
+      "endDate": "2027-05-13",
+      "startTime": "20:00",
+      "category": "Fede evangelica riformata",
+      "venue": "Evang.-ref. Pfarrhaus",
+      "comune": "Jenaz",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/jenaz/kellergespraech_AvPS6TC",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Brüel 1",
+        "postalCode": "7233"
+      },
+      "geo": {
+        "lat": 46.9277304,
+        "lng": 9.7169088
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "3d08ddf7043bc39059cfdc76460811ab24201171b63235194b6334619b0b941a"
+    },
+    {
+      "id": "guidle:A7EJGLW",
+      "title": "Café Med",
+      "titleByLocale": {
+        "it": "Café Med",
+        "en": "Café Med",
+        "de": "Café Med",
+        "fr": "Café Med"
+      },
+      "startDate": "2027-01-12",
+      "endDate": "2027-03-09",
+      "startTime": "14:00",
+      "category": "Salute / Medicina",
+      "venue": "cheesmeyer",
+      "comune": "Sissach",
+      "canton": "BL",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/sissach/cafe-med_A7EJGLW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hauptstrasse 55",
+        "postalCode": "4450"
+      },
+      "geo": {
+        "lat": 47.4635872,
+        "lng": 7.8125001
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "c72af0723322940b95cdfca29eabcc4f30753b152ec1a6b6378d275d4b1279e2"
+    },
+    {
+      "id": "guidle:AQ6XXdb",
+      "title": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam",
+      "titleByLocale": {
+        "it": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam",
+        "en": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam",
+        "de": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam",
+        "fr": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam"
+      },
+      "startDate": "2027-01-17",
+      "endDate": "2027-11-28",
+      "startTime": "08:45",
+      "category": "Bellezza",
+      "venue": "Fraubünden",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/versam/workshop-green-beauty-naturkosmetik-selbst-gemacht-in-versam_AQ6XXdb",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 215,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Cresta 10",
+        "postalCode": "7104"
+      },
+      "geo": {
+        "lat": 46.7955582,
+        "lng": 9.3333547
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "28b7c82cf31f661ffa6b2a8fd4c339679b8558a6f25090b1ee191e8f1590b933"
+    },
+    {
+      "id": "guidle:AFntS6q",
+      "title": "Philosophie im Gespräch",
+      "titleByLocale": {
+        "it": "Philosophie im Gespräch",
+        "en": "Philosophie im Gespräch",
+        "de": "Philosophie im Gespräch",
+        "fr": "Philosophie im Gespräch"
+      },
+      "startDate": "2027-01-19",
+      "endDate": "2027-01-19",
+      "startTime": "19:00",
+      "category": "Domande di società",
+      "venue": "cheesmeyer",
+      "comune": "Sissach",
+      "canton": "BL",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/sissach/philosophie-im-gespraech_AFntS6q",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hauptstrasse 55",
+        "postalCode": "4450"
+      },
+      "geo": {
+        "lat": 47.4635872,
+        "lng": 7.8125001
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "529081fa0f4365f27906d2179dd1e33c0fa044000fe1953221e93dcd581738a0"
+    },
+    {
+      "id": "guidle:AQqRAAr",
+      "title": "Cult divin a Martina",
+      "titleByLocale": {
+        "it": "Cult divin a Martina",
+        "en": "Cult divin a Martina",
+        "de": "Cult divin a Martina",
+        "fr": "Cult divin a Martina"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startTime": "17:00",
+      "category": "Servizio festivo evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/martina/cult-divin-a-martina_AQqRAAr",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.8846477,
+        "lng": 10.4641025
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3e7a1b3e9101001ff10ef5323a4c8cdd91dbff7b2deb4782687ec37b2c67202a"
+    },
+    {
+      "id": "guidle:AU6WkX2",
+      "title": "Cult divin a Ramosch",
+      "titleByLocale": {
+        "it": "Cult divin a Ramosch",
+        "en": "Cult divin a Ramosch",
+        "de": "Cult divin a Ramosch",
+        "fr": "Cult divin a Ramosch"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "19:00",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/ramosch/cult-divin-a-ramosch_AU6WkX2",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.8320253,
+        "lng": 10.3789087
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "77f4b86b6b2bbc68b074a4e8a4ffba742f3927cc74b5bd4a55c9387664314d3d"
+    },
+    {
+      "id": "guidle:A1Pt7T9",
+      "title": "Cult divin a Ramosch",
+      "titleByLocale": {
+        "it": "Cult divin a Ramosch",
+        "en": "Cult divin a Ramosch",
+        "de": "Cult divin a Ramosch",
+        "fr": "Cult divin a Ramosch"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "startTime": "09:30",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/ramosch/cult-divin-a-ramosch_A1Pt7T9",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.8320253,
+        "lng": 10.3789087
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a7ba4c7cbf055cd048f1cf69e448ec88049e7a64492649b3f151e0afbcc0b2d7"
+    },
+    {
+      "id": "guidle:AZBQUPR",
+      "title": "Cult divin a Strada",
+      "titleByLocale": {
+        "it": "Cult divin a Strada",
+        "en": "Cult divin a Strada",
+        "de": "Cult divin a Strada",
+        "fr": "Cult divin a Strada"
+      },
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "startTime": "11:00",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/strada/cult-divin-a-strada_AZBQUPR",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.8592352,
+        "lng": 10.4424158
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d4af4cb473d39c4621ddfcebac5c3b5e4d41a55043599eddfb4006d6175d16c9"
+    },
+    {
+      "id": "guidle:A6jmsEf",
+      "title": "Cult divin a Tschlin",
+      "titleByLocale": {
+        "it": "Cult divin a Tschlin",
+        "en": "Cult divin a Tschlin",
+        "de": "Cult divin a Tschlin",
+        "fr": "Cult divin a Tschlin"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startTime": "21:00",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/tschlin/cult-divin-a-tschlin_A6jmsEf",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.869658,
+        "lng": 10.425245
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5f72c9793dfe3c3260e126f7aec02d07cf0fecb3637ef6df0ed3d72459a84a26"
+    },
+    {
+      "id": "guidle:AtWnDqa",
+      "title": "Cult divin a Tschlin",
+      "titleByLocale": {
+        "it": "Cult divin a Tschlin",
+        "en": "Cult divin a Tschlin",
+        "de": "Cult divin a Tschlin",
+        "fr": "Cult divin a Tschlin"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "21:00",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/tschlin/cult-divin-a-tschlin_AtWnDqa",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.869658,
+        "lng": 10.425245
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8c719ea387d6bc7ef340acb3d1e27a341a7ccb5349d629ebada7f6fcc340af14"
+    },
+    {
+      "id": "guidle:A7kqFcc",
+      "title": "Cult divin a Tschlin",
+      "titleByLocale": {
+        "it": "Cult divin a Tschlin",
+        "en": "Cult divin a Tschlin",
+        "de": "Cult divin a Tschlin",
+        "fr": "Cult divin a Tschlin"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "startTime": "11:00",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/tschlin/cult-divin-a-tschlin_A7kqFcc",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.869658,
+        "lng": 10.425245
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a7ba4c7cbf055cd048f1cf69e448ec88049e7a64492649b3f151e0afbcc0b2d7"
+    },
+    {
+      "id": "guidle:As8YHM2",
+      "title": "Cult divin a Vnà",
+      "titleByLocale": {
+        "it": "Cult divin a Vnà",
+        "en": "Cult divin a Vnà",
+        "de": "Cult divin a Vnà",
+        "fr": "Cult divin a Vnà"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startTime": "19:00",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/vna/cult-divin-a-vna_As8YHM2",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.84300184736098,
+        "lng": 10.363477257776243
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a18da1470a6883fd75746dd3e7f943f9f35a4fe5ebf13f892f890e17742a1a10"
+    },
+    {
+      "id": "guidle:AX6AL4N",
+      "title": "Cult divin cun Soncha tschaina a Tschlin",
+      "titleByLocale": {
+        "it": "Cult divin cun Soncha tschaina a Tschlin",
+        "en": "Cult divin cun Soncha tschaina a Tschlin",
+        "de": "Cult divin cun Soncha tschaina a Tschlin",
+        "fr": "Cult divin cun Soncha tschaina a Tschlin"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "startTime": "11:00",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/tschlin/cult-divin-cun-soncha-tschaina-a-tschlin_AX6AL4N",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.87272496309676,
+        "lng": 10.426243528172305
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "26f6e560070a72513a48e8048622544e7cc900e92ae9fdb024750e88cbb0413c"
+    },
+    {
+      "id": "guidle:A1mWMu9",
+      "title": "Cult divin cun Soncha tschaina a Vnà",
+      "titleByLocale": {
+        "it": "Cult divin cun Soncha tschaina a Vnà",
+        "en": "Cult divin cun Soncha tschaina a Vnà",
+        "de": "Cult divin cun Soncha tschaina a Vnà",
+        "fr": "Cult divin cun Soncha tschaina a Vnà"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "startTime": "09:30",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/vna/cult-divin-cun-soncha-tschaina-a-vna_A1mWMu9",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.84300184736098,
+        "lng": 10.363477257776243
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "26f6e560070a72513a48e8048622544e7cc900e92ae9fdb024750e88cbb0413c"
+    },
+    {
+      "id": "guidle:AB77eJZ",
+      "title": "Reformierter Gottesdienst mit Abendmahl",
+      "titleByLocale": {
+        "it": "Reformierter Gottesdienst mit Abendmahl",
+        "en": "Reformierter Gottesdienst mit Abendmahl",
+        "de": "Reformierter Gottesdienst mit Abendmahl",
+        "fr": "Reformierter Gottesdienst mit Abendmahl"
+      },
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "startTime": "17:00",
+      "category": "Servizio evangelico riformato",
+      "comune": "Samnaun",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/samnaun-dorf/reformierter-gottesdienst-mit-abendmahl_AB77eJZ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.9441965,
+        "lng": 10.3620993
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f2a86902e60cdefe3d1ca4a3736c0897969fccb5122dbe505d00191fda84882c"
+    },
+    {
+      "id": "guidle:Apgiss6",
+      "title": "Cult divin a Strada",
+      "titleByLocale": {
+        "it": "Cult divin a Strada",
+        "en": "Cult divin a Strada",
+        "de": "Cult divin a Strada",
+        "fr": "Cult divin a Strada"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "17:00",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/strada/cult-divin-a-strada_Apgiss6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.8592352,
+        "lng": 10.4424158
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "77f4b86b6b2bbc68b074a4e8a4ffba742f3927cc74b5bd4a55c9387664314d3d"
+    },
+    {
+      "id": "guidle:AP4Qup1",
+      "title": "Cult divin cun Soncha tschaina a Strada",
+      "titleByLocale": {
+        "it": "Cult divin cun Soncha tschaina a Strada",
+        "en": "Cult divin cun Soncha tschaina a Strada",
+        "de": "Cult divin cun Soncha tschaina a Strada",
+        "fr": "Cult divin cun Soncha tschaina a Strada"
+      },
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "startTime": "11:00",
+      "category": "Servizio evangelico riformato",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/strada/cult-divin-cun-soncha-tschaina-a-strada_AP4Qup1",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.8592352,
+        "lng": 10.4424158
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "21c359c556bf78fd47cccb4c16db4b9af56c83c7b58ec2b32819dc117e650f78"
+    },
+    {
+      "id": "guidle:AMhQ5vK",
+      "title": "Sound Healing – Klangreise",
+      "titleByLocale": {
+        "it": "Sound Healing – Klangreise",
+        "en": "Sound Healing – Klangreise",
+        "de": "Sound Healing – Klangreise",
+        "fr": "Thérapie par le son – Voyage sonore"
+      },
+      "startDate": "2026-12-10",
+      "endDate": "2027-04-01",
+      "startTime": "17:30",
+      "category": "Salute / Medicina",
+      "venue": "Casita Mountain Bliss",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/muenster-vs/sound-healing-klangreise_AMhQ5vK",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 55,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "3985"
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "6e20e8782f0d0f66ac197b23e7eafd605ec2e3fd7558a420c8b030e82f9bcf53"
+    },
+    {
+      "id": "guidle:AgQ8jGT",
+      "title": "Cult divin cun Soncha tschaina a Ramosch",
+      "titleByLocale": {
+        "it": "Cult divin cun Soncha tschaina a Ramosch",
+        "en": "Cult divin cun Soncha tschaina a Ramosch",
+        "de": "Cult divin cun Soncha tschaina a Ramosch",
+        "fr": "Cult divin cun Soncha tschaina a Ramosch"
+      },
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "startTime": "09:30",
+      "category": "Servizio evangelico riformato",
+      "venue": "Baselgia Sonch Flurin",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/ramosch/cult-divin-cun-soncha-tschaina-a-ramosch_AgQ8jGT",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Plaz 40",
+        "postalCode": "7556"
+      },
+      "geo": {
+        "lat": 46.83432,
+        "lng": 10.382366
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f95330be55fc6982bc77652a4cd7244228290a170ebcd396512f1b38788a969f"
+    },
+    {
+      "id": "guidle:AsCZ64T",
+      "title": "Osternacht - Fest der Auferstehung des Herrn",
+      "titleByLocale": {
+        "it": "Osternacht - Fest der Auferstehung des Herrn",
+        "en": "Osternacht - Fest der Auferstehung des Herrn",
+        "de": "Osternacht - Fest der Auferstehung des Herrn",
+        "fr": "Osternacht - Fest der Auferstehung des Herrn"
+      },
+      "startDate": "2027-03-27",
+      "endDate": "2027-03-27",
+      "startTime": "20:30",
+      "category": "Servizio festivo catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/osternachtfeier_AsCZ64T",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "performer": {
+        "name": "EiertütschenFoto: Ikone von Sonja Skrepek"
+      },
+      "sourceDescriptionHash": "b4a2c2a8d8967507dc3af54e694284124c237fff83e02dc50a4768b4394b99ba"
+    },
+    {
+      "id": "guidle:AUwYBbg",
+      "title": "Eucharistiefeier mit Kerzenweihe und Blasiussegen",
+      "titleByLocale": {
+        "it": "Eucharistiefeier mit Kerzenweihe und Blasiussegen",
+        "en": "Eucharistiefeier mit Kerzenweihe und Blasiussegen",
+        "de": "Eucharistiefeier mit Kerzenweihe und Blasiussegen",
+        "fr": "Eucharistiefeier mit Kerzenweihe und Blasiussegen"
+      },
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "startTime": "18:30",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/sonntagsgottesdienst-mit-kerzenweihe-und-blasiussegen_AUwYBbg",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Kerzenweihe"
+        },
+        {
+          "name": "Blasiussegen M"
+        }
+      ],
+      "sourceDescriptionHash": "cc054eede837c3e18b2bba12868db714cb05031bf73eb5c6fffd9af93c015255"
+    },
+    {
+      "id": "guidle:AmFyH4Z",
+      "title": "Wortgottesfeier mit Kerzenweihe & Blasiussegen",
+      "titleByLocale": {
+        "it": "Wortgottesfeier mit Kerzenweihe & Blasiussegen",
+        "en": "Wortgottesfeier mit Kerzenweihe & Blasiussegen",
+        "de": "Wortgottesfeier mit Kerzenweihe & Blasiussegen",
+        "fr": "Wortgottesfeier mit Kerzenweihe & Blasiussegen"
+      },
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-07",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/maerstetten/wortgottesfeier-mit-kerzenweihe-und-blasiussegen-in-maerstetten_AmFyH4Z",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Kerzenweihe"
+        },
+        {
+          "name": "Blasiussegen A"
+        }
+      ],
+      "sourceDescriptionHash": "3e88aebf7596c7516b053ae0e1fc503ef5357f7121ec76b1cd454e07af21f666"
+    },
+    {
+      "id": "guidle:An37qrN",
+      "title": "Dankgottesdienst der Erstkommunionkinder",
+      "titleByLocale": {
+        "it": "Dankgottesdienst der Erstkommunionkinder",
+        "en": "Dankgottesdienst der Erstkommunionkinder",
+        "de": "Dankgottesdienst der Erstkommunionkinder",
+        "fr": "Dankgottesdienst der Erstkommunionkinder"
+      },
+      "startDate": "2027-05-23",
+      "endDate": "2027-05-23",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/dankgottesdienst-der-erstkommunionkinder_An37qrN",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "85b4eee63a2d97941070a3c78d9ef9bdafda5c26881edf73b5c4c10a221d72e1"
+    },
+    {
+      "id": "guidle:AekXkxK",
+      "title": "Patrozinium - mit Kirchenchor Weinfelden",
+      "titleByLocale": {
+        "it": "Patrozinium - mit Kirchenchor Weinfelden",
+        "en": "Patrozinium - mit Kirchenchor Weinfelden",
+        "de": "Patrozinium - mit Kirchenchor Weinfelden",
+        "fr": "Patrozinium - mit Kirchenchor Weinfelden"
+      },
+      "startDate": "2027-06-20",
+      "endDate": "2027-06-20",
+      "startTime": "10:00",
+      "category": "Servizio festivo catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/patrozinium_AekXkxK",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Kirchenchor Weinfelden"
+      },
+      "sourceDescriptionHash": "a7b5bade49b01498463a0df47bf93ec3e584243a9cb03d17a679cea0e6843daa"
+    },
+    {
+      "id": "guidle:A4g9T9L",
+      "title": "Gottesdienst mit Aufnahme der neuen Ministrant*innen",
+      "titleByLocale": {
+        "it": "Gottesdienst mit Aufnahme der neuen Ministrant*innen",
+        "en": "Gottesdienst mit Aufnahme der neuen Ministrant*innen",
+        "de": "Gottesdienst mit Aufnahme der neuen Ministrant*innen",
+        "fr": "Gottesdienst mit Aufnahme der neuen Ministrant*innen"
+      },
+      "startDate": "2027-06-26",
+      "endDate": "2027-06-26",
+      "startTime": "16:45",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/gottesdienst-mit-aufnahme-der-neuen-ministrantinnen_A4g9T9L",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Jugendband"
+      },
+      "sourceDescriptionHash": "e991b2dd1a475fe13c55493ddce6393834441e9757171660d2837041ed697430"
+    },
+    {
+      "id": "guidle:ABpdDmp",
+      "title": "Versöhnungsfeier",
+      "titleByLocale": {
+        "it": "Versöhnungsfeier",
+        "en": "Versöhnungsfeier",
+        "de": "Versöhnungsfeier",
+        "fr": "Versöhnungsfeier"
+      },
+      "startDate": "2027-03-23",
+      "endDate": "2027-03-23",
+      "startTime": "19:00",
+      "category": "Devozione catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/versoehnungsfeier_ABpdDmp",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fc4065d14e1346c59746795e3aab1c005da3687bdaab1ff49488765d65ebfdd3"
+    },
+    {
+      "id": "guidle:AMmqyig",
+      "title": "Maiandacht der FG Weinfelden, FG Sulgen & der kath. Frauen Berg",
+      "titleByLocale": {
+        "it": "Maiandacht der FG Weinfelden, FG Sulgen & der kath. Frauen Berg",
+        "en": "Maiandacht der FG Weinfelden, FG Sulgen & der kath. Frauen Berg",
+        "de": "Maiandacht der FG Weinfelden, FG Sulgen & der kath. Frauen Berg",
+        "fr": "Maiandacht der FG Weinfelden, FG Sulgen & der kath. Frauen Berg"
+      },
+      "startDate": "2027-05-03",
+      "endDate": "2027-05-03",
+      "startTime": "19:30",
+      "category": "Devozione ecumenico",
+      "venue": "kath. Kirche St. Mauritius",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/maiandacht-der-frauengemeinschaften-vom-pastoralraum_AMmqyig",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8572"
+      },
+      "geo": {
+        "lat": 47.654855,
+        "lng": 9.129308
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d21e154d7e01b58f6e74c10a6a067b6866231d132689433edab4148a1e22267c"
+    },
+    {
+      "id": "guidle:ALkJL69",
+      "title": "Karfreitagsliturgie mit Kirchenchor",
+      "titleByLocale": {
+        "it": "Karfreitagsliturgie mit Kirchenchor",
+        "en": "Karfreitagsliturgie mit Kirchenchor",
+        "de": "Karfreitagsliturgie mit Kirchenchor",
+        "fr": "Karfreitagsliturgie mit Kirchenchor"
+      },
+      "startDate": "2027-03-26",
+      "endDate": "2027-03-26",
+      "startTime": "15:00",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/karfreitagsliturgie_ALkJL69",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1e8a00ecd15e5e1c7cbf2f40865564df5fa4bdf0fed0f03c888905317f340e4f"
+    },
+    {
+      "id": "guidle:AUw5BJV",
+      "title": "Aschermittwoch - Gottesdienst",
+      "titleByLocale": {
+        "it": "Aschermittwoch - Gottesdienst",
+        "en": "Aschermittwoch - Gottesdienst",
+        "de": "Aschermittwoch - Gottesdienst",
+        "fr": "Aschermittwoch - Gottesdienst"
+      },
+      "startDate": "2027-02-10",
+      "endDate": "2027-02-10",
+      "startTime": "19:00",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/aschermittwoch-gottesdienst_AUw5BJV",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9841c22e1e85ec4a24eabf2f18e4e91f1e9acb88b91334a03ef3389812f52848"
+    },
+    {
+      "id": "guidle:AuCd75w",
+      "title": "Maiandacht für Seniorinnen und Senioren",
+      "titleByLocale": {
+        "it": "Maiandacht für Seniorinnen und Senioren",
+        "en": "Maiandacht für Seniorinnen und Senioren",
+        "de": "Maiandacht für Seniorinnen und Senioren",
+        "fr": "Maiandacht für Seniorinnen und Senioren"
+      },
+      "startDate": "2027-05-18",
+      "endDate": "2027-05-18",
+      "startTime": "14:15",
+      "category": "Devozione catolica romana",
+      "venue": "Kirche Maria Dreibrunnen",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/bronschhofen/maiandacht-fuer-seniorinnen-und-senioren_AuCd75w",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "9552"
+      },
+      "geo": {
+        "lat": 47.471529,
+        "lng": 9.024865
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "bfe9c7db80c577990672e0262fc57858737dff656c4174fecc1553a08cdb8240"
+    },
+    {
+      "id": "guidle:A9vMebP",
+      "title": "Kräuterbinden",
+      "titleByLocale": {
+        "it": "Kräuterbinden",
+        "en": "Kräuterbinden",
+        "de": "Kräuterbinden",
+        "fr": "Kräuterbinden"
+      },
+      "startDate": "2027-08-14",
+      "endDate": "2027-08-14",
+      "startTime": "09:00",
+      "category": "Altra offerta religione",
+      "venue": "Röm.-kath. Pfarreizentrum Weinfelden",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/kraeuterbinden_A9vMebP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652906,
+        "lng": 9.1118627
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c64106ad95e6e2cb321ba663e008f9e258631cc8b745c65416edd92c5b686858"
+    },
+    {
+      "id": "guidle:AP59dxs",
+      "title": "Allerheiligen - Festgottesdienst m. Kirchenchor - M. Varughese & A. Ruf",
+      "titleByLocale": {
+        "it": "Allerheiligen - Festgottesdienst m. Kirchenchor - M. Varughese & A. Ruf",
+        "en": "Allerheiligen - Festgottesdienst m. Kirchenchor - M. Varughese & A. Ruf",
+        "de": "Allerheiligen - Festgottesdienst m. Kirchenchor - M. Varughese & A. Ruf",
+        "fr": "Allerheiligen - Festgottesdienst m. Kirchenchor - M. Varughese & A. Ruf"
+      },
+      "startDate": "2027-10-31",
+      "endDate": "2027-10-31",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/allerheiligen-eucharistiefeier-mit-kirchenchor_AP59dxs",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5b9a47a70e838dfd1159e7fcedcb5146c57a96e51eb3e49c0852dbdcdbc98f3b"
+    },
+    {
+      "id": "guidle:A8dLMgW",
+      "title": "Totengedenkfeier mit Gräbersegnung in Weinfelden",
+      "titleByLocale": {
+        "it": "Totengedenkfeier mit Gräbersegnung in Weinfelden",
+        "en": "Totengedenkfeier mit Gräbersegnung in Weinfelden",
+        "de": "Totengedenkfeier mit Gräbersegnung in Weinfelden",
+        "fr": "Totengedenkfeier mit Gräbersegnung in Weinfelden"
+      },
+      "startDate": "2027-10-31",
+      "endDate": "2027-10-31",
+      "startTime": "13:30",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/totengedenkfeier-mit-graebersegnung-in-weinfelden_A8dLMgW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ba7bd753e5a6368e33d48530213d7db0c0cc16527f7bf772d83386da1a84a233"
+    },
+    {
+      "id": "guidle:A8usawR",
+      "title": "Heil- Kräuterwanderung Hochmoor Enzenau Schindellegi mit Kräutermittagessen",
+      "titleByLocale": {
+        "it": "Heil- Kräuterwanderung Hochmoor Enzenau Schindellegi mit Kräutermittagessen",
+        "en": "Heil- Kräuterwanderung Hochmoor Enzenau Schindellegi mit Kräutermittagessen",
+        "de": "Heil- Kräuterwanderung Hochmoor Enzenau Schindellegi mit Kräutermittagessen",
+        "fr": "Heil- Kräuterwanderung Hochmoor Enzenau Schindellegi mit Kräutermittagessen"
+      },
+      "startDate": "2027-06-19",
+      "endDate": "2027-06-19",
+      "startTime": "09:00",
+      "category": "Escursionismo",
+      "venue": "Bahnhof Schindellegi - Feusisberg",
+      "comune": "Feusisberg",
+      "canton": "SZ",
+      "url": "https://www.guidle.com/it/veranstaltungen/schindellegi/heil-kraeuterwanderung-ins-hochmoor-mit-kraeutersuppe_A8usawR",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 60,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "8834"
+      },
+      "geo": {
+        "lat": 47.1764662,
+        "lng": 8.7093605
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "bf07ebb536f3d4e1581ed161b052a2a16b2ac92d5c84f2bbb2a37c42a015297d"
+    },
+    {
+      "id": "guidle:A2n2dA7",
+      "title": "Familiengottesdienst zum Palmsonntag",
+      "titleByLocale": {
+        "it": "Familiengottesdienst zum Palmsonntag",
+        "en": "Familiengottesdienst zum Palmsonntag",
+        "de": "Familiengottesdienst zum Palmsonntag",
+        "fr": "Familiengottesdienst zum Palmsonntag"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "startTime": "10:00",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/familiengottesdienst-zum-palmsonntag_A2n2dA7",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d0c9c4495bd7886b4e446b6ea1ef1418242a4fe319b80e055e1f1cd0657f4733"
+    },
+    {
+      "id": "guidle:AX7YBAX",
+      "title": "Eucharistiefeier mit Krankensalbung",
+      "titleByLocale": {
+        "it": "Eucharistiefeier mit Krankensalbung",
+        "en": "Eucharistiefeier mit Krankensalbung",
+        "de": "Eucharistiefeier mit Krankensalbung",
+        "fr": "Eucharistiefeier mit Krankensalbung"
+      },
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "startTime": "18:30",
+      "category": "Servizio catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/eucharistiefeier-mit-krankensalbung_AX7YBAX",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "7412b17edd5ddc924607ab5c33a8781d493b556f7753e3cf51aae558e7818a29"
+    },
+    {
+      "id": "guidle:AqJp4mC",
+      "title": "Ostern - Festgottesdienst mit Kirchenchor",
+      "titleByLocale": {
+        "it": "Ostern - Festgottesdienst mit Kirchenchor",
+        "en": "Ostern - Festgottesdienst mit Kirchenchor",
+        "de": "Ostern - Festgottesdienst mit Kirchenchor",
+        "fr": "Ostern - Festgottesdienst mit Kirchenchor"
+      },
+      "startDate": "2027-03-28",
+      "endDate": "2027-03-28",
+      "startTime": "10:00",
+      "category": "Servizio festivo catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/ostern-eucharistiefeier-mit-kirchenchor_AqJp4mC",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "392ddf0cba758ecd5e79064d70aa5c8234c8aada39c16826aecd5c794f090b23"
+    },
+    {
+      "id": "guidle:AgY7SfG",
+      "title": "Pfingsten - Festgottesdienst mit Kirchenchor",
+      "titleByLocale": {
+        "it": "Pfingsten - Festgottesdienst mit Kirchenchor",
+        "en": "Pfingsten - Festgottesdienst mit Kirchenchor",
+        "de": "Pfingsten - Festgottesdienst mit Kirchenchor",
+        "fr": "Pfingsten - Festgottesdienst mit Kirchenchor"
+      },
+      "startDate": "2027-05-16",
+      "endDate": "2027-05-16",
+      "startTime": "10:00",
+      "category": "Servizio festivo catolica romana",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/pfingsten-festgottesdienst-mit-kirchenchor_AgY7SfG",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Kirchenchor"
+      },
+      "sourceDescriptionHash": "c682e71486eff48d26b8e44197776fc05f32789debee8f2dc03039928b5dddee"
+    },
+    {
+      "id": "guidle:A2dVU3K",
+      "title": "Weltgebetstag",
+      "titleByLocale": {
+        "it": "Weltgebetstag",
+        "en": "Weltgebetstag",
+        "de": "Weltgebetstag",
+        "fr": "Weltgebetstag"
+      },
+      "startDate": "2027-03-05",
+      "endDate": "2027-03-05",
+      "startTime": "19:00",
+      "category": "Servizio ecumenico",
+      "venue": "Evang.-ref. Kirche Weinfelden",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/weltgebetstag_A2dVU3K",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 4",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5681557,
+        "lng": 9.1113456
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8d8592f2d50fa20f838a4c0d7289411b3df4bfcbc57be1e2630b65f785c44f17"
+    },
+    {
+      "id": "guidle:AjWBy9W",
+      "title": "Konfirmationsgottesdienst",
+      "titleByLocale": {
+        "it": "Konfirmationsgottesdienst",
+        "en": "Konfirmationsgottesdienst",
+        "de": "Konfirmationsgottesdienst",
+        "fr": "Konfirmationsgottesdienst"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche St. Martin",
+      "comune": "Flims",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/flims-dorf/konfirmationsgottesdienst_AjWBy9W",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Vitg Pign 19",
+        "postalCode": "7017"
+      },
+      "geo": {
+        "lat": 46.8371523,
+        "lng": 9.2836296
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e5b4cb82723e99169248ad763365740a6cfcb221bdd5cbe4dfd6c44ed6e4c628"
+    },
+    {
+      "id": "guidle:Aw9Xvxk",
+      "title": "Gottesdienst zum Gründonnerstag",
+      "titleByLocale": {
+        "it": "Gottesdienst zum Gründonnerstag",
+        "en": "Gottesdienst zum Gründonnerstag",
+        "de": "Gottesdienst zum Gründonnerstag",
+        "fr": "Gottesdienst zum Gründonnerstag"
+      },
+      "startDate": "2027-03-25",
+      "endDate": "2027-03-25",
+      "startTime": "19:00",
+      "category": "Servizio festivo evangelico riformato",
+      "venue": "Evang.-ref. Kirche St. Martin",
+      "comune": "Flims",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/flims-dorf/gottesdienst-zum-gruendonnerstag_Aw9Xvxk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Vitg Pign 19",
+        "postalCode": "7017"
+      },
+      "geo": {
+        "lat": 46.8371523,
+        "lng": 9.2836296
+      },
+      "recurring": false,
+      "performer": {
+        "name": "AbendmahlMusik: Junge Kirchenmusik Flims"
+      },
+      "sourceDescriptionHash": "698f9fa56cc73643763e6a9d7920e936bbd05b6c66e08c681445664c9503f8e2"
+    },
+    {
+      "id": "guidle:AFE7pSu",
+      "title": "Gottesdienst an Ostern",
+      "titleByLocale": {
+        "it": "Gottesdienst an Ostern",
+        "en": "Gottesdienst an Ostern",
+        "de": "Gottesdienst an Ostern",
+        "fr": "Gottesdienst an Ostern"
+      },
+      "startDate": "2027-03-28",
+      "endDate": "2027-03-28",
+      "startTime": "10:00",
+      "category": "Servizio evangelico riformato",
+      "venue": "Evang.-ref. Kirche St. Martin",
+      "comune": "Flims",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/fidaz/gottesdienst-an-ostern_AFE7pSu",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Vitg Pign 19",
+        "postalCode": "7017"
+      },
+      "geo": {
+        "lat": 46.8371523,
+        "lng": 9.2836296
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e5b4cb82723e99169248ad763365740a6cfcb221bdd5cbe4dfd6c44ed6e4c628"
+    },
+    {
+      "id": "guidle:Ak5wUBJ",
+      "title": "1. Fastensonntag - ökum. Familiengottesdienst in Märstetten",
+      "titleByLocale": {
+        "it": "1. Fastensonntag - ökum. Familiengottesdienst in Märstetten",
+        "en": "1. Fastensonntag - ökum. Familiengottesdienst in Märstetten",
+        "de": "1. Fastensonntag - ökum. Familiengottesdienst in Märstetten",
+        "fr": "1. Fastensonntag - ökum. Familiengottesdienst in Märstetten"
+      },
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-14",
+      "startTime": "10:00",
+      "category": "Servizio ecumenico",
+      "venue": "Evang.-ref. Kirche St. Jakob",
+      "comune": "Märstetten",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/maerstetten/oekumenischer-familiengottesdienst_Ak5wUBJ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kehlhofstrasse 5",
+        "postalCode": "8560"
+      },
+      "geo": {
+        "lat": 47.5938161,
+        "lng": 9.0689008
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2bafba8b1047f157f3b837f8da160a8f4e2a32e3bf04cd81ac4800f7b0806188"
+    },
+    {
+      "id": "guidle:ARGEAya",
+      "title": "3. Fastensonntag - ökum. Gottesdienst in Weinfelden",
+      "titleByLocale": {
+        "it": "3. Fastensonntag - ökum. Gottesdienst in Weinfelden",
+        "en": "3. Fastensonntag - ökum. Gottesdienst in Weinfelden",
+        "de": "3. Fastensonntag - ökum. Gottesdienst in Weinfelden",
+        "fr": "3. Fastensonntag - ökum. Gottesdienst in Weinfelden"
+      },
+      "startDate": "2027-02-28",
+      "endDate": "2027-02-28",
+      "startTime": "10:30",
+      "category": "Servizio ecumenico",
+      "venue": "Röm.-kath. Kirche St. Johannes",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/3-fastensonntag-oekum-gottesdienst-in-weinfelden_ARGEAya",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Freiestrasse 13",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5652615,
+        "lng": 9.1119183
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2127ff99575474a5939990fd847ba7a5df83822ac17f10d78789c84326337456"
+    },
+    {
+      "id": "guidle:AWy5hsF",
+      "title": "Pastoralraum: Fronleichnamsfest",
+      "titleByLocale": {
+        "it": "Pastoralraum: Fronleichnamsfest",
+        "en": "Pastoralraum: Fronleichnamsfest",
+        "de": "Pastoralraum: Fronleichnamsfest",
+        "fr": "Pastoralraum: Fronleichnamsfest"
+      },
+      "startDate": "2027-06-30",
+      "endDate": "2027-06-30",
+      "startTime": "09:30",
+      "category": "Servizio festivo catolica romana",
+      "venue": "Kirche St. Mauritius Berg",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/pastoralraum-fronleichnamsfest_AWy5hsF",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8572"
+      },
+      "geo": {
+        "lat": 47.578014,
+        "lng": 9.165412
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "7e16a4389abb49fd372b5eb3bda4ee8794413106945fb123223012bea06d45eb"
     }
   ]
 }
