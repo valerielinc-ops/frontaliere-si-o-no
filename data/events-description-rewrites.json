@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-03T21:31:00.704Z",
+  "generatedAt": "2026-12-03T22:29:40.974Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -218072,8 +218072,8 @@
       "id": "guidle:AjWBy9W",
       "sourceDescriptionHash": "e5b4cb82723e99169248ad763365740a6cfcb221bdd5cbe4dfd6c44ed6e4c628",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T18:27:34.923Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T22:23:45.801Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218288,8 +218288,8 @@
       "id": "guidle:ALkJL69",
       "sourceDescriptionHash": "1e8a00ecd15e5e1c7cbf2f40865564df5fa4bdf0fed0f03c888905317f340e4f",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T18:24:43.170Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T22:21:38.129Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219592,9 +219592,9 @@
     "guidle:AX7YBAX::7412b17edd5ddc924607ab5c33a8781d493b556f7753e3cf51aae558e7818a29": {
       "id": "guidle:AX7YBAX",
       "sourceDescriptionHash": "7412b17edd5ddc924607ab5c33a8781d493b556f7753e3cf51aae558e7818a29",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T18:31:04.573Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T22:25:31.362Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
