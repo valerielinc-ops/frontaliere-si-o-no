@@ -536,6 +536,36 @@ describe('loop clock dispatch', () => {
       expect(report.warnings).toEqual([]);
     });
 
+    it('checks an editorial slot while recurring corpus workflows are paused', async () => {
+      const scheduledAt = '2026-11-06T10:10:00Z';
+      const [slot] = dueGenerationSlotEntries(scheduledAt);
+      const fetchImpl = vi.fn(async (url: string) => url.includes('canton-generation-slots.json')
+        ? new Response(null, { status: 404 })
+        : Response.json({ encoding: 'base64', content: Buffer.from('name: Contract missing').toString('base64') }));
+      const report = await dispatchLoopClock({
+        scheduledAt,
+        entries: [corpusEntry],
+        fetchImpl,
+        getRemoteConfigValueImpl: async (key: string) => key === 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART'
+          ? 'corpus-test-token'
+          : '',
+        includeGenerationSlots: true,
+        corpusPaused: true,
+        generationPaused: false,
+      });
+
+      expect(report).toMatchObject({ corpusPaused: true, dueCount: 1 });
+      expect(report.results).toEqual([expect.objectContaining({
+        id: slot.id,
+        dispatched: false,
+        reason: expect.stringMatching(/^shadow:/),
+      })]);
+      expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual([
+        `https://api.github.com/repos/${LOOP_CLOCK_CORPUS_REPOSITORY}/contents/generator/data/canton-generation-slots.json?ref=main`,
+        `https://api.github.com/repos/${LOOP_CLOCK_CORPUS_REPOSITORY}/contents/.github/workflows/${slot.workflow}?ref=main`,
+      ]);
+    });
+
     it('is not a failure when only corpus entries are due', async () => {
       const fetchImpl = vi.fn(async () => { throw new Error('no request may be made'); });
       const reads: string[] = [];

@@ -231,6 +231,7 @@ import {
 } from './src/jobAlertCronDispatch.js';
 import { GCP_COST_MONITOR_CLOUD_SCHEDULE, dispatchGcpCostMonitorWorkflow } from './src/gcpCostMonitorDispatch.js';
 import { LOOP_CLOCK_CLOUD_SCHEDULE, dispatchLoopClock as runLoopClock } from './src/loopClockDispatch.js';
+import { LOOP_CLOCK_GENERATION_PAUSED } from './src/loopClockCorpusPause.js';
 import { handleGenerationSlotClaimRequest } from './src/generationSlotLedger.js';
 import { handleDataPipelineLease } from './src/dataPipelineLease.js';
 import {
@@ -4107,6 +4108,7 @@ export const dispatchLoopClock = onSchedule(
     scheduledAt: event.scheduleTime,
     getAdminDbImpl: getAdminDb,
     includeGenerationSlots: true,
+    generationPaused: LOOP_CLOCK_GENERATION_PAUSED,
    });
    console.log('[dispatchLoopClock]', JSON.stringify(result));
   } catch (error) {
