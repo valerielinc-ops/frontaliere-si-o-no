@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-03T17:05:23.085Z",
+  "generatedAt": "2026-12-03T18:46:33.455Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -16833,6 +16833,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T21:45:41.842Z"
+    },
+    "ge-agenda:marche-noel-afro-caribeen-geneve-3-edition::b58a3e055008db3e868e7cf9039002fb24885d01674e5e090a4695a6a3193bfe": {
+      "id": "ge-agenda:marche-noel-afro-caribeen-geneve-3-edition",
+      "sourceDescriptionHash": "b58a3e055008db3e868e7cf9039002fb24885d01674e5e090a4695a6a3193bfe",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Marché – Stand; data: 2026-12-12. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Marché – Stand; data: 2026-12-12. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Genève; canton: GE; category: Marché – Stand; date: 2026-12-12. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Genève; kanton: GE; kategorie: Marché – Stand; datum: 2026-12-12. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Genève; canton: GE; catégorie: Marché – Stand; date: 2026-12-12. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-03T18:16:43.495Z"
     },
     "ge-agenda:marche-noel-artisanal-associatif-paquis::00e5f338ebcea48b551294747dfc8186ef66a7044af501f8f9d059edc4eb5be2": {
       "id": "ge-agenda:marche-noel-artisanal-associatif-paquis",
@@ -45660,6 +45674,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T13:25:10.367Z"
     },
+    "guidle:AeVmUNw::67216c76260f281e5aa8f389e1a13fd3013f8aa7609336927df0040fe161df0e": {
+      "id": "guidle:AeVmUNw",
+      "sourceDescriptionHash": "67216c76260f281e5aa8f389e1a13fd3013f8aa7609336927df0040fe161df0e",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Katholische Kirchgemeinde Arosa; comune: Arosa; cantone: GR; categoria: Servizio catolica romana; data: 2026-12-25; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Katholische Kirchgemeinde Arosa; comune: Arosa; cantone: GR; categoria: Servizio catolica romana; data: 2026-12-25; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Katholische Kirchgemeinde Arosa; municipality: Arosa; canton: GR; category: Servizio catolica romana; date: 2026-12-25; time: 10:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Katholische Kirchgemeinde Arosa; gemeinde: Arosa; kanton: GR; kategorie: Servizio catolica romana; datum: 2026-12-25; uhrzeit: 10:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Katholische Kirchgemeinde Arosa; commune: Arosa; canton: GR; catégorie: Servizio catolica romana; date: 2026-12-25; heure: 10:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-03T18:16:43.507Z"
+    },
     "guidle:AEW2YxX::16a11100be1c3cd70e9a2ad37da1c9167661f863cb29b88670e210ba78618aa9": {
       "id": "guidle:AEW2YxX",
       "sourceDescriptionHash": "16a11100be1c3cd70e9a2ad37da1c9167661f863cb29b88670e210ba78618aa9",
@@ -53401,6 +53429,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T11:33:38.017Z"
+    },
+    "guidle:AjKtU1F::68aadb7f26374974cd0c74251ae543aa7b61e4df1daa77ea11259d098ceff899": {
+      "id": "guidle:AjKtU1F",
+      "sourceDescriptionHash": "68aadb7f26374974cd0c74251ae543aa7b61e4df1daa77ea11259d098ceff899",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: INFORAMA Berner Oberland; cantone: BE; categoria: Nutrizione / Godimento; data: 2027-01-14; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: INFORAMA Berner Oberland; cantone: BE; categoria: Nutrizione / Godimento; data: 2027-01-14; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: INFORAMA Berner Oberland; canton: BE; category: Nutrizione / Godimento; date: 2027-01-14; time: 18:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: INFORAMA Berner Oberland; kanton: BE; kategorie: Nutrizione / Godimento; datum: 2027-01-14; uhrzeit: 18:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: INFORAMA Berner Oberland; canton: BE; catégorie: Nutrizione / Godimento; date: 2027-01-14; heure: 18:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-03T18:16:43.527Z"
     },
     "guidle:AjkWCfP::82981f3c37ec1085f6c963316f9a43265ba1d1d22cbf087e42e2d2b8715cb24e": {
       "id": "guidle:AjkWCfP",
@@ -216383,15 +216425,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:marche-noel-afro-caribeen-geneve-3-edition::b58a3e055008db3e868e7cf9039002fb24885d01674e5e090a4695a6a3193bfe": {
-      "id": "ge-agenda:marche-noel-afro-caribeen-geneve-3-edition",
-      "sourceDescriptionHash": "b58a3e055008db3e868e7cf9039002fb24885d01674e5e090a4695a6a3193bfe",
-      "code": "new-date-or-price",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-03T16:24:01.337Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:mary-anning-institut-florimont::c9d59e551bcb4181eb3397018b0fceb432c55a6dd943328fe81b2ae55fb27bb3": {
       "id": "ge-agenda:mary-anning-institut-florimont",
       "sourceDescriptionHash": "c9d59e551bcb4181eb3397018b0fceb432c55a6dd943328fe81b2ae55fb27bb3",
@@ -216747,8 +216780,8 @@
       "id": "guidle:A2dVU3K",
       "sourceDescriptionHash": "8d8592f2d50fa20f838a4c0d7289411b3df4bfcbc57be1e2630b65f785c44f17",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T12:59:55.636Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T18:21:07.701Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -216774,8 +216807,8 @@
       "id": "guidle:A2n2dA7",
       "sourceDescriptionHash": "d0c9c4495bd7886b4e446b6ea1ef1418242a4fe319b80e055e1f1cd0657f4733",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T13:10:31.856Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T18:20:20.375Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217062,8 +217095,8 @@
       "id": "guidle:A8dLMgW",
       "sourceDescriptionHash": "ba7bd753e5a6368e33d48530213d7db0c0cc16527f7bf772d83386da1a84a233",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T13:25:24.614Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T18:31:24.563Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217260,8 +217293,8 @@
       "id": "guidle:ABpdDmp",
       "sourceDescriptionHash": "fc4065d14e1346c59746795e3aab1c005da3687bdaab1ff49488765d65ebfdd3",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T15:36:17.991Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T18:21:41.691Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217592,9 +217625,9 @@
     "guidle:AekXkxK::a7b5bade49b01498463a0df47bf93ec3e584243a9cb03d17a679cea0e6843daa": {
       "id": "guidle:AekXkxK",
       "sourceDescriptionHash": "a7b5bade49b01498463a0df47bf93ec3e584243a9cb03d17a679cea0e6843daa",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-03T15:31:54.146Z",
+      "code": "sentence-count",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-03T18:22:02.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217611,8 +217644,8 @@
       "id": "guidle:AEpr35K",
       "sourceDescriptionHash": "84aaa0327203803cdf3ab9ff6f7b5a56448257f74477f726103366b8a24af1f8",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-03T16:29:23.175Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-03T18:24:49.274Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217622,15 +217655,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-19T22:23:44.643Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AeVmUNw::67216c76260f281e5aa8f389e1a13fd3013f8aa7609336927df0040fe161df0e": {
-      "id": "guidle:AeVmUNw",
-      "sourceDescriptionHash": "67216c76260f281e5aa8f389e1a13fd3013f8aa7609336927df0040fe161df0e",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-03T16:21:39.739Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217656,8 +217680,8 @@
       "id": "guidle:AFE7pSu",
       "sourceDescriptionHash": "e5b4cb82723e99169248ad763365740a6cfcb221bdd5cbe4dfd6c44ed6e4c628",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T13:14:04.089Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T18:37:06.584Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -217817,9 +217841,9 @@
     "guidle:AgY7SfG::c682e71486eff48d26b8e44197776fc05f32789debee8f2dc03039928b5dddee": {
       "id": "guidle:AgY7SfG",
       "sourceDescriptionHash": "c682e71486eff48d26b8e44197776fc05f32789debee8f2dc03039928b5dddee",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-03T12:46:28.095Z",
+      "code": "sentence-count",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-03T18:35:32.088Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218012,15 +218036,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AjKtU1F::68aadb7f26374974cd0c74251ae543aa7b61e4df1daa77ea11259d098ceff899": {
-      "id": "guidle:AjKtU1F",
-      "sourceDescriptionHash": "68aadb7f26374974cd0c74251ae543aa7b61e4df1daa77ea11259d098ceff899",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-03T16:41:46.999Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Ajn6JXV::84aaa0327203803cdf3ab9ff6f7b5a56448257f74477f726103366b8a24af1f8": {
       "id": "guidle:Ajn6JXV",
       "sourceDescriptionHash": "84aaa0327203803cdf3ab9ff6f7b5a56448257f74477f726103366b8a24af1f8",
@@ -218043,8 +218058,8 @@
       "id": "guidle:AjWBy9W",
       "sourceDescriptionHash": "e5b4cb82723e99169248ad763365740a6cfcb221bdd5cbe4dfd6c44ed6e4c628",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-03T11:35:50.371Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-03T18:27:34.923Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218259,8 +218274,8 @@
       "id": "guidle:ALkJL69",
       "sourceDescriptionHash": "1e8a00ecd15e5e1c7cbf2f40865564df5fa4bdf0fed0f03c888905317f340e4f",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-03T11:32:12.503Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-03T18:24:43.170Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218564,9 +218579,9 @@
     "guidle:AP59dxs::5b9a47a70e838dfd1159e7fcedcb5146c57a96e51eb3e49c0852dbdcdbc98f3b": {
       "id": "guidle:AP59dxs",
       "sourceDescriptionHash": "5b9a47a70e838dfd1159e7fcedcb5146c57a96e51eb3e49c0852dbdcdbc98f3b",
-      "code": "sentence-count",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T13:24:34.069Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T18:41:46.500Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218817,8 +218832,8 @@
       "id": "guidle:ARGEAya",
       "sourceDescriptionHash": "2127ff99575474a5939990fd847ba7a5df83822ac17f10d78789c84326337456",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-03T12:52:17.930Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-03T18:24:53.762Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219402,8 +219417,8 @@
       "id": "guidle:Aw9Xvxk",
       "sourceDescriptionHash": "698f9fa56cc73643763e6a9d7920e936bbd05b6c66e08c681445664c9503f8e2",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-03T13:17:56.568Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-03T18:40:12.170Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219563,9 +219578,9 @@
     "guidle:AX7YBAX::7412b17edd5ddc924607ab5c33a8781d493b556f7753e3cf51aae558e7818a29": {
       "id": "guidle:AX7YBAX",
       "sourceDescriptionHash": "7412b17edd5ddc924607ab5c33a8781d493b556f7753e3cf51aae558e7818a29",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-03T11:38:09.272Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-03T18:31:04.573Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
