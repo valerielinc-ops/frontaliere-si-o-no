@@ -1,18 +1,19 @@
 {
   "key": "dxt-commodities",
   "label": "DXT Commodities",
-  "generatedAt": "2026-12-02T14:52:34.376Z",
+  "generatedAt": "2026-12-03T09:22:19.123Z",
   "total": 1,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 3538,
-  "avgDurationMs": 3538,
+  "durationMs": 38541,
+  "avgDurationMs": 38541,
   "durationHistory": [
-    3538
+    38541
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "url": "https://dxt.com/careers/?panel=24059_1#offset_24059_1",
       "applyUrl": "https://dxt.com/careers/",
@@ -22,12 +23,12 @@
       "location": "Lugano",
       "canton": "TI",
       "country": "CH",
-      "slug": "database-administrator-postgresql-dxt",
+      "slug": "amministratore-di-database-postgresql-dxt-commodities-s-a-lugano",
       "category": "general",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-02T14:52:15.106Z",
+      "crawledAt": "2026-12-03T09:22:01.930Z",
       "source": "dxt-careers-crawler",
       "sourceLang": "en",
       "employmentType": "FULL_TIME",
@@ -37,8 +38,8 @@
         "canton": "TI",
         "location": "Lugano"
       },
-      "needsRetranslation": true,
       "id": "dxt-commodities-55092e9679c6",
+      "firstSeenAt": "2026-12-02T14:52:15.106Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "currency": "CHF",
@@ -48,20 +49,18 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T14:52:15.106Z",
+      "validThrough": "2027-03-03T09:22:01.930Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:52:15.106Z",
-      "_qualityScore": 79,
+      "_qualityScore": 88,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 20
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

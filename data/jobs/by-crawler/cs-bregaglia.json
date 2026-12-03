@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cs-bregaglia",
-  "assembledAt": "2026-12-02T14:55:47.060Z",
-  "runId": "46906430083",
+  "assembledAt": "2026-12-03T09:20:51.155Z",
+  "runId": "47072892806",
   "jobs": [
     {
       "id": "cs-bregaglia-98393ca40498",
@@ -35,7 +35,7 @@
       "url": "https://www.csbregaglia.ch/it/centro-sanitario/offerte-di-lavoro/419-offerta-di-lavoro-medico-di-medicina-generale-o-internista",
       "source": "CS Bregaglia Dedicated Parser (Joomla RSS feed)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-02T14:55:39.986Z",
+      "crawledAt": "2026-12-03T09:20:43.534Z",
       "addressLocality": "Promontogno",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -81,8 +81,91 @@
       },
       "streetAddress": "Flin 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-01T14:55:39.986Z",
+      "validThrough": "2027-01-02T09:20:43.534Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "cs-bregaglia-0c65756d1f10",
+      "slug": "medico-specialista-in-urologia-cs-bregaglia-promontogno",
+      "slugByLocale": {
+        "it": "medico-specialista-in-urologia-cs-bregaglia-promontogno",
+        "en": "medico-specialista-in-urologia-cs-bregaglia-promontogno",
+        "de": "medico-specialista-in-urologia-cs-bregaglia-promontogno",
+        "fr": "medico-specialista-in-urologia-cs-bregaglia-promontogno"
+      },
+      "company": "Centro Sanitario Bregaglia",
+      "companyKey": "cs-bregaglia",
+      "companyDomain": "csbregaglia.ch",
+      "title": "Medico specialista in Urologia",
+      "titleByLocale": {
+        "it": "Medico specialista in Urologia",
+        "en": "Medico specialista in Urologia",
+        "de": "Medico specialista in Urologia",
+        "fr": "Medico specialista in Urologia"
+      },
+      "description": "Collaborazione come medico consulente – Centro Sanitario Bregaglia\nIl Centro Sanitario Bregaglia (CSB) desidera ampliare la propria offerta di prestazioni specialistiche ed è alla ricerca di un medico specialista in Urologia interessato a una collaborazione regolare presso la propria struttura di Promontogno.\nL'attività proposta\n• Consulenze specialistiche urologiche ambulatoriali con cadenza mensile, secondo una pianificazione da concordare.\n• Attività urologica conservativa, con possibilità di integrare prestazioni diagnostiche specialistiche.\n• Valutazione, consulenza e follow-up dei pazienti.\n• Collaborazione interdisciplinare con lo Studio Medico e gli altri professionisti sanitari della struttura.\nCosa offriamo\n• Un ambiente di lavoro professionale e multidisciplinare, all'interno di una struttura sanitaria di riferimento per la Val Bregaglia.\n• Flessibilità nell'organizzazione delle giornate di consulenza, conciliabile con altri impegni professionali.\n• Interessanti opportunità di sviluppo dell'attività specialistica, grazie a un buon potenziale di acquisizione di nuovi pazienti e alla possibilità di costruire nel tempo un bacino di pazienti regolare.\n• Prospettive di guadagno attrattive, commisurate all'attività svolta, con condizioni di collaborazione da concordare.\n• Supporto organizzativo e amministrativo nella gestione degli appuntamenti e dei pazienti.\nIl profilo ricercato\nCerchiamo un medico specialista in Urologia interessato a sviluppare una collaborazione continuativa e a contribuire al potenziamento dell'assistenza specialistica di prossimità.\nInteressati?\nSaremo lieti di approfondire le possibilità di collaborazione e di fornire maggiori informazioni sulle condizioni proposte.\nContatto per informazioni e candidature:\n/ +41 81 838 11 91",
+      "descriptionByLocale": {
+        "it": "Collaborazione come medico consulente – Centro Sanitario Bregaglia\nIl Centro Sanitario Bregaglia (CSB) desidera ampliare la propria offerta di prestazioni specialistiche ed è alla ricerca di un medico specialista in Urologia interessato a una collaborazione regolare presso la propria struttura di Promontogno.\nL'attività proposta\n• Consulenze specialistiche urologiche ambulatoriali con cadenza mensile, secondo una pianificazione da concordare.\n• Attività urologica conservativa, con possibilità di integrare prestazioni diagnostiche specialistiche.\n• Valutazione, consulenza e follow-up dei pazienti.\n• Collaborazione interdisciplinare con lo Studio Medico e gli altri professionisti sanitari della struttura.\nCosa offriamo\n• Un ambiente di lavoro professionale e multidisciplinare, all'interno di una struttura sanitaria di riferimento per la Val Bregaglia.\n• Flessibilità nell'organizzazione delle giornate di consulenza, conciliabile con altri impegni professionali.\n• Interessanti opportunità di sviluppo dell'attività specialistica, grazie a un buon potenziale di acquisizione di nuovi pazienti e alla possibilità di costruire nel tempo un bacino di pazienti regolare.\n• Prospettive di guadagno attrattive, commisurate all'attività svolta, con condizioni di collaborazione da concordare.\n• Supporto organizzativo e amministrativo nella gestione degli appuntamenti e dei pazienti.\nIl profilo ricercato\nCerchiamo un medico specialista in Urologia interessato a sviluppare una collaborazione continuativa e a contribuire al potenziamento dell'assistenza specialistica di prossimità.\nInteressati?\nSaremo lieti di approfondire le possibilità di collaborazione e di fornire maggiori informazioni sulle condizioni proposte.\nContatto per informazioni e candidature:\n/ +41 81 838 11 91",
+        "en": "Collaborazione come medico consulente – Centro Sanitario Bregaglia\nIl Centro Sanitario Bregaglia (CSB) desidera ampliare la propria offerta di prestazioni specialistiche ed è alla ricerca di un medico specialista in Urologia interessato a una collaborazione regolare presso la propria struttura di Promontogno.\nL'attività proposta\n• Consulenze specialistiche urologiche ambulatoriali con cadenza mensile, secondo una pianificazione da concordare.\n• Attività urologica conservativa, con possibilità di integrare prestazioni diagnostiche specialistiche.\n• Valutazione, consulenza e follow-up dei pazienti.\n• Collaborazione interdisciplinare con lo Studio Medico e gli altri professionisti sanitari della struttura.\nCosa offriamo\n• Un ambiente di lavoro professionale e multidisciplinare, all'interno di una struttura sanitaria di riferimento per la Val Bregaglia.\n• Flessibilità nell'organizzazione delle giornate di consulenza, conciliabile con altri impegni professionali.\n• Interessanti opportunità di sviluppo dell'attività specialistica, grazie a un buon potenziale di acquisizione di nuovi pazienti e alla possibilità di costruire nel tempo un bacino di pazienti regolare.\n• Prospettive di guadagno attrattive, commisurate all'attività svolta, con condizioni di collaborazione da concordare.\n• Supporto organizzativo e amministrativo nella gestione degli appuntamenti e dei pazienti.\nIl profilo ricercato\nCerchiamo un medico specialista in Urologia interessato a sviluppare una collaborazione continuativa e a contribuire al potenziamento dell'assistenza specialistica di prossimità.\nInteressati?\nSaremo lieti di approfondire le possibilità di collaborazione e di fornire maggiori informazioni sulle condizioni proposte.\nContatto per informazioni e candidature:\n/ +41 81 838 11 91",
+        "de": "Collaborazione come medico consulente – Centro Sanitario Bregaglia\nIl Centro Sanitario Bregaglia (CSB) desidera ampliare la propria offerta di prestazioni specialistiche ed è alla ricerca di un medico specialista in Urologia interessato a una collaborazione regolare presso la propria struttura di Promontogno.\nL'attività proposta\n• Consulenze specialistiche urologiche ambulatoriali con cadenza mensile, secondo una pianificazione da concordare.\n• Attività urologica conservativa, con possibilità di integrare prestazioni diagnostiche specialistiche.\n• Valutazione, consulenza e follow-up dei pazienti.\n• Collaborazione interdisciplinare con lo Studio Medico e gli altri professionisti sanitari della struttura.\nCosa offriamo\n• Un ambiente di lavoro professionale e multidisciplinare, all'interno di una struttura sanitaria di riferimento per la Val Bregaglia.\n• Flessibilità nell'organizzazione delle giornate di consulenza, conciliabile con altri impegni professionali.\n• Interessanti opportunità di sviluppo dell'attività specialistica, grazie a un buon potenziale di acquisizione di nuovi pazienti e alla possibilità di costruire nel tempo un bacino di pazienti regolare.\n• Prospettive di guadagno attrattive, commisurate all'attività svolta, con condizioni di collaborazione da concordare.\n• Supporto organizzativo e amministrativo nella gestione degli appuntamenti e dei pazienti.\nIl profilo ricercato\nCerchiamo un medico specialista in Urologia interessato a sviluppare una collaborazione continuativa e a contribuire al potenziamento dell'assistenza specialistica di prossimità.\nInteressati?\nSaremo lieti di approfondire le possibilità di collaborazione e di fornire maggiori informazioni sulle condizioni proposte.\nContatto per informazioni e candidature:\n/ +41 81 838 11 91",
+        "fr": "Collaborazione come medico consulente – Centro Sanitario Bregaglia\nIl Centro Sanitario Bregaglia (CSB) desidera ampliare la propria offerta di prestazioni specialistiche ed è alla ricerca di un medico specialista in Urologia interessato a una collaborazione regolare presso la propria struttura di Promontogno.\nL'attività proposta\n• Consulenze specialistiche urologiche ambulatoriali con cadenza mensile, secondo una pianificazione da concordare.\n• Attività urologica conservativa, con possibilità di integrare prestazioni diagnostiche specialistiche.\n• Valutazione, consulenza e follow-up dei pazienti.\n• Collaborazione interdisciplinare con lo Studio Medico e gli altri professionisti sanitari della struttura.\nCosa offriamo\n• Un ambiente di lavoro professionale e multidisciplinare, all'interno di una struttura sanitaria di riferimento per la Val Bregaglia.\n• Flessibilità nell'organizzazione delle giornate di consulenza, conciliabile con altri impegni professionali.\n• Interessanti opportunità di sviluppo dell'attività specialistica, grazie a un buon potenziale di acquisizione di nuovi pazienti e alla possibilità di costruire nel tempo un bacino di pazienti regolare.\n• Prospettive di guadagno attrattive, commisurate all'attività svolta, con condizioni di collaborazione da concordare.\n• Supporto organizzativo e amministrativo nella gestione degli appuntamenti e dei pazienti.\nIl profilo ricercato\nCerchiamo un medico specialista in Urologia interessato a sviluppare una collaborazione continuativa e a contribuire al potenziamento dell'assistenza specialistica di prossimità.\nInteressati?\nSaremo lieti di approfondire le possibilità di collaborazione e di fornire maggiori informazioni sulle condizioni proposte.\nContatto per informazioni e candidature:\n/ +41 81 838 11 91"
+      },
+      "needsRetranslation": true,
+      "location": "Promontogno",
+      "canton": "GR",
+      "url": "https://www.csbregaglia.ch/it/centro-sanitario/offerte-di-lavoro/481-medico-specialista-in-urologia",
+      "source": "CS Bregaglia Dedicated Parser (Joomla RSS feed)",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-03T09:20:43.255Z",
+      "addressLocality": "Promontogno",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7606",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-03T07:49:26+01:00",
+      "postedDate": "2026-12-03T07:49:26+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.csbregaglia.ch/it/centro-sanitario/offerte-di-lavoro/481-medico-specialista-in-urologia",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": []
+      },
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 114000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Centro Sanitario Bregaglia",
+        "streetAddress": "Flin 5",
+        "postalCode": "7606",
+        "addressLocality": "Promontogno",
+        "addressRegion": "GR",
+        "checkedAt": "2026-10-31T20:48:38.732Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Flin 5",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-03T09:20:43.255Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T09:20:43.255Z"
     }
   ]
 }
