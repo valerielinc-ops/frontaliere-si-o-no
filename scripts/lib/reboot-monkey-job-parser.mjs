@@ -6,11 +6,9 @@
  * They post data center technician and IT jobs across Switzerland via a
  * Recruitee-powered JSON API.
  *
- * API: https://www.rebootmonkey.com/api/jobs?country=CH
- *   - Paginated JSON: { total, count, page, pages, limit, offset, results[] }
- *   - Supports: ?country=CH (filter Swiss jobs), ?page=N, ?limit=N (max 100)
- *   - Each result has: id, title, slug, description (HTML), requirements (HTML),
- *     city, country_code, employment_type, department, url, created_at, etc.
+ * API: https://jobs.rebootmonkey.com/api/offers
+ *   - Worldwide JSON board: { offers: [...] }.
+ *   - Preserve the primary-country scope of the former Swiss-only API.
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllRebootMonkeyJobs()  — Fetch and parse all Swiss jobs
@@ -21,7 +19,6 @@
 import { sourcePostingDateFields, withLegacyPostingDay } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
-import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferAnyCanton } from './target-swiss-locations.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
@@ -33,9 +30,8 @@ export const REBOOT_MONKEY_KEY = 'reboot-monkey';
 export const REBOOT_MONKEY_COMPANY_NAME = 'Reboot Monkey';
 export const REBOOT_MONKEY_COMPANY_DOMAIN = 'rebootmonkey.com';
 
-const CAREER_URL = 'https://www.rebootmonkey.com/en/jobs';
-const API_BASE = 'https://www.rebootmonkey.com/api/jobs';
-const PAGE_SIZE = 100;
+const CAREER_URL = 'https://jobs.rebootmonkey.com';
+const API_BASE = `${CAREER_URL}/api/offers`;
 const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
   || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
 const HQ = getCompanyDefaults(REBOOT_MONKEY_KEY);
@@ -141,61 +137,34 @@ function mapContract(apiType = '') {
 
 /* ── Fetch + Parse ─────────────────────────────────────────── */
 
-/**
- * Fetch one page of Swiss jobs from the Reboot Monkey API.
- */
-async function fetchJobPage(page = 1) {
-  const url = `${API_BASE}?country=CH&limit=${PAGE_SIZE}&page=${page}`;
-  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent': USER_AGENT,
-        Accept: 'application/json',
-      },
-      signal: controller.signal,
-    });
-
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} from Reboot Monkey API`);
-    }
-
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/**
- * Fetch all Swiss job listings by paginating through the API.
- */
+/** Fetch the public board once, then select published Swiss vacancies. */
 async function fetchJobListings() {
-  console.log(`   API: ${API_BASE}?country=CH`);
+  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000;
+  const response = await fetch(API_BASE, {
+    headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status} from Reboot Monkey API`);
 
-  const firstPage = await fetchJobPage(1);
-  const total = firstPage.total || 0;
-  const totalPages = firstPage.pages || 1;
-
-  console.log(`   Total Swiss jobs: ${total} across ${totalPages} page(s)`);
-
-  if (total === 0) return [];
-
-  const allListings = [...assertJsonListShape(firstPage, { key: 'results', source: REBOOT_MONKEY_KEY })];
-  console.log(`   Page 1: ${firstPage.count} jobs`);
-
-  for (let page = 2; page <= totalPages; page++) {
-    await new Promise((r) => setTimeout(r, 400));
-    const data = await fetchJobPage(page);
-    const results = assertJsonListShape(data, { key: 'results', source: REBOOT_MONKEY_KEY });
-    allListings.push(...results);
-    console.log(`   Page ${page}: ${results.length} jobs (total so far: ${allListings.length})`);
-    if (results.length === 0) break;
+  const { offers } = await response.json();
+  if (!Array.isArray(offers) || offers.some((offer) => (
+    typeof offer?.country_code !== 'string' || typeof offer.status !== 'string'
+  ))) {
+    throw new Error('Reboot Monkey API returned an invalid offers snapshot');
   }
 
-  return allListings;
+  const swissOffers = offers.filter((offer) => offer.country_code === 'CH' && offer.status === 'published');
+  if (swissOffers.some((offer) => (
+    !Number.isSafeInteger(offer.id)
+    || typeof offer.title !== 'string'
+    || offer.title.trim().length < 3
+    || (offer.city != null && typeof offer.city !== 'string')
+    || typeof offer.careers_url !== 'string'
+    || !offer.careers_url.startsWith(`${CAREER_URL}/o/`)
+  ))) {
+    throw new Error('Reboot Monkey API returned an incomplete Swiss offer');
+  }
+  return swissOffers;
 }
 
 /**
@@ -244,7 +213,7 @@ export async function fetchAllRebootMonkeyJobs() {
 
   console.log(`\n  📋 Listings found: ${listings.length}`);
 
-  // Deduplicate by API id (the API may return duplicates across pages)
+  // Deduplicate by API id
   const seenIds = new Set();
   const uniqueListings = [];
   for (const listing of listings) {
@@ -273,7 +242,7 @@ export async function fetchAllRebootMonkeyJobs() {
     // Reboot Monkey posts are in English
     const sourceLang = detectLang(description || title, 'en');
 
-    const publicUrl = listing.url || `${CAREER_URL}/${listing.slug || ''}`;
+    const publicUrl = listing.careers_url;
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
     const jobSlug = slugify(`${title} reboot-monkey ${city || 'ch'}`);
 
@@ -281,7 +250,7 @@ export async function fetchAllRebootMonkeyJobs() {
     // public detail page, however, carries a title-matched JobPosting date.
     const publication = await fetchIdentifiedPostingPublication(publicUrl, title);
 
-    const apiEmploymentType = listing.employment_type || '';
+    const apiEmploymentType = listing.employment_type_code || '';
 
     const job = {
       // ── Required fields ──
@@ -309,7 +278,7 @@ export async function fetchAllRebootMonkeyJobs() {
       category: detectCategory(title, listing.department || ''),
       contract: mapContract(apiEmploymentType),
       employmentType: mapEmploymentType(apiEmploymentType),
-      experienceLevel: detectExperienceLevel(title, listing.experience_level || ''),
+      experienceLevel: detectExperienceLevel(title, listing.experience_code || ''),
       sector: 'Tecnologia / Data Center',
       currency: 'CHF',
       featured: false,

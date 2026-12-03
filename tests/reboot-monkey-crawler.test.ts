@@ -1,9 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
   REBOOT_MONKEY_KEY,
   REBOOT_MONKEY_COMPANY_NAME,
   isRebootMonkeyJob,
   isTrustedDomain,
+  fetchAllRebootMonkeyJobs,
 } from '../scripts/lib/reboot-monkey-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
@@ -125,5 +126,71 @@ describe('Reboot Monkey crawler parser', () => {
     it('slug is URL-safe', () => {
       expect(validJob.slug).toMatch(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/);
     });
+  });
+});
+
+describe('Reboot Monkey public offers', () => {
+  const endpoint = 'https://jobs.rebootmonkey.com/api/offers';
+  const offer = {
+    id: 2483999,
+    country_code: 'CH',
+    status: 'published',
+    title: 'Data Center Technician - Bellinzona',
+    city: 'Bellinzona',
+    careers_url: 'https://jobs.rebootmonkey.com/o/data-center-technician-switzerland-bellinzona-on-site-1',
+    employment_type_code: 'freelance',
+    experience_code: 'entry_level',
+  };
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('uses the new feed and keeps only published primary Swiss offers', async () => {
+    const fetch = vi.fn(async (url: string) => url === endpoint
+      ? Response.json({ offers: [
+        offer,
+        { ...offer, id: 2, country_code: 'DE', locations: [{ country_code: 'CH' }] },
+        { ...offer, id: 3, status: 'closed' },
+      ] })
+      : new Response('', { status: 404 }));
+    vi.stubGlobal('fetch', fetch);
+
+    const jobs = await fetchAllRebootMonkeyJobs();
+
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({
+      url: offer.careers_url,
+      country: 'CH',
+      canton: 'TI',
+      contract: 'freelance',
+      employmentType: 'CONTRACTOR',
+      experienceLevel: 'junior',
+    });
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([endpoint, offer.careers_url]);
+  });
+
+  it('keeps a Swiss vacancy without a city and applies the existing headquarters fallback', async () => {
+    const fetch = vi.fn(async (url: string) => url === endpoint
+      ? Response.json({ offers: [
+        offer,
+        { ...offer, id: 2, city: null, careers_url: offer.careers_url + '-2' },
+      ] })
+      : new Response('', { status: 404 }));
+    vi.stubGlobal('fetch', fetch);
+
+    const jobs = await fetchAllRebootMonkeyJobs();
+
+    expect(jobs).toHaveLength(2);
+    expect(jobs[0]).toMatchObject({ location: 'Bellinzona', canton: 'TI' });
+    expect(jobs[1]).toMatchObject({ country: 'CH', location: 'Visp', canton: 'VS' });
+  });
+
+  it('rejects incomplete Swiss offers before fetching individual vacancies', async () => {
+    const fetch = vi.fn(async () => Response.json({
+      offers: [offer, { ...offer, id: 2, careers_url: undefined }],
+    }));
+    vi.stubGlobal('fetch', fetch);
+
+    await expect(fetchAllRebootMonkeyJobs()).rejects.toThrow('incomplete Swiss offer');
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 });
