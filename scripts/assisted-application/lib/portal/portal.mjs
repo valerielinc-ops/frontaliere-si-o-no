@@ -1542,6 +1542,25 @@ export function isPostingRouteBound({ pageUrl, postingUrl, postingRouteProof } =
     || isVerifiedPostingEntry({ applyUrl: pageUrl, postingUrl, postingRouteProof });
 }
 
+/** A same-site Jobs2Web redirect can expose the module's requisition in the canonical posting path. */
+export function successFactorsRedirectedPostingTarget({ entryUrl, landedUrl, applyUrl, postingRouteProof } = {}) {
+  if (!isSuccessFactorsPostingEntry({ applyUrl, postingUrl: entryUrl, postingRouteProof })) return '';
+  try {
+    const entry = new URL(entryUrl);
+    const landed = new URL(landedUrl);
+    const apply = new URL(applyUrl);
+    const module = successFactorsModuleIdentity(apply);
+    if (!module || landed.origin !== entry.origin || landed.username || landed.password || landed.hash) return '';
+    const detail = /^(\/(?:[a-z0-9%._-]+\/)?job\/[^/]+\/)([0-9]+)(?:-[a-z]{2}_[a-z]{2})?\/?$/i;
+    const source = detail.exec(entry.pathname);
+    const target = detail.exec(landed.pathname);
+    return source && target && source[1] === target[1] && source[2] !== target[2]
+      && target[2] === module.requisition ? apply.href : '';
+  } catch {
+    return '';
+  }
+}
+
 export function portalEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {}) {
   const directUrl = String(applyUrl || '');
   try {
@@ -13706,6 +13725,17 @@ export async function submitViaPortal(ctx) {
     await settle(page);
     const initialChallenge = await passAssistedPortalChallenge(page, browser, log);
     if (!initialChallenge.passed) return await handoff('captcha');
+    const redirectedModule = successFactorsRedirectedPostingTarget({
+      entryUrl, landedUrl: page.url(), applyUrl: ctx.applyUrl, postingRouteProof: ctx.postingRouteProof,
+    });
+    if (redirectedModule) {
+      response = await page.goto(redirectedModule, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+      const moduleRateLimit = portalRateLimitOf(response);
+      if (moduleRateLimit) return await handoff('portal_rate_limited', moduleRateLimit);
+      await settle(page);
+      const moduleChallenge = await passAssistedPortalChallenge(page, browser, log);
+      if (!moduleChallenge.passed) return await handoff('captcha');
+    }
     let snapshot = await extractFields(page, NAVIGATION);
     const bareLocaleFallback = workdayBareLocaleFallbackUrl(page.url());
     if (bareLocaleFallback && isWorkdayBareLocaleSearchShell(snapshot, await page.title().catch(() => ''))) {

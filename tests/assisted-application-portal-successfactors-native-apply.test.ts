@@ -3,6 +3,7 @@ import {
   applicationEntryControls,
   isVerifiedPostingEntry,
   portalEntryUrl,
+  successFactorsRedirectedPostingTarget,
 } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 // Synthetic tenant: an employer job board (not Jobs2Web) whose Apply anchors open the
@@ -38,4 +39,21 @@ describe('SuccessFactors module reached from a native posting page', () => {
     expect(entries.every((entry: { href: string }) => entry.href === moduleUrl)).toBe(true);
     expect(applicationEntryControls(snapshot([link(moduleUrl.replace('4723', '4724'))]), context)).toEqual([]);
   });
+});
+
+it('opens the proven module when the employer redirects its public job id to the requisition id', () => {
+  const entryUrl = 'https://jobs.example-group.test/job/Marketing-Specialist/2048/';
+  const landedUrl = 'https://jobs.example-group.test/job/Marketing-Specialist/4723-en_US/';
+  const input = { entryUrl, landedUrl, applyUrl: moduleUrl, postingRouteProof: { ...proof, postingUrl: entryUrl } };
+
+  expect(successFactorsRedirectedPostingTarget(input)).toBe(moduleUrl);
+  for (const otherUrl of [
+    entryUrl,
+    landedUrl.replace('4723', '4724'),
+    landedUrl.replace('Marketing', 'Sales'),
+    landedUrl.replace('jobs.example-group.test', 'other.example-group.test'),
+  ]) {
+    expect(successFactorsRedirectedPostingTarget({ ...input, landedUrl: otherUrl })).toBe('');
+  }
+  expect(successFactorsRedirectedPostingTarget({ ...input, postingRouteProof: undefined })).toBe('');
 });
