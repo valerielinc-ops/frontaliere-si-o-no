@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-susenberg",
-  "assembledAt": "2026-12-03T09:33:05.423Z",
-  "runId": "47074827372",
+  "assembledAt": "2026-12-03T21:37:14.628Z",
+  "runId": "47205688272",
   "jobs": [
     {
       "id": "klinik-susenberg-25f93c0bc1d5",
@@ -34,7 +34,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/17-AGuS_EBA-70-100-2026-12-02.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:32:58.545Z",
+      "crawledAt": "2026-12-03T21:37:08.237Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:32:58.545Z",
+      "validThrough": "2027-03-02T21:37:08.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/12-dipl._Pflegefahprson_HF_FH_40_100-2026-12-02.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:32:58.156Z",
+      "crawledAt": "2026-12-03T21:37:08.001Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:32:58.156Z",
+      "validThrough": "2027-03-02T21:37:08.001Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/13-Berufsbildner-in_HF_FH-40-60-2026-08-28.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:32:57.919Z",
+      "crawledAt": "2026-12-03T21:37:07.836Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -245,7 +245,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:32:57.919Z",
+      "validThrough": "2027-01-02T21:37:07.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/13-dipl._Pflegefachperson_HF_FH_mit_Zusatzfunktion_BB_80-100_2026-08-05.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:32:57.682Z",
+      "crawledAt": "2026-12-03T21:37:07.591Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -326,7 +326,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:32:57.682Z",
+      "validThrough": "2027-01-02T21:37:07.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -360,7 +360,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/16-FAGE-BB-80-100-per_sofort_2026-07-02-.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:32:57.274Z",
+      "crawledAt": "2026-12-03T21:37:07.324Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -406,7 +406,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:32:57.274Z",
+      "validThrough": "2027-01-02T21:37:07.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -441,7 +441,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/03-Mitarbeiterin-VerwaltungServices_80-100-2026-11-18.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:32:56.984Z",
+      "crawledAt": "2026-12-03T21:37:07.090Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -487,177 +487,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T09:32:56.984Z",
+      "validThrough": "2027-02-03T21:37:07.090Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "klinik-susenberg-41c7b455532d",
-      "slug": "ottobre-a-dicembre-2026-klinik-susenberg-zurich-35f1e2c63b",
-      "slugByLocale": {
-        "it": "ottobre-a-dicembre-2026-klinik-susenberg-zurich-35f1e2c63b",
-        "en": "october-to-december-2026-klinik-susenberg-zurich",
-        "de": "oktober-bis-dezember-2026-klinik-susenberg-zurich",
-        "fr": "octobre-a-decembre-2026-klinik-susenberg-zurich"
-      },
-      "company": "Klinik Susenberg",
-      "companyKey": "klinik-susenberg",
-      "companyDomain": "susenbergklinik.ch",
-      "title": "Oktober bis Dezember 2026",
-      "titleByLocale": {
-        "it": "Ottobre a dicembre 2026",
-        "en": "October to December 2026",
-        "de": "Oktober bis Dezember 2026",
-        "fr": "Octobre à décembre 2026"
-      },
-      "description": "Freie Unterassistentenstelle Für die Zeit vom 01. Oktober 2026 bis 27. Dezember 2026 ist in der Klinik Susenberg eine Unterassistenz-Stelle frei. In unserer traditionsreichen Spezialklinik mit 34 Betten an schönster Lage am Zürichberg erwartet Dich eine vielseitige Aufgabe, bei der Empathie, Respekt und Wertschätzung wesentliche Bestandteile der interprofessionellen Zusammenarbeit sind. Unsere Leistungs- aufträge sind: Akutgeriatrie, geriatrische Rehabilitation, internistisch-onkologische Rehabilitation und Spezialisierte Palliative Care. Unsere Unterassistentinnen und -assistenten schätzen die Arbeit in einem kleinen Haus mit guter Betreuung beim Erlernen der klinischen Skills wie Anamnese- und Befunderhebung, Besprechung von EKG's, Laborbefunden und anderes mehr. Nach entsprechender Einar- beitung bist Du selbstständig für eigene Patientinnen und Patienten verantwortlich und kannst diese unter Supervision von der Eintrittsverordnung bis zum Austrittsbericht rundum betreuen. Fixe Fortbildungstermine, inklusive Journal Club und Fallvorstellungen, runden das Angebot ab. Weitere Informationen zur Klinik findest Du auf unserer Homepage.\n• Wir bieten eine 5-Tage- Woche ohne Nacht- und Wochenenddienste. Die Bezahlung erfolgt nach den Kantonalen Richtlinien. Für weitere Informationen steht Dir Anna Georgi, Chefärztin, Telefon 044 268 38 38, gerne zur Verfügung. Deine vollständigen Bewerbungsunterlagen mit Foto sendest Du bitte an: a.georgi@susenbergklinik.ch Es werden ausschliesslich Direktbewerbungen berücksichtig.",
-      "descriptionByLocale": {
-        "it": "Posto vacante di subassistente Cerchiamo un subassistente presso la Clinica Susenberg per il periodo dal 1 ottobre 2026 al 27 dicembre 2026. Nella nostra tradizionale clinica speciale con 34 letti nella posizione più bella dello Zurichberg vi aspetta un compito vario, in cui empatia, rispetto e apprezzamento sono componenti essenziali della nostra collaborazione. I nostri compiti di servizio sono: geriatria acuta, riabilitazione geriatrica, riabilitazione medico-oncologica interna e cure palliative specialistiche. I nostri sub-assistenti apprezzano il lavoro in una piccola casa con una buona supervisione mentre apprendono competenze cliniche come la raccolta dell'anamnesi e la raccolta dei risultati, la discussione degli ECG, dei risultati di laboratorio e molto altro ancora. Dopo un'adeguata formazione, sono anche responsabili autonomamente dei propri pazienti e possono fornire ai propri pazienti un'assistenza a tutto tondo sotto controllo, dalla prescrizione di ricovero fino al rapporto di dimissione. Un rapporto radiografico settimanale, un journal club e la presentazione di casi completano l'offerta. Potete trovare ulteriori informazioni sulla clinica sulla nostra homepage.\n• Offriamo una settimana di 5 giorni senza turni notturni e nel fine settimana. Il pagamento avviene secondo le linee guida cantonali.\n\nGli studenti interessati si pregano di contattare:\n\nKD Dr. med. Anna Georgi, e-mail a.georgi@susenbergklinik.ch",
-        "en": "Vacant sub-assistant position We are looking for a sub-assistant at the Susenberg Clinic for the period from October 1st, 2026 to December 27th, 2026. In our traditional special clinic with 34 beds in the most beautiful location on Zurichberg, you can expect a varied task in which empathy, respect and appreciation are essential components of our collaboration. Our service assignments are: acute geriatrics, geriatric rehabilitation, internal medicine-oncological rehabilitation and specialized palliative care. Our sub-assistants appreciate working in a small house with good supervision while learning clinical skills such as taking anamnesis and taking findings, discussing ECGs, laboratory findings and much more. After appropriate training, they are also responsible for their own patients independently and can provide all-round care for their patients under supervision, from the admission prescription to the discharge report. A weekly X-ray report, journal club and case presentations round off the offer. You can find further information about the clinic on our homepage.\n• We offer a 5-day week without night and weekend shifts. Payment is made according to cantonal guidelines.\n\nInterested students please contact:\n\nKD Dr. med. Anna Georgi, eMail a.georgi@susenbergklinik.ch",
-        "de": "Freie Unterassistentenstelle Für die Zeit vom 01. Oktober 2026 bis 27. Dezember 2026 ist in der Klinik Susenberg eine Unterassistenz-Stelle frei. In unserer traditionsreichen Spezialklinik mit 34 Betten an schönster Lage am Zürichberg erwartet Dich eine vielseitige Aufgabe, bei der Empathie, Respekt und Wertschätzung wesentliche Bestandteile der interprofessionellen Zusammenarbeit sind. Unsere Leistungs- aufträge sind: Akutgeriatrie, geriatrische Rehabilitation, internistisch-onkologische Rehabilitation und Spezialisierte Palliative Care. Unsere Unterassistentinnen und -assistenten schätzen die Arbeit in einem kleinen Haus mit guter Betreuung beim Erlernen der klinischen Skills wie Anamnese- und Befunderhebung, Besprechung von EKG's, Laborbefunden und anderes mehr. Nach entsprechender Einar- beitung bist Du selbstständig für eigene Patientinnen und Patienten verantwortlich und kannst diese unter Supervision von der Eintrittsverordnung bis zum Austrittsbericht rundum betreuen. Fixe Fortbildungstermine, inklusive Journal Club und Fallvorstellungen, runden das Angebot ab. Weitere Informationen zur Klinik findest Du auf unserer Homepage.\n• Wir bieten eine 5-Tage- Woche ohne Nacht- und Wochenenddienste. Die Bezahlung erfolgt nach den Kantonalen Richtlinien. Für weitere Informationen steht Dir Anna Georgi, Chefärztin, Telefon 044 268 38 38, gerne zur Verfügung. Deine vollständigen Bewerbungsunterlagen mit Foto sendest Du bitte an: a.georgi@susenbergklinik.ch Es werden ausschliesslich Direktbewerbungen berücksichtig.",
-        "fr": "Poste de sous-assistant vacant Nous recherchons un sous-assistant à la clinique Susenberg pour la période du 1er octobre 2026 au 27 décembre 2026. Dans notre clinique spéciale traditionnelle de 34 lits située dans le plus bel endroit du Zurichberg, vous pouvez vous attendre à une tâche variée dans laquelle l'empathie, le respect et l'appréciation sont des éléments essentiels de notre collaboration. Nos missions de services sont : la gériatrie aiguë, la réadaptation gériatrique, la médecine interne-réadaptation oncologique et les soins palliatifs spécialisés. Nos sous-assistants apprécient de travailler dans une petite maison avec une bonne supervision tout en acquérant des compétences cliniques telles que prendre l'anamnèse et prendre les résultats, discuter des ECG, des résultats de laboratoire et bien plus encore. Après une formation appropriée, ils sont également responsables de leurs propres patients de manière indépendante et peuvent assurer une prise en charge complète de leurs patients sous surveillance, de la prescription d'admission au rapport de sortie. Un rapport radiographique hebdomadaire, un club de lecture et des présentations de cas complètent l'offre. Vous trouverez de plus amples informations sur la clinique sur notre page d'accueil.\n• Nous proposons une semaine de 5 jours sans nuit ni nuit ni week-end. Le paiement est effectué selon les directives cantonales.\n\nLes étudiants intéressés, veuillez contacter :\n\nKD Dr. med. Anna Georgi, e-mail a.georgi@susenbergklinik.ch"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/00-Unterassistent_Oktober-Dezember_2026-10-22.pdf",
-      "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:58:03.116Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Schreberweg 9",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.susenbergklinik.ch/jobs/offene-stellen",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Unterassistentenstelle frei",
-      "previousSlugs": [
-        "oktober-bis-dezember-2026-klinik-susenberg-zurich",
-        "ottobre-a-dicembre-2026-klinik-susenberg-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "oktober-bis-dezember-2026-klinik-susenberg-zurich",
-          "ottobre-a-dicembre-2026-klinik-susenberg-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-10-03T09:31:11.126Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-01T21:58:03.116Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
-    },
-    {
-      "id": "klinik-susenberg-a2e676a9c4ab",
-      "slug": "vice-responsabile-della-ristorazione-80-100-klinik-susenberg-zurich",
-      "slugByLocale": {
-        "it": "vice-responsabile-della-ristorazione-80-100-klinik-susenberg-zurich",
-        "en": "deputy-head-of-gastronomy-80-100-klinik-susenberg-zurich",
-        "de": "stv-leiter-in-gastronomie-80-100-klinik-susenberg-zurich",
-        "fr": "responsable-adjoint-e-de-la-gastronomie-80-100-klinik-susenberg-zurich"
-      },
-      "company": "Klinik Susenberg",
-      "companyKey": "klinik-susenberg",
-      "companyDomain": "susenbergklinik.ch",
-      "title": "Stv. Leiter/-in Gastronomie, 80% - 100%",
-      "titleByLocale": {
-        "it": "Vice responsabile della ristorazione, 80% - 100%",
-        "en": "Deputy Head of Gastronomy, 80% - 100%",
-        "de": "Stv. Leiter/-in Gastronomie, 80% - 100%",
-        "fr": "Responsable adjoint/e de la gastronomie, 80% - 100%"
-      },
-      "description": "Stv. Leiter/-in Gastronomie 80% - 100% | Zürich Hast du Fragen? Krisztina steht dir gerne zur Verfügung. Krisztina Révész Leiterin Gastronomie bewerbung@susenbergklinik.ch 044 268 38 38\n\nDeine Verantwortung:\n\nOperativ: Du koordinierst die täglichen Abläufe in der Gastronomie/Hotellerie, führst das Team, sorgst für einen reibungslosen Service und arbeitest aktiv im Tagesgeschäft, Mittags- und Abendservice mit. Patienten & Service: Du übernimmst Verantwortung für die Betreuung der Gäste, stellst die Servicequalität sicher und trägst zu einem erstklassigen Gastronomieerlebnis bei. Betriebliches: Du stellst die bereichsübergreifende Zusammenarbeit sicher und sorgst für effiziente Betriebsabläufe, administrative Prozesse und eine optimale Warenbewirtschaftung. Die Klinik Susenberg ist eine Spezialklinik für Akutgeriatrie, geriatrische sowie spezialisierte internistisch-onkologische Rehabilitation und Palliative Care am Zürichberg. Damit unsere Patientinnen und Patienten im Mittelpunkt stehen können, braucht es im Hintergrund eine Organisation, die funktioniert.\n\nDas bringst du mit:\n\nFundament: Abgeschlossene Ausbildung als Hotelfachfrau/-mann EFZ, mehrjährige Erfahrung in der Gastronomie, Führungserfahrung oder die Bereitschaft, ein kleines Team zu leiten, sehr gute Deutschkenntnisse. Skills: Selbständige und serviceorientierte Arbeitsweise, Freude am Kontakt mit Menschen, hohe Sozialkompetenz, empathische Persönlichkeit, ausgeprägte Dienstleistungsorientierung.\n\nWir bieten:\n\nVerantwortungsvolle und abwechslungsreiche Tätigkeit mit Gestaltungsspielraum und sichtbarer Wirkung. Ein wertschätzendes, lebhaftes Umfeld mit kurzen Entscheidungswegen. Attraktive Benefits: Gesundheitsförderung und Personalverpflegung.",
-      "descriptionByLocale": {
-        "it": "Stv. Manager/-in gastronomia 80% - 100% | Zurigo Hai delle domande? Krisztina è a vostra disposizione. Krisztina Révész Capo della gastronomia bewerbung@susenbergklinik.ch 044 268 38\n\nLa vostra responsabilità:\n\nOperativo: Coordinate i processi quotidiani nel settore del catering/hotel, guidate il team, assicurate un servizio regolare e partecipate attivamente al servizio business, pranzo e sera. Pazienti e servizi: Si assume la responsabilità per la cura degli ospiti, garantire la qualità del servizio e contribuire a un'esperienza gastronomica di prima classe. Operativo: Garantisci la cooperazione trasversale e garantisci operazioni efficienti, processi amministrativi e una gestione ottimale dei beni. Klinik Susenberg è una clinica specializzata per geriatria acuta, riabilitazione oncologica geriatrica e interna specializzata e cure palliative a Zurigoberg. Affinché i nostri pazienti siano al centro dell'attenzione, è necessaria un'organizzazione che lavora sullo sfondo.\n\nQuesto è ciò che portate con voi:\n\nFondazione: Formazione completa come specialista di hotel EFZ, diversi anni di esperienza in gastronomia, esperienza di gestione o la volontà di guidare un piccolo team, una buona conoscenza del tedesco. Competenze: Metodo di lavoro autonomo e orientato al servizio, piacere di contatto con le persone, alta competenza sociale, personalità empatica, orientamento di servizio pronunciato.\n\nOffriamo:\n\nAttività responsabile e varia con spazio di manovra ed effetto visibile. Un ambiente suggestivo e vivace con brevi percorsi decisionali. Vantaggi interessanti: promozione della salute e catering del personale.",
-        "en": "Stv. Manager/-in gastronomy 80% - 100% | Zurich Do you have questions? Krisztina is at your disposal. Krisztina Révész Head of Gastronomy bewerbung@susenbergklinik.ch 044 268 38 38\n\nYour responsibility:\n\nOperational: You coordinate the daily processes in the catering/hotel industry, lead the team, ensure a smooth service and actively participate in the day-to-day business, lunch and evening service. Patients & Service: You take responsibility for the care of guests, ensure the quality of service and contribute to a first-class gastronomy experience. Operational: You ensure cross-divisional cooperation and ensure efficient operations, administrative processes and optimal goods management. Klinik Susenberg is a specialist clinic for acute geriatrics, geriatric and specialized internistic oncological rehabilitation and palliative care at Zurichberg. In order for our patients to be the focus, an organization that works is needed in the background.\n\nThis is what you bring with you:\n\nFoundation: Completed training as a hotel specialist EFZ, several years of experience in gastronomy, management experience or the willingness to lead a small team, very good knowledge of German. Skills: Self-employed and service-oriented working method, pleasure in contact with people, high social competence, empathetic personality, pronounced service orientation.\n\nWe offer:\n\nResponsible and varied activity with room for manoeuvre and visible effect. An appreciative, lively environment with short decision paths. Attractive benefits: health promotion and staff catering.",
-        "de": "Stv. Leiter/-in Gastronomie 80% - 100% | Zürich Hast du Fragen? Krisztina steht dir gerne zur Verfügung. Krisztina Révész Leiterin Gastronomie bewerbung@susenbergklinik.ch 044 268 38 38\n\nDeine Verantwortung:\n\nOperativ: Du koordinierst die täglichen Abläufe in der Gastronomie/Hotellerie, führst das Team, sorgst für einen reibungslosen Service und arbeitest aktiv im Tagesgeschäft, Mittags- und Abendservice mit. Patienten & Service: Du übernimmst Verantwortung für die Betreuung der Gäste, stellst die Servicequalität sicher und trägst zu einem erstklassigen Gastronomieerlebnis bei. Betriebliches: Du stellst die bereichsübergreifende Zusammenarbeit sicher und sorgst für effiziente Betriebsabläufe, administrative Prozesse und eine optimale Warenbewirtschaftung. Die Klinik Susenberg ist eine Spezialklinik für Akutgeriatrie, geriatrische sowie spezialisierte internistisch-onkologische Rehabilitation und Palliative Care am Zürichberg. Damit unsere Patientinnen und Patienten im Mittelpunkt stehen können, braucht es im Hintergrund eine Organisation, die funktioniert.\n\nDas bringst du mit:\n\nFundament: Abgeschlossene Ausbildung als Hotelfachfrau/-mann EFZ, mehrjährige Erfahrung in der Gastronomie, Führungserfahrung oder die Bereitschaft, ein kleines Team zu leiten, sehr gute Deutschkenntnisse. Skills: Selbständige und serviceorientierte Arbeitsweise, Freude am Kontakt mit Menschen, hohe Sozialkompetenz, empathische Persönlichkeit, ausgeprägte Dienstleistungsorientierung.\n\nWir bieten:\n\nVerantwortungsvolle und abwechslungsreiche Tätigkeit mit Gestaltungsspielraum und sichtbarer Wirkung. Ein wertschätzendes, lebhaftes Umfeld mit kurzen Entscheidungswegen. Attraktive Benefits: Gesundheitsförderung und Personalverpflegung.",
-        "fr": "Stv. Gestionnaire/-dans la gastronomie 80% - 100% Vous avez des questions ? Krisztina est à votre disposition. Krisztina Révész Chef de la Gastronomie bwerbung@susenbergklinik.ch 044 268 38 38\n\nVotre responsabilité :\n\nOpérationnel : Vous coordonnez les processus quotidiens dans l'industrie de la restauration et de l'hôtellerie, dirigez l'équipe, assurez un service en douceur et participez activement au service quotidien des affaires, du déjeuner et du soir. Patients & Service: Vous assumez la responsabilité des soins des clients, assurez la qualité du service et contribuez à une expérience gastronomique de première classe. Opérationnel : Vous assurez une coopération interdivisions et des opérations efficaces, des processus administratifs et une gestion optimale des biens. Klinik Susenberg est une clinique spécialisée dans la gériatrie aiguë, la gériatrie et la réadaptation oncologique et les soins palliatifs à Zurichberg. Pour que nos patients soient au centre de l'attention, une organisation qui fonctionne est nécessaire en arrière-plan.\n\nC'est ce que vous apportez avec vous :\n\nFondation: Formation complète en tant que spécialiste de l'hôtellerie EFZ, plusieurs années d'expérience dans la gastronomie, l'expérience de gestion ou la volonté de diriger une petite équipe, très bonne connaissance de l'allemand. Compétences : méthode de travail axée sur le travail indépendant et le service, plaisir en contact avec les personnes, haute compétence sociale, personnalité empathique, orientation prononcée du service.\n\nNous offrons:\n\nActivité responsable et variée avec marge de manoeuvre et effet visible. Un environnement apprécié et animé avec de courtes pistes de décision. Avantages intéressants: promotion de la santé et restauration du personnel."
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/04-Stv._Leitung_Gastronomie_80-100_2026-10-16.pdf",
-      "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:58:02.962Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Schreberweg 9",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.susenbergklinik.ch/jobs/offene-stellen",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Gastronomie",
-      "previousSlugs": [
-        "stv-leiter-in-gastronomie-80-100-klinik-susenberg-zurich",
-        "stv-responsabile-gastronomie-80-100-klinik-susenberg-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "stv-leiter-in-gastronomie-80-100-klinik-susenberg-zurich",
-          "stv-responsabile-gastronomie-80-100-klinik-susenberg-zurich"
-        ],
-        "en": [
-          "stv-leiter-in-gastronomie-80-100-klinik-susenberg-zurich"
-        ],
-        "fr": [
-          "stv-leiter-in-gastronomie-80-100-klinik-susenberg-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-10-16T21:38:56.762Z",
-      "salaryMin": 97500,
-      "salaryMax": 122500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 122500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T21:58:02.962Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
     }
   ]
 }
