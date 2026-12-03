@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-02T00:42:04.583Z",
+  "assembledAt": "2026-12-03T05:57:08.326Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -100293,24 +100293,29 @@
       },
       "startDate": "2027-02-10",
       "endDate": "2027-02-10",
-      "startTime": "16:00",
-      "category": "Sports",
-      "venue": "Cool School Lötschental",
-      "canton": "",
+      "category": "Event",
+      "venue": "Wiler (Lötschental)",
+      "comune": "Wiler (Lötschen)",
+      "canton": "VS",
       "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/discesa-freeride-dallhockenhorngrat-a-ferden-3/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
-      "address": {
-        "street": "Dorfplatz",
-        "postalCode": "3918",
-        "locality": "Wiler (Lötschen) / Lauchernalp"
-      },
       "geo": {
         "lat": 46.4135439,
         "lng": 7.7756825
       },
       "recurring": false,
-      "sourceDescriptionHash": "3770f47373383da84856e13c0f6d205350a3c1344e84fac8ad3ffad0a7c36f9f"
+      "performer": {
+        "name": "Cool School Lötschental"
+      },
+      "sourceDescriptionHash": "3770f47373383da84856e13c0f6d205350a3c1344e84fac8ad3ffad0a7c36f9f",
+      "previousRoutes": [
+        {
+          "canton": "__UNRESOLVED-CANTON__",
+          "comune": "__other-events__",
+          "slug": "discesa-freeride-dallhockenhorngrat-2027-02-10"
+        }
+      ]
     },
     {
       "id": "myswitzerland:b4c34dc2d7164ceda8481c402975b7d0",
@@ -100518,7 +100523,6 @@
       },
       "startDate": "2026-12-20",
       "endDate": "2026-12-20",
-      "startTime": "17:00",
       "category": "Event",
       "venue": "Zurich",
       "comune": "Zürich",
@@ -133471,7 +133475,6 @@
       },
       "startDate": "2026-12-24",
       "endDate": "2026-12-24",
-      "startTime": "22:00",
       "category": "Event",
       "venue": "Oey-Diemtigen",
       "comune": "Diemtigen",
@@ -133484,7 +133487,7 @@
         "lng": 7.5652691
       },
       "recurring": false,
-      "sourceDescriptionHash": "dd810ffd65ca1f1e7dbf19c8a138ed3c2ec27b717d9d40a30afb68033d5d3107"
+      "sourceDescriptionHash": "f5fc487f912477309a515544c2f18919b3ed2beb6a8403ee8a49f72855b50596"
     },
     {
       "id": "myswitzerland:b4ecf5cfaa684ff99ef9b5348a32cac3",
@@ -161609,7 +161612,6 @@
       },
       "startDate": "2027-06-11",
       "endDate": "2027-06-11",
-      "startTime": "19:30",
       "category": "Event",
       "venue": "Zurich",
       "comune": "Zürich",
@@ -237427,7 +237429,6 @@
       },
       "startDate": "2027-04-04",
       "endDate": "2027-04-04",
-      "startTime": "11:15",
       "category": "Event",
       "venue": "Zurich",
       "comune": "Zürich",
@@ -237440,15 +237441,6 @@
         "lng": 8.5379695
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "MySwitzerland",
-        "url": "https://www.myswitzerland.com/en/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Zurich"
-      },
       "sourceDescriptionHash": "89109cf9b3be65ca7fdb031eb469cf28e27fb1ba365433d0fe51739400bc9425"
     },
     {
@@ -284038,6 +284030,390 @@
         "name": "Live NationChapo102Ruhe vor dem Sturm Tour 2027Türöffnung: 19:00 UhrBeginn: 20:00 UhrEnde: ca"
       },
       "sourceDescriptionHash": "27545a853d43196da7bc7e8966dd9be76f227433dd997003e16ad8a31a3bb650"
+    },
+    {
+      "id": "myswitzerland:b596e17449c147109e2ea40c8b8e21c3",
+      "title": "Live Music by Nicola Zeiter",
+      "titleByLocale": {
+        "it": "Live Music by Nicola Zeiter",
+        "en": "Live Music by Nicola Zeiter",
+        "de": "Live Musik Nicola Zeiter",
+        "fr": "Concert de Nicola Zeiter"
+      },
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "category": "Event",
+      "venue": "Bettmeralp",
+      "comune": "Bettmeralp",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/live-musik-nicola-zeiter/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3916995,
+        "lng": 8.0667442
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3c242f2899e5ed86e45e3ec6e17d80131d4f8deb7c46f30678fda7a0718bbf54"
+    },
+    {
+      "id": "myswitzerland:b57ea1daa75f4d12a12a61d1030c28f3",
+      "title": "Baroque Concert 2 | Break Free",
+      "titleByLocale": {
+        "it": "Baroque Concert 2 | Break Free",
+        "en": "Baroque Concert 2 | Break Free",
+        "de": "Barockkonzert 2 | Ausbrechen",
+        "fr": "Concert baroque n° 2 | Évasion"
+      },
+      "startDate": "2027-07-21",
+      "endDate": "2027-07-21",
+      "category": "Event",
+      "venue": "Ernen",
+      "comune": "Ernen",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/baroque-concert-2-break-free/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3983342,
+        "lng": 8.1440891
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e6053dd3e6ba40ad2a83107babf9a4dff0949d15a405607e530c3153e29cf2d0"
+    },
+    {
+      "id": "myswitzerland:b4f1cdb1816742798a5eb89b10b729f7",
+      "title": "Jozo – ALLI KENNED DE JOZO & DE JOZO KENNT NÜT",
+      "titleByLocale": {
+        "it": "Jozo – ALLI KENNED DE JOZO & DE JOZO KENNT NÜT",
+        "en": "Jozo – ALLI KENNED DE JOZO & DE JOZO KENNT NÜT",
+        "de": "Jozo – ALLI KENNED DE JOZO & DE JOZO KENNT NÜT",
+        "fr": "Jozo – ALLI KENNED DE JOZO & DE JOZO KENNT NÜT"
+      },
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-11",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/jozo-alli-kenned-de-jozo-de-jozo-kennt-nuet-derniere-liveaufzeichnung/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3517119,
+        "lng": 8.5613559
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9869d50593bc1ebbe593012003a672d562bbeb611b3271b0574aed18e2d35d72"
+    },
+    {
+      "id": "myswitzerland:b4bf96a43be0484fa6261f3252bd9410",
+      "title": "Konzert mit dem BlattWerk Quintett",
+      "titleByLocale": {
+        "it": "Konzert mit dem BlattWerk Quintett",
+        "en": "Konzert mit dem BlattWerk Quintett",
+        "de": "Konzert mit dem BlattWerk Quintett",
+        "fr": "Konzert mit dem BlattWerk Quintett"
+      },
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Gonten",
+      "comune": "Gonten",
+      "canton": "AI",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/konzert-mit-dem-blattwerk-quintett/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.328526,
+        "lng": 9.3471731
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Klang"
+      },
+      "sourceDescriptionHash": "0ed9997af87c3f12e1b2beebe7d86c36e3ecbe4296720fa099cef8410f100d9e"
+    },
+    {
+      "id": "myswitzerland:b4322bb1fbb94ef3a97641c2b4257f35",
+      "title": "Oysters & Bubble's im Yooji's Seefeld",
+      "titleByLocale": {
+        "it": "Oysters & Bubble's im Yooji's Seefeld",
+        "en": "Oysters & Bubble's im Yooji's Seefeld",
+        "de": "Oysters & Bubble's im Yooji's Seefeld",
+        "fr": "Oysters & Bubble's im Yooji's Seefeld"
+      },
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-17",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/oysters-bubbles-im-yoojis-seefeld/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.358285,
+        "lng": 8.55422
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a395d23c2ebf26ac562af3375beb7bf7b90c59718b26c466a6bdf517173e3c84"
+    },
+    {
+      "id": "myswitzerland:b3e5fe8161d141aa9109e66e729f6a5c",
+      "title": "Film Lecture: Roberto Rossellini",
+      "titleByLocale": {
+        "it": "Film Lecture: Roberto Rossellini",
+        "en": "Film Lecture: Roberto Rossellini",
+        "de": "Filmvortrag: Roberto Rossellini",
+        "fr": "Film-conférence: Roberto Rossellini"
+      },
+      "startDate": "2027-04-04",
+      "endDate": "2027-04-04",
+      "category": "Event",
+      "venue": "Crans-Montana",
+      "comune": "Crans-Montana",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/film-conference-roberto-rossellini/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3081354,
+        "lng": 7.4688107
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3fd954c04efdf11f57c0bd38b043cb14c679c4fa8183606b85366057348627be"
+    },
+    {
+      "id": "myswitzerland:b373bc36a8804280b6f68875ae65baa6",
+      "title": "Dorfhuus-Kafi",
+      "titleByLocale": {
+        "it": "Dorfhuus-Kafi",
+        "en": "Dorfhuus-Kafi",
+        "de": "Dorfhuus-Kafi",
+        "fr": "Dorfhuus-Kafi"
+      },
+      "startDate": "2027-01-19",
+      "endDate": "2027-02-23",
+      "category": "Event",
+      "venue": "Schwenden-Grimmialp",
+      "comune": "Diemtigen",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/dorfhuus-kafi/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.577128,
+        "lng": 7.487854
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "359108cd8bbef37fbe7ce4b35c4d4df07a19e04c7438ff876624186718813bd1"
+    },
+    {
+      "id": "myswitzerland:b30e8e9d67f84912b103d3017c522c27",
+      "title": "Guetzli-Werkstatt",
+      "titleByLocale": {
+        "it": "Guetzli-Werkstatt",
+        "en": "Guetzli-Werkstatt",
+        "de": "Guetzli-Werkstatt",
+        "fr": "Guetzli-Werkstatt"
+      },
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-09",
+      "category": "Event",
+      "venue": "Langnau i.E.",
+      "comune": "Langnau im Emmental",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/guetzli-werkstatt/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.93974,
+        "lng": 7.791093
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a303e299a1e59338a94ba6506d33b9f45390f14d45469e459110aac498b79746"
+    },
+    {
+      "id": "myswitzerland:b2837cd12fcc4714a8907cea48691bec",
+      "title": "Workshop: Chocolat Matterhorn Praline",
+      "titleByLocale": {
+        "it": "Workshop: Chocolat Matterhorn Praline",
+        "en": "Workshop: Chocolat Matterhorn Praline",
+        "de": "Workshop: Chocolat Matterhörnli® Praline",
+        "fr": "Atelier : Praline Chocolat Matterhorn"
+      },
+      "startDate": "2026-11-27",
+      "endDate": "2026-12-28",
+      "category": "Event",
+      "venue": "Zermatt",
+      "comune": "Zermatt",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/workshop-chocolat-matterhorn-praline/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.028789,
+        "lng": 7.753603
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Anmeldung"
+      },
+      "sourceDescriptionHash": "9b38e834d0c5298ab3c7b97a64cc9e705c30dc5efc811fceb3c11f8a63e8256f"
+    },
+    {
+      "id": "myswitzerland:b2744dc333d1444794d436579fc8f0f9",
+      "title": "Wintermarkt",
+      "titleByLocale": {
+        "it": "Wintermarkt",
+        "en": "Wintermarkt",
+        "de": "Wintermarkt",
+        "fr": "Le Marché d’hiver"
+      },
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-20",
+      "category": "Event",
+      "venue": "Biel",
+      "comune": "Biel/Bienne",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/wintermarkt/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1348824,
+        "lng": 7.2478904
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "645b40b297d5b7de81ac25e2a456390dc98a5aa9542315ab56e3308f0bd2ec70"
+    },
+    {
+      "id": "myswitzerland:b25b48f533a94e49b61ce265352391db",
+      "title": "Fermata Musica Juni 27",
+      "titleByLocale": {
+        "it": "Fermata Musica Juni 27",
+        "en": "Fermata Musica Juni 27",
+        "de": "Fermata Musica Juni 27",
+        "fr": "Fermata Musica Juni 27"
+      },
+      "startDate": "2027-06-02",
+      "endDate": "2027-06-02",
+      "category": "Event",
+      "venue": "Solothurn",
+      "comune": "Solothurn",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/fermata-musica-juni-27/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2076967,
+        "lng": 7.5379929
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c7c1306e59b3155f34ed0f1b4a9d6ef0ae2c19a99eb8a36f387c5a597a33ce97"
+    },
+    {
+      "id": "myswitzerland:b21739686af9414588e740ea6ecb0894",
+      "title": "Vergabe Werkbeitrag 2026 der Innerrhoder Kunststiftung",
+      "titleByLocale": {
+        "it": "Vergabe Werkbeitrag 2026 der Innerrhoder Kunststiftung",
+        "en": "Vergabe Werkbeitrag 2026 der Innerrhoder Kunststiftung",
+        "de": "Vergabe Werkbeitrag 2026 der Innerrhoder Kunststiftung",
+        "fr": "Vergabe Werkbeitrag 2026 der Innerrhoder Kunststiftung"
+      },
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-10",
+      "category": "Event",
+      "venue": "Appenzell",
+      "comune": "Appenzell",
+      "canton": "AI",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/vergabe-werkbeitrag-2026-der-innerrhoder-kunststiftung/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3308775,
+        "lng": 9.4095349
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Stefan Inauen"
+      },
+      "sourceDescriptionHash": "e94ad1ad0ca2f47d8ec7b49e931afa6ba5b5e1a4d4cf95dc92fd5887d5290283"
+    },
+    {
+      "id": "myswitzerland:b2163ceda095458d9a1ad79892696025",
+      "title": "Chliichind-Fiir",
+      "titleByLocale": {
+        "it": "Chliichind-Fiir",
+        "en": "Chliichind-Fiir",
+        "de": "Chliichind-Fiir",
+        "fr": "Chliichind-Fiir"
+      },
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "category": "Event",
+      "venue": "Uster",
+      "comune": "Uster",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/chliichind-fiir/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3494901,
+        "lng": 8.7229932
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f27fa0f7b3374273d9120a7518135713ccc81e52b20a2fc94637c9c04c6a0645"
+    },
+    {
+      "id": "myswitzerland:b209c57b996a494cb6e205840043919e",
+      "title": "Ovronnaz Christmas Market",
+      "titleByLocale": {
+        "it": "Ovronnaz Christmas Market",
+        "en": "Ovronnaz Christmas Market",
+        "de": "Weihnachtsmarkt in Ovronnaz",
+        "fr": "Marché de Noël d'Ovronnaz"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "category": "Event",
+      "venue": "Ovronnaz",
+      "comune": "Leytron",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/ovronnaz-christmas-market/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.202763,
+        "lng": 7.167668
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e2044ae7299a0e114420f8dd9376043d91e019df9ba117acee24f54a1c2b95c8"
+    },
+    {
+      "id": "myswitzerland:b1ed29711f344e9db92a56b1dcdb7221",
+      "title": "Cinema: «From Inside out» in Ilanz",
+      "titleByLocale": {
+        "it": "Cinema: «From Inside out» in Ilanz",
+        "en": "Cinema: «From Inside out» in Ilanz",
+        "de": "Cinema: «From Inside out» in Ilanz",
+        "fr": "Cinema: «From Inside out» in Ilanz"
+      },
+      "startDate": "2026-12-04",
+      "endDate": "2027-01-29",
+      "category": "Event",
+      "venue": "Ilanz",
+      "comune": "Ilanz/Glion",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cinema-from-inside-out/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7747154,
+        "lng": 9.2050144
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "a65322b787ac4636ec9e58de9eca6e2c47dff15c91ed0ffc3c91820ac51ac10c"
     }
   ]
 }
