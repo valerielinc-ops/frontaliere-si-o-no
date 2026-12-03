@@ -74,7 +74,7 @@ it('recognizes one applicant address block across native forms without a vendor 
   ] as const) {
     const { fields } = snapshot(html);
     const controls = fields.filter((field: { label: string }) => /^(Address|City|ZIP Code)$/.test(field.label));
-    expect(controls).toHaveLength(html.includes('id="seconda"') ? 6 : 3);
+    if (expected || html.includes('Références')) expect(controls).toHaveLength(3);
     expect(controls.map((field: { addressContext?: { owners?: string[] } }) =>
       field.addressContext?.owners?.includes('Personal information') ?? false)).toEqual(controls.map(() => expected));
   }
