@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-du-valais",
-  "assembledAt": "2026-12-02T15:03:52.239Z",
-  "runId": "46905998842",
+  "assembledAt": "2026-12-03T09:19:31.539Z",
+  "runId": "47072542160",
   "jobs": [
     {
       "id": "hopital-du-valais-58323e4bcee1",
@@ -47,7 +47,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4efe0cbb87918f54dbd6ebd30cbb35be/ATSANN0004722/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:46.016Z",
+      "crawledAt": "2026-12-03T09:19:23.272Z",
       "_hvsMeta": {
         "number": "ATSANN0004722",
         "sysId": "4efe0cbb87918f54dbd6ebd30cbb35be",
@@ -87,7 +87,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:46.016Z",
+      "validThrough": "2027-01-02T09:19:23.272Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/022404fb83d9c39417a39d20ceaad393/ATSANN0004721/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:45.632Z",
+      "crawledAt": "2026-12-03T09:19:22.930Z",
       "_hvsMeta": {
         "number": "ATSANN0004721",
         "sysId": "022404fb83d9c39417a39d20ceaad393",
@@ -174,7 +174,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:45.632Z",
+      "validThrough": "2027-01-02T09:19:22.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +221,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/470810f387d58f54dbd6ebd30cbb3533/ATSANN0004731/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:45.259Z",
+      "crawledAt": "2026-12-03T09:19:22.585Z",
       "_hvsMeta": {
         "number": "ATSANN0004731",
         "sysId": "470810f387d58f54dbd6ebd30cbb3533",
@@ -263,7 +263,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:45.259Z",
+      "validThrough": "2027-01-02T09:19:22.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -310,7 +310,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3706103387958f54dbd6ebd30cbb35f5/ATSANN0004728/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:44.883Z",
+      "crawledAt": "2026-12-03T09:19:22.208Z",
       "_hvsMeta": {
         "number": "ATSANN0004728",
         "sysId": "3706103387958f54dbd6ebd30cbb35f5",
@@ -346,7 +346,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:44.883Z",
+      "validThrough": "2027-01-02T09:19:22.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +393,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7659a0d287f20f50dbd6ebd30cbb35ab/ATSANN0004855/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:44.475Z",
+      "crawledAt": "2026-12-03T09:19:21.861Z",
       "_hvsMeta": {
         "number": "ATSANN0004855",
         "sysId": "7659a0d287f20f50dbd6ebd30cbb35ab",
@@ -427,7 +427,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:44.475Z",
+      "validThrough": "2027-01-02T09:19:21.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -474,7 +474,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fb1bef51470f8310296bd1eb736d4347/ATSANN0004869/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:44.109Z",
+      "crawledAt": "2026-12-03T09:19:21.462Z",
       "_hvsMeta": {
         "number": "ATSANN0004869",
         "sysId": "fb1bef51470f8310296bd1eb736d4347",
@@ -511,7 +511,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:44.109Z",
+      "validThrough": "2027-01-02T09:19:21.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -558,7 +558,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dfdd86de976626501b87322f2153af9d/ATSANN0004228/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:43.727Z",
+      "crawledAt": "2026-12-03T09:19:21.099Z",
       "_hvsMeta": {
         "number": "ATSANN0004228",
         "sysId": "dfdd86de976626501b87322f2153af9d",
@@ -592,7 +592,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:43.727Z",
+      "validThrough": "2027-01-02T09:19:21.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +639,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3925254147538354ff8065f8736d4338/ATSANN0004899/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:43.358Z",
+      "crawledAt": "2026-12-03T09:19:20.735Z",
       "_hvsMeta": {
         "number": "ATSANN0004899",
         "sysId": "3925254147538354ff8065f8736d4338",
@@ -678,7 +678,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:43.358Z",
+      "validThrough": "2027-01-02T09:19:20.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -725,7 +725,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6456fbb5479f0710ff8065f8736d4368/ATSANN0004904/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:42.984Z",
+      "crawledAt": "2026-12-03T09:19:20.359Z",
       "_hvsMeta": {
         "number": "ATSANN0004904",
         "sysId": "6456fbb5479f0710ff8065f8736d4368",
@@ -765,7 +765,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:42.984Z",
+      "validThrough": "2027-01-02T09:19:20.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +812,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/17bdd6924757cb14296bd1eb736d4385/ATSANN0004919/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:42.576Z",
+      "crawledAt": "2026-12-03T09:19:20.022Z",
       "_hvsMeta": {
         "number": "ATSANN0004919",
         "sysId": "17bdd6924757cb14296bd1eb736d4385",
@@ -852,7 +852,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:42.576Z",
+      "validThrough": "2027-01-02T09:19:20.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -899,7 +899,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/facd39e6979f839012f9322f2153af5a/ATSANN0004920/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:42.165Z",
+      "crawledAt": "2026-12-03T09:19:19.681Z",
       "_hvsMeta": {
         "number": "ATSANN0004920",
         "sysId": "facd39e6979f839012f9322f2153af5a",
@@ -933,7 +933,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:42.165Z",
+      "validThrough": "2027-01-02T09:19:19.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -980,7 +980,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6886e7be47570354296bd1eb736d43b3/ATSANN0004921/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:41.789Z",
+      "crawledAt": "2026-12-03T09:19:19.330Z",
       "_hvsMeta": {
         "number": "ATSANN0004921",
         "sysId": "6886e7be47570354296bd1eb736d43b3",
@@ -1014,7 +1014,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:41.789Z",
+      "validThrough": "2027-01-02T09:19:19.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1061,7 +1061,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8f38b372974e0390316bb0b71153afa1/ATSANN0004805/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:41.370Z",
+      "crawledAt": "2026-12-03T09:19:18.983Z",
       "_hvsMeta": {
         "number": "ATSANN0004805",
         "sysId": "8f38b372974e0390316bb0b71153afa1",
@@ -1101,7 +1101,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:41.370Z",
+      "validThrough": "2027-01-02T09:19:18.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1148,7 +1148,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dd66a35bc3ab0f18a043be4c05013142/ATSANN0004943/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:40.968Z",
+      "crawledAt": "2026-12-03T09:19:18.637Z",
       "_hvsMeta": {
         "number": "ATSANN0004943",
         "sysId": "dd66a35bc3ab0f18a043be4c05013142",
@@ -1188,7 +1188,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:03:40.968Z",
+      "validThrough": "2027-01-02T09:19:18.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1235,7 +1235,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/cf1d6c8a477f8350ff8065f8736d4390/ATSANN0004961/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:40.558Z",
+      "crawledAt": "2026-12-03T09:19:18.293Z",
       "_hvsMeta": {
         "number": "ATSANN0004961",
         "sysId": "cf1d6c8a477f8350ff8065f8736d4390",
@@ -1277,7 +1277,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T15:03:40.558Z",
+      "validThrough": "2027-01-07T09:19:18.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1324,7 +1324,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c47fc994470cd790ff8065f8736d4339/ATSANN0004972/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:40.141Z",
+      "crawledAt": "2026-12-03T09:19:17.918Z",
       "_hvsMeta": {
         "number": "ATSANN0004972",
         "sysId": "c47fc994470cd790ff8065f8736d4339",
@@ -1364,7 +1364,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T15:03:40.141Z",
+      "validThrough": "2027-01-14T09:19:17.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1411,7 +1411,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4cd23cbe4747cb90ff8065f8736d43a7/ATSANN0004885/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:39.768Z",
+      "crawledAt": "2026-12-03T09:19:17.582Z",
       "_hvsMeta": {
         "number": "ATSANN0004885",
         "sysId": "4cd23cbe4747cb90ff8065f8736d43a7",
@@ -1448,7 +1448,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T15:03:39.768Z",
+      "validThrough": "2027-01-17T09:19:17.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1495,7 +1495,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/984d5d11470853d0ff8065f8736d4347/ATSANN0004973/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:39.364Z",
+      "crawledAt": "2026-12-03T09:19:17.238Z",
       "_hvsMeta": {
         "number": "ATSANN0004973",
         "sysId": "984d5d11470853d0ff8065f8736d4347",
@@ -1535,7 +1535,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T15:03:39.364Z",
+      "validThrough": "2027-01-17T09:19:17.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1582,7 +1582,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/b96018e8c3d45350a043be4c05013111/ATSANN0004983/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:38.947Z",
+      "crawledAt": "2026-12-03T09:19:16.890Z",
       "_hvsMeta": {
         "number": "ATSANN0004983",
         "sysId": "b96018e8c3d45350a043be4c05013111",
@@ -1608,7 +1608,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T15:03:38.947Z",
+      "validThrough": "2027-01-27T09:19:16.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1655,7 +1655,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/f73d0f828794d350dbd6ebd30cbb354c/ATSANN0004990/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:38.547Z",
+      "crawledAt": "2026-12-03T09:19:16.504Z",
       "_hvsMeta": {
         "number": "ATSANN0004990",
         "sysId": "f73d0f828794d350dbd6ebd30cbb354c",
@@ -1695,7 +1695,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T15:03:38.547Z",
+      "validThrough": "2027-02-01T09:19:16.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1742,7 +1742,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4f30855d47645b10339c9146736d43ad/ATSANN0005014/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:38.176Z",
+      "crawledAt": "2026-12-03T09:19:16.166Z",
       "_hvsMeta": {
         "number": "ATSANN0005014",
         "sysId": "4f30855d47645b10339c9146736d43ad",
@@ -1783,7 +1783,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T15:03:38.176Z",
+      "validThrough": "2027-02-10T09:19:16.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1830,7 +1830,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/0d1fc59997e0db10316bb0b71153af28/ATSANN0005020/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:37.736Z",
+      "crawledAt": "2026-12-03T09:19:15.755Z",
       "_hvsMeta": {
         "number": "ATSANN0005020",
         "sysId": "0d1fc59997e0db10316bb0b71153af28",
@@ -1870,7 +1870,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T15:03:37.736Z",
+      "validThrough": "2027-02-11T09:19:15.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1917,7 +1917,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e771404b8301cb9017a39d20ceaad319/ATSANN0004696/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:36.670Z",
+      "crawledAt": "2026-12-03T09:19:14.845Z",
       "_hvsMeta": {
         "number": "ATSANN0004696",
         "sysId": "e771404b8301cb9017a39d20ceaad319",
@@ -1951,7 +1951,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T15:03:36.670Z",
+      "validThrough": "2027-02-14T09:19:14.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1998,7 +1998,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9027681a8720db50dbd6ebd30cbb35af/ATSANN0004677/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:36.300Z",
+      "crawledAt": "2026-12-03T09:19:14.507Z",
       "_hvsMeta": {
         "number": "ATSANN0004677",
         "sysId": "9027681a8720db50dbd6ebd30cbb35af",
@@ -2038,7 +2038,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T15:03:36.300Z",
+      "validThrough": "2027-02-14T09:19:14.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2085,7 +2085,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9e8ded2a97a0df10e7ce346e2153af72/ATSANN0005038/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:35.933Z",
+      "crawledAt": "2026-12-03T09:19:14.168Z",
       "_hvsMeta": {
         "number": "ATSANN0005038",
         "sysId": "9e8ded2a97a0df10e7ce346e2153af72",
@@ -2125,7 +2125,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T15:03:35.933Z",
+      "validThrough": "2027-02-15T09:19:14.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2172,7 +2172,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bc1392ab97a09b90316bb0b71153affe/ATSANN0005047/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:35.557Z",
+      "crawledAt": "2026-12-03T09:19:13.820Z",
       "_hvsMeta": {
         "number": "ATSANN0005047",
         "sysId": "bc1392ab97a09b90316bb0b71153affe",
@@ -2212,7 +2212,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T15:03:35.557Z",
+      "validThrough": "2027-02-18T09:19:13.820Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2259,7 +2259,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9f0ddcac8774d3d0dbd6ebd30cbb35be/ATSANN0005050/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:35.191Z",
+      "crawledAt": "2026-12-03T09:19:13.472Z",
       "_hvsMeta": {
         "number": "ATSANN0005050",
         "sysId": "9f0ddcac8774d3d0dbd6ebd30cbb35be",
@@ -2299,7 +2299,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T15:03:35.191Z",
+      "validThrough": "2027-02-20T09:19:13.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2346,7 +2346,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1b00242487f4d3d0dbd6ebd30cbb35b7/ATSANN0005053/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:34.808Z",
+      "crawledAt": "2026-12-03T09:19:13.133Z",
       "_hvsMeta": {
         "number": "ATSANN0005053",
         "sysId": "1b00242487f4d3d0dbd6ebd30cbb35b7",
@@ -2386,7 +2386,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T15:03:34.808Z",
+      "validThrough": "2027-02-20T09:19:13.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2433,7 +2433,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/b0b587a497341b90e7ce346e2153af66/ATSANN0005056/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:34.443Z",
+      "crawledAt": "2026-12-03T09:19:12.782Z",
       "_hvsMeta": {
         "number": "ATSANN0005056",
         "sysId": "b0b587a497341b90e7ce346e2153af66",
@@ -2473,7 +2473,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T15:03:34.443Z",
+      "validThrough": "2027-02-21T09:19:12.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2520,7 +2520,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/d38d42f083b8931017a39d20ceaad3e2/ATSANN0005062/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:33.494Z",
+      "crawledAt": "2026-12-03T09:19:12.018Z",
       "_hvsMeta": {
         "number": "ATSANN0005062",
         "sysId": "d38d42f083b8931017a39d20ceaad3e2",
@@ -2560,7 +2560,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T15:03:33.494Z",
+      "validThrough": "2027-02-22T09:19:12.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2607,7 +2607,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/004eee7487bc9310dbd6ebd30cbb350c/ATSANN0004932/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:33.128Z",
+      "crawledAt": "2026-12-03T09:19:11.643Z",
       "_hvsMeta": {
         "number": "ATSANN0004932",
         "sysId": "004eee7487bc9310dbd6ebd30cbb350c",
@@ -2647,7 +2647,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T15:03:33.128Z",
+      "validThrough": "2027-02-22T09:19:11.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2694,7 +2694,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/94afc23883f8931017a39d20ceaad3dc/ATSANN0005065/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:32.757Z",
+      "crawledAt": "2026-12-03T09:19:11.303Z",
       "_hvsMeta": {
         "number": "ATSANN0005065",
         "sysId": "94afc23883f8931017a39d20ceaad3dc",
@@ -2734,7 +2734,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T15:03:32.757Z",
+      "validThrough": "2027-02-22T09:19:11.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2781,7 +2781,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8ebf06b097309310e7ce346e2153af81/ATSANN0005068/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:32.378Z",
+      "crawledAt": "2026-12-03T09:19:10.954Z",
       "_hvsMeta": {
         "number": "ATSANN0005068",
         "sysId": "8ebf06b097309310e7ce346e2153af81",
@@ -2815,7 +2815,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T15:03:32.378Z",
+      "validThrough": "2027-02-22T09:19:10.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2862,7 +2862,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7f41da34833c931017a39d20ceaad366/ATSANN0005071/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:32.018Z",
+      "crawledAt": "2026-12-03T09:19:10.575Z",
       "_hvsMeta": {
         "number": "ATSANN0005071",
         "sysId": "7f41da34833c931017a39d20ceaad366",
@@ -2899,7 +2899,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T15:03:32.018Z",
+      "validThrough": "2027-02-22T09:19:10.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2946,7 +2946,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e65dc27497fc5310e7ce346e2153af30/ATSANN0005059/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:31.648Z",
+      "crawledAt": "2026-12-03T09:19:10.233Z",
       "_hvsMeta": {
         "number": "ATSANN0005059",
         "sysId": "e65dc27497fc5310e7ce346e2153af30",
@@ -2983,7 +2983,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T15:03:31.648Z",
+      "validThrough": "2027-02-22T09:19:10.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3030,7 +3030,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/08be834197309710e7ce346e2153af85/ATSANN0005077/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:31.272Z",
+      "crawledAt": "2026-12-03T09:19:09.893Z",
       "_hvsMeta": {
         "number": "ATSANN0005077",
         "sysId": "08be834197309710e7ce346e2153af85",
@@ -3070,7 +3070,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T15:03:31.272Z",
+      "validThrough": "2027-02-23T09:19:09.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3117,7 +3117,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/18ece4478350575017a39d20ceaad370/ATSANN0004996/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:30.901Z",
+      "crawledAt": "2026-12-03T09:19:09.548Z",
       "_hvsMeta": {
         "number": "ATSANN0004996",
         "sysId": "18ece4478350575017a39d20ceaad370",
@@ -3157,33 +3157,33 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T15:03:30.901Z",
+      "validThrough": "2027-02-03T09:19:09.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-du-valais-3b36c26f4331",
       "slug": "infermiera-40-100-medicina-3-west-hopital-du-valais-visp",
       "slugByLocale": {
-        "de": "pflegefachperson-40-100-medizin-3-west-hopital-du-valais-visp",
+        "it": "infermiera-40-100-medicina-3-west-hopital-du-valais-visp",
         "en": "nurse-40-100-medicine-3-west-hopital-du-valais-visp",
-        "fr": "infirmiere-40-100-medecine-3-ouest-hopital-du-valais-visp",
-        "it": "infermiera-40-100-medicina-3-west-hopital-du-valais-visp"
+        "de": "pflegefachperson-40-100-medizin-3-west-hopital-du-valais-visp",
+        "fr": "infirmiere-40-100-medecine-3-ouest-hopital-du-valais-visp"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
       "companyDomain": "hopitalvs.ch",
       "title": "Pflegefachperson 40-100%, Medizin 3 West",
       "titleByLocale": {
-        "de": "Pflegefachperson 40-100%, Medizin 3 West",
         "it": "Personale infermieristico 40-100%, Medicina 3 Ovest",
         "en": "Nurse 40-100%, Medicine 3 West",
+        "de": "Pflegefachperson 40-100%, Medizin 3 West",
         "fr": "Personnel infirmier 40-100 %, Médecine 3 Ouest"
       },
       "description": "Das Spital Wallis sucht für das Spitalzentrum Oberwallis in der Lean-Bettenstation Medizin 3 West eine:\n\nPflegefachperson 40-100%\n\nIhre Aufgaben:\n• Sicherstellung einer fachgerechten und kundenorientierten Pflege gemeinsam mit den anderen Teammitgliedern\n\n• Eigenverantwortung und aktives Mitdenken\n\n• Mitverantwortung im interdisziplinären und multi- professionellen Behandlungs- und Betreuungsprozess\n\n• Teilnahme am kontinuierlichen Veränderungsprozess\n\n• Mitarbeit in Arbeits- und Projektgruppen\n\n• Begleitung und Unterstützung der Lernenden während der Ausbildung\n\nIhr Profil:\n• Abgeschlossene Ausbildung in Pflege (FH, HF)\n\n• Hohe Fach- und Sozialkompetenz\n\n• Wertschätzung im Umgang mit den Patienten\n\n• Initiative, belastbare Persönlichkeit mit ausgeprägtem Organisationstalent\n\n• Speditive und exakte Arbeitsweise\n\n• Gute EDV-Kenntnisse\n\nWir bieten:\n• Abwechslungsreiche, verantwortungsvolle und selbständige Tätigkeit\n\n• Unterstützung durch ein motiviertes und engagiertes Team\n\n• Möglichkeit zur Weiterbildung\n\n• Attraktive Anstellungsbedingungen",
       "descriptionByLocale": {
-        "de": "Das Spital Wallis sucht für das Spitalzentrum Oberwallis in der Lean-Bettenstation Medizin 3 West eine:\n\nPflegefachperson 40-100%\n\nIhre Aufgaben:\n• Sicherstellung einer fachgerechten und kundenorientierten Pflege gemeinsam mit den anderen Teammitgliedern\n\n• Eigenverantwortung und aktives Mitdenken\n\n• Mitverantwortung im interdisziplinären und multi- professionellen Behandlungs- und Betreuungsprozess\n\n• Teilnahme am kontinuierlichen Veränderungsprozess\n\n• Mitarbeit in Arbeits- und Projektgruppen\n\n• Begleitung und Unterstützung der Lernenden während der Ausbildung\n\nIhr Profil:\n• Abgeschlossene Ausbildung in Pflege (FH, HF)\n\n• Hohe Fach- und Sozialkompetenz\n\n• Wertschätzung im Umgang mit den Patienten\n\n• Initiative, belastbare Persönlichkeit mit ausgeprägtem Organisationstalent\n\n• Speditive und exakte Arbeitsweise\n\n• Gute EDV-Kenntnisse\n\nWir bieten:\n• Abwechslungsreiche, verantwortungsvolle und selbständige Tätigkeit\n\n• Unterstützung durch ein motiviertes und engagiertes Team\n\n• Möglichkeit zur Weiterbildung\n\n• Attraktive Anstellungsbedingungen",
         "it": "L'Ospedale Wallis è alla ricerca di uno per il Centro Ospedale Upper Wallis nella stazione Lean-Bed Medizin 3 West:\n\nProfessionista di Cura 40-100 %\n\nI loro compiti:\n• Garantire assistenza professionale e orientata al cliente insieme agli altri membri del team\n\n• Responsabilità personale e pensiero attivo\n\n• Co-responsabilità nel processo interdisciplinare e multi-professionale di trattamento e cura\n\n• Partecipazione al processo continuo di cambiamento\n\n• Partecipazione a gruppi di lavoro e di progetto\n\n• Accompagnamento e supporto agli studenti durante la formazione\n\nIl tuo profilo:\n• Formazione completa in allattamento (FH, HF)\n\n• Alto livello di competenza tecnica e sociale\n\n• Apprezzamento nel trattare con i pazienti\n\n• Iniziativa, personalità resiliente con un forte talento organizzativo\n\n• Metodo di lavoro fresco e preciso\n\n• Buone competenze informatiche\n\nOffriamo:\n• Lavori diversi, responsabili e indipendenti\n\n• Supporto da un team motivato e impegnato\n\n• Opportunità di ulteriore formazione\n\n• Condizioni di lavoro interessanti",
         "en": "The Wallis Hospital is looking for one for the Upper Wallis Hospital Center in the Lean-Bed Station Medizin 3 West:\n\nCare professional 40-100 %\n\nTheir tasks:\n• Ensuring professional and customer-oriented care together with the other team members\n\n• Personal responsibility and active thinking\n\n• Co-responsibility in the interdisciplinary and multi-professional treatment and care process\n\n• Participation in the continuous process of change\n\n• Participation in working and project groups\n\n• Accompanying and supporting learners during training\n\nYour profile:\n• Completed training in nursing (FH, HF)\n\n• High level of technical and social competence\n\n• Appreciation in dealing with patients\n\n• Initiative, resilient personality with a strong organizational talent\n\n• Fresh and exact working method\n\n• Good computer skills\n\nWe offer:\n• Varied, responsible and independent work\n\n• Support from a motivated and committed team\n\n• Opportunity for further training\n\n• Attractive employment conditions",
+        "de": "Das Spital Wallis sucht für das Spitalzentrum Oberwallis in der Lean-Bettenstation Medizin 3 West eine:\n\nPflegefachperson 40-100%\n\nIhre Aufgaben:\n• Sicherstellung einer fachgerechten und kundenorientierten Pflege gemeinsam mit den anderen Teammitgliedern\n\n• Eigenverantwortung und aktives Mitdenken\n\n• Mitverantwortung im interdisziplinären und multi- professionellen Behandlungs- und Betreuungsprozess\n\n• Teilnahme am kontinuierlichen Veränderungsprozess\n\n• Mitarbeit in Arbeits- und Projektgruppen\n\n• Begleitung und Unterstützung der Lernenden während der Ausbildung\n\nIhr Profil:\n• Abgeschlossene Ausbildung in Pflege (FH, HF)\n\n• Hohe Fach- und Sozialkompetenz\n\n• Wertschätzung im Umgang mit den Patienten\n\n• Initiative, belastbare Persönlichkeit mit ausgeprägtem Organisationstalent\n\n• Speditive und exakte Arbeitsweise\n\n• Gute EDV-Kenntnisse\n\nWir bieten:\n• Abwechslungsreiche, verantwortungsvolle und selbständige Tätigkeit\n\n• Unterstützung durch ein motiviertes und engagiertes Team\n\n• Möglichkeit zur Weiterbildung\n\n• Attraktive Anstellungsbedingungen",
         "fr": "L'hôpital Wallis en recherche un pour le centre hospitalier supérieur Wallis de la station Lean-Bed Medizin 3 West:\n\nProfessionnel de soins 40-100 %\n\nLeurs tâches:\n• Assurer des soins professionnels et axés sur le client avec les autres membres de l'équipe\n\n• Responsabilité personnelle et pensée active\n\n• Coresponsabilité dans le processus interdisciplinaire et multiprofessionnel de traitement et de soins\n\n• Participation au processus continu de changement\n\n• Participation aux groupes de travail et aux groupes de projet\n\n• Accompagner et soutenir les apprenants pendant la formation\n\nVotre profil:\n• Formation complète en soins infirmiers (FH, HF)\n\n• Haute compétence technique et sociale\n\n• Appréciation dans le traitement des patients\n\n• Initiative, personnalité résiliente avec un fort talent organisationnel\n\n• Méthode de travail fraîche et exacte\n\n• Bonnes compétences en informatique\n\nNous offrons:\n• Travail varié, responsable et indépendant\n\n• Soutien d'une équipe motivée et engagée\n\n• Possibilité de formation continue\n\n• Conditions d'emploi attrayantes"
       },
       "location": "Visp",
@@ -3204,7 +3204,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/848d1bbe87e98b90dbd6ebd30cbb3527/ATSANN0004749/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:03:30.523Z",
+      "crawledAt": "2026-12-03T09:19:09.209Z",
       "_hvsMeta": {
         "number": "ATSANN0004749",
         "sysId": "848d1bbe87e98b90dbd6ebd30cbb3527",
@@ -3212,14 +3212,15 @@
         "famille": "Soins",
         "site": "VISP"
       },
+      "previousSlugs": [
+        "pflegefachperson-40-100-medizin-3-west-hopital-du-valais-visp"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "pflegefachperson-40-100-medizin-3-west-hopital-du-valais-visp"
         ]
       },
-      "previousSlugs": [
-        "pflegefachperson-40-100-medizin-3-west-hopital-du-valais-visp"
-      ],
+      "firstSeenAt": "2026-09-21T16:03:19.651Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
       "currency": "CHF",
@@ -3237,35 +3238,34 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T15:03:30.523Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-21T16:03:19.651Z"
+      "validThrough": "2027-03-01T09:19:09.209Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-du-valais-1e72f654df99",
       "slug": "infermiere-al-100-per-un-cdd-di-6-mesi-per-il-reparto-ginecologia-hopital-du-valais-sion",
       "slugByLocale": {
-        "fr": "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais",
         "it": "infermiere-al-100-per-un-cdd-di-6-mesi-per-il-reparto-ginecologia-hopital-du-valais-sion",
         "en": "100-nurse-for-a-6-month-cdd-for-the-gynaecology-department-hopital-du-valais-sion",
-        "de": "100-krankenschwester-fur-eine-6-monatige-cdd-fur-die-gynakologie-abteilung-hopital-du-valais-sion"
+        "de": "100-krankenschwester-fur-eine-6-monatige-cdd-fur-die-gynakologie-abteilung-hopital-du-valais-sion",
+        "fr": "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
       "companyDomain": "hopitalvs.ch",
       "title": "Infirmier-ère à 100% pour un CDD de 6 mois pour le service de gynécologie.",
       "titleByLocale": {
-        "fr": "Infirmier-ère à 100% pour un CDD de 6 mois pour le service de gynécologie.",
         "it": "Infermiere al 100% per un CDD di 6 mesi per il reparto ginecologia.",
         "en": "100% nurse for a 6 month CDD for the gynaecology department.",
-        "de": "100% Krankenschwester für eine 6-monatige CDD für die Gynäkologie-Abteilung."
+        "de": "100% Krankenschwester für eine 6-monatige CDD für die Gynäkologie-Abteilung.",
+        "fr": "Infirmier-ère à 100% pour un CDD de 6 mois pour le service de gynécologie."
       },
       "description": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 100% pour un CDD de 6 mois\n pour le service de gynécologie.\n\nMission:\n• Etre responsable de promouvoir et de prodiguer des soins de qualité selon le modèle de pratique professionnelle (MPP) des soins de l’Hôpital du Valais et dans le respect de la charte des soins\n\n• Prendre en charge dans le service les patientes hospitalisées ou ambulatoire.\n\n• Assurer les consultations et les urgences gynécologiques en dehors des heures ouvrables de la polyclinique.\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse)\n\n• Expérience pratique de quelques années dans un service de gynécologie, de médecine ou de chirurgie serait un atout\n\n• Aptitude à promouvoir et à développer des soins de qualité\n\n• Qualités relationnelles, sens de l’écoute et de la communication\n\n• Maîtrise des outils informatiques et de la bureautique générale\n\n• Connaissance de la langue allemande, un atout\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
       "descriptionByLocale": {
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 100% pour un CDD de 6 mois\n pour le service de gynécologie.\n\nMission:\n• Etre responsable de promouvoir et de prodiguer des soins de qualité selon le modèle de pratique professionnelle (MPP) des soins de l’Hôpital du Valais et dans le respect de la charte des soins\n\n• Prendre en charge dans le service les patientes hospitalisées ou ambulatoire.\n\n• Assurer les consultations et les urgences gynécologiques en dehors des heures ouvrables de la polyclinique.\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse)\n\n• Expérience pratique de quelques années dans un service de gynécologie, de médecine ou de chirurgie serait un atout\n\n• Aptitude à promouvoir et à développer des soins de qualité\n\n• Qualités relationnelles, sens de l’écoute et de la communication\n\n• Maîtrise des outils informatiques et de la bureautique générale\n\n• Connaissance de la langue allemande, un atout\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-        "it": "Il primo datore di lavoro del cantone, l'Hôpital du Valais ha 6.260 dipendenti. Ogni anno vengono curati 418.800 pazienti e sono previste circa 670 300 visite ambulatoriale.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\n100% infermiera per un CDD di 6 mesi\n per il dipartimento di ginecologia.\n\nMissione:\n• Essere responsabile della promozione e della cura della qualità secondo il modello di pratica professionale (MPP) della cura dell'Ospedale Vallese e in conformità con la carta di cura\n\n• Cura degli ospedali e degli ambulatori.\n\n• Fornire consultazioni e emergenze ginecologiche al di fuori delle ore lavorative del policlinico.\n\nProfilo:\n• Diploma di infermiera terziaria (assistenza generale riconosciuta dalla Croce Rossa svizzera)\n\n• Esperienza pratica di alcuni anni in un servizio ginecologia, medicina o chirurgia sarebbe un bene\n\n• Capacità di promuovere e sviluppare la cura della qualità\n\n• Qualità relazionali, senso di ascolto e comunicazione\n\n• Masterizzazione degli strumenti IT e automazione generale degli uffici\n\n• Conoscenza della lingua tedesca, un bene\n\nVerranno elaborate solo offerte che rispondono al profilo.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare le tue conoscenze e le tue esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e formazione continua. Trova qui tutti i vantaggi per i nostri dipendenti.",
-        "en": "The canton's first employer, the Hôpital du Valais has 6,260 employees. Each year, 418,800 patients are cared for, and nearly 670 300 outpatient visits are provided.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\n100% nurse for a 6 month CDD\n for the gynaecology department.\n\nMission:\n• To be responsible for promoting and providing quality care according to the professional practice model (MPP) of the care of the Valais Hospital and in accordance with the care charter\n\n• Care for inpatients and outpatients.\n\n• Provide consultations and gynaecological emergencies outside the working hours of the polyclinic.\n\nProfile:\n• Diploma of tertiary nurse (general care recognized by the Swiss Red Cross)\n\n• Practical experience of a few years in a gynaecology, medicine or surgery service would be an asset\n\n• Ability to promote and develop quality care\n\n• Relationship qualities, meaning of listening and communication\n\n• Mastery of IT tools and general office automation\n\n• Knowledge of the German language, an asset\n\nOnly offers responding to the profile will be processed.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Der erste Arbeitgeber des Kantons, das Walliser Hôpital, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut, und es werden fast 670 300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhauszentrum Romand.\n\n100% Krankenschwester für 6 Monate CDD\n für die gynäkologische Abteilung.\n\nMission:\n• Verantwortung für die Förderung und Bereitstellung einer qualitativ hochwertigen Versorgung gemäß dem Berufspraxismodell (MPP) der Pflege des Walliser Krankenhauses und gemäß der Pflegecharta\n\n• Pflege von stationären und ambulanten Patienten.\n\n• Beratung und gynäkologische Notfälle außerhalb der Arbeitszeit der Poliklinik.\n\nProfil:\n• Diplom der tertiären Krankenschwester (allgemeine Pflege vom Schweizerischen Roten Kreuz anerkannt)\n\n• Praktische Erfahrung von ein paar Jahren in einer Gynäkologie, Medizin oder Chirurgie Service wäre ein Vorteil\n\n• Fähigkeit, Qualitätspflege zu fördern und zu entwickeln\n\n• Beziehungsqualitäten, Bedeutung von Zuhören und Kommunikation\n\n• Beherrschung von IT-Tools und allgemeine Büroautomation\n\n• Deutschkenntnisse, ein Asset\n\nNur Angebote, die auf das Profil reagieren, werden verarbeitet.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter."
+        "it": "Il primo datore di lavoro del cantone, l'Hôpital du Valais ha 6.260 dipendenti. Ogni anno vengono curati 418.800 pazienti e sono previste circa 670 300 visite ambulatoriale.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\n100% infermiera per un CDD di 6 mesi\nper il dipartimento di ginecologia.\n\nMissione:\n• Essere responsabile della promozione e della cura della qualità secondo il modello di pratica professionale (MPP) della cura dell'Ospedale Vallese e in conformità con la carta di cura\n\n• Cura degli ospedali e degli ambulatori.\n\n• Fornire consultazioni e emergenze ginecologiche al di fuori delle ore lavorative del policlinico.\n\nProfilo:\n• Diploma di infermiera terziaria (assistenza generale riconosciuta dalla Croce Rossa svizzera)\n\n• Esperienza pratica di alcuni anni in un servizio ginecologia, medicina o chirurgia sarebbe un bene\n\n• Capacità di promuovere e sviluppare la cura della qualità\n\n• Qualità relazionali, senso di ascolto e comunicazione\n\n• Masterizzazione degli strumenti IT e automazione generale degli uffici\n\n• Conoscenza della lingua tedesca, un bene\n\nVerranno elaborate solo offerte che rispondono al profilo.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare le tue conoscenze e le tue esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e formazione continua. Trova qui tutti i vantaggi per i nostri dipendenti.",
+        "en": "The canton's first employer, the Hôpital du Valais has 6,260 employees. Each year, 418,800 patients are cared for, and nearly 670 300 outpatient visits are provided.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\n100% nurse for a 6 month CDD\nfor the gynaecology department.\n\nMission:\n• To be responsible for promoting and providing quality care according to the professional practice model (MPP) of the care of the Valais Hospital and in accordance with the care charter\n\n• Care for inpatients and outpatients.\n\n• Provide consultations and gynaecological emergencies outside the working hours of the polyclinic.\n\nProfile:\n• Diploma of tertiary nurse (general care recognized by the Swiss Red Cross)\n\n• Practical experience of a few years in a gynaecology, medicine or surgery service would be an asset\n\n• Ability to promote and develop quality care\n\n• Relationship qualities, meaning of listening and communication\n\n• Mastery of IT tools and general office automation\n\n• Knowledge of the German language, an asset\n\nOnly offers responding to the profile will be processed.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
+        "de": "Der erste Arbeitgeber des Kantons, das Walliser Hôpital, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut, und es werden fast 670 300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhauszentrum Romand.\n\n100% Krankenschwester für 6 Monate CDD\nfür die gynäkologische Abteilung.\n\nMission:\n• Verantwortung für die Förderung und Bereitstellung einer qualitativ hochwertigen Versorgung gemäß dem Berufspraxismodell (MPP) der Pflege des Walliser Krankenhauses und gemäß der Pflegecharta\n\n• Pflege von stationären und ambulanten Patienten.\n\n• Beratung und gynäkologische Notfälle außerhalb der Arbeitszeit der Poliklinik.\n\nProfil:\n• Diplom der tertiären Krankenschwester (allgemeine Pflege vom Schweizerischen Roten Kreuz anerkannt)\n\n• Praktische Erfahrung von ein paar Jahren in einer Gynäkologie, Medizin oder Chirurgie Service wäre ein Vorteil\n\n• Fähigkeit, Qualitätspflege zu fördern und zu entwickeln\n\n• Beziehungsqualitäten, Bedeutung von Zuhören und Kommunikation\n\n• Beherrschung von IT-Tools und allgemeine Büroautomation\n\n• Deutschkenntnisse, ein Asset\n\nNur Angebote, die auf das Profil reagieren, werden verarbeitet.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
+        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère à 100% pour un CDD de 6 mois\npour le service de gynécologie.\n\nMission:\n• Etre responsable de promouvoir et de prodiguer des soins de qualité selon le modèle de pratique professionnelle (MPP) des soins de l’Hôpital du Valais et dans le respect de la charte des soins\n\n• Prendre en charge dans le service les patientes hospitalisées ou ambulatoire.\n\n• Assurer les consultations et les urgences gynécologiques en dehors des heures ouvrables de la polyclinique.\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse)\n\n• Expérience pratique de quelques années dans un service de gynécologie, de médecine ou de chirurgie serait un atout\n\n• Aptitude à promouvoir et à développer des soins de qualité\n\n• Qualités relationnelles, sens de l’écoute et de la communication\n\n• Maîtrise des outils informatiques et de la bureautique générale\n\n• Connaissance de la langue allemande, un atout\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
       },
       "location": "Sion",
       "canton": "VS",
@@ -3285,13 +3285,27 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9f0f2a8f87f81390dbd6ebd30cbb358b/ATSANN0005083/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:30.105Z",
+      "crawledAt": "2026-12-03T09:19:08.871Z",
       "_hvsMeta": {
         "number": "ATSANN0005083",
         "sysId": "9f0f2a8f87f81390dbd6ebd30cbb358b",
         "societe": "Centre Hospitalier du Valais romand",
         "famille": "Soins",
         "site": "SION"
+      },
+      "previousSlugs": [
+        "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
+        ],
+        "en": [
+          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
+        ],
+        "de": [
+          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
+        ]
       },
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -3310,48 +3324,34 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T15:03:30.105Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
-        ],
-        "en": [
-          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
-        ],
-        "de": [
-          "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
-        ]
-      },
-      "previousSlugs": [
-        "infirmier-ere-a-100-pour-un-cdd-de-6-mois-pour-le-service-de-gynecologie-hopital-du-valais"
-      ]
+      "validThrough": "2027-03-01T09:19:08.871Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-du-valais-46b3b886b8b5",
       "slug": "personale-di-funzione-polmonare-medicina-del-sonno-al-100-per-il-reparto-pneumonologia-centro-di-sonno-hopital-du-valais",
       "slugByLocale": {
-        "fr": "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de",
         "it": "personale-di-funzione-polmonare-medicina-del-sonno-al-100-per-il-reparto-pneumonologia-centro-di-sonno-hopital-du-valais",
         "en": "pulmonary-function-technician-100-sleep-medicine-for-the-pneumonology-department-center-of-sleep-hopital-du-valais",
-        "de": "lungenfunktionstechniker-100-schlafmedizin-fur-die-abteilung-pneumonologie-schlafzentrum-hopital-du-valais-martigny"
+        "de": "lungenfunktionstechniker-100-schlafmedizin-fur-die-abteilung-pneumonologie-schlafzentrum-hopital-du-valais-martigny",
+        "fr": "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
       "companyDomain": "hopitalvs.ch",
       "title": "Technicien-ne de fonctions pulmonaires - médecine du sommeil à 100% pour le service de pneumologie - centre du sommeil",
       "titleByLocale": {
-        "fr": "Technicien-ne de fonctions pulmonaires - médecine du sommeil à 100% pour le service de pneumologie - centre du sommeil",
         "it": "Personale di funzione polmonare - medicina del sonno al 100% per il reparto pneumonologia - centro di sonno",
         "en": "Pulmonary function technician - 100% sleep medicine for the pneumonology department - center of sleep",
-        "de": "Lungenfunktionstechniker - 100% Schlafmedizin für die Abteilung Pneumonologie - Schlafzentrum"
+        "de": "Lungenfunktionstechniker - 100% Schlafmedizin für die Abteilung Pneumonologie - Schlafzentrum",
+        "fr": "Technicien-ne de fonctions pulmonaires - médecine du sommeil à 100% pour le service de pneumologie - centre du sommeil"
       },
       "description": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nTechnicien-ne de fonctions pulmonaires - médecine du sommeil à 100%\n pour le service de pneumologie - centre du sommeil\n\nLe service de pneumologie du CHVR est reconnu comme centre formateur ISFM pour la pneumologie et conduit ou participe à la recherche clinique dans ses domaines d’excellence. Son centre du sommeil et sa réhabilitation respiratoire sont accrédités. Il offre de manière structurée une formation continue interne et externe dans les domaines spécifiques de la physiologie respiratoire et de la somnologie.\n\nMission:\n• Réalisation d’épreuves fonctionnelles respiratoires\n\n• Validation d’épreuves respiratoires simples et complexes (CPET)\n\n• Tenir à jour les rapports administratifs et les dossiers statistiques\n\n• Pose et lecture de polygraphies respiratoires et lecture de polysomnographies respiratoires\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse) ou de technicien(ne) ou de physiothérapeute\n\n• Expérience dans la réalisation de fonctions pulmonaires\n\n• Expérience pratique de quelques années dans un service correspondant\n\n• Expérience dans le domaine de la lecture du sommeil\n\n• Capacité à travailler de manière autonome et à s’adapter à l’évolution des techniques\n\n• Maîtrise des outils informatiques liés à la fonction\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
       "descriptionByLocale": {
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nTechnicien-ne de fonctions pulmonaires - médecine du sommeil à 100%\n pour le service de pneumologie - centre du sommeil\n\nLe service de pneumologie du CHVR est reconnu comme centre formateur ISFM pour la pneumologie et conduit ou participe à la recherche clinique dans ses domaines d’excellence. Son centre du sommeil et sa réhabilitation respiratoire sont accrédités. Il offre de manière structurée une formation continue interne et externe dans les domaines spécifiques de la physiologie respiratoire et de la somnologie.\n\nMission:\n• Réalisation d’épreuves fonctionnelles respiratoires\n\n• Validation d’épreuves respiratoires simples et complexes (CPET)\n\n• Tenir à jour les rapports administratifs et les dossiers statistiques\n\n• Pose et lecture de polygraphies respiratoires et lecture de polysomnographies respiratoires\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse) ou de technicien(ne) ou de physiothérapeute\n\n• Expérience dans la réalisation de fonctions pulmonaires\n\n• Expérience pratique de quelques années dans un service correspondant\n\n• Expérience dans le domaine de la lecture du sommeil\n\n• Capacité à travailler de manière autonome et à s’adapter à l’évolution des techniques\n\n• Maîtrise des outils informatiques liés à la fonction\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-        "it": "Il primo datore di lavoro del cantone, l'Hôpital du Valais ha 6.260 dipendenti. Ogni anno vengono curati 418.800 pazienti e sono previste circa 670 300 visite ambulatoriale.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\nTecnico funzione polmonare - medicina del sonno 100%\n per il reparto pneumonologia - centro di sonno\n\nIl dipartimento di pneumonologia del CHVR è riconosciuto come centro di formazione ISFM per la pneumologia e conduce o partecipa alla ricerca clinica nei suoi settori di eccellenza. Il suo centro di sonno e riabilitazione respiratoria sono accreditati. Offre in modo strutturato formazione continua interna ed esterna nei settori specifici della fisiologia respiratoria e della somnologia.\n\nMissione:\n• Esecuzione dei test delle funzioni respiratorie\n\n• Validazione dei test respiratori semplici e complessi (CPET)\n\n• Mantenere le relazioni amministrative e le registrazioni statistiche\n\n• Installazione e lettura di poligrafi respiratori e lettura della polisomnografia respiratoria\n\nProfilo:\n• Diploma di infermiera terziaria (assistenza generale riconosciuta dalla Croce Rossa svizzera) o tecnico o fisioterapista\n\n• Esperienza nelle funzioni polmonari\n\n• Esperienza pratica di alcuni anni in un servizio corrispondente\n\n• Esperienza nella lettura del sonno\n\n• Capacità di lavorare in modo indipendente e adattarsi alle tecniche mutevoli\n\n• Mastery di strumenti informatici relativi alla funzione\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare le tue conoscenze e le tue esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e formazione continua. Trova qui tutti i vantaggi per i nostri dipendenti.",
-        "en": "The canton's first employer, the Hôpital du Valais has 6,260 employees. Each year, 418,800 patients are cared for, and nearly 670 300 outpatient visits are provided.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\nPulmonary function technician - 100% sleep medicine\n for the pneumonology department - center of sleep\n\nCHVR's pneumonology department is recognized as an ISFM training centre for pneumology and conducts or participates in clinical research in its areas of excellence. His sleep centre and respiratory rehabilitation are accredited. It offers in a structured way internal and external continuing training in the specific fields of respiratory physiology and somnology.\n\nMission:\n• Performance of respiratory function tests\n\n• Validation of Simple and Complex Respiratory Tests (CPET)\n\n• Maintain administrative reports and statistical records\n\n• Installation and reading of respiratory polygraphs and reading of respiratory polysomnography\n\nProfile:\n• Diploma of tertiary nurse (general care recognized by the Swiss Red Cross) or technician or physiotherapist\n\n• Experience in performing lung functions\n\n• Practical experience of a few years in a corresponding service\n\n• Experience in sleeping reading\n\n• Ability to work independently and adapt to changing techniques\n\n• Mastery of computer tools related to the function\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Der erste Arbeitgeber des Kantons, das Walliser Hôpital, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut, und es werden fast 670 300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhauszentrum Romand.\n\nLungenfunktionstechniker - 100% Schlafmedizin\n für die Abteilung Pneumonologie - Zentrum des Schlafes\n\nDie Pneumonologieabteilung des CHVR ist als ISFM-Ausbildungszentrum für Pneumologie anerkannt und führt oder beteiligt sich an der klinischen Forschung in ihren Exzellenzbereichen. Sein Schlafzentrum und seine respiratorische Rehabilitation sind akkreditiert. Es bietet strukturiert interne und externe Weiterbildungen in den spezifischen Bereichen Atemwegsphysiologie und Somnologie.\n\nMission:\n• Durchführung von Atemfunktionstests\n\n• Validierung von einfachen und komplexen Atemwegstests (CPET)\n\n• Führen Sie Verwaltungsberichte und statistische Aufzeichnungen\n\n• Installation und Lesen von Atmungspolygraphen und Lesen von Atmungspolysomnographie\n\nProfil:\n• Diplom der tertiären Krankenschwester (allgemeine Pflege vom Schweizerischen Roten Kreuz anerkannt) oder Techniker oder Physiotherapeut\n\n• Erfahrung in der Durchführung von Lungenfunktionen\n\n• Praxiserfahrung von wenigen Jahren in einer entsprechenden Dienstleistung\n\n• Erfahrung im Schlafen Lesen\n\n• Fähigkeit, unabhängig zu arbeiten und sich an wechselnde Techniken anzupassen\n\n• Beherrschung von Computer-Tools im Zusammenhang mit der Funktion\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter."
+        "it": "Il primo datore di lavoro del cantone, l'Hôpital du Valais ha 6.260 dipendenti. Ogni anno vengono curati 418.800 pazienti e sono previste circa 670 300 visite ambulatoriale.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\nTecnico funzione polmonare - medicina del sonno 100%\nper il reparto pneumonologia - centro di sonno\n\nIl dipartimento di pneumonologia del CHVR è riconosciuto come centro di formazione ISFM per la pneumologia e conduce o partecipa alla ricerca clinica nei suoi settori di eccellenza. Il suo centro di sonno e riabilitazione respiratoria sono accreditati. Offre in modo strutturato formazione continua interna ed esterna nei settori specifici della fisiologia respiratoria e della somnologia.\n\nMissione:\n• Esecuzione dei test delle funzioni respiratorie\n\n• Validazione dei test respiratori semplici e complessi (CPET)\n\n• Mantenere le relazioni amministrative e le registrazioni statistiche\n\n• Installazione e lettura di poligrafi respiratori e lettura della polisomnografia respiratoria\n\nProfilo:\n• Diploma di infermiera terziaria (assistenza generale riconosciuta dalla Croce Rossa svizzera) o tecnico o fisioterapista\n\n• Esperienza nelle funzioni polmonari\n\n• Esperienza pratica di alcuni anni in un servizio corrispondente\n\n• Esperienza nella lettura del sonno\n\n• Capacità di lavorare in modo indipendente e adattarsi alle tecniche mutevoli\n\n• Mastery di strumenti informatici relativi alla funzione\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare le tue conoscenze e le tue esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e formazione continua. Trova qui tutti i vantaggi per i nostri dipendenti.",
+        "en": "The canton's first employer, the Hôpital du Valais has 6,260 employees. Each year, 418,800 patients are cared for, and nearly 670 300 outpatient visits are provided.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\nPulmonary function technician - 100% sleep medicine\nfor the pneumonology department - center of sleep\n\nCHVR's pneumonology department is recognized as an ISFM training centre for pneumology and conducts or participates in clinical research in its areas of excellence. His sleep centre and respiratory rehabilitation are accredited. It offers in a structured way internal and external continuing training in the specific fields of respiratory physiology and somnology.\n\nMission:\n• Performance of respiratory function tests\n\n• Validation of Simple and Complex Respiratory Tests (CPET)\n\n• Maintain administrative reports and statistical records\n\n• Installation and reading of respiratory polygraphs and reading of respiratory polysomnography\n\nProfile:\n• Diploma of tertiary nurse (general care recognized by the Swiss Red Cross) or technician or physiotherapist\n\n• Experience in performing lung functions\n\n• Practical experience of a few years in a corresponding service\n\n• Experience in sleeping reading\n\n• Ability to work independently and adapt to changing techniques\n\n• Mastery of computer tools related to the function\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
+        "de": "Der erste Arbeitgeber des Kantons, das Walliser Hôpital, beschäftigt 6.260 Mitarbeiter. Jedes Jahr werden 418.800 Patienten betreut, und es werden fast 670 300 ambulante Besuche durchgeführt.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhauszentrum Romand.\n\nLungenfunktionstechniker - 100% Schlafmedizin\nfür die Abteilung Pneumonologie - Zentrum des Schlafes\n\nDie Pneumonologieabteilung des CHVR ist als ISFM-Ausbildungszentrum für Pneumologie anerkannt und führt oder beteiligt sich an der klinischen Forschung in ihren Exzellenzbereichen. Sein Schlafzentrum und seine respiratorische Rehabilitation sind akkreditiert. Es bietet strukturiert interne und externe Weiterbildungen in den spezifischen Bereichen Atemwegsphysiologie und Somnologie.\n\nMission:\n• Durchführung von Atemfunktionstests\n\n• Validierung von einfachen und komplexen Atemwegstests (CPET)\n\n• Führen Sie Verwaltungsberichte und statistische Aufzeichnungen\n\n• Installation und Lesen von Atmungspolygraphen und Lesen von Atmungspolysomnographie\n\nProfil:\n• Diplom der tertiären Krankenschwester (allgemeine Pflege vom Schweizerischen Roten Kreuz anerkannt) oder Techniker oder Physiotherapeut\n\n• Erfahrung in der Durchführung von Lungenfunktionen\n\n• Praxiserfahrung von wenigen Jahren in einer entsprechenden Dienstleistung\n\n• Erfahrung im Schlafen Lesen\n\n• Fähigkeit, unabhängig zu arbeiten und sich an wechselnde Techniken anzupassen\n\n• Beherrschung von Computer-Tools im Zusammenhang mit der Funktion\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
+        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6'260 collaborateurs-trices. Chaque année, 41’800 patient-e-s sont pris-e-s en charge et près de 670’300 visites ambulatoires sont assurées.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nTechnicien-ne de fonctions pulmonaires - médecine du sommeil à 100%\npour le service de pneumologie - centre du sommeil\n\nLe service de pneumologie du CHVR est reconnu comme centre formateur ISFM pour la pneumologie et conduit ou participe à la recherche clinique dans ses domaines d’excellence. Son centre du sommeil et sa réhabilitation respiratoire sont accrédités. Il offre de manière structurée une formation continue interne et externe dans les domaines spécifiques de la physiologie respiratoire et de la somnologie.\n\nMission:\n• Réalisation d’épreuves fonctionnelles respiratoires\n\n• Validation d’épreuves respiratoires simples et complexes (CPET)\n\n• Tenir à jour les rapports administratifs et les dossiers statistiques\n\n• Pose et lecture de polygraphies respiratoires et lecture de polysomnographies respiratoires\n\nProfil:\n• Diplôme d’infirmier-ère tertiaire (soins généraux reconnu par la Croix Rouge Suisse) ou de technicien(ne) ou de physiothérapeute\n\n• Expérience dans la réalisation de fonctions pulmonaires\n\n• Expérience pratique de quelques années dans un service correspondant\n\n• Expérience dans le domaine de la lecture du sommeil\n\n• Capacité à travailler de manière autonome et à s’adapter à l’évolution des techniques\n\n• Maîtrise des outils informatiques liés à la fonction\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
       },
       "location": "Martigny",
       "canton": "VS",
@@ -3371,7 +3371,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/0fd60b5397f49390e7ce346e2153af2f/ATSANN0005086/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:03:29.745Z",
+      "crawledAt": "2026-12-03T09:19:08.521Z",
       "_hvsMeta": {
         "number": "ATSANN0005086",
         "sysId": "0fd60b5397f49390e7ce346e2153af2f",
@@ -3379,6 +3379,21 @@
         "famille": "Soins",
         "site": "MARTIGNY"
       },
+      "previousSlugs": [
+        "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
+        ],
+        "en": [
+          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
+        ],
+        "de": [
+          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T15:03:29.745Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
       "currency": "CHF",
@@ -3396,23 +3411,8 @@
       "addressRegion": "VS",
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T15:03:29.745Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:03:29.745Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
-        ],
-        "en": [
-          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
-        ],
-        "de": [
-          "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
-        ]
-      },
-      "previousSlugs": [
-        "technicien-ne-de-fonctions-pulmonaires-medecine-du-sommeil-a-100-pour-le-service-de"
-      ]
+      "validThrough": "2027-03-02T09:19:08.521Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-du-valais-216a2c0af30f",
@@ -3501,7 +3501,7 @@
       "validThrough": "2027-01-06T21:42:51.036Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/56597bad97b387941b87322f2153affa/atsann0004959/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-e8d615fb3d46",
@@ -3592,7 +3592,7 @@
       "validThrough": "2027-01-26T21:42:49.331Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fd6bb74c47dcd750ff8065f8736d43be/atsann0004981/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-c4c1569e4abb",
@@ -3683,7 +3683,7 @@
       "validThrough": "2027-01-26T21:42:48.972Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/39138054971cdb101b87322f2153af70/atsann0004982/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-ced3f4e1d7b8",
@@ -3772,7 +3772,7 @@
       "validThrough": "2027-01-12T21:42:48.297Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6a0a7f67c3fbcfd8a043be4c050131fb/atsann0004968/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-2132e370ba2d",
@@ -3861,7 +3861,7 @@
       "validThrough": "2027-01-05T21:42:47.945Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7d13df21c37fc398a043be4c05013182/atsann0004957/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-ae11dc32f3ca",
@@ -3949,7 +3949,7 @@
       "validThrough": "2027-02-01T21:42:47.607Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c6680bcc8378b69017a39d20ceaad30d/atsann0004378/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-70fa6658d421",
@@ -4038,7 +4038,7 @@
       "validThrough": "2027-02-04T21:42:46.914Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/878e0a4f839c975017a39d20ceaad3e7/atsann0004998/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-7bbed3a13b81",
@@ -4127,7 +4127,7 @@
       "validThrough": "2027-02-10T21:42:46.578Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dbffc5c197e45b10e7ce346e2153afab/atsann0005005/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-b3b376bed118",
@@ -4216,7 +4216,7 @@
       "validThrough": "2027-02-11T21:42:45.730Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/5f1bc99147685b10339c9146736d439b/atsann0005017/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-c686a8f8a028",
@@ -4305,7 +4305,7 @@
       "validThrough": "2027-02-15T21:42:43.762Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/d957e12e97ec9f10e7ce346e2153af3b/atsann0005032/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-0206bb5fd3ef",
@@ -4394,7 +4394,7 @@
       "validThrough": "2027-02-15T21:42:43.422Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/2f566e66976c1350e7ce346e2153afc2/atsann0005041/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "hopital-du-valais-3c0b539f5ea2",
@@ -4483,7 +4483,7 @@
       "validThrough": "2027-02-15T21:42:42.409Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9ef2726697acdb50316bb0b71153af4d/atsann0005044/params/language/fr",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }

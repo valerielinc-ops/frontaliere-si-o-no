@@ -1,7 +1,7 @@
 {
   "key": "merian-iselin",
   "label": "Merian Iselin Klinik",
-  "generatedAt": "2026-12-02T15:01:21.412Z",
+  "generatedAt": "2026-12-03T09:17:15.761Z",
   "total": 15,
   "discovered": null,
   "parsed": 15,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 14,
-  "durationMs": 13623,
-  "avgDurationMs": 13623,
+  "unchangedCount": 15,
+  "durationMs": 12969,
+  "avgDurationMs": 12969,
   "durationHistory": [
-    13623
+    12969
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "merian-iselin-52d03a167b2e",
       "slug": "prestatore-di-servizio-civile-merian-iselin-klinik-basel",
@@ -37,7 +39,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/401228e0-5ee3-4c16-876c-f18973bd50d9",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:06.651Z",
+      "crawledAt": "2026-12-03T09:16:49.429Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -60,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:06.651Z",
+      "validThrough": "2027-01-02T09:16:49.429Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -69,10 +71,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "merian-iselin-624a932e145a",
       "slug": "stage-di-prova-merian-iselin-klinik-basel",
@@ -85,7 +84,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/1fb69e6f-9fd3-4c61-aff7-2631130fa56e",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:06.278Z",
+      "crawledAt": "2026-12-03T09:16:49.085Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -108,7 +107,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:06.278Z",
+      "validThrough": "2027-01-02T09:16:49.085Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -131,7 +130,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/bb76da43-bb2a-49ad-98d3-d1892c5010eb",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:05.786Z",
+      "crawledAt": "2026-12-03T09:16:48.740Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -154,7 +153,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:05.786Z",
+      "validThrough": "2027-01-02T09:16:48.740Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -177,7 +176,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/d687eceb-02eb-4a73-8ef5-7991e5ef399f",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:05.295Z",
+      "crawledAt": "2026-12-03T09:16:48.380Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -200,7 +199,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:05.295Z",
+      "validThrough": "2027-01-02T09:16:48.380Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -223,7 +222,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/076626d0-c516-4f18-8715-03d928335df6",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:04.789Z",
+      "crawledAt": "2026-12-03T09:16:47.946Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -246,7 +245,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:04.789Z",
+      "validThrough": "2027-01-02T09:16:47.946Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -269,7 +268,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/f2c3aeaa-ac29-475c-9c33-ee0c15a6f25a",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:04.292Z",
+      "crawledAt": "2026-12-03T09:16:47.517Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -292,7 +291,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:04.292Z",
+      "validThrough": "2027-01-02T09:16:47.517Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -314,7 +313,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/922775df-b7e7-4d4c-99b4-655da8b3dcb0",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:03.781Z",
+      "crawledAt": "2026-12-03T09:16:47.081Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -337,7 +336,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:03.781Z",
+      "validThrough": "2027-01-02T09:16:47.081Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -360,7 +359,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/51b7f93d-1922-4cca-914b-6639977d096a",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:03.404Z",
+      "crawledAt": "2026-12-03T09:16:46.732Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -383,7 +382,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T15:01:03.404Z",
+      "validThrough": "2027-02-23T09:16:46.732Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -405,7 +404,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/46715913-cc87-45dc-a987-4088239232ac",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:02.890Z",
+      "crawledAt": "2026-12-03T09:16:46.294Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -428,7 +427,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:02.890Z",
+      "validThrough": "2027-01-02T09:16:46.294Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -451,7 +450,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/3a875c27-3516-45c1-b7d4-07a26db0f188",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:02.370Z",
+      "crawledAt": "2026-12-03T09:16:45.853Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -474,7 +473,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:02.370Z",
+      "validThrough": "2027-01-02T09:16:45.853Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -497,7 +496,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/2f98e8dc-9151-42f8-b79a-bca81dbc41dd",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:01.945Z",
+      "crawledAt": "2026-12-03T09:16:45.494Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -520,7 +519,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:01.945Z",
+      "validThrough": "2027-01-02T09:16:45.494Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -542,7 +541,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/9470e4cc-9515-4bf0-b554-a4a99e888a7c",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:01.438Z",
+      "crawledAt": "2026-12-03T09:16:45.046Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -565,7 +564,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:01.438Z",
+      "validThrough": "2027-01-02T09:16:45.046Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -587,7 +586,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/55a849fd-d747-4a03-affd-cbb0ab30b391",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:00.933Z",
+      "crawledAt": "2026-12-03T09:16:44.604Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -610,7 +609,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:00.933Z",
+      "validThrough": "2027-01-02T09:16:44.604Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -632,7 +631,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/4ab4126d-aebe-49b4-8032-a8f989c58e62",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:00.423Z",
+      "crawledAt": "2026-12-03T09:16:44.249Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -655,7 +654,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:01:00.423Z",
+      "validThrough": "2027-01-02T09:16:44.249Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -678,7 +677,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/f15a8b86-a39f-4b17-b779-33de34c85a4b",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:00:59.910Z",
+      "crawledAt": "2026-12-03T09:16:43.898Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -701,7 +700,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-01T15:00:59.910Z",
+      "validThrough": "2027-01-02T09:16:43.898Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -712,5 +711,5 @@
       }
     }
   ],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

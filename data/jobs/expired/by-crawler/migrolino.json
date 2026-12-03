@@ -1597,13 +1597,12 @@
     "slugByLocale": {
       "it": "personale-di-vendita-migrolino-volketswil-ce7213",
       "en": "sales-staff-migrolino-volketswil-ce7213",
-      "de": "verkaufsmitarbeiter-in-migrolino-volketswil",
+      "de": "verkaufsmitarbeiter-in-migrolino-volketswil-e0c5c954",
       "fr": "personnel-de-vente-migrolino-volketswil-ce7213"
     },
     "sector": "Retail / Convenience Store",
     "expiredAt": "2026-09-30T10:56:38.417Z",
     "previousSlugs": [
-      "verkaufsmitarbeiter-in-migrolino-volketswil",
       "sales-staff-migrolino-volketswil-746c31",
       "personnel-de-vente-migrolino-volketswil-746c31",
       "personale-di-vendita-migrolino-volketswil-746c31",
@@ -1612,18 +1611,20 @@
       "sales-staff-migrolino-volketswil",
       "personnel-de-vente-migrolino-volketswil",
       "verkaufsmitarbeiter-in-migrolino-volketswil-btgs0t",
-      "rappresentante-vendite-migrolino-volketswil"
+      "rappresentante-vendite-migrolino-volketswil",
+      "verkaufsmitarbeiter-in-migrolino-volketswil"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "verkaufsmitarbeiter-in-migrolino-volketswil",
+        "verkaufsmitarbeiter-in-migrolino-volketswil-e0c5c954",
         "personale-di-vendita-migrolino-volketswil-746c31",
         "verkaufsmitarbeiter-in-migrolino-volketswil-2ecyjp",
         "personale-di-vendita-migrolino-volketswil",
         "sales-staff-migrolino-volketswil",
         "personnel-de-vente-migrolino-volketswil",
         "verkaufsmitarbeiter-in-migrolino-volketswil-btgs0t",
-        "rappresentante-vendite-migrolino-volketswil"
+        "rappresentante-vendite-migrolino-volketswil",
+        "verkaufsmitarbeiter-in-migrolino-volketswil"
       ],
       "en": [
         "verkaufsmitarbeiter-in-migrolino-volketswil",
@@ -1632,7 +1633,8 @@
         "sales-staff-migrolino-volketswil"
       ],
       "de": [
-        "verkaufsmitarbeiter-in-migrolino-volketswil-2ecyjp"
+        "verkaufsmitarbeiter-in-migrolino-volketswil-2ecyjp",
+        "verkaufsmitarbeiter-in-migrolino-volketswil-e0c5c954"
       ],
       "fr": [
         "verkaufsmitarbeiter-in-migrolino-volketswil",
@@ -1652,14 +1654,14 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "verkaufsmitarbeiter-in-migrolino-volketswil": "ZH",
         "personale-di-vendita-migrolino-volketswil-746c31": "ZH",
         "verkaufsmitarbeiter-in-migrolino-volketswil-2ecyjp": "ZH",
         "personale-di-vendita-migrolino-volketswil": "ZH",
         "sales-staff-migrolino-volketswil": "ZH",
         "personnel-de-vente-migrolino-volketswil": "ZH",
         "verkaufsmitarbeiter-in-migrolino-volketswil-btgs0t": "ZH",
-        "rappresentante-vendite-migrolino-volketswil": "ZH"
+        "rappresentante-vendite-migrolino-volketswil": "ZH",
+        "verkaufsmitarbeiter-in-migrolino-volketswil-e0c5c954": "ZH"
       },
       "en": {
         "verkaufsmitarbeiter-in-migrolino-volketswil": "ZH",
@@ -1668,7 +1670,8 @@
         "sales-staff-migrolino-volketswil": "ZH"
       },
       "de": {
-        "verkaufsmitarbeiter-in-migrolino-volketswil-2ecyjp": "ZH"
+        "verkaufsmitarbeiter-in-migrolino-volketswil-2ecyjp": "ZH",
+        "verkaufsmitarbeiter-in-migrolino-volketswil-e0c5c954": "ZH"
       },
       "fr": {
         "verkaufsmitarbeiter-in-migrolino-volketswil": "ZH",
