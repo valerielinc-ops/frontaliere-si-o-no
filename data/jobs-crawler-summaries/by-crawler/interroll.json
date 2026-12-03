@@ -1,9 +1,9 @@
 {
   "key": "interroll",
   "label": "Interroll Group",
-  "generatedAt": "2026-12-02T15:01:43.918Z",
+  "generatedAt": "2026-12-03T09:25:58.372Z",
   "total": 0,
-  "discovered": 41,
+  "discovered": 42,
   "parsed": 0,
   "written": 0,
   "lastFetchOutcome": "filtered_empty",
@@ -13,14 +13,14 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 20263,
-  "avgDurationMs": 20263,
+  "durationMs": 19849,
+  "avgDurationMs": 19849,
   "durationHistory": [
-    20263
+    19849
   ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "3388fbfa3b7c34bf8686355171066fa93003089a"
+  "codeCommit": "b5bdff561fd7a7aff0005e592744a6a826a356cd"
 }

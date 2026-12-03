@@ -2044,22 +2044,30 @@
         "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems-e6b5ea7f",
         "leiter-technik-m-w-d-100-ems-chemie-domat-ems-88d112c4",
         "head-of-technology-m-f-d-100-ems-chemie-ag-domat-ems",
-        "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems"
+        "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems",
+        "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems",
+        "leiter-technik-m-w-d-100-ems-chemie-ag-domat-ems",
+        "leiter-technik-m-w-d-100-ems-chemie-domat-ems"
       ],
       "en": [
         "head-of-technology-m-f-d-100-ems-chemie-ag-domat-ems-88aece02",
         "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems",
-        "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems"
+        "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems",
+        "head-of-technology-m-f-d-100-ems-chemie-ag-domat-ems",
+        "leiter-technik-m-w-d-100-ems-chemie-domat-ems"
       ],
       "fr": [
         "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems-d646099d",
         "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems",
-        "head-of-technology-m-f-d-100-ems-chemie-ag-domat-ems"
+        "head-of-technology-m-f-d-100-ems-chemie-ag-domat-ems",
+        "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems",
+        "leiter-technik-m-w-d-100-ems-chemie-domat-ems"
       ],
       "de": [
         "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems",
         "head-of-technology-m-f-d-100-ems-chemie-ag-domat-ems",
-        "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems"
+        "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems",
+        "leiter-technik-m-w-d-100-ems-chemie-domat-ems"
       ]
     },
     "postalCode": "7013",
@@ -2076,7 +2084,9 @@
       "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems",
       "head-of-technology-m-f-d-100-ems-chemie-ag-domat-ems-88aece02",
       "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems",
-      "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems-d646099d"
+      "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems-d646099d",
+      "leiter-technik-m-w-d-100-ems-chemie-ag-domat-ems",
+      "leiter-technik-m-w-d-100-ems-chemie-domat-ems"
     ],
     "sourceIdentityHistory": [
       {
@@ -2089,7 +2099,25 @@
         "firstSeenAt": "2026-11-04T09:25:08.973Z",
         "title": "Leiter Technik (m/w/d) 100%"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems": "GR",
+        "leiter-technik-m-w-d-100-ems-chemie-ag-domat-ems": "GR",
+        "leiter-technik-m-w-d-100-ems-chemie-domat-ems": "GR"
+      },
+      "en": {
+        "head-of-technology-m-f-d-100-ems-chemie-ag-domat-ems": "GR",
+        "leiter-technik-m-w-d-100-ems-chemie-domat-ems": "GR"
+      },
+      "de": {
+        "leiter-technik-m-w-d-100-ems-chemie-domat-ems": "GR"
+      },
+      "fr": {
+        "responsable-de-la-technologie-h-f-d-100-ems-chemie-ag-domat-ems": "GR",
+        "leiter-technik-m-w-d-100-ems-chemie-domat-ems": "GR"
+      }
+    }
   },
   {
     "slug": "leiter-verkauf-schweiz-m-w-d-100-ems-chemie-domat-ems",
