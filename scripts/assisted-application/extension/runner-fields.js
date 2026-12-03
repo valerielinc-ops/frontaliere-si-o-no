@@ -1479,7 +1479,21 @@ function nativeQuestionText(value, counter = null) {
     if (type === 'checkbox') field.checked = element.checked;
     fields.push(field);
   }
-  for (const entry of radios.values()) fields.push(entry);
+  // SuccessFactors validates this registration group on the server even
+  // when the mandatory heading sits outside the native radios.
+  const successFactorsVisibilityOptions = [
+    'any company recruiter worldwide',
+    'any company recruiter in my country/region of residence',
+    'only recruiters managing jobs i apply to',
+  ];
+  for (const entry of radios.values()) {
+    if (isSuccessFactorsPage() && entry.options.length === successFactorsVisibilityOptions.length
+      && successFactorsVisibilityOptions.every(label => entry.options.some(option => normalizeInstructionText(option.label) === label))) {
+      entry.label = 'Make My Profile Visible to';
+      entry.required = true;
+    }
+    fields.push(entry);
+  }
   // SAP UI5's date picker (SuccessFactors' «Geburtsdatum», Coop 2026-10-03):
   // a web component whose input lives in its shadow root, out of the loop above.
   for (const element of document.querySelectorAll('[ui5-date-picker]')) {
