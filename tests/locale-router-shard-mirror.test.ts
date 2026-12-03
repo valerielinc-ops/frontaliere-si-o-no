@@ -114,11 +114,10 @@ afterEach(() => {
 
 const get = (path: string, init: RequestInit = {}) => worker.fetch(new Request(`${APEX}${path}`, init), {}, ctx);
 
-it('uses Pages for all twelve restored canton routes and keeps the eight article mirrors', async () => {
+it('uses Pages for all twelve restored canton routes', async () => {
   router.setRestoredPagesSectionsForTests();
   const routes = router.SECTION_ROUTES.filter((route: { section: string }) => ['uri', 'vaud', 'vallese'].includes(route.section));
   expect(routes).toHaveLength(12);
-  expect(router.shardMirrorUnits()).toHaveLength(8);
   extraHandler = (url) => url.hostname.startsWith('origin-') ? new Response('<html>Pages</html>') : undefined;
   for (const route of routes) {
     fetchCalls.length = 0;
@@ -131,6 +130,27 @@ it('uses Pages for all twelve restored canton routes and keeps the eight article
       cacheEverything: true,
       cacheTtlByStatus: { '200-299': 7200, '500-599': -1 },
     });
+    expect(fetchCalls.some(({ url }) => url.pathname.startsWith('/edge/shard-mirror/'))).toBe(false);
+  }
+});
+
+it('uses the Consolato Project Pages origin for all eight editorial routes by default', async () => {
+  router.setRestoredPagesSectionsForTests();
+  const routes = router.SECTION_ROUTES.filter((route: { section: string }) =>
+    ['articolifrontaliere', 'articolisvizzera'].includes(route.section));
+  expect(routes).toHaveLength(8);
+  extraHandler = (url) => url.hostname === 'consolatoliechtenstein-art.github.io'
+    ? new Response('<html>Pages editorial</html>')
+    : undefined;
+
+  for (const route of routes) {
+    fetchCalls.length = 0;
+    const path = `${route.prefix}/`;
+    const response = await get(path);
+    const [call] = fetchCalls.filter(({ url }) => url.hostname === 'consolatoliechtenstein-art.github.io');
+    expect(response.status).toBe(200);
+    expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBeNull();
+    expect(call?.url.pathname).toBe(`/frontaliere-${route.section}-${route.locale}${path}`);
     expect(fetchCalls.some(({ url }) => url.pathname.startsWith('/edge/shard-mirror/'))).toBe(false);
   }
 });

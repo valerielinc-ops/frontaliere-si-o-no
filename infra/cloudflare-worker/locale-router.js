@@ -4086,9 +4086,11 @@ export const OFFLINE_SECTION_PREFIXES = Object.freeze({
   ]),
 });
 
-// These canton shards have returned to Pages. Retain their mirror routes for
-// rollback and for reproducing the original outage in tests.
-const RESTORED_PAGES_SECTIONS = new Set(['uri', 'vaud', 'vallese']);
+// These shards have returned to Pages. Editorial shards retain their R2
+// mirror as a fallback if Pages cannot serve the request.
+const RESTORED_PAGES_SECTIONS = new Set([
+  'uri', 'vaud', 'vallese', 'articolifrontaliere', 'articolisvizzera',
+]);
 let restoredPagesSections = RESTORED_PAGES_SECTIONS;
 
 export function setRestoredPagesSectionsForTests(sections) {
