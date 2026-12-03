@@ -564,6 +564,9 @@ describe('Jobs2Web application route (ORIOR: employer page → SAP SuccessFactor
     const calls: string[] = [];
     const fetchImpl = async (url: string, init: any = {}) => {
       calls.push(`${init.method || 'GET'} ${url}`);
+      if (!init.headers?.Accept?.split(',').includes('application/xhtml+xml')) {
+        return new Response('Unsupported navigation', { status: 403 });
+      }
       return new Response(html, { status: 200, headers: { 'content-type': 'text/html' } });
     };
     await expect(resolveApplyUrl(posting, { fetchImpl: fetchImpl as any, resolve: publicHost })).resolves.toEqual({ applyUrl: application, via: 'successfactors' });

@@ -513,7 +513,9 @@ export async function resolveApplyUrl(applyUrl, { fetchImpl = fetch, resolve = l
   try {
     let redirect = ATS_REDIRECT_RE.test(url) ? url : '';
     if (!redirect) {
-      const response = await fetchPublicPage(fetchImpl, url, resolve);
+      const response = await fetchPublicPage(fetchImpl, url, resolve, {
+        accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      });
       if (!response?.ok || !String(response.headers?.get?.('content-type') || '').includes('html')) return kept;
       const html = (await response.text()).slice(0, MAX_PAGE_BYTES);
       redirect = postingAtsRedirect(url, html);
