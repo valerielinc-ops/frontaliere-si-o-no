@@ -67,6 +67,8 @@ it('recognizes one applicant address block across native forms without a vendor 
   for (const [html, expected] of [
     [`<form>${contact}${address('own')}</form>`, true],
     [`<form>${contact.replace('>CV<', '>Votre résumé<')}${address('own')}</form>`, true],
+    [`<form>${contact}<fieldset><legend>Office Address</legend>${address('office')}</fieldset></form>`, false],
+    [`<form>${contact}<h2>Office Address</h2>${address('office')}</form>`, false],
     [`<form>${contact}<fieldset><legend>Référence</legend>${address('ref')}</fieldset></form>`, false],
     [`<form>${contact}<fieldset><legend>Références</legend>${address('r'.repeat(300))}</fieldset></form>`, false],
     [`<form>${contact}</form><form>${address('separate')}</form>`, false],
@@ -75,7 +77,7 @@ it('recognizes one applicant address block across native forms without a vendor 
   ] as const) {
     const { fields } = snapshot(html);
     const controls = fields.filter((field: { label: string }) => /^(Address|City|ZIP Code)$/.test(field.label));
-    if (expected || html.includes('Référence')) expect(controls).toHaveLength(3);
+    if (expected || html.includes('Référence') || html.includes('Office Address')) expect(controls).toHaveLength(3);
     expect(controls.map((field: { addressContext?: { owners?: string[] } }) =>
       field.addressContext?.owners?.includes('Personal information') ?? false)).toEqual(controls.map(() => expected));
   }

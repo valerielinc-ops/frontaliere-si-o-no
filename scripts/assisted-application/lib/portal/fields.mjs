@@ -1617,8 +1617,9 @@ function nativeQuestionText(value, counter = null) {
     if (/^(?:zip(?: code)?|post\s*code|postal code|cap|code postal|plz|npa)$/i.test(caption)) return 'postalCode';
     return '';
   };
+  const applicantAddressSection = /^(?:address|postal address|residential address|home address|applicant address|indirizzo|indirizzo di residenza|adresse|adresse personnelle|adresse postale|anschrift|adresse privat|wohnadresse)$/i;
   // Match both Référence and Références after folding each metadata value.
-  const unrelatedAddress = /\b(?:emergency|billing|shipping|delivery|references?|referees?|employer|company|guardian|corrispondenza|fatturazione|emergenza|datore|azienda|referenze|facturation|employeur|arbeitgeber|notfall|rechnung)\b/i;
+  const unrelatedAddress = /\b(?:emergency|billing|shipping|delivery|references?|referees?|employer|company|office|guardian|corrispondenza|fatturazione|emergenza|datore|azienda|referenze|facturation|employeur|arbeitgeber|notfall|rechnung)\b/i;
   for (const [formIndex] of forms.entries()) {
     const group = fields.filter(field => field.form === formIndex);
     if (!['given', 'family', 'email'].every(kind =>
@@ -1634,6 +1635,8 @@ function nativeQuestionText(value, counter = null) {
     if (address.some(({ field }) => {
       const contract = field.addressContext;
       return !contract || contract.unknown || (contract.owners || []).length > 0
+        || [field.sectionGroup, contract.section].some(value => value
+          && !applicantAddressSection.test(normalizeInstructionText(value)))
         || [field.label, field.name, field.section, field.sectionGroup, contract.section, field.autocomplete]
           .some(value => unrelatedAddress.test(normalizeInstructionText(value)));
     })) continue;
