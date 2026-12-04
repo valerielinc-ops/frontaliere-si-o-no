@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mountains-ch",
-  "assembledAt": "2026-12-04T09:47:54.560Z",
-  "runId": "47306503283",
+  "assembledAt": "2026-12-04T21:46:07.293Z",
+  "runId": "47428611540",
   "jobs": [
     {
       "id": "mountains-ch-41df2560cca5",
@@ -34,7 +34,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/mitarbeiterin-human-ressources",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:46:32.903Z",
+      "crawledAt": "2026-12-04T21:45:51.063Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -98,7 +98,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T09:46:32.903Z",
+      "validThrough": "2027-02-03T21:45:51.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +132,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/schnupperlehre-seilbahnmechatronikerin-efz",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:46:32.902Z",
+      "crawledAt": "2026-12-04T21:45:51.062Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T09:46:32.902Z",
+      "validThrough": "2027-02-03T21:45:51.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -234,7 +234,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/kassierer",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:46:32.898Z",
+      "crawledAt": "2026-12-04T21:45:51.056Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -254,7 +254,9 @@
       "applyUrl": "https://www.mountains.ch/de/offene-stellen/kassierer",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-03T21:40:47.896Z",
+      "previousSlugs": [
+        "kassierer-7500-st-moritz-mountains-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "kassierer-7500-st-moritz-mountains-ch-ch"
@@ -266,9 +268,7 @@
           "kassierer-7500-st-moritz-mountains-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "kassierer-7500-st-moritz-mountains-ch-ch"
-      ],
+      "firstSeenAt": "2026-12-03T21:40:47.896Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -297,7 +297,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T09:46:32.898Z",
+      "validThrough": "2027-03-03T21:45:51.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -331,7 +331,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/leitung-rezeption-und-bankette",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:46:32.891Z",
+      "crawledAt": "2026-12-04T21:45:51.052Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -400,7 +400,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T09:46:32.891Z",
+      "validThrough": "2027-02-03T21:45:51.052Z",
       "validThroughSource": "last-observed-window"
     }
   ]

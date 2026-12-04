@@ -1,7 +1,7 @@
 {
   "key": "avantgarten-ch",
   "label": "AvantGarten",
-  "generatedAt": "2026-12-04T09:45:29.367Z",
+  "generatedAt": "2026-12-04T21:45:29.549Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4093,
-  "avgDurationMs": 4093,
+  "durationMs": 5037,
+  "avgDurationMs": 5037,
   "durationHistory": [
-    4093
+    5037
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12402210-gaertner-in-efz-garten-und-landschaftsbau-riehen-bs-avantgarten-ag",
       "source": "AvantGarten Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:44:52.809Z",
+      "crawledAt": "2026-12-04T21:44:39.375Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 78500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:44:52.809Z",
+      "validThrough": "2027-01-03T21:44:39.375Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
 }

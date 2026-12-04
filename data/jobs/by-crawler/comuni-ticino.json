@@ -1,7 +1,7 @@
 {
   "crawlerKey": "comuni-ticino",
-  "assembledAt": "2026-12-04T09:48:58.108Z",
-  "runId": "47306503283",
+  "assembledAt": "2026-12-04T21:48:04.610Z",
+  "runId": "47428611540",
   "jobs": [
     {
       "id": "comune-di-faido-a6efb93625",
@@ -57,7 +57,7 @@
       "source": "Comune di Faido Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugs": [
         "assistente-capo-ufficio-tecnico-comunale-utc-faido"
       ],
@@ -143,7 +143,7 @@
       "source": "Comune di Gordola Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugsByLocale": {
         "it": [
           "capo-squadra-gordola"
@@ -233,7 +233,7 @@
       "source": "Comune di Chiasso Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugsByLocale": {
         "it": [
           "segretario-a-comunale-chiasso"
@@ -322,7 +322,7 @@
       "source": "Comune di Vezia Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugsByLocale": {
         "it": [
           "assistente-sociale-al-10-vezia"
@@ -411,7 +411,7 @@
       "source": "Comune di Minusio Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugs": [
         "economo-contabile-per-il-centro-anziani-casa-rea-minusio"
       ],
@@ -497,7 +497,7 @@
       "source": "Comune di Losone Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugs": [
         "per-operatore-trice-sociale-in-qualita-di-assistente-sociale-e-funzionario-a-delle-losone"
       ],
@@ -583,7 +583,7 @@
       "source": "Comune di Blenio Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugsByLocale": {
         "it": [
           "ausiliario-a-di-pulizia-blenio"
@@ -672,7 +672,7 @@
       "source": "Comune di Gambarogno Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugsByLocale": {
         "it": [
           "segretario-a-comunale-gambarogno"
@@ -761,7 +761,7 @@
       "source": "Comune di Morbio Inferiore Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugs": [
         "per-l-incarico-a-tempo-indeterminato-di-un-a-collaboratore-trice-a-tempo-morbio-inferiore"
       ],
@@ -847,7 +847,7 @@
       "source": "Comune di Ronco sopra Ascona Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "firstSeenAt": "2026-11-12T09:35:50.554Z",
       "salaryMin": 39600,
       "salaryMax": 60000,
@@ -918,7 +918,7 @@
       "source": "Comune di Biasca Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "firstSeenAt": "2026-10-31T22:00:21.787Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -934,7 +934,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-13T09:44:51.094Z",
+      "validThrough": "2027-01-13T21:44:36.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -990,7 +990,7 @@
       "source": "Comune di Biasca Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "firstSeenAt": "2026-10-31T22:00:21.787Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -1006,7 +1006,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-13T09:44:51.094Z",
+      "validThrough": "2027-01-13T21:44:36.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1063,7 +1063,7 @@
       "source": "Comune di Massagno Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "firstSeenAt": "2026-10-31T22:00:21.787Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -1135,7 +1135,7 @@
       "source": "Comune di Chiasso Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "firstSeenAt": "2026-10-31T22:00:21.787Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -1207,7 +1207,7 @@
       "source": "Comune di Capriasca Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugs": [
         "apprendista-di-commercio-afc-capriasca"
       ],
@@ -1238,6 +1238,81 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source"
+    },
+    {
+      "id": "comune-di-capriasca-1ccd5ecad8",
+      "slug": "apprendista-operatore-di-edifici-e-infrastrutture-afc-servizi-generali-capriasca",
+      "slugByLocale": {
+        "it": "apprendista-operatore-di-edifici-e-infrastrutture-afc-servizi-generali-capriasca",
+        "en": "apprendista-operatore-di-edifici-e-infrastrutture-afc-servizi-generali-capriasca",
+        "de": "apprendista-operatore-di-edifici-e-infrastrutture-afc-servizi-generali-capriasca",
+        "fr": "apprendista-operatore-di-edifici-e-infrastrutture-afc-servizi-generali-capriasca"
+      },
+      "company": "Comune di Capriasca",
+      "companyKey": "comune-di-capriasca",
+      "municipalityKey": "comune-di-capriasca",
+      "companyDomain": "capriasca.ch",
+      "companyDomainSource": "ticino-comuni-registry",
+      "title": "Apprendista operatore di edifici e infrastrutture AFC (servizi generali)",
+      "titleByLocale": {
+        "it": "Apprendista operatore di edifici e infrastrutture AFC (servizi generali)",
+        "en": "Apprentice operatore di edifici e infrastrutture AFC (servizi generali)",
+        "de": "Lernende/r operatore di edifici e infrastrutture AFC (servizi generali)",
+        "fr": "Apprenti/e operatore di edifici e infrastrutture AFC (servizi generali)"
+      },
+      "description": "Pubblicato agli albi dal 03.12.2026 al 07.01.2027 CONCORSO PER L’ASSUNZIONE DI UN APPRENDISTA OPERATORE DI EDIFICI E INFRASTRUTTURE AFC (servizi generali) Hai già pensato cosa farai da grande? Ti interessa una professione variata e a contatto con la gente? Allora sappi che il Municipio di Capriasca apre il concorso per l’assunzione di un apprendista operatore di edifici e infrastrutture AFC (servizi generali) per il periodo dal 16 agosto 2027 al 15 agosto 2030. Stipendio mensile (più 13.a mensilità) 1° anno: fr. 800.00 2° anno: fr. 1'000.00 3° anno: fr. 1’400.00 La candidatura deve essere inoltrata unicamente on-line da effettuare sul sito del Comune nella sotto pagina Albo – concorsi entro le ore 12:00 di venerdì 8 gennaio 2027 allegando i seguenti documenti: 1. lettera di presentazione, 2. curriculum vitae munito di una fotografia recente, 3. autocertificazione dello stato di salute, attestante l'attitudine ai lavori connessi alla funzione*, 4. copia dei libretti scolastici. *Il formulario è a disposizione sul sito del Comune nella sezione concorsi. L’Ufficio tecnico comunale (091 936 03 80) è a disposizione per ulteriori informazioni. Per il Municipio Francesco Canonica, Sindaco avv. Alain Bianchi, Segretario Tesserete, 3 dicembre 2026 Ris. mun. no. 1037 del 23.11.2026",
+      "descriptionByLocale": {
+        "it": "Pubblicato agli albi dal 03.12.2026 al 07.01.2027 CONCORSO PER L’ASSUNZIONE DI UN APPRENDISTA OPERATORE DI EDIFICI E INFRASTRUTTURE AFC (servizi generali) Hai già pensato cosa farai da grande? Ti interessa una professione variata e a contatto con la gente? Allora sappi che il Municipio di Capriasca apre il concorso per l’assunzione di un apprendista operatore di edifici e infrastrutture AFC (servizi generali) per il periodo dal 16 agosto 2027 al 15 agosto 2030. Stipendio mensile (più 13.a mensilità) 1° anno: fr. 800.00 2° anno: fr. 1'000.00 3° anno: fr. 1’400.00 La candidatura deve essere inoltrata unicamente on-line da effettuare sul sito del Comune nella sotto pagina Albo – concorsi entro le ore 12:00 di venerdì 8 gennaio 2027 allegando i seguenti documenti: 1. lettera di presentazione, 2. curriculum vitae munito di una fotografia recente, 3. autocertificazione dello stato di salute, attestante l'attitudine ai lavori connessi alla funzione*, 4. copia dei libretti scolastici. *Il formulario è a disposizione sul sito del Comune nella sezione concorsi. L’Ufficio tecnico comunale (091 936 03 80) è a disposizione per ulteriori informazioni. Per il Municipio Francesco Canonica, Sindaco avv. Alain Bianchi, Segretario Tesserete, 3 dicembre 2026 Ris. mun. no. 1037 del 23.11.2026",
+        "en": "Pubblicato agli albi dal 03.12.2026 al 07.01.2027 CONCORSO PER L’ASSUNZIONE DI UN APPRENDISTA OPERATORE DI EDIFICI E INFRASTRUTTURE AFC (servizi generali) Hai già pensato cosa farai da grande? Ti interessa una professione variata e a contatto con la gente? Allora sappi che il Municipio di Capriasca apre il concorso per l’assunzione di un apprendista operatore di edifici e infrastrutture AFC (servizi generali) per il periodo dal 16 agosto 2027 al 15 agosto 2030. Stipendio mensile (più 13.a mensilità) 1° anno: fr. 800.00 2° anno: fr. 1'000.00 3° anno: fr. 1’400.00 La candidatura deve essere inoltrata unicamente on-line da effettuare sul sito del Comune nella sotto pagina Albo – concorsi entro le ore 12:00 di venerdì 8 gennaio 2027 allegando i seguenti documenti: 1. lettera di presentazione, 2. curriculum vitae munito di una fotografia recente, 3. autocertificazione dello stato di salute, attestante l'attitudine ai lavori connessi alla funzione*, 4. copia dei libretti scolastici. *Il formulario è a disposizione sul sito del Comune nella sezione concorsi. L’Ufficio tecnico comunale (091 936 03 80) è a disposizione per ulteriori informazioni. Per il Municipio Francesco Canonica, Sindaco avv. Alain Bianchi, Segretario Tesserete, 3 dicembre 2026 Ris. mun. no. 1037 del 23.11.2026",
+        "de": "Pubblicato agli albi dal 03.12.2026 al 07.01.2027 CONCORSO PER L’ASSUNZIONE DI UN APPRENDISTA OPERATORE DI EDIFICI E INFRASTRUTTURE AFC (servizi generali) Hai già pensato cosa farai da grande? Ti interessa una professione variata e a contatto con la gente? Allora sappi che il Municipio di Capriasca apre il concorso per l’assunzione di un apprendista operatore di edifici e infrastrutture AFC (servizi generali) per il periodo dal 16 agosto 2027 al 15 agosto 2030. Stipendio mensile (più 13.a mensilità) 1° anno: fr. 800.00 2° anno: fr. 1'000.00 3° anno: fr. 1’400.00 La candidatura deve essere inoltrata unicamente on-line da effettuare sul sito del Comune nella sotto pagina Albo – concorsi entro le ore 12:00 di venerdì 8 gennaio 2027 allegando i seguenti documenti: 1. lettera di presentazione, 2. curriculum vitae munito di una fotografia recente, 3. autocertificazione dello stato di salute, attestante l'attitudine ai lavori connessi alla funzione*, 4. copia dei libretti scolastici. *Il formulario è a disposizione sul sito del Comune nella sezione concorsi. L’Ufficio tecnico comunale (091 936 03 80) è a disposizione per ulteriori informazioni. Per il Municipio Francesco Canonica, Sindaco avv. Alain Bianchi, Segretario Tesserete, 3 dicembre 2026 Ris. mun. no. 1037 del 23.11.2026",
+        "fr": "Pubblicato agli albi dal 03.12.2026 al 07.01.2027 CONCORSO PER L’ASSUNZIONE DI UN APPRENDISTA OPERATORE DI EDIFICI E INFRASTRUTTURE AFC (servizi generali) Hai già pensato cosa farai da grande? Ti interessa una professione variata e a contatto con la gente? Allora sappi che il Municipio di Capriasca apre il concorso per l’assunzione di un apprendista operatore di edifici e infrastrutture AFC (servizi generali) per il periodo dal 16 agosto 2027 al 15 agosto 2030. Stipendio mensile (più 13.a mensilità) 1° anno: fr. 800.00 2° anno: fr. 1'000.00 3° anno: fr. 1’400.00 La candidatura deve essere inoltrata unicamente on-line da effettuare sul sito del Comune nella sotto pagina Albo – concorsi entro le ore 12:00 di venerdì 8 gennaio 2027 allegando i seguenti documenti: 1. lettera di presentazione, 2. curriculum vitae munito di una fotografia recente, 3. autocertificazione dello stato di salute, attestante l'attitudine ai lavori connessi alla funzione*, 4. copia dei libretti scolastici. *Il formulario è a disposizione sul sito del Comune nella sezione concorsi. L’Ufficio tecnico comunale (091 936 03 80) è a disposizione per ulteriori informazioni. Per il Municipio Francesco Canonica, Sindaco avv. Alain Bianchi, Segretario Tesserete, 3 dicembre 2026 Ris. mun. no. 1037 del 23.11.2026"
+      },
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": []
+      },
+      "location": "Capriasca",
+      "canton": "TI",
+      "addressLocality": "Tesserete",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6950",
+      "streetAddress": "Piazza Giuseppe Motta 1",
+      "category": "public-admin",
+      "sector": "Amministrazione pubblica",
+      "employmentType": "FULL_TIME",
+      "contract": "full-time",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "validThrough": "2027-01-08T23:59:59.999Z",
+      "url": "https://concorsi.capriasca.ch/downdoc.php?id_doc=34131&lng=1&rif=35321e19a2",
+      "pdfUrl": "https://concorsi.capriasca.ch/downdoc.php?id_doc=34131&lng=1&rif=35321e19a2",
+      "applyUrl": "https://concorsi.capriasca.ch/downdoc.php?id_doc=34131&lng=1&rif=35321e19a2",
+      "source": "Comune di Capriasca Dedicated Parser (albo + PDF)",
+      "sourceCrawler": "comuni-ticino",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
+      "needsRetranslation": true,
+      "salaryMin": 41600,
+      "salaryMax": 63000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 41600,
+          "maxValue": 63000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-12-04T21:44:36.699Z"
     },
     {
       "id": "comune-di-capriasca-9a03313af4",
@@ -1293,7 +1368,7 @@
       "source": "Comune di Capriasca Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "previousSlugs": [
         "ausiliario-a-di-pulizia-a-tempo-parziale-per-l-istituto-scolastico-capriasca-capriasca"
       ],
@@ -1379,7 +1454,7 @@
       "source": "Comune di Collina d'Oro Dedicated Parser (albo + PDF)",
       "sourceCrawler": "comuni-ticino",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T09:44:51.094Z",
+      "crawledAt": "2026-12-04T21:44:36.699Z",
       "firstSeenAt": "2026-10-31T22:00:21.787Z",
       "salaryMin": 41600,
       "salaryMax": 63000,

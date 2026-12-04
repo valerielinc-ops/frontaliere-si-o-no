@@ -1,7 +1,7 @@
 {
   "key": "assura-ch",
   "label": "Assura, l’assicurazione malattie al suo fianco",
-  "generatedAt": "2026-12-04T09:46:31.509Z",
+  "generatedAt": "2026-12-04T21:48:17.067Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -15,63 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 14570,
-  "avgDurationMs": 14570,
+  "durationMs": 15928,
+  "avgDurationMs": 15928,
   "durationHistory": [
-    14570
+    15928
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "assura-ch-730a949ff3a7",
-      "slug": "responsabile-amministrativo-hr-o-responsabile-amministrativo-bilingue-hr-fr-de-80-al-100-assura-l-assicurazione-malattie",
-      "company": "Assura, l’assicurazione malattie al suo fianco",
-      "companyKey": "assura-ch",
-      "companyDomain": "assura.ch",
-      "title": "Gestionnaire administratif RH ou Gestionnaire administrative RH bilingue FR/DE – 80% à 100%",
-      "location": "Pully",
-      "canton": "VD",
-      "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/gestionnaire-admin-pu-de-fr",
-      "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-02T15:28:43.641Z",
-      "addressLocality": "Pully",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/gestionnaire-admin-pu-de-fr",
-      "firstSeenAt": "2026-11-08T09:38:59.307Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
-      "salarySource": "estimated",
-      "postalCode": "1009",
-      "streetAddress": "Pully",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T15:28:43.641Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "assura-ch-61a711846da3",
@@ -85,7 +38,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/infirmier-conseil-psy-ma",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:45:59.593Z",
+      "crawledAt": "2026-12-04T21:47:25.444Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -108,7 +61,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T09:45:59.593Z",
+      "validThrough": "2027-02-06T21:47:25.444Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -119,5 +72,5 @@
       }
     }
   ],
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
 }
