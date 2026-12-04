@@ -210,12 +210,27 @@
     "expiredAt": "2026-08-27T19:48:30.716Z",
     "previousSlugs": [
       "praktikant-in-psychologie-80-100-klinik-aadorf-aadorf",
-      "praktikant-in-psychologie-w-m-d-80-100-klinik-aadorf-aadorf"
+      "praktikant-in-psychologie-w-m-d-80-100-klinik-aadorf-aadorf",
+      "psicologia-psicologia-m-f-d-80-100-klinik-aadorf-aadorf",
+      "praktikant-in-psychologie-w-m-d-klinik-aadorf-aadorf",
+      "practical-psychology-m-f-d-80-100-klinik-aadorf-aadorf",
+      "pratique-psychologie-h-f-d-80-100-klinik-aadorf-aadorf"
     ],
     "previousSlugsByLocale": {
       "it": [
         "praktikant-in-psychologie-80-100-klinik-aadorf-aadorf",
+        "praktikant-in-psychologie-w-m-d-80-100-klinik-aadorf-aadorf",
+        "psicologia-psicologia-m-f-d-80-100-klinik-aadorf-aadorf",
+        "praktikant-in-psychologie-w-m-d-klinik-aadorf-aadorf"
+      ],
+      "en": [
+        "practical-psychology-m-f-d-80-100-klinik-aadorf-aadorf"
+      ],
+      "de": [
         "praktikant-in-psychologie-w-m-d-80-100-klinik-aadorf-aadorf"
+      ],
+      "fr": [
+        "pratique-psychologie-h-f-d-80-100-klinik-aadorf-aadorf"
       ]
     },
     "postalCode": "8355",
@@ -223,7 +238,22 @@
     "salaryMax": 76000,
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.dualoo.com/portal/3ibnwlo9/81bb4cc3-0079-49a3-9e87-179919822f8f/detail?lang=de"
+    "sourceIdentity": "url:https://jobs.dualoo.com/portal/3ibnwlo9/81bb4cc3-0079-49a3-9e87-179919822f8f/detail?lang=de",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "psicologia-psicologia-m-f-d-80-100-klinik-aadorf-aadorf": "TG",
+        "praktikant-in-psychologie-w-m-d-klinik-aadorf-aadorf": "TG"
+      },
+      "en": {
+        "practical-psychology-m-f-d-80-100-klinik-aadorf-aadorf": "TG"
+      },
+      "de": {
+        "praktikant-in-psychologie-w-m-d-80-100-klinik-aadorf-aadorf": "TG"
+      },
+      "fr": {
+        "pratique-psychologie-h-f-d-80-100-klinik-aadorf-aadorf": "TG"
+      }
+    }
   },
   {
     "slug": "pg-psychologine-pg-psychologe-w-m-d-klinik-aadorf-aadorf",
