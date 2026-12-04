@@ -534,6 +534,7 @@ export function buildJobRecencyLandingModel(options: {
   /**
    * Cap of the separate "recently added to the site" list (`firstSeenAt` in
    * the last 72 hours, not already linked above). Default 0 = no such list.
+   * Requires `isLinkable`: without the gate the list is empty (fail closed).
    */
   maxAddedJobs?: number;
 }): JobRecencyLandingModel {
@@ -627,7 +628,9 @@ export function buildJobRecencyLandingModel(options: {
   // pages and never repeats a URL the hub already shows.
   const maxAddedJobs = Math.max(0, options.maxAddedJobs ?? 0);
   const addedJobs: RecencyCompactJobLink[] = [];
-  if (maxAddedJobs > 0) {
+  // Fail closed: without an admission gate nothing proves a candidate is a
+  // canonical, indexable page, so the section stays empty.
+  if (maxAddedJobs > 0 && options.isLinkable) {
     const nowMs = now.getTime();
     const linkedHrefs = new Set<string>([...sorted, ...sortedAll.slice(maxJobs, maxLinkedJobs)].map((job) => hrefFor(job)));
     const candidates: Array<{ job: JobLike; ms: number; href: string }> = [];
@@ -636,7 +639,7 @@ export function buildJobRecencyLandingModel(options: {
       if (!iso) continue;
       const href = hrefFor(job);
       if (linkedHrefs.has(href)) continue;
-      if (options.isLinkable && !options.isLinkable(job as Record<string, unknown>, href)) continue;
+      if (!options.isLinkable(job as Record<string, unknown>, href)) continue;
       candidates.push({ job, ms: Date.parse(iso), href });
     }
     // Newest first; equal moments fall back to the canonical URL so the page

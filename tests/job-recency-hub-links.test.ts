@@ -140,6 +140,8 @@ function observed(slug: string, firstSeenHoursAgo: number, extra: Record<string,
   };
 }
 
+const ADMIT_ALL = { isLinkable: () => true };
+
 describe('recency hub model: "recently added to the site" (firstSeenAt) is a separate list', () => {
   const hrefOf = (locale: (typeof LOCALES)[number], slug: string) => `${BASE}${PREFIX[locale]}/${SECTION[locale]}/${slug}/`;
 
@@ -151,7 +153,7 @@ describe('recency hub model: "recently added to the site" (firstSeenAt) is a sep
       observed('visto-due-giorni', 50),
       observed('visto-da-una-settimana', 24 * 7),
     ];
-    const model = buildJobRecencyLandingModel(modelOptions(jobs, locale, { maxJobs: 5, maxLinkedJobs: 10, maxAddedJobs: 10 }));
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, locale, { maxJobs: 5, maxLinkedJobs: 10, maxAddedJobs: 10, ...ADMIT_ALL }));
     expect(model.jobs.map((j) => j.slug)).toEqual(['riportato']);
     expect(model.addedJobs.map((j) => j.href)).toEqual([
       hrefOf(locale, 'visto-ora'),
@@ -172,7 +174,7 @@ describe('recency hub model: "recently added to the site" (firstSeenAt) is a sep
       job('riga', 5, { firstSeenAt: hoursAgo(5) }),
       observed('solo-osservato', 3),
     ];
-    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxJobs: 1, maxLinkedJobs: 10, maxAddedJobs: 10 }));
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxJobs: 1, maxLinkedJobs: 10, maxAddedJobs: 10, ...ADMIT_ALL }));
     const main = new Set([...model.jobs.map((j) => j.href), ...model.moreJobs.map((j) => j.href)]);
     expect(main.size).toBe(2);
     expect(model.addedJobs.map((j) => j.href)).toEqual([hrefOf('it', 'solo-osservato')]);
@@ -181,7 +183,7 @@ describe('recency hub model: "recently added to the site" (firstSeenAt) is a sep
 
   it('links a canonical URL once even when two observed postings share it', () => {
     const jobs = [observed('uguale', 2, { company: 'A' }), observed('uguale', 9, { company: 'B' })];
-    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 10 }));
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
     expect(model.addedJobs).toHaveLength(1);
     expect(model.addedJobs[0].company).toBe('A');
   });
@@ -194,8 +196,13 @@ describe('recency hub model: "recently added to the site" (firstSeenAt) is a sep
       observed('vecchio', 73),
       observed('buono', 71),
     ];
-    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 10 }));
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
     expect(model.addedJobs.map((j) => j.href)).toEqual([hrefOf('it', 'buono')]);
+  });
+
+  it('fails closed: with no admission gate the section stays empty', () => {
+    const model = buildJobRecencyLandingModel(modelOptions([observed('ok', 1)], 'it', { maxAddedJobs: 10 }));
+    expect(model.addedJobs).toEqual([]);
   });
 
   it('only links what the admission gate admits', () => {
@@ -212,8 +219,8 @@ describe('recency hub model: "recently added to the site" (firstSeenAt) is a sep
   it('is capped, and equal moments are ordered by canonical URL whatever the input order', () => {
     const at = hoursAgo(4);
     const jobs = ['c', 'a', 'b', 'd'].map((slug) => observed(slug, 4, { firstSeenAt: at }));
-    const forward = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 3 }));
-    const backward = buildJobRecencyLandingModel(modelOptions([...jobs].reverse(), 'it', { maxAddedJobs: 3 }));
+    const forward = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 3, ...ADMIT_ALL }));
+    const backward = buildJobRecencyLandingModel(modelOptions([...jobs].reverse(), 'it', { maxAddedJobs: 3, ...ADMIT_ALL }));
     expect(forward.addedJobs.map((j) => j.href)).toEqual(['a', 'b', 'c'].map((s) => hrefOf('it', s)));
     expect(backward.addedJobs).toEqual(forward.addedJobs);
   });
@@ -221,8 +228,8 @@ describe('recency hub model: "recently added to the site" (firstSeenAt) is a sep
   it('does not feed the publication surfaces: count, title, description and datePosted are unchanged', () => {
     const base = [job('riportato', 2), job('altro', 10)];
     const withObserved = [...base, observed('visto-1', 1), observed('visto-2', 2)];
-    const a = buildJobRecencyLandingModel(modelOptions(base, 'it', { maxAddedJobs: 10 }));
-    const b = buildJobRecencyLandingModel(modelOptions(withObserved, 'it', { maxAddedJobs: 10 }));
+    const a = buildJobRecencyLandingModel(modelOptions(base, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
+    const b = buildJobRecencyLandingModel(modelOptions(withObserved, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
     expect(b.addedJobs).toHaveLength(2);
     expect(b.totalJobs).toBe(a.totalJobs);
     expect(b.title).toBe(a.title);
@@ -378,6 +385,48 @@ describe('static rendering of the recency hubs', () => {
     // The observed posting stays out of the structured data.
     const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
     expect(jsonLd).not.toContain('visto-ok');
+  });
+
+  it('with no registry (no admission gate) no first-seen posting is linked from any hub', async () => {
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([job('uno', 1), observed('visto-senza-registro', 2)]));
+    setActiveJobSitemapLocs(null);
+    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    for (const locale of LOCALES) {
+      const variantSlug = locale === 'it' ? 'ultimi-3-giorni' : { en: 'last-3-days', de: 'letzte-3-tage', fr: 'derniers-3-jours' }[locale];
+      const html = read(locale, variantSlug);
+      expect(html, locale).not.toContain('data-recency-added-jobs');
+      expect(html, locale).not.toContain('visto-senza-registro');
+    }
+  });
+
+  it('a locale this build does not render (shouldEmitLocale false) never links a first-seen href absent from the registry', async () => {
+    // BUILD_LOCALE is read once at module load: re-import the chain fresh.
+    vi.resetModules();
+    vi.stubEnv('BUILD_LOCALE', 'it');
+    const fresh = await import('../build-plugins/jobRecencyPagesPlugin');
+    const signals = await import('../build-plugins/shared/buildSignals');
+    const registry = await import('../build-plugins/sharedWriteRegistry');
+    registry.reset();
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([observed('visto-ok', 1), observed('visto-fuori-registro', 2)]));
+    // The registry lists the Italian URL of 'visto-ok' only.
+    signals.setActiveJobSitemapLocs(new Set([`${BASE}/cerca-lavoro-ticino/visto-ok/`]));
+    try {
+      await (fresh.jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    } finally {
+      signals.setActiveJobSitemapLocs(null);
+      registry.reset();
+    }
+    const itHub = fs.readFileSync(path.join(root, 'dist/cerca-lavoro-ticino/ultimi-3-giorni/index.html'), 'utf8');
+    expect(itHub).toContain('/cerca-lavoro-ticino/visto-ok/');
+    expect(itHub).not.toContain('visto-fuori-registro');
+    // Locales the shard does not render: whatever was written has no anchor for either href.
+    for (const [locale, variantSlug] of [['en', 'last-3-days'], ['de', 'letzte-3-tage'], ['fr', 'derniers-3-jours']] as const) {
+      const file = path.join(root, 'dist', `${PREFIX[locale]}/${SECTION[locale]}/${variantSlug}/index.html`.replace(/^\//, ''));
+      if (!fs.existsSync(file)) continue;
+      const html = fs.readFileSync(file, 'utf8');
+      expect(html, locale).not.toContain('visto-fuori-registro');
+      expect(html, locale).not.toContain('data-recency-added-jobs');
+    }
   });
 
   it('with no recently added posting the section is not emitted', async () => {

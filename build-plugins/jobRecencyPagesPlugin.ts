@@ -250,7 +250,10 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
       const activeJobLocs = getActiveJobSitemapLocs();
 
       // `dateStamp` is fixed once per build and baked into JSON-LD/sitemap.
-      const dateStamp = new Date().toISOString().slice(0, 10);
+      // One clock for the whole build: the 72-hour edge of the freshness
+      // windows and of the "recently added" list is the same on every page.
+      const buildNow = new Date();
+      const dateStamp = buildNow.toISOString().slice(0, 10);
 
       // Read jobs.json (gitignored in dev; present in CI). Missing file is
       // a soft failure — empty-state pages are still generated.
@@ -305,11 +308,18 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
       for (const variant of VARIANTS) {
         for (const locale of LOCALES) {
           const validJobs = validJobsForLocale(locale);
+          // The registry only lists the locales this build renders (#14380):
+          // for any other locale (BUILD_LOCALE builds) the main window keeps
+          // its old unfiltered behaviour, but the "recently added" list needs
+          // the gate and stays empty (fail closed).
+          const isLinkable = activeJobLocs && shouldEmitLocale(locale)
+            ? (_job: Record<string, unknown>, href: string) => activeJobLocs.has(href)
+            : undefined;
           const model = buildJobRecencyLandingModel({
             jobs: validJobs,
             locale,
             variant,
-            now: new Date(),
+            now: buildNow,
             localizedSlug: localizedJobSlug,
             baseUrl: BASE_URL,
             sectionSlug: SECTION_BY_LOCALE[locale],
@@ -319,12 +329,8 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             // one click from a page Googlebot revisits all day.
             maxJobs: RECENCY_HUB_CARD_LIMIT,
             maxLinkedJobs: RECENCY_HUB_MAX_LINKED_JOBS,
-            maxAddedJobs: RECENCY_HUB_MAX_LINKED_JOBS,
-            // The registry only lists the locales this build renders (#14380):
-            // for any other locale (BUILD_LOCALE builds) keep the old window.
-            isLinkable: activeJobLocs && shouldEmitLocale(locale)
-              ? (_job, href) => activeJobLocs.has(href)
-              : undefined,
+            maxAddedJobs: isLinkable ? RECENCY_HUB_MAX_LINKED_JOBS : 0,
+            isLinkable,
           });
 
           const canonicalPath = withSlash(
