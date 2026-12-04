@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nsn-medical",
-  "assembledAt": "2026-12-04T09:31:13.876Z",
-  "runId": "47304669821",
+  "assembledAt": "2026-12-04T21:30:39.266Z",
+  "runId": "47426644078",
   "jobs": [
     {
       "id": "nsn-medical-75557ee37143",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/750/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:08.908Z",
+      "crawledAt": "2026-12-04T21:30:32.543Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -79,7 +79,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:31:08.908Z",
+      "validThrough": "2027-01-03T21:30:32.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/788/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:08.239Z",
+      "crawledAt": "2026-12-04T21:30:31.974Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -164,7 +164,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:31:08.239Z",
+      "validThrough": "2027-01-03T21:30:31.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/787/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:07.564Z",
+      "crawledAt": "2026-12-04T21:30:31.369Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -255,7 +255,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:31:07.564Z",
+      "validThrough": "2027-01-03T21:30:31.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -290,7 +290,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/817/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:06.913Z",
+      "crawledAt": "2026-12-04T21:30:30.754Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -334,7 +334,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:31:06.913Z",
+      "validThrough": "2027-01-03T21:30:30.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +368,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/822/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:06.201Z",
+      "crawledAt": "2026-12-04T21:30:30.130Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -412,7 +412,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:31:06.201Z",
+      "validThrough": "2027-01-03T21:30:30.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -427,26 +427,27 @@
       "company": "NSN Medical Group",
       "companyKey": "nsn-medical",
       "companyDomain": "nsn.ch",
-      "title": "Medizinische/r Praxisassistent/in (80–100%) – Zürich-Oerlikon",
+      "title": "Medizinische/r Praxisassistent/in oder Fachangestellte Gesundheit (100%) – Zürich-Oerlikon",
       "titleByLocale": {
         "it": "Assistente di studio medico (80–100%) – Zurigo (con prospettiva Zurigo-Oerlikon)",
         "en": "Medical Practice Assistant (80–100%) – Zurich (with perspective Zurich-Oerlikon)",
-        "de": "Medizinische/r Praxisassistent/in (80–100%) – Zürich-Oerlikon",
+        "de": "Medizinische/r Praxisassistent/in oder Fachangestellte Gesundheit (100%) – Zürich-Oerlikon",
         "fr": "Assistant(e) médical(e) (80–100%) – Zurich (avec perspective Zurich-Oerlikon)"
       },
-      "description": "Das sind wir :\nWir begleiten Menschen mit Tumor- und Blutkrankheiten ganzheitlich – medizinisch, therapeutisch und menschlich. Unser Ansatz verbindet moderne Schulmedizin mit komplementären Therapien und stellt den Menschen konsequent in den Mittelpunkt. An unseren Standorten in Zürich, Winterthur, Uster und Glarus arbeiten Ärztinnen und Ärzte, Pflegefachpersonen, Therapeutinnen und Therapeuten sowie administrative Mitarbeitende eng zusammen – interdisziplinär, respektvoll und auf Augenhöhe. Wir schaffen ein Umfeld, in dem Qualität, Zeit und Menschlichkeit nicht nur Worte sind, sondern täglich gelebt werden. Möchtest du eine Aufgabe, bei der du dein Organisationstalent einbringen und gleichzeitig Menschen in einer anspruchsvollen Lebenssituation begleiten kannst? Dann bist du bei uns genau richtig.\nZur Verstärkung unseres Teams in Zürich suchen wir dich als engagierte Persönlichkeit im Bereich Praxisassistenz / Arztsekretariat.\n\nMedizinische/r Praxisassistent/in (80–100%) – Zürich-Oerlikon\n\nDein Arbeitsalltag:\n\n• Du bist die erste Ansprechperson für unsere Patientinnen und Patienten und sorgst für eine vertrauensvolle Atmosphäre\n• Du organisierst und koordinierst den Praxisalltag effizient und vorausschauend\n• Du unterstützt unsere Ärztinnen und Ärzte aktiv in den Sprechstunden\n• Du führst eigenständig Labordiagnostik durch\n• Du setzt ärztliche Anordnungen zuverlässig um\n• Du übernimmst das Telefonmanagement und koordinierst Termine professionell\n• Du erledigst administrative Aufgaben und sorgst für eine saubere Dokumentation\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als MPA oder FaGe\n• Berufserfahrung im medizinischen Umfeld von Vorteil\n• Sicherer Umgang mit MS Office (Praxissoftware-Kenntnisse sind ein Plus)\n• Freude am Umgang mit Menschen und ein hohes Einfühlungsvermögen\n• Strukturierte, selbstständige und verantwortungsbewusste Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift\nDeine Persönlichkeit:\n• Freundlich, empathisch und serviceorientiert\n• Zuverlässig und gut organisiert\n• Teamfähig und flexibel\n• Gepflegtes Auftreten mit positiver Ausstrahlung\n\nDas bieten wir dir:\n\n• Eine sinnstiftende Tätigkeit in einem zukunftsorientierten medizinischen Umfeld\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe\n• Moderne Praxisräume und ein angenehmes Arbeitsumfeld\n• Flexible Arbeitszeiten für eine gute Work-Life-Balance\n• Die Möglichkeit, dich aktiv einzubringen und den Praxisalltag mitzugestalten\n• Ein spannender Mix aus Schulmedizin und komplementären Therapieansätzen",
+      "description": "Das sind wir :\nWir begleiten Menschen mit Tumor- und Blutkrankheiten ganzheitlich – medizinisch, therapeutisch und menschlich. Unser Ansatz verbindet moderne Schulmedizin mit komplementären Therapien und stellt den Menschen konsequent in den Mittelpunkt. An unseren Standorten arbeiten wir eng zusammen – interdisziplinär, respektvoll und auf Augenhöhe. Wir schaffen ein Umfeld, in dem Qualität, Zeit und Menschlichkeit nicht nur Worte sind, sondern täglich gelebt werden. Möchtest du eine Aufgabe, bei der du dein Organisationstalent einbringen und gleichzeitig Menschen in einer anspruchsvollen Lebenssituation begleiten kannst? Dann bist du bei uns genau richtig.\nZur Verstärkung unseres Teams in Zürich-Oerlikon suchen wir ab sofort oder nach Vereinbarung eine engagierte Persönlichkeit als\n\nMedizinische/r Praxisassistent/in oder Fachangestellte Gesundheit (100%) – Zürich-Oerlikon\n\nDein Arbeitsalltag: (60% MPA-Tätigkeiten und 40% Ganzkörperhyperthermie)\n\n• Du bist die erste Ansprechperson für unsere Patientinnen und Patienten und sorgst für eine vertrauensvolle Atmosphäre\n• Du organisierst und koordinierst den Praxisalltag effizient und vorausschauend\n• Du unterstützt unsere Ärztinnen und Ärzte aktiv in den Sprechstunden\n• Du führst eigenständig Labordiagnostik durch\n• Du setzt ärztliche Anordnungen zuverlässig um\n• Du übernimmst das Telefonmanagement und koordinierst Termine professionell\n• Du erledigst administrative Aufgaben und sorgst für eine saubere Dokumentation\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als MPA oder FaGe\n• Berufserfahrung im medizinischen Umfeld zwingend\n• Fachkenntnisse und Erfahrung in der Durchführung und Betreuung von Ganzkörperhyperthermiebehandlungen\n• Sicherer Umgang mit MS Office (Praxissoftware-Kenntnisse sind ein Plus)\n• Freude am Umgang mit Menschen und ein hohes Einfühlungsvermögen\n• Strukturierte, selbstständige und verantwortungsbewusste Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift\nDeine Persönlichkeit:\n• Freundlich, empathisch und serviceorientiert\n• Zuverlässig und gut organisiert\n• Teamfähig und flexibel\n• Gepflegtes Auftreten mit positiver Ausstrahlung\n\nDas bieten wir dir:\n\n• Eine sinnstiftende Tätigkeit in einem zukunftsorientierten medizinischen Umfeld\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe\n• Moderne Praxisräume und ein angenehmes Arbeitsumfeld\n• Flexible Arbeitszeiten für eine gute Work-Life-Balance\n• Die Möglichkeit, dich aktiv einzubringen und den Praxisalltag mitzugestalten\n• Ein spannender Mix aus Schulmedizin und komplementären Therapieansätzen",
       "descriptionByLocale": {
         "it": "Eccoci qui:\nAccompagniamo le persone con tumori e malattie del sangue olistiche – medicalmente, terapeuticamente e umanamente. Il nostro approccio combina la medicina convenzionale moderna con terapie complementari e si concentra costantemente sulle persone. Nelle nostre sedi a Zurigo, Winterthur, Uster e Glarus, medici, infermieri, terapeuti e personale amministrativo lavorano a stretto contatto – interdisciplinare, rispettoso e a parità di piedi. Creiamo un ambiente in cui qualità, tempo e umanità non sono solo parole, ma sono vissute quotidianamente. Vuoi un compito in cui puoi contribuire al tuo talento organizzativo e allo stesso tempo accompagnare le persone in una situazione di vita impegnativa? Allora hai ragione con noi.\nPer rafforzare il nostro team a Zurigo, ti stiamo cercando come personalità impegnata nel campo della pratica assistente / segretariato medico.\n\nAssistente medico/pratico (80-100%) – Zurigo (con una prospettiva di Zurigo-Oerlikon)\n\nIl vostro lavoro quotidiano:\n\n• Sei la prima persona di contatto per i nostri pazienti e garantire un'atmosfera di fiducia\n• Si organizza e coordina la pratica quotidiana in modo efficiente e previsionale\n• Lei sostiene attivamente i nostri medici nelle ore di consultazione\n• Effettuare indipendentemente la diagnostica di laboratorio\n• Attui gli ordini medici in modo affidabile\n• Si assume la gestione del telefono e coordina gli appuntamenti professionalmente\n• Completate i compiti amministrativi e assicurate la documentazione pulita\n\nQuesto è ciò che portate con voi:\n\n• Formazione completa come MPA, FaGe o segretario medico\n• Esperienza professionale nell'ambiente medico è vantaggioso\n• Gestione sicura di MS Office (la conoscenza del software pratico è un plus)\n• Gioia nel trattare con le persone e un alto livello di empatia\n• Funzionamento strutturato, indipendente e responsabile\n• Molto buona conoscenza del tedesco in parola e scrittura\nLa tua personalità:\n• Amichevole, empatico e orientato al servizio\n• Affidabile e ben organizzato\n• Team pronto e flessibile\n• Aspetto principale con radiazione positiva\n\nQuesto è ciò che vi offriamo:\n\n• Un'attività significativa in un ambiente medico orientato al futuro\n• Un team apprezzato e impegnato con una vera collaborazione a livello degli occhi\n• Camere moderne di pratica e un ambiente di lavoro piacevole\n• Ore lavorative flessibili per un buon equilibrio di vita lavorativa\n• L'opportunità di contribuire attivamente e plasmare la pratica quotidiana\n• Un mix emozionante di medicina convenzionale e approcci terapeutici complementari",
         "en": "Here we are :\nWe accompany people with tumor and blood diseases holistically – medically, therapeutically and humanly. Our approach combines modern conventional medicine with complementary therapies and consistently focuses on people. At our locations in Zurich, Winterthur, Uster and Glarus, doctors, nurses, therapists and administrative staff work closely together – interdisciplinary, respectful and on an equal footing. We create an environment where quality, time and humanity are not just words, but are lived daily. Do you want a task in which you can contribute your organizational talent and at the same time accompany people in a demanding life situation? Then you are exactly right with us.\nTo strengthen our team in Zurich, we are looking for you as a committed personality in the field of practice assistant / medical secretariat.\n\nMedical/practice assistant (80–100%) – Zurich (with a perspective of Zurich-Oerlikon)\n\nYour everyday work:\n\n• You are the first contact person for our patients and ensure a trusting atmosphere\n• You organize and coordinate everyday practice efficiently and forward-looking\n• You actively support our doctors in the consultation hours\n• You independently carry out laboratory diagnostics\n• You implement medical orders reliably\n• You take over the telephone management and coordinate appointments professionally\n• You complete administrative tasks and ensure clean documentation\n\nThis is what you bring with you:\n\n• Completed training as MPA, FaGe or medical secretary\n• Professional experience in the medical environment is beneficial\n• Safe handling of MS Office (practical software knowledge is a plus)\n• Joy in dealing with people and a high level of empathy\n• Structured, independent and responsible functioning\n• Very good knowledge of German in word and writing\nYour personality:\n• Friendly, empathetic and service-oriented\n• Reliable and well organized\n• Team-ready and flexible\n• Maintained appearance with positive radiation\n\nThis is what we offer you:\n\n• A meaningful activity in a future-oriented medical environment\n• An appreciative, committed team with real collaboration at eye level\n• Modern practice rooms and a pleasant working environment\n• Flexible working hours for a good work-life balance\n• The opportunity to actively contribute and shape everyday practice\n• An exciting mix of conventional medicine and complementary therapeutic approaches",
-        "de": "Das sind wir :\nWir begleiten Menschen mit Tumor- und Blutkrankheiten ganzheitlich – medizinisch, therapeutisch und menschlich. Unser Ansatz verbindet moderne Schulmedizin mit komplementären Therapien und stellt den Menschen konsequent in den Mittelpunkt. An unseren Standorten in Zürich, Winterthur, Uster und Glarus arbeiten Ärztinnen und Ärzte, Pflegefachpersonen, Therapeutinnen und Therapeuten sowie administrative Mitarbeitende eng zusammen – interdisziplinär, respektvoll und auf Augenhöhe. Wir schaffen ein Umfeld, in dem Qualität, Zeit und Menschlichkeit nicht nur Worte sind, sondern täglich gelebt werden. Möchtest du eine Aufgabe, bei der du dein Organisationstalent einbringen und gleichzeitig Menschen in einer anspruchsvollen Lebenssituation begleiten kannst? Dann bist du bei uns genau richtig.\nZur Verstärkung unseres Teams in Zürich suchen wir dich als engagierte Persönlichkeit im Bereich Praxisassistenz / Arztsekretariat.\n\nMedizinische/r Praxisassistent/in (80–100%) – Zürich-Oerlikon\n\nDein Arbeitsalltag:\n\n• Du bist die erste Ansprechperson für unsere Patientinnen und Patienten und sorgst für eine vertrauensvolle Atmosphäre\n• Du organisierst und koordinierst den Praxisalltag effizient und vorausschauend\n• Du unterstützt unsere Ärztinnen und Ärzte aktiv in den Sprechstunden\n• Du führst eigenständig Labordiagnostik durch\n• Du setzt ärztliche Anordnungen zuverlässig um\n• Du übernimmst das Telefonmanagement und koordinierst Termine professionell\n• Du erledigst administrative Aufgaben und sorgst für eine saubere Dokumentation\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als MPA oder FaGe\n• Berufserfahrung im medizinischen Umfeld von Vorteil\n• Sicherer Umgang mit MS Office (Praxissoftware-Kenntnisse sind ein Plus)\n• Freude am Umgang mit Menschen und ein hohes Einfühlungsvermögen\n• Strukturierte, selbstständige und verantwortungsbewusste Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift\nDeine Persönlichkeit:\n• Freundlich, empathisch und serviceorientiert\n• Zuverlässig und gut organisiert\n• Teamfähig und flexibel\n• Gepflegtes Auftreten mit positiver Ausstrahlung\n\nDas bieten wir dir:\n\n• Eine sinnstiftende Tätigkeit in einem zukunftsorientierten medizinischen Umfeld\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe\n• Moderne Praxisräume und ein angenehmes Arbeitsumfeld\n• Flexible Arbeitszeiten für eine gute Work-Life-Balance\n• Die Möglichkeit, dich aktiv einzubringen und den Praxisalltag mitzugestalten\n• Ein spannender Mix aus Schulmedizin und komplementären Therapieansätzen",
+        "de": "Das sind wir :\nWir begleiten Menschen mit Tumor- und Blutkrankheiten ganzheitlich – medizinisch, therapeutisch und menschlich. Unser Ansatz verbindet moderne Schulmedizin mit komplementären Therapien und stellt den Menschen konsequent in den Mittelpunkt. An unseren Standorten arbeiten wir eng zusammen – interdisziplinär, respektvoll und auf Augenhöhe. Wir schaffen ein Umfeld, in dem Qualität, Zeit und Menschlichkeit nicht nur Worte sind, sondern täglich gelebt werden. Möchtest du eine Aufgabe, bei der du dein Organisationstalent einbringen und gleichzeitig Menschen in einer anspruchsvollen Lebenssituation begleiten kannst? Dann bist du bei uns genau richtig.\nZur Verstärkung unseres Teams in Zürich-Oerlikon suchen wir ab sofort oder nach Vereinbarung eine engagierte Persönlichkeit als\n\nMedizinische/r Praxisassistent/in oder Fachangestellte Gesundheit (100%) – Zürich-Oerlikon\n\nDein Arbeitsalltag: (60% MPA-Tätigkeiten und 40% Ganzkörperhyperthermie)\n\n• Du bist die erste Ansprechperson für unsere Patientinnen und Patienten und sorgst für eine vertrauensvolle Atmosphäre\n• Du organisierst und koordinierst den Praxisalltag effizient und vorausschauend\n• Du unterstützt unsere Ärztinnen und Ärzte aktiv in den Sprechstunden\n• Du führst eigenständig Labordiagnostik durch\n• Du setzt ärztliche Anordnungen zuverlässig um\n• Du übernimmst das Telefonmanagement und koordinierst Termine professionell\n• Du erledigst administrative Aufgaben und sorgst für eine saubere Dokumentation\n\nDas bringst du mit:\n\n• Abgeschlossene Ausbildung als MPA oder FaGe\n• Berufserfahrung im medizinischen Umfeld zwingend\n• Fachkenntnisse und Erfahrung in der Durchführung und Betreuung von Ganzkörperhyperthermiebehandlungen\n• Sicherer Umgang mit MS Office (Praxissoftware-Kenntnisse sind ein Plus)\n• Freude am Umgang mit Menschen und ein hohes Einfühlungsvermögen\n• Strukturierte, selbstständige und verantwortungsbewusste Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift\nDeine Persönlichkeit:\n• Freundlich, empathisch und serviceorientiert\n• Zuverlässig und gut organisiert\n• Teamfähig und flexibel\n• Gepflegtes Auftreten mit positiver Ausstrahlung\n\nDas bieten wir dir:\n\n• Eine sinnstiftende Tätigkeit in einem zukunftsorientierten medizinischen Umfeld\n• Ein wertschätzendes, engagiertes Team mit echter Zusammenarbeit auf Augenhöhe\n• Moderne Praxisräume und ein angenehmes Arbeitsumfeld\n• Flexible Arbeitszeiten für eine gute Work-Life-Balance\n• Die Möglichkeit, dich aktiv einzubringen und den Praxisalltag mitzugestalten\n• Ein spannender Mix aus Schulmedizin und komplementären Therapieansätzen",
         "fr": "Nous voici :\nNous accompagnons les gens avec des tumeurs et des maladies du sang holistiquement – médicalement, thérapeutiquement et humainement. Notre approche combine la médecine conventionnelle moderne avec des thérapies complémentaires et se concentre constamment sur les gens. Sur nos sites de Zurich, Winterthur, Uster et Glarus, médecins, infirmières, thérapeutes et personnel administratif travaillent en étroite collaboration – interdisciplinaire, respectueux et sur un pied d'égalité. Nous créons un environnement où la qualité, le temps et l'humanité ne sont pas seulement des mots, mais sont vécus quotidiennement. Voulez-vous une tâche dans laquelle vous pouvez contribuer à votre talent organisationnel et accompagner les gens dans une situation de vie exigeante? Alors vous avez raison avec nous.\nPour renforcer notre équipe à Zurich, nous vous recherchons comme une personnalité engagée dans le domaine de la pratique assistante / secrétariat médical.\n\nAssistant médical (80–100%) – Zurich (avec une perspective de Zurich-Oerlikon)\n\nVotre travail quotidien :\n\n• Vous êtes la première personne de contact pour nos patients et assurer une atmosphère de confiance\n• Vous organisez et coordonnez la pratique quotidienne de manière efficace et prospective\n• Vous soutenez activement nos médecins pendant les heures de consultation\n• Vous effectuez indépendamment des diagnostics de laboratoire\n• Vous exécutez les ordres médicaux de façon fiable\n• Vous prenez la direction du téléphone et coordonnez les rendez-vous professionnellement\n• Vous accomplissez des tâches administratives et assurez la documentation propre\n\nC'est ce que vous apportez avec vous :\n\n• Formation complétée en tant que MPA, FaGe ou secrétaire médical\n• L'expérience professionnelle dans le milieu médical est bénéfique\n• Gestion sécuritaire de MS Office (la connaissance pratique du logiciel est un plus)\n• La joie de traiter avec les gens et un niveau élevé d'empathie\n• Fonctionnement structuré, indépendant et responsable\n• Très bonne connaissance de l'allemand en paroles et en écriture\nVotre personnalité :\n• Ambiance, empathie et service\n• Fiabilité et bonne organisation\n• Prêt pour l'équipe et flexible\n• Aspect maintenu avec rayonnement positif\n\nVoici ce que nous vous proposons :\n\n• Une activité significative dans un environnement médical orienté vers l'avenir\n• Une équipe reconnaissante et engagée avec une véritable collaboration au niveau des yeux\n• Chambres de pratique modernes et un environnement de travail agréable\n• Des horaires flexibles pour un bon équilibre entre vie professionnelle et vie privée\n• L'occasion de contribuer activement et de façonner la pratique quotidienne\n• Un mélange passionnant de médecine conventionnelle et d'approches thérapeutiques complémentaires"
       },
+      "needsRetranslation": true,
       "location": "Onkologie",
       "canton": "ZH",
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/828/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:05.565Z",
+      "crawledAt": "2026-12-04T21:30:29.535Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -500,7 +501,8 @@
       "previousSlugsByLocale": {
         "de": [
           "dipl-pflegefachperson-onkologie-60-100-zurich-mit-perspektive-zurich-oerlikon-nsn-medical",
-          "medizinische-r-praxisassistent-in-80-100-zurich-oerlikon-nsn-medical-onkologie"
+          "medizinische-r-praxisassistent-in-80-100-zurich-oerlikon-nsn-medical-onkologie",
+          "medizinische-r-praxisassistent-in-oder-fachangestellte-gesundheit-100-zurich-oerlikon-nsn"
         ],
         "it": [
           "dipl-infermiere-oncologia-60-100-zurigo-con-prospettiva-zurigo-oerlikon-nsn-medical-group-onkologie",
@@ -509,7 +511,8 @@
           "dipl-infirmier-en-oncologie-60-100-zurich-avec-perspective-zurich-oerlikon-nsn-medical-group-onkologie",
           "assistente-di-studio-medico-80-100-zurigo-con-prospettiva-zurigo-oerlikon-nsn-medical-group-zurich",
           "medizinische-r-praxisassistent-in-80-100-zurich-mit-perspektive-zurich-oerlikon-nsn",
-          "medizinische-r-praxisassistent-in-80-100-zurich-oerlikon-nsn-medical-onkologie"
+          "medizinische-r-praxisassistent-in-80-100-zurich-oerlikon-nsn-medical-onkologie",
+          "medizinische-r-praxisassistent-in-oder-fachangestellte-gesundheit-100-zurich-oerlikon-nsn"
         ],
         "en": [
           "dipl-oncology-nurse-60-100-zurich-with-perspective-zurich-oerlikon-nsn-medical-group-onkologie"
@@ -525,7 +528,8 @@
         "dipl-infirmier-en-oncologie-60-100-zurich-avec-perspective-zurich-oerlikon-nsn-medical-group-onkologie",
         "assistente-di-studio-medico-80-100-zurigo-con-prospettiva-zurigo-oerlikon-nsn-medical-group-zurich",
         "medizinische-r-praxisassistent-in-80-100-zurich-mit-perspektive-zurich-oerlikon-nsn",
-        "medizinische-r-praxisassistent-in-80-100-zurich-oerlikon-nsn-medical-onkologie"
+        "medizinische-r-praxisassistent-in-80-100-zurich-oerlikon-nsn-medical-onkologie",
+        "medizinische-r-praxisassistent-in-oder-fachangestellte-gesundheit-100-zurich-oerlikon-nsn"
       ],
       "firstSeenAt": "2026-05-19T21:02:06.529Z",
       "salaryMin": 91500,
@@ -543,7 +547,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:31:05.565Z",
+      "validThrough": "2027-01-03T21:30:29.535Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -578,7 +582,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/830/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:04.916Z",
+      "crawledAt": "2026-12-04T21:30:28.797Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -655,7 +659,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:31:04.916Z",
+      "validThrough": "2027-01-03T21:30:28.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -689,7 +693,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/836/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:04.267Z",
+      "crawledAt": "2026-12-04T21:30:28.218Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -747,7 +751,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:31:04.267Z",
+      "validThrough": "2027-01-03T21:30:28.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -782,7 +786,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/841/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:03.347Z",
+      "crawledAt": "2026-12-04T21:30:27.502Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -828,7 +832,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:31:03.347Z",
+      "validThrough": "2027-01-03T21:30:27.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -863,7 +867,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/843/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:02.675Z",
+      "crawledAt": "2026-12-04T21:30:26.880Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -918,7 +922,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:31:02.675Z",
+      "validThrough": "2027-01-28T21:30:26.880Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -952,7 +956,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/844/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:01.971Z",
+      "crawledAt": "2026-12-04T21:30:26.281Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1002,7 +1006,7 @@
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:31:01.971Z",
+      "validThrough": "2027-02-18T21:30:26.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1036,7 +1040,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/845/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:01.291Z",
+      "crawledAt": "2026-12-04T21:30:25.649Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1088,7 +1092,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:31:01.291Z",
+      "validThrough": "2027-02-23T21:30:25.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1123,7 +1127,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/846/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:31:00.635Z",
+      "crawledAt": "2026-12-04T21:30:25.003Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1173,7 +1177,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T09:31:00.635Z",
+      "validThrough": "2027-02-28T21:30:25.003Z",
       "validThroughSource": "last-observed-window"
     }
   ]

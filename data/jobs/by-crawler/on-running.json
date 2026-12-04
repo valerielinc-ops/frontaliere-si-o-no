@@ -1,7 +1,7 @@
 {
   "crawlerKey": "on-running",
-  "assembledAt": "2026-12-04T09:26:15.711Z",
-  "runId": "47304669821",
+  "assembledAt": "2026-12-04T21:23:40.696Z",
+  "runId": "47426644078",
   "jobs": [
     {
       "id": "on-running-858c7f4ed3e5",
@@ -34,7 +34,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/7742550?gh_jid=7742550",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:26:10.642Z",
+      "crawledAt": "2026-12-04T21:23:33.720Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:26:10.642Z",
+      "validThrough": "2027-01-03T21:23:33.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/7384378?gh_jid=7384378",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:26:10.627Z",
+      "crawledAt": "2026-12-04T21:23:33.712Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -193,7 +193,89 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:26:10.627Z",
+      "validThrough": "2027-01-03T21:23:33.712Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "on-running-146e8951f38c",
+      "slug": "fit-model-flexible-opportunita-part-time-on-running-zurich",
+      "slugByLocale": {
+        "it": "fit-model-flexible-opportunita-part-time-on-running-zurich",
+        "en": "fit-model-flexible-part-time-opportunity-on-running-ch",
+        "de": "fit-model-flexible-teilzeit-opportunity-on-running-zurich",
+        "fr": "fit-model-flexible-temps-partiel-opportunity-on-running-zurich"
+      },
+      "company": "On Running",
+      "companyKey": "on-running",
+      "companyDomain": "on-running.com",
+      "title": "Fit Model (Flexible, Part-Time Opportunity)",
+      "titleByLocale": {
+        "it": "Modello/a di Prova (Opportunità Flessibile, Part-Time)",
+        "en": "Fit Model (Flexible, Part-Time Opportunity)",
+        "de": "Fit Model (Flexible, Teilzeitmöglichkeit)",
+        "fr": "Modèle d'Essayage (Flexible, Opportunité à Temps Partiel)"
+      },
+      "description": "Help Shape the Future of Performance Apparel\n\nDo you have spare time alongside your studies, work, or other commitments and would like to contribute to the development of premium performance apparel?\n\nWe're looking for flexible individuals with active lifestyles to join our apparel team as Fit Models. In this role, you'll play an important part in the development and refinement of our products by participating in garment fittings throughout the product creation process.\n\nAs a Fit Model, you'll work closely with our Apparel teams, helping us ensure that our products meet the highest standards of fit, comfort, and performance. You will gain exclusive insights into upcoming products and innovations before they reach the market, becoming a trusted partner in an ongoing relationship that could extend over several seasons and years.\n\nBecause On creates performance-driven running and training gear, we are looking for people who are active, fit, and comfortable testing garments during activities such as walking or running on a treadmill.\n\nIf this sounds like an exciting opportunity for you, or someone you know, we'd love to hear from you.\n\nWhat You'll Do\n\n• Participate in apparel fitting sessions with our product teams\n\n• Provide feedback on fit, comfort, and functionality\n\n• Test garments during movement-based activities, including treadmill running\n\n• Contribute to the development and refinement of future On products\n\n• Support product teams throughout multiple stages of the design and development process\n\nWhat We're Looking For\n\nAs our products are developed and tested in specific sample sizes, it's important that applicants closely match our measurement requirements and maintain measurements that remain consistent over time.\n\nYou should:\n\n• Be based in the Zurich region and able to attend fittings in person\n\n• Be flexible regarding appointment scheduling and session duration\n\n• Be available to attend fitting sessions on at least two weekdays per week, as needed\n\n• Maintain a consistent figure that aligns with our fit model requirements\n\n• Be comfortable participating in movement-based testing activities\n\nHow to Apply\n\nPlease submit your measurements according to the instructions provided in the application form. Use a tape measure and record all measurements in centimetres.\n\nApplication Form: https://docs.google.com/forms/d/e/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5_6LfVnEGlseyA/viewform?usp=publish-editor\n\nAdditional Information\n\nAs a Fit Model, you may be exposed to confidential products and developments. We therefore place great value on professionalism, discretion, and trust.\n\nPlease note that due to the specific measurement requirements of this role, only applicants who meet the fit model criteria will be contacted.\n\nWhat we offer\n\nOn is a place that is centered around growth and progress. We offer an environment designed to give people the tools to develop holistically – to stay active, to learn, explore and innovate. Our distinctive approach combines a supportive, team-oriented atmosphere, with access to personal self-care for both physical and mental well-being, so each person is led by purpose.\n\nOn is an Equal Opportunity Employer. We are committed to creating a work environment that is fair and inclusive, where all decisions related to recruitment, advancement, and retention are free of discrimination.",
+      "descriptionByLocale": {
+        "it": "Guida Forma il futuro dell'apparel di performance\n\nHai tempo libero accanto ai tuoi studi, lavoro o altri impegni e vuoi contribuire allo sviluppo di abbigliamento premium performance?\n\nStiamo cercando individui flessibili con stili di vita attivi per unirsi al nostro team di abbigliamento come modelli Fit. In questo ruolo, potrai svolgere un ruolo importante nello sviluppo e nella raffinatezza dei nostri prodotti partecipando a raccordi di abbigliamento durante tutto il processo di creazione del prodotto.\n\nCome Fit Model, lavorerai a stretto contatto con i nostri team Apparel, aiutandoci a garantire che i nostri prodotti soddisfino i più elevati standard di vestibilità, comfort e prestazioni. Potrai ottenere informazioni esclusive sui prossimi prodotti e innovazioni prima di raggiungere il mercato, diventando un partner affidabile in un rapporto continuo che potrebbe estendersi in diverse stagioni e anni.\n\nPerché? Su crea prestazioni-driven corsa e allenamento marcia, stiamo cercando persone che sono attivi, vestibilità e capi di prova confortevoli durante attività come camminare o correre su un tapis roulant.\n\nSe questo sembra un'opportunità emozionante per te, o qualcuno che conosci, ci piacerebbe sentire da te.\n\nCosa farai\n\n• Partecipa a sessioni di montaggio per abbigliamento con i nostri team di prodotti\n\n• Fornisci feedback su misura, comfort e funzionalità\n\n• Test di indumenti durante le attività di movimento-based, tra cui corsa tapis roulant\n\n• Contribuire allo sviluppo e alla raffinatezza del futuro\n\n• Supporta i team di prodotti in più fasi del processo di progettazione e sviluppo\n\nCosa stiamo cercando\n\nPoiché i nostri prodotti sono sviluppati e testati in specifiche dimensioni del campione, è importante che i candidati corrispondano strettamente ai nostri requisiti di misura e mantengano misurazioni che rimangono coerenti nel tempo.\n\nDovresti:\n\n• Con sede nella regione di Zurigo e in grado di frequentare gli accessori di persona\n\n• Sii flessibile per quanto riguarda la pianificazione degli appuntamenti e la durata della sessione\n\n• Essere a disposizione per partecipare a sessioni di montaggio su almeno due giorni settimanali a settimana, secondo le necessità\n\n• Mantenere una figura coerente che si allinea con i nostri requisiti di modello fit\n\n• Sii comodo partecipando alle attività di test basate sui movimenti\n\nCome Applicare\n\nSi prega di inviare le misure in base alle istruzioni fornite nel modulo di richiesta. Utilizzare una misura del nastro e registrare tutte le misure in centimetri.\n\nModulo di domanda: https://docs.google.com/forms/d/e/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5 6LfVnEGlseyA/viewform?usp=publish-editor\n\nInformazioni aggiuntive\n\nCome modello Fit, potresti essere esposto a prodotti e sviluppi riservati. Si pone quindi grande valore sulla professionalità, la discrezione e la fiducia.\n\nSi prega di notare che a causa dei requisiti di misura specifici di questo ruolo, solo i candidati che soddisfano i criteri del modello di misura saranno contattati.\n\nCosa offriamo\n\nSu è un luogo che si concentra intorno alla crescita e al progresso. Offriamo un ambiente progettato per dare alle persone gli strumenti per sviluppare olistico - per rimanere attivo, imparare, esplorare e innovare. Il nostro approccio distintivo combina un'atmosfera solida e orientata al team, con l'accesso all'autocura personale sia per il benessere fisico che mentale, quindi ogni persona è guidata dallo scopo.\n\nSu è una parità di opportunità datori di lavoro. Ci impegniamo a creare un ambiente di lavoro equo e inclusivo, dove tutte le decisioni relative al reclutamento, all'avanzamento e alla conservazione sono libere di discriminazione.",
+        "en": "Help Shape the Future of Performance Apparel\n\nDo you have spare time alongside your studies, work, or other commitments and would like to contribute to the development of premium performance apparel?\n\nWe're looking for flexible individuals with active lifestyles to join our apparel team as Fit Models. In this role, you'll play an important part in the development and refinement of our products by participating in garment fittings throughout the product creation process.\n\nAs a Fit Model, you'll work closely with our Apparel teams, helping us ensure that our products meet the highest standards of fit, comfort, and performance. You will gain exclusive insights into upcoming products and innovations before they reach the market, becoming a trusted partner in an ongoing relationship that could extend over several seasons and years.\n\nBecause On creates performance-driven running and training gear, we are looking for people who are active, fit, and comfortable testing garments during activities such as walking or running on a treadmill.\n\nIf this sounds like an exciting opportunity for you, or someone you know, we'd love to hear from you.\n\nWhat You'll Do\n\n• Participate in apparel fitting sessions with our product teams\n\n• Provide feedback on fit, comfort, and functionality\n\n• Test garments during movement-based activities, including treadmill running\n\n• Contribute to the development and refinement of future On products\n\n• Support product teams throughout multiple stages of the design and development process\n\nWhat We're Looking For\n\nAs our products are developed and tested in specific sample sizes, it's important that applicants closely match our measurement requirements and maintain measurements that remain consistent over time.\n\nYou should:\n\n• Be based in the Zurich region and able to attend fittings in person\n\n• Be flexible regarding appointment scheduling and session duration\n\n• Be available to attend fitting sessions on at least two weekdays per week, as needed\n\n• Maintain a consistent figure that aligns with our fit model requirements\n\n• Be comfortable participating in movement-based testing activities\n\nHow to Apply\n\nPlease submit your measurements according to the instructions provided in the application form. Use a tape measure and record all measurements in centimetres.\n\nApplication Form: https://docs.google.com/forms/d/e/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5_6LfVnEGlseyA/viewform?usp=publish-editor\n\nAdditional Information\n\nAs a Fit Model, you may be exposed to confidential products and developments. We therefore place great value on professionalism, discretion, and trust.\n\nPlease note that due to the specific measurement requirements of this role, only applicants who meet the fit model criteria will be contacted.\n\nWhat we offer\n\nOn is a place that is centered around growth and progress. We offer an environment designed to give people the tools to develop holistically – to stay active, to learn, explore and innovate. Our distinctive approach combines a supportive, team-oriented atmosphere, with access to personal self-care for both physical and mental well-being, so each person is led by purpose.\n\nOn is an Equal Opportunity Employer. We are committed to creating a work environment that is fair and inclusive, where all decisions related to recruitment, advancement, and retention are free of discrimination.",
+        "de": "Helfen Sie, die Zukunft der Performance-Bekleidung zu gestalten\n\nHaben Sie neben Ihrem Studium, Ihrer Arbeit oder anderen Verpflichtungen Freizeit und möchten zur Entwicklung von Premium-Leistungsbekleidung beitragen?\n\nWir suchen flexible Personen mit aktivem Lebensstil, die sich unserem Bekleidungsteam als Fit Models anschließen. In dieser Rolle spielen Sie eine wichtige Rolle bei der Entwicklung und Verfeinerung unserer Produkte, indem Sie während des gesamten Produkterstellungsprozesses an Bekleidungsstücken teilnehmen.\n\nAls Fit Model arbeiten Sie eng mit unseren Bekleidungsteams zusammen und helfen uns sicherzustellen, dass unsere Produkte die höchsten Standards in Bezug auf Passform, Komfort und Leistung erfüllen. Sie erhalten exklusive Einblicke in kommende Produkte und Innovationen, bevor sie den Markt erreichen, und werden ein vertrauenswürdiger Partner in einer laufenden Beziehung, die sich über mehrere Jahreszeiten und Jahre erstrecken kann.\n\nWeil Auf schafft leistungsorientierte Lauf- und Trainingsausrüstung, suchen wir Menschen, die aktiv sind, fit und bequem Testkleidung während Aktivitäten wie Laufen oder Laufen auf einem Laufband.\n\nWenn das nach einer aufregenden Gelegenheit für Sie oder jemanden klingt, den Sie kennen, würden wir gerne von Ihnen hören.\n\nWas du tun wirst\n\n• Nehmen Sie an Bekleidungssitzungen mit unseren Produktteams teil\n\n• Feedback zu Passform, Komfort und Funktionalität geben\n\n• Testkleidung bei bewegungsbasierten Aktivitäten, einschließlich Laufbandlauf\n\n• Beitrag zur Entwicklung und Verfeinerung zukünftiger On-Produkte\n\n• Unterstützung von Produktteams in mehreren Phasen des Design- und Entwicklungsprozesses\n\nWas wir suchen\n\nDa unsere Produkte in bestimmten Probengrößen entwickelt und getestet werden, ist es wichtig, dass die Bewerber unsere Messanforderungen genau erfüllen und Messungen beibehalten, die im Laufe der Zeit konsistent bleiben.\n\nSie sollten:\n\n• In der Region Zürich ansässig sein und persönlich an der Ausstattung teilnehmen können\n\n• Seien Sie flexibel bezüglich Terminplanung und Sitzungsdauer\n\n• An mindestens zwei Wochentagen pro Woche bei Bedarf für die Teilnahme an den passenden Sitzungen zur Verfügung stehen\n\n• Behalten Sie eine konsistente Zahl, die mit unseren Fit-Modell-Anforderungen übereinstimmt\n\n• Beteiligen Sie sich an bewegungsbasierten Testaktivitäten\n\nWie man anwendet\n\nBitte reichen Sie Ihre Messungen gemäß den Anweisungen im Antragsformular ein. Verwenden Sie ein Maßband und notieren Sie alle Messungen in Zentimetern.\n\nAntragsformular: https://docs.google.com/forms/d/e/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5 6LfVnEGlseyA/viewform?usp=publish-editor\n\nZusätzliche Informationen\n\nAls Fit Model können Sie vertraulichen Produkten und Entwicklungen ausgesetzt sein. Daher legen wir großen Wert auf Professionalität, Diskretion und Vertrauen.\n\nBitte beachten Sie, dass aufgrund der spezifischen Messanforderungen dieser Rolle nur Bewerber kontaktiert werden, die die Kriterien des passenden Modells erfüllen.\n\nWas wir anbieten\n\nOn ist ein Ort, der sich um Wachstum und Fortschritt dreht. Wir bieten eine Umgebung, die den Menschen die Werkzeuge gibt, sich ganzheitlich zu entwickeln - aktiv zu bleiben, zu lernen, zu erforschen und zu innovieren. Unser unverwechselbarer Ansatz verbindet eine unterstützende, teamorientierte Atmosphäre mit dem Zugang zu persönlicher Selbstfürsorge für körperliches und geistiges Wohlbefinden, so dass jede Person von ihrem Zweck geleitet wird.\n\nOn ist ein Equal Opportunity Arbeitgeber. Wir sind bestrebt, ein faires und integratives Arbeitsumfeld zu schaffen, in dem alle Entscheidungen in Bezug auf Rekrutierung, Förderung und Bindung frei von Diskriminierung sind.",
+        "fr": "Aide à façonner l'avenir de l'Apparel de performance\n\nAvez-vous du temps libre en plus de vos études, de vos travaux ou d'autres engagements et souhaitez-vous contribuer au développement de vêtements haut de gamme?\n\nNous recherchons des personnes flexibles et actives pour rejoindre notre équipe de vêtements en tant que modèles d'ajustement. Dans ce rôle, vous jouerez un rôle important dans le développement et le raffinement de nos produits en participant à des accessoires de vêtements tout au long du processus de création de produits.\n\nCe que vous ferez\n\n- Participer aux séances de montage de vêtements avec nos équipes de produits - Donner des commentaires sur l'ajustement, le confort et la fonctionnalité - Tester les vêtements pendant les activités axées sur les mouvements, y compris la course de tapis roulants - Contribuer au développement et au raffinement des produits futurs - Soutenir les équipes de produits tout au long des étapes multiples du processus de conception et de développement\n\nCe que nous cherchons\n\nComme nos produits sont développés et testés en tailles d'échantillons spécifiques, il est important que les candidats correspondent étroitement à nos exigences de mesure et maintiennent des mesures qui demeurent cohérentes au fil du temps.\n\nVous devriez :\n\n- Être basé dans la région de Zurich et capable d'assister à des séances en personne - Être flexible en ce qui concerne la programmation des rendez-vous et la durée des séances - Être disponible pour assister à des séances de préparation au moins deux jours de semaine par semaine, selon les besoins - Maintenir un chiffre cohérent qui s'harmonise avec nos exigences de modèle d'ajustement - Être à l'aise de participer aux activités de test axées sur les mouvements\n\nComment faire une demande\n\nVeuillez soumettre vos mesures selon les instructions fournies dans le formulaire de demande. Utilisez une mesure par ruban et enregistrez toutes les mesures en centimètres.\n\nFormulaire de demande: https://docs.google.com/forms/d/f/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5_6LfVneGlseyA/viewform?usp=publich-editor\n\nRenseignements supplémentaires\n\nEn tant que modèle d'ajustement, vous pouvez être exposé à des produits et des développements confidentiels. Nous accordons donc une grande valeur au professionnalisme, à la discrétion et à la confiance.\n\nVeuillez noter qu'en raison des exigences spécifiques de mesure de ce rôle, seuls les candidats qui satisfont aux critères du modèle de conformité seront contactés.\n\nCe que nous offrons\n\nNous offrons un environnement conçu pour donner aux gens les outils de développement holistique – rester actifs, apprendre, explorer et innover. Notre approche distinctive combine une atmosphère solidaire et axée sur l'équipe, avec l'accès à des soins personnels pour le bien-être physique et mental, de sorte que chaque personne est dirigée par un but.\n\nNous sommes déterminés à créer un milieu de travail équitable et inclusif, où toutes les décisions liées au recrutement, à l'avancement et au maintien en poste sont exemptes de discrimination."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
+      "source": "On Running Dedicated Parser (Greenhouse)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-04T21:23:33.696Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "streetAddress": "Förrlibuckstrasse 190",
+      "postalCode": "8001",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sportswear / Calzature sportive",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-26T07:18:59-04:00",
+      "postedDate": "2026-06-26T07:18:59-04:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
+      "jobReqId": "8030127",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "_targetScope": {
+        "canton": "ZH",
+        "location": "Zürich"
+      },
+      "previousSlugs": [
+        "fit-model-flexible-part-time-opportunity-on-running-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fit-model-flexible-part-time-opportunity-on-running-ch"
+        ]
+      },
+      "firstSeenAt": "2026-07-04T11:36:27.141Z",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-03T21:23:33.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,89 +360,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-03T09:26:10.619Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "on-running-146e8951f38c",
-      "slug": "fit-model-flexible-opportunita-part-time-on-running-zurich",
-      "slugByLocale": {
-        "it": "fit-model-flexible-opportunita-part-time-on-running-zurich",
-        "en": "fit-model-flexible-part-time-opportunity-on-running-ch",
-        "de": "fit-model-flexible-teilzeit-opportunity-on-running-zurich",
-        "fr": "fit-model-flexible-temps-partiel-opportunity-on-running-zurich"
-      },
-      "company": "On Running",
-      "companyKey": "on-running",
-      "companyDomain": "on-running.com",
-      "title": "Fit Model (Flexible, Part-Time Opportunity)",
-      "titleByLocale": {
-        "it": "Modello/a di Prova (Opportunità Flessibile, Part-Time)",
-        "en": "Fit Model (Flexible, Part-Time Opportunity)",
-        "de": "Fit Model (Flexible, Teilzeitmöglichkeit)",
-        "fr": "Modèle d'Essayage (Flexible, Opportunité à Temps Partiel)"
-      },
-      "description": "Help Shape the Future of Performance Apparel\n\nDo you have spare time alongside your studies, work, or other commitments and would like to contribute to the development of premium performance apparel?\n\nWe're looking for flexible individuals with active lifestyles to join our apparel team as Fit Models. In this role, you'll play an important part in the development and refinement of our products by participating in garment fittings throughout the product creation process.\n\nAs a Fit Model, you'll work closely with our Apparel teams, helping us ensure that our products meet the highest standards of fit, comfort, and performance. You will gain exclusive insights into upcoming products and innovations before they reach the market, becoming a trusted partner in an ongoing relationship that could extend over several seasons and years.\n\nBecause On creates performance-driven running and training gear, we are looking for people who are active, fit, and comfortable testing garments during activities such as walking or running on a treadmill.\n\nIf this sounds like an exciting opportunity for you, or someone you know, we'd love to hear from you.\n\nWhat You'll Do\n\n• Participate in apparel fitting sessions with our product teams\n\n• Provide feedback on fit, comfort, and functionality\n\n• Test garments during movement-based activities, including treadmill running\n\n• Contribute to the development and refinement of future On products\n\n• Support product teams throughout multiple stages of the design and development process\n\nWhat We're Looking For\n\nAs our products are developed and tested in specific sample sizes, it's important that applicants closely match our measurement requirements and maintain measurements that remain consistent over time.\n\nYou should:\n\n• Be based in the Zurich region and able to attend fittings in person\n\n• Be flexible regarding appointment scheduling and session duration\n\n• Be available to attend fitting sessions on at least two weekdays per week, as needed\n\n• Maintain a consistent figure that aligns with our fit model requirements\n\n• Be comfortable participating in movement-based testing activities\n\nHow to Apply\n\nPlease submit your measurements according to the instructions provided in the application form. Use a tape measure and record all measurements in centimetres.\n\nApplication Form: https://docs.google.com/forms/d/e/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5_6LfVnEGlseyA/viewform?usp=publish-editor\n\nAdditional Information\n\nAs a Fit Model, you may be exposed to confidential products and developments. We therefore place great value on professionalism, discretion, and trust.\n\nPlease note that due to the specific measurement requirements of this role, only applicants who meet the fit model criteria will be contacted.\n\nWhat we offer\n\nOn is a place that is centered around growth and progress. We offer an environment designed to give people the tools to develop holistically – to stay active, to learn, explore and innovate. Our distinctive approach combines a supportive, team-oriented atmosphere, with access to personal self-care for both physical and mental well-being, so each person is led by purpose.\n\nOn is an Equal Opportunity Employer. We are committed to creating a work environment that is fair and inclusive, where all decisions related to recruitment, advancement, and retention are free of discrimination.",
-      "descriptionByLocale": {
-        "it": "Guida Forma il futuro dell'apparel di performance\n\nHai tempo libero accanto ai tuoi studi, lavoro o altri impegni e vuoi contribuire allo sviluppo di abbigliamento premium performance?\n\nStiamo cercando individui flessibili con stili di vita attivi per unirsi al nostro team di abbigliamento come modelli Fit. In questo ruolo, potrai svolgere un ruolo importante nello sviluppo e nella raffinatezza dei nostri prodotti partecipando a raccordi di abbigliamento durante tutto il processo di creazione del prodotto.\n\nCome Fit Model, lavorerai a stretto contatto con i nostri team Apparel, aiutandoci a garantire che i nostri prodotti soddisfino i più elevati standard di vestibilità, comfort e prestazioni. Potrai ottenere informazioni esclusive sui prossimi prodotti e innovazioni prima di raggiungere il mercato, diventando un partner affidabile in un rapporto continuo che potrebbe estendersi in diverse stagioni e anni.\n\nPerché? Su crea prestazioni-driven corsa e allenamento marcia, stiamo cercando persone che sono attivi, vestibilità e capi di prova confortevoli durante attività come camminare o correre su un tapis roulant.\n\nSe questo sembra un'opportunità emozionante per te, o qualcuno che conosci, ci piacerebbe sentire da te.\n\nCosa farai\n\n• Partecipa a sessioni di montaggio per abbigliamento con i nostri team di prodotti\n\n• Fornisci feedback su misura, comfort e funzionalità\n\n• Test di indumenti durante le attività di movimento-based, tra cui corsa tapis roulant\n\n• Contribuire allo sviluppo e alla raffinatezza del futuro\n\n• Supporta i team di prodotti in più fasi del processo di progettazione e sviluppo\n\nCosa stiamo cercando\n\nPoiché i nostri prodotti sono sviluppati e testati in specifiche dimensioni del campione, è importante che i candidati corrispondano strettamente ai nostri requisiti di misura e mantengano misurazioni che rimangono coerenti nel tempo.\n\nDovresti:\n\n• Con sede nella regione di Zurigo e in grado di frequentare gli accessori di persona\n\n• Sii flessibile per quanto riguarda la pianificazione degli appuntamenti e la durata della sessione\n\n• Essere a disposizione per partecipare a sessioni di montaggio su almeno due giorni settimanali a settimana, secondo le necessità\n\n• Mantenere una figura coerente che si allinea con i nostri requisiti di modello fit\n\n• Sii comodo partecipando alle attività di test basate sui movimenti\n\nCome Applicare\n\nSi prega di inviare le misure in base alle istruzioni fornite nel modulo di richiesta. Utilizzare una misura del nastro e registrare tutte le misure in centimetri.\n\nModulo di domanda: https://docs.google.com/forms/d/e/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5 6LfVnEGlseyA/viewform?usp=publish-editor\n\nInformazioni aggiuntive\n\nCome modello Fit, potresti essere esposto a prodotti e sviluppi riservati. Si pone quindi grande valore sulla professionalità, la discrezione e la fiducia.\n\nSi prega di notare che a causa dei requisiti di misura specifici di questo ruolo, solo i candidati che soddisfano i criteri del modello di misura saranno contattati.\n\nCosa offriamo\n\nSu è un luogo che si concentra intorno alla crescita e al progresso. Offriamo un ambiente progettato per dare alle persone gli strumenti per sviluppare olistico - per rimanere attivo, imparare, esplorare e innovare. Il nostro approccio distintivo combina un'atmosfera solida e orientata al team, con l'accesso all'autocura personale sia per il benessere fisico che mentale, quindi ogni persona è guidata dallo scopo.\n\nSu è una parità di opportunità datori di lavoro. Ci impegniamo a creare un ambiente di lavoro equo e inclusivo, dove tutte le decisioni relative al reclutamento, all'avanzamento e alla conservazione sono libere di discriminazione.",
-        "en": "Help Shape the Future of Performance Apparel\n\nDo you have spare time alongside your studies, work, or other commitments and would like to contribute to the development of premium performance apparel?\n\nWe're looking for flexible individuals with active lifestyles to join our apparel team as Fit Models. In this role, you'll play an important part in the development and refinement of our products by participating in garment fittings throughout the product creation process.\n\nAs a Fit Model, you'll work closely with our Apparel teams, helping us ensure that our products meet the highest standards of fit, comfort, and performance. You will gain exclusive insights into upcoming products and innovations before they reach the market, becoming a trusted partner in an ongoing relationship that could extend over several seasons and years.\n\nBecause On creates performance-driven running and training gear, we are looking for people who are active, fit, and comfortable testing garments during activities such as walking or running on a treadmill.\n\nIf this sounds like an exciting opportunity for you, or someone you know, we'd love to hear from you.\n\nWhat You'll Do\n\n• Participate in apparel fitting sessions with our product teams\n\n• Provide feedback on fit, comfort, and functionality\n\n• Test garments during movement-based activities, including treadmill running\n\n• Contribute to the development and refinement of future On products\n\n• Support product teams throughout multiple stages of the design and development process\n\nWhat We're Looking For\n\nAs our products are developed and tested in specific sample sizes, it's important that applicants closely match our measurement requirements and maintain measurements that remain consistent over time.\n\nYou should:\n\n• Be based in the Zurich region and able to attend fittings in person\n\n• Be flexible regarding appointment scheduling and session duration\n\n• Be available to attend fitting sessions on at least two weekdays per week, as needed\n\n• Maintain a consistent figure that aligns with our fit model requirements\n\n• Be comfortable participating in movement-based testing activities\n\nHow to Apply\n\nPlease submit your measurements according to the instructions provided in the application form. Use a tape measure and record all measurements in centimetres.\n\nApplication Form: https://docs.google.com/forms/d/e/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5_6LfVnEGlseyA/viewform?usp=publish-editor\n\nAdditional Information\n\nAs a Fit Model, you may be exposed to confidential products and developments. We therefore place great value on professionalism, discretion, and trust.\n\nPlease note that due to the specific measurement requirements of this role, only applicants who meet the fit model criteria will be contacted.\n\nWhat we offer\n\nOn is a place that is centered around growth and progress. We offer an environment designed to give people the tools to develop holistically – to stay active, to learn, explore and innovate. Our distinctive approach combines a supportive, team-oriented atmosphere, with access to personal self-care for both physical and mental well-being, so each person is led by purpose.\n\nOn is an Equal Opportunity Employer. We are committed to creating a work environment that is fair and inclusive, where all decisions related to recruitment, advancement, and retention are free of discrimination.",
-        "de": "Helfen Sie, die Zukunft der Performance-Bekleidung zu gestalten\n\nHaben Sie neben Ihrem Studium, Ihrer Arbeit oder anderen Verpflichtungen Freizeit und möchten zur Entwicklung von Premium-Leistungsbekleidung beitragen?\n\nWir suchen flexible Personen mit aktivem Lebensstil, die sich unserem Bekleidungsteam als Fit Models anschließen. In dieser Rolle spielen Sie eine wichtige Rolle bei der Entwicklung und Verfeinerung unserer Produkte, indem Sie während des gesamten Produkterstellungsprozesses an Bekleidungsstücken teilnehmen.\n\nAls Fit Model arbeiten Sie eng mit unseren Bekleidungsteams zusammen und helfen uns sicherzustellen, dass unsere Produkte die höchsten Standards in Bezug auf Passform, Komfort und Leistung erfüllen. Sie erhalten exklusive Einblicke in kommende Produkte und Innovationen, bevor sie den Markt erreichen, und werden ein vertrauenswürdiger Partner in einer laufenden Beziehung, die sich über mehrere Jahreszeiten und Jahre erstrecken kann.\n\nWeil Auf schafft leistungsorientierte Lauf- und Trainingsausrüstung, suchen wir Menschen, die aktiv sind, fit und bequem Testkleidung während Aktivitäten wie Laufen oder Laufen auf einem Laufband.\n\nWenn das nach einer aufregenden Gelegenheit für Sie oder jemanden klingt, den Sie kennen, würden wir gerne von Ihnen hören.\n\nWas du tun wirst\n\n• Nehmen Sie an Bekleidungssitzungen mit unseren Produktteams teil\n\n• Feedback zu Passform, Komfort und Funktionalität geben\n\n• Testkleidung bei bewegungsbasierten Aktivitäten, einschließlich Laufbandlauf\n\n• Beitrag zur Entwicklung und Verfeinerung zukünftiger On-Produkte\n\n• Unterstützung von Produktteams in mehreren Phasen des Design- und Entwicklungsprozesses\n\nWas wir suchen\n\nDa unsere Produkte in bestimmten Probengrößen entwickelt und getestet werden, ist es wichtig, dass die Bewerber unsere Messanforderungen genau erfüllen und Messungen beibehalten, die im Laufe der Zeit konsistent bleiben.\n\nSie sollten:\n\n• In der Region Zürich ansässig sein und persönlich an der Ausstattung teilnehmen können\n\n• Seien Sie flexibel bezüglich Terminplanung und Sitzungsdauer\n\n• An mindestens zwei Wochentagen pro Woche bei Bedarf für die Teilnahme an den passenden Sitzungen zur Verfügung stehen\n\n• Behalten Sie eine konsistente Zahl, die mit unseren Fit-Modell-Anforderungen übereinstimmt\n\n• Beteiligen Sie sich an bewegungsbasierten Testaktivitäten\n\nWie man anwendet\n\nBitte reichen Sie Ihre Messungen gemäß den Anweisungen im Antragsformular ein. Verwenden Sie ein Maßband und notieren Sie alle Messungen in Zentimetern.\n\nAntragsformular: https://docs.google.com/forms/d/e/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5 6LfVnEGlseyA/viewform?usp=publish-editor\n\nZusätzliche Informationen\n\nAls Fit Model können Sie vertraulichen Produkten und Entwicklungen ausgesetzt sein. Daher legen wir großen Wert auf Professionalität, Diskretion und Vertrauen.\n\nBitte beachten Sie, dass aufgrund der spezifischen Messanforderungen dieser Rolle nur Bewerber kontaktiert werden, die die Kriterien des passenden Modells erfüllen.\n\nWas wir anbieten\n\nOn ist ein Ort, der sich um Wachstum und Fortschritt dreht. Wir bieten eine Umgebung, die den Menschen die Werkzeuge gibt, sich ganzheitlich zu entwickeln - aktiv zu bleiben, zu lernen, zu erforschen und zu innovieren. Unser unverwechselbarer Ansatz verbindet eine unterstützende, teamorientierte Atmosphäre mit dem Zugang zu persönlicher Selbstfürsorge für körperliches und geistiges Wohlbefinden, so dass jede Person von ihrem Zweck geleitet wird.\n\nOn ist ein Equal Opportunity Arbeitgeber. Wir sind bestrebt, ein faires und integratives Arbeitsumfeld zu schaffen, in dem alle Entscheidungen in Bezug auf Rekrutierung, Förderung und Bindung frei von Diskriminierung sind.",
-        "fr": "Aide à façonner l'avenir de l'Apparel de performance\n\nAvez-vous du temps libre en plus de vos études, de vos travaux ou d'autres engagements et souhaitez-vous contribuer au développement de vêtements haut de gamme?\n\nNous recherchons des personnes flexibles et actives pour rejoindre notre équipe de vêtements en tant que modèles d'ajustement. Dans ce rôle, vous jouerez un rôle important dans le développement et le raffinement de nos produits en participant à des accessoires de vêtements tout au long du processus de création de produits.\n\nCe que vous ferez\n\n- Participer aux séances de montage de vêtements avec nos équipes de produits - Donner des commentaires sur l'ajustement, le confort et la fonctionnalité - Tester les vêtements pendant les activités axées sur les mouvements, y compris la course de tapis roulants - Contribuer au développement et au raffinement des produits futurs - Soutenir les équipes de produits tout au long des étapes multiples du processus de conception et de développement\n\nCe que nous cherchons\n\nComme nos produits sont développés et testés en tailles d'échantillons spécifiques, il est important que les candidats correspondent étroitement à nos exigences de mesure et maintiennent des mesures qui demeurent cohérentes au fil du temps.\n\nVous devriez :\n\n- Être basé dans la région de Zurich et capable d'assister à des séances en personne - Être flexible en ce qui concerne la programmation des rendez-vous et la durée des séances - Être disponible pour assister à des séances de préparation au moins deux jours de semaine par semaine, selon les besoins - Maintenir un chiffre cohérent qui s'harmonise avec nos exigences de modèle d'ajustement - Être à l'aise de participer aux activités de test axées sur les mouvements\n\nComment faire une demande\n\nVeuillez soumettre vos mesures selon les instructions fournies dans le formulaire de demande. Utilisez une mesure par ruban et enregistrez toutes les mesures en centimètres.\n\nFormulaire de demande: https://docs.google.com/forms/d/f/1FAIpQLSfYxhY8kQxlua6qW0MCpxhyG2eNTbRwW9Ut5_6LfVneGlseyA/viewform?usp=publich-editor\n\nRenseignements supplémentaires\n\nEn tant que modèle d'ajustement, vous pouvez être exposé à des produits et des développements confidentiels. Nous accordons donc une grande valeur au professionnalisme, à la discrétion et à la confiance.\n\nVeuillez noter qu'en raison des exigences spécifiques de mesure de ce rôle, seuls les candidats qui satisfont aux critères du modèle de conformité seront contactés.\n\nCe que nous offrons\n\nNous offrons un environnement conçu pour donner aux gens les outils de développement holistique – rester actifs, apprendre, explorer et innover. Notre approche distinctive combine une atmosphère solidaire et axée sur l'équipe, avec l'accès à des soins personnels pour le bien-être physique et mental, de sorte que chaque personne est dirigée par un but.\n\nNous sommes déterminés à créer un milieu de travail équitable et inclusif, où toutes les décisions liées au recrutement, à l'avancement et au maintien en poste sont exemptes de discrimination."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
-      "source": "On Running Dedicated Parser (Greenhouse)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:26:10.608Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "streetAddress": "Förrlibuckstrasse 190",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sportswear / Calzature sportive",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-06-26T07:18:59-04:00",
-      "postedDate": "2026-06-26T07:18:59-04:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
-      "jobReqId": "8030127",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "_targetScope": {
-        "canton": "ZH",
-        "location": "Zürich"
-      },
-      "previousSlugs": [
-        "fit-model-flexible-part-time-opportunity-on-running-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fit-model-flexible-part-time-opportunity-on-running-ch"
-        ]
-      },
-      "firstSeenAt": "2026-07-04T11:36:27.141Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:26:10.608Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1
     }
   ]
 }

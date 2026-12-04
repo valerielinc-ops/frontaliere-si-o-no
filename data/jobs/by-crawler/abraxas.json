@@ -1,7 +1,7 @@
 {
   "crawlerKey": "abraxas",
-  "assembledAt": "2026-12-04T09:28:39.223Z",
-  "runId": "47304669821",
+  "assembledAt": "2026-12-04T21:25:26.302Z",
+  "runId": "47426644078",
   "jobs": [
     {
       "id": "abraxas-380f5b7db339",
@@ -34,7 +34,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/solution-architektin-80-100-7665",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:33.652Z",
+      "crawledAt": "2026-12-04T21:24:37.479Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:28:33.652Z",
+      "validThrough": "2027-01-27T21:24:37.479Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-solution-architektin-80-100-mit-schwerpunkt-pre-sales-5436",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:33.144Z",
+      "crawledAt": "2026-12-04T21:24:37.034Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -192,7 +192,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:28:33.144Z",
+      "validThrough": "2027-01-03T21:24:37.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +226,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-architektin-im-steuerbereich-80-100-7657",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:32.637Z",
+      "crawledAt": "2026-12-04T21:24:36.581Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -293,7 +293,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:28:32.637Z",
+      "validThrough": "2027-01-03T21:24:36.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -327,7 +327,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/servicenow-ki-solutions-engineer-80-100-4299",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:32.129Z",
+      "crawledAt": "2026-12-04T21:24:36.138Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -403,7 +403,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:28:32.129Z",
+      "validThrough": "2027-02-03T21:24:36.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -437,7 +437,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-software-engineer-80-100-7807",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:31.620Z",
+      "crawledAt": "2026-12-04T21:24:35.697Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -506,7 +506,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:28:31.620Z",
+      "validThrough": "2027-01-25T21:24:35.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -540,7 +540,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-servicenow-ki-engineer-80-100-3295",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:31.107Z",
+      "crawledAt": "2026-12-04T21:24:35.258Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -609,7 +609,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:28:31.107Z",
+      "validThrough": "2027-02-03T21:24:35.258Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,7 +643,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-projektleitung-im-bereich-steuerloesungen-80-100-5979",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:30.598Z",
+      "crawledAt": "2026-12-04T21:24:34.809Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -710,8 +710,92 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:28:30.598Z",
+      "validThrough": "2027-01-03T21:24:34.809Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "abraxas-3a26950585c3",
+      "slug": "collaboratore-trice-druck-e-versandservice-30-abraxas-informatik-ag-st-gallen",
+      "slugByLocale": {
+        "de": "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen",
+        "it": "collaboratore-trice-druck-e-versandservice-30-abraxas-informatik-ag-st-gallen",
+        "en": "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen",
+        "fr": "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen"
+      },
+      "company": "Abraxas Informatik AG",
+      "companyKey": "abraxas",
+      "companyDomain": "abraxas.ch",
+      "title": "Mitarbeiter:in Druck- und Versandservice 30 %",
+      "titleByLocale": {
+        "de": "Mitarbeiter:in Druck- und Versandservice 30 %",
+        "it": "Collaboratore/trice Druck- e Versandservice 30 %",
+        "en": "Associate Druck- und Versandservice 30 %",
+        "fr": "Collaborateur/trice Druck- und Versandservice 30 %"
+      },
+      "description": "Gemeinsam für einen reibungslosen Ablauf – werde Teil unseres Output Management Teams! In unserem kleinen, eingespielten und kollegialen Team sorgen wir dafür, dass unsere Druck- und Kuvertieranlagen zuverlässig, stabil und leistungsstark laufen.\nZur Verstärkung suchen wir in St. Gallen Winkeln per Januar 2027 oder nach Vereinbarung eine teamorientierte Persönlichkeit, die Freude an Technik und Zusammenarbeit mitbringt.\nDas Jahrespensum von ca. 30% ist fest planbar und teilt sich wie folgt auf:\n• Januar & Februar: Voller Einsatz (100% Präsenz in diesen beiden Monaten).\n• März bis Dezember: Gezielte Einsatztage, die sich strikt nach den Terminen der eidgenössischen Urnenabstimmungen richten.\nDeine Rolle\n• Output-Verarbeitung & Jobtrennung: Fachgerechtes Schneiden der gedruckten Jobs oder Rollen auf das richtige Format mithilfe eines automatischen Jobtrennmaschine\n• Kuvertierung & Versandvorbereitung: Postkonforme Verarbeitung und Verpackung der Dokumente, je nach Auftrag und Menge entweder als Kuvert oder als Paket\n• Logistik für Gemeinden/Kunden: Sortieren der fertig verpackten Sendungen für Gemeinden und Kunden sowie die entsprechende Weiterverarbeitung für den optimalen Versandweg (Kuvert oder Paket)\n• Spezialverarbeitung (Wahlen & Abstimmungen): Zuverlässige Bearbeitung von Rückschüben sowie Koordination und Durchführung von Reprints (Nachdrucken) bei Abstimmungs- und Wahlunterlagen\n• Falzen & Handverpacken: Bedienen einer einfachen Bürofalzmaschine zur Dokumentenverarbeitung sowie gelegentliches Handverpacken von Spezialsendungen\n• Verrechnung & Administration: Erfassung und Vorbereitung der erbrachten Leistungen für die interne oder externe Verrechnung\n• Waren-Handling: Zuverlässige Kontrolle und Abwicklung des täglichen Warenein- und -ausgangs im Bereich Output Management\nDein Profil\n• Du kannst die fixierten Einsatzzeiten (Januar/Februar vollzeitnah, danach flexibel an den Abstimmungsterminen) ideal mit deinem Alltag oder einer anderen Beschäftigung vereinbaren\n• Berufserfahrung: Erste Erfahrung im Bereich Logistik, Postverarbeitung oder in einem produktionsnahen Umfeld von Vorteil – Quereinsteiger sind herzlich willkommen\n• Technische Affinität: Technisches Grundverständnis für die Bedienung von PC-Systemen (für Reprints/Verrechnung) und einfachen Büro-Hilfsgeräten (Jobtrenner, Bürofalzmaschine)\n• Arbeitsweise: Hohe Zuverlässigkeit, Genauigkeit und Pflichtbewusstsein, insbesondere bei der Verarbeitung von vertraulichen Dokumenten (wie Wahl- und Abstimmungsunterlagen)\n• Körperliche Belastbarkeit: Bereitschaft für körperlich aktive Tätigkeiten (Sortieren, Verpacken, Handling von Warenein- und -ausgang)\n• Sprachkenntnisse: Sehr gute Deutschkenntnisse in Wort und Schrift (C1-Niveau) für administrative Aufgaben und die Verrechnung\nDeine Benefits\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
+      "descriptionByLocale": {
+        "de": "Gemeinsam für einen reibungslosen Ablauf – werde Teil unseres Output Management Teams! In unserem kleinen, eingespielten und kollegialen Team sorgen wir dafür, dass unsere Druck- und Kuvertieranlagen zuverlässig, stabil und leistungsstark laufen.\nZur Verstärkung suchen wir in St. Gallen Winkeln per Januar 2027 oder nach Vereinbarung eine teamorientierte Persönlichkeit, die Freude an Technik und Zusammenarbeit mitbringt.\nDas Jahrespensum von ca. 30% ist fest planbar und teilt sich wie folgt auf:\n• Januar & Februar: Voller Einsatz (100% Präsenz in diesen beiden Monaten).\n• März bis Dezember: Gezielte Einsatztage, die sich strikt nach den Terminen der eidgenössischen Urnenabstimmungen richten.\nDeine Rolle\n• Output-Verarbeitung & Jobtrennung: Fachgerechtes Schneiden der gedruckten Jobs oder Rollen auf das richtige Format mithilfe eines automatischen Jobtrennmaschine\n• Kuvertierung & Versandvorbereitung: Postkonforme Verarbeitung und Verpackung der Dokumente, je nach Auftrag und Menge entweder als Kuvert oder als Paket\n• Logistik für Gemeinden/Kunden: Sortieren der fertig verpackten Sendungen für Gemeinden und Kunden sowie die entsprechende Weiterverarbeitung für den optimalen Versandweg (Kuvert oder Paket)\n• Spezialverarbeitung (Wahlen & Abstimmungen): Zuverlässige Bearbeitung von Rückschüben sowie Koordination und Durchführung von Reprints (Nachdrucken) bei Abstimmungs- und Wahlunterlagen\n• Falzen & Handverpacken: Bedienen einer einfachen Bürofalzmaschine zur Dokumentenverarbeitung sowie gelegentliches Handverpacken von Spezialsendungen\n• Verrechnung & Administration: Erfassung und Vorbereitung der erbrachten Leistungen für die interne oder externe Verrechnung\n• Waren-Handling: Zuverlässige Kontrolle und Abwicklung des täglichen Warenein- und -ausgangs im Bereich Output Management\nDein Profil\n• Du kannst die fixierten Einsatzzeiten (Januar/Februar vollzeitnah, danach flexibel an den Abstimmungsterminen) ideal mit deinem Alltag oder einer anderen Beschäftigung vereinbaren\n• Berufserfahrung: Erste Erfahrung im Bereich Logistik, Postverarbeitung oder in einem produktionsnahen Umfeld von Vorteil – Quereinsteiger sind herzlich willkommen\n• Technische Affinität: Technisches Grundverständnis für die Bedienung von PC-Systemen (für Reprints/Verrechnung) und einfachen Büro-Hilfsgeräten (Jobtrenner, Bürofalzmaschine)\n• Arbeitsweise: Hohe Zuverlässigkeit, Genauigkeit und Pflichtbewusstsein, insbesondere bei der Verarbeitung von vertraulichen Dokumenten (wie Wahl- und Abstimmungsunterlagen)\n• Körperliche Belastbarkeit: Bereitschaft für körperlich aktive Tätigkeiten (Sortieren, Verpacken, Handling von Warenein- und -ausgang)\n• Sprachkenntnisse: Sehr gute Deutschkenntnisse in Wort und Schrift (C1-Niveau) für administrative Aufgaben und die Verrechnung\nDeine Benefits\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
+        "it": "Gemeinsam für einen reibungslosen Ablauf – werde Teil unseres Output Management Teams! In unserem kleinen, eingespielten und kollegialen Team sorgen wir dafür, dass unsere Druck- und Kuvertieranlagen zuverlässig, stabil und leistungsstark laufen.\nZur Verstärkung suchen wir in St. Gallen Winkeln per Januar 2027 oder nach Vereinbarung eine teamorientierte Persönlichkeit, die Freude an Technik und Zusammenarbeit mitbringt.\nDas Jahrespensum von ca. 30% ist fest planbar und teilt sich wie folgt auf:\n• Januar & Februar: Voller Einsatz (100% Präsenz in diesen beiden Monaten).\n• März bis Dezember: Gezielte Einsatztage, die sich strikt nach den Terminen der eidgenössischen Urnenabstimmungen richten.\nDeine Rolle\n• Output-Verarbeitung & Jobtrennung: Fachgerechtes Schneiden der gedruckten Jobs oder Rollen auf das richtige Format mithilfe eines automatischen Jobtrennmaschine\n• Kuvertierung & Versandvorbereitung: Postkonforme Verarbeitung und Verpackung der Dokumente, je nach Auftrag und Menge entweder als Kuvert oder als Paket\n• Logistik für Gemeinden/Kunden: Sortieren der fertig verpackten Sendungen für Gemeinden und Kunden sowie die entsprechende Weiterverarbeitung für den optimalen Versandweg (Kuvert oder Paket)\n• Spezialverarbeitung (Wahlen & Abstimmungen): Zuverlässige Bearbeitung von Rückschüben sowie Koordination und Durchführung von Reprints (Nachdrucken) bei Abstimmungs- und Wahlunterlagen\n• Falzen & Handverpacken: Bedienen einer einfachen Bürofalzmaschine zur Dokumentenverarbeitung sowie gelegentliches Handverpacken von Spezialsendungen\n• Verrechnung & Administration: Erfassung und Vorbereitung der erbrachten Leistungen für die interne oder externe Verrechnung\n• Waren-Handling: Zuverlässige Kontrolle und Abwicklung des täglichen Warenein- und -ausgangs im Bereich Output Management\nDein Profil\n• Du kannst die fixierten Einsatzzeiten (Januar/Februar vollzeitnah, danach flexibel an den Abstimmungsterminen) ideal mit deinem Alltag oder einer anderen Beschäftigung vereinbaren\n• Berufserfahrung: Erste Erfahrung im Bereich Logistik, Postverarbeitung oder in einem produktionsnahen Umfeld von Vorteil – Quereinsteiger sind herzlich willkommen\n• Technische Affinität: Technisches Grundverständnis für die Bedienung von PC-Systemen (für Reprints/Verrechnung) und einfachen Büro-Hilfsgeräten (Jobtrenner, Bürofalzmaschine)\n• Arbeitsweise: Hohe Zuverlässigkeit, Genauigkeit und Pflichtbewusstsein, insbesondere bei der Verarbeitung von vertraulichen Dokumenten (wie Wahl- und Abstimmungsunterlagen)\n• Körperliche Belastbarkeit: Bereitschaft für körperlich aktive Tätigkeiten (Sortieren, Verpacken, Handling von Warenein- und -ausgang)\n• Sprachkenntnisse: Sehr gute Deutschkenntnisse in Wort und Schrift (C1-Niveau) für administrative Aufgaben und die Verrechnung\nDeine Benefits\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
+        "en": "Gemeinsam für einen reibungslosen Ablauf – werde Teil unseres Output Management Teams! In unserem kleinen, eingespielten und kollegialen Team sorgen wir dafür, dass unsere Druck- und Kuvertieranlagen zuverlässig, stabil und leistungsstark laufen.\nZur Verstärkung suchen wir in St. Gallen Winkeln per Januar 2027 oder nach Vereinbarung eine teamorientierte Persönlichkeit, die Freude an Technik und Zusammenarbeit mitbringt.\nDas Jahrespensum von ca. 30% ist fest planbar und teilt sich wie folgt auf:\n• Januar & Februar: Voller Einsatz (100% Präsenz in diesen beiden Monaten).\n• März bis Dezember: Gezielte Einsatztage, die sich strikt nach den Terminen der eidgenössischen Urnenabstimmungen richten.\nDeine Rolle\n• Output-Verarbeitung & Jobtrennung: Fachgerechtes Schneiden der gedruckten Jobs oder Rollen auf das richtige Format mithilfe eines automatischen Jobtrennmaschine\n• Kuvertierung & Versandvorbereitung: Postkonforme Verarbeitung und Verpackung der Dokumente, je nach Auftrag und Menge entweder als Kuvert oder als Paket\n• Logistik für Gemeinden/Kunden: Sortieren der fertig verpackten Sendungen für Gemeinden und Kunden sowie die entsprechende Weiterverarbeitung für den optimalen Versandweg (Kuvert oder Paket)\n• Spezialverarbeitung (Wahlen & Abstimmungen): Zuverlässige Bearbeitung von Rückschüben sowie Koordination und Durchführung von Reprints (Nachdrucken) bei Abstimmungs- und Wahlunterlagen\n• Falzen & Handverpacken: Bedienen einer einfachen Bürofalzmaschine zur Dokumentenverarbeitung sowie gelegentliches Handverpacken von Spezialsendungen\n• Verrechnung & Administration: Erfassung und Vorbereitung der erbrachten Leistungen für die interne oder externe Verrechnung\n• Waren-Handling: Zuverlässige Kontrolle und Abwicklung des täglichen Warenein- und -ausgangs im Bereich Output Management\nDein Profil\n• Du kannst die fixierten Einsatzzeiten (Januar/Februar vollzeitnah, danach flexibel an den Abstimmungsterminen) ideal mit deinem Alltag oder einer anderen Beschäftigung vereinbaren\n• Berufserfahrung: Erste Erfahrung im Bereich Logistik, Postverarbeitung oder in einem produktionsnahen Umfeld von Vorteil – Quereinsteiger sind herzlich willkommen\n• Technische Affinität: Technisches Grundverständnis für die Bedienung von PC-Systemen (für Reprints/Verrechnung) und einfachen Büro-Hilfsgeräten (Jobtrenner, Bürofalzmaschine)\n• Arbeitsweise: Hohe Zuverlässigkeit, Genauigkeit und Pflichtbewusstsein, insbesondere bei der Verarbeitung von vertraulichen Dokumenten (wie Wahl- und Abstimmungsunterlagen)\n• Körperliche Belastbarkeit: Bereitschaft für körperlich aktive Tätigkeiten (Sortieren, Verpacken, Handling von Warenein- und -ausgang)\n• Sprachkenntnisse: Sehr gute Deutschkenntnisse in Wort und Schrift (C1-Niveau) für administrative Aufgaben und die Verrechnung\nDeine Benefits\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
+        "fr": "Gemeinsam für einen reibungslosen Ablauf – werde Teil unseres Output Management Teams! In unserem kleinen, eingespielten und kollegialen Team sorgen wir dafür, dass unsere Druck- und Kuvertieranlagen zuverlässig, stabil und leistungsstark laufen.\nZur Verstärkung suchen wir in St. Gallen Winkeln per Januar 2027 oder nach Vereinbarung eine teamorientierte Persönlichkeit, die Freude an Technik und Zusammenarbeit mitbringt.\nDas Jahrespensum von ca. 30% ist fest planbar und teilt sich wie folgt auf:\n• Januar & Februar: Voller Einsatz (100% Präsenz in diesen beiden Monaten).\n• März bis Dezember: Gezielte Einsatztage, die sich strikt nach den Terminen der eidgenössischen Urnenabstimmungen richten.\nDeine Rolle\n• Output-Verarbeitung & Jobtrennung: Fachgerechtes Schneiden der gedruckten Jobs oder Rollen auf das richtige Format mithilfe eines automatischen Jobtrennmaschine\n• Kuvertierung & Versandvorbereitung: Postkonforme Verarbeitung und Verpackung der Dokumente, je nach Auftrag und Menge entweder als Kuvert oder als Paket\n• Logistik für Gemeinden/Kunden: Sortieren der fertig verpackten Sendungen für Gemeinden und Kunden sowie die entsprechende Weiterverarbeitung für den optimalen Versandweg (Kuvert oder Paket)\n• Spezialverarbeitung (Wahlen & Abstimmungen): Zuverlässige Bearbeitung von Rückschüben sowie Koordination und Durchführung von Reprints (Nachdrucken) bei Abstimmungs- und Wahlunterlagen\n• Falzen & Handverpacken: Bedienen einer einfachen Bürofalzmaschine zur Dokumentenverarbeitung sowie gelegentliches Handverpacken von Spezialsendungen\n• Verrechnung & Administration: Erfassung und Vorbereitung der erbrachten Leistungen für die interne oder externe Verrechnung\n• Waren-Handling: Zuverlässige Kontrolle und Abwicklung des täglichen Warenein- und -ausgangs im Bereich Output Management\nDein Profil\n• Du kannst die fixierten Einsatzzeiten (Januar/Februar vollzeitnah, danach flexibel an den Abstimmungsterminen) ideal mit deinem Alltag oder einer anderen Beschäftigung vereinbaren\n• Berufserfahrung: Erste Erfahrung im Bereich Logistik, Postverarbeitung oder in einem produktionsnahen Umfeld von Vorteil – Quereinsteiger sind herzlich willkommen\n• Technische Affinität: Technisches Grundverständnis für die Bedienung von PC-Systemen (für Reprints/Verrechnung) und einfachen Büro-Hilfsgeräten (Jobtrenner, Bürofalzmaschine)\n• Arbeitsweise: Hohe Zuverlässigkeit, Genauigkeit und Pflichtbewusstsein, insbesondere bei der Verarbeitung von vertraulichen Dokumenten (wie Wahl- und Abstimmungsunterlagen)\n• Körperliche Belastbarkeit: Bereitschaft für körperlich aktive Tätigkeiten (Sortieren, Verpacken, Handling von Warenein- und -ausgang)\n• Sprachkenntnisse: Sehr gute Deutschkenntnisse in Wort und Schrift (C1-Niveau) für administrative Aufgaben und die Verrechnung\nDeine Benefits\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken."
+      },
+      "location": "St. Gallen",
+      "canton": "SG",
+      "url": "https://www.abraxas.ch/de/karriere/offene-stellen/mitarbeiterin-druck-und-versandservice-30-8423",
+      "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T21:24:34.366Z",
+      "needsRetranslation": true,
+      "addressLocality": "St. Gallen",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9000",
+      "streetAddress": "St. Leonhard-Strasse 80",
+      "category": "IT / Project management",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / Informatica per la pubblica amministrazione",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://apply.refline.ch/215876/2572/index.html?lang=de&cid=1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "externalId": "215876-2572",
+      "pensumMin": 30,
+      "pensumMax": 30,
+      "pensum": "30%",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen"
+      ],
+      "salaryMin": 18000,
+      "salaryMax": 30600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 18000,
+          "maxValue": 30600,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-04T21:24:34.366Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T21:24:34.366Z"
     },
     {
       "id": "abraxas-bc79295dbc63",
@@ -744,7 +828,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/leiterin-solution-architektur-fokus-pre-sales-80-100-8982",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:30.076Z",
+      "crawledAt": "2026-12-04T21:24:33.911Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -797,7 +881,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:28:30.076Z",
+      "validThrough": "2027-03-02T21:24:33.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -831,7 +915,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/it-operation-engineer-kmu-kunden-80-100-5463",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:29.556Z",
+      "crawledAt": "2026-12-04T21:24:33.462Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -879,7 +963,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-13T09:28:29.556Z",
+      "validThrough": "2027-01-13T21:24:33.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -913,7 +997,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/ict-system-engineer-mit-wafidp-erfahrung-80-100-7111",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:29.049Z",
+      "crawledAt": "2026-12-04T21:24:33.012Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -961,7 +1045,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:28:29.049Z",
+      "validThrough": "2027-03-02T21:24:33.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -995,7 +1079,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/business-analystin-80-100-6702",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:28.539Z",
+      "crawledAt": "2026-12-04T21:24:32.560Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1046,7 +1130,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:28:28.539Z",
+      "validThrough": "2027-01-03T21:24:32.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1080,7 +1164,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/berater-abacus-hrlohnzeiterfassung-80-100-5137",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:27.523Z",
+      "crawledAt": "2026-12-04T21:24:31.662Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1134,7 +1218,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T09:28:27.523Z",
+      "validThrough": "2027-02-21T21:24:31.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1168,7 +1252,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikationsmanagerin-80-100-mit-steuererfahrung-7341",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:26.844Z",
+      "crawledAt": "2026-12-04T21:24:31.216Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1226,33 +1310,33 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T09:28:26.844Z",
+      "validThrough": "2027-02-25T21:24:31.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-31dd6d1d011f",
-      "slug": "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen",
+      "slug": "responsabile-delle-applicazioni-con-esperienza-in-ambito-finanziario-80-100-abraxas-informatik-ag-st-gallen",
       "slugByLocale": {
+        "it": "responsabile-delle-applicazioni-con-esperienza-in-ambito-finanziario-80-100-abraxas-informatik-ag-st-gallen",
+        "en": "application-manager-with-financial-experience-80-100-abraxas-informatik-ag-st-gallen",
         "de": "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen",
-        "it": "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen",
-        "en": "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen",
-        "fr": "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
+        "fr": "gestionnaire-d-applications-avec-experience-en-finance-80-100-abraxas-informatik-ag-st-gallen"
       },
       "company": "Abraxas Informatik AG",
       "companyKey": "abraxas",
       "companyDomain": "abraxas.ch",
       "title": "Applikations-Manager:in mit Finanzerfahrung 80–100 %",
       "titleByLocale": {
-        "de": "Applikations-Manager:in mit Finanzerfahrung 80–100 %",
         "it": "Responsabile delle applicazioni con esperienza in ambito finanziario 80–100 %",
         "en": "Application Manager with financial experience 80–100 %",
+        "de": "Applikations-Manager:in mit Finanzerfahrung 80–100 %",
         "fr": "Gestionnaire d’applications avec expérience en finance 80–100 %"
       },
       "description": "Verbinde deine Erfahrung im Finanzwesen mit deiner Begeisterung für Business Software und gestalte mit uns die Weiterentwicklung unserer Finanz-Applikationen. In unserem sechsköpfigen, hoch motivierten und bestens eingespielten Team übernimmst du Verantwortung für Finanzmodule und entwickelst gemeinsam mit unseren Kunden nachhaltige Lösungen.\nDeine Rolle\n• Als zentrale Anlaufstelle für Fragen zu unseren Finanz-Applikationen betreust du unsere Kunden, klärst Anliegen und findest nachhaltige Lösungen\n• Die Bedürfnisse unserer Kunden verstehst du und analysierst, dokumentierst und priorisierst ihre Anforderungen\n• Als Modulverantwortliche:r betreust du mehrere Finanzmodule und vertrittst diese in den regelmässig stattfindenden Gremien\n• Mit der Erstellung und Pflege verständlicher Betriebs- und Benutzerdokumentationen sicherst du Wissen\n• Zwischen internen IT-Stellen und externen Applikationsnutzenden koordinierst du Aufgaben und die Zusammenarbeit\n• Für einen reibungslosen Applikationsbetrieb steuerst du wiederkehrende Abläufe\n• Durch deine aktive Mitarbeit in Testphasen trägst du massgeblich zur Qualität und Weiterentwicklung der Applikationen bei\nDein Profil\n• Du bringst eine abgeschlossene kaufmännische oder technische Ausbildung mit und hast eine Weiterbildung im Finanzwesen oder in der Informatik absolviert\n• Du verfügst über mindestens 10 Jahre Berufserfahrung davon mindestens 5 Jahre im Finanzwesen idealerweise in der öffentlichen Verwaltung\n• Im Umgang mit Business Software (idealerweise Microsoft Dynamics 365 Business Central) bist du erfahren und interessierst dich für Applikationsprozesse\n• Analytisches und strukturiertes Denken zeichnen dich ebenso aus wie die Freude an der Zusammenarbeit mit Kunden\n• Fliessende Deutschkenntnisse in Wort und Schrift auf C2-Niveau setzen wir voraus\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % -Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
       "descriptionByLocale": {
-        "de": "Verbinde deine Erfahrung im Finanzwesen mit deiner Begeisterung für Business Software und gestalte mit uns die Weiterentwicklung unserer Finanz-Applikationen. In unserem sechsköpfigen, hoch motivierten und bestens eingespielten Team übernimmst du Verantwortung für Finanzmodule und entwickelst gemeinsam mit unseren Kunden nachhaltige Lösungen.\nDeine Rolle\n• Als zentrale Anlaufstelle für Fragen zu unseren Finanz-Applikationen betreust du unsere Kunden, klärst Anliegen und findest nachhaltige Lösungen\n• Die Bedürfnisse unserer Kunden verstehst du und analysierst, dokumentierst und priorisierst ihre Anforderungen\n• Als Modulverantwortliche:r betreust du mehrere Finanzmodule und vertrittst diese in den regelmässig stattfindenden Gremien\n• Mit der Erstellung und Pflege verständlicher Betriebs- und Benutzerdokumentationen sicherst du Wissen\n• Zwischen internen IT-Stellen und externen Applikationsnutzenden koordinierst du Aufgaben und die Zusammenarbeit\n• Für einen reibungslosen Applikationsbetrieb steuerst du wiederkehrende Abläufe\n• Durch deine aktive Mitarbeit in Testphasen trägst du massgeblich zur Qualität und Weiterentwicklung der Applikationen bei\nDein Profil\n• Du bringst eine abgeschlossene kaufmännische oder technische Ausbildung mit und hast eine Weiterbildung im Finanzwesen oder in der Informatik absolviert\n• Du verfügst über mindestens 10 Jahre Berufserfahrung davon mindestens 5 Jahre im Finanzwesen idealerweise in der öffentlichen Verwaltung\n• Im Umgang mit Business Software (idealerweise Microsoft Dynamics 365 Business Central) bist du erfahren und interessierst dich für Applikationsprozesse\n• Analytisches und strukturiertes Denken zeichnen dich ebenso aus wie die Freude an der Zusammenarbeit mit Kunden\n• Fliessende Deutschkenntnisse in Wort und Schrift auf C2-Niveau setzen wir voraus\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % -Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "it": "Combina la tua esperienza in finanza con il tuo entusiasmo per il software aziendale e modella con noi l'ulteriore sviluppo delle nostre applicazioni finanziarie. Nel nostro team altamente motivato e consolidato di sei, si assume la responsabilità di moduli finanziari e sviluppare soluzioni sostenibili insieme ai nostri clienti.\nIl tuo ruolo\n• Come punto di contatto centrale per le domande sulle nostre applicazioni finanziarie, supporti i nostri clienti, chiarisca le preoccupazioni e trovi soluzioni sostenibili\n• Comprendere le esigenze dei nostri clienti e analizzare, documentare e prioritarizzare i loro requisiti\n• Come gestore del modulo: si supervisiona diversi moduli finanziari e li rappresenta nei comitati regolari\n• Creando e mantenendo la documentazione operativa e utente comprensibile, garantisci la conoscenza\n• Tra gli uffici IT interni e gli utenti di applicazioni esterne, coordina le attività e la cooperazione\n• Per un'applicazione fluida, controlli i processi ricorrenti\n• Attraverso la tua partecipazione attiva alle fasi di test, contribuisci in modo significativo alla qualità e allo sviluppo delle applicazioni\nIl tuo profilo\n• Hai completato un'istruzione commerciale o tecnica e hai completato un'ulteriore istruzione in finanza o informatica\n• Hai almeno 10 anni di esperienza professionale di cui almeno 5 anni in finanza idealmente nell'amministrazione pubblica\n• Quando si tratta di software aziendale (idealmente Microsoft Dynamics 365 Business Central) si è esperti e interessati ai processi applicativi\n• Il pensiero analitico e strutturato ti distingue tanto quanto il piacere di lavorare con i clienti\n• Presupponiamo che le competenze tedesche in termini e scrittura a livello C2\nI tuoi vantaggi\n• Fino al 60% home office possibile con una pensione 100%\n• Acquisto di vacanza (2 settimane all'anno)\n• 41h settimana con ore di lavoro flessibili su un carico di lavoro a tempo pieno\n• Mente. 25 giorni di vacanze all'anno\n• Finanziamenti generosi di ulteriore formazione nel tempo o finanziaria\n• Abbonamento gratuito per tutti i dipendenti\nManteniamo una cultura aperta – quindi sentitevi liberi di inviarci la vostra applicazione direttamente nel modulo.",
         "en": "Combine your experience in finance with your enthusiasm for business software and shape the further development of our financial applications with us. In our highly motivated and well-established team of six, you take responsibility for financial modules and develop sustainable solutions together with our customers.\nYour role\n• As a central point of contact for questions about our financial applications, you support our customers, clarify concerns and find sustainable solutions\n• Understand the needs of our customers and analyze, document and prioritize their requirements\n• As a module manager: r you supervise several financial modules and represent them in the regular committees\n• By creating and maintaining comprehensible operational and user documentation, you secure knowledge\n• Between internal IT offices and external application users, you coordinate tasks and cooperation\n• For a smooth application operation, you control recurring processes\n• Through your active participation in test phases, you contribute significantly to the quality and further development of the applications\nYour profile\n• You have completed a commercial or technical education and have completed a further education in finance or computer science\n• You have at least 10 years of professional experience of which at least 5 years in finance ideally in public administration\n• When dealing with business software (ideally Microsoft Dynamics 365 Business Central) you are experienced and interested in application processes\n• Analytical and structured thinking distinguishes you as much as the pleasure of working with customers\n• We presuppose flowing German skills in word and writing at C2 level\nYour Benefits\n• Up to 60% home office possible with a 100% pension\n• Holiday purchase (2 weeks per year)\n• 41h week with flexible working hours on a full-time workload\n• Mind. 25 days of holidays per year\n• Generous funding of further training in time or financially\n• Free SBB half-ax subscription for all employees\nWe maintain an open you culture – so feel free to send us your application directly in the you form.",
+        "de": "Verbinde deine Erfahrung im Finanzwesen mit deiner Begeisterung für Business Software und gestalte mit uns die Weiterentwicklung unserer Finanz-Applikationen. In unserem sechsköpfigen, hoch motivierten und bestens eingespielten Team übernimmst du Verantwortung für Finanzmodule und entwickelst gemeinsam mit unseren Kunden nachhaltige Lösungen.\nDeine Rolle\n• Als zentrale Anlaufstelle für Fragen zu unseren Finanz-Applikationen betreust du unsere Kunden, klärst Anliegen und findest nachhaltige Lösungen\n• Die Bedürfnisse unserer Kunden verstehst du und analysierst, dokumentierst und priorisierst ihre Anforderungen\n• Als Modulverantwortliche:r betreust du mehrere Finanzmodule und vertrittst diese in den regelmässig stattfindenden Gremien\n• Mit der Erstellung und Pflege verständlicher Betriebs- und Benutzerdokumentationen sicherst du Wissen\n• Zwischen internen IT-Stellen und externen Applikationsnutzenden koordinierst du Aufgaben und die Zusammenarbeit\n• Für einen reibungslosen Applikationsbetrieb steuerst du wiederkehrende Abläufe\n• Durch deine aktive Mitarbeit in Testphasen trägst du massgeblich zur Qualität und Weiterentwicklung der Applikationen bei\nDein Profil\n• Du bringst eine abgeschlossene kaufmännische oder technische Ausbildung mit und hast eine Weiterbildung im Finanzwesen oder in der Informatik absolviert\n• Du verfügst über mindestens 10 Jahre Berufserfahrung davon mindestens 5 Jahre im Finanzwesen idealerweise in der öffentlichen Verwaltung\n• Im Umgang mit Business Software (idealerweise Microsoft Dynamics 365 Business Central) bist du erfahren und interessierst dich für Applikationsprozesse\n• Analytisches und strukturiertes Denken zeichnen dich ebenso aus wie die Freude an der Zusammenarbeit mit Kunden\n• Fliessende Deutschkenntnisse in Wort und Schrift auf C2-Niveau setzen wir voraus\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % -Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "fr": "Combinez votre expérience en finance avec votre enthousiasme pour les logiciels d'affaires et façonnez avec nous le développement de nos applications financières. Dans notre équipe de six personnes très motivées et bien établies, vous assumez la responsabilité des modules financiers et développez des solutions durables avec nos clients.\nVotre rôle\n• En tant que point de contact central pour les questions sur nos applications financières, vous accompagnez nos clients, clarifiez les préoccupations et trouvez des solutions durables\n• Comprendre les besoins de nos clients et analyser, documenter et prioriser leurs besoins\n• En tant que gestionnaire de modules : vous supervisez plusieurs modules financiers et les représentez dans les comités réguliers\n• En créant et en maintenant une documentation opérationnelle et utilisateur compréhensible, vous sécurisez les connaissances\n• Entre les bureaux informatiques internes et les utilisateurs externes, vous coordonnez les tâches et la coopération\n• Pour une application en douceur, vous contrôlez les processus récurrents\n• Grâce à votre participation active aux phases de test, vous contribuez de manière significative à la qualité et au développement des applications\nVotre profil\n• Vous avez suivi une formation commerciale ou technique et une formation complémentaire en finance ou en informatique\n• Vous avez au moins 10 ans d'expérience professionnelle dont au moins 5 ans en finance idéalement dans l'administration publique\n• Lorsque vous traitez avec un logiciel d'affaires (idéalement Microsoft Dynamics 365 Business Central), vous êtes expérimenté et intéressé par les processus d'application\n• La pensée analytique et structurée vous distingue autant que le plaisir de travailler avec les clients\n• Nous présupposons des compétences allemandes en paroles et en écriture au niveau C2\nVos avantages\n• Jusqu'à 60% bureau à domicile possible avec une pension de 100%\n• Achat de vacances (2 semaines par an)\n• 41h semaine avec horaires de travail flexibles sur une charge de travail à temps plein\n• Esprit. 25 jours de vacances par an\n• Financement généreux de la formation continue à temps ou financièrement\n• Abonnement CFF gratuit demi-axe pour tous les salariés\nNous maintenons une culture ouverte – alors n'hésitez pas à nous envoyer votre candidature directement dans votre formulaire."
       },
       "location": "St. Gallen",
@@ -1260,7 +1344,8 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikations-managerin-mit-finanzerfahrung-80-100-9559",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:28:26.155Z",
+      "crawledAt": "2026-12-04T21:24:30.668Z",
+      "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1279,13 +1364,26 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://apply.refline.ch/215876/2568/index.html?lang=de&cid=1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "215876-2568",
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "firstSeenAt": "2026-12-04T09:28:26.155Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
+        ],
+        "en": [
+          "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
+        ],
+        "fr": [
+          "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
+      ],
       "salaryMin": 92000,
       "salaryMax": 156500,
       "salarySource": "estimated",
@@ -1300,9 +1398,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:28:26.155Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T09:28:26.155Z"
+      "validThrough": "2027-03-04T21:24:30.668Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-85e7ac82ee22",
@@ -1391,7 +1488,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:21:42.056Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
