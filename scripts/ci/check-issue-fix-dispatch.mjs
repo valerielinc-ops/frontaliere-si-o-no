@@ -111,6 +111,11 @@ function readFrozenIssue() {
 
 function readEventIssue() {
   const event = readJson(EVENT_FILE, 'issue event snapshot');
+  const commentCount = event.issue?.comments;
+  // The issues webhook carries a count. Comment rows are read from the frozen and live snapshots.
+  if (Number.isSafeInteger(commentCount) && commentCount >= 0) {
+    return normalizeIssue({ ...event.issue, comments: undefined }, 'issue event snapshot');
+  }
   return normalizeIssue(event.issue, 'issue event snapshot');
 }
 
