@@ -56,6 +56,7 @@ import {
 import { validateJobUrls } from './lib/validate-job-url.mjs';
 import { translateMissingJobLocales, validateDedicatedLocaleCoverage, mergePreserveLocaleData,
   isSlugStable,
+  assignTitleSlugGuarded,
 } from './lib/dedicated-crawler-common.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
@@ -1397,8 +1398,7 @@ async function postProcessUsiJobs() {
         if (newSlug && !isSlugStable(existingSlug, newSlug, {
           existingLocation: _slugLocationHint,
           newLocation: _slugLocationHint,
-        })) {
-          job.slugByLocale[locale] = newSlug;
+        }) && assignTitleSlugGuarded(job, locale, newSlug, undefined, { source: 'update-usi-jobs/postProcess' })) {
           fixed++;
         }
       }
@@ -1406,22 +1406,22 @@ async function postProcessUsiJobs() {
 
     if (/^Startup coach Life Science$/i.test(sourceTitle)) {
       job.titleByLocale.de = 'Startup-Coach Life Science';
-      job.slugByLocale.de = slugify(job.titleByLocale.de, citySuffix);
+      assignTitleSlugGuarded(job, 'de', slugify(job.titleByLocale.de, citySuffix), undefined, { source: 'update-usi-jobs/override' });
       fixed++;
     }
     if (/^Bibliotecaria\/o specializzata\/o in risorse elettroniche/i.test(sourceTitle)) {
       job.titleByLocale.de = 'Spezialisierte/r Bibliothekar/in für elektronische Ressourcen';
-      job.slugByLocale.de = slugify(job.titleByLocale.de, citySuffix);
+      assignTitleSlugGuarded(job, 'de', slugify(job.titleByLocale.de, citySuffix), undefined, { source: 'update-usi-jobs/override' });
       fixed++;
     }
     if (/^Apprendista Operatore\/trice di edifici e infrastrutture/i.test(sourceTitle)) {
       job.titleByLocale.en = 'Apprentice building and infrastructure operator, concierge services - AFC';
-      job.slugByLocale.en = slugify(job.titleByLocale.en, citySuffix);
+      assignTitleSlugGuarded(job, 'en', slugify(job.titleByLocale.en, citySuffix), undefined, { source: 'update-usi-jobs/override' });
       fixed++;
     }
     if (/^Posizione PostDoc nel campo/i.test(sourceTitle)) {
       job.titleByLocale.fr = 'Poste de PostDoc dans le domaine de la durabilité, de l’architecture et de la technologie';
-      job.slugByLocale.fr = slugify(job.titleByLocale.fr, citySuffix);
+      assignTitleSlugGuarded(job, 'fr', slugify(job.titleByLocale.fr, citySuffix), undefined, { source: 'update-usi-jobs/override' });
       fixed++;
     }
 
@@ -1473,7 +1473,7 @@ async function postProcessUsiJobs() {
       const forcedDeTitle = 'Startup-Coach im Bereich Life Sciences';
       if (job.titleByLocale.de !== forcedDeTitle) {
         job.titleByLocale.de = forcedDeTitle;
-        job.slugByLocale.de = slugify(forcedDeTitle, citySuffix);
+        assignTitleSlugGuarded(job, 'de', slugify(forcedDeTitle, citySuffix), undefined, { source: 'update-usi-jobs/override' });
         fixed++;
       }
     }
@@ -1481,7 +1481,7 @@ async function postProcessUsiJobs() {
       const forcedFrTitle = 'Poste de PostDoc dans le domaine de la durabilité, de l’architecture et de la technologie';
       if (job.titleByLocale.fr !== forcedFrTitle) {
         job.titleByLocale.fr = forcedFrTitle;
-        job.slugByLocale.fr = slugify(forcedFrTitle, citySuffix);
+        assignTitleSlugGuarded(job, 'fr', slugify(forcedFrTitle, citySuffix), undefined, { source: 'update-usi-jobs/override' });
         fixed++;
       }
     }
@@ -1510,7 +1510,7 @@ function applyUsiLocaleOverrides() {
       const title = 'Startup-Coach im Bereich Life Sciences';
       if (job.titleByLocale.de !== title) {
         job.titleByLocale.de = title;
-        job.slugByLocale.de = slugify(title, citySuffix);
+        assignTitleSlugGuarded(job, 'de', slugify(title, citySuffix), undefined, { source: 'update-usi-jobs/override' });
         fixed++;
       }
     }
@@ -1518,7 +1518,7 @@ function applyUsiLocaleOverrides() {
       const title = 'Startup-Coach im Bereich Life Sciences';
       if (job.titleByLocale.de !== title) {
         job.titleByLocale.de = title;
-        job.slugByLocale.de = slugify(title, citySuffix);
+        assignTitleSlugGuarded(job, 'de', slugify(title, citySuffix), undefined, { source: 'update-usi-jobs/override' });
         fixed++;
       }
     }
@@ -1526,7 +1526,7 @@ function applyUsiLocaleOverrides() {
       const title = 'Poste de PostDoc dans le domaine de la durabilité, de l’architecture et de la technologie';
       if (job.titleByLocale.fr !== title) {
         job.titleByLocale.fr = title;
-        job.slugByLocale.fr = slugify(title, citySuffix);
+        assignTitleSlugGuarded(job, 'fr', slugify(title, citySuffix), undefined, { source: 'update-usi-jobs/override' });
         fixed++;
       }
     }
@@ -1534,7 +1534,7 @@ function applyUsiLocaleOverrides() {
       const title = 'Logistics collaborator - plant engineer';
       if (job.titleByLocale.en !== title) {
         job.titleByLocale.en = title;
-        job.slugByLocale.en = slugify(title, citySuffix);
+        assignTitleSlugGuarded(job, 'en', slugify(title, citySuffix), undefined, { source: 'update-usi-jobs/override' });
         fixed++;
       }
     }

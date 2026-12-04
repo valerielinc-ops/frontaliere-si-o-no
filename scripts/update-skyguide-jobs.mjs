@@ -31,6 +31,7 @@ import {
   mergeLocaleTextMap,
   slugify,
   captureLostSlugs,
+  assignTitleSlugGuarded,
 } from './lib/dedicated-crawler-common.mjs';
 import { dropStaleLocaleDescriptions } from './lib/source-locale-slots.mjs';
 import {
@@ -403,8 +404,8 @@ function refreshLocalizedSlugs() {
       const localizedLocation =
         safeLocationToken(next.addressLocality, null) || safeLocationToken(next.location, 'Svizzera');
       const slug = slugify(`${localizedTitle} ${COMPANY_NAME} ${localizedLocation}`);
-      if (slug && next.slugByLocale[locale] !== slug) {
-        next.slugByLocale[locale] = slug;
+      if (slug && next.slugByLocale[locale] !== slug
+        && assignTitleSlugGuarded(next, locale, slug, { company: COMPANY_NAME, location: localizedLocation }, { source: 'update-skyguide-jobs/refreshLocalizedSlugs' })) {
         changed += 1;
       }
     }

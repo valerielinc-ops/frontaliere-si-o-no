@@ -34,6 +34,7 @@ import {
   mergeLocaleTextMap,
   isSlugStable,
   captureLostSlugs,
+  assignTitleSlugGuarded,
 } from './lib/dedicated-crawler-common.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
 import { callLLM, flushScores, isAnyModelAvailable } from './lib/ai-models.mjs';
@@ -717,8 +718,14 @@ async function cleanLisJobs() {
         existingLocation: _slugLocationHint,
         newLocation: _slugLocationHint,
       })) {
-        job.slug = cleanSlug;
-        slugChanged = true;
+        // A served slug stays canonical (published-slug-stability): the master
+        // slug only follows the Italian slot when the guard lets it move, and
+        // the replaced slug is journaled in previousSlugsByLocale. An empty
+        // Italian slot served the master slug.
+        if (assignTitleSlugGuarded(job, 'it', cleanSlug, { company: LIS_COMPANY_NAME, location: job.location }, { source: 'update-lis-jobs/cleanLisJobs', emptySlotServed: existingSlug })) {
+          job.slug = cleanSlug;
+          slugChanged = true;
+        }
       }
     }
 
@@ -730,7 +737,7 @@ async function cleanLisJobs() {
     // LIS has no per-locale titles, so only the Italian slug is set.
     // Other locales are filled by the translation pipeline.
     if (!job.slugByLocale) job.slugByLocale = {};
-    if (slugChanged || !job.slugByLocale.it) {
+    if (!job.slugByLocale.it) {
       job.slugByLocale.it = job.slug;
     }
 

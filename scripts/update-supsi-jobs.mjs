@@ -47,6 +47,7 @@ import {
   normalize,
   normalizeKey,
   isSlugStable,
+  assignTitleSlugGuarded,
 } from './lib/dedicated-crawler-common.mjs';
 import { parseSupsiJobDetail } from './lib/supsi-job-parser.mjs';
 import { getCompanyDefaults } from './lib/crawler-location-config.mjs';
@@ -722,7 +723,7 @@ function slugifySupsi(input = '') {
   return truncateSlugAtWordBoundary(slug, 140);
 }
 
-function normalizeSupsiRow(job) {
+export function normalizeSupsiRow(job) {
   const canonicalUrl = canonicalizeSupsiUrl(job?.url || '');
   const seedMetaLocation = String(job?._targetScope?.location || '').trim();
   const cleanedTitle = cleanSupsiTitle(job?.title || '');
@@ -745,7 +746,24 @@ function normalizeSupsiRow(job) {
   // Pass per-job location hint so isSlugStable can never collapse two distinct
   // city openings into the same slug.
   const newSlug = slugifySupsi(`${cleanedTitle}-${SUPSI_COMPANY_NAME}-${cleanedLocation}`);
+  // A served slug stays canonical (assignTitleSlugGuarded →
+  // published-slug-stability): the carrier gives the guard the job's canton
+  // and location and collects the journaled previous slugs.
   const slugByLocale = { ...(cleanedLocaleFields.slugByLocale || {}) };
+  const carrier = {
+    ...job,
+    location: cleanedLocation,
+    canton: String(job?.canton || '').trim() || HQ.canton,
+    slugByLocale,
+    ...(job?.previousSlugsByLocale && typeof job.previousSlugsByLocale === 'object'
+      ? {
+        previousSlugsByLocale: Object.fromEntries(
+          Object.entries(job.previousSlugsByLocale).map(([k, v]) => [k, Array.isArray(v) ? [...v] : v]),
+        ),
+      }
+      : {}),
+    ...(Array.isArray(job?.previousSlugs) ? { previousSlugs: [...job.previousSlugs] } : {}),
+  };
   for (const locale of SUPSI_LOCALES) {
     const localeTitle = cleanedLocaleFields.titleByLocale?.[locale] || cleanedTitle;
     const candidate = slugifySupsi(`${localeTitle}-${SUPSI_COMPANY_NAME}-${cleanedLocation}`);
@@ -754,10 +772,20 @@ function normalizeSupsiRow(job) {
       existingLocation: cleanedLocation,
       newLocation: cleanedLocation,
     })) {
-      slugByLocale[locale] = candidate;
+      assignTitleSlugGuarded(
+        carrier,
+        locale,
+        candidate,
+        { company: SUPSI_COMPANY_NAME, location: cleanedLocation },
+        { source: 'update-supsi-jobs/normalizeSupsiRow' },
+      );
     }
   }
   cleanedLocaleFields.slugByLocale = slugByLocale;
+  const slugJournal = {
+    ...(carrier.previousSlugsByLocale ? { previousSlugsByLocale: carrier.previousSlugsByLocale } : {}),
+    ...(carrier.previousSlugs ? { previousSlugs: carrier.previousSlugs } : {}),
+  };
 
   return {
     ...job,
@@ -772,6 +800,7 @@ function normalizeSupsiRow(job) {
     canton: String(job?.canton || '').trim() || HQ.canton,
     country: String(job?.country || '').trim() || 'CH',
     ...cleanedLocaleFields,
+    ...slugJournal,
   };
 }
 

@@ -35,6 +35,7 @@ import {
   isLocationExplicitlyForeign,
   mergeLocaleTextMap,
   captureLostSlugs,
+  assignTitleSlugGuarded,
 } from './lib/dedicated-crawler-common.mjs';
 import { dropStaleLocaleDescriptions } from './lib/source-locale-slots.mjs';
 import {
@@ -422,8 +423,8 @@ function alignItalianDescriptions() {
     if (job.slugByLocale && typeof job.slugByLocale === 'object') {
       for (const [locale, slug] of Object.entries(job.slugByLocale)) {
         const nextSlug = String(slug || '').trim().toLowerCase();
-        if (nextSlug && nextSlug !== slug) {
-          job.slugByLocale[locale] = nextSlug;
+        if (nextSlug && nextSlug !== slug
+          && assignTitleSlugGuarded(job, locale, nextSlug, undefined, { source: 'update-sunrise-jobs/normalize' })) {
           changed = true;
         }
       }
