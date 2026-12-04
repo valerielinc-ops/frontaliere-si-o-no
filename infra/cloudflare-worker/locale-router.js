@@ -64,6 +64,10 @@
 
 import { PHARMACY_DUTY_CITY_REDIRECTS } from '../../scripts/lib/pharmacySections.mjs';
 import {
+  NEW_JOBS_SITEMAP_PATH,
+  pruneNewJobsSitemapForServing,
+} from '../../scripts/lib/new-jobs-sitemap.mjs';
+import {
   SECTION_TREE_FANOUT_SECTIONS,
   legacyTicinoTreeBucket,
   sectionTreeBucket,
@@ -1709,6 +1713,11 @@ const JOB_SITEMAP_CANTON_SLUGS = new Set([
 const JOB_FAST_SITEMAP_ENTRIES = Object.fromEntries([
   '/sitemap-jobs.xml',
   '/sitemap-index.xml',
+  // Active jobs first seen in the last 72 hours (scripts/lib/new-jobs-sitemap.mjs).
+  // Written by the fast lane after each batch and by the full publish; pruned to
+  // the window at serve time, so it is never older than 72 hours whatever the
+  // pipeline is doing.
+  NEW_JOBS_SITEMAP_PATH,
   ...[...JOB_SITEMAP_CANTON_SLUGS].flatMap((canton) =>
     ['en', 'de', 'fr'].map((locale) => `/sitemap-jobs-${canton}-${locale}.xml`)),
 ].map((pathname) => [pathname, {
@@ -1907,9 +1916,12 @@ async function servePushedEdgeFile(pathname) {
       cf: publicOriginCacheOptions(EDGE_PUSHED_CACHE_TTL),
     });
     if (!resp.ok) return null; // not yet published (or purged/expired) → origin passthrough
+    // Time-windowed sitemaps are pruned at the moment of the request.
     const body = pathname === NEWS_SITEMAP_PATH
       ? pruneNewsSitemapToWindow(await resp.text(), Date.now())
-      : await resp.arrayBuffer();
+      : pathname === NEW_JOBS_SITEMAP_PATH
+        ? pruneNewJobsSitemapForServing(await resp.text(), Date.now())
+        : await resp.arrayBuffer();
     return new Response(body, {
       status: 200,
       headers: {

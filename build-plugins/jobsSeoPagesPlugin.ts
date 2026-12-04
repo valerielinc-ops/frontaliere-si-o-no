@@ -6039,7 +6039,17 @@ ${staticAnalyticsHtml}
     changefreq: 'weekly',
     priority: 0.6,
    }));
-   return [{ id: stableJobId(job), loc: itUrl, urlEntry, cantonSlug, variants }];
+   // sitemap-new-jobs.xml rows for this job: every language it lists in the
+   // regular sitemap, same hreflang group, `lastmod` = first seen. Empty when the
+   // job was not first seen in the last 72 hours.
+   const newJobFirstSeen = newJobFirstSeenIso(job, Date.now());
+   const newJobBlocks = newJobFirstSeen
+    ? [...urls.values()].map((loc) => ({
+     loc,
+     block: renderNewJobsSitemapEntry({ loc, alternates: [...alternates, xDefault], lastmod: newJobFirstSeen }),
+    }))
+    : [];
+   return [{ id: stableJobId(job), loc: itUrl, urlEntry, cantonSlug, variants, newJobBlocks }];
   });
   const affectedCantons = new Set<string>([
    ...activeJobsToRender.map((job) => sharedResolveJobCanton(job as { canton?: string; location?: string })),
