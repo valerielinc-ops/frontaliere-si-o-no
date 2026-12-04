@@ -71,6 +71,21 @@ function pageWithLink({ href, label, finalUrl, currentUrl = CURRENT_URL, visible
 }
 
 describe('verified sign-in navigation from an existing-account registration page', () => {
+  it('follows the Coop registration link to the verified SuccessFactors sign-in page', async () => {
+    const currentUrl = 'https://career2.successfactors.eu/career?company=Coop&login_ns=register';
+    const href = '/career?company=Coop&login_ns=login';
+    const label = 'Melde dich hier an.';
+    const { page, frame, locator } = pageWithLink({ currentUrl, href, label });
+    const snapshot = { dialogs: [], links: [{ id: 'auth-link', frame: 0, text: label }] };
+
+    await expect(openVerifiedSignInNavigation(page as any, snapshot as any)).resolves.toBe(true);
+    expect(frame.goto).toHaveBeenCalledWith(new URL(href, currentUrl).href, {
+      waitUntil: 'domcontentloaded', timeout: 60_000,
+    });
+    expect(locator.click).not.toHaveBeenCalled();
+    expect(page.request.post).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['Already have an account? Sign in to continue', '/de/login'],
     ['Jetzt anmelden', '/de/login'],
