@@ -35,6 +35,7 @@ import { createCantonResolvers } from '../../build-plugins/shared/cantonResolver
 import { isListingInventoryRecord } from '../../build-plugins/shared/listingInventoryRules.mjs';
 import { isFixtureJob } from './fixture-data-filter.mjs';
 import { appendSlugDisambiguator, stableSlugHash } from './dedicated-crawler-common.mjs';
+import { recordSlugMutation } from './slug-history-journal.mjs';
 
 /** Italian is settled by the Italian slug dedup (I5); the claims cover the rest. */
 export const ROUTE_OWNER_LOCALES = Object.freeze(['en', 'de', 'fr']);
@@ -222,7 +223,19 @@ export function applyLocaleSlugRouteClaims(jobs, { owners, resolveCanton, today 
     }
     reserved.add(routeOwnerKey(locale, canton, candidate));
     if (!job.slugByLocale || typeof job.slugByLocale !== 'object') job.slugByLocale = {};
+    // Deliberately NOT addPreviousSlugForLocale()/captureLostSlugs(): the plain
+    // slug belongs to the route owner and must never become this loser's
+    // previous slug (invariant I4, cfr. #6784). The mutation is still journaled.
+    const outgoing = job.slugByLocale[locale];
     job.slugByLocale[locale] = candidate;
+    recordSlugMutation({
+      jobId: job.id || '<unkeyed>',
+      locale,
+      slug: candidate,
+      action: 'sync',
+      source: 'locale-slug-route-claims',
+      reason: `route ${routeOwnerKey(locale, canton, slug)} is held by another job; suffixed (was ${outgoing || '<none>'})`,
+    });
     stats.suffixed[locale] += 1;
     changedJobs.add(job);
   };

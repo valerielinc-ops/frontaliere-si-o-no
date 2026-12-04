@@ -50,6 +50,12 @@ const AUTHORIZED_MODULES = new Set([
   'lib/dedicated-crawler-common.mjs',   // addPreviousSlugForLocale / captureLostSlugs
   'lib/slug-history-journal.mjs',       // mutation boundary, route removal, capSlugArray, restoreExistingSlugIdentity
   'lib/slug-preservation-guard.mjs',    // the write-boundary guard
+  // Writes the suffixed active slug of a job that LOSES a (locale, canton, slug)
+  // route to its recorded owner. It cannot use addPreviousSlugForLocale(): the
+  // plain slug is the owner's and must never be captured as the loser's
+  // previous slug (invariant I4, cfr. #6784). Every write is journaled through
+  // recordSlugMutation() and never touches previousSlugs.
+  'lib/locale-slug-route-claims.mjs',
 ]);
 
 /**
