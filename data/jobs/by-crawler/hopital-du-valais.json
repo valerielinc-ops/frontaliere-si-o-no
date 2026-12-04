@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-du-valais",
-  "assembledAt": "2026-12-03T21:20:32.906Z",
-  "runId": "47203181685",
+  "assembledAt": "2026-12-04T09:19:25.844Z",
+  "runId": "47303493414",
   "jobs": [
     {
       "id": "hopital-du-valais-0e0fba549d45",
@@ -47,7 +47,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/022404fb83d9c39417a39d20ceaad393/ATSANN0004721/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:26.138Z",
+      "crawledAt": "2026-12-04T09:18:40.984Z",
       "_hvsMeta": {
         "number": "ATSANN0004721",
         "sysId": "022404fb83d9c39417a39d20ceaad393",
@@ -87,7 +87,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:26.138Z",
+      "validThrough": "2027-01-03T09:18:40.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4efe0cbb87918f54dbd6ebd30cbb35be/ATSANN0004722/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:25.756Z",
+      "crawledAt": "2026-12-04T09:18:40.616Z",
       "_hvsMeta": {
         "number": "ATSANN0004722",
         "sysId": "4efe0cbb87918f54dbd6ebd30cbb35be",
@@ -174,7 +174,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:25.756Z",
+      "validThrough": "2027-01-03T09:18:40.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +221,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/470810f387d58f54dbd6ebd30cbb3533/ATSANN0004731/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:25.392Z",
+      "crawledAt": "2026-12-04T09:18:40.275Z",
       "_hvsMeta": {
         "number": "ATSANN0004731",
         "sysId": "470810f387d58f54dbd6ebd30cbb3533",
@@ -263,7 +263,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:25.392Z",
+      "validThrough": "2027-01-03T09:18:40.275Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -310,7 +310,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3706103387958f54dbd6ebd30cbb35f5/ATSANN0004728/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:25.000Z",
+      "crawledAt": "2026-12-04T09:18:39.917Z",
       "_hvsMeta": {
         "number": "ATSANN0004728",
         "sysId": "3706103387958f54dbd6ebd30cbb35f5",
@@ -346,7 +346,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:25.000Z",
+      "validThrough": "2027-01-03T09:18:39.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +393,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7659a0d287f20f50dbd6ebd30cbb35ab/ATSANN0004855/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:24.632Z",
+      "crawledAt": "2026-12-04T09:18:39.556Z",
       "_hvsMeta": {
         "number": "ATSANN0004855",
         "sysId": "7659a0d287f20f50dbd6ebd30cbb35ab",
@@ -427,7 +427,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:24.632Z",
+      "validThrough": "2027-01-03T09:18:39.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -474,7 +474,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fb1bef51470f8310296bd1eb736d4347/ATSANN0004869/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:24.229Z",
+      "crawledAt": "2026-12-04T09:18:39.179Z",
       "_hvsMeta": {
         "number": "ATSANN0004869",
         "sysId": "fb1bef51470f8310296bd1eb736d4347",
@@ -511,7 +511,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:24.229Z",
+      "validThrough": "2027-01-03T09:18:39.179Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -558,7 +558,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dfdd86de976626501b87322f2153af9d/ATSANN0004228/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:23.860Z",
+      "crawledAt": "2026-12-04T09:18:38.833Z",
       "_hvsMeta": {
         "number": "ATSANN0004228",
         "sysId": "dfdd86de976626501b87322f2153af9d",
@@ -592,7 +592,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:23.860Z",
+      "validThrough": "2027-01-03T09:18:38.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +639,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3925254147538354ff8065f8736d4338/ATSANN0004899/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:23.489Z",
+      "crawledAt": "2026-12-04T09:18:38.497Z",
       "_hvsMeta": {
         "number": "ATSANN0004899",
         "sysId": "3925254147538354ff8065f8736d4338",
@@ -678,7 +678,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:23.489Z",
+      "validThrough": "2027-01-03T09:18:38.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -725,7 +725,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6456fbb5479f0710ff8065f8736d4368/ATSANN0004904/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:23.119Z",
+      "crawledAt": "2026-12-04T09:18:38.154Z",
       "_hvsMeta": {
         "number": "ATSANN0004904",
         "sysId": "6456fbb5479f0710ff8065f8736d4368",
@@ -765,7 +765,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:23.119Z",
+      "validThrough": "2027-01-03T09:18:38.154Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +812,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/17bdd6924757cb14296bd1eb736d4385/ATSANN0004919/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:22.750Z",
+      "crawledAt": "2026-12-04T09:18:37.816Z",
       "_hvsMeta": {
         "number": "ATSANN0004919",
         "sysId": "17bdd6924757cb14296bd1eb736d4385",
@@ -852,7 +852,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:22.750Z",
+      "validThrough": "2027-01-03T09:18:37.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -899,7 +899,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/facd39e6979f839012f9322f2153af5a/ATSANN0004920/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:22.343Z",
+      "crawledAt": "2026-12-04T09:18:37.474Z",
       "_hvsMeta": {
         "number": "ATSANN0004920",
         "sysId": "facd39e6979f839012f9322f2153af5a",
@@ -933,7 +933,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:22.343Z",
+      "validThrough": "2027-01-03T09:18:37.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -980,7 +980,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6886e7be47570354296bd1eb736d43b3/ATSANN0004921/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:21.965Z",
+      "crawledAt": "2026-12-04T09:18:37.141Z",
       "_hvsMeta": {
         "number": "ATSANN0004921",
         "sysId": "6886e7be47570354296bd1eb736d43b3",
@@ -1014,7 +1014,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:21.965Z",
+      "validThrough": "2027-01-03T09:18:37.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1061,7 +1061,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8f38b372974e0390316bb0b71153afa1/ATSANN0004805/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:21.557Z",
+      "crawledAt": "2026-12-04T09:18:36.739Z",
       "_hvsMeta": {
         "number": "ATSANN0004805",
         "sysId": "8f38b372974e0390316bb0b71153afa1",
@@ -1101,7 +1101,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:21.557Z",
+      "validThrough": "2027-01-03T09:18:36.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1148,7 +1148,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dd66a35bc3ab0f18a043be4c05013142/ATSANN0004943/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:21.180Z",
+      "crawledAt": "2026-12-04T09:18:36.370Z",
       "_hvsMeta": {
         "number": "ATSANN0004943",
         "sysId": "dd66a35bc3ab0f18a043be4c05013142",
@@ -1188,7 +1188,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:20:21.180Z",
+      "validThrough": "2027-01-03T09:18:36.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1235,7 +1235,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/cf1d6c8a477f8350ff8065f8736d4390/ATSANN0004961/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:20.806Z",
+      "crawledAt": "2026-12-04T09:18:36.033Z",
       "_hvsMeta": {
         "number": "ATSANN0004961",
         "sysId": "cf1d6c8a477f8350ff8065f8736d4390",
@@ -1277,7 +1277,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:20:20.806Z",
+      "validThrough": "2027-01-07T09:18:36.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1324,7 +1324,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c47fc994470cd790ff8065f8736d4339/ATSANN0004972/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:20.406Z",
+      "crawledAt": "2026-12-04T09:18:35.685Z",
       "_hvsMeta": {
         "number": "ATSANN0004972",
         "sysId": "c47fc994470cd790ff8065f8736d4339",
@@ -1364,7 +1364,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T21:20:20.406Z",
+      "validThrough": "2027-01-14T09:18:35.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1411,7 +1411,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4cd23cbe4747cb90ff8065f8736d43a7/ATSANN0004885/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:20.035Z",
+      "crawledAt": "2026-12-04T09:18:35.312Z",
       "_hvsMeta": {
         "number": "ATSANN0004885",
         "sysId": "4cd23cbe4747cb90ff8065f8736d43a7",
@@ -1448,7 +1448,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T21:20:20.035Z",
+      "validThrough": "2027-01-17T09:18:35.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1495,7 +1495,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/984d5d11470853d0ff8065f8736d4347/ATSANN0004973/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:19.631Z",
+      "crawledAt": "2026-12-04T09:18:34.969Z",
       "_hvsMeta": {
         "number": "ATSANN0004973",
         "sysId": "984d5d11470853d0ff8065f8736d4347",
@@ -1535,7 +1535,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T21:20:19.631Z",
+      "validThrough": "2027-01-17T09:18:34.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1582,7 +1582,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/b96018e8c3d45350a043be4c05013111/ATSANN0004983/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:19.257Z",
+      "crawledAt": "2026-12-04T09:18:34.603Z",
       "_hvsMeta": {
         "number": "ATSANN0004983",
         "sysId": "b96018e8c3d45350a043be4c05013111",
@@ -1608,7 +1608,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:20:19.257Z",
+      "validThrough": "2027-01-27T09:18:34.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1655,7 +1655,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/f73d0f828794d350dbd6ebd30cbb354c/ATSANN0004990/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:18.882Z",
+      "crawledAt": "2026-12-04T09:18:34.232Z",
       "_hvsMeta": {
         "number": "ATSANN0004990",
         "sysId": "f73d0f828794d350dbd6ebd30cbb354c",
@@ -1695,7 +1695,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:20:18.882Z",
+      "validThrough": "2027-02-01T09:18:34.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1742,7 +1742,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4f30855d47645b10339c9146736d43ad/ATSANN0005014/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:18.509Z",
+      "crawledAt": "2026-12-04T09:18:33.888Z",
       "_hvsMeta": {
         "number": "ATSANN0005014",
         "sysId": "4f30855d47645b10339c9146736d43ad",
@@ -1783,7 +1783,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:20:18.509Z",
+      "validThrough": "2027-02-10T09:18:33.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1830,7 +1830,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/0d1fc59997e0db10316bb0b71153af28/ATSANN0005020/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:18.087Z",
+      "crawledAt": "2026-12-04T09:18:33.490Z",
       "_hvsMeta": {
         "number": "ATSANN0005020",
         "sysId": "0d1fc59997e0db10316bb0b71153af28",
@@ -1870,7 +1870,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:20:18.087Z",
+      "validThrough": "2027-02-11T09:18:33.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1917,7 +1917,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9027681a8720db50dbd6ebd30cbb35af/ATSANN0004677/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:16.996Z",
+      "crawledAt": "2026-12-04T09:18:32.543Z",
       "_hvsMeta": {
         "number": "ATSANN0004677",
         "sysId": "9027681a8720db50dbd6ebd30cbb35af",
@@ -1957,7 +1957,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:20:16.996Z",
+      "validThrough": "2027-02-14T09:18:32.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2004,7 +2004,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e771404b8301cb9017a39d20ceaad319/ATSANN0004696/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:16.620Z",
+      "crawledAt": "2026-12-04T09:18:32.203Z",
       "_hvsMeta": {
         "number": "ATSANN0004696",
         "sysId": "e771404b8301cb9017a39d20ceaad319",
@@ -2038,7 +2038,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:20:16.620Z",
+      "validThrough": "2027-02-14T09:18:32.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2085,7 +2085,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9e8ded2a97a0df10e7ce346e2153af72/ATSANN0005038/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:16.248Z",
+      "crawledAt": "2026-12-04T09:18:31.859Z",
       "_hvsMeta": {
         "number": "ATSANN0005038",
         "sysId": "9e8ded2a97a0df10e7ce346e2153af72",
@@ -2125,7 +2125,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:20:16.248Z",
+      "validThrough": "2027-02-15T09:18:31.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2172,7 +2172,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bc1392ab97a09b90316bb0b71153affe/ATSANN0005047/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:15.865Z",
+      "crawledAt": "2026-12-04T09:18:31.502Z",
       "_hvsMeta": {
         "number": "ATSANN0005047",
         "sysId": "bc1392ab97a09b90316bb0b71153affe",
@@ -2212,7 +2212,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:20:15.865Z",
+      "validThrough": "2027-02-18T09:18:31.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2259,7 +2259,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9f0ddcac8774d3d0dbd6ebd30cbb35be/ATSANN0005050/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:15.489Z",
+      "crawledAt": "2026-12-04T09:18:31.165Z",
       "_hvsMeta": {
         "number": "ATSANN0005050",
         "sysId": "9f0ddcac8774d3d0dbd6ebd30cbb35be",
@@ -2299,7 +2299,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:20:15.489Z",
+      "validThrough": "2027-02-20T09:18:31.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2346,7 +2346,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1b00242487f4d3d0dbd6ebd30cbb35b7/ATSANN0005053/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:15.116Z",
+      "crawledAt": "2026-12-04T09:18:30.743Z",
       "_hvsMeta": {
         "number": "ATSANN0005053",
         "sysId": "1b00242487f4d3d0dbd6ebd30cbb35b7",
@@ -2386,7 +2386,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:20:15.116Z",
+      "validThrough": "2027-02-20T09:18:30.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2433,7 +2433,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/b0b587a497341b90e7ce346e2153af66/ATSANN0005056/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:14.740Z",
+      "crawledAt": "2026-12-04T09:18:30.005Z",
       "_hvsMeta": {
         "number": "ATSANN0005056",
         "sysId": "b0b587a497341b90e7ce346e2153af66",
@@ -2473,7 +2473,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:20:14.740Z",
+      "validThrough": "2027-02-21T09:18:30.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2520,7 +2520,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e65dc27497fc5310e7ce346e2153af30/ATSANN0005059/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:13.734Z",
+      "crawledAt": "2026-12-04T09:18:29.239Z",
       "_hvsMeta": {
         "number": "ATSANN0005059",
         "sysId": "e65dc27497fc5310e7ce346e2153af30",
@@ -2557,7 +2557,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:20:13.734Z",
+      "validThrough": "2027-02-22T09:18:29.239Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2604,7 +2604,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/d38d42f083b8931017a39d20ceaad3e2/ATSANN0005062/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:13.361Z",
+      "crawledAt": "2026-12-04T09:18:28.879Z",
       "_hvsMeta": {
         "number": "ATSANN0005062",
         "sysId": "d38d42f083b8931017a39d20ceaad3e2",
@@ -2644,7 +2644,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:20:13.361Z",
+      "validThrough": "2027-02-22T09:18:28.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2691,7 +2691,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/94afc23883f8931017a39d20ceaad3dc/ATSANN0005065/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:12.987Z",
+      "crawledAt": "2026-12-04T09:18:28.536Z",
       "_hvsMeta": {
         "number": "ATSANN0005065",
         "sysId": "94afc23883f8931017a39d20ceaad3dc",
@@ -2731,7 +2731,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:20:12.987Z",
+      "validThrough": "2027-02-22T09:18:28.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2778,7 +2778,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8ebf06b097309310e7ce346e2153af81/ATSANN0005068/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:12.577Z",
+      "crawledAt": "2026-12-04T09:18:28.202Z",
       "_hvsMeta": {
         "number": "ATSANN0005068",
         "sysId": "8ebf06b097309310e7ce346e2153af81",
@@ -2812,7 +2812,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:20:12.577Z",
+      "validThrough": "2027-02-22T09:18:28.202Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2859,7 +2859,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7f41da34833c931017a39d20ceaad366/ATSANN0005071/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:12.169Z",
+      "crawledAt": "2026-12-04T09:18:27.860Z",
       "_hvsMeta": {
         "number": "ATSANN0005071",
         "sysId": "7f41da34833c931017a39d20ceaad366",
@@ -2896,7 +2896,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:20:12.169Z",
+      "validThrough": "2027-02-22T09:18:27.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2943,7 +2943,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/004eee7487bc9310dbd6ebd30cbb350c/ATSANN0004932/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:11.706Z",
+      "crawledAt": "2026-12-04T09:18:27.507Z",
       "_hvsMeta": {
         "number": "ATSANN0004932",
         "sysId": "004eee7487bc9310dbd6ebd30cbb350c",
@@ -2985,7 +2985,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:20:11.706Z",
+      "validThrough": "2027-02-22T09:18:27.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3032,7 +3032,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/08be834197309710e7ce346e2153af85/ATSANN0005077/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:11.334Z",
+      "crawledAt": "2026-12-04T09:18:27.163Z",
       "_hvsMeta": {
         "number": "ATSANN0005077",
         "sysId": "08be834197309710e7ce346e2153af85",
@@ -3072,7 +3072,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:20:11.334Z",
+      "validThrough": "2027-02-23T09:18:27.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3119,7 +3119,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/18ece4478350575017a39d20ceaad370/ATSANN0004996/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:10.962Z",
+      "crawledAt": "2026-12-04T09:18:26.821Z",
       "_hvsMeta": {
         "number": "ATSANN0004996",
         "sysId": "18ece4478350575017a39d20ceaad370",
@@ -3159,7 +3159,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:20:10.962Z",
+      "validThrough": "2027-02-03T09:18:26.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3206,7 +3206,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9f0f2a8f87f81390dbd6ebd30cbb358b/ATSANN0005083/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:10.587Z",
+      "crawledAt": "2026-12-04T09:18:26.477Z",
       "_hvsMeta": {
         "number": "ATSANN0005083",
         "sysId": "9f0f2a8f87f81390dbd6ebd30cbb358b",
@@ -3245,7 +3245,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:20:10.587Z",
+      "validThrough": "2027-03-01T09:18:26.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3292,7 +3292,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/848d1bbe87e98b90dbd6ebd30cbb3527/ATSANN0004749/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:20:10.184Z",
+      "crawledAt": "2026-12-04T09:18:26.131Z",
       "_hvsMeta": {
         "number": "ATSANN0004749",
         "sysId": "848d1bbe87e98b90dbd6ebd30cbb3527",
@@ -3326,7 +3326,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:20:10.184Z",
+      "validThrough": "2027-03-01T09:18:26.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3373,7 +3373,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/0fd60b5397f49390e7ce346e2153af2f/ATSANN0005086/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:09.802Z",
+      "crawledAt": "2026-12-04T09:18:25.787Z",
       "_hvsMeta": {
         "number": "ATSANN0005086",
         "sysId": "0fd60b5397f49390e7ce346e2153af2f",
@@ -3413,34 +3413,34 @@
       "addressRegion": "VS",
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:20:09.802Z",
+      "validThrough": "2027-03-02T09:18:25.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-du-valais-7df093d17aee",
-      "slug": "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et",
+      "slug": "infermiera-specialista-clinico-tra-80-e-100-per-il-servizio-di-psichiatria-e-psicoterapia-adulto-del-vallese-inferiore",
       "slugByLocale": {
-        "fr": "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et",
-        "it": "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et",
-        "en": "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et",
-        "de": "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et"
+        "it": "infermiera-specialista-clinico-tra-80-e-100-per-il-servizio-di-psichiatria-e-psicoterapia-adulto-del-vallese-inferiore",
+        "en": "nurse-clinical-specialist-between-80-and-100-for-the-service-of-psychiatry-and-psychotherapy-adult-of-lower-valais",
+        "de": "krankenpfleger-zwischen-80-und-100-fur-den-dienst-der-psychiatrie-und-psychotherapie-erwachsener-des-niederwallis",
+        "fr": "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
       "companyDomain": "hopitalvs.ch",
       "title": "Infirmier-ère spécialiste clinique entre 80 et 100% pour le Service de Psychiatrie et Psychothérapie Adulte du Bas-Valais",
       "titleByLocale": {
-        "fr": "Infirmier-ère spécialiste clinique entre 80 et 100% pour le Service de Psychiatrie et Psychothérapie Adulte du Bas-Valais",
         "it": "Infermiera specialista clinico tra 80 e 100% per il servizio di psichiatria e psicoterapia Adulto del Vallese inferiore",
         "en": "Nurse clinical specialist between 80 and 100% for the Service of Psychiatry and Psychotherapy Adult of Lower Valais",
-        "de": "Krankenpfleger zwischen 80 und 100% für den Dienst der Psychiatrie und Psychotherapie Erwachsener des Niederwallis"
+        "de": "Krankenpfleger zwischen 80 und 100% für den Dienst der Psychiatrie und Psychotherapie Erwachsener des Niederwallis",
+        "fr": "Infirmier-ère spécialiste clinique entre 80 et 100% pour le Service de Psychiatrie et Psychothérapie Adulte du Bas-Valais"
       },
       "description": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère spécialiste clinique entre 80 et 100% incluant des mandats de gestion pour le Service de Psychiatrie et Psychothérapie Adulte du Bas-Valais du Pôle de Psychiatrie et de Psychothérapie.\n\nMission:\n• Contribuer au développement de projets et soutenir la mise en application des directives et objectifs définis par le pôle de psychiatrie et de psychothérapie et/ou la direction des soins du CHVR\n\n• Assurer une expertise clinique auprès des services du pôle grâce à la mise en oeuvre de :\nCompétences cliniques, de compétences en leadership, en pratique collaborative, en formation et en développement ainsi que des compétences de recherche.\n\n• Identifier, analyser et intervenir auprès de situations cliniques complexes dans les unités de soins.\n\n• Soutenir les clinicien-nes et les équipes soignantes dans une pratique clinique basée sur l’Evidence-Based Practice afin de garantir la qualité et la sécurité des soins des patients et la mise en place d’une offre en soins selon la stratégie de l’HVS et le Modèle Hospitalier du CHVR.\n\n• Contribuer au développement des pratiques professionnelles au sein du Pôle et du CHVR.\n\n• Participer à la production et à la diffusion de connaissances soignantes basées sur des fondements scientifiques.\n\n• Mettre en œuvre les mandats de gestion définis avec l’infirmier chef de pôle et/ou les infirmiers chefs de service afin d’assurer la cohérence clinique ainsi que la coordination des soins.\n\n• Favoriser la mise en œuvre de pratiques de soins innovantes et la diffusion des résultats de recherche.\n\n• Intégrer dans l’organisation et les processus de soin l’expérience des patients.\n\n• Participation au tournus des piquets infirmiers cadres du Pôle de Psychiatrie\n\nProfil:\n• Diplôme d'infirmier-ère HES ou équivalent (validation Croix Rouge Suisse obligatoire)\n\n• Formation professionnelle : idéalement postgrade en lien avec le secteur Adulte\n\n• Expérience professionnelle dans les différents secteurs de l’Adulte\n\n• Master en sciences infirmières (possibilité de le réaliser en cours d’emploi)\n\n• Expérience en gestion d’équipe serait un atout\n\n• Degré élevé d’autonomie\n\n• Aptitudes relationnelles et pédagogiques\n\n• Sens de la négociation, de la diplomatie et du consensus\n\n• Capacité d’adaptation au changement et être vecteur de celui-ci\n\n• Implication professionnelle\n\n• Personnalité dynamique dotée d’un sens de la négociation ouvrant sur des consensus en interprofessionnalité et transversalité.\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
       "descriptionByLocale": {
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère spécialiste clinique entre 80 et 100% incluant des mandats de gestion pour le Service de Psychiatrie et Psychothérapie Adulte du Bas-Valais du Pôle de Psychiatrie et de Psychothérapie.\n\nMission:\n• Contribuer au développement de projets et soutenir la mise en application des directives et objectifs définis par le pôle de psychiatrie et de psychothérapie et/ou la direction des soins du CHVR\n\n• Assurer une expertise clinique auprès des services du pôle grâce à la mise en oeuvre de :\nCompétences cliniques, de compétences en leadership, en pratique collaborative, en formation et en développement ainsi que des compétences de recherche.\n\n• Identifier, analyser et intervenir auprès de situations cliniques complexes dans les unités de soins.\n\n• Soutenir les clinicien-nes et les équipes soignantes dans une pratique clinique basée sur l’Evidence-Based Practice afin de garantir la qualité et la sécurité des soins des patients et la mise en place d’une offre en soins selon la stratégie de l’HVS et le Modèle Hospitalier du CHVR.\n\n• Contribuer au développement des pratiques professionnelles au sein du Pôle et du CHVR.\n\n• Participer à la production et à la diffusion de connaissances soignantes basées sur des fondements scientifiques.\n\n• Mettre en œuvre les mandats de gestion définis avec l’infirmier chef de pôle et/ou les infirmiers chefs de service afin d’assurer la cohérence clinique ainsi que la coordination des soins.\n\n• Favoriser la mise en œuvre de pratiques de soins innovantes et la diffusion des résultats de recherche.\n\n• Intégrer dans l’organisation et les processus de soin l’expérience des patients.\n\n• Participation au tournus des piquets infirmiers cadres du Pôle de Psychiatrie\n\nProfil:\n• Diplôme d'infirmier-ère HES ou équivalent (validation Croix Rouge Suisse obligatoire)\n\n• Formation professionnelle : idéalement postgrade en lien avec le secteur Adulte\n\n• Expérience professionnelle dans les différents secteurs de l’Adulte\n\n• Master en sciences infirmières (possibilité de le réaliser en cours d’emploi)\n\n• Expérience en gestion d’équipe serait un atout\n\n• Degré élevé d’autonomie\n\n• Aptitudes relationnelles et pédagogiques\n\n• Sens de la négociation, de la diplomatie et du consensus\n\n• Capacité d’adaptation au changement et être vecteur de celui-ci\n\n• Implication professionnelle\n\n• Personnalité dynamique dotée d’un sens de la négociation ouvrant sur des consensus en interprofessionnalité et transversalité.\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
         "it": "Il primo datore di lavoro del cantone, Hôpital du Valais, ha 6.260 dipendenti.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\nInfermiera specialista clinico tra 80 e 100% compresi i mandati di gestione per il Servizio di Psichiatria e Psicologia Adulto del Vallese inferiore di Psichiatria e Psicoterapia.\n\nMissione:\n• Contribuire allo sviluppo di progetti e sostenere l'attuazione delle linee guida e degli obiettivi definiti dal Centro Psichiatria e Psicoterapia e/o dalla Direzione CHVR Care\n\n• Fornire competenze cliniche ai servizi del Centro attraverso l'attuazione di:\nCapacità cliniche, di leadership, di collaborazione, di formazione e di sviluppo e di ricerca.\n\n• Identificare, analizzare e rispondere a situazioni cliniche complesse in unità di cura.\n\n• Sostenere i medici e le squadre di cura in una pratica clinica basata sulla pratica basata sulle prove per garantire la qualità e la sicurezza della cura del paziente e la fornitura di assistenza in conformità con la strategia HVS e il Modello Ospedale del CHVR.\n\n• Contribuire allo sviluppo di pratiche professionali all'interno del Pôle e del CHVR.\n\n• Partecipa alla produzione e alla diffusione di conoscenze sanitarie basate su fondazioni scientifiche.\n\n• Mandati di gestione dell'esecuzione definiti con l'infermiera capo e/o infermieri capo per garantire coerenza clinica e coordinamento delle cure.\n\n• Promuovere l'attuazione di pratiche di assistenza innovative e la diffusione dei risultati della ricerca.\n\n• Integra l'esperienza del paziente nei processi di organizzazione e cura.\n\n• Partecipazione alla svolta dell'infermiera psichiatrica Pedagogica Pedagogica Picts\n\nProfilo:\n• Diploma di HES infermieristica o equivalente (obbligatorio la Croce Rossa svizzera)\n\n• Formazione professionale: idealmente post-laurea in relazione al settore adulto\n\n• Esperienza professionale nei vari settori di Adulto\n\n• Laurea magistrale in allattamento (possibilità di farlo nel corso dell'occupazione)\n\n• Esperienza di gestione del team sarebbe un bene\n\n• Alto grado di autonomia\n\n• Relazioni e abilità pedagogiche\n\n• Significato della negoziazione, della diplomazia e del consenso\n\n• Adattabilità e vettore del cambiamento\n\n• Partecipazione professionale\n\n• Una personalità dinamica con un senso di negoziazione che apre il consenso all'interprofessionalità e alla trasversalità.\n\nVerranno elaborate solo offerte che rispondono al profilo.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare la vostra conoscenza e l'esperienza; condizioni interessanti di occupazione; opportunità di formazione continua e formazione ulteriore. Trova qui tutti i vantaggi per i nostri dipendenti.",
         "en": "The canton's first employer, Hôpital du Valais, has 6,260 employees.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\nNurse clinical specialist between 80 and 100% including management mandates for the Service of Psychiatry and Psychotherapy Adult of Lower Valais of Psychiatry and Psychotherapy.\n\nMission:\n• Contribute to the development of projects and support the implementation of the guidelines and objectives defined by the Psychiatry and Psychotherapy Centre and/or the CHVR Care Directorate\n\n• Provide clinical expertise to the services of the Centre through the implementation of:\nClinical, leadership, collaborative, training and development skills, and research skills.\n\n• Identify, analyze and respond to complex clinical situations in care units.\n\n• Support clinicians and nursing teams in a clinical practice based on Evidence-Based Practice to ensure the quality and safety of patient care and the provision of care in accordance with the HVS strategy and the Hospital Model of the CHVR.\n\n• Contribute to the development of professional practices within the Pôle and CHVR.\n\n• Participate in the production and dissemination of health-care knowledge based on scientific foundations.\n\n• Implement management mandates defined with the Chief Nurse and/or Chief Nurses to ensure clinical coherence and coordination of care.\n\n• Promote the implementation of innovative care practices and the dissemination of research results.\n\n• Integrate patient experience into the organisation and care processes.\n\n• Participation in the turn of the Psychiatric Pedagogical Pedagogical Nurse Picts\n\nProfile:\n• Diploma of HES nurse or equivalent (validation Swiss Red Cross compulsory)\n\n• Vocational training: ideally post-graduate in connection with the adult sector\n\n• Professional experience in the various sectors of Adult\n\n• Master's degree in nursing (possibility of doing it in the course of employment)\n\n• Team management experience would be an asset\n\n• High degree of autonomy\n\n• Relationship and pedagogical abilities\n\n• Meaning of negotiation, diplomacy and consensus\n\n• Adaptability to and vector of change\n\n• Professional involvement\n\n• A dynamic personality with a sense of negotiation that opens up consensus in interprofessionality and cross-cuttingity.\n\nOnly offers responding to the profile will be processed.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Der erste Arbeitgeber des Kantons, Hôpital du Wallis, beschäftigt 6.260 Mitarbeiter.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhaus Romand.\n\nKrankenpfleger zwischen 80 und 100% einschließlich Managementmandate für den Dienst der Psychiatrie und Psychotherapie Erwachsener des Niederwallis für Psychiatrie und Psychotherapie.\n\nMission:\n• Beitrag zur Entwicklung von Projekten und Unterstützung bei der Umsetzung der Richtlinien und Ziele, die vom Psychiatrie- und Psychotherapiezentrum und/oder der CHVR-Versorgungsdirektion festgelegt wurden\n\n• Bereitstellung klinischer Fachkenntnisse für die Dienste des Zentrums durch die Durchführung von:\nKlinische, Führungs-, Kooperations-, Ausbildungs- und Entwicklungsfähigkeiten sowie Forschungsfähigkeiten.\n\n• Identifizieren, analysieren und reagieren auf komplexe klinische Situationen in Pflegeeinheiten.\n\n• Unterstützung von Klinikern und Pflegeteams in einer klinischen Praxis, die auf evidenzbasierter Praxis basiert, um die Qualität und Sicherheit der Patientenversorgung und die Versorgung gemäß der HVS-Strategie und dem Krankenhausmodell des CHVR zu gewährleisten.\n\n• Beitrag zur Entwicklung von Berufspraktiken innerhalb der Pôle und CHVR.\n\n• Beteiligen Sie sich an der Produktion und Verbreitung von Wissen im Gesundheitswesen auf der Grundlage wissenschaftlicher Grundlagen.\n\n• Umsetzung von Managementmandaten, die mit der leitenden Krankenschwester und / oder den leitenden Krankenschwestern festgelegt wurden, um die klinische Kohärenz und Koordination der Versorgung zu gewährleisten.\n\n• Förderung der Umsetzung innovativer Pflegepraktiken und der Verbreitung von Forschungsergebnissen.\n\n• Integrieren Sie die Patientenerfahrung in die Organisations- und Pflegeprozesse.\n\n• Teilnahme am Turn of the Psychiatric Pedagogical Pedagogical Nurse Picts\n\nProfil:\n• Diplom der HES Krankenschwester oder gleichwertig (Validierung des Schweizerischen Roten Kreuzes obligatorisch)\n\n• Berufliche Ausbildung: idealerweise postgradual im Erwachsenenbereich\n\n• Berufserfahrung in den verschiedenen Bereichen von Adult\n\n• Master-Abschluss in Pflege (Möglichkeit, es im Laufe der Beschäftigung zu tun)\n\n• Teammanagement-Erfahrung wäre ein Asset\n\n• Hohe Autonomie\n\n• Beziehung und pädagogische Fähigkeiten\n\n• Bedeutung von Verhandlungen, Diplomatie und Konsens\n\n• Anpassungsfähigkeit und Vektor der Veränderung\n\n• Berufliche Beteiligung\n\n• Eine dynamische Persönlichkeit mit Verhandlungssinn, die einen Konsens in Interprofessionalität und Querschnittsnähe eröffnet.\n\nNur Angebote, die auf das Profil antworten, werden verarbeitet.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter."
+        "de": "Der erste Arbeitgeber des Kantons, Hôpital du Wallis, beschäftigt 6.260 Mitarbeiter.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhaus Romand.\n\nKrankenpfleger zwischen 80 und 100% einschließlich Managementmandate für den Dienst der Psychiatrie und Psychotherapie Erwachsener des Niederwallis für Psychiatrie und Psychotherapie.\n\nMission:\n• Beitrag zur Entwicklung von Projekten und Unterstützung bei der Umsetzung der Richtlinien und Ziele, die vom Psychiatrie- und Psychotherapiezentrum und/oder der CHVR-Versorgungsdirektion festgelegt wurden\n\n• Bereitstellung klinischer Fachkenntnisse für die Dienste des Zentrums durch die Durchführung von:\nKlinische, Führungs-, Kooperations-, Ausbildungs- und Entwicklungsfähigkeiten sowie Forschungsfähigkeiten.\n\n• Identifizieren, analysieren und reagieren auf komplexe klinische Situationen in Pflegeeinheiten.\n\n• Unterstützung von Klinikern und Pflegeteams in einer klinischen Praxis, die auf evidenzbasierter Praxis basiert, um die Qualität und Sicherheit der Patientenversorgung und die Versorgung gemäß der HVS-Strategie und dem Krankenhausmodell des CHVR zu gewährleisten.\n\n• Beitrag zur Entwicklung von Berufspraktiken innerhalb der Pôle und CHVR.\n\n• Beteiligen Sie sich an der Produktion und Verbreitung von Wissen im Gesundheitswesen auf der Grundlage wissenschaftlicher Grundlagen.\n\n• Umsetzung von Managementmandaten, die mit der leitenden Krankenschwester und / oder den leitenden Krankenschwestern festgelegt wurden, um die klinische Kohärenz und Koordination der Versorgung zu gewährleisten.\n\n• Förderung der Umsetzung innovativer Pflegepraktiken und der Verbreitung von Forschungsergebnissen.\n\n• Integrieren Sie die Patientenerfahrung in die Organisations- und Pflegeprozesse.\n\n• Teilnahme am Turn of the Psychiatric Pedagogical Pedagogical Nurse Picts\n\nProfil:\n• Diplom der HES Krankenschwester oder gleichwertig (Validierung des Schweizerischen Roten Kreuzes obligatorisch)\n\n• Berufliche Ausbildung: idealerweise postgradual im Erwachsenenbereich\n\n• Berufserfahrung in den verschiedenen Bereichen von Adult\n\n• Master-Abschluss in Pflege (Möglichkeit, es im Laufe der Beschäftigung zu tun)\n\n• Teammanagement-Erfahrung wäre ein Asset\n\n• Hohe Autonomie\n\n• Beziehung und pädagogische Fähigkeiten\n\n• Bedeutung von Verhandlungen, Diplomatie und Konsens\n\n• Anpassungsfähigkeit und Vektor der Veränderung\n\n• Berufliche Beteiligung\n\n• Eine dynamische Persönlichkeit mit Verhandlungssinn, die einen Konsens in Interprofessionalität und Querschnittsnähe eröffnet.\n\nNur Angebote, die auf das Profil antworten, werden verarbeitet.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
+        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère spécialiste clinique entre 80 et 100% incluant des mandats de gestion pour le Service de Psychiatrie et Psychothérapie Adulte du Bas-Valais du Pôle de Psychiatrie et de Psychothérapie.\n\nMission:\n• Contribuer au développement de projets et soutenir la mise en application des directives et objectifs définis par le pôle de psychiatrie et de psychothérapie et/ou la direction des soins du CHVR\n\n• Assurer une expertise clinique auprès des services du pôle grâce à la mise en oeuvre de :\nCompétences cliniques, de compétences en leadership, en pratique collaborative, en formation et en développement ainsi que des compétences de recherche.\n\n• Identifier, analyser et intervenir auprès de situations cliniques complexes dans les unités de soins.\n\n• Soutenir les clinicien-nes et les équipes soignantes dans une pratique clinique basée sur l’Evidence-Based Practice afin de garantir la qualité et la sécurité des soins des patients et la mise en place d’une offre en soins selon la stratégie de l’HVS et le Modèle Hospitalier du CHVR.\n\n• Contribuer au développement des pratiques professionnelles au sein du Pôle et du CHVR.\n\n• Participer à la production et à la diffusion de connaissances soignantes basées sur des fondements scientifiques.\n\n• Mettre en œuvre les mandats de gestion définis avec l’infirmier chef de pôle et/ou les infirmiers chefs de service afin d’assurer la cohérence clinique ainsi que la coordination des soins.\n\n• Favoriser la mise en œuvre de pratiques de soins innovantes et la diffusion des résultats de recherche.\n\n• Intégrer dans l’organisation et les processus de soin l’expérience des patients.\n\n• Participation au tournus des piquets infirmiers cadres du Pôle de Psychiatrie\n\nProfil:\n• Diplôme d'infirmier-ère HES ou équivalent (validation Croix Rouge Suisse obligatoire)\n\n• Formation professionnelle : idéalement postgrade en lien avec le secteur Adulte\n\n• Expérience professionnelle dans les différents secteurs de l’Adulte\n\n• Master en sciences infirmières (possibilité de le réaliser en cours d’emploi)\n\n• Expérience en gestion d’équipe serait un atout\n\n• Degré élevé d’autonomie\n\n• Aptitudes relationnelles et pédagogiques\n\n• Sens de la négociation, de la diplomatie et du consensus\n\n• Capacité d’adaptation au changement et être vecteur de celui-ci\n\n• Implication professionnelle\n\n• Personnalité dynamique dotée d’un sens de la négociation ouvrant sur des consensus en interprofessionnalité et transversalité.\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
       },
       "location": "Monthey",
       "canton": "VS",
@@ -3460,7 +3460,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1eb0817b47b89310339c9146736d434d/ATSANN0005089/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:09.414Z",
+      "crawledAt": "2026-12-04T09:18:25.441Z",
       "_hvsMeta": {
         "number": "ATSANN0005089",
         "sysId": "1eb0817b47b89310339c9146736d434d",
@@ -3468,6 +3468,21 @@
         "famille": "Soins",
         "site": "MONTHEY"
       },
+      "firstSeenAt": "2026-12-03T21:20:09.414Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et"
+        ],
+        "en": [
+          "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et"
+        ],
+        "de": [
+          "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-specialiste-clinique-entre-80-et-100-pour-le-service-de-psychiatrie-et"
+      ],
       "salaryMin": 86500,
       "salaryMax": 120500,
       "currency": "CHF",
@@ -3485,35 +3500,34 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:20:09.414Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:20:09.414Z"
+      "validThrough": "2027-03-03T09:18:25.441Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-du-valais-7ed8c5c7e89d",
-      "slug": "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de",
+      "slug": "infermiera-specialista-clinico-tra-il-60-e-l-80-per-i-centri-di-psichiatria-e-psicoterapia-ambulatoriale-in-vallese",
       "slugByLocale": {
-        "fr": "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de",
-        "it": "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de",
-        "en": "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de",
-        "de": "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de"
+        "it": "infermiera-specialista-clinico-tra-il-60-e-l-80-per-i-centri-di-psichiatria-e-psicoterapia-ambulatoriale-in-vallese",
+        "en": "nurse-clinical-specialist-between-60-and-80-for-outpatient-psychiatry-and-psychotherapy-centers-in-valais-central",
+        "de": "krankenpfleger-zwischen-60-und-80-fur-ambulante-psychiatrie-und-psychotherapiezentren-im-walliser-zentrum-hopital-du",
+        "fr": "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
       "companyDomain": "hopitalvs.ch",
       "title": "Infirmier-ère spécialiste clinique entre 60 et 80% pour les centres ambulatoires de psychiatrie et psychothérapie du Valais Central",
       "titleByLocale": {
-        "fr": "Infirmier-ère spécialiste clinique entre 60 et 80% pour les centres ambulatoires de psychiatrie et psychothérapie du Valais Central",
         "it": "Infermiera specialista clinico tra il 60 e l'80% per i centri di psichiatria e psicoterapia ambulatoriale in Vallese Centrale",
         "en": "Nurse clinical specialist between 60 and 80% for outpatient psychiatry and psychotherapy centers in Valais Central",
-        "de": "Krankenpfleger zwischen 60 und 80% für ambulante Psychiatrie und Psychotherapiezentren im Walliser Zentrum"
+        "de": "Krankenpfleger zwischen 60 und 80% für ambulante Psychiatrie und Psychotherapiezentren im Walliser Zentrum",
+        "fr": "Infirmier-ère spécialiste clinique entre 60 et 80% pour les centres ambulatoires de psychiatrie et psychothérapie du Valais Central"
       },
       "description": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère spécialiste clinique entre 60 et 80% incluant des mandats de gestion pour les centres ambulatoires de psychiatrie et psychothérapie du Valais Central, au sein du Pôle de Psychiatrie et de Psychothérapie.\n\nMission:\n• Contribuer au développement de projets et soutenir la mise en application des directives et objectifs définis par le pôle de psychiatrie et de psychothérapie et/ou la direction des soins du CHVR.\n\n• Assurer une expertise clinique auprès des services du pôle grâce à la mise en oeuvre de :\nCompétences cliniques, de compétences en leadership, en pratique collaborative, en formation et en développement ainsi que des compétences de recherche.\n\n• Identifier, analyser et intervenir auprès de situations cliniques complexes dans les centres ambulatoires.\n\n• Soutenir les clinicien-nes et les équipes soignantes dans une pratique clinique basée sur l’Evidence-Based Practice afin de garantir la qualité et la sécurité des soins des patients et la mise en place d’une offre en soins selon la stratégie de l’HVS et le Modèle Hospitalier du CHVR.\n\n• Contribuer au développement des pratiques professionnelles au sein du Pôle et du CHVR.\n\n• Participer à la production et à la diffusion de connaissances soignantes basées sur des fondements scientifiques.\n\n• Mettre en œuvre les mandats de gestion définis avec l’infirmier chef de pôle et/ou les infirmiers chefs de service afin d’assurer la cohérence clinique ainsi que la coordination des soins.\n\n• Favoriser la mise en œuvre de pratiques de soins innovantes et la diffusion des résultats de recherche.\n\n• Intégrer dans l’organisation et les processus de soin l’expérience des patients.\n\n• Participation au tournus des piquets infirmiers cadres du Pôle de Psychiatrie.\n\nProfil:\n• Diplôme d'infirmier-ère HES ou équivalent (validation Croix Rouge Suisse obligatoire)\n\n• Formation professionnelle : idéalement postgrade en lien avec le secteur Adulte\n\n• Expérience professionnelle dans les différents secteurs de l’Adulte, idéalement en\n\n• ambulatoire\n\n• Master en sciences infirmières (possibilité de le réaliser en cours d’emploi)\n\n• Expérience en gestion d’équipe serait un atout\n\n• Degré élevé d’autonomie\n\n• Aptitudes relationnelles et pédagogiques\n\n• Sens de la négociation, de la diplomatie et du consensus\n\n• Capacité d’adaptation au changement et être vecteur de celui-ci\n\n• Implication professionnelle\n\n• Personnalité dynamique dotée d’un sens de la négociation ouvrant sur des consensus en interprofessionnalité et transversalité.\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
       "descriptionByLocale": {
-        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère spécialiste clinique entre 60 et 80% incluant des mandats de gestion pour les centres ambulatoires de psychiatrie et psychothérapie du Valais Central, au sein du Pôle de Psychiatrie et de Psychothérapie.\n\nMission:\n• Contribuer au développement de projets et soutenir la mise en application des directives et objectifs définis par le pôle de psychiatrie et de psychothérapie et/ou la direction des soins du CHVR.\n\n• Assurer une expertise clinique auprès des services du pôle grâce à la mise en oeuvre de :\nCompétences cliniques, de compétences en leadership, en pratique collaborative, en formation et en développement ainsi que des compétences de recherche.\n\n• Identifier, analyser et intervenir auprès de situations cliniques complexes dans les centres ambulatoires.\n\n• Soutenir les clinicien-nes et les équipes soignantes dans une pratique clinique basée sur l’Evidence-Based Practice afin de garantir la qualité et la sécurité des soins des patients et la mise en place d’une offre en soins selon la stratégie de l’HVS et le Modèle Hospitalier du CHVR.\n\n• Contribuer au développement des pratiques professionnelles au sein du Pôle et du CHVR.\n\n• Participer à la production et à la diffusion de connaissances soignantes basées sur des fondements scientifiques.\n\n• Mettre en œuvre les mandats de gestion définis avec l’infirmier chef de pôle et/ou les infirmiers chefs de service afin d’assurer la cohérence clinique ainsi que la coordination des soins.\n\n• Favoriser la mise en œuvre de pratiques de soins innovantes et la diffusion des résultats de recherche.\n\n• Intégrer dans l’organisation et les processus de soin l’expérience des patients.\n\n• Participation au tournus des piquets infirmiers cadres du Pôle de Psychiatrie.\n\nProfil:\n• Diplôme d'infirmier-ère HES ou équivalent (validation Croix Rouge Suisse obligatoire)\n\n• Formation professionnelle : idéalement postgrade en lien avec le secteur Adulte\n\n• Expérience professionnelle dans les différents secteurs de l’Adulte, idéalement en\n\n• ambulatoire\n\n• Master en sciences infirmières (possibilité de le réaliser en cours d’emploi)\n\n• Expérience en gestion d’équipe serait un atout\n\n• Degré élevé d’autonomie\n\n• Aptitudes relationnelles et pédagogiques\n\n• Sens de la négociation, de la diplomatie et du consensus\n\n• Capacité d’adaptation au changement et être vecteur de celui-ci\n\n• Implication professionnelle\n\n• Personnalité dynamique dotée d’un sens de la négociation ouvrant sur des consensus en interprofessionnalité et transversalité.\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
         "it": "Il primo datore di lavoro del cantone, Hôpital du Valais, ha 6.260 dipendenti.\n\nL'Ospedale Vallese è alla ricerca del Centro ospedaliero romano Vallese.\n\nInfermiera specialista clinico tra il 60 e l'80% tra cui mandati di gestione per centri di psichiatria e psicoterapia ambulatoriale in Vallese Centrale, all'interno della Pôle de Psychiatrie et de Psychothérapie.\n\nMissione:\n• Contribuire allo sviluppo di progetti e sostenere l'attuazione delle linee guida e degli obiettivi definiti dal Centro per la Psichiatria e la Psicoterapia e/o dalla Direzione per la cura del CHVR.\n\n• Fornire competenze cliniche ai servizi del Centro attraverso l'attuazione di:\nCapacità cliniche, di leadership, di collaborazione, di formazione e di sviluppo e di ricerca.\n\n• Identificare, analizzare e rispondere a situazioni cliniche complesse nei centri ambulatoriali.\n\n• Sostenere i medici e le squadre di cura in una pratica clinica basata sulla pratica basata sulle prove per garantire la qualità e la sicurezza della cura del paziente e la fornitura di assistenza in conformità con la strategia HVS e il Modello Ospedale del CHVR.\n\n• Contribuire allo sviluppo di pratiche professionali all'interno del Pôle e del CHVR.\n\n• Partecipa alla produzione e alla diffusione di conoscenze sanitarie basate su fondazioni scientifiche.\n\n• Mandati di gestione dell'esecuzione definiti con l'infermiera capo e/o infermieri capo per garantire coerenza clinica e coordinamento delle cure.\n\n• Promuovere l'attuazione di pratiche di assistenza innovative e la diffusione dei risultati della ricerca.\n\n• Integra l'esperienza del paziente nei processi di organizzazione e cura.\n\n• Partecipazione alla rotazione dei Pricks Psichiatri.\n\nProfilo:\n• Diploma di HES infermieristica o equivalente (obbligatorio la Croce Rossa svizzera)\n\n• Formazione professionale: idealmente post-laurea in relazione al settore adulto\n\n• Esperienza professionale nei vari settori di Adulto, idealmente in\n\n• ambulatorio\n\n• Laurea magistrale in allattamento (possibilità di farlo nel corso dell'occupazione)\n\n• Esperienza di gestione del team sarebbe un bene\n\n• Alto grado di autonomia\n\n• Relazioni e abilità pedagogiche\n\n• Significato della negoziazione, della diplomazia e del consenso\n\n• Adattabilità e vettore del cambiamento\n\n• Partecipazione professionale\n\n• Una personalità dinamica con un senso di negoziazione che apre il consenso all'interprofessionalità e alla trasversalità.\n\nVerranno elaborate solo offerte che rispondono al profilo.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare la vostra conoscenza e l'esperienza; condizioni interessanti di occupazione; opportunità di formazione continua e formazione ulteriore. Trova qui tutti i vantaggi per i nostri dipendenti.",
         "en": "The canton's first employer, Hôpital du Valais, has 6,260 employees.\n\nThe Valais Hospital is looking for the Valais Romand Hospital Centre.\n\nNurse clinical specialist between 60 and 80% including management mandates for outpatient psychiatry and psychotherapy centres in Valais Central, within the Pôle de Psychiatrie et de Psychothérapie.\n\nMission:\n• Contribute to the development of projects and support the implementation of the guidelines and objectives defined by the Centre for Psychiatry and Psychotherapy and/or the CHVR Care Directorate.\n\n• Provide clinical expertise to the services of the Centre through the implementation of:\nClinical, leadership, collaborative, training and development skills, and research skills.\n\n• Identify, analyze and respond to complex clinical situations in outpatient centres.\n\n• Support clinicians and nursing teams in a clinical practice based on Evidence-Based Practice to ensure the quality and safety of patient care and the provision of care in accordance with the HVS strategy and the Hospital Model of the CHVR.\n\n• Contribute to the development of professional practices within the Pôle and CHVR.\n\n• Participate in the production and dissemination of health-care knowledge based on scientific foundations.\n\n• Implement management mandates defined with the Chief Nurse and/or Chief Nurses to ensure clinical coherence and coordination of care.\n\n• Promote the implementation of innovative care practices and the dissemination of research results.\n\n• Integrate patient experience into the organisation and care processes.\n\n• Participation in the rotation of the Psychiatrian Pricks.\n\nProfile:\n• Diploma of HES nurse or equivalent (validation Swiss Red Cross compulsory)\n\n• Vocational training: ideally post-graduate in connection with the adult sector\n\n• Professional experience in the various sectors of Adult, ideally in\n\n• ambulatory\n\n• Master's degree in nursing (possibility of doing it in the course of employment)\n\n• Team management experience would be an asset\n\n• High degree of autonomy\n\n• Relationship and pedagogical abilities\n\n• Meaning of negotiation, diplomacy and consensus\n\n• Adaptability to and vector of change\n\n• Professional involvement\n\n• A dynamic personality with a sense of negotiation that opens up consensus in interprofessionality and cross-cuttingity.\n\nOnly offers responding to the profile will be processed.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Der erste Arbeitgeber des Kantons, Hôpital du Wallis, beschäftigt 6.260 Mitarbeiter.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhaus Romand.\n\nKrankenpfleger zwischen 60 und 80%, einschließlich Managementmandate für ambulante Psychiatrie und Psychotherapiezentren im Walliser Zentrum, innerhalb der Pôle de Psychiatrie et de Psychothérapie.\n\nMission:\n• Beitrag zur Entwicklung von Projekten und Unterstützung der Umsetzung der Richtlinien und Ziele, die vom Zentrum für Psychiatrie und Psychotherapie und / oder der CHVR Care Directorate festgelegt wurden.\n\n• Bereitstellung klinischer Fachkenntnisse für die Dienste des Zentrums durch die Durchführung von:\nKlinische, Führungs-, Kooperations-, Ausbildungs- und Entwicklungsfähigkeiten sowie Forschungsfähigkeiten.\n\n• Identifizieren, analysieren und reagieren auf komplexe klinische Situationen in ambulanten Zentren.\n\n• Unterstützung von Klinikern und Pflegeteams in einer klinischen Praxis, die auf evidenzbasierter Praxis basiert, um die Qualität und Sicherheit der Patientenversorgung und die Versorgung gemäß der HVS-Strategie und dem Krankenhausmodell des CHVR zu gewährleisten.\n\n• Beitrag zur Entwicklung von Berufspraktiken innerhalb der Pôle und CHVR.\n\n• Beteiligen Sie sich an der Produktion und Verbreitung von Wissen im Gesundheitswesen auf der Grundlage wissenschaftlicher Grundlagen.\n\n• Umsetzung von Managementmandaten, die mit der leitenden Krankenschwester und / oder den leitenden Krankenschwestern festgelegt wurden, um die klinische Kohärenz und Koordination der Versorgung zu gewährleisten.\n\n• Förderung der Umsetzung innovativer Pflegepraktiken und der Verbreitung von Forschungsergebnissen.\n\n• Integrieren Sie die Patientenerfahrung in die Organisations- und Pflegeprozesse.\n\n• Teilnahme an der Rotation der Psychiatrian Pricks.\n\nProfil:\n• Diplom der HES Krankenschwester oder gleichwertig (Validierung des Schweizerischen Roten Kreuzes obligatorisch)\n\n• Berufliche Ausbildung: idealerweise postgradual im Erwachsenenbereich\n\n• Berufserfahrung in den verschiedenen Bereichen von Adult, idealerweise in\n\n• ambulant\n\n• Master-Abschluss in Pflege (Möglichkeit, es im Laufe der Beschäftigung zu tun)\n\n• Teammanagement-Erfahrung wäre ein Asset\n\n• Hohe Autonomie\n\n• Beziehung und pädagogische Fähigkeiten\n\n• Bedeutung von Verhandlungen, Diplomatie und Konsens\n\n• Anpassungsfähigkeit und Vektor der Veränderung\n\n• Berufliche Beteiligung\n\n• Eine dynamische Persönlichkeit mit Verhandlungssinn, die einen Konsens in Interprofessionalität und Querschnittsnähe eröffnet.\n\nNur Angebote, die auf das Profil antworten, werden verarbeitet.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter."
+        "de": "Der erste Arbeitgeber des Kantons, Hôpital du Wallis, beschäftigt 6.260 Mitarbeiter.\n\nDas Walliser Krankenhaus sucht das Walliser Krankenhaus Romand.\n\nKrankenpfleger zwischen 60 und 80%, einschließlich Managementmandate für ambulante Psychiatrie und Psychotherapiezentren im Walliser Zentrum, innerhalb der Pôle de Psychiatrie et de Psychothérapie.\n\nMission:\n• Beitrag zur Entwicklung von Projekten und Unterstützung der Umsetzung der Richtlinien und Ziele, die vom Zentrum für Psychiatrie und Psychotherapie und / oder der CHVR Care Directorate festgelegt wurden.\n\n• Bereitstellung klinischer Fachkenntnisse für die Dienste des Zentrums durch die Durchführung von:\nKlinische, Führungs-, Kooperations-, Ausbildungs- und Entwicklungsfähigkeiten sowie Forschungsfähigkeiten.\n\n• Identifizieren, analysieren und reagieren auf komplexe klinische Situationen in ambulanten Zentren.\n\n• Unterstützung von Klinikern und Pflegeteams in einer klinischen Praxis, die auf evidenzbasierter Praxis basiert, um die Qualität und Sicherheit der Patientenversorgung und die Versorgung gemäß der HVS-Strategie und dem Krankenhausmodell des CHVR zu gewährleisten.\n\n• Beitrag zur Entwicklung von Berufspraktiken innerhalb der Pôle und CHVR.\n\n• Beteiligen Sie sich an der Produktion und Verbreitung von Wissen im Gesundheitswesen auf der Grundlage wissenschaftlicher Grundlagen.\n\n• Umsetzung von Managementmandaten, die mit der leitenden Krankenschwester und / oder den leitenden Krankenschwestern festgelegt wurden, um die klinische Kohärenz und Koordination der Versorgung zu gewährleisten.\n\n• Förderung der Umsetzung innovativer Pflegepraktiken und der Verbreitung von Forschungsergebnissen.\n\n• Integrieren Sie die Patientenerfahrung in die Organisations- und Pflegeprozesse.\n\n• Teilnahme an der Rotation der Psychiatrian Pricks.\n\nProfil:\n• Diplom der HES Krankenschwester oder gleichwertig (Validierung des Schweizerischen Roten Kreuzes obligatorisch)\n\n• Berufliche Ausbildung: idealerweise postgradual im Erwachsenenbereich\n\n• Berufserfahrung in den verschiedenen Bereichen von Adult, idealerweise in\n\n• ambulant\n\n• Master-Abschluss in Pflege (Möglichkeit, es im Laufe der Beschäftigung zu tun)\n\n• Teammanagement-Erfahrung wäre ein Asset\n\n• Hohe Autonomie\n\n• Beziehung und pädagogische Fähigkeiten\n\n• Bedeutung von Verhandlungen, Diplomatie und Konsens\n\n• Anpassungsfähigkeit und Vektor der Veränderung\n\n• Berufliche Beteiligung\n\n• Eine dynamische Persönlichkeit mit Verhandlungssinn, die einen Konsens in Interprofessionalität und Querschnittsnähe eröffnet.\n\nNur Angebote, die auf das Profil antworten, werden verarbeitet.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
+        "fr": "1er employeur du canton, l’Hôpital du Valais compte 6’260 collaborateurs-trices.\n\nL’Hôpital du Valais cherche pour le Centre Hospitalier du Valais Romand un-e\n\nInfirmier-ère spécialiste clinique entre 60 et 80% incluant des mandats de gestion pour les centres ambulatoires de psychiatrie et psychothérapie du Valais Central, au sein du Pôle de Psychiatrie et de Psychothérapie.\n\nMission:\n• Contribuer au développement de projets et soutenir la mise en application des directives et objectifs définis par le pôle de psychiatrie et de psychothérapie et/ou la direction des soins du CHVR.\n\n• Assurer une expertise clinique auprès des services du pôle grâce à la mise en oeuvre de :\nCompétences cliniques, de compétences en leadership, en pratique collaborative, en formation et en développement ainsi que des compétences de recherche.\n\n• Identifier, analyser et intervenir auprès de situations cliniques complexes dans les centres ambulatoires.\n\n• Soutenir les clinicien-nes et les équipes soignantes dans une pratique clinique basée sur l’Evidence-Based Practice afin de garantir la qualité et la sécurité des soins des patients et la mise en place d’une offre en soins selon la stratégie de l’HVS et le Modèle Hospitalier du CHVR.\n\n• Contribuer au développement des pratiques professionnelles au sein du Pôle et du CHVR.\n\n• Participer à la production et à la diffusion de connaissances soignantes basées sur des fondements scientifiques.\n\n• Mettre en œuvre les mandats de gestion définis avec l’infirmier chef de pôle et/ou les infirmiers chefs de service afin d’assurer la cohérence clinique ainsi que la coordination des soins.\n\n• Favoriser la mise en œuvre de pratiques de soins innovantes et la diffusion des résultats de recherche.\n\n• Intégrer dans l’organisation et les processus de soin l’expérience des patients.\n\n• Participation au tournus des piquets infirmiers cadres du Pôle de Psychiatrie.\n\nProfil:\n• Diplôme d'infirmier-ère HES ou équivalent (validation Croix Rouge Suisse obligatoire)\n\n• Formation professionnelle : idéalement postgrade en lien avec le secteur Adulte\n\n• Expérience professionnelle dans les différents secteurs de l’Adulte, idéalement en\n\n• ambulatoire\n\n• Master en sciences infirmières (possibilité de le réaliser en cours d’emploi)\n\n• Expérience en gestion d’équipe serait un atout\n\n• Degré élevé d’autonomie\n\n• Aptitudes relationnelles et pédagogiques\n\n• Sens de la négociation, de la diplomatie et du consensus\n\n• Capacité d’adaptation au changement et être vecteur de celui-ci\n\n• Implication professionnelle\n\n• Personnalité dynamique dotée d’un sens de la négociation ouvrant sur des consensus en interprofessionnalité et transversalité.\n\nSeules les offres répondant au profil seront traitées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
       },
       "location": "Sion",
       "canton": "VS",
@@ -3533,7 +3547,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1d524df747f89310339c9146736d4303/ATSANN0005092/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:20:09.017Z",
+      "crawledAt": "2026-12-04T09:18:25.054Z",
       "_hvsMeta": {
         "number": "ATSANN0005092",
         "sysId": "1d524df747f89310339c9146736d4303",
@@ -3541,6 +3555,21 @@
         "famille": "Soins",
         "site": "SION"
       },
+      "firstSeenAt": "2026-12-03T21:20:09.017Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de"
+        ],
+        "en": [
+          "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de"
+        ],
+        "de": [
+          "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-specialiste-clinique-entre-60-et-80-pour-les-centres-ambulatoires-de"
+      ],
       "salaryMin": 69200,
       "salaryMax": 96400,
       "currency": "CHF",
@@ -3558,9 +3587,8 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:20:09.017Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:20:09.017Z"
+      "validThrough": "2027-03-03T09:18:25.054Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
