@@ -1,18 +1,67 @@
 {
   "key": "burkhalter-group",
   "label": "burkhalter",
-  "generatedAt": "2026-12-04T09:31:23.253Z",
-  "total": 251,
-  "newCount": 0,
+  "generatedAt": "2026-12-04T21:32:22.363Z",
+  "total": 252,
+  "newCount": 1,
   "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 249,
-  "durationMs": 505210,
-  "avgDurationMs": 505210,
+  "durationMs": 507542,
+  "avgDurationMs": 507542,
   "durationHistory": [
-    505210
+    507542
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "title": "Lüftungsanlagenbauer/in (100%)",
+      "slug": "luftungsanlagenbauer-in-100-hans-ziegler-ag-hauptsitz-lachen",
+      "url": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/lueftungsanlagenbauer-in-932",
+      "applyUrl": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/lueftungsanlagenbauer-in-932",
+      "company": "Hans Ziegler AG Hauptsitz",
+      "companyKey": "burkhalter-group",
+      "companyDomain": "burkhalter.ch",
+      "location": "Lachen",
+      "addressLocality": "Lachen",
+      "addressRegion": "SZ",
+      "addressCountry": "CH",
+      "postalCode": "8853",
+      "streetAddress": "Sagenriet 9",
+      "canton": "SZ",
+      "country": "CH",
+      "category": "Ingegneria & Tecnica",
+      "sector": "Impiantistica & Tecnologia Edilizia",
+      "source": "burkhalter-dedicated-crawler",
+      "sourceLang": "de",
+      "datePosted": "2023-03-12",
+      "postedDate": "2023-03-12",
+      "postingDateSource": "reported",
+      "employmentType": "full-time",
+      "contractType": "full-time",
+      "crawledAt": "2026-12-04T21:32:00.387Z",
+      "coordinates": [
+        47.1896268,
+        8.8482094
+      ],
+      "id": "burkhalter-group-5cf927107420",
+      "needsRetranslation": true,
+      "salaryMin": 78500,
+      "salaryMax": 119000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-03T21:32:00.387Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T21:32:00.387Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
   "updatedJobs": [
     {
       "title": "Teamleiter/in Fotovoltaik (100%)",
@@ -39,7 +88,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.400Z",
+      "crawledAt": "2026-12-04T21:32:00.209Z",
       "coordinates": [
         46.7255703,
         7.6144883
@@ -51,7 +100,7 @@
       "salarySource": "reported",
       "firstSeenAt": "2026-09-28T03:38:03.399Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.400Z",
+      "validThrough": "2027-01-03T21:32:00.209Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9",
       "_qualityScore": 97,
@@ -83,7 +132,7 @@
       "postedDate": "2026-06-05",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.404Z",
+      "crawledAt": "2026-12-04T21:32:00.218Z",
       "coordinates": [
         46.489223,
         9.845449
@@ -100,7 +149,7 @@
       "datePosted": "2026-06-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.404Z",
+      "validThrough": "2027-01-03T21:32:00.218Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -138,7 +187,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.387Z",
+      "crawledAt": "2026-12-04T21:32:00.180Z",
       "coordinates": [
         47.4475084,
         8.2958604
@@ -149,7 +198,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T09:31:10.387Z",
+      "validThrough": "2027-03-01T21:32:00.180Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-07-02T21:33:53.569Z",
       "_qualityScore": 97,
@@ -185,7 +234,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.388Z",
+      "crawledAt": "2026-12-04T21:32:00.181Z",
       "coordinates": [
         47.5517966,
         9.2740066
@@ -196,7 +245,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T09:31:10.388Z",
+      "validThrough": "2027-02-24T21:32:00.181Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T09:33:12.632Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/bauspengler-in-efz-1266",
@@ -233,7 +282,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.389Z",
+      "crawledAt": "2026-12-04T21:32:00.185Z",
       "coordinates": [
         47.6920089,
         8.6238034
@@ -244,7 +293,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T09:31:10.389Z",
+      "validThrough": "2027-02-16T21:32:00.185Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-18T21:40:31.605Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/servicetechniker-in-sanitaer-895",
@@ -281,7 +330,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.390Z",
+      "crawledAt": "2026-12-04T21:32:00.187Z",
       "coordinates": [
         46.3939445,
         6.2296183
@@ -293,7 +342,7 @@
       "salarySource": "reported",
       "firstSeenAt": "2026-10-30T21:29:05.984Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:31:10.390Z",
+      "validThrough": "2027-01-28T21:32:00.187Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/chef-fe-de-projets-en-installations-electriques-1755",
       "_qualityScore": 99,
@@ -329,7 +378,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.391Z",
+      "crawledAt": "2026-12-04T21:32:00.188Z",
       "coordinates": [
         46.8823512,
         9.8788827
@@ -341,7 +390,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-30T09:24:34.482Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:31:10.391Z",
+      "validThrough": "2027-01-28T21:32:00.188Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/monteur-lueftung-quereinsteiger-1748",
       "_qualityScore": 97,
@@ -377,7 +426,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.392Z",
+      "crawledAt": "2026-12-04T21:32:00.190Z",
       "coordinates": [
         46.8823512,
         9.8788827
@@ -389,7 +438,7 @@
       "salarySource": "reported",
       "firstSeenAt": "2026-10-30T09:24:34.482Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:31:10.392Z",
+      "validThrough": "2027-01-28T21:32:00.190Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/projektleiter-in-lueftung-756",
       "_qualityScore": 97,
@@ -425,7 +474,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.392Z",
+      "crawledAt": "2026-12-04T21:32:00.191Z",
       "coordinates": [
         47.3182296,
         8.5215463
@@ -437,7 +486,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-29T21:50:46.437Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T09:31:10.392Z",
+      "validThrough": "2027-01-27T21:32:00.191Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/lueftungsreiniger-in-1754",
       "_qualityScore": 97,
@@ -473,7 +522,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.393Z",
+      "crawledAt": "2026-12-04T21:32:00.192Z",
       "coordinates": [
         47.3182296,
         8.5215463
@@ -485,7 +534,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-29T21:50:46.438Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T09:31:10.393Z",
+      "validThrough": "2027-01-27T21:32:00.192Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/kaeltetechniker-in-klima-lueftung-1753",
       "_qualityScore": 97,
@@ -521,7 +570,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.393Z",
+      "crawledAt": "2026-12-04T21:32:00.193Z",
       "coordinates": [
         47.5646191,
         9.150227
@@ -533,7 +582,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-19T09:24:25.606Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T09:31:10.393Z",
+      "validThrough": "2027-01-17T21:32:00.193Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/servicetechniker-in-heizung-sanitaer-1747",
       "_qualityScore": 97,
@@ -569,7 +618,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.394Z",
+      "crawledAt": "2026-12-04T21:32:00.195Z",
       "coordinates": [
         47.0884912,
         8.3439045
@@ -581,7 +630,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-07T21:26:55.297Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T09:31:10.394Z",
+      "validThrough": "2027-01-06T21:32:00.195Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/spengler-in-1744",
       "_qualityScore": 97,
@@ -617,7 +666,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.394Z",
+      "crawledAt": "2026-12-04T21:32:00.196Z",
       "coordinates": [
         47.0884912,
         8.3439045
@@ -629,7 +678,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-07T21:26:55.298Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T09:31:10.394Z",
+      "validThrough": "2027-01-05T21:32:00.196Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/abdichter-in-1743",
       "_qualityScore": 97,
@@ -661,7 +710,7 @@
       "postedDate": "2026-09-21",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.395Z",
+      "crawledAt": "2026-12-04T21:32:00.197Z",
       "coordinates": [
         47.3765752,
         8.5603708
@@ -678,7 +727,7 @@
       "datePosted": "2026-09-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.395Z",
+      "validThrough": "2027-01-03T21:32:00.197Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -709,7 +758,7 @@
       "postedDate": "2026-09-15",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.395Z",
+      "crawledAt": "2026-12-04T21:32:00.198Z",
       "coordinates": [
         46.1080222,
         7.9256477
@@ -726,7 +775,7 @@
       "datePosted": "2026-09-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.395Z",
+      "validThrough": "2027-01-03T21:32:00.198Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -757,7 +806,7 @@
       "postedDate": "2026-09-15",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.396Z",
+      "crawledAt": "2026-12-04T21:32:00.199Z",
       "coordinates": [
         47.0884912,
         8.3439045
@@ -774,7 +823,7 @@
       "datePosted": "2026-09-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.396Z",
+      "validThrough": "2027-01-03T21:32:00.199Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -805,7 +854,7 @@
       "postedDate": "2026-08-24",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.396Z",
+      "crawledAt": "2026-12-04T21:32:00.200Z",
       "coordinates": [
         47.5567228,
         7.5424767
@@ -822,7 +871,7 @@
       "datePosted": "2026-08-24",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.396Z",
+      "validThrough": "2027-01-03T21:32:00.200Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true,
       "_qualityScore": 97,
@@ -854,7 +903,7 @@
       "postedDate": "2026-08-21",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.397Z",
+      "crawledAt": "2026-12-04T21:32:00.201Z",
       "coordinates": [
         47.3885458,
         8.495987
@@ -871,7 +920,7 @@
       "datePosted": "2026-08-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.397Z",
+      "validThrough": "2027-01-03T21:32:00.201Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -902,7 +951,7 @@
       "postedDate": "2026-08-21",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.397Z",
+      "crawledAt": "2026-12-04T21:32:00.203Z",
       "coordinates": [
         47.5517966,
         9.2740066
@@ -919,7 +968,7 @@
       "datePosted": "2026-08-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.397Z",
+      "validThrough": "2027-01-03T21:32:00.203Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -950,7 +999,7 @@
       "postedDate": "2026-08-21",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.398Z",
+      "crawledAt": "2026-12-04T21:32:00.204Z",
       "coordinates": [
         47.5517966,
         9.2740066
@@ -967,7 +1016,7 @@
       "datePosted": "2026-08-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.398Z",
+      "validThrough": "2027-01-03T21:32:00.204Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -998,7 +1047,7 @@
       "postedDate": "2026-08-05",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.399Z",
+      "crawledAt": "2026-12-04T21:32:00.205Z",
       "coordinates": [
         47.1896268,
         8.8482094
@@ -1015,7 +1064,7 @@
       "datePosted": "2026-08-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.399Z",
+      "validThrough": "2027-01-03T21:32:00.205Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1046,7 +1095,7 @@
       "postedDate": "2026-07-31",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.399Z",
+      "crawledAt": "2026-12-04T21:32:00.208Z",
       "coordinates": [
         47.5567228,
         7.5424767
@@ -1063,7 +1112,7 @@
       "datePosted": "2026-07-31",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.399Z",
+      "validThrough": "2027-01-03T21:32:00.208Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1094,7 +1143,7 @@
       "postedDate": "2026-07-16",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.400Z",
+      "crawledAt": "2026-12-04T21:32:00.210Z",
       "coordinates": [
         46.1078651,
         7.0997695
@@ -1111,7 +1160,7 @@
       "datePosted": "2026-07-16",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.400Z",
+      "validThrough": "2027-01-03T21:32:00.210Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1142,7 +1191,7 @@
       "postedDate": "2026-07-10",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.401Z",
+      "crawledAt": "2026-12-04T21:32:00.211Z",
       "coordinates": [
         47.3885458,
         8.495987
@@ -1159,7 +1208,7 @@
       "datePosted": "2026-07-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.401Z",
+      "validThrough": "2027-01-03T21:32:00.211Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1190,7 +1239,7 @@
       "postedDate": "2026-07-01",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.401Z",
+      "crawledAt": "2026-12-04T21:32:00.212Z",
       "coordinates": [
         46.9669411,
         9.5551841
@@ -1207,7 +1256,7 @@
       "datePosted": "2026-07-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.401Z",
+      "validThrough": "2027-01-03T21:32:00.212Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1238,7 +1287,7 @@
       "postedDate": "2026-06-15",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.403Z",
+      "crawledAt": "2026-12-04T21:32:00.217Z",
       "coordinates": [
         47.4691438,
         9.0315766
@@ -1255,7 +1304,7 @@
       "datePosted": "2026-06-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.403Z",
+      "validThrough": "2027-01-03T21:32:00.217Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1286,7 +1335,7 @@
       "postedDate": "2026-06-01",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.404Z",
+      "crawledAt": "2026-12-04T21:32:00.219Z",
       "coordinates": [
         46.9530906,
         9.5696389
@@ -1303,7 +1352,7 @@
       "datePosted": "2026-06-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.404Z",
+      "validThrough": "2027-01-03T21:32:00.219Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1334,7 +1383,7 @@
       "postedDate": "2026-06-01",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.405Z",
+      "crawledAt": "2026-12-04T21:32:00.220Z",
       "coordinates": [
         46.9530906,
         9.5696389
@@ -1351,7 +1400,7 @@
       "datePosted": "2026-06-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.405Z",
+      "validThrough": "2027-01-03T21:32:00.220Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1382,7 +1431,7 @@
       "postedDate": "2026-05-28",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.405Z",
+      "crawledAt": "2026-12-04T21:32:00.222Z",
       "coordinates": [
         47.3765752,
         8.5603708
@@ -1399,7 +1448,7 @@
       "datePosted": "2026-05-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.405Z",
+      "validThrough": "2027-01-03T21:32:00.222Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1434,7 +1483,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.407Z",
+      "crawledAt": "2026-12-04T21:32:00.229Z",
       "coordinates": [
         47.410293,
         9.3385108
@@ -1445,7 +1494,7 @@
       "currency": "CHF",
       "salarySource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.407Z",
+      "validThrough": "2027-01-03T21:32:00.229Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-19T21:43:30.715Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/projektleiter-sanitaer-1684",
@@ -1478,7 +1527,7 @@
       "postedDate": "2026-05-08",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.408Z",
+      "crawledAt": "2026-12-04T21:32:00.230Z",
       "coordinates": [
         47.3935972,
         8.1643977
@@ -1495,7 +1544,7 @@
       "datePosted": "2026-05-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.408Z",
+      "validThrough": "2027-01-03T21:32:00.230Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true,
       "_qualityScore": 97,
@@ -1527,7 +1576,7 @@
       "postedDate": "2026-05-08",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-04T09:31:10.408Z",
+      "crawledAt": "2026-12-04T21:32:00.231Z",
       "coordinates": [
         47.3096077,
         7.8926763
@@ -1544,7 +1593,7 @@
       "datePosted": "2026-05-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:31:10.408Z",
+      "validThrough": "2027-01-03T21:32:00.231Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true,
       "_qualityScore": 97,
@@ -1556,5 +1605,5 @@
       }
     }
   ],
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
 }
