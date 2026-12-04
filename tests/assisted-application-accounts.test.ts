@@ -96,6 +96,17 @@ describe('portal account pages', () => {
     })).toBe(false);
   });
 
+  it('distinguishes the Coop registration heading from a duplicate account error', () => {
+    const fields = [
+      { label: 'E-Mail-Adresse: *', inputType: 'email' },
+      { inputType: 'password' },
+      { inputType: 'password' },
+    ];
+    const text = 'Karrierechancen: Konto anlegen Bereits registriert? Melde dich hier an. E-Mail-Adresse: *';
+    expect(hasExistingAccountPrompt({ fields, text })).toBe(false);
+    expect(hasExistingAccountPrompt({ fields, text, errors: ['Diese E-Mail-Adresse ist bereits registriert.'] })).toBe(true);
+  });
+
   it.each([
     'Already have an account? Sign in to continue',
     'Jetzt anmelden',
