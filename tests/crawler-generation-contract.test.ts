@@ -6,6 +6,7 @@ import {
   GROUP_MANIFEST_REASON_CODES,
   createCrawlerGenerationRoster,
   createGroupTerminalManifest,
+  crawlerSourceBlobMatches,
   digestDocument,
   evaluateCrawlerGenerationBarrier,
   validateCrawlerGenerationRoster,
@@ -317,6 +318,103 @@ describe('crawler generation contracts', () => {
     const mutated = evaluate(readyFixture(), { sourceFileMatches: () => false });
     expect(mutated.barrier.status).toBe('blocked_manifest_invalid');
     expect(mutated.groups['01'].reasons).toContain('source_slice_hash_mismatch');
+  });
+
+  it('ignores slug-history maintenance while preserving source facts, identity and order', () => {
+    const before = {
+      crawlerKey: 'burkhalter-group',
+      jobs: [
+        {
+          id: 'job-1', sourceLang: 'de', slug: 'projektleiter-sanitarechnik',
+          url: 'https://jobs.example.test/1', title: 'Projektleiter', description: 'Source description',
+          titleByLocale: { de: 'Projektleiter', it: 'Capo progetto' },
+          descriptionByLocale: { de: 'Source description', it: 'Descrizione tradotta' },
+          previousSlugs: [], previousSlugsByLocale: {},
+        },
+        {
+          id: 'job-2', sourceLang: 'de', slug: 'elektroinstallateur',
+          url: 'https://jobs.example.test/2', title: 'Elektroinstallateur', description: 'Second source description',
+          titleByLocale: { de: 'Elektroinstallateur' },
+          descriptionByLocale: { de: 'Second source description' },
+          previousSlugs: [], previousSlugsByLocale: {},
+        },
+      ],
+    };
+    const compare = (actual: typeof before) => {
+      const blobs: Record<string, string> = {
+        expected: JSON.stringify(before),
+        actual: JSON.stringify(actual, null, 2),
+      };
+      return crawlerSourceBlobMatches((oid: string) => blobs[oid], 'actual', {
+        state: 'present', blobOid: 'expected',
+      });
+    };
+
+    const slugMaintenance = structuredClone(before);
+    slugMaintenance.jobs[0].previousSlugs = ['projektleitung-sanitaer'];
+    slugMaintenance.jobs[0].previousSlugsByLocale = { de: ['projektleitung-sanitaer'] };
+    slugMaintenance.jobs[1].previousSlugs = ['elektromonteur'];
+    slugMaintenance.jobs[1].previousSlugsByLocale = { it: ['elettricista'] };
+    slugMaintenance.jobs[0].titleByLocale.it = 'Responsabile progetto';
+    slugMaintenance.jobs[0].descriptionByLocale.it = 'Traduzione aggiornata';
+    expect(compare(slugMaintenance)).toBe(true);
+
+    const changedSourceTitle = structuredClone(before);
+    changedSourceTitle.jobs[0].titleByLocale.de = 'Projektleitung';
+    expect(compare(changedSourceTitle)).toBe(false);
+
+    const changedSourceDescription = structuredClone(before);
+    changedSourceDescription.jobs[0].descriptionByLocale.de = 'Changed source description';
+    expect(compare(changedSourceDescription)).toBe(false);
+
+    const changedActiveSlug = structuredClone(before);
+    changedActiveSlug.jobs[0].slug = 'anderer-aktiver-slug';
+    expect(compare(changedActiveSlug)).toBe(false);
+
+    const changedIdentity = structuredClone(before);
+    changedIdentity.jobs[0].id = 'replacement-job';
+    expect(compare(changedIdentity)).toBe(false);
+
+    const reordered = structuredClone(before);
+    reordered.jobs.reverse();
+    expect(compare(reordered)).toBe(false);
+  });
+
+  it('keeps slug-history-only source changes ready in an ordinary generation cycle', () => {
+    const before = {
+      crawlerKey: 'fixture',
+      jobs: [{
+        id: 'job-1', sourceLang: 'de', title: 'Pflege', slug: 'pflege',
+        titleByLocale: { de: 'Pflege' }, descriptionByLocale: { de: 'Beschreibung' },
+        previousSlugs: [], previousSlugsByLocale: {},
+      }],
+    };
+    const after = structuredClone(before);
+    after.jobs[0].previousSlugs = ['alte-pflege-route'];
+    after.jobs[0].previousSlugsByLocale = { de: ['alte-pflege-route'] };
+    const blobs: Record<string, string> = {
+      [blobOid]: JSON.stringify(before),
+      current: JSON.stringify(after),
+    };
+    const report = evaluate(readyFixture(), {
+      sourceFileMatches: (_commit: string, slice: { state: string; blobOid: string }) => crawlerSourceBlobMatches(
+        (oid: string) => blobs[oid], 'current', slice,
+      ),
+    });
+    expect(report.barrier.status).toBe('ready');
+  });
+
+  it('keeps missing manifests for the Rituals and Grace crawler failures blocking', () => {
+    const fixture = readyFixture();
+    for (const group of ['05', '19']) {
+      fixture.runObservations[group] = { ...fixture.runObservations[group], conclusion: 'failure' };
+      delete fixture.manifests[group];
+    }
+
+    const report = evaluate(fixture);
+    expect(report.barrier.status).toBe('blocked_group_failed');
+    expect(report.groups['05'].state).toBe('blocked_group_failed');
+    expect(report.groups['19'].state).toBe('blocked_group_failed');
   });
 
   it('accepts failure conclusion only when retry produced valid manifest and blocks exact lifecycle states', () => {

@@ -17,7 +17,14 @@ function sourceProjection(slice) {
   if (slice.jobs.some((job) => !job || typeof job !== 'object' || Array.isArray(job))) return null;
   return {
     ...slice,
-    jobs: slice.jobs.map(({ titleByLocale, descriptionByLocale, needsRetranslation, ...job }) => {
+    jobs: slice.jobs.map(({
+      titleByLocale,
+      descriptionByLocale,
+      needsRetranslation,
+      previousSlugs,
+      previousSlugsByLocale,
+      ...job
+    }) => {
       const sourceLang = String(job.sourceLang || 'it').trim().toLowerCase() || 'it';
       const titleLang = String(job.titleSourceLang || sourceLang).trim().toLowerCase() || sourceLang;
       return [job, titleByLocale?.[sourceLang] ?? null, titleByLocale?.[titleLang] ?? null,
