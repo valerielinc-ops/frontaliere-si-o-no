@@ -1,7 +1,7 @@
 {
   "crawlerKey": "edmond-de-rothschild",
-  "assembledAt": "2026-12-03T21:19:15.536Z",
-  "runId": "47204512440",
+  "assembledAt": "2026-12-04T09:30:30.482Z",
+  "runId": "47304669821",
   "jobs": [
     {
       "id": "edmond-de-rothschild-3967a1f10d6c",
@@ -34,7 +34,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3081",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:19:08.421Z",
+      "crawledAt": "2026-12-04T09:30:25.807Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:19:08.421Z",
+      "validThrough": "2027-02-01T09:30:25.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3038",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:19:07.860Z",
+      "crawledAt": "2026-12-04T09:30:25.181Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -154,7 +154,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:19:07.860Z",
+      "validThrough": "2027-02-02T09:30:25.181Z",
       "validThroughSource": "last-observed-window"
     }
   ]
