@@ -1,7 +1,7 @@
 {
   "key": "clinique-generale-ste-anne",
   "label": "Clinique Générale Ste-Anne",
-  "generatedAt": "2026-12-04T09:21:00.269Z",
+  "generatedAt": "2026-12-04T21:21:50.390Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 24314,
-  "avgDurationMs": 24314,
+  "unchangedCount": 1,
+  "durationMs": 5487,
+  "avgDurationMs": 5487,
   "durationHistory": [
-    24314
+    5487
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "clinique-generale-ste-anne-df3c930a9a50",
       "slug": "infermiera-clinique-generale-ste-anne-fribourg",
@@ -37,7 +39,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165033686-infirmier-ere-",
       "source": "Clinique Générale Ste-Anne Dedicated Parser (SMN clinic=CDF)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:20:26.718Z",
+      "crawledAt": "2026-12-04T21:21:30.454Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -58,7 +60,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:20:26.718Z",
+      "validThrough": "2027-03-03T21:21:30.454Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -69,7 +71,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
 }
