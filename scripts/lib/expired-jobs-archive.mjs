@@ -41,6 +41,7 @@ import {
   archiveRecordNamesPosting,
   archiveRecordSourceIdentities,
   buildStableJobIdentity,
+  declaredSourcePostingIdentities,
   stablePostingIdentities,
 } from './job-identity.mjs';
 import { isHeldFromPublication } from './translation-publication-hold.mjs';
@@ -1043,6 +1044,19 @@ function lowerSlug(record) {
 }
 
 /**
+ * Two records that BOTH declare source identities (`sourceIdentity` and every
+ * `sourceIdentityHistory` entry) whose sets share nothing name different
+ * postings. A record that declares none is not a conflict: the stable-identity
+ * match the caller already made stands.
+ */
+function declaredSourceIdentitiesDisjoint(left, right) {
+  const leftDeclared = declaredSourcePostingIdentities(left);
+  const rightDeclared = declaredSourcePostingIdentities(right);
+  if (leftDeclared.size === 0 || rightDeclared.size === 0) return false;
+  return ![...leftDeclared].some((identity) => rightDeclared.has(identity));
+}
+
+/**
  * Removed jobs whose posting is still published under ANOTHER active record.
  *
  * A record can leave a crawler's slice while the source posting stays open: the
@@ -1060,7 +1074,7 @@ function lowerSlug(record) {
  *    several active postings names a page, not a posting (Galenica writes one
  *    listing URL for every role), so such a job is archived as before;
  *  - the two records do not declare disjoint source identities
- *    (`archiveRecordNamesPosting`) and do not carry different job ids;
+ *    (`declaredSourceIdentitiesDisjoint`) and do not carry different job ids;
  *  - the pair is proven to be one posting by more than the shared URL: the same
  *    job id, the same slug, or a route of the removed job the active one already
  *    serves. The last two are weak evidence, so they are refused on an identity
@@ -1117,7 +1131,7 @@ export function findLiveIdentityTwins(removedJobs, activeJobs) {
     const [active] = matches;
     // Explicit source identities (own and merge history) that do not intersect
     // name two different postings, whatever the URL, id, slug or route say.
-    if (!archiveRecordNamesPosting(removed, active)) continue;
+    if (declaredSourceIdentitiesDisjoint(removed, active)) continue;
     const removedId = trimmedId(removed);
     const activeId = trimmedId(active);
     if (removedId && activeId && removedId.toLowerCase() !== activeId.toLowerCase()) continue;

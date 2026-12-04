@@ -187,9 +187,13 @@ describe('archiveRemovedJobsToSlice: a posting that is still active does not exp
     expect(twins.has(gone)).toBe(false);
   });
 
-  it('refuses a pair that declares different source identities even with the same URL and slug', () => {
+  it('removed and active rows with distinct sourceIdentity values, the same URL and the same slug produce no twin', () => {
     const removed = job({ id: undefined, sourceIdentity: 'url:https://careers.acme-testwerke.example/jobs/1001' });
     const active = job({ id: undefined, sourceIdentity: 'url:https://careers.acme-testwerke.example/jobs/9999' });
+    // Same URL and same slug on both rows, so only the declared identities differ.
+    expect(removed.url).toBe(active.url);
+    expect(removed.slug).toBe(active.slug);
+    expect(removed.sourceIdentity).not.toBe(active.sourceIdentity);
 
     expect(findLiveIdentityTwins([removed], [active]).size).toBe(0);
   });
