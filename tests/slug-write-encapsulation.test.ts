@@ -104,10 +104,9 @@ const DIRECT_WRITE_BASELINE: Record<string, number> = {
   'update-medacta-jobs.mjs': 1,
   'update-postch-jobs.mjs': 1,
   'update-postfinance-jobs.mjs': 1,
-  'update-skyguide-jobs.mjs': 1,
-  'update-sunrise-jobs.mjs': 3,
+  'update-sunrise-jobs.mjs': 2,
   'update-supsi-jobs.mjs': 1,
-  'update-usi-jobs.mjs': 5,
+  'update-usi-jobs.mjs': 4,
 };
 
 interface Write {

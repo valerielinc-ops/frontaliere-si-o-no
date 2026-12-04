@@ -8903,6 +8903,50 @@ export function addPreviousSlugForLocale(
 }
 
 /**
+ * Assign a title-derived slug to `job.slugByLocale[locale]` through the
+ * published-slug stability gate (scripts/lib/published-slug-stability.mjs).
+ *
+ * For the per-source writers (`update-*-jobs.mjs`, repair scripts) that derive
+ * a slug from the current title: a slug that was already served stays
+ * canonical, so a re-translated or rewritten title no longer moves the URL.
+ * An empty slot, a never-served slug, or a slug that lost the job's company
+ * and location can still be replaced; the replaced slug is then journaled in
+ * `previousSlugsByLocale` so its redirect survives.
+ *
+ * `identity` defaults to the job's own company and location. An empty slot
+ * served the master slug (`opts.emptySlotServed`): that slug is then the one
+ * the guard protects and journals.
+ *
+ * @param {object} job
+ * @param {string} locale
+ * @param {string} nextSlug - the title-derived candidate
+ * @param {{ company?: string, location?: string }} [identity]
+ * @param {{ cap?: number, source?: string, justReleased?: boolean, emptySlotServed?: string }} [opts]
+ * @returns {boolean} true when the slot now holds a different slug than before
+ */
+export function assignTitleSlugGuarded(
+  job,
+  locale,
+  nextSlug,
+  identity,
+  { cap = DEFAULT_PREV_SLUG_CAP, source = 'assignTitleSlugGuarded', justReleased = false, emptySlotServed = '' } = {},
+) {
+  const next = String(nextSlug ?? '').trim();
+  if (!job || typeof job !== 'object' || !locale || !next) return false;
+  if (!job.slugByLocale || typeof job.slugByLocale !== 'object') job.slugByLocale = {};
+  const current = String(job.slugByLocale[locale] ?? '').trim() || String(emptySlotServed ?? '').trim();
+  if (current === next) return false;
+  const who = identity || {
+    company: job.company || '',
+    location: job.addressLocality || job.location || '',
+  };
+  if (current && !mayReplacePublishedSlug(current, who, { job, locale, justReleased })) return false;
+  if (current) addPreviousSlugForLocale(job, locale, current, cap, source);
+  job.slugByLocale[locale] = next;
+  return true;
+}
+
+/**
  * Preserve a previous slug whose locale provenance is unknown.
  *
  * Locale-aware bridge generation intentionally treats a flat-only slug as a
