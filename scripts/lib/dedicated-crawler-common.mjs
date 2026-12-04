@@ -9050,7 +9050,8 @@ export function replaceActiveLocaleSlug(job, locale, expectedSlug, slug, source,
   if (active !== expected || active === next) return false;
 
   if (!job.slugByLocale || typeof job.slugByLocale !== 'object') job.slugByLocale = {};
-  if (active) addPreviousSlugForLocale(job, locale, active, 20, sourceTag);
+  // The exact locale serves this bridge. Leave flat-only aliases intact.
+  if (active) addPreviousSlugForLocale(job, locale, active, 20, sourceTag, { syncLegacy: false });
   job.slugByLocale[locale] = next;
   recordSlugMutation({
     jobId: job.id,
@@ -9077,7 +9078,7 @@ export function replaceItalianMasterSlug(job, previousItalianSlug, nextItalianSl
   if (!nextSlug || masterSlug === nextSlug || !sourceTag) return false;
 
   if (masterSlug && masterSlug !== previousSlug) {
-    addPreviousSlugForLocale(job, 'it', masterSlug, 20, sourceTag);
+    addPreviousSlugForLocale(job, 'it', masterSlug, 20, sourceTag, { syncLegacy: false });
   }
   job.slug = nextSlug;
   recordSlugMutation({
