@@ -1,7 +1,7 @@
 {
   "key": "cippatrasporti",
   "label": "Cippà Trasporti SA",
-  "generatedAt": "2026-12-03T21:17:51.466Z",
+  "generatedAt": "2026-12-04T09:17:05.279Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 5689,
-  "avgDurationMs": 5689,
+  "durationMs": 3736,
+  "avgDurationMs": 3736,
   "durationHistory": [
-    5689
+    3736
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://cippatrasporti.altamiraweb.com/annunci-lavoro/Customer-Service-Transport-Specialist-Commerciale-Trasporti-Chiasso-672753984.htm",
       "source": "Cippà Trasporti SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-03T21:17:30.579Z",
+      "crawledAt": "2026-12-04T09:16:49.158Z",
       "addressLocality": "Chiasso",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -72,7 +72,7 @@
       },
       "streetAddress": "Via Maestri Comacini 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T21:17:30.579Z",
+      "validThrough": "2027-01-03T09:16:49.158Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -83,5 +83,5 @@
       }
     }
   ],
-  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

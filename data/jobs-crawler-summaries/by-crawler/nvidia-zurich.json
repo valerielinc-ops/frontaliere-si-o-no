@@ -1,7 +1,7 @@
 {
   "key": "nvidia-zurich",
   "label": "NVIDIA (ufficio Zurich)",
-  "generatedAt": "2026-12-03T21:21:06.822Z",
+  "generatedAt": "2026-12-04T09:16:31.146Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df",
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519",
   "workdayRateLimit": {
     "tenant": "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite",
     "firstRateLimitedAt": "2026-11-27T21:22:27.097Z",
     "lastRateLimitedAt": "2026-12-03T21:21:06.828Z",
     "consecutiveRuns": 5,
     "nextAttemptAfter": "2026-12-04T21:21:06.828Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }
