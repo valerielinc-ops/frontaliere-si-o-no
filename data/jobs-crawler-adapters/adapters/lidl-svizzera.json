@@ -13,7 +13,6 @@
     "https://team.lidl.ch/de/jobs/abpacker-m-w-d-40-60-bern-776859",
     "https://team.lidl.ch/de/jobs/allrounder-verkauf-m-w-d-20-40-1-wettingen-777807",
     "https://team.lidl.ch/de/jobs/allrounder-verkauf-m-w-d-20-40-adliswil-739934",
-    "https://team.lidl.ch/de/jobs/allrounder-verkauf-m-w-d-20-40-brig-775200",
     "https://team.lidl.ch/de/jobs/allrounder-verkauf-m-w-d-20-40-buchs-757142",
     "https://team.lidl.ch/de/jobs/allrounder-verkauf-m-w-d-20-40-chur-756698",
     "https://team.lidl.ch/de/jobs/allrounder-verkauf-m-w-d-20-40-flueelen-760697",
@@ -63,6 +62,7 @@
     "https://team.lidl.ch/de/jobs/filialleiter-filialleiterin-region-winterthur-m-w-d-80-100-winterthur-774945",
     "https://team.lidl.ch/de/jobs/gerant-gerante-de-magasin-region-broye-m-w-d-80-100-broye-773763",
     "https://team.lidl.ch/de/jobs/junior-manager-energiemanagement-technisches-facility-management-m-w-d-80-100-weinfelden-765382",
+    "https://team.lidl.ch/de/jobs/kommissionierer-kommissioniererin-non-food-m-w-d-40-80-derendingen-690593",
     "https://team.lidl.ch/de/jobs/kundenbetreuer-kundenbetreuerin-self-checkout-20-40-flueelen-760695",
     "https://team.lidl.ch/de/jobs/kundenbetreuer-kundenbetreuerin-self-checkout-20-50-kuessnacht-a.-r-773238",
     "https://team.lidl.ch/de/jobs/kundenbetreuer-kundenbetreuerin-self-checkout-40-60-jona-775843",
@@ -135,7 +135,6 @@
     "https://team.lidl.ch/de/jobs/senior-category-manager-obst-gemuese-m-w-d-80-100-weinfelden-770656",
     "https://team.lidl.ch/de/jobs/studentenjob-verkauf-m-w-d-20-40-schluein-747393",
     "https://team.lidl.ch/de/jobs/studentenjob-verkauf-m-w-d-20-aegerten-775587",
-    "https://team.lidl.ch/de/jobs/studentenjob-verkauf-m-w-d-20-brig-775203",
     "https://team.lidl.ch/de/jobs/studentenjob-verkauf-m-w-d-20-sankt-gallen-778136",
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-aegerten-770567",
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-baar-754154",
@@ -298,7 +297,7 @@
     "https://team.lidl.ch/it/jobs/apprendistato-nel-commercio-al-dettaglio-cfp-o-afc-riazzino-738062"
   ],
   "notes": "Dedicated Lidl crawler seeds from team.lidl.ch LiCa search API (/it/api/v1/search), drained through count-bound language partitions whose totals equal the national CH-wide feed; per-job canton inferred from source-backed city/postal signals, with unresolved CH locations failing closed.",
-  "updatedAt": "2026-12-03T21:40:29.861Z",
+  "updatedAt": "2026-12-04T09:45:38.630Z",
   "seedMetaByUrl": {
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-1-sierre-707576": {
       "location": "Sierre",
@@ -372,25 +371,7 @@
       "companyDomain": "lidl.ch",
       "contract": "Full-time"
     },
-    "https://team.lidl.ch/de/jobs/allrounder-verkauf-m-w-d-20-40-brig-775200": {
-      "location": "Brig",
-      "addressLocality": "Brig",
-      "canton": "VS",
-      "country": "CH",
-      "company": "Lidl Svizzera",
-      "companyDomain": "lidl.ch",
-      "contract": "Part-time"
-    },
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-mit-schichtverantwortung-m-w-d-80-100-brig-775195": {
-      "location": "Brig",
-      "addressLocality": "Brig",
-      "canton": "VS",
-      "country": "CH",
-      "company": "Lidl Svizzera",
-      "companyDomain": "lidl.ch",
-      "contract": "Part-time"
-    },
-    "https://team.lidl.ch/de/jobs/studentenjob-verkauf-m-w-d-20-brig-775203": {
       "location": "Brig",
       "addressLocality": "Brig",
       "canton": "VS",
@@ -1237,6 +1218,15 @@
       "contract": "Full-time"
     },
     "https://team.lidl.ch/de/jobs/lagermitarbeiter-lagermitarbeiterin-m-w-d-40-80-derendingen-773574": {
+      "location": "Derendingen",
+      "addressLocality": "Derendingen",
+      "canton": "SO",
+      "country": "CH",
+      "company": "Lidl Svizzera",
+      "companyDomain": "lidl.ch",
+      "contract": "Part-time"
+    },
+    "https://team.lidl.ch/de/jobs/kommissionierer-kommissioniererin-non-food-m-w-d-40-80-derendingen-690593": {
       "location": "Derendingen",
       "addressLocality": "Derendingen",
       "canton": "SO",

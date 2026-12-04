@@ -27,15 +27,12 @@
       "fr": "veterinaire-40-100-h-f-d-netstal-anicura-schubelbach"
     },
     "sector": "Altro",
-    "expiredAt": "2026-12-03T09:38:26.839Z",
+    "expiredAt": "2026-12-04T09:44:22.422Z",
     "previousSlugs": [
       "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch",
       "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch"
     ],
     "previousSlugsByLocale": {
-      "de": [
-        "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch"
-      ],
       "it": [
         "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch",
         "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch"
@@ -43,9 +40,27 @@
       "en": [
         "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch"
       ],
+      "de": [
+        "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch"
+      ],
       "fr": [
         "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch"
       ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch": "SZ",
+        "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch": "SZ"
+      },
+      "en": {
+        "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch": "SZ"
+      },
+      "de": {
+        "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch": "SZ"
+      },
+      "fr": {
+        "tierarzt-in-40-100-m-w-d-netstal-schubelbach-anicura-ch": "SZ"
+      }
     },
     "postalCode": "8862",
     "streetAddress": "Kantonsstrasse 54",
@@ -53,8 +68,20 @@
     "salaryMax": 106000,
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-netstal",
-    "firstSeenAt": "2026-11-02T21:39:39.910Z"
+    "sourceIdentity": "url:https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-buttikon",
+    "firstSeenAt": "2026-11-02T21:39:39.910Z",
+    "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-buttikon",
+        "firstSeenAt": "2026-11-02T21:39:39.910Z",
+        "title": "Tierärzt:in 40-100% (m/w/d) - Buttikon"
+      },
+      {
+        "sourceIdentity": "url:https://jobs.anicura.ch/jobs/6943990-tieraerzt-in-40-100-m-w-d-netstal",
+        "firstSeenAt": "2026-11-02T21:39:39.910Z",
+        "title": "Tierärzt:in 40-100% (m/w/d) - Buttikon"
+      }
+    ]
   },
   {
     "slug": "veterinario-a-40-100-m-f-d-buttikon-anicura-schubelbach",
@@ -116,6 +143,9 @@
       "de": {
         "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch-d8f629b7": "SZ"
       }
-    }
+    },
+    "previousSlugs": [
+      "tierarzt-in-40-100-m-w-d-buttikon-schubelbach-anicura-ch"
+    ]
   }
 ]

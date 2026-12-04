@@ -1,7 +1,7 @@
 {
   "key": "brefispersonal",
   "label": "brefis personal ag",
-  "generatedAt": "2026-12-03T21:38:25.182Z",
+  "generatedAt": "2026-12-04T09:48:13.907Z",
   "total": 0,
   "discovered": 150,
   "parsed": 0,
@@ -21,7 +21,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       },
       {
         "status": 403,
@@ -30,7 +30,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/2?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       },
       {
         "status": 403,
@@ -39,7 +39,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/3?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       },
       {
         "status": 403,
@@ -48,7 +48,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/4?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       },
       {
         "status": 403,
@@ -57,7 +57,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/5?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       },
       {
         "status": 403,
@@ -66,7 +66,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/6?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       },
       {
         "status": 403,
@@ -75,7 +75,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/7?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       },
       {
         "status": 403,
@@ -84,7 +84,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/8?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       },
       {
         "status": 403,
@@ -93,7 +93,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/9?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       },
       {
         "status": 403,
@@ -102,13 +102,13 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/10?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
       }
     ],
     "listingTerminalStatus": 200,
     "listingCompletion": null,
     "proxiedBy": [
-      "jina"
+      "browser"
     ],
     "fetchOutcome": null,
     "fetchDetail": "[prospector:brefispersonal] listing troncata: 10 pagine lette, maxPages=10 e un link rel=next ancora presente (https://brefis.ch/Vacancyboard/11?occupationGroup=0&jobtitle=&place=0)"
@@ -127,5 +127,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

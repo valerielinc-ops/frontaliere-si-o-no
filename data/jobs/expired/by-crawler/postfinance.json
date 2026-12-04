@@ -1066,7 +1066,38 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.postfinance.ch/job/team-assistentin-finance-&-risk%2c-legal-and-compliance/75297-de_de",
-    "firstSeenAt": "2026-11-25T21:46:40.633Z"
+    "firstSeenAt": "2026-11-25T21:46:40.633Z",
+    "previousSlugsByLocale": {
+      "it": [
+        "assistente-di-team-finanza-e-rischio-affari-legali-e-conformita-postfinance-bern"
+      ],
+      "en": [
+        "team-assistant-finance-risk-legal-and-compliance-postfinance-bern",
+        "team-assistent-in-finance-risk-legal-and-compliance-postfinance"
+      ],
+      "fr": [
+        "assistant-e-d-equipe-finance-risk-legal-and-compliance-postfinance-bern",
+        "team-assistent-in-finance-risk-legal-and-compliance-postfinance"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "assistente-di-team-finanza-e-rischio-affari-legali-e-conformita-postfinance-bern": "BE"
+      },
+      "en": {
+        "team-assistant-finance-risk-legal-and-compliance-postfinance-bern": "BE",
+        "team-assistent-in-finance-risk-legal-and-compliance-postfinance": "BE"
+      },
+      "fr": {
+        "assistant-e-d-equipe-finance-risk-legal-and-compliance-postfinance-bern": "BE",
+        "team-assistent-in-finance-risk-legal-and-compliance-postfinance": "BE"
+      }
+    },
+    "previousSlugs": [
+      "assistente-di-team-finanza-e-rischio-affari-legali-e-conformita-postfinance-bern",
+      "team-assistant-finance-risk-legal-and-compliance-postfinance-bern",
+      "assistant-e-d-equipe-finance-risk-legal-and-compliance-postfinance-bern"
+    ]
   },
   {
     "slug": "software-engineer-digital-assets-w-m-d-postfinance",
@@ -1587,7 +1618,12 @@
       "kundenberater-in-postfinance-corner-postfinance-7",
       "kundenberater-in-postfinance-corner-postfinance-zurich",
       "customer-advisor-postfinance-corner-postfinance-zurich",
-      "conseiller-ere-a-la-clientele-postfinance-corner-postfinance-zurich"
+      "conseiller-ere-a-la-clientele-postfinance-corner-postfinance-zurich",
+      "consulente-alla-clientela-postfinance-corner-postfinance-wil-sg",
+      "kundenberater-in-postfinance-corner-postfinance-2",
+      "kundenberater-in-postfinance-corner-postfinance-wil-sg",
+      "customer-advisor-postfinance-corner-postfinance-wil-sg",
+      "conseiller-ere-a-la-clientele-postfinance-corner-postfinance-wil-sg"
     ],
     "previousSlugCantonByLocale": {
       "it": {
