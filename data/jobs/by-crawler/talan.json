@@ -1,7 +1,7 @@
 {
   "crawlerKey": "talan",
-  "assembledAt": "2026-12-04T09:21:45.523Z",
-  "runId": "47303333310",
+  "assembledAt": "2026-12-04T21:15:50.593Z",
+  "runId": "47425211211",
   "jobs": [
     {
       "id": "talan-68cff378c8b2",
@@ -35,7 +35,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000137693459-qa-engineer-ebanking?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:21:37.271Z",
+      "crawledAt": "2026-12-04T21:15:45.632Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -79,7 +79,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:21:37.271Z",
+      "validThrough": "2027-01-03T21:15:45.632Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-b740a61fb78b",
+      "slug": "technical-analista-power-trading-systems-talan-geneva",
+      "slugByLocale": {
+        "it": "technical-analista-power-trading-systems-talan-geneva",
+        "en": "technical-analyst-powertrade-systems-talan-geneva",
+        "de": "technischer-analyst-power-trading-systems-talan-geneva",
+        "fr": "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Technical Analyst – Power Trading Systems",
+      "titleByLocale": {
+        "it": "Technical Analista – Power Trading Systems",
+        "en": "Technical Analyst – PowerTrade Systems",
+        "de": "Technischer Analyst - Power Trading Systems",
+        "fr": "Technical Analyst – Power Trading Systems"
+      },
+      "description": "Contexte du poste\n Dans le cadre de la modernisation de son système d'information dédié au trading d'énergie, notre client recherche un Technical Analyst spécialisé dans les plateformes ETRM.\n Vous serez responsable de la conception, du développement et de la maintenance des composants techniques de la plateforme, ainsi que de leur intégration dans l'écosystème IT existant.\n Vous contribuerez à garantir la performance, la fiabilité et l'évolutivité des solutions soutenant les processus de trading, de gestion des risques et de règlement.\n Responsabilités\n Développement et intégration\n\n• Développer de nouvelles fonctionnalités et personnaliser la plateforme ETRM à l'aide des API éditeur et frameworks internes.\n\n• Concevoir et développer des composants applicatifs en C#, .NET et Python.\n\n• Développer et maintenir des interfaces utilisateur avec Angular, KendoUI et AG Grid.\n\n• Concevoir et maintenir les interfaces entre la plateforme ETRM et les systèmes périphériques : EDM, Risk Engines, Scheduling, Settlement et Finance.\n\n• Garantir l'intégrité des données et la performance des flux en temps réel.\n Tests et déploiement\n\n• Préparer et exécuter les tests unitaires, d'intégration et de non-régression.\n\n• Participer aux phases UAT et aux tests de performance.\n\n• Gérer les déploiements sur les différents environnements.\n\n• Collaborer avec les équipes DevOps sur les pipelines CI/CD.\n\n• Surveiller et optimiser les performances applicatives, notamment les calculs complexes de valorisation et de P&L.\n Support et collaboration\n\n• Collaborer avec les Business Analysts, Product Owners et équipes techniques des éditeurs.\n\n• Traduire les exigences fonctionnelles en solutions techniques robustes.\n\n• Assurer le support de niveau 3 (L3) sur les incidents critiques.\n\n• Participer aux analyses de causes racines et mettre en œuvre des corrections pérennes.\n\n• Documenter les développements et les évolutions techniques.\n\n• Minimum 10 ans d'expérience en développement dans des environnements de trading ou financiers.\n\n• Maîtrise d'Orchestrade impérative.\n\n• Excellente maîtrise de C#, .NET Core et Python.\n\n• Bonne connaissance des REST APIs, SQL et Open APIs.\n\n• Expérience avec Docker et maîtrise de Kubernetes (OpenShift est un plus).\n\n• Connaissance d'Angular, KendoUI et AG Grid.\n\n• Expérience des environnements AWS et On-Premise.\n\n• Bonne compréhension des processus de trading d'énergie, Risk Management et P&L.\n\n• Maîtrise des pratiques DevOps, CI/CD et Agile/Scrum.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Anglais courant, français apprécié.",
+      "descriptionByLocale": {
+        "it": "Contesto\nNell'ambito della modernizzazione del suo sistema di informazione sul trading energetico, il nostro cliente sta cercando un analista tecnico specializzato nelle piattaforme ETRM.\nSarete responsabili della progettazione, dello sviluppo e della manutenzione dei componenti tecnici della piattaforma, nonché della loro integrazione nell'ecosistema IT esistente.\nTi aiuterà a garantire le prestazioni, l'affidabilità e la scalabilità di soluzioni che supportano i processi di trading, gestione dei rischi e insediamento.\nresponsabilità\nSviluppo e integrazione\n\n• Sviluppa nuove funzionalità e personalizza la piattaforma ETRM utilizzando API di editor e framework interni.\n\n• Progettare e sviluppare componenti applicativi in C#, .NET e Python.\n\n• Sviluppare e mantenere le interfacce utente con Angular, KendoUI e AG Grid.\n\n• Progettare e mantenere le interfacce tra la piattaforma ETRM e i sistemi periferici: EDM, Risk Engines, Pianificazione, Settlement e Finanza.\n\n• Assicurare l'integrità dei dati e le prestazioni di flusso in tempo reale.\nTest e distribuzione\n\n• Preparare ed eseguire test di unità, integrazione e non regressione.\n\n• Partecipa a fasi UAT e test di prestazione.\n\n• Gestisci le implementazioni su diversi ambienti.\n\n• Collabora con i team DevOps sulle tubazioni CI/CD.\n\n• Monitorare e ottimizzare le prestazioni delle applicazioni, inclusi i calcoli complessi di valutazione e P&L.\nSupporto e collaborazione\n\n• Collabora con Business Analysts, Product Owners e team tecnici di editori.\n\n• Traduci i requisiti funzionali in soluzioni tecniche robuste.\n\n• Fornire il supporto Livello 3 (L3) per incidenti critici.\n\n• Partecipare alle analisi delle cause principali e implementare correzioni in corso.\n\n• Documenti sviluppi e sviluppi tecnici.\n\n• Minimo 10 anni di esperienza di sviluppo negli ambienti commerciali o finanziari.\n\n• Laurea magistrale in Orchestra.\n\n• Eccellente padronanza di C#, .NET Core e Python.\n\n• Buona conoscenza delle API REST, SQL e Open API.\n\n• Esperienza con Docker e Master of Kubernetes (OpenShift è un plus).\n\n• Conoscenza di Angular, KendoUI e AG Grid.\n\n• Esperienza in ambienti AWS e On-Premise.\n\n• Buona comprensione dei processi di trading energetico, Risk Management e P&L.\n\n• Mastery delle pratiche DevOps, CI/CD e Agile/Scrum.\n\n• Formazione avanzata di computer o ingegneria.\n\n• Inglese comune, francese apprezzato.",
+        "en": "Background\nAs part of the modernization of its energy trading information system, our customer is looking for a Technical Analyst specializing in ETRM platforms.\nYou will be responsible for the design, development and maintenance of the platform's technical components, as well as their integration into the existing IT ecosystem.\nYou will help ensure the performance, reliability and scalability of solutions supporting trading, risk management and settlement processes.\nResponsibilities\nDevelopment and integration\n\n• Develop new features and customize the ETRM platform using editor APIs and internal frameworks.\n\n• Design and develop application components in C#, .NET and Python.\n\n• Develop and maintain user interfaces with Angular, KendoUI and AG Grid.\n\n• Design and maintain interfaces between the ETRM platform and peripheral systems: EDM, Risk Engines, Schedule, Settlement and Finance.\n\n• Ensure data integrity and real-time flow performance.\nTests and deployment\n\n• Prepare and perform unit, integration and non-regression tests.\n\n• Participate in UAT phases and performance tests.\n\n• Manage deployments on different environments.\n\n• Collaborate with DevOps teams on CI/CD pipelines.\n\n• Monitor and optimize application performance, including complex valuation and P&L calculations.\nSupport and collaboration\n\n• Collaborate with Business Analysts, Product Owners and technical teams of publishers.\n\n• Translate functional requirements into robust technical solutions.\n\n• Provide Level 3 (L3) support for critical incidents.\n\n• Participate in root cause analyses and implement ongoing corrections.\n\n• Document technical developments and developments.\n\n• Minimum 10 years of development experience in trading or financial environments.\n\n• Master's degree in Orchestra.\n\n• Excellent mastery of C#, .NET Core and Python.\n\n• Good knowledge of REST APIs, SQL and Open APIs.\n\n• Experience with Docker and Master of Kubernetes (OpenShift is a plus).\n\n• Knowledge of Angular, KendoUI and AG Grid.\n\n• Experience in AWS and On-Premise environments.\n\n• Good understanding of energy trading processes, Risk Management and P&L.\n\n• Mastery of DevOps, CI/CD and Agile/Scrum practices.\n\n• Advanced computer or engineering training.\n\n• Common English, French appreciated.",
+        "de": "Hintergrund\nIm Rahmen der Modernisierung seines Energiehandelsinformationssystems sucht unser Kunde einen auf ETRM-Plattformen spezialisierten technischen Analysten.\nSie sind verantwortlich für Design, Entwicklung und Wartung der technischen Komponenten der Plattform sowie deren Integration in das bestehende IT-Ökosystem.\nSie tragen dazu bei, die Leistung, Zuverlässigkeit und Skalierbarkeit von Lösungen sicherzustellen, die den Handel, das Risikomanagement und die Abwicklungsprozesse unterstützen.\nZuständigkeiten\nEntwicklung und Integration\n\n• Entwickeln Sie neue Funktionen und passen Sie die ETRM-Plattform mit Editor-APIs und internen Frameworks an.\n\n• Design und Entwicklung von Anwendungskomponenten in C#, .NET und Python.\n\n• Entwicklung und Pflege von Benutzeroberflächen mit Angular, KendoUI und AG Grid.\n\n• Design und Pflege von Schnittstellen zwischen der ETRM-Plattform und Peripheriesystemen: EDM, Risk Engines, Schedule, Settlement und Finance.\n\n• Gewährleistung der Datenintegrität und der Echtzeit-Flow-Performance.\nTests und Einsatz\n\n• Vorbereitung und Durchführung von Unit-, Integrations- und Nicht-Regressionstests.\n\n• Nehmen Sie an UAT-Phasen und Leistungstests teil.\n\n• Verwalten Sie Bereitstellungen in verschiedenen Umgebungen.\n\n• Arbeiten Sie mit DevOps-Teams an CI/CD-Pipelines zusammen.\n\n• Überwachung und Optimierung der Anwendungsleistung, einschließlich komplexer Bewertungs- und P&L-Berechnungen.\nUnterstützung und Zusammenarbeit\n\n• Arbeiten Sie mit Business Analysten, Product Ownern und technischen Publisher-Teams zusammen.\n\n• Übersetzen Sie funktionale Anforderungen in robuste technische Lösungen.\n\n• Geben Sie Level 3 (L3) Unterstützung für kritische Vorfälle.\n\n• Beteiligen Sie sich an Wurzelursachenanalysen und implementieren Sie laufende Korrekturen.\n\n• Dokumentation technischer Entwicklungen und Entwicklungen.\n\n• Mindestens 10 Jahre Entwicklungserfahrung im Handel oder finanziellen Umfeld.\n\n• Master in Orchester.\n\n• Hervorragende Beherrschung von C#, .NET Core und Python.\n\n• Gute Kenntnisse von REST APIs, SQL und Open APIs.\n\n• Erfahrung mit Docker und Master of Kubernetes (OpenShift ist ein Plus).\n\n• Kenntnisse von Angular, KendoUI und AG Grid.\n\n• Erfahrung in AWS und On-Premise-Umgebungen.\n\n• Gutes Verständnis von Energiehandelsprozessen, Risikomanagement und P&L.\n\n• Beherrschung von DevOps, CI/CD und Agile/Scrum Praktiken.\n\n• Fortgeschrittene Computer- oder Ingenieurausbildung.\n\n• Englisch, Französisch geschätzt.",
+        "fr": "Contexte du poste\nDans le cadre de la modernisation de son système d'information dédié au trading d'énergie, notre client recherche un Technical Analyst spécialisé dans les plateformes ETRM.\nVous serez responsable de la conception, du développement et de la maintenance des composants techniques de la plateforme, ainsi que de leur intégration dans l'écosystème IT existant.\nVous contribuerez à garantir la performance, la fiabilité et l'évolutivité des solutions soutenant les processus de trading, de gestion des risques et de règlement.\nResponsabilités\nDéveloppement et intégration\n\n• Développer de nouvelles fonctionnalités et personnaliser la plateforme ETRM à l'aide des API éditeur et frameworks internes.\n\n• Concevoir et développer des composants applicatifs en C#, .NET et Python.\n\n• Développer et maintenir des interfaces utilisateur avec Angular, KendoUI et AG Grid.\n\n• Concevoir et maintenir les interfaces entre la plateforme ETRM et les systèmes périphériques : EDM, Risk Engines, Scheduling, Settlement et Finance.\n\n• Garantir l'intégrité des données et la performance des flux en temps réel.\nTests et déploiement\n\n• Préparer et exécuter les tests unitaires, d'intégration et de non-régression.\n\n• Participer aux phases UAT et aux tests de performance.\n\n• Gérer les déploiements sur les différents environnements.\n\n• Collaborer avec les équipes DevOps sur les pipelines CI/CD.\n\n• Surveiller et optimiser les performances applicatives, notamment les calculs complexes de valorisation et de P&L.\nSupport et collaboration\n\n• Collaborer avec les Business Analysts, Product Owners et équipes techniques des éditeurs.\n\n• Traduire les exigences fonctionnelles en solutions techniques robustes.\n\n• Assurer le support de niveau 3 (L3) sur les incidents critiques.\n\n• Participer aux analyses de causes racines et mettre en œuvre des corrections pérennes.\n\n• Documenter les développements et les évolutions techniques.\n\n• Minimum 10 ans d'expérience en développement dans des environnements de trading ou financiers.\n\n• Maîtrise d'Orchestrade impérative.\n\n• Excellente maîtrise de C#, .NET Core et Python.\n\n• Bonne connaissance des REST APIs, SQL et Open APIs.\n\n• Expérience avec Docker et maîtrise de Kubernetes (OpenShift est un plus).\n\n• Connaissance d'Angular, KendoUI et AG Grid.\n\n• Expérience des environnements AWS et On-Premise.\n\n• Bonne compréhension des processus de trading d'énergie, Risk Management et P&L.\n\n• Maîtrise des pratiques DevOps, CI/CD et Agile/Scrum.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Anglais courant, français apprécié."
+      },
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000160297069-technical-analyst-power-trading-systems?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-04T21:15:45.631Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-06T20:42:38.333Z",
+      "postedDate": "2026-11-06T20:42:38.333Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000160297069-technical-analyst-power-trading-systems?oga=true",
+      "jobReqId": "744000160297069",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
+        ],
+        "en": [
+          "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-11-06T21:21:13.157Z",
+      "salaryMin": 63000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 63000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-04T21:15:45.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +197,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000144774739-business-analyste-core-banking?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:21:37.270Z",
+      "crawledAt": "2026-12-04T21:15:45.631Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -157,7 +241,440 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:21:37.270Z",
+      "validThrough": "2027-01-03T21:15:45.631Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-98dcf41af7e6",
+      "slug": "consulente-e-ia-agentique-plugins-skills-mcp-talan-geneva",
+      "slugByLocale": {
+        "it": "consulente-e-ia-agentique-plugins-skills-mcp-talan-geneva",
+        "en": "consultant-e-ai-agent-plugins-skills-mcp-talan-geneva",
+        "de": "berater-e-ia-agentique-plugins-skills-mcp-talan-geneva",
+        "fr": "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Consultant.e IA Agentique – Plugins, Skills & MCP",
+      "titleByLocale": {
+        "it": "Consulente.e IA Agentique – Plugins, Skills & MCP",
+        "en": "Consultant.e AI Agent – Plugins, Skills & MCP",
+        "de": "Berater.e IA Agentique – Plugins, Skills & MCP",
+        "fr": "Consultant.e IA Agentique – Plugins, Skills & MCP"
+      },
+      "description": "Vous interviendrez sur une plateforme interne d'IA agentique s'appuyant notamment sur l'écosystème Claude, permettant aux équipes métiers d'exploiter des assistants intelligents, des plugins, des skills et des connecteurs MCP.\n En lien avec les équipes Product, IT, Cybersécurité et métiers, vous contribuerez au développement, à l'intégration, à la gouvernance et à l'adoption de ces solutions.\n Missions\n\n• Plugins & Skills : contribuer à l'évaluation et au contrôle des plugins, adapter des solutions existantes aux besoins métiers, accompagner les utilisateurs dans la création de plugins et participer à la gestion d'une marketplace interne.\n\n• Connecteurs MCP : coordonner et accélérer la mise en place de connecteurs vers des systèmes internes et externes, ainsi que leur intégration dans l'environnement agentique.\n\n• Développement & partage d'artefacts : participer à la mise en place de solutions permettant de partager des dashboards HTML et applications développés par les utilisateurs métiers.\n\n• Support & gestion des accès : accompagner les utilisateurs, gérer les demandes d'accès et contribuer à la validation des habilitations.\n\n• Communication & documentation : rédiger des tutoriels, alimenter les supports de communication internes, concevoir des contenus pédagogiques et contribuer aux parcours de certification utilisateurs.\n\n• FinOps & pilotage des usages : développer des dashboards de suivi de consommation des tokens, participer au suivi des coûts par utilisateur, mettre en place des alertes et contribuer à l'optimisation des usages.\n\n• Veille technologique : suivre les évolutions de l'écosystème Claude et des technologies agentiques, identifier les nouveautés pertinentes et coordonner leur intégration en lien avec les équipes techniques et sécurité.\n\n• Enablement & valorisation : animer des ateliers, accompagner les équipes dans la prise en main des outils, identifier les cas d'usage et mesurer la valeur générée.\n\n• Intégration Office : participer à des Proof of Concept autour de l'intégration de solutions agentiques dans Excel, PowerPoint et Outlook.\n Environnement\n IA agentique – LLM – Claude – Claude Code – Cowork – Plugins – Skills – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Expérience concrète dans les domaines de l'IA générative, des LLM et de l'IA agentique.\n\n• Bonne connaissance de l'écosystème Claude , notamment Claude Code, Cowork , plugins et skills.\n\n• Connaissance du protocole MCP (Model Context Protocol) et de ses cas d'usage.\n\n• Maîtrise de Python et bonnes connaissances en développement web.\n\n• Connaissances en FinOps et en visualisation de données (Power BI ou équivalent).\n\n• Capacité à piloter plusieurs sujets en parallèle, à travailler avec des interlocuteurs variés et à vulgariser des sujets techniques.\n\n• Excellent sens du service, autonomie et pédagogie.\n\n• Français et anglais courants.\n\n• Une connaissance d' environnements métiers complexes, à forts enjeux opérationnels , constitue un atout.",
+      "descriptionByLocale": {
+        "it": "Si interverrà su una piattaforma interna di agentique AI basata in particolare sull'ecosistema Claude, consentendo ai team aziendali di sfruttare assistenti intelligenti, plugin, competenze e connettori MCP.\nIn collaborazione con i team Product, IT, Cybersecurity e Trades, contribuirai allo sviluppo, all'integrazione, alla governance e all'adozione di queste soluzioni.\nMissioni\n\n• Plugins & Skills: contribuire alla valutazione e al controllo dei plugin, adattare le soluzioni esistenti alle esigenze aziendali, supportare gli utenti nella creazione di plugin e partecipare alla gestione di un mercato interno.\n\n• Connettori MCP: coordinare e accelerare l'installazione di connettori a sistemi interni ed esterni, nonché la loro integrazione nell'ambiente agente.\n\n• Sviluppo e condivisione di artefatti: partecipare all'implementazione di soluzioni per condividere dashboard HTML e applicazioni sviluppate dagli utenti aziendali.\n\n• Supporto di accesso e gestione: supporto agli utenti, gestione delle richieste di accesso e contributo alla convalida delle autorizzazioni.\n\n• Comunicazione & Documentazione: Scrivere tutorial, alimentare i media di comunicazione interna, progettare contenuti educativi e contribuire a percorsi di certificazione degli utenti.\n\n• FinOps & controllo degli usi: sviluppare dashboard di monitoraggio dei consumi token, partecipare ai costi di monitoraggio per utente, impostare avvisi e contribuire all'ottimizzazione degli usi.\n\n• Guardia tecnologica: seguire le evoluzioni dell'ecosistema Claude e delle tecnologie dell'agente, identificare i nuovi sviluppi rilevanti e coordinare la loro integrazione in relazione ai team tecnici e di sicurezza.\n\n• Engage & Valorization: Animate workshop, team di supporto nella gestione degli strumenti, identificare i casi di utilizzo e misurare il valore generato.\n\n• Integrazione di Office: partecipare alla prova di concetto intorno all'integrazione di soluzioni di agente in Excel, PowerPoint e Outlook.\nAmbiente\nIA agentique – LLM – Claude – Cowork – Plugins – Abilità – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Esperienza pratica nei campi di AI generale, LLM e AI.\n\n• Buona conoscenza dell'ecosistema Claude, tra cui Claude Code, Cowork, plugin e competenze.\n\n• Conoscenza del protocollo MCP (Model Context Protocol) e dei suoi casi di utilizzo.\n\n• Mastery di Python e buona conoscenza nello sviluppo web.\n\n• Conoscenza in FinOps e Visualizzazione dati (Power BI o equivalente).\n\n• Capacità di guidare diversi argomenti in parallelo, lavorare con vari interlocutori e divulgare argomenti tecnici.\n\n• Ottimo senso di servizio, autonomia e pedagogia.\n\n• Francese comune e inglese.\n\n• Una conoscenza di ambienti aziendali complessi, con alti interessi operativi, è un bene.",
+        "en": "You will intervene on an internal platform of AI agentique based notably on the Claude ecosystem, allowing the business teams to exploit intelligent assistants, plugins, skills and MCP connectors.\nIn conjunction with Product, IT, Cybersecurity and Trades teams, you will contribute to the development, integration, governance and adoption of these solutions.\nMissions\n\n• Plugins & Skills: contribute to the evaluation and control of plugins, adapt existing solutions to business needs, support users in the creation of plugins and participate in the management of an internal marketplace.\n\n• MCP connectors: coordinate and accelerate the installation of connectors to internal and external systems, as well as their integration into the agent environment.\n\n• Development & sharing of artifacts: participate in the implementation of solutions to share HTML dashboards and applications developed by business users.\n\n• Access support & management: support users, manage access requests and contribute to the validation of authorizations.\n\n• Communication & Documentation: Write tutorials, feed internal communication media, design educational content and contribute to user certification pathways.\n\n• FinOps & control of uses: develop token consumption monitoring dashboards, participate in monitoring costs per user, set up alerts and contribute to the optimization of uses.\n\n• Technological watch: follow the evolutions of the Claude ecosystem and of agent technologies, identify the relevant new developments and coordinate their integration in relation to technical and security teams.\n\n• Engage & Valorization: Animate workshops, support teams in the management of tools, identify usage cases and measure the value generated.\n\n• Office Integration: participate in Proof of Concept around the integration of agent solutions in Excel, PowerPoint and Outlook.\nEnvironment\nIA agentique – LLM – Claude – Claude Code – Cowork – Plugins – Skills – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Practical experience in the fields of general AI, LLM and AI.\n\n• Good knowledge of the Claude ecosystem, including Claude Code, Cowork, plugins and skills.\n\n• Knowledge of the MCP (Model Context Protocol) protocol and its use cases.\n\n• Mastery of Python and good knowledge in web development.\n\n• Knowledge in FinOps and Data Visualization (Power BI or equivalent).\n\n• Ability to drive several topics in parallel, to work with various interlocutors and to popularize technical topics.\n\n• Excellent sense of service, autonomy and pedagogy.\n\n• Common French and English.\n\n• A knowledge of complex business environments, with high operational stakes, is an asset.",
+        "de": "Sie werden auf einer internen Plattform von AI Agentique intervenieren, die insbesondere auf dem Claude-Ökosystem basiert und es den Geschäftsteams ermöglicht, intelligente Assistenten, Plugins, Fähigkeiten und MCP-Connectoren zu nutzen.\nIn Zusammenarbeit mit Produkt-, IT-, Cybersecurity- und Trades-Teams tragen Sie zur Entwicklung, Integration, Governance und Einführung dieser Lösungen bei.\nDienstreisen\n\n• Plugins & Skills: Beitrag zur Bewertung und Kontrolle von Plugins, Anpassung bestehender Lösungen an die Geschäftsanforderungen, Unterstützung der Benutzer bei der Erstellung von Plugins und Beteiligung am Management eines internen Marktplatzes.\n\n• MCP-Steckverbinder: Koordinieren und beschleunigen Sie die Installation von Steckverbindern an internen und externen Systemen sowie deren Integration in die Agentenumgebung.\n\n• Entwicklung & Teilen von Artefakten: Beteiligen Sie sich an der Implementierung von Lösungen zum Teilen von HTML-Dashboards und Anwendungen, die von Geschäftsanwendern entwickelt wurden.\n\n• Access Support & Management: Unterstützung von Benutzern, Verwaltung von Zugriffsanfragen und Beitrag zur Validierung von Berechtigungen.\n\n• Kommunikation & Dokumentation: Tutorials schreiben, interne Kommunikationsmedien füttern, Bildungsinhalte entwerfen und zu Benutzerzertifizierungspfaden beitragen.\n\n• FinOps & Nutzungskontrolle: Dashboards zur Überwachung des Tokenverbrauchs entwickeln, sich an den Überwachungskosten pro Nutzer beteiligen, Warnmeldungen einrichten und zur Optimierung der Nutzung beitragen.\n\n• Technologische Beobachtung: Verfolgen Sie die Entwicklungen des Claude-Ökosystems und der Agententechnologien, identifizieren Sie die relevanten neuen Entwicklungen und koordinieren Sie ihre Integration in Bezug auf technische und Sicherheitsteams.\n\n• Engage & Valorization: Workshops animieren, Teams beim Management von Tools unterstützen, Use Cases identifizieren und den generierten Wert messen.\n\n• Office-Integration: Teilnahme am Proof of Concept rund um die Integration von Agentenlösungen in Excel, PowerPoint und Outlook.\nUmwelt\nIA agentique – LLM – Claude – Claude Code – Cowork – Plugins – Skills – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Praktische Erfahrungen in den Bereichen General AI, LLM und AI.\n\n• Gute Kenntnisse des Claude-Ökosystems, einschließlich Claude Code, Cowork, Plugins und Fähigkeiten.\n\n• Kenntnis des MCP (Model Context Protocol) Protokolls und seiner Anwendungsfälle.\n\n• Beherrschung von Python und gute Kenntnisse in der Webentwicklung.\n\n• Kenntnisse in FinOps und Datenvisualisierung (Power BI oder gleichwertig).\n\n• Fähigkeit, mehrere Themen parallel zu steuern, mit verschiedenen Gesprächspartnern zu arbeiten und technische Themen zu popularisieren.\n\n• Ausgezeichneter Sinn für Service, Autonomie und Pädagogik.\n\n• Gemeinsames Französisch und Englisch.\n\n• Die Kenntnis komplexer Geschäftsumgebungen mit hohen operativen Einsätzen ist ein Gewinn.",
+        "fr": "Vous interviendrez sur une plateforme interne d'IA agentique s'appuyant notamment sur l'écosystème Claude, permettant aux équipes métiers d'exploiter des assistants intelligents, des plugins, des skills et des connecteurs MCP.\nEn lien avec les équipes Product, IT, Cybersécurité et métiers, vous contribuerez au développement, à l'intégration, à la gouvernance et à l'adoption de ces solutions.\nMissions\n\n• Plugins & Skills : contribuer à l'évaluation et au contrôle des plugins, adapter des solutions existantes aux besoins métiers, accompagner les utilisateurs dans la création de plugins et participer à la gestion d'une marketplace interne.\n\n• Connecteurs MCP : coordonner et accélérer la mise en place de connecteurs vers des systèmes internes et externes, ainsi que leur intégration dans l'environnement agentique.\n\n• Développement & partage d'artefacts : participer à la mise en place de solutions permettant de partager des dashboards HTML et applications développés par les utilisateurs métiers.\n\n• Support & gestion des accès : accompagner les utilisateurs, gérer les demandes d'accès et contribuer à la validation des habilitations.\n\n• Communication & documentation : rédiger des tutoriels, alimenter les supports de communication internes, concevoir des contenus pédagogiques et contribuer aux parcours de certification utilisateurs.\n\n• FinOps & pilotage des usages : développer des dashboards de suivi de consommation des tokens, participer au suivi des coûts par utilisateur, mettre en place des alertes et contribuer à l'optimisation des usages.\n\n• Veille technologique : suivre les évolutions de l'écosystème Claude et des technologies agentiques, identifier les nouveautés pertinentes et coordonner leur intégration en lien avec les équipes techniques et sécurité.\n\n• Enablement & valorisation : animer des ateliers, accompagner les équipes dans la prise en main des outils, identifier les cas d'usage et mesurer la valeur générée.\n\n• Intégration Office : participer à des Proof of Concept autour de l'intégration de solutions agentiques dans Excel, PowerPoint et Outlook.\nEnvironnement\nIA agentique – LLM – Claude – Claude Code – Cowork – Plugins – Skills – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Expérience concrète dans les domaines de l'IA générative, des LLM et de l'IA agentique.\n\n• Bonne connaissance de l'écosystème Claude , notamment Claude Code, Cowork , plugins et skills.\n\n• Connaissance du protocole MCP (Model Context Protocol) et de ses cas d'usage.\n\n• Maîtrise de Python et bonnes connaissances en développement web.\n\n• Connaissances en FinOps et en visualisation de données (Power BI ou équivalent).\n\n• Capacité à piloter plusieurs sujets en parallèle, à travailler avec des interlocuteurs variés et à vulgariser des sujets techniques.\n\n• Excellent sens du service, autonomie et pédagogie.\n\n• Français et anglais courants.\n\n• Une connaissance d' environnements métiers complexes, à forts enjeux opérationnels , constitue un atout."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000164378030-consultant-e-ia-agentique-plugins-skills-mcp?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-04T21:15:45.630Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-30T18:41:55.574Z",
+      "postedDate": "2026-11-30T18:41:55.574Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164378030-consultant-e-ia-agentique-plugins-skills-mcp?oga=true",
+      "jobReqId": "744000164378030",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
+        ],
+        "en": [
+          "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:35.706Z",
+      "salaryMin": 63000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 63000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-28T21:15:45.630Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-ef9ff120bff5",
+      "slug": "responsabile-tecnico-fullstack-net-c-talan-geneve",
+      "slugByLocale": {
+        "it": "responsabile-tecnico-fullstack-net-c-talan-geneve",
+        "en": "tech-lead-fullstack-net-c-talan-geneve-switzerland",
+        "de": "tech-lead-fullstack-net-c-talan-geneve-switzerland",
+        "fr": "tech-lead-fullstack-net-c-talan-geneve-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Tech Lead Fullstack .NET / C#",
+      "titleByLocale": {
+        "it": "Responsabile tecnico Fullstack .NET / C#",
+        "en": "Fullstack Technical Manager .NET / C#",
+        "de": "Technischer Leiter.NET / C#",
+        "fr": "Tech Lead Fullstack .NET / C#"
+      },
+      "description": "Au sein de l’équipe Digital Development, vous pilotez techniquement la conception, le développement et l’évolution d’applications digitales dédiées à la gestion de fortune ( Wealth Management ).\n En tant que Tech Lead Fullstack , vous êtes le référent technique de votre périmètre. Vous intervenez sur l’ensemble de la chaîne de développement, du frontend au backend, tout en garantissant la qualité, la sécurité et la performance des applications. Vous accompagnez les développeurs, contribuez aux choix d’architecture et participez activement aux mises en production ainsi qu’au support applicatif.\n Responsabilités principales\n\n• Définir les orientations techniques et les architectures applicatives.\n\n• Participer au développement fullstack et à la résolution des problématiques techniques complexes.\n\n• Accompagner les développeurs, réaliser des revues de code et promouvoir les bonnes pratiques.\n\n• Garantir la qualité, la sécurité, la performance et la maintenabilité des applications.\n\n• Contribuer à l’industrialisation des développements, aux pipelines CI/CD et aux déploiements.\n\n• Participer aux mises en production\n Compétences techniques\n\n• Backend : C#, .NET, API REST et architectures microservices.\n\n• Frontend : Angular, React ou Vue.js.\n\n• Bases de données : Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Conteneurisation : Docker, Kubernetes, OpenShift.\n\n• Déploiement : Helm, Kustomize, Argo CD.\n\n• Infrastructure : Windows Server et IIS.\n\n• Sensibilité aux enjeux de sécurité applicative et de confidentialité des données.\n\n• Expérience confirmée en développement fullstack et solide expertise .NET / C#.\n\n• Capacité à prendre des décisions techniques, à accompagner une équipe et à travailler de manière autonome.\n\n• Excellent esprit d’analyse, pragmatisme, rigueur et sens des responsabilités.\n\n• Excellente résistance au stress , capacité à gérer les priorités, les urgences et les contraintes de délais dans un environnement exigeant.\n\n• Bon relationnel, communication constructive et capacité à collaborer avec des interlocuteurs variés.\n\n• Français et anglais courants, à l’oral comme à l’écrit.\n\n• Une expérience dans le secteur bancaire ou la banque privée constitue un atout.\n\n📍 Localisation : Résidence en Suisse souhaitée.",
+      "descriptionByLocale": {
+        "it": "All'interno del team di sviluppo digitale, si sta guidando tecnicamente il design, lo sviluppo e l'evoluzione delle applicazioni digitali dedicate alla gestione della ricchezza.\nCome Tech Lead Fullstack, sei il riferimento tecnico del tuo perimetro. Interviene in tutta la catena di sviluppo, da frontend a backend, garantendo al contempo la qualità, la sicurezza e le prestazioni delle applicazioni. Supporti gli sviluppatori, contribuisci alle scelte architettoniche e partecipi attivamente al supporto di produzione e applicazione.\nResponsabilità chiave\n\n• Definire gli orientamenti tecnici e le architetture applicative.\n\n• Partecipare allo sviluppo completo e risolvere problemi tecnici complessi.\n\n• Sostenere gli sviluppatori, condurre le recensioni dei codici e promuovere buone pratiche.\n\n• Assicurare la qualità, la sicurezza, le prestazioni e la manutenzione delle applicazioni.\n\n• Contribuire all'industrializzazione degli sviluppi, delle tubazioni CI/CD e delle distribuzioni.\n\n• Partecipazione alla produzione\nCompetenza tecnica\n\n• Backend: C#, .NET, REST API e architetture microservices.\n\n• Fronte: Angolare, React o Vue.js.\n\n• Databases: Microsoft SQL Server.\n\n• DevOps / DevSecOps: Azure DevOps, Git, SonarQube, CI/CD.\n\n• Contenitore: Docker, Kubernetes, OpenShift.\n\n• Distribuzione: Helm, Kustomize, Argo CD.\n\n• Infrastrutture: Windows Server e IIS.\n\n• Sensibilità alle questioni di sicurezza e riservatezza dei dati.\n\n• Esperienza confermata in pieno sviluppo e solida esperienza .NET / C#.\n\n• Capacità di prendere decisioni tecniche, sostenere un team e lavorare in modo indipendente.\n\n• Analisi eccellente, pragmatismo, rigore e senso di responsabilità.\n\n• Eccellente resistenza allo stress, capacità di gestire le priorità, emergenze e vincoli di tempo in un ambiente esigente.\n\n• Buona relazione, comunicazione costruttiva e capacità di collaborare con vari interlocutori.\n\n• Inglese comune e francese, sia orale che scritta.\n\n• L'esperienza nel settore bancario o bancario privato è un bene.\n\nPosizione: Residence in Svizzera.",
+        "en": "Within the Digital Development team, you are technically leading the design, development and evolution of digital applications dedicated to wealth management.\nAs Tech Lead Fullstack, you are the technical reference of your perimeter. You intervene throughout the development chain, from frontend to backend, while guaranteeing the quality, security and performance of applications. You support developers, contribute to architectural choices and actively participate in production and application support.\nKey responsibilities\n\n• Define technical orientations and application architectures.\n\n• Participate in fullstack development and solving complex technical issues.\n\n• Support developers, conduct code reviews and promote good practices.\n\n• Ensure the quality, security, performance and maintenance of applications.\n\n• Contribute to the industrialization of developments, CI/CD pipelines and deployments.\n\n• Participate in production\nTechnical expertise\n\n• Backend : C#, .NET, REST API and microservices architectures.\n\n• Frontend : Angular, React or Vue.js.\n\n• Databases: Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Container: Docker, Kubernetes, OpenShift.\n\n• Deployment: Helm, Kustomize, Argo CD.\n\n• Infrastructure: Windows Server and IIS.\n\n• Sensitivity to application security and data confidentiality issues.\n\n• Experience confirmed in fullstack development and solid .NET / C# expertise.\n\n• Ability to make technical decisions, support a team and work independently.\n\n• Excellent analysis, pragmatism, rigour and sense of responsibility.\n\n• Excellent stress resistance, ability to manage priorities, emergencies and time constraints in a demanding environment.\n\n• Good relationship, constructive communication and ability to collaborate with various interlocutors.\n\n• Common English and French, both oral and written.\n\n• Experience in banking or private banking is an asset.\n\nLocation: Residence in Switzerland.",
+        "de": "Innerhalb des Digital Development Teams leiten Sie technisch das Design, die Entwicklung und die Weiterentwicklung von digitalen Anwendungen, die sich dem Vermögensmanagement widmen.\nAls Tech Lead Fullstack sind Sie die technische Referenz Ihres Perimeters. Sie intervenieren in der gesamten Entwicklungskette, vom Frontend bis zum Backend, und garantieren gleichzeitig die Qualität, Sicherheit und Leistung von Anwendungen. Sie unterstützen Entwickler, tragen zu architektonischen Entscheidungen bei und beteiligen sich aktiv an der Produktions- und Anwendungsunterstützung.\nHauptzuständigkeiten\n\n• Definieren Sie technische Ausrichtungen und Anwendungsarchitekturen.\n\n• Beteiligen Sie sich an der Fullstack-Entwicklung und der Lösung komplexer technischer Probleme.\n\n• Unterstützen Sie Entwickler, führen Sie Code Reviews durch und fördern Sie gute Praktiken.\n\n• Gewährleistung der Qualität, Sicherheit, Leistung und Wartung von Anwendungen.\n\n• Beitrag zur Industrialisierung von Entwicklungen, CI/CD-Pipelines und Deployments.\n\n• Teilnahme an der Produktion\nTechnische Expertise\n\n• Backend: C#, .NET, REST API und Microservices-Architekturen.\n\n• Frontend: Angular, React oder Vue.js.\n\n• Datenbanken: Microsoft SQL Server.\n\n• DevOps / DevSecOps: Azure DevOps, Git, SonarQube, CI/CD.\n\n• Container: Docker, Kubernetes, OpenShift.\n\n• Einsatz: Helm, Kustomize, Argo CD.\n\n• Infrastruktur: Windows Server und IIS.\n\n• Sensitivität für die Anwendungssicherheit und Datenschutzprobleme.\n\n• Erfahrung bestätigt in Fullstack-Entwicklung und solide .NET / C# Expertise.\n\n• Fähigkeit, technische Entscheidungen zu treffen, ein Team zu unterstützen und unabhängig zu arbeiten.\n\n• Ausgezeichnete Analyse, Pragmatismus, Strenge und Verantwortungsbewusstsein.\n\n• Hervorragende Stressresistenz, Fähigkeit, Prioritäten, Notfälle und Zeitbeschränkungen in einer anspruchsvollen Umgebung zu verwalten.\n\n• Gute Beziehung, konstruktive Kommunikation und die Fähigkeit, mit verschiedenen Gesprächspartnern zusammenzuarbeiten.\n\n• Englisch und Französisch, sowohl mündlich als auch schriftlich.\n\n• Erfahrung im Banking oder Private Banking ist ein Asset.\n\nStandort: Wohnsitz in der Schweiz.",
+        "fr": "Au sein de l’équipe Digital Development, vous pilotez techniquement la conception, le développement et l’évolution d’applications digitales dédiées à la gestion de fortune ( Wealth Management ).\nEn tant que Tech Lead Fullstack , vous êtes le référent technique de votre périmètre. Vous intervenez sur l’ensemble de la chaîne de développement, du frontend au backend, tout en garantissant la qualité, la sécurité et la performance des applications. Vous accompagnez les développeurs, contribuez aux choix d’architecture et participez activement aux mises en production ainsi qu’au support applicatif.\nResponsabilités principales\n\n• Définir les orientations techniques et les architectures applicatives.\n\n• Participer au développement fullstack et à la résolution des problématiques techniques complexes.\n\n• Accompagner les développeurs, réaliser des revues de code et promouvoir les bonnes pratiques.\n\n• Garantir la qualité, la sécurité, la performance et la maintenabilité des applications.\n\n• Contribuer à l’industrialisation des développements, aux pipelines CI/CD et aux déploiements.\n\n• Participer aux mises en production\nCompétences techniques\n\n• Backend : C#, .NET, API REST et architectures microservices.\n\n• Frontend : Angular, React ou Vue.js.\n\n• Bases de données : Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Conteneurisation : Docker, Kubernetes, OpenShift.\n\n• Déploiement : Helm, Kustomize, Argo CD.\n\n• Infrastructure : Windows Server et IIS.\n\n• Sensibilité aux enjeux de sécurité applicative et de confidentialité des données.\n\n• Expérience confirmée en développement fullstack et solide expertise .NET / C#.\n\n• Capacité à prendre des décisions techniques, à accompagner une équipe et à travailler de manière autonome.\n\n• Excellent esprit d’analyse, pragmatisme, rigueur et sens des responsabilités.\n\n• Excellente résistance au stress , capacité à gérer les priorités, les urgences et les contraintes de délais dans un environnement exigeant.\n\n• Bon relationnel, communication constructive et capacité à collaborer avec des interlocuteurs variés.\n\n• Français et anglais courants, à l’oral comme à l’écrit.\n\n• Une expérience dans le secteur bancaire ou la banque privée constitue un atout.\n\n📍 Localisation : Résidence en Suisse souhaitée."
+      },
+      "needsRetranslation": false,
+      "location": "Genève, , Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000164051729-tech-lead-fullstack-net-c-?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-04T21:15:45.628Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-27T14:52:36.213Z",
+      "postedDate": "2026-11-27T14:52:36.213Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164051729-tech-lead-fullstack-net-c-?oga=true",
+      "jobReqId": "744000164051729",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "tech-lead-fullstack-net-c-talan-geneve-switzerland",
+        "fullstack-technical-manager-net-c-talan-geneve-switzerland",
+        "technischer-leiter-net-c-talan-geneve-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "tech-lead-fullstack-net-c-talan-geneve-switzerland",
+          "fullstack-technical-manager-net-c-talan-geneve-switzerland"
+        ],
+        "de": [
+          "technischer-leiter-net-c-talan-geneve-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-10-23T21:11:18.471Z",
+      "salaryMin": 97500,
+      "salaryMax": 165500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 165500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-25T21:15:45.628Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-62caf13b258a",
+      "slug": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
+      "slugByLocale": {
+        "it": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
+        "en": "aig3-talan-geneva-ge-switzerland",
+        "de": "spezialist-in-fur-ki-implementierung-talan-geneva-ge-switzerland",
+        "fr": "ai-deployment-specialist-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "AI Deployment Specialist",
+      "titleByLocale": {
+        "it": "Specialista di implementazione dell’IA",
+        "en": "AIG3",
+        "de": "Spezialist:in für KI-Implementierung",
+        "fr": "AI Deployment Specialist"
+      },
+      "description": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution.",
+      "descriptionByLocale": {
+        "it": "🎯 Le tue principali missioni\n\nNell'ambito dello sviluppo delle sue attività digitali e dell'accelerazione del suo programma di intelligenza artificiale, il team Digital Innovation è alla ricerca di uno/a AI Deployment Specialist\n\nLavorerai all'intersezione tra business e tecnologia per trasformare le sperimentazioni di intelligenza artificiale generativa in soluzioni concrete, operative e implementabili su larga scala.\n\n- Analisi delle esigenze aziendali: identificare i flussi di lavoro, i processi e le problematiche operative per individuare opportunità di automazione e ottimizzazione grazie all'IA.\n- Identificazione dei casi d'uso: tradurre le esigenze aziendali in casi d'uso dell'IA pertinenti e definire i relativi requisiti funzionali e tecnici.\n- Progettazione e prototipazione: progettare e sviluppare prototipi di agenti IA e flussi di lavoro agentici che integrino in particolare meccanismi di Tool Use, RAG, API e orchestrazione.\n- Soluzioni tecnologiche: lavorare con ambienti e tecnologie quali Mistral AI, AWS AgentCore e Databricks.\n- Test e valutazione: valutare le soluzioni sviluppate in termini di qualità, affidabilità, prestazioni e pertinenza aziendale.\n- Implementazione: accompagnare il passaggio dai prototipi a soluzioni operative, riutilizzabili e implementabili su larga scala.\n- Documentazione: formalizzare le soluzioni sviluppate, condividere le buone pratiche e contribuire alla creazione di componenti e modelli riutilizzabili.\n- Supporto agli utenti: organizzare dimostrazioni, raccogliere i feedback dei team aziendali e migliorare continuamente le soluzioni proposte.\n\n👤 Profilo ricercato:\n\nHai da 3 a 6 anni di esperienza in uno dei seguenti ambiti:\n\n- Intelligenza artificiale\n- Dati.\n- Ingegneria delle soluzioni.\n- Consulenza tecnologica.\n- Trasformazione digitale.\n\nPossiedi le seguenti competenze:\n\n- Buona comprensione dell'intelligenza artificiale generativa, degli LLM e delle architetture agentiche.\n- Capacità di progettare e prototipare soluzioni di IA in autonomia, senza necessariamente essere uno sviluppatore specializzato.\n- Capacità di comprendere le esigenze aziendali e tradurle in soluzioni tecnologiche concrete.\n- Solide competenze analitiche e capacità di risolvere problemi.\n- Eccellenti doti comunicative e capacità di lavorare con team multidisciplinari.\n- Inglese fluente, sia scritto che parlato.\n\n⭐ Competenze aggiuntive gradite\n\n- Esperienza pratica con Mistral AI, AWS AgentCore e/o Databricks.\n- Curiosità, autonomia e pragmatismo.\n- Capacità di operare in un ambiente tecnologico innovativo e in continua evoluzione.",
+        "en": "🎯 Your main responsibilities\n\nAs part of the development of its digital activities and the acceleration of its artificial intelligence program, the Digital Innovation team is looking for an AI Deployment Specialist\n\nYou will work at the intersection of business and technology to transform generative artificial intelligence experiments into concrete, operational solutions that can be deployed at scale.\n\n- Business needs analysis: identify workflows, processes and operational issues to detect opportunities for automation and optimization through AI.\n- Use case identification: translate business needs into relevant AI use cases and define the associated functional and technical requirements.\n- Design and prototyping: design and develop prototypes of AI agents and agentic workflows, incorporating mechanisms such as Tool Use, RAG, APIs and orchestration.\n- Technology solutions: work with environments and technologies such as Mistral AI, AWS AgentCore and Databricks.\n- Testing and evaluation: evaluate the solutions developed in terms of quality, reliability, performance and business relevance.\n- Deployment: support the transition from prototypes to operational, reusable solutions that can be deployed at scale.\n- Documentation: document the solutions developed, share best practices and contribute to the creation of reusable components and models.\n- User support: organize demonstrations, gather feedback from business teams and continuously improve the proposed solutions.\n\n👤 Desired profile:\n\nYou have 3 to 6 years of experience in one of the following areas:\n\n- Artificial intelligence\n- Data.\n- Solution Engineering.\n- Technology consulting.\n- Digital transformation.\n\nYou have the following skills:\n\n- Good understanding of generative artificial intelligence, LLMs and agentic architectures.\n- Ability to independently design and prototype AI solutions, without necessarily being a specialized developer.\n- Ability to understand business challenges and translate them into concrete technology solutions.\n- Strong analytical and problem-solving skills.\n- Excellent communication skills and ability to work with multidisciplinary teams.\n- Fluent English, both written and spoken.\n\n⭐ Additional skills considered an asset\n\n- Practical experience with Mistral AI, AWS AgentCore and/or Databricks.\n- Curiosity, autonomy and pragmatism.\n- Ability to thrive in an innovative and constantly evolving technology environment.",
+        "de": "🎯 Ihre Hauptaufgaben\n\nIm Rahmen des Ausbaus ihrer digitalen Aktivitäten und der Beschleunigung ihres Programms für künstliche Intelligenz sucht das Team Digital Innovation eine Fachkraft für KI-Deployment.\n\nSie werden an der Schnittstelle zwischen Fachbereichen und Technologie tätig sein, um Experimente mit generativer künstlicher Intelligenz in konkrete, operative und in großem Maßstab einsetzbare Lösungen umzuwandeln.\n\n- Analyse der Geschäftsanforderungen: Identifizierung der Workflows, Prozesse und operativen Herausforderungen, um Möglichkeiten zur Automatisierung und Optimierung mithilfe von KI zu erkennen.\n- Identifizierung von Anwendungsfällen: Übersetzung der Geschäftsanforderungen in relevante KI-Anwendungsfälle und Definition der damit verbundenen funktionalen und technischen Anforderungen.\n- Konzeption und Prototyping: Konzeption und Entwicklung von Prototypen für KI-Agenten und agentische Workflows, die insbesondere Mechanismen für Tool Use, RAG, APIs und Orchestrierung integrieren.\n- Technologische Lösungen: Arbeit mit Umgebungen und Technologien wie Mistral AI, AWS AgentCore und Databricks.\n- Tests und Bewertung: Bewertung der entwickelten Lösungen hinsichtlich Qualität, Zuverlässigkeit, Leistung und fachlicher Relevanz.\n- Bereitstellung: Begleitung des Übergangs von Prototypen zu operativen, wiederverwendbaren und in großem Maßstab einsetzbaren Lösungen.\n- Dokumentation: die entwickelten Lösungen formalisieren, Best Practices teilen und zur Erstellung wiederverwendbarer Komponenten und Vorlagen beitragen.\n- Unterstützung der Nutzer: Demonstrationen organisieren, Rückmeldungen der Fachabteilungen einholen und die vorgeschlagenen Lösungen kontinuierlich verbessern.\n\n👤 Gesuchtes Profil:\n\nSie verfügen über 3 bis 6 Jahre Erfahrung in einem der folgenden Bereiche:\n\n- Künstliche Intelligenz\n- Daten.\n- Lösungsentwicklung.\n- Technologische Beratung.\n- Digitale Transformation.\n\nSie verfügen über folgende Kompetenzen:\n\n- Gutes Verständnis von generativer künstlicher Intelligenz, LLMs und agentischen Architekturen.\n- Fähigkeit, eigenständig KI-Lösungen zu konzipieren und Prototypen zu erstellen, ohne notwendigerweise als spezialisierter Entwickler tätig zu sein.\n- Fähigkeit, geschäftliche Herausforderungen zu verstehen und in konkrete technologische Lösungen zu übersetzen.\n- Ausgeprägte analytische Fähigkeiten und Problemlösungskompetenz.\n- Hervorragende Kommunikationsfähigkeiten und Fähigkeit, mit interdisziplinären Teams zusammenzuarbeiten.\n- Fließende Englischkenntnisse in Wort und Schrift.\n\n⭐ Zusätzliche Kompetenzen von Vorteil\n\n- Praktische Erfahrung mit Mistral AI, AWS AgentCore und/oder Databricks.\n- Neugier, Selbstständigkeit und Pragmatismus.\n- Fähigkeit, sich in einem innovativen und sich ständig weiterentwickelnden technologischen Umfeld zu bewegen.",
+        "fr": "🎯 Vos principales missions\nDans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\nVous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\nVos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\nVous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-04T21:15:45.627Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-03T16:07:23.909Z",
+      "postedDate": "2026-12-03T16:07:23.909Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
+      "jobReqId": "744000165080995",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "ai-deployment-specialist-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "ai-deployment-specialist-talan-geneva-ge-switzerland"
+        ],
+        "en": [
+          "ai-deployment-specialist-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "ai-deployment-specialist-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-03T21:18:26.061Z",
+      "salaryMin": 63000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 63000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-03T21:15:45.627Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-c7318f803e71",
+      "slug": "senior-business-analista-orchestrade-talan-geneva",
+      "slugByLocale": {
+        "it": "senior-business-analista-orchestrade-talan-geneva",
+        "en": "senior-business-analyst-orchestra-talan-geneva",
+        "de": "senior-business-analyst-orchester-talan-geneva",
+        "fr": "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Senior Business Analyst – Orchestrade",
+      "titleByLocale": {
+        "it": "Senior Business Analista – Orchestrade",
+        "en": "Senior Business Analyst – Orchestra",
+        "de": "Senior Business Analyst – Orchester",
+        "fr": "Senior Business Analyst – Orchestrade"
+      },
+      "description": "Contexte du poste\n Dans le cadre de la transformation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst pour accompagner ses équipes métiers et IT dans la modernisation de ses applications.\n Un projet stratégique de migration vers une nouvelle plateforme ETRM est en cours afin de remplacer le système historique par une solution moderne et évolutive.\n Vous interviendrez à l'interface entre les équipes métiers, les développeurs et les éditeurs afin de recueillir les besoins, formaliser les exigences fonctionnelles et accompagner leur implémentation.\n Responsabilités\n Analyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers.\n\n• Rédiger les spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Comprendre les processus de trading et proposer des solutions adaptées aux besoins opérationnels.\n\n• Participer au paramétrage de la plateforme ETRM : configurations, workflows, templates et pricing.\n\n• Collaborer avec les équipes techniques et les éditeurs pour assurer la bonne implémentation des solutions.\n Tests et migration\n\n• Préparer et exécuter les plans de tests fonctionnels.\n\n• Vérifier la conformité des développements avec les spécifications et besoins utilisateurs.\n\n• Participer aux phases de recette utilisateur (UAT).\n\n• Contribuer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Collaborer avec les autres Business Analysts et équipes IT sur les activités de migration.\n Gestion de projet et support\n\n• Participer à la gestion des évolutions applicatives et au suivi du backlog.\n\n• Identifier les opportunités d'amélioration des processus métiers.\n\n• Accompagner les utilisateurs dans la prise en main des solutions.\n\n• Assurer le support fonctionnel et contribuer à la résolution des incidents.\n\n• Documenter les processus et partager les connaissances avec les équipes.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM - Orchestrade obligatoire.\n\n• Bonne compréhension des marchés de l'énergie et du cycle de vie des transactions.\n\n• Connaissance des flux Front-to-Risk , des instruments physiques et financiers et des calculs de P&L .\n\n• Maîtrise du recueil des besoins, de la rédaction de spécifications fonctionnelles et des User Stories.\n\n• Expérience en tests fonctionnels, UAT et projets de migration ETRM.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Une connaissance des processus Back-Office et Finance est un plus.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants.",
+      "descriptionByLocale": {
+        "it": "Contesto\nNell'ambito della trasformazione del suo sistema di informazioni sul trading energetico, il nostro cliente sta cercando un Senior Business Analyst per supportare i suoi team di business e IT nella modernizzazione delle sue applicazioni.\nUn progetto strategico per migrare a una nuova piattaforma ETRM è in corso per sostituire il sistema storico con una soluzione moderna e scalabile.\nInterverrete all'interfaccia tra team aziendali, sviluppatori ed editori per raccogliere le esigenze, formalizzare i requisiti funzionali e supportare la loro implementazione.\nresponsabilità\nAnalisi aziendale e design funzionale\n\n• Raccogliere, analizzare e formalizzare le esigenze aziendali.\n\n• Scrivere specifiche funzionali, caratteristiche e Storie utente.\n\n• Comprendere i processi di trading e proporre soluzioni su misura per le esigenze operative.\n\n• Partecipa alle impostazioni della piattaforma ETRM: configurazioni, flussi di lavoro, modelli e prezzi.\n\n• Collabora con team tecnici ed editori per garantire la corretta implementazione delle soluzioni.\nTest e migrazione\n\n• Preparare ed eseguire piani di test funzionali.\n\n• Verificare la conformità degli sviluppi con le specifiche e i requisiti degli utenti.\n\n• Partecipa alle Fasi di Ricetta dell'Utente (UAT).\n\n• Contribuisci al progetto di migrazione alla nuova piattaforma ETRM.\n\n• Collabora con altri Business Analysts e team IT sulle attività di migrazione.\nGestione e supporto dei progetti\n\n• Partecipa alla gestione delle evoluzioni applicative e del monitoraggio backlog.\n\n• Identificare le opportunità per migliorare i processi aziendali.\n\n• Supporta gli utenti nella gestione delle soluzioni.\n\n• Fornire supporto funzionale e aiutare a risolvere gli incidenti.\n\n• Processi di documenti e condivisione delle conoscenze con i team.\n\n• Minimo 5 anni di esperienza nel settore energetico o nel Commodity Trading.\n\n• Esperienza sulle piattaforme ETRM (Orchestra, Calypso, Murex, Endur...).\n\n• Buona comprensione dei mercati energetici e del ciclo di vita delle transazioni.\n\n• Conoscenza dei flussi Front-to-Risk, strumenti fisici e finanziari e calcoli P&L.\n\n• Mastery di raccolta delle esigenze, scrittura delle specifiche funzionali e storie degli utenti.\n\n• Esperienza nei progetti di test funzionali, UAT e ETRM migrazione.\n\n• Conoscenza delle metodologie Agile e DevOps.\n\n• La conoscenza dei processi Back-Office e Finance è un plus.\n\n• Formazione avanzata di computer o ingegneria.\n\n• Inglese comune e francese.",
+        "en": "Background\nAs part of the transformation of its energy trading information system, our customer is looking for a Senior Business Analyst to support its business and IT teams in modernizing its applications.\nA strategic project to migrate to a new ETRM platform is underway to replace the historical system with a modern and scalable solution.\nYou will intervene at the interface between business teams, developers and publishers to collect needs, formalize functional requirements and support their implementation.\nResponsibilities\nBusiness analysis and functional design\n\n• Collect, analyse and formalize business needs.\n\n• Write functional specifications, features and User Stories.\n\n• Understand trading processes and propose solutions tailored to operational needs.\n\n• Participate in the ETRM platform settings: configurations, workflows, templates and pricing.\n\n• Collaborate with technical teams and publishers to ensure the correct implementation of solutions.\nTests and migration\n\n• Prepare and execute functional test plans.\n\n• Verify the compliance of developments with user specifications and requirements.\n\n• Participate in User Recipe Phases (UAT).\n\n• Contribute to the migration project to the new ETRM platform.\n\n• Collaborate with other Business Analysts and IT teams on migration activities.\nProject management and support\n\n• Participate in the management of application evolutions and backlog monitoring.\n\n• Identify opportunities for improving business processes.\n\n• Support users in the management of solutions.\n\n• Provide functional support and help resolve incidents.\n\n• Document processes and share knowledge with teams.\n\n• Minimum 5 years of experience in the energy sector or the Commodity Trading.\n\n• Experience on ETRM platforms ( Orchestra, Calypso, Murex, Endur...).\n\n• Good understanding of energy markets and transaction life cycle.\n\n• Knowledge of Front-to-Risk flows, physical and financial instruments and P&L calculations.\n\n• Mastery of needs collection, functional specification writing and User Stories.\n\n• Experience in functional testing, UAT and ETRM migration projects.\n\n• Knowledge of Agile and DevOps methodologies.\n\n• Knowledge of the Back-Office and Finance processes is a plus.\n\n• Advanced computer or engineering training.\n\n• Common English and French.",
+        "de": "Hintergrund\nIm Rahmen der Transformation seines Energiehandelsinformationssystems sucht unser Kunde einen Senior Business Analysten, der seine Geschäfts- und IT-Teams bei der Modernisierung seiner Anwendungen unterstützt.\nEin strategisches Projekt zur Migration auf eine neue ETRM-Plattform ist im Gange, um das historische System durch eine moderne und skalierbare Lösung zu ersetzen.\nSie intervenieren an der Schnittstelle zwischen Business-Teams, Entwicklern und Publishern, um Bedürfnisse zu sammeln, funktionale Anforderungen zu formalisieren und deren Umsetzung zu unterstützen.\nZuständigkeiten\nBusiness Analyse und Functional Design\n\n• Sammeln, Analysieren und Formalisieren von Geschäftsanforderungen.\n\n• Schreiben Sie funktionale Spezifikationen, Features und User Stories.\n\n• Verstehen Sie Handelsprozesse und schlagen Sie Lösungen vor, die auf die operativen Bedürfnisse zugeschnitten sind.\n\n• Nehmen Sie an den ETRM-Plattformeinstellungen teil: Konfigurationen, Workflows, Vorlagen und Preise.\n\n• Arbeiten Sie mit technischen Teams und Publishern zusammen, um die korrekte Implementierung von Lösungen sicherzustellen.\nTests und Migration\n\n• Erstellen und Ausführen von Funktionstestplänen.\n\n• Überprüfung der Übereinstimmung der Entwicklungen mit den Benutzerspezifikationen und -anforderungen.\n\n• Nehmen Sie an User Recipe Phasen (UAT) teil.\n\n• Tragen Sie zum Migrationsprojekt zur neuen ETRM-Plattform bei.\n\n• Arbeiten Sie mit anderen Business Analysten und IT-Teams bei Migrationsaktivitäten zusammen.\nProjektmanagement und Support\n\n• Beteiligen Sie sich am Management von Anwendungsentwicklungen und Backlog-Monitoring.\n\n• Identifizieren Sie Möglichkeiten zur Verbesserung von Geschäftsprozessen.\n\n• Unterstützen Sie Benutzer beim Management von Lösungen.\n\n• Bieten Sie funktionale Unterstützung und helfen Sie, Vorfälle zu lösen.\n\n• Prozesse dokumentieren und Wissen mit Teams teilen.\n\n• Mindestens 5 Jahre Erfahrung im Energiesektor oder im Rohstoffhandel.\n\n• Erfahrung auf ETRM-Plattformen (Orchester, Calypso, Murex, Endur...).\n\n• Gutes Verständnis der Energiemärkte und des Transaktionslebenszyklus.\n\n• Kenntnis von Front-to-Risk-Flows, physischen und Finanzinstrumenten und P&L-Berechnungen.\n\n• Beherrschung der Bedürfnisse Sammlung, funktionale Spezifikation Schreiben und User Stories.\n\n• Erfahrung in Funktionstests, UAT- und ETRM-Migrationsprojekten.\n\n• Kenntnisse der Agile- und DevOps-Methoden.\n\n• Die Kenntnis der Back-Office- und Finanzprozesse ist ein Plus.\n\n• Fortgeschrittene Computer- oder Ingenieurausbildung.\n\n• Englisch und Französisch.",
+        "fr": "Contexte du poste\nDans le cadre de la transformation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst pour accompagner ses équipes métiers et IT dans la modernisation de ses applications.\nUn projet stratégique de migration vers une nouvelle plateforme ETRM est en cours afin de remplacer le système historique par une solution moderne et évolutive.\nVous interviendrez à l'interface entre les équipes métiers, les développeurs et les éditeurs afin de recueillir les besoins, formaliser les exigences fonctionnelles et accompagner leur implémentation.\nResponsabilités\nAnalyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers.\n\n• Rédiger les spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Comprendre les processus de trading et proposer des solutions adaptées aux besoins opérationnels.\n\n• Participer au paramétrage de la plateforme ETRM : configurations, workflows, templates et pricing.\n\n• Collaborer avec les équipes techniques et les éditeurs pour assurer la bonne implémentation des solutions.\nTests et migration\n\n• Préparer et exécuter les plans de tests fonctionnels.\n\n• Vérifier la conformité des développements avec les spécifications et besoins utilisateurs.\n\n• Participer aux phases de recette utilisateur (UAT).\n\n• Contribuer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Collaborer avec les autres Business Analysts et équipes IT sur les activités de migration.\nGestion de projet et support\n\n• Participer à la gestion des évolutions applicatives et au suivi du backlog.\n\n• Identifier les opportunités d'amélioration des processus métiers.\n\n• Accompagner les utilisateurs dans la prise en main des solutions.\n\n• Assurer le support fonctionnel et contribuer à la résolution des incidents.\n\n• Documenter les processus et partager les connaissances avec les équipes.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM - Orchestrade obligatoire.\n\n• Bonne compréhension des marchés de l'énergie et du cycle de vie des transactions.\n\n• Connaissance des flux Front-to-Risk , des instruments physiques et financiers et des calculs de P&L .\n\n• Maîtrise du recueil des besoins, de la rédaction de spécifications fonctionnelles et des User Stories.\n\n• Expérience en tests fonctionnels, UAT et projets de migration ETRM.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Une connaissance des processus Back-Office et Finance est un plus.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants."
+      },
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000164051558-senior-business-analyst-orchestrade?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-04T21:15:45.627Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-27T14:52:07.539Z",
+      "postedDate": "2026-11-27T14:52:07.539Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164051558-senior-business-analyst-orchestrade?oga=true",
+      "jobReqId": "744000164051558",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland",
+        "senior-business-analista-orchestrade-talan-geneva-4b8f4554ad",
+        "senior-business-analista-orchestrade-talan-geneva-0d82f93a1b"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland",
+          "senior-business-analista-orchestrade-talan-geneva-4b8f4554ad",
+          "senior-business-analista-orchestrade-talan-geneva-0d82f93a1b"
+        ],
+        "en": [
+          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-11-06T21:21:13.160Z",
+      "salaryMin": 97500,
+      "salaryMax": 165500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 165500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-25T21:15:45.627Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-c74f24cb8b92",
+      "slug": "senior-business-analista-pricing-modelling-talan-geneva-ace683de2d",
+      "slugByLocale": {
+        "it": "senior-business-analista-pricing-modelling-talan-geneva-ace683de2d",
+        "en": "senior-business-analyst-pricing-lex-talan-geneva",
+        "de": "senior-business-analyst-preisgestaltung-modellierung-talan-geneva",
+        "fr": "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Senior Business Analyst – Pricing & Modelling",
+      "titleByLocale": {
+        "it": "Senior Business Analista – Pricing & Modelling",
+        "en": "Senior Business Analyst – Pricing & lex",
+        "de": "Senior Business Analyst – Preisgestaltung & Modellierung",
+        "fr": "Senior Business Analyst – Pricing & Modelling"
+      },
+      "description": "Contexte du poste\n Dans le cadre de la modernisation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst spécialisé en Pricing & Modelling.\n L'entreprise développe ses activités de trading d'électricité et investit dans différents actifs énergétiques, notamment les énergies renouvelables, les batteries et les infrastructures de production électrique.\n Un projet stratégique de migration vers une nouvelle plateforme ETRM (Energy Trading & Risk Management) est en cours afin de remplacer le système historique par une solution moderne et évolutive.\n Vous interviendrez à l'interface entre les équipes métiers, IT et les éditeurs, afin de traduire les besoins fonctionnels en solutions adaptées.\n Responsabilités\n Analyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers sous forme de spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Collaborer avec les équipes métiers pour comprendre leurs processus, objectifs et priorités.\n\n• Participer au paramétrage de la plateforme ETRM Orchestrade : configurations, workflows, templates et pricing.\n\n• Travailler avec les équipes techniques et les éditeurs pour concevoir et implémenter les solutions.\n\n• Proposer des améliorations des processus métiers et garantir la cohérence des solutions avec la stratégie IT.\n Tests et qualité\n\n• Définir et exécuter les stratégies et plans de tests fonctionnels et de non-régression.\n\n• Accompagner les utilisateurs lors des phases de recette (UAT).\n\n• Coordonner le suivi des anomalies et leur résolution.\n\n• Participer aux mises en production et aux activités de migration.\n Gestion de projet et support\n\n• Participer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Contribuer à la gestion du changement : communication, formation et accompagnement des utilisateurs.\n\n• Assurer le suivi du backlog des évolutions.\n\n• Fournir un support fonctionnel et participer à la résolution des incidents.\n\n• Devenir le référent sur les sujets Pricing & Modelling.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM Orchestrade obligatoire .\n\n• Bonne connaissance des marchés européens de l'électricité et des processus de trading.\n\n• Expertise en Pricing & Modelling : MtM, DCF, Forward Curves, valorisation et gestion des risques.\n\n• Compréhension des flux Front-to-Risk, des instruments physiques et financiers et des calculs de P&L.\n\n• Maîtrise de l'analyse fonctionnelle, des spécifications et des tests UAT.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants.",
+      "descriptionByLocale": {
+        "it": "Contesto\nCome parte della modernizzazione del suo sistema di informazioni di trading di energia, il nostro cliente sta cercando un Senior Business Analyst specializzato in prezzi e modelli.\nL'azienda sviluppa le sue attività di trading di energia elettrica e investe in vari asset energetici, tra cui energia rinnovabile, batterie e infrastrutture di produzione elettrica.\nUn progetto strategico per migrare a una nuova piattaforma ETRM (Energy Trading & Risk Management) è in corso per sostituire il sistema storico con una soluzione moderna e scalabile.\nInterverrete all'interfaccia tra team aziendali, IT e editori, per tradurre esigenze funzionali in soluzioni su misura.\nresponsabilità\nAnalisi aziendale e design funzionale\n\n• Raccogliere, analizzare e formalizzare le esigenze aziendali sotto forma di specifiche funzionali, funzionalità e Storie utente.\n\n• Lavora con i team aziendali per comprendere i loro processi, obiettivi e priorità.\n\n• Partecipa alle impostazioni della piattaforma ETRM: configurazioni, flussi di lavoro, modelli e prezzi.\n\n• Lavora con team tecnici ed editori per progettare e implementare soluzioni.\n\n• Proporre miglioramenti nei processi aziendali e garantire la coerenza delle soluzioni con la strategia IT.\nTest e qualità\n\n• Definire ed eseguire test funzionali e strategie e piani non di regressione.\n\n• Supporta gli utenti durante le fasi della ricetta (UAT).\n\n• Coordinare il monitoraggio e la risoluzione delle anomalie.\n\n• Partecipa alle attività di produzione e migrazione.\nGestione e supporto dei progetti\n\n• Partecipa al progetto di migrazione alla nuova piattaforma ETRM.\n\n• Contribuire alla gestione dei cambiamenti: comunicazione, formazione e supporto agli utenti.\n\n• Monitorare il backlog degli sviluppi.\n\n• Fornire supporto funzionale e partecipare alla risoluzione degli incidenti.\n\n• Diventare il referente sugli argomenti Pricing & Modelling.\n\n• Minimo 5 anni di esperienza nel settore energetico o nel Commodity Trading.\n\n• Esperienza sulle piattaforme ETRM (Orchestrade, Calypso, Murex, Endur...).\n\n• Buona conoscenza dei mercati europei dell'elettricità e dei processi di trading.\n\n• Competenza in Pricing & Modelling: MtM, DCF, Forward Curves, valorizzazione e gestione dei rischi.\n\n• Comprendere flussi di rischio, strumenti fisici e finanziari e calcoli P&L.\n\n• Masterizzazione di analisi funzionali, specifiche e test UAT.\n\n• Conoscenza delle metodologie Agile e DevOps.\n\n• Formazione avanzata di computer o ingegneria.\n\n• Inglese comune e francese.",
+        "en": "Background\nAs part of the modernization of its energy trading information system, our customer is looking for a Senior Business Analyst specializing in Pricing & Modelling.\nThe company develops its electricity trading activities and invests in various energy assets, including renewable energy, batteries and electrical production infrastructure.\nA strategic project to migrate to a new ETRM (Energy Trading & Risk Management) platform is underway to replace the historical system with a modern and scalable solution.\nYou will intervene at the interface between business teams, IT and publishers, to translate functional needs into tailored solutions.\nResponsibilities\nBusiness analysis and functional design\n\n• Collect, analyze and formalize business needs in the form of functional specifications, functionality and User Stories.\n\n• Work with business teams to understand their processes, objectives and priorities.\n\n• Participate in the ETRM platform settings: configurations, workflows, templates and pricing.\n\n• Work with technical teams and publishers to design and implement solutions.\n\n• Propose improvements in business processes and ensure consistency of solutions with the IT strategy.\nTests and quality\n\n• Define and execute functional testing and non-regression strategies and plans.\n\n• Support users during recipe phases (UAT).\n\n• Coordinate the monitoring and resolution of anomalies.\n\n• Participate in production and migration activities.\nProject management and support\n\n• Participate in the migration project to the new ETRM platform.\n\n• Contribute to change management: communication, training and user support.\n\n• Monitor the backlog of developments.\n\n• Provide functional support and participate in incident resolution.\n\n• Becoming the referent on the topics Pricing & Modelling.\n\n• Minimum 5 years of experience in the energy sector or the Commodity Trading.\n\n• Experience on ETRM platforms (Orchestrade, Calypso, Murex, Endur...).\n\n• Good knowledge of European electricity markets and trading processes.\n\n• Expertise in Pricing & Modelling: MtM, DCF, Forward Curves, valorisation and risk management.\n\n• Understanding Front-to-Risk flows, physical and financial instruments, and P&L calculations.\n\n• Mastery of functional analysis, specifications and UAT tests.\n\n• Knowledge of Agile and DevOps methodologies.\n\n• Advanced computer or engineering training.\n\n• Common English and French.",
+        "de": "Hintergrund\nIm Rahmen der Modernisierung seines Energiehandelsinformationssystems sucht unser Kunde einen auf Pricing & Modeling spezialisierten Senior Business Analysten.\nDas Unternehmen entwickelt seine Stromhandelsaktivitäten und investiert in verschiedene Energieanlagen, darunter erneuerbare Energien, Batterien und elektrische Produktionsinfrastruktur.\nEin strategisches Projekt zur Migration auf eine neue ETRM-Plattform (Energy Trading & Risk Management) ist im Gange, um das historische System durch eine moderne und skalierbare Lösung zu ersetzen.\nSie intervenieren an der Schnittstelle zwischen Business-Teams, IT und Publishern, um funktionale Anforderungen in maßgeschneiderte Lösungen zu übersetzen.\nZuständigkeiten\nBusiness Analyse und Functional Design\n\n• Sammeln, analysieren und formalisieren Sie Geschäftsanforderungen in Form von funktionalen Spezifikationen, Funktionalität und User Stories.\n\n• Arbeiten Sie mit Geschäftsteams zusammen, um ihre Prozesse, Ziele und Prioritäten zu verstehen.\n\n• Nehmen Sie an den ETRM-Plattformeinstellungen teil: Konfigurationen, Workflows, Vorlagen und Preise.\n\n• Arbeiten Sie mit technischen Teams und Publishern zusammen, um Lösungen zu entwerfen und umzusetzen.\n\n• Verbesserung der Geschäftsprozesse vorschlagen und die Konsistenz der Lösungen mit der IT-Strategie sicherstellen.\nPrüfungen und Qualität\n\n• Definieren und Ausführen von Funktionstests und Nicht-Regressionsstrategien und -plänen.\n\n• Unterstützen Sie Benutzer während der Rezeptphasen (UAT).\n\n• Koordinierung der Überwachung und Behebung von Anomalien.\n\n• Teilnahme an Produktions- und Migrationsaktivitäten.\nProjektmanagement und Support\n\n• Beteiligen Sie sich am Migrationsprojekt zur neuen ETRM-Plattform.\n\n• Beitrag zum Change Management: Kommunikation, Schulung und Benutzerunterstützung.\n\n• Überwachen Sie den Rückstand der Entwicklungen.\n\n• Bieten Sie funktionale Unterstützung und beteiligen Sie sich an der Incident Resolution.\n\n• Als Referent zu den Themen Preis & Modellierung.\n\n• Mindestens 5 Jahre Erfahrung im Energiesektor oder im Rohstoffhandel.\n\n• Erfahrung auf ETRM-Plattformen (Orchestrade, Calypso, Murex, Endur...).\n\n• Gute Kenntnisse der europäischen Strommärkte und Handelsprozesse.\n\n• Expertise in Pricing & Modeling: MtM, DCF, Forward Curves, Valorisierung und Risikomanagement.\n\n• Verständnis von Front-to-Risk-Flows, physischen und Finanzinstrumenten sowie P&L-Berechnungen.\n\n• Beherrschung der Funktionsanalyse, Spezifikationen und UAT-Tests.\n\n• Kenntnisse der Agile- und DevOps-Methoden.\n\n• Fortgeschrittene Computer- oder Ingenieurausbildung.\n\n• Englisch und Französisch.",
+        "fr": "Contexte du poste\nDans le cadre de la modernisation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst spécialisé en Pricing & Modelling.\nL'entreprise développe ses activités de trading d'électricité et investit dans différents actifs énergétiques, notamment les énergies renouvelables, les batteries et les infrastructures de production électrique.\nUn projet stratégique de migration vers une nouvelle plateforme ETRM (Energy Trading & Risk Management) est en cours afin de remplacer le système historique par une solution moderne et évolutive.\nVous interviendrez à l'interface entre les équipes métiers, IT et les éditeurs, afin de traduire les besoins fonctionnels en solutions adaptées.\nResponsabilités\nAnalyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers sous forme de spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Collaborer avec les équipes métiers pour comprendre leurs processus, objectifs et priorités.\n\n• Participer au paramétrage de la plateforme ETRM Orchestrade : configurations, workflows, templates et pricing.\n\n• Travailler avec les équipes techniques et les éditeurs pour concevoir et implémenter les solutions.\n\n• Proposer des améliorations des processus métiers et garantir la cohérence des solutions avec la stratégie IT.\nTests et qualité\n\n• Définir et exécuter les stratégies et plans de tests fonctionnels et de non-régression.\n\n• Accompagner les utilisateurs lors des phases de recette (UAT).\n\n• Coordonner le suivi des anomalies et leur résolution.\n\n• Participer aux mises en production et aux activités de migration.\nGestion de projet et support\n\n• Participer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Contribuer à la gestion du changement : communication, formation et accompagnement des utilisateurs.\n\n• Assurer le suivi du backlog des évolutions.\n\n• Fournir un support fonctionnel et participer à la résolution des incidents.\n\n• Devenir le référent sur les sujets Pricing & Modelling.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM Orchestrade obligatoire .\n\n• Bonne connaissance des marchés européens de l'électricité et des processus de trading.\n\n• Expertise en Pricing & Modelling : MtM, DCF, Forward Curves, valorisation et gestion des risques.\n\n• Compréhension des flux Front-to-Risk, des instruments physiques et financiers et des calculs de P&L.\n\n• Maîtrise de l'analyse fonctionnelle, des spécifications et des tests UAT.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants."
+      },
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000163400415-senior-business-analyst-pricing-modelling?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-04T21:15:45.624Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-24T08:27:58.237Z",
+      "postedDate": "2026-11-24T08:27:58.237Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000163400415-senior-business-analyst-pricing-modelling?oga=true",
+      "jobReqId": "744000163400415",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland",
+        "senior-business-analista-pricing-modelling-talan-geneva",
+        "senior-business-analista-pricing-modelling-talan-geneva-fe92b106dc",
+        "senior-business-analyst-preisgestaltung-modellierung-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland",
+          "senior-business-analista-pricing-modelling-talan-geneva",
+          "senior-business-analista-pricing-modelling-talan-geneva-fe92b106dc"
+        ],
+        "en": [
+          "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland",
+          "senior-business-analyst-preisgestaltung-modellierung-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-11-06T21:21:13.159Z",
+      "salaryMin": 97500,
+      "salaryMax": 165500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 165500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-22T21:15:45.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -253,524 +770,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T09:21:37.269Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
-    },
-    {
-      "id": "talan-b740a61fb78b",
-      "slug": "technical-analista-power-trading-systems-talan-geneva",
-      "slugByLocale": {
-        "it": "technical-analista-power-trading-systems-talan-geneva",
-        "en": "technical-analyst-powertrade-systems-talan-geneva",
-        "de": "technischer-analyst-power-trading-systems-talan-geneva",
-        "fr": "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Technical Analyst – Power Trading Systems",
-      "titleByLocale": {
-        "it": "Technical Analista – Power Trading Systems",
-        "en": "Technical Analyst – PowerTrade Systems",
-        "de": "Technischer Analyst - Power Trading Systems",
-        "fr": "Technical Analyst – Power Trading Systems"
-      },
-      "description": "Contexte du poste\n Dans le cadre de la modernisation de son système d'information dédié au trading d'énergie, notre client recherche un Technical Analyst spécialisé dans les plateformes ETRM.\n Vous serez responsable de la conception, du développement et de la maintenance des composants techniques de la plateforme, ainsi que de leur intégration dans l'écosystème IT existant.\n Vous contribuerez à garantir la performance, la fiabilité et l'évolutivité des solutions soutenant les processus de trading, de gestion des risques et de règlement.\n Responsabilités\n Développement et intégration\n\n• Développer de nouvelles fonctionnalités et personnaliser la plateforme ETRM à l'aide des API éditeur et frameworks internes.\n\n• Concevoir et développer des composants applicatifs en C#, .NET et Python.\n\n• Développer et maintenir des interfaces utilisateur avec Angular, KendoUI et AG Grid.\n\n• Concevoir et maintenir les interfaces entre la plateforme ETRM et les systèmes périphériques : EDM, Risk Engines, Scheduling, Settlement et Finance.\n\n• Garantir l'intégrité des données et la performance des flux en temps réel.\n Tests et déploiement\n\n• Préparer et exécuter les tests unitaires, d'intégration et de non-régression.\n\n• Participer aux phases UAT et aux tests de performance.\n\n• Gérer les déploiements sur les différents environnements.\n\n• Collaborer avec les équipes DevOps sur les pipelines CI/CD.\n\n• Surveiller et optimiser les performances applicatives, notamment les calculs complexes de valorisation et de P&L.\n Support et collaboration\n\n• Collaborer avec les Business Analysts, Product Owners et équipes techniques des éditeurs.\n\n• Traduire les exigences fonctionnelles en solutions techniques robustes.\n\n• Assurer le support de niveau 3 (L3) sur les incidents critiques.\n\n• Participer aux analyses de causes racines et mettre en œuvre des corrections pérennes.\n\n• Documenter les développements et les évolutions techniques.\n\n• Minimum 10 ans d'expérience en développement dans des environnements de trading ou financiers.\n\n• Maîtrise d'Orchestrade impérative.\n\n• Excellente maîtrise de C#, .NET Core et Python.\n\n• Bonne connaissance des REST APIs, SQL et Open APIs.\n\n• Expérience avec Docker et maîtrise de Kubernetes (OpenShift est un plus).\n\n• Connaissance d'Angular, KendoUI et AG Grid.\n\n• Expérience des environnements AWS et On-Premise.\n\n• Bonne compréhension des processus de trading d'énergie, Risk Management et P&L.\n\n• Maîtrise des pratiques DevOps, CI/CD et Agile/Scrum.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Anglais courant, français apprécié.",
-      "descriptionByLocale": {
-        "it": "Contesto\nNell'ambito della modernizzazione del suo sistema di informazione sul trading energetico, il nostro cliente sta cercando un analista tecnico specializzato nelle piattaforme ETRM.\nSarete responsabili della progettazione, dello sviluppo e della manutenzione dei componenti tecnici della piattaforma, nonché della loro integrazione nell'ecosistema IT esistente.\nTi aiuterà a garantire le prestazioni, l'affidabilità e la scalabilità di soluzioni che supportano i processi di trading, gestione dei rischi e insediamento.\nresponsabilità\nSviluppo e integrazione\n\n• Sviluppa nuove funzionalità e personalizza la piattaforma ETRM utilizzando API di editor e framework interni.\n\n• Progettare e sviluppare componenti applicativi in C#, .NET e Python.\n\n• Sviluppare e mantenere le interfacce utente con Angular, KendoUI e AG Grid.\n\n• Progettare e mantenere le interfacce tra la piattaforma ETRM e i sistemi periferici: EDM, Risk Engines, Pianificazione, Settlement e Finanza.\n\n• Assicurare l'integrità dei dati e le prestazioni di flusso in tempo reale.\nTest e distribuzione\n\n• Preparare ed eseguire test di unità, integrazione e non regressione.\n\n• Partecipa a fasi UAT e test di prestazione.\n\n• Gestisci le implementazioni su diversi ambienti.\n\n• Collabora con i team DevOps sulle tubazioni CI/CD.\n\n• Monitorare e ottimizzare le prestazioni delle applicazioni, inclusi i calcoli complessi di valutazione e P&L.\nSupporto e collaborazione\n\n• Collabora con Business Analysts, Product Owners e team tecnici di editori.\n\n• Traduci i requisiti funzionali in soluzioni tecniche robuste.\n\n• Fornire il supporto Livello 3 (L3) per incidenti critici.\n\n• Partecipare alle analisi delle cause principali e implementare correzioni in corso.\n\n• Documenti sviluppi e sviluppi tecnici.\n\n• Minimo 10 anni di esperienza di sviluppo negli ambienti commerciali o finanziari.\n\n• Laurea magistrale in Orchestra.\n\n• Eccellente padronanza di C#, .NET Core e Python.\n\n• Buona conoscenza delle API REST, SQL e Open API.\n\n• Esperienza con Docker e Master of Kubernetes (OpenShift è un plus).\n\n• Conoscenza di Angular, KendoUI e AG Grid.\n\n• Esperienza in ambienti AWS e On-Premise.\n\n• Buona comprensione dei processi di trading energetico, Risk Management e P&L.\n\n• Mastery delle pratiche DevOps, CI/CD e Agile/Scrum.\n\n• Formazione avanzata di computer o ingegneria.\n\n• Inglese comune, francese apprezzato.",
-        "en": "Background\nAs part of the modernization of its energy trading information system, our customer is looking for a Technical Analyst specializing in ETRM platforms.\nYou will be responsible for the design, development and maintenance of the platform's technical components, as well as their integration into the existing IT ecosystem.\nYou will help ensure the performance, reliability and scalability of solutions supporting trading, risk management and settlement processes.\nResponsibilities\nDevelopment and integration\n\n• Develop new features and customize the ETRM platform using editor APIs and internal frameworks.\n\n• Design and develop application components in C#, .NET and Python.\n\n• Develop and maintain user interfaces with Angular, KendoUI and AG Grid.\n\n• Design and maintain interfaces between the ETRM platform and peripheral systems: EDM, Risk Engines, Schedule, Settlement and Finance.\n\n• Ensure data integrity and real-time flow performance.\nTests and deployment\n\n• Prepare and perform unit, integration and non-regression tests.\n\n• Participate in UAT phases and performance tests.\n\n• Manage deployments on different environments.\n\n• Collaborate with DevOps teams on CI/CD pipelines.\n\n• Monitor and optimize application performance, including complex valuation and P&L calculations.\nSupport and collaboration\n\n• Collaborate with Business Analysts, Product Owners and technical teams of publishers.\n\n• Translate functional requirements into robust technical solutions.\n\n• Provide Level 3 (L3) support for critical incidents.\n\n• Participate in root cause analyses and implement ongoing corrections.\n\n• Document technical developments and developments.\n\n• Minimum 10 years of development experience in trading or financial environments.\n\n• Master's degree in Orchestra.\n\n• Excellent mastery of C#, .NET Core and Python.\n\n• Good knowledge of REST APIs, SQL and Open APIs.\n\n• Experience with Docker and Master of Kubernetes (OpenShift is a plus).\n\n• Knowledge of Angular, KendoUI and AG Grid.\n\n• Experience in AWS and On-Premise environments.\n\n• Good understanding of energy trading processes, Risk Management and P&L.\n\n• Mastery of DevOps, CI/CD and Agile/Scrum practices.\n\n• Advanced computer or engineering training.\n\n• Common English, French appreciated.",
-        "de": "Hintergrund\nIm Rahmen der Modernisierung seines Energiehandelsinformationssystems sucht unser Kunde einen auf ETRM-Plattformen spezialisierten technischen Analysten.\nSie sind verantwortlich für Design, Entwicklung und Wartung der technischen Komponenten der Plattform sowie deren Integration in das bestehende IT-Ökosystem.\nSie tragen dazu bei, die Leistung, Zuverlässigkeit und Skalierbarkeit von Lösungen sicherzustellen, die den Handel, das Risikomanagement und die Abwicklungsprozesse unterstützen.\nZuständigkeiten\nEntwicklung und Integration\n\n• Entwickeln Sie neue Funktionen und passen Sie die ETRM-Plattform mit Editor-APIs und internen Frameworks an.\n\n• Design und Entwicklung von Anwendungskomponenten in C#, .NET und Python.\n\n• Entwicklung und Pflege von Benutzeroberflächen mit Angular, KendoUI und AG Grid.\n\n• Design und Pflege von Schnittstellen zwischen der ETRM-Plattform und Peripheriesystemen: EDM, Risk Engines, Schedule, Settlement und Finance.\n\n• Gewährleistung der Datenintegrität und der Echtzeit-Flow-Performance.\nTests und Einsatz\n\n• Vorbereitung und Durchführung von Unit-, Integrations- und Nicht-Regressionstests.\n\n• Nehmen Sie an UAT-Phasen und Leistungstests teil.\n\n• Verwalten Sie Bereitstellungen in verschiedenen Umgebungen.\n\n• Arbeiten Sie mit DevOps-Teams an CI/CD-Pipelines zusammen.\n\n• Überwachung und Optimierung der Anwendungsleistung, einschließlich komplexer Bewertungs- und P&L-Berechnungen.\nUnterstützung und Zusammenarbeit\n\n• Arbeiten Sie mit Business Analysten, Product Ownern und technischen Publisher-Teams zusammen.\n\n• Übersetzen Sie funktionale Anforderungen in robuste technische Lösungen.\n\n• Geben Sie Level 3 (L3) Unterstützung für kritische Vorfälle.\n\n• Beteiligen Sie sich an Wurzelursachenanalysen und implementieren Sie laufende Korrekturen.\n\n• Dokumentation technischer Entwicklungen und Entwicklungen.\n\n• Mindestens 10 Jahre Entwicklungserfahrung im Handel oder finanziellen Umfeld.\n\n• Master in Orchester.\n\n• Hervorragende Beherrschung von C#, .NET Core und Python.\n\n• Gute Kenntnisse von REST APIs, SQL und Open APIs.\n\n• Erfahrung mit Docker und Master of Kubernetes (OpenShift ist ein Plus).\n\n• Kenntnisse von Angular, KendoUI und AG Grid.\n\n• Erfahrung in AWS und On-Premise-Umgebungen.\n\n• Gutes Verständnis von Energiehandelsprozessen, Risikomanagement und P&L.\n\n• Beherrschung von DevOps, CI/CD und Agile/Scrum Praktiken.\n\n• Fortgeschrittene Computer- oder Ingenieurausbildung.\n\n• Englisch, Französisch geschätzt.",
-        "fr": "Contexte du poste\nDans le cadre de la modernisation de son système d'information dédié au trading d'énergie, notre client recherche un Technical Analyst spécialisé dans les plateformes ETRM.\nVous serez responsable de la conception, du développement et de la maintenance des composants techniques de la plateforme, ainsi que de leur intégration dans l'écosystème IT existant.\nVous contribuerez à garantir la performance, la fiabilité et l'évolutivité des solutions soutenant les processus de trading, de gestion des risques et de règlement.\nResponsabilités\nDéveloppement et intégration\n\n• Développer de nouvelles fonctionnalités et personnaliser la plateforme ETRM à l'aide des API éditeur et frameworks internes.\n\n• Concevoir et développer des composants applicatifs en C#, .NET et Python.\n\n• Développer et maintenir des interfaces utilisateur avec Angular, KendoUI et AG Grid.\n\n• Concevoir et maintenir les interfaces entre la plateforme ETRM et les systèmes périphériques : EDM, Risk Engines, Scheduling, Settlement et Finance.\n\n• Garantir l'intégrité des données et la performance des flux en temps réel.\nTests et déploiement\n\n• Préparer et exécuter les tests unitaires, d'intégration et de non-régression.\n\n• Participer aux phases UAT et aux tests de performance.\n\n• Gérer les déploiements sur les différents environnements.\n\n• Collaborer avec les équipes DevOps sur les pipelines CI/CD.\n\n• Surveiller et optimiser les performances applicatives, notamment les calculs complexes de valorisation et de P&L.\nSupport et collaboration\n\n• Collaborer avec les Business Analysts, Product Owners et équipes techniques des éditeurs.\n\n• Traduire les exigences fonctionnelles en solutions techniques robustes.\n\n• Assurer le support de niveau 3 (L3) sur les incidents critiques.\n\n• Participer aux analyses de causes racines et mettre en œuvre des corrections pérennes.\n\n• Documenter les développements et les évolutions techniques.\n\n• Minimum 10 ans d'expérience en développement dans des environnements de trading ou financiers.\n\n• Maîtrise d'Orchestrade impérative.\n\n• Excellente maîtrise de C#, .NET Core et Python.\n\n• Bonne connaissance des REST APIs, SQL et Open APIs.\n\n• Expérience avec Docker et maîtrise de Kubernetes (OpenShift est un plus).\n\n• Connaissance d'Angular, KendoUI et AG Grid.\n\n• Expérience des environnements AWS et On-Premise.\n\n• Bonne compréhension des processus de trading d'énergie, Risk Management et P&L.\n\n• Maîtrise des pratiques DevOps, CI/CD et Agile/Scrum.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Anglais courant, français apprécié."
-      },
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000160297069-technical-analyst-power-trading-systems?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:21:37.268Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-06T20:42:38.333Z",
-      "postedDate": "2026-11-06T20:42:38.333Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000160297069-technical-analyst-power-trading-systems?oga=true",
-      "jobReqId": "744000160297069",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
-        ],
-        "en": [
-          "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "technical-analyst-power-trading-systems-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T21:21:13.157Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T09:21:37.268Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-c7318f803e71",
-      "slug": "senior-business-analista-orchestrade-talan-geneva",
-      "slugByLocale": {
-        "it": "senior-business-analista-orchestrade-talan-geneva",
-        "en": "senior-business-analyst-orchestra-talan-geneva",
-        "de": "senior-business-analyst-orchester-talan-geneva",
-        "fr": "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Senior Business Analyst – Orchestrade",
-      "titleByLocale": {
-        "it": "Senior Business Analista – Orchestrade",
-        "en": "Senior Business Analyst – Orchestra",
-        "de": "Senior Business Analyst – Orchester",
-        "fr": "Senior Business Analyst – Orchestrade"
-      },
-      "description": "Contexte du poste\n Dans le cadre de la transformation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst pour accompagner ses équipes métiers et IT dans la modernisation de ses applications.\n Un projet stratégique de migration vers une nouvelle plateforme ETRM est en cours afin de remplacer le système historique par une solution moderne et évolutive.\n Vous interviendrez à l'interface entre les équipes métiers, les développeurs et les éditeurs afin de recueillir les besoins, formaliser les exigences fonctionnelles et accompagner leur implémentation.\n Responsabilités\n Analyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers.\n\n• Rédiger les spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Comprendre les processus de trading et proposer des solutions adaptées aux besoins opérationnels.\n\n• Participer au paramétrage de la plateforme ETRM : configurations, workflows, templates et pricing.\n\n• Collaborer avec les équipes techniques et les éditeurs pour assurer la bonne implémentation des solutions.\n Tests et migration\n\n• Préparer et exécuter les plans de tests fonctionnels.\n\n• Vérifier la conformité des développements avec les spécifications et besoins utilisateurs.\n\n• Participer aux phases de recette utilisateur (UAT).\n\n• Contribuer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Collaborer avec les autres Business Analysts et équipes IT sur les activités de migration.\n Gestion de projet et support\n\n• Participer à la gestion des évolutions applicatives et au suivi du backlog.\n\n• Identifier les opportunités d'amélioration des processus métiers.\n\n• Accompagner les utilisateurs dans la prise en main des solutions.\n\n• Assurer le support fonctionnel et contribuer à la résolution des incidents.\n\n• Documenter les processus et partager les connaissances avec les équipes.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM - Orchestrade obligatoire.\n\n• Bonne compréhension des marchés de l'énergie et du cycle de vie des transactions.\n\n• Connaissance des flux Front-to-Risk , des instruments physiques et financiers et des calculs de P&L .\n\n• Maîtrise du recueil des besoins, de la rédaction de spécifications fonctionnelles et des User Stories.\n\n• Expérience en tests fonctionnels, UAT et projets de migration ETRM.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Une connaissance des processus Back-Office et Finance est un plus.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants.",
-      "descriptionByLocale": {
-        "it": "Contesto\nNell'ambito della trasformazione del suo sistema di informazioni sul trading energetico, il nostro cliente sta cercando un Senior Business Analyst per supportare i suoi team di business e IT nella modernizzazione delle sue applicazioni.\nUn progetto strategico per migrare a una nuova piattaforma ETRM è in corso per sostituire il sistema storico con una soluzione moderna e scalabile.\nInterverrete all'interfaccia tra team aziendali, sviluppatori ed editori per raccogliere le esigenze, formalizzare i requisiti funzionali e supportare la loro implementazione.\nresponsabilità\nAnalisi aziendale e design funzionale\n\n• Raccogliere, analizzare e formalizzare le esigenze aziendali.\n\n• Scrivere specifiche funzionali, caratteristiche e Storie utente.\n\n• Comprendere i processi di trading e proporre soluzioni su misura per le esigenze operative.\n\n• Partecipa alle impostazioni della piattaforma ETRM: configurazioni, flussi di lavoro, modelli e prezzi.\n\n• Collabora con team tecnici ed editori per garantire la corretta implementazione delle soluzioni.\nTest e migrazione\n\n• Preparare ed eseguire piani di test funzionali.\n\n• Verificare la conformità degli sviluppi con le specifiche e i requisiti degli utenti.\n\n• Partecipa alle Fasi di Ricetta dell'Utente (UAT).\n\n• Contribuisci al progetto di migrazione alla nuova piattaforma ETRM.\n\n• Collabora con altri Business Analysts e team IT sulle attività di migrazione.\nGestione e supporto dei progetti\n\n• Partecipa alla gestione delle evoluzioni applicative e del monitoraggio backlog.\n\n• Identificare le opportunità per migliorare i processi aziendali.\n\n• Supporta gli utenti nella gestione delle soluzioni.\n\n• Fornire supporto funzionale e aiutare a risolvere gli incidenti.\n\n• Processi di documenti e condivisione delle conoscenze con i team.\n\n• Minimo 5 anni di esperienza nel settore energetico o nel Commodity Trading.\n\n• Esperienza sulle piattaforme ETRM (Orchestra, Calypso, Murex, Endur...).\n\n• Buona comprensione dei mercati energetici e del ciclo di vita delle transazioni.\n\n• Conoscenza dei flussi Front-to-Risk, strumenti fisici e finanziari e calcoli P&L.\n\n• Mastery di raccolta delle esigenze, scrittura delle specifiche funzionali e storie degli utenti.\n\n• Esperienza nei progetti di test funzionali, UAT e ETRM migrazione.\n\n• Conoscenza delle metodologie Agile e DevOps.\n\n• La conoscenza dei processi Back-Office e Finance è un plus.\n\n• Formazione avanzata di computer o ingegneria.\n\n• Inglese comune e francese.",
-        "en": "Background\nAs part of the transformation of its energy trading information system, our customer is looking for a Senior Business Analyst to support its business and IT teams in modernizing its applications.\nA strategic project to migrate to a new ETRM platform is underway to replace the historical system with a modern and scalable solution.\nYou will intervene at the interface between business teams, developers and publishers to collect needs, formalize functional requirements and support their implementation.\nResponsibilities\nBusiness analysis and functional design\n\n• Collect, analyse and formalize business needs.\n\n• Write functional specifications, features and User Stories.\n\n• Understand trading processes and propose solutions tailored to operational needs.\n\n• Participate in the ETRM platform settings: configurations, workflows, templates and pricing.\n\n• Collaborate with technical teams and publishers to ensure the correct implementation of solutions.\nTests and migration\n\n• Prepare and execute functional test plans.\n\n• Verify the compliance of developments with user specifications and requirements.\n\n• Participate in User Recipe Phases (UAT).\n\n• Contribute to the migration project to the new ETRM platform.\n\n• Collaborate with other Business Analysts and IT teams on migration activities.\nProject management and support\n\n• Participate in the management of application evolutions and backlog monitoring.\n\n• Identify opportunities for improving business processes.\n\n• Support users in the management of solutions.\n\n• Provide functional support and help resolve incidents.\n\n• Document processes and share knowledge with teams.\n\n• Minimum 5 years of experience in the energy sector or the Commodity Trading.\n\n• Experience on ETRM platforms ( Orchestra, Calypso, Murex, Endur...).\n\n• Good understanding of energy markets and transaction life cycle.\n\n• Knowledge of Front-to-Risk flows, physical and financial instruments and P&L calculations.\n\n• Mastery of needs collection, functional specification writing and User Stories.\n\n• Experience in functional testing, UAT and ETRM migration projects.\n\n• Knowledge of Agile and DevOps methodologies.\n\n• Knowledge of the Back-Office and Finance processes is a plus.\n\n• Advanced computer or engineering training.\n\n• Common English and French.",
-        "de": "Hintergrund\nIm Rahmen der Transformation seines Energiehandelsinformationssystems sucht unser Kunde einen Senior Business Analysten, der seine Geschäfts- und IT-Teams bei der Modernisierung seiner Anwendungen unterstützt.\nEin strategisches Projekt zur Migration auf eine neue ETRM-Plattform ist im Gange, um das historische System durch eine moderne und skalierbare Lösung zu ersetzen.\nSie intervenieren an der Schnittstelle zwischen Business-Teams, Entwicklern und Publishern, um Bedürfnisse zu sammeln, funktionale Anforderungen zu formalisieren und deren Umsetzung zu unterstützen.\nZuständigkeiten\nBusiness Analyse und Functional Design\n\n• Sammeln, Analysieren und Formalisieren von Geschäftsanforderungen.\n\n• Schreiben Sie funktionale Spezifikationen, Features und User Stories.\n\n• Verstehen Sie Handelsprozesse und schlagen Sie Lösungen vor, die auf die operativen Bedürfnisse zugeschnitten sind.\n\n• Nehmen Sie an den ETRM-Plattformeinstellungen teil: Konfigurationen, Workflows, Vorlagen und Preise.\n\n• Arbeiten Sie mit technischen Teams und Publishern zusammen, um die korrekte Implementierung von Lösungen sicherzustellen.\nTests und Migration\n\n• Erstellen und Ausführen von Funktionstestplänen.\n\n• Überprüfung der Übereinstimmung der Entwicklungen mit den Benutzerspezifikationen und -anforderungen.\n\n• Nehmen Sie an User Recipe Phasen (UAT) teil.\n\n• Tragen Sie zum Migrationsprojekt zur neuen ETRM-Plattform bei.\n\n• Arbeiten Sie mit anderen Business Analysten und IT-Teams bei Migrationsaktivitäten zusammen.\nProjektmanagement und Support\n\n• Beteiligen Sie sich am Management von Anwendungsentwicklungen und Backlog-Monitoring.\n\n• Identifizieren Sie Möglichkeiten zur Verbesserung von Geschäftsprozessen.\n\n• Unterstützen Sie Benutzer beim Management von Lösungen.\n\n• Bieten Sie funktionale Unterstützung und helfen Sie, Vorfälle zu lösen.\n\n• Prozesse dokumentieren und Wissen mit Teams teilen.\n\n• Mindestens 5 Jahre Erfahrung im Energiesektor oder im Rohstoffhandel.\n\n• Erfahrung auf ETRM-Plattformen (Orchester, Calypso, Murex, Endur...).\n\n• Gutes Verständnis der Energiemärkte und des Transaktionslebenszyklus.\n\n• Kenntnis von Front-to-Risk-Flows, physischen und Finanzinstrumenten und P&L-Berechnungen.\n\n• Beherrschung der Bedürfnisse Sammlung, funktionale Spezifikation Schreiben und User Stories.\n\n• Erfahrung in Funktionstests, UAT- und ETRM-Migrationsprojekten.\n\n• Kenntnisse der Agile- und DevOps-Methoden.\n\n• Die Kenntnis der Back-Office- und Finanzprozesse ist ein Plus.\n\n• Fortgeschrittene Computer- oder Ingenieurausbildung.\n\n• Englisch und Französisch.",
-        "fr": "Contexte du poste\nDans le cadre de la transformation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst pour accompagner ses équipes métiers et IT dans la modernisation de ses applications.\nUn projet stratégique de migration vers une nouvelle plateforme ETRM est en cours afin de remplacer le système historique par une solution moderne et évolutive.\nVous interviendrez à l'interface entre les équipes métiers, les développeurs et les éditeurs afin de recueillir les besoins, formaliser les exigences fonctionnelles et accompagner leur implémentation.\nResponsabilités\nAnalyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers.\n\n• Rédiger les spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Comprendre les processus de trading et proposer des solutions adaptées aux besoins opérationnels.\n\n• Participer au paramétrage de la plateforme ETRM : configurations, workflows, templates et pricing.\n\n• Collaborer avec les équipes techniques et les éditeurs pour assurer la bonne implémentation des solutions.\nTests et migration\n\n• Préparer et exécuter les plans de tests fonctionnels.\n\n• Vérifier la conformité des développements avec les spécifications et besoins utilisateurs.\n\n• Participer aux phases de recette utilisateur (UAT).\n\n• Contribuer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Collaborer avec les autres Business Analysts et équipes IT sur les activités de migration.\nGestion de projet et support\n\n• Participer à la gestion des évolutions applicatives et au suivi du backlog.\n\n• Identifier les opportunités d'amélioration des processus métiers.\n\n• Accompagner les utilisateurs dans la prise en main des solutions.\n\n• Assurer le support fonctionnel et contribuer à la résolution des incidents.\n\n• Documenter les processus et partager les connaissances avec les équipes.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM - Orchestrade obligatoire.\n\n• Bonne compréhension des marchés de l'énergie et du cycle de vie des transactions.\n\n• Connaissance des flux Front-to-Risk , des instruments physiques et financiers et des calculs de P&L .\n\n• Maîtrise du recueil des besoins, de la rédaction de spécifications fonctionnelles et des User Stories.\n\n• Expérience en tests fonctionnels, UAT et projets de migration ETRM.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Une connaissance des processus Back-Office et Finance est un plus.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants."
-      },
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000164051558-senior-business-analyst-orchestrade?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:21:37.267Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27T14:52:07.539Z",
-      "postedDate": "2026-11-27T14:52:07.539Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164051558-senior-business-analyst-orchestrade?oga=true",
-      "jobReqId": "744000164051558",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland",
-        "senior-business-analista-orchestrade-talan-geneva-4b8f4554ad",
-        "senior-business-analista-orchestrade-talan-geneva-0d82f93a1b"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland",
-          "senior-business-analista-orchestrade-talan-geneva-4b8f4554ad",
-          "senior-business-analista-orchestrade-talan-geneva-0d82f93a1b"
-        ],
-        "en": [
-          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "senior-business-analyst-orchestrade-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T21:21:13.160Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T09:21:37.267Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-ef9ff120bff5",
-      "slug": "responsabile-tecnico-fullstack-net-c-talan-geneve",
-      "slugByLocale": {
-        "it": "responsabile-tecnico-fullstack-net-c-talan-geneve",
-        "en": "tech-lead-fullstack-net-c-talan-geneve-switzerland",
-        "de": "tech-lead-fullstack-net-c-talan-geneve-switzerland",
-        "fr": "tech-lead-fullstack-net-c-talan-geneve-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Tech Lead Fullstack .NET / C#",
-      "titleByLocale": {
-        "it": "Responsabile tecnico Fullstack .NET / C#",
-        "en": "Fullstack Technical Manager .NET / C#",
-        "de": "Technischer Leiter.NET / C#",
-        "fr": "Tech Lead Fullstack .NET / C#"
-      },
-      "description": "Au sein de l’équipe Digital Development, vous pilotez techniquement la conception, le développement et l’évolution d’applications digitales dédiées à la gestion de fortune ( Wealth Management ).\n En tant que Tech Lead Fullstack , vous êtes le référent technique de votre périmètre. Vous intervenez sur l’ensemble de la chaîne de développement, du frontend au backend, tout en garantissant la qualité, la sécurité et la performance des applications. Vous accompagnez les développeurs, contribuez aux choix d’architecture et participez activement aux mises en production ainsi qu’au support applicatif.\n Responsabilités principales\n\n• Définir les orientations techniques et les architectures applicatives.\n\n• Participer au développement fullstack et à la résolution des problématiques techniques complexes.\n\n• Accompagner les développeurs, réaliser des revues de code et promouvoir les bonnes pratiques.\n\n• Garantir la qualité, la sécurité, la performance et la maintenabilité des applications.\n\n• Contribuer à l’industrialisation des développements, aux pipelines CI/CD et aux déploiements.\n\n• Participer aux mises en production\n Compétences techniques\n\n• Backend : C#, .NET, API REST et architectures microservices.\n\n• Frontend : Angular, React ou Vue.js.\n\n• Bases de données : Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Conteneurisation : Docker, Kubernetes, OpenShift.\n\n• Déploiement : Helm, Kustomize, Argo CD.\n\n• Infrastructure : Windows Server et IIS.\n\n• Sensibilité aux enjeux de sécurité applicative et de confidentialité des données.\n\n• Expérience confirmée en développement fullstack et solide expertise .NET / C#.\n\n• Capacité à prendre des décisions techniques, à accompagner une équipe et à travailler de manière autonome.\n\n• Excellent esprit d’analyse, pragmatisme, rigueur et sens des responsabilités.\n\n• Excellente résistance au stress , capacité à gérer les priorités, les urgences et les contraintes de délais dans un environnement exigeant.\n\n• Bon relationnel, communication constructive et capacité à collaborer avec des interlocuteurs variés.\n\n• Français et anglais courants, à l’oral comme à l’écrit.\n\n• Une expérience dans le secteur bancaire ou la banque privée constitue un atout.\n\n📍 Localisation : Résidence en Suisse souhaitée.",
-      "descriptionByLocale": {
-        "it": "All'interno del team di sviluppo digitale, si sta guidando tecnicamente il design, lo sviluppo e l'evoluzione delle applicazioni digitali dedicate alla gestione della ricchezza.\nCome Tech Lead Fullstack, sei il riferimento tecnico del tuo perimetro. Interviene in tutta la catena di sviluppo, da frontend a backend, garantendo al contempo la qualità, la sicurezza e le prestazioni delle applicazioni. Supporti gli sviluppatori, contribuisci alle scelte architettoniche e partecipi attivamente al supporto di produzione e applicazione.\nResponsabilità chiave\n\n• Definire gli orientamenti tecnici e le architetture applicative.\n\n• Partecipare allo sviluppo completo e risolvere problemi tecnici complessi.\n\n• Sostenere gli sviluppatori, condurre le recensioni dei codici e promuovere buone pratiche.\n\n• Assicurare la qualità, la sicurezza, le prestazioni e la manutenzione delle applicazioni.\n\n• Contribuire all'industrializzazione degli sviluppi, delle tubazioni CI/CD e delle distribuzioni.\n\n• Partecipazione alla produzione\nCompetenza tecnica\n\n• Backend: C#, .NET, REST API e architetture microservices.\n\n• Fronte: Angolare, React o Vue.js.\n\n• Databases: Microsoft SQL Server.\n\n• DevOps / DevSecOps: Azure DevOps, Git, SonarQube, CI/CD.\n\n• Contenitore: Docker, Kubernetes, OpenShift.\n\n• Distribuzione: Helm, Kustomize, Argo CD.\n\n• Infrastrutture: Windows Server e IIS.\n\n• Sensibilità alle questioni di sicurezza e riservatezza dei dati.\n\n• Esperienza confermata in pieno sviluppo e solida esperienza .NET / C#.\n\n• Capacità di prendere decisioni tecniche, sostenere un team e lavorare in modo indipendente.\n\n• Analisi eccellente, pragmatismo, rigore e senso di responsabilità.\n\n• Eccellente resistenza allo stress, capacità di gestire le priorità, emergenze e vincoli di tempo in un ambiente esigente.\n\n• Buona relazione, comunicazione costruttiva e capacità di collaborare con vari interlocutori.\n\n• Inglese comune e francese, sia orale che scritta.\n\n• L'esperienza nel settore bancario o bancario privato è un bene.\n\nPosizione: Residence in Svizzera.",
-        "en": "Within the Digital Development team, you are technically leading the design, development and evolution of digital applications dedicated to wealth management.\nAs Tech Lead Fullstack, you are the technical reference of your perimeter. You intervene throughout the development chain, from frontend to backend, while guaranteeing the quality, security and performance of applications. You support developers, contribute to architectural choices and actively participate in production and application support.\nKey responsibilities\n\n• Define technical orientations and application architectures.\n\n• Participate in fullstack development and solving complex technical issues.\n\n• Support developers, conduct code reviews and promote good practices.\n\n• Ensure the quality, security, performance and maintenance of applications.\n\n• Contribute to the industrialization of developments, CI/CD pipelines and deployments.\n\n• Participate in production\nTechnical expertise\n\n• Backend : C#, .NET, REST API and microservices architectures.\n\n• Frontend : Angular, React or Vue.js.\n\n• Databases: Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Container: Docker, Kubernetes, OpenShift.\n\n• Deployment: Helm, Kustomize, Argo CD.\n\n• Infrastructure: Windows Server and IIS.\n\n• Sensitivity to application security and data confidentiality issues.\n\n• Experience confirmed in fullstack development and solid .NET / C# expertise.\n\n• Ability to make technical decisions, support a team and work independently.\n\n• Excellent analysis, pragmatism, rigour and sense of responsibility.\n\n• Excellent stress resistance, ability to manage priorities, emergencies and time constraints in a demanding environment.\n\n• Good relationship, constructive communication and ability to collaborate with various interlocutors.\n\n• Common English and French, both oral and written.\n\n• Experience in banking or private banking is an asset.\n\nLocation: Residence in Switzerland.",
-        "de": "Innerhalb des Digital Development Teams leiten Sie technisch das Design, die Entwicklung und die Weiterentwicklung von digitalen Anwendungen, die sich dem Vermögensmanagement widmen.\nAls Tech Lead Fullstack sind Sie die technische Referenz Ihres Perimeters. Sie intervenieren in der gesamten Entwicklungskette, vom Frontend bis zum Backend, und garantieren gleichzeitig die Qualität, Sicherheit und Leistung von Anwendungen. Sie unterstützen Entwickler, tragen zu architektonischen Entscheidungen bei und beteiligen sich aktiv an der Produktions- und Anwendungsunterstützung.\nHauptzuständigkeiten\n\n• Definieren Sie technische Ausrichtungen und Anwendungsarchitekturen.\n\n• Beteiligen Sie sich an der Fullstack-Entwicklung und der Lösung komplexer technischer Probleme.\n\n• Unterstützen Sie Entwickler, führen Sie Code Reviews durch und fördern Sie gute Praktiken.\n\n• Gewährleistung der Qualität, Sicherheit, Leistung und Wartung von Anwendungen.\n\n• Beitrag zur Industrialisierung von Entwicklungen, CI/CD-Pipelines und Deployments.\n\n• Teilnahme an der Produktion\nTechnische Expertise\n\n• Backend: C#, .NET, REST API und Microservices-Architekturen.\n\n• Frontend: Angular, React oder Vue.js.\n\n• Datenbanken: Microsoft SQL Server.\n\n• DevOps / DevSecOps: Azure DevOps, Git, SonarQube, CI/CD.\n\n• Container: Docker, Kubernetes, OpenShift.\n\n• Einsatz: Helm, Kustomize, Argo CD.\n\n• Infrastruktur: Windows Server und IIS.\n\n• Sensitivität für die Anwendungssicherheit und Datenschutzprobleme.\n\n• Erfahrung bestätigt in Fullstack-Entwicklung und solide .NET / C# Expertise.\n\n• Fähigkeit, technische Entscheidungen zu treffen, ein Team zu unterstützen und unabhängig zu arbeiten.\n\n• Ausgezeichnete Analyse, Pragmatismus, Strenge und Verantwortungsbewusstsein.\n\n• Hervorragende Stressresistenz, Fähigkeit, Prioritäten, Notfälle und Zeitbeschränkungen in einer anspruchsvollen Umgebung zu verwalten.\n\n• Gute Beziehung, konstruktive Kommunikation und die Fähigkeit, mit verschiedenen Gesprächspartnern zusammenzuarbeiten.\n\n• Englisch und Französisch, sowohl mündlich als auch schriftlich.\n\n• Erfahrung im Banking oder Private Banking ist ein Asset.\n\nStandort: Wohnsitz in der Schweiz.",
-        "fr": "Au sein de l’équipe Digital Development, vous pilotez techniquement la conception, le développement et l’évolution d’applications digitales dédiées à la gestion de fortune ( Wealth Management ).\nEn tant que Tech Lead Fullstack , vous êtes le référent technique de votre périmètre. Vous intervenez sur l’ensemble de la chaîne de développement, du frontend au backend, tout en garantissant la qualité, la sécurité et la performance des applications. Vous accompagnez les développeurs, contribuez aux choix d’architecture et participez activement aux mises en production ainsi qu’au support applicatif.\nResponsabilités principales\n\n• Définir les orientations techniques et les architectures applicatives.\n\n• Participer au développement fullstack et à la résolution des problématiques techniques complexes.\n\n• Accompagner les développeurs, réaliser des revues de code et promouvoir les bonnes pratiques.\n\n• Garantir la qualité, la sécurité, la performance et la maintenabilité des applications.\n\n• Contribuer à l’industrialisation des développements, aux pipelines CI/CD et aux déploiements.\n\n• Participer aux mises en production\nCompétences techniques\n\n• Backend : C#, .NET, API REST et architectures microservices.\n\n• Frontend : Angular, React ou Vue.js.\n\n• Bases de données : Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Conteneurisation : Docker, Kubernetes, OpenShift.\n\n• Déploiement : Helm, Kustomize, Argo CD.\n\n• Infrastructure : Windows Server et IIS.\n\n• Sensibilité aux enjeux de sécurité applicative et de confidentialité des données.\n\n• Expérience confirmée en développement fullstack et solide expertise .NET / C#.\n\n• Capacité à prendre des décisions techniques, à accompagner une équipe et à travailler de manière autonome.\n\n• Excellent esprit d’analyse, pragmatisme, rigueur et sens des responsabilités.\n\n• Excellente résistance au stress , capacité à gérer les priorités, les urgences et les contraintes de délais dans un environnement exigeant.\n\n• Bon relationnel, communication constructive et capacité à collaborer avec des interlocuteurs variés.\n\n• Français et anglais courants, à l’oral comme à l’écrit.\n\n• Une expérience dans le secteur bancaire ou la banque privée constitue un atout.\n\n📍 Localisation : Résidence en Suisse souhaitée."
-      },
-      "needsRetranslation": false,
-      "location": "Genève, , Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000164051729-tech-lead-fullstack-net-c-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:21:37.265Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27T14:52:36.213Z",
-      "postedDate": "2026-11-27T14:52:36.213Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164051729-tech-lead-fullstack-net-c-?oga=true",
-      "jobReqId": "744000164051729",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "tech-lead-fullstack-net-c-talan-geneve-switzerland",
-        "fullstack-technical-manager-net-c-talan-geneve-switzerland",
-        "technischer-leiter-net-c-talan-geneve-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "tech-lead-fullstack-net-c-talan-geneve-switzerland",
-          "fullstack-technical-manager-net-c-talan-geneve-switzerland"
-        ],
-        "de": [
-          "technischer-leiter-net-c-talan-geneve-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-10-23T21:11:18.471Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T09:21:37.265Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-c74f24cb8b92",
-      "slug": "senior-business-analista-pricing-modelling-talan-geneva-ace683de2d",
-      "slugByLocale": {
-        "it": "senior-business-analista-pricing-modelling-talan-geneva-ace683de2d",
-        "en": "senior-business-analyst-pricing-lex-talan-geneva",
-        "de": "senior-business-analyst-preisgestaltung-modellierung-talan-geneva",
-        "fr": "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Senior Business Analyst – Pricing & Modelling",
-      "titleByLocale": {
-        "it": "Senior Business Analista – Pricing & Modelling",
-        "en": "Senior Business Analyst – Pricing & lex",
-        "de": "Senior Business Analyst – Preisgestaltung & Modellierung",
-        "fr": "Senior Business Analyst – Pricing & Modelling"
-      },
-      "description": "Contexte du poste\n Dans le cadre de la modernisation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst spécialisé en Pricing & Modelling.\n L'entreprise développe ses activités de trading d'électricité et investit dans différents actifs énergétiques, notamment les énergies renouvelables, les batteries et les infrastructures de production électrique.\n Un projet stratégique de migration vers une nouvelle plateforme ETRM (Energy Trading & Risk Management) est en cours afin de remplacer le système historique par une solution moderne et évolutive.\n Vous interviendrez à l'interface entre les équipes métiers, IT et les éditeurs, afin de traduire les besoins fonctionnels en solutions adaptées.\n Responsabilités\n Analyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers sous forme de spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Collaborer avec les équipes métiers pour comprendre leurs processus, objectifs et priorités.\n\n• Participer au paramétrage de la plateforme ETRM Orchestrade : configurations, workflows, templates et pricing.\n\n• Travailler avec les équipes techniques et les éditeurs pour concevoir et implémenter les solutions.\n\n• Proposer des améliorations des processus métiers et garantir la cohérence des solutions avec la stratégie IT.\n Tests et qualité\n\n• Définir et exécuter les stratégies et plans de tests fonctionnels et de non-régression.\n\n• Accompagner les utilisateurs lors des phases de recette (UAT).\n\n• Coordonner le suivi des anomalies et leur résolution.\n\n• Participer aux mises en production et aux activités de migration.\n Gestion de projet et support\n\n• Participer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Contribuer à la gestion du changement : communication, formation et accompagnement des utilisateurs.\n\n• Assurer le suivi du backlog des évolutions.\n\n• Fournir un support fonctionnel et participer à la résolution des incidents.\n\n• Devenir le référent sur les sujets Pricing & Modelling.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM Orchestrade obligatoire .\n\n• Bonne connaissance des marchés européens de l'électricité et des processus de trading.\n\n• Expertise en Pricing & Modelling : MtM, DCF, Forward Curves, valorisation et gestion des risques.\n\n• Compréhension des flux Front-to-Risk, des instruments physiques et financiers et des calculs de P&L.\n\n• Maîtrise de l'analyse fonctionnelle, des spécifications et des tests UAT.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants.",
-      "descriptionByLocale": {
-        "it": "Contesto\nCome parte della modernizzazione del suo sistema di informazioni di trading di energia, il nostro cliente sta cercando un Senior Business Analyst specializzato in prezzi e modelli.\nL'azienda sviluppa le sue attività di trading di energia elettrica e investe in vari asset energetici, tra cui energia rinnovabile, batterie e infrastrutture di produzione elettrica.\nUn progetto strategico per migrare a una nuova piattaforma ETRM (Energy Trading & Risk Management) è in corso per sostituire il sistema storico con una soluzione moderna e scalabile.\nInterverrete all'interfaccia tra team aziendali, IT e editori, per tradurre esigenze funzionali in soluzioni su misura.\nresponsabilità\nAnalisi aziendale e design funzionale\n\n• Raccogliere, analizzare e formalizzare le esigenze aziendali sotto forma di specifiche funzionali, funzionalità e Storie utente.\n\n• Lavora con i team aziendali per comprendere i loro processi, obiettivi e priorità.\n\n• Partecipa alle impostazioni della piattaforma ETRM: configurazioni, flussi di lavoro, modelli e prezzi.\n\n• Lavora con team tecnici ed editori per progettare e implementare soluzioni.\n\n• Proporre miglioramenti nei processi aziendali e garantire la coerenza delle soluzioni con la strategia IT.\nTest e qualità\n\n• Definire ed eseguire test funzionali e strategie e piani non di regressione.\n\n• Supporta gli utenti durante le fasi della ricetta (UAT).\n\n• Coordinare il monitoraggio e la risoluzione delle anomalie.\n\n• Partecipa alle attività di produzione e migrazione.\nGestione e supporto dei progetti\n\n• Partecipa al progetto di migrazione alla nuova piattaforma ETRM.\n\n• Contribuire alla gestione dei cambiamenti: comunicazione, formazione e supporto agli utenti.\n\n• Monitorare il backlog degli sviluppi.\n\n• Fornire supporto funzionale e partecipare alla risoluzione degli incidenti.\n\n• Diventare il referente sugli argomenti Pricing & Modelling.\n\n• Minimo 5 anni di esperienza nel settore energetico o nel Commodity Trading.\n\n• Esperienza sulle piattaforme ETRM (Orchestrade, Calypso, Murex, Endur...).\n\n• Buona conoscenza dei mercati europei dell'elettricità e dei processi di trading.\n\n• Competenza in Pricing & Modelling: MtM, DCF, Forward Curves, valorizzazione e gestione dei rischi.\n\n• Comprendere flussi di rischio, strumenti fisici e finanziari e calcoli P&L.\n\n• Masterizzazione di analisi funzionali, specifiche e test UAT.\n\n• Conoscenza delle metodologie Agile e DevOps.\n\n• Formazione avanzata di computer o ingegneria.\n\n• Inglese comune e francese.",
-        "en": "Background\nAs part of the modernization of its energy trading information system, our customer is looking for a Senior Business Analyst specializing in Pricing & Modelling.\nThe company develops its electricity trading activities and invests in various energy assets, including renewable energy, batteries and electrical production infrastructure.\nA strategic project to migrate to a new ETRM (Energy Trading & Risk Management) platform is underway to replace the historical system with a modern and scalable solution.\nYou will intervene at the interface between business teams, IT and publishers, to translate functional needs into tailored solutions.\nResponsibilities\nBusiness analysis and functional design\n\n• Collect, analyze and formalize business needs in the form of functional specifications, functionality and User Stories.\n\n• Work with business teams to understand their processes, objectives and priorities.\n\n• Participate in the ETRM platform settings: configurations, workflows, templates and pricing.\n\n• Work with technical teams and publishers to design and implement solutions.\n\n• Propose improvements in business processes and ensure consistency of solutions with the IT strategy.\nTests and quality\n\n• Define and execute functional testing and non-regression strategies and plans.\n\n• Support users during recipe phases (UAT).\n\n• Coordinate the monitoring and resolution of anomalies.\n\n• Participate in production and migration activities.\nProject management and support\n\n• Participate in the migration project to the new ETRM platform.\n\n• Contribute to change management: communication, training and user support.\n\n• Monitor the backlog of developments.\n\n• Provide functional support and participate in incident resolution.\n\n• Becoming the referent on the topics Pricing & Modelling.\n\n• Minimum 5 years of experience in the energy sector or the Commodity Trading.\n\n• Experience on ETRM platforms (Orchestrade, Calypso, Murex, Endur...).\n\n• Good knowledge of European electricity markets and trading processes.\n\n• Expertise in Pricing & Modelling: MtM, DCF, Forward Curves, valorisation and risk management.\n\n• Understanding Front-to-Risk flows, physical and financial instruments, and P&L calculations.\n\n• Mastery of functional analysis, specifications and UAT tests.\n\n• Knowledge of Agile and DevOps methodologies.\n\n• Advanced computer or engineering training.\n\n• Common English and French.",
-        "de": "Hintergrund\nIm Rahmen der Modernisierung seines Energiehandelsinformationssystems sucht unser Kunde einen auf Pricing & Modeling spezialisierten Senior Business Analysten.\nDas Unternehmen entwickelt seine Stromhandelsaktivitäten und investiert in verschiedene Energieanlagen, darunter erneuerbare Energien, Batterien und elektrische Produktionsinfrastruktur.\nEin strategisches Projekt zur Migration auf eine neue ETRM-Plattform (Energy Trading & Risk Management) ist im Gange, um das historische System durch eine moderne und skalierbare Lösung zu ersetzen.\nSie intervenieren an der Schnittstelle zwischen Business-Teams, IT und Publishern, um funktionale Anforderungen in maßgeschneiderte Lösungen zu übersetzen.\nZuständigkeiten\nBusiness Analyse und Functional Design\n\n• Sammeln, analysieren und formalisieren Sie Geschäftsanforderungen in Form von funktionalen Spezifikationen, Funktionalität und User Stories.\n\n• Arbeiten Sie mit Geschäftsteams zusammen, um ihre Prozesse, Ziele und Prioritäten zu verstehen.\n\n• Nehmen Sie an den ETRM-Plattformeinstellungen teil: Konfigurationen, Workflows, Vorlagen und Preise.\n\n• Arbeiten Sie mit technischen Teams und Publishern zusammen, um Lösungen zu entwerfen und umzusetzen.\n\n• Verbesserung der Geschäftsprozesse vorschlagen und die Konsistenz der Lösungen mit der IT-Strategie sicherstellen.\nPrüfungen und Qualität\n\n• Definieren und Ausführen von Funktionstests und Nicht-Regressionsstrategien und -plänen.\n\n• Unterstützen Sie Benutzer während der Rezeptphasen (UAT).\n\n• Koordinierung der Überwachung und Behebung von Anomalien.\n\n• Teilnahme an Produktions- und Migrationsaktivitäten.\nProjektmanagement und Support\n\n• Beteiligen Sie sich am Migrationsprojekt zur neuen ETRM-Plattform.\n\n• Beitrag zum Change Management: Kommunikation, Schulung und Benutzerunterstützung.\n\n• Überwachen Sie den Rückstand der Entwicklungen.\n\n• Bieten Sie funktionale Unterstützung und beteiligen Sie sich an der Incident Resolution.\n\n• Als Referent zu den Themen Preis & Modellierung.\n\n• Mindestens 5 Jahre Erfahrung im Energiesektor oder im Rohstoffhandel.\n\n• Erfahrung auf ETRM-Plattformen (Orchestrade, Calypso, Murex, Endur...).\n\n• Gute Kenntnisse der europäischen Strommärkte und Handelsprozesse.\n\n• Expertise in Pricing & Modeling: MtM, DCF, Forward Curves, Valorisierung und Risikomanagement.\n\n• Verständnis von Front-to-Risk-Flows, physischen und Finanzinstrumenten sowie P&L-Berechnungen.\n\n• Beherrschung der Funktionsanalyse, Spezifikationen und UAT-Tests.\n\n• Kenntnisse der Agile- und DevOps-Methoden.\n\n• Fortgeschrittene Computer- oder Ingenieurausbildung.\n\n• Englisch und Französisch.",
-        "fr": "Contexte du poste\nDans le cadre de la modernisation de son système d'information dédié au trading d'énergie, notre client recherche un Senior Business Analyst spécialisé en Pricing & Modelling.\nL'entreprise développe ses activités de trading d'électricité et investit dans différents actifs énergétiques, notamment les énergies renouvelables, les batteries et les infrastructures de production électrique.\nUn projet stratégique de migration vers une nouvelle plateforme ETRM (Energy Trading & Risk Management) est en cours afin de remplacer le système historique par une solution moderne et évolutive.\nVous interviendrez à l'interface entre les équipes métiers, IT et les éditeurs, afin de traduire les besoins fonctionnels en solutions adaptées.\nResponsabilités\nAnalyse métier et conception fonctionnelle\n\n• Recueillir, analyser et formaliser les besoins métiers sous forme de spécifications fonctionnelles, fonctionnalités et User Stories.\n\n• Collaborer avec les équipes métiers pour comprendre leurs processus, objectifs et priorités.\n\n• Participer au paramétrage de la plateforme ETRM Orchestrade : configurations, workflows, templates et pricing.\n\n• Travailler avec les équipes techniques et les éditeurs pour concevoir et implémenter les solutions.\n\n• Proposer des améliorations des processus métiers et garantir la cohérence des solutions avec la stratégie IT.\nTests et qualité\n\n• Définir et exécuter les stratégies et plans de tests fonctionnels et de non-régression.\n\n• Accompagner les utilisateurs lors des phases de recette (UAT).\n\n• Coordonner le suivi des anomalies et leur résolution.\n\n• Participer aux mises en production et aux activités de migration.\nGestion de projet et support\n\n• Participer au projet de migration vers la nouvelle plateforme ETRM.\n\n• Contribuer à la gestion du changement : communication, formation et accompagnement des utilisateurs.\n\n• Assurer le suivi du backlog des évolutions.\n\n• Fournir un support fonctionnel et participer à la résolution des incidents.\n\n• Devenir le référent sur les sujets Pricing & Modelling.\n\n• Minimum 5 ans d'expérience dans le secteur de l'énergie ou du Commodity Trading.\n\n• Expérience sur la plateforme ETRM Orchestrade obligatoire .\n\n• Bonne connaissance des marchés européens de l'électricité et des processus de trading.\n\n• Expertise en Pricing & Modelling : MtM, DCF, Forward Curves, valorisation et gestion des risques.\n\n• Compréhension des flux Front-to-Risk, des instruments physiques et financiers et des calculs de P&L.\n\n• Maîtrise de l'analyse fonctionnelle, des spécifications et des tests UAT.\n\n• Connaissance des méthodologies Agile et DevOps.\n\n• Formation supérieure en informatique ou ingénierie.\n\n• Français et anglais courants."
-      },
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000163400415-senior-business-analyst-pricing-modelling?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:21:37.263Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-24T08:27:58.237Z",
-      "postedDate": "2026-11-24T08:27:58.237Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000163400415-senior-business-analyst-pricing-modelling?oga=true",
-      "jobReqId": "744000163400415",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland",
-        "senior-business-analista-pricing-modelling-talan-geneva",
-        "senior-business-analista-pricing-modelling-talan-geneva-fe92b106dc",
-        "senior-business-analyst-preisgestaltung-modellierung-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland",
-          "senior-business-analista-pricing-modelling-talan-geneva",
-          "senior-business-analista-pricing-modelling-talan-geneva-fe92b106dc"
-        ],
-        "en": [
-          "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "senior-business-analyst-pricing-modelling-talan-geneva-ge-switzerland",
-          "senior-business-analyst-preisgestaltung-modellierung-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T21:21:13.159Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T09:21:37.263Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-98dcf41af7e6",
-      "slug": "consulente-e-ia-agentique-plugins-skills-mcp-talan-geneva",
-      "slugByLocale": {
-        "it": "consulente-e-ia-agentique-plugins-skills-mcp-talan-geneva",
-        "en": "consultant-e-ai-agent-plugins-skills-mcp-talan-geneva",
-        "de": "berater-e-ia-agentique-plugins-skills-mcp-talan-geneva",
-        "fr": "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Consultant.e IA Agentique – Plugins, Skills & MCP",
-      "titleByLocale": {
-        "it": "Consulente.e IA Agentique – Plugins, Skills & MCP",
-        "en": "Consultant.e AI Agent – Plugins, Skills & MCP",
-        "de": "Berater.e IA Agentique – Plugins, Skills & MCP",
-        "fr": "Consultant.e IA Agentique – Plugins, Skills & MCP"
-      },
-      "description": "Vous interviendrez sur une plateforme interne d'IA agentique s'appuyant notamment sur l'écosystème Claude, permettant aux équipes métiers d'exploiter des assistants intelligents, des plugins, des skills et des connecteurs MCP.\n En lien avec les équipes Product, IT, Cybersécurité et métiers, vous contribuerez au développement, à l'intégration, à la gouvernance et à l'adoption de ces solutions.\n Missions\n\n• Plugins & Skills : contribuer à l'évaluation et au contrôle des plugins, adapter des solutions existantes aux besoins métiers, accompagner les utilisateurs dans la création de plugins et participer à la gestion d'une marketplace interne.\n\n• Connecteurs MCP : coordonner et accélérer la mise en place de connecteurs vers des systèmes internes et externes, ainsi que leur intégration dans l'environnement agentique.\n\n• Développement & partage d'artefacts : participer à la mise en place de solutions permettant de partager des dashboards HTML et applications développés par les utilisateurs métiers.\n\n• Support & gestion des accès : accompagner les utilisateurs, gérer les demandes d'accès et contribuer à la validation des habilitations.\n\n• Communication & documentation : rédiger des tutoriels, alimenter les supports de communication internes, concevoir des contenus pédagogiques et contribuer aux parcours de certification utilisateurs.\n\n• FinOps & pilotage des usages : développer des dashboards de suivi de consommation des tokens, participer au suivi des coûts par utilisateur, mettre en place des alertes et contribuer à l'optimisation des usages.\n\n• Veille technologique : suivre les évolutions de l'écosystème Claude et des technologies agentiques, identifier les nouveautés pertinentes et coordonner leur intégration en lien avec les équipes techniques et sécurité.\n\n• Enablement & valorisation : animer des ateliers, accompagner les équipes dans la prise en main des outils, identifier les cas d'usage et mesurer la valeur générée.\n\n• Intégration Office : participer à des Proof of Concept autour de l'intégration de solutions agentiques dans Excel, PowerPoint et Outlook.\n Environnement\n IA agentique – LLM – Claude – Claude Code – Cowork – Plugins – Skills – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Expérience concrète dans les domaines de l'IA générative, des LLM et de l'IA agentique.\n\n• Bonne connaissance de l'écosystème Claude , notamment Claude Code, Cowork , plugins et skills.\n\n• Connaissance du protocole MCP (Model Context Protocol) et de ses cas d'usage.\n\n• Maîtrise de Python et bonnes connaissances en développement web.\n\n• Connaissances en FinOps et en visualisation de données (Power BI ou équivalent).\n\n• Capacité à piloter plusieurs sujets en parallèle, à travailler avec des interlocuteurs variés et à vulgariser des sujets techniques.\n\n• Excellent sens du service, autonomie et pédagogie.\n\n• Français et anglais courants.\n\n• Une connaissance d' environnements métiers complexes, à forts enjeux opérationnels , constitue un atout.",
-      "descriptionByLocale": {
-        "it": "Si interverrà su una piattaforma interna di agentique AI basata in particolare sull'ecosistema Claude, consentendo ai team aziendali di sfruttare assistenti intelligenti, plugin, competenze e connettori MCP.\nIn collaborazione con i team Product, IT, Cybersecurity e Trades, contribuirai allo sviluppo, all'integrazione, alla governance e all'adozione di queste soluzioni.\nMissioni\n\n• Plugins & Skills: contribuire alla valutazione e al controllo dei plugin, adattare le soluzioni esistenti alle esigenze aziendali, supportare gli utenti nella creazione di plugin e partecipare alla gestione di un mercato interno.\n\n• Connettori MCP: coordinare e accelerare l'installazione di connettori a sistemi interni ed esterni, nonché la loro integrazione nell'ambiente agente.\n\n• Sviluppo e condivisione di artefatti: partecipare all'implementazione di soluzioni per condividere dashboard HTML e applicazioni sviluppate dagli utenti aziendali.\n\n• Supporto di accesso e gestione: supporto agli utenti, gestione delle richieste di accesso e contributo alla convalida delle autorizzazioni.\n\n• Comunicazione & Documentazione: Scrivere tutorial, alimentare i media di comunicazione interna, progettare contenuti educativi e contribuire a percorsi di certificazione degli utenti.\n\n• FinOps & controllo degli usi: sviluppare dashboard di monitoraggio dei consumi token, partecipare ai costi di monitoraggio per utente, impostare avvisi e contribuire all'ottimizzazione degli usi.\n\n• Guardia tecnologica: seguire le evoluzioni dell'ecosistema Claude e delle tecnologie dell'agente, identificare i nuovi sviluppi rilevanti e coordinare la loro integrazione in relazione ai team tecnici e di sicurezza.\n\n• Engage & Valorization: Animate workshop, team di supporto nella gestione degli strumenti, identificare i casi di utilizzo e misurare il valore generato.\n\n• Integrazione di Office: partecipare alla prova di concetto intorno all'integrazione di soluzioni di agente in Excel, PowerPoint e Outlook.\nAmbiente\nIA agentique – LLM – Claude – Cowork – Plugins – Abilità – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Esperienza pratica nei campi di AI generale, LLM e AI.\n\n• Buona conoscenza dell'ecosistema Claude, tra cui Claude Code, Cowork, plugin e competenze.\n\n• Conoscenza del protocollo MCP (Model Context Protocol) e dei suoi casi di utilizzo.\n\n• Mastery di Python e buona conoscenza nello sviluppo web.\n\n• Conoscenza in FinOps e Visualizzazione dati (Power BI o equivalente).\n\n• Capacità di guidare diversi argomenti in parallelo, lavorare con vari interlocutori e divulgare argomenti tecnici.\n\n• Ottimo senso di servizio, autonomia e pedagogia.\n\n• Francese comune e inglese.\n\n• Una conoscenza di ambienti aziendali complessi, con alti interessi operativi, è un bene.",
-        "en": "You will intervene on an internal platform of AI agentique based notably on the Claude ecosystem, allowing the business teams to exploit intelligent assistants, plugins, skills and MCP connectors.\nIn conjunction with Product, IT, Cybersecurity and Trades teams, you will contribute to the development, integration, governance and adoption of these solutions.\nMissions\n\n• Plugins & Skills: contribute to the evaluation and control of plugins, adapt existing solutions to business needs, support users in the creation of plugins and participate in the management of an internal marketplace.\n\n• MCP connectors: coordinate and accelerate the installation of connectors to internal and external systems, as well as their integration into the agent environment.\n\n• Development & sharing of artifacts: participate in the implementation of solutions to share HTML dashboards and applications developed by business users.\n\n• Access support & management: support users, manage access requests and contribute to the validation of authorizations.\n\n• Communication & Documentation: Write tutorials, feed internal communication media, design educational content and contribute to user certification pathways.\n\n• FinOps & control of uses: develop token consumption monitoring dashboards, participate in monitoring costs per user, set up alerts and contribute to the optimization of uses.\n\n• Technological watch: follow the evolutions of the Claude ecosystem and of agent technologies, identify the relevant new developments and coordinate their integration in relation to technical and security teams.\n\n• Engage & Valorization: Animate workshops, support teams in the management of tools, identify usage cases and measure the value generated.\n\n• Office Integration: participate in Proof of Concept around the integration of agent solutions in Excel, PowerPoint and Outlook.\nEnvironment\nIA agentique – LLM – Claude – Claude Code – Cowork – Plugins – Skills – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Practical experience in the fields of general AI, LLM and AI.\n\n• Good knowledge of the Claude ecosystem, including Claude Code, Cowork, plugins and skills.\n\n• Knowledge of the MCP (Model Context Protocol) protocol and its use cases.\n\n• Mastery of Python and good knowledge in web development.\n\n• Knowledge in FinOps and Data Visualization (Power BI or equivalent).\n\n• Ability to drive several topics in parallel, to work with various interlocutors and to popularize technical topics.\n\n• Excellent sense of service, autonomy and pedagogy.\n\n• Common French and English.\n\n• A knowledge of complex business environments, with high operational stakes, is an asset.",
-        "de": "Sie werden auf einer internen Plattform von AI Agentique intervenieren, die insbesondere auf dem Claude-Ökosystem basiert und es den Geschäftsteams ermöglicht, intelligente Assistenten, Plugins, Fähigkeiten und MCP-Connectoren zu nutzen.\nIn Zusammenarbeit mit Produkt-, IT-, Cybersecurity- und Trades-Teams tragen Sie zur Entwicklung, Integration, Governance und Einführung dieser Lösungen bei.\nDienstreisen\n\n• Plugins & Skills: Beitrag zur Bewertung und Kontrolle von Plugins, Anpassung bestehender Lösungen an die Geschäftsanforderungen, Unterstützung der Benutzer bei der Erstellung von Plugins und Beteiligung am Management eines internen Marktplatzes.\n\n• MCP-Steckverbinder: Koordinieren und beschleunigen Sie die Installation von Steckverbindern an internen und externen Systemen sowie deren Integration in die Agentenumgebung.\n\n• Entwicklung & Teilen von Artefakten: Beteiligen Sie sich an der Implementierung von Lösungen zum Teilen von HTML-Dashboards und Anwendungen, die von Geschäftsanwendern entwickelt wurden.\n\n• Access Support & Management: Unterstützung von Benutzern, Verwaltung von Zugriffsanfragen und Beitrag zur Validierung von Berechtigungen.\n\n• Kommunikation & Dokumentation: Tutorials schreiben, interne Kommunikationsmedien füttern, Bildungsinhalte entwerfen und zu Benutzerzertifizierungspfaden beitragen.\n\n• FinOps & Nutzungskontrolle: Dashboards zur Überwachung des Tokenverbrauchs entwickeln, sich an den Überwachungskosten pro Nutzer beteiligen, Warnmeldungen einrichten und zur Optimierung der Nutzung beitragen.\n\n• Technologische Beobachtung: Verfolgen Sie die Entwicklungen des Claude-Ökosystems und der Agententechnologien, identifizieren Sie die relevanten neuen Entwicklungen und koordinieren Sie ihre Integration in Bezug auf technische und Sicherheitsteams.\n\n• Engage & Valorization: Workshops animieren, Teams beim Management von Tools unterstützen, Use Cases identifizieren und den generierten Wert messen.\n\n• Office-Integration: Teilnahme am Proof of Concept rund um die Integration von Agentenlösungen in Excel, PowerPoint und Outlook.\nUmwelt\nIA agentique – LLM – Claude – Claude Code – Cowork – Plugins – Skills – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Praktische Erfahrungen in den Bereichen General AI, LLM und AI.\n\n• Gute Kenntnisse des Claude-Ökosystems, einschließlich Claude Code, Cowork, Plugins und Fähigkeiten.\n\n• Kenntnis des MCP (Model Context Protocol) Protokolls und seiner Anwendungsfälle.\n\n• Beherrschung von Python und gute Kenntnisse in der Webentwicklung.\n\n• Kenntnisse in FinOps und Datenvisualisierung (Power BI oder gleichwertig).\n\n• Fähigkeit, mehrere Themen parallel zu steuern, mit verschiedenen Gesprächspartnern zu arbeiten und technische Themen zu popularisieren.\n\n• Ausgezeichneter Sinn für Service, Autonomie und Pädagogik.\n\n• Gemeinsames Französisch und Englisch.\n\n• Die Kenntnis komplexer Geschäftsumgebungen mit hohen operativen Einsätzen ist ein Gewinn.",
-        "fr": "Vous interviendrez sur une plateforme interne d'IA agentique s'appuyant notamment sur l'écosystème Claude, permettant aux équipes métiers d'exploiter des assistants intelligents, des plugins, des skills et des connecteurs MCP.\nEn lien avec les équipes Product, IT, Cybersécurité et métiers, vous contribuerez au développement, à l'intégration, à la gouvernance et à l'adoption de ces solutions.\nMissions\n\n• Plugins & Skills : contribuer à l'évaluation et au contrôle des plugins, adapter des solutions existantes aux besoins métiers, accompagner les utilisateurs dans la création de plugins et participer à la gestion d'une marketplace interne.\n\n• Connecteurs MCP : coordonner et accélérer la mise en place de connecteurs vers des systèmes internes et externes, ainsi que leur intégration dans l'environnement agentique.\n\n• Développement & partage d'artefacts : participer à la mise en place de solutions permettant de partager des dashboards HTML et applications développés par les utilisateurs métiers.\n\n• Support & gestion des accès : accompagner les utilisateurs, gérer les demandes d'accès et contribuer à la validation des habilitations.\n\n• Communication & documentation : rédiger des tutoriels, alimenter les supports de communication internes, concevoir des contenus pédagogiques et contribuer aux parcours de certification utilisateurs.\n\n• FinOps & pilotage des usages : développer des dashboards de suivi de consommation des tokens, participer au suivi des coûts par utilisateur, mettre en place des alertes et contribuer à l'optimisation des usages.\n\n• Veille technologique : suivre les évolutions de l'écosystème Claude et des technologies agentiques, identifier les nouveautés pertinentes et coordonner leur intégration en lien avec les équipes techniques et sécurité.\n\n• Enablement & valorisation : animer des ateliers, accompagner les équipes dans la prise en main des outils, identifier les cas d'usage et mesurer la valeur générée.\n\n• Intégration Office : participer à des Proof of Concept autour de l'intégration de solutions agentiques dans Excel, PowerPoint et Outlook.\nEnvironnement\nIA agentique – LLM – Claude – Claude Code – Cowork – Plugins – Skills – MCP – Python – Web – FinOps – Power BI – Microsoft Office.\n\n• Expérience concrète dans les domaines de l'IA générative, des LLM et de l'IA agentique.\n\n• Bonne connaissance de l'écosystème Claude , notamment Claude Code, Cowork , plugins et skills.\n\n• Connaissance du protocole MCP (Model Context Protocol) et de ses cas d'usage.\n\n• Maîtrise de Python et bonnes connaissances en développement web.\n\n• Connaissances en FinOps et en visualisation de données (Power BI ou équivalent).\n\n• Capacité à piloter plusieurs sujets en parallèle, à travailler avec des interlocuteurs variés et à vulgariser des sujets techniques.\n\n• Excellent sens du service, autonomie et pédagogie.\n\n• Français et anglais courants.\n\n• Une connaissance d' environnements métiers complexes, à forts enjeux opérationnels , constitue un atout."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000164378030-consultant-e-ia-agentique-plugins-skills-mcp?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:21:37.262Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-30T18:41:55.574Z",
-      "postedDate": "2026-11-30T18:41:55.574Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164378030-consultant-e-ia-agentique-plugins-skills-mcp?oga=true",
-      "jobReqId": "744000164378030",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
-        ],
-        "en": [
-          "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "consultant-e-ia-agentique-plugins-skills-mcp-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T14:54:35.706Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T09:21:37.262Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-62caf13b258a",
-      "slug": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
-      "slugByLocale": {
-        "it": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
-        "en": "aig3-talan-geneva-ge-switzerland",
-        "de": "spezialist-in-fur-ki-implementierung-talan-geneva-ge-switzerland",
-        "fr": "ai-deployment-specialist-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "AI Deployment Specialist",
-      "titleByLocale": {
-        "it": "Specialista di implementazione dell’IA",
-        "en": "AIG3",
-        "de": "Spezialist:in für KI-Implementierung",
-        "fr": "AI Deployment Specialist"
-      },
-      "description": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution.",
-      "descriptionByLocale": {
-        "it": "🎯 Le tue principali missioni\n\nNell'ambito dello sviluppo delle sue attività digitali e dell'accelerazione del suo programma di intelligenza artificiale, il team Digital Innovation è alla ricerca di uno/a AI Deployment Specialist\n\nLavorerai all'intersezione tra business e tecnologia per trasformare le sperimentazioni di intelligenza artificiale generativa in soluzioni concrete, operative e implementabili su larga scala.\n\n- Analisi delle esigenze aziendali: identificare i flussi di lavoro, i processi e le problematiche operative per individuare opportunità di automazione e ottimizzazione grazie all'IA.\n- Identificazione dei casi d'uso: tradurre le esigenze aziendali in casi d'uso dell'IA pertinenti e definire i relativi requisiti funzionali e tecnici.\n- Progettazione e prototipazione: progettare e sviluppare prototipi di agenti IA e flussi di lavoro agentici che integrino in particolare meccanismi di Tool Use, RAG, API e orchestrazione.\n- Soluzioni tecnologiche: lavorare con ambienti e tecnologie quali Mistral AI, AWS AgentCore e Databricks.\n- Test e valutazione: valutare le soluzioni sviluppate in termini di qualità, affidabilità, prestazioni e pertinenza aziendale.\n- Implementazione: accompagnare il passaggio dai prototipi a soluzioni operative, riutilizzabili e implementabili su larga scala.\n- Documentazione: formalizzare le soluzioni sviluppate, condividere le buone pratiche e contribuire alla creazione di componenti e modelli riutilizzabili.\n- Supporto agli utenti: organizzare dimostrazioni, raccogliere i feedback dei team aziendali e migliorare continuamente le soluzioni proposte.\n\n👤 Profilo ricercato:\n\nHai da 3 a 6 anni di esperienza in uno dei seguenti ambiti:\n\n- Intelligenza artificiale\n- Dati.\n- Ingegneria delle soluzioni.\n- Consulenza tecnologica.\n- Trasformazione digitale.\n\nPossiedi le seguenti competenze:\n\n- Buona comprensione dell'intelligenza artificiale generativa, degli LLM e delle architetture agentiche.\n- Capacità di progettare e prototipare soluzioni di IA in autonomia, senza necessariamente essere uno sviluppatore specializzato.\n- Capacità di comprendere le esigenze aziendali e tradurle in soluzioni tecnologiche concrete.\n- Solide competenze analitiche e capacità di risolvere problemi.\n- Eccellenti doti comunicative e capacità di lavorare con team multidisciplinari.\n- Inglese fluente, sia scritto che parlato.\n\n⭐ Competenze aggiuntive gradite\n\n- Esperienza pratica con Mistral AI, AWS AgentCore e/o Databricks.\n- Curiosità, autonomia e pragmatismo.\n- Capacità di operare in un ambiente tecnologico innovativo e in continua evoluzione.",
-        "en": "🎯 Your main responsibilities\n\nAs part of the development of its digital activities and the acceleration of its artificial intelligence program, the Digital Innovation team is looking for an AI Deployment Specialist\n\nYou will work at the intersection of business and technology to transform generative artificial intelligence experiments into concrete, operational solutions that can be deployed at scale.\n\n- Business needs analysis: identify workflows, processes and operational issues to detect opportunities for automation and optimization through AI.\n- Use case identification: translate business needs into relevant AI use cases and define the associated functional and technical requirements.\n- Design and prototyping: design and develop prototypes of AI agents and agentic workflows, incorporating mechanisms such as Tool Use, RAG, APIs and orchestration.\n- Technology solutions: work with environments and technologies such as Mistral AI, AWS AgentCore and Databricks.\n- Testing and evaluation: evaluate the solutions developed in terms of quality, reliability, performance and business relevance.\n- Deployment: support the transition from prototypes to operational, reusable solutions that can be deployed at scale.\n- Documentation: document the solutions developed, share best practices and contribute to the creation of reusable components and models.\n- User support: organize demonstrations, gather feedback from business teams and continuously improve the proposed solutions.\n\n👤 Desired profile:\n\nYou have 3 to 6 years of experience in one of the following areas:\n\n- Artificial intelligence\n- Data.\n- Solution Engineering.\n- Technology consulting.\n- Digital transformation.\n\nYou have the following skills:\n\n- Good understanding of generative artificial intelligence, LLMs and agentic architectures.\n- Ability to independently design and prototype AI solutions, without necessarily being a specialized developer.\n- Ability to understand business challenges and translate them into concrete technology solutions.\n- Strong analytical and problem-solving skills.\n- Excellent communication skills and ability to work with multidisciplinary teams.\n- Fluent English, both written and spoken.\n\n⭐ Additional skills considered an asset\n\n- Practical experience with Mistral AI, AWS AgentCore and/or Databricks.\n- Curiosity, autonomy and pragmatism.\n- Ability to thrive in an innovative and constantly evolving technology environment.",
-        "de": "🎯 Ihre Hauptaufgaben\n\nIm Rahmen des Ausbaus ihrer digitalen Aktivitäten und der Beschleunigung ihres Programms für künstliche Intelligenz sucht das Team Digital Innovation eine Fachkraft für KI-Deployment.\n\nSie werden an der Schnittstelle zwischen Fachbereichen und Technologie tätig sein, um Experimente mit generativer künstlicher Intelligenz in konkrete, operative und in großem Maßstab einsetzbare Lösungen umzuwandeln.\n\n- Analyse der Geschäftsanforderungen: Identifizierung der Workflows, Prozesse und operativen Herausforderungen, um Möglichkeiten zur Automatisierung und Optimierung mithilfe von KI zu erkennen.\n- Identifizierung von Anwendungsfällen: Übersetzung der Geschäftsanforderungen in relevante KI-Anwendungsfälle und Definition der damit verbundenen funktionalen und technischen Anforderungen.\n- Konzeption und Prototyping: Konzeption und Entwicklung von Prototypen für KI-Agenten und agentische Workflows, die insbesondere Mechanismen für Tool Use, RAG, APIs und Orchestrierung integrieren.\n- Technologische Lösungen: Arbeit mit Umgebungen und Technologien wie Mistral AI, AWS AgentCore und Databricks.\n- Tests und Bewertung: Bewertung der entwickelten Lösungen hinsichtlich Qualität, Zuverlässigkeit, Leistung und fachlicher Relevanz.\n- Bereitstellung: Begleitung des Übergangs von Prototypen zu operativen, wiederverwendbaren und in großem Maßstab einsetzbaren Lösungen.\n- Dokumentation: die entwickelten Lösungen formalisieren, Best Practices teilen und zur Erstellung wiederverwendbarer Komponenten und Vorlagen beitragen.\n- Unterstützung der Nutzer: Demonstrationen organisieren, Rückmeldungen der Fachabteilungen einholen und die vorgeschlagenen Lösungen kontinuierlich verbessern.\n\n👤 Gesuchtes Profil:\n\nSie verfügen über 3 bis 6 Jahre Erfahrung in einem der folgenden Bereiche:\n\n- Künstliche Intelligenz\n- Daten.\n- Lösungsentwicklung.\n- Technologische Beratung.\n- Digitale Transformation.\n\nSie verfügen über folgende Kompetenzen:\n\n- Gutes Verständnis von generativer künstlicher Intelligenz, LLMs und agentischen Architekturen.\n- Fähigkeit, eigenständig KI-Lösungen zu konzipieren und Prototypen zu erstellen, ohne notwendigerweise als spezialisierter Entwickler tätig zu sein.\n- Fähigkeit, geschäftliche Herausforderungen zu verstehen und in konkrete technologische Lösungen zu übersetzen.\n- Ausgeprägte analytische Fähigkeiten und Problemlösungskompetenz.\n- Hervorragende Kommunikationsfähigkeiten und Fähigkeit, mit interdisziplinären Teams zusammenzuarbeiten.\n- Fließende Englischkenntnisse in Wort und Schrift.\n\n⭐ Zusätzliche Kompetenzen von Vorteil\n\n- Praktische Erfahrung mit Mistral AI, AWS AgentCore und/oder Databricks.\n- Neugier, Selbstständigkeit und Pragmatismus.\n- Fähigkeit, sich in einem innovativen und sich ständig weiterentwickelnden technologischen Umfeld zu bewegen.",
-        "fr": "🎯 Vos principales missions\nDans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\nVous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\nVos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\nVous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:21:37.257Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-03T16:07:23.909Z",
-      "postedDate": "2026-12-03T16:07:23.909Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
-      "jobReqId": "744000165080995",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ai-deployment-specialist-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ai-deployment-specialist-talan-geneva-ge-switzerland"
-        ],
-        "en": [
-          "ai-deployment-specialist-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "ai-deployment-specialist-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-03T21:18:26.061Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:21:37.257Z",
-      "validThroughSource": "last-observed-window"
+      "needsRetranslation": true,
+      "crawlerMissStreak": 1
     }
   ]
 }
