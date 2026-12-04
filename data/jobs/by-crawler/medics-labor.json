@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medics-labor",
-  "assembledAt": "2026-12-03T21:30:25.373Z",
-  "runId": "47205880791",
+  "assembledAt": "2026-12-04T09:40:30.800Z",
+  "runId": "47305839370",
   "jobs": [
     {
       "id": "medics-labor-586233e3475e",
@@ -35,7 +35,7 @@
       "url": "https://app.reflinejobs.io/1474/0156/pub/113/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:30:17.218Z",
+      "crawledAt": "2026-12-04T09:40:23.721Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:30:17.218Z",
+      "validThrough": "2027-02-21T09:40:23.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://app.reflinejobs.io/1474/0153/pub/111/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:30:16.693Z",
+      "crawledAt": "2026-12-04T09:40:23.157Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:30:16.693Z",
+      "validThrough": "2027-02-16T09:40:23.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +207,7 @@
       "url": "https://app.reflinejobs.io/1474/0147/pub/109/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:30:16.150Z",
+      "crawledAt": "2026-12-04T09:40:22.579Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -265,7 +265,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:30:16.150Z",
+      "validThrough": "2027-02-04T09:40:22.579Z",
       "validThroughSource": "last-observed-window"
     }
   ]

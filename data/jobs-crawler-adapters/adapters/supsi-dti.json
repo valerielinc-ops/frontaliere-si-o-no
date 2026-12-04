@@ -13,10 +13,11 @@
     "https://www.supsi.ch/lavora-con-noi"
   ],
   "notes": "Dedicated SUPSI crawler seeds from lavora-con-noi (including pagination via POST) and canonicalizes job URLs under supsi.ch.",
-  "updatedAt": "2026-12-03T21:26:28.409Z",
+  "updatedAt": "2026-12-04T09:41:56.432Z",
   "seedDetailUrls": [
     "https://www.supsi.ch/bando26_5044",
     "https://www.supsi.ch/bando26_4001",
+    "https://www.supsi.ch/bando26_4017",
     "https://www.supsi.ch/bando26_4018",
     "https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-",
     "https://www.supsi.ch/bando26_5046",
@@ -39,6 +40,15 @@
       "company": "SUPSI / DTI",
       "companyDomain": "supsi.ch",
       "expiresAt": "2026-12-31"
+    },
+    "https://www.supsi.ch/bando26_4017": {
+      "location": "Servizio Prima infanzia",
+      "canton": "TI",
+      "country": "CH",
+      "company": "SUPSI / DTI",
+      "companyDomain": "supsi.ch",
+      "contract": "Part-time",
+      "expiresAt": "2027-01-03"
     },
     "https://www.supsi.ch/bando26_4018": {
       "location": "Servizio prima infanzia",

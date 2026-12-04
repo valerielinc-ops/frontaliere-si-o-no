@@ -1,7 +1,7 @@
 {
   "crawlerKey": "supsi-dti",
-  "assembledAt": "2026-12-03T21:28:40.262Z",
-  "runId": "47205880791",
+  "assembledAt": "2026-12-04T09:43:54.725Z",
+  "runId": "47305839370",
   "jobs": [
     {
       "id": "company-l4ti2z",
@@ -35,7 +35,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T21:27:26.124Z",
+      "crawledAt": "2026-12-04T09:43:01.322Z",
       "firstSeenAt": "2026-09-01T07:37:53.290Z",
       "slugByLocale": {
         "it": "concorso-generale-personale-educativo-servizio-prima-infanzia-2026-supsi-dti-ticino",
@@ -140,7 +140,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T21:27:26.124Z",
+      "validThrough": "2027-01-03T09:43:01.322Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.supsi.ch/bando26_4001"
     },
@@ -174,7 +174,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T21:27:26.124Z",
+      "crawledAt": "2026-12-04T09:43:01.322Z",
       "firstSeenAt": "2026-09-04T13:40:19.667Z",
       "titleByLocale": {
         "it": "Stagista 52 settimane",
@@ -259,7 +259,7 @@
         "stagista-52-settimane-supsi-dti-manno"
       ],
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T21:27:26.124Z",
+      "validThrough": "2027-01-03T09:43:01.322Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-"
     },
@@ -304,7 +304,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T21:27:26.124Z",
+      "crawledAt": "2026-12-04T09:43:01.322Z",
       "firstSeenAt": "2026-10-28T09:37:15.628Z",
       "titleByLocale": {
         "it": "Dottoranda / Dottorando in Intelligenza Artificiale – Modellazione causale e sistemi multi-agente",
@@ -411,7 +411,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:27:26.124Z",
+      "validThrough": "2027-01-26T09:43:01.322Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "it": [
@@ -468,7 +468,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T21:27:26.124Z",
+      "crawledAt": "2026-12-04T09:43:01.322Z",
       "firstSeenAt": "2026-10-26T21:41:57.634Z",
       "slugByLocale": {
         "it": "responsabile-della-formazione-di-base-per-il-dipartimento-tecnologie-innovative-dti-supsi-lugano-l4u563",
@@ -571,7 +571,7 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:27:26.124Z",
+      "validThrough": "2027-01-25T09:43:01.322Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.supsi.ch/bando26_5046",
       "needsRetranslation": true
@@ -625,7 +625,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T21:27:26.124Z",
+      "crawledAt": "2026-12-04T09:43:01.322Z",
       "firstSeenAt": "2026-11-03T21:58:42.784Z",
       "slugByLocale": {
         "it": "professore-professoressa-supsi-open-rank-ordinario-a-o-associato-a-presso-l-istituto-sistemi-e-elettronica-applicata-supsi-dti-lugano-grado",
@@ -774,7 +774,7 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:27:26.124Z",
+      "validThrough": "2027-02-02T09:43:01.322Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.supsi.ch/bando26_5047"
     },
@@ -814,7 +814,7 @@
       },
       "companyKey": "supsi-dti",
       "companyDomain": "supsi.ch",
-      "crawledAt": "2026-12-03T21:27:26.124Z",
+      "crawledAt": "2026-12-04T09:43:01.322Z",
       "firstSeenAt": "2026-12-03T21:27:26.124Z",
       "titleByLocale": {
         "it": "Responsabile di sede SUPSInido Manno",
@@ -901,7 +901,134 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:27:26.124Z",
+      "validThrough": "2027-03-04T09:43:01.322Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "company-l4ti40",
+      "slug": "responsabile-di-sede-supsinido-locarno-supsi-dti-manno",
+      "company": "SUPSI / DTI",
+      "title": "Responsabile di sede SUPSInido Locarno",
+      "location": "Manno",
+      "canton": "TI",
+      "category": "finance",
+      "contract": "part-time",
+      "currency": "CHF",
+      "description": "# Responsabile di sede SUPSInido Locarno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio Prima infanzia\n, mette a concorso una posizione di Responsabile di sede del\n\n## SUPSInido Locarno\n.\n\n## Grado di occupazione del 100%\n. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Locarno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua in Lavoro Sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).\n- Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 Gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione dei candidati, selezionati per un colloquio, che per verificare la loro buona reputazione, i dati personali verranno trasmessi all’autorità cantonale di vigilanza (UFaG) che a sua volta richiederà l’estratto del casellario giudiziario direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (conformemente all’art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione).",
+      "requirements": [
+        "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).",
+        "Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.",
+        "Esperienza nella conduzione di un team.",
+        "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+        "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+        "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+        "Capacità di adattamento e flessibilità.",
+        "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+        "Ottima padronanza della lingua italiana."
+      ],
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.supsi.ch/bando26_4017",
+      "applyUrl": "https://www.supsi.ch/bando26_4017",
+      "source": "Company Careers Crawler",
+      "_targetScope": {
+        "type": "adapter_seed_meta",
+        "location": "Servizio Prima infanzia",
+        "canton": "TI"
+      },
+      "companyKey": "supsi-dti",
+      "companyDomain": "supsi.ch",
+      "crawledAt": "2026-12-04T09:43:01.322Z",
+      "firstSeenAt": "2026-12-04T09:43:01.322Z",
+      "titleByLocale": {
+        "it": "Responsabile di sede SUPSInido Locarno",
+        "en": "Manager di sede SUPSInido Locarno",
+        "de": "Verantwortlicher di sede SUPSInido Locarno",
+        "fr": "Responsable di sede SUPSInido Locarno"
+      },
+      "descriptionByLocale": {
+        "it": "# Responsabile di sede SUPSInido Locarno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio Prima infanzia\n, mette a concorso una posizione di Responsabile di sede del\n\n## SUPSInido Locarno\n.\n\n## Grado di occupazione del 100%\n. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Locarno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua in Lavoro Sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).\n- Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 Gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione dei candidati, selezionati per un colloquio, che per verificare la loro buona reputazione, i dati personali verranno trasmessi all’autorità cantonale di vigilanza (UFaG) che a sua volta richiederà l’estratto del casellario giudiziario direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (conformemente all’art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione).",
+        "en": "# Responsabile di sede SUPSInido Locarno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio Prima infanzia\n, mette a concorso una posizione di Responsabile di sede del\n\n## SUPSInido Locarno\n.\n\n## Grado di occupazione del 100%\n. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Locarno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua in Lavoro Sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).\n- Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 Gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione dei candidati, selezionati per un colloquio, che per verificare la loro buona reputazione, i dati personali verranno trasmessi all’autorità cantonale di vigilanza (UFaG) che a sua volta richiederà l’estratto del casellario giudiziario direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (conformemente all’art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione).",
+        "de": "# Responsabile di sede SUPSInido Locarno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio Prima infanzia\n, mette a concorso una posizione di Responsabile di sede del\n\n## SUPSInido Locarno\n.\n\n## Grado di occupazione del 100%\n. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Locarno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua in Lavoro Sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).\n- Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 Gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione dei candidati, selezionati per un colloquio, che per verificare la loro buona reputazione, i dati personali verranno trasmessi all’autorità cantonale di vigilanza (UFaG) che a sua volta richiederà l’estratto del casellario giudiziario direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (conformemente all’art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione).",
+        "fr": "# Responsabile di sede SUPSInido Locarno\n\nLa Scuola universitaria professionale della Svizzera italiana (SUPSI), attraverso il proprio\n\n## Servizio Prima infanzia\n, mette a concorso una posizione di Responsabile di sede del\n\n## SUPSInido Locarno\n.\n\n## Grado di occupazione del 100%\n. Entrata in servizio il prima possibile o data da convenire.\n\n## Ambito e scopo della posizione\nIl Servizio prima infanzia SUPSI è il servizio di accoglienza per la prima infanzia della SUPSI, con sedi a Locarno (SUPSInido Locarno), Manno (SUPSInido Manno) e Lugano-Viganello (USI SUPSInido Viganello). Accoglie bambine e bambini dai 4 mesi ai 3-4 anni, prioritariamente figli del personale e della popolazione studentesca SUPSI.\nLa/il Responsabile di sede del SUPSInido Locarno assicura la conduzione pedagogica, organizzativa e amministrativa della struttura ed è responsabile della gestione operativa del personale del nido. È il principale punto di riferimento per l'équipe educativa, per le famiglie e per le autorità competenti. Collabora attivamente con le altre sedi SUPSInido e con il Servizio Prima infanzia, contribuendo allo sviluppo coordinato del progetto educativo e organizzativo comune.\n\n## Responsabilità e attività\n- Dirigere il nido sul piano pedagogico e organizzativo, garantendo la qualità del servizio e il rispetto delle basi legali e delle direttive dell’autorità cantonale di vigilanza (UFaG).\n- Condurre il team educativo: organizzazione del lavoro, pianificazione dei turni e delle sostituzioni, colloqui di sviluppo, partecipazione alla selezione del personale.\n- Attuare e contribuire a sviluppare il progetto pedagogico, in modo coordinato con l’area Formazione continua in Lavoro Sociale del DEASS SUPSI, promuovendo il miglioramento continuo e la formazione del team.\n- Curare la relazione con le famiglie: accoglienza, ambientamento, colloqui e comunicazione regolare.\n- Gestire gli aspetti amministrativi della sede: iscrizioni, presenze, rette, statistiche e rapporti richiesti dall’autorità cantonale.\n- Assicurare, per la propria sede, la gestione e il monitoraggio delle risorse finanziarie, collaborando con il Servizio prima infanzia alla definizione, al controllo e all'aggiornamento del budget.\n- Garantire il rispetto delle norme di igiene, sicurezza e tutela della salute.\n- Accompagnare stagiste/i e apprendiste/i in formazione.\n- Contribuire, in collaborazione con le altre sedi SUPSInido e il Servizio Prima infanzia, allo sviluppo e alla realizzazione di progetti e iniziative comuni.\n\n## Requisiti\n- Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).\n- Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.\n- Esperienza nella conduzione di un team.\n- Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.\n- Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.\n- Capacità di ascolto e di comunicazione con le famiglie e con il team.\n- Capacità di adattamento e flessibilità.\n- Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.\n- Ottima padronanza della lingua italiana.\n\n## Offriamo\n- Contratto a tempo indeterminato.\n- Inquadramento salariale secondo il CCL ATAN, in fascia 6 della scala salariale cantonale.\n- Un ruolo di responsabilità in un servizio per la prima infanzia inserito in un contesto universitario, che sostiene la conciliabilità tra famiglia, lavoro e studio.\n- Un team educativo qualificato e la collaborazione con le altre sedi SUPSInido.\n- Opportunità di formazione continua e di sviluppo professionale.\n\n## Informazioni aggiuntive\nInformazioni supplementari possono essere richieste a\nVisar Sejdiu\n, referente per la Direzione Amministrativa SUPSI.\nSaranno prese in considerazione unicamente le candidature inoltrate entro il\n\n## 3 Gennaio 2027\ntramite il formulario di candidatura dedicato, corredate da lettera di motivazione, curriculum vitae, diplomi, certificati di studio e di lavoro, eventuali referenze. Non sono accettate candidature cartacee, incomplete, inviate ad altri indirizzi o oltre il termine stabilito.\nSi attira l’attenzione dei candidati, selezionati per un colloquio, che per verificare la loro buona reputazione, i dati personali verranno trasmessi all’autorità cantonale di vigilanza (UFaG) che a sua volta richiederà l’estratto del casellario giudiziario direttamente al Servizio di coordinamento cantonale dei casellari giudiziali (conformemente all’art. 18 cpv. 4 dell’Ordinanza sull’accoglimento di minori a scopo di affiliazione)."
+      },
+      "needsRetranslation": true,
+      "slugByLocale": {
+        "it": "responsabile-di-sede-supsinido-locarno-supsi-dti-manno",
+        "en": "responsabile-di-sede-supsinido-locarno-supsi-dti-manno",
+        "de": "responsabile-di-sede-supsinido-locarno-supsi-dti-manno",
+        "fr": "responsabile-di-sede-supsinido-locarno-supsi-dti-manno"
+      },
+      "requirementsByLocale": {
+        "it": [
+          "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).",
+          "Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.",
+          "Esperienza nella conduzione di un team.",
+          "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+          "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+          "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+          "Capacità di adattamento e flessibilità.",
+          "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+          "Ottima padronanza della lingua italiana."
+        ],
+        "en": [
+          "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).",
+          "Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.",
+          "Esperienza nella conduzione di un team.",
+          "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+          "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+          "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+          "Capacità di adattamento e flessibilità.",
+          "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+          "Ottima padronanza della lingua italiana."
+        ],
+        "de": [
+          "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).",
+          "Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.",
+          "Esperienza nella conduzione di un team.",
+          "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+          "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+          "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+          "Capacità di adattamento e flessibilità.",
+          "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+          "Ottima padronanza della lingua italiana."
+        ],
+        "fr": [
+          "Formazione terziaria in ambito pedagogico o sociale, oppure sanitaria con specializzazione in prima infanzia (i titoli esteri devono essere riconosciuti).",
+          "Esperienza professionale di almeno 2 anni nel campo educativo, di cui almeno 1 con bambini da 0 a 4 anni.",
+          "Esperienza nella conduzione di un team.",
+          "Il CAS SUPSI «Il nido dell’infanzia: coordinamento pedagogico e organizzativo» o una formazione analoga nella conduzione costituisce titolo preferenziale.",
+          "Solide capacità organizzative e amministrative e buona padronanza degli strumenti informatici.",
+          "Capacità di ascolto e di comunicazione con le famiglie e con il team.",
+          "Capacità di adattamento e flessibilità.",
+          "Spirito di iniziativa, autonomia operativa e attitudine al lavoro in gruppo, unite a un forte orientamento alla qualità e al miglioramento continuo.",
+          "Ottima padronanza della lingua italiana."
+        ]
+      },
+      "country": "CH",
+      "sourceLang": "it",
+      "salaryMin": 142000,
+      "salaryMax": 249500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 142000,
+          "maxValue": 249500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Via Cantonale 2C",
+      "postalCode": "6928",
+      "addressLocality": "Manno",
+      "addressRegion": "TI",
+      "employmentType": "FULL_TIME",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-04T09:43:01.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1053,7 +1180,7 @@
         "assistant-avec-baccalaureat-ou-maitrise-en-architecture-supsi-dti-mendrisio"
       ],
       "sourceIdentity": "url:https://www.supsi.ch/bando26_1017",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
