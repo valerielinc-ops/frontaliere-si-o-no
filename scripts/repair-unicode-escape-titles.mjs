@@ -172,7 +172,7 @@ function main() {
           newSlug = disambiguated;
         }
 
-        addPreviousSlugForLocale(job, locale, currentSlug, 20);
+        addPreviousSlugForLocale(job, locale, currentSlug, 20, 'repair-unicode-escape-titles', { syncLegacy: false });
         if (slugMap.get(currentSlug) === job.id) slugMap.delete(currentSlug);
         slugMap.set(newSlug, job.id);
         sbl[locale] = newSlug;
@@ -181,7 +181,9 @@ function main() {
 
         // Master slug serves the IT path — keep it in sync.
         if (locale === 'it' && job.slug && job.slug !== newSlug) {
-          if (job.slug !== currentSlug) addPreviousSlugForLocale(job, 'it', job.slug, 20);
+          if (job.slug !== currentSlug) {
+            addPreviousSlugForLocale(job, 'it', job.slug, 20, 'repair-unicode-escape-titles', { syncLegacy: false });
+          }
           job.slug = newSlug;
         }
 

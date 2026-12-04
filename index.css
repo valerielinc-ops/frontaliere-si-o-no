@@ -1339,6 +1339,50 @@ body > .hp-discovery-block,
 .homepage-discovery > .hp-discovery-block--guides {
   flex: 2.4 1 440px;
 }
+/* «Appena aggiunti sul sito»: una riga intera sotto il selettore lingua, con i
+   dieci annunci in colonne. Il contenuto e' gia' nell'HTML e la sua altezza
+   piena entra nel layout iniziale: niente content-visibility/contain-intrinsic-size,
+   perche' a 390px titoli e metadati vanno a capo e una stima fissa si
+   correggerebbe (CLS) quando il blocco entra in vista. */
+.homepage-discovery > .hp-discovery-block--new-jobs {
+  flex: 1 1 100%;
+}
+.hp-new-jobs-lede {
+  margin: 0 0 8px;
+  color: var(--color-subtle);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.hp-new-jobs-links {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  column-gap: 32px;
+}
+.hp-discovery-pill--job {
+  flex-direction: column;
+  gap: 2px;
+}
+.hp-new-job-title {
+  color: var(--color-heading);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.hp-discovery-pill--job:hover .hp-new-job-title {
+  color: var(--color-link);
+}
+.hp-new-job-meta {
+  color: var(--color-subtle);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.hp-new-jobs-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--color-link);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
 body > .hp-discovery-block,
 .static-prefooter > .hp-discovery-block {
   padding-block: 40px 32px;

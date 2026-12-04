@@ -1,0 +1,119 @@
+/**
+ * `sitemap-new-jobs.xml`: a small, fresh sitemap of the active job pages that
+ * were first seen in the last 72 hours, in every indexable language.
+ *
+ * Why it exists. The job sitemaps are large (the legacy family plus ~100
+ * canton/locale shards) and a new job used to be one URL among tens of
+ * thousands. This file lets Google find the new ones first. The same URLs stay
+ * in the regular job sitemaps: a URL in two sitemaps is allowed by Google and
+ * by this repo (only the `sitemap-jobs-*` shards are reconciled against the
+ * legacy `sitemap-jobs.xml`, see the file name rule below).
+ *
+ * FILE NAME. Deliberately NOT `sitemap-jobs-new.xml`. Every `sitemap-jobs-<x>`
+ * name matches `JOB_SITEMAP_SHARD_RE` (scripts/lib/sitemap-shard.mjs), so the
+ * final reconciler of relatedSearchClustersPlugin
+ * (`shardLocsListedInLegacyJobSitemap`, `staleJobShardLocs`) would take such a
+ * file for a canton/locale shard, remove every URL that `sitemap-jobs.xml`
+ * already lists (all the IT ones) and delete the file once empty. The planner
+ * of the Indexing API, IndexNow and the derived-lastmod pass key on the same
+ * prefix. `sitemap-new-jobs.xml` matches none of them; `sitemapAliasPlugin`
+ * still discovers it (`sitemap-*.xml`) and the static-sitemap reconciler drops
+ * any URL whose final page is missing, noindex or not self-canonical, which is
+ * the "listed URL is a live, indexable page" guarantee.
+ *
+ * Membership and `lastmod`. The caller passes only URLs that the regular job
+ * sitemap would list (same ownership and per-language indexability decision).
+ * `lastmod` is the moment the job was first seen (`firstSeenAt`), never the
+ * build clock. A job without a valid `firstSeenAt` is not listed.
+ *
+ * Plain ESM on purpose: the build plugin, the fast publisher and the edge
+ * Worker share the window and the pruning rule.
+ */
+import { resolveFirstSeenPostingDate } from './job-posting-date.mjs';
+import { SITEMAP_SHARD_CAP } from './sitemap-limits.mjs';
+
+export const NEW_JOBS_SITEMAP_FILE = 'sitemap-new-jobs.xml';
+export const NEW_JOBS_SITEMAP_PATH = `/${NEW_JOBS_SITEMAP_FILE}`;
+export const NEW_JOBS_WINDOW_HOURS = 72;
+export const NEW_JOBS_WINDOW_MS = NEW_JOBS_WINDOW_HOURS * 3_600_000;
+
+export const NEW_JOBS_SITEMAP_HEADER =
+  '<?xml version="1.0" encoding="UTF-8"?>\n'
+  + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+  + ' xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+
+/** Same shape as the active job entries (`<url>` blocks start with one space). */
+const URL_BLOCK_RX = /[ \t]*<url>[\s\S]*?<\/url>\n?/g;
+const LOC_RX = /<loc>\s*([^<]+?)\s*<\/loc>/;
+const LASTMOD_RX = /<lastmod>\s*([^<]+?)\s*<\/lastmod>/;
+
+/**
+ * First-seen moment of a job as a W3C datetime (UTC, millisecond precision), or
+ * null when the job has no valid `firstSeenAt` or it is outside the window.
+ * A future value is invalid (`resolveFirstSeenPostingDate` rejects it).
+ */
+export function newJobFirstSeenIso(job, nowMs = Date.now()) {
+  const resolved = resolveFirstSeenPostingDate(job, new Date(nowMs));
+  if (!resolved) return null;
+  const ms = Date.parse(resolved);
+  if (!Number.isFinite(ms) || !isWithinNewJobsWindow(ms, nowMs)) return null;
+  return new Date(ms).toISOString();
+}
+
+/** True when `firstSeenMs` is in the last 72 hours (and not in the future). */
+export function isWithinNewJobsWindow(firstSeenMs, nowMs = Date.now()) {
+  const age = nowMs - firstSeenMs;
+  return Number.isFinite(age) && age >= 0 && age < NEW_JOBS_WINDOW_MS;
+}
+
+/**
+ * One `<url>` block. `alternates` is the hreflang group of the job as listed in
+ * the regular sitemap (`{ hreflang, href }`, x-default included by the caller).
+ */
+export function renderNewJobsSitemapEntry({ loc, alternates = [], lastmod }) {
+  const links = alternates
+    .map(({ hreflang, href }) => ` <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`)
+    .join('\n');
+  return ` <url>\n <loc>${loc}</loc>\n${links ? `${links}\n` : ''} <lastmod>${lastmod}</lastmod>\n <changefreq>daily</changefreq>\n <priority>0.8</priority>\n </url>`;
+}
+
+/**
+ * Whole document from rendered blocks: newest first, one block per `<loc>`,
+ * bounded by the shared per-sitemap cap. Returns '' when there is nothing to
+ * list (the caller removes the file instead of publishing an empty urlset).
+ */
+export function renderNewJobsSitemap(blocks, cap = SITEMAP_SHARD_CAP) {
+  const byLoc = new Map();
+  for (const block of blocks) {
+    const loc = LOC_RX.exec(block)?.[1];
+    if (loc && !byLoc.has(loc)) byLoc.set(loc, block);
+  }
+  const ordered = [...byLoc.values()].sort((a, b) => lastmodMs(b) - lastmodMs(a)).slice(0, cap);
+  if (ordered.length === 0) return '';
+  return `${NEW_JOBS_SITEMAP_HEADER}${ordered.join('\n')}\n</urlset>\n`;
+}
+
+function lastmodMs(block) {
+  const value = LASTMOD_RX.exec(block)?.[1];
+  const ms = value ? Date.parse(value) : NaN;
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+/** `<url>` blocks of an existing document. */
+export function parseNewJobsSitemapBlocks(xml) {
+  return String(xml ?? '').match(URL_BLOCK_RX)?.map((block) => block.replace(/\n$/, '')) ?? [];
+}
+
+/**
+ * Drop every block whose `lastmod` is missing, unparsable, in the future or older
+ * than the 72-hour window, and return the document ('' when nothing is left).
+ * A block with no valid date is never kept: a stale row must not outlive the window.
+ */
+export function pruneNewJobsSitemapXml(xml, nowMs = Date.now(), cap = SITEMAP_SHARD_CAP) {
+  const kept = parseNewJobsSitemapBlocks(xml).filter((block) => {
+    const value = LASTMOD_RX.exec(block)?.[1];
+    const ms = value ? Date.parse(value) : NaN;
+    return Number.isFinite(ms) && isWithinNewJobsWindow(ms, nowMs);
+  });
+  return renderNewJobsSitemap(kept, cap);
+}
