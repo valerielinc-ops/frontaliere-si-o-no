@@ -1,7 +1,7 @@
 {
   "key": "fhgr",
   "label": "Fachhochschule Graubünden",
-  "generatedAt": "2026-12-03T21:34:21.346Z",
+  "generatedAt": "2026-12-04T09:38:52.579Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -15,80 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 8774,
-  "avgDurationMs": 8774,
+  "durationMs": 6900,
+  "avgDurationMs": 6900,
   "durationHistory": [
-    8774
+    6900
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "fhgr-6c6f15b0341b",
-      "slug": "assistente-hr-50-fachhochschule-graubunden-chur",
-      "company": "Fachhochschule Graubünden",
-      "companyKey": "fhgr",
-      "companyDomain": "fhgr.ch",
-      "title": "HR-Assistent/-in (50 %)",
-      "location": "Chur",
-      "canton": "GR",
-      "url": "https://jobs.fhgr.ch/Vacancies/826/Description/1",
-      "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T21:30:23.227Z",
-      "addressLocality": "Chur",
-      "postalCode": "7000",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "junior",
-      "sector": "Formazione / Ricerca",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.fhgr.ch/Vacancies/826/Application/CheckLogin/1",
-      "department": "Personal",
-      "contractDuration": "permanent",
-      "pensumMin": 50,
-      "pensumMax": 50,
-      "pensum": "50%",
-      "firstSeenAt": "2026-11-13T21:34:40.018Z",
-      "salaryMin": 28800,
-      "salaryMax": 43500,
-      "salarySource": "estimated",
-      "addressRegion": "GR",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Fachhochschule Graubünden",
-        "streetAddress": "Pulvermühlestrasse 57",
-        "postalCode": "7000",
-        "addressLocality": "Chur",
-        "addressRegion": "GR",
-        "checkedAt": "2026-10-31T20:48:49.272Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Pulvermühlestrasse 57",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-12T21:30:23.227Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.fhgr.ch/vacancies/826/description/1",
-      "crawlerMissStreak": 2,
-      "_qualityScore": 91,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "fhgr-b96495651fa4",
@@ -102,7 +38,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/749/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:34:02.157Z",
+      "crawledAt": "2026-12-04T09:38:40.504Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -138,7 +74,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T21:34:02.157Z",
+      "validThrough": "2027-01-03T09:38:40.504Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -160,7 +96,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/812/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:34:00.957Z",
+      "crawledAt": "2026-12-04T09:38:39.421Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -195,7 +131,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:34:00.957Z",
+      "validThrough": "2027-03-04T09:38:39.421Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -217,7 +153,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/805/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:33:59.753Z",
+      "crawledAt": "2026-12-04T09:38:38.283Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -253,7 +189,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T21:33:59.753Z",
+      "validThrough": "2027-02-02T09:38:38.283Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -264,5 +200,5 @@
       }
     }
   ],
-  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

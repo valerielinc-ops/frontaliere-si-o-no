@@ -1,7 +1,7 @@
 {
   "crawlerKey": "decathlon",
-  "assembledAt": "2026-12-03T21:36:30.390Z",
-  "runId": "47205103537",
+  "assembledAt": "2026-12-04T09:39:55.578Z",
+  "runId": "47305182473",
   "jobs": [
     {
       "id": "decathlon-00b691867916",
@@ -34,7 +34,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/3885171-store-leader-incubation-mwd-ost-und-zentralschweiz-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:49.594Z",
+      "crawledAt": "2026-12-04T09:39:26.927Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:49.594Z",
+      "validThrough": "2027-01-03T09:39:26.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4067317-sports-leader-verkaufsberater-mwd-50-70-decathlon-spreitenbach-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:48.953Z",
+      "crawledAt": "2026-12-04T09:39:26.161Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -184,7 +184,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:48.953Z",
+      "validThrough": "2027-01-03T09:39:26.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4278405-store-leader-incubation-mwd-nord-und-westschweiz-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:48.210Z",
+      "crawledAt": "2026-12-04T09:39:25.432Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -275,7 +275,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:48.210Z",
+      "validThrough": "2027-01-03T09:39:25.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4505065-conseiller-ere-sportif-futur-team-leader-velo-routegravel-hf-cdi-80-avry-matran",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:47.558Z",
+      "crawledAt": "2026-12-04T09:39:24.797Z",
       "addressLocality": "Matran",
       "postalCode": "1753",
       "addressRegion": "FR",
@@ -351,7 +351,7 @@
       },
       "streetAddress": "Matran",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:47.558Z",
+      "validThrough": "2027-01-03T09:39:24.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -385,7 +385,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4522013-befristet-sport-leader-verkaufsberater-mwd-50-auf-stundenlohnbasis-3800-interlaken",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:46.885Z",
+      "crawledAt": "2026-12-04T09:39:24.096Z",
       "addressLocality": "Interlaken",
       "postalCode": "3800",
       "addressRegion": "BE",
@@ -486,7 +486,7 @@
       },
       "streetAddress": "Interlaken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:46.885Z",
+      "validThrough": "2027-01-03T09:39:24.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -520,7 +520,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4542241-conseiller-ere-sportif-montagne-ski-hf-cdi-30-yverdon-1442-montagny-pres-yverdon",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:46.198Z",
+      "crawledAt": "2026-12-04T09:39:23.440Z",
       "addressLocality": "Montagny-près-Yverdon",
       "postalCode": "1442",
       "addressRegion": "VD",
@@ -562,7 +562,7 @@
       },
       "streetAddress": "Montagny-près-Yverdon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:46.198Z",
+      "validThrough": "2027-01-03T09:39:23.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -596,7 +596,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4550115-stagiaire-cycle-atelier-location-hf-stage-6-mois-martigny-1920-martigny",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:45.488Z",
+      "crawledAt": "2026-12-04T09:39:22.709Z",
       "addressLocality": "Martigny",
       "postalCode": "1920",
       "addressRegion": "VS",
@@ -671,7 +671,7 @@
       },
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:45.488Z",
+      "validThrough": "2027-01-03T09:39:22.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -705,7 +705,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577437-sport-leader-verkaufsberater-mwd-befristet-50-wintersport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:44.836Z",
+      "crawledAt": "2026-12-04T09:39:22.008Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -749,7 +749,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:44.836Z",
+      "validThrough": "2027-01-03T09:39:22.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -783,7 +783,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577465-sport-leader-verkaufsberater-mwd-befristet-40-outdoorsport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:44.093Z",
+      "crawledAt": "2026-12-04T09:39:21.207Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -827,7 +827,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:44.093Z",
+      "validThrough": "2027-01-03T09:39:21.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +861,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4599639-verkaufsberaterin-ski-20-40-befristet-bern-shoppyland-3321-urtenen-schonbuhl",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:43.347Z",
+      "crawledAt": "2026-12-04T09:39:20.467Z",
       "addressLocality": "Urtenen-Schönbühl",
       "postalCode": "3322",
       "addressRegion": "BE",
@@ -916,7 +916,7 @@
       },
       "streetAddress": "Urtenen-Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:43.347Z",
+      "validThrough": "2027-01-03T09:39:20.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -950,7 +950,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4603695-sport-leader-verkaufsberater-mwd-40-decathlon-rickenbach-befristet-9532-rickenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:42.712Z",
+      "crawledAt": "2026-12-04T09:39:19.792Z",
       "addressLocality": "Rickenbach",
       "postalCode": "9532",
       "addressRegion": "GE",
@@ -994,7 +994,7 @@
       },
       "streetAddress": "Rickenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:42.712Z",
+      "validThrough": "2027-01-03T09:39:19.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1028,7 +1028,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4527715-mecanicien-ne-technicien-ne-cycle-et-sports-hf-cdi-80-100-1763-granges-paccot",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:42.057Z",
+      "crawledAt": "2026-12-04T09:39:19.118Z",
       "addressLocality": "Granges-Paccot",
       "postalCode": "1763",
       "addressRegion": "FR",
@@ -1084,7 +1084,7 @@
       },
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:42.057Z",
+      "validThrough": "2027-01-03T09:39:19.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1118,7 +1118,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4617405-candidature-spontanee-stage-sport-leader-1204-geneve",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:41.286Z",
+      "crawledAt": "2026-12-04T09:39:18.471Z",
       "addressLocality": "Genève",
       "postalCode": "1201",
       "addressRegion": "GE",
@@ -1160,7 +1160,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:41.286Z",
+      "validThrough": "2027-01-03T09:39:18.471Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1194,7 +1194,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4629007-conseiller-ere-sportif-avec-cfc-hf-cdi-100-agglomeration-de-geneve-1214-vernier",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:40.616Z",
+      "crawledAt": "2026-12-04T09:39:17.757Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "addressRegion": "GE",
@@ -1236,7 +1236,7 @@
       },
       "streetAddress": "Vernier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:40.616Z",
+      "validThrough": "2027-01-03T09:39:17.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1270,7 +1270,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4654991-sport-leader-verkaufsberater-mwd-befristet-80-brig-3902-brig-glis",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:39.938Z",
+      "crawledAt": "2026-12-04T09:39:16.585Z",
       "addressLocality": "Brig-Glis",
       "postalCode": "3902",
       "addressRegion": "VS",
@@ -1320,7 +1320,7 @@
       },
       "streetAddress": "Brig-Glis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:35:39.938Z",
+      "validThrough": "2027-01-18T09:39:16.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1354,7 +1354,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4669909-sport-leader-verkaufsberater-mwd-fitness-outdoor-80-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:39.279Z",
+      "crawledAt": "2026-12-04T09:39:15.868Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -1399,7 +1399,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:35:39.279Z",
+      "validThrough": "2027-01-27T09:39:15.868Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1433,7 +1433,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4670115-befristet-sport-leader-verkaufsberater-mwd-werkstatt-velo-ski-80-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:38.606Z",
+      "crawledAt": "2026-12-04T09:39:15.162Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -1483,7 +1483,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:35:38.606Z",
+      "validThrough": "2027-01-27T09:39:15.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1517,7 +1517,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4674097-team-leader-abteilungsleiter-mwd-100-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:37.861Z",
+      "crawledAt": "2026-12-04T09:39:14.416Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1565,7 +1565,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:35:37.861Z",
+      "validThrough": "2027-01-31T09:39:14.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1599,7 +1599,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577101-conseiller-ere-sportif-avec-cfc-glisse-etehiver-hf-cdi-100-bussigny-1030-bussigny",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:37.197Z",
+      "crawledAt": "2026-12-04T09:39:13.758Z",
       "addressLocality": "Bussigny",
       "postalCode": "1030",
       "addressRegion": "VD",
@@ -1647,7 +1647,7 @@
       },
       "streetAddress": "Bussigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:35:37.197Z",
+      "validThrough": "2027-01-03T09:39:13.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1681,7 +1681,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4689623-team-leader-abteilungsleiter-mwd-100-fitness-running-6020-emmen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:36.473Z",
+      "crawledAt": "2026-12-04T09:39:13.019Z",
       "addressLocality": "Emmen",
       "postalCode": "6032",
       "addressRegion": "LU",
@@ -1730,7 +1730,7 @@
       },
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:35:36.473Z",
+      "validThrough": "2027-02-10T09:39:13.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1764,7 +1764,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4689679-velo-und-werkstattmechanikerin-mwd-100-6340-baar",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:35.749Z",
+      "crawledAt": "2026-12-04T09:39:12.330Z",
       "addressLocality": "Baar",
       "postalCode": "6340",
       "addressRegion": "ZG",
@@ -1814,7 +1814,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:35:35.749Z",
+      "validThrough": "2027-02-10T09:39:12.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1848,7 +1848,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4690595-sport-leader-verkaufsberater-mwd-befristet-20-st-gallen-9015-st-gallen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:35.089Z",
+      "crawledAt": "2026-12-04T09:39:11.631Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "addressRegion": "SG",
@@ -1898,7 +1898,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:35:35.089Z",
+      "validThrough": "2027-02-10T09:39:11.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1932,7 +1932,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4690653-sport-leader-verkaufsberater-mwd-befristet-40-60-st-gallen-9015-st-gallen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:34.338Z",
+      "crawledAt": "2026-12-04T09:39:10.927Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "addressRegion": "SG",
@@ -1989,7 +1989,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:35:34.338Z",
+      "validThrough": "2027-02-10T09:39:10.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2023,7 +2023,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4692367-hr-specialist-personaladministration-mwd-100-befristet-bis-august-2027-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:33.557Z",
+      "crawledAt": "2026-12-04T09:39:10.158Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2071,7 +2071,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:35:33.557Z",
+      "validThrough": "2027-02-11T09:39:10.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2105,7 +2105,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4692843-velo-und-werkstattmechanikerin-mwd-60-unbefristet-hinwil-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:32.897Z",
+      "crawledAt": "2026-12-04T09:39:09.516Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -2155,7 +2155,7 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:35:32.897Z",
+      "validThrough": "2027-02-11T09:39:09.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2189,7 +2189,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4694733-sport-leader-verkaufsberater-mwd-80-hiking-und-camping-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:32.124Z",
+      "crawledAt": "2026-12-04T09:39:08.779Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2241,7 +2241,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:35:32.124Z",
+      "validThrough": "2027-02-14T09:39:08.779Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2275,7 +2275,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4701239-conseiller-ere-randonneeski-hf-cdd-20-a-50-granges-paccot-1763-granges-paccot",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:31.409Z",
+      "crawledAt": "2026-12-04T09:39:07.796Z",
       "addressLocality": "Granges-Paccot",
       "postalCode": "1763",
       "addressRegion": "FR",
@@ -2329,7 +2329,7 @@
       },
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:35:31.409Z",
+      "validThrough": "2027-02-17T09:39:07.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2363,7 +2363,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704157-sport-leader-sportberater-mwd-teamsport-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:30.678Z",
+      "crawledAt": "2026-12-04T09:39:07.145Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2414,7 +2414,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:35:30.678Z",
+      "validThrough": "2027-02-21T09:39:07.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2448,7 +2448,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704201-sport-leader-verkaufsberater-mwd-winter-wassersport-80-100-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:29.939Z",
+      "crawledAt": "2026-12-04T09:39:06.236Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2498,7 +2498,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:35:29.939Z",
+      "validThrough": "2027-02-21T09:39:06.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2532,7 +2532,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704219-sports-leader-verkaufsberater-mwd-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:29.124Z",
+      "crawledAt": "2026-12-04T09:39:05.444Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2581,7 +2581,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:35:29.124Z",
+      "validThrough": "2027-02-21T09:39:05.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2615,7 +2615,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704235-sports-leader-verkaufsberater-mwd-fitnessrunning-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:28.395Z",
+      "crawledAt": "2026-12-04T09:39:04.607Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2664,7 +2664,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:35:28.395Z",
+      "validThrough": "2027-02-21T09:39:04.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2698,7 +2698,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704403-sport-leader-verkaufsberater-bike-mwd-50-decathlon-basel-am-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:27.623Z",
+      "crawledAt": "2026-12-04T09:39:03.870Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2747,7 +2747,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:35:27.623Z",
+      "validThrough": "2027-02-21T09:39:03.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2781,7 +2781,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4707053-befristet-sport-leader-verkaufsberater-mwd-40-8001-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:26.874Z",
+      "crawledAt": "2026-12-04T09:39:03.108Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -2831,7 +2831,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:35:26.874Z",
+      "validThrough": "2027-02-22T09:39:03.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2865,7 +2865,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4712804-conseiller-ere-services-et-experiences-client-kundenservice-und-kundenerlebnis-2504-biel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:25.437Z",
+      "crawledAt": "2026-12-04T09:39:01.548Z",
       "addressLocality": "Biel",
       "postalCode": "2504",
       "addressRegion": "BE",
@@ -2910,7 +2910,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T21:35:25.437Z",
+      "validThrough": "2027-02-26T09:39:01.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2944,7 +2944,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713443-verkaufsberater-mwd-befristet-60-80-marz-bis-august-basel-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:24.787Z",
+      "crawledAt": "2026-12-04T09:39:00.846Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2995,7 +2995,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:35:24.787Z",
+      "validThrough": "2027-02-28T09:39:00.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3029,7 +3029,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713479-sport-leader-mwd-80-decathlon-basel-winter-wassersport-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:24.136Z",
+      "crawledAt": "2026-12-04T09:39:00.112Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -3074,7 +3074,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:35:24.136Z",
+      "validThrough": "2027-02-28T09:39:00.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3108,7 +3108,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4714825-verkaufsberater-in-50-fahrrad-teamsport-fitness-running-8207-schaffhausen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:23.384Z",
+      "crawledAt": "2026-12-04T09:38:59.398Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressRegion": "SH",
@@ -3156,7 +3156,7 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:35:23.384Z",
+      "validThrough": "2027-02-28T09:38:59.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3190,7 +3190,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4715467-conseiller-ere-sportif-cycle-workshop-hf-cdi-80-lausanne-bel-air-1003-lausanne",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:22.749Z",
+      "crawledAt": "2026-12-04T09:38:58.723Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "addressRegion": "VD",
@@ -3235,7 +3235,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:35:22.749Z",
+      "validThrough": "2027-03-01T09:38:58.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3269,7 +3269,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4715983-conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-1442-montagny-pres-yverdon",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:22.420Z",
+      "crawledAt": "2026-12-04T09:38:57.914Z",
       "addressLocality": "Montagny-près-Yverdon",
       "postalCode": "1442",
       "addressRegion": "VD",
@@ -3317,7 +3317,7 @@
       },
       "streetAddress": "Montagny-près-Yverdon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:35:22.420Z",
+      "validThrough": "2027-03-01T09:38:57.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3351,7 +3351,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4717035-conseiller-ere-cycle-atelier-location-hf-contrat-horaire-40-martigny-1920-martigny",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:35:21.735Z",
+      "crawledAt": "2026-12-04T09:38:57.244Z",
       "addressLocality": "Martigny",
       "postalCode": "1920",
       "addressRegion": "VS",
@@ -3399,16 +3399,16 @@
       },
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:35:21.735Z",
+      "validThrough": "2027-03-01T09:38:57.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "decathlon-29f7f9e727b6",
       "slug": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2",
       "slugByLocale": {
-        "de": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch",
         "it": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2",
         "en": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2",
+        "de": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch",
         "fr": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2"
       },
       "company": "Decathlon",
@@ -3416,16 +3416,16 @@
       "companyDomain": "decathlon.ch",
       "title": "Team Leader / Abteilungsleiter (m/w/d) - 100%",
       "titleByLocale": {
-        "de": "Team Leader / Abteilungsleiter (m/w/d) - 100%",
         "it": "Team Leader / Responsabile di reparto (m/f/d) - 100%",
         "en": "Team Leader / Head of Department (m/f/d) - 100%",
+        "de": "Team Leader / Abteilungsleiter (m/w/d) - 100%",
         "fr": "Chef d'équipe / Chef de département (h/f/d) - 100%"
       },
       "description": "Mission Suchst du einen Job, bei dem du nicht dein halbes Leben hinter einem Schreibtisch verbringst? Träumst du davon, täglich ein Team zu begleiten und gemeinsam Ziele zu erreichen? Hast du Lust, Chef deines eigenen kleinen Unternehmens zu sein, ohne das Risiko eines Einzelunternehmers zu tragen? Dann ist die Position als Team Leader in Suhr, AG genau dein Ding. Warum?\n• Startdatum: ab sofort oder nach Vereinbarung\n• Standort: Suhr, AG\n• Arbeitspensum: 100% 1. Du verbringst 80% deiner Zeit im Store auf der Fläche Deine Abteilung ist dein Terrain. Ob du Zeit mit deinem Team verbringst, sicherstellst, dass die Merchandising-Standards sitzen oder direkt unsere Kunden begeisterst. Du bleibst nicht auf der Ersatzbank. Strategie ist wichtig, aber wir suchen eine Macher-Persönlichkeit für die Verkaufsfläche. 2. Dein Erfolg ist der Erfolg deines Teams Dein Job ist es nicht, alles zu kontrollieren, sondern alles zu ermöglichen. Ein Teammitglied brennt für seine Sportart und hat eine innovative Idee für die Abteilung im Store? Lass ihn machen! Erfolg oder Fehler? Egal. Hauptsache, ihr lernt gemeinsam und wächst daran. 3. Du hältst das Steuer in der Hand Bei uns führst du deine Abteilung wie dein eigenes Start-up. Von der präzisen Bestandsplanung über die fundierte KPI-Analyse bis hin zum Recruiting deiner Talente und der kommerziellen Strategie. Du hast das Steuer fest in der Hand. In Schaffhausen gestaltest du dein Business eigenverantwortlich und setzt alles daran, deine Ziele nicht nur zu erreichen, sondern zu übertreffen. Was ein Team Leader bei uns macht: Deine Mission ist simpel: Der Erfolg deiner Abteilung – menschlich wie wirtschaftlich.\n• Store Life: Du koordinierst den Warenfluss, packst mit an und bist als „Captain“ regelmässig Ansprechpartner für die gesamte Filiale.\n• People Management: Du führst monatliche Coaching-Gespräche (INDI), erstellst Einsatzpläne und suchst dir die besten Talente für dein Team.\n• Strategie: Du analysierst deine Kennzahlen und planst das nächste grosse Ding. Welche Sportarten pushen wir nächste Saison? Wie entwickeln wir die Skills deines Teams weiter?\n• Business Ownership: P&L und KPI-Analysen sind für dich keine graue Theorie, sondern deine täglichen Werkzeuge. Du steuerst deine Abteilung wie dein eigenes Unternehmen und triffst mutige Entscheidungen für mehr Rentabilität. Was wir dir bieten: Verantwortung ab Tag 1 – wir und dein Team vertrauet dir blind. Karriere ohne Grenzen – vom Team Leader zum Filialleiter, Ecosystem-Leader. Hier sind dir und deinem Ehrgeiz keine Grenzen gesetzt. 30 Tage Ferien – damit du genug Zeit für deine eigenen sportlichen Abenteuer hast. Erfolgsbeteiligung & Aktien – Du hast die exklusive Möglichkeit, bis zu 25% deines Bruttogehalts in Firmenaktien zu investieren und so direkt an unserem Wachstum teilzuhaben. Sport- & Mobilitätsbonus – wir bringen dich in Bewegung. Team Bonus - Gemeinsam mit deinem Team hast du die Chance auf einen monatlichen Bonus von bis zu 10% deines Bruttogehalts. Startschuss ins Familienglück – Weil die ersten Momente unbezahlbar sind, unterstützen wir dich mit 16 Wochen Mutterschaftsurlaub bei deinem grössten Abenteuer abseits der Verkaufsfläche. Profil Ist dieser Job wirklich etwas für dich? Wir sind ehrlich - der perfekte Job ohne Ecken und Kanten existiert nicht. Unsere Teams sagen dir, was du wirklich brauchst: #1: Menschenliebe - Wenn du nicht gerne mit Menschen kommunizierst, ist das hier nichts für dich. Du musst dein Team lieben und fördern wollen. #2: Mut zum Risiko - Wir wollen Proaktivität. Du darfst Fehler machen, aber du musst dich trauen, ins kalte Wasser zu springen. #3: Sport-DNA - Du verkaufst nicht nur Produkte, du verkaufst Leidenschaft. #4: Siegermentalität - Wir lieben den Wettbewerb und wirtschaftliche Performance. Du solltest Ziele nicht nur erreichen, sondern jagen wollen. #5: Sprach-Match - Deutsch und Englisch sind für dich kein Hindernis, sondern dein Heimspiel. Du beherrschst beide Sprachen sicher (Deutsch C1, Englisch B2), um unser internationales Team und unsere Sportler:innen täglich zu begeistern. #6: Retail-Fundament - Du hast das Handwerk von der Pike auf gelernt. Mit deiner Ausbildung im Detailhandel (oder eine vergleichbare Qualifikation) kennst du die Regeln auf dem Spielfeld und bringst das nötige Rüstzeug mit, um auf der Verkaufsfläche den entscheidenden Unterschied zu machen. #7: Samstags-Spirit - Samstage sind unsere Finalspiele. Während andere entspannen, läufst du zur Höchstform auf. Denn am Wochenende schlägt das Herz des Sports am lautesten und wir sind als Team für unsere Community da. Dein Weg zu uns : Keine Lust auf komplizierte Anschreiben? Zeig uns dein Potenzial! Nach deiner Bewerbung erhältst du ein Online-Assessment. Bitte überprüfe sicherheitshalber auch deinen Spam-Ordner. Der Fragebogen dient dazu, uns ein Bild von deiner Arbeitsweise zu machen. Es gibt dabei kein Richtig oder Falsch. Bitte fülle ihn aus, um den Prozess fortzusetzen\n• Digitaler Start: Sobald dein Profil unser Interesse geweckt hat, meldet sich Jana (Talent Acquisition), um mit dir per Video-Call über dich und deinen beruflichen Werdegang zu sprechen.\n• Persönliches Kennenlernen: Danach geht es direkt an die Front! Du triffst unseren Hiring Manager vor Ort im Store.\n• Strategie-Check: Nach dem „Go“ des Hiring Managers folgt ein Austausch mit unserem Ecosystem Leader, der dir den regionalen Kontext von Decathlon näherbringt.\n• Ziellinie: Du hast es fast geschafft! Das Abschlussgespräch mit unserer HR Business Partnerin besiegelt deinen Start bei uns. Bist du bereit, nicht nur zu verwalten, sondern zu inspirieren? Dann starte jetzt dein Abenteuer bei Decathlon!",
       "descriptionByLocale": {
-        "de": "Mission Suchst du einen Job, bei dem du nicht dein halbes Leben hinter einem Schreibtisch verbringst? Träumst du davon, täglich ein Team zu begleiten und gemeinsam Ziele zu erreichen? Hast du Lust, Chef deines eigenen kleinen Unternehmens zu sein, ohne das Risiko eines Einzelunternehmers zu tragen? Dann ist die Position als Team Leader in Suhr, AG genau dein Ding. Warum?\n• Startdatum: ab sofort oder nach Vereinbarung\n• Standort: Suhr, AG\n• Arbeitspensum: 100% 1. Du verbringst 80% deiner Zeit im Store auf der Fläche Deine Abteilung ist dein Terrain. Ob du Zeit mit deinem Team verbringst, sicherstellst, dass die Merchandising-Standards sitzen oder direkt unsere Kunden begeisterst. Du bleibst nicht auf der Ersatzbank. Strategie ist wichtig, aber wir suchen eine Macher-Persönlichkeit für die Verkaufsfläche. 2. Dein Erfolg ist der Erfolg deines Teams Dein Job ist es nicht, alles zu kontrollieren, sondern alles zu ermöglichen. Ein Teammitglied brennt für seine Sportart und hat eine innovative Idee für die Abteilung im Store? Lass ihn machen! Erfolg oder Fehler? Egal. Hauptsache, ihr lernt gemeinsam und wächst daran. 3. Du hältst das Steuer in der Hand Bei uns führst du deine Abteilung wie dein eigenes Start-up. Von der präzisen Bestandsplanung über die fundierte KPI-Analyse bis hin zum Recruiting deiner Talente und der kommerziellen Strategie. Du hast das Steuer fest in der Hand. In Schaffhausen gestaltest du dein Business eigenverantwortlich und setzt alles daran, deine Ziele nicht nur zu erreichen, sondern zu übertreffen. Was ein Team Leader bei uns macht: Deine Mission ist simpel: Der Erfolg deiner Abteilung – menschlich wie wirtschaftlich.\n• Store Life: Du koordinierst den Warenfluss, packst mit an und bist als „Captain“ regelmässig Ansprechpartner für die gesamte Filiale.\n• People Management: Du führst monatliche Coaching-Gespräche (INDI), erstellst Einsatzpläne und suchst dir die besten Talente für dein Team.\n• Strategie: Du analysierst deine Kennzahlen und planst das nächste grosse Ding. Welche Sportarten pushen wir nächste Saison? Wie entwickeln wir die Skills deines Teams weiter?\n• Business Ownership: P&L und KPI-Analysen sind für dich keine graue Theorie, sondern deine täglichen Werkzeuge. Du steuerst deine Abteilung wie dein eigenes Unternehmen und triffst mutige Entscheidungen für mehr Rentabilität. Was wir dir bieten: Verantwortung ab Tag 1 – wir und dein Team vertrauet dir blind. Karriere ohne Grenzen – vom Team Leader zum Filialleiter, Ecosystem-Leader. Hier sind dir und deinem Ehrgeiz keine Grenzen gesetzt. 30 Tage Ferien – damit du genug Zeit für deine eigenen sportlichen Abenteuer hast. Erfolgsbeteiligung & Aktien – Du hast die exklusive Möglichkeit, bis zu 25% deines Bruttogehalts in Firmenaktien zu investieren und so direkt an unserem Wachstum teilzuhaben. Sport- & Mobilitätsbonus – wir bringen dich in Bewegung. Team Bonus - Gemeinsam mit deinem Team hast du die Chance auf einen monatlichen Bonus von bis zu 10% deines Bruttogehalts. Startschuss ins Familienglück – Weil die ersten Momente unbezahlbar sind, unterstützen wir dich mit 16 Wochen Mutterschaftsurlaub bei deinem grössten Abenteuer abseits der Verkaufsfläche. Profil Ist dieser Job wirklich etwas für dich? Wir sind ehrlich - der perfekte Job ohne Ecken und Kanten existiert nicht. Unsere Teams sagen dir, was du wirklich brauchst: #1: Menschenliebe - Wenn du nicht gerne mit Menschen kommunizierst, ist das hier nichts für dich. Du musst dein Team lieben und fördern wollen. #2: Mut zum Risiko - Wir wollen Proaktivität. Du darfst Fehler machen, aber du musst dich trauen, ins kalte Wasser zu springen. #3: Sport-DNA - Du verkaufst nicht nur Produkte, du verkaufst Leidenschaft. #4: Siegermentalität - Wir lieben den Wettbewerb und wirtschaftliche Performance. Du solltest Ziele nicht nur erreichen, sondern jagen wollen. #5: Sprach-Match - Deutsch und Englisch sind für dich kein Hindernis, sondern dein Heimspiel. Du beherrschst beide Sprachen sicher (Deutsch C1, Englisch B2), um unser internationales Team und unsere Sportler:innen täglich zu begeistern. #6: Retail-Fundament - Du hast das Handwerk von der Pike auf gelernt. Mit deiner Ausbildung im Detailhandel (oder eine vergleichbare Qualifikation) kennst du die Regeln auf dem Spielfeld und bringst das nötige Rüstzeug mit, um auf der Verkaufsfläche den entscheidenden Unterschied zu machen. #7: Samstags-Spirit - Samstage sind unsere Finalspiele. Während andere entspannen, läufst du zur Höchstform auf. Denn am Wochenende schlägt das Herz des Sports am lautesten und wir sind als Team für unsere Community da. Dein Weg zu uns : Keine Lust auf komplizierte Anschreiben? Zeig uns dein Potenzial! Nach deiner Bewerbung erhältst du ein Online-Assessment. Bitte überprüfe sicherheitshalber auch deinen Spam-Ordner. Der Fragebogen dient dazu, uns ein Bild von deiner Arbeitsweise zu machen. Es gibt dabei kein Richtig oder Falsch. Bitte fülle ihn aus, um den Prozess fortzusetzen\n• Digitaler Start: Sobald dein Profil unser Interesse geweckt hat, meldet sich Jana (Talent Acquisition), um mit dir per Video-Call über dich und deinen beruflichen Werdegang zu sprechen.\n• Persönliches Kennenlernen: Danach geht es direkt an die Front! Du triffst unseren Hiring Manager vor Ort im Store.\n• Strategie-Check: Nach dem „Go“ des Hiring Managers folgt ein Austausch mit unserem Ecosystem Leader, der dir den regionalen Kontext von Decathlon näherbringt.\n• Ziellinie: Du hast es fast geschafft! Das Abschlussgespräch mit unserer HR Business Partnerin besiegelt deinen Start bei uns. Bist du bereit, nicht nur zu verwalten, sondern zu inspirieren? Dann starte jetzt dein Abenteuer bei Decathlon!",
         "it": "Mission Suchst du einen Job, bei dem du nicht dein halbes Leben hinter einem Schreibtisch verbringst? Träumst du davon, täglich ein Team zu begleiten und gemeinsam Ziele zu erreichen? Hast du Lust, Chef deines eigenen kleinen Unternehmens zu sein, ohne das Risiko eines Einzelunternehmers zu tragen? Dann ist die Position als Team Leader in Suhr, AG genau dein Ding. Warum?\n• Startdatum: ab sofort oder nach Vereinbarung\n• Standort: Suhr, AG\n• Arbeitspensum: 100% 1. Du verbringst 80% deiner Zeit im Store auf der Fläche Deine Abteilung ist dein Terrain. Ob du Zeit mit deinem Team verbringst, sicherstellst, dass die Merchandising-Standards sitzen oder direkt unsere Kunden begeisterst. Du bleibst nicht auf der Ersatzbank. Strategie ist wichtig, aber wir suchen eine Macher-Persönlichkeit für die Verkaufsfläche. 2. Dein Erfolg ist der Erfolg deines Teams Dein Job ist es nicht, alles zu kontrollieren, sondern alles zu ermöglichen. Ein Teammitglied brennt für seine Sportart und hat eine innovative Idee für die Abteilung im Store? Lass ihn machen! Erfolg oder Fehler? Egal. Hauptsache, ihr lernt gemeinsam und wächst daran. 3. Du hältst das Steuer in der Hand Bei uns führst du deine Abteilung wie dein eigenes Start-up. Von der präzisen Bestandsplanung über die fundierte KPI-Analyse bis hin zum Recruiting deiner Talente und der kommerziellen Strategie. Du hast das Steuer fest in der Hand. In Schaffhausen gestaltest du dein Business eigenverantwortlich und setzt alles daran, deine Ziele nicht nur zu erreichen, sondern zu übertreffen. Was ein Team Leader bei uns macht: Deine Mission ist simpel: Der Erfolg deiner Abteilung – menschlich wie wirtschaftlich.\n• Store Life: Du koordinierst den Warenfluss, packst mit an und bist als „Captain“ regelmässig Ansprechpartner für die gesamte Filiale.\n• People Management: Du führst monatliche Coaching-Gespräche (INDI), erstellst Einsatzpläne und suchst dir die besten Talente für dein Team.\n• Strategie: Du analysierst deine Kennzahlen und planst das nächste grosse Ding. Welche Sportarten pushen wir nächste Saison? Wie entwickeln wir die Skills deines Teams weiter?\n• Business Ownership: P&L und KPI-Analysen sind für dich keine graue Theorie, sondern deine täglichen Werkzeuge. Du steuerst deine Abteilung wie dein eigenes Unternehmen und triffst mutige Entscheidungen für mehr Rentabilität. Was wir dir bieten: Verantwortung ab Tag 1 – wir und dein Team vertrauet dir blind. Karriere ohne Grenzen – vom Team Leader zum Filialleiter, Ecosystem-Leader. Hier sind dir und deinem Ehrgeiz keine Grenzen gesetzt. 30 Tage Ferien – damit du genug Zeit für deine eigenen sportlichen Abenteuer hast. Erfolgsbeteiligung & Aktien – Du hast die exklusive Möglichkeit, bis zu 25% deines Bruttogehalts in Firmenaktien zu investieren und so direkt an unserem Wachstum teilzuhaben. Sport- & Mobilitätsbonus – wir bringen dich in Bewegung. Team Bonus - Gemeinsam mit deinem Team hast du die Chance auf einen monatlichen Bonus von bis zu 10% deines Bruttogehalts. Startschuss ins Familienglück – Weil die ersten Momente unbezahlbar sind, unterstützen wir dich mit 16 Wochen Mutterschaftsurlaub bei deinem grössten Abenteuer abseits der Verkaufsfläche. Profil Ist dieser Job wirklich etwas für dich? Wir sind ehrlich - der perfekte Job ohne Ecken und Kanten existiert nicht. Unsere Teams sagen dir, was du wirklich brauchst: #1: Menschenliebe - Wenn du nicht gerne mit Menschen kommunizierst, ist das hier nichts für dich. Du musst dein Team lieben und fördern wollen. #2: Mut zum Risiko - Wir wollen Proaktivität. Du darfst Fehler machen, aber du musst dich trauen, ins kalte Wasser zu springen. #3: Sport-DNA - Du verkaufst nicht nur Produkte, du verkaufst Leidenschaft. #4: Siegermentalität - Wir lieben den Wettbewerb und wirtschaftliche Performance. Du solltest Ziele nicht nur erreichen, sondern jagen wollen. #5: Sprach-Match - Deutsch und Englisch sind für dich kein Hindernis, sondern dein Heimspiel. Du beherrschst beide Sprachen sicher (Deutsch C1, Englisch B2), um unser internationales Team und unsere Sportler:innen täglich zu begeistern. #6: Retail-Fundament - Du hast das Handwerk von der Pike auf gelernt. Mit deiner Ausbildung im Detailhandel (oder eine vergleichbare Qualifikation) kennst du die Regeln auf dem Spielfeld und bringst das nötige Rüstzeug mit, um auf der Verkaufsfläche den entscheidenden Unterschied zu machen. #7: Samstags-Spirit - Samstage sind unsere Finalspiele. Während andere entspannen, läufst du zur Höchstform auf. Denn am Wochenende schlägt das Herz des Sports am lautesten und wir sind als Team für unsere Community da. Dein Weg zu uns : Keine Lust auf komplizierte Anschreiben? Zeig uns dein Potenzial! Nach deiner Bewerbung erhältst du ein Online-Assessment. Bitte überprüfe sicherheitshalber auch deinen Spam-Ordner. Der Fragebogen dient dazu, uns ein Bild von deiner Arbeitsweise zu machen. Es gibt dabei kein Richtig oder Falsch. Bitte fülle ihn aus, um den Prozess fortzusetzen\n• Digitaler Start: Sobald dein Profil unser Interesse geweckt hat, meldet sich Jana (Talent Acquisition), um mit dir per Video-Call über dich und deinen beruflichen Werdegang zu sprechen.\n• Persönliches Kennenlernen: Danach geht es direkt an die Front! Du triffst unseren Hiring Manager vor Ort im Store.\n• Strategie-Check: Nach dem „Go“ des Hiring Managers folgt ein Austausch mit unserem Ecosystem Leader, der dir den regionalen Kontext von Decathlon näherbringt.\n• Ziellinie: Du hast es fast geschafft! Das Abschlussgespräch mit unserer HR Business Partnerin besiegelt deinen Start bei uns. Bist du bereit, nicht nur zu verwalten, sondern zu inspirieren? Dann starte jetzt dein Abenteuer bei Decathlon!",
         "en": "Mission Suchst du einen Job, bei dem du nicht dein halbes Leben hinter einem Schreibtisch verbringst? Träumst du davon, täglich ein Team zu begleiten und gemeinsam Ziele zu erreichen? Hast du Lust, Chef deines eigenen kleinen Unternehmens zu sein, ohne das Risiko eines Einzelunternehmers zu tragen? Dann ist die Position als Team Leader in Suhr, AG genau dein Ding. Warum?\n• Startdatum: ab sofort oder nach Vereinbarung\n• Standort: Suhr, AG\n• Arbeitspensum: 100% 1. Du verbringst 80% deiner Zeit im Store auf der Fläche Deine Abteilung ist dein Terrain. Ob du Zeit mit deinem Team verbringst, sicherstellst, dass die Merchandising-Standards sitzen oder direkt unsere Kunden begeisterst. Du bleibst nicht auf der Ersatzbank. Strategie ist wichtig, aber wir suchen eine Macher-Persönlichkeit für die Verkaufsfläche. 2. Dein Erfolg ist der Erfolg deines Teams Dein Job ist es nicht, alles zu kontrollieren, sondern alles zu ermöglichen. Ein Teammitglied brennt für seine Sportart und hat eine innovative Idee für die Abteilung im Store? Lass ihn machen! Erfolg oder Fehler? Egal. Hauptsache, ihr lernt gemeinsam und wächst daran. 3. Du hältst das Steuer in der Hand Bei uns führst du deine Abteilung wie dein eigenes Start-up. Von der präzisen Bestandsplanung über die fundierte KPI-Analyse bis hin zum Recruiting deiner Talente und der kommerziellen Strategie. Du hast das Steuer fest in der Hand. In Schaffhausen gestaltest du dein Business eigenverantwortlich und setzt alles daran, deine Ziele nicht nur zu erreichen, sondern zu übertreffen. Was ein Team Leader bei uns macht: Deine Mission ist simpel: Der Erfolg deiner Abteilung – menschlich wie wirtschaftlich.\n• Store Life: Du koordinierst den Warenfluss, packst mit an und bist als „Captain“ regelmässig Ansprechpartner für die gesamte Filiale.\n• People Management: Du führst monatliche Coaching-Gespräche (INDI), erstellst Einsatzpläne und suchst dir die besten Talente für dein Team.\n• Strategie: Du analysierst deine Kennzahlen und planst das nächste grosse Ding. Welche Sportarten pushen wir nächste Saison? Wie entwickeln wir die Skills deines Teams weiter?\n• Business Ownership: P&L und KPI-Analysen sind für dich keine graue Theorie, sondern deine täglichen Werkzeuge. Du steuerst deine Abteilung wie dein eigenes Unternehmen und triffst mutige Entscheidungen für mehr Rentabilität. Was wir dir bieten: Verantwortung ab Tag 1 – wir und dein Team vertrauet dir blind. Karriere ohne Grenzen – vom Team Leader zum Filialleiter, Ecosystem-Leader. Hier sind dir und deinem Ehrgeiz keine Grenzen gesetzt. 30 Tage Ferien – damit du genug Zeit für deine eigenen sportlichen Abenteuer hast. Erfolgsbeteiligung & Aktien – Du hast die exklusive Möglichkeit, bis zu 25% deines Bruttogehalts in Firmenaktien zu investieren und so direkt an unserem Wachstum teilzuhaben. Sport- & Mobilitätsbonus – wir bringen dich in Bewegung. Team Bonus - Gemeinsam mit deinem Team hast du die Chance auf einen monatlichen Bonus von bis zu 10% deines Bruttogehalts. Startschuss ins Familienglück – Weil die ersten Momente unbezahlbar sind, unterstützen wir dich mit 16 Wochen Mutterschaftsurlaub bei deinem grössten Abenteuer abseits der Verkaufsfläche. Profil Ist dieser Job wirklich etwas für dich? Wir sind ehrlich - der perfekte Job ohne Ecken und Kanten existiert nicht. Unsere Teams sagen dir, was du wirklich brauchst: #1: Menschenliebe - Wenn du nicht gerne mit Menschen kommunizierst, ist das hier nichts für dich. Du musst dein Team lieben und fördern wollen. #2: Mut zum Risiko - Wir wollen Proaktivität. Du darfst Fehler machen, aber du musst dich trauen, ins kalte Wasser zu springen. #3: Sport-DNA - Du verkaufst nicht nur Produkte, du verkaufst Leidenschaft. #4: Siegermentalität - Wir lieben den Wettbewerb und wirtschaftliche Performance. Du solltest Ziele nicht nur erreichen, sondern jagen wollen. #5: Sprach-Match - Deutsch und Englisch sind für dich kein Hindernis, sondern dein Heimspiel. Du beherrschst beide Sprachen sicher (Deutsch C1, Englisch B2), um unser internationales Team und unsere Sportler:innen täglich zu begeistern. #6: Retail-Fundament - Du hast das Handwerk von der Pike auf gelernt. Mit deiner Ausbildung im Detailhandel (oder eine vergleichbare Qualifikation) kennst du die Regeln auf dem Spielfeld und bringst das nötige Rüstzeug mit, um auf der Verkaufsfläche den entscheidenden Unterschied zu machen. #7: Samstags-Spirit - Samstage sind unsere Finalspiele. Während andere entspannen, läufst du zur Höchstform auf. Denn am Wochenende schlägt das Herz des Sports am lautesten und wir sind als Team für unsere Community da. Dein Weg zu uns : Keine Lust auf komplizierte Anschreiben? Zeig uns dein Potenzial! Nach deiner Bewerbung erhältst du ein Online-Assessment. Bitte überprüfe sicherheitshalber auch deinen Spam-Ordner. Der Fragebogen dient dazu, uns ein Bild von deiner Arbeitsweise zu machen. Es gibt dabei kein Richtig oder Falsch. Bitte fülle ihn aus, um den Prozess fortzusetzen\n• Digitaler Start: Sobald dein Profil unser Interesse geweckt hat, meldet sich Jana (Talent Acquisition), um mit dir per Video-Call über dich und deinen beruflichen Werdegang zu sprechen.\n• Persönliches Kennenlernen: Danach geht es direkt an die Front! Du triffst unseren Hiring Manager vor Ort im Store.\n• Strategie-Check: Nach dem „Go“ des Hiring Managers folgt ein Austausch mit unserem Ecosystem Leader, der dir den regionalen Kontext von Decathlon näherbringt.\n• Ziellinie: Du hast es fast geschafft! Das Abschlussgespräch mit unserer HR Business Partnerin besiegelt deinen Start bei uns. Bist du bereit, nicht nur zu verwalten, sondern zu inspirieren? Dann starte jetzt dein Abenteuer bei Decathlon!",
+        "de": "Mission Suchst du einen Job, bei dem du nicht dein halbes Leben hinter einem Schreibtisch verbringst? Träumst du davon, täglich ein Team zu begleiten und gemeinsam Ziele zu erreichen? Hast du Lust, Chef deines eigenen kleinen Unternehmens zu sein, ohne das Risiko eines Einzelunternehmers zu tragen? Dann ist die Position als Team Leader in Suhr, AG genau dein Ding. Warum?\n• Startdatum: ab sofort oder nach Vereinbarung\n• Standort: Suhr, AG\n• Arbeitspensum: 100% 1. Du verbringst 80% deiner Zeit im Store auf der Fläche Deine Abteilung ist dein Terrain. Ob du Zeit mit deinem Team verbringst, sicherstellst, dass die Merchandising-Standards sitzen oder direkt unsere Kunden begeisterst. Du bleibst nicht auf der Ersatzbank. Strategie ist wichtig, aber wir suchen eine Macher-Persönlichkeit für die Verkaufsfläche. 2. Dein Erfolg ist der Erfolg deines Teams Dein Job ist es nicht, alles zu kontrollieren, sondern alles zu ermöglichen. Ein Teammitglied brennt für seine Sportart und hat eine innovative Idee für die Abteilung im Store? Lass ihn machen! Erfolg oder Fehler? Egal. Hauptsache, ihr lernt gemeinsam und wächst daran. 3. Du hältst das Steuer in der Hand Bei uns führst du deine Abteilung wie dein eigenes Start-up. Von der präzisen Bestandsplanung über die fundierte KPI-Analyse bis hin zum Recruiting deiner Talente und der kommerziellen Strategie. Du hast das Steuer fest in der Hand. In Schaffhausen gestaltest du dein Business eigenverantwortlich und setzt alles daran, deine Ziele nicht nur zu erreichen, sondern zu übertreffen. Was ein Team Leader bei uns macht: Deine Mission ist simpel: Der Erfolg deiner Abteilung – menschlich wie wirtschaftlich.\n• Store Life: Du koordinierst den Warenfluss, packst mit an und bist als „Captain“ regelmässig Ansprechpartner für die gesamte Filiale.\n• People Management: Du führst monatliche Coaching-Gespräche (INDI), erstellst Einsatzpläne und suchst dir die besten Talente für dein Team.\n• Strategie: Du analysierst deine Kennzahlen und planst das nächste grosse Ding. Welche Sportarten pushen wir nächste Saison? Wie entwickeln wir die Skills deines Teams weiter?\n• Business Ownership: P&L und KPI-Analysen sind für dich keine graue Theorie, sondern deine täglichen Werkzeuge. Du steuerst deine Abteilung wie dein eigenes Unternehmen und triffst mutige Entscheidungen für mehr Rentabilität. Was wir dir bieten: Verantwortung ab Tag 1 – wir und dein Team vertrauet dir blind. Karriere ohne Grenzen – vom Team Leader zum Filialleiter, Ecosystem-Leader. Hier sind dir und deinem Ehrgeiz keine Grenzen gesetzt. 30 Tage Ferien – damit du genug Zeit für deine eigenen sportlichen Abenteuer hast. Erfolgsbeteiligung & Aktien – Du hast die exklusive Möglichkeit, bis zu 25% deines Bruttogehalts in Firmenaktien zu investieren und so direkt an unserem Wachstum teilzuhaben. Sport- & Mobilitätsbonus – wir bringen dich in Bewegung. Team Bonus - Gemeinsam mit deinem Team hast du die Chance auf einen monatlichen Bonus von bis zu 10% deines Bruttogehalts. Startschuss ins Familienglück – Weil die ersten Momente unbezahlbar sind, unterstützen wir dich mit 16 Wochen Mutterschaftsurlaub bei deinem grössten Abenteuer abseits der Verkaufsfläche. Profil Ist dieser Job wirklich etwas für dich? Wir sind ehrlich - der perfekte Job ohne Ecken und Kanten existiert nicht. Unsere Teams sagen dir, was du wirklich brauchst: #1: Menschenliebe - Wenn du nicht gerne mit Menschen kommunizierst, ist das hier nichts für dich. Du musst dein Team lieben und fördern wollen. #2: Mut zum Risiko - Wir wollen Proaktivität. Du darfst Fehler machen, aber du musst dich trauen, ins kalte Wasser zu springen. #3: Sport-DNA - Du verkaufst nicht nur Produkte, du verkaufst Leidenschaft. #4: Siegermentalität - Wir lieben den Wettbewerb und wirtschaftliche Performance. Du solltest Ziele nicht nur erreichen, sondern jagen wollen. #5: Sprach-Match - Deutsch und Englisch sind für dich kein Hindernis, sondern dein Heimspiel. Du beherrschst beide Sprachen sicher (Deutsch C1, Englisch B2), um unser internationales Team und unsere Sportler:innen täglich zu begeistern. #6: Retail-Fundament - Du hast das Handwerk von der Pike auf gelernt. Mit deiner Ausbildung im Detailhandel (oder eine vergleichbare Qualifikation) kennst du die Regeln auf dem Spielfeld und bringst das nötige Rüstzeug mit, um auf der Verkaufsfläche den entscheidenden Unterschied zu machen. #7: Samstags-Spirit - Samstage sind unsere Finalspiele. Während andere entspannen, läufst du zur Höchstform auf. Denn am Wochenende schlägt das Herz des Sports am lautesten und wir sind als Team für unsere Community da. Dein Weg zu uns : Keine Lust auf komplizierte Anschreiben? Zeig uns dein Potenzial! Nach deiner Bewerbung erhältst du ein Online-Assessment. Bitte überprüfe sicherheitshalber auch deinen Spam-Ordner. Der Fragebogen dient dazu, uns ein Bild von deiner Arbeitsweise zu machen. Es gibt dabei kein Richtig oder Falsch. Bitte fülle ihn aus, um den Prozess fortzusetzen\n• Digitaler Start: Sobald dein Profil unser Interesse geweckt hat, meldet sich Jana (Talent Acquisition), um mit dir per Video-Call über dich und deinen beruflichen Werdegang zu sprechen.\n• Persönliches Kennenlernen: Danach geht es direkt an die Front! Du triffst unseren Hiring Manager vor Ort im Store.\n• Strategie-Check: Nach dem „Go“ des Hiring Managers folgt ein Austausch mit unserem Ecosystem Leader, der dir den regionalen Kontext von Decathlon näherbringt.\n• Ziellinie: Du hast es fast geschafft! Das Abschlussgespräch mit unserer HR Business Partnerin besiegelt deinen Start bei uns. Bist du bereit, nicht nur zu verwalten, sondern zu inspirieren? Dann starte jetzt dein Abenteuer bei Decathlon!",
         "fr": "Mission Suchst du einen Job, bei dem du nicht dein halbes Leben hinter einem Schreibtisch verbringst? Träumst du davon, täglich ein Team zu begleiten und gemeinsam Ziele zu erreichen? Hast du Lust, Chef deines eigenen kleinen Unternehmens zu sein, ohne das Risiko eines Einzelunternehmers zu tragen? Dann ist die Position als Team Leader in Suhr, AG genau dein Ding. Warum?\n• Startdatum: ab sofort oder nach Vereinbarung\n• Standort: Suhr, AG\n• Arbeitspensum: 100% 1. Du verbringst 80% deiner Zeit im Store auf der Fläche Deine Abteilung ist dein Terrain. Ob du Zeit mit deinem Team verbringst, sicherstellst, dass die Merchandising-Standards sitzen oder direkt unsere Kunden begeisterst. Du bleibst nicht auf der Ersatzbank. Strategie ist wichtig, aber wir suchen eine Macher-Persönlichkeit für die Verkaufsfläche. 2. Dein Erfolg ist der Erfolg deines Teams Dein Job ist es nicht, alles zu kontrollieren, sondern alles zu ermöglichen. Ein Teammitglied brennt für seine Sportart und hat eine innovative Idee für die Abteilung im Store? Lass ihn machen! Erfolg oder Fehler? Egal. Hauptsache, ihr lernt gemeinsam und wächst daran. 3. Du hältst das Steuer in der Hand Bei uns führst du deine Abteilung wie dein eigenes Start-up. Von der präzisen Bestandsplanung über die fundierte KPI-Analyse bis hin zum Recruiting deiner Talente und der kommerziellen Strategie. Du hast das Steuer fest in der Hand. In Schaffhausen gestaltest du dein Business eigenverantwortlich und setzt alles daran, deine Ziele nicht nur zu erreichen, sondern zu übertreffen. Was ein Team Leader bei uns macht: Deine Mission ist simpel: Der Erfolg deiner Abteilung – menschlich wie wirtschaftlich.\n• Store Life: Du koordinierst den Warenfluss, packst mit an und bist als „Captain“ regelmässig Ansprechpartner für die gesamte Filiale.\n• People Management: Du führst monatliche Coaching-Gespräche (INDI), erstellst Einsatzpläne und suchst dir die besten Talente für dein Team.\n• Strategie: Du analysierst deine Kennzahlen und planst das nächste grosse Ding. Welche Sportarten pushen wir nächste Saison? Wie entwickeln wir die Skills deines Teams weiter?\n• Business Ownership: P&L und KPI-Analysen sind für dich keine graue Theorie, sondern deine täglichen Werkzeuge. Du steuerst deine Abteilung wie dein eigenes Unternehmen und triffst mutige Entscheidungen für mehr Rentabilität. Was wir dir bieten: Verantwortung ab Tag 1 – wir und dein Team vertrauet dir blind. Karriere ohne Grenzen – vom Team Leader zum Filialleiter, Ecosystem-Leader. Hier sind dir und deinem Ehrgeiz keine Grenzen gesetzt. 30 Tage Ferien – damit du genug Zeit für deine eigenen sportlichen Abenteuer hast. Erfolgsbeteiligung & Aktien – Du hast die exklusive Möglichkeit, bis zu 25% deines Bruttogehalts in Firmenaktien zu investieren und so direkt an unserem Wachstum teilzuhaben. Sport- & Mobilitätsbonus – wir bringen dich in Bewegung. Team Bonus - Gemeinsam mit deinem Team hast du die Chance auf einen monatlichen Bonus von bis zu 10% deines Bruttogehalts. Startschuss ins Familienglück – Weil die ersten Momente unbezahlbar sind, unterstützen wir dich mit 16 Wochen Mutterschaftsurlaub bei deinem grössten Abenteuer abseits der Verkaufsfläche. Profil Ist dieser Job wirklich etwas für dich? Wir sind ehrlich - der perfekte Job ohne Ecken und Kanten existiert nicht. Unsere Teams sagen dir, was du wirklich brauchst: #1: Menschenliebe - Wenn du nicht gerne mit Menschen kommunizierst, ist das hier nichts für dich. Du musst dein Team lieben und fördern wollen. #2: Mut zum Risiko - Wir wollen Proaktivität. Du darfst Fehler machen, aber du musst dich trauen, ins kalte Wasser zu springen. #3: Sport-DNA - Du verkaufst nicht nur Produkte, du verkaufst Leidenschaft. #4: Siegermentalität - Wir lieben den Wettbewerb und wirtschaftliche Performance. Du solltest Ziele nicht nur erreichen, sondern jagen wollen. #5: Sprach-Match - Deutsch und Englisch sind für dich kein Hindernis, sondern dein Heimspiel. Du beherrschst beide Sprachen sicher (Deutsch C1, Englisch B2), um unser internationales Team und unsere Sportler:innen täglich zu begeistern. #6: Retail-Fundament - Du hast das Handwerk von der Pike auf gelernt. Mit deiner Ausbildung im Detailhandel (oder eine vergleichbare Qualifikation) kennst du die Regeln auf dem Spielfeld und bringst das nötige Rüstzeug mit, um auf der Verkaufsfläche den entscheidenden Unterschied zu machen. #7: Samstags-Spirit - Samstage sind unsere Finalspiele. Während andere entspannen, läufst du zur Höchstform auf. Denn am Wochenende schlägt das Herz des Sports am lautesten und wir sind als Team für unsere Community da. Dein Weg zu uns : Keine Lust auf komplizierte Anschreiben? Zeig uns dein Potenzial! Nach deiner Bewerbung erhältst du ein Online-Assessment. Bitte überprüfe sicherheitshalber auch deinen Spam-Ordner. Der Fragebogen dient dazu, uns ein Bild von deiner Arbeitsweise zu machen. Es gibt dabei kein Richtig oder Falsch. Bitte fülle ihn aus, um den Prozess fortzusetzen\n• Digitaler Start: Sobald dein Profil unser Interesse geweckt hat, meldet sich Jana (Talent Acquisition), um mit dir per Video-Call über dich und deinen beruflichen Werdegang zu sprechen.\n• Persönliches Kennenlernen: Danach geht es direkt an die Front! Du triffst unseren Hiring Manager vor Ort im Store.\n• Strategie-Check: Nach dem „Go“ des Hiring Managers folgt ein Austausch mit unserem Ecosystem Leader, der dir den regionalen Kontext von Decathlon näherbringt.\n• Ziellinie: Du hast es fast geschafft! Das Abschlussgespräch mit unserer HR Business Partnerin besiegelt deinen Start bei uns. Bist du bereit, nicht nur zu verwalten, sondern zu inspirieren? Dann starte jetzt dein Abenteuer bei Decathlon!"
       },
       "location": "Suhr",
@@ -3433,7 +3433,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4720863-team-leader-abteilungsleiter-mwd-100-5034-suhr",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:21.066Z",
+      "crawledAt": "2026-12-04T09:38:56.536Z",
       "addressLocality": "Suhr",
       "postalCode": "5034",
       "addressRegion": "AG",
@@ -3450,53 +3450,51 @@
       "postingDateSource": "reported",
       "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4720863-team-leader-abteilungsleiter-mwd-100-5034-suhr",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "needsRetranslation": true,
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "firstSeenAt": "2026-11-02T21:39:00.099Z",
+      "salaryMin": 85500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 85500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Suhr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:35:21.066Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-02T21:39:00.099Z"
+      "validThrough": "2027-03-03T09:38:56.536Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "decathlon-48ee77e34a7c",
       "slug": "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-hinwil",
       "slugByLocale": {
-        "de": "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-ch",
         "it": "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-hinwil",
-        "en": "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-ch",
-        "fr": "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-ch"
+        "en": "temporary-sport-leader-sales-advisor-m-f-d-cashier-40-60-decathlon-hinwil",
+        "de": "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-ch",
+        "fr": "leader-sportif-temporaire-conseiller-en-ventes-h-f-d-caissier-40-60-decathlon-hinwil"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
       "companyDomain": "decathlon.ch",
       "title": "Befristet Sport Leader / Verkaufsberater (m/w/d) Kasse - 40%-60%",
       "titleByLocale": {
-        "de": "Befristet Sport Leader / Verkaufsberater (m/w/d) Kasse - 40%-60%",
         "it": "Leader sportivo temporaneo / consulente commerciale (m/f/d) Cashier - 40%-60 %",
         "en": "Temporary Sport Leader / Sales Advisor (m/f/d) Cashier - 40%-60 %",
+        "de": "Befristet Sport Leader / Verkaufsberater (m/w/d) Kasse - 40%-60%",
         "fr": "Leader sportif temporaire / conseiller en ventes (h/f/d) Caissier - 40%-60 %"
       },
       "description": "Mission Deine tägliche Action auf der Verkaufsfläche Du suchst keinen 08/15-Schreibtischjob, sondern willst deine Sportleidenschaft teilen? Das erwartet dich:\n• Mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du berätst Einsteiger:innen wie Profis und findest das perfekte Equipment.\n• Tatkräftig anpacken: Vom Wareneingang über die ansprechende Warenpräsentation (\"Facing\") bis hin zur blitzschnellen Vorbereitung von Click & Collect -Bestellungen.\n• Kreislaufwirtschaft leben: Du \"verkaufst\" nicht nur, sondern begeisterst auch für unsere nachhaltigen Miet- und Second-Life-Angebote. Praktische Infos:\n• Vertragsart: Befristet auf 6 Monate\n• Stellenantritt: Per sofort oder nach Vereinbarung\n• Arbeitsort: Hinwil, ZH Dieser Job ist NICHTS für dich, wenn...\n• Du am liebsten den ganzen Tag still hinter einem Bildschirm sitzt.\n• Es dir schwerfällt, offen und aktiv auf Menschen zuzugehen.\n• Du denkst, dass Paletten auspacken und Regale einräumen \"nicht dein Job\" sind.\n• Du samstags grundsätzlich lieber frei haben möchtest. Profil Das bringst du mit\n• Sportler-DNA & Macher-Mentalität: Du bist selbst aktiv, mutig und hast Lust, täglich mit anzupacken.\n• Kundenfokus & Kassensicherheit: Ausgezeichnete Umgangsformen, ein echtes Gespür für Service sowie Freude und Sicherheit bei der Arbeit an der Kasse.\n• Sprachkompetenz: Perfektes Deutsch (Dialekt-Verständnis ist ein Plus). Gute Englisch- oder Französischkenntnisse sind ein toller Bonus. Das bieten wir dir (bei 100% Pensum)\n• Attraktiver Lohn: Ein festes Bruttogehalt zwischen CHF 4'100 und CHF 5'000 (ausgezahlt in 13 Monatslöhnen) plus monatlicher Teambonus (bis zu 10% des Gehalts).\n• Decathlon-Rabatt: 25% Rabatt auf alle unsere Produkte.\n• Dein Fuss in der Tür: Auch als befristetes Teammitglied sammelst du wertvolle Erfahrung in einer stark wachsenden, globalen Sport-Brand – wer weiss, was sich daraus ergibt! Der Bewerbungsprozess: Schnell & unkompliziert Kein langes Motivationsschreiben nötig! Schicke uns einfach deinen CV , beantworte ein paar kurze Fragen und mach unseren 30-minütigen Personality-Check (AssessFirst) . Danach treffen wir uns direkt im Store, um zu sehen, ob die Chemie stimmt. Bereit für die Herausforderung? Dann klicke auf \"Jetzt bewerben\" und starte mit uns durch!",
       "descriptionByLocale": {
-        "de": "Mission Deine tägliche Action auf der Verkaufsfläche Du suchst keinen 08/15-Schreibtischjob, sondern willst deine Sportleidenschaft teilen? Das erwartet dich:\n• Mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du berätst Einsteiger:innen wie Profis und findest das perfekte Equipment.\n• Tatkräftig anpacken: Vom Wareneingang über die ansprechende Warenpräsentation (\"Facing\") bis hin zur blitzschnellen Vorbereitung von Click & Collect -Bestellungen.\n• Kreislaufwirtschaft leben: Du \"verkaufst\" nicht nur, sondern begeisterst auch für unsere nachhaltigen Miet- und Second-Life-Angebote. Praktische Infos:\n• Vertragsart: Befristet auf 6 Monate\n• Stellenantritt: Per sofort oder nach Vereinbarung\n• Arbeitsort: Hinwil, ZH Dieser Job ist NICHTS für dich, wenn...\n• Du am liebsten den ganzen Tag still hinter einem Bildschirm sitzt.\n• Es dir schwerfällt, offen und aktiv auf Menschen zuzugehen.\n• Du denkst, dass Paletten auspacken und Regale einräumen \"nicht dein Job\" sind.\n• Du samstags grundsätzlich lieber frei haben möchtest. Profil Das bringst du mit\n• Sportler-DNA & Macher-Mentalität: Du bist selbst aktiv, mutig und hast Lust, täglich mit anzupacken.\n• Kundenfokus & Kassensicherheit: Ausgezeichnete Umgangsformen, ein echtes Gespür für Service sowie Freude und Sicherheit bei der Arbeit an der Kasse.\n• Sprachkompetenz: Perfektes Deutsch (Dialekt-Verständnis ist ein Plus). Gute Englisch- oder Französischkenntnisse sind ein toller Bonus. Das bieten wir dir (bei 100% Pensum)\n• Attraktiver Lohn: Ein festes Bruttogehalt zwischen CHF 4'100 und CHF 5'000 (ausgezahlt in 13 Monatslöhnen) plus monatlicher Teambonus (bis zu 10% des Gehalts).\n• Decathlon-Rabatt: 25% Rabatt auf alle unsere Produkte.\n• Dein Fuss in der Tür: Auch als befristetes Teammitglied sammelst du wertvolle Erfahrung in einer stark wachsenden, globalen Sport-Brand – wer weiss, was sich daraus ergibt! Der Bewerbungsprozess: Schnell & unkompliziert Kein langes Motivationsschreiben nötig! Schicke uns einfach deinen CV , beantworte ein paar kurze Fragen und mach unseren 30-minütigen Personality-Check (AssessFirst) . Danach treffen wir uns direkt im Store, um zu sehen, ob die Chemie stimmt. Bereit für die Herausforderung? Dann klicke auf \"Jetzt bewerben\" und starte mit uns durch!",
         "it": "Missione La tua azione quotidiana sul piano di vendita Non stai cercando un lavoro da scrivania 08/15, ma vuoi condividere la tua passione per lo sport? Questo è ciò che vi aspetta:\n• Nel mezzo dell'azione: La vostra vita quotidiana si svolge al 100% sul piano di vendita. Si consiglia ai principianti: all'interno e ai professionisti e trovare l'attrezzatura perfetta.\n• Azione: Dalla merce in entrata alla presentazione attraente di merci (\"di fronte\") alla preparazione rapida del fulmine di click & raccogliere ordini.\n• Vivere un'economia circolare: non solo \"vendere\" ma anche ispirare le nostre offerte di noleggio e di seconda vita sostenibili. Informazioni pratiche:\n• Tipo di contratto: Periodo temporaneo di 6 mesi\n• Lavoro: immediato o di accordo\n• Ubicazione: Hinwil, ZH Questo lavoro non è per voi se...\n• Si preferisce sedersi tranquillamente dietro uno schermo tutto il giorno.\n• È difficile per voi avvicinare le persone apertamente e attivamente.\n• Pensi che disfare pallet e mettere ripiani è “non il tuo lavoro”.\n• Preferiresti avere il sabato libero. Profilo che porti con te\n• Athlete DNA & Maker mentality: Lei è attivo, coraggioso e si sente come affrontare ogni giorno.\n• Customer Focus & Cash Security: ottime maniere, un vero e proprio senso di servizio, nonché gioia e sicurezza sul lavoro presso il registratore di cassa.\n• Competenza linguistica: Tedesco perfetto (la comprensione vocale è un plus). Buone abilità inglesi o francesi sono un grande bonus. Questo è ciò che vi offriamo (al 100% Pensum)\n• stipendio attraente: uno stipendio lordo fisso tra CHF 4.100 e CHF 5000 (pagato in 13 stipendi mensili) più un bonus mensile di squadra (fino al 10% dello stipendio).\n• Decathlon sconto: 25% di sconto su tutti i nostri prodotti.\n• Il tuo piede nella porta: anche come membro del team temporaneo, ottieni un'esperienza preziosa in un marchio sportivo globale in rapida crescita – che sa quali risultati! Il processo di applicazione: Veloce & semplice Non è necessaria una lunga lettera di motivazione! Basta inviare il tuo CV, rispondere a qualche breve domanda e fare il nostro 30 minuti Personality Check (AssessFirst). Successivamente ci incontriamo direttamente nel negozio per vedere se la chimica ha ragione. Pronto per la sfida? Quindi fare clic su \"Applica ora\" e iniziare con noi!",
         "en": "Mission Your daily action on the sales floor You are not looking for an 08/15 desk job, but want to share your passion for sports? This is what awaits you:\n• In the middle of the action: Your everyday life takes place 100% on the sales floor. You advise beginners: inside and professionals and find the perfect equipment.\n• Taking action: From incoming goods to the attractive presentation of goods (\"facing\") to the lightning-fast preparation of click & collect orders.\n• Living a circular economy: You not only \"sell\" but also inspire our sustainable rental and second-life offers. Practical information:\n• Contract type: Temporary period of 6 months\n• Job: By immediate or by agreement\n• Location: Hinwil, ZH This job is NOTHING for you if...\n• You prefer to sit quietly behind a screen all day.\n• It is difficult for you to approach people openly and actively.\n• You think unpacking pallets and putting up shelves is “not your job.”\n• You would rather have free Saturdays. Profile that you bring with you\n• Athlete DNA & Maker mentality: You are active, courageous and feel like tackling it every day.\n• Customer Focus & Cash Security: Excellent manners, a real sense of service as well as joy and security at work at the cash register.\n• Language competence: Perfect German (dialect understanding is a plus). Good English or French skills are a great bonus. This is what we offer you (at 100% Pensum)\n• Attractive salary: A fixed gross salary between CHF 4,100 and CHF 5,000 (paid out in 13 monthly wages) plus a monthly team bonus (up to 10% of the salary).\n• Decathlon discount: 25% discount on all our products.\n• Your foot in the door: Even as a temporary team member, you gain valuable experience in a fast-growing, global sports brand – who knows what results from it! The application process: Fast & uncomplicated No long letter of motivation necessary! Just send us your CV, answer a few short questions and do our 30-minute Personality Check (AssessFirst). Afterwards we meet directly in the store to see if the chemistry is right. Ready for the challenge? Then click on \"Apply now\" and start with us!",
+        "de": "Mission Deine tägliche Action auf der Verkaufsfläche Du suchst keinen 08/15-Schreibtischjob, sondern willst deine Sportleidenschaft teilen? Das erwartet dich:\n• Mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du berätst Einsteiger:innen wie Profis und findest das perfekte Equipment.\n• Tatkräftig anpacken: Vom Wareneingang über die ansprechende Warenpräsentation (\"Facing\") bis hin zur blitzschnellen Vorbereitung von Click & Collect -Bestellungen.\n• Kreislaufwirtschaft leben: Du \"verkaufst\" nicht nur, sondern begeisterst auch für unsere nachhaltigen Miet- und Second-Life-Angebote. Praktische Infos:\n• Vertragsart: Befristet auf 6 Monate\n• Stellenantritt: Per sofort oder nach Vereinbarung\n• Arbeitsort: Hinwil, ZH Dieser Job ist NICHTS für dich, wenn...\n• Du am liebsten den ganzen Tag still hinter einem Bildschirm sitzt.\n• Es dir schwerfällt, offen und aktiv auf Menschen zuzugehen.\n• Du denkst, dass Paletten auspacken und Regale einräumen \"nicht dein Job\" sind.\n• Du samstags grundsätzlich lieber frei haben möchtest. Profil Das bringst du mit\n• Sportler-DNA & Macher-Mentalität: Du bist selbst aktiv, mutig und hast Lust, täglich mit anzupacken.\n• Kundenfokus & Kassensicherheit: Ausgezeichnete Umgangsformen, ein echtes Gespür für Service sowie Freude und Sicherheit bei der Arbeit an der Kasse.\n• Sprachkompetenz: Perfektes Deutsch (Dialekt-Verständnis ist ein Plus). Gute Englisch- oder Französischkenntnisse sind ein toller Bonus. Das bieten wir dir (bei 100% Pensum)\n• Attraktiver Lohn: Ein festes Bruttogehalt zwischen CHF 4'100 und CHF 5'000 (ausgezahlt in 13 Monatslöhnen) plus monatlicher Teambonus (bis zu 10% des Gehalts).\n• Decathlon-Rabatt: 25% Rabatt auf alle unsere Produkte.\n• Dein Fuss in der Tür: Auch als befristetes Teammitglied sammelst du wertvolle Erfahrung in einer stark wachsenden, globalen Sport-Brand – wer weiss, was sich daraus ergibt! Der Bewerbungsprozess: Schnell & unkompliziert Kein langes Motivationsschreiben nötig! Schicke uns einfach deinen CV , beantworte ein paar kurze Fragen und mach unseren 30-minütigen Personality-Check (AssessFirst) . Danach treffen wir uns direkt im Store, um zu sehen, ob die Chemie stimmt. Bereit für die Herausforderung? Dann klicke auf \"Jetzt bewerben\" und starte mit uns durch!",
         "fr": "Mission Votre action quotidienne sur l'étage de vente Vous ne cherchez pas un emploi de bureau 08/15, mais souhaitez partager votre passion pour le sport? Voilà ce qui vous attend :\n• Au milieu de l'action: Votre vie quotidienne se déroule à 100% sur le plancher de vente. Vous conseillez les débutants : à l'intérieur et les professionnels et trouvez l'équipement parfait.\n• Prendre des mesures: De la marchandise entrante à la présentation attrayante de la marchandise (« face ») à la préparation rapide de clics et de collecte des commandes.\n• Vivre une économie circulaire : non seulement vous « vendez » mais aussi vous inspirez nos offres de location durable et de seconde vie. Informations pratiques:\n• Type de contrat: Durée temporaire de 6 mois\n• Emploi: Par accord immédiat ou par accord\n• Lieu: Hinwil, ZH Ce travail n'est rien pour vous si...\n• Tu préfères rester tranquille derrière un écran toute la journée.\n• Il est difficile pour vous d'approcher les gens ouvertement et activement.\n• Vous pensez que déballer des palettes et mettre des étagères n'est pas votre travail.\n• Vous préféreriez avoir des samedis libres. Profil que vous apportez avec vous\n• L'ADN des athlètes et la mentalité des créateurs: Vous êtes actif, courageux et vous sentez comme s'y attaquer tous les jours.\n• Focus client & Cash Security: Excellentes manières, un vrai sens du service ainsi que la joie et la sécurité au travail à la caisse enregistreuse.\n• Compétence linguistique : L'allemand parfait (la compréhension dialectale est un plus). De bonnes compétences en anglais ou en français sont un excellent bonus. C'est ce que nous vous proposons (à 100% Pensum)\n• Salaire attractif : Un salaire brut fixe compris entre CHF 4 100 et CHF 5 000 (payé en 13 salaires mensuels) plus une prime d'équipe mensuelle (jusqu'à 10% du salaire).\n• Réduction décathlon : 25% de réduction sur tous nos produits.\n• Votre pied dans la porte: Même en tant que membre temporaire de l'équipe, vous gagnez une expérience précieuse dans une marque sportive mondiale en croissance rapide – qui sait ce qu'il en résulte! Le processus de candidature: Fast & uncomplicated Pas de longue lettre de motivation nécessaire! Envoyez-nous votre CV, répondez à quelques petites questions et faites notre vérification de 30 minutes (AssessFirst). Ensuite nous nous rencontrons directement dans le magasin pour voir si la chimie est correcte. Prêt pour le défi ? Puis cliquez sur \"Appliquer maintenant\" et commencez avec nous!"
       },
       "location": "Hinwil",
@@ -3504,7 +3502,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4721101-befristet-sport-leader-verkaufsberater-mwd-kasse-40-60-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:35:20.365Z",
+      "crawledAt": "2026-12-04T09:38:55.876Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -3521,17 +3519,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4721101-befristet-sport-leader-verkaufsberater-mwd-kasse-40-60-8340-hinwil",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "previousSlugsByLocale": {
-        "it": [
-          "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-ch"
-        ]
-      },
+      "requirementsByLocale": {},
       "previousSlugs": [
         "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-ch"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-ch"
+        ],
+        "en": [
+          "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-ch"
+        ],
+        "fr": [
+          "befristet-sport-leader-verkaufsberater-m-w-d-kasse-40-60-decathlon-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-03T21:35:20.365Z",
       "salaryMin": 49800,
       "salaryMax": 76500,
       "salarySource": "estimated",
@@ -3547,9 +3550,8 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:35:20.365Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:35:20.365Z"
+      "validThrough": "2027-03-03T09:38:55.876Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "decathlon-a9f374c142b0",
@@ -3629,7 +3631,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T09:27:05.816Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "decathlon-045d9626e703",
@@ -3712,7 +3714,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T09:27:00.055Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
