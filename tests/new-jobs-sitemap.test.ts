@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  NEW_JOBS_SITEMAP_EMPTY,
   NEW_JOBS_SITEMAP_FILE,
   NEW_JOBS_WINDOW_MS,
   isWithinNewJobsWindow,
+  mergeNewJobsSitemap,
   newJobFirstSeenIso,
   parseNewJobsSitemapBlocks,
+  pruneNewJobsSitemapForServing,
   pruneNewJobsSitemapXml,
   renderNewJobsSitemap,
   renderNewJobsSitemapEntry,
@@ -110,5 +113,51 @@ describe('pruneNewJobsSitemapXml (serve-time and publish-time pruning)', () => {
     const once = pruneNewJobsSitemapXml(xml, NOW);
     expect(pruneNewJobsSitemapXml(once, NOW)).toBe(once);
     expect(parseNewJobsSitemapBlocks(once)).toHaveLength(2);
+  });
+});
+
+describe('empty and serve-time document', () => {
+  it('serves a valid empty urlset when pruning leaves nothing, never a stale row', () => {
+    const stale = renderNewJobsSitemap([entry('/stale/', hoursAgo(100))]);
+    const served = pruneNewJobsSitemapForServing(stale, NOW);
+    expect(served).toBe(NEW_JOBS_SITEMAP_EMPTY);
+    expect(served).not.toContain('<url>');
+    expect(served.startsWith('<?xml')).toBe(true);
+  });
+
+  it('serves the pruned document when rows remain', () => {
+    const xml = renderNewJobsSitemap([entry('/fresh/', hoursAgo(5)), entry('/stale/', hoursAgo(100))]);
+    const served = pruneNewJobsSitemapForServing(xml, NOW);
+    expect(served).toContain('/fresh/');
+    expect(served).not.toContain('/stale/');
+  });
+});
+
+describe('mergeNewJobsSitemap (fast lane)', () => {
+  const live = renderNewJobsSitemap([entry('/live-a/', hoursAgo(30)), entry('/live-b/', hoursAgo(80))]);
+  const locOf = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace('https://frontaliereticino.ch', ''));
+
+  it('adds the run, prunes the window, keeps the rest newest first', () => {
+    const merged = mergeNewJobsSitemap(live, [entry('/new/', hoursAgo(0.1))], { nowMs: NOW });
+    expect(locOf(merged)).toEqual(['/new/', '/live-a/']);
+  });
+
+  it('a block of the run replaces the live row with the same loc', () => {
+    const merged = mergeNewJobsSitemap(live, [entry('/live-a/', hoursAgo(1))], { nowMs: NOW });
+    expect(locOf(merged)).toEqual(['/live-a/']);
+    expect(merged).toContain(hoursAgo(1));
+  });
+
+  it('removed locs leave, even when the run also lists them', () => {
+    const merged = mergeNewJobsSitemap(live, [entry('/new/', hoursAgo(0.1))], {
+      nowMs: NOW,
+      removeLocs: ['https://frontaliereticino.ch/live-a/', 'https://frontaliereticino.ch/new/'],
+    });
+    expect(merged).toBe('');
+  });
+
+  it('starts from nothing when there is no live document', () => {
+    expect(locOf(mergeNewJobsSitemap('', [entry('/n/', hoursAgo(1))], { nowMs: NOW }))).toEqual(['/n/']);
+    expect(mergeNewJobsSitemap('', [], { nowMs: NOW })).toBe('');
   });
 });
