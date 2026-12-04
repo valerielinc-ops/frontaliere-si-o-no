@@ -740,21 +740,29 @@
       "it": [
         "dipl-anasthesiepflegefachperson-mit-berufsbildungsfunktion-merian-iselin-basel-09b5fa63",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-9f4fa54c",
-        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel"
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel",
+        "specialista-in-anestesia-con-funzione-di-formazione-professionale-merian-iselin-klinik-basel",
+        "dipl-anasthesiepflegefachperson-mit-berufsbildungsfunktion-merian-iselin-basel",
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin"
       ],
       "en": [
         "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel-45619b98",
         "dipl-anasthesiepflegefachperson-mit-berufsbildungsfunktion-merian-iselin-basel",
-        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin"
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin",
+        "dipl-anesthesia-specialist-with-a-vocational-training-function-merian-iselin-klinik-basel",
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel"
       ],
       "de": [
         "dipl-anasthesiepflegefachperson-mit-berufsbildungsfunktion-merian-iselin-basel-09b5fa63",
-        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel"
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel",
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin",
+        "dipl-anasthesiepflegefachperson-mit-berufsbildungsfunktion-merian-iselin-basel"
       ],
       "fr": [
         "dipl-anasthesiepflegefachperson-mit-berufsbildungsfunktion-merian-iselin-basel",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin",
-        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel"
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel",
+        "dipl-specialiste-de-l-anesthesie-avec-fonction-de-formation-professionnelle-merian-iselin-klinik-basel"
       ]
     },
     "postalCode": "4001",
@@ -770,7 +778,10 @@
       "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel",
       "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel-45619b98",
       "dipl-anasthesiepflegefachperson-mit-berufsbildungsfunktion-merian-iselin-basel",
-      "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin"
+      "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin",
+      "specialista-in-anestesia-con-funzione-di-formazione-professionale-merian-iselin-klinik-basel",
+      "dipl-anesthesia-specialist-with-a-vocational-training-function-merian-iselin-klinik-basel",
+      "dipl-specialiste-de-l-anesthesie-avec-fonction-de-formation-professionnelle-merian-iselin-klinik-basel"
     ],
     "sourceIdentityHistory": [
       {
@@ -788,7 +799,25 @@
         "firstSeenAt": "2026-09-28T21:13:40.429Z",
         "title": "Dipl. Expertin / Experte Anästhesiepflege NDS HF mit Berufsbildungsfunktion"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "specialista-in-anestesia-con-funzione-di-formazione-professionale-merian-iselin-klinik-basel": "BS",
+        "dipl-anasthesiepflegefachperson-mit-berufsbildungsfunktion-merian-iselin-basel": "BS",
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin": "BS"
+      },
+      "en": {
+        "dipl-anesthesia-specialist-with-a-vocational-training-function-merian-iselin-klinik-basel": "BS",
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin-klinik-basel": "BS"
+      },
+      "de": {
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-mit-berufsbildungsfunktion-merian-iselin": "BS",
+        "dipl-anasthesiepflegefachperson-mit-berufsbildungsfunktion-merian-iselin-basel": "BS"
+      },
+      "fr": {
+        "dipl-specialiste-de-l-anesthesie-avec-fonction-de-formation-professionnelle-merian-iselin-klinik-basel": "BS"
+      }
+    }
   },
   {
     "slug": "stage-di-prova-merian-iselin-klinik-basel-450c8997",

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "planzer",
-  "assembledAt": "2026-12-04T09:23:17.269Z",
-  "runId": "47303493414",
+  "assembledAt": "2026-12-04T21:25:06.416Z",
+  "runId": "47425387033",
   "jobs": [
     {
       "id": "planzer-a8f181cc3dda",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4110049",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:36.957Z",
+      "crawledAt": "2026-12-04T21:24:40.039Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "streetAddress": "Allmendstrasse 14",
@@ -71,7 +71,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T09:22:36.957Z",
+      "validThrough": "2027-01-31T21:24:40.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -106,7 +106,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4110046",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:36.358Z",
+      "crawledAt": "2026-12-04T21:24:39.284Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "streetAddress": "Allmendstrasse 14",
@@ -150,7 +150,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T09:22:36.358Z",
+      "validThrough": "2027-02-01T21:24:39.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -185,7 +185,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4107913",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:35.715Z",
+      "crawledAt": "2026-12-04T21:24:38.521Z",
       "addressLocality": "Märstetten",
       "addressRegion": "TG",
       "streetAddress": "Weinfelderstrasse 6",
@@ -229,7 +229,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:22:35.715Z",
+      "validThrough": "2027-01-03T21:24:38.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -264,7 +264,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4110296",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:35.062Z",
+      "crawledAt": "2026-12-04T21:24:37.762Z",
       "addressLocality": "Zürich-Altstetten",
       "addressRegion": "ZH",
       "streetAddress": "Hermetschloostrasse 12",
@@ -320,7 +320,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:22:35.062Z",
+      "validThrough": "2027-03-02T21:24:37.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -355,7 +355,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4108522",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:34.218Z",
+      "crawledAt": "2026-12-04T21:24:37.005Z",
       "addressLocality": "Seewen",
       "addressRegion": "SO",
       "streetAddress": "Seewernstrasse 203",
@@ -399,7 +399,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T09:22:34.218Z",
+      "validThrough": "2027-01-31T21:24:37.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -434,7 +434,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4111633",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:33.514Z",
+      "crawledAt": "2026-12-04T21:24:36.244Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Murtenstrasse 85",
@@ -455,6 +455,9 @@
       "externalId": "4111633",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiter-disposition-paket-m-w-d-planzer-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-disposition-paket-m-w-d-planzer-bern"
@@ -466,9 +469,7 @@
           "sachbearbeiter-disposition-paket-m-w-d-planzer-bern"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-disposition-paket-m-w-d-planzer-bern"
-      ],
+      "firstSeenAt": "2026-12-04T09:22:33.514Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -483,9 +484,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:22:33.514Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T09:22:33.514Z"
+      "validThrough": "2027-03-04T21:24:36.244Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "planzer-484799e49b45",
@@ -518,7 +518,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4111844",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:32.743Z",
+      "crawledAt": "2026-12-04T21:24:35.479Z",
       "addressLocality": "Domat/Ems",
       "addressRegion": "GR",
       "streetAddress": "Via Zups 2",
@@ -567,7 +567,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:22:32.743Z",
+      "validThrough": "2027-03-04T21:24:35.479Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -602,7 +602,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4111208",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:32.089Z",
+      "crawledAt": "2026-12-04T21:24:34.722Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "streetAddress": "Industriestrasse 186",
@@ -652,7 +652,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:22:32.089Z",
+      "validThrough": "2027-03-03T21:24:34.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -687,7 +687,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4111770",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:31.120Z",
+      "crawledAt": "2026-12-04T21:24:33.963Z",
       "addressLocality": "Dällikon",
       "addressRegion": "ZH",
       "streetAddress": "Langwiesenstrasse 2",
@@ -708,7 +708,9 @@
       "externalId": "4111770",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-03T21:16:28.827Z",
+      "previousSlugs": [
+        "jurist-arbeitsrecht-m-w-d-planzer-dallikon"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "jurist-arbeitsrecht-m-w-d-planzer-dallikon"
@@ -720,9 +722,7 @@
           "jurist-arbeitsrecht-m-w-d-planzer-dallikon"
         ]
       },
-      "previousSlugs": [
-        "jurist-arbeitsrecht-m-w-d-planzer-dallikon"
-      ],
+      "firstSeenAt": "2026-12-03T21:16:28.827Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -737,16 +737,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:22:31.120Z",
+      "validThrough": "2027-03-03T21:24:33.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "planzer-5952ea235920",
-      "slug": "chauffeur-kat-c-m-w-d-planzer-domat-ems",
+      "slug": "chauffeur-cat-c-m-f-d-planzer-domat-ems",
       "slugByLocale": {
-        "de": "chauffeur-kat-c-m-w-d-planzer-domat-ems",
-        "it": "chauffeur-kat-c-m-w-d-planzer-domat-ems",
+        "it": "chauffeur-cat-c-m-f-d-planzer-domat-ems",
         "en": "chauffeur-kat-c-m-w-d-planzer-domat-ems",
+        "de": "chauffeur-kat-c-m-w-d-planzer-domat-ems",
         "fr": "chauffeur-kat-c-m-w-d-planzer-domat-ems"
       },
       "company": "Planzer",
@@ -754,24 +754,25 @@
       "companyDomain": "planzer.ch",
       "title": "Chauffeur Kat. C (m/w/d)",
       "titleByLocale": {
-        "de": "Chauffeur Kat. C (m/w/d)",
         "it": "Chauffeur Cat C (m/f/d)",
         "en": "Chauffeur Cat C (m/f/d)",
+        "de": "Chauffeur Kat. C (m/w/d)",
         "fr": "Chauffeur Cat C (h/f/d)"
       },
       "description": "Wir sind Gipfelstürmer von Beruf. Denn die Alpen führen uns täglich vor Augen, was Spitzenleistung bedeutet. Mit über 90 Fahrzeugen und direktem Bahnanschluss bringen wir Güter schnell, zuverlässig und umweltbewusst in jede Ecke der Südostschweiz. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Anhand der Einsatzplanung der Disposition führst du die Transportaufträge im regionalen Verkehr in Graubünden aus und lieferst die Ware termingerecht und professionell an unsere Kunden\n• Be- und Entladung? Kein Problem für dich - du packst mit an und sorgst dafür, dass alles sicher verstaut ist\n• Du stellst sicher, dass das Ladegut perfekt gesichert ist – nichts bleibt dem Zufall überlassen\n• Dein Fahrzeug ist zusammen mit dir die wichtigste und stets sichtbare Visitenkarte unseres Unternehmens – deshalb kümmerst du dich sorgfältig um dessen Pflege und Unterhalt\n\nWeshalb es dir gelingt\n• Du hast den Führerausweis Kat. C in der Tasche und bist bereit, das Steuer zu übernehmen\n• Von Vorteil bringst du bereits Erfahrungen im Stückguttransport mit und besitzt den Staplerausweis sowie den ADR-Ausweis\n• Deine Fahrerbewilligungen sind alle auf dem neusten Stand\n• In der Region Graubünden kennst du dich gut aus und fühlst dich auf unseren kurvigen Strassen zuhause\n• Mündlich und schriftlich kannst du dich sicher in deutscher Sprache ausdrücken\n• Du bist zuverlässig, flexibel und durch deine Belastbarkeit bereit, auch in stressigen Momenten Vollgas zu geben\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Qualitätsbonus: Qualität wird bei uns grossgeschrieben und belohnt\n• Zentrale Einführungsschulung: Deine ersten Arbeitstage verbringst du in der zentralen Einführung, wo dir die wichtigsten Grundlagen vermittelt werden\n• Grosszügiges Spesenreglement: Mit unserem Spesenreglement bist du gut versorgt\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
       "descriptionByLocale": {
-        "de": "Wir sind Gipfelstürmer von Beruf. Denn die Alpen führen uns täglich vor Augen, was Spitzenleistung bedeutet. Mit über 90 Fahrzeugen und direktem Bahnanschluss bringen wir Güter schnell, zuverlässig und umweltbewusst in jede Ecke der Südostschweiz. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Anhand der Einsatzplanung der Disposition führst du die Transportaufträge im regionalen Verkehr in Graubünden aus und lieferst die Ware termingerecht und professionell an unsere Kunden\n• Be- und Entladung? Kein Problem für dich - du packst mit an und sorgst dafür, dass alles sicher verstaut ist\n• Du stellst sicher, dass das Ladegut perfekt gesichert ist – nichts bleibt dem Zufall überlassen\n• Dein Fahrzeug ist zusammen mit dir die wichtigste und stets sichtbare Visitenkarte unseres Unternehmens – deshalb kümmerst du dich sorgfältig um dessen Pflege und Unterhalt\n\nWeshalb es dir gelingt\n• Du hast den Führerausweis Kat. C in der Tasche und bist bereit, das Steuer zu übernehmen\n• Von Vorteil bringst du bereits Erfahrungen im Stückguttransport mit und besitzt den Staplerausweis sowie den ADR-Ausweis\n• Deine Fahrerbewilligungen sind alle auf dem neusten Stand\n• In der Region Graubünden kennst du dich gut aus und fühlst dich auf unseren kurvigen Strassen zuhause\n• Mündlich und schriftlich kannst du dich sicher in deutscher Sprache ausdrücken\n• Du bist zuverlässig, flexibel und durch deine Belastbarkeit bereit, auch in stressigen Momenten Vollgas zu geben\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Qualitätsbonus: Qualität wird bei uns grossgeschrieben und belohnt\n• Zentrale Einführungsschulung: Deine ersten Arbeitstage verbringst du in der zentralen Einführung, wo dir die wichtigsten Grundlagen vermittelt werden\n• Grosszügiges Spesenreglement: Mit unserem Spesenreglement bist du gut versorgt\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
         "it": "Siamo attaccanti di vertice per professione. Perché le Alpi ci mostrano ogni giorno che cosa significa performance. Con oltre 90 veicoli e collegamenti ferroviari diretti, portiamo le merci in modo rapido, affidabile e ambientale in ogni angolo della Svizzera sudorientale. Diventa parte del nostro team e modella il futuro della logistica!\n\nChe cosa si muove\n• Sulla base della pianificazione, effettuerai gli ordini di trasporto nel trasporto regionale a Grigioni e consegnerai le merci ai nostri clienti in orario e professionalmente.\n• Caricamento e scarico? Nessun problema per voi - si ottiene coinvolto e assicurarsi che tutto è sicuro memorizzato\n• Assicurarsi che il carico sia perfettamente protetto – Nulla è lasciato al caso\n• Insieme a voi, il vostro veicolo è il più importante e sempre visibile biglietto da visita della nostra azienda – in modo da prendersi cura della sua cura e manutenzione\n\nPerché hai successo?\n• Hai la patente Kat. C in tasca e pronto a prendere la tassa\n• Vantaggiosamente, avete già esperienza nel trasporto di carico generale e hanno l'ID del camion e l'ID ADR.\n• I permessi del conducente sono tutti aggiornati\n• Nella regione dei Grigioni siete ben diversificati e sentitevi a casa nelle nostre strade tortuose\n• Orale e scritto si può certamente esprimere in tedesco\n• Sei affidabile, flessibile e, grazie alla tua resilienza, pronto ad andare a piena velocità anche in momenti stressanti\n\nI tuoi vantaggi\n• Attraente regolamento vacanza: Con noi si inizia con 5 settimane vacanze e anche beneficiare di 6 settimane dal 5 ° anno di servizio!\n• Bonus di qualità: La qualità è scritta nella nostra capitale e premiata\n• Formazione introduttiva centrale: Passerete i vostri primi giorni di lavoro nell'introduzione centrale, dove sarete insegnati le basi più importanti\n• Regole di spesa generose: Con i nostri regolamenti di spesa sei ben curato\n\nChi siamo\nPer noi come azienda, l'attenzione è su una cooperazione di supporto e un'atmosfera di lavoro positiva. Ecco perché apprezziamo particolarmente qualità come lo spirito di squadra, la disponibilità e la motivazione. Accogliamo anche grande importanza per la puntualità, la lealtà e l'accuratezza, in quanto questi valori costituiscono la base per un modo di lavoro affidabile e orientato al cliente.",
         "en": "We are summit strikers by profession. Because the Alps show us every day what top performance means. With more than 90 vehicles and direct rail connections, we bring goods quickly, reliably and environmentally consciously to every corner of Southeast Switzerland. Become part of our team and shape the future of logistics!\n\nWhat you move\n• Based on the scheduling, you will carry out the transport orders in regional transport in Graubünden and deliver the goods to our customers on schedule and professionally.\n• Loading and unloading? No problem for you - you get involved and make sure that everything is safely stored\n• You make sure the cargo is perfectly secured – Nothing is left to chance\n• Together with you, your vehicle is the most important and always visible business card of our company – so you take care of its care and maintenance\n\nWhy do you succeed?\n• You have the driver's license Kat. C in your pocket and ready to take the tax\n• Advantageously, you already have experience in general cargo transport and have the truck ID and the ADR ID.\n• Your driver permits are all up to date\n• In the region of Graubünden you are well-versed and feel at home on our winding streets\n• Oral and written you can certainly express yourself in German\n• You are reliable, flexible and, thanks to your resilience, ready to go full speed even in stressful moments\n\nYour Benefits\n• Attractive holiday regulations: With us you start with 5 weeks holidays and even benefit from 6 weeks from the 5th year of service!\n• Quality bonus: Quality is written in our capital and rewarded\n• Central introductory training: You will spend your first working days in the central introduction, where you will be taught the most important basics\n• Generous expense regulations: With our expense regulations you are well taken care of\n\nWho we are\nFor us as a company, the focus is on a supportive cooperation and a positive working atmosphere. That is why we particularly appreciate qualities such as team spirit, helpfulness and motivation. We also attach great importance to punctuality, loyalty and accuracy, as these values form the basis for a reliable and customer-oriented way of working.",
+        "de": "Wir sind Gipfelstürmer von Beruf. Denn die Alpen führen uns täglich vor Augen, was Spitzenleistung bedeutet. Mit über 90 Fahrzeugen und direktem Bahnanschluss bringen wir Güter schnell, zuverlässig und umweltbewusst in jede Ecke der Südostschweiz. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Anhand der Einsatzplanung der Disposition führst du die Transportaufträge im regionalen Verkehr in Graubünden aus und lieferst die Ware termingerecht und professionell an unsere Kunden\n• Be- und Entladung? Kein Problem für dich - du packst mit an und sorgst dafür, dass alles sicher verstaut ist\n• Du stellst sicher, dass das Ladegut perfekt gesichert ist – nichts bleibt dem Zufall überlassen\n• Dein Fahrzeug ist zusammen mit dir die wichtigste und stets sichtbare Visitenkarte unseres Unternehmens – deshalb kümmerst du dich sorgfältig um dessen Pflege und Unterhalt\n\nWeshalb es dir gelingt\n• Du hast den Führerausweis Kat. C in der Tasche und bist bereit, das Steuer zu übernehmen\n• Von Vorteil bringst du bereits Erfahrungen im Stückguttransport mit und besitzt den Staplerausweis sowie den ADR-Ausweis\n• Deine Fahrerbewilligungen sind alle auf dem neusten Stand\n• In der Region Graubünden kennst du dich gut aus und fühlst dich auf unseren kurvigen Strassen zuhause\n• Mündlich und schriftlich kannst du dich sicher in deutscher Sprache ausdrücken\n• Du bist zuverlässig, flexibel und durch deine Belastbarkeit bereit, auch in stressigen Momenten Vollgas zu geben\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Qualitätsbonus: Qualität wird bei uns grossgeschrieben und belohnt\n• Zentrale Einführungsschulung: Deine ersten Arbeitstage verbringst du in der zentralen Einführung, wo dir die wichtigsten Grundlagen vermittelt werden\n• Grosszügiges Spesenreglement: Mit unserem Spesenreglement bist du gut versorgt\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
         "fr": "Nous sommes des grévistes par profession. Parce que les Alpes nous montrent chaque jour ce que signifie la performance. Avec plus de 90 véhicules et liaisons ferroviaires directes, nous apportons des marchandises rapidement, de manière fiable et respectueuse de l'environnement dans tous les coins du Sud-Est de la Suisse. Faites partie de notre équipe et façonnez l'avenir de la logistique!\n\nCe que tu bouges\n• Sur la base de la programmation, vous effectuerez les commandes de transport dans le transport régional à Graubünden et livrerez les marchandises à nos clients sur le calendrier et professionnellement.\n• Chargement et déchargement ? Aucun problème pour vous - vous vous engagez et assurez-vous que tout est stocké en toute sécurité\n• Vous assurez-vous que la cargaison est parfaitement sécurisée – Rien n'est laissé au hasard\n• Avec vous, votre véhicule est la carte de visite la plus importante et la plus visible de notre entreprise.\n\nPourquoi tu réussis ?\n• Vous avez le permis de conduire Kat. C dans votre poche et prêt à prendre la taxe\n• Avantageusement, vous avez déjà de l'expérience dans le transport général de marchandises et avez l'ID du camion et l'ID ADR.\n• Vos permis de conduire sont à jour\n• Dans la région de Graubünden, vous vous sentez bien à la maison dans nos rues sinueuses\n• Oral et écrit, vous pouvez certainement vous exprimer en allemand\n• Vous êtes fiable, flexible et, grâce à votre résilience, prêt à aller à pleine vitesse même dans des moments stressants\n\nVos avantages\n• Des règles de vacances attrayantes: Avec nous vous commencez par 5 semaines de vacances et même bénéficier de 6 semaines à partir de la 5ème année de service!\n• Bonus de qualité: La qualité est écrite dans notre capital et récompensée\n• Formation d'introduction centrale: Vous passerez vos premiers jours de travail dans l'introduction centrale, où vous serez enseigné les bases les plus importantes\n• Réglementations de dépenses généreuses: Avec nos règlements de dépenses, vous êtes bien pris en charge\n\nQui nous sommes\nPour nous en tant qu'entreprise, l'accent est mis sur une coopération solidaire et une atmosphère de travail positive. C'est pourquoi nous apprécions particulièrement les qualités telles que l'esprit d'équipe, la serviabilité et la motivation. Nous attachons également une grande importance à la ponctualité, à la fidélité et à la précision, car ces valeurs constituent la base d'un mode de travail fiable et axé sur le client."
       },
+      "needsRetranslation": false,
       "location": "Domat/Ems",
       "canton": "GR",
       "url": "https://live.solique.ch/planzer/job/details/4109498",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:30.258Z",
+      "crawledAt": "2026-12-04T21:24:33.004Z",
       "addressLocality": "Domat/Ems",
       "addressRegion": "GR",
       "streetAddress": "Via Zups 2",
@@ -791,9 +792,24 @@
       "applyUrl": "https://live.solique.ch/planzer/job/details/4109498",
       "externalId": "4109498",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-10-05T09:14:42.641Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "chauffeur-cat-c-m-f-d-planzer-domat-ems"
+        ],
+        "fr": [
+          "chauffeur-cat-c-h-f-d-planzer-domat-ems"
+        ],
+        "it": [
+          "chauffeur-kat-c-m-w-d-planzer-domat-ems"
+        ]
       },
+      "previousSlugs": [
+        "chauffeur-cat-c-m-f-d-planzer-domat-ems",
+        "chauffeur-cat-c-h-f-d-planzer-domat-ems",
+        "chauffeur-kat-c-m-w-d-planzer-domat-ems"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -808,9 +824,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:22:30.258Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T09:14:42.641Z"
+      "validThrough": "2027-01-03T21:24:33.004Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "planzer-fd9076100cab",
@@ -889,345 +904,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-29T21:16:35.424Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
-    },
-    {
-      "id": "planzer-907b61587e3c",
-      "slug": "trainer-truck-tecnologia-del-veicolo-commerciale-m-f-d-planzer-dallikon",
-      "slugByLocale": {
-        "it": "trainer-truck-tecnologia-del-veicolo-commerciale-m-f-d-planzer-dallikon",
-        "en": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
-        "de": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
-        "fr": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon"
-      },
-      "company": "Planzer",
-      "companyKey": "planzer",
-      "companyDomain": "planzer.ch",
-      "title": "Ausbildner LKW-/Nutzfahrzeugtechnik (m/w/d)",
-      "titleByLocale": {
-        "it": "Trainer Truck / Tecnologia del veicolo commerciale (m/f/d)",
-        "en": "Trainer Truck/Commercial Vehicle Technology (m/f/d)",
-        "de": "Ausbildner LKW-/Nutzfahrzeugtechnik (m/w/d)",
-        "fr": "Trainer Truck / Commercial Vehicle Technology (h/f/d)"
-      },
-      "description": "Bei uns sind echte Profis gefragt – nicht nur auf der Strasse, sondern auch in der Logistik und unseren eigenen Werkstätten. Unsere topmoderne Flotte mit rund 1'800 Fahrzeugen verdient regelmässige Wartung und präzise Reparaturen. Packst du mit an?\n\nWas du bewegst\n• Du begleitest und förderst Lernende in ihrer fachlichen und persönlichen Entwicklung\n• Die Vermittlung von praxisnahem Fachwissen in Diagnose, Wartung und Reparatur von Nutzfahrzeugen gehört zu deinen Aufgaben\n• Du planst und koordinierst die Ausbildungsinhalte und stellst eine hochwertige Ausbildung sicher\n• Bei der Vorbereitung auf das Qualifikationsverfahren unterstützt du die Lernenden und förderst ihre Selbstständigkeit\n• Als fachliches sowie persönliches Vorbild arbeitest du aktiv im Werkstattbetrieb mit\n\nWeshalb es dir gelingt\n• Eine abgeschlossene Berufsausbildung als Automobil-Mechatroniker EFZ Fachrichtung Nutzfahrzeuge, Lastwagen-, Land- oder Baumaschinenmechaniker bildet deine Basis\n• Idealerweise bringst du bereits Erfahrung als Berufsbildner mit oder bist bereit, die entsprechende Weiterbildung zu absolvieren\n• Du hast Freude an der Ausbildung und Förderung junger Berufsleute\n• Empathie, Verantwortungsbewusstsein und Lösungsorientierung zeichnen dich aus\n• Eine selbständige und strukturierte Arbeitsweise ist für dich selbstverständlich – Qualität und Sicherheit stehen bei dir an erster Stelle\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Moderne Arbeitsgeräte: Wir gehen mit der Zeit - dir stehen moderne und sichere Arbeitsgeräte zur Verfügung\n• Kostenfreie Parkplätze: Auf die Parkplätze fertig los - bei uns kannst du gratis parkieren\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-      "descriptionByLocale": {
-        "it": "Abbiamo bisogno di veri professionisti – non solo sulla strada, ma anche nella logistica e nei nostri laboratori. La nostra flotta all'avanguardia di circa 1.800 veicoli merita una manutenzione regolare e riparazioni precise. Ti unisci a noi?\n\nChe cosa si muove\n• Accompagnate e promuovete gli studenti nel loro sviluppo professionale e personale\n• Fornire competenze pratiche nella diagnosi, manutenzione e riparazione di veicoli commerciali è uno dei vostri compiti\n• Pianifica e coordina i contenuti di formazione e garantisce una formazione di alta qualità\n• Quando si prepara per il processo di qualificazione, si sostiene gli studenti e promuovere la loro indipendenza\n• Come modello di ruolo professionale e personale, partecipa attivamente al workshop\n\nPerché hai successo?\n• Formazione professionale completa come specialista di meccatronica automobilistica campo EFZ veicoli commerciali, camion, macchine agricole o di costruzione meccanica forma la vostra base\n• Idealmente, avete già esperienza come formatore professionale o siete pronti a completare l'ulteriore formazione corrispondente\n• Ti piace la formazione e la promozione di giovani professionisti\n• L'empatia, la responsabilità e l'orientamento della soluzione ti distinguono\n• Un metodo di lavoro indipendente e strutturato è una questione naturalmente per voi – qualità e sicurezza sono la vostra priorità\n\nI tuoi vantaggi\n• Attraente regolamento vacanza: Con noi si inizia con 5 settimane vacanze e anche beneficiare di 6 settimane dal 5 ° anno di servizio!\n• Cultura familiare: Tu diventi parte della nostra cultura familiare - rispetto, fiducia e decenza sono importanti per noi\n• Attrezzature di lavoro moderne: Continuiamo con i tempi - avete attrezzature di lavoro moderne e sicure a vostra disposizione\n• Parcheggio gratuito: Preparatevi per il parcheggio - con noi potete parcheggiare gratuitamente\n\nChi siamo\nPer noi come azienda, l'attenzione è su una cooperazione di supporto e un'atmosfera di lavoro positiva. Ecco perché apprezziamo particolarmente qualità come lo spirito di squadra, la disponibilità e la motivazione. Accogliamo anche grande importanza per la puntualità, la lealtà e l'accuratezza, in quanto questi valori costituiscono la base per un modo di lavoro affidabile e orientato al cliente.",
-        "en": "We require real professionals – not only on the road, but also in logistics and our own workshops. Our state-of-the-art fleet of around 1,800 vehicles deserves regular maintenance and precise repairs. Are you joining us?\n\nWhat you move\n• You accompany and promote learners in their professional and personal development\n• Providing practical expertise in the diagnosis, maintenance and repair of commercial vehicles is one of your tasks\n• You plan and coordinate the training content and ensure high-quality training\n• When preparing for the qualification process, you support the learners and promote their independence\n• As a professional and personal role model, you actively participate in the workshop\n\nWhy do you succeed?\n• Completed vocational training as an automotive mechatronics specialist EFZ field of commercial vehicles, truck, agricultural or construction machinery mechanic forms your basis\n• Ideally, you already have experience as a vocational trainer or are ready to complete the corresponding further education\n• You enjoy training and promoting young professionals\n• Empathy, responsibility and solution orientation distinguish you\n• An independent and structured working method is a matter of course for you – quality and safety are your top priority\n\nYour benefits\n• Attractive holiday regulations: With us you start with 5 weeks holidays and even benefit from 6 weeks from the 5th year of service!\n• Family culture: You become part of our family culture - respect, trust and decency are important to us\n• Modern work equipment: We keep up with the times - you have modern and safe work equipment at your disposal\n• Free parking: Get ready for parking - with us you can park for free\n\nWho we are\nFor us as a company, the focus is on a supportive cooperation and a positive working atmosphere. That is why we particularly appreciate qualities such as team spirit, helpfulness and motivation. We also attach great importance to punctuality, loyalty and accuracy, as these values form the basis for a reliable and customer-oriented way of working.",
-        "de": "Bei uns sind echte Profis gefragt – nicht nur auf der Strasse, sondern auch in der Logistik und unseren eigenen Werkstätten. Unsere topmoderne Flotte mit rund 1'800 Fahrzeugen verdient regelmässige Wartung und präzise Reparaturen. Packst du mit an?\n\nWas du bewegst\n• Du begleitest und förderst Lernende in ihrer fachlichen und persönlichen Entwicklung\n• Die Vermittlung von praxisnahem Fachwissen in Diagnose, Wartung und Reparatur von Nutzfahrzeugen gehört zu deinen Aufgaben\n• Du planst und koordinierst die Ausbildungsinhalte und stellst eine hochwertige Ausbildung sicher\n• Bei der Vorbereitung auf das Qualifikationsverfahren unterstützt du die Lernenden und förderst ihre Selbstständigkeit\n• Als fachliches sowie persönliches Vorbild arbeitest du aktiv im Werkstattbetrieb mit\n\nWeshalb es dir gelingt\n• Eine abgeschlossene Berufsausbildung als Automobil-Mechatroniker EFZ Fachrichtung Nutzfahrzeuge, Lastwagen-, Land- oder Baumaschinenmechaniker bildet deine Basis\n• Idealerweise bringst du bereits Erfahrung als Berufsbildner mit oder bist bereit, die entsprechende Weiterbildung zu absolvieren\n• Du hast Freude an der Ausbildung und Förderung junger Berufsleute\n• Empathie, Verantwortungsbewusstsein und Lösungsorientierung zeichnen dich aus\n• Eine selbständige und strukturierte Arbeitsweise ist für dich selbstverständlich – Qualität und Sicherheit stehen bei dir an erster Stelle\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Moderne Arbeitsgeräte: Wir gehen mit der Zeit - dir stehen moderne und sichere Arbeitsgeräte zur Verfügung\n• Kostenfreie Parkplätze: Auf die Parkplätze fertig los - bei uns kannst du gratis parkieren\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-        "fr": "Nous avons besoin de véritables professionnels – non seulement sur la route, mais aussi dans la logistique et nos propres ateliers. Notre flotte de pointe d'environ 1800 véhicules mérite un entretien régulier et des réparations précises. Tu nous rejoins ?\n\nCe que tu bouges\n• Vous accompagnez et encouragez les apprenants dans leur développement professionnel et personnel\n• Fournir une expertise pratique dans le diagnostic, l'entretien et la réparation des véhicules utilitaires est l'une de vos tâches\n• Vous planifiez et coordonnez le contenu de la formation et assurez une formation de haute qualité\n• Lors de la préparation au processus de qualification, vous aidez les apprenants et favorisez leur indépendance\n• En tant que modèle professionnel et personnel, vous participez activement à l'atelier\n\nPourquoi tu réussis ?\n• La formation professionnelle terminée en tant que spécialiste de la mécatronique automobile EFZ domaine de véhicules commerciaux, camion, machines agricoles ou de construction forme votre base\n• Idéalement, vous avez déjà de l'expérience en tant que formateur professionnel ou êtes prêt à terminer l'enseignement complémentaire correspondant.\n• Vous aimez la formation et la promotion des jeunes professionnels\n• L'empathie, la responsabilité et l'orientation de la solution vous distinguent\n• Une méthode de travail indépendante et structurée est une question bien sûr pour vous – la qualité et la sécurité sont votre priorité absolue\n\nVos avantages\n• Des règles de vacances attrayantes: Avec nous vous commencez par 5 semaines de vacances et même bénéficier de 6 semaines à partir de la 5ème année de service!\n• Culture familiale : Vous faites partie de notre culture familiale - le respect, la confiance et la décence sont importants pour nous\n• Équipement de travail moderne: Nous suivons les temps - vous avez des équipements de travail modernes et sûrs à votre disposition\n• Parking gratuit: Préparez-vous pour le stationnement - avec nous vous pouvez vous garer gratuitement\n\nQui nous sommes\nPour nous en tant qu'entreprise, l'accent est mis sur une coopération solidaire et une atmosphère de travail positive. C'est pourquoi nous apprécions particulièrement les qualités telles que l'esprit d'équipe, la serviabilité et la motivation. Nous attachons également une grande importance à la ponctualité, à la fidélité et à la précision, car ces valeurs constituent la base d'un mode de travail fiable et axé sur le client."
-      },
-      "needsRetranslation": false,
-      "location": "Dällikon",
-      "canton": "ZH",
-      "url": "https://live.solique.ch/planzer/job/details/4106532",
-      "source": "Planzer Dedicated Parser (Solique)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:24:24.105Z",
-      "addressLocality": "Dällikon",
-      "addressRegion": "ZH",
-      "streetAddress": "Industriestrasse 10",
-      "postalCode": "8108",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Trasporti / Autisti",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Trasporti / Logistica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/planzer/job/details/4106532",
-      "externalId": "4106532",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
-        "trainer-truck-commercial-vehicle-technology-m-f-d-planzer-dallikon",
-        "trainer-truck-commercial-vehicle-technology-h-f-d-planzer-dallikon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon"
-        ],
-        "en": [
-          "trainer-truck-commercial-vehicle-technology-m-f-d-planzer-dallikon"
-        ],
-        "fr": [
-          "trainer-truck-commercial-vehicle-technology-h-f-d-planzer-dallikon"
-        ]
-      },
-      "firstSeenAt": "2026-10-29T09:31:36.871Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:24:24.105Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
-    },
-    {
-      "id": "planzer-7ce1a661e2db",
-      "slug": "addetto-a-allo-smistamento-su-turni-m-f-d-planzer-pratteln",
-      "slugByLocale": {
-        "it": "addetto-a-allo-smistamento-su-turni-m-f-d-planzer-pratteln",
-        "en": "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
-        "de": "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
-        "fr": "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln"
-      },
-      "company": "Planzer",
-      "companyKey": "planzer",
-      "companyDomain": "planzer.ch",
-      "title": "Mitarbeiter Umschlag im Schichtbetrieb (m/w/d)",
-      "titleByLocale": {
-        "it": "Addetto/a allo smistamento su turni (m/f/d)",
-        "en": "Employees handling shift operation (m/f/d)",
-        "de": "Mitarbeiter Umschlag im Schichtbetrieb (m/w/d)",
-        "fr": "Employés chargés de l'opération de poste (h/f/d)"
-      },
-      "description": "Wir sind ein schweizweit agierendes Logistikunternehmen. Als modernes Strassencenter lassen wir jeden Tag tausende von Stückgütern unseren Hub am Dreiländereck passieren. Zudem sind wir in der Schweiz führend in der Containerlogistik, weshalb wir auch Übersee Sendungen transportieren. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Beim Be- und Entladen von LKWs und Bahnwagen bist du der absolute Profi und kontrollierst dabei die Waren und Paletten\n• Du sorgst dafür, dass die Ware sicher und schnell auf den richtigen Lagerplatz kommt. Chaos? Nicht mit dir!\n• Die Ware bewegst du vorwiegend mit Flurfördergeräten von A nach B\n• Du bist verantwortlich für einen reibungslosen Ablauf und einen sauberen und ordentlichen Warenumschlag\n• Du packst bei allgemeinen Lagerarbeiten mit an und unterstützt das Team, wo es dich braucht\n\nWeshalb es dir gelingt\n• Schichtarbeiten ist genau dein Ding? Perfekt, denn unsere Arbeitszeiten sind von 05:00 bis 14:30 Uhr und von 14:30 bis 00:30 Uhr im wöchentlicher Wechsel\n• Du konntest bereits Erfahrung im Lager- oder Logistikbereich sammeln\n• Du bist bereits stolzer Besitzer eines Staplerausweises\n• Mündlich kannst du dich sicher in deutscher Sprache ausdrücken\n• Deine effiziente, selbständige und zuverlässige Arbeitsweise zeichnen dich aus und du übernimmst gerne Verantwortung\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Moderne Arbeitsgeräte: Wir gehen mit der Zeit - dir stehen moderne und sichere Arbeitsgeräte zur Verfügung\n• Gute Verkehrsanbindung: Top Verkehrsanbindung - schneller zur Arbeit, mehr Freizeit\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-      "descriptionByLocale": {
-        "it": "Siamo un'azienda logistica che opera in tutta la Svizzera. Come moderno centro di strada, permettiamo a migliaia di pezzi di passare attraverso il nostro hub al triangolo di confine ogni giorno. Inoltre, siamo leader nella logistica dei container in Svizzera, motivo per cui trasportiamo anche spedizioni all'estero. Diventa parte del nostro team e modella il futuro della logistica!\n\nChe cosa si muove\n• Quando si caricano e scaricano camion e auto da treno, si è il professionista assoluto e controllare i prodotti e pallet\n• Assicurarsi che le merci vengano in modo sicuro e veloce al posto giusto di stoccaggio. Caos? Non con te!\n• Le merci che si spostano principalmente con trasportatori da A a B\n• Sei responsabile di un processo liscio e di una movimentazione di merci pulita e ordinata\n• Sei coinvolto nel lavoro di magazzino generale e supporta il team in cui ha bisogno di te\n\nPerché hai successo?\n• Il lavoro a turni e' esattamente la tua cosa? Perfetto, perché le nostre ore di lavoro sono dalle 05:00 alle 14:30 e dalle 14:30 alle 00:30 nel cambio settimanale\n• Hai già acquisito esperienza nel settore magazzino o logistica\n• Sei già un orgoglioso proprietario di una carta per carrelli elevatori\n• Orally si può tranquillamente esprimere se stessi in tedesco\n• Il tuo modo di lavorare efficiente, indipendente e affidabile ti distingue e sei felice di assumerti la responsabilità\n\nI tuoi vantaggi\n• Attraente regolamento vacanza: Con noi si inizia con 5 settimane vacanze e anche beneficiare di 6 settimane dal 5 ° anno di servizio!\n• Cultura della famiglia: Tu diventi parte della nostra cultura familiare - rispetto, fiducia e decenza sono importanti per noi\n• Attrezzature di lavoro moderne: Continuiamo con i tempi - avete attrezzature di lavoro moderne e sicure a vostra disposizione\n• Buone connessioni di trasporto: collegamenti Top trasporto - più veloce al lavoro, più tempo libero\n\nChi siamo\nPer noi come azienda, l'attenzione è su una cooperazione di supporto e un'atmosfera di lavoro positiva. Ecco perché apprezziamo particolarmente qualità come lo spirito di squadra, la disponibilità e la motivazione. Accogliamo anche grande importanza per la puntualità, la lealtà e l'accuratezza, in quanto questi valori costituiscono la base per un modo di lavoro affidabile e orientato al cliente.",
-        "en": "We are a logistics company operating throughout Switzerland. As a modern street centre, we allow thousands of piece goods to pass through our hub at the border triangle every day. In addition, we are a leader in container logistics in Switzerland, which is why we also transport shipments overseas. Become part of our team and shape the future of logistics!\n\nWhat you move\n• When loading and unloading trucks and train cars, you are the absolute professional and control the goods and pallets\n• You make sure that the goods come safely and quickly to the right storage place. Chaos? Not with you!\n• The goods you move mainly with floor conveyors from A to B\n• You are responsible for a smooth process and a clean and orderly goods handling\n• You get involved in general warehouse work and support the team where it needs you\n\nWhy do you succeed?\n• Shift work is exactly your thing? Perfect, because our working hours are from 05:00 to 14:30 and from 14:30 to 00:30 in the weekly change\n• You have already gained experience in the warehouse or logistics sector\n• You are already a proud owner of a forklift card\n• Orally you can safely express yourself in German\n• Your efficient, independent and reliable way of working distinguishes you and you are happy to take on responsibility\n\nYour Benefits\n• Attractive holiday regulations: With us you start with 5 weeks holidays and even benefit from 6 weeks from the 5th year of service!\n• Family culture: You become part of our family culture - respect, trust and decency are important to us\n• Modern work equipment: We keep up with the times - you have modern and safe work equipment at your disposal\n• Good transport connections: Top transport connections - faster to work, more free time\n\nWho we are\nFor us as a company, the focus is on a supportive cooperation and a positive working atmosphere. That is why we particularly appreciate qualities such as team spirit, helpfulness and motivation. We also attach great importance to punctuality, loyalty and accuracy, as these values form the basis for a reliable and customer-oriented way of working.",
-        "de": "Wir sind ein schweizweit agierendes Logistikunternehmen. Als modernes Strassencenter lassen wir jeden Tag tausende von Stückgütern unseren Hub am Dreiländereck passieren. Zudem sind wir in der Schweiz führend in der Containerlogistik, weshalb wir auch Übersee Sendungen transportieren. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Beim Be- und Entladen von LKWs und Bahnwagen bist du der absolute Profi und kontrollierst dabei die Waren und Paletten\n• Du sorgst dafür, dass die Ware sicher und schnell auf den richtigen Lagerplatz kommt. Chaos? Nicht mit dir!\n• Die Ware bewegst du vorwiegend mit Flurfördergeräten von A nach B\n• Du bist verantwortlich für einen reibungslosen Ablauf und einen sauberen und ordentlichen Warenumschlag\n• Du packst bei allgemeinen Lagerarbeiten mit an und unterstützt das Team, wo es dich braucht\n\nWeshalb es dir gelingt\n• Schichtarbeiten ist genau dein Ding? Perfekt, denn unsere Arbeitszeiten sind von 05:00 bis 14:30 Uhr und von 14:30 bis 00:30 Uhr im wöchentlicher Wechsel\n• Du konntest bereits Erfahrung im Lager- oder Logistikbereich sammeln\n• Du bist bereits stolzer Besitzer eines Staplerausweises\n• Mündlich kannst du dich sicher in deutscher Sprache ausdrücken\n• Deine effiziente, selbständige und zuverlässige Arbeitsweise zeichnen dich aus und du übernimmst gerne Verantwortung\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Moderne Arbeitsgeräte: Wir gehen mit der Zeit - dir stehen moderne und sichere Arbeitsgeräte zur Verfügung\n• Gute Verkehrsanbindung: Top Verkehrsanbindung - schneller zur Arbeit, mehr Freizeit\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-        "fr": "Nous sommes une entreprise de logistique opérant dans toute la Suisse. En tant que centre de rue moderne, nous permettons à des milliers de pièces de passer par notre hub au triangle frontalier chaque jour. En outre, nous sommes un leader dans la logistique des conteneurs en Suisse, c'est pourquoi nous transportons également des expéditions à l'étranger. Faites partie de notre équipe et façonnez l'avenir de la logistique!\n\nCe que tu bouges\n• Lors du chargement et du déchargement des camions et des wagons, vous êtes le professionnel absolu et contrôlez les marchandises et les palettes\n• Vous assurez-vous que les marchandises viennent en toute sécurité et rapidement au bon endroit de stockage. Chaos ? Pas avec toi !\n• Les marchandises que vous déplacez principalement avec des convoyeurs au sol de A à B\n• Vous êtes responsable d'un processus en douceur et d'une manutention des marchandises propre et ordonnée\n• Vous vous impliquer dans le travail d'entrepôt général et soutenir l'équipe où il a besoin de vous\n\nPourquoi tu réussis ?\n• Le travail posté est exactement ton truc ? Parfait, parce que nos heures de travail sont de 05:00 à 14:30 et de 14:30 à 00:30 dans le changement hebdomadaire\n• Vous avez déjà acquis une expérience dans le secteur de l'entrepôt ou de la logistique\n• Vous êtes déjà un fier propriétaire d'une carte élévateur\n• Par voie orale, vous pouvez vous exprimer en allemand\n• Votre façon de travailler efficace, indépendante et fiable vous distingue et vous êtes heureux d'assumer vos responsabilités\n\nVos avantages\n• Des règles de vacances attrayantes: Avec nous vous commencez par 5 semaines de vacances et même bénéficier de 6 semaines à partir de la 5ème année de service!\n• Culture familiale : vous faites partie de notre culture familiale - le respect, la confiance et la décence sont importants pour nous\n• Équipement de travail moderne: Nous suivons les temps - vous avez des équipements de travail modernes et sûrs à votre disposition\n• Bonnes connexions de transport: Top connexions de transport - plus rapide au travail, plus de temps libre\n\nQui nous sommes\nPour nous en tant qu'entreprise, l'accent est mis sur une coopération solidaire et une atmosphère de travail positive. C'est pourquoi nous apprécions particulièrement les qualités telles que l'esprit d'équipe, la serviabilité et la motivation. Nous attachons également une grande importance à la ponctualité, à la fidélité et à la précision, car ces valeurs constituent la base d'un mode de travail fiable et axé sur le client."
-      },
-      "needsRetranslation": false,
-      "location": "Pratteln",
-      "canton": "BL",
-      "url": "https://live.solique.ch/planzer/job/details/4106793",
-      "source": "Planzer Dedicated Parser (Solique)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:24:23.412Z",
-      "addressLocality": "Pratteln",
-      "addressRegion": "BL",
-      "streetAddress": "Niderfeldstrasse 5",
-      "postalCode": "4133",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Trasporti / Logistica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/planzer/job/details/4106793",
-      "externalId": "4106793",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
-        "collaboratore-trice-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
-        "employees-handling-shift-operation-m-f-d-planzer-pratteln",
-        "employes-charges-de-l-operation-de-poste-h-f-d-planzer-pratteln"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln",
-          "collaboratore-trice-umschlag-im-schichtbetrieb-m-w-d-planzer-pratteln"
-        ],
-        "en": [
-          "employees-handling-shift-operation-m-f-d-planzer-pratteln"
-        ],
-        "fr": [
-          "employes-charges-de-l-operation-de-poste-h-f-d-planzer-pratteln"
-        ]
-      },
-      "salaryMin": 62000,
-      "salaryMax": 94000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:24:23.412Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
-    },
-    {
-      "id": "planzer-c679fa8fb392",
-      "slug": "autista-cat-ce-m-f-d-planzer-emmen",
-      "slugByLocale": {
-        "it": "autista-cat-ce-m-f-d-planzer-emmen",
-        "en": "chauffeur-kat-ce-m-w-d-planzer-emmen",
-        "de": "chauffeur-kat-ce-m-w-d-planzer-emmen",
-        "fr": "chauffeur-kat-ce-m-w-d-planzer-emmen"
-      },
-      "company": "Planzer",
-      "companyKey": "planzer",
-      "companyDomain": "planzer.ch",
-      "title": "Chauffeur Kat. CE (m/w/d)",
-      "titleByLocale": {
-        "it": "Autista Cat. CE (m/f/d)",
-        "en": "Driver Category CE (m/f/d)",
-        "de": "Chauffeur Kat. CE (m/w/d)",
-        "fr": "Chauffeur catégorie CE (h/f/d)"
-      },
-      "description": "Ob klein oder gross, einfach oder komplex – wir transportieren und lagern Güter. Mit motivierten Mitarbeitenden und modernen Fahrzeugen bedienen wir von Emmen nicht nur die Region, sondern auch die hintersten Winkel der Schweiz. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Anhand der Einsatzplanung der Disposition führst du die Transportaufträge im nationalen Verkehr aus und lieferst die Ware termingerecht und professionell an unsere Kunden\n• Be- und Entladung? Kein Problem für dich - du packst mit an und sorgst dafür, dass alles sicher verstaut ist\n• Du stellst sicher, dass das Ladegut perfekt gesichert ist – nichts bleibt dem Zufall überlassen\n• Dein Fahrzeug ist zusammen mit dir die wichtigste und stets sichtbare Visitenkarte unseres Unternehmens – deshalb kümmerst du dich sorgfältig um dessen Pflege und Unterhalt\n\nWeshalb es dir gelingt\n• Du hast den Führerausweis Kat. CE in der Tasche und kannst Anhängerzug und Sattelschlepper fahren\n• Von Vorteil bringst du bereits Erfahrungen im Stückguttransport mit und besitzt den Staplerausweis sowie den ADR-Ausweis\n• Deine Fahrerbewilligungen sind alle auf dem neusten Stand\n• In der Region kennst du dich gut aus und fühlst dich auf der Strasse zuhause\n• Mündlich und schriftlich kannst du dich sicher in deutscher Sprache ausdrücken\n• Du bist zuverlässig, flexibel und durch deine Belastbarkeit bereit, auch in stressigen Momenten Vollgas zu geben\n\nDeine Benefits\n• Grosszügiges Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Qualitätsbonus: Qualität wird bei uns grossgeschrieben und belohnt\n• Zentrale Einführungsschulung: Deine ersten Arbeitstage verbringst du in der zentralen Einführung, wo dir die wichtigsten Grundlagen vermittelt werden\n• Moderner Fuhrpark: Mit unserem modernen Fahrzeugpark ist Fahrspass garantiert!\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-      "descriptionByLocale": {
-        "it": "Che sia piccolo o grande, semplice o complesso – trasportiamo e riportiamo merci. Con dipendenti motivati e veicoli moderni, a Emmen serviamo non solo la regione, ma anche gli angoli più posteriori della Svizzera. Diventa parte del nostro team e modella il futuro della logistica!\n\nChe cosa si muove\n• Sulla base della pianificazione della pianificazione, si effettuano gli ordini di trasporto nel traffico nazionale e consegnare le merci in tempo e professionalmente ai nostri clienti\n• Caricamento e scarico? Nessun problema per voi - si ottiene coinvolto e assicurarsi che tutto è sicuro memorizzato\n• Assicurarsi che il carico sia perfettamente protetto – Nulla è lasciato al caso\n• Insieme a voi, il vostro veicolo è il più importante e sempre visibile biglietto da visita della nostra azienda – in modo da prendersi cura della sua cura e manutenzione\n\nPerché hai successo?\n• Ha la patente Kat. CE in tasca e può guidare rimorchio e trattori semirimorchio\n• Vantaggiosamente, avete già esperienza nel trasporto di carico generale e hanno l'ID del camion e l'ID ADR.\n• I permessi del conducente sono tutti aggiornati\n• Nella regione si conosce bene e sentirsi a casa per le strade\n• Orale e scritto si può certamente esprimere in tedesco\n• Sei affidabile, flessibile e, grazie alla tua resilienza, pronto ad andare a piena velocità anche in momenti stressanti\n\nI tuoi vantaggi\n• Regole di vacanza generose: Con noi si inizia con 5 settimane vacanze e anche beneficiare di 6 settimane dal 5 ° anno di servizio!\n• Bonus di qualità: La qualità è scritta nella nostra capitale e premiata\n• Formazione introduttiva centrale: Passerete i vostri primi giorni di lavoro nell'introduzione centrale, dove sarete insegnati le basi più importanti\n• Moderna flotta di veicoli: Con la nostra moderna flotta di veicoli, il piacere di guida è garantito!\n\nChi siamo\nPer noi come azienda, l'attenzione è su una cooperazione di supporto e un'atmosfera di lavoro positiva. Ecco perché apprezziamo particolarmente qualità come lo spirito di squadra, la disponibilità e la motivazione. Accogliamo anche grande importanza per la puntualità, la lealtà e l'accuratezza, in quanto questi valori costituiscono la base per un modo di lavoro affidabile e orientato al cliente.",
-        "en": "Whether small or large, simple or complex – we transport and store goods. With motivated employees and modern vehicles, we at Emmen serve not only the region, but also the rearmost corners of Switzerland. Become part of our team and shape the future of logistics!\n\nWhat you move\n• Based on the planning of the scheduling, you carry out the transport orders in national traffic and deliver the goods on time and professionally to our customers\n• Loading and unloading? No problem for you - you get involved and make sure that everything is safely stored\n• You make sure the cargo is perfectly secured – Nothing is left to chance\n• Together with you, your vehicle is the most important and always visible business card of our company – so you take care of its care and maintenance\n\nWhy do you succeed?\n• You have the driver’s license Kat. CE in your pocket and can drive trailer and semi-trailer tractors\n• Advantageously, you already have experience in general cargo transport and have the truck ID and the ADR ID.\n• Your driver permits are all up to date\n• In the region you know yourself well and feel at home on the streets\n• Oral and written you can certainly express yourself in German\n• You are reliable, flexible and, thanks to your resilience, ready to go full speed even in stressful moments\n\nYour Benefits\n• Generous holiday regulations: With us you start with 5 weeks holidays and even benefit from 6 weeks from the 5th year of service!\n• Quality bonus: Quality is written in our capital and rewarded\n• Central introductory training: You will spend your first working days in the central introduction, where you will be taught the most important basics\n• Modern vehicle fleet: With our modern vehicle fleet, driving pleasure is guaranteed!\n\nWho we are\nFor us as a company, the focus is on a supportive cooperation and a positive working atmosphere. That is why we particularly appreciate qualities such as team spirit, helpfulness and motivation. We also attach great importance to punctuality, loyalty and accuracy, as these values form the basis for a reliable and customer-oriented way of working.",
-        "de": "Ob klein oder gross, einfach oder komplex – wir transportieren und lagern Güter. Mit motivierten Mitarbeitenden und modernen Fahrzeugen bedienen wir von Emmen nicht nur die Region, sondern auch die hintersten Winkel der Schweiz. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Anhand der Einsatzplanung der Disposition führst du die Transportaufträge im nationalen Verkehr aus und lieferst die Ware termingerecht und professionell an unsere Kunden\n• Be- und Entladung? Kein Problem für dich - du packst mit an und sorgst dafür, dass alles sicher verstaut ist\n• Du stellst sicher, dass das Ladegut perfekt gesichert ist – nichts bleibt dem Zufall überlassen\n• Dein Fahrzeug ist zusammen mit dir die wichtigste und stets sichtbare Visitenkarte unseres Unternehmens – deshalb kümmerst du dich sorgfältig um dessen Pflege und Unterhalt\n\nWeshalb es dir gelingt\n• Du hast den Führerausweis Kat. CE in der Tasche und kannst Anhängerzug und Sattelschlepper fahren\n• Von Vorteil bringst du bereits Erfahrungen im Stückguttransport mit und besitzt den Staplerausweis sowie den ADR-Ausweis\n• Deine Fahrerbewilligungen sind alle auf dem neusten Stand\n• In der Region kennst du dich gut aus und fühlst dich auf der Strasse zuhause\n• Mündlich und schriftlich kannst du dich sicher in deutscher Sprache ausdrücken\n• Du bist zuverlässig, flexibel und durch deine Belastbarkeit bereit, auch in stressigen Momenten Vollgas zu geben\n\nDeine Benefits\n• Grosszügiges Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Qualitätsbonus: Qualität wird bei uns grossgeschrieben und belohnt\n• Zentrale Einführungsschulung: Deine ersten Arbeitstage verbringst du in der zentralen Einführung, wo dir die wichtigsten Grundlagen vermittelt werden\n• Moderner Fuhrpark: Mit unserem modernen Fahrzeugpark ist Fahrspass garantiert!\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-        "fr": "Petite ou grande, simple ou complexe – nous transportons et entreposons des marchandises. Avec des employés motivés et des véhicules modernes, nous servons non seulement la région, mais aussi les coins arrière de la Suisse. Faites partie de notre équipe et façonnez l'avenir de la logistique!\n\nCe que tu bouges\n• Sur la base de la planification de la programmation, vous effectuez les commandes de transport dans le trafic national et livrez les marchandises à temps et professionnellement à nos clients\n• Chargement et déchargement ? Aucun problème pour vous - vous vous engagez et assurez-vous que tout est stocké en toute sécurité\n• Vous assurez-vous que la cargaison est parfaitement sécurisée – Rien n'est laissé au hasard\n• Avec vous, votre véhicule est la carte de visite la plus importante et la plus visible de notre entreprise.\n\nPourquoi tu réussis ?\n• Vous avez le permis de conduire Kat. CE dans votre poche et peut conduire remorque et semi-remorques tracteurs\n• Avantageusement, vous avez déjà de l'expérience dans le transport général de marchandises et avez l'ID du camion et l'ID ADR.\n• Vos permis de conduire sont à jour\n• Dans la région, vous vous connaissez bien et vous sentez chez vous dans les rues\n• Oral et écrit, vous pouvez certainement vous exprimer en allemand\n• Vous êtes fiable, flexible et, grâce à votre résilience, prêt à aller à pleine vitesse même dans des moments stressants\n\nVos avantages\n• Règles de vacances généreuses: Avec nous vous commencez par 5 semaines de vacances et même bénéficier de 6 semaines à partir de la 5ème année de service!\n• Bonus de qualité: La qualité est écrite dans notre capital et récompensée\n• Formation d'introduction centrale: Vous passerez vos premiers jours de travail dans l'introduction centrale, où vous serez enseigné les bases les plus importantes\n• flotte de véhicules modernes: Avec notre flotte de véhicules modernes, le plaisir de conduire est garanti!\n\nQui nous sommes\nPour nous en tant qu'entreprise, l'accent est mis sur une coopération solidaire et une atmosphère de travail positive. C'est pourquoi nous apprécions particulièrement les qualités telles que l'esprit d'équipe, la serviabilité et la motivation. Nous attachons également une grande importance à la ponctualité, à la fidélité et à la précision, car ces valeurs constituent la base d'un mode de travail fiable et axé sur le client."
-      },
-      "needsRetranslation": false,
-      "location": "Emmen",
-      "canton": "LU",
-      "url": "https://live.solique.ch/planzer/job/details/4106848",
-      "source": "Planzer Dedicated Parser (Solique)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:24:22.771Z",
-      "addressLocality": "Emmen",
-      "addressRegion": "LU",
-      "streetAddress": "Feldmattstrasse 31",
-      "postalCode": "6032",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Trasporti / Autisti",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Trasporti / Logistica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/planzer/job/details/4106848",
-      "externalId": "4106848",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "chauffeur-kat-ce-m-w-d-planzer-emmen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "chauffeur-kat-ce-m-w-d-planzer-emmen"
-        ]
-      },
-      "firstSeenAt": "2026-09-30T21:10:57.543Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-02T09:24:22.771Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
-    },
-    {
-      "id": "planzer-befc8426019f",
-      "slug": "dipartimento-amministrazione-trasporti-m-f-d-planzer-emmen",
-      "slugByLocale": {
-        "it": "dipartimento-amministrazione-trasporti-m-f-d-planzer-emmen",
-        "en": "transport-administration-department-m-f-d-planzer-emmen",
-        "de": "sachbearbeiter-transportadministration-m-w-d-planzer-emmen",
-        "fr": "sachbearbeiter-transportadministration-m-w-d-planzer-emmen"
-      },
-      "company": "Planzer",
-      "companyKey": "planzer",
-      "companyDomain": "planzer.ch",
-      "title": "Sachbearbeiter Transportadministration (m/w/d)",
-      "titleByLocale": {
-        "it": "Dipartimento Amministrazione Trasporti (m/f/d)",
-        "en": "Transport Administration Department (m/f/d)",
-        "de": "Sachbearbeiter Transportadministration (m/w/d)",
-        "fr": "Département d'administration des transports (h/f/d)"
-      },
-      "description": "Ob klein oder gross, einfach oder komplex – wir transportieren und lagern Güter. Mit motivierten Mitarbeitenden und modernen Fahrzeugen bedienen wir von Emmen nicht nur die Region, sondern auch die hintersten Winkel der Schweiz. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Du betreust unsere Kunden und sorgst für einen reibungslosen Ablauf in unserer Transportadministration\n• Als Ansprechperson für unsere Kunden bearbeitest du Anliegen kompetent und stellst eine professionelle Betreuung sicher\n• Transportaufträge werden von dir zuverlässig erfasst und Fakturen termingerecht erstellt\n• Mit deinem Blick für effiziente Abläufe bringst du Ideen ein, optimierst bestehende Prozesse und wirkst bei deren Weiterentwicklung aktiv mit\n• Administrative Aufgaben, Stammdatenpflege sowie die Erstellung von Auswertungen und Statistiken runden dein vielseitiges Aufgabengebiet ab\n\nWeshalb es dir gelingt\n• Du bringst zwingend eine abgeschlossene kaufmännische Grundausbildung oder gleichwertige Ausbildung mit - wenn du Erfahrung in der Transportlogistik hast ist dies von grossem Vorteil\n• Mündlich und schriftlich kannst du dich sicher in deutscher Sprache ausdrücken, Englisch und Französisch sind von Vorteil\n• Eine schnelle Auffassungsgabe, vernetztes Denken sowie eine kundenorientierte Arbeitsweise zeichnen dich aus\n• Du arbeitest zuverlässig, genau und behältst auch in hektischen Situationen den Überblick\n• Flexibilität, Teamfähigkeit und gute EDV-Anwenderkenntnisse runden dein Profil ab\n\nDeine Benefits\n• Weiterbildungs- und Entwicklungsmöglichkeiten: Bei uns kannst du dich entwickeln - wir fördern und fordern Talente\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Möglichkeit für Homeoffice: Wir gehen mit der Zeit - geniesse bei uns den Vorteil von Homeoffice\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-      "descriptionByLocale": {
-        "it": "Che sia piccolo o grande, semplice o complesso – trasportiamo e riportiamo merci. Con dipendenti motivati e veicoli moderni, a Emmen serviamo non solo la regione, ma anche gli angoli più posteriori della Svizzera. Diventa parte del nostro team e modella il futuro della logistica!\n\nChe cosa si muove\n• Si prende cura dei nostri clienti e assicurarsi che la nostra amministrazione di trasporto funziona senza problemi\n• Come persona di contatto per i nostri clienti, gestirete le questioni in modo competente e garantire un supporto professionale\n• Gli ordini di trasporto sono registrati in modo affidabile da voi e fatture create in tempo\n• Con il vostro occhio per processi efficienti, portate idee, ottimizzate i processi esistenti e partecipate attivamente al loro ulteriore sviluppo.\n• I compiti amministrativi, la manutenzione dei dati master e la creazione di valutazioni e statistiche completano la vostra versatile area di responsabilità\n\nPerché hai successo?\n• Siete tenuti a portare una formazione di base commerciale completa o formazione equivalente - se avete esperienza nella logistica dei trasporti questo è un grande vantaggio\n• Orale e scritto si può certamente esprimere in tedesco, inglese e francese sono vantaggiosi\n• Una rapida comprensione, un pensiero in rete e un metodo di lavoro orientato al cliente ti distinguono\n• Si lavora in modo affidabile, preciso e tenere traccia anche in situazioni frenetiche\n• Flessibilità, lavoro di squadra e buona conoscenza degli utenti IT completano il tuo profilo\n\nI tuoi vantaggi\n• Ulteriori opportunità di formazione e sviluppo: Con noi si può sviluppare - promuoviamo e sfidare i talenti\n• Cultura della famiglia: Tu diventi parte della nostra cultura familiare - rispetto, fiducia e decenza sono importanti per noi\n• Attraente regolamento vacanza: Con noi si inizia con 5 settimane vacanze e anche beneficiare di 6 settimane dal 5 ° anno di servizio!\n• Opportunità per l'ufficio di casa: andiamo con i tempi - godere del vantaggio dell'ufficio di casa\n\nChi siamo\nPer noi come azienda, l'attenzione è su una cooperazione di supporto e un'atmosfera di lavoro positiva. Ecco perché apprezziamo particolarmente qualità come lo spirito di squadra, la disponibilità e la motivazione. Accogliamo anche grande importanza per la puntualità, la lealtà e l'accuratezza, in quanto questi valori costituiscono la base per un modo di lavoro affidabile e orientato al cliente.",
-        "en": "Whether small or large, simple or complex – we transport and store goods. With motivated employees and modern vehicles, we at Emmen serve not only the region, but also the rearmost corners of Switzerland. Become part of our team and shape the future of logistics!\n\nWhat you move\n• You look after our customers and ensure that our transport administration runs smoothly\n• As a contact person for our customers, you will handle issues competently and ensure professional support\n• Transport orders are reliably recorded by you and invoices created on time\n• With your eye for efficient processes, you bring in ideas, optimize existing processes and actively participate in their further development.\n• Administrative tasks, master data maintenance and the creation of evaluations and statistics round off your versatile area of responsibility\n\nWhy do you succeed?\n• You are required to bring a completed commercial basic training or equivalent training - if you have experience in transport logistics this is a great advantage\n• Oral and written you can certainly express yourself in German, English and French are advantageous\n• A quick comprehension, networked thinking and a customer-oriented working method distinguish you\n• You work reliably, accurately and keep track even in hectic situations\n• Flexibility, teamwork and good IT user knowledge round off your profile\n\nYour Benefits\n• Further education and development opportunities: With us you can develop yourself - we promote and challenge talents\n• Family culture: You become part of our family culture - respect, trust and decency are important to us\n• Attractive holiday regulations: With us you start with 5 weeks holidays and even benefit from 6 weeks from the 5th year of service!\n• Opportunity for home office: We go with the times - enjoy the advantage of home office\n\nWho we are\nFor us as a company, the focus is on a supportive cooperation and a positive working atmosphere. That is why we particularly appreciate qualities such as team spirit, helpfulness and motivation. We also attach great importance to punctuality, loyalty and accuracy, as these values form the basis for a reliable and customer-oriented way of working.",
-        "de": "Ob klein oder gross, einfach oder komplex – wir transportieren und lagern Güter. Mit motivierten Mitarbeitenden und modernen Fahrzeugen bedienen wir von Emmen nicht nur die Region, sondern auch die hintersten Winkel der Schweiz. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Du betreust unsere Kunden und sorgst für einen reibungslosen Ablauf in unserer Transportadministration\n• Als Ansprechperson für unsere Kunden bearbeitest du Anliegen kompetent und stellst eine professionelle Betreuung sicher\n• Transportaufträge werden von dir zuverlässig erfasst und Fakturen termingerecht erstellt\n• Mit deinem Blick für effiziente Abläufe bringst du Ideen ein, optimierst bestehende Prozesse und wirkst bei deren Weiterentwicklung aktiv mit\n• Administrative Aufgaben, Stammdatenpflege sowie die Erstellung von Auswertungen und Statistiken runden dein vielseitiges Aufgabengebiet ab\n\nWeshalb es dir gelingt\n• Du bringst zwingend eine abgeschlossene kaufmännische Grundausbildung oder gleichwertige Ausbildung mit - wenn du Erfahrung in der Transportlogistik hast ist dies von grossem Vorteil\n• Mündlich und schriftlich kannst du dich sicher in deutscher Sprache ausdrücken, Englisch und Französisch sind von Vorteil\n• Eine schnelle Auffassungsgabe, vernetztes Denken sowie eine kundenorientierte Arbeitsweise zeichnen dich aus\n• Du arbeitest zuverlässig, genau und behältst auch in hektischen Situationen den Überblick\n• Flexibilität, Teamfähigkeit und gute EDV-Anwenderkenntnisse runden dein Profil ab\n\nDeine Benefits\n• Weiterbildungs- und Entwicklungsmöglichkeiten: Bei uns kannst du dich entwickeln - wir fördern und fordern Talente\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Möglichkeit für Homeoffice: Wir gehen mit der Zeit - geniesse bei uns den Vorteil von Homeoffice\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-        "fr": "Petite ou grande, simple ou complexe – nous transportons et entreposons des marchandises. Avec des employés motivés et des véhicules modernes, nous servons non seulement la région, mais aussi les coins arrière de la Suisse. Faites partie de notre équipe et façonnez l'avenir de la logistique!\n\nCe que tu bouges\n• Vous vous occupez de nos clients et vous assurez que notre administration des transports fonctionne bien\n• En tant que personne de contact pour nos clients, vous traiterez les problèmes avec compétence et assurerez un soutien professionnel\n• Les commandes de transport sont enregistrées de manière fiable par vous et les factures créées à temps\n• Avec votre œil pour des processus efficaces, vous apportez des idées, optimisez les processus existants et participez activement à leur développement ultérieur.\n• Les tâches administratives, la gestion des données et la création d'évaluations et de statistiques complètent votre domaine de responsabilité polyvalent\n\nPourquoi tu réussis ?\n• Vous devez apporter une formation commerciale de base ou une formation équivalente - si vous avez de l'expérience dans la logistique de transport c'est un grand avantage\n• Oral et écrit vous pouvez certainement vous exprimer en allemand, anglais et français sont avantageux\n• Une compréhension rapide, une pensée en réseau et une méthode de travail axée sur le client vous distinguent\n• Vous travaillez de manière fiable, précise et vous surveillez même dans des situations agitées\n• Flexibilité, travail d'équipe et bonne connaissance utilisateur IT complètent votre profil\n\nVos avantages\n• Possibilités d'éducation et de développement supplémentaires: Avec nous vous pouvez vous développer - nous promouvons et défions les talents\n• Culture familiale : vous faites partie de notre culture familiale - le respect, la confiance et la décence sont importants pour nous\n• Des règles de vacances attrayantes: Avec nous vous commencez par 5 semaines de vacances et même bénéficier de 6 semaines à partir de la 5ème année de service!\n• Possibilité pour le bureau à domicile: Nous allons avec le temps - profiter de l'avantage du bureau à domicile\n\nQui nous sommes\nPour nous en tant qu'entreprise, l'accent est mis sur une coopération solidaire et une atmosphère de travail positive. C'est pourquoi nous apprécions particulièrement les qualités telles que l'esprit d'équipe, la serviabilité et la motivation. Nous attachons également une grande importance à la ponctualité, à la fidélité et à la précision, car ces valeurs constituent la base d'un mode de travail fiable et axé sur le client."
-      },
-      "needsRetranslation": false,
-      "location": "Emmen",
-      "canton": "LU",
-      "url": "https://live.solique.ch/planzer/job/details/4109365",
-      "source": "Planzer Dedicated Parser (Solique)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:24:22.094Z",
-      "addressLocality": "Emmen",
-      "addressRegion": "LU",
-      "streetAddress": "Feldmattstrasse 31",
-      "postalCode": "6032",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Trasporti / Logistica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/planzer/job/details/4109365",
-      "externalId": "4109365",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "sachbearbeiter-transportadministration-m-w-d-planzer-emmen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-transportadministration-m-w-d-planzer-emmen"
-        ],
-        "en": [
-          "sachbearbeiter-transportadministration-m-w-d-planzer-emmen"
-        ]
-      },
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:24:22.094Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2
     }

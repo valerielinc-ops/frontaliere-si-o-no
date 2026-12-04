@@ -1,7 +1,7 @@
 {
   "crawlerKey": "privatklinik-hohenegg",
-  "assembledAt": "2026-12-04T09:16:33.919Z",
-  "runId": "47303493414",
+  "assembledAt": "2026-12-04T21:17:45.575Z",
+  "runId": "47425387033",
   "jobs": [
     {
       "id": "privatklinik-hohenegg-db8101c04ba7",
@@ -35,7 +35,7 @@
       "url": "https://apply.refline.ch/640332/0038/pub/18/index.html",
       "source": "Privatklinik Hohenegg Dedicated Parser (Refline 640332)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:16:24.445Z",
+      "crawledAt": "2026-12-04T21:17:40.752Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
       },
       "streetAddress": "Hohenegg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:16:24.445Z",
+      "validThrough": "2027-01-03T21:17:40.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://apply.refline.ch/640332/0055/pub/2/index.html",
       "source": "Privatklinik Hohenegg Dedicated Parser (Refline 640332)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:16:24.019Z",
+      "crawledAt": "2026-12-04T21:17:40.253Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -204,7 +204,7 @@
       },
       "streetAddress": "Hohenegg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:16:24.019Z",
+      "validThrough": "2027-01-03T21:17:40.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -239,7 +239,7 @@
       "url": "https://apply.refline.ch/640332/0052/pub/3/index.html",
       "source": "Privatklinik Hohenegg Dedicated Parser (Refline 640332)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:16:23.567Z",
+      "crawledAt": "2026-12-04T21:17:39.743Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -315,7 +315,7 @@
       },
       "streetAddress": "Hohenegg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:16:23.567Z",
+      "validThrough": "2027-01-03T21:17:39.743Z",
       "validThroughSource": "last-observed-window"
     }
   ]
