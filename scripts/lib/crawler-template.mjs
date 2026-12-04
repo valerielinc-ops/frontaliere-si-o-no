@@ -1466,12 +1466,24 @@ export async function runStandardCrawlerPipeline(config) {
 
   // Invoke the helper even when no job disappeared: it also persists repairs
   // to legacy entries already present in the expired slice.
+  const retainedLive = [];
   const archived = archiveRemovedJobsToSlice(diff.removedJobs, companyKey, {
     activeJobs: clean,
+    retainedLive,
   });
   if (archived > 0) {
     console.log(
       `📦 Archived ${archived} removed jobs → data/jobs/expired/by-crawler/${companyKey}.json`,
+    );
+  }
+  if (retainedLive.length > 0) {
+    // A removed record whose posting is still active under another slug did not
+    // expire: its routes now sit in that active record's history, which has to
+    // reach the scratch file the next steps read.
+    writeJsonAtomic(DATA_JOBS, clean);
+    console.log(
+      `↪️ ${companyLabel}: ${retainedLive.length} removed job(s) still active under another slug `
+      + 'were not archived as expired; their routes moved to the active record.',
     );
   }
 

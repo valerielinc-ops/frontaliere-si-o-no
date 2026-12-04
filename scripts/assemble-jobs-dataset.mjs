@@ -3671,11 +3671,14 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // Removals the caller archives itself (housekeeping proof). Only those: every
   // other row this write retires is still archived here.
   const callerArchivedKeys = new Set((options.callerArchivedJobs || []).map(shrinkJobKey));
+  // `finalJobs` is the payload written below, so a route carried onto an active
+  // twin of a removed row (same posting, new slug) is persisted with it.
   const archived = options.skipRetiredArchive
     ? 0
     : archiveRemovedJobsToSlice(
       removedJobs.filter((job) => !callerArchivedKeys.has(shrinkJobKey(job))),
       crawlerKey,
+      { liveJobs: finalJobs, retainedLive: [] },
     );
   if (archived > 0) {
     console.log(
