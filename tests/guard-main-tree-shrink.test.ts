@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { countTrackedPaths, evaluateTreeCounts, guardTreeShrink, resolveCommitRevision } from '../scripts/ci/guard-main-tree-shrink.mjs';
 
@@ -100,4 +101,42 @@ describe('main tree shrink guard', () => {
       '"${PUSH_CANDIDATE_SHA}:refs/heads/main"',
     );
   });
+});
+
+
+it('verifies an accepted push after one stale read without repeating the write', () => {
+  const fixture = mkdtempSync(join(tmpdir(), 'main-tree-readback-'));
+  try {
+    const remote = join(fixture, 'remote.git');
+    const repo = join(fixture, 'repo');
+    git(fixture, ['init', '--bare', '-q', remote]);
+    git(fixture, ['init', '-q', '-b', 'main', repo]);
+    git(repo, ['config', 'user.name', 'Fixture']);
+    git(repo, ['config', 'user.email', 'fixture@example.invalid']);
+    git(repo, ['commit', '--allow-empty', '-qm', 'base']);
+    git(repo, ['push', '-q', remote, 'main']);
+    git(repo, ['commit', '--allow-empty', '-qm', 'candidate']);
+    const candidate = git(repo, ['rev-parse', 'HEAD']);
+    const trace = join(fixture, 'git-calls');
+    const realGit = execFileSync('which', ['git'], { encoding: 'utf8' }).trim();
+    writeFileSync(join(fixture, 'git'), `#!/bin/sh
+case "$1" in
+  fetch)
+    printf 'fetch\n' >> "$GUARD_TEST_TRACE"
+    if [ "$(grep -c '^fetch$' "$GUARD_TEST_TRACE")" -eq 2 ]; then exit 0; fi ;;
+  push) printf 'push\n' >> "$GUARD_TEST_TRACE" ;;
+esac
+exec "$GUARD_TEST_REAL_GIT" "$@"
+`, { mode: 0o755 });
+    const guard = fileURLToPath(new URL('../scripts/ci/guard-main-tree-shrink.mjs', import.meta.url));
+    const result = execFileSync(process.execPath, [guard, '--push-main', '--remote', remote, '--target', 'main', '--after', candidate], {
+      cwd: repo, encoding: 'utf8',
+      env: { ...process.env, PATH: `${fixture}:${process.env.PATH}`, GUARD_TEST_TRACE: trace, GUARD_TEST_REAL_GIT: realGit },
+    });
+    expect(result).toContain('guarded main push:');
+    expect(readFileSync(trace, 'utf8').trim().split('\n')).toEqual(['fetch', 'push', 'fetch', 'fetch']);
+    expect(git(remote, ['rev-parse', 'refs/heads/main'])).toBe(candidate);
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
 });

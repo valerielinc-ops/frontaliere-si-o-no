@@ -597,11 +597,18 @@ async function pushMainSafely(options, cwd = process.cwd()) {
       return pushResult.status;
     }
 
-    await fetchRemoteMain(true);
     try {
-      const final = await resolveCommitRevisionForPush(trackingRef, cwd, remainingTimeoutMs());
-      if (!await isAncestor(candidate, final, cwd, remainingTimeoutMs())) {
-        throw new Error(`Push returned success, but the final remote main does not contain the candidate (candidate ${candidate}, remote ${final})`);
+      let final;
+      for (const waitMs of [0, 250, 750, 1_500]) {
+        if (waitMs) await new Promise((resolve) => setTimeout(resolve, Math.min(waitMs, remainingTimeoutMs())));
+        await fetchRemoteMain(true);
+        final = await resolveCommitRevisionForPush(trackingRef, cwd, remainingTimeoutMs());
+        if (await isAncestor(candidate, final, cwd, remainingTimeoutMs())) break;
+        if (waitMs === 1_500 || !await isAncestor(final, candidate, cwd, remainingTimeoutMs())) {
+          throw new Error(`Push returned success, but the final remote main does not contain the candidate (candidate ${candidate}, remote ${final})`);
+        }
+        // A successful push can be followed by a read from a lagging replica.
+        // Re-read only an older tip and never repeat the write.
       }
       const finalCheck = await guardTreeShrinkForPush(expected, final, cwd, remainingTimeoutMs());
       if (finalCheck.suspicious) {
