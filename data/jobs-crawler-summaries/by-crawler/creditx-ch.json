@@ -1,7 +1,7 @@
 {
   "key": "creditx-ch",
   "label": "CreditX Sàrl",
-  "generatedAt": "2026-12-03T21:42:13.807Z",
+  "generatedAt": "2026-12-04T09:48:45.727Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -54,10 +54,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 17702,
-  "avgDurationMs": 17702,
+  "durationMs": 17769,
+  "avgDurationMs": 17769,
   "durationHistory": [
-    17702
+    17769
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -75,7 +75,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-senior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:41:31.185Z",
+      "crawledAt": "2026-12-04T09:48:05.382Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -112,7 +112,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T21:41:31.185Z",
+      "validThrough": "2027-01-03T09:48:05.382Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -134,7 +134,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-junior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:41:31.179Z",
+      "crawledAt": "2026-12-04T09:48:05.381Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -171,7 +171,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:41:31.179Z",
+      "validThrough": "2027-01-28T09:48:05.381Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -182,5 +182,5 @@
       }
     }
   ],
-  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

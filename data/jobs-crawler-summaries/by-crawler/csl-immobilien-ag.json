@@ -1,7 +1,7 @@
 {
   "key": "csl-immobilien-ag",
   "label": "CSL Immobilien AG",
-  "generatedAt": "2026-12-03T21:39:23.314Z",
+  "generatedAt": "2026-12-04T09:45:28.910Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -44,64 +44,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 7532,
-  "avgDurationMs": 7532,
+  "durationMs": 6717,
+  "avgDurationMs": 6717,
   "durationHistory": [
-    7532
+    6717
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "csl-immobilien-ag-357439cd0cff",
-      "slug": "referentea-beta-zurigo-csl-immobilien-ag-zurich-zh",
-      "company": "CSL Immobilien AG",
-      "companyKey": "csl-immobilien-ag",
-      "companyDomain": "app.jobportal.abaservices.ch",
-      "title": "Sachbearbeiter*in BETA Zürich",
-      "location": "Zürich, ZH",
-      "canton": "ZH",
-      "url": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/7fdb40d6-c3ba-5548-b8ad-e55232c8a90b?jp=ABACUS",
-      "source": "CSL Immobilien AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T22:03:08.335Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Schärenmoosstrasse",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-28",
-      "postedDate": "2026-10-28",
-      "postingDateSource": "reported",
-      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/7fdb40d6-c3ba-5548-b8ad-e55232c8a90b?jp=ABACUS",
-      "firstSeenAt": "2026-11-06T22:04:36.681Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T22:03:08.335Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/7fdb40d6-c3ba-5548-b8ad-e55232c8a90b?jp=abacus",
-      "crawlerMissStreak": 2,
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "csl-immobilien-ag-bd764aaf76dc",
@@ -115,7 +67,7 @@
       "url": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/90894baf-5ec6-cf55-6b6d-d1ff32afbbe3?jp=ABACUS",
       "source": "CSL Immobilien AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:38:36.328Z",
+      "crawledAt": "2026-12-04T09:44:55.573Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -138,7 +90,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:38:36.328Z",
+      "validThrough": "2027-02-18T09:44:55.573Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -160,7 +112,7 @@
       "url": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/60f30749-e92e-f98c-fab8-ecf4fbf29579?jp=ABACUS",
       "source": "CSL Immobilien AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:38:36.323Z",
+      "crawledAt": "2026-12-04T09:44:55.571Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -183,7 +135,7 @@
       "salaryMax": 203000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T21:38:36.323Z",
+      "validThrough": "2027-02-07T09:44:55.571Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -194,5 +146,5 @@
       }
     }
   ],
-  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }
