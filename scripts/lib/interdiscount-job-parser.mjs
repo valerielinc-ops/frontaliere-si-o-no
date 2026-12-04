@@ -216,6 +216,18 @@ async function callApi(url) {
   }
 }
 
+class InterdiscountListingOverlapError extends Error {}
+
+async function fetchJobListings(options) {
+  try {
+    return await fetchJobListingsSnapshot(options);
+  } catch (error) {
+    if (!(error instanceof InterdiscountListingOverlapError)) throw error;
+    console.warn('[interdiscount] Source pages overlapped. Retrying once from offset 0.');
+    return fetchJobListingsSnapshot(options);
+  }
+}
+
 /**
  * Fetch Interdiscount job listings from Prospective.ch API, CH-wide.
  *
@@ -224,7 +236,7 @@ async function callApi(url) {
  * that many unique source records have been read. Repeated identities, empty
  * pages and short pages before the declared total fail closed.
  */
-async function fetchJobListings({ fetchPage } = {}) {
+async function fetchJobListingsSnapshot({ fetchPage } = {}) {
   const uniqueListings = new Map();
   let declaredTotal = null;
   let pageCount = 0;
@@ -280,7 +292,7 @@ async function fetchJobListings({ fetchPage } = {}) {
         throw new Error(`[interdiscount] listing page at offset ${offset} contains a row without a stable source identity.`);
       }
       if (uniqueListings.has(identity)) {
-        throw new Error(`[interdiscount] listing pagination repeated source identity "${identity}"; unique progress stopped at ${uniqueListings.size}/${declaredTotal}.`);
+        throw new InterdiscountListingOverlapError(`[interdiscount] listing pagination repeated source identity "${identity}"; unique progress stopped at ${uniqueListings.size}/${declaredTotal}.`);
       }
       uniqueListings.set(identity, listing);
       pageNew += 1;
