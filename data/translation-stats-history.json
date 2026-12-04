@@ -1,111 +1,5 @@
 [
   {
-    "timestamp": "2026-11-11T07:49:26.720Z",
-    "label": "before",
-    "total": 35533,
-    "needsRetranslation": 3152,
-    "suppressed": 84,
-    "incomplete": 2495,
-    "complete": 33038,
-    "slotsPresent": 33038,
-    "flaggedAmongSlotsPresent": 1017,
-    "verifiedTranslated": 32021,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 35515,
-    "languageVerified": 34161,
-    "missingByLocale": {
-      "it": 107,
-      "en": 86,
-      "de": 12,
-      "fr": 82
-    },
-    "queueAge": {
-      "count": 3152,
-      "withTimestamp": 3152,
-      "oldestAgeDays": 211.9,
-      "p50AgeDays": 28.4,
-      "p90AgeDays": 127.8,
-      "buckets": {
-        "0-1d": 400,
-        "1-2d": 230,
-        "2-7d": 287,
-        "0-7d": 917,
-        "7-30d": 694,
-        "30-90d": 991,
-        "90-180d": 533,
-        "180d+": 17
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": null,
-    "genderFormRepair": {
-      "measured": false,
-      "status": "cohort-captured",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 1074,
-      "sampled": 120,
-      "processed": 0,
-      "residual": 0,
-      "residualRate": null
-    },
-    "publicationHold": {
-      "held": 218,
-      "byCrawler": {
-        "seco-jobroom": 218
-      }
-    },
-    "predicateVersion": "2535f99d338cafcd",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 910,
-      "complete": 814
-    },
-    "topPending": [
-      {
-        "company": "Nile Clothing AG",
-        "pending": 287
-      },
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 217
-      },
-      {
-        "company": "VOLG",
-        "pending": 125
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 96
-      },
-      {
-        "company": "Medbase",
-        "pending": 93
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 92
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 68
-      },
-      {
-        "company": "yellowshark AG",
-        "pending": 56
-      },
-      {
-        "company": "PwC Switzerland",
-        "pending": 53
-      },
-      {
-        "company": "Stadt Zürich",
-        "pending": 39
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-11T11:31:47.016Z",
     "label": "after",
     "total": 35647,
@@ -28830,5 +28724,113 @@
         }
       }
     }
+  },
+  {
+    "timestamp": "2026-12-04T09:57:17.729Z",
+    "label": "before",
+    "total": 35242,
+    "needsRetranslation": 2527,
+    "suppressed": 91,
+    "incomplete": 2651,
+    "complete": 32591,
+    "slotsPresent": 32591,
+    "flaggedAmongSlotsPresent": 8,
+    "verifiedTranslated": 32583,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 35211,
+    "languageVerified": 33519,
+    "missingByLocale": {
+      "it": 791,
+      "en": 526,
+      "de": 13,
+      "fr": 558
+    },
+    "queueAge": {
+      "count": 2527,
+      "withTimestamp": 2527,
+      "oldestAgeDays": 234.9,
+      "p50AgeDays": 23.5,
+      "p90AgeDays": 148.5,
+      "buckets": {
+        "0-1d": 176,
+        "1-2d": 162,
+        "2-7d": 91,
+        "0-7d": 429,
+        "7-30d": 951,
+        "30-90d": 561,
+        "90-180d": 509,
+        "180d+": 77
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": null,
+    "genderFormRepair": {
+      "measured": false,
+      "status": "cohort-captured",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 1010,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null
+    },
+    "publicationHold": {
+      "held": 124,
+      "byCrawler": {
+        "fachkraft": 1,
+        "seco-jobroom": 122,
+        "sta": 1
+      }
+    },
+    "predicateVersion": "0d5aa44b3bb25f52",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 1979,
+      "complete": 1817
+    },
+    "topPending": [
+      {
+        "company": "fachkraft.ch GmbH",
+        "pending": 644
+      },
+      {
+        "company": "LANDI Région Neuchâtel SA",
+        "pending": 176
+      },
+      {
+        "company": "OPUS Personale SA, Zweigniederlassung Bellinzona",
+        "pending": 171
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 95
+      },
+      {
+        "company": "Equans Switzerland",
+        "pending": 93
+      },
+      {
+        "company": "Medbase",
+        "pending": 88
+      },
+      {
+        "company": "Universitätsspital Zürich (USZ)",
+        "pending": 52
+      },
+      {
+        "company": "Société coopérative Migros Valais",
+        "pending": 46
+      },
+      {
+        "company": "PwC Switzerland",
+        "pending": 46
+      },
+      {
+        "company": "yellowshark AG",
+        "pending": 37
+      }
+    ]
   }
 ]
