@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T07:54:45.059Z",
+  "generatedAt": "2026-12-04T08:40:55.262Z",
   "totalEvents": 19541,
   "events": [
     {
@@ -694176,7 +694176,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro si tiene al Haus der Museen di Olten e presenta il lavoro di Ina von Woyski nella conservazione dei tessuti. L’attività riguarda l’esposizione permanente del museo e offre ai visitatori uno sguardo sul suo lavoro.",
+      "descriptionByLocale": {
+        "it": "L’incontro si tiene al Haus der Museen di Olten e presenta il lavoro di Ina von Woyski nella conservazione dei tessuti. L’attività riguarda l’esposizione permanente del museo e offre ai visitatori uno sguardo sul suo lavoro.",
+        "en": "At Haus der Museen in Olten, the event presents Ina von Woyski’s work in textile conservation. It focuses on the museum’s permanent exhibition and introduces visitors to her practice.",
+        "de": "Im Haus der Museen in Olten steht die Textilrestaurierung von Ina von Woyski im Mittelpunkt. Die Veranstaltung vermittelt Einblicke in ihre Arbeit in der Dauerausstellung des Museums.",
+        "fr": "Au Haus der Museen à Olten, la rencontre présente le travail d’Ina von Woyski dans la restauration textile. Elle porte sur son activité au sein de l’exposition permanente et fait découvrir son métier aux visiteurs."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:05e793281dfb48a9bce20cb6e606a249",
@@ -697138,7 +697146,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento è ospitato al Théâtre Grenette, a Vevey. La presentazione parte dall’idea di un pasto in famiglia che potrebbe trasformarsi in una situazione imprevedibile.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è ospitato al Théâtre Grenette, a Vevey. La presentazione parte dall’idea di un pasto in famiglia che potrebbe trasformarsi in una situazione imprevedibile.",
+        "en": "The event takes place at Théâtre Grenette in Vevey. Its premise centers on a family meal that could take an unexpected turn.",
+        "de": "Die Veranstaltung wird im Théâtre Grenette in Vevey gezeigt. Ausgangspunkt ist ein Familienessen, das eine unerwartete Wendung nehmen könnte.",
+        "fr": "Le rendez-vous se tient au Théâtre Grenette, à Vevey. La situation imaginée est celle d’un repas familial qui pourrait évoluer de manière inattendue."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A86q5cp",
@@ -717576,7 +717592,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Brigels, l’appuntamento propone un’attività di incontro sulla neve. L’esperienza procede a ritmo più vivace e non è necessario iscriversi.",
+      "descriptionByLocale": {
+        "it": "A Brigels, l’appuntamento propone un’attività di incontro sulla neve. L’esperienza procede a ritmo più vivace e non è necessario iscriversi.",
+        "en": "This dating activity at Bergbahnen Brigels AG takes place in a snowy setting. It is offered at a livelier pace, with no advance registration needed.",
+        "de": "Das Dating-Angebot der Bergbahnen Brigels AG findet im Schnee statt. Die Aktivität ist auf ein etwas höheres Tempo ausgerichtet; eine Anmeldung ist nicht nötig.",
+        "fr": "Cette activité de rencontre à Bergbahnen Brigels AG se déroule dans la neige. Elle adopte un rythme un peu plus rapide et ne demande pas d’inscription."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:bb8de715f0ef4b0396c701d5780d988e",
@@ -824991,7 +825015,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L'escursione a Sörenberg esplora il paesaggio carsico della Schrattenfluh e le sue cavità. Una guida accompagna il gruppo nella discesa sottoterra.",
+      "descriptionByLocale": {
+        "it": "L'escursione a Sörenberg esplora il paesaggio carsico della Schrattenfluh e le sue cavità. Una guida accompagna il gruppo nella discesa sottoterra.",
+        "en": "The excursion in Sörenberg explores the karst landscape of Schrattenfluh and its caves. A guide accompanies the group on a descent below ground.",
+        "de": "Die Exkursion in Sörenberg führt in die Karstlandschaft der Schrattenfluh und zu ihren Höhlen. Eine Führung begleitet den Abstieg in den Untergrund.",
+        "fr": "L’excursion à Sörenberg fait découvrir le relief karstique de la Schrattenfluh et ses cavités. Un guide accompagne la descente sous terre."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AXAjR8V",

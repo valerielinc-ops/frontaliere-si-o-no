@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-04T07:40:52.875Z",
+  "generatedAt": "2026-12-04T08:30:27.132Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -58078,6 +58078,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T18:29:08.700Z"
     },
+    "guidle:AMBZ5Jq::d4fa561c5d32e65ad4ef920a8f3502ef1e2897a3fa4092cdb140e83ddfc18fb2": {
+      "id": "guidle:AMBZ5Jq",
+      "sourceDescriptionHash": "d4fa561c5d32e65ad4ef920a8f3502ef1e2897a3fa4092cdb140e83ddfc18fb2",
+      "description": "L’appuntamento è ospitato al Théâtre Grenette, a Vevey. La presentazione parte dall’idea di un pasto in famiglia che potrebbe trasformarsi in una situazione imprevedibile.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è ospitato al Théâtre Grenette, a Vevey. La presentazione parte dall’idea di un pasto in famiglia che potrebbe trasformarsi in una situazione imprevedibile.",
+        "en": "The event takes place at Théâtre Grenette in Vevey. Its premise centers on a family meal that could take an unexpected turn.",
+        "de": "Die Veranstaltung wird im Théâtre Grenette in Vevey gezeigt. Ausgangspunkt ist ein Familienessen, das eine unerwartete Wendung nehmen könnte.",
+        "fr": "Le rendez-vous se tient au Théâtre Grenette, à Vevey. La situation imaginée est celle d’un repas familial qui pourrait évoluer de manière inattendue."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-04T08:11:03.679Z"
+    },
     "guidle:Amcbmjx::aaf5e7f4227f518c664fb69e523b90523b83d383d212baa9cbd00ebe619cd12f": {
       "id": "guidle:Amcbmjx",
       "sourceDescriptionHash": "aaf5e7f4227f518c664fb69e523b90523b83d383d212baa9cbd00ebe619cd12f",
@@ -59673,6 +59687,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T23:30:53.883Z"
+    },
+    "guidle:AN9TCUn::6da5caae02c616506cb2fec6a5323df83b88ab207b76d68495c53533a5ccbe62": {
+      "id": "guidle:AN9TCUn",
+      "sourceDescriptionHash": "6da5caae02c616506cb2fec6a5323df83b88ab207b76d68495c53533a5ccbe62",
+      "description": "Il corso tratta la potatura degli alberi da frutto e si rivolge a chi ne cura numerosi, per lavoro o per interesse personale. Fa parte di un percorso formativo articolato in più moduli, in parte ospitato alla Pfrunder Wildfarm di Gansingen.",
+      "descriptionByLocale": {
+        "it": "Il corso tratta la potatura degli alberi da frutto e si rivolge a chi ne cura numerosi, per lavoro o per interesse personale. Fa parte di un percorso formativo articolato in più moduli, in parte ospitato alla Pfrunder Wildfarm di Gansingen.",
+        "en": "The course covers fruit-tree pruning for people who care for many trees, whether professionally or privately. It belongs to a multi-module training programme, with some sessions held at Pfrunder Wildfarm in Gansingen.",
+        "de": "Der Kurs behandelt den Obstbaumschnitt und richtet sich an Personen, die zahlreiche Bäume beruflich oder privat betreuen. Er gehört zu einer mehrteiligen Ausbildung, deren Kursblöcke teilweise auf der Pfrunder Wildfarm in Gansingen stattfinden.",
+        "fr": "La formation porte sur la taille des arbres fruitiers et s’adresse aux personnes qui en entretiennent un grand nombre, dans un cadre professionnel ou privé. Elle s’inscrit dans un parcours à plusieurs modules, dont certains ont lieu à la Pfrunder Wildfarm, à Gansingen."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-04T08:15:24.588Z"
     },
     "guidle:AnA9wiy::547b24c2b9f3be309ccda43448563c94819687b23fa9e353efc728e4dd6a1f38": {
       "id": "guidle:AnA9wiy",
@@ -70734,6 +70762,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T14:18:35.404Z"
     },
+    "guidle:ATxHDu8::8d9a5a196cab10785b380a5f2aea02299a42167ec5bcff42145c258af3d371ec": {
+      "id": "guidle:ATxHDu8",
+      "sourceDescriptionHash": "8d9a5a196cab10785b380a5f2aea02299a42167ec5bcff42145c258af3d371ec",
+      "description": "A Brigels, l’appuntamento propone un’attività di incontro sulla neve. L’esperienza procede a ritmo più vivace e non è necessario iscriversi.",
+      "descriptionByLocale": {
+        "it": "A Brigels, l’appuntamento propone un’attività di incontro sulla neve. L’esperienza procede a ritmo più vivace e non è necessario iscriversi.",
+        "en": "This dating activity at Bergbahnen Brigels AG takes place in a snowy setting. It is offered at a livelier pace, with no advance registration needed.",
+        "de": "Das Dating-Angebot der Bergbahnen Brigels AG findet im Schnee statt. Die Aktivität ist auf ein etwas höheres Tempo ausgerichtet; eine Anmeldung ist nicht nötig.",
+        "fr": "Cette activité de rencontre à Bergbahnen Brigels AG se déroule dans la neige. Elle adopte un rythme un peu plus rapide et ne demande pas d’inscription."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-04T08:13:31.958Z"
+    },
     "guidle:Atxry9Y::2b25e152b3d5baad9111b80a55e320c76bf60358cc2a83d3688cf81a92f07253": {
       "id": "guidle:Atxry9Y",
       "sourceDescriptionHash": "2b25e152b3d5baad9111b80a55e320c76bf60358cc2a83d3688cf81a92f07253",
@@ -73267,6 +73309,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-01T01:17:36.797Z"
+    },
+    "guidle:AvcNfM2::c515ada80fd96bd3dc9abd3ef951c8add90fca199d2a1942f6ab29fb3392499a": {
+      "id": "guidle:AvcNfM2",
+      "sourceDescriptionHash": "c515ada80fd96bd3dc9abd3ef951c8add90fca199d2a1942f6ab29fb3392499a",
+      "description": "L’incontro si tiene al Haus der Museen di Olten e presenta il lavoro di Ina von Woyski nella conservazione dei tessuti. L’attività riguarda l’esposizione permanente del museo e offre ai visitatori uno sguardo sul suo lavoro.",
+      "descriptionByLocale": {
+        "it": "L’incontro si tiene al Haus der Museen di Olten e presenta il lavoro di Ina von Woyski nella conservazione dei tessuti. L’attività riguarda l’esposizione permanente del museo e offre ai visitatori uno sguardo sul suo lavoro.",
+        "en": "At Haus der Museen in Olten, the event presents Ina von Woyski’s work in textile conservation. It focuses on the museum’s permanent exhibition and introduces visitors to her practice.",
+        "de": "Im Haus der Museen in Olten steht die Textilrestaurierung von Ina von Woyski im Mittelpunkt. Die Veranstaltung vermittelt Einblicke in ihre Arbeit in der Dauerausstellung des Museums.",
+        "fr": "Au Haus der Museen à Olten, la rencontre présente le travail d’Ina von Woyski dans la restauration textile. Elle porte sur son activité au sein de l’exposition permanente et fait découvrir son métier aux visiteurs."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-04T08:13:21.129Z"
     },
     "guidle:AvCq2gm::c0fde5078ad63010137515f90da064bce75f43c986b307811f605eb42e2a8a9e": {
       "id": "guidle:AvCq2gm",
@@ -190392,6 +190448,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T08:17:58.573Z"
     },
+    "myswitzerland:e9cb9a1281a946dbab891bc9c42d1f8b::53a1af7b52b777af990b87aaba4e862a085b86aa3a2d1bb57cd43372c7a68522": {
+      "id": "myswitzerland:e9cb9a1281a946dbab891bc9c42d1f8b",
+      "sourceDescriptionHash": "53a1af7b52b777af990b87aaba4e862a085b86aa3a2d1bb57cd43372c7a68522",
+      "description": "L'escursione a Sörenberg esplora il paesaggio carsico della Schrattenfluh e le sue cavità. Una guida accompagna il gruppo nella discesa sottoterra.",
+      "descriptionByLocale": {
+        "it": "L'escursione a Sörenberg esplora il paesaggio carsico della Schrattenfluh e le sue cavità. Una guida accompagna il gruppo nella discesa sottoterra.",
+        "en": "The excursion in Sörenberg explores the karst landscape of Schrattenfluh and its caves. A guide accompanies the group on a descent below ground.",
+        "de": "Die Exkursion in Sörenberg führt in die Karstlandschaft der Schrattenfluh und zu ihren Höhlen. Eine Führung begleitet den Abstieg in den Untergrund.",
+        "fr": "L’excursion à Sörenberg fait découvrir le relief karstique de la Schrattenfluh et ses cavités. Un guide accompagne la descente sous terre."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-04T08:20:22.843Z"
+    },
     "myswitzerland:e9d547d33f2a4f55b825a0b16700e7f9::ad90ae3a98fd6f64df34c6364f2f2a525e05bb4b1649cfccf5dd3374c41474f8": {
       "id": "myswitzerland:e9d547d33f2a4f55b825a0b16700e7f9",
       "sourceDescriptionHash": "ad90ae3a98fd6f64df34c6364f2f2a525e05bb4b1649cfccf5dd3374c41474f8",
@@ -191427,6 +191497,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T10:20:06.333Z"
+    },
+    "myswitzerland:ebd7ffde85a1478b8ab3cfe1db7a7ece::7dd5bf315c86773e818b817db9270abc8d6b41fcc39d7e0cfc567bcada216e2f": {
+      "id": "myswitzerland:ebd7ffde85a1478b8ab3cfe1db7a7ece",
+      "sourceDescriptionHash": "7dd5bf315c86773e818b817db9270abc8d6b41fcc39d7e0cfc567bcada216e2f",
+      "description": "A Wattwil, la Big Band Kanti Wattwil propone un concerto per l’inizio dell’anno sotto la direzione di Martin Winiger. L’esibizione è realizzata in collaborazione con TonArt.",
+      "descriptionByLocale": {
+        "it": "A Wattwil, la Big Band Kanti Wattwil propone un concerto per l’inizio dell’anno sotto la direzione di Martin Winiger. L’esibizione è realizzata in collaborazione con TonArt.",
+        "en": "In Wattwil, Big Band Kanti Wattwil gives a concert to mark the start of the year, led by Martin Winiger. The performance is presented in collaboration with TonArt.",
+        "de": "In Wattwil eröffnet die Big Band Kanti Wattwil das Jahr mit einem Konzert unter der Leitung von Martin Winiger. Der Auftritt findet in Zusammenarbeit mit TonArt statt.",
+        "fr": "À Wattwil, la Big Band Kanti Wattwil donne un concert pour marquer le début de l’année, sous la direction de Martin Winiger. La prestation se déroule en collaboration avec TonArt."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-04T08:07:59.103Z"
     },
     "myswitzerland:ebdcda929a5c40a5a73453e72c88c62e::a8da9620ec4d7b96283b92c43d567799be020613de64c9c9a6c74e59e7da6b89": {
       "id": "myswitzerland:ebdcda929a5c40a5a73453e72c88c62e",
@@ -217312,7 +217396,7 @@
       "sourceDescriptionHash": "85d229758868beab60e8eda788944623f4baa5d5d63e32a314572a3562563c1c",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:21:25.879Z",
+      "lastAttemptAt": "2026-12-04T08:09:24.915Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218158,7 +218242,7 @@
       "sourceDescriptionHash": "6d8be89c3c166c0a704168b0c6ffc03b4a79f7fe536854e2e31b5226baf42812",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:31:03.776Z",
+      "lastAttemptAt": "2026-12-04T08:19:20.910Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218302,7 +218386,7 @@
       "sourceDescriptionHash": "08ce00f5aea33b024f594afb58f0d05725027b39b003a2b9c22bc146ca57f814",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:27:17.819Z",
+      "lastAttemptAt": "2026-12-04T08:16:00.256Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219094,7 +219178,7 @@
       "sourceDescriptionHash": "6a09e3ac0b3a08bca56fc627f5ae910d95b66651d2caaafb9ac5f5f997f2254e",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:30:16.361Z",
+      "lastAttemptAt": "2026-12-04T08:18:33.031Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219104,15 +219188,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T11:47:38.855Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AMBZ5Jq::d4fa561c5d32e65ad4ef920a8f3502ef1e2897a3fa4092cdb140e83ddfc18fb2": {
-      "id": "guidle:AMBZ5Jq",
-      "sourceDescriptionHash": "d4fa561c5d32e65ad4ef920a8f3502ef1e2897a3fa4092cdb140e83ddfc18fb2",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:21:31.978Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219287,15 +219362,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AN9TCUn::6da5caae02c616506cb2fec6a5323df83b88ab207b76d68495c53533a5ccbe62": {
-      "id": "guidle:AN9TCUn",
-      "sourceDescriptionHash": "6da5caae02c616506cb2fec6a5323df83b88ab207b76d68495c53533a5ccbe62",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:31:01.982Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AnEVJa4::328009f8803248b2e47cb7ddddbe476ccd545ff040f59105b1d46064c2636a1b": {
       "id": "guidle:AnEVJa4",
       "sourceDescriptionHash": "328009f8803248b2e47cb7ddddbe476ccd545ff040f59105b1d46064c2636a1b",
@@ -219452,9 +219518,9 @@
     "guidle:APH5tGD::6a09e3ac0b3a08bca56fc627f5ae910d95b66651d2caaafb9ac5f5f997f2254e": {
       "id": "guidle:APH5tGD",
       "sourceDescriptionHash": "6a09e3ac0b3a08bca56fc627f5ae910d95b66651d2caaafb9ac5f5f997f2254e",
-      "code": "new-number",
+      "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:30:02.822Z",
+      "lastAttemptAt": "2026-12-04T08:16:35.675Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219769,7 +219835,7 @@
       "sourceDescriptionHash": "a9f74254d8846b9686e2168168b274978d6ae206fe19b567136754781ada32f2",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:32:14.254Z",
+      "lastAttemptAt": "2026-12-04T08:17:23.743Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219980,15 +220046,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ATxHDu8::8d9a5a196cab10785b380a5f2aea02299a42167ec5bcff42145c258af3d371ec": {
-      "id": "guidle:ATxHDu8",
-      "sourceDescriptionHash": "8d9a5a196cab10785b380a5f2aea02299a42167ec5bcff42145c258af3d371ec",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:26:08.053Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ATxPiM7::f3e04608b780b3b33753f0c8e9d0284beb136597b92da092d401bbfd4428d1fc": {
       "id": "guidle:ATxPiM7",
       "sourceDescriptionHash": "f3e04608b780b3b33753f0c8e9d0284beb136597b92da092d401bbfd4428d1fc",
@@ -220157,15 +220214,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-11T05:22:59.232Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AvcNfM2::c515ada80fd96bd3dc9abd3ef951c8add90fca199d2a1942f6ab29fb3392499a": {
-      "id": "guidle:AvcNfM2",
-      "sourceDescriptionHash": "c515ada80fd96bd3dc9abd3ef951c8add90fca199d2a1942f6ab29fb3392499a",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:25:36.953Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220606,7 +220654,7 @@
       "sourceDescriptionHash": "08ce00f5aea33b024f594afb58f0d05725027b39b003a2b9c22bc146ca57f814",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:27:29.891Z",
+      "lastAttemptAt": "2026-12-04T08:14:50.484Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220660,7 +220708,7 @@
       "sourceDescriptionHash": "bcb43fb6775cfebd8939bd961bfb437fee839ce6bef184b51ac2b48e5a1e1eca",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:25:11.394Z",
+      "lastAttemptAt": "2026-12-04T08:14:34.003Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224539,7 +224587,7 @@
       "sourceDescriptionHash": "c35fb978bc740595a112d6e493d383eeef2aa120e296215d26db97fa707b0676",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:19:33.828Z",
+      "lastAttemptAt": "2026-12-04T08:07:26.190Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224575,16 +224623,7 @@
       "sourceDescriptionHash": "9faea0215afd7bbcd1afcc810a8a1962a0252dda3a6ce4eac6013e11b5a667e7",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:36:34.775Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:e9cb9a1281a946dbab891bc9c42d1f8b::53a1af7b52b777af990b87aaba4e862a085b86aa3a2d1bb57cd43372c7a68522": {
-      "id": "myswitzerland:e9cb9a1281a946dbab891bc9c42d1f8b",
-      "sourceDescriptionHash": "53a1af7b52b777af990b87aaba4e862a085b86aa3a2d1bb57cd43372c7a68522",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:34:23.529Z",
+      "lastAttemptAt": "2026-12-04T08:21:16.217Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224618,9 +224657,9 @@
     "myswitzerland:eab0cb976c25442f95e742b6859618b7::a79495a5beb4c08cab2a3bc915d7c05135ff5a873981d1f9313ac4f81b250150": {
       "id": "myswitzerland:eab0cb976c25442f95e742b6859618b7",
       "sourceDescriptionHash": "a79495a5beb4c08cab2a3bc915d7c05135ff5a873981d1f9313ac4f81b250150",
-      "code": "new-number",
+      "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:35:25.914Z",
+      "lastAttemptAt": "2026-12-04T08:25:25.645Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224629,7 +224668,7 @@
       "sourceDescriptionHash": "9c321490deadf4eb3736ee14790dd390377a5f4e5c86d95ef4d13ba658a8c7d8",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:22:27.504Z",
+      "lastAttemptAt": "2026-12-04T08:11:42.799Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224657,15 +224696,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T23:25:22.639Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:ebd7ffde85a1478b8ab3cfe1db7a7ece::7dd5bf315c86773e818b817db9270abc8d6b41fcc39d7e0cfc567bcada216e2f": {
-      "id": "myswitzerland:ebd7ffde85a1478b8ab3cfe1db7a7ece",
-      "sourceDescriptionHash": "7dd5bf315c86773e818b817db9270abc8d6b41fcc39d7e0cfc567bcada216e2f",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T07:20:10.503Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
