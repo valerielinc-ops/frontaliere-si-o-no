@@ -45,6 +45,7 @@ import { CompactStringHashSet } from './shared/compactStringHashSet';
 // staticPagesPlugin): le hero card venivano drenate prima di essere registrate.
 import fs from 'node:fs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
+import { expiredJobSitemapLocales } from './shared/expiredJobSitemapPolicy';
 import { jobSitemapLastmodDay, renderJobSitemapLastmod } from './shared/jobSitemapLastmod';
 import { decodeHtmlText } from '../packages/articles/engine/shared/htmlEntities';
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries';
@@ -2146,6 +2147,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // BUILD_LOCALE shard of one deploy reaches the same verdict for a job.
  const p1TodayMs = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
  let expiredDemandNoindexCount = 0;
+ // `<loc>` left out of sitemap-jobs-expired* by the per-language demand rule.
+ let expiredSitemapLocaleDemandDropped = 0;
  let bridgeFullCount = 0;
  let bridgeThinCount = 0;
  let softLandingFullCount = 0;
@@ -15652,8 +15655,11 @@ ${staticAnalyticsHtml}
   if (paths?.[__l]) __slDemandPaths.push(paths[__l]);
   __slDemandPaths.push(`/${localePrefix[__l]}/${sectionByLocale[__l]}/${slug}`.replace(/\/+/g, '/'));
  }
+ // Read once: the per-language sitemap decision further down needs the same
+ // value after `expiredBySlug` may have released this slug.
+ const __slExpiredAt = (expiredBySlug.get(slug) ?? expiredSliceOverflow.get(slug))?.expiredAt;
  const expiredDemandIndexable = isExpiredJobDemandIndexable(
-  { expiredAt: (expiredBySlug.get(slug) ?? expiredSliceOverflow.get(slug))?.expiredAt, paths: __slDemandPaths },
+  { expiredAt: __slExpiredAt, paths: __slDemandPaths },
   gscDemand,
   p1TodayMs,
  );
@@ -16600,10 +16606,32 @@ ${staticAnalyticsHtml}
  // alternates. `unclaimedLocales` is captured BEFORE this cluster claims its
  // own paths, so an active path (or an earlier expired winner) can never leak
  // back into an expired `<loc>` after the render loop mutates claimedJobPaths.
- const expiredSitemapLocales = indexableLocalePageSet(
+ const expiredIndexableSitemapLocales = indexableLocalePageSet(
   localeList,
   (locale) => expiredIndexableLocales.has(locale),
  );
+ // Sitemap membership only (HTML, robots, hreflang and publication stay as
+ // P1 decided): a language is listed while the job is inside the grace window
+ // or that language's own URL has Search Console demand. Dormant evidence or
+ // an unknown `expiredAt` keep every indexable language.
+ const expiredSitemapLocales = expiredJobSitemapLocales(
+  { expiredAt: __slExpiredAt },
+  expiredIndexableSitemapLocales,
+  (locale) => {
+   const ownPaths: string[] = [];
+   if (paths?.[locale]) ownPaths.push(paths[locale]);
+   ownPaths.push(`/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/'));
+   return ownPaths;
+  },
+  gscDemand,
+  p1TodayMs,
+ );
+ for (const locale of expiredIndexableSitemapLocales) {
+  // Count only `<loc>` that buildExpiredSitemapClusterEntries would have written.
+  if (!expiredSitemapLocales.has(locale) && paths[locale] && expiredClusterClaim.unclaimedLocales.has(locale)) {
+   expiredSitemapLocaleDemandDropped++;
+  }
+ }
  const lastmod = renderSitemapLastmod(ejData?.expiredAt);
  appendExpiredSitemapEntries(
   buildExpiredSitemapClusterEntries(paths, expiredClusterClaim, {
@@ -16670,6 +16698,7 @@ ${staticAnalyticsHtml}
  if (expiredCount > 0) {
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Generated ${expiredCount} soft-landing pages for ${expiredSlugs.length} expired jobs`);
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m P1 expired-job demand gate ${gscDemand.active ? 'active' : 'DORMANT'}: ${expiredDemandNoindexCount} job(s) noindex,follow (expired > 30 d, no GSC impression in 90 d)`);
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sitemap per-language rule: ${expiredSitemapEntryCount} <loc> listed, ${expiredSitemapLocaleDemandDropped} <loc> left out (expired > 30 d, no GSC impression on that language's own URL); pages unchanged`);
  // Backpressure between expired-soft-landing (~150k pages) and the
  // next big emit (previousSlugs full-content ~65k pages).
  await collector.awaitDrainSlot(2);
