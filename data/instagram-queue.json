@@ -433,6 +433,62 @@
       ],
       "createdAt": "2026-12-03T10:21:26.685Z",
       "expiresAt": "2026-12-04T22:21:26.685Z"
+    },
+    {
+      "id": "reel-2026-12-03",
+      "channel": "instagram",
+      "kind": "reel",
+      "day": "2026-12-03",
+      "caption": "Redditi esteri: da quale passaggio conviene partire?\n\n📌 Executive Assistant — Damiani Group — 39 visualizzazioni ieri.\n\nSegui Frontaliere per orientarti tra redditi e lavoro oltreconfine.\nFonte e dettagli sono nel link in bio.\nTesto verificato mostrato nel video; fonti e dettagli nel link in bio.\n\n#frontalieri #ticino #svizzera #italia #lavoro",
+      "imageUrls": [
+        "https://cdn.frontaliereticino.ch/images/social/instagram/reel-job-2026-12-03-reel-follow-0.jpg"
+      ],
+      "video": {
+        "url": "https://cdn.frontaliereticino.ch/images/social/instagram/reel-job-2026-12-03-reel-follow.mp4",
+        "bytes": 245772,
+        "sha256": "4fc0cc894b9b8b6129bac606eb2ea35be3fc98189c0bcdf6d81371719e827362",
+        "durationMs": 11500,
+        "width": 1080,
+        "height": 1920,
+        "creativeVariant": "reel-follow"
+      },
+      "ledgerEntries": [
+        {
+          "id": "job:executive-assistant-damiani-group-mendrisio",
+          "kind": "reel",
+          "sourceKind": "job",
+          "sourceId": "executive-assistant-damiani-group-mendrisio",
+          "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/executive-assistant-damiani-group-mendrisio/?utm_source=instagram&utm_medium=social&utm_campaign=instagram_reel_experiment&utm_content=reel-follow-executive-assistant-damiani-group-mendrisio--cp4ebae0a661472ede-reel.ig-reel-follow-practical.apasso-pratico.d",
+          "day": "2026-12-03",
+          "views": 39,
+          "creativeId": "reel-follow",
+          "creativeBaseId": "reel",
+          "creativeVariant": "reel-follow",
+          "creativeLabel": "Aggiornamento da seguire",
+          "creativeObjective": "follow",
+          "primaryMetric": "follows",
+          "engagementMechanic": "profile-follow",
+          "hookType": "useful-update",
+          "attentionMechanic": "verified-update",
+          "engagementLoop": "follow-for-reliable-updates",
+          "followUpFormat": "none",
+          "creativeFormat": "reel",
+          "copyMode": "codex",
+          "copySlot": "reel",
+          "copyPromptVersion": "frontaliere-social-copy-v5",
+          "copyPackId": "4ebae0a661472ede",
+          "copyTemplateId": "ig-reel-follow-practical",
+          "copyAssignmentMode": "deterministic",
+          "copyObjective": "follow",
+          "copyAngleId": "passo-pratico",
+          "copyPillarId": "opportunita-concrete",
+          "copyAngleIntent": "both",
+          "copyHook": "Redditi esteri: da quale passaggio conviene partire?",
+          "copyCta": "Segui Frontaliere per orientarti tra redditi e lavoro oltreconfine."
+        }
+      ],
+      "createdAt": "2026-12-04T16:22:03.565Z",
+      "expiresAt": "2026-12-06T16:22:03.565Z"
     }
   ]
 }
