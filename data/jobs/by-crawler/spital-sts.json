@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-sts",
-  "assembledAt": "2026-12-03T21:16:46.912Z",
-  "runId": "47203753961",
+  "assembledAt": "2026-12-04T09:24:42.092Z",
+  "runId": "47303998406",
   "jobs": [
     {
       "id": "spital-sts-ee37d7bd09b9",
@@ -35,7 +35,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/43f4cef6-299d-4922-a968-3fd843f3a012/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.316Z",
+      "crawledAt": "2026-12-04T09:24:02.129Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T21:15:59.316Z",
+      "validThrough": "2027-02-05T09:24:02.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/531dde33-b953-483d-8419-1fa5a60bbc05/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.314Z",
+      "crawledAt": "2026-12-04T09:24:02.128Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -197,7 +197,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T21:15:59.314Z",
+      "validThrough": "2027-02-05T09:24:02.128Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +231,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/378060bb-b4c1-483a-801f-a3711725abef/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.313Z",
+      "crawledAt": "2026-12-04T09:24:02.127Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -294,7 +294,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T21:15:59.313Z",
+      "validThrough": "2027-02-05T09:24:02.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -329,7 +329,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/b37b60da-f65b-4f9f-9a91-49ce0b76c63b/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.311Z",
+      "crawledAt": "2026-12-04T09:24:02.126Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -380,7 +380,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:15:59.311Z",
+      "validThrough": "2027-02-05T09:24:02.126Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -414,7 +414,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e22e1546-8c72-48ce-afe8-bc23580d8427/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.309Z",
+      "crawledAt": "2026-12-04T09:24:02.124Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -463,7 +463,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:15:59.309Z",
+      "validThrough": "2027-02-05T09:24:02.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -498,7 +498,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/49c2a281-7ae0-41a5-9261-323eeeaa711e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.307Z",
+      "crawledAt": "2026-12-04T09:24:02.123Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -561,7 +561,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.307Z",
+      "validThrough": "2027-02-05T09:24:02.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -596,7 +596,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/4a0297de-91aa-441d-a87e-01612de5acdb/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.306Z",
+      "crawledAt": "2026-12-04T09:24:02.122Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -645,7 +645,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:15:59.306Z",
+      "validThrough": "2027-02-05T09:24:02.122Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -680,7 +680,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/82c8ec39-41da-4195-ae6d-5001412b5370/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.304Z",
+      "crawledAt": "2026-12-04T09:24:02.120Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -737,7 +737,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.304Z",
+      "validThrough": "2027-02-05T09:24:02.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -772,7 +772,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/076eda00-354b-44e7-b82b-2914f17ddbf6/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.302Z",
+      "crawledAt": "2026-12-04T09:24:02.119Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -821,7 +821,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:15:59.302Z",
+      "validThrough": "2027-02-05T09:24:02.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -856,7 +856,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/81ea82a8-c1e2-4457-b2f0-df42b3380f38/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.300Z",
+      "crawledAt": "2026-12-04T09:24:02.117Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -919,7 +919,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.300Z",
+      "validThrough": "2027-02-05T09:24:02.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -954,7 +954,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/880b1759-8120-49f5-9263-e953dfabb93a/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.299Z",
+      "crawledAt": "2026-12-04T09:24:02.116Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1017,7 +1017,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.299Z",
+      "validThrough": "2027-02-05T09:24:02.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1052,7 +1052,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/380b908c-a076-443d-8a65-fed84c0ee2f2/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.297Z",
+      "crawledAt": "2026-12-04T09:24:02.115Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1115,7 +1115,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.297Z",
+      "validThrough": "2027-02-05T09:24:02.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1150,7 +1150,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/95252b5f-58ac-4425-9874-5c790799e825/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.296Z",
+      "crawledAt": "2026-12-04T09:24:02.114Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1207,7 +1207,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.296Z",
+      "validThrough": "2027-02-05T09:24:02.114Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1242,7 +1242,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/00b786b8-0467-484f-9a29-33c720ac94d7/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.295Z",
+      "crawledAt": "2026-12-04T09:24:02.113Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1291,7 +1291,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:15:59.295Z",
+      "validThrough": "2027-02-05T09:24:02.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1325,7 +1325,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/c489bcc3-de44-4c9b-b870-5b04c922ca6a/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.293Z",
+      "crawledAt": "2026-12-04T09:24:02.111Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1376,7 +1376,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:15:59.293Z",
+      "validThrough": "2027-02-05T09:24:02.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1411,7 +1411,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/467a56f5-cfc8-4b8f-90d3-621e8f0dd9ff/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.291Z",
+      "crawledAt": "2026-12-04T09:24:02.109Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1474,7 +1474,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T21:15:59.291Z",
+      "validThrough": "2027-02-05T09:24:02.109Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1509,7 +1509,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/b69b1a5d-bd15-4fa8-8ba3-779fe662c0d8/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.289Z",
+      "crawledAt": "2026-12-04T09:24:02.108Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1566,7 +1566,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T21:15:59.289Z",
+      "validThrough": "2027-02-20T09:24:02.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1601,7 +1601,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/7af25d74-121c-4534-9677-cab6a836fef8/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.288Z",
+      "crawledAt": "2026-12-04T09:24:02.107Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1668,7 +1668,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T21:15:59.288Z",
+      "validThrough": "2027-02-20T09:24:02.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1702,7 +1702,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/1953d39c-d8f1-45c3-9cd2-ad7010521204/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.287Z",
+      "crawledAt": "2026-12-04T09:24:02.106Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1759,7 +1759,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.287Z",
+      "validThrough": "2027-02-05T09:24:02.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1794,7 +1794,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/07785e64-e98f-4d56-8999-bec611240880/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.285Z",
+      "crawledAt": "2026-12-04T09:24:02.105Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1843,7 +1843,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:15:59.285Z",
+      "validThrough": "2027-02-20T09:24:02.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1877,7 +1877,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/92b6b8f4-f853-4391-87cb-c4902774cb5f/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.283Z",
+      "crawledAt": "2026-12-04T09:24:02.103Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1936,7 +1936,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:15:59.283Z",
+      "validThrough": "2027-03-04T09:24:02.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1971,7 +1971,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/4833763b-5802-496b-b347-b665d08a2efe/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.281Z",
+      "crawledAt": "2026-12-04T09:24:02.102Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2028,7 +2028,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T21:15:59.281Z",
+      "validThrough": "2027-02-20T09:24:02.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2063,7 +2063,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/3d5168e5-f274-4305-9009-bbbd126b8833/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.280Z",
+      "crawledAt": "2026-12-04T09:24:02.101Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2136,7 +2136,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T21:15:59.280Z",
+      "validThrough": "2027-02-20T09:24:02.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2170,7 +2170,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/8ceb3598-123e-4a0f-8ef3-8dbfc9c20299/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.278Z",
+      "crawledAt": "2026-12-04T09:24:02.098Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2230,7 +2230,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T21:15:59.278Z",
+      "validThrough": "2027-02-20T09:24:02.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2265,7 +2265,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/03724723-1150-4ddd-80c4-0d433565a74e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.277Z",
+      "crawledAt": "2026-12-04T09:24:02.096Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2331,7 +2331,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T21:15:59.277Z",
+      "validThrough": "2027-02-20T09:24:02.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2366,7 +2366,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/dd98eeeb-12e0-4b44-9f9e-4ace58014df9/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.271Z",
+      "crawledAt": "2026-12-04T09:24:02.095Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2415,7 +2415,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen-7c112ebb",
           "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun",
           "dipl-specialista-hf-fh-oncologia-spital-sts-thun-9e0f2b53",
           "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun-f98f6d5f",
@@ -2434,7 +2433,8 @@
           "specialiste-en-radiologie-spital-sts-thun",
           "dipl-specialista-hf-fh-oncologia-spital-sts-thun",
           "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
-          "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen"
+          "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen",
+          "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen-7c112ebb"
         ],
         "en": [
           "dipl-radiologiefachfrau-radiologiefachmann-hf-spital-sts-thun"
@@ -2472,7 +2472,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T21:15:59.271Z",
+      "validThrough": "2027-02-09T09:24:02.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2507,7 +2507,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e3b9ec4f-9c75-49f9-a2ae-95eed3456ca7/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.269Z",
+      "crawledAt": "2026-12-04T09:24:02.094Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2570,7 +2570,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T21:15:59.269Z",
+      "validThrough": "2027-01-03T09:24:02.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2604,7 +2604,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/45ab28a8-55ed-4e1f-b55c-d66a4e6476cc/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.268Z",
+      "crawledAt": "2026-12-04T09:24:02.093Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2653,7 +2653,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:15:59.268Z",
+      "validThrough": "2027-01-03T09:24:02.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2688,7 +2688,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/1f53cea8-175e-41d0-96f6-a3b33cc59cb5/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.265Z",
+      "crawledAt": "2026-12-04T09:24:02.091Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2751,7 +2751,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T21:15:59.265Z",
+      "validThrough": "2027-01-03T09:24:02.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2786,7 +2786,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/2425bdbe-06b6-4676-9124-a101e1c624ea/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.264Z",
+      "crawledAt": "2026-12-04T09:24:02.090Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2857,7 +2857,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T21:15:59.264Z",
+      "validThrough": "2027-01-03T09:24:02.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2892,7 +2892,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/7c5e571c-823b-467d-8386-a2a8e2947e3e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.262Z",
+      "crawledAt": "2026-12-04T09:24:02.089Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2949,7 +2949,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:15:59.262Z",
+      "validThrough": "2027-01-04T09:24:02.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2984,7 +2984,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/2d87aba8-03a5-4d9e-a9ac-09488ee5f8bc/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.261Z",
+      "crawledAt": "2026-12-04T09:24:02.088Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3047,7 +3047,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-13T21:15:59.261Z",
+      "validThrough": "2027-01-13T09:24:02.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3082,7 +3082,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/933e431f-6eef-4f55-9c1f-32a157b02780/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.260Z",
+      "crawledAt": "2026-12-04T09:24:02.086Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3147,7 +3147,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T21:15:59.260Z",
+      "validThrough": "2027-01-18T09:24:02.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3181,7 +3181,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/43b3d697-4c2f-4060-9aaf-c973a4a2d803/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.258Z",
+      "crawledAt": "2026-12-04T09:24:02.085Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3244,7 +3244,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T21:15:59.258Z",
+      "validThrough": "2027-01-28T09:24:02.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3279,7 +3279,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/d9a7c7ad-6764-4856-a9fe-f62f01afd001/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.257Z",
+      "crawledAt": "2026-12-04T09:24:02.084Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3344,7 +3344,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:15:59.257Z",
+      "validThrough": "2027-01-04T09:24:02.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3379,7 +3379,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/66d66fe3-f709-43bc-b56d-5982c1a09302/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.253Z",
+      "crawledAt": "2026-12-04T09:24:02.083Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3461,7 +3461,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.253Z",
+      "validThrough": "2027-02-05T09:24:02.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3495,7 +3495,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e884d933-ea9c-4c93-a4b6-2bb8fef58318/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.251Z",
+      "crawledAt": "2026-12-04T09:24:02.082Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3552,7 +3552,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.251Z",
+      "validThrough": "2027-02-05T09:24:02.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3587,7 +3587,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/0b66dafa-3433-43c8-9f28-a37bea06401e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.250Z",
+      "crawledAt": "2026-12-04T09:24:02.081Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3644,7 +3644,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-08T21:15:59.250Z",
+      "validThrough": "2027-02-08T09:24:02.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3679,7 +3679,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/e7d0152a-618d-4573-a4eb-f99042334eb7/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.246Z",
+      "crawledAt": "2026-12-04T09:24:02.080Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3725,7 +3725,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen-f7d3b5ee",
           "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen",
           "dipl-specialiste-de-radiologie-hf-spital-sts-thun",
           "specialist-in-radiology-spital-sts-thun",
@@ -3744,7 +3743,8 @@
           "dipl-specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-thun-af1c019a",
           "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen-5c345a86",
           "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen-d079e686",
-          "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen-a783707b"
+          "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen-a783707b",
+          "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen-f7d3b5ee"
         ],
         "en": [
           "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen"
@@ -3771,7 +3771,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:15:59.246Z",
+      "validThrough": "2027-02-05T09:24:02.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3806,7 +3806,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/767b9a10-8616-4b56-ab2a-044396780cf0/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.241Z",
+      "crawledAt": "2026-12-04T09:24:02.078Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3882,7 +3882,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.241Z",
+      "validThrough": "2027-02-05T09:24:02.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3917,7 +3917,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/bcb3d7dd-8a8f-427f-97de-259c9132657f/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.239Z",
+      "crawledAt": "2026-12-04T09:24:02.077Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3980,7 +3980,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T21:15:59.239Z",
+      "validThrough": "2027-02-15T09:24:02.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4014,7 +4014,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/77263077-8c86-4c11-8496-5d1bedbcc0f3/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.237Z",
+      "crawledAt": "2026-12-04T09:24:02.076Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4077,7 +4077,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T21:15:59.237Z",
+      "validThrough": "2027-02-16T09:24:02.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4112,7 +4112,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/76ad42b8-6e62-4cff-9a0b-3e514ef1b418/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.235Z",
+      "crawledAt": "2026-12-04T09:24:02.074Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4175,7 +4175,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T21:15:59.235Z",
+      "validThrough": "2027-02-16T09:24:02.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4209,7 +4209,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/0a356152-135a-4299-ab73-0a05775d032c/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.234Z",
+      "crawledAt": "2026-12-04T09:24:02.073Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4274,7 +4274,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T21:15:59.234Z",
+      "validThrough": "2027-02-17T09:24:02.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4308,7 +4308,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/11c6262b-4378-42c2-9586-4b9d98e25d8d/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.232Z",
+      "crawledAt": "2026-12-04T09:24:02.071Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4367,7 +4367,7 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-02T21:15:59.232Z",
+      "validThrough": "2027-01-03T09:24:02.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4402,7 +4402,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/315707bd-4c68-43d6-8e1d-01008524198e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.227Z",
+      "crawledAt": "2026-12-04T09:24:02.068Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4451,7 +4451,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:15:59.227Z",
+      "validThrough": "2027-02-25T09:24:02.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4486,7 +4486,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/a8d61d89-1bf5-44d0-a817-d2223606e15e/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.222Z",
+      "crawledAt": "2026-12-04T09:24:02.066Z",
       "addressLocality": "Zweisimmen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4535,7 +4535,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:15:59.222Z",
+      "validThrough": "2027-02-25T09:24:02.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4570,7 +4570,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/25fc0842-8bb2-4baa-a317-1ca383801de0/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.209Z",
+      "crawledAt": "2026-12-04T09:24:02.061Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4637,41 +4637,42 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:15:59.209Z",
+      "validThrough": "2027-02-05T09:24:02.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-sts-786784da2346",
-      "slug": "dipl-wundexpertin-wundexperte-spital-sts-thun",
+      "slug": "dipl-esperto-di-ferite-esperto-di-ferite-spital-sts-thun",
       "slugByLocale": {
+        "it": "dipl-esperto-di-ferite-esperto-di-ferite-spital-sts-thun",
+        "en": "dipl-wound-expert-wound-expert-spital-sts-thun",
         "de": "dipl-wundexpertin-wundexperte-spital-sts-thun",
-        "it": "dipl-wundexpertin-wundexperte-spital-sts-thun",
-        "en": "dipl-wundexpertin-wundexperte-spital-sts-thun",
-        "fr": "dipl-wundexpertin-wundexperte-spital-sts-thun"
+        "fr": "dipl-expert-en-blessure-expert-en-blessure-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
       "companyDomain": "spitalstsag.ch",
       "title": "Dipl. Wundexpertin / Wundexperte",
       "titleByLocale": {
-        "de": "Dipl. Wundexpertin / Wundexperte",
         "it": "Dipl. Esperto di ferite / esperto di ferite",
         "en": "Dipl. Wound expert / wound expert",
+        "de": "Dipl. Wundexpertin / Wundexperte",
         "fr": "Dipl. Expert en blessure/expert en blessure"
       },
       "description": "Wir suchen für unser zertifiziertes Wundzentrum eine engagierte dipl. Wundexpert:in, die ihre Fachkompetenz in der Betreuung von Patient:innen mit komplexen Wundsituationen einbringt. Ergänzend dazu unterstützt du unser Team im Fachgebiet Angiologie, ein spannendes, eng mit der Wundversorgung verbundenes Spezialgebiet.<br/><br/>Als Wundexpert:in übernimmst du eine zentrale Rolle in der Sicherstellung und Weiterentwicklung einer professionellen, evidenzbasierten Wundversorgung.<br/><br/>Eintritt per 1. April 2027 oder nach Vereinbarung\n\nAufgaben:\n• Zusammenarbeit mit erfahrenen Wundexpert:innen/Ärzt:innen im unserem innovativen Wundzentrum\n\n• Regelmässige Arbeitszeit, Montag bis Freitag\n\n• Eine verantwortungsvolle und vielseitige Fachfunktion\n\n• Ein engagiertes und professionelles Umfeld mit interdisziplinärer Zusammenarbeit\n\n• Individuelle Wahlmöglichkeiten bei Ferien und Pensionskasse, passend zu deiner Lebenssituation\n\n• Eine attraktive Umgebung mit vielfältigen Freizeit- und Naturerlebnissen direkt vor der Tür\n\nAnforderungen:\n• Abschluss als Dipl. Pflegefachperson HF/FH und Dipl. Wundexpert:in\n\n• Fundierte Berufserfahrung und vertieftes Fachwissen im Bereich Wundmanagement\n\n• Freude an komplexen Wund-/Pflegesituationen, sowie ein Flair für technische Verrichtungen\n\n• Eine selbständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Empathie und Einfühlungsvermögen für die betroffenen Menschen\n\n• Freude an der interdisziplinären Zusammenarbeit\n\n• Engagement für eine professionelle Pflege und die kontinuierliche Weiterentwicklung der Pflegequalität\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
       "descriptionByLocale": {
-        "de": "Wir suchen für unser zertifiziertes Wundzentrum eine engagierte dipl. Wundexpert:in, die ihre Fachkompetenz in der Betreuung von Patient:innen mit komplexen Wundsituationen einbringt. Ergänzend dazu unterstützt du unser Team im Fachgebiet Angiologie, ein spannendes, eng mit der Wundversorgung verbundenes Spezialgebiet.<br/><br/>Als Wundexpert:in übernimmst du eine zentrale Rolle in der Sicherstellung und Weiterentwicklung einer professionellen, evidenzbasierten Wundversorgung.<br/><br/>Eintritt per 1. April 2027 oder nach Vereinbarung\n\nAufgaben:\n• Zusammenarbeit mit erfahrenen Wundexpert:innen/Ärzt:innen im unserem innovativen Wundzentrum\n\n• Regelmässige Arbeitszeit, Montag bis Freitag\n\n• Eine verantwortungsvolle und vielseitige Fachfunktion\n\n• Ein engagiertes und professionelles Umfeld mit interdisziplinärer Zusammenarbeit\n\n• Individuelle Wahlmöglichkeiten bei Ferien und Pensionskasse, passend zu deiner Lebenssituation\n\n• Eine attraktive Umgebung mit vielfältigen Freizeit- und Naturerlebnissen direkt vor der Tür\n\nAnforderungen:\n• Abschluss als Dipl. Pflegefachperson HF/FH und Dipl. Wundexpert:in\n\n• Fundierte Berufserfahrung und vertieftes Fachwissen im Bereich Wundmanagement\n\n• Freude an komplexen Wund-/Pflegesituationen, sowie ein Flair für technische Verrichtungen\n\n• Eine selbständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Empathie und Einfühlungsvermögen für die betroffenen Menschen\n\n• Freude an der interdisziplinären Zusammenarbeit\n\n• Engagement für eine professionelle Pflege und die kontinuierliche Weiterentwicklung der Pflegequalität\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
         "it": "Stiamo cercando un dipl dedicato per il nostro centro di ferita certificato. Esperto ferito: in, che contribuisce la sua esperienza nella cura di pazienti con situazioni di ferita complesse. Inoltre, supporterete il nostro team nel campo dell'angiologia, una specialità emozionante strettamente legata alla cura delle ferite. <br/> <br/ > In quanto esperto di ferite, si assume un ruolo centrale nel garantire e sviluppare ulteriormente la cura professionale e basata sulle prove. <br/> <br/> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > Aprile 2027 o d'accordo\n\nCompiti:\n• Collaborazione con esperti di ferite: dentro/dottore: dentro nel nostro innovativo centro di ferita\n\n• Orario di lavoro regolare, dal lunedì al venerdì\n\n• Una funzione tecnica responsabile e versatile\n\n• Un ambiente dedicato e professionale con cooperazione interdisciplinare\n\n• Scelte individuali per vacanze e fondi pensione, adatte alla vostra situazione di vita\n\n• Un ambiente attraente con diverse esperienze di svago e natura proprio fuori dalla porta\n\nRequisiti\n• Laurea come Dipl. Specialista di cura HF/FH e Dipl.\n\n• Esperienza professionale approfondita e profonda esperienza nella gestione delle ferite\n\n• Godere di situazioni complesse di ferita/cura, nonché di un tocco per i compiti tecnici\n\n• Un metodo di lavoro indipendente, strutturato e orientato alla soluzione\n\n• Empatia ed empatia per le persone colpite\n\n• Sfruttamento della cooperazione interdisciplinare\n\n• Impegno alla cura professionale e al continuo sviluppo della qualità della cura\n\nUn lavoro con prospettive: Oltre all'infrastruttura all'avanguardia e ad un'attività versatile nell'ambiente familiare, il Thun Hospital offre anche la possibilità di svago flessibile nella regione naturale e lacustre circostante. Hai un aspetto significativo, ma anche giusto? Allora sei qui.",
         "en": "We are looking for a dedicated dipl for our certified wound center. Wound expert:in, who contributes her expertise in the care of patients with complex wound situations. In addition, you will support our team in the field of angiology, an exciting specialty closely related to wound care. <br/><br/ >As a wound expert, you take on a central role in ensuring and further developing professional, evidence-based wound care. <br/><br/>Entrance at 1. April 2027 or by agreement\n\nTasks:\n• Collaboration with experienced wound experts: inside/doctor: inside in our innovative wound center\n\n• Regular working hours, Monday to Friday\n\n• A responsible and versatile technical function\n\n• A dedicated and professional environment with interdisciplinary cooperation\n\n• Individual choices for holidays and pension funds, suitable for your life situation\n\n• An attractive environment with diverse leisure and nature experiences right outside the door\n\nRequirements\n• Degree as a Dipl. Care specialist HF/FH and Dipl. Wound Expert:\n\n• In-depth professional experience and in-depth expertise in wound management\n\n• Enjoying complex wound/care situations, as well as a flair for technical tasks\n\n• An independent, structured and solution-oriented working method\n\n• Empathy and empathy for affected people\n\n• Enjoyment of interdisciplinary cooperation\n\n• Commitment to professional care and the continuous development of the quality of care\n\nA job with prospects: In addition to the state-of-the-art infrastructure and a versatile activity in the family environment, the Thun Hospital also offers you the opportunity for flexible leisure in the surrounding natural and lake region. Are you looking meaningful, but also fair? Then you're right here.",
+        "de": "Wir suchen für unser zertifiziertes Wundzentrum eine engagierte dipl. Wundexpert:in, die ihre Fachkompetenz in der Betreuung von Patient:innen mit komplexen Wundsituationen einbringt. Ergänzend dazu unterstützt du unser Team im Fachgebiet Angiologie, ein spannendes, eng mit der Wundversorgung verbundenes Spezialgebiet.<br/><br/>Als Wundexpert:in übernimmst du eine zentrale Rolle in der Sicherstellung und Weiterentwicklung einer professionellen, evidenzbasierten Wundversorgung.<br/><br/>Eintritt per 1. April 2027 oder nach Vereinbarung\n\nAufgaben:\n• Zusammenarbeit mit erfahrenen Wundexpert:innen/Ärzt:innen im unserem innovativen Wundzentrum\n\n• Regelmässige Arbeitszeit, Montag bis Freitag\n\n• Eine verantwortungsvolle und vielseitige Fachfunktion\n\n• Ein engagiertes und professionelles Umfeld mit interdisziplinärer Zusammenarbeit\n\n• Individuelle Wahlmöglichkeiten bei Ferien und Pensionskasse, passend zu deiner Lebenssituation\n\n• Eine attraktive Umgebung mit vielfältigen Freizeit- und Naturerlebnissen direkt vor der Tür\n\nAnforderungen:\n• Abschluss als Dipl. Pflegefachperson HF/FH und Dipl. Wundexpert:in\n\n• Fundierte Berufserfahrung und vertieftes Fachwissen im Bereich Wundmanagement\n\n• Freude an komplexen Wund-/Pflegesituationen, sowie ein Flair für technische Verrichtungen\n\n• Eine selbständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Empathie und Einfühlungsvermögen für die betroffenen Menschen\n\n• Freude an der interdisziplinären Zusammenarbeit\n\n• Engagement für eine professionelle Pflege und die kontinuierliche Weiterentwicklung der Pflegequalität\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
         "fr": "Nous cherchons un dipl dédié pour notre centre de blessure certifié. Experte en blessures:in, qui apporte son expertise dans les soins aux patients avec des situations de blessures complexes. De plus, vous soutiendrez notre équipe dans le domaine de l'angiologie, une spécialité passionnante étroitement liée aux soins des plaies. <br/><br/ > En tant qu'expert en blessure, vous assumez un rôle central dans l'assurance et le développement de soins professionnels fondés sur des données probantes. Entrée à 1. Avril 2027 ou par accord\n\nTâches :\n• Collaboration avec des experts en plaies expérimentés: à l'intérieur/à l'intérieur: à l'intérieur dans notre centre de plaies innovant\n\n• Heures de travail régulières, du lundi au vendredi\n\n• Une fonction technique responsable et polyvalente\n\n• Un environnement dédié et professionnel avec une coopération interdisciplinaire\n\n• Choix individuels pour les vacances et les fonds de pension, adaptés à votre situation de vie\n\n• Un environnement attrayant avec des expériences variées de loisirs et de nature juste en dehors de la porte\n\nExigences\n• Diplôme de diplômé. Spécialiste des soins HF/FH et Dipl. Wound Expert:\n\n• Expérience professionnelle approfondie et expertise approfondie en gestion des blessures\n\n• Profitez de situations complexes de blessure/soins, ainsi que d'un flair pour les tâches techniques\n\n• Une méthode de travail indépendante, structurée et orientée vers la solution\n\n• Empathie et empathie pour les personnes touchées\n\n• Profitez de la coopération interdisciplinaire\n\n• Engagement envers les soins professionnels et le développement continu de la qualité des soins\n\nUn emploi avec des perspectives : En plus de l'infrastructure de pointe et d'une activité polyvalente dans l'environnement familial, l'hôpital de Thun vous offre également la possibilité de loisirs flexibles dans la région naturelle et lacustre environnante. Avez-vous l'air significatif, mais aussi juste? Alors vous êtes là."
       },
+      "needsRetranslation": false,
       "location": "Thun",
       "canton": "BE",
       "url": "https://ohws.prospective.ch/public/v1/redirect/8e2a91b4-2fdd-4135-abc7-132557a913bb/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.206Z",
+      "crawledAt": "2026-12-04T09:24:02.058Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4690,9 +4691,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/8e2a91b4-2fdd-4135-abc7-132557a913bb/ats/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-03T21:15:59.206Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-wundexpertin-wundexperte-spital-sts-thun"
+        ],
+        "en": [
+          "dipl-wundexpertin-wundexperte-spital-sts-thun"
+        ],
+        "fr": [
+          "dipl-wundexpertin-wundexperte-spital-sts-thun"
+        ]
       },
+      "previousSlugs": [
+        "dipl-wundexpertin-wundexperte-spital-sts-thun"
+      ],
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -4721,34 +4735,33 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:15:59.206Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:15:59.206Z"
+      "validThrough": "2027-03-04T09:24:02.058Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-sts-0b28a464abcf",
-      "slug": "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun",
+      "slug": "assistente-di-studio-medico-efz-per-ambulatorio-walk-in-spital-sts-thun",
       "slugByLocale": {
+        "it": "assistente-di-studio-medico-efz-per-ambulatorio-walk-in-spital-sts-thun",
+        "en": "medical-practice-assistant-efz-walk-in-clinic-spital-sts-thun",
         "de": "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun",
-        "it": "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun",
-        "en": "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun",
-        "fr": "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun"
+        "fr": "assistant-e-medical-e-cfc-cabinet-sans-rendez-vous-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
       "companyDomain": "spitalstsag.ch",
       "title": "Med. Praxisassistent:in EFZ Walk-in-Praxis",
       "titleByLocale": {
-        "de": "Med. Praxisassistent:in EFZ Walk-in-Praxis",
         "it": "Assistente di studio medico EFZ per ambulatorio walk-in",
         "en": "Medical Practice Assistant EFZ, Walk-in Clinic",
+        "de": "Med. Praxisassistent:in EFZ Walk-in-Praxis",
         "fr": "Assistant·e médical·e CFC, cabinet sans rendez-vous"
       },
       "description": "Du magst ein lebendiges Arbeitsumfeld, behältst auch in hektischen Situationen den Überblick und schätzt den direkten Kontakt mit Menschen? Dann bist du bei uns genau richtig!<br/><br/>In unserer Walk-in-Notfallpraxis am Bahnhof Thun erwartet dich ein abwechslungsreicher Arbeitsalltag, in dem kein Tag dem anderen gleicht. Du arbeitest in einem dynamischen Umfeld, übernimmst Verantwortung und bist ein wichtiger Teil der kompetenten medizinischen Versorgung unserer Patient:innen.<br/><br/>Zu deinen Hauptaufgaben gehören:<br/><ul><li>Empfang, Triage und Betreuung unserer Patient:innen</li><li>Sprechstundenassistenz bei internistischen und chirurgischen Behandlungen sowie in Notfallsituationen</li><li>Durchführung von Laborarbeiten und verschiedenen diagnostischen Untersuchungen</li><li>Verabreichen von Impfungen und Infusionen</li><li>Anfertigung digitaler Röntgenbilder</li><li>Durchführung von EKGs und Spirometrien</li><li>Unterstützung des Praxisteams bei einem reibungslosen Praxisablauf</li></ul>\n\nAufgaben:\n• Geregelte Arbeitszeiten (keine Wochenend-, Feiertags- oder Pikettdienste)\n\n• Ein moderner und zentral gelegener Arbeitsplatz, gut erreichbar direkt am Bahnhof Thun\n\n• Ein motiviertes Team, das sich gegenseitig unterstützt\n\n• Eine vielseitige und spannende Tätigkeit mit viel Abwechslung und Eigenverantwortung\n\n• Die Möglichkeit deine medizinischen Fachkenntnisse vielseitig einzusetzen und dich fachlich und persönlich weiterzuentwickeln\n\n• 5 Wochen Ferien und wählbares Ferien-Flex Modell für die Möglichkeit zusätzlicher Ferien\n\n• Ein zukunftsorientiertes medizinisches Unternehmen\n\n• Kurze Entscheidungswege und eine Zusammenarbeit auf Augenhöhe\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in (MPA) EFZ\n\n• Empathischer und wertschätzender Umgang mit Patient:innen\n\n• Fähigkeit, auch in hektischen Situationen und Notfällen den Überblick zu behalten\n\n• Selbstständige, zuverlässige und teamorientierte Arbeitsweise\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
       "descriptionByLocale": {
-        "de": "Du magst ein lebendiges Arbeitsumfeld, behältst auch in hektischen Situationen den Überblick und schätzt den direkten Kontakt mit Menschen? Dann bist du bei uns genau richtig!<br/><br/>In unserer Walk-in-Notfallpraxis am Bahnhof Thun erwartet dich ein abwechslungsreicher Arbeitsalltag, in dem kein Tag dem anderen gleicht. Du arbeitest in einem dynamischen Umfeld, übernimmst Verantwortung und bist ein wichtiger Teil der kompetenten medizinischen Versorgung unserer Patient:innen.<br/><br/>Zu deinen Hauptaufgaben gehören:<br/><ul><li>Empfang, Triage und Betreuung unserer Patient:innen</li><li>Sprechstundenassistenz bei internistischen und chirurgischen Behandlungen sowie in Notfallsituationen</li><li>Durchführung von Laborarbeiten und verschiedenen diagnostischen Untersuchungen</li><li>Verabreichen von Impfungen und Infusionen</li><li>Anfertigung digitaler Röntgenbilder</li><li>Durchführung von EKGs und Spirometrien</li><li>Unterstützung des Praxisteams bei einem reibungslosen Praxisablauf</li></ul>\n\nAufgaben:\n• Geregelte Arbeitszeiten (keine Wochenend-, Feiertags- oder Pikettdienste)\n\n• Ein moderner und zentral gelegener Arbeitsplatz, gut erreichbar direkt am Bahnhof Thun\n\n• Ein motiviertes Team, das sich gegenseitig unterstützt\n\n• Eine vielseitige und spannende Tätigkeit mit viel Abwechslung und Eigenverantwortung\n\n• Die Möglichkeit deine medizinischen Fachkenntnisse vielseitig einzusetzen und dich fachlich und persönlich weiterzuentwickeln\n\n• 5 Wochen Ferien und wählbares Ferien-Flex Modell für die Möglichkeit zusätzlicher Ferien\n\n• Ein zukunftsorientiertes medizinisches Unternehmen\n\n• Kurze Entscheidungswege und eine Zusammenarbeit auf Augenhöhe\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in (MPA) EFZ\n\n• Empathischer und wertschätzender Umgang mit Patient:innen\n\n• Fähigkeit, auch in hektischen Situationen und Notfällen den Überblick zu behalten\n\n• Selbstständige, zuverlässige und teamorientierte Arbeitsweise\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
         "it": "Du magst ein lebendiges Arbeitsumfeld, behältst auch in hektischen Situationen den Überblick und schätzt den direkten Kontakt mit Menschen? Dann bist du bei uns genau richtig!<br/><br/>In unserer Walk-in-Notfallpraxis am Bahnhof Thun erwartet dich ein abwechslungsreicher Arbeitsalltag, in dem kein Tag dem anderen gleicht. Du arbeitest in einem dynamischen Umfeld, übernimmst Verantwortung und bist ein wichtiger Teil der kompetenten medizinischen Versorgung unserer Patient:innen.<br/><br/>Zu deinen Hauptaufgaben gehören:<br/><ul><li>Empfang, Triage und Betreuung unserer Patient:innen</li><li>Sprechstundenassistenz bei internistischen und chirurgischen Behandlungen sowie in Notfallsituationen</li><li>Durchführung von Laborarbeiten und verschiedenen diagnostischen Untersuchungen</li><li>Verabreichen von Impfungen und Infusionen</li><li>Anfertigung digitaler Röntgenbilder</li><li>Durchführung von EKGs und Spirometrien</li><li>Unterstützung des Praxisteams bei einem reibungslosen Praxisablauf</li></ul>\n\nAufgaben:\n• Geregelte Arbeitszeiten (keine Wochenend-, Feiertags- oder Pikettdienste)\n\n• Ein moderner und zentral gelegener Arbeitsplatz, gut erreichbar direkt am Bahnhof Thun\n\n• Ein motiviertes Team, das sich gegenseitig unterstützt\n\n• Eine vielseitige und spannende Tätigkeit mit viel Abwechslung und Eigenverantwortung\n\n• Die Möglichkeit deine medizinischen Fachkenntnisse vielseitig einzusetzen und dich fachlich und persönlich weiterzuentwickeln\n\n• 5 Wochen Ferien und wählbares Ferien-Flex Modell für die Möglichkeit zusätzlicher Ferien\n\n• Ein zukunftsorientiertes medizinisches Unternehmen\n\n• Kurze Entscheidungswege und eine Zusammenarbeit auf Augenhöhe\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in (MPA) EFZ\n\n• Empathischer und wertschätzender Umgang mit Patient:innen\n\n• Fähigkeit, auch in hektischen Situationen und Notfällen den Überblick zu behalten\n\n• Selbstständige, zuverlässige und teamorientierte Arbeitsweise\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
         "en": "You like a lively working environment, keep an overview even in hectic situations and appreciate direct contact with people? Then you are exactly right with us!<br/><br/ >In our Walk-in Emergency Practice at Thun Train Station, you can expect a varied working day in which no day is the same. You work in a dynamic environment, take responsibility and are an important part of the competent medical care of our patients: >Your main tasks include:<br/><ul><li>reception, triage and care of our patients:inside</li><li>assisted consultation hours for internal and surgical treatments as well as in emergency situations</li><li>carrying out laboratory work and various diagnostic examinations</li><li>administration of vaccinations and infusions</li><li>Preparation of digital X-ray images</li><li>Implementation of ECGs and spirometry</li><li>Support of the practice team in a smooth practice</li></ul>\n\nTasks:\n• Regulated working hours (no weekend, holiday or cooking)\n\n• A modern and centrally located workplace, easily accessible directly at Thun station\n\n• A motivated team that supports each other\n\n• A versatile and exciting activity with a lot of variety and personal responsibility\n\n• The opportunity to use your medical expertise in a variety of ways and to develop yourself professionally and personally\n\n• 5 weeks holiday and selectable holiday Flex model for the possibility of additional holidays\n\n• A future-oriented medical company\n\n• Short decision-making paths and cooperation at eye level\n\nRequirements\n• Completed training as a medical assistant: in (MPA) EFZ\n\n• Empathetic and appreciative treatment of patients: inside\n\n• Ability to keep track even in hectic situations and emergencies\n\n• Independent, reliable and team-oriented working method\n\nA job with prospects: In addition to the state-of-the-art infrastructure and a versatile activity in the family environment, the Thun Hospital also offers you the opportunity for flexible leisure in the surrounding natural and lake region. Are you looking meaningful, but also fair? Then you're right here.",
+        "de": "Du magst ein lebendiges Arbeitsumfeld, behältst auch in hektischen Situationen den Überblick und schätzt den direkten Kontakt mit Menschen? Dann bist du bei uns genau richtig!<br/><br/>In unserer Walk-in-Notfallpraxis am Bahnhof Thun erwartet dich ein abwechslungsreicher Arbeitsalltag, in dem kein Tag dem anderen gleicht. Du arbeitest in einem dynamischen Umfeld, übernimmst Verantwortung und bist ein wichtiger Teil der kompetenten medizinischen Versorgung unserer Patient:innen.<br/><br/>Zu deinen Hauptaufgaben gehören:<br/><ul><li>Empfang, Triage und Betreuung unserer Patient:innen</li><li>Sprechstundenassistenz bei internistischen und chirurgischen Behandlungen sowie in Notfallsituationen</li><li>Durchführung von Laborarbeiten und verschiedenen diagnostischen Untersuchungen</li><li>Verabreichen von Impfungen und Infusionen</li><li>Anfertigung digitaler Röntgenbilder</li><li>Durchführung von EKGs und Spirometrien</li><li>Unterstützung des Praxisteams bei einem reibungslosen Praxisablauf</li></ul>\n\nAufgaben:\n• Geregelte Arbeitszeiten (keine Wochenend-, Feiertags- oder Pikettdienste)\n\n• Ein moderner und zentral gelegener Arbeitsplatz, gut erreichbar direkt am Bahnhof Thun\n\n• Ein motiviertes Team, das sich gegenseitig unterstützt\n\n• Eine vielseitige und spannende Tätigkeit mit viel Abwechslung und Eigenverantwortung\n\n• Die Möglichkeit deine medizinischen Fachkenntnisse vielseitig einzusetzen und dich fachlich und persönlich weiterzuentwickeln\n\n• 5 Wochen Ferien und wählbares Ferien-Flex Modell für die Möglichkeit zusätzlicher Ferien\n\n• Ein zukunftsorientiertes medizinisches Unternehmen\n\n• Kurze Entscheidungswege und eine Zusammenarbeit auf Augenhöhe\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in (MPA) EFZ\n\n• Empathischer und wertschätzender Umgang mit Patient:innen\n\n• Fähigkeit, auch in hektischen Situationen und Notfällen den Überblick zu behalten\n\n• Selbstständige, zuverlässige und teamorientierte Arbeitsweise\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
         "fr": "Vous aimez un environnement de travail animé, gardez un aperçu même dans des situations mouvementées et appréciez le contact direct avec les gens? Alors vous avez exactement raison avec nous!<br/><br/ >Dans notre pratique d'urgence Walk-in à la gare de Thun, vous pouvez vous attendre à une journée de travail variée pendant laquelle aucun jour n'est le même. Vous travaillez dans un environnement dynamique, assumez des responsabilités et êtes un élément important des soins médicaux compétents de nos patients : >Vos principales tâches comprennent :<br/><ul><li>l'accueil, le triage et les soins de nos patients :à l'intérieur</li><li>les heures de consultation assistées pour les traitements internes et chirurgicaux ainsi que dans les situations d'urgence</li><li>l'exécution de travaux de laboratoire et de divers examens diagnostiques</li><li>l'administration de vaccins et de perfusions</li><li>la préparation d'images numériques à rayons X</li><li>la mise en oeuvre des ECG et de la spirométrie</li><li>L'appui de l'équipe de pratique dans une pratique fluide</li></ul>\n\nTâches :\n• Heures de travail réglementées (pas de week-end, de vacances ou de cuisine)\n\n• Un lieu de travail moderne et central, facilement accessible directement à la gare de Thun\n\n• Une équipe motivée qui se soutient mutuellement\n\n• Une activité polyvalente et passionnante avec beaucoup de variété et de responsabilité personnelle\n\n• La possibilité d'utiliser votre expertise médicale de diverses façons et de se développer professionnellement et personnellement\n\n• 5 semaines vacances et vacances sélectionnables modèle Flex pour la possibilité de vacances supplémentaires\n\n• Une entreprise médicale tournée vers l'avenir\n\n• Courts processus décisionnels et coopération au niveau des yeux\n\nExigences\n• Formation complète en tant qu'assistant médical: dans (MPA) EFZ\n\n• Traitement empathique et sensible des patients: à l'intérieur\n\n• Capacité de suivre la situation même dans les situations d'urgence et de stress\n\n• Méthode de travail indépendante, fiable et axée sur l'équipe\n\nUn emploi avec des perspectives : En plus de l'infrastructure de pointe et d'une activité polyvalente dans l'environnement familial, l'hôpital de Thun vous offre également la possibilité de loisirs flexibles dans la région naturelle et lacustre environnante. Avez-vous l'air significatif, mais aussi juste? Alors vous êtes là."
       },
       "needsRetranslation": true,
@@ -4757,7 +4770,7 @@
       "url": "https://ohws.prospective.ch/public/v1/redirect/6790c406-6417-493f-930c-f342aedc15e3/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:15:59.196Z",
+      "crawledAt": "2026-12-04T09:24:02.056Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4776,9 +4789,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/6790c406-6417-493f-930c-f342aedc15e3/ats/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-03T21:15:59.196Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun"
+        ],
+        "en": [
+          "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun"
+        ],
+        "fr": [
+          "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun"
+        ]
       },
+      "previousSlugs": [
+        "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun"
+      ],
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -4807,52 +4833,51 @@
         "checkedAt": "2026-11-09T15:42:50.739Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:15:59.196Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:15:59.196Z"
+      "validThrough": "2027-03-04T09:24:02.056Z",
+      "validThroughSource": "last-observed-window"
     },
     {
-      "id": "spital-sts-32382235547a",
-      "slug": "specialista-infermieristico-dipl-o-fage-come-saltatore-trice-in-chirurgia-spital-sts-thun",
+      "id": "spital-sts-77c120ee271e",
+      "slug": "dipl-pflegefachfrau-mann-spital-sts-steffisburg",
       "slugByLocale": {
-        "it": "specialista-infermieristico-dipl-o-fage-come-saltatore-trice-in-chirurgia-spital-sts-thun",
-        "en": "nurse-dipl-or-fage-as-a-substitute-for-surgery-spital-sts-thun",
-        "de": "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun",
-        "fr": "specialiste-en-soins-infirmiers-diplome-ou-assc-en-tant-que-chirurgien-sauteur-spital-sts-thun"
+        "de": "dipl-pflegefachfrau-mann-spital-sts-steffisburg",
+        "it": "dipl-pflegefachfrau-mann-spital-sts-steffisburg",
+        "en": "dipl-pflegefachfrau-mann-spital-sts-steffisburg",
+        "fr": "dipl-pflegefachfrau-mann-spital-sts-steffisburg"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
       "companyDomain": "spitalstsag.ch",
-      "title": "Pflegefachfachperson (Dipl. oder FaGe) als Springer/-in Chirurgie",
+      "title": "Dipl. Pflegefachfrau /-mann",
       "titleByLocale": {
-        "it": "Specialista infermieristico (Dipl. o FaGe) come saltatore/trice in chirurgia",
-        "en": "Nurse (Dipl. or FaGe) as a substitute for surgery",
-        "de": "Pflegefachfachperson (Dipl. oder FaGe) als Springer/-in Chirurgie",
-        "fr": "Spécialiste en soins infirmiers (diplômé ou ASSC) en tant que chirurgien sauteur"
+        "de": "Dipl. Pflegefachfrau /-mann",
+        "it": "Dipl. Pflegefachfrau /-mann",
+        "en": "Dipl. Pflegefachfrau /-mann",
+        "fr": "Dipl. Pflegefachfrau /-mann"
       },
-      "description": "Als Springer/-in wirst du auf Delegation in einer chirurgischen Bettenstation eingesetzt. Die Bettenstation hat den Schwerpunkt Viszeralchirurgie.<br/><br/>Den genauen Einsatzzeitrahmen arbeiten wir nach deinen Möglichkeiten und unserem Bedarf zusammen aus.<br/>Du arbeitest auf Delegation und wirst dort eingesetzt, wo der Pflegeaufwand erhöht oder die Personalressourcen knapp sind und entlastest somit das Team mit deiner Fachexpertise.<br/><br/>Eintritt per sofort oder nach Vereinbarung\n\nAufgaben:\n• Flexible oder fixe Einsätze auf einer Bettenstation (auf Wunsch mit geregelten Arbeitszeiten)\n\n• Unterstützung eines reibungslosen Schichtbetriebes und einer bereichsübergreifenden Zusammenarbeit\n\n• Anstellung im Monats- oder Stundenlohn möglich\n\nAnforderungen:\n• Abgeschlossene Grundausbildung als Pflegefachfrau/-mann HF/FH oder als Fachfrau/-mann Gesundheit EFZ\n\n• Berufserfahrung im Bereich der Chirurgie\n\n• Kommunikativ, belastbar und eine hohe Sozialkompetenz im Umgang mit Patienten und Teammitgliedern\n\n• Hohe Flexibilität, Eigeninitiative und Freude an der interprofessionellen Zusammenarbeit\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
+      "description": "Sie übernehmen mit drei weiteren Pflegefachpersonen die Bezugspersonenarbeit, engagieren sich in den Gruppentherapien und fördern milieutherapeutische Prozesse. Sie sind eingebettet in ein sehr engagiertes und kollegiales Team, welches gerne multiprofessionell arbeitet (PsychologInnen, Kunsttherapeutin, Peermitarbeiter, Sozialarbeiterin, Spitalfacharzt). Die Tagesklinik hat eine allgemeinpsychiatrische Ausrichtung. Zudem bieten wir einige wenige Plätze für psychotisch, schwer und anhaltend psychisch kranke Menschen an. Wir arbeiten Recovery orientiert und schätzen das Einbringen eigener Ideen für die stetige Weiterentwicklung unserer Tagesklinik.\n\nAufgaben:\n• Spannende und abwechslungsreiche Stelle\n\n• Engagiertes und unterstützendes Team mit viel Erfahrung und Fachwissen aus verschiedensten Bereichen\n\n• Tagesbetrieb mit geregelten Arbeitszeiten\n\n• Fortschrittliche Anstellungsbedingungen (Gesamtarbeitsvertrag)\n\n• Frei wählbares Ferien- und Pensionskassenmodell\n\n• Aus-, Fort- und Weiterbildungsmöglichkeiten\n\n• Freizeit- und Naturerlebnisse in nächster Umgebung\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson\n\n• Berufserfahrung in der Psychiatrie\n\n• Interesse an aktiver Mitgestaltung im Arbeitsalltag\n\n• Gute Organisationsfähigkeit und selbstverantwortliches Handeln\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
       "descriptionByLocale": {
-        "it": "Come saltatore sarete schierati su delegazione in un reparto letto chirurgico. La stazione si concentra sulla chirurgia viscerale. <br/> <br/ > Sviluppiamo il tempo di distribuzione esatto insieme in base alle vostre possibilità e alle nostre esigenze. > Lavorate sulla delegazione e siete schierati dove lo sforzo di manutenzione è aumentato o le risorse del personale sono scarse e quindi alleviare il team con la vostra competenza. > > Ammissione immediata o di accordo\n\nCompiti:\n• Assegnazioni flessibili o fisse su una stazione letto (su richiesta con orario di lavoro regolamentato)\n\n• Sostegno alle operazioni a turni e alla cooperazione trasversale\n\n• Occupazione nelle retribuzioni mensili o oraria possibile\n\nRequisiti\n• Formazione di base completa come specialista in infermiera HF/FH o come specialista in salute EFZ\n\n• Esperienza professionale in chirurgia\n\n• Capacità comunicative, resilienti e sociali elevate nel trattare con pazienti e membri del team\n\n• Alta flessibilità, iniziativa e piacere nella cooperazione interprofessionale\n\nUn lavoro con prospettive: Oltre all'infrastruttura all'avanguardia e ad un'attività versatile nell'ambiente familiare, il Thun Hospital offre anche la possibilità di svago flessibile nella regione naturale e lacustre circostante. Hai un aspetto significativo, ma anche giusto? Allora sei qui.",
-        "en": "As a jumper you will be deployed on delegation in a surgical bed ward. The bed station focuses on visceral surgery. <br/><br/ >We work out the exact deployment time frame together according to your possibilities and our needs. <br/>You work on delegation and are deployed where the maintenance effort is increased or the personnel resources are scarce and thus relieve the team with your expertise. <br/><br/>Admission immediately or by agreement\n\nTasks:\n• Flexible or fixed assignments on a bed station (on request with regulated working hours)\n\n• Support for smooth shift operations and cross-sectoral cooperation\n\n• Employment in monthly or hourly wages possible\n\nRequirements\n• Completed basic training as a nurse specialist HF/FH or as a specialist health EFZ\n\n• Professional experience in surgery\n\n• Communicative, resilient and high social skills in dealing with patients and team members\n\n• High flexibility, initiative and pleasure in interprofessional cooperation\n\nA job with prospects: In addition to the state-of-the-art infrastructure and a versatile activity in the family environment, the Thun Hospital also offers you the opportunity for flexible leisure in the surrounding natural and lake region. Are you looking meaningful, but also fair? Then you're right here.",
-        "de": "Als Springer/-in wirst du auf Delegation in einer chirurgischen Bettenstation eingesetzt. Die Bettenstation hat den Schwerpunkt Viszeralchirurgie.<br/><br/>Den genauen Einsatzzeitrahmen arbeiten wir nach deinen Möglichkeiten und unserem Bedarf zusammen aus.<br/>Du arbeitest auf Delegation und wirst dort eingesetzt, wo der Pflegeaufwand erhöht oder die Personalressourcen knapp sind und entlastest somit das Team mit deiner Fachexpertise.<br/><br/>Eintritt per sofort oder nach Vereinbarung\n\nAufgaben:\n• Flexible oder fixe Einsätze auf einer Bettenstation (auf Wunsch mit geregelten Arbeitszeiten)\n\n• Unterstützung eines reibungslosen Schichtbetriebes und einer bereichsübergreifenden Zusammenarbeit\n\n• Anstellung im Monats- oder Stundenlohn möglich\n\nAnforderungen:\n• Abgeschlossene Grundausbildung als Pflegefachfrau/-mann HF/FH oder als Fachfrau/-mann Gesundheit EFZ\n\n• Berufserfahrung im Bereich der Chirurgie\n\n• Kommunikativ, belastbar und eine hohe Sozialkompetenz im Umgang mit Patienten und Teammitgliedern\n\n• Hohe Flexibilität, Eigeninitiative und Freude an der interprofessionellen Zusammenarbeit\n\nEin Job mit Aussichten: Im Spital Thun erwarten dich nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Du suchst sinnvoll, aber auch fair? Dann bist du hier richtig.",
-        "fr": "En tant que sauteur, vous serez déployé en délégation dans un pupitre de chirurgie. La station de lit se concentre sur la chirurgie viscérale. <br/><br/ > Nous élaborons le calendrier exact de déploiement en fonction de vos possibilités et de nos besoins. <br/> Vous travaillez sur la délégation et sont déployés là où l'effort de maintenance est accru ou les ressources en personnel sont rares et donc soulager l'équipe avec votre expertise. <br/><br/> Admission immédiate ou par accord\n\nTâches :\n• assignations flexibles ou fixes sur une station-lit (sur demande avec horaires de travail réglementés)\n\n• Appui aux opérations de changement de cap et à la coopération intersectorielle\n\n• Emploi dans les salaires mensuels ou horaires possibles\n\nExigences\n• Achevé la formation de base comme infirmière spécialiste HF/FH ou comme spécialiste de la santé EFZ\n\n• Expérience professionnelle en chirurgie\n\n• Compétences communicatives, résilientes et sociales élevées dans le traitement des patients et des membres de l'équipe\n\n• Haute flexibilité, initiative et plaisir dans la coopération interprofessionnelle\n\nUn emploi avec des perspectives: En plus de l'infrastructure de pointe et d'une activité polyvalente dans l'environnement familial, l'hôpital de Thun vous offre également la possibilité de loisirs flexibles dans la région naturelle et lacustre environnante. Avez-vous l'air significatif, mais aussi juste? Alors vous êtes là."
+        "de": "Sie übernehmen mit drei weiteren Pflegefachpersonen die Bezugspersonenarbeit, engagieren sich in den Gruppentherapien und fördern milieutherapeutische Prozesse. Sie sind eingebettet in ein sehr engagiertes und kollegiales Team, welches gerne multiprofessionell arbeitet (PsychologInnen, Kunsttherapeutin, Peermitarbeiter, Sozialarbeiterin, Spitalfacharzt). Die Tagesklinik hat eine allgemeinpsychiatrische Ausrichtung. Zudem bieten wir einige wenige Plätze für psychotisch, schwer und anhaltend psychisch kranke Menschen an. Wir arbeiten Recovery orientiert und schätzen das Einbringen eigener Ideen für die stetige Weiterentwicklung unserer Tagesklinik.\n\nAufgaben:\n• Spannende und abwechslungsreiche Stelle\n\n• Engagiertes und unterstützendes Team mit viel Erfahrung und Fachwissen aus verschiedensten Bereichen\n\n• Tagesbetrieb mit geregelten Arbeitszeiten\n\n• Fortschrittliche Anstellungsbedingungen (Gesamtarbeitsvertrag)\n\n• Frei wählbares Ferien- und Pensionskassenmodell\n\n• Aus-, Fort- und Weiterbildungsmöglichkeiten\n\n• Freizeit- und Naturerlebnisse in nächster Umgebung\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson\n\n• Berufserfahrung in der Psychiatrie\n\n• Interesse an aktiver Mitgestaltung im Arbeitsalltag\n\n• Gute Organisationsfähigkeit und selbstverantwortliches Handeln\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
+        "it": "Sie übernehmen mit drei weiteren Pflegefachpersonen die Bezugspersonenarbeit, engagieren sich in den Gruppentherapien und fördern milieutherapeutische Prozesse. Sie sind eingebettet in ein sehr engagiertes und kollegiales Team, welches gerne multiprofessionell arbeitet (PsychologInnen, Kunsttherapeutin, Peermitarbeiter, Sozialarbeiterin, Spitalfacharzt). Die Tagesklinik hat eine allgemeinpsychiatrische Ausrichtung. Zudem bieten wir einige wenige Plätze für psychotisch, schwer und anhaltend psychisch kranke Menschen an. Wir arbeiten Recovery orientiert und schätzen das Einbringen eigener Ideen für die stetige Weiterentwicklung unserer Tagesklinik.\n\nAufgaben:\n• Spannende und abwechslungsreiche Stelle\n\n• Engagiertes und unterstützendes Team mit viel Erfahrung und Fachwissen aus verschiedensten Bereichen\n\n• Tagesbetrieb mit geregelten Arbeitszeiten\n\n• Fortschrittliche Anstellungsbedingungen (Gesamtarbeitsvertrag)\n\n• Frei wählbares Ferien- und Pensionskassenmodell\n\n• Aus-, Fort- und Weiterbildungsmöglichkeiten\n\n• Freizeit- und Naturerlebnisse in nächster Umgebung\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson\n\n• Berufserfahrung in der Psychiatrie\n\n• Interesse an aktiver Mitgestaltung im Arbeitsalltag\n\n• Gute Organisationsfähigkeit und selbstverantwortliches Handeln\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
+        "en": "Sie übernehmen mit drei weiteren Pflegefachpersonen die Bezugspersonenarbeit, engagieren sich in den Gruppentherapien und fördern milieutherapeutische Prozesse. Sie sind eingebettet in ein sehr engagiertes und kollegiales Team, welches gerne multiprofessionell arbeitet (PsychologInnen, Kunsttherapeutin, Peermitarbeiter, Sozialarbeiterin, Spitalfacharzt). Die Tagesklinik hat eine allgemeinpsychiatrische Ausrichtung. Zudem bieten wir einige wenige Plätze für psychotisch, schwer und anhaltend psychisch kranke Menschen an. Wir arbeiten Recovery orientiert und schätzen das Einbringen eigener Ideen für die stetige Weiterentwicklung unserer Tagesklinik.\n\nAufgaben:\n• Spannende und abwechslungsreiche Stelle\n\n• Engagiertes und unterstützendes Team mit viel Erfahrung und Fachwissen aus verschiedensten Bereichen\n\n• Tagesbetrieb mit geregelten Arbeitszeiten\n\n• Fortschrittliche Anstellungsbedingungen (Gesamtarbeitsvertrag)\n\n• Frei wählbares Ferien- und Pensionskassenmodell\n\n• Aus-, Fort- und Weiterbildungsmöglichkeiten\n\n• Freizeit- und Naturerlebnisse in nächster Umgebung\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson\n\n• Berufserfahrung in der Psychiatrie\n\n• Interesse an aktiver Mitgestaltung im Arbeitsalltag\n\n• Gute Organisationsfähigkeit und selbstverantwortliches Handeln\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig.",
+        "fr": "Sie übernehmen mit drei weiteren Pflegefachpersonen die Bezugspersonenarbeit, engagieren sich in den Gruppentherapien und fördern milieutherapeutische Prozesse. Sie sind eingebettet in ein sehr engagiertes und kollegiales Team, welches gerne multiprofessionell arbeitet (PsychologInnen, Kunsttherapeutin, Peermitarbeiter, Sozialarbeiterin, Spitalfacharzt). Die Tagesklinik hat eine allgemeinpsychiatrische Ausrichtung. Zudem bieten wir einige wenige Plätze für psychotisch, schwer und anhaltend psychisch kranke Menschen an. Wir arbeiten Recovery orientiert und schätzen das Einbringen eigener Ideen für die stetige Weiterentwicklung unserer Tagesklinik.\n\nAufgaben:\n• Spannende und abwechslungsreiche Stelle\n\n• Engagiertes und unterstützendes Team mit viel Erfahrung und Fachwissen aus verschiedensten Bereichen\n\n• Tagesbetrieb mit geregelten Arbeitszeiten\n\n• Fortschrittliche Anstellungsbedingungen (Gesamtarbeitsvertrag)\n\n• Frei wählbares Ferien- und Pensionskassenmodell\n\n• Aus-, Fort- und Weiterbildungsmöglichkeiten\n\n• Freizeit- und Naturerlebnisse in nächster Umgebung\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Dipl. Pflegefachperson\n\n• Berufserfahrung in der Psychiatrie\n\n• Interesse an aktiver Mitgestaltung im Arbeitsalltag\n\n• Gute Organisationsfähigkeit und selbstverantwortliches Handeln\n\nEin Job mit Aussichten: Im Spital Thun erwarten Sie nebst der topmodernen Infrastruktur und einer vielseitigen Tätigkeit im familiären Umfeld auch die Möglichkeit zur flexiblen Freizeitgestaltung in der umliegenden Natur- und Seeregion. Sie suchen Sinnhaftigkeit, aber auch Fairness? Dann sind Sie hier richtig."
       },
-      "needsRetranslation": false,
-      "location": "Thun",
+      "needsRetranslation": true,
+      "location": "Steffisburg",
       "canton": "BE",
-      "url": "https://ohws.prospective.ch/public/v1/redirect/f405c1bd-ce9f-4c06-aebf-032a1f91fc40/ats/",
+      "url": "https://ohws.prospective.ch/public/v1/redirect/01f544ba-ab5a-4701-834a-68b79115c005/ats/",
       "source": "Spital STS Dedicated Parser (Prospective medium 1000717)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:00:36.141Z",
-      "addressLocality": "Thun",
+      "crawledAt": "2026-12-04T09:24:02.049Z",
+      "addressLocality": "Steffisburg",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "3600",
-      "streetAddress": "Krankenhausstrasse 12",
+      "postalCode": "3612",
+      "streetAddress": "Steffisburg",
       "category": "Sanità / Ospedali",
       "contract": "full-time",
-      "employmentType": "FULL_TIME",
+      "employmentType": "PART_TIME",
       "experienceLevel": "mid",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
@@ -4860,26 +4885,11 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/f405c1bd-ce9f-4c06-aebf-032a1f91fc40/ats/",
+      "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/01f544ba-ab5a-4701-834a-68b79115c005/ats/",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun",
-        "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun",
-          "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun"
-        ],
-        "en": [
-          "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
-        ],
-        "fr": [
-          "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
-        ]
+      "requirementsByLocale": {
+        "de": []
       },
-      "firstSeenAt": "2026-11-06T21:30:46.354Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -4893,24 +4903,10 @@
           "unitText": "YEAR"
         }
       },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Spital STS",
-        "streetAddress": "Krankenhausstrasse 12",
-        "postalCode": "3600",
-        "registeredName": "Spital STS AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "3600",
-        "addressLocality": "Thun",
-        "addressRegion": "BE",
-        "checkedAt": "2026-11-09T15:42:50.739Z"
-      },
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T15:00:36.141Z",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-04T09:24:02.049Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "firstSeenAt": "2026-12-04T09:24:02.049Z"
     }
   ]
 }
