@@ -783,3 +783,75 @@ describe('sitemap-news window at the edge (SEO audit 2026-10-31: 40 of 56 URLs p
     expect(NEWS_SITEMAP_WINDOW_HOURS).toBe(writers);
   });
 });
+
+describe('sitemap-new-jobs.xml window on every serving path (review #21014)', () => {
+  const PATH = '/sitemap-new-jobs.xml';
+  const row = (loc: string, lastmod: string) =>
+    ` <url>\n <loc>${loc}</loc>\n <lastmod>${lastmod}</lastmod>\n </url>`;
+  const doc = (...rows: string[]) =>
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`;
+  const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
+  const H = 3_600_000;
+  const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+
+  it('R2 not OK and an origin row 72h + 1s old: serves a valid empty urlset, not the stale row', async () => {
+    mockFetch({
+      edgeStatus: 503,
+      originStatus: 200,
+      originBody: doc(row('https://x/old/', ago(72 * H + 1000))),
+    });
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+    expect(res.status).toBe(200);
+    const body = await res.text();
+    expect(body).toContain('<urlset');
+    expect(body).not.toContain('<url>');
+    expect(body).not.toContain('https://x/old/');
+    expect(res.headers.get('Content-Type')).toBe('application/xml; charset=utf-8');
+  });
+
+  it('R2 missing: the origin copy is pruned and keeps the rows inside the window', async () => {
+    mockFetch({
+      edgeStatus: 404,
+      originStatus: 200,
+      originBody: doc(row('https://x/fresh/', ago(2 * H)), row('https://x/stale/', ago(80 * H))),
+    });
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+    expect(res.status).toBe(200);
+    expect(locs(await res.text())).toEqual(['https://x/fresh/']);
+  });
+
+  it('R2 fetch throws: the origin copy is pruned too', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const u = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+      if (u.includes('cdn.frontaliereticino.ch/edge/')) throw new Error('network error');
+      return new Response(doc(row('https://x/stale/', ago(100 * H))), { status: 200 });
+    });
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+    expect(res.status).toBe(200);
+    expect(locs(await res.text())).toEqual([]);
+  });
+
+  it('a 5xx from the origin is propagated, never turned into an empty 200 urlset', async () => {
+    mockFetch({ edgeStatus: 503, originStatus: 503, originBody: 'down' });
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+    expect(res.status).toBe(503);
+    expect(await res.text()).not.toContain('<urlset');
+  });
+
+  it('a 404 from the origin stays a 404', async () => {
+    mockFetch({ edgeStatus: 404, originStatus: 404, originBody: 'not found' });
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+    expect(res.status).toBe(404);
+  });
+
+  it('the R2 path still serves its pruned copy', async () => {
+    mockFetch({
+      edgeStatus: 200,
+      edgeBody: doc(row('https://x/fresh/', ago(1 * H)), row('https://x/stale/', ago(90 * H))),
+      originStatus: 200,
+      originBody: 'origin-should-not-be-used',
+    });
+    const res = await worker.fetch(new Request(`${APEX}${PATH}`), {}, ctx);
+    expect(locs(await res.text())).toEqual(['https://x/fresh/']);
+  });
+});

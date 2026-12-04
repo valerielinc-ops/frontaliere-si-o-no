@@ -117,3 +117,38 @@ export function pruneNewJobsSitemapXml(xml, nowMs = Date.now(), cap = SITEMAP_SH
   });
   return renderNewJobsSitemap(kept, cap);
 }
+
+/**
+ * A valid sitemap with no `<url>`. Served by the edge Worker when pruning to the
+ * 72-hour window leaves nothing, so a sitemap listed in the index never turns
+ * into a 404 and never keeps rows that are past the window.
+ */
+export const NEW_JOBS_SITEMAP_EMPTY = `${NEW_JOBS_SITEMAP_HEADER}</urlset>\n`;
+
+/** Serve-time view: the pruned document, or the empty urlset. */
+export function pruneNewJobsSitemapForServing(xml, nowMs = Date.now()) {
+  return pruneNewJobsSitemapXml(xml, nowMs) || NEW_JOBS_SITEMAP_EMPTY;
+}
+
+/**
+ * Publish-time merge used by the fast lane: the live document, pruned to the
+ * window and without the removed locs, plus the blocks of the run (a block
+ * replaces a live row with the same `<loc>`). Returns '' when nothing remains.
+ */
+export function mergeNewJobsSitemap(liveXml, newBlocks, { removeLocs = [], nowMs = Date.now(), cap = SITEMAP_SHARD_CAP } = {}) {
+  const removed = new Set(removeLocs);
+  const fresh = new Set();
+  for (const block of newBlocks) {
+    const loc = LOC_RX.exec(block)?.[1];
+    if (loc) fresh.add(loc);
+  }
+  const kept = parseNewJobsSitemapBlocks(liveXml).filter((block) => {
+    const loc = LOC_RX.exec(block)?.[1];
+    return loc && !removed.has(loc) && !fresh.has(loc);
+  });
+  const incoming = newBlocks.filter((block) => {
+    const loc = LOC_RX.exec(block)?.[1];
+    return loc && !removed.has(loc);
+  });
+  return pruneNewJobsSitemapXml(renderNewJobsSitemap([...incoming, ...kept], cap), nowMs, cap);
+}

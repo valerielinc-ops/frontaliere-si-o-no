@@ -64,6 +64,10 @@
 
 import { PHARMACY_DUTY_CITY_REDIRECTS } from '../../scripts/lib/pharmacySections.mjs';
 import {
+  NEW_JOBS_SITEMAP_PATH,
+  pruneNewJobsSitemapForServing,
+} from '../../scripts/lib/new-jobs-sitemap.mjs';
+import {
   SECTION_TREE_FANOUT_SECTIONS,
   legacyTicinoTreeBucket,
   sectionTreeBucket,
@@ -1709,6 +1713,11 @@ const JOB_SITEMAP_CANTON_SLUGS = new Set([
 const JOB_FAST_SITEMAP_ENTRIES = Object.fromEntries([
   '/sitemap-jobs.xml',
   '/sitemap-index.xml',
+  // Active jobs first seen in the last 72 hours (scripts/lib/new-jobs-sitemap.mjs).
+  // Written by the fast lane after each batch and by the full publish; pruned to
+  // the window at serve time, so it is never older than 72 hours whatever the
+  // pipeline is doing.
+  NEW_JOBS_SITEMAP_PATH,
   ...[...JOB_SITEMAP_CANTON_SLUGS].flatMap((canton) =>
     ['en', 'de', 'fr'].map((locale) => `/sitemap-jobs-${canton}-${locale}.xml`)),
 ].map((pathname) => [pathname, {
@@ -1907,9 +1916,12 @@ async function servePushedEdgeFile(pathname) {
       cf: publicOriginCacheOptions(EDGE_PUSHED_CACHE_TTL),
     });
     if (!resp.ok) return null; // not yet published (or purged/expired) → origin passthrough
+    // Time-windowed sitemaps are pruned at the moment of the request.
     const body = pathname === NEWS_SITEMAP_PATH
       ? pruneNewsSitemapToWindow(await resp.text(), Date.now())
-      : await resp.arrayBuffer();
+      : pathname === NEW_JOBS_SITEMAP_PATH
+        ? pruneNewJobsSitemapForServing(await resp.text(), Date.now())
+        : await resp.arrayBuffer();
     return new Response(body, {
       status: 200,
       headers: {
@@ -5754,6 +5766,29 @@ export function bridgeOfflineSection(request, url, response) {
   );
 }
 
+// sitemap-new-jobs.xml must never carry a row past its 72-hour window, whichever
+// layer produced the answer: the R2 copy (already pruned in servePushedEdgeFile),
+// the origin passthrough when R2 is down or has no object, or a last-good copy
+// served on an origin error. So the window is applied once more at the outer
+// layer, to every 200 GET answer for this path. Only a 200 is touched: a 404 or
+// a 5xx is returned as is, because an empty urlset served by mistake to Google is
+// worse than a temporary error. A HEAD has no body to prune. A body that cannot
+// be read throws into the router's 503 handler, not into an empty sitemap.
+export async function pruneNewJobsSitemapResponse(request, response, nowMs = Date.now()) {
+  if (request.method !== 'GET') return response;
+  if (!response || response.status !== 200) return response;
+  if (new URL(request.url).pathname !== NEW_JOBS_SITEMAP_PATH) return response;
+  const xml = await response.text();
+  const headers = new Headers(response.headers);
+  // The body is decoded and re-sized: validators and encoding no longer describe it.
+  headers.delete('Content-Length');
+  headers.delete('Content-Encoding');
+  headers.delete('ETag');
+  headers.delete('Last-Modified');
+  headers.set('Content-Type', 'application/xml; charset=utf-8');
+  return new Response(pruneNewJobsSitemapForServing(xml, nowMs), { status: 200, headers });
+}
+
 export default {
   async fetch(inbound, env, ctx) {
     const request = withoutConditionalHeaders(inbound);
@@ -5767,7 +5802,10 @@ export default {
       const served = await serveUnknownSearchCluster(request, response, (boardRequest) =>
         router.fetch(boardRequest, env, ctx),
       );
-      return stripStaleAssetIntegrity(request, bridgeOfflineSection(request, url, served));
+      return await pruneNewJobsSitemapResponse(
+        request,
+        stripStaleAssetIntegrity(request, bridgeOfflineSection(request, url, served)),
+      );
     } catch (error) {
       if (request.method === 'GET' && url.pathname === PUBLIC_CONFIG_PATH) {
         logEdgeFailure('public-config', url, { stage: 'router', errorMessage: sanitizeErrorMessage(error) });
