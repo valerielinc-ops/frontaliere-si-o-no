@@ -13,6 +13,10 @@ import {
   loadLedger,
   observeSitemap,
   planSubmissions,
+  buildJobGroups,
+  urlLocale,
+  NEW_JOB_DAYS,
+  PRIORITY_RESERVE_SHARE,
   recordOutcome,
   recordNotification,
   reserveQuota,
@@ -184,7 +188,7 @@ describe('planSubmissions', () => {
     expect(backlogRank(job('/cerca-lavoro-ticino/x/'))).toBeLessThan(backlogRank(job('/cerca-lavoro-zurigo/x/')));
   });
 
-  it('priority beats new and delete, then the remaining tiers keep their order', () => {
+  it('new beats priority, which beats delete; then the remaining tiers keep their order', () => {
     const l = seeded();
     const day1 = '2026-10-25';
     observeSitemap(l, [
@@ -195,8 +199,8 @@ describe('planSubmissions', () => {
     ], day1); // old-ti left the sitemaps
     const plan = planSubmissions(l, { today: day1, max: 10, priority: [job('/cerca-lavoro-zurigo/old-zh/'), job('/not/in/ledger/')] });
     expect(plan.slice(0, 3).map((p) => [p.tier, p.type, p.url])).toEqual([
-      ['priority', 'URL_UPDATED', job('/cerca-lavoro-zurigo/old-zh/')],
       ['new', 'URL_UPDATED', job('/cerca-lavoro-vaud/brand-new/')],
+      ['priority', 'URL_UPDATED', job('/cerca-lavoro-zurigo/old-zh/')],
       ['delete', 'URL_DELETED', job('/cerca-lavoro-ticino/old-ti/')],
     ]);
     // A priority URL that is not an active sitemap job is never sent.
@@ -303,6 +307,127 @@ describe('planSubmissions', () => {
 
   it('returns nothing without budget', () => {
     expect(planSubmissions(seeded(), { today: day0, max: 0 })).toEqual([]);
+  });
+});
+
+describe('planSubmissions — new jobs first, one URL per job', () => {
+  const day0 = '2026-12-01';
+  const today = '2026-12-04';
+  /** A job in four locales sharing the Italian URL as identity, as the sitemap hreflang gives it. */
+  const fourLocales = (slug: string, lastmod: string, itSection = 'cerca-lavoro-ticino') => {
+    const it = job(`/${itSection}/${slug}/`);
+    return [
+      it,
+      job(`/en/find-jobs-ticino/${slug}-en/`),
+      job(`/de/jobs-im-tessin/${slug}-de/`),
+      job(`/fr/trouver-emploi-tessin/${slug}-fr/`),
+    ].map((loc) => ({ loc, lastmod, group: it }));
+  };
+  const seed = (entries: Array<{ loc: string; lastmod: string | null; group?: string; sourceLang?: string }>) => {
+    const l = createLedger(day0);
+    observeSitemap(l, entries, today);
+    return { l, groups: buildJobGroups(entries) };
+  };
+
+  it('reads the job identity from the hreflang x-default of a sitemap block', () => {
+    const xml = `<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml"><url>
+      <loc>${S}/de/jobs-im-tessin/a-de/</loc>
+      <xhtml:link rel="alternate" hreflang="it" href="${S}/cerca-lavoro-ticino/a/" />
+      <xhtml:link rel="alternate" hreflang="de" href="${S}/de/jobs-im-tessin/a-de/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="${S}/cerca-lavoro-ticino/a/" />
+      <lastmod>2026-12-03</lastmod></url><url><loc>${S}/cerca-lavoro-ticino/b/</loc></url></urlset>`;
+    expect(parseSitemapUrlset(xml)).toEqual([
+      { loc: `${S}/de/jobs-im-tessin/a-de/`, lastmod: '2026-12-03', group: `${S}/cerca-lavoro-ticino/a/` },
+      { loc: `${S}/cerca-lavoro-ticino/b/`, lastmod: null },
+    ]);
+    expect(urlLocale(`${S}/de/jobs-im-tessin/a-de/`)).toBe('de');
+    expect(urlLocale(`${S}/cerca-lavoro-ticino/a/`)).toBe('it');
+  });
+
+  it('a new job costs one request: the Italian URL, never its three alternates', () => {
+    const { l, groups } = seed([...fourLocales('one', '2026-12-04'), ...fourLocales('two', '2026-12-03', 'cerca-lavoro-zurigo')]);
+    const plan = planSubmissions(l, { today, max: 50, groups });
+    const newTier = plan.filter((p) => p.tier === 'new');
+    expect(newTier.map((p) => p.url)).toEqual([job('/cerca-lavoro-ticino/one/'), job('/cerca-lavoro-zurigo/two/')]);
+    // The other locales wait at the very end, as backlog, and only if quota is left.
+    expect(plan.slice(2).every((p) => p.tier === 'backlog' && urlLocale(p.url) !== 'it')).toBe(true);
+    expect(plan).toHaveLength(8);
+  });
+
+  it('once the job was notified, its other locales are covered: not new, not re-sent, behind the backlog of other jobs', () => {
+    const { l, groups } = seed([
+      ...fourLocales('one', '2026-12-04'),
+      { loc: job('/cerca-lavoro-berna/old/'), lastmod: '2026-11-01' },
+    ]);
+    const [first] = planSubmissions(l, { today, max: 10, groups });
+    recordOutcome(l, first, 'sent', today);
+    const next = planSubmissions(l, { today, max: 10, groups });
+    expect(next.some((p) => p.tier === 'new')).toBe(false);
+    expect(next.map((p) => p.url)[0]).toBe(job('/cerca-lavoro-berna/old/'));
+    // The ledger spent exactly one request on the job.
+    expect(spentOn(l, today)).toBe(1);
+    // A later update of the sitemap re-sends only the URL that was sent.
+    observeSitemap(l, fourLocales('one', '2026-12-05'), '2026-12-05');
+    expect(planSubmissions(l, { today: '2026-12-05', max: 10, groups }).filter((p) => p.tier === 'updated').map((p) => p.url))
+      .toEqual([job('/cerca-lavoro-ticino/one/')]);
+  });
+
+  it('a job whose Italian URL fails the live check is notified through the next locale', () => {
+    const { l, groups } = seed(fourLocales('one', '2026-12-04'));
+    const [first] = planSubmissions(l, { today, max: 10, groups });
+    recordOutcome(l, first, 'not-job', today);
+    expect(planSubmissions(l, { today, max: 10, groups }).find((p) => p.tier === 'new')?.url)
+      .toBe(job('/en/find-jobs-ticino/one-en/'));
+  });
+
+  it('uses the language the job was written in when the source knows it, Italian otherwise', () => {
+    const entries = fourLocales('one', '2026-12-04').map((e) => ({ ...e, sourceLang: 'de' }));
+    const { l, groups } = seed(entries);
+    expect(planSubmissions(l, { today, max: 10, groups }).find((p) => p.tier === 'new')?.url)
+      .toBe(job('/de/jobs-im-tessin/one-de/'));
+    const unknown = seed(fourLocales('two', '2026-12-04').map((e) => ({ ...e, sourceLang: 'xx' })));
+    expect(planSubmissions(unknown.l, { today, max: 10, groups: unknown.groups }).find((p) => p.tier === 'new')?.url)
+      .toBe(job('/cerca-lavoro-ticino/two/'));
+  });
+
+  it('a job stays new for 72 hours, then falls to the backlog', () => {
+    expect(NEW_JOB_DAYS).toBe(3);
+    const { l, groups } = seed([{ loc: job('/cerca-lavoro-ticino/x/'), lastmod: '2026-12-01' }, { loc: job('/cerca-lavoro-ticino/y/'), lastmod: '2026-11-30' }]);
+    const plan = planSubmissions(l, { today, max: 10, groups });
+    expect(plan.map((p) => [p.tier, p.url])).toEqual([
+      ['new', job('/cerca-lavoro-ticino/x/')],
+      ['backlog', job('/cerca-lavoro-ticino/y/')],
+    ]);
+  });
+
+  it('new jobs beat the priority queue, which keeps its reserved share', () => {
+    expect(PRIORITY_RESERVE_SHARE).toBe(0.2);
+    const news = Array.from({ length: 30 }, (_, i) => ({ loc: job(`/cerca-lavoro-ticino/n-${i}/`), lastmod: '2026-12-04' }));
+    const prio = Array.from({ length: 12 }, (_, i) => ({ loc: job(`/cerca-lavoro-zurigo/p-${i}/`), lastmod: '2026-10-01' }));
+    const { l, groups } = seed([...news, ...prio]);
+    const plan = planSubmissions(l, { today, max: 10, groups, priority: prio.map((p) => p.loc) });
+    const firstTen = plan.slice(0, 10);
+    expect(firstTen.filter((p) => p.tier === 'new')).toHaveLength(8);
+    expect(firstTen.filter((p) => p.tier === 'priority')).toHaveLength(2);
+    expect(firstTen.slice(0, 8).every((p) => p.tier === 'new')).toBe(true);
+    // A small post-publish run (15) still reserves 3 and serves the new jobs of that publish first.
+    const small = planSubmissions(l, { today, max: 15, groups, priority: prio.map((p) => p.loc) });
+    expect(small.slice(0, 12).every((p) => p.tier === 'new')).toBe(true);
+    expect(small.slice(12, 15).every((p) => p.tier === 'priority')).toBe(true);
+    // Without priority URLs nothing is held back.
+    expect(planSubmissions(l, { today, max: 10, groups }).slice(0, 10).every((p) => p.tier === 'new')).toBe(true);
+  });
+
+  it('an expired job still served as 200 is never notified as deleted', () => {
+    const { l } = seed([{ loc: job('/cerca-lavoro-ticino/expired/'), lastmod: '2026-11-01' }]);
+    const later = '2026-12-10';
+    observeSitemap(l, [], later); // the P1 policy dropped it from the sitemaps
+    const plan = planSubmissions(l, { today: later, max: 10 });
+    expect(plan).toEqual([{ url: job('/cerca-lavoro-ticino/expired/'), type: 'URL_DELETED', tier: 'delete' }]);
+    // The live check the script runs before every publish refuses it: the page is 200 and indexable.
+    expect(judgeLive('URL_DELETED', { status: 200, html: '<html><script>{"@type":"JobPosting"}</script></html>' })).toBe('still-live');
+    recordOutcome(l, plan[0], 'still-live', later);
+    expect(planSubmissions(l, { today: later, max: 10 })).toEqual([]);
   });
 });
 

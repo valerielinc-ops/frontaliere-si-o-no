@@ -45,10 +45,21 @@ export const PRIORITY_RESUBMIT_DAYS = 3;
 /**
  * A never-notified job is "new" (top tier) while its sitemap lastmod — the
  * job's datePosted/update date — or the day the ledger first saw it in the
- * sitemaps is at most this many days old. One day = "posted in the last 24h"
- * at the date-only resolution of a sitemap lastmod.
+ * sitemaps is at most this many days old. Three days = 72 hours at the
+ * date-only resolution of a sitemap lastmod: on a day when the 200 requests
+ * run out (2026-12-01: 200/200 with new jobs still waiting) the leftovers stay
+ * in the top tier the next day instead of dropping to the backlog.
  */
-export const NEW_JOB_DAYS = 1;
+export const NEW_JOB_DAYS = 3;
+/**
+ * Share of every run's budget kept for the priority tier (the GSC monitor's
+ * rich-result recovery queue) while new jobs are waiting: new jobs take the
+ * rest first, and what exceeds the share comes after the priority URLs.
+ * Measured 2026-12-01..04: the queue carried 0-2 URLs per day, so the share
+ * only matters on a day the monitor finds hundreds.
+ */
+export const PRIORITY_RESERVE_SHARE = 0.2;
+const LOCALE_ORDER = ['it', 'en', 'de', 'fr'];
 /** A URL that failed the live JobPosting check is re-checked after this many days. */
 export const NOT_JOB_RECHECK_DAYS = 7;
 /**
@@ -130,9 +141,48 @@ export function parseSitemapUrlset(xml) {
     const loc = /<loc>\s*([^<\s]+)\s*<\/loc>/.exec(m[1])?.[1];
     if (!loc) continue;
     const lastmod = /<lastmod>\s*([^<\s]+)\s*<\/lastmod>/.exec(m[1])?.[1] || null;
-    out.push({ loc: decodeXmlEntities(loc), lastmod: lastmod ? lastmod.slice(0, 10) : null });
+    const entry = { loc: decodeXmlEntities(loc), lastmod: lastmod ? lastmod.slice(0, 10) : null };
+    const group = sitemapGroupKey(m[1]);
+    if (group) entry.group = group;
+    out.push(entry);
   }
   return out;
+}
+
+/**
+ * Identity of the job a `<url>` block belongs to: the hreflang `x-default`
+ * alternate (the Italian URL), else the `it` alternate. The four locale URLs
+ * of one job list the same alternates, so they share this key.
+ */
+function sitemapGroupKey(block) {
+  const links = [...block.matchAll(/<xhtml:link\b[^>]*>/g)].map((m) => m[0]);
+  const href = (lang) => {
+    const tag = links.find((t) => new RegExp(`hreflang=["']${lang}["']`).test(t));
+    const h = tag && /href=["']([^"']+)["']/.exec(tag)?.[1];
+    return h ? decodeXmlEntities(h) : null;
+  };
+  return href('x-default') || href('it');
+}
+
+/** Locale of a job URL: `en`/`de`/`fr` by prefix, Italian otherwise. */
+export function urlLocale(url) {
+  return /^https:\/\/[^/]+\/(en|de|fr)\//.exec(url)?.[1] || 'it';
+}
+
+/**
+ * url → `{key, sourceLang}` for every entry that says which job it belongs to
+ * (`group`, see sitemapGroupKey / datasetJobEntries) and, when known, the
+ * language the job was written in. Entries without a `group` stay their own
+ * job, so a source that does not know the grouping behaves as before.
+ * @param {Array<{loc: string, group?: string|null, sourceLang?: string|null}>} entries
+ */
+export function buildJobGroups(entries) {
+  const groups = new Map();
+  for (const { loc, group, sourceLang } of entries) {
+    if (!group) continue;
+    groups.set(loc, { key: group, sourceLang: LOCALE_ORDER.includes(sourceLang) ? sourceLang : null });
+  }
+  return groups;
 }
 
 /** Sub-sitemap URLs of the job family listed in a sitemap index. */
@@ -240,30 +290,40 @@ export function observeSitemap(ledger, entries, today, { datasetOnly = null } = 
 
 /**
  * Ordered work list. Tiers (first wins):
- *   1. priority — active URLs the GSC monitor found without a Jobs rich
+ *   1. new — never notified, posted (lastmod) or first seen in the sitemaps
+ *      within NEW_JOB_DAYS. ONE URL per job (see below); a dataset-only entry
+ *      (`o`) counts by lastmod alone: its lastmod already includes the job's
+ *      firstSeenAt, while the ledger's first-seen day is only the day this
+ *      source was switched on (2026-11-12: every offer posted since the
+ *      sitemaps froze would otherwise be "new" at once);
+ *   2. priority — active URLs the GSC monitor found without a Jobs rich
  *      result (`job-rich-missing`), re-notified at most every
- *      PRIORITY_RESUBMIT_DAYS;
- *   2. new — never notified, posted (lastmod) or first seen in the sitemaps
- *      within NEW_JOB_DAYS; Italian URL before its EN/DE/FR alternates. A
- *      dataset-only entry (`o`) counts by lastmod alone: its lastmod already
- *      includes the job's firstSeenAt, while the ledger's first-seen day is
- *      only the day this source was switched on (2026-11-12: every offer
- *      posted since the sitemaps froze would otherwise be "new" at once);
+ *      PRIORITY_RESUBMIT_DAYS. PRIORITY_RESERVE_SHARE of the budget is
+ *      guaranteed: new jobs fill the budget minus that share, then the
+ *      priority URLs, then whatever new jobs are left;
  *   3. delete — dropped from the sitemaps after the ledger saw it there, never
- *      URL_DELETED-notified (the caller still verifies 404/410/noindex). A
+ *      URL_DELETED-notified (the caller still verifies 404/410/noindex: an
+ *      expired job that is still served as 200 is never deleted). A
  *      dataset-only entry never notified is skipped: Google was never told
  *      about it, by a sitemap or by us;
  *   4. updated — sitemap lastmod newer than the last notification;
- *   5. backlog — never notified, newest lastmod first.
+ *   5. backlog — never notified, newest lastmod first; the URLs that are not
+ *      the representative of their job (below) come after all the others.
+ * One URL per job: `groups` (buildJobGroups) says which locale URLs are the
+ * same job. A job is notified through a single URL — the one in its source
+ * language, else the Italian one, else the first locale that is still a
+ * candidate; Google finds the other locales through hreflang and the
+ * sitemaps. Once any URL of the job was notified the job is covered: its
+ * other locales leave the new tier and wait at the end of the backlog.
  * Never planned: an URL+type already notified whose lastmod has not moved,
  * unless it is due in the rich-result recovery queue, or a priority URL that
  * is not an active sitemap job.
  *
  * @param {object} ledger
- * @param {{today: string, max: number, priority?: string[]}} opts
+ * @param {{today: string, max: number, priority?: string[], groups?: Map<string, {key: string, sourceLang?: string|null}>|null}} opts
  * @returns {Array<{url: string, type: 'URL_UPDATED'|'URL_DELETED', tier: string}>}
  */
-export function planSubmissions(ledger, { today, max, priority = [] }) {
+export function planSubmissions(ledger, { today, max, priority = [], groups = null }) {
   if (!(max > 0)) return [];
   const out = [];
   const taken = new Set();
@@ -275,20 +335,51 @@ export function planSubmissions(ledger, { today, max, priority = [] }) {
   const fresh = (e) => isFreshEntry(e, today);
   const entries = Object.entries(ledger.urls);
 
-  for (const url of priority) {
-    const e = ledger.urls[url];
-    if (!e || !fresh(e) || !isPriorityDue(e, today)) continue;
-    push(url, 'URL_UPDATED', 'priority');
+  // Jobs: ledger URLs grouped by the job they belong to.
+  const jobs = new Map();
+  for (const [url, e] of entries) {
+    const key = groups?.get(url)?.key ?? url;
+    const job = jobs.get(key) || jobs.set(key, { urls: [], covered: false, sourceLang: null }).get(key);
+    job.urls.push(url);
+    if (e.s) job.covered = true;
+    const lang = groups?.get(url)?.sourceLang;
+    if (lang) job.sourceLang = lang;
+  }
+  const representativeOf = (job) => {
+    const candidates = job.urls.filter((u) => fresh(ledger.urls[u]));
+    for (const lang of [job.sourceLang, ...LOCALE_ORDER]) {
+      const hit = lang && candidates.find((u) => urlLocale(u) === lang);
+      if (hit) return hit;
+    }
+    return candidates[0] || null;
+  };
+  const representatives = new Set();
+  for (const job of jobs.values()) {
+    if (job.covered) continue;
+    job.rep = representativeOf(job);
+    if (job.rep) representatives.add(job.rep);
   }
 
   const isNew = (e) => fresh(e) && !e.s && (
     (e.m && daysBetween(e.m, today) <= NEW_JOB_DAYS)
     || (!e.o && e.f > ledger.createdAt && daysBetween(e.f, today) <= NEW_JOB_DAYS)
   );
-  entries
-    .filter(([, e]) => isNew(e))
-    .sort(([ua, a], [ub, b]) => newRank(ua) - newRank(ub) || (b.m || '').localeCompare(a.m || ''))
-    .forEach(([url]) => push(url, 'URL_UPDATED', 'new'));
+  const rank = groups ? ticinoRank : newRank;
+  const newUrls = [...jobs.values()]
+    .filter((job) => job.rep && job.urls.some((u) => isNew(ledger.urls[u])))
+    .map((job) => job.rep)
+    .sort((ua, ub) => rank(ua) - rank(ub) || (ledger.urls[ub].m || '').localeCompare(ledger.urls[ua].m || ''));
+
+  const priorityUrls = [...new Set(priority)].filter((url) => {
+    const e = ledger.urls[url];
+    return e && fresh(e) && isPriorityDue(e, today);
+  });
+  const reserved = Math.min(priorityUrls.length, Math.floor(max * PRIORITY_RESERVE_SHARE));
+  const newHead = Math.max(0, max - reserved);
+  newUrls.slice(0, newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));
+  priorityUrls.slice(0, reserved).forEach((url) => push(url, 'URL_UPDATED', 'priority'));
+  newUrls.slice(newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));
+  priorityUrls.slice(reserved).forEach((url) => push(url, 'URL_UPDATED', 'priority'));
 
   entries
     .filter(([, e]) => e.gone && !e.d && !(e.o && !e.s) && !(e.g && daysBetween(e.g, today) < GONE_RECHECK_DAYS))
@@ -300,7 +391,8 @@ export function planSubmissions(ledger, { today, max, priority = [] }) {
   }
   const backlog = entries
     .filter(([, e]) => fresh(e) && !e.s)
-    .sort(([ua, a], [ub, b]) => (b.m || '').localeCompare(a.m || '') || backlogRank(ua) - backlogRank(ub));
+    .sort(([ua, a], [ub, b]) => Number(representatives.has(ub)) - Number(representatives.has(ua))
+      || (b.m || '').localeCompare(a.m || '') || backlogRank(ua) - backlogRank(ub));
   for (const [url] of backlog) push(url, 'URL_UPDATED', 'backlog');
 
   return out;
@@ -332,6 +424,12 @@ export function newRank(url) {
   const localized = /^\/(?:en|de|fr)\//.test(path) ? 2 : 0;
   const ticino = /^(?:\/(?:en|de|fr))?\/[a-z-]*-(?:ticino|tessin)\//.test(path) ? 0 : 1;
   return localized + ticino;
+}
+
+/** New-tier order for a job notified through one URL: Ticino first. */
+function ticinoRank(url) {
+  const path = url.slice(SITE_ORIGIN.length);
+  return /^(?:\/(?:en|de|fr))?\/[a-z-]*-(?:ticino|tessin)\//.test(path) ? 0 : 1;
 }
 
 /**
