@@ -6,13 +6,14 @@
  * that `git-push-with-retry.sh` performs when another deploy committed first),
  * with one difference that matters: the file is the memory of who holds each
  * translated route, so where both sides have a route the owner already on main
- * wins and never flips. Keys present on one side only are kept.
+ * wins and never flips. Keys present on one side only are kept; where the sides
+ * differ the value that delays pruning wins (see mergeRouteOwners).
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gitShowStage } from './git-show-stage.mjs';
-import { ROUTE_OWNERS_FILE, mergeRouteOwners, parseRouteOwners, serializeRouteOwners } from './locale-slug-route-claims.mjs';
+import { ROUTE_OWNERS_FILE, mergeRouteOwners, mergeUpdatedAt, parseRouteOwners, serializeRouteOwners } from './locale-slug-route-claims.mjs';
 
 const TARGET = ROUTE_OWNERS_FILE;
 // Resolved by its own resolver, chained before this one.
@@ -39,15 +40,18 @@ function readStage(label, stage) {
   if (parsed.status !== 'ok') {
     throw new Error(`[resolve-route-owners] ${label} version is unusable: ${parsed.reason}`);
   }
-  return parsed.owners;
+  return parsed;
 }
 
 // During rebase stage 2 = upstream (main), stage 3 = the commit being replayed.
-const upstream = readStage('upstream', 2);
-const local = readStage('local', 3);
+const upstreamFile = readStage('upstream', 2);
+const localFile = readStage('local', 3);
+const upstream = upstreamFile.owners;
+const local = localFile.owners;
 const merged = mergeRouteOwners(upstream, local);
+const updatedAt = mergeUpdatedAt(upstreamFile.updatedAt, localFile.updatedAt);
 
-fs.writeFileSync(path.resolve(process.cwd(), TARGET), serializeRouteOwners(merged), 'utf-8');
+fs.writeFileSync(path.resolve(process.cwd(), TARGET), serializeRouteOwners(merged, updatedAt), 'utf-8');
 process.stdout.write(
   `[resolve-route-owners] merged ${Object.keys(upstream).length} upstream + ${Object.keys(local).length} local -> ${Object.keys(merged).length} routes\n`,
 );

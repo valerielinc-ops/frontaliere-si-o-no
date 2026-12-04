@@ -5,14 +5,17 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   ROUTE_OWNER_PRUNE_AFTER_DAYS,
+  isCalendarDate,
   loadRouteOwners,
   mergeRouteOwners,
+  mergeUpdatedAt,
   parseRouteOwners,
   routeOwnerKey,
   runLocaleSlugRouteClaims,
   serializeRouteOwners,
 } from '../scripts/lib/locale-slug-route-claims.mjs';
 import { appendSlugDisambiguator, stableSlugHash } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { MAX_SLUG_LENGTH } from '../scripts/lib/regenerate-slugs-helpers.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -70,8 +73,12 @@ afterEach(() => {
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
-function seedOwners(owners: Record<string, { owner: string; since: string; inactiveSince?: string }> = {}) {
-  fs.writeFileSync(ownersPath, serializeRouteOwners(owners));
+// The file last changed 10 days ago: FIRST_SEEN (30 days ago) is long-standing,
+// a job first seen "today" is a newcomer.
+const UPDATED_AT = daysAgo(10);
+
+function seedOwners(owners: Record<string, { owner: string; since: string; inactiveSince?: string }> = {}, updatedAt = UPDATED_AT) {
+  fs.writeFileSync(ownersPath, serializeRouteOwners(owners, updatedAt));
 }
 
 function run(jobs: TestJob[], today = dayString()) {
@@ -238,6 +245,44 @@ describe('locale slug route claims: stability over time (I2, I3)', () => {
     expect(owners()[DE_ZH()]).toMatchObject({ owner: 'co-old0001' });
   });
 
+  it('keeps the renderer-served job when two long-standing claimants disagree on first-seen and datePosted', () => {
+    seedOwners();
+    // The reviewer's case: both are older than the file, so the renderer's
+    // order (newest datePosted first) already serves A and must keep serving A.
+    const a = job('co-aaa111', { datePosted: '2026-12-01T00:00:00.000Z', firstSeenAt: '2026-10-01T00:00:00.000Z' });
+    const b = job('co-bbb222', { datePosted: '2026-11-01T00:00:00.000Z', firstSeenAt: '2026-09-01T00:00:00.000Z' });
+    seedOwners({}, '2026-12-04T00:00:00.000Z');
+
+    run([b, a]);
+
+    expect(a.slugByLocale.de).toBe('verkaeufer-food-beispiel-handel-zuerich');
+    expect(b.slugByLocale.de).not.toBe('verkaeufer-food-beispiel-handel-zuerich');
+    expect(owners()[DE_ZH()]).toMatchObject({ owner: 'co-aaa111' });
+  });
+
+  it('lets the renderer order pick when every claimant is a newcomer', () => {
+    seedOwners();
+    const first = job('co-aaa111', { datePosted: daysAgo(0), firstSeenAt: daysAgo(1) });
+    const second = job('co-bbb222', { datePosted: daysAgo(3), firstSeenAt: daysAgo(2) });
+
+    run([second, first]);
+
+    expect(first.slugByLocale.de).toBe('verkaeufer-food-beispiel-handel-zuerich');
+    expect(second.slugByLocale.de).not.toBe('verkaeufer-food-beispiel-handel-zuerich');
+  });
+
+  it('advances updatedAt only when the routes change', () => {
+    seedOwners();
+    const jobs = [job('co-aaa111', { datePosted: daysAgo(1) }), job('co-bbb222', { datePosted: daysAgo(2) })];
+    run(jobs);
+    const afterFirst = loadRouteOwners(ownersPath);
+    expect(afterFirst.status === 'ok' && Date.parse(afterFirst.updatedAt) > Date.parse(UPDATED_AT)).toBe(true);
+
+    const text = fs.readFileSync(ownersPath, 'utf8');
+    run(jobs);
+    expect(fs.readFileSync(ownersPath, 'utf8')).toBe(text);
+  });
+
   it('falls back to the build order when first-seen dates tie or are unknown', () => {
     seedOwners();
     const a = job('co-aaa111', { datePosted: daysAgo(1) });
@@ -298,6 +343,38 @@ describe('locale slug route claims: pruning', () => {
   });
 });
 
+describe('locale slug route claims: invalid dates in an entry', () => {
+  const unrelated = () => job('co-zzz999', { slugByLocale: { it: 'x-it', en: 'x-en', de: 'x-de', fr: 'x-fr' } });
+
+  it('never prunes an entry whose inactiveSince is not a real day, and reports it', () => {
+    seedOwners({ [DE_ZH()]: { owner: 'co-gone000', since: dayString(-400), inactiveSince: '2026-02-30' } });
+
+    const result = run([unrelated()], dayString(0));
+
+    expect(result.skipped).toBe(false);
+    if (result.skipped) return;
+    expect(result.stats.invalidDates).toEqual([DE_ZH()]);
+    expect(owners()[DE_ZH()]).toMatchObject({ owner: 'co-gone000', inactiveSince: '2026-02-30' });
+  });
+
+  it('never prunes an entry whose since is not a real day', () => {
+    seedOwners({ [DE_ZH()]: { owner: 'co-gone000', since: '2026-13-01', inactiveSince: dayString(-400) } });
+
+    const result = run([unrelated()], dayString(0));
+
+    expect(result.skipped).toBe(false);
+    if (!result.skipped) expect(result.stats.invalidDates).toEqual([DE_ZH()]);
+    expect(owners()[DE_ZH()]).toBeDefined();
+  });
+
+  it('recognises real calendar days only', () => {
+    expect(isCalendarDate('2026-02-28')).toBe(true);
+    expect(isCalendarDate('2026-02-30')).toBe(false);
+    expect(isCalendarDate('2026-13-01')).toBe(false);
+    expect(isCalendarDate('yesterday')).toBe(false);
+  });
+});
+
 describe('locale slug route claims: fail-safe', () => {
   const holder = () => job('co-aaa111', { datePosted: daysAgo(1) });
   const loser = () => job('co-bbb222', { datePosted: daysAgo(2) });
@@ -316,8 +393,21 @@ describe('locale slug route claims: fail-safe', () => {
     expect(fs.readFileSync(ownersPath, 'utf8')).toBe('{ not json');
   });
 
+  it('skips the pass when updatedAt is missing or not an instant', () => {
+    for (const body of [{ [DE_ZH()]: { owner: 'x', since: '2026-12-01' } }, { updatedAt: '2026-12-04', [DE_ZH()]: { owner: 'x', since: '2026-12-01' } }]) {
+      fs.writeFileSync(ownersPath, JSON.stringify(body));
+      const a = holder();
+      const b = loser();
+      const before = JSON.stringify([a, b]);
+      const result = run([a, b]);
+      expect(result).toMatchObject({ skipped: true });
+      if (result.skipped) expect(result.reason).toContain('updatedAt');
+      expect(JSON.stringify([a, b])).toBe(before);
+    }
+  });
+
   it('skips the pass when an entry has a wrong shape', () => {
-    fs.writeFileSync(ownersPath, JSON.stringify({ [DE_ZH()]: { owner: 5 } }));
+    fs.writeFileSync(ownersPath, JSON.stringify({ updatedAt: UPDATED_AT, [DE_ZH()]: { owner: 5 } }));
     const a = holder();
     const b = loser();
     const before = JSON.stringify([a, b]);
@@ -353,30 +443,71 @@ describe('locale slug route claims: fail-safe', () => {
 });
 
 describe('locale slug route owners file format', () => {
-  it('serializes sorted, one entry per line, and round-trips', () => {
+  it('serializes updatedAt first, then sorted routes one per line, and round-trips', () => {
     const map = {
       'fr|ZH|b': { owner: 'x-2', since: '2026-12-01' },
       'de|BE|a': { owner: 'x-1', since: '2026-12-02', inactiveSince: '2026-12-03' },
     };
-    const text = serializeRouteOwners(map);
+    const text = serializeRouteOwners(map, '2026-12-04T10:00:00.000Z');
     expect(text).toBe(
-      '{\n  "de|BE|a": {"owner":"x-1","since":"2026-12-02","inactiveSince":"2026-12-03"},\n  "fr|ZH|b": {"owner":"x-2","since":"2026-12-01"}\n}\n',
+      '{\n  "updatedAt": "2026-12-04T10:00:00.000Z",\n  "de|BE|a": {"owner":"x-1","since":"2026-12-02","inactiveSince":"2026-12-03"},\n  "fr|ZH|b": {"owner":"x-2","since":"2026-12-01"}\n}\n',
     );
-    expect(parseRouteOwners(text)).toEqual({ status: 'ok', owners: map });
+    expect(parseRouteOwners(text)).toEqual({ status: 'ok', owners: map, updatedAt: '2026-12-04T10:00:00.000Z' });
   });
 
-  it('rejects keys outside en/de/fr and bad dates', () => {
-    expect(parseRouteOwners('{"it|ZH|a":{"owner":"x","since":"2026-12-01"}}').status).toBe('invalid');
-    expect(parseRouteOwners('{"de|ZH|a":{"owner":"x","since":"yesterday"}}').status).toBe('invalid');
+  it('rejects keys outside en/de/fr and a non-object file', () => {
+    const head = '"updatedAt":"2026-12-04T10:00:00.000Z"';
+    expect(parseRouteOwners(`{${head},"it|ZH|a":{"owner":"x","since":"2026-12-01"}}`).status).toBe('invalid');
     expect(parseRouteOwners('[]').status).toBe('invalid');
   });
 
   it('merges two versions without flipping an owner already on main', () => {
     const merged = mergeRouteOwners(
       { 'de|ZH|a': { owner: 'upstream', since: '2026-12-02' }, 'de|ZH|only-up': { owner: 'u', since: '2026-12-01' } },
-      { 'de|ZH|a': { owner: 'local', since: '2026-12-01', inactiveSince: '2026-12-04' }, 'de|ZH|only-local': { owner: 'l', since: '2026-12-03' } },
+      { 'de|ZH|a': { owner: 'local', since: '2026-12-01' }, 'de|ZH|only-local': { owner: 'l', since: '2026-12-03' } },
     );
     expect(merged['de|ZH|a']).toEqual({ owner: 'upstream', since: '2026-12-01' });
     expect(Object.keys(merged).sort()).toEqual(['de|ZH|a', 'de|ZH|only-local', 'de|ZH|only-up']);
+  });
+
+  it('merges idle markers towards the later pruning: the later date wins', () => {
+    const merged = mergeRouteOwners(
+      { 'de|ZH|a': { owner: 'o', since: '2025-01-01', inactiveSince: '2026-01-01' } },
+      { 'de|ZH|a': { owner: 'o', since: '2025-01-01', inactiveSince: '2026-02-01' } },
+    );
+    expect(merged['de|ZH|a'].inactiveSince).toBe('2026-02-01');
+    const reversed = mergeRouteOwners(
+      { 'de|ZH|a': { owner: 'o', since: '2025-01-01', inactiveSince: '2026-02-01' } },
+      { 'de|ZH|a': { owner: 'o', since: '2025-01-01', inactiveSince: '2026-01-01' } },
+    );
+    expect(reversed['de|ZH|a'].inactiveSince).toBe('2026-02-01');
+  });
+
+  it('drops the idle marker when either side still has an active claimant', () => {
+    const idle = { owner: 'o', since: '2025-01-01', inactiveSince: '2026-01-01' };
+    const active = { owner: 'o', since: '2025-01-01' };
+    expect(mergeRouteOwners({ 'de|ZH|a': idle }, { 'de|ZH|a': active })['de|ZH|a']).toEqual(active);
+    expect(mergeRouteOwners({ 'de|ZH|a': active }, { 'de|ZH|a': idle })['de|ZH|a']).toEqual(active);
+  });
+
+  it('keeps the more recent updatedAt', () => {
+    expect(mergeUpdatedAt('2026-12-04T10:00:00.000Z', '2026-12-05T10:00:00.000Z')).toBe('2026-12-05T10:00:00.000Z');
+    expect(mergeUpdatedAt('2026-12-06T10:00:00.000Z', '2026-12-05T10:00:00.000Z')).toBe('2026-12-06T10:00:00.000Z');
+  });
+});
+
+describe('locale slug route claims: suffix length', () => {
+  it('never exceeds the shared maximum slug length, trimming the base before the suffix', () => {
+    const long = `${'verkaeufer-food-beispiel-handel-'.repeat(8)}zuerich`;
+    seedOwners();
+    const a = job('co-aaa111', { datePosted: daysAgo(1) });
+    const b = job('co-bbb222', { datePosted: daysAgo(2) });
+    a.slugByLocale.de = long;
+    b.slugByLocale.de = long;
+
+    run([a, b]);
+
+    expect(b.slugByLocale.de.length).toBeLessThanOrEqual(MAX_SLUG_LENGTH);
+    expect(b.slugByLocale.de).not.toBe(long);
   });
 });

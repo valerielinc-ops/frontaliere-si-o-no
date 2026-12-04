@@ -986,6 +986,9 @@ async function main() {
       console.log(`✖ Locale slug routes: pass skipped, ${routeClaims.reason}`);
     } else {
       const { suffixed, ownersRecorded, ownersInactive, pruned } = routeClaims.stats;
+      for (const key of routeClaims.stats.invalidDates) {
+        console.log(`✖ Locale slug routes: ${key} has an invalid date in the owners file, kept and not pruned`);
+      }
       console.log(
         `🔗 Locale slug routes: ${routeClaims.stats.jobsChanged} job(s) moved to a suffixed slug `
         + `(en ${suffixed.en}, de ${suffixed.de}, fr ${suffixed.fr}); ${ownersRecorded} new owner(s), `
