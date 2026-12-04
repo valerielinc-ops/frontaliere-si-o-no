@@ -258,6 +258,14 @@ export interface GscDemandEvidence {
   readonly impressedPaths: number;
   /** True when ANY of `paths` had ≥1 Search Console impression in the window. */
   hasImpressions(paths: readonly string[]): boolean;
+  /**
+   * Impressed paths shaped `/<locale prefix>/<section>/<slug>` (IT: `/<section>/<slug>`)
+   * for this locale and slug, whatever the section, normalised like
+   * {@link hasImpressions} (no trailing slash). Candidates only: the caller
+   * decides which sections are job sections and whether another record owns
+   * the exact path. Empty when dormant or released.
+   */
+  impressedRoutePaths?(locale: string, slug: string): readonly string[];
   /** Release the captured page index after its final build-time reader. */
   release(): void;
 }
@@ -273,12 +281,15 @@ export const GSC_DEMAND_WINDOW_DAYS = 90;
  */
 export const GSC_DEMAND_MIN_IMPRESSED_PATHS = 10_000;
 
+const NO_ROUTE_PATHS: readonly string[] = Object.freeze([]);
+
 const DORMANT_GSC_DEMAND = (reason: string): GscDemandEvidence => ({
   active: false,
   dormantReason: reason,
   windowDays: 0,
   impressedPaths: 0,
   hasImpressions: () => false,
+  impressedRoutePaths: () => NO_ROUTE_PATHS,
   release: () => {},
 });
 
@@ -691,6 +702,25 @@ export function buildGscDemandEvidence(ev: EvidenceIndex | null | undefined): Gs
   }
   let released = false;
   const impressedPaths = impressed.size;
+  // Built on first use: only the expired-job pass asks for it.
+  let byRoute: Map<string, string | string[]> | null = null;
+  const routeIndex = (): Map<string, string | string[]> => {
+    if (byRoute) return byRoute;
+    const index = new Map<string, string | string[]>();
+    for (const norm of impressed) {
+      const segments = norm.split('/').filter(Boolean);
+      const first = segments[0];
+      const prefixed = first === 'en' || first === 'de' || first === 'fr';
+      if (prefixed ? segments.length !== 3 : segments.length !== 2) continue;
+      const key = `${prefixed ? first : 'it'}\u0000${segments[segments.length - 1]}`;
+      const prior = index.get(key);
+      if (prior === undefined) index.set(key, norm);
+      else if (typeof prior === 'string') index.set(key, [prior, norm]);
+      else prior.push(norm);
+    }
+    byRoute = index;
+    return index;
+  };
   return {
     get active() { return !released; },
     get dormantReason() { return released ? 'evidence released after final reader' : ''; },
@@ -701,10 +731,17 @@ export function buildGscDemandEvidence(ev: EvidenceIndex | null | undefined): Gs
       for (const p of paths) if (impressed.has(normalizePath(p))) return true;
       return false;
     },
+    impressedRoutePaths(locale: string, slug: string): readonly string[] {
+      if (released) return NO_ROUTE_PATHS;
+      const found = routeIndex().get(`${locale}\u0000${slug}`);
+      return found === undefined ? NO_ROUTE_PATHS : typeof found === 'string' ? [found] : found;
+    },
     release() {
       if (released) return;
       released = true;
       impressed.clear();
+      byRoute?.clear();
+      byRoute = null;
     },
   };
 }

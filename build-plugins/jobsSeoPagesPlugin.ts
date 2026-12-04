@@ -134,6 +134,13 @@ import {
  expiredRoutePrefix,
 } from './shared/expiredArchiveRoute';
 import {
+ collectRegistryOwnersOfCandidates,
+ demandRouteKey,
+ demandRouteSlug,
+ expiredDemandRoutePaths,
+ normalizeDemandRoutePath,
+} from './shared/expiredDemandRoutes';
+import {
  isEdgeServedExpiredJob,
  isExpiredJobGa4EvidenceUsable,
  shouldSkipExpiredJobStaticPage,
@@ -475,7 +482,7 @@ import { canonicalCleanedKey } from './shared/canonicalCleanedKey';
 import { buildJobMetaDescription } from './shared/jobMetaDescription';
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
-import { SECTION_LEGACY_TI } from './shared/cantonSection';
+import { SECTION_LEGACY_TI, resolveCantonFromSection } from './shared/cantonSection';
 import {
   JOB_CATEGORY_KEYS,
   buildJobCategoryPath,
@@ -15704,6 +15711,32 @@ ${staticAnalyticsHtml}
  // a localized URL belonging to a different live job. The registry is
  // intentionally claimed before BUILD_LOCALE filtering so every shard picks
  // the same winner, even though only one shard writes each locale's HTML.
+ // Demand evidence for the same job under another section (same locale and
+ // slug): probe candidates, and the registry keys that name those exact paths,
+ // gathered up front so the sweep stays O(1) per job. Candidates are slug
+ // variants a job can be emitted under (its key and its registry slug).
+ const demandRouteCandidates = new Set<string>();
+ let demandRouteOwners = new Map<string, Set<string>>();
+ if (gscDemand.active && gscDemand.impressedRoutePaths) {
+  for (const candidateSlug of expiredSlugs) {
+   for (const candidateLocale of localeList) {
+    const registryLeaf = demandRouteSlug(tracking[candidateSlug]?.[candidateLocale] ?? '');
+    for (const variant of registryLeaf && registryLeaf !== candidateSlug ? [candidateSlug, registryLeaf] : [candidateSlug]) {
+     for (const found of gscDemand.impressedRoutePaths(candidateLocale, variant)) {
+      demandRouteCandidates.add(demandRouteKey(candidateLocale, found));
+     }
+    }
+   }
+  }
+  demandRouteOwners = collectRegistryOwnersOfCandidates(tracking, localeList, demandRouteCandidates);
+ }
+ const isCantonJobRoutePath = (locale: string, normalizedPath: string): boolean => {
+  const segments = normalizedPath.split('/').filter(Boolean);
+  if (locale === 'it' ? segments.length !== 2 : segments.length !== 3 || segments[0] !== locale) return false;
+  const section = segments[segments.length - 2];
+  const canton = resolveCantonFromSection(locale as CantonLocale, section);
+  return canton !== null && canton !== AGGREGATE_KEY;
+ };
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSlugs.length; expiredSlugIndex++) {
  const slug = expiredSlugs[expiredSlugIndex];
  const expiredRouteOwner = expiredBySlug.get(slug) ?? expiredSliceOverflow.get(slug);
@@ -15785,8 +15818,38 @@ ${staticAnalyticsHtml}
  // Read once: the per-language sitemap decision further down needs the same
  // value after `expiredBySlug` may have released this slug.
  const __slExpiredAt = (expiredBySlug.get(slug) ?? expiredSliceOverflow.get(slug))?.expiredAt;
+ // The same job indexed under ANOTHER section (same locale and slug) lends its
+ // impressions too, unless another record emits that exact path. Only the set
+ // of probed paths grows: the policy and its thresholds are unchanged.
+ const __slOwnDemandPaths = new Set<string>(__slDemandPaths.map(normalizeDemandRoutePath));
+ const __slExtraDemandByLocale = expiredDemandRoutePaths({
+  locales: localeList,
+  slugForLocale: (demandLocale) => {
+   const emittedPath = (paths as Record<string, string | undefined>)[demandLocale];
+   return emittedPath ? demandRouteSlug(emittedPath) : undefined;
+  },
+  ownPaths: __slOwnDemandPaths,
+  evidence: gscDemand,
+  isJobRoutePath: (demandLocale, demandPath) => isCantonJobRoutePath(demandLocale, demandPath),
+  emittedByAnotherRecord: (demandLocale, demandPath) => {
+   const demandFull = withSlash(demandPath);
+   const demandSection = resolveCantonFromSection(demandLocale as CantonLocale, demandPath.split('/').filter(Boolean).slice(-2)[0] ?? '');
+   const demandSlug = demandRouteSlug(demandPath);
+   return pagePathClaims.has(demandLocale as JobSeoLocale, demandFull)
+    || claimedJobPaths.has(localePathClaimKey(demandFull))
+    || bridgeClaimedPaths.has(demandPath)
+    || bridgeClaimedPaths.has(demandFull)
+    || activeJobDirs.has(localePathClaimKey(demandFull))
+    || (demandSection !== null && emittedActiveJobPaths.has(activeJobPathOwnerKey(demandSection, demandLocale, demandSlug)))
+    || [...(demandRouteOwners.get(demandRouteKey(demandLocale, demandPath)) ?? [])].some((ownerKey) => ownerKey !== slug)
+    // Fail closed: a candidate the up-front scan did not look at cannot be proven free.
+    || !demandRouteCandidates.has(demandRouteKey(demandLocale, demandPath));
+  },
+ });
+ const __slP1DemandPaths = __slDemandPaths.slice();
+ for (const __l of localeList) __slP1DemandPaths.push(...(__slExtraDemandByLocale[__l] ?? []));
  const expiredDemandIndexable = isExpiredJobDemandIndexable(
-  { expiredAt: __slExpiredAt, paths: __slDemandPaths },
+  { expiredAt: __slExpiredAt, paths: __slP1DemandPaths },
   gscDemand,
   p1TodayMs,
  );
@@ -16758,6 +16821,9 @@ ${staticAnalyticsHtml}
    const ownPaths: string[] = [];
    if (paths?.[locale]) ownPaths.push(paths[locale]);
    ownPaths.push(`/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/'));
+   // Same widening as the P1 verdict above: the sitemap never lists a language
+   // whose page P1 would noindex.
+   ownPaths.push(...(__slExtraDemandByLocale[locale] ?? []));
    return ownPaths;
   },
   gscDemand,
