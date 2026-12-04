@@ -41,6 +41,7 @@ import {
   archiveRecordNamesPosting,
   archiveRecordSourceIdentities,
   buildStableJobIdentity,
+  declaredSourcePostingIdentities,
   stablePostingIdentities,
 } from './job-identity.mjs';
 import { isHeldFromPublication } from './translation-publication-hold.mjs';
@@ -952,6 +953,14 @@ export function addExpiredRoutes(record, routeKeys, { cantons = {}, source = 'ad
  * @param {object[]} [opts.activeJobs] - Current active generation. When provided,
  *   expired routes that belong to a distinct source posting are disambiguated
  *   before the slice is persisted (including slice-only crawler runs).
+ * @param {object[]} [opts.liveJobs] - Active records to look for the twin in
+ *   (see `retainedLive`); defaults to `opts.activeJobs`. A writer that must not
+ *   trigger the active-route repair passes only this.
+ * @param {object[]} [opts.retainedLive] - Opt-in OUTPUT array. A removed job whose posting is still
+ *   active under another record (see `findLiveIdentityTwins`) is not archived as
+ *   expired: its routes are carried onto that active record, which is mutated
+ *   in place, and `{ removed, active }` is pushed here. The caller owns
+ *   persisting the mutated active records; a caller that cannot must not pass it.
  * @returns {number} added count
  */
 /**
@@ -1024,6 +1033,156 @@ function mergeUnservedRoutesIntoRecord(record, routeKeys, sourceRecord) {
   return true;
 }
 
+const ROUTE_HISTORY_FIELDS = ['previousSlugs', 'previousSlugsByLocale', 'previousSlugCantonByLocale'];
+
+function trimmedId(record) {
+  return String(record?.id ?? record?.externalId ?? record?.jobId ?? '').trim();
+}
+
+function lowerSlug(record) {
+  return String(record?.slug ?? '').trim().toLowerCase();
+}
+
+/**
+ * Two records that BOTH declare source identities (`sourceIdentity` and every
+ * `sourceIdentityHistory` entry) whose sets share nothing name different
+ * postings. A record that declares none is not a conflict: the stable-identity
+ * match the caller already made stands.
+ */
+function declaredSourceIdentitiesDisjoint(left, right) {
+  const leftDeclared = declaredSourcePostingIdentities(left);
+  const rightDeclared = declaredSourcePostingIdentities(right);
+  if (leftDeclared.size === 0 || rightDeclared.size === 0) return false;
+  return ![...leftDeclared].some((identity) => rightDeclared.has(identity));
+}
+
+/**
+ * Removed jobs whose posting is still published under ANOTHER active record.
+ *
+ * A record can leave a crawler's slice while the source posting stays open: the
+ * match key or the slug changed (a translated title, a new id scheme), so the
+ * old record was "absent" for the grace rounds and the new one is "new". Archiving
+ * the old record turns a live posting into an expired soft landing and leaves
+ * two URLs for one vacancy. Such a record is paired with its active twin here,
+ * and the writer carries its routes over instead of archiving it.
+ *
+ * Deliberately conservative: a pair is accepted only when ALL hold,
+ *  - the posting identities (`stablePostingIdentities`: URL, id, declared
+ *    source identity and its history) of the two records intersect;
+ *  - exactly ONE active record of the same company (`companyKey`, when both
+ *    declare one) shares an identity with the removed job. An identity held by
+ *    several active postings names a page, not a posting (Galenica writes one
+ *    listing URL for every role), so such a job is archived as before;
+ *  - the two records do not declare disjoint source identities
+ *    (`declaredSourceIdentitiesDisjoint`) and do not carry different job ids;
+ *  - the pair is proven to be one posting by more than the shared URL: the same
+ *    job id, the same slug, or a route of the removed job the active one already
+ *    serves. The last two are weak evidence, so they are refused on an identity
+ *    that, anywhere in the removed and active sets, belongs to postings with
+ *    different ids (a listing page whose other roles have left).
+ *
+ * @param {object[]} removedJobs full job objects leaving the active slice
+ * @param {object[]} activeJobs current active generation
+ * @returns {Map<object, object>} removed job -> its single active twin
+ */
+export function findLiveIdentityTwins(removedJobs, activeJobs) {
+  const twins = new Map();
+  if (!Array.isArray(removedJobs) || !Array.isArray(activeJobs)) return twins;
+  if (removedJobs.length === 0 || activeJobs.length === 0) return twins;
+
+  const activesByIdentity = new Map(); // identity -> Set<active>
+  const idsByIdentity = new Map(); // identity -> Set<job id>
+  const noteIds = (identity, record) => {
+    const id = trimmedId(record);
+    if (!id) return;
+    let ids = idsByIdentity.get(identity);
+    if (!ids) idsByIdentity.set(identity, ids = new Set());
+    ids.add(id.toLowerCase());
+  };
+  const seenActive = new Set();
+  for (const active of activeJobs) {
+    if (!active || typeof active !== 'object' || seenActive.has(active)) continue;
+    seenActive.add(active);
+    for (const identity of stablePostingIdentities(active)) {
+      let owners = activesByIdentity.get(identity);
+      if (!owners) activesByIdentity.set(identity, owners = new Set());
+      owners.add(active);
+      noteIds(identity, active);
+    }
+  }
+  const removedIdentities = new Map();
+  for (const removed of removedJobs) {
+    if (!removed || typeof removed !== 'object') continue;
+    const identities = stablePostingIdentities(removed);
+    removedIdentities.set(removed, identities);
+    for (const identity of identities) noteIds(identity, removed);
+  }
+
+  const sameCompany = (left, right) => !left?.companyKey || !right?.companyKey
+    || left.companyKey === right.companyKey;
+  for (const [removed, identities] of removedIdentities) {
+    const matches = new Set();
+    for (const identity of identities) {
+      for (const active of activesByIdentity.get(identity) || []) {
+        if (active !== removed && sameCompany(removed, active)) matches.add(active);
+      }
+    }
+    if (matches.size !== 1) continue; // none, or an identity several active postings share
+    const [active] = matches;
+    // Explicit source identities (own and merge history) that do not intersect
+    // name two different postings, whatever the URL, id, slug or route say.
+    if (declaredSourceIdentitiesDisjoint(removed, active)) continue;
+    const removedId = trimmedId(removed);
+    const activeId = trimmedId(active);
+    if (removedId && activeId && removedId.toLowerCase() !== activeId.toLowerCase()) continue;
+    if (removedId && activeId) {
+      twins.set(removed, active); // the crawler's own id names the posting
+      continue;
+    }
+    const sharedIdentities = [...identities].filter((identity) => activesByIdentity.get(identity)?.has(active));
+    if (sharedIdentities.some((identity) => (idsByIdentity.get(identity)?.size || 0) > 1)) continue;
+    const activeRoutes = localeRouteKeys(active);
+    const sameSlug = lowerSlug(removed) !== '' && lowerSlug(removed) === lowerSlug(active);
+    const servesRoute = [...localeRouteKeys({ slug: removed.slug, slugByLocale: removed.slugByLocale })]
+      .some((routeKey) => activeRoutes.has(routeKey));
+    if (sameSlug || servesRoute) twins.set(removed, active);
+  }
+  return twins;
+}
+
+/**
+ * Carry every route of `removed` onto its active twin, in place. Works on a copy
+ * of the twin's route fields and adopts it only when the result serves the
+ * removed record's routes AND every route the twin served before; a route cap
+ * refusal or a malformed history leaves the twin untouched and returns `false`,
+ * and the caller archives the removed job as it always did.
+ *
+ * @returns {boolean} whether the twin now serves the removed job's routes
+ */
+function carryRemovedRoutesOntoLiveTwin(active, removed, source) {
+  try {
+    const candidate = { ...active };
+    for (const field of ROUTE_HISTORY_FIELDS) {
+      if (active[field]) candidate[field] = structuredClone(active[field]);
+    }
+    const before = localeRouteKeys(active);
+    transferSlugHistory(candidate, removed, source, { skipSelfCanonical: true });
+    const after = localeRouteKeys(candidate);
+    const required = [...localeRouteKeys(removed), ...before];
+    if (!required.every((routeKey) => after.has(routeKey))) {
+      console.warn(`  ⚠️ ${source}: ${removed.slug} not retained, the active twin would not serve all its routes → archived as expired.`);
+      return false;
+    }
+    for (const field of ROUTE_HISTORY_FIELDS) {
+      if (candidate[field]) active[field] = candidate[field];
+    }
+    return true;
+  } catch (error) {
+    console.warn(`  ⚠️ ${source}: ${removed?.slug} not retained (${error?.message || error}) → archived as expired.`);
+    return false;
+  }
+}
+
 export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
   if (!crawlerKey) return 0;
   if (!Array.isArray(removedJobs)) return 0;
@@ -1060,6 +1219,10 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
   // up in one record (the second one's routes are merged into the first).
   const identityIndex = createSameIdentityArchiveIndex(existing, { activeJobs: opts.activeJobs });
 
+  const liveTwins = Array.isArray(opts.retainedLive)
+    ? findLiveIdentityTwins(removedJobs, opts.liveJobs ?? opts.activeJobs)
+    : null;
+
   let added = 0;
   let metadataChanged = false;
   const firstSeenMetadata = (entry) => JSON.stringify({
@@ -1073,6 +1236,17 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
     // threshold) never had a public URL: archiving it would mint an expired
     // soft-landing page for a route nobody was ever served.
     if (isHeldFromPublication(job)) continue;
+    // The posting is still published under another active record: it did not
+    // expire. Its routes move onto that record instead of a soft landing that
+    // contradicts a live page (findLiveIdentityTwins).
+    const liveTwin = liveTwins?.get(job);
+    if (
+      liveTwin
+      && carryRemovedRoutesOntoLiveTwin(liveTwin, job, `archive-removed-jobs-to-slice/${crawlerKey}/live-identity`)
+    ) {
+      opts.retainedLive.push({ removed: job, active: liveTwin });
+      continue;
+    }
     const entry = buildExpiredEntry(job);
     const prev = bySlug.get(entry.slug);
     if (!prev) {
