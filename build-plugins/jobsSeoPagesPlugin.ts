@@ -12,6 +12,7 @@ import { buildArchivedJobPosting } from './shared/archivedJobPosting';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
+import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, newJobFirstSeenIso, renderNewJobsSitemap, renderNewJobsSitemapEntry } from '../scripts/lib/new-jobs-sitemap.mjs';
 import { inferOrphanSlugAliases } from '../scripts/lib/orphan-slug-fuzzy-match.mjs';
 import { resolveRolloutPostingDate, resolveRolloutSchemaPostingDate } from '../scripts/lib/job-posting-date-rollout.mjs';
 import { createActiveJobPostingCoverage } from '../scripts/lib/active-jobposting-coverage.mjs';
@@ -12320,6 +12321,10 @@ ${staticAnalyticsHtml}
  // registry; the final dist pass consumes it after all shards are assembled.
  // `activeJobSitemapLocs` was populated before the active emitter so the
  // same allowlist also gates every internal job-detail target.
+ // sitemap-new-jobs.xml: active jobs first seen in the last 72 h, every owned
+ // indexable language, rendered by the same loop as the regular job entries.
+ const newJobsSitemapBlocks: string[] = [];
+ const newJobsSitemapNowMs = Date.now();
  const jobSitemapHreflangGroups: Array<{
   canton: string;
   lastmod: string | undefined;
@@ -12388,6 +12393,17 @@ ${staticAnalyticsHtml}
    .filter(([l]) => l !== 'it')
    .map(([l, p]) => ({ locale: l, loc: `${BASE_URL}${p}` })),
  });
+ // Same URLs, same hreflang group, `lastmod` = when the job was first seen.
+ const newJobFirstSeen = newJobFirstSeenIso(job, newJobsSitemapNowMs);
+ if (newJobFirstSeen) {
+  const newJobAlternates = [
+   ...[...sitemapLocalePaths.entries()].map(([l, p]) => ({ hreflang: l, href: `${BASE_URL}${p}` })),
+   { hreflang: 'x-default', href: `${BASE_URL}${itPath}` },
+  ];
+  for (const [, p] of sitemapLocalePaths) {
+   newJobsSitemapBlocks.push(renderNewJobsSitemapEntry({ loc: `${BASE_URL}${p}`, alternates: newJobAlternates, lastmod: newJobFirstSeen }));
+  }
+ }
  return ` <url>\n <loc>${itUrl}</loc>\n${alternateLinks}\n${xDefault}\n${jobLastmod ? ` ${jobLastmod}\n` : ''} <changefreq>weekly</changefreq>\n <priority>0.6</priority>\n </url>`;
  }).filter((s) => s.length > 0).join('\n');
 
@@ -12610,6 +12626,14 @@ ${staticAnalyticsHtml}
    if (error?.code !== 'ENOENT') throw error;
   }
  }
+
+ // sitemap-new-jobs.xml (F4b): rewritten on every full build, removed when no
+ // job was first seen in the window so an empty urlset is never published.
+ const newJobsSitemapXml = renderNewJobsSitemap(newJobsSitemapBlocks);
+ const newJobsSitemapPath = np.join(distDir, NEW_JOBS_SITEMAP_FILE);
+ if (newJobsSitemapXml) fs.writeFileSync(newJobsSitemapPath, newJobsSitemapXml, 'utf-8');
+ else fs.rmSync(newJobsSitemapPath, { force: true });
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m ${NEW_JOBS_SITEMAP_FILE}: ${newJobsSitemapBlocks.length} <loc> for jobs first seen in the last ${NEW_JOBS_WINDOW_HOURS} h`);
 
  await syncAuthoritativeJobSitemapIndex(distDir, BASE_URL, dateStamp);
 
