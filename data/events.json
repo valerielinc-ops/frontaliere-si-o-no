@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T08:40:55.262Z",
+  "generatedAt": "2026-12-04T09:13:20.752Z",
   "totalEvents": 19541,
   "events": [
     {
@@ -517742,7 +517742,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’iniziativa offre ai giovani uno spazio dedicato alla creatività e all’incontro. A Uster, il progetto si collega all’impegno cittadino per la salute mentale.",
+      "descriptionByLocale": {
+        "it": "L’iniziativa offre ai giovani uno spazio dedicato alla creatività e all’incontro. A Uster, il progetto si collega all’impegno cittadino per la salute mentale.",
+        "en": "The event gives young people a setting for creative activity and social exchange. In Uster, it is part of a city initiative focused on mental health.",
+        "de": "Das Angebot schafft für junge Menschen einen Rahmen für kreative Aktivitäten und Begegnungen. In Uster ist es Teil eines städtischen Projekts zur Förderung der psychischen Gesundheit.",
+        "fr": "L’événement offre aux jeunes un cadre pour des activités créatives et des échanges. À Uster, il s’inscrit dans un projet municipal lié à la santé mentale."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Ad9MgXi",
@@ -717198,7 +717206,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La Tonhalle Zürich ospita un concerto di gala legato a Praga. Tra i nomi associati all’evento figurano Prague Royal Philharmonic, Carte Blanche e AHV.",
+      "descriptionByLocale": {
+        "it": "La Tonhalle Zürich ospita un concerto di gala legato a Praga. Tra i nomi associati all’evento figurano Prague Royal Philharmonic, Carte Blanche e AHV.",
+        "en": "Tonhalle Zürich hosts a gala concert associated with Prague. The names listed for the event include Prague Royal Philharmonic, Carte Blanche, and AHV.",
+        "de": "In der Tonhalle Zürich findet ein Galakonzert mit Bezug zu Prag statt. Zu den für die Veranstaltung genannten Namen gehören Prague Royal Philharmonic, Carte Blanche und AHV.",
+        "fr": "La Tonhalle Zürich accueille un concert de gala lié à Prague. Parmi les noms associés à l’événement figurent Prague Royal Philharmonic, Carte Blanche et AHV."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:b9a644b996fc4e19a138af30902e112e",
