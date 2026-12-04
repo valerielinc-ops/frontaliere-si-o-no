@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-03T05:57:08.326Z",
+  "assembledAt": "2026-12-04T06:41:38.651Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -208741,12 +208741,11 @@
       },
       "startDate": "2026-12-13",
       "endDate": "2026-12-13",
-      "startTime": "14:00",
       "category": "Event",
       "venue": "Allschwil",
       "comune": "Allschwil",
       "canton": "BL",
-      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/pepe-speedy-at-jazz-for-kids-familienkonzert-ab-4-jahren/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/pepe-speedy-at-jazz-for-kids-familienkonzert-ab-4-jahren/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -208754,9 +208753,23 @@
         "lng": 7.53903
       },
       "recurring": false,
-      "performer": {
-        "name": "Pepe, Pepe spielt mit Speedy: Hier spielt die Musik"
-      },
+      "performer": [
+        {
+          "name": "Saxophon"
+        },
+        {
+          "name": "Klappernette"
+        },
+        {
+          "name": "Klängen"
+        },
+        {
+          "name": "Pepe"
+        },
+        {
+          "name": "Michèle Nussberger"
+        }
+      ],
       "sourceDescriptionHash": "93dcbf7dd050a62151379f1931097a057e82b0096549830420d85500085759a0"
     },
     {
@@ -252848,41 +252861,19 @@
       },
       "startDate": "2027-01-23",
       "endDate": "2027-03-20",
-      "startTime": "18:00",
-      "category": "Food",
-      "venue": "Gipfel-Restaurant Rothorn",
+      "category": "Event",
+      "venue": "Sörenberg",
       "comune": "Flühli",
       "canton": "LU",
-      "url": "https://www.myswitzerland.com/en-ch/experiences/events/candlelight-dinner/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/candlelight-dinner/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
-      "price": {
-        "availability": "http://schema.org/InStock",
-        "url": "https://shop.soerenberg.ch/products/candle-light-dinner-rothorn",
-        "amount": 35,
-        "currency": "CHF",
-        "isFree": false
-      },
-      "address": {
-        "street": "Rothorn",
-        "postalCode": "6174",
-        "locality": "Sörenberg"
-      },
       "geo": {
         "lat": 46.8085178,
         "lng": 8.0591728
       },
       "recurring": true,
-      "organizer": {
-        "@type": "Organization",
-        "name": "Gipfel-Restaurant Brienzer Rothorn",
-        "url": "https://www.myswitzerland.com/en-ch/experiences/events/candlelight-dinner/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Gipfel-Restaurant Rothorn"
-      },
-      "sourceDescriptionHash": "33aaf7fdb74bf342d9b4ee56118981bb608e56ec37ee98d4010203b33a4b6a1c"
+      "sourceDescriptionHash": "9c321490deadf4eb3736ee14790dd390377a5f4e5c86d95ef4d13ba658a8c7d8"
     },
     {
       "id": "myswitzerland:eaca9e3dec134aa7a69d7f532f458cb0",
@@ -284414,6 +284405,508 @@
       },
       "recurring": true,
       "sourceDescriptionHash": "a65322b787ac4636ec9e58de9eca6e2c47dff15c91ed0ffc3c91820ac51ac10c"
+    },
+    {
+      "id": "myswitzerland:ecede116402c4a828b3c5a910a567ce1",
+      "title": "Soccer Tournament",
+      "titleByLocale": {
+        "it": "Soccer Tournament",
+        "en": "Soccer Tournament",
+        "de": "Fußballturnier",
+        "fr": "Tounoi de foot"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "category": "Event",
+      "venue": "Villeneuve VD",
+      "comune": "Villeneuve (VD)",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/soccer-tournament/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.39105,
+        "lng": 6.9244731
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "79c215408094394ad03a2fa94c597e787cf5977821cc8d6bb7a9a221501fc6f4"
+    },
+    {
+      "id": "myswitzerland:ec59948074014a588d1ee0000daa2605",
+      "title": "Marché de Noël – Foyer Ste-Marguerite",
+      "titleByLocale": {
+        "it": "Marché de Noël – Foyer Ste-Marguerite",
+        "en": "Marché de Noël – Foyer Ste-Marguerite",
+        "de": "Marché de Noël – Foyer Ste-Marguerite",
+        "fr": "Marché de Noël – Foyer Ste-Marguerite"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-12",
+      "category": "Event",
+      "venue": "Vuisternens-devant-Romont",
+      "comune": "Vuisternens-devant-Romont",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/marche-de-noel-foyer-ste-marguerite/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.6566642,
+        "lng": 6.9355515
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "5df2f1ec0c01052afd8af7e6f1bc56d658c8bab756b5b0b208bd38cce16ac6c2"
+    },
+    {
+      "id": "myswitzerland:ec3cbb49bae849a08e20328e96a84b4e",
+      "title": "ALDI Sportcamp 2027",
+      "titleByLocale": {
+        "it": "ALDI Sportcamp 2027",
+        "en": "ALDI Sportcamp 2027",
+        "de": "ALDI Sportcamp 2027",
+        "fr": "ALDI Sportcamp 2027"
+      },
+      "startDate": "2027-07-26",
+      "endDate": "2027-07-30",
+      "category": "Event",
+      "venue": "Sierre",
+      "comune": "Sierre",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/aldi-sportcamp-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.291665,
+        "lng": 7.5429327
+      },
+      "recurring": true,
+      "organizer": {
+        "@type": "Organization",
+        "name": "MS Sports, is exactly what you need.A fun and varied program awaits you, featuring different sports, lots of games, and other epic moments"
+      },
+      "sourceDescriptionHash": "f05791d9765d99bf9a3dd3869ada7457028693364886b5504410b54f9e2be9a4"
+    },
+    {
+      "id": "myswitzerland:ec306e7321e54e9c9db384eaeaa0b939",
+      "title": "Gschicktezyt in der Bibliothek",
+      "titleByLocale": {
+        "it": "Gschicktezyt in der Bibliothek",
+        "en": "Gschicktezyt in der Bibliothek",
+        "de": "Gschicktezyt in der Bibliothek",
+        "fr": "Gschicktezyt in der Bibliothek"
+      },
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-04",
+      "category": "Event",
+      "venue": "Lenk i.S. (Lenk im Simmental)",
+      "comune": "Lenk",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/gschicktezyt-in-der-bibliothek/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4092951,
+        "lng": 7.441035
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Barbara Deubelbeiss"
+      },
+      "sourceDescriptionHash": "e280b2396b5027d40c6e199d99c98cdf58e497b8b7968fc708a9d1a1fdec4726"
+    },
+    {
+      "id": "myswitzerland:ebd7ffde85a1478b8ab3cfe1db7a7ece",
+      "title": "Neujahrskonzert - Big Band Kanti Wattwil | TonArt-Konzertzyklus Wattwil",
+      "titleByLocale": {
+        "it": "Neujahrskonzert - Big Band Kanti Wattwil | TonArt-Konzertzyklus Wattwil",
+        "en": "Neujahrskonzert - Big Band Kanti Wattwil | TonArt-Konzertzyklus Wattwil",
+        "de": "Neujahrskonzert - Big Band Kanti Wattwil | TonArt-Konzertzyklus Wattwil",
+        "fr": "Neujahrskonzert - Big Band Kanti Wattwil | TonArt-Konzertzyklus Wattwil"
+      },
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "category": "Event",
+      "venue": "Wattwil",
+      "comune": "Wattwil",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/neujahrskonzert-big-band-kanti-wattwil-tonart-konzertzyklus-wattwil/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.298467,
+        "lng": 9.090475
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "@type": "PerformingGroup",
+          "name": "NeujahrskonzertBig Band"
+        },
+        {
+          "@type": "PerformingGroup",
+          "name": "Big Band"
+        },
+        {
+          "name": "TonArt"
+        }
+      ],
+      "sourceDescriptionHash": "7dd5bf315c86773e818b817db9270abc8d6b41fcc39d7e0cfc567bcada216e2f"
+    },
+    {
+      "id": "myswitzerland:eb3a26cea37d4a59a0d68bfc5a84d64b",
+      "title": "Gängeliball 2027",
+      "titleByLocale": {
+        "it": "Gängeliball 2027",
+        "en": "Gängeliball 2027",
+        "de": "Gängeliball 2027",
+        "fr": "Gängeliball 2027"
+      },
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-04",
+      "startTime": "18:30",
+      "category": "Event",
+      "venue": "Muri AG",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/gaengeliball-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2673303,
+        "lng": 8.3435607
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "DJ"
+        },
+        {
+          "name": "Kaffeestube"
+        }
+      ],
+      "sourceDescriptionHash": "36bc3ac2ff609d8133ae5205d391c86926adc953842d4d88be16935c1feb8576"
+    },
+    {
+      "id": "myswitzerland:eae1d92d85af47719de5038aea387202",
+      "title": "Fasnachtsgesellschaft Muri Neuenburg | onderwägs",
+      "titleByLocale": {
+        "it": "Fasnachtsgesellschaft Muri Neuenburg | onderwägs",
+        "en": "Fasnachtsgesellschaft Muri Neuenburg | onderwägs",
+        "de": "Fasnachtsgesellschaft Muri Neuenburg | onderwägs",
+        "fr": "Fasnachtsgesellschaft Muri Neuenburg | onderwägs"
+      },
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "category": "Event",
+      "venue": "Muri AG",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/fasnachtsgesellschaft-muri-neuenburg-onderwaegs/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.26427,
+        "lng": 8.343362
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1f6f6464a5f79aaf40b95a8c57778e6b7692be18183cca55a37f60ceafc80f69"
+    },
+    {
+      "id": "myswitzerland:eab0cb976c25442f95e742b6859618b7",
+      "title": "Fermata Musica April 27",
+      "titleByLocale": {
+        "it": "Fermata Musica April 27",
+        "en": "Fermata Musica April 27",
+        "de": "Fermata Musica April 27",
+        "fr": "Fermata Musica April 27"
+      },
+      "startDate": "2027-04-07",
+      "endDate": "2027-04-07",
+      "category": "Event",
+      "venue": "Solothurn",
+      "comune": "Solothurn",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/fermata-musica-april-27/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2076967,
+        "lng": 7.5379929
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a79495a5beb4c08cab2a3bc915d7c05135ff5a873981d1f9313ac4f81b250150"
+    },
+    {
+      "id": "myswitzerland:ea98c8d49d134b39a8daea3103e0fe4f",
+      "title": "BeoLicious Day 2027",
+      "titleByLocale": {
+        "it": "BeoLicious Day 2027",
+        "en": "BeoLicious Day 2027",
+        "de": "BeoLicious Day 2027",
+        "fr": "BeoLicious Day 2027"
+      },
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "category": "Event",
+      "venue": "Spiez",
+      "comune": "Spiez",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/beolicious-day-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.6903423,
+        "lng": 7.6756935
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "8af99d52a51864404cfdd3c8031ef6d57e15937b1b406c8b71303955b8ceb73d"
+    },
+    {
+      "id": "myswitzerland:ea500a1fac5a46469fa72194e22b5232",
+      "title": "Coop-Fasnacht",
+      "titleByLocale": {
+        "it": "Coop-Fasnacht",
+        "en": "Coop-Fasnacht",
+        "de": "Coop-Fasnacht",
+        "fr": "Coop-Fasnacht"
+      },
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-04",
+      "category": "Event",
+      "venue": "Muri AG",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/coop-fasnacht/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2726328,
+        "lng": 8.3408093
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Guggen"
+        },
+        {
+          "name": "Tambouren"
+        }
+      ],
+      "sourceDescriptionHash": "3039b511fcf0ead50768671399ec0b422d5bfe5b59b6c662208a91b24489cd70"
+    },
+    {
+      "id": "myswitzerland:ea0bcba5eb1f40c3aaef077229cbf3cf",
+      "title": "Publiziert Raphael Wressnig & Gisele Jackson (AUT/USA)",
+      "titleByLocale": {
+        "it": "Publiziert Raphael Wressnig & Gisele Jackson (AUT/USA)",
+        "en": "Publiziert Raphael Wressnig & Gisele Jackson (AUT/USA)",
+        "de": "Publiziert Raphael Wressnig & Gisele Jackson (AUT/USA)",
+        "fr": "Publiziert Raphael Wressnig & Gisele Jackson (AUT/USA)"
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "category": "Event",
+      "venue": "Coira",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/publiziert-raphael-wressnig-gisele-jackson-autusa/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.85711,
+        "lng": 9.507778
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Gisele Jackson"
+        },
+        {
+          "name": "Enrico Crivellaro"
+        },
+        {
+          "name": "James Brown"
+        }
+      ],
+      "sourceDescriptionHash": "3e6ba72428d300a6a94d733e89ca1100b3cac575df44c71673a7bb9c6a821cdf"
+    },
+    {
+      "id": "myswitzerland:ea09e22562c749f48563ae25fe55dd24",
+      "title": "Cut Your Snow",
+      "titleByLocale": {
+        "it": "Cut Your Snow",
+        "en": "Cut Your Snow",
+        "de": "Schneeschneiden",
+        "fr": "Taille ta neige"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "category": "Event",
+      "venue": "Ovronnaz",
+      "comune": "Leytron",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cut-your-snow/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.202763,
+        "lng": 7.167668
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "23495367ba033e8b81dbd0431572023a54a441539ce5ef90f7b5113f90fbc133"
+    },
+    {
+      "id": "myswitzerland:e9cb9a1281a946dbab891bc9c42d1f8b",
+      "title": "Exkursion Karst & Höhlen | 2027",
+      "titleByLocale": {
+        "it": "Exkursion Karst & Höhlen | 2027",
+        "en": "Exkursion Karst & Höhlen | 2027",
+        "de": "Exkursion Karst & Höhlen | 2027",
+        "fr": "Exkursion Karst & Höhlen | 2027"
+      },
+      "startDate": "2027-07-03",
+      "endDate": "2027-10-09",
+      "category": "Event",
+      "venue": "Sörenberg",
+      "comune": "Flühli",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/exkursionen-karst-hoehlen-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8219441,
+        "lng": 8.0345983
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Privatautos"
+      },
+      "sourceDescriptionHash": "53a1af7b52b777af990b87aaba4e862a085b86aa3a2d1bb57cd43372c7a68522"
+    },
+    {
+      "id": "myswitzerland:e9c98b7a40e74fe985042b368052dce0",
+      "title": "Bounce Circus @ lintharena, Näfels",
+      "titleByLocale": {
+        "it": "Bounce Circus @ lintharena, Näfels",
+        "en": "Bounce Circus @ lintharena, Näfels",
+        "de": "Bounce Circus @ lintharena, Näfels",
+        "fr": "Bounce Circus @ lintharena, Näfels"
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2027-01-01",
+      "category": "Event",
+      "venue": "Näfels",
+      "comune": "Glarus Nord",
+      "canton": "GL",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/bounce-circus-lintharena-naefels/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1080529,
+        "lng": 9.0655751
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "e1d51c0e670afaef80d905b97ce65a17c6dbf61b9df3bc29d956f72306ff94f0"
+    },
+    {
+      "id": "myswitzerland:e96a9050424f4e2cb325ddf89ebb4753",
+      "title": "Create Space – Kreativ- und Begegnungsraum für junge Menschen",
+      "titleByLocale": {
+        "it": "Create Space – Kreativ- und Begegnungsraum für junge Menschen",
+        "en": "Create Space – Kreativ- und Begegnungsraum für junge Menschen",
+        "de": "Create Space – Kreativ- und Begegnungsraum für junge Menschen",
+        "fr": "Create Space – Kreativ- und Begegnungsraum für junge Menschen"
+      },
+      "startDate": "2026-11-29",
+      "endDate": "2027-02-28",
+      "category": "Event",
+      "venue": "Uster",
+      "comune": "Uster",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/create-space-kreativ-und-begegnungsraum-fuer-junge-menschen/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.349608,
+        "lng": 8.713374
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "9faea0215afd7bbcd1afcc810a8a1962a0252dda3a6ce4eac6013e11b5a667e7"
+    },
+    {
+      "id": "myswitzerland:e95d61d200cb441c86f3ad3c16cd06cd",
+      "title": "Lieschtler Schaufensterbummel",
+      "titleByLocale": {
+        "it": "Lieschtler Schaufensterbummel",
+        "en": "Lieschtler Schaufensterbummel",
+        "de": "Lieschtler Schaufensterbummel",
+        "fr": "Lieschtler Schaufensterbummel"
+      },
+      "startDate": "2026-11-28",
+      "endDate": "2027-01-02",
+      "category": "Event",
+      "venue": "Liestal",
+      "comune": "Liestal",
+      "canton": "BL",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/lieschtler-schaufensterbummel/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4840786,
+        "lng": 7.7347072
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "cd5be399de0f6dab7cebe3c4316d7bab822c7c7cb387e8d568a2cdff981c034b"
+    },
+    {
+      "id": "myswitzerland:e8dfe74aa15e492d8c6d4d9796a36a5c",
+      "title": "Adventsfenster 2026",
+      "titleByLocale": {
+        "it": "Adventsfenster 2026",
+        "en": "Adventsfenster 2026",
+        "de": "Adventsfenster 2026",
+        "fr": "Adventsfenster 2026"
+      },
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-24",
+      "category": "Event",
+      "venue": "Sigriswil",
+      "comune": "Sigriswil",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/adventsfenster-2026/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.724469,
+        "lng": 7.728998
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "e049b6ca450fd0e8e7440c373d54dd5a86288c20312be92b22eadbad41231e14"
+    },
+    {
+      "id": "myswitzerland:e8212e4b53a849248ead69cb4dcc9c1a",
+      "title": "Prelecziun da Jürg Wirth “Randulina. Ida Spinnler – aus dem Engadin in die Welt\"",
+      "titleByLocale": {
+        "it": "Prelecziun da Jürg Wirth “Randulina. Ida Spinnler – aus dem Engadin in die Welt\"",
+        "en": "Prelecziun da Jürg Wirth “Randulina. Ida Spinnler – aus dem Engadin in die Welt\"",
+        "de": "Prelecziun da Jürg Wirth “Randulina. Ida Spinnler – aus dem Engadin in die Welt\"",
+        "fr": "Prelecziun da Jürg Wirth “Randulina. Ida Spinnler – aus dem Engadin in die Welt\""
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-11",
+      "category": "Event",
+      "venue": "Fuldera",
+      "comune": "Val Müstair",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/prelecziun-da-juerg-wirth-randulina-ida-spinnler-aus-dem-engadin-in-die-welt/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.6097728,
+        "lng": 10.3706103
+      },
+      "recurring": false,
+      "italianFrontierComuni": [
+        "Tubre",
+        "Valdidentro"
+      ],
+      "sourceDescriptionHash": "c35fb978bc740595a112d6e493d383eeef2aa120e296215d26db97fa707b0676"
     }
   ]
 }
