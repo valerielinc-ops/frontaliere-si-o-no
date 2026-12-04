@@ -1,7 +1,7 @@
 {
   "crawlerKey": "amag-group",
-  "assembledAt": "2026-12-03T21:29:22.720Z",
-  "runId": "47204135568",
+  "assembledAt": "2026-12-04T09:28:07.722Z",
+  "runId": "47304338760",
   "jobs": [
     {
       "title": "Consulente di vendita VW (f/m) - 100%",
@@ -70,7 +70,7 @@
         }
       },
       "postalCode": "6500",
-      "crawledAt": "2026-12-03T21:29:19.580Z",
+      "crawledAt": "2026-12-04T09:28:02.110Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
@@ -140,7 +140,7 @@
       "firstSeenAt": "2026-10-09T21:30:03.052Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-03T21:29:19.580Z",
+      "crawledAt": "2026-12-04T09:28:02.110Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-impiegatoa-in-logistica-afc-2027-it-j23749.html"
     },
@@ -207,7 +207,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-03T21:29:19.580Z",
+      "crawledAt": "2026-12-04T09:28:02.110Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-carrozzierea-verniciatore-trice-afc-mf-estate--it-j20676.html"
     },
@@ -274,7 +274,7 @@
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-03T21:29:19.580Z",
+      "crawledAt": "2026-12-04T09:28:02.110Z",
       "crawledAtSource": "slice-writer"
     },
     {
@@ -341,7 +341,7 @@
       "streetAddress": "Breganzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-03T21:29:19.580Z",
+      "crawledAt": "2026-12-04T09:28:02.110Z",
       "crawledAtSource": "slice-writer"
     }
   ]

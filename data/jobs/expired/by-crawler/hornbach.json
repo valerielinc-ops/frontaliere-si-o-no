@@ -3274,14 +3274,20 @@
     "sector": "Retail / Bricolage e Giardinaggio",
     "expiredAt": "2026-10-01T09:17:08.142Z",
     "previousSlugs": [
-      "verkaufer-in-baustoffe-hornbach-sirnach"
+      "verkaufer-in-baustoffe-hornbach-sirnach",
+      "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-sirnach",
+      "building-materials-salesperson-hornbach-sirnach"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "verkaufer-in-baustoffe-hornbach-sirnach"
+        "verkaufer-in-baustoffe-hornbach-sirnach",
+        "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-sirnach",
+        "vendeur-dans-les-materiaux-de-construction-hornbach-sirnach",
+        "seller-in-building-materials-hornbach-sirnach"
       ],
       "en": [
-        "verkaufer-in-baustoffe-hornbach-sirnach"
+        "verkaufer-in-baustoffe-hornbach-sirnach",
+        "building-materials-salesperson-hornbach-sirnach"
       ],
       "fr": [
         "verkaufer-in-baustoffe-hornbach-sirnach"
@@ -3306,7 +3312,17 @@
         "firstSeenAt": "2026-07-27T12:35:32.957Z",
         "title": "Verkäufer:in Baustoffe"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-sirnach": "TG",
+        "vendeur-dans-les-materiaux-de-construction-hornbach-sirnach": "TG",
+        "seller-in-building-materials-hornbach-sirnach": "TG"
+      },
+      "en": {
+        "building-materials-salesperson-hornbach-sirnach": "TG"
+      }
+    }
   },
   {
     "slug": "venditore-vernici-carta-da-parati-e-tappeti-hornbach-sirnach",
