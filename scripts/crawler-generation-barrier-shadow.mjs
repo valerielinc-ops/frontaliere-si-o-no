@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { crawlerSourceBlobMatches } from './lib/crawler-generation-source-slice.mjs';
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
@@ -12,6 +11,7 @@ import {
   MAX_GROUP_MANIFEST_BYTES,
   evaluateCrawlerGenerationBarrier,
   validateCrawlerGenerationObservationsEnvelope,
+  crawlerSourceBlobMatches,
 } from './lib/crawler-generation-contract.mjs';
 import { deriveCrawlerGroupIdsFromGroups } from './lib/crawler-generation-group-ids.mjs';
 

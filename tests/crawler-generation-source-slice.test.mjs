@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { crawlerSourceBlobMatches } from '../scripts/lib/crawler-generation-source-slice.mjs';
+import { crawlerSourceBlobMatches } from '../scripts/lib/crawler-generation-contract.mjs';
 
 const original = {
   crawlerKey: 'fixture',
