@@ -194,12 +194,29 @@ export function parseJobSitemapIndex(xml) {
 
 const NAMED_ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
 
-/** Character references of an HTML attribute value: numeric (decimal, hex) and the common named ones. */
+/** Named references HTML decodes even without the closing `;` (the legacy set; `apos` is not one). */
+const LEGACY_ENTITIES = new Set(['amp', 'quot', 'lt', 'gt', 'nbsp']);
+
+/**
+ * Character references of an HTML attribute value, per the WHATWG tokenizer
+ * ("character reference state"). Numeric references take their digits greedily
+ * and the `;` is optional (`no&#105ndex` is `noindex`). Named references
+ * (case-sensitive) always decode with `;`; without it only the legacy names do,
+ * and only when the next character is not `=` or an ASCII alphanumeric (the
+ * name match is greedy, so an alphanumeric can only turn it into another name).
+ * Code point 0, above U+10FFFF or a surrogate becomes U+FFFD. The C1 remap of
+ * 0x80-0x9F is left out: it never yields ASCII letters, so it cannot change a
+ * robots directive.
+ */
 function decodeHtmlText(s) {
-  return s.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (whole, dec, hex, name) => {
-    if (name) return NAMED_ENTITIES[name.toLowerCase()] ?? whole;
+  return s.replace(/&(?:#([0-9]+)|#[xX]([0-9a-fA-F]+)|([A-Za-z][A-Za-z0-9]*))(;?)/g, (whole, dec, hex, name, semi, offset, str) => {
+    if (name) {
+      if (!Object.hasOwn(NAMED_ENTITIES, name)) return whole;
+      if (!semi && (!LEGACY_ENTITIES.has(name) || str[offset + whole.length] === '=')) return whole;
+      return NAMED_ENTITIES[name];
+    }
     const cp = dec ? Number(dec) : parseInt(hex, 16);
-    return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : whole;
+    return cp === 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff) ? '\uFFFD' : String.fromCodePoint(cp);
   });
 }
 
