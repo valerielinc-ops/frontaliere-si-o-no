@@ -1,0 +1,23 @@
+{
+  "companyKey": "soloswiss-ch",
+  "companyName": "SOLO Swiss SA",
+  "companyHost": "soloswiss.ch",
+  "verifiedEmployerDomain": "soloswiss.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://soloswiss.ch/jobs"
+  ],
+  "detailTemplate": "/jobs",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Export Sales Engineer"
+  ],
+  "canton": "JU",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-04T08:08:09.308Z",
+  "candidateKey": "solo@porrentruy"
+}

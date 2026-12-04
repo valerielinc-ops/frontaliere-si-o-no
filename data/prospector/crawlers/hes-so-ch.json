@@ -1,0 +1,24 @@
+{
+  "companyKey": "hes-so-ch",
+  "companyName": "HES-SO Haute école spécialisée de Suisse occidentale",
+  "companyHost": "hes-so.ch",
+  "verifiedEmployerDomain": "hes-so.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.hes-so.ch/la-hes-so/carrieres"
+  ],
+  "detailTemplate": "/la-hes-so/carrieres/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Offres d’emploi dans les hautes écoles",
+    "Offres de stages et jobs étudiant·es"
+  ],
+  "canton": "JU",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-04T08:08:27.505Z",
+  "candidateKey": "hes-so-haute-ecole-specialisee-de-occidentale@delemont"
+}

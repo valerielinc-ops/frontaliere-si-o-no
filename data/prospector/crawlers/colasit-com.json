@@ -1,0 +1,26 @@
+{
+  "companyKey": "colasit-com",
+  "companyName": "Colasit AG",
+  "companyHost": "colasit.com",
+  "verifiedEmployerDomain": "colasit.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.colasit.com/de/unternehmung/arbeit-karriere/offene-stellen/"
+  ],
+  "detailTemplate": "/de/unternehmung/arbeit-karriere/offene-stellen/*/w/d/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Produkteverantwortliche Konstruktion & Entwicklung (Ventilatoren) (m/w/d)",
+    "Monteur für Anlagen aus Kunststoff (m/w/d)",
+    "Produktionsmitarbeiter für Lüftungsanlagen aus Kunststoff (m/w/d)",
+    "Produktionsmitarbeiter Kunststoffapparatebau (m/w/d)"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-04T08:10:57.100Z",
+  "candidateKey": "colasit@spiez"
+}

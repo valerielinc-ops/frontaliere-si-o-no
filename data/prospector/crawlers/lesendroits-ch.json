@@ -1,0 +1,23 @@
+{
+  "companyKey": "lesendroits-ch",
+  "companyName": "Grand-Hôtel les Endroits",
+  "companyHost": "lesendroits-chef-de-partie-tournant.lovable.app",
+  "verifiedEmployerDomain": "lesendroits.ch",
+  "platform": "lovable.app",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://lesendroits-chef-de-partie-tournant.lovable.app/"
+  ],
+  "detailTemplate": "/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Chef de partie tournant – Cuisine"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-04T08:09:34.675Z",
+  "candidateKey": "grand-hotel-les-endroits@la-chaux-de-fonds"
+}

@@ -1,0 +1,26 @@
+{
+  "companyKey": "dynafer-ch",
+  "companyName": "Dynafer SA",
+  "companyHost": "dynafer.ch",
+  "verifiedEmployerDomain": "dynafer.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.dynafer.ch/emplois/"
+  ],
+  "detailTemplate": "/emplois/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Politique de confidentialité",
+    "Technicien Qualité – Métrologie (H/F)",
+    "Technico-commercial (H/F)",
+    "Apprenti – Mécanicien de production CFC (H/F)"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-04T08:10:12.896Z",
+  "candidateKey": "dynafer@la-chaux-de-fonds"
+}

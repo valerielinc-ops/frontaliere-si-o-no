@@ -1,0 +1,23 @@
+{
+  "companyKey": "rogergerm-ch-rogergerm-ch",
+  "companyName": "Roger Germ AG",
+  "companyHost": "rogergerm.ch",
+  "verifiedEmployerDomain": "rogergerm.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.rogergerm.ch/stellen/spontanbewerbung-elektro/"
+  ],
+  "detailTemplate": "/stellen/spontanbewerbung-elektro/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Spontanbewerbung Elektro / Elektrotechnik (w/m)"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-04T08:04:04.490Z",
+  "candidateKey": "roger-germ@reinach-bl"
+}

@@ -1,0 +1,24 @@
+{
+  "companyKey": "laufen-ch",
+  "companyName": "LAUFEN Schweiz AG",
+  "companyHost": "laufen.ch",
+  "verifiedEmployerDomain": "laufen.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.laufen.ch/unternehmen/karriere/offene-stellen"
+  ],
+  "detailTemplate": "/careers/job-vacancies/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Technischer Sachbearbeiter 100% (m/w/d)",
+    "Polymechaniker Werkzeugbau 100%"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-04T08:07:35.577Z",
+  "candidateKey": "laufen"
+}

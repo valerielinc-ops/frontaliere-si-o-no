@@ -1,0 +1,27 @@
+{
+  "companyKey": "justaskme-ch",
+  "companyName": "Just Ask Me Sàrl",
+  "companyHost": "justaskme.ch",
+  "verifiedEmployerDomain": "justaskme.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://justaskme.ch/offres-emploi/"
+  ],
+  "detailTemplate": "/offres-emploi/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "Construction Nouveau Réf. JAM-2026-021 Constructeur·trice métallique polyvalent·e – Évolution vers le bureau technique Le Brouillet NE canton de Neuchâtel 100 %",
+    "Finance Nouveau Réf. JAM-2026-022 Assistant·e administratif·ve – 50% (H/F) – Région de Rossens FR Rossens FR FR canton de Fribourg 50 % CDI Dès le 1er janvier 2",
+    "Construction Nouveau Réf. JAM-2026-023 Réalisateur·trice publicitaire – 100% (H/F) Région Gros-de-Vaud Echallens VD canton de Vaud 100 % CDI Dès que possible Vo",
+    "Artisanat Publiée le 16.06.2026 Réf. JAM-2026-011 Technicien·ne, chef·fe de projet bois (H/F) Morges VD canton de Vaud 100 % (80 % possible) CDI De suite Voir l",
+    "Vente Publiée le 06.06.2026 Réf. JAM-2026-006 Technico-commercial·e, secteur agricole (H/F) Fribourg FR canton de Fribourg 100 % CDI Voir le poste"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-04T08:09:58.025Z",
+  "candidateKey": "just-ask-me@vuisternens-devant-romont"
+}
