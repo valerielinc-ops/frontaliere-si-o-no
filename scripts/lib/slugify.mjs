@@ -47,6 +47,7 @@ const NAMED_ENTITIES = Object.freeze({
   amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ',
   lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”',
   ndash: '–', mdash: '—', hellip: '…', laquo: '«', raquo: '»',
+  copy: '©', reg: '®', trade: '™', euro: '€',
 });
 const ENTITY_RX = /&(?:#(x[0-9a-f]+|[0-9]+)|([a-z]+));/gi;
 const MAX_ENTITY_PASSES = 3;

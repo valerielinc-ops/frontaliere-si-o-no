@@ -103,6 +103,41 @@ describe('assembler slug dedup keeps served routes stable', () => {
     expect(result.jobs[0].slug).toBe(bRoute);
   });
 
+  it('keeps a served suffix when the title changed but the source identity is the same', () => {
+    const original = posting('b', 30);
+    const route = deterministicDisambiguatedSlugs(original)[0];
+    useLedger([route]);
+    // Same URL and id; the Italian title moved after the suffix was served.
+    const retitled = persisted({
+      ...original,
+      title: 'Synthetic Senior Clerk',
+      titleByLocale: { it: 'Synthetic Senior Clerk' },
+      slugByLocale: { it: route },
+    });
+    expect(deterministicDisambiguatedSlugs(retitled)).not.toContain(route);
+    const result = deduplicateAssembledJobsBySlug([retitled]);
+    expect(result.jobs[0].slug).toBe(route);
+    expect(result.jobs[0].slugByLocale.it).toBe(route);
+  });
+
+  it('gives the plain route to the only claimant that served it, whatever the order or the dates', () => {
+    const seen = daysAgo(30);
+    const servedClaimant = posting('served', null, { firstSeenAt: seen });
+    const otherCanton = posting('unserved', null, {
+      firstSeenAt: seen,
+      canton: 'AG',
+      location: 'Sampletown East',
+      addressLocality: 'Sampletown East',
+    });
+    // Only the TI route is in the ledger.
+    useLedger([BASE_SLUG]);
+    const result = deduplicateAssembledJobsBySlug([otherCanton, servedClaimant]);
+    const bySlug = new Map(result.jobs.map((job: any) => [job.id, job.slug]));
+    expect(bySlug.get('synthetic-served')).toBe(BASE_SLUG);
+    expect(bySlug.get('synthetic-unserved')).not.toBe(BASE_SLUG);
+    expect(bySlug.get('synthetic-unserved')).toMatch(/-[0-9a-f]{10}$/);
+  });
+
   it('does not treat a retitled Italian slug as an established suffix', () => {
     const retitled = posting('b', 30, { slugByLocale: { it: 'synthetic-clerk-retitled-sampletown' } });
     useLedger([BASE_SLUG, 'synthetic-clerk-retitled-sampletown']);

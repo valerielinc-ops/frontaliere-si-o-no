@@ -96,6 +96,8 @@ describe('entity decoding before slugify', () => {
   it('leaves plain text, a real ampersand and unknown references alone', () => {
     expect(slugifyDecoded('R&D Engineer')).toBe(slugify('R&D Engineer'));
     expect(decodeHtmlEntitiesDeep('A &unknown; B')).toBe('A &unknown; B');
+    expect(decodeHtmlEntitiesDeep('A &amp;copy; B')).toBe('A \u00a9 B');
+    expect(decodeHtmlEntitiesDeep('d&#08217;x &amp;#00039;')).toBe('d\u2019x \'');
     expect(decodeHtmlEntitiesDeep('A &#0; B')).toBe('A &#0; B');
   });
 
