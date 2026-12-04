@@ -81,6 +81,7 @@ let jobsSeoPagesActiveManifestExpected = false;
 let localeJobsSplitSignal = makeValueSignal<BuildProducerOutcome>();
 let localeJobsSplitProducerRegistered = false;
 let activeJobSitemapLocs: ReadonlySet<string> | null = null;
+let expiredRoutePrefixes: ReadonlyMap<string, string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
 let emittedJobCategoryHubLocs: ReadonlySet<string> | null = null;
 let tiHubLatestJobsBlocks: Readonly<Record<string, string>> | null = null;
@@ -286,6 +287,23 @@ export function setActiveJobSitemapLocs(paths: ReadonlySet<string> | null): void
 
 export function getActiveJobSitemapLocs(): ReadonlySet<string> | null {
   return activeJobSitemapLocs;
+}
+
+/**
+ * Section prefix (`/en/find-jobs-lucerne`) of every expired job page the jobs
+ * SEO pass publishes at the section of its ARCHIVE record, where the registry
+ * `all-known-job-slugs` still names another section for the same slug and
+ * locale. Keyed by `expiredRouteLedgerKey(locale, slug)`; decided before the
+ * BUILD_LOCALE ownership filter, so every shard agrees. Consumed by the
+ * job-canon map (`expired-route` source) after `jobsSeoPagesFlushed`.
+ * `null` = the producer did not reach the expired phase (fast lane, no jobs).
+ */
+export function setExpiredRoutePrefixes(prefixes: ReadonlyMap<string, string> | null): void {
+  expiredRoutePrefixes = prefixes;
+}
+
+export function getExpiredRoutePrefixes(): ReadonlyMap<string, string> | null {
+  return expiredRoutePrefixes;
 }
 
 /**

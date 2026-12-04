@@ -50,7 +50,9 @@ import {
   type ActiveJobSlugMapRow,
   type JobCanonLocale,
 } from './shared/jobCanonBridgePaths';
+import { parseExpiredRouteLedgerKey } from './shared/expiredArchiveRoute';
 import {
+  getExpiredRoutePrefixes,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
   shouldRequireJobsSeoActivePageManifest,
@@ -70,6 +72,7 @@ const STAGE_OPERATIONS = [
   'active-prefix',
   'active-prefix-remove',
   'active-job',
+  'expired-route',
 ] as const;
 const LOCALE_INDEX = new Map<JobCanonLocale, number>(JOB_CANON_LOCALES.map((locale, index) => [locale, index]));
 const WORKER_LOCALE_MASK = (1 << JOB_CANON_LOCALES.length) - 1;
@@ -879,6 +882,15 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           conflictExamples: [] as Array<{ locale: JobCanonLocale; slug: string; prefixes: string[] }>,
           nonRoutableGermanDroppedExamples: [] as Array<{ slug: string; prefix: string }>,
         };
+        // `expired-route`: the archive's section for an expired page that the
+        // registry names under another one. Written only for pages the jobs SEO
+        // pass publishes; a current (active) page's prefix always prevails.
+        const expiredRouteStats = {
+          staged: 0,
+          changedByLocale: { it: 0, en: 0, de: 0, fr: 0 },
+          addedByLocale: { it: 0, en: 0, de: 0, fr: 0 },
+          skippedActivePrefix: 0,
+        };
 
         if (ownsWorkerMap) {
           if (!fs.existsSync(slugMapPath)) {
@@ -1075,6 +1087,20 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           markHeap('active-slug-map-streamed');
           markHeap('active-jobs-staged');
           markHeap('active-prefixes-staged');
+          {
+            const expiredRoutes = getExpiredRoutePrefixes();
+            if (expiredRoutes) {
+              const expiredRouteBuffer = newBuffer();
+              for (const [ledgerKey, prefix] of expiredRoutes) {
+                const parsed = parseExpiredRouteLedgerKey(ledgerKey);
+                if (!parsed || !LOCALE_INDEX.has(parsed.locale as JobCanonLocale)) continue;
+                pushRecord(expiredRouteBuffer, 'expired-route', parsed.slug, parsed.locale as JobCanonLocale, prefix);
+                expiredRouteStats.staged += 1;
+              }
+              flushAll(expiredRouteBuffer);
+              clearStageBuffer(expiredRouteBuffer);
+            }
+          }
           console.log(
             `[job-canon-redirect-map] active input: jobs=${activeJobCount}, currentPrefixes=${activePrefixRows}, `
             + `crossLocaleCandidates=${workerFlagsBySlug.size}, heap=${heapCheckpoints['active-prefixes-staged']}`,
@@ -1415,6 +1441,29 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             }
           }
 
+          // `expired-route`: an expired page published at its archive's section
+          // owns the prefix for that slug and locale, replacing the registry's.
+          // Applied after the active prefixes and never over one: a current page
+          // (or an active slug whose page is not published) keeps its own say.
+          forEachStagedLine(operationPath('expired-route'), (slug, locale, prefix) => {
+            if (currentPrefixes.get(slug)?.[locale] !== undefined || unpublishedPrefixes.get(slug)?.has(locale)) {
+              expiredRouteStats.skippedActivePrefix += 1;
+              return;
+            }
+            const entry = entryFor(bucket, slug);
+            const oldPrefix = entry[locale];
+            if (oldPrefix === prefix) return;
+            if (oldPrefix) expiredRouteStats.changedByLocale[locale] += 1;
+            else expiredRouteStats.addedByLocale[locale] += 1;
+            // Same rule as an active prefix: the Worker selects a prefix before
+            // an alias, so the alias this prefix shadows is dropped.
+            if (entry.alias) {
+              delete entry.alias[locale];
+              if (Object.keys(entry.alias).length === 0) delete entry.alias;
+            }
+            entry[locale] = prefix;
+          });
+
           // Active prefixes were re-aligned above; what remains non-routable is
           // historical/expired. The Worker 301s to the stored prefix, so a
           // legacy `/de/jobs-im-<x>` there becomes a 404: rewrite it to the
@@ -1531,6 +1580,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           + `aliasesByLocale=${JSON.stringify(logicalStats.aliasesByLocale)}`,
         );
         console.log(`[job-canon-redirect-map] active prefixes=${JSON.stringify(activePrefixStats)}`);
+        console.log(`[job-canon-redirect-map] expired-route prefixes=${JSON.stringify(expiredRouteStats)}`);
         console.log(
           `[job-canon-redirect-map] first upload: v2Files=${v2Summary.count}, v2Bytes=${v2Summary.total}.`,
         );
