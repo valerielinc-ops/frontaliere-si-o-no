@@ -159,7 +159,8 @@
       ],
       "fr": [
         "bankeinstieg-nach-matura-bem-praktikum-ab-august-2027-vz-vermoegenszentrum-ch"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -577,10 +578,12 @@
         "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug"
       ],
       "en": [
-        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermoegenszentrum-ch"
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermoegenszentrum-ch",
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug-09ec4188"
       ],
       "de": [
-        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug"
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug",
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermoegenszentrum-ch-0e0b6230"
       ]
     },
     "postalCode": "6300",
@@ -7931,13 +7934,24 @@
     "previousSlugs": [
       "wms-praktikum-im-financial-consulting-start-august-2027-vz-vermoegenszentrum-ch",
       "stage-wms-in-financial-consulting-inizio-agosto-2027-vz-vermogenszentrum-basel",
-      "wms-praktikum-im-financial-consulting-vz-vermoegenszentrum-ch"
+      "wms-praktikum-im-financial-consulting-vz-vermoegenszentrum-ch",
+      "wms-praktikum-im-financial-consulting-vz-vermogenszentrum-basel"
     ],
     "previousSlugsByLocale": {
       "it": [
         "wms-praktikum-im-financial-consulting-start-august-2027-vz-vermoegenszentrum-ch",
         "stage-wms-in-financial-consulting-inizio-agosto-2027-vz-vermogenszentrum-basel",
+        "wms-praktikum-im-financial-consulting-vz-vermoegenszentrum-ch",
+        "wms-praktikum-im-financial-consulting-vz-vermogenszentrum-basel"
+      ],
+      "en": [
+        "wms-praktikum-im-financial-consulting-vz-vermogenszentrum-basel"
+      ],
+      "de": [
         "wms-praktikum-im-financial-consulting-vz-vermoegenszentrum-ch"
+      ],
+      "fr": [
+        "wms-praktikum-im-financial-consulting-vz-vermogenszentrum-basel"
       ]
     },
     "postalCode": "4051",
@@ -7946,7 +7960,21 @@
     "salaryMax": 82500,
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.vermoegenszentrum.ch/offene-stellen/wms-praktikum-im-financial-consulting/3978652e-1a13-474f-ab63-52e91e3e7e0a"
+    "sourceIdentity": "url:https://jobs.vermoegenszentrum.ch/offene-stellen/wms-praktikum-im-financial-consulting/3978652e-1a13-474f-ab63-52e91e3e7e0a",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "wms-praktikum-im-financial-consulting-vz-vermogenszentrum-basel": "BS"
+      },
+      "en": {
+        "wms-praktikum-im-financial-consulting-vz-vermogenszentrum-basel": "BS"
+      },
+      "de": {
+        "wms-praktikum-im-financial-consulting-vz-vermoegenszentrum-ch": "BS"
+      },
+      "fr": {
+        "wms-praktikum-im-financial-consulting-vz-vermogenszentrum-basel": "BS"
+      }
+    }
   },
   {
     "slug": "junior-customer-advisor-in-digital-banking-60-100-vz-vermogenszentrum-zug",
