@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-04T08:30:27.132Z",
+  "generatedAt": "2026-12-04T09:05:28.593Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -67639,6 +67639,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T13:15:48.114Z"
+    },
+    "guidle:ASDUsq3::a9f74254d8846b9686e2168168b274978d6ae206fe19b567136754781ada32f2": {
+      "id": "guidle:ASDUsq3",
+      "sourceDescriptionHash": "a9f74254d8846b9686e2168168b274978d6ae206fe19b567136754781ada32f2",
+      "description": "La Tonhalle Zürich ospita un concerto di gala legato a Praga. Tra i nomi associati all’evento figurano Prague Royal Philharmonic, Carte Blanche e AHV.",
+      "descriptionByLocale": {
+        "it": "La Tonhalle Zürich ospita un concerto di gala legato a Praga. Tra i nomi associati all’evento figurano Prague Royal Philharmonic, Carte Blanche e AHV.",
+        "en": "Tonhalle Zürich hosts a gala concert associated with Prague. The names listed for the event include Prague Royal Philharmonic, Carte Blanche, and AHV.",
+        "de": "In der Tonhalle Zürich findet ein Galakonzert mit Bezug zu Prag statt. Zu den für die Veranstaltung genannten Namen gehören Prague Royal Philharmonic, Carte Blanche und AHV.",
+        "fr": "La Tonhalle Zürich accueille un concert de gala lié à Prague. Parmi les noms associés à l’événement figurent Prague Royal Philharmonic, Carte Blanche et AHV."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-04T08:53:41.510Z"
     },
     "guidle:ASdYK82::93fa38c0d6bccbda57764108c42dba8033fedcf508beca79aec81fc40bf06d63": {
       "id": "guidle:ASdYK82",
@@ -190294,6 +190308,20 @@
       "promptVersion": "event-description-rewrite-v1",
       "rewrittenAt": "2026-10-06T10:21:29.620Z"
     },
+    "myswitzerland:e96a9050424f4e2cb325ddf89ebb4753::9faea0215afd7bbcd1afcc810a8a1962a0252dda3a6ce4eac6013e11b5a667e7": {
+      "id": "myswitzerland:e96a9050424f4e2cb325ddf89ebb4753",
+      "sourceDescriptionHash": "9faea0215afd7bbcd1afcc810a8a1962a0252dda3a6ce4eac6013e11b5a667e7",
+      "description": "L’iniziativa offre ai giovani uno spazio dedicato alla creatività e all’incontro. A Uster, il progetto si collega all’impegno cittadino per la salute mentale.",
+      "descriptionByLocale": {
+        "it": "L’iniziativa offre ai giovani uno spazio dedicato alla creatività e all’incontro. A Uster, il progetto si collega all’impegno cittadino per la salute mentale.",
+        "en": "The event gives young people a setting for creative activity and social exchange. In Uster, it is part of a city initiative focused on mental health.",
+        "de": "Das Angebot schafft für junge Menschen einen Rahmen für kreative Aktivitäten und Begegnungen. In Uster ist es Teil eines städtischen Projekts zur Förderung der psychischen Gesundheit.",
+        "fr": "L’événement offre aux jeunes un cadre pour des activités créatives et des échanges. À Uster, il s’inscrit dans un projet municipal lié à la santé mentale."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-04T08:59:15.977Z"
+    },
     "myswitzerland:e96abb8522b94662a8f7cf56c1df5a7e::93a98108a0ddc93016263732c3973e7cf497c8a9bf3e4beff6b5ccce3af049e1": {
       "id": "myswitzerland:e96abb8522b94662a8f7cf56c1df5a7e",
       "sourceDescriptionHash": "93a98108a0ddc93016263732c3973e7cf497c8a9bf3e4beff6b5ccce3af049e1",
@@ -217394,9 +217422,9 @@
     "ge-agenda:ravember-2026::85d229758868beab60e8eda788944623f4baa5d5d63e32a314572a3562563c1c": {
       "id": "ge-agenda:ravember-2026",
       "sourceDescriptionHash": "85d229758868beab60e8eda788944623f4baa5d5d63e32a314572a3562563c1c",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:09:24.915Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T08:56:56.748Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218241,8 +218269,8 @@
       "id": "guidle:AcLSJun",
       "sourceDescriptionHash": "6d8be89c3c166c0a704168b0c6ffc03b4a79f7fe536854e2e31b5226baf42812",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:19:20.910Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T08:57:48.464Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218385,8 +218413,8 @@
       "id": "guidle:AdTZrb3",
       "sourceDescriptionHash": "08ce00f5aea33b024f594afb58f0d05725027b39b003a2b9c22bc146ca57f814",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:16:00.256Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T08:51:54.272Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219177,8 +219205,8 @@
       "id": "guidle:Am9kJu4",
       "sourceDescriptionHash": "6a09e3ac0b3a08bca56fc627f5ae910d95b66651d2caaafb9ac5f5f997f2254e",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:18:33.031Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T08:56:45.477Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219519,8 +219547,8 @@
       "id": "guidle:APH5tGD",
       "sourceDescriptionHash": "6a09e3ac0b3a08bca56fc627f5ae910d95b66651d2caaafb9ac5f5f997f2254e",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:16:35.675Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T09:00:23.547Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219827,15 +219855,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T16:46:14.329Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ASDUsq3::a9f74254d8846b9686e2168168b274978d6ae206fe19b567136754781ada32f2": {
-      "id": "guidle:ASDUsq3",
-      "sourceDescriptionHash": "a9f74254d8846b9686e2168168b274978d6ae206fe19b567136754781ada32f2",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:17:23.743Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220653,8 +220672,8 @@
       "id": "guidle:AYc5c4f",
       "sourceDescriptionHash": "08ce00f5aea33b024f594afb58f0d05725027b39b003a2b9c22bc146ca57f814",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:14:50.484Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T08:53:49.258Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220707,8 +220726,8 @@
       "id": "guidle:AYtQg6C",
       "sourceDescriptionHash": "bcb43fb6775cfebd8939bd961bfb437fee839ce6bef184b51ac2b48e5a1e1eca",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:14:34.003Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T08:59:04.227Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224586,8 +224605,8 @@
       "id": "myswitzerland:e8212e4b53a849248ead69cb4dcc9c1a",
       "sourceDescriptionHash": "c35fb978bc740595a112d6e493d383eeef2aa120e296215d26db97fa707b0676",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:07:26.190Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T08:53:53.610Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224615,15 +224634,6 @@
       "code": "source-ngram-8",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T03:26:43.969Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:e96a9050424f4e2cb325ddf89ebb4753::9faea0215afd7bbcd1afcc810a8a1962a0252dda3a6ce4eac6013e11b5a667e7": {
-      "id": "myswitzerland:e96a9050424f4e2cb325ddf89ebb4753",
-      "sourceDescriptionHash": "9faea0215afd7bbcd1afcc810a8a1962a0252dda3a6ce4eac6013e11b5a667e7",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:21:16.217Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224658,17 +224668,17 @@
       "id": "myswitzerland:eab0cb976c25442f95e742b6859618b7",
       "sourceDescriptionHash": "a79495a5beb4c08cab2a3bc915d7c05135ff5a873981d1f9313ac4f81b250150",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:25:25.645Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T08:52:25.385Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:ead902608ee3461ca23abd63f50ede4f::9c321490deadf4eb3736ee14790dd390377a5f4e5c86d95ef4d13ba658a8c7d8": {
       "id": "myswitzerland:ead902608ee3461ca23abd63f50ede4f",
       "sourceDescriptionHash": "9c321490deadf4eb3736ee14790dd390377a5f4e5c86d95ef4d13ba658a8c7d8",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-04T08:11:42.799Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-04T08:52:45.594Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
