@@ -1,7 +1,7 @@
 {
   "key": "sonnweid",
   "label": "Pflegezentrum Sonnweid",
-  "generatedAt": "2026-12-04T09:15:33.188Z",
+  "generatedAt": "2026-12-04T21:12:56.908Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,31 +14,30 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 6632,
-  "avgDurationMs": 6632,
+  "unchangedCount": 1,
+  "durationMs": 7693,
+  "avgDurationMs": 7693,
   "durationHistory": [
-    6632
+    7693
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "sonnweid-1c414d3bb8dd",
       "slug": "operatore-sanitario-o-assistenziale-pflegezentrum-sonnweid-wetzikon",
       "company": "Pflegezentrum Sonnweid",
       "companyKey": "sonnweid",
       "companyDomain": "sonnweid.ch",
-      "title": "Fachperson Gesundheit oder Betreuung EFZ",
+      "title": "Fachperson Gesundheit oder Betreuung Langzeitpflege EFZ",
+      "needsRetranslation": true,
       "location": "Wetzikon",
       "canton": "ZH",
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-oder-betreuung-efz/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:15:07.847Z",
+      "crawledAt": "2026-12-04T21:12:37.170Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -61,7 +60,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:15:07.847Z",
+      "validThrough": "2027-01-03T21:12:37.170Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -77,14 +76,14 @@
       "company": "Pflegezentrum Sonnweid",
       "companyKey": "sonnweid",
       "companyDomain": "sonnweid.ch",
-      "title": "Fachperson Gesundheit für die Oase",
-      "needsRetranslation": false,
+      "title": "Fachperson Gesundheit oder Betreuung Langzeitpflege für die Oase",
+      "needsRetranslation": true,
       "location": "Wetzikon",
       "canton": "ZH",
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-fuer-die-oase/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:15:07.142Z",
+      "crawledAt": "2026-12-04T21:12:36.396Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -107,7 +106,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:15:07.142Z",
+      "validThrough": "2027-01-03T21:12:36.396Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -116,7 +115,10 @@
         "translation": 25,
         "completeness": 23
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "sonnweid-b9f771afc509",
       "slug": "diplomato-a-della-cura-hf-pflegezentrum-sonnweid-wetzikon",
@@ -130,7 +132,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/dipl-pflegefachperson-hf/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:15:06.442Z",
+      "crawledAt": "2026-12-04T21:12:35.647Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -153,7 +155,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:15:06.442Z",
+      "validThrough": "2027-01-03T21:12:35.647Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -164,5 +166,5 @@
       }
     }
   ],
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
 }
