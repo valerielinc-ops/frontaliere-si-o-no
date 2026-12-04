@@ -94,7 +94,7 @@ describe('locale slug route claims after the registry pin (assembler output -> h
     const jobs = [fixtureJob('co-aaa111', daysAgo(1)), fixtureJob('co-bbb222', daysAgo(3))];
     writeRegistry(jobs);
     const ownersPath = path.join(tmp, 'owners.json');
-    fs.writeFileSync(ownersPath, serializeRouteOwners({}, '2026-11-01T00:00:00.000Z'));
+    fs.writeFileSync(ownersPath, serializeRouteOwners({}, daysAgo(20)));
 
     // Claims first, then hardening: the pin puts the plain slug back.
     const early = JSON.parse(JSON.stringify(jobs)) as Fixture[];
@@ -108,7 +108,7 @@ describe('locale slug route claims after the registry pin (assembler output -> h
 
   it('keeps the suffix across deploys even when the loser becomes the most recent and the holder expires', () => {
     const ownersPath = path.join(tmp, 'owners.json');
-    fs.writeFileSync(ownersPath, serializeRouteOwners({}, '2026-11-01T00:00:00.000Z'));
+    fs.writeFileSync(ownersPath, serializeRouteOwners({}, daysAgo(20)));
     const holder1 = fixtureJob('co-aaa111', daysAgo(2));
     const loser1 = fixtureJob('co-bbb222', daysAgo(5));
     writeRegistry([holder1, loser1]);

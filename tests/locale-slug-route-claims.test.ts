@@ -152,6 +152,7 @@ describe('locale slug route claims: a single holder per translated route', () =>
 
   it('leaves Italian slugs and unique translated slugs alone (I5)', () => {
     seedOwners();
+    const seeded = fs.readFileSync(ownersPath, 'utf8');
     const a = job('co-aaa111', { slugByLocale: { it: 'same-it-slug', en: 'en-a', de: 'de-a', fr: 'fr-a' } });
     const b = job('co-bbb222', { slugByLocale: { it: 'same-it-slug', en: 'en-b', de: 'de-b', fr: 'fr-b' } });
 
@@ -162,7 +163,8 @@ describe('locale slug route claims: a single holder per translated route', () =>
     expect(b.slugByLocale.it).toBe('same-it-slug');
     expect(b.slugByLocale.de).toBe('de-b');
     expect(owners()).toEqual({});
-    expect(fs.readFileSync(ownersPath, 'utf8')).toBe('{}\n');
+    // No route changed: the file stays byte for byte as it was (updatedAt included).
+    expect(fs.readFileSync(ownersPath, 'utf8')).toBe(seeded);
   });
 
   it('does not let a foreign-location or fixture record take a route', () => {
