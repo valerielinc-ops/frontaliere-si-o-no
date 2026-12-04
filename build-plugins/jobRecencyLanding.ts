@@ -1,4 +1,5 @@
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
+import { newJobFirstSeenIso } from '../scripts/lib/new-jobs-sitemap.mjs';
 /**
  * Recency-filtered job landing hubs.
  *
@@ -84,6 +85,14 @@ export interface JobRecencyLandingModel {
   jobs: RecencyJobLink[];
   /** Window jobs beyond the rich cards (see {@link RecencyCompactJobLink}). */
   moreJobs: RecencyCompactJobLink[];
+  /**
+   * Active indexable postings first seen by the site in the last 72 hours that
+   * the lists above do NOT link (their reported date is outside the window or
+   * missing). `firstSeenAt` is when OUR crawler met the posting, not when the
+   * employer published it: this list is labelled "added to the site", never
+   * feeds `datePosted`, `totalJobs`, the title/description counts or JSON-LD.
+   */
+  addedJobs: RecencyCompactJobLink[];
   faq: Array<{ question: string; answer: string }>;
 }
 
@@ -522,6 +531,12 @@ export function buildJobRecencyLandingModel(options: {
    * model would emit. Omitted = every window job is admitted (router/tests).
    */
   isLinkable?: (job: Record<string, unknown>, href: string) => boolean;
+  /**
+   * Cap of the separate "recently added to the site" list (`firstSeenAt` in
+   * the last 72 hours, not already linked above). Default 0 = no such list.
+   * Requires `isLinkable`: without the gate the list is empty (fail closed).
+   */
+  maxAddedJobs?: number;
 }): JobRecencyLandingModel {
   const { locale, variant } = options;
   const copy = COPY[variant][locale];
@@ -607,6 +622,44 @@ export function buildJobRecencyLandingModel(options: {
     };
   });
 
+  // "Recently added to the site": decided on `firstSeenAt` ALONE, after (and
+  // disjoint from) the freshness-by-reported-date lists. Admission gate and
+  // URL dedupe are the same as above, so it only links canonical, indexable
+  // pages and never repeats a URL the hub already shows.
+  const maxAddedJobs = Math.max(0, options.maxAddedJobs ?? 0);
+  const addedJobs: RecencyCompactJobLink[] = [];
+  // Fail closed: without an admission gate nothing proves a candidate is a
+  // canonical, indexable page, so the section stays empty.
+  if (maxAddedJobs > 0 && options.isLinkable) {
+    const nowMs = now.getTime();
+    const linkedHrefs = new Set<string>([...sorted, ...sortedAll.slice(maxJobs, maxLinkedJobs)].map((job) => hrefFor(job)));
+    const candidates: Array<{ job: JobLike; ms: number; href: string }> = [];
+    for (const job of options.jobs as ReadonlyArray<JobLike>) {
+      const iso = newJobFirstSeenIso(job, nowMs);
+      if (!iso) continue;
+      const href = hrefFor(job);
+      if (linkedHrefs.has(href)) continue;
+      if (!options.isLinkable(job as Record<string, unknown>, href)) continue;
+      candidates.push({ job, ms: Date.parse(iso), href });
+    }
+    // Newest first; equal moments fall back to the canonical URL so the page
+    // is deterministic whatever the dataset order.
+    candidates.sort((a, b) => b.ms - a.ms || a.href.localeCompare(b.href));
+    for (const { job, href } of candidates) {
+      if (addedJobs.length >= maxAddedJobs) break;
+      if (linkedHrefs.has(href)) continue;
+      linkedHrefs.add(href);
+      const j = job as Record<string, unknown>;
+      const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
+      addedJobs.push({
+        title: normalizeSpace(String(titleByLocale[locale] || j.title || 'Offerta lavoro')),
+        company: normalizeSpace(j.company),
+        location: normalizeSpace(j.location),
+        href,
+      });
+    }
+  }
+
   const sisterSlug = JOB_RECENCY_LANDING_SLUGS[otherVariant(variant)][locale];
   const sisterLinkHref = buildRecencyHref(baseUrl, options.localePrefix, options.sectionSlug, sisterSlug);
 
@@ -642,6 +695,7 @@ export function buildJobRecencyLandingModel(options: {
     sisterLinkHref,
     jobs,
     moreJobs,
+    addedJobs,
     faq: copy.faq,
   };
 }
