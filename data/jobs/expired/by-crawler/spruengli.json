@@ -651,7 +651,8 @@
     "expiredAt": "2026-12-03T21:19:57.023Z",
     "previousSlugs": [
       "auxiliaire-de-noel-80-100-aeroport-de-geneve-spruengli-genf",
-      "auxiliaire-de-noel-80-100-aeroport-de-geneve-confiserie-sprungli-ag-genf"
+      "auxiliaire-de-noel-80-100-aeroport-de-geneve-confiserie-sprungli-ag-genf",
+      "auxiliaire-de-noel-80-100-aeroport-de-geneve-spruengli-genf-0def89c1"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -776,7 +777,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://apply.refline.ch/116352/1251/pub/13/index.html",
-    "firstSeenAt": "2026-10-27T21:26:36.273Z"
+    "firstSeenAt": "2026-10-27T21:26:36.273Z",
+    "previousSlugs": [
+      "abteilungsleiter-in-werks-controlling-70-100-spruengli-dietikon"
+    ]
   },
   {
     "id": "spruengli-0232a27d503d",
@@ -869,7 +873,18 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://apply.refline.ch/116352/1275/pub/1/index.html",
-    "firstSeenAt": "2026-10-22T09:31:38.830Z"
+    "firstSeenAt": "2026-10-22T09:31:38.830Z",
+    "previousSlugs": [
+      "verkaufsberater-in-60-80-basel-barfusserplatz-spruengli-basel-88499b58",
+      "verkaufsberater-in-bahnhof-basel-60-80-confiserie-sprungli-ag-basel",
+      "verkaufsberater-in-60-80-bahnhof-basel-spruengli-basel",
+      "consulente-di-vendita-presso-la-stazione-di-basilea-60-80-confiserie-sprungli-ag-basel-93aef058b7",
+      "verkaufsberater-in-bahnhof-basel-60-80-confiserie-sprungli-ag-basel-bd862264",
+      "verkaufsberater-in-60-80-bahnhof-basel-spruengli-basel-ffbc0191",
+      "consulente-di-vendita-presso-la-stazione-di-basilea-60-80-confiserie-sprungli-ag-basel-93aef058b7-c0af395c",
+      "verkaufsberater-in-bahnhof-basel-60-80-spruengli-basel",
+      "verkaufsberater-in-60-80-basel-barfusserplatz-spruengli-basel"
+    ]
   },
   {
     "id": "spruengli-1e4d7a8a5215",
@@ -1219,30 +1234,34 @@
     "slugByLocale": {
       "it": "rilievo-di-natale-in-vari-rami-80-100-confiserie-sprungli-ag-zurich",
       "en": "christmas-relief-in-various-branches-80-100-confiserie-sprungli-ag-zurich",
-      "de": "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich",
+      "de": "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-c55fccd9",
       "fr": "relief-de-noel-dans-differentes-branches-80-100-confiserie-sprungli-ag-zurich"
     },
     "sector": "Alimentare / Confetteria",
     "expiredAt": "2026-11-17T21:22:14.149Z",
     "previousSlugs": [
-      "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich",
       "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich",
-      "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich"
+      "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich",
+      "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich",
-        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich"
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-c55fccd9",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich"
       ],
       "en": [
-        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich"
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich"
       ],
       "de": [
-        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich"
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-c55fccd9"
       ],
       "fr": [
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich",
-        "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich"
+        "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich"
       ]
     },
     "postalCode": "8001",
@@ -1268,14 +1287,15 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich": "ZH",
-        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich": "ZH"
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich": "ZH",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-c55fccd9": "ZH"
       },
       "en": {
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich": "ZH"
       },
       "de": {
-        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich": "ZH"
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich": "ZH",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-c55fccd9": "ZH"
       },
       "fr": {
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich": "ZH",
@@ -1681,7 +1701,9 @@
       }
     },
     "previousSlugs": [
-      "servicemitarbeiter-in-80-100-paradeplatz-zurich-confiserie-sprungli-ag-zurich-4901ab8a"
+      "servicemitarbeiter-in-80-100-paradeplatz-zurich-confiserie-sprungli-ag-zurich-4901ab8a",
+      "servicemitarbeiter-in-80-100-paradeplatz-zurich-spruengli-zurich",
+      "servicemitarbeiter-in-80-100-paradeplatz-zurich-confiserie-sprungli-ag-zurich"
     ]
   },
   {
@@ -2385,7 +2407,12 @@
       "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich-bc70ff37",
       "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich-c58043ed",
       "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich-3c3d5039",
-      "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen-274f1c37"
+      "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen-274f1c37",
+      "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich-b4a1328c",
+      "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich",
+      "responsabile-di-turno-100-cafe-bar-aeroporto-di-zurigo-confiserie-sprungli-ag-zurich-5c2b5ed6",
+      "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich",
+      "responsable-de-shift-100-cafe-bar-aeroport-de-zurich-confiserie-sprungli-ag-zurich-814749d3"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2813,7 +2840,28 @@
         "schnupperlehre-backer-konditor-confiseur-mit-fachrichtung-confiserie-efz-oder-eba-032fe04f": "ZH"
       }
     },
-    "canton": "ZH"
+    "canton": "ZH",
+    "previousSlugs": [
+      "schnupperlehre-backer-konditor-confiseur-con-specializzazione-confiserie-cfc-o-afp-confiserie-sprungli-ag-7dff3b79",
+      "tirocinio-di-prova-panettiere-pasticcere-pasticcere-con-specializzazione-in-pasticceria-afc-o-eba-confiserie-052e838d",
+      "schnupperlehre-backer-konditor-confiseur-con-specializzazione-confiserie-cfc-o-afp-qz1qyo-b86897e2",
+      "schnupperlehre-backer-konditor-confiseur-con-specializzazione-confiserie-cfc-o-afp-ou723l-8877983c",
+      "backer-konditor-confiseur-specialising-in-confiserie-efz-or-eba-confiserie-sprungli-ag-dietikon-cab6ed04",
+      "backer-konditor-confiseur-specialise-en-confiserie-efz-ou-eba-confiserie-sprungli-ag-dietikon-94174507",
+      "schnupperlehre-backer-konditor-confiseur-con-specializzazione-confiserie-cfc-o-afp-mpcd8i-4259f62c",
+      "tirocinio-di-prova-panettiere-pasticcere-pasticcere-con-specializzazione-in-pasticceria-afc-o-eba-confiserie-507534fc",
+      "baker-confectioner-with-confiserie-efz-or-eba-confiserie-sprungli-ag-dietikon-65dcef05",
+      "boulangerie-avec-confiserie-efz-ou-eba-confiserie-sprungli-ag-dietikon-398402e6",
+      "baker-confectioner-with-confiserie-efz-or-eba-confiserie-sprungli-ag-dietikon",
+      "backer-konditor-confiseur-specialising-in-confiserie-efz-or-eba-confiserie-sprungli-ag-dietikon",
+      "schnupperlehre-backer-konditor-confiseur-con-specializzazione-confiserie-cfc-o-afp-confiserie-sprungli-ag-dietikon",
+      "tirocinio-di-prova-panettiere-pasticcere-pasticcere-con-specializzazione-in-pasticceria-afc-o-eba-confiserie-sprungli-ag-dietikon-89321833f1",
+      "schnupperlehre-backer-konditor-confiseur-con-specializzazione-confiserie-cfc-o-afp-qz1qyo",
+      "schnupperlehre-backer-konditor-confiseur-con-specializzazione-confiserie-cfc-o-afp-ou723l",
+      "backer-konditor-confiseur-specialise-en-confiserie-efz-ou-eba-confiserie-sprungli-ag-dietikon",
+      "schnupperlehre-backer-konditor-confiseur-con-specializzazione-confiserie-cfc-o-afp-mpcd8i",
+      "boulangerie-avec-confiserie-efz-ou-eba-confiserie-sprungli-ag-dietikon"
+    ]
   },
   {
     "slug": "apprendistato-kaufmann-kauffrau-dienstleistung-administration-per-2027-confiserie-sprungli-ag-dietikon-5c407b25",
@@ -2922,7 +2970,17 @@
       "de": {
         "lehrstelle-kaufmann-kauffrau-dienstleistung-administration-fur-2027-spruengli-dietikon-8bd425b7": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "apprendistato-kaufmann-kauffrau-dienstleistung-administration-per-2027-confiserie-fpnzza-f83e47ca",
+      "apprendistato-impiegato-a-di-commercio-servizi-e-amministrazione-per-il-2027-confiserie-sprungli-ag-dietikon-d184d1c0",
+      "apprenticeship-merchant-mauffrau-service-administration-for-2027-confiserie-sprungli-ag-dietikon-9fbc976d",
+      "apprentissage-merchant-mauffrau-service-administration-pour-2027-confiserie-sprungli-ag-dietikon-281e0b06",
+      "apprendistato-impiegato-a-di-commercio-servizi-e-amministrazione-per-il-2027-confiserie-sprungli-ag-dietikon-a8ff2e8f",
+      "apprenticeship-merchant-mauffrau-service-administration-for-2027-confiserie-sprungli-ag-dietikon",
+      "apprendistato-kaufmann-kauffrau-dienstleistung-administration-per-2027-confiserie-fpnzza",
+      "apprentissage-merchant-mauffrau-service-administration-pour-2027-confiserie-sprungli-ag-dietikon"
+    ]
   },
   {
     "slug": "apprendistato-backer-konditor-confiseur-innen-cfc-specializzazione-confiserie-per-2027-confiserie-sprungli-ag-75267840",
@@ -3031,7 +3089,17 @@
       "de": {
         "lehrstelle-backer-konditor-confiseur-innen-efz-fachrichtung-confiserie-fur-2027-spruengli-3ae864be": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "apprendistato-backer-konditor-confiseur-innen-cfc-specializzazione-confiserie-per-p32377-7f436398",
+      "apprendistato-panettiere-pasticcere-confettiere-afc-specialita-pasticceria-per-il-2027-confiserie-sprungli-ag-0293d68f",
+      "apprenticeship-baker-confectioner-confiseur-efz-confectionery-department-for-2027-confiserie-sprungli-ag-583537dd",
+      "apprentissage-boulanger-confiser-confiser-efz-service-de-la-confiserie-pour-2027-confiserie-sprungli-ag-af6f4e32",
+      "apprendistato-panettiere-pasticcere-confettiere-afc-specialita-pasticceria-per-il-2027-confiserie-sprungli-ag-1b3ed303",
+      "apprenticeship-baker-confectioner-confiseur-efz-confectionery-department-for-2027-confiserie-sprungli-ag-dietikon",
+      "apprendistato-backer-konditor-confiseur-innen-cfc-specializzazione-confiserie-per-p32377",
+      "apprentissage-boulanger-confiser-confiser-efz-service-de-la-confiserie-pour-2027-confiserie-sprungli-ag-dietikon"
+    ]
   },
   {
     "slug": "pasticcere-confettiere-nel-reparto-torte-pasticceria-100-confiserie-sprungli-ag-dietikon-d4ab6a02",
@@ -3086,7 +3154,19 @@
       "konditor-confiseur-in-abteilung-torten-patisserie-100-spruengli-dietikon-41d2f090",
       "pasticcere-confettiere-nel-reparto-torte-pasticceria-100-confiserie-sprungli-ag-dietikon-6de3ec65e1-7d8d2cb6",
       "pastryconfectioner-cake-patisserie-department-100-confiserie-sprungli-ag-dietikon-df0f92f7",
-      "patissier-confiseur-departement-tartes-patisserie-100-confiserie-sprungli-ag-dietikon-88955651"
+      "patissier-confiseur-departement-tartes-patisserie-100-confiserie-sprungli-ag-dietikon-88955651",
+      "backer-konditor-in-abteilung-feinbackerei-100-spruengli-dietikon-568f98eb",
+      "dipartimento-pasticceria-pasticceria-di-fine-bakery-100-confiserie-sprungli-ag-dietikon-b3a96cff",
+      "dipartimento-pasticceria-pasticceria-di-fine-bakery-100-confiserie-sprungli-ag-dietikon-6916e8dd9a-19391157",
+      "baker-confectioner-department-of-fine-bakery-100-confiserie-sprungli-ag-dietikon",
+      "departement-de-boulanger-confiseur-de-la-fine-bakery-100-confiserie-sprungli-ag-dietikon",
+      "pasticcere-confettiere-nel-reparto-torte-pasticceria-100-confiserie-sprungli-ag-dietikon-a2bbcb1f15-7dc5382f",
+      "dipartimento-pasticceria-pasticceria-di-fine-bakery-100-confiserie-sprungli-ag-dietikon-bdcc52e393-70823b34",
+      "baker-confectioner-department-of-fine-bakery-100-confiserie-sprungli-ag-dietikon-22a6967b",
+      "pasticcere-confettiere-nel-reparto-torte-pasticceria-100-confiserie-sprungli-ag-dietikon-6de3ec65e1",
+      "dipartimento-pasticceria-pasticceria-di-fine-bakery-100-confiserie-sprungli-ag-dietikon",
+      "dipartimento-pasticceria-pasticceria-di-fine-bakery-100-confiserie-sprungli-ag-dietikon-6916e8dd9a",
+      "departement-de-boulanger-confiseur-de-la-fine-bakery-100-confiserie-sprungli-ag-dietikon-74292128"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3531,7 +3611,12 @@
       "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-confiserie-sprungli-ag-dietikon-b9de75da",
       "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-spruengli-515c7d5d",
       "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-confiserie-sprungli-ag-dietikon-76190ab9",
-      "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-spruengli-d7682761"
+      "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-spruengli-d7682761",
+      "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-confiserie-sprungli-ag-dietikon-079dd048",
+      "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-spruengli-f4bc7cc1",
+      "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-spruengli",
+      "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-confiserie-sprungli-ag-dietikon",
+      "produktionsmitarbeiter-in-maschinenbedienung-100-abteilung-luxemburgerli-spruengli-74d4a75b"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3805,13 +3890,16 @@
       "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-bfe566f7",
       "christmas-relief-in-various-branches-80-100-confiserie-sprungli-ag-zurich-783c5c27",
       "relief-de-noel-dans-differentes-branches-80-100-confiserie-sprungli-ag-zurich-2131ad2e",
-      "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich",
       "weihnachtsaushilfe-80-100-bahnhof-baden-spruengli-aargau",
       "christmas-relief-in-various-branches-80-100-confiserie-sprungli-ag-zurich",
       "relief-de-noel-dans-differentes-branches-80-100-confiserie-sprungli-ag-zurich",
       "rilievo-di-natale-in-vari-rami-80-100-confiserie-sprungli-ag-zurich",
       "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich-c88e5d2b",
-      "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich"
+      "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich",
+      "rilievo-di-natale-80-100-stazione-ferroviaria-baden-confiserie-sprungli-ag-baden",
+      "weihnachtsaushilfe-80-100-bahnhof-baden-confiserie-sprungli-ag-baden",
+      "christmas-relief-80-100-railway-station-baden-confiserie-sprungli-ag-baden",
+      "relief-de-noel-80-100-gare-ferroviaire-baden-confiserie-sprungli-ag-baden"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3930,7 +4018,6 @@
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-aargau-spruengli-zurich",
         "christmas-relief-in-various-branches-80-100-confiserie-sprungli-ag-zurich-a1061b54",
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich-acc9d733",
-        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich",
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich-4cf8ce22",
         "rilievo-di-natale-in-vari-rami-80-100-confiserie-sprungli-ag-zurich",
         "relief-de-noel-dans-differentes-branches-80-100-confiserie-sprungli-ag-zurich",
@@ -4076,14 +4163,14 @@
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich-bee4b1a4",
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-bfe566f7",
         "weihnachtsaushilfe-80-100-bahnhof-baden-spruengli-aargau",
-        "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich"
+        "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich"
       ],
       "fr": [
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-aargau-spruengli-zurich",
         "relief-de-noel-dans-differentes-branches-80-100-confiserie-sprungli-ag-zurich-239b264d",
         "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich-c88e5d2b",
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich-acc9d733",
-        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich",
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-confiserie-sprungli-ag-zurich-4cf8ce22",
         "rilievo-di-natale-in-vari-rami-80-100-confiserie-sprungli-ag-zurich",
         "christmas-relief-in-various-branches-80-100-confiserie-sprungli-ag-zurich",
@@ -4188,13 +4275,15 @@
         "weihnachtsaushilfe-80-100-bahnhof-baden-spruengli-aargau": "AG",
         "rilievo-di-natale-in-vari-rami-80-100-confiserie-sprungli-ag-zurich-65724569": "AG",
         "rilievo-di-natale-80-100-stazione-ferroviaria-baden-confiserie-sprungli-ag-baden": "AG",
-        "weihnachtsaushilfe-80-100-bahnhof-baden-confiserie-sprungli-ag-baden": "AG"
+        "weihnachtsaushilfe-80-100-bahnhof-baden-confiserie-sprungli-ag-baden": "AG",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-4abe19ca": "AG"
       },
       "en": {
         "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-aargau-spruengli-zurich": "AG",
         "christmas-relief-in-various-branches-80-100-confiserie-sprungli-ag-zurich-a1061b54": "AG",
         "christmas-relief-80-100-railway-station-baden-confiserie-sprungli-ag-baden": "AG",
-        "weihnachtsaushilfe-80-100-bahnhof-baden-confiserie-sprungli-ag-baden": "AG"
+        "weihnachtsaushilfe-80-100-bahnhof-baden-confiserie-sprungli-ag-baden": "AG",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-4abe19ca": "AG"
       },
       "de": {
         "weihnachtsaushilfe-80-100-bahnhof-baden-spruengli-aargau": "AG",
@@ -4205,7 +4294,8 @@
         "relief-de-noel-dans-diverses-branches-80-100-confiserie-sprungli-ag-zurich-c88e5d2b": "AG",
         "relief-de-noel-dans-differentes-branches-80-100-confiserie-sprungli-ag-zurich-239b264d": "AG",
         "relief-de-noel-80-100-gare-ferroviaire-baden-confiserie-sprungli-ag-baden": "AG",
-        "weihnachtsaushilfe-80-100-bahnhof-baden-confiserie-sprungli-ag-baden": "AG"
+        "weihnachtsaushilfe-80-100-bahnhof-baden-confiserie-sprungli-ag-baden": "AG",
+        "weihnachtsaushilfen-in-diversen-filialen-80-100-raum-zurich-spruengli-zurich-4abe19ca": "AG"
       }
     }
   },
@@ -10214,7 +10304,8 @@
       "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich-334a88ed",
       "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen-5aad7064",
       "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich-04aa4905",
-      "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen-9f0ea186"
+      "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen-9f0ea186",
+      "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -11387,7 +11478,13 @@
         "anlagenfuhrer-in-abteilung-confiserie-uberzug-100-spruengli-dietikon-dbd81d0c": "ZH",
         "directeur-d-usine-dans-le-departement-de-recouvrement-de-la-confiserie-100-confiserie-sprungli-ag-dietikon-9ad6bffb": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "gestore-dell-impianto-nel-reparto-rivestimento-per-pasticceria-100-confiserie-sprungli-ag-dietikon-2b213002",
+      "gestore-dell-impianto-nel-reparto-rivestimento-per-pasticceria-100-confiserie-sprungli-ag-dietikon-9b04957427-d57f3d4c",
+      "plant-manager-confectionery-coating-department-100-confiserie-sprungli-ag-dietikon-58d503df",
+      "chef-d-installation-dans-le-departement-confiserie-revetement-100-confiserie-sprungli-ag-dietikon-bdc5bed4"
+    ]
   },
   {
     "slug": "consulente-commerciale-80-100-zona-di-zurigo-confiserie-sprungli-ag-zurich",
