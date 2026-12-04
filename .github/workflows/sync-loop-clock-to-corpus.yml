@@ -49,7 +49,7 @@ jobs:
       - name: Check corpus account pause
         id: corpus_pause
         run: |
-          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --consolato-sync)"
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
           if [ "$paused" = 'true' ]; then
             echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Loop-clock contract transport is skipped; the existing loop-clock state is untouched.'
