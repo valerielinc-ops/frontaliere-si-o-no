@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ksbl",
-  "assembledAt": "2026-12-04T09:44:21.951Z",
-  "runId": "47306005823",
+  "assembledAt": "2026-12-04T21:55:55.119Z",
+  "runId": "47428084586",
   "jobs": [
     {
       "id": "ksbl-b6dd62b19a6a",
@@ -35,7 +35,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-expertin-experte-intensivpflege-nds-hf-a/324cb08a-5cde-4192-bd17-1c909eede284",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:04.714Z",
+      "crawledAt": "2026-12-04T21:54:51.363Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:43:04.714Z",
+      "validThrough": "2027-01-03T21:54:51.363Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-medizin-a/8b994331-9ea4-4b5a-88e7-7becab94873d",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:04.112Z",
+      "crawledAt": "2026-12-04T21:54:50.754Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -197,7 +197,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:43:04.112Z",
+      "validThrough": "2027-01-03T21:54:50.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +231,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/praktikum-pflege-liestal-a/9f22d34c-1dd8-48a1-8043-0907fc5b365b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:03.490Z",
+      "crawledAt": "2026-12-04T21:54:50.143Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -284,7 +284,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:43:03.490Z",
+      "validThrough": "2027-01-03T21:54:50.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -318,7 +318,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-frauenklinik-a/a4933295-1819-4a53-af4c-68ff866695b4",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:02.890Z",
+      "crawledAt": "2026-12-04T21:54:49.534Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -361,7 +361,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:43:02.890Z",
+      "validThrough": "2027-01-03T21:54:49.534Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -395,7 +395,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/beleghebamme-frauenklinik-a/5d43a3c3-d117-4bbe-a4fb-b7cc66364cf6",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:02.248Z",
+      "crawledAt": "2026-12-04T21:54:48.886Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -438,7 +438,109 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:43:02.248Z",
+      "validThrough": "2027-01-03T21:54:48.886Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ksbl-c7be511e2713",
+      "slug": "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-kantonsspital-baselland-ksbl-liestal",
+      "slugByLocale": {
+        "it": "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "assistant-m-f-geriatric-medicine-rehabilitation-center-a-kantonsspital-baselland-ksbl-liestal",
+        "de": "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-ksbl-liestal",
+        "fr": "assistant-e-en-medecine-geriatrique-et-en-readaptation-a-kantonsspital-baselland-ksbl-liestal"
+      },
+      "company": "Kantonsspital Baselland (KSBL)",
+      "companyKey": "ksbl",
+      "companyDomain": "ksbl.ch",
+      "title": "Unterassistentin/Unterassistent Zentrum Altersmedizin & Rehabilitation (a)",
+      "titleByLocale": {
+        "it": "Centro di assistenza per la medicina e la riabilitazione della vecchiaia (a)",
+        "en": "Assistant (m/f) Geriatric Medicine & Rehabilitation Center (a)",
+        "de": "Unterassistentin/Unterassistent Zentrum Altersmedizin & Rehabilitation (a)",
+        "fr": "Assistant(e) en médecine gériatrique et en réadaptation (a)"
+      },
+      "description": "Eintritt nach Vereinbarung Dauer: 2 bis 4 Monate · Bruderholz, Liestal, Altersmedizin & Rehabilitation · Stellenreferenz 9210 · Befristet\n\nAufgaben:\n• Umgang mit den Patienten/innen und deren Angehörigen erlernen\n• Eintrittsgespräch und -untersuchung von neuen Patientinnen und Patienten\n• Erheben von Anamnesen, Status und Lokalstatus\n• Untersuchungen durchführen und Abklärungen planen\n• Besprechung von Diagnosen und Therapien\n• Fallvorstellungen an Rapporten und Visiten\n• Teilnahme an internen Weiter-/ und Fortbildungen des Zentrums Altersmedizin & Rehabilitation\n\nAnforderungen:\nFür eine vollständige Bewerbung lassen Sie uns bitte folgende Unterlagen zukommen:\n• Bewerbungsschreiben (gewünschter Zeitraum und Fachbereich angeben)\n• Lebenslauf\n• Immatrikulationsbescheinigung\n• Zwischenresultate von den Prüfungen des Medizinstudiums (falls vorhanden)\n• Kopie von Pass oder Identitätskarte\n• Mebeko-Anerkennung und Deutschkenntnisse Niveau C2 sind vorhanden\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+      "descriptionByLocale": {
+        "it": "Mansioni - Gestire il rapporto con i pazienti e i loro familiari - Condurre colloqui e visite di ammissione per nuovi pazienti - Raccogliere anamnesi, stato e stato locale - Eseguire esami e pianificare accertamenti - Discutere diagnosi e terapie - Presentare casi in riunioni e visite - Partecipare a corsi di formazione e aggiornamento del Centro di Medicina e Riabilitazione per l'invecchiamento\n• Requisiti Per candidarsi, inviare i seguenti documenti: - Lettera di presentazione (indicando il periodo e la specializzazione preferiti) - Curriculum vitae - Certificato di iscrizione all'università - Risultati intermedi degli esami del corso di medicina (se disponibili) - Copia della carta d'identità o del passaporto - Riconoscimento Mebeko e conoscenza del tedesco livello C2\n• Cosa offriamo Sconti interessanti per viaggi, moda, sport, tecnologia, veicoli ... Dettagli dell'offerta - Durata: da concordare - Sede: Bruderholz, Liestal, Medicina e Riabilitazione per l'invecchiamento - Riferimento dell'offerta dell'offerta: 9210 - Contratto a tempo: Contatto KSpetto KSped Ospedale cantonale - Bruder Sediandholz, Liestal, Laufen. 4 ~ 3 dipendenti nella regione di Basilea.",
+        "en": "Tasks - Manage patient and family relationships - Conduct admission interviews and examinations for new patients - Collect medical history, status, and local status - Perform examinations and plan tests - Discuss diagnoses and therapies - Present cases in meetings and visits - Participate in training and further education courses at the Geriatric Medicine and Rehabilitation Center\n• Requirements To apply, please submit the following documents: - Cover letter (indicating preferred period and specialization) - CV - University enrollment certificate - Intermediate exam results in medicine (if available) - Copy of ID card or passport - Mebeko recognition and German language skills at level C2\n• What we offer Interesting discounts for travel, fashion, sports, technology, vehicles ... Job Details - Duration: to be agreed - Location: Bruderholz, Liestal, Geriatric Medicine and Rehabilitation Center - Job reference: 9210 - Contract: fixed-term Contact KSBL Cantonal Hospital of Basel-Land - Sites Bruderholz, Liestal, Laufen. ~4'500 employees in 3 sites in the Basel region.",
+        "de": "Eintritt nach Vereinbarung Dauer: 2 bis 4 Monate · Bruderholz, Liestal, Altersmedizin & Rehabilitation · Stellenreferenz 9210 · Befristet\n\nAufgaben:\n• Umgang mit den Patienten/innen und deren Angehörigen erlernen\n• Eintrittsgespräch und -untersuchung von neuen Patientinnen und Patienten\n• Erheben von Anamnesen, Status und Lokalstatus\n• Untersuchungen durchführen und Abklärungen planen\n• Besprechung von Diagnosen und Therapien\n• Fallvorstellungen an Rapporten und Visiten\n• Teilnahme an internen Weiter-/ und Fortbildungen des Zentrums Altersmedizin & Rehabilitation\n\nAnforderungen:\nFür eine vollständige Bewerbung lassen Sie uns bitte folgende Unterlagen zukommen:\n• Bewerbungsschreiben (gewünschter Zeitraum und Fachbereich angeben)\n• Lebenslauf\n• Immatrikulationsbescheinigung\n• Zwischenresultate von den Prüfungen des Medizinstudiums (falls vorhanden)\n• Kopie von Pass oder Identitätskarte\n• Mebeko-Anerkennung und Deutschkenntnisse Niveau C2 sind vorhanden\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+        "fr": "Entrée sur rendez-vous Durée : 2 à 4 mois · Bruderholz, Liestal, Age Medicine & Rehabilitation · Référence de l'emploi 9210 · Temporaire\n\nTâches :\n• Apprenez à traiter les patients et leurs proches\n• Entretien d'entrée et examen de nouveaux patients\n• Collecte d'anamnèse, statut et statut local\n• Effectuer des enquêtes et des clarifications de plan\n• Discussion des diagnostics et des thérapies\n• Exposé de cas sur les rapports et les visites\n• Participation à la formation continue interne du Centre de médecine et de réadaptation de la vieillesse\n\nExigences\nPour une demande complète, veuillez nous envoyer les documents suivants:\n• Lettre de demande (précisez la période et le domaine souhaités)\n• CVC\n• Certificat d'immatriculation\n• Résultats intermédiaires des examens des études médicales (le cas échéant)\n• Copie du passeport ou de la carte d'identité\n• La reconnaissance Mebeko et la connaissance du niveau allemand C2 sont disponibles\n\nAvantages:\nTu veux un marché ? Réductions attrayantes pour les voyages, la mode, le sport, la technologie, les véhicules ...\n\nDomaine : Vieillissement Médecine et réadaptation\n\nNiveau d'emploi: 100%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
+      },
+      "location": "Liestal",
+      "canton": "BL",
+      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a/ee7762a6-6528-4678-b67b-ae40ff590e7e",
+      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T21:54:48.275Z",
+      "addressLocality": "Liestal",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4410",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "junior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a/ee7762a6-6528-4678-b67b-ae40ff590e7e",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Lettera di presentazione (indicando il periodo e la specializzazione preferiti)",
+          "Curriculum vitae",
+          "Certificato di iscrizione all'università",
+          "Risultati intermedi degli esami del corso di medicina (se disponibili)",
+          "Copia della carta d'identità o del passaporto",
+          "Riconoscimento Mebeko e conoscenza del tedesco livello C2"
+        ],
+        "en": [
+          "Cover letter (indicating preferred period and specialization)",
+          "University enrollment certificate",
+          "Intermediate exam results in medicine (if available)",
+          "Copy of ID card or passport",
+          "Mebeko recognition and German language skills at level C2"
+        ],
+        "fr": [
+          "Lettre de motivation (indiquant la période et la spécialisation préférées)",
+          "Certificat d'inscription à l'université",
+          "Résultats intermédiaires des examens de médecine (le cas échéant)",
+          "Carte d'identité ou passeport",
+          "Reconnaissance Mebeko et connaissance de l'allemand au niveau C2"
+        ]
+      },
+      "previousSlugs": [
+        "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-ksbl-liestal",
+        "centro-di-assistenza-per-la-medicina-e-la-riabilitazione-della-vecchiaia-a-kantonsspital-baselland-ksbl-liestal"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-ksbl-liestal",
+          "centro-di-assistenza-per-la-medicina-e-la-riabilitazione-della-vecchiaia-a-kantonsspital-baselland-ksbl-liestal"
+        ]
+      },
+      "firstSeenAt": "2026-05-19T10:23:57.308Z",
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Liestal",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-03T21:54:48.275Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -472,7 +574,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-orthopaedie-traumatologie-a/f1f8a2d5-92e4-4b73-8497-e5bad6be4a45",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:01.623Z",
+      "crawledAt": "2026-12-04T21:54:46.892Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -555,7 +657,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:43:01.623Z",
+      "validThrough": "2027-01-03T21:54:46.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -589,7 +691,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/praktikum-pflege-bruderholz-a/ce558e3f-dfde-4011-8102-3eeb7365cbe6",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:01.017Z",
+      "crawledAt": "2026-12-04T21:54:46.398Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -642,7 +744,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:43:01.017Z",
+      "validThrough": "2027-01-03T21:54:46.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -676,7 +778,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-medizin-a/82659565-a6b5-4248-8d43-411c334e10f4",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:00.418Z",
+      "crawledAt": "2026-12-04T21:54:45.776Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -753,7 +855,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:43:00.418Z",
+      "validThrough": "2027-01-03T21:54:45.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -787,7 +889,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/d1280895-fe9c-42c1-a6bf-6629902b2597",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:59.785Z",
+      "crawledAt": "2026-12-04T21:54:45.167Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -869,7 +971,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:59.785Z",
+      "validThrough": "2027-01-03T21:54:45.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -903,7 +1005,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/dfe8b4a9-14d9-4cb8-81d2-18014492bda7",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:59.184Z",
+      "crawledAt": "2026-12-04T21:54:44.557Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1021,7 +1123,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:59.184Z",
+      "validThrough": "2027-01-03T21:54:44.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1055,7 +1157,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-rettungssanitaeterin-rettungssanitaeter-hf-a/1f4e4a18-4dba-4f3c-aa5c-e143856e0904",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:58.534Z",
+      "crawledAt": "2026-12-04T21:54:43.937Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1112,7 +1214,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:58.534Z",
+      "validThrough": "2027-01-03T21:54:43.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1147,7 +1249,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-spital-zuhause-a/95fb63fb-c33b-4acb-b87d-248f15a45db7",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:56.880Z",
+      "crawledAt": "2026-12-04T21:54:43.328Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1200,7 +1302,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:56.880Z",
+      "validThrough": "2027-01-03T21:54:43.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1235,7 +1337,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/leitende-aerztin-leitender-arzt-beckenbodenzentrum-a/fbede501-f9f7-4995-9eaf-c5e75e474d0c",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:56.248Z",
+      "crawledAt": "2026-12-04T21:54:42.710Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1295,7 +1397,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:56.248Z",
+      "validThrough": "2027-01-03T21:54:42.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1329,7 +1431,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/a2d46c8a-d8a3-435a-90e8-ffdb914f6b69",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:55.232Z",
+      "crawledAt": "2026-12-04T21:54:42.098Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1376,7 +1478,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:55.232Z",
+      "validThrough": "2027-01-03T21:54:42.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1411,7 +1513,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-pneumologie-a/9ba8aec7-dee6-49c3-9413-e1b1856b208c",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:54.603Z",
+      "crawledAt": "2026-12-04T21:54:41.482Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1489,7 +1591,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:54.603Z",
+      "validThrough": "2027-01-03T21:54:41.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1524,7 +1626,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-expertin-experte-anaesthesiepflege-nds-hf-a/c012f280-0451-49af-95ea-eacf5655b3f5",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:53.966Z",
+      "crawledAt": "2026-12-04T21:54:40.497Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1597,8 +1699,88 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:53.966Z",
+      "validThrough": "2027-01-03T21:54:40.497Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ksbl-33c3050415e3",
+      "slug": "mitarbeiterin-collaboratore-trice-gebaudetechnik-hlkks-a-kantonsspital-baselland-ksbl-liestal",
+      "slugByLocale": {
+        "de": "mitarbeiterin-mitarbeiter-gebaudetechnik-hlkks-a-ksbl-liestal",
+        "it": "mitarbeiterin-collaboratore-trice-gebaudetechnik-hlkks-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "mitarbeiterin-mitarbeiter-gebaudetechnik-hlkks-a-ksbl-liestal",
+        "fr": "mitarbeiterin-mitarbeiter-gebaudetechnik-hlkks-a-ksbl-liestal"
+      },
+      "company": "Kantonsspital Baselland (KSBL)",
+      "companyKey": "ksbl",
+      "companyDomain": "ksbl.ch",
+      "title": "Mitarbeiterin / Mitarbeiter Gebäudetechnik HLKKS (a)",
+      "titleByLocale": {
+        "de": "Mitarbeiterin / Mitarbeiter Gebäudetechnik HLKKS (a)",
+        "it": "Mitarbeiterin / Collaboratore/trice Gebäudetechnik HLKKS (a)",
+        "en": "Mitarbeiterin / Mitarbeiter Gebäudetechnik HLKKS (a)",
+        "fr": "Mitarbeiterin / Mitarbeiter Gebäudetechnik HLKKS (a)"
+      },
+      "description": "Eintritt nach Vereinbarung · Liestal, Technischer Dienst · Stellenreferenz 12781 · Festanstellung\n\nAufgaben:\n• Wartung und Unterhalt an den HLKKS-Anlagen\n• Koordination von Unterhaltsarbeiten mit internem Personal und externen Firmen\n• Sicherstellen der Dokumentationen mittels IH-Systems Wave Ware\n• Überwachen der Energieversorgung\n• Betreuung des Gebäudeleitsystems\n• Leisten von Pikettdienst\n• Mithilfe und Beratung bei Projekten\n\nAnforderungen:\n• Abgeschlossene Berufsbildung in der Gebäudetechnik HLKKS\n• 10 Jahre Berufserfahrung im Bereich HLKKS gewünscht\n• Gutes technisches Verständnis\n• Bereitschaft für flexible Arbeitszeiten\n• Gute Deutschkenntnisse, Computerkenntnisse\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Technischer Dienst\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+      "descriptionByLocale": {
+        "de": "Eintritt nach Vereinbarung · Liestal, Technischer Dienst · Stellenreferenz 12781 · Festanstellung\n\nAufgaben:\n• Wartung und Unterhalt an den HLKKS-Anlagen\n• Koordination von Unterhaltsarbeiten mit internem Personal und externen Firmen\n• Sicherstellen der Dokumentationen mittels IH-Systems Wave Ware\n• Überwachen der Energieversorgung\n• Betreuung des Gebäudeleitsystems\n• Leisten von Pikettdienst\n• Mithilfe und Beratung bei Projekten\n\nAnforderungen:\n• Abgeschlossene Berufsbildung in der Gebäudetechnik HLKKS\n• 10 Jahre Berufserfahrung im Bereich HLKKS gewünscht\n• Gutes technisches Verständnis\n• Bereitschaft für flexible Arbeitszeiten\n• Gute Deutschkenntnisse, Computerkenntnisse\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Technischer Dienst\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+        "it": "Eintritt nach Vereinbarung · Liestal, Technischer Dienst · Stellenreferenz 12781 · Festanstellung\n\nAufgaben:\n• Wartung und Unterhalt an den HLKKS-Anlagen\n• Koordination von Unterhaltsarbeiten mit internem Personal und externen Firmen\n• Sicherstellen der Dokumentationen mittels IH-Systems Wave Ware\n• Überwachen der Energieversorgung\n• Betreuung des Gebäudeleitsystems\n• Leisten von Pikettdienst\n• Mithilfe und Beratung bei Projekten\n\nAnforderungen:\n• Abgeschlossene Berufsbildung in der Gebäudetechnik HLKKS\n• 10 Jahre Berufserfahrung im Bereich HLKKS gewünscht\n• Gutes technisches Verständnis\n• Bereitschaft für flexible Arbeitszeiten\n• Gute Deutschkenntnisse, Computerkenntnisse\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Technischer Dienst\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+        "en": "Eintritt nach Vereinbarung · Liestal, Technischer Dienst · Stellenreferenz 12781 · Festanstellung\n\nAufgaben:\n• Wartung und Unterhalt an den HLKKS-Anlagen\n• Koordination von Unterhaltsarbeiten mit internem Personal und externen Firmen\n• Sicherstellen der Dokumentationen mittels IH-Systems Wave Ware\n• Überwachen der Energieversorgung\n• Betreuung des Gebäudeleitsystems\n• Leisten von Pikettdienst\n• Mithilfe und Beratung bei Projekten\n\nAnforderungen:\n• Abgeschlossene Berufsbildung in der Gebäudetechnik HLKKS\n• 10 Jahre Berufserfahrung im Bereich HLKKS gewünscht\n• Gutes technisches Verständnis\n• Bereitschaft für flexible Arbeitszeiten\n• Gute Deutschkenntnisse, Computerkenntnisse\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Technischer Dienst\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+        "fr": "Eintritt nach Vereinbarung · Liestal, Technischer Dienst · Stellenreferenz 12781 · Festanstellung\n\nAufgaben:\n• Wartung und Unterhalt an den HLKKS-Anlagen\n• Koordination von Unterhaltsarbeiten mit internem Personal und externen Firmen\n• Sicherstellen der Dokumentationen mittels IH-Systems Wave Ware\n• Überwachen der Energieversorgung\n• Betreuung des Gebäudeleitsystems\n• Leisten von Pikettdienst\n• Mithilfe und Beratung bei Projekten\n\nAnforderungen:\n• Abgeschlossene Berufsbildung in der Gebäudetechnik HLKKS\n• 10 Jahre Berufserfahrung im Bereich HLKKS gewünscht\n• Gutes technisches Verständnis\n• Bereitschaft für flexible Arbeitszeiten\n• Gute Deutschkenntnisse, Computerkenntnisse\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Technischer Dienst\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel."
+      },
+      "needsRetranslation": true,
+      "location": "Liestal",
+      "canton": "BL",
+      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mitarbeiterin-mitarbeiter-gebaeudetechnik-hlkks-a/c719ad83-e926-4f6a-ae05-fae193d5958e",
+      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T21:54:39.980Z",
+      "addressLocality": "Liestal",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4410",
+      "category": "Tecnica",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mitarbeiterin-mitarbeiter-gebaeudetechnik-hlkks-a/c719ad83-e926-4f6a-ae05-fae193d5958e",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-mitarbeiter-gebaudetechnik-hlkks-a-ksbl-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiterin-mitarbeiter-gebaudetechnik-hlkks-a-ksbl-liestal"
+      ],
+      "salaryMin": 72500,
+      "salaryMax": 110500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 72500,
+          "maxValue": 110500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Liestal",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-04T21:54:39.980Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T21:54:39.980Z"
     },
     {
       "id": "ksbl-808361269566",
@@ -1632,7 +1814,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-klinik-kardiologie-a/788ff94c-e4f9-4ba2-8c18-8255e3cb193e",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:53.341Z",
+      "crawledAt": "2026-12-04T21:54:39.461Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1701,7 +1883,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:53.341Z",
+      "validThrough": "2027-01-03T21:54:39.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1735,7 +1917,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/b9907a4c-02f3-4d83-a9cb-7d15fe6489bf",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:52.693Z",
+      "crawledAt": "2026-12-04T21:54:38.956Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1782,7 +1964,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:52.693Z",
+      "validThrough": "2027-01-03T21:54:38.956Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1816,7 +1998,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/eced2dc8-dc97-48ca-9b4b-1b8a182013aa",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:52.059Z",
+      "crawledAt": "2026-12-04T21:54:38.441Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1863,7 +2045,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:52.059Z",
+      "validThrough": "2027-01-03T21:54:38.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1898,7 +2080,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/vorpraktikantin-vorpraktikant-physiotherapie-bruderholz-herbst-2027-a/dcbc24ca-48f5-4ba0-98f9-112db4f42a4b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:51.427Z",
+      "crawledAt": "2026-12-04T21:54:37.962Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1991,8 +2173,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "vorpraktikantin-vorpraktikant-physiotherapie-bruderholz-herbst-2027-a-ksbl-liestal",
-          "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-052b115f",
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-4b454d09",
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-f749b236",
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-da2883bb",
@@ -2010,7 +2190,9 @@
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-f43b8a15",
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-28f4a23e",
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-24e2bc95",
-          "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-c07540a1"
+          "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-c07540a1",
+          "vorpraktikantin-vorpraktikant-physiotherapie-bruderholz-herbst-2027-a-ksbl-liestal",
+          "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-052b115f"
         ],
         "fr": [
           "vorpraktikantin-vorpraktikant-physiotherapie-bruderholz-herbst-2027-a-ksbl-liestal"
@@ -2032,7 +2214,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:51.427Z",
+      "validThrough": "2027-01-03T21:54:37.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2067,7 +2249,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/vorpraktikantin-vorpraktikant-physiotherapie-liestal-herbst-2027-a/d3bfed8d-96af-4754-ae52-8802c6276a79",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:50.793Z",
+      "crawledAt": "2026-12-04T21:54:37.478Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2160,8 +2342,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "vorpraktikantin-vorpraktikant-physiotherapie-liestal-herbst-2027-a-ksbl-liestal",
-          "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-6716320e",
           "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-3143c0e4",
           "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-d3b0e377",
           "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-8db69fa7",
@@ -2179,7 +2359,9 @@
           "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-14f6b0ac",
           "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-01d9f952",
           "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-571480ce",
-          "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-b573b679"
+          "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-b573b679",
+          "vorpraktikantin-vorpraktikant-physiotherapie-liestal-herbst-2027-a-ksbl-liestal",
+          "physiotherapie-prepratique-prepratique-liestal-automne-2027-a-kantonsspital-baselland-ksbl-liestal-6716320e"
         ],
         "fr": [
           "vorpraktikantin-vorpraktikant-physiotherapie-liestal-herbst-2027-a-ksbl-liestal"
@@ -2201,7 +2383,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:50.793Z",
+      "validThrough": "2027-01-03T21:54:37.478Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2236,7 +2418,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/vorpraktikantin-vorpraktikant-physiotherapie-bruderholz-fruehling-2027-a/404e458b-31e3-46c4-9525-f044b245563b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:50.154Z",
+      "crawledAt": "2026-12-04T21:54:37.000Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2279,7 +2461,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:50.154Z",
+      "validThrough": "2027-01-03T21:54:37.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2313,7 +2495,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/27e35763-70bc-4abb-9a4b-85565f19ac1f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:49.524Z",
+      "crawledAt": "2026-12-04T21:54:36.522Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2360,7 +2542,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:49.524Z",
+      "validThrough": "2027-01-03T21:54:36.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2395,7 +2577,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-hf-a/8540a5f8-09f0-405e-9344-0805c929d3da",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:48.877Z",
+      "crawledAt": "2026-12-04T21:54:36.045Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2453,7 +2635,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:48.877Z",
+      "validThrough": "2027-01-03T21:54:36.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2488,7 +2670,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/vorpraktikantin-vorpraktikant-handtherapie-liestal-fruehling-2027-a/494cceb1-b497-4ab9-be58-f811ccd6de7f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:48.247Z",
+      "crawledAt": "2026-12-04T21:54:35.564Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2581,8 +2763,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "vorpraktikantin-vorpraktikant-handtherapie-liestal-fruhling-2027-a-ksbl-liestal",
-          "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-3bbedc04",
           "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-de939952",
           "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-d0169f06",
           "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-d29aafde",
@@ -2600,7 +2780,9 @@
           "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-b8082eec",
           "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-94f97b4b",
           "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-ca75514a",
-          "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-04cbf454"
+          "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-04cbf454",
+          "vorpraktikantin-vorpraktikant-handtherapie-liestal-fruhling-2027-a-ksbl-liestal",
+          "pre-practical-practitioner-pre-practical-hand-therapy-liestal-spring-2027-a-kantonsspital-baselland-ksbl-3bbedc04"
         ],
         "en": [
           "vorpraktikantin-vorpraktikant-handtherapie-liestal-fruhling-2027-a-ksbl-liestal"
@@ -2622,7 +2804,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:48.247Z",
+      "validThrough": "2027-01-03T21:54:35.564Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2657,7 +2839,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachverantwortliche-fachverantwortlicher-pflege-privatstation-a/56d057cc-c57c-498f-8f02-feaa6573a46f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:47.610Z",
+      "crawledAt": "2026-12-04T21:54:35.082Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2706,14 +2888,14 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:47.610Z",
+      "validThrough": "2027-01-03T21:54:35.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ksbl-e26f60c459c8",
       "slug": "infermiera-diplomata-infermiere-diplomato-a-kantonsspital-baselland-ksbl-liestal-1dc29276bf",
       "slugByLocale": {
-        "it": "infermiera-a-kantonsspital-baselland-ksbl-liestal",
+        "it": "infermiera-diplomata-infermiere-diplomato-a-kantonsspital-baselland-ksbl-liestal-1dc29276bf",
         "en": "dipl-nurse-a-kantonsspital-baselland-ksbl-liestal",
         "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "fr": "infirmiere-diplomee-a-kantonsspital-baselland-ksbl-liestal"
@@ -2740,7 +2922,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/9c4567ad-4375-43f2-bfa0-040fda7adc34",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:46.971Z",
+      "crawledAt": "2026-12-04T21:54:34.581Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2762,13 +2944,17 @@
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd",
-        "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-d9d0683b62"
+        "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-d9d0683b62",
+        "infermiera-diplomata-infermiere-diplomato-a-kantonsspital-baselland-ksbl-liestal-1dc29276bf",
+        "infermiera-a-kantonsspital-baselland-ksbl-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd",
-          "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-d9d0683b62"
+          "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-d9d0683b62",
+          "infermiera-diplomata-infermiere-diplomato-a-kantonsspital-baselland-ksbl-liestal-1dc29276bf",
+          "infermiera-a-kantonsspital-baselland-ksbl-liestal"
         ],
         "en": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
@@ -2796,7 +2982,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:46.971Z",
+      "validThrough": "2027-01-03T21:54:34.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2831,7 +3017,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a-walk-in-permanence/c310373f-dacb-49a0-8b8d-0b13f5b61046",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:46.173Z",
+      "crawledAt": "2026-12-04T21:54:34.098Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2877,7 +3063,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:42:46.173Z",
+      "validThrough": "2027-01-20T21:54:34.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2912,7 +3098,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-gastroenterologie-und-hepatologie-a/d290530b-098f-4813-a170-632e85c0b648",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:45.615Z",
+      "crawledAt": "2026-12-04T21:54:33.618Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2974,7 +3160,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:45.615Z",
+      "validThrough": "2027-01-03T21:54:33.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3009,7 +3195,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-privatstation-a/f99d7273-a638-4a3e-aab5-c4ff51618a65",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:45.066Z",
+      "crawledAt": "2026-12-04T21:54:33.131Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3058,7 +3244,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:45.066Z",
+      "validThrough": "2027-01-03T21:54:33.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3092,7 +3278,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-akutgeriatrie-a/0c3fd09c-176f-4c42-a089-9a8fc2ce81cf",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:44.542Z",
+      "crawledAt": "2026-12-04T21:54:32.655Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3143,7 +3329,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:44.542Z",
+      "validThrough": "2027-01-03T21:54:32.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3178,7 +3364,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachverantwortliche-fachverantwortlicher-pflege-a/5a02b8f1-fe2c-441a-be6b-b67200bdbb0b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:44.038Z",
+      "crawledAt": "2026-12-04T21:54:32.162Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3235,7 +3421,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:44.038Z",
+      "validThrough": "2027-01-03T21:54:32.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3257,11 +3443,11 @@
         "de": "Fachexpertin/Fachexperte für Infektionsprävention (a)",
         "fr": "Expert en prévention des infections a)"
       },
-      "description": "Eintritt nach Vereinbarung · Bruderholz, Liestal, Spitalhygiene · Stellenreferenz 13093 · Festanstellung\n\nAufgaben:\n• Sie beraten alle hygienerelevanten Bereiche und unterstützen Mitarbeitende und Führungspersonen bei fachlichen Fragestellungen\n• Sie verhüten, erkennen und bekämpfen nosokomiale Infektionen und tragen dazu bei, Erregerübertragungen zu reduzieren\n• Sie führen Hygienevisitationen und Audits durch, beurteilen Ist- und Soll-Zustände und leiten bei Abweichungen geeignete Korrekturmassnahmen ein\n• Sie erheben und analysieren relevante Daten, beispielsweise Infektionsraten, und bereiten die Ergebnisse für Fachgremien und Entscheidungsträger auf\n• Sie erstellen, implementieren und aktualisieren Richtlinien, Konzepte und Programme zur Infektionsprävention und führen entsprechende Schulungen und Fortbildungen durch\n• Sie beobachten fachliche und wissenschaftliche Entwicklungen, bewerten deren Relevanz und unterstützen deren Umsetzung im Betrieb\n• Bei akuter Infektionsgefahr intervenieren Sie fachlich und konsequent im Rahmen der übertragenen Kompetenzen\n\nAnforderungen:\n• Diplom als Pflegefachfrau / Pflegefachmann HF oder FH\n• Abgeschlossene Weiterbildung als Fachexpertin / Fachexperte für Infektionsprävention im Gesundheitswesen mit eidgenössischem Diplom (HFP)\n• Mehrjährige Berufserfahrung im Akutspital; Erfahrung in Spitalhygiene, Infektionsprävention oder Qualitätsmanagement von Vorteil\n• Ausgeprägte analytische Fähigkeiten und Freude an evidenzbasiertem Arbeiten, Datenauswertungen und der Lektüre englischsprachiger Fachliteratur\n• Sicheres, adressatengerechtes Auftreten in Beratung und Schulung sowie die Fähigkeit, auch in anspruchsvollen Situationen verbindlich zu handeln\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Freude an interprofessioneller und standortübergreifender Zusammenarbeit Unser Angebot\n• Geregelte Arbeitszeiten in einer verantwortungsvollen Fachfunktion\n• Eine autonome Arbeitsweise in einem fachlich anspruchsvollen und sich stetig entwickelnden Umfeld\n• Eine unterstützende, kollegiale Zusammenarbeit im Team der Spitalhygiene sowie mit Infektiologinnen und Infektiologen\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Spitalhygiene\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+      "description": "Eintritt nach Vereinbarung · Bruderholz, Liestal, Spitalhygiene · Stellenreferenz 13093 · Festanstellung\n\nAufgaben:\n• Sie beraten alle hygienerelevanten Bereiche und unterstützen Mitarbeitende und Führungspersonen bei fachlichen Fragestellungen\n• Sie verhüten, erkennen und bekämpfen nosokomiale Infektionen und tragen dazu bei, Erregerübertragungen zu reduzieren\n• Sie führen Hygienevisitationen und Audits durch, beurteilen Ist- und Soll-Zustände und leiten bei Abweichungen geeignete Korrekturmassnahmen ein\n• Sie erheben und analysieren relevante Daten, beispielsweise Infektionsraten, und bereiten die Ergebnisse für Fachgremien und Entscheidungsträger auf\n• Sie erstellen, implementieren und aktualisieren Richtlinien, Konzepte und Programme zur Infektionsprävention und führen entsprechende Schulungen und Fortbildungen durch\n• Sie beobachten fachliche und wissenschaftliche Entwicklungen, bewerten deren Relevanz und unterstützen deren Umsetzung im Betrieb\n• Bei akuter Infektionsgefahr intervenieren Sie fachlich und konsequent im Rahmen der übertragenen Kompetenzen\n\nAnforderungen:\n• Diplom als Pflegefachfrau / Pflegefachmann HF oder FH\n• Abgeschlossene Weiterbildung als Fachexpertin / Fachexperte für Infektionsprävention im Gesundheitswesen mit eidgenössischem Diplom (HFP)\n• Mehrjährige Berufserfahrung im Akutspital; Erfahrung in Spitalhygiene, Infektionsprävention oder Qualitätsmanagement von Vorteil\n• Ausgeprägte analytische Fähigkeiten und Freude an evidenzbasiertem Arbeiten, Datenauswertungen und der Lektüre englischsprachiger Fachliteratur\n• Sicheres, adressatengerechtes Auftreten in Beratung und Schulung sowie die Fähigkeit, auch in anspruchsvollen Situationen verbindlich zu handeln\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Freude an interprofessioneller und standortübergreifender Zusammenarbeit Unser Angebot\n• Geregelte Arbeitszeiten in einer verantwortungsvollen Fachfunktion\n• Eine autonome Arbeitsweise in einem fachlich anspruchsvollen und sich stetig entwickelnden Umfeld\n• Eine unterstützende, kollegiale Zusammenarbeit im Team der Spitalhygiene sowie mit Infektiologinnen und Infektiologen\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Spitalhygiene\n\nBeschäftigungsgrad: 40-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
       "descriptionByLocale": {
         "it": "Entrata di 1. Novembre 2026 o su appuntamento · Bruderholz, Liestal, igiene ospedaliera · Riferimento di lavoro 13093 · Occupazione permanente\n\nCompiti:\n• Essi consigliano tutte le aree igienico-relative e sostengono dipendenti e manager in questioni tecniche\n• Prevengono, rilevano e combattono infezioni nosocomali e aiutano a ridurre la trasmissione patogena\n• Effettuano visite igieniche e audit, valutano gli stati effettivi e gli stati di destinazione e avviano misure correttive appropriate in caso di deviazioni\n• Essi raccolgono e analizzano i dati rilevanti, come i tassi di infezione, e preparano i risultati per gli organismi esperti e i decisori.\n• Essi creano, implementano e aggiornano politiche, concetti e programmi per la prevenzione delle infezioni e forniscono una formazione adeguata e formazione\n• Osservano gli sviluppi tecnici e scientifici, valutano la loro rilevanza e sostengono la loro implementazione in azienda\n• In caso di rischio acuto di infezione, interviene professionalmente e costantemente nel quadro delle competenze trasferite\n\nRequisiti\n• Diploma come specialista in allattamento HF o FH\n• Completato ulteriore formazione come specialista / specialista esperto per la prevenzione delle infezioni nel settore sanitario con diploma federale (HFP)\n• Diversi anni di esperienza professionale in ospedale acuto; Esperienza in igiene ospedaliera, prevenzione delle infezioni o gestione della qualità benefica\n• Forte capacità analitiche e godimento del lavoro basato sulle prove, valutazione dei dati e lettura letteratura specialistica in lingua inglese\n• Apparenza sicura e adatta agli indirizzi in consulenza e formazione, nonché la capacità di agire in modo vincolante anche in situazioni difficili\n• Metodo di lavoro indipendente, strutturato e orientato alla soluzione, nonché il godimento della cooperazione interprofessionale e trasversale\n• Ore lavorative regolamentate in una funzione specializzata responsabile\n• Un metodo di lavoro autonomo in un ambiente tecnico esigente e in continua evoluzione\n• Cooperazione assistenziale e collaborativa nel team di igiene ospedaliera e con gli infettilogi\n\nVantaggi:\nEssere in forma e stare in forma: Offerte interessanti intorno sport, relax e nutrizione\n\nArea: igiene dell'ospedale\n\nLivello di occupazione: 50%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
         "en": "Entrance by 1. November 2026 or by appointment · Bruderholz, Liestal, Hospital Hygiene · Job reference 13093 · Permanent employment\n\nTasks:\n• They advise all hygiene-relevant areas and support employees and managers in technical issues\n• They prevent, detect and fight nosocomial infections and help reduce pathogen transmission\n• They carry out hygiene visits and audits, assess actual and target states and initiate appropriate corrective measures in the event of deviations\n• They collect and analyse relevant data, such as infection rates, and prepare the results for expert bodies and decision makers.\n• They create, implement and update policies, concepts and programmes for infection prevention and provide appropriate training and training\n• They observe technical and scientific developments, evaluate their relevance and support their implementation in the company\n• In the event of an acute risk of infection, you intervene professionally and consistently within the framework of the transferred competencies\n\nRequirements\n• Diploma as nursing specialist HF or FH\n• Completed further training as a specialist / specialist expert for infection prevention in the health care sector with federal diploma (HFP)\n• Several years of professional experience in the acute hospital; Experience in hospital hygiene, infection prevention or quality management beneficial\n• Strong analytical skills and enjoyment of evidence-based work, data evaluation and reading English-language specialist literature\n• Secure, addressee-friendly appearance in advice and training as well as the ability to act bindingly even in demanding situations\n• Independent, structured and solution-oriented working method as well as enjoyment of interprofessional and cross-location cooperation Our offer\n• Regulated working hours in a responsible specialist function\n• An autonomous working method in a technically demanding and constantly developing environment\n• Supportive, collaborative cooperation in the hospital hygiene team and with infectiologists\n\nBenefits:\nBeing fit & staying fit: Attractive offers around sports, relaxation & nutrition\n\nArea: Hospital hygiene\n\nLevel of employment: 50%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
-        "de": "Eintritt nach Vereinbarung · Bruderholz, Liestal, Spitalhygiene · Stellenreferenz 13093 · Festanstellung\n\nAufgaben:\n• Sie beraten alle hygienerelevanten Bereiche und unterstützen Mitarbeitende und Führungspersonen bei fachlichen Fragestellungen\n• Sie verhüten, erkennen und bekämpfen nosokomiale Infektionen und tragen dazu bei, Erregerübertragungen zu reduzieren\n• Sie führen Hygienevisitationen und Audits durch, beurteilen Ist- und Soll-Zustände und leiten bei Abweichungen geeignete Korrekturmassnahmen ein\n• Sie erheben und analysieren relevante Daten, beispielsweise Infektionsraten, und bereiten die Ergebnisse für Fachgremien und Entscheidungsträger auf\n• Sie erstellen, implementieren und aktualisieren Richtlinien, Konzepte und Programme zur Infektionsprävention und führen entsprechende Schulungen und Fortbildungen durch\n• Sie beobachten fachliche und wissenschaftliche Entwicklungen, bewerten deren Relevanz und unterstützen deren Umsetzung im Betrieb\n• Bei akuter Infektionsgefahr intervenieren Sie fachlich und konsequent im Rahmen der übertragenen Kompetenzen\n\nAnforderungen:\n• Diplom als Pflegefachfrau / Pflegefachmann HF oder FH\n• Abgeschlossene Weiterbildung als Fachexpertin / Fachexperte für Infektionsprävention im Gesundheitswesen mit eidgenössischem Diplom (HFP)\n• Mehrjährige Berufserfahrung im Akutspital; Erfahrung in Spitalhygiene, Infektionsprävention oder Qualitätsmanagement von Vorteil\n• Ausgeprägte analytische Fähigkeiten und Freude an evidenzbasiertem Arbeiten, Datenauswertungen und der Lektüre englischsprachiger Fachliteratur\n• Sicheres, adressatengerechtes Auftreten in Beratung und Schulung sowie die Fähigkeit, auch in anspruchsvollen Situationen verbindlich zu handeln\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Freude an interprofessioneller und standortübergreifender Zusammenarbeit Unser Angebot\n• Geregelte Arbeitszeiten in einer verantwortungsvollen Fachfunktion\n• Eine autonome Arbeitsweise in einem fachlich anspruchsvollen und sich stetig entwickelnden Umfeld\n• Eine unterstützende, kollegiale Zusammenarbeit im Team der Spitalhygiene sowie mit Infektiologinnen und Infektiologen\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Spitalhygiene\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+        "de": "Eintritt nach Vereinbarung · Bruderholz, Liestal, Spitalhygiene · Stellenreferenz 13093 · Festanstellung\n\nAufgaben:\n• Sie beraten alle hygienerelevanten Bereiche und unterstützen Mitarbeitende und Führungspersonen bei fachlichen Fragestellungen\n• Sie verhüten, erkennen und bekämpfen nosokomiale Infektionen und tragen dazu bei, Erregerübertragungen zu reduzieren\n• Sie führen Hygienevisitationen und Audits durch, beurteilen Ist- und Soll-Zustände und leiten bei Abweichungen geeignete Korrekturmassnahmen ein\n• Sie erheben und analysieren relevante Daten, beispielsweise Infektionsraten, und bereiten die Ergebnisse für Fachgremien und Entscheidungsträger auf\n• Sie erstellen, implementieren und aktualisieren Richtlinien, Konzepte und Programme zur Infektionsprävention und führen entsprechende Schulungen und Fortbildungen durch\n• Sie beobachten fachliche und wissenschaftliche Entwicklungen, bewerten deren Relevanz und unterstützen deren Umsetzung im Betrieb\n• Bei akuter Infektionsgefahr intervenieren Sie fachlich und konsequent im Rahmen der übertragenen Kompetenzen\n\nAnforderungen:\n• Diplom als Pflegefachfrau / Pflegefachmann HF oder FH\n• Abgeschlossene Weiterbildung als Fachexpertin / Fachexperte für Infektionsprävention im Gesundheitswesen mit eidgenössischem Diplom (HFP)\n• Mehrjährige Berufserfahrung im Akutspital; Erfahrung in Spitalhygiene, Infektionsprävention oder Qualitätsmanagement von Vorteil\n• Ausgeprägte analytische Fähigkeiten und Freude an evidenzbasiertem Arbeiten, Datenauswertungen und der Lektüre englischsprachiger Fachliteratur\n• Sicheres, adressatengerechtes Auftreten in Beratung und Schulung sowie die Fähigkeit, auch in anspruchsvollen Situationen verbindlich zu handeln\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Freude an interprofessioneller und standortübergreifender Zusammenarbeit Unser Angebot\n• Geregelte Arbeitszeiten in einer verantwortungsvollen Fachfunktion\n• Eine autonome Arbeitsweise in einem fachlich anspruchsvollen und sich stetig entwickelnden Umfeld\n• Eine unterstützende, kollegiale Zusammenarbeit im Team der Spitalhygiene sowie mit Infektiologinnen und Infektiologen\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Spitalhygiene\n\nBeschäftigungsgrad: 40-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
         "fr": "Entrée par 1. Novembre 2026 ou sur rendez-vous · Bruderholz, Liestal, Hygiène hospitalière · Référence de l'emploi 13093 · Emploi permanent\n\nTâches :\n• Ils conseillent tous les domaines liés à l'hygiène et soutiennent les employés et les gestionnaires dans les questions techniques.\n• Ils préviennent, détectent et combattent les infections nosocomiales et aident à réduire la transmission des agents pathogènes\n• Ils effectuent des visites et des audits d'hygiène, évaluent les États réels et cibles et prennent les mesures correctives appropriées en cas d'écarts\n• Ils recueillent et analysent les données pertinentes, telles que les taux d ' infection, et préparent les résultats à l ' intention des organes d ' experts et des décideurs.\n• Ils créent, mettent en œuvre et mettent à jour les politiques, les concepts et les programmes de prévention des infections et dispensent une formation appropriée\n• Ils observent les développements techniques et scientifiques, évaluent leur pertinence et soutiennent leur mise en œuvre dans l'entreprise\n• En cas de risque aigu d'infection, vous intervenez professionnellement et systématiquement dans le cadre des compétences transférées\n\nExigences\n• Diplôme de spécialiste en soins infirmiers HF ou FH\n• Formation continue en tant que spécialiste / spécialiste de la prévention des infections dans le secteur de la santé avec diplôme fédéral (HFP)\n• Plusieurs années d'expérience professionnelle dans l'hôpital aigu; Expérience en hygiène hospitalière, prévention des infections ou gestion de la qualité bénéfique\n• Fortes compétences analytiques et la jouissance de travaux fondés sur des données probantes, l'évaluation des données et la lecture de littérature spécialisée de langue anglaise\n• L'apparence sûre et conviviale dans les conseils et la formation ainsi que la capacité d'agir de manière contraignante même dans des situations exigeantes\n• Méthode de travail indépendante, structurée et orientée vers la solution ainsi que la jouissance de la coopération interprofessionnelle et interlocalisée Notre offre\n• Heures de travail réglementées dans une fonction spécialisée responsable\n• Une méthode de travail autonome dans un environnement techniquement exigeant et en constante évolution\n• Coopération solidaire au sein de l'équipe d'hygiène hospitalière et avec les infectiologistes\n\nAvantages:\nÊtre en forme & rester en forme: des offres attrayantes autour du sport, de la relaxation et de la nutrition\n\nDomaine: hygiène hospitalière\n\nNiveau d'emploi: 50%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
       },
       "needsRetranslation": false,
@@ -3270,7 +3456,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachexpertin-fachexperte-fuer-infektionspraevention-a/82ba940e-b5b5-4f9b-898c-cddeda4f231b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:43.524Z",
+      "crawledAt": "2026-12-04T21:54:31.676Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3313,7 +3499,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:43.524Z",
+      "validThrough": "2027-01-03T21:54:31.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3347,7 +3533,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/diaetkoechin-diaetkoch-fa-in-ausbildung-2027-a/2db15d1e-57a8-4881-9d8d-5101f5a0e0e4",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:42.999Z",
+      "crawledAt": "2026-12-04T21:54:31.183Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3409,7 +3595,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:42.999Z",
+      "validThrough": "2027-01-03T21:54:31.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3443,7 +3629,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/koechin-koch-efz-in-ausbildung-2027-a/2ae22c5e-abfe-4960-bc55-ef43bf74f941",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:42.488Z",
+      "crawledAt": "2026-12-04T21:54:30.705Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3486,7 +3672,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:42.488Z",
+      "validThrough": "2027-01-03T21:54:30.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3520,7 +3706,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-efz-in-ausbildung-2027-a/d0da3607-cf37-4697-a79c-181a963d458b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:41.954Z",
+      "crawledAt": "2026-12-04T21:54:30.221Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3569,7 +3755,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:41.954Z",
+      "validThrough": "2027-01-03T21:54:30.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3603,7 +3789,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachfrau-fachmann-hotellerie-hauswirtschaft-efz-in-ausbildung-2027-a/27d3f083-53cd-413b-b0ca-93178c092369",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:41.452Z",
+      "crawledAt": "2026-12-04T21:54:29.710Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3646,7 +3832,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:41.452Z",
+      "validThrough": "2027-01-03T21:54:29.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3680,7 +3866,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachfrau-fachmann-betriebsunterhalt-efz-in-ausbildung-2027-a/1c0eeced-fd79-4b53-9fca-8734c2a2b74f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:40.926Z",
+      "crawledAt": "2026-12-04T21:54:29.231Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3762,7 +3948,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:40.926Z",
+      "validThrough": "2027-01-03T21:54:29.231Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3797,7 +3983,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/ags-eba-in-ausbildung-2027-a/8ecc2e38-ea70-4b44-92ad-4eaae5662dbb",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:40.421Z",
+      "crawledAt": "2026-12-04T21:54:28.744Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3846,7 +4032,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:40.421Z",
+      "validThrough": "2027-01-03T21:54:28.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3881,7 +4067,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stv-stationsleiter-zentrum-gefaess-thorax-und-hno-a/58af7b94-3ee0-417f-92ee-6620f2fe15ce",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:39.865Z",
+      "crawledAt": "2026-12-04T21:54:28.247Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3935,7 +4121,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:39.865Z",
+      "validThrough": "2027-01-03T21:54:28.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3970,7 +4156,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachspezialistin-fachspezialist-fakturierung-a/591ca679-0ca6-44eb-a0bd-4e87ae272324",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:39.365Z",
+      "crawledAt": "2026-12-04T21:54:27.761Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4019,7 +4205,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:42:39.365Z",
+      "validThrough": "2027-02-19T21:54:27.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4054,7 +4240,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-oder-fage-an-der-notfallporte-a/8b253533-ba4e-49f9-a02b-767440b84c31",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:38.854Z",
+      "crawledAt": "2026-12-04T21:54:27.278Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4097,7 +4283,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:38.854Z",
+      "validThrough": "2027-01-03T21:54:27.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4132,7 +4318,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-leiterin-leiter-ergotherapie-physiotherapie-altersmedizin-rehabilitation-a/bf5ccf78-2d40-43c2-997b-f17e25dada80",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:38.348Z",
+      "crawledAt": "2026-12-04T21:54:26.797Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4183,7 +4369,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:38.348Z",
+      "validThrough": "2027-01-03T21:54:26.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4218,7 +4404,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/leiterin-leiter-angiologie-a/7c0b2735-84ac-4c26-b4ab-08474fe1d5b7",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:37.834Z",
+      "crawledAt": "2026-12-04T21:54:26.315Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4267,7 +4453,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:37.834Z",
+      "validThrough": "2027-01-03T21:54:26.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4302,7 +4488,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/op-lagerungspflegerin-op-lagerungspfleger/d2d478d0-76b2-43bb-94cf-85f3588f9cb6",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:37.330Z",
+      "crawledAt": "2026-12-04T21:54:25.823Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4351,7 +4537,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:37.330Z",
+      "validThrough": "2027-01-03T21:54:25.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4386,7 +4572,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-walk-in-permanence-a/5df8da51-893d-4505-9ac1-cddf589befeb",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:36.818Z",
+      "crawledAt": "2026-12-04T21:54:25.327Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4432,14 +4618,14 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:36.818Z",
+      "validThrough": "2027-01-03T21:54:25.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ksbl-cd14c6154336",
       "slug": "infermiera-a-kantonsspital-baselland-ksbl-liestal-a67061767f",
       "slugByLocale": {
-        "it": "infermiera-a-kantonsspital-baselland-ksbl-liestal",
+        "it": "infermiera-a-kantonsspital-baselland-ksbl-liestal-a67061767f",
         "en": "dipl-nurse-a-kantonsspital-baselland-ksbl-liestal",
         "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "fr": "infirmiere-diplomee-a-kantonsspital-baselland-ksbl-liestal"
@@ -4466,7 +4652,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/28dc23e7-e705-4a3e-aea9-882468bde609",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:36.248Z",
+      "crawledAt": "2026-12-04T21:54:24.849Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4488,13 +4674,17 @@
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-tiu1kw",
-        "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-c49e1ca61f"
+        "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-c49e1ca61f",
+        "infermiera-a-kantonsspital-baselland-ksbl-liestal-a67061767f",
+        "infermiera-a-kantonsspital-baselland-ksbl-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-tiu1kw",
-          "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-c49e1ca61f"
+          "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-c49e1ca61f",
+          "infermiera-a-kantonsspital-baselland-ksbl-liestal-a67061767f",
+          "infermiera-a-kantonsspital-baselland-ksbl-liestal"
         ],
         "en": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-tiu1kw"
@@ -4522,7 +4712,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:36.248Z",
+      "validThrough": "2027-01-03T21:54:24.849Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4557,7 +4747,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-frauenklinik-a/c930825b-fc1f-4cd7-b0e9-ee6c284af8ca",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:35.745Z",
+      "crawledAt": "2026-12-04T21:54:24.367Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4611,7 +4801,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:35.745Z",
+      "validThrough": "2027-01-03T21:54:24.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4646,7 +4836,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/leitende-aerztin-leitender-arzt-gefaesschirurgie-a/ba1b0f8c-a6be-43db-ba64-c2241ff2699d",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:35.243Z",
+      "crawledAt": "2026-12-04T21:54:23.884Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4695,7 +4885,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:35.243Z",
+      "validThrough": "2027-01-03T21:54:23.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4730,7 +4920,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-palliative-care-a/c25168df-f4bf-42c3-b166-058f95ddc722",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:34.739Z",
+      "crawledAt": "2026-12-04T21:54:23.405Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4779,7 +4969,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:34.739Z",
+      "validThrough": "2027-01-03T21:54:23.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4814,7 +5004,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-a/9b35358c-2a23-4b2f-bb40-b84ec4ef8648",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:34.234Z",
+      "crawledAt": "2026-12-04T21:54:22.926Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4874,7 +5064,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:34.234Z",
+      "validThrough": "2027-01-03T21:54:22.926Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4909,7 +5099,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-herz-gefaess-thorax-und-hno-a/3294ead5-a210-431d-8596-80d9d22a3f57",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:33.721Z",
+      "crawledAt": "2026-12-04T21:54:22.442Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4958,7 +5148,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:33.721Z",
+      "validThrough": "2027-01-03T21:54:22.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4993,7 +5183,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-privatstation-a/b7c0faf5-1b39-4d01-86a1-68cb231c1799",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:33.216Z",
+      "crawledAt": "2026-12-04T21:54:21.926Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5052,7 +5242,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:33.216Z",
+      "validThrough": "2027-01-03T21:54:21.926Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5087,7 +5277,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/disponentin-disponent-therapien-a/f8ffc9fa-f322-411e-9b08-ba523d02c995",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:32.688Z",
+      "crawledAt": "2026-12-04T21:54:21.440Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5148,7 +5338,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:42:32.688Z",
+      "validThrough": "2027-01-25T21:54:21.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5163,11 +5353,11 @@
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
       "companyDomain": "ksbl.ch",
-      "title": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
+      "title": "Dipl. Pflegefachfrau/Pflegefachmann Zentrum Bauch und Zentrum Onkologie (a)",
       "titleByLocale": {
         "it": "Infermiera diplomata/infermiere diplomato (a)",
         "en": "Qualified nurse (a)",
-        "de": "Dipl. Pflegefachfrau/Pflegefachmann (a)",
+        "de": "Dipl. Pflegefachfrau/Pflegefachmann Zentrum Bauch und Zentrum Onkologie (a)",
         "fr": "Infirmière diplômée / infirmier diplômé (a)"
       },
       "description": "Eintritt nach Vereinbarung · Liestal, Pflege · Stellenreferenz 13242 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit rund 27 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen an Mitarbeitende der Pflege\n• Arbeiten nach den Prinzipien von LeanHospital in einemhomogenen Team von rund 30 Mitarbeitenden\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: Hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einemabwechslungsreichen und lebhaften Spitalalltag\nUnsere Werte: versiert – herzlich – anpackend – verlässlich. Deine auch? Dann passt Du hervorragend zu uns!\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Pflege\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
@@ -5177,12 +5367,13 @@
         "de": "Eintritt nach Vereinbarung · Liestal, Pflege · Stellenreferenz 13242 · Festanstellung\n\nAufgaben:\n• Pflegen von Patient/innen im Zonenmodell auf der Station mit rund 27 Betten\n• Führen einer Zone mit der zugeteilten Patientengruppe\n• Adäquate Delegation von pflegerischen Handlungen an Mitarbeitende der Pflege\n• Arbeiten nach den Prinzipien von LeanHospital in einemhomogenen Team von rund 30 Mitarbeitenden\n\nAnforderungen:\n• Basis: Diplom als Pflegefachfrau/-mann (HF, FH oder äquivalent)\n• Gerne: Erfahrung in einem Akutbetrieb\n• Sehr gerne: Hohe Patientenorientierung und ausgeprägtes Organisationsvermögen\n• Und auch: Tolle Teamplayer-Qualitäten\n• Unbedingt: Freude an einemabwechslungsreichen und lebhaften Spitalalltag\nUnsere Werte: versiert – herzlich – anpackend – verlässlich. Deine auch? Dann passt Du hervorragend zu uns!\n\nBenefits:\nRundum versorgt: vergünstigte Kita vor Ort, volle Erziehungszulagen, bezahlte Kurzabsenzen bei Notfall-Betreuung\n\nBereich: Pflege\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
         "fr": "Entrée par nomination · Liestal, soins · Référence de l'emploi 13242 · Emploi permanent\n\nTâches :\n• Prendre soin des patients dans le modèle de zone sur le quartier avec environ 27 lits\n• Diriger une zone avec le groupe de patients assigné\n• Délégation adéquate des activités de soins infirmiers au personnel infirmier\n• Travailler selon les principes de LeanHospital dans une équipe homogène d'environ 30 employés\n\nExigences\n• Base : Diplôme d'infirmière (HF, FH ou équivalent)\n• L'expérience d'une opération aiguë\n• Très heureux : grande orientation des patients et forte capacité organisationnelle\n• Et aussi: Grandes qualités de joueur d'équipe\n• Absolument: Joy d'un hôpital varié et animé vie quotidienne\nNos valeurs : expérimentées – sincères – s'attaquent – fiables. La tienne aussi ? Alors, tu es un bon homme pour nous !\n\nAvantages:\nSoins de longue durée : soins de jour réduits sur place, allocations parentales complètes, absences courtes payées en cas de soins d'urgence\n\nDomaine: Soins\n\nNiveau d'emploi: 80-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
       },
+      "needsRetranslation": true,
       "location": "Liestal",
       "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/ffb3fac4-59b0-44b7-b09d-2943ce038bfb",
+      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-zentrum-bauch-und-zentrum-onkologie-a/ffb3fac4-59b0-44b7-b09d-2943ce038bfb",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:32.184Z",
+      "crawledAt": "2026-12-04T21:54:20.960Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5198,15 +5389,17 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/ffb3fac4-59b0-44b7-b09d-2943ce038bfb",
+      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-zentrum-bauch-und-zentrum-onkologie-a/ffb3fac4-59b0-44b7-b09d-2943ce038bfb",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-zentrum-bauch-und-zentrum-onkologie-a-ksbl-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
+          "dipl-pflegefachfrau-pflegefachmann-zentrum-bauch-und-zentrum-onkologie-a-ksbl-liestal"
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
@@ -5228,7 +5421,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:32.184Z",
+      "validThrough": "2027-01-03T21:54:20.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5263,7 +5456,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-a/7c80e992-1187-45e7-9ebe-573cc96b2077",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:31.662Z",
+      "crawledAt": "2026-12-04T21:54:20.482Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5309,7 +5502,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:31.662Z",
+      "validThrough": "2027-01-03T21:54:20.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5344,7 +5537,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-innere-medizin-a/798b7f93-2b5b-42d2-ad60-b6682e5f52f8",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:31.136Z",
+      "crawledAt": "2026-12-04T21:54:20.003Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5393,7 +5586,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-13T09:42:31.136Z",
+      "validThrough": "2027-01-12T21:54:20.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5428,7 +5621,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/berufsbildnerin-berufsbildner-expertin-experte-ips-a/60bfaf07-5417-498f-87f9-db45efd85467",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:30.633Z",
+      "crawledAt": "2026-12-04T21:54:19.522Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5477,7 +5670,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T09:42:30.633Z",
+      "validThrough": "2027-01-17T21:54:19.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5512,7 +5705,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/pflegeexpertin-pflegeexperte-als-advanced-practice-nurse-apn-altersmedizin-a/3819f1fa-dcf7-43f3-8820-c48ac7335a57",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:30.127Z",
+      "crawledAt": "2026-12-04T21:54:19.035Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5568,7 +5761,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:42:30.127Z",
+      "validThrough": "2027-01-19T21:54:19.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5603,7 +5796,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachverantwortliche-fachverantwortlicher-pflege-altersmedizin-a/4432c5f8-3852-4871-8912-4e26603e5943",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:29.611Z",
+      "crawledAt": "2026-12-04T21:54:18.557Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5652,7 +5845,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:42:29.611Z",
+      "validThrough": "2027-01-19T21:54:18.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5687,7 +5880,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-radiologiefachfrau-radiologiefachmann-hf-a/709662fb-872b-493c-afce-180eb33942cc",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:29.111Z",
+      "crawledAt": "2026-12-04T21:54:18.077Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5752,7 +5945,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:42:29.111Z",
+      "validThrough": "2027-01-25T21:54:18.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5786,7 +5979,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-radiologiefachfrau-radiologiefachmann-hf-a/ad085868-19a5-42f3-bd35-4e9a1733528f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:28.525Z",
+      "crawledAt": "2026-12-04T21:54:17.601Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5837,7 +6030,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:42:28.525Z",
+      "validThrough": "2027-01-25T21:54:17.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5872,7 +6065,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/applikationsmanagerin-applikationsmanager-medizinische-applikationen-a/4fb0c51a-a989-4189-a38c-a9e2ad5eda1b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:27.988Z",
+      "crawledAt": "2026-12-04T21:54:17.122Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5921,7 +6114,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:42:27.988Z",
+      "validThrough": "2027-01-24T21:54:17.122Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5955,7 +6148,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/a5519236-276e-4df1-bc6a-2f0e429f9ad2",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:27.452Z",
+      "crawledAt": "2026-12-04T21:54:16.638Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6001,7 +6194,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:27.452Z",
+      "validThrough": "2027-01-03T21:54:16.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6035,7 +6228,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stationsassistentin-stationsassistent-a/27fb5442-62f8-42e8-a116-4c301859db3a",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:26.935Z",
+      "crawledAt": "2026-12-04T21:54:16.150Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6084,7 +6277,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:42:26.935Z",
+      "validThrough": "2027-01-25T21:54:16.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6119,7 +6312,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachspezialistin-fachspezialist-zeitwirtschaft-a/e63cb112-d53f-45c7-b69b-65bb3867a44b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:26.431Z",
+      "crawledAt": "2026-12-04T21:54:15.636Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6168,7 +6361,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:42:26.431Z",
+      "validThrough": "2027-01-25T21:54:15.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6203,7 +6396,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-altersmedizin-rehabilitation-a/5761ecd0-7ca5-40f8-be79-fd14d3c9f605",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:25.903Z",
+      "crawledAt": "2026-12-04T21:54:15.161Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6254,7 +6447,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:42:25.903Z",
+      "validThrough": "2027-01-25T21:54:15.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6289,7 +6482,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/ernaehrungsberaterin-ernaehrungsberater-hf-fh-a/88874bf0-2454-415b-9d02-ccb0d277e59d",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:25.394Z",
+      "crawledAt": "2026-12-04T21:54:14.662Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6337,7 +6530,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:42:25.394Z",
+      "validThrough": "2027-03-04T21:54:14.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6372,7 +6565,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/physician-associate-zentrum-bauch-viszeralchirurgie-a/882de0e5-8da9-4c07-a298-587a2677acd4",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:24.852Z",
+      "crawledAt": "2026-12-04T21:54:14.175Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6421,7 +6614,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:42:24.852Z",
+      "validThrough": "2027-01-26T21:54:14.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6455,7 +6648,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-physiotherapeutin-physiotherapeut-a/9ff24d45-4ef0-406e-a588-d7cbb1633a9a",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:24.337Z",
+      "crawledAt": "2026-12-04T21:54:13.698Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6537,7 +6730,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:42:24.337Z",
+      "validThrough": "2027-01-26T21:54:13.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6572,7 +6765,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mitarbeiterin-mitarbeiter-restauration-fuer-wochenendeinsaetze-a/5232ae25-7f3d-467e-a96d-6c3bb28f5c14",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:23.826Z",
+      "crawledAt": "2026-12-04T21:54:13.202Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6623,14 +6816,14 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:42:23.826Z",
+      "validThrough": "2027-01-27T21:54:13.202Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ksbl-127db1e173d8",
-      "slug": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal",
+      "slug": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-9a8fab5e58",
       "slugByLocale": {
-        "it": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal",
+        "it": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-9a8fab5e58",
         "en": "senior-physician-general-internal-medicine-a-kantonsspital-baselland-ksbl-liestal",
         "de": "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
         "fr": "medecin-principal-medecine-generale-interne-a-kantonsspital-baselland-ksbl-liestal"
@@ -6658,7 +6851,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-allgemeine-innere-medizin-a/3c010ec7-d8a2-403e-8365-bd3d2a0ae462",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:23.320Z",
+      "crawledAt": "2026-12-04T21:54:12.721Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6679,20 +6872,22 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
-        "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal-tvpr5p"
+        "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal-tvpr5p",
+        "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
+          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
+          "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal"
         ],
         "en": [
           "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
         ],
-        "fr": [
-          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
-        ],
         "de": [
           "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal-tvpr5p"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
         ]
       },
       "firstSeenAt": "2026-10-30T21:49:22.060Z",
@@ -6711,7 +6906,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T09:42:23.320Z",
+      "validThrough": "2027-01-28T21:54:12.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6745,7 +6940,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/praktikantin-praktikant-operationstechnik-a/2e83ac99-e9aa-4355-89b6-9eafcf44e9db",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:22.816Z",
+      "crawledAt": "2026-12-04T21:54:12.239Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6794,7 +6989,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:42:22.816Z",
+      "validThrough": "2027-02-01T21:54:12.239Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6829,7 +7024,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-hebamme-gebaerabteilung-a/f23c45f0-5461-4d4c-9833-71208117a718",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:22.311Z",
+      "crawledAt": "2026-12-04T21:54:11.758Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6878,7 +7073,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:42:22.311Z",
+      "validThrough": "2027-02-03T21:54:11.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6912,7 +7107,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/physician-associate-zentrum-herz-gefaess-thorax-a/7b0839e5-bcb0-4d7b-a2c1-a32b6a7411b3",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:21.804Z",
+      "crawledAt": "2026-12-04T21:54:11.281Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6961,7 +7156,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:42:21.804Z",
+      "validThrough": "2027-02-03T21:54:11.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6996,7 +7191,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/wms-praktikum-2027-a/396caaba-31c1-40d1-aad4-217a70761730",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:21.296Z",
+      "crawledAt": "2026-12-04T21:54:10.781Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7045,7 +7240,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:42:21.296Z",
+      "validThrough": "2027-02-03T21:54:10.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7079,7 +7274,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-ambulatorium-onkologie-haematologie-a/4a7b45ef-29b1-4336-afa6-d8cd58097030",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:20.795Z",
+      "crawledAt": "2026-12-04T21:54:10.289Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7127,7 +7322,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:42:20.795Z",
+      "validThrough": "2027-02-03T21:54:10.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7162,7 +7357,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/patientenmanagerin-patientenmanager-a/08840b4d-0f33-43b1-9b13-ab45e30caf4a",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:20.273Z",
+      "crawledAt": "2026-12-04T21:54:09.807Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7211,7 +7406,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:42:20.273Z",
+      "validThrough": "2027-02-08T21:54:09.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7246,7 +7441,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-hf-ambulant-a/b81b556e-44ad-4c81-a369-87b16f1182cc",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:19.742Z",
+      "crawledAt": "2026-12-04T21:54:09.324Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7297,7 +7492,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:19.742Z",
+      "validThrough": "2027-01-03T21:54:09.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7332,7 +7527,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/leiterin-leiter-zentrales-patientenmanagement-a/7320dc23-b6e2-479d-a177-c96e2b95cb57",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:19.236Z",
+      "crawledAt": "2026-12-04T21:54:08.844Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7383,7 +7578,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:42:19.236Z",
+      "validThrough": "2027-02-08T21:54:08.844Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7418,7 +7613,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-mit-zusatzfunktion-berufsbildnerin-berufsbildner-a/5c7c1e0e-4041-41f1-90cf-7012e7a43cb6",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:18.609Z",
+      "crawledAt": "2026-12-04T21:54:08.226Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7463,7 +7658,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:42:18.609Z",
+      "validThrough": "2027-02-09T21:54:08.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7497,7 +7692,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-privatstation-a/2b3711fc-6092-4ec2-a644-d9cb3b7363ef",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:18.056Z",
+      "crawledAt": "2026-12-04T21:54:07.735Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7546,7 +7741,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:18.056Z",
+      "validThrough": "2027-01-03T21:54:07.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7581,7 +7776,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-privatstation-a/2d9ef116-d54d-471e-9444-b8c961f530a2",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:17.520Z",
+      "crawledAt": "2026-12-04T21:54:07.249Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7635,7 +7830,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:42:17.520Z",
+      "validThrough": "2027-02-11T21:54:07.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7670,7 +7865,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/leiterin-leiter-facility-management-a/0e068cf5-922f-4285-a101-a876d238b0bf",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:17.016Z",
+      "crawledAt": "2026-12-04T21:54:06.770Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7721,7 +7916,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:42:17.016Z",
+      "validThrough": "2027-02-15T21:54:06.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7756,7 +7951,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-notfall-a/11bfe819-bf58-459c-aa07-e711681ace4e",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:16.476Z",
+      "crawledAt": "2026-12-04T21:54:06.284Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7805,7 +8000,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:42:16.476Z",
+      "validThrough": "2027-02-15T21:54:06.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7840,7 +8035,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/gaertnerin-gaertner-mitarbeiterin-mitarbeiter-arealdienst-a/a625de60-9fd2-4e61-a450-e9ad7254e9bf",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:15.965Z",
+      "crawledAt": "2026-12-04T21:54:05.785Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7898,7 +8093,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:42:15.965Z",
+      "validThrough": "2027-02-16T21:54:05.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7933,7 +8128,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-zentrum-bauch-und-onkologie-haematologie-a/7d1e4144-7307-4bb5-b88e-2955fd5a35b8",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:15.434Z",
+      "crawledAt": "2026-12-04T21:54:05.306Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7984,7 +8179,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:42:15.434Z",
+      "validThrough": "2027-02-16T21:54:05.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8019,7 +8214,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-zentrum-bauch-und-onkologie-haematologie-a/db4ecbc5-9236-4080-9584-e9bc9e4a8fd9",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:14.928Z",
+      "crawledAt": "2026-12-04T21:54:04.824Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8070,7 +8265,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:42:14.928Z",
+      "validThrough": "2027-02-16T21:54:04.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8104,7 +8299,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-akutgeriatrie-a/48d3bb7c-819a-418e-b403-ff1128302cae",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:14.422Z",
+      "crawledAt": "2026-12-04T21:54:04.299Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8207,8 +8402,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fage-akutgeriatrie-a-ksbl-liestal",
-          "praktikum-pflege-a-ksbl-liestal-569d63b8",
           "stage-dans-les-soins-a-kantonsspital-baselland-ksbl-liestal-b96b0589",
           "praktica-assistenza-a-kantonsspital-baselland-ksbl-liestal-24179958",
           "praktikum-assistenza-a-kantonsspital-baselland-ksbl-liestal-d4f0ddba",
@@ -8226,7 +8419,9 @@
           "healthcare-internship-a-kantonsspital-baselland-ksbl-liestal",
           "praktikum-pflege-a-ksbl-liestal",
           "stage-dans-les-soins-a-kantonsspital-baselland-ksbl-liestal",
-          "praktica-assistenza-a-kantonsspital-baselland-ksbl-liestal"
+          "praktica-assistenza-a-kantonsspital-baselland-ksbl-liestal",
+          "fage-akutgeriatrie-a-ksbl-liestal",
+          "praktikum-pflege-a-ksbl-liestal-569d63b8"
         ],
         "en": [
           "fage-acute-care-a-kantonsspital-baselland-ksbl-liestal",
@@ -8253,7 +8448,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:14.422Z",
+      "validThrough": "2027-01-03T21:54:04.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8288,7 +8483,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/17424e6d-840b-44d0-ac3d-45db11ec19d2",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:13.917Z",
+      "crawledAt": "2026-12-04T21:54:03.809Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8323,7 +8518,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:13.917Z",
+      "validThrough": "2027-01-03T21:54:03.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8357,7 +8552,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stationsassistentin-stationsassistent-a/02af5b53-e72d-4549-a5d2-edda3e365706",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:13.413Z",
+      "crawledAt": "2026-12-04T21:54:03.328Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8408,7 +8603,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:42:13.413Z",
+      "validThrough": "2027-01-25T21:54:03.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8443,7 +8638,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/teamleiterin-teamleiter-sekretariat-universitaeres-zentrum-bewegungsapparat-a/967cf5c8-8310-4b01-9162-4b6b34516e32",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:12.902Z",
+      "crawledAt": "2026-12-04T21:54:02.839Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8492,7 +8687,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:42:12.902Z",
+      "validThrough": "2027-02-19T21:54:02.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8527,7 +8722,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/9fa75a64-7119-4af9-b1c1-d7d2221330ea",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:12.275Z",
+      "crawledAt": "2026-12-04T21:54:02.240Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8570,7 +8765,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:12.275Z",
+      "validThrough": "2027-01-03T21:54:02.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8605,7 +8800,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-endokrinologie-und-diabetologie-a/6e23bbfc-0827-48f8-85a1-75ec41bf6283",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:11.632Z",
+      "crawledAt": "2026-12-04T21:54:01.631Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8661,7 +8856,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:42:11.632Z",
+      "validThrough": "2027-02-19T21:54:01.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8696,7 +8891,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/op-lagerungspflegerin-lagerungspfleger-a/e81a831f-8b30-42ab-b8bf-1123b499b605",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:10.996Z",
+      "crawledAt": "2026-12-04T21:54:01.034Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8745,7 +8940,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:42:10.996Z",
+      "validThrough": "2027-02-21T21:54:01.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8779,7 +8974,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-oder-fage-aufwachraum-med-diagnostik-a/662a3401-4e1a-4b18-8a06-541721268916",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:10.355Z",
+      "crawledAt": "2026-12-04T21:54:00.434Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8828,7 +9023,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:42:10.355Z",
+      "validThrough": "2027-02-24T21:54:00.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8863,7 +9058,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-endoskopie-a/24c74b68-1db4-4f2e-9b41-a5ee93511484",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:09.720Z",
+      "crawledAt": "2026-12-04T21:53:59.836Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8906,7 +9101,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:42:09.720Z",
+      "validThrough": "2027-01-03T21:53:59.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8941,7 +9136,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachverantwortliche-fachverantwortlicher-zentrum-bauch-onkologie-a/6a02bb8f-d7cc-4bfb-838b-50bbebdba602",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:09.079Z",
+      "crawledAt": "2026-12-04T21:53:59.240Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8990,7 +9185,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:42:09.079Z",
+      "validThrough": "2027-02-24T21:53:59.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9025,7 +9220,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-rettungssanitaeterin-rettungssanitaeter-hf-in-ausbildung-a/42d5289f-d995-4f3c-acb1-7036f5d2a8d1",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:08.447Z",
+      "crawledAt": "2026-12-04T21:53:58.633Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -9074,7 +9269,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:42:08.447Z",
+      "validThrough": "2027-03-02T21:53:58.633Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9108,7 +9303,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/kliniksekretaerin-kliniksekretaer-chirurgie-a/c5e7214b-0ad6-4ac1-9022-2ef8b661fad8",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:07.813Z",
+      "crawledAt": "2026-12-04T21:53:58.035Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -9157,7 +9352,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:42:07.813Z",
+      "validThrough": "2027-03-02T21:53:58.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9192,7 +9387,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-imc-mit-zusatzfunktion-berufsbildnerin-berufsbildner-a/fdfb4cbf-05fe-4195-a492-706c7b0800b9",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:07.179Z",
+      "crawledAt": "2026-12-04T21:53:57.430Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -9241,7 +9436,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:42:07.179Z",
+      "validThrough": "2027-03-03T21:53:57.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9276,7 +9471,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/sekretaerin-sekretaer-therapien-a/0c5a25d7-2060-4dea-a979-3ee8390e0a24",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:06.552Z",
+      "crawledAt": "2026-12-04T21:53:56.834Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -9295,7 +9490,9 @@
       "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/sekretaerin-sekretaer-therapien-a/0c5a25d7-2060-4dea-a979-3ee8390e0a24",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-03T21:31:13.651Z",
+      "previousSlugs": [
+        "sekretarin-sekretar-therapien-a-ksbl-liestal"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sekretarin-sekretar-therapien-a-ksbl-liestal"
@@ -9307,9 +9504,7 @@
           "sekretarin-sekretar-therapien-a-ksbl-liestal"
         ]
       },
-      "previousSlugs": [
-        "sekretarin-sekretar-therapien-a-ksbl-liestal"
-      ],
+      "firstSeenAt": "2026-12-03T21:31:13.651Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -9325,41 +9520,42 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:42:06.552Z",
+      "validThrough": "2027-03-03T21:53:56.834Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ksbl-aab7fc151460",
-      "slug": "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
+      "slug": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-cd8aa86845",
       "slugByLocale": {
+        "it": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-cd8aa86845",
+        "en": "senior-physician-general-internal-medicine-a-kantonsspital-baselland-ksbl-liestal",
         "de": "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
-        "it": "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
-        "en": "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
-        "fr": "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
+        "fr": "medecin-principal-medecine-generale-interne-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
       "companyDomain": "ksbl.ch",
       "title": "Oberärztin/Oberarzt Allgemeine Innere Medizin (a)",
       "titleByLocale": {
-        "de": "Oberärztin/Oberarzt Allgemeine Innere Medizin (a)",
         "it": "Medicina interna generale (a)",
         "en": "Senior physician General Internal Medicine (a)",
+        "de": "Oberärztin/Oberarzt Allgemeine Innere Medizin (a)",
         "fr": "Médecin principal Médecine générale interne (a)"
       },
       "description": "Eintritt nach Vereinbarung · Laufen, Gesundheitszentrum Laufen · Stellenreferenz 13549 · Festanstellung\n\nAufgaben:\nDas Gesundheitszentrum Laufen bietet ein modernes und zukunftsorientiertes ambulantes Versorgungsmodell, das Akut- und Notfallmedizin mit kontinuierlicher hausärztlicher Betreuung und den Vorteilen einer spitalnahen medizinischen Infrastruktur verbindet.\nDich erwartet ein vielseitiges und dynamisches Tätigkeitsfeld mit einem breiten medizinischen Patientenspektrum, hoher fachlicher Eigenständigkeit und kurzen interdisziplinären Kommunikationswegen.\n• Eigenverantwortliche Beurteilung und Behandlung akut- und notfallmedizinischer Krankheitsbilder\n• Abwechslungsreiche internistische Tätigkeit mit einem breiten diagnostischen und therapeutischen Spektrum\n• Erweiterte diagnostische Möglichkeiten mit Radiologie direkt vor Ort\n• Enge interdisziplinäre Zusammenarbeit mit den Fachdisziplinen des KSBL\n• Kontinuierliche medizinische Betreuung über die akute Versorgung hinaus\n• Hohe medizinische Eigenständigkeit und Freiraum für individuelle klinische Entscheidungen\n• Möglichkeit, eigene medizinische Schwerpunkte einzubringen und weiterzuentwickeln\n• Aktive Mitgestaltung innovativer ambulanter und sektorenübergreifender Versorgungskonzepte\n• Kollegialer Austausch auf Augenhöhe und Unterstützung durch ein erfahrenes MPA-Team\n\nAnforderungen:\n• Eidgenössischer Facharzttitel Allgemeine Innere Medizin oder gleichwertiger, MEBEKO-anerkannter Facharzttitel\n• Erfahrung und Freude an der Akut- und Notfallmedizin\n• Sicherheit in der Beurteilung und Behandlung eines breiten medizinischen Patientenspektrums\n• Freude an eigenverantwortlicher ärztlicher Tätigkeit und interdisziplinärer Zusammenarbeit\n• Eigeninitiative und Interesse an der Weiterentwicklung moderner medizinischer Versorgungskonzepte\n• Eine offene, empathische Persönlichkeit mit Teamgeist, Freude an der Medizin und einem wertschätzenden, unkomplizierten Miteinander\n• Fliessende Deutschkenntnisse; weitere Sprachkenntnisse sind willkommen\n\nBenefits:\nAuf und davon: mind. 5 Wochen Ferien, Treueferien, 11 bezahlte Feier- und Brückentage\n\nBereich: Gesundheitszentrum Laufen\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
       "descriptionByLocale": {
-        "de": "Eintritt nach Vereinbarung · Laufen, Gesundheitszentrum Laufen · Stellenreferenz 13549 · Festanstellung\n\nAufgaben:\nDas Gesundheitszentrum Laufen bietet ein modernes und zukunftsorientiertes ambulantes Versorgungsmodell, das Akut- und Notfallmedizin mit kontinuierlicher hausärztlicher Betreuung und den Vorteilen einer spitalnahen medizinischen Infrastruktur verbindet.\nDich erwartet ein vielseitiges und dynamisches Tätigkeitsfeld mit einem breiten medizinischen Patientenspektrum, hoher fachlicher Eigenständigkeit und kurzen interdisziplinären Kommunikationswegen.\n• Eigenverantwortliche Beurteilung und Behandlung akut- und notfallmedizinischer Krankheitsbilder\n• Abwechslungsreiche internistische Tätigkeit mit einem breiten diagnostischen und therapeutischen Spektrum\n• Erweiterte diagnostische Möglichkeiten mit Radiologie direkt vor Ort\n• Enge interdisziplinäre Zusammenarbeit mit den Fachdisziplinen des KSBL\n• Kontinuierliche medizinische Betreuung über die akute Versorgung hinaus\n• Hohe medizinische Eigenständigkeit und Freiraum für individuelle klinische Entscheidungen\n• Möglichkeit, eigene medizinische Schwerpunkte einzubringen und weiterzuentwickeln\n• Aktive Mitgestaltung innovativer ambulanter und sektorenübergreifender Versorgungskonzepte\n• Kollegialer Austausch auf Augenhöhe und Unterstützung durch ein erfahrenes MPA-Team\n\nAnforderungen:\n• Eidgenössischer Facharzttitel Allgemeine Innere Medizin oder gleichwertiger, MEBEKO-anerkannter Facharzttitel\n• Erfahrung und Freude an der Akut- und Notfallmedizin\n• Sicherheit in der Beurteilung und Behandlung eines breiten medizinischen Patientenspektrums\n• Freude an eigenverantwortlicher ärztlicher Tätigkeit und interdisziplinärer Zusammenarbeit\n• Eigeninitiative und Interesse an der Weiterentwicklung moderner medizinischer Versorgungskonzepte\n• Eine offene, empathische Persönlichkeit mit Teamgeist, Freude an der Medizin und einem wertschätzenden, unkomplizierten Miteinander\n• Fliessende Deutschkenntnisse; weitere Sprachkenntnisse sind willkommen\n\nBenefits:\nAuf und davon: mind. 5 Wochen Ferien, Treueferien, 11 bezahlte Feier- und Brückentage\n\nBereich: Gesundheitszentrum Laufen\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
         "it": "Entrata per accordo · In esecuzione, Centro sanitario in esecuzione · Riferimento del lavoro 13549 · Occupazione permanente\n\nCompiti:\nIl Laufen Health Center offre un modello di assistenza ambulante moderno e futuro che combina la medicina acuta e di emergenza con la cura continua della famiglia e i vantaggi di un'infrastruttura medica collegata all'ospedale.\nSi può aspettare un campo di attività versatile e dinamico con un ampio spettro di pazienti medici, alta indipendenza professionale e brevi percorsi di comunicazione interdisciplinare.\n• Valutazione auto-responsabile e trattamento delle condizioni mediche acute e di emergenza\n• Attività internistica variata con ampio spettro diagnostico e terapeutico\n• Opzioni diagnostiche avanzate con radiologia direttamente sul sito\n• Una stretta collaborazione interdisciplinare con le discipline KSBL\n• Assistenza medica continua oltre la cura acuta\n• Alta indipendenza medica e libertà per le singole decisioni cliniche\n• Possibilità di introdurre e sviluppare ulteriormente le proprie priorità mediche\n• Partecipazione attiva ai concetti innovativi di cura ambulatoriale e trasversale\n• Scambio collegiale a livello degli occhi e supporto di un team MPA esperto\n\nRequisiti\n• Swiss Specialist Titolo Generale Medicina Interna o equivalente, MEBEKO-approvato Titolo Specialista\n• Esperienza e piacere nella medicina acuta e di emergenza\n• Sicurezza nella valutazione e nel trattamento di un ampio spettro di pazienti medici\n• Sfruttamento del lavoro medico responsabile e cooperazione interdisciplinare\n• Proprio iniziativa e interesse per l'ulteriore sviluppo di moderni concetti di assistenza medica\n• Una personalità aperta, empatica con lo spirito di squadra, la gioia nella medicina e una cooperazione accattivante e semplice\n• conoscenza fluente del tedesco; Ulteriori competenze linguistiche sono i benvenuti\n\nVantaggi:\nSu e fuori: mente. 5 settimane vacanze, vacanze fedeltà, 11 giorni festivi e ponti\n\nArea: Centro sanitario in esecuzione\n\nLivello di occupazione: 80-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 dipendenti in 3 sedi nella regione di Basilea.",
         "en": "Entry by arrangement · Running, Health Center Running · Job reference 13549 · Permanent employment\n\nTasks:\nThe Laufen Health Center offers a modern and future-oriented outpatient care model that combines acute and emergency medicine with continuous family care and the advantages of a hospital-related medical infrastructure.\nYou can expect a versatile and dynamic field of activity with a broad spectrum of medical patients, high professional independence and short interdisciplinary communication paths.\n• Self-responsible assessment and treatment of acute and emergency medical conditions\n• Varied internistic activity with a broad diagnostic and therapeutic spectrum\n• Advanced diagnostic options with radiology directly on site\n• Close interdisciplinary cooperation with KSBL disciplines\n• Continuous medical care beyond acute care\n• High medical independence and freedom for individual clinical decisions\n• Possibility to introduce and further develop your own medical priorities\n• Active participation in innovative outpatient and cross-sectoral care concepts\n• Collegial exchange at eye level and support by an experienced MPA team\n\nRequirements\n• Swiss Specialist Title General Internal Medicine or equivalent, MEBEKO-approved Specialist Title\n• Experience and pleasure in acute and emergency medicine\n• Safety in the assessment and treatment of a broad spectrum of medical patients\n• Enjoyment of self-responsible medical work and interdisciplinary cooperation\n• Own initiative and interest in the further development of modern medical care concepts\n• An open, empathetic personality with team spirit, joy in medicine and an appreciative, uncomplicated cooperation\n• fluent knowledge of German; Further language skills are welcome\n\nBenefits:\nOn and off: mind. 5 weeks holidays, loyalty holidays, 11 paid holidays and bridge days\n\nArea: Health Center Running\n\nLevel of employment: 80-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employees at 3 locations in the Basel region.",
+        "de": "Eintritt nach Vereinbarung · Laufen, Gesundheitszentrum Laufen · Stellenreferenz 13549 · Festanstellung\n\nAufgaben:\nDas Gesundheitszentrum Laufen bietet ein modernes und zukunftsorientiertes ambulantes Versorgungsmodell, das Akut- und Notfallmedizin mit kontinuierlicher hausärztlicher Betreuung und den Vorteilen einer spitalnahen medizinischen Infrastruktur verbindet.\nDich erwartet ein vielseitiges und dynamisches Tätigkeitsfeld mit einem breiten medizinischen Patientenspektrum, hoher fachlicher Eigenständigkeit und kurzen interdisziplinären Kommunikationswegen.\n• Eigenverantwortliche Beurteilung und Behandlung akut- und notfallmedizinischer Krankheitsbilder\n• Abwechslungsreiche internistische Tätigkeit mit einem breiten diagnostischen und therapeutischen Spektrum\n• Erweiterte diagnostische Möglichkeiten mit Radiologie direkt vor Ort\n• Enge interdisziplinäre Zusammenarbeit mit den Fachdisziplinen des KSBL\n• Kontinuierliche medizinische Betreuung über die akute Versorgung hinaus\n• Hohe medizinische Eigenständigkeit und Freiraum für individuelle klinische Entscheidungen\n• Möglichkeit, eigene medizinische Schwerpunkte einzubringen und weiterzuentwickeln\n• Aktive Mitgestaltung innovativer ambulanter und sektorenübergreifender Versorgungskonzepte\n• Kollegialer Austausch auf Augenhöhe und Unterstützung durch ein erfahrenes MPA-Team\n\nAnforderungen:\n• Eidgenössischer Facharzttitel Allgemeine Innere Medizin oder gleichwertiger, MEBEKO-anerkannter Facharzttitel\n• Erfahrung und Freude an der Akut- und Notfallmedizin\n• Sicherheit in der Beurteilung und Behandlung eines breiten medizinischen Patientenspektrums\n• Freude an eigenverantwortlicher ärztlicher Tätigkeit und interdisziplinärer Zusammenarbeit\n• Eigeninitiative und Interesse an der Weiterentwicklung moderner medizinischer Versorgungskonzepte\n• Eine offene, empathische Persönlichkeit mit Teamgeist, Freude an der Medizin und einem wertschätzenden, unkomplizierten Miteinander\n• Fliessende Deutschkenntnisse; weitere Sprachkenntnisse sind willkommen\n\nBenefits:\nAuf und davon: mind. 5 Wochen Ferien, Treueferien, 11 bezahlte Feier- und Brückentage\n\nBereich: Gesundheitszentrum Laufen\n\nBeschäftigungsgrad: 80-100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
         "fr": "Entrée par arrangement · Running, Health Center Running · Référence de l'emploi 13549 · Emploi permanent\n\nTâches :\nLe Laufen Health Center offre un modèle de soins ambulatoires moderne et orienté vers l'avenir qui combine la médecine aiguë et d'urgence avec des soins familiaux continus et les avantages d'une infrastructure médicale liée à l'hôpital.\nVous pouvez vous attendre à un champ d'activité polyvalent et dynamique avec un large éventail de patients médicaux, une grande indépendance professionnelle et de courtes voies de communication interdisciplinaires.\n• Évaluation et traitement des affections aiguës et d'urgence\n• Activité interniste variée avec un large spectre diagnostique et thérapeutique\n• Options de diagnostic avancées avec radiologie directement sur le site\n• Coopération interdisciplinaire étroite avec les disciplines KSBL\n• Soins médicaux continus au-delà des soins actifs\n• Haute indépendance médicale et liberté pour les décisions cliniques individuelles\n• Possibilité d'introduire et de développer vos propres priorités médicales\n• Participation active à des concepts innovants de soins ambulatoires et intersectoriels\n• Échange collégial au niveau des yeux et soutien par une équipe MPA expérimentée\n\nExigences\n• Suisse Spécialiste Titre Médecine interne générale ou équivalent, approuvé par MEBEKO Spécialiste Titre\n• Expérience et plaisir en médecine aiguë et d'urgence\n• Sécurité dans l'évaluation et le traitement d'un large éventail de patients\n• Appréciation du travail médical et de la coopération interdisciplinaire\n• Initiative propre et intérêt pour le développement des concepts modernes de soins médicaux\n• Une personnalité ouverte et empathique avec esprit d'équipe, la joie de la médecine et une coopération reconnaissante et simple\n• Connaissance courante de l'allemand; D'autres compétences linguistiques sont bienvenues\n\nAvantages:\nÇa va, ça va. 5 semaines de vacances, fidélisation, 11 vacances payées et jours de pont\n\nDomaine: Centre de santé\n\nNiveau d'emploi: 80-100 %\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
       },
+      "needsRetranslation": false,
       "location": "Liestal",
       "canton": "BL",
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-allgemeine-innere-medizin-a/50d6ec7d-e2d9-4ed7-abb5-1c6df5f31a17",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:05.922Z",
+      "crawledAt": "2026-12-04T21:53:56.214Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -9376,6 +9572,92 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-allgemeine-innere-medizin-a/50d6ec7d-e2d9-4ed7-abb5-1c6df5f31a17",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-10-30T21:49:22.060Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
+          "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal"
+        ],
+        "en": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
+        "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal"
+      ],
+      "salaryMin": 119000,
+      "salaryMax": 166000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 119000,
+          "maxValue": 166000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Liestal",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T21:53:56.214Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ksbl-6a3fd073cda3",
+      "slug": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal",
+      "slugByLocale": {
+        "de": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal",
+        "it": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal",
+        "en": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal",
+        "fr": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal"
+      },
+      "company": "Kantonsspital Baselland (KSBL)",
+      "companyKey": "ksbl",
+      "companyDomain": "ksbl.ch",
+      "title": "MPA Ambulatorium Onkologie & Hämatologie (a)",
+      "titleByLocale": {
+        "de": "MPA Ambulatorium Onkologie & Hämatologie (a)",
+        "it": "MPA Ambulatorium Onkologie & Hämatologie (a)",
+        "en": "MPA Ambulatorium Onkologie & Hämatologie (a)",
+        "fr": "MPA Ambulatorium Onkologie & Hämatologie (a)"
+      },
+      "description": "Eintritt per 1. März 2027 oder nach Vereinbarung · Bruderholz, Onkologie & Hämatologie · Stellenreferenz 13582 · Festanstellung\n\nAufgaben:\n• Sicherstellung eines speditiven, exakten und patientenorientierten Ablaufs der Sprechstunden\n• Planung und Koordination der Sprechstundentermine sowie Empfang und Betreuung der Patientinnen und Patienten\n• Vorbereitung und Organisation ambulanter Sprechstunden- und Untersuchungstermine\n• Übernahme allgemeiner administrativer Tätigkeiten\n• Telefonische sowie persönliche Patientenberatung\n• Einsatz an definierten Arbeitstagen von Montag bis Freitag\n• Keine Abend- oder Wochenenddienste\n\nAnforderungen:\n• Basis: Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in oder Arztsekretär/in\n• Gerne: proaktive, selbstständige Arbeitsweisemit ausgeprägtem Dienstleistungsverständnis\n• Sehr gerne: hohe Patientenorientierung sowie ein sehr gutes Organisationsvermögen\n• Und auch: ausgeprägte Teamfähigkeit und Freude an der Zusammenarbeit in einemkleinen, gut eingespielten Team mit offener Kommunikationskultur\n• Unbedingt: Begeisterung für einen abwechslungsreichen und lebhaften Ambulatoriumsalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Onkologie & Hämatologie\n\nBeschäftigungsgrad: 50%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+      "descriptionByLocale": {
+        "de": "Eintritt per 1. März 2027 oder nach Vereinbarung · Bruderholz, Onkologie & Hämatologie · Stellenreferenz 13582 · Festanstellung\n\nAufgaben:\n• Sicherstellung eines speditiven, exakten und patientenorientierten Ablaufs der Sprechstunden\n• Planung und Koordination der Sprechstundentermine sowie Empfang und Betreuung der Patientinnen und Patienten\n• Vorbereitung und Organisation ambulanter Sprechstunden- und Untersuchungstermine\n• Übernahme allgemeiner administrativer Tätigkeiten\n• Telefonische sowie persönliche Patientenberatung\n• Einsatz an definierten Arbeitstagen von Montag bis Freitag\n• Keine Abend- oder Wochenenddienste\n\nAnforderungen:\n• Basis: Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in oder Arztsekretär/in\n• Gerne: proaktive, selbstständige Arbeitsweisemit ausgeprägtem Dienstleistungsverständnis\n• Sehr gerne: hohe Patientenorientierung sowie ein sehr gutes Organisationsvermögen\n• Und auch: ausgeprägte Teamfähigkeit und Freude an der Zusammenarbeit in einemkleinen, gut eingespielten Team mit offener Kommunikationskultur\n• Unbedingt: Begeisterung für einen abwechslungsreichen und lebhaften Ambulatoriumsalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Onkologie & Hämatologie\n\nBeschäftigungsgrad: 50%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+        "it": "Eintritt per 1. März 2027 oder nach Vereinbarung · Bruderholz, Onkologie & Hämatologie · Stellenreferenz 13582 · Festanstellung\n\nAufgaben:\n• Sicherstellung eines speditiven, exakten und patientenorientierten Ablaufs der Sprechstunden\n• Planung und Koordination der Sprechstundentermine sowie Empfang und Betreuung der Patientinnen und Patienten\n• Vorbereitung und Organisation ambulanter Sprechstunden- und Untersuchungstermine\n• Übernahme allgemeiner administrativer Tätigkeiten\n• Telefonische sowie persönliche Patientenberatung\n• Einsatz an definierten Arbeitstagen von Montag bis Freitag\n• Keine Abend- oder Wochenenddienste\n\nAnforderungen:\n• Basis: Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in oder Arztsekretär/in\n• Gerne: proaktive, selbstständige Arbeitsweisemit ausgeprägtem Dienstleistungsverständnis\n• Sehr gerne: hohe Patientenorientierung sowie ein sehr gutes Organisationsvermögen\n• Und auch: ausgeprägte Teamfähigkeit und Freude an der Zusammenarbeit in einemkleinen, gut eingespielten Team mit offener Kommunikationskultur\n• Unbedingt: Begeisterung für einen abwechslungsreichen und lebhaften Ambulatoriumsalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Onkologie & Hämatologie\n\nBeschäftigungsgrad: 50%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+        "en": "Eintritt per 1. März 2027 oder nach Vereinbarung · Bruderholz, Onkologie & Hämatologie · Stellenreferenz 13582 · Festanstellung\n\nAufgaben:\n• Sicherstellung eines speditiven, exakten und patientenorientierten Ablaufs der Sprechstunden\n• Planung und Koordination der Sprechstundentermine sowie Empfang und Betreuung der Patientinnen und Patienten\n• Vorbereitung und Organisation ambulanter Sprechstunden- und Untersuchungstermine\n• Übernahme allgemeiner administrativer Tätigkeiten\n• Telefonische sowie persönliche Patientenberatung\n• Einsatz an definierten Arbeitstagen von Montag bis Freitag\n• Keine Abend- oder Wochenenddienste\n\nAnforderungen:\n• Basis: Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in oder Arztsekretär/in\n• Gerne: proaktive, selbstständige Arbeitsweisemit ausgeprägtem Dienstleistungsverständnis\n• Sehr gerne: hohe Patientenorientierung sowie ein sehr gutes Organisationsvermögen\n• Und auch: ausgeprägte Teamfähigkeit und Freude an der Zusammenarbeit in einemkleinen, gut eingespielten Team mit offener Kommunikationskultur\n• Unbedingt: Begeisterung für einen abwechslungsreichen und lebhaften Ambulatoriumsalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Onkologie & Hämatologie\n\nBeschäftigungsgrad: 50%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
+        "fr": "Eintritt per 1. März 2027 oder nach Vereinbarung · Bruderholz, Onkologie & Hämatologie · Stellenreferenz 13582 · Festanstellung\n\nAufgaben:\n• Sicherstellung eines speditiven, exakten und patientenorientierten Ablaufs der Sprechstunden\n• Planung und Koordination der Sprechstundentermine sowie Empfang und Betreuung der Patientinnen und Patienten\n• Vorbereitung und Organisation ambulanter Sprechstunden- und Untersuchungstermine\n• Übernahme allgemeiner administrativer Tätigkeiten\n• Telefonische sowie persönliche Patientenberatung\n• Einsatz an definierten Arbeitstagen von Montag bis Freitag\n• Keine Abend- oder Wochenenddienste\n\nAnforderungen:\n• Basis: Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in oder Arztsekretär/in\n• Gerne: proaktive, selbstständige Arbeitsweisemit ausgeprägtem Dienstleistungsverständnis\n• Sehr gerne: hohe Patientenorientierung sowie ein sehr gutes Organisationsvermögen\n• Und auch: ausgeprägte Teamfähigkeit und Freude an der Zusammenarbeit in einemkleinen, gut eingespielten Team mit offener Kommunikationskultur\n• Unbedingt: Begeisterung für einen abwechslungsreichen und lebhaften Ambulatoriumsalltag\n\nBenefits:\nFit sein & bleiben: Attraktive Angebote rund um Sport, Entspannung & Ernährung\n\nBereich: Onkologie & Hämatologie\n\nBeschäftigungsgrad: 50%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel."
+      },
+      "needsRetranslation": true,
+      "location": "Liestal",
+      "canton": "BL",
+      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-ambulatorium-onkologie-haematologie-a/b7e719b2-d982-47d3-b4f3-d3d164d01264",
+      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T21:53:55.580Z",
+      "addressLocality": "Liestal",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4410",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-ambulatorium-onkologie-haematologie-a/b7e719b2-d982-47d3-b4f3-d3d164d01264",
       "requirements": [],
       "requirementsByLocale": {
         "de": []
@@ -9395,112 +9677,9 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T09:42:05.922Z",
+      "validThrough": "2027-02-03T21:53:55.580Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-30T21:49:22.060Z"
-    },
-    {
-      "id": "ksbl-c7be511e2713",
-      "slug": "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-kantonsspital-baselland-ksbl-liestal",
-      "slugByLocale": {
-        "it": "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-kantonsspital-baselland-ksbl-liestal",
-        "en": "assistant-m-f-geriatric-medicine-rehabilitation-center-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-ksbl-liestal",
-        "fr": "assistant-e-en-medecine-geriatrique-et-en-readaptation-a-kantonsspital-baselland-ksbl-liestal"
-      },
-      "company": "Kantonsspital Baselland (KSBL)",
-      "companyKey": "ksbl",
-      "companyDomain": "ksbl.ch",
-      "title": "Unterassistentin/Unterassistent Zentrum Altersmedizin & Rehabilitation (a)",
-      "titleByLocale": {
-        "it": "Centro di assistenza per la medicina e la riabilitazione della vecchiaia (a)",
-        "en": "Assistant (m/f) Geriatric Medicine & Rehabilitation Center (a)",
-        "de": "Unterassistentin/Unterassistent Zentrum Altersmedizin & Rehabilitation (a)",
-        "fr": "Assistant(e) en médecine gériatrique et en réadaptation (a)"
-      },
-      "description": "Eintritt nach Vereinbarung Dauer: 2 bis 4 Monate · Bruderholz, Liestal, Altersmedizin & Rehabilitation · Stellenreferenz 9210 · Befristet\n\nAufgaben:\n• Umgang mit den Patienten/innen und deren Angehörigen erlernen\n• Eintrittsgespräch und -untersuchung von neuen Patientinnen und Patienten\n• Erheben von Anamnesen, Status und Lokalstatus\n• Untersuchungen durchführen und Abklärungen planen\n• Besprechung von Diagnosen und Therapien\n• Fallvorstellungen an Rapporten und Visiten\n• Teilnahme an internen Weiter-/ und Fortbildungen des Zentrums Altersmedizin & Rehabilitation\n\nAnforderungen:\nFür eine vollständige Bewerbung lassen Sie uns bitte folgende Unterlagen zukommen:\n• Bewerbungsschreiben (gewünschter Zeitraum und Fachbereich angeben)\n• Lebenslauf\n• Immatrikulationsbescheinigung\n• Zwischenresultate von den Prüfungen des Medizinstudiums (falls vorhanden)\n• Kopie von Pass oder Identitätskarte\n• Mebeko-Anerkennung und Deutschkenntnisse Niveau C2 sind vorhanden\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-      "descriptionByLocale": {
-        "it": "Mansioni - Gestire il rapporto con i pazienti e i loro familiari - Condurre colloqui e visite di ammissione per nuovi pazienti - Raccogliere anamnesi, stato e stato locale - Eseguire esami e pianificare accertamenti - Discutere diagnosi e terapie - Presentare casi in riunioni e visite - Partecipare a corsi di formazione e aggiornamento del Centro di Medicina e Riabilitazione per l'invecchiamento\n• Requisiti Per candidarsi, inviare i seguenti documenti: - Lettera di presentazione (indicando il periodo e la specializzazione preferiti) - Curriculum vitae - Certificato di iscrizione all'università - Risultati intermedi degli esami del corso di medicina (se disponibili) - Copia della carta d'identità o del passaporto - Riconoscimento Mebeko e conoscenza del tedesco livello C2\n• Cosa offriamo Sconti interessanti per viaggi, moda, sport, tecnologia, veicoli ... Dettagli dell'offerta - Durata: da concordare - Sede: Bruderholz, Liestal, Medicina e Riabilitazione per l'invecchiamento - Riferimento dell'offerta dell'offerta: 9210 - Contratto a tempo: Contatto KSpetto KSped Ospedale cantonale - Bruder Sediandholz, Liestal, Laufen. 4 ~ 3 dipendenti nella regione di Basilea.",
-        "en": "Tasks - Manage patient and family relationships - Conduct admission interviews and examinations for new patients - Collect medical history, status, and local status - Perform examinations and plan tests - Discuss diagnoses and therapies - Present cases in meetings and visits - Participate in training and further education courses at the Geriatric Medicine and Rehabilitation Center\n• Requirements To apply, please submit the following documents: - Cover letter (indicating preferred period and specialization) - CV - University enrollment certificate - Intermediate exam results in medicine (if available) - Copy of ID card or passport - Mebeko recognition and German language skills at level C2\n• What we offer Interesting discounts for travel, fashion, sports, technology, vehicles ... Job Details - Duration: to be agreed - Location: Bruderholz, Liestal, Geriatric Medicine and Rehabilitation Center - Job reference: 9210 - Contract: fixed-term Contact KSBL Cantonal Hospital of Basel-Land - Sites Bruderholz, Liestal, Laufen. ~4'500 employees in 3 sites in the Basel region.",
-        "de": "Eintritt nach Vereinbarung Dauer: 2 bis 4 Monate · Bruderholz, Liestal, Altersmedizin & Rehabilitation · Stellenreferenz 9210 · Befristet\n\nAufgaben:\n• Umgang mit den Patienten/innen und deren Angehörigen erlernen\n• Eintrittsgespräch und -untersuchung von neuen Patientinnen und Patienten\n• Erheben von Anamnesen, Status und Lokalstatus\n• Untersuchungen durchführen und Abklärungen planen\n• Besprechung von Diagnosen und Therapien\n• Fallvorstellungen an Rapporten und Visiten\n• Teilnahme an internen Weiter-/ und Fortbildungen des Zentrums Altersmedizin & Rehabilitation\n\nAnforderungen:\nFür eine vollständige Bewerbung lassen Sie uns bitte folgende Unterlagen zukommen:\n• Bewerbungsschreiben (gewünschter Zeitraum und Fachbereich angeben)\n• Lebenslauf\n• Immatrikulationsbescheinigung\n• Zwischenresultate von den Prüfungen des Medizinstudiums (falls vorhanden)\n• Kopie von Pass oder Identitätskarte\n• Mebeko-Anerkennung und Deutschkenntnisse Niveau C2 sind vorhanden\n\nBenefits:\nLust auf Schnäppchen? Attraktive Rabatte für Reisen, Mode, Sport, Technik, Fahrzeuge ...\n\nBereich: Altersmedizin & Rehabilitation\n\nBeschäftigungsgrad: 100%\n\nKSBL Kantonsspital Baselland — Standorte Bruderholz, Liestal, Laufen. ~4'500 Mitarbeitende auf 3 Standorten in der Region Basel.",
-        "fr": "Entrée sur rendez-vous Durée : 2 à 4 mois · Bruderholz, Liestal, Age Medicine & Rehabilitation · Référence de l'emploi 9210 · Temporaire\n\nTâches :\n• Apprenez à traiter les patients et leurs proches\n• Entretien d'entrée et examen de nouveaux patients\n• Collecte d'anamnèse, statut et statut local\n• Effectuer des enquêtes et des clarifications de plan\n• Discussion des diagnostics et des thérapies\n• Exposé de cas sur les rapports et les visites\n• Participation à la formation continue interne du Centre de médecine et de réadaptation de la vieillesse\n\nExigences\nPour une demande complète, veuillez nous envoyer les documents suivants:\n• Lettre de demande (précisez la période et le domaine souhaités)\n• CVC\n• Certificat d'immatriculation\n• Résultats intermédiaires des examens des études médicales (le cas échéant)\n• Copie du passeport ou de la carte d'identité\n• La reconnaissance Mebeko et la connaissance du niveau allemand C2 sont disponibles\n\nAvantages:\nTu veux un marché ? Réductions attrayantes pour les voyages, la mode, le sport, la technologie, les véhicules ...\n\nDomaine : Vieillissement Médecine et réadaptation\n\nNiveau d'emploi: 100%\n\nKSBL Kantonsspital Baselland — Orten Bruderholz, Liestal, Laufen. ~4'500 employés dans 3 sites de la région de Bâle."
-      },
-      "location": "Liestal",
-      "canton": "BL",
-      "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a/ee7762a6-6528-4678-b67b-ae40ff590e7e",
-      "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:32:12.298Z",
-      "addressLocality": "Liestal",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4410",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "junior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a/ee7762a6-6528-4678-b67b-ae40ff590e7e",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Lettera di presentazione (indicando il periodo e la specializzazione preferiti)",
-          "Curriculum vitae",
-          "Certificato di iscrizione all'università",
-          "Risultati intermedi degli esami del corso di medicina (se disponibili)",
-          "Copia della carta d'identità o del passaporto",
-          "Riconoscimento Mebeko e conoscenza del tedesco livello C2"
-        ],
-        "en": [
-          "Cover letter (indicating preferred period and specialization)",
-          "University enrollment certificate",
-          "Intermediate exam results in medicine (if available)",
-          "Copy of ID card or passport",
-          "Mebeko recognition and German language skills at level C2"
-        ],
-        "fr": [
-          "Lettre de motivation (indiquant la période et la spécialisation préférées)",
-          "Certificat d'inscription à l'université",
-          "Résultats intermédiaires des examens de médecine (le cas échéant)",
-          "Carte d'identité ou passeport",
-          "Reconnaissance Mebeko et connaissance de l'allemand au niveau C2"
-        ]
-      },
-      "previousSlugs": [
-        "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-ksbl-liestal",
-        "centro-di-assistenza-per-la-medicina-e-la-riabilitazione-della-vecchiaia-a-kantonsspital-baselland-ksbl-liestal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a-ksbl-liestal",
-          "centro-di-assistenza-per-la-medicina-e-la-riabilitazione-della-vecchiaia-a-kantonsspital-baselland-ksbl-liestal"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T10:23:57.308Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:32:12.298Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "firstSeenAt": "2026-11-05T21:40:29.933Z"
     }
   ]
 }

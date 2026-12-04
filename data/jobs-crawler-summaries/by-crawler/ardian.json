@@ -1,7 +1,7 @@
 {
   "key": "ardian",
   "label": "Ardian",
-  "generatedAt": "2026-12-04T09:41:54.890Z",
+  "generatedAt": "2026-12-04T22:02:49.929Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519",
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3",
   "workdayRateLimit": {
     "tenant": "https://ardian.wd103.myworkdayjobs.com/wday/cxs/ardian/ArdianCareers",
     "firstRateLimitedAt": "2026-11-27T21:52:42.075Z",
-    "lastRateLimitedAt": "2026-12-03T21:39:06.583Z",
-    "consecutiveRuns": 4,
-    "nextAttemptAfter": "2026-12-04T21:39:06.583Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-04T22:02:49.934Z",
+    "consecutiveRuns": 5,
+    "nextAttemptAfter": "2026-12-05T22:02:49.934Z",
+    "outcome": "rate-limited"
   }
 }
