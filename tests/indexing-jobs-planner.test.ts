@@ -488,6 +488,9 @@ describe('judgeLive — never notify a non-job page, never delete a live one', (
       '<meta name=robots content="no&#105ndex,follow">',
       '<meta name=robots content="&#x6eoindex">',
       '<meta name=robots content="index,&#32noindex">',
+      '<!-- note --><meta name=robots content=noindex>',
+      '<script>x</script><meta name=robots content=noindex>',
+      '<meta name=robots data-x="a>b" content=noindex>',
     ]) expect(hasRobotsNoindex(tag), tag).toBe(true);
     for (const tag of [
       // Entity-encoded quotes are not attribute delimiters: an HTML parser reads
@@ -496,6 +499,12 @@ describe('judgeLive — never notify a non-job page, never delete a live one', (
       // page count as a verified URL_DELETED.
       '<meta name=&quot;robots&quot; content=&quot;noindex&quot;>',
       '<meta name=robots content="&#105ndex,follow">',
+      // Only real elements count: comments and raw-text/RCDATA contents are not markup.
+      '<!-- <meta name=robots content=noindex> -->',
+      '<!-- <meta name=robots content=noindex>',
+      "<script>var s='<meta name=robots content=noindex>'</script>",
+      '<title><meta name=robots content=noindex></title>',
+      '<textarea><meta name=robots content=noindex></textarea>',
       // `&nbspnoindex` has no `;` and an alphanumeric follows: it stays literal text, not a separator.
       '<meta name=robots content="index,&nbspnoindex">',
       '<meta name="robots" content="index, follow, max-snippet:-1">',

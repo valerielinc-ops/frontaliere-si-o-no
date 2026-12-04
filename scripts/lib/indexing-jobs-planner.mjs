@@ -516,6 +516,76 @@ export function recordOutcome(ledger, item, outcome, today, { quotaReserved = fa
   }
 }
 
+const RAW_TEXT_TAGS = /^<(script|style|textarea|title|xmp|iframe|noembed|noframes)(?=[\s/>])/i;
+
+/** Index of the `>` ending the tag opened at `i`, skipping quoted attribute values (`a>b`); -1 if unclosed. */
+function tagEnd(html, i) {
+  let k = i + 1;
+  while (k < html.length) {
+    const c = html[k];
+    if (c === '>') return k;
+    if (c === '=') {
+      let q = k + 1;
+      while (q < html.length && /\s/.test(html[q])) q++;
+      if (html[q] === '"' || html[q] === "'") {
+        const close = html.indexOf(html[q], q + 1);
+        if (close === -1) return -1;
+        k = close + 1;
+        continue;
+      }
+    }
+    k++;
+  }
+  return -1;
+}
+
+/**
+ * The real `<meta>` start tags of a document, as an HTML parser sees them: text
+ * inside comments (also unclosed ones and the short forms `<!-->`, `<!--->`) and
+ * inside raw-text/RCDATA elements (script, style, textarea, title, xmp, iframe,
+ * noembed, noframes) is not markup. `noscript` stays normal markup on purpose:
+ * it is what the initial HTML scan sees. One linear pass, no dependencies.
+ * @param {string} html
+ * @returns {string[]}
+ */
+function metaElements(html) {
+  const metas = [];
+  let i = html.indexOf('<');
+  while (i !== -1 && i < html.length) {
+    if (html.startsWith('<!--', i)) {
+      if (html.startsWith('<!-->', i)) { i += 5; }
+      else if (html.startsWith('<!--->', i)) { i += 6; }
+      else {
+        const a = html.indexOf('-->', i + 4);
+        const b = html.indexOf('--!>', i + 4);
+        const ends = [a === -1 ? -1 : a + 3, b === -1 ? -1 : b + 4].filter((n) => n !== -1);
+        if (!ends.length) break; // unclosed comment runs to the end of the document
+        i = Math.min(...ends);
+      }
+    } else if (/^<[a-zA-Z]/.test(html.slice(i, i + 2))) {
+      const end = tagEnd(html, i);
+      if (end === -1) break;
+      const raw = RAW_TEXT_TAGS.exec(html.slice(i, i + 12));
+      if (raw) {
+        const closer = new RegExp(`</${raw[1]}(?=[\\s/>])`, 'ig');
+        closer.lastIndex = end + 1;
+        const m = closer.exec(html);
+        if (!m) break; // unclosed raw-text element swallows the rest
+        const e2 = tagEnd(html, m.index);
+        if (e2 === -1) break;
+        i = e2 + 1;
+      } else {
+        if (/^<meta(?=[\s/>])/i.test(html.slice(i, i + 6))) metas.push(html.slice(i, end + 1));
+        i = end + 1;
+      }
+    } else {
+      i += 1;
+    }
+    i = html.indexOf('<', i);
+  }
+  return metas;
+}
+
 /**
  * True when a `<meta name=robots|googlebot>` tag of the document carries a
  * `noindex` (or `none`) directive. Reads each tag's attributes the way an
@@ -527,7 +597,7 @@ export function recordOutcome(ledger, item, outcome, today, { quotaReserved = fa
  * @param {string} html
  */
 export function hasRobotsNoindex(html) {
-  for (const [tag] of String(html).matchAll(/<meta\b[^>]*>/gi)) {
+  for (const tag of metaElements(String(html))) {
     const attrs = {};
     for (const m of tag.slice(5).matchAll(/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
       const name = m[1].toLowerCase();
