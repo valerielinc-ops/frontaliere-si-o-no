@@ -127,6 +127,7 @@ import { expiredJobSlugVariants } from './shared/expiredSlugVariants';
 import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
 import { augmentExpiredSliceIndex, ExpiredSliceOverflow } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
+import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
 import { resolveExpiredRouteCanton } from '../scripts/lib/expired-route-canton.mjs';
 import {
  isEdgeServedExpiredJob,
@@ -1531,33 +1532,55 @@ export type ActiveJobReuseFragments = {
  recentArticles: string;
 };
 
-/**
- * Return the stable ordering timestamp used by the active-job corpus.
- *
- * `crawledAt` is a liveness heartbeat: it changes when a crawler sees the
- * same listing again, but it does not change the active page's related-job
- * pool. Using it to order `validJobs` made that pool (and therefore the page
- * reuse input) move on every crawl. `datePosted` and `firstSeenAt` are the
- * durable timestamps that can decide which duplicate route wins without
- * turning a heartbeat into a content change.
- */
-export function activeJobOrderTimestamp(job: unknown): number {
- const record = job && typeof job === 'object' ? job as Record<string, unknown> : null;
- for (const value of [record?.datePosted, record?.firstSeenAt]) {
-  const timestamp = value ? new Date(String(value)).getTime() : 0;
-  if (timestamp > 0 && !Number.isNaN(timestamp)) return timestamp;
+// The durable active-job order lives in a shared module so raw-node scripts
+// (the locale slug route claims at deploy housekeeping) rank claimants exactly
+// as this renderer does. Re-exported: other plugins and tests import it here.
+export { activeJobOrderTimestamp, compareActiveJobsByStableOrder };
+
+type ActiveJobRouteDiscard = { locale: string; canton: string; count: number; sample: string[] };
+
+/** Count one active job that lost its `(canton, locale, slug)` route to another job. */
+function recordActiveJobRouteDiscard(
+ discards: Map<string, ActiveJobRouteDiscard>,
+ locale: string,
+ canton: string,
+ jobId: string,
+): void {
+ const key = `${locale}|${canton}`;
+ let entry = discards.get(key);
+ if (!entry) {
+  entry = { locale, canton, count: 0, sample: [] };
+  discards.set(key, entry);
  }
- return 0;
+ entry.count += 1;
+ if (entry.sample.length < 5) entry.sample.push(jobId);
 }
 
-export function compareActiveJobsByStableOrder(left: unknown, right: unknown): number {
- const leftTimestamp = activeJobOrderTimestamp(left);
- const rightTimestamp = activeJobOrderTimestamp(right);
- if (leftTimestamp !== rightTimestamp) return rightTimestamp - leftTimestamp;
- const leftRecord = left && typeof left === 'object' ? left as Record<string, unknown> : null;
- const rightRecord = right && typeof right === 'object' ? right as Record<string, unknown> : null;
- return String(leftRecord?.id || leftRecord?.slug || '')
-  .localeCompare(String(rightRecord?.id || rightRecord?.slug || ''));
+/**
+ * Print the discard counters per locale and section (expected: none, since the
+ * locale slug route claims run at deploy housekeeping) and, when a path is
+ * given, write them to a sidecar. Never throws and never fails the build: the
+ * gate on this counter waits for a week of observed zeros.
+ */
+function reportActiveJobRouteDiscards(
+ discards: Map<string, ActiveJobRouteDiscard>,
+ options: { sectionFor: (locale: string, canton: string) => string; sidecarPath?: string },
+): void {
+ const rows = [...discards.values()]
+  .map((entry) => ({ ...entry, section: options.sectionFor(entry.locale, entry.canton) }))
+  .sort((a, b) => a.locale.localeCompare(b.locale) || a.section.localeCompare(b.section));
+ const total = rows.reduce((sum, row) => sum + row.count, 0);
+ console.log(`[jobs-seo-pages] active-job route discards: ${total}`);
+ for (const row of rows) {
+  console.log(`[jobs-seo-pages]   ${row.locale} ${row.section}: ${row.count} (sample ${row.sample.join(', ')})`);
+ }
+ if (!options.sidecarPath) return;
+ try {
+  fs.mkdirSync(np.dirname(options.sidecarPath), { recursive: true });
+  fs.writeFileSync(options.sidecarPath, JSON.stringify({ total, rows }, null, 1));
+ } catch (error) {
+  console.warn(`[jobs-seo-pages] could not write the route discard sidecar: ${error instanceof Error ? error.message : error}`);
+ }
 }
 
 type ActiveJobHtmlRewrite = { html: string; changed: boolean };
@@ -4206,6 +4229,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // risponde «la pagina e' viva?» senza scaricarla (perf-plan PR 5).
  const activeJobPagePathsForManifest = new Set<string>();
  const renderedActiveJobPaths = new Set<string>();
+ const activeJobRouteDiscards = new Map<string, ActiveJobRouteDiscard>();
  const activeJobPathOwners = buildActiveJobPathOwners(
   validJobs,
   localeList,
@@ -4793,7 +4817,14 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // collision in dist/.write-collisions.json without changing the
  // bytes on disk (Map last-add-wins inside the WriteCollector).
  const __activeJobKey = activeJobPathOwnerKey(jobCanton, locale, perLocaleSlug[locale]);
- if (activeJobPathOwners.get(__activeJobKey) !== job || renderedActiveJobPaths.has(__activeJobKey)) {
+ const __activeJobRouteOwner = activeJobPathOwners.get(__activeJobKey);
+ if (__activeJobRouteOwner !== job || renderedActiveJobPaths.has(__activeJobKey)) {
+ // A different job owns this route: this active job gets no page in this
+ // locale. Counted (and sampled) so the loss is no longer silent; the
+ // locale slug route claims at deploy housekeeping keep the count at 0.
+ if (__activeJobRouteOwner !== job) {
+  recordActiveJobRouteDiscard(activeJobRouteDiscards, locale, jobCanton, String((job as any).id || (job as any).slug || ''));
+ }
  consumeCanonicalFallbackUse(job, locale);
  recordEmit('active-job', __tActiveJob);
  continue;
@@ -6024,6 +6055,10 @@ ${staticAnalyticsHtml}
  // collision/foreign-writer edge cases; the normal path drops the full HTML
  // cache before the marker.
  await releaseActiveHtmlCacheChunk();
+ reportActiveJobRouteDiscards(activeJobRouteDiscards, {
+  sectionFor: (locale, canton) => sharedResolveCantonSection(locale as CantonLocale, canton),
+  sidecarPath: process.env.ACTIVE_JOB_ROUTE_DISCARDS_OUT,
+ });
  if (process.env.JOBPOSTING_COVERAGE_OUT) {
   fs.mkdirSync(np.dirname(process.env.JOBPOSTING_COVERAGE_OUT), { recursive: true });
   fs.writeFileSync(process.env.JOBPOSTING_COVERAGE_OUT, JSON.stringify(activeJobPostingCoverage.sidecar()));

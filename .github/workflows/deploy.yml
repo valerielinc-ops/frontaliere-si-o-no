@@ -1199,6 +1199,10 @@ jobs:
           # The jobs SEO plugin lists every active job detail it writes here;
           # "Assert active JobPosting coverage" re-checks them in the final dist.
           JOBPOSTING_COVERAGE_OUT: ${{ runner.temp }}/jobposting-coverage.json
+          # Same step: the counter of active jobs left without a page because
+          # another job owns their (canton, locale, slug) route. Log + sidecar;
+          # no gate yet (it waits for a week of observed zeros).
+          ACTIVE_JOB_ROUTE_DISCARDS_OUT: ${{ runner.temp }}/active-job-route-discards.json
           # The bundle stage ran once on IT and is either still in this
           # workspace (IT) or was restored from the same-run artifact (other
           # locales). This invocation is deliberately SEO-only.
@@ -2612,7 +2616,9 @@ jobs:
         if: matrix.locale == 'it'
         id: winners_changed
         run: |
-          if git diff --quiet -- data/previous-slug-winners.json; then
+          # Also covers the locale slug route owners file, which deploy
+          # housekeeping updates and which travels in the same artifact.
+          if git diff --quiet -- data/previous-slug-winners.json data/locale-slug-route-owners.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -2625,7 +2631,9 @@ jobs:
         continue-on-error: true
         with:
           name: winners-${{ github.run_id }}
-          path: data/previous-slug-winners.json
+          path: |
+            data/previous-slug-winners.json
+            data/locale-slug-route-owners.json
           retention-days: 7
           if-no-files-found: ignore
 
@@ -2635,7 +2643,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: winners-${{ github.run_id }}
-          path: data/previous-slug-winners.json
+          path: |
+            data/previous-slug-winners.json
+            data/locale-slug-route-owners.json
           retention-days: 7
           if-no-files-found: ignore
           overwrite: true

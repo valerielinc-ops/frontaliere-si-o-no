@@ -39,6 +39,7 @@ import { isSliceFile, listSliceFilePaths } from './lib/crawler-slice-files.mjs';
 import { readExpiredSliceShards, writeExpiredSliceRows } from './lib/expired-slice-store.mjs';
 import { buildStableJobIdentity } from './lib/job-identity.mjs';
 import { deduplicateJobsBySlug } from './lib/job-slug-dedup.mjs';
+import { runLocaleSlugRouteClaims } from './lib/locale-slug-route-claims.mjs';
 import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
 import { dropHousekeepingDuplicatePostings } from './lib/housekeeping-duplicate-postings.mjs';
 import {
@@ -67,6 +68,11 @@ const EXPIRED_SLICES_DIR = process.env.JOBS_EXPIRED_SLICES_DIR
   ? path.resolve(process.env.JOBS_EXPIRED_SLICES_DIR)
   : path.resolve(__dirname, '..', 'data', 'jobs', 'expired', 'by-crawler');
 const ACTIVE_SLICES_DIR = path.resolve(__dirname, '..', 'data', 'jobs', 'by-crawler');
+const REPO_ROOT = path.resolve(__dirname, '..');
+// Memory of which job holds each translated route (see lib/locale-slug-route-claims.mjs).
+const LOCALE_SLUG_ROUTE_OWNERS_PATH = process.env.JOBS_LOCALE_SLUG_ROUTE_OWNERS_PATH
+  ? path.resolve(process.env.JOBS_LOCALE_SLUG_ROUTE_OWNERS_PATH)
+  : undefined;
 
 const MAX_CONCURRENCY = Math.max(1, Math.min(20, intFromEnv('JOBS_HOUSEKEEPING_CONCURRENCY', DEFAULT_CONCURRENCY)));
 const TIMEOUT_MS = Math.max(2000, Math.min(15000, intFromEnv('JOBS_HOUSEKEEPING_TIMEOUT_MS', DEFAULT_TIMEOUT_MS)));
@@ -964,7 +970,36 @@ async function main() {
   }
   kept = slugDedup.jobs;
 
+  // ── 4b. One URL per active job in every language ──────────────────────
+  // A translated slug shared by several active jobs gives a page to the first
+  // one only; the rest get a deterministic suffix. Runs after the locale
+  // hardening above (the registry pin would undo it earlier) and never in a
+  // scoped run. If its memory file is unusable it changes nothing.
+  let routeClaimsChangedJobs = false;
+  if (!HOUSEKEEPING_SCOPE) {
+    const routeClaims = runLocaleSlugRouteClaims({
+      jobs: kept,
+      root: REPO_ROOT,
+      ownersPath: LOCALE_SLUG_ROUTE_OWNERS_PATH,
+    });
+    if (routeClaims.skipped) {
+      console.log(`✖ Locale slug routes: pass skipped, ${routeClaims.reason}`);
+    } else {
+      const { suffixed, ownersRecorded, ownersInactive, pruned } = routeClaims.stats;
+      console.log(
+        `🔗 Locale slug routes: ${routeClaims.stats.jobsChanged} job(s) moved to a suffixed slug `
+        + `(en ${suffixed.en}, de ${suffixed.de}, fr ${suffixed.fr}); ${ownersRecorded} new owner(s), `
+        + `${ownersInactive} route(s) whose owner is inactive, ${pruned} pruned.`,
+      );
+      routeClaimsChangedJobs = routeClaims.changed;
+    }
+  }
+
   if (removed.length === 0) {
+    if (routeClaimsChangedJobs) {
+      writeJson(DATA_JOBS_PATH, kept);
+      writeJson(PUBLIC_JOBS_PATH, kept);
+    }
     // A clean run must still persist repairs to the existing aggregate archive.
     // Otherwise legacy malformed entries survive indefinitely until a removal
     // happens to trigger the archival path again.
