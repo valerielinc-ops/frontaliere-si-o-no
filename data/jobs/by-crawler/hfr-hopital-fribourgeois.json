@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-04T09:41:59.945Z",
-  "runId": "47305675238",
+  "assembledAt": "2026-12-04T21:59:44.380Z",
+  "runId": "47427715338",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:15.242Z",
+      "crawledAt": "2026-12-04T21:59:37.484Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:41:15.242Z",
+      "validThrough": "2027-01-27T21:59:37.484Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:14.478Z",
+      "crawledAt": "2026-12-04T21:59:36.914Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:41:14.478Z",
+      "validThrough": "2027-01-27T21:59:36.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:13.702Z",
+      "crawledAt": "2026-12-04T21:59:36.369Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -264,7 +264,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:41:13.702Z",
+      "validThrough": "2027-01-27T21:59:36.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:13.151Z",
+      "crawledAt": "2026-12-04T21:59:35.818Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -354,7 +354,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T09:41:13.151Z",
+      "validThrough": "2027-01-27T21:59:35.818Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,7 +389,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:12.359Z",
+      "crawledAt": "2026-12-04T21:59:34.905Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -440,7 +440,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:41:12.359Z",
+      "validThrough": "2027-01-27T21:59:34.905Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -474,7 +474,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:11.581Z",
+      "crawledAt": "2026-12-04T21:59:33.610Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -522,7 +522,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:41:11.581Z",
+      "validThrough": "2027-02-02T21:59:33.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -556,7 +556,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:11.042Z",
+      "crawledAt": "2026-12-04T21:59:33.028Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -607,7 +607,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:41:11.042Z",
+      "validThrough": "2027-02-02T21:59:33.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -642,7 +642,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:10.268Z",
+      "crawledAt": "2026-12-04T21:59:32.247Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -693,7 +693,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:41:10.268Z",
+      "validThrough": "2027-02-02T21:59:32.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +727,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:09.501Z",
+      "crawledAt": "2026-12-04T21:59:31.444Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -775,7 +775,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:41:09.501Z",
+      "validThrough": "2027-02-02T21:59:31.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -810,7 +810,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:08.520Z",
+      "crawledAt": "2026-12-04T21:59:30.596Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -861,7 +861,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:41:08.520Z",
+      "validThrough": "2027-02-03T21:59:30.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -895,7 +895,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:07.976Z",
+      "crawledAt": "2026-12-04T21:59:30.040Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -946,7 +946,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:41:07.976Z",
+      "validThrough": "2027-02-03T21:59:30.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -981,7 +981,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1591",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:07.209Z",
+      "crawledAt": "2026-12-04T21:59:29.465Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1032,7 +1032,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T09:41:07.209Z",
+      "validThrough": "2027-02-07T21:59:29.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1067,7 +1067,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:06.581Z",
+      "crawledAt": "2026-12-04T21:59:28.900Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -1118,7 +1118,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:41:06.581Z",
+      "validThrough": "2027-02-08T21:59:28.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1152,7 +1152,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:05.786Z",
+      "crawledAt": "2026-12-04T21:59:28.331Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1203,7 +1203,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:41:05.786Z",
+      "validThrough": "2027-02-11T21:59:28.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,7 +1238,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:05.014Z",
+      "crawledAt": "2026-12-04T21:59:27.451Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1299,7 +1299,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:41:05.014Z",
+      "validThrough": "2027-02-11T21:59:27.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1334,7 +1334,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:04.248Z",
+      "crawledAt": "2026-12-04T21:59:26.683Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1379,7 +1379,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:41:04.248Z",
+      "validThrough": "2027-02-15T21:59:26.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1413,7 +1413,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:03.409Z",
+      "crawledAt": "2026-12-04T21:59:25.745Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1464,7 +1464,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:41:03.409Z",
+      "validThrough": "2027-02-21T21:59:25.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1499,7 +1499,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1663",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:02.507Z",
+      "crawledAt": "2026-12-04T21:59:25.204Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1550,7 +1550,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:41:02.507Z",
+      "validThrough": "2027-02-25T21:59:25.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1585,7 +1585,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:01.951Z",
+      "crawledAt": "2026-12-04T21:59:24.640Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1636,7 +1636,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T09:41:01.951Z",
+      "validThrough": "2027-02-28T21:59:24.640Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1670,7 +1670,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:01.172Z",
+      "crawledAt": "2026-12-04T21:59:23.799Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1721,7 +1721,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T09:41:01.172Z",
+      "validThrough": "2027-02-28T21:59:23.799Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1756,7 +1756,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:41:00.256Z",
+      "crawledAt": "2026-12-04T21:59:23.257Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1807,7 +1807,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:41:00.256Z",
+      "validThrough": "2027-03-01T21:59:23.257Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1842,7 +1842,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:40:59.393Z",
+      "crawledAt": "2026-12-04T21:59:22.470Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1879,7 +1879,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:40:59.393Z",
+      "validThrough": "2027-03-02T21:59:22.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1914,7 +1914,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1622",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:40:58.505Z",
+      "crawledAt": "2026-12-04T21:59:21.424Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1967,7 +1967,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:40:58.505Z",
+      "validThrough": "2027-03-02T21:59:21.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2002,7 +2002,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:40:57.587Z",
+      "crawledAt": "2026-12-04T21:59:20.366Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2024,7 +2024,9 @@
       "externalId": "1624",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-03T21:34:13.828Z",
+      "previousSlugs": [
+        "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
@@ -2036,9 +2038,7 @@
           "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
         ]
       },
-      "previousSlugs": [
-        "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
-      ],
+      "firstSeenAt": "2026-12-03T21:34:13.828Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -2053,7 +2053,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:40:57.587Z",
+      "validThrough": "2027-03-03T21:59:20.366Z",
       "validThroughSource": "last-observed-window"
     }
   ]

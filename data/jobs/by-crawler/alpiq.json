@@ -1,7 +1,7 @@
 {
   "crawlerKey": "alpiq",
-  "assembledAt": "2026-12-04T09:45:52.541Z",
-  "runId": "47305675238",
+  "assembledAt": "2026-12-04T21:58:18.277Z",
+  "runId": "47427715338",
   "jobs": [
     {
       "id": "alpiq-f05066085344",
@@ -50,7 +50,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=281&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:45:45.735Z",
+      "crawledAt": "2026-12-04T21:58:13.321Z",
       "firstSeenAt": "2026-10-30T09:47:47.856Z",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -64,7 +64,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-29T09:45:45.735Z",
+      "validThrough": "2027-01-28T21:58:13.321Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 130000,
       "salaryMax": 198000,
@@ -127,13 +127,14 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=311&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:45:45.741Z",
+      "crawledAt": "2026-12-04T21:58:13.324Z",
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
       "retranslationAttempts": 56,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:45:45.741Z",
+      "validThrough": "2027-01-03T21:58:13.324Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -147,8 +148,7 @@
           "maxValue": 140000,
           "unitText": "YEAR"
         }
-      },
-      "needsRetranslation": true
+      }
     },
     {
       "id": "alpiq-f196c2eca833",
@@ -197,7 +197,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=360&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:45:45.744Z",
+      "crawledAt": "2026-12-04T21:58:13.325Z",
       "previousSlugs": [
         "senior-application-operation-manager-alpiq-switzerland"
       ],
@@ -208,7 +208,7 @@
       },
       "firstSeenAt": "2026-12-02T15:06:33.616Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:45:45.744Z",
+      "validThrough": "2027-03-02T21:58:13.325Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -269,7 +269,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=379&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:45:45.745Z",
+      "crawledAt": "2026-12-04T21:58:13.327Z",
       "previousSlugs": [
         "senior-option-trader-alpiq-lausanne"
       ],
@@ -281,9 +281,13 @@
           "senior-option-trader-alpiq-lausanne"
         ]
       },
+      "needsRetranslation": true,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 2216,
+      "retranslationAttempts": 3,
       "firstSeenAt": "2026-11-24T09:38:16.296Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:45:45.745Z",
+      "validThrough": "2027-02-22T21:58:13.327Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -297,11 +301,7 @@
           "maxValue": 179500,
           "unitText": "YEAR"
         }
-      },
-      "retranslationAttempts": 3,
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 2216,
-      "needsRetranslation": true
+      }
     },
     {
       "id": "alpiq-fb57e3fc766f",
@@ -350,10 +350,10 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=399&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:45:45.746Z",
+      "crawledAt": "2026-12-04T21:58:13.328Z",
       "firstSeenAt": "2026-11-23T09:47:46.733Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:45:45.746Z",
+      "validThrough": "2027-02-21T21:58:13.328Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -414,7 +414,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=417&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:45:45.747Z",
+      "crawledAt": "2026-12-04T21:58:13.328Z",
       "previousSlugs": [
         "asset-trader-alpiq-lausanne"
       ],
@@ -429,7 +429,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-25T21:49:30.032Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:45:45.747Z",
+      "validThrough": "2027-02-23T21:58:13.328Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
       "salaryMax": 127000,
@@ -490,7 +490,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=469&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:45:45.749Z",
+      "crawledAt": "2026-12-04T21:58:13.329Z",
       "previousSlugs": [
         "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
       ],
@@ -502,9 +502,13 @@
           "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
         ]
       },
+      "needsRetranslation": true,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 2396,
+      "retranslationAttempts": 3,
       "firstSeenAt": "2026-12-02T15:06:33.620Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:45:45.749Z",
+      "validThrough": "2027-03-02T21:58:13.329Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
       "salaryMax": 127000,
@@ -518,11 +522,7 @@
           "maxValue": 127000,
           "unitText": "YEAR"
         }
-      },
-      "retranslationAttempts": 3,
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 2396,
-      "needsRetranslation": true
+      }
     },
     {
       "id": "alpiq-7bbd67c3dfa0",
@@ -567,7 +567,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=482&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:45:45.750Z",
+      "crawledAt": "2026-12-04T21:58:13.330Z",
       "previousSlugs": [
         "social-media-content-creator-alpiq-switzerland"
       ],
@@ -579,7 +579,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-23T21:46:17.450Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T09:45:45.750Z",
+      "validThrough": "2027-02-21T21:58:13.330Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
       "salaryMax": 127000,

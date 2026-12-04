@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medartis",
-  "assembledAt": "2026-12-04T09:42:01.341Z",
-  "runId": "47305675238",
+  "assembledAt": "2026-12-04T21:59:53.873Z",
+  "runId": "47427715338",
   "jobs": [
     {
       "id": "medartis-2f093688beed",
@@ -35,7 +35,7 @@
       "url": "https://careers.medartis.com/job/Senior-Identity-Engineer-&-Architect/1458221833/",
       "source": "Medartis Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:41:52.661Z",
+      "crawledAt": "2026-12-04T21:59:46.864Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:41:52.661Z",
+      "validThrough": "2027-02-15T21:59:46.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://careers.medartis.com/job/Inspection-Equipment-Manager/1459759333/",
       "source": "Medartis Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:41:51.873Z",
+      "crawledAt": "2026-12-04T21:59:46.023Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -162,7 +162,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:41:51.873Z",
+      "validThrough": "2027-02-21T21:59:46.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +196,7 @@
       "url": "https://careers.medartis.com/job/PLM-Support-Specialist/1428557833/",
       "source": "Medartis Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:41:51.341Z",
+      "crawledAt": "2026-12-04T21:59:45.480Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -239,7 +239,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:41:51.341Z",
+      "validThrough": "2027-01-03T21:59:45.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -274,7 +274,7 @@
       "url": "https://careers.medartis.com/job/IT-Service-Delivery-Manager/1458220133/",
       "source": "Medartis Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:41:50.648Z",
+      "crawledAt": "2026-12-04T21:59:44.763Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -320,7 +320,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:41:50.648Z",
+      "validThrough": "2027-02-15T21:59:44.763Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -403,7 +403,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:32:25.058Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
