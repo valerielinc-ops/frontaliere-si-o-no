@@ -9241,12 +9241,12 @@
     },
     {
       "id": "ksa-6d40ff86d1e9",
-      "slug": "oberarztin-oberarzt-klinik-per-orthopala-e-traumatologie-kantonsspital-aarau-ksa-aarau",
+      "slug": "medica-dirigente-medico-dirigente-clinica-di-ortopedia-e-traumatologia-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-klinik-fur-orthopadie-und-traumatologie-ksa-ch",
-        "it": "oberarztin-oberarzt-klinik-per-orthopala-e-traumatologie-kantonsspital-aarau-ksa-aarau",
-        "en": "oberarztin-oberarzt-klinik-fur-orthopadie-und-traumatologie-ksa-ch",
-        "fr": "oberarztin-oberarzt-klinik-fur-orthopadie-und-traumatologie-ksa-ch"
+        "it": "medica-dirigente-medico-dirigente-clinica-di-ortopedia-e-traumatologia-kantonsspital-aarau-ksa-aarau",
+        "en": "senior-physician-senior-physician-clinic-for-orthopaedics-and-traumatology-kantonsspital-aarau-ksa-aarau",
+        "fr": "medecin-principal-medecin-principal-clinique-d-orthopedie-et-de-traumatologie-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -9294,11 +9294,19 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-oberarzt-klinik-fur-orthopadie-und-traumatologie-ksa-ch",
+          "oberarztin-oberarzt-klinik-per-orthopala-e-traumatologie-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "oberarztin-oberarzt-klinik-fur-orthopadie-und-traumatologie-ksa-ch"
+        ],
+        "fr": [
           "oberarztin-oberarzt-klinik-fur-orthopadie-und-traumatologie-ksa-ch"
         ]
       },
       "previousSlugs": [
-        "oberarztin-oberarzt-klinik-fur-orthopadie-und-traumatologie-ksa-ch"
+        "oberarztin-oberarzt-klinik-fur-orthopadie-und-traumatologie-ksa-ch",
+        "oberarztin-oberarzt-klinik-per-orthopala-e-traumatologie-kantonsspital-aarau-ksa-aarau"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,

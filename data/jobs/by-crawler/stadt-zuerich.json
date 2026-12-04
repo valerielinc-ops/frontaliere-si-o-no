@@ -15441,10 +15441,10 @@
       "id": "stadt-zuerich-7fbfffba9e11",
       "slug": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507",
       "slugByLocale": {
-        "it": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507",
-        "en": "specialist-child-care-efz-stadt-zurich-zurich-f06c10",
         "de": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-51137",
-        "fr": "soins-specialises-pour-enfants-efz-stadt-zurich-zurich-f06c10"
+        "en": "specialist-child-care-efz-stadt-zurich-zurich-f06c10",
+        "fr": "soins-specialises-pour-enfants-efz-stadt-zurich-zurich-f06c10",
+        "it": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -15491,11 +15491,7 @@
       "department": "Sozialdepartement",
       "unit": "Soziale Einrichtungen und Betriebe",
       "referenceNumber": "51137",
-      "previousSlugs": [
-        "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-51137",
-        "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507",
-        "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich"
-      ],
+      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-51137",
@@ -15503,8 +15499,11 @@
           "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-09-24T00:09:01.758Z",
+      "previousSlugs": [
+        "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-51137",
+        "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507",
+        "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich"
+      ],
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -15520,7 +15519,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-02T22:02:37.845Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-24T00:09:01.758Z"
     },
     {
       "id": "stadt-zuerich-65d463abe765",

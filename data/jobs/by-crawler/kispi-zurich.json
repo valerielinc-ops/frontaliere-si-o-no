@@ -4301,12 +4301,12 @@
     },
     {
       "id": "kispi-zurich-e56a549e8241",
-      "slug": "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich",
+      "slug": "cura-responsabile-dell-educazione-m-f-d-60-80-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
         "de": "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich",
-        "it": "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich",
-        "en": "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich",
-        "fr": "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich"
+        "it": "cura-responsabile-dell-educazione-m-f-d-60-80-universitats-kinderspital-zurich-kispi-zurich",
+        "en": "educational-responsible-care-m-f-d-60-to-80-universitats-kinderspital-zurich-kispi-zurich",
+        "fr": "soins-responsables-pour-l-education-h-f-d-60-a-80-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
       "companyKey": "kispi-zurich",
@@ -4368,7 +4368,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:17:00.369Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:17:00.369Z"
+      "firstSeenAt": "2026-12-03T21:17:00.369Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich"
+        ],
+        "en": [
+          "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "bildungsverantwortliche-pflege-w-m-d-60-bis-80-kispi-zurich-zurich"
+      ]
     },
     {
       "id": "kispi-zurich-9bde70c0823e",

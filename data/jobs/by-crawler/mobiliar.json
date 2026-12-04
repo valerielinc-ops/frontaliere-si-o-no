@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "mobiliar-d282adcf6d10",
-      "slug": "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig",
+      "slug": "responsabile-vendite-m-f-d-agenzia-generale-alto-vallese-die-mobiliar-brig",
       "slugByLocale": {
         "de": "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
-        "it": "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig",
-        "en": "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
-        "fr": "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch"
+        "it": "responsabile-vendite-m-f-d-agenzia-generale-alto-vallese-die-mobiliar-brig",
+        "en": "sales-manager-m-f-d-general-agency-upper-valais-die-mobiliar-brig",
+        "fr": "responsable-des-ventes-h-f-d-agence-generale-du-haut-valais-die-mobiliar-brig"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -71,11 +71,19 @@
       "sfJobId": "1458355774",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
+          "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig"
+        ],
+        "en": [
+          "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch"
+        ],
+        "fr": [
           "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch"
+        "leiter-verkauf-w-m-d-generalagentur-oberwallis-mobiliar-ch",
+        "leiter-vendita-m-w-d-agenzia-generale-oberwallis-die-mobiliar-brig"
       ],
       "salaryMin": 101500,
       "salaryMax": 156000,
@@ -104,8 +112,8 @@
       "slugByLocale": {
         "de": "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-glattal-zurich-nord-mobiliar-ch",
         "it": "versicherungs-e-vorsorgeberater-m-w-d-agenzia-generale-glattal-zurich-nord-die-mobiliar-zurich",
-        "en": "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-glattal-zurich-nord-mobiliar-ch",
-        "fr": "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-glattal-zurich-nord-mobiliar-ch"
+        "en": "insurance-and-pension-advisor-m-f-d-general-agency-glattal-zurich-nord-die-mobiliar-zurich",
+        "fr": "conseiller-en-assurance-et-pension-h-f-d-agence-generale-glattal-zurich-nord-die-mobiliar-zurich"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -153,6 +161,12 @@
       "previousSlugsByLocale": {
         "it": [
           "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-glattal-zurich-nord-mobiliar-ch"
+        ],
+        "en": [
+          "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-glattal-zurich-nord-mobiliar-ch"
+        ],
+        "fr": [
+          "versicherungs-und-vorsorgeberater-w-m-d-generalagentur-glattal-zurich-nord-mobiliar-ch"
         ]
       },
       "previousSlugs": [
@@ -181,12 +195,12 @@
     },
     {
       "id": "mobiliar-477016372adf",
-      "slug": "jurist-legal-case-management-w-m-d-mobiliar-ch",
+      "slug": "gestione-legale-dei-casi-m-f-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "jurist-legal-case-management-w-m-d-mobiliar-ch",
-        "it": "jurist-legal-case-management-w-m-d-mobiliar-ch",
+        "it": "gestione-legale-dei-casi-m-f-d-die-mobiliar-bern",
         "en": "jurist-legal-case-management-w-m-d-mobiliar-ch",
-        "fr": "jurist-legal-case-management-w-m-d-mobiliar-ch"
+        "fr": "gestion-des-dossiers-juridiques-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -264,7 +278,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:18:29.482Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:18:29.482Z"
+      "firstSeenAt": "2026-12-03T21:18:29.482Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "jurist-legal-case-management-w-m-d-mobiliar-ch"
+        ],
+        "fr": [
+          "jurist-legal-case-management-w-m-d-mobiliar-ch"
+        ]
+      },
+      "previousSlugs": [
+        "jurist-legal-case-management-w-m-d-mobiliar-ch"
+      ]
     },
     {
       "id": "mobiliar-f79322a12360",

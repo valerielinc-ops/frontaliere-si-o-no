@@ -5364,9 +5364,9 @@
     },
     {
       "id": "amstein-walthert-b519754ab94e",
-      "slug": "progettista-elettrico-a-in-80-100-amstein-walthert-ag-zurich-jeme386416",
+      "slug": "progettista-elettrico-a-in-80-100-amstein-walthert-ag-zurich",
       "slugByLocale": {
-        "it": "progettista-elettrico-a-in-80-100-amstein-walthert-ag-zurich-jeme386416",
+        "it": "progettista-elettrico-a-in-80-100-amstein-walthert-ag-zurich",
         "en": "electrical-planner-80-100-amstein-walthert-ag-zurich-jeme386416",
         "de": "elektroplaner-in-80-100-amstein-walthert-zurich-jeme386416",
         "fr": "planificateur-electrique-dans-80-100-amstein-walthert-ag-zurich-jeme386416"
@@ -5416,11 +5416,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "elektroplaner-in-80-100-amstein-walthert-zurich-jeme386416"
+        "elektroplaner-in-80-100-amstein-walthert-zurich-jeme386416",
+        "progettista-elettrico-a-in-80-100-amstein-walthert-ag-zurich-jeme386416"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elektroplaner-in-80-100-amstein-walthert-zurich-jeme386416"
+          "elektroplaner-in-80-100-amstein-walthert-zurich-jeme386416",
+          "progettista-elettrico-a-in-80-100-amstein-walthert-ag-zurich-jeme386416"
         ]
       },
       "firstSeenAt": "2026-12-02T14:57:04.055Z",
@@ -5607,8 +5609,8 @@
       "slugByLocale": {
         "de": "projektleiter-in-elektro-80-100-amstein-walthert-bern-miwi47521",
         "it": "responsabile-di-progetto-elektro-80-100-amstein-walthert-ag-bern",
-        "en": "projektleiter-in-elektro-80-100-amstein-walthert-bern-miwi47521",
-        "fr": "projektleiter-in-elektro-80-100-amstein-walthert-bern-miwi47521"
+        "en": "project-manager-elektro-80-100-amstein-walthert-ag-bern-miwi47521",
+        "fr": "chef-de-projet-elektro-80-100-amstein-walthert-ag-bern-miwi47521"
       },
       "company": "Amstein + Walthert AG",
       "companyKey": "amstein-walthert",
@@ -5658,6 +5660,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-elektro-80-100-amstein-walthert-bern-miwi47521"
+        ],
+        "en": [
+          "projektleiter-in-elektro-80-100-amstein-walthert-bern-miwi47521"
+        ],
+        "fr": [
           "projektleiter-in-elektro-80-100-amstein-walthert-bern-miwi47521"
         ]
       },

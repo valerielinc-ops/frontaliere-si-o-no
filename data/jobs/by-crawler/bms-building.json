@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "bms-building-e4ab6a8fdf2d",
-      "slug": "transportfachfrau-mann-c-e-m-w-d-100-bms-building-materials-solothurn",
+      "slug": "specialista-dei-trasporti-c-e-m-f-d-100-bms-building-materials-solothurn",
       "slugByLocale": {
         "de": "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch",
-        "it": "transportfachfrau-mann-c-e-m-w-d-100-bms-building-materials-solothurn",
-        "en": "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch",
-        "fr": "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch"
+        "it": "specialista-dei-trasporti-c-e-m-f-d-100-bms-building-materials-solothurn",
+        "en": "transport-specialist-c-e-m-f-d-100-bms-building-materials-solothurn",
+        "fr": "specialiste-du-transport-c-e-h-f-d-100-bms-building-materials-solothurn"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -92,11 +92,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch",
+          "transportfachfrau-mann-c-e-m-w-d-100-bms-building-materials-solothurn"
+        ],
+        "en": [
+          "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch"
+        ],
+        "fr": [
           "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch"
         ]
       },
       "previousSlugs": [
-        "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch"
+        "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch",
+        "transportfachfrau-mann-c-e-m-w-d-100-bms-building-materials-solothurn"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -120,12 +128,12 @@
     },
     {
       "id": "bms-building-f884b7632019",
-      "slug": "transportfachfrau-mann-c-e-m-w-d-100-bms-building-materials-hunzenschwil",
+      "slug": "specialista-dei-trasporti-c-e-m-f-d-100-bms-building-materials-hunzenschwil",
       "slugByLocale": {
         "de": "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch",
-        "it": "transportfachfrau-mann-c-e-m-w-d-100-bms-building-materials-hunzenschwil",
-        "en": "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch-2",
-        "fr": "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch-2"
+        "it": "specialista-dei-trasporti-c-e-m-f-d-100-bms-building-materials-hunzenschwil",
+        "en": "transport-specialist-c-e-m-f-d-100-bms-building-materials-hunzenschwil",
+        "fr": "specialiste-du-transport-c-e-h-f-d-100-bms-building-materials-hunzenschwil"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -207,11 +215,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch-2",
+          "transportfachfrau-mann-c-e-m-w-d-100-bms-building-materials-hunzenschwil"
+        ],
+        "en": [
+          "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch-2"
+        ],
+        "fr": [
           "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch-2"
         ]
       },
       "previousSlugs": [
-        "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch-2"
+        "transportfachfrau-mann-c-e-w-m-d-100-bms-building-ch-2",
+        "transportfachfrau-mann-c-e-m-w-d-100-bms-building-materials-hunzenschwil"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -235,12 +251,12 @@
     },
     {
       "id": "bms-building-b96c0a460675",
-      "slug": "kundenberatung-aussendienst-platten-w-m-d-100-bms-building-ch",
+      "slug": "servizio-di-assistenza-clienti-piastre-di-servizio-m-f-d-100-bms-building-materials-solothurn",
       "slugByLocale": {
         "de": "kundenberatung-aussendienst-platten-w-m-d-100-bms-building-ch",
-        "it": "kundenberatung-aussendienst-platten-w-m-d-100-bms-building-ch",
-        "en": "kundenberatung-aussendienst-platten-w-m-d-100-bms-building-ch",
-        "fr": "kundenberatung-aussendienst-platten-w-m-d-100-bms-building-ch"
+        "it": "servizio-di-assistenza-clienti-piastre-di-servizio-m-f-d-100-bms-building-materials-solothurn",
+        "en": "customer-service-field-service-plates-m-f-d-100-bms-building-materials-solothurn",
+        "fr": "service-a-la-clientele-plaques-de-service-sur-le-terrain-h-f-d-100-bms-building-materials-solothurn"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -340,16 +356,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T21:17:06.794Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-12T21:13:27.354Z"
+      "firstSeenAt": "2026-10-12T21:13:27.354Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberatung-aussendienst-platten-w-m-d-100-bms-building-ch"
+        ],
+        "en": [
+          "kundenberatung-aussendienst-platten-w-m-d-100-bms-building-ch"
+        ],
+        "fr": [
+          "kundenberatung-aussendienst-platten-w-m-d-100-bms-building-ch"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberatung-aussendienst-platten-w-m-d-100-bms-building-ch"
+      ]
     },
     {
       "id": "bms-building-d71f621c3f6e",
-      "slug": "key-account-management-innenausbau-w-m-d-100-bms-building-ch",
+      "slug": "gestione-account-chiave-interior-design-m-f-d-100-bms-building-materials-bern",
       "slugByLocale": {
         "de": "key-account-management-innenausbau-w-m-d-100-bms-building-ch",
-        "it": "key-account-management-innenausbau-w-m-d-100-bms-building-ch",
+        "it": "gestione-account-chiave-interior-design-m-f-d-100-bms-building-materials-bern",
         "en": "key-account-management-innenausbau-w-m-d-100-bms-building-ch",
-        "fr": "key-account-management-innenausbau-w-m-d-100-bms-building-ch"
+        "fr": "gestion-de-compte-cle-design-d-interieur-h-f-d-100-bms-building-materials-bern"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -453,7 +483,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T21:17:05.559Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-15T21:16:17.679Z"
+      "firstSeenAt": "2026-10-15T21:16:17.679Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "key-account-management-innenausbau-w-m-d-100-bms-building-ch"
+        ],
+        "fr": [
+          "key-account-management-innenausbau-w-m-d-100-bms-building-ch"
+        ]
+      },
+      "previousSlugs": [
+        "key-account-management-innenausbau-w-m-d-100-bms-building-ch"
+      ]
     },
     {
       "id": "bms-building-5235613b9ad3",

@@ -11326,12 +11326,12 @@
     },
     {
       "id": "ubs-ceae9bcf81d6",
-      "slug": "quant-summer-internship-qsi-ubs-zurich",
+      "slug": "tirocinio-estivo-in-ambito-quantitativo-qsi-ubs-zurich",
       "slugByLocale": {
         "en": "quant-summer-internship-qsi-ubs-zurich",
-        "it": "quant-summer-internship-qsi-ubs-zurich",
-        "de": "quant-summer-internship-qsi-ubs-zurich",
-        "fr": "quant-summer-internship-qsi-ubs-zurich"
+        "it": "tirocinio-estivo-in-ambito-quantitativo-qsi-ubs-zurich",
+        "de": "quant-sommerpraktikum-qsi-ubs-zurich",
+        "fr": "nombre-de-stagiaires-d-ete-qsi-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -11416,7 +11416,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:19:05.135Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:19:05.135Z"
+      "firstSeenAt": "2026-12-03T21:19:05.135Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "quant-summer-internship-qsi-ubs-zurich"
+        ],
+        "de": [
+          "quant-summer-internship-qsi-ubs-zurich"
+        ],
+        "fr": [
+          "quant-summer-internship-qsi-ubs-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "quant-summer-internship-qsi-ubs-zurich"
+      ]
     },
     {
       "id": "ubs-1238644eef70",
@@ -11808,12 +11822,12 @@
     },
     {
       "id": "ubs-4c22b7066c98",
-      "slug": "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland-schweiz-zentralschweiz-schweiz-nordschweiz-schweiz-aargau-solothurn",
+      "slug": "customer-service-manager-portafoglio-clienti-aziendale-temporaneo-ubs-soletta",
       "slugByLocale": {
         "de": "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland",
-        "it": "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland-schweiz-zentralschweiz-schweiz-nordschweiz-schweiz-aargau-solothurn",
-        "en": "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland",
-        "fr": "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland"
+        "it": "customer-service-manager-portafoglio-clienti-aziendale-temporaneo-ubs-soletta",
+        "en": "client-service-manager-business-customer-portfolio-temporary-ubs-soletta",
+        "fr": "gestionnaire-de-services-clients-portefeuille-client-d-affaires-temporaire-ubs-soletta"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -11868,11 +11882,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland",
+          "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland-schweiz-zentralschweiz-schweiz-nordschweiz-schweiz-aargau-solothurn"
+        ],
+        "en": [
+          "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland"
+        ],
+        "fr": [
           "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland"
         ]
       },
       "previousSlugs": [
-        "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland"
+        "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland",
+        "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland-schweiz-zentralschweiz-schweiz-nordschweiz-schweiz-aargau-solothurn"
       ],
       "salaryMin": 109000,
       "salaryMax": 167000,
@@ -12174,12 +12196,12 @@
     },
     {
       "id": "ubs-b707fd2a9a89",
-      "slug": "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
+      "slug": "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino",
       "slugByLocale": {
         "en": "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
-        "it": "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
+        "it": "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino",
         "de": "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
-        "fr": "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland"
+        "fr": "avocat-unite-d-enquete-sur-les-litiges-ubs-ticino"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -12250,7 +12272,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:18:59.559Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-23T21:19:06.801Z"
+      "firstSeenAt": "2026-11-23T21:19:06.801Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland"
+        ],
+        "fr": [
+          "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland"
+      ]
     },
     {
       "id": "ubs-e20cc3583627",

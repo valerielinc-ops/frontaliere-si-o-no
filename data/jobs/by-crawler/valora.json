@@ -2502,10 +2502,10 @@
     },
     {
       "id": "valora-9c8da3a19cd3",
-      "slug": "verkauferin-verkaufer-k-kiosk-8-std-valora-bern",
+      "slug": "venditore-venditore-k-kiosk-8-ore-valora-group-bern-af6b35",
       "slugByLocale": {
         "de": "verkauferin-verkaufer-k-kiosk-8-std-valora-bern",
-        "it": "verkauferin-verkaufer-k-kiosk-8-std-valora-bern",
+        "it": "venditore-venditore-k-kiosk-8-ore-valora-group-bern-af6b35",
         "en": "verkauferin-verkaufer-k-kiosk-8-std-valora-bern",
         "fr": "verkauferin-verkaufer-k-kiosk-8-std-valora-bern"
       },
@@ -2570,16 +2570,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:19:11.219Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-16T23:44:47.487Z"
+      "firstSeenAt": "2026-09-16T23:44:47.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkauferin-verkaufer-k-kiosk-8-std-valora-bern"
+        ]
+      },
+      "previousSlugs": [
+        "verkauferin-verkaufer-k-kiosk-8-std-valora-bern"
+      ]
     },
     {
       "id": "valora-f0b92954bf48",
-      "slug": "verkauferin-verkaufer-avec-10-std-valora-bern",
+      "slug": "venditrice-venditore-con-10-ore-valora-group-bern",
       "slugByLocale": {
         "de": "verkauferin-verkaufer-avec-10-std-valora-bern",
-        "it": "verkauferin-verkaufer-avec-10-std-valora-bern",
-        "en": "verkauferin-verkaufer-avec-10-std-valora-bern",
-        "fr": "verkauferin-verkaufer-avec-10-std-valora-bern"
+        "it": "venditrice-venditore-con-10-ore-valora-group-bern",
+        "en": "salesperson-with-10-hrs-valora-group-bern",
+        "fr": "vendeur-avec-10-heures-valora-group-bern"
       },
       "company": "Valora Group",
       "companyKey": "valora",
@@ -2642,16 +2650,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:19:11.218Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:19:11.218Z"
+      "firstSeenAt": "2026-12-03T21:19:11.218Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkauferin-verkaufer-avec-10-std-valora-bern"
+        ],
+        "en": [
+          "verkauferin-verkaufer-avec-10-std-valora-bern"
+        ],
+        "fr": [
+          "verkauferin-verkaufer-avec-10-std-valora-bern"
+        ]
+      },
+      "previousSlugs": [
+        "verkauferin-verkaufer-avec-10-std-valora-bern"
+      ]
     },
     {
       "id": "valora-0f0b9166ffa6",
-      "slug": "verkauferin-verkaufer-k-kiosk-20-5-std-valora-solothurn",
+      "slug": "venditore-seller-k-kiosk-20-5-ore-valora-group-solothurn",
       "slugByLocale": {
         "de": "verkauferin-verkaufer-k-kiosk-20-5-std-valora-solothurn",
-        "it": "verkauferin-verkaufer-k-kiosk-20-5-std-valora-solothurn",
-        "en": "verkauferin-verkaufer-k-kiosk-20-5-std-valora-solothurn",
-        "fr": "verkauferin-verkaufer-k-kiosk-20-5-std-valora-solothurn"
+        "it": "venditore-seller-k-kiosk-20-5-ore-valora-group-solothurn",
+        "en": "seller-seller-k-kiosk-20-5-hours-valora-group-solothurn",
+        "fr": "kiosque-vendeur-vendeur-k-20-5-heures-valora-group-solothurn"
       },
       "company": "Valora Group",
       "companyKey": "valora",
@@ -2714,7 +2736,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:19:11.213Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:19:11.213Z"
+      "firstSeenAt": "2026-12-03T21:19:11.213Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkauferin-verkaufer-k-kiosk-20-5-std-valora-solothurn"
+        ],
+        "en": [
+          "verkauferin-verkaufer-k-kiosk-20-5-std-valora-solothurn"
+        ],
+        "fr": [
+          "verkauferin-verkaufer-k-kiosk-20-5-std-valora-solothurn"
+        ]
+      },
+      "previousSlugs": [
+        "verkauferin-verkaufer-k-kiosk-20-5-std-valora-solothurn"
+      ]
     },
     {
       "id": "valora-cdd42fc63236",

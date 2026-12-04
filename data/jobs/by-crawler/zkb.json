@@ -3951,12 +3951,12 @@
     },
     {
       "id": "zkb-a54e0ff2f1bd",
-      "slug": "berater-in-frontoffice-leasing-exp-zkb-zurich",
+      "slug": "consulente-front-office-leasing-exp-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "berater-in-frontoffice-leasing-exp-zkb-zurich",
-        "it": "berater-in-frontoffice-leasing-exp-zkb-zurich",
-        "en": "berater-in-frontoffice-leasing-exp-zkb-zurich",
-        "fr": "berater-in-frontoffice-leasing-exp-zkb-zurich"
+        "it": "consulente-front-office-leasing-exp-zurcher-kantonalbank-zurich",
+        "en": "front-office-leasing-advisor-exp-zurcher-kantonalbank-zurich",
+        "fr": "conseiller-ere-front-office-leasing-exp-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -4019,7 +4019,21 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-03T21:17:55.824Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:17:55.824Z"
+      "firstSeenAt": "2026-12-03T21:17:55.824Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berater-in-frontoffice-leasing-exp-zkb-zurich"
+        ],
+        "en": [
+          "berater-in-frontoffice-leasing-exp-zkb-zurich"
+        ],
+        "fr": [
+          "berater-in-frontoffice-leasing-exp-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "berater-in-frontoffice-leasing-exp-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-3535306b54fc",
@@ -4285,7 +4299,7 @@
         "de": "senior-innovation-manager-m-w-d-zkb-zurich",
         "it": "senior-innovation-manager-m-w-d-zkb-zurich",
         "en": "senior-innovation-manager-m-w-d-zkb-zurich",
-        "fr": "senior-innovation-manager-m-w-d-zkb-zurich"
+        "fr": "directeur-principal-de-l-innovation-h-f-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -4348,16 +4362,24 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-03T21:17:54.061Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:17:54.061Z"
+      "firstSeenAt": "2026-12-03T21:17:54.061Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-innovation-manager-m-w-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-innovation-manager-m-w-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-1f680fe9cc13",
-      "slug": "business-analyst-billing-payments-m-w-d-zkb-zurich",
+      "slug": "business-analyst-fatturazione-e-pagamenti-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "business-analyst-billing-payments-m-w-d-zkb-zurich",
-        "it": "business-analyst-billing-payments-m-w-d-zkb-zurich",
+        "it": "business-analyst-fatturazione-e-pagamenti-zurcher-kantonalbank-zurich",
         "en": "business-analyst-billing-payments-m-w-d-zkb-zurich",
-        "fr": "business-analyst-billing-payments-m-w-d-zkb-zurich"
+        "fr": "analyste-metier-facturation-et-paiements-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -4422,7 +4444,18 @@
       "validThrough": "2027-03-03T21:17:53.614Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-03T21:17:53.614Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "business-analyst-billing-payments-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "business-analyst-billing-payments-m-w-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "business-analyst-billing-payments-m-w-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-34f8bf5d654e",
