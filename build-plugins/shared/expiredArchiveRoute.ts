@@ -1,0 +1,69 @@
+// expiredArchiveRoute.ts
+//
+// Where an expired job's page lives when the archive KNOWS its section.
+//
+// The registry `data/all-known-job-slugs` keeps one path per slug and locale,
+// written the first time the slug is seen and never corrected. The expired
+// archive (`data/expired-jobs.json`) carries the job's canton. When the two
+// disagree on the SECTION (same slug, other canton), the archive is the
+// evidence: the page is emitted at the archive's section, and the registry
+// path stops serving a stub (it 404s at the origin, so the Worker's job-canon
+// map sends it to the page that exists).
+//
+// Scope, deliberately narrow:
+//   - non-IT locales only (IT already emits at its route-aware path);
+//   - the archive must carry a RECORDED identity (a real title) and a known,
+//     non-Ticino canton. A Ticino archive keeps the legacy-section behaviour
+//     (the Worker recovers a TI path when the registry has a native canton);
+//   - only the SECTION may differ: the slug segment of the registry path must
+//     be the slug itself. A localized registry path (another slug) stays an
+//     alias handled by the Worker.
+
+import { resolveExpiredRouteCanton } from '../../scripts/lib/expired-route-canton.mjs';
+import { AGGREGATE_KEY, resolveKnownJobCanton } from './cantonSection';
+import { buildCanonicalJobDetailPath } from './jobDetailPath';
+
+export type ExpiredArchiveRouteLocale = 'it' | 'en' | 'de' | 'fr';
+
+export interface ExpiredArchiveRouteSource {
+  readonly canton?: unknown;
+  readonly previousSlugCantonByLocale?: unknown;
+}
+
+/**
+ * Section-aware path owned by an archive with a recorded identity and a known
+ * non-Ticino canton, or `null` when the archive does not own a route of its own.
+ */
+export function archiveOwnedRoutePath(input: {
+  readonly locale: ExpiredArchiveRouteLocale;
+  readonly slug: string;
+  readonly archive?: ExpiredArchiveRouteSource | null;
+  /** `hasRecordedJobIdentity(archive)` or the recorded identity of the orphan evidence. */
+  readonly identityRecorded: boolean;
+}): string | null {
+  const { locale, slug, archive, identityRecorded } = input;
+  if (locale === 'it' || !identityRecorded || !archive || !slug) return null;
+  const routeCanton = resolveExpiredRouteCanton(archive, locale, slug);
+  if (!routeCanton) return null;
+  // An unknown or conflicting canton is not evidence of a section.
+  const known = resolveKnownJobCanton({ canton: routeCanton });
+  if (!known || known === 'TI' || known === AGGREGATE_KEY) return null;
+  return buildCanonicalJobDetailPath(locale, routeCanton, slug);
+}
+
+/** `/en/find-jobs-lucerne/slug/` -> `/en/find-jobs-lucerne` (the job-canon prefix). */
+export function expiredRoutePrefix(path: string): string {
+  const segments = String(path ?? '').split('/').filter(Boolean);
+  return `/${segments.slice(0, -1).join('/')}`;
+}
+
+/** Key of the ledger handed from the jobs SEO pass to the job-canon map. */
+export function expiredRouteLedgerKey(locale: string, slug: string): string {
+  return `${locale}\u0000${slug}`;
+}
+
+export function parseExpiredRouteLedgerKey(key: string): { locale: string; slug: string } | null {
+  const separator = key.indexOf('\u0000');
+  if (separator <= 0 || separator === key.length - 1) return null;
+  return { locale: key.slice(0, separator), slug: key.slice(separator + 1) };
+}

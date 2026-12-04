@@ -32,6 +32,7 @@ import {
   type JobCanonEntryLike,
 } from '../build-plugins/shared/jobCanonBridgePaths';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { expiredRouteLedgerKey, expiredRoutePrefix } from '../build-plugins/shared/expiredArchiveRoute';
 import { getSafeDistPageTargets } from '../build-plugins/shared/distPathSafety';
 import { jobCanonTarget } from '../infra/cloudflare-worker/locale-router.js';
 import {
@@ -44,6 +45,7 @@ import { localeJobsSplitPlugin } from '../build-plugins/localeJobsSplitPlugin';
 import {
   _resetJobsSeoPagesSignalForTests,
   registerJobsSeoPagesProducer,
+  setExpiredRoutePrefixes,
   resolveJobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
 } from '../build-plugins/shared/buildSignals';
@@ -1134,6 +1136,72 @@ describe('staged job-canon ordering handoff', () => {
       }
     } finally {
       logSpy.mockRestore();
+    }
+  });
+
+  it('publishes the archive section of an expired page (expired-route) over the registry prefix, never over an active page', async () => {
+    delete process.env.BUILD_LOCALE;
+    process.env.BUILD_STAGE = 'single';
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-canon-expired-route-'));
+    const locales = ['en', 'de', 'fr'] as const;
+    // Registry written once under Basel; the archive (and the page) say Lucerne.
+    const archiveSlug = 'synthetic-archive-seller';
+    const archiveFixedSlug = 'synthetic-archive-untouched';
+    const sharedSlug = 'synthetic-shared-slug';
+    const registry: Record<string, Record<string, string>> = {};
+    for (const slug of [archiveSlug, archiveFixedSlug, sharedSlug]) {
+      registry[slug] = Object.fromEntries(
+        locales.map((locale) => [locale, buildCanonicalJobDetailPath(locale, 'BS', slug)]),
+      );
+    }
+    // A current job owns `sharedSlug` in EN under Zurich: its prefix always wins.
+    const activeJob = {
+      ...sourceJob('expired-route-active', 4),
+      slugByLocale: { it: 'expired-route-active-it', en: sharedSlug, de: 'expired-route-active-de', fr: 'expired-route-active-fr' },
+    };
+    const ledger = new Map<string, string>();
+    for (const locale of locales) {
+      ledger.set(expiredRouteLedgerKey(locale, archiveSlug), expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'LU', archiveSlug)));
+      ledger.set(expiredRouteLedgerKey(locale, sharedSlug), expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'LU', sharedSlug)));
+    }
+
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'data', 'jobs.json'), '[]');
+    fs.mkdirSync(path.join(root, 'dist', 'data'), { recursive: true });
+    const { datePosted: _datePosted, firstSeenAt: _firstSeenAt, ...publicJob } = activeJob;
+    fs.writeFileSync(path.join(root, 'dist', 'data', 'jobs-slug-map.json'), JSON.stringify([publicJob]));
+    writeAllKnownJobSlugs(registry, root);
+    setJobCanonOrderingFields([activeJob]);
+    setExpiredRoutePrefixes(ledger);
+
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    try {
+      const workerPlugin = jobCanonRedirectMapPlugin(root);
+      await (workerPlugin.closeBundle as () => Promise<void>).call(workerPlugin);
+
+      const readPrefix = (slug: string, locale: string): string | undefined => {
+        const v2Path = path.join(root, 'dist', 'job-canon', 'v2', `${jobCanonV2ShardKey(slug)}.json`);
+        const v2 = JSON.parse(fs.readFileSync(v2Path, 'utf8')) as Record<string, Record<string, string>>;
+        return v2[slug]?.[locale];
+      };
+      for (const locale of locales) {
+        const lucerne = expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'LU', archiveSlug));
+        const basel = expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'BS', archiveSlug));
+        expect(lucerne).not.toBe(basel);
+        // The archive section replaces the registry one: what the page and the Worker agree on.
+        expect(readPrefix(archiveSlug, locale)).toBe(lucerne);
+        // No ledger entry: the registry prefix is untouched.
+        expect(readPrefix(archiveFixedSlug, locale)).toBe(expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'BS', archiveFixedSlug)));
+      }
+      // The active page's section prevails over the archive's in the locale it owns.
+      const activeEn = expiredRoutePrefix(buildCanonicalJobDetailPath('en', activeJob, sharedSlug, 'ZH'));
+      expect(readPrefix(sharedSlug, 'en')).toBe(activeEn);
+      expect(readPrefix(sharedSlug, 'en')).not.toBe(expiredRoutePrefix(buildCanonicalJobDetailPath('en', 'LU', sharedSlug)));
+      // The other locales have no active owner: the archive section applies.
+      expect(readPrefix(sharedSlug, 'de')).toBe(expiredRoutePrefix(buildCanonicalJobDetailPath('de', 'LU', sharedSlug)));
+    } finally {
+      logSpy.mockRestore();
+      setExpiredRoutePrefixes(null);
     }
   });
 

@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -7,8 +8,17 @@ import {
  appendNativeJobPrefixIndex,
   buildCantonAwareJobDetailPath,
   buildNativeJobPrefixIndex,
+  expiredArchiveRouteReplacesRegistry,
   nativeJobPathRecoveredByWorker,
 } from '../build-plugins/jobsSeoPagesPlugin';
+import { archiveOwnedRoutePath, expiredRouteLedgerKey, expiredRoutePrefix } from '../build-plugins/shared/expiredArchiveRoute';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import {
+  ALTERNATE_LOCALES,
+  buildExpiredSitemapClusterEntries,
+  buildLocaleAlternateBlock,
+  resolveLocaleClusterClaim,
+} from '../build-plugins/shared/localeAlternateBlock';
 import { augmentExpiredSliceIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
 import { sanitizeSitemapHreflangReciprocity } from '../build-plugins/sitemapAliasPlugin';
 
@@ -589,5 +599,118 @@ describe('expired German routes stored under a legacy non-routable section', () 
       'de', 'synthetic-moved-example', '/de/jobs-in-zurich/synthetic-moved-example/', tracking, index,
     )).toBe(true);
     expect(nativeJobPathRecoveredByWorker('de', slug, `/de/jobs-in-basel/${slug}/`, tracking, index)).toBe(true);
+  });
+});
+
+// An expired archive with a recorded identity and a canton publishes its page
+// at ITS section, even when the registry (written once, never corrected) still
+// names another section for the same slug and locale.
+describe('expired archive route replaces a stale registry section', () => {
+  const slug = 'synthetic-archive-seller';
+  const base = 'https://frontaliereticino.ch';
+  const nonIt = ['en', 'de', 'fr'] as const;
+  const registryPath = (locale: Locale, canton = 'BS') => buildCanonicalJobDetailPath(locale, canton, slug);
+  const registryTracking = (): Tracking => ({
+    [slug]: Object.fromEntries(nonIt.map((locale) => [locale, registryPath(locale)])) as Tracking[string],
+  });
+  const archive = { canton: 'LU' };
+  const owned = (locale: Locale, record: Record<string, unknown> | null = archive, identityRecorded = true) =>
+    archiveOwnedRoutePath({ locale, slug, archive: record, identityRecorded });
+
+  it.each(nonIt)('emits %s at the archive section instead of deferring to the Worker', (locale) => {
+    const tracking = registryTracking();
+    const index = buildNativeJobPrefixIndex(tracking, prefixes, sections);
+    const archivePath = buildCanonicalJobDetailPath(locale, 'LU', slug);
+    expect(archivePath).not.toBe(registryPath(locale));
+    // Before: the page was skipped because the path differs from the registry.
+    expect(nativeJobPathRecoveredByWorker(locale, slug, archivePath, tracking, index)).toBe(true);
+    // After: the archive owns that route and replaces the registry section.
+    expect(owned(locale)).toBe(archivePath);
+    expect(expiredArchiveRouteReplacesRegistry(locale, slug, archivePath, tracking, index, owned(locale))).toBe(true);
+    // The registry path itself is not the archive route.
+    expect(expiredArchiveRouteReplacesRegistry(locale, slug, registryPath(locale), tracking, index, owned(locale))).toBe(false);
+  });
+
+  it('keeps today\'s behaviour without a recorded identity, with a Ticino or unknown canton, and for IT', () => {
+    const tracking = registryTracking();
+    const index = buildNativeJobPrefixIndex(tracking, prefixes, sections);
+    expect(owned('en', archive, false)).toBeNull();
+    expect(owned('en', { canton: 'TI' })).toBeNull();
+    expect(owned('en', { canton: 'XX' })).toBeNull();
+    expect(owned('en', {})).toBeNull();
+    expect(owned('en', null)).toBeNull();
+    expect(owned('it')).toBeNull();
+    const archivePath = buildCanonicalJobDetailPath('en', 'LU', slug);
+    expect(expiredArchiveRouteReplacesRegistry('en', slug, archivePath, tracking, index, null)).toBe(false);
+    expect(expiredArchiveRouteReplacesRegistry('it', slug, archivePath, tracking, index, archivePath)).toBe(false);
+  });
+
+  it('reads the canton of a transferred alias route before the top-level canton', () => {
+    expect(owned('en', { canton: 'TI', previousSlugCantonByLocale: { en: { [slug]: 'LU' } } }))
+      .toBe(buildCanonicalJobDetailPath('en', 'LU', slug));
+  });
+
+  it('leaves a localized registry slug and a contested slug to the Worker', () => {
+    const archivePath = buildCanonicalJobDetailPath('en', 'LU', slug);
+    // Registry path ends with another slug: that is an alias, not a stale section.
+    const localized: Tracking = { [slug]: { en: '/en/find-jobs-basel/synthetic-other-slug' } };
+    expect(expiredArchiveRouteReplacesRegistry(
+      'en', slug, archivePath, localized, buildNativeJobPrefixIndex(localized, prefixes, sections), owned('en'),
+    )).toBe(false);
+    // Another record carries the same slug under a third section.
+    const contested: Tracking = {
+      ...registryTracking(),
+      'synthetic-other-key': { en: `${buildCanonicalJobDetailPath('en', 'ZH', slug)}` },
+    };
+    expect(expiredArchiveRouteReplacesRegistry(
+      'en', slug, archivePath, contested, buildNativeJobPrefixIndex(contested, prefixes, sections), owned('en'),
+    )).toBe(false);
+    // No registry row for this locale: nothing to replace.
+    const missing: Tracking = { [slug]: { de: registryPath('de') } };
+    expect(expiredArchiveRouteReplacesRegistry(
+      'en', slug, archivePath, missing, buildNativeJobPrefixIndex(missing, prefixes, sections), owned('en'),
+    )).toBe(false);
+  });
+
+  it.each(nonIt)('keeps path, canonical, hreflang, sitemap loc and job-canon prefix on one route (%s)', (locale) => {
+    const paths = Object.fromEntries(
+      ALTERNATE_LOCALES.map((alt) => [alt, buildCanonicalJobDetailPath(alt, 'LU', slug)]),
+    ) as Record<Locale, string>;
+    const emitted = paths[locale];
+    expect(owned(locale)).toBe(emitted);
+
+    const canonical = `${base}${emitted}`;
+    const hreflang = buildLocaleAlternateBlock({
+      eligibleLocales: ALTERNATE_LOCALES,
+      hrefFor: (alt) => `${base}${paths[alt]}`,
+    });
+    expect(hreflang).toContain(`hreflang="${locale}" href="${canonical}"`);
+    for (const alt of ALTERNATE_LOCALES) expect(hreflang).toContain(`href="${base}${paths[alt]}"`);
+
+    const claim = resolveLocaleClusterClaim(paths, new Set<string>());
+    const sitemap = buildExpiredSitemapClusterEntries(paths, claim, {
+      eligibleLocales: ALTERNATE_LOCALES,
+      emitAlternates: true,
+      hrefFor: (alt) => `${base}${paths[alt]}`,
+      locFor: (alt) => `${base}${paths[alt]}`,
+      lastmod: '<lastmod>2026-01-01</lastmod>',
+    }).join('\n');
+    expect(sitemap).toContain(`<loc>${canonical}</loc>`);
+
+    // The job-canon prefix the Worker 301s to rebuilds exactly the emitted path.
+    const ledger = new Map([[expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(emitted)]]);
+    expect(`${ledger.get(expiredRouteLedgerKey(locale, slug))}/${slug}/`).toBe(emitted);
+    expect(ledger.get(expiredRouteLedgerKey(locale, slug))).not.toBe(expiredRoutePrefix(registryPath(locale)));
+  });
+
+  it('wires one route through the emitter, the ledger and the self-healing pass', () => {
+    const source = readFileSync(new URL('../build-plugins/jobsSeoPagesPlugin.ts', import.meta.url), 'utf8');
+    // The page is emitted, canonicalised and listed at `relPath`; the ledger takes the same value.
+    expect(source).toContain('const selfUrl = `${BASE_URL}${withSlash(relPath)}`;');
+    expect(source).toContain('expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(relPath));');
+    // Both expired-loop guards use the archive-aware predicate (sitemap candidates and emission).
+    expect(source.match(/expiredPathRecoveredByWorker\((candidateLocale|locale), slug, (candidatePath|relPath), __slArchiveRoute\(/g)).toHaveLength(2);
+    // The registry path never serves a stub for a slug whose archive page lives elsewhere.
+    expect(source).toMatch(/const __archiveRoutePrefix = expiredRouteLedger\.get\(expiredRouteLedgerKey\(locale, slug\)\);\s*\n\s*if \(__archiveRoutePrefix !== undefined && __archiveRoutePrefix !== expiredRoutePrefix\(relPath\)\) continue;/);
   });
 });
