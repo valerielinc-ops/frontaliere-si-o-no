@@ -484,9 +484,13 @@ describe('judgeLive — never notify a non-job page, never delete a live one', (
       '<meta name=robots content="no&#105;ndex,follow">',
       '<meta name="robots" content="&#x6e;oindex">',
       '<meta name=robots content="index,&#32;noindex">',
-      '<meta name=&quot;robots&quot; content=&quot;noindex&quot;>',
     ]) expect(hasRobotsNoindex(tag), tag).toBe(true);
     for (const tag of [
+      // Entity-encoded quotes are not attribute delimiters: an HTML parser reads
+      // the unquoted value `"robots"` (quotes included), so neither a browser nor
+      // Googlebot sees a robots meta here. Calling it noindex would let a 200
+      // page count as a verified URL_DELETED.
+      '<meta name=&quot;robots&quot; content=&quot;noindex&quot;>',
       '<meta name="robots" content="index, follow, max-snippet:-1">',
       '<meta name=robots content=index,follow,max-snippet:-1,max-image-preview:large>',
       '<meta name=description content="noindex tips">',
