@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { jobSitemapLastmodDay as datasetLastmodDay, JOBPOSTING_FALLBACK_RESTORED_AT } from '../scripts/lib/job-sitemap-lastmod.mjs';
 import {
   jobSitemapLastmodDay,
   jobSitemapLastmodSource,
@@ -46,5 +47,48 @@ describe('job sitemap <lastmod>', () => {
   it('renders a W3C date element', () => {
     const firstSeenAt = daysAgoIso(4);
     expect(renderJobSitemapLastmod({ firstSeenAt })).toBe(`<lastmod>${day(firstSeenAt)}</lastmod>`);
+  });
+
+  describe('JobPosting restoration (#11394 withheld it, #15012 restored it on 2026-10-25)', () => {
+    const restoredDay = JOBPOSTING_FALLBACK_RESTORED_AT.slice(0, 10);
+    const beforeRestore = '2026-09-12T08:00:00Z';
+    const afterRestore = '2026-11-02T08:00:00Z';
+    const now = new Date('2026-12-05T00:00:00Z');
+
+    it('raises an undated job first seen before the restoration to the restoration day', () => {
+      expect(restoredDay).toBe('2026-10-25');
+      expect(jobSitemapLastmodDay({ postingDateSource: 'unknown', firstSeenAt: beforeRestore }, now)).toBe('2026-10-25');
+      expect(jobSitemapLastmodDay({ firstSeenAt: beforeRestore }, now)).toBe('2026-10-25');
+    });
+
+    it('keeps the first-seen day for an undated job first seen after the restoration', () => {
+      expect(jobSitemapLastmodDay({ postingDateSource: 'unknown', firstSeenAt: afterRestore }, now)).toBe('2026-11-02');
+    });
+
+    it('leaves a job with a reported date untouched', () => {
+      expect(jobSitemapLastmodDay({ postingDateSource: 'reported', datePosted: '2026-09-20', firstSeenAt: beforeRestore }, now))
+        .toBe('2026-09-20');
+    });
+
+    it('does not invent a lastmod for a job without any date', () => {
+      expect(jobSitemapLastmodDay({ postingDateSource: 'unknown' }, now)).toBeUndefined();
+      expect(jobSitemapLastmodDay({ postingDateSource: 'unknown', firstSeenAt: 'garbage' }, now)).toBeUndefined();
+    });
+
+    it('does not apply before the restoration instant has passed', () => {
+      expect(jobSitemapLastmodDay({ postingDateSource: 'unknown', firstSeenAt: '2026-09-12T08:00:00Z' }, new Date('2026-10-10T00:00:00Z')))
+        .toBe('2026-09-12');
+    });
+
+    it('gives the sitemap and the Indexing API dataset the same day', () => {
+      for (const job of [
+        { postingDateSource: 'unknown', firstSeenAt: beforeRestore },
+        { postingDateSource: 'unknown', firstSeenAt: afterRestore },
+        { postingDateSource: 'reported', datePosted: '2026-09-20', firstSeenAt: beforeRestore },
+        { postingDateSource: 'unknown' },
+      ]) {
+        expect(datasetLastmodDay(job, now)).toBe(jobSitemapLastmodDay(job, now));
+      }
+    });
   });
 });

@@ -15,6 +15,9 @@
  * only with `postingDateSource === 'reported'` — see job-posting-date.mjs) and
  * `firstSeenAt`. Crawl heartbeats, assembler stamps and the build clock are
  * excluded; a job with no qualifying date has no lastmod.
+ *
+ * One more candidate, {@link JOBPOSTING_FALLBACK_RESTORED_AT}, applies only to
+ * a job with no employer-reported date that was first seen before it.
  */
 import {
   compareValidatedPostingDates,
@@ -22,11 +25,31 @@ import {
   resolveReportedPostingDate,
 } from './job-posting-date.mjs';
 
+/**
+ * Moment the JobPosting of jobs WITHOUT an employer-reported publication date
+ * went live again. PR #11394 (2026-10-04) withheld the JobPosting from every
+ * job whose `postingDateSource` is not `reported`; PR #15012 restored it with
+ * the first-seen date as fallback, in production from the first successful
+ * deploy containing it (finished 2026-10-25T00:55Z). Google kept the
+ * JobPosting-less crawl of those pages, and their lastmod (firstSeenAt)
+ * predates the change, so it never learned the structured data came back.
+ * For such a job first seen before this instant the lastmod is raised to it.
+ * Jobs with a reported date, or first seen later, are unaffected; the
+ * expired-jobs sitemap uses `expiredAt` and does not read this module.
+ */
+export const JOBPOSTING_FALLBACK_RESTORED_AT = '2026-10-25T00:55:10Z';
+
 /** Most recent qualifying ISO date string for a job, or null when none exists. */
 export function jobSitemapLastmodSource(job, now = new Date()) {
   if (!job) return null;
   let latest = null;
-  for (const candidate of [resolveReportedPostingDate(job, now), resolveFirstSeenPostingDate(job, now)]) {
+  const reported = resolveReportedPostingDate(job, now);
+  const firstSeen = resolveFirstSeenPostingDate(job, now);
+  const restored = !reported && firstSeen && compareValidatedPostingDates(firstSeen, JOBPOSTING_FALLBACK_RESTORED_AT) < 0
+    && compareValidatedPostingDates(JOBPOSTING_FALLBACK_RESTORED_AT, now.toISOString()) <= 0
+    ? JOBPOSTING_FALLBACK_RESTORED_AT
+    : null;
+  for (const candidate of [reported, firstSeen, restored]) {
     if (!candidate) continue;
     if (latest === null || compareValidatedPostingDates(candidate, latest) > 0) latest = candidate;
   }
