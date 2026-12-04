@@ -11384,7 +11384,6 @@
         "categoryRaw": "Risk",
         "jobType": ""
       },
-      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 198500,
       "salarySource": "estimated",
@@ -11609,7 +11608,7 @@
       "id": "ubs-ecae4fbe6456",
       "slug": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
       "slugByLocale": {
-        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich",
+        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwaw",
         "it": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
         "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
         "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-2"
@@ -11697,7 +11696,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:19:03.301Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:19:03.301Z"
+      "firstSeenAt": "2026-12-03T21:19:03.301Z",
+      "previousSlugs": [
+        "proxy-voting-securities-specialist-temporary-ubs-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "proxy-voting-securities-specialist-temporary-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-6b65aafe6ea3",
