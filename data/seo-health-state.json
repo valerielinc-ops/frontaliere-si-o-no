@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-03T03:55:36.421Z",
+  "lastRunAt": "2026-12-04T05:18:50.853Z",
   "findings": {
     "cloudflare-5xx-persistent|https://gh-default.frontaliereticino.ch/github/webhook": {
       "code": "cloudflare-5xx-persistent",
       "url": "https://gh-default.frontaliereticino.ch/github/webhook",
-      "consecutiveRuns": 1,
+      "consecutiveRuns": 2,
       "firstSeenAt": "2026-12-03T03:55:36.421Z",
-      "lastSeenAt": "2026-12-03T03:55:36.421Z",
-      "detail": "edge=502 count=79 live=530 surface=github-webhook-default"
+      "lastSeenAt": "2026-12-04T05:18:50.853Z",
+      "detail": "edge=502 count=113 live=530 surface=github-webhook-default"
     }
   },
   "cleanRuns": 0,
-  "lastActionable": false
+  "lastActionable": true
 }
