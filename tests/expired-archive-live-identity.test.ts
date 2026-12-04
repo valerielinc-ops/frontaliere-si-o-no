@@ -187,6 +187,21 @@ describe('archiveRemovedJobsToSlice: a posting that is still active does not exp
     expect(twins.has(gone)).toBe(false);
   });
 
+  it('refuses a pair that declares different source identities even with the same URL and slug', () => {
+    const removed = job({ id: undefined, sourceIdentity: 'url:https://careers.acme-testwerke.example/jobs/1001' });
+    const active = job({ id: undefined, sourceIdentity: 'url:https://careers.acme-testwerke.example/jobs/9999' });
+
+    expect(findLiveIdentityTwins([removed], [active]).size).toBe(0);
+  });
+
+  it('accepts the pair when both declare the same source identity', () => {
+    const declared = 'url:https://careers.acme-testwerke.example/jobs/1001';
+    const removed = job({ id: undefined, sourceIdentity: declared });
+    const active = job({ id: undefined, sourceIdentity: declared });
+
+    expect(findLiveIdentityTwins([removed], [active]).get(removed)).toBe(active);
+  });
+
   it('never pairs records of different companies that happen to share an id', () => {
     const removed = job({ id: 'shared-77', url: 'https://a.example/1' });
     const active = job({ id: 'shared-77', url: 'https://b.example/9', companyKey: 'other-company' });

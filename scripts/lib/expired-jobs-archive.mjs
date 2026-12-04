@@ -1059,7 +1059,8 @@ function lowerSlug(record) {
  *    declare one) shares an identity with the removed job. An identity held by
  *    several active postings names a page, not a posting (Galenica writes one
  *    listing URL for every role), so such a job is archived as before;
- *  - the two records do not carry different job ids;
+ *  - the two records do not declare disjoint source identities
+ *    (`archiveRecordNamesPosting`) and do not carry different job ids;
  *  - the pair is proven to be one posting by more than the shared URL: the same
  *    job id, the same slug, or a route of the removed job the active one already
  *    serves. The last two are weak evidence, so they are refused on an identity
@@ -1114,6 +1115,9 @@ export function findLiveIdentityTwins(removedJobs, activeJobs) {
     }
     if (matches.size !== 1) continue; // none, or an identity several active postings share
     const [active] = matches;
+    // Explicit source identities (own and merge history) that do not intersect
+    // name two different postings, whatever the URL, id, slug or route say.
+    if (!archiveRecordNamesPosting(removed, active)) continue;
     const removedId = trimmedId(removed);
     const activeId = trimmedId(active);
     if (removedId && activeId && removedId.toLowerCase() !== activeId.toLowerCase()) continue;
@@ -1151,12 +1155,16 @@ function carryRemovedRoutesOntoLiveTwin(active, removed, source) {
     transferSlugHistory(candidate, removed, source, { skipSelfCanonical: true });
     const after = localeRouteKeys(candidate);
     const required = [...localeRouteKeys(removed), ...before];
-    if (!required.every((routeKey) => after.has(routeKey))) return false;
+    if (!required.every((routeKey) => after.has(routeKey))) {
+      console.warn(`  ⚠️ ${source}: ${removed.slug} not retained, the active twin would not serve all its routes → archived as expired.`);
+      return false;
+    }
     for (const field of ROUTE_HISTORY_FIELDS) {
       if (candidate[field]) active[field] = candidate[field];
     }
     return true;
-  } catch {
+  } catch (error) {
+    console.warn(`  ⚠️ ${source}: ${removed?.slug} not retained (${error?.message || error}) → archived as expired.`);
     return false;
   }
 }
