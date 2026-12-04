@@ -49,7 +49,6 @@
         "fr": "caissiere-caissier-f-h-d-landi-region-neuchatel-sa-val-de-travers"
       },
       "crawledAt": "2026-12-03T21:29:47.275Z",
-      "needsRetranslation": true,
       "id": "volg-fenaco-81faf58865ed",
       "salaryMin": 72000,
       "salaryMax": 110500,
@@ -4834,7 +4833,6 @@
           "venditore-venditore-m-f-d-volg-wolfenschiessen-618d960358",
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen-cc8e8e24a4",
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen",
-          "venditore-venditore-m-f-d-volg-wolfenschiessen-b01c9abc24",
           "venditore-venditore-m-f-d-volg-wolfenschiessen"
         ],
         "en": [
@@ -4852,7 +4850,6 @@
         "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen-846bc140a2",
         "venditore-venditore-m-f-d-volg-wolfenschiessen-618d960358",
         "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen-cc8e8e24a4",
-        "venditore-venditore-m-f-d-volg-wolfenschiessen-b01c9abc24",
         "venditore-venditore-m-f-d-volg-wolfenschiessen"
       ],
       "previousSlugCantonByLocale": {
@@ -4945,14 +4942,12 @@
         "it": [
           "venditore-venditore-m-f-d-volg-wolfenschiessen-84c06f",
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen",
-          "venditore-venditore-m-f-d-volg-wolfenschiessen-618d960358",
           "venditore-venditore-m-f-d-volg-wolfenschiessen"
         ]
       },
       "previousSlugs": [
         "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen",
         "venditore-venditore-m-f-d-volg-wolfenschiessen-84c06f",
-        "venditore-venditore-m-f-d-volg-wolfenschiessen-618d960358",
         "venditore-venditore-m-f-d-volg-wolfenschiessen"
       ]
     },
@@ -7958,8 +7953,7 @@
       "previousSlugs": [
         "cheffe-de-vente-regionale-chef-de-vente-regional-volg-gibloux-rossens"
       ],
-      "sourceIdentity": "url:https://jobs.fenaco.com/postes-vacants/cheffe-de-vente-regionale-chef-de-vente-regional/9778c76a-c4a8-4575-a3be-3a51b6a12437",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://jobs.fenaco.com/postes-vacants/cheffe-de-vente-regionale-chef-de-vente-regional/9778c76a-c4a8-4575-a3be-3a51b6a12437"
     },
     {
       "title": "Mitarbeiterin / Mitarbeiter Grünbereich (w/m/d)",

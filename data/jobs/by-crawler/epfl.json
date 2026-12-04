@@ -7084,7 +7084,7 @@
       "id": "epfl-3c1454e94ee5",
       "slug": "ux-ui-specialist-epfl-lausanne-2",
       "slugByLocale": {
-        "en": "ux-ui-specialist-epfl-lausanne",
+        "en": "ux-ui-specialist-epfl-lausanne-j02ebo",
         "it": "ux-ui-specialist-epfl-lausanne-2",
         "de": "ux-ui-specialist-epfl-lausanne-2",
         "fr": "ux-ui-specialist-epfl-lausanne-2"
@@ -7152,7 +7152,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:17:52.413Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:17:52.413Z"
+      "firstSeenAt": "2026-12-03T21:17:52.413Z",
+      "previousSlugs": [
+        "ux-ui-specialist-epfl-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "ux-ui-specialist-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-cd062aef6263",
