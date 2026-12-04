@@ -192,6 +192,17 @@ export function parseJobSitemapIndex(xml) {
   return locs.filter((l) => /\/sitemap-jobs(?:-[a-z0-9-]+)?\.xml$/.test(l) && !/sitemap-jobs-expired(?:-\d+)?\.xml$/.test(l));
 }
 
+const NAMED_ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
+
+/** Character references of an HTML attribute value: numeric (decimal, hex) and the common named ones. */
+function decodeHtmlText(s) {
+  return s.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (whole, dec, hex, name) => {
+    if (name) return NAMED_ENTITIES[name.toLowerCase()] ?? whole;
+    const cp = dec ? Number(dec) : parseInt(hex, 16);
+    return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : whole;
+  });
+}
+
 function decodeXmlEntities(s) {
   return s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'");
 }
@@ -327,8 +338,19 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   if (!(max > 0)) return [];
   const out = [];
   const taken = new Set();
+  // One request per job in the notify-as-UPDATED tiers: a job already chosen
+  // by an earlier tier (new, priority, updated) is not chosen again through
+  // another locale. Backlog siblings and URL_DELETED are deliberately exempt.
+  const chosenJobs = new Set();
+  const jobKeyOf = (url) => groups?.get(url)?.key ?? url;
+  const ONE_PER_JOB = new Set(['new', 'priority', 'updated']);
   const push = (url, type, tier) => {
     if (taken.has(url)) return;
+    if (ONE_PER_JOB.has(tier)) {
+      const key = jobKeyOf(url);
+      if (chosenJobs.has(key)) return;
+      chosenJobs.add(key);
+    }
     taken.add(url);
     out.push({ url, type, tier });
   };
@@ -364,15 +386,22 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
     (e.m && daysBetween(e.m, today) <= NEW_JOB_DAYS)
     || (!e.o && e.f > ledger.createdAt && daysBetween(e.f, today) <= NEW_JOB_DAYS)
   );
-  const rank = groups ? ticinoRank : newRank;
+  // Jobs the source grouped rank by canton alone (their representative is the
+  // chosen locale); URLs without group metadata keep the Italian-first ranking.
+  const rank = (url) => (groups?.has(url) ? ticinoRank(url) : newRank(url));
   const newUrls = [...jobs.values()]
     .filter((job) => job.rep && job.urls.some((u) => isNew(ledger.urls[u])))
     .map((job) => job.rep)
     .sort((ua, ub) => rank(ua) - rank(ub) || (ledger.urls[ub].m || '').localeCompare(ledger.urls[ua].m || ''));
 
+  const priorityJobs = new Set();
   const priorityUrls = [...new Set(priority)].filter((url) => {
     const e = ledger.urls[url];
-    return e && fresh(e) && isPriorityDue(e, today);
+    if (!e || !fresh(e) || !isPriorityDue(e, today)) return false;
+    const key = jobKeyOf(url);
+    if (priorityJobs.has(key)) return false;
+    priorityJobs.add(key);
+    return true;
   });
   const reserved = Math.min(priorityUrls.length, Math.floor(max * PRIORITY_RESERVE_SHARE));
   const newHead = Math.max(0, max - reserved);
@@ -486,7 +515,7 @@ export function hasRobotsNoindex(html) {
     for (const m of tag.slice(5).matchAll(/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
       const name = m[1].toLowerCase();
       if (name in attrs) continue; // the first occurrence wins, as in a browser
-      attrs[name] = (m[2] ?? m[3] ?? (m[4] ?? '').replace(/\/$/, '')).trim();
+      attrs[name] = decodeHtmlText(m[2] ?? m[3] ?? (m[4] ?? '').replace(/\/$/, '')).trim();
     }
     if (!/^(?:robots|googlebot)$/i.test(attrs.name || '')) continue;
     if ((attrs.content || '').toLowerCase().split(/[\s,]+/).some((d) => d === 'noindex' || d === 'none')) return true;

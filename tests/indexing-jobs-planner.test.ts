@@ -419,6 +419,43 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
     expect(planSubmissions(l, { today, max: 10, groups }).slice(0, 10).every((p) => p.tier === 'new')).toBe(true);
   });
 
+  it('a job chosen as new is not chosen again through its priority or updated URLs', () => {
+    const entries = fourLocales('one', '2026-12-04');
+    const { l, groups } = seed(entries);
+    const enUrl = job('/en/find-jobs-ticino/one-en/');
+    const plan = planSubmissions(l, { today, max: 10, groups, priority: [enUrl] });
+    expect(plan.filter((p) => p.tier !== 'backlog').map((p) => [p.tier, p.url])).toEqual([['new', job('/cerca-lavoro-ticino/one/')]]);
+    // Two priority URLs of the same job are one request, too.
+    const two = planSubmissions(l, { today, max: 10, groups, priority: [enUrl, job('/de/jobs-im-tessin/one-de/')] });
+    expect(two.filter((p) => p.tier === 'priority')).toHaveLength(0);
+  });
+
+  it('a job whose locales were all sent and all changed is re-sent once', () => {
+    const { l, groups } = seed(fourLocales('one', '2026-12-04'));
+    for (const e of fourLocales('one', '2026-12-04').slice(0, 2)) recordOutcome(l, { url: e.loc, type: 'URL_UPDATED' }, 'sent', '2026-12-02');
+    const later = '2026-12-06';
+    observeSitemap(l, fourLocales('one', '2026-12-05'), later);
+    const plan = planSubmissions(l, { today: later, max: 10, groups });
+    expect(plan.filter((p) => p.tier === 'updated')).toHaveLength(1);
+  });
+
+  it('a priority URL alone, when its job is not new, is one priority request', () => {
+    const { l, groups } = seed([], fourLocales('old', '2026-10-01'));
+    const plan = planSubmissions(l, { today, max: 10, groups, priority: [job('/en/find-jobs-ticino/old-en/'), job('/fr/trouver-emploi-tessin/old-fr/')] });
+    expect(plan.filter((p) => p.tier === 'priority').map((p) => p.url)).toEqual([job('/en/find-jobs-ticino/old-en/')]);
+  });
+
+  it('URLs without group metadata keep the Italian-first order, even when the groups map is empty', () => {
+    const l = createLedger(day0);
+    const entries = [
+      { loc: job('/en/find-jobs-ticino/x/'), lastmod: '2026-12-04' },
+      { loc: job('/cerca-lavoro-ticino/x/'), lastmod: '2026-12-04' },
+    ];
+    observeSitemap(l, entries, today);
+    const plan = planSubmissions(l, { today, max: 1, groups: new Map() });
+    expect(plan[0]).toMatchObject({ tier: 'new', url: job('/cerca-lavoro-ticino/x/') });
+  });
+
   it('an expired job still served as 200 is never notified as deleted', () => {
     const { l } = seed([{ loc: job('/cerca-lavoro-ticino/expired/'), lastmod: '2026-11-01' }]);
     const later = '2026-12-10';
@@ -444,6 +481,10 @@ describe('judgeLive — never notify a non-job page, never delete a live one', (
       '<meta content="index, noindex" name="robots"/>',
       '<meta name=robots content=noindex/>',
       '<meta name=googlebot content=none>',
+      '<meta name=robots content="no&#105;ndex,follow">',
+      '<meta name="robots" content="&#x6e;oindex">',
+      '<meta name=robots content="index,&#32;noindex">',
+      '<meta name=&quot;robots&quot; content=&quot;noindex&quot;>',
     ]) expect(hasRobotsNoindex(tag), tag).toBe(true);
     for (const tag of [
       '<meta name="robots" content="index, follow, max-snippet:-1">',
