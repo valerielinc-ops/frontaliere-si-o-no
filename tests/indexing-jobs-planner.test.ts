@@ -21,6 +21,7 @@ import {
   recordNotification,
   reserveQuota,
   judgeLive,
+  hasRobotsNoindex,
   spentOn,
   backlogRank,
   newRank,
@@ -433,6 +434,33 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
 
 describe('judgeLive — never notify a non-job page, never delete a live one', () => {
   const jobHtml = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting"}</script>';
+
+  it('reads noindex from quoted, single-quoted and unquoted minified meta tags, in any attribute order', () => {
+    for (const tag of [
+      '<meta name=robots content=noindex,follow>',
+      '<meta name="robots" content="noindex, nofollow">',
+      "<meta name='robots' content='noindex'>",
+      '<meta content=noindex,follow name=robots>',
+      '<meta content="index, noindex" name="robots"/>',
+      '<meta name=robots content=noindex/>',
+      '<meta name=googlebot content=none>',
+    ]) expect(hasRobotsNoindex(tag), tag).toBe(true);
+    for (const tag of [
+      '<meta name="robots" content="index, follow, max-snippet:-1">',
+      '<meta name=robots content=index,follow,max-snippet:-1,max-image-preview:large>',
+      '<meta name=description content="noindex tips">',
+      '<meta name=robots content="index,follow"><meta property=og:title content=noindex>',
+    ]) expect(hasRobotsNoindex(tag), tag).toBe(false);
+  });
+
+  it('the live minified noindex page (2026-12-04) is not a job to notify and is a verified delete', () => {
+    const html = '<!doctype html><meta name=robots content=noindex,follow><script type=application/ld+json>{"@type":"JobPosting"}</script>';
+    expect(judgeLive('URL_UPDATED', { status: 200, html })).toBe('not-job');
+    expect(judgeLive('URL_DELETED', { status: 200, html })).toBe('ok');
+    const indexable = '<meta name="robots" content="index, follow, max-snippet:-1"><script>{"@type":"JobPosting"}</script>';
+    expect(judgeLive('URL_UPDATED', { status: 200, html: indexable })).toBe('ok');
+    expect(judgeLive('URL_DELETED', { status: 200, html: indexable })).toBe('still-live');
+  });
   it('URL_UPDATED only for 200 + JobPosting + indexable', () => {
     expect(judgeLive('URL_UPDATED', { status: 200, html: jobHtml })).toBe('ok');
     expect(judgeLive('URL_UPDATED', { status: 200, html: '<h1>Lavori OSS in Ticino</h1>' })).toBe('not-job');

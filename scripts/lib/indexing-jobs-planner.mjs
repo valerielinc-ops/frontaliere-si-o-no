@@ -471,6 +471,30 @@ export function recordOutcome(ledger, item, outcome, today, { quotaReserved = fa
 }
 
 /**
+ * True when a `<meta name=robots|googlebot>` tag of the document carries a
+ * `noindex` (or `none`) directive. Reads each tag's attributes the way an
+ * HTML parser does — double-quoted, single-quoted or UNQUOTED values, in any
+ * attribute order — because the published HTML is minified and drops the
+ * quotes (`<meta name=robots content=noindex,follow>`, seen live on
+ * 2026-12-04). Directives are split on commas and whitespace and compared as
+ * whole tokens, so `index, follow, max-snippet:-1` is not noindex.
+ * @param {string} html
+ */
+export function hasRobotsNoindex(html) {
+  for (const [tag] of String(html).matchAll(/<meta\b[^>]*>/gi)) {
+    const attrs = {};
+    for (const m of tag.slice(5).matchAll(/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
+      const name = m[1].toLowerCase();
+      if (name in attrs) continue; // the first occurrence wins, as in a browser
+      attrs[name] = (m[2] ?? m[3] ?? (m[4] ?? '').replace(/\/$/, '')).trim();
+    }
+    if (!/^(?:robots|googlebot)$/i.test(attrs.name || '')) continue;
+    if ((attrs.content || '').toLowerCase().split(/[\s,]+/).some((d) => d === 'noindex' || d === 'none')) return true;
+  }
+  return false;
+}
+
+/**
  * Classify a live response for the planned notification type.
  * URL_UPDATED requires a 200 job page carrying JobPosting and no noindex.
  * URL_DELETED requires the page to be really gone for Google: 404/410, or a
@@ -482,8 +506,7 @@ export function recordOutcome(ledger, item, outcome, today, { quotaReserved = fa
  */
 export function judgeLive(type, { status, html = '' }) {
   if (status === 429 || status >= 500) return 'transient';
-  const noindex = /<meta[^>]+name=["']?robots["']?[^>]*content=["'][^"']*noindex/i.test(html)
-    || /<meta[^>]+content=["'][^"']*noindex[^"']*["'][^>]*name=["']?robots/i.test(html);
+  const noindex = hasRobotsNoindex(html);
   if (type === 'URL_DELETED') {
     if (status === 404 || status === 410) return 'ok';
     if (status === 200 && noindex) return 'ok';
