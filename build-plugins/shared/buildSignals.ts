@@ -84,6 +84,7 @@ let activeJobSitemapLocs: ReadonlySet<string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
 let emittedJobCategoryHubLocs: ReadonlySet<string> | null = null;
 let tiHubLatestJobsBlocks: Readonly<Record<string, string>> | null = null;
+let homeNewJobsBlocks: Readonly<Record<string, string>> | null = null;
 const sectorPagesSignal = makeSignal();
 const professionCantonsSignal = makeValueSignal<readonly string[]>();
 const professionCitiesSignal = makeValueSignal<readonly string[]>();
@@ -332,6 +333,22 @@ export function setTiHubLatestJobsBlocks(blocks: Readonly<Record<string, string>
 
 export function getTiHubLatestJobsBlocks(): Readonly<Record<string, string>> | null {
   return tiHubLatestJobsBlocks;
+}
+
+/**
+ * Per-locale HTML of the homepage "just added" block (the jobs the site saw
+ * most recently), rendered by jobsSeoPagesPlugin — the owner of the
+ * active-detail registry — and consumed by homeNewJobsPlugin after
+ * `jobsSeoPagesFlushed`. `null` = the producer did not run (FAST_BUILD, fast
+ * lane, no jobs.json): the plugin then emits nothing. A locale mapped to ''
+ * = no linkable job in that locale.
+ */
+export function setHomeNewJobsBlocks(blocks: Readonly<Record<string, string>> | null): void {
+  homeNewJobsBlocks = blocks;
+}
+
+export function getHomeNewJobsBlocks(): Readonly<Record<string, string>> | null {
+  return homeNewJobsBlocks;
 }
 
 /**

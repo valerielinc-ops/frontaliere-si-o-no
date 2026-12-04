@@ -422,7 +422,8 @@ import {
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
 import { registerJobsSeoPagesProducer } from './shared/buildSignals';
-import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setEmittedJobCategoryHubLocs, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
+import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
+import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
@@ -4347,6 +4348,26 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    });
   }
   setTiHubLatestJobsBlocks(tiBlocks);
+ }
+ // Homepage "just added" block: the jobs the site saw most recently
+ // (`firstSeenAt`), admitted only through the same active-detail registry as
+ // every other internal job link, rendered per locale and spliced into the
+ // four homepage roots by homeNewJobsPlugin. The fast lane renders a subset
+ // of the corpus and never writes the homepage: it publishes no block.
+ if (!options.fastLane && !options.fastLaneSitemapOnly) {
+  const homeBlocks: Record<string, string> = {};
+  for (const locale of localeList) {
+   homeBlocks[locale] = renderHomeNewJobsBlock({
+    locale,
+    jobs: selectHomeNewJobs({
+     jobs: validJobs,
+     hrefFor: (job) => activeCanonicalJobHref(job, locale),
+     titleFor: (job) => localizedJobDisplayTitle(job, locale),
+     baseUrl: BASE_URL,
+    }),
+   });
+  }
+  setHomeNewJobsBlocks(homeBlocks);
  }
  // Shared with the expired soft-landing sweep below: an active localized
  // path must reserve its cluster slot before any BUILD_LOCALE filter.
