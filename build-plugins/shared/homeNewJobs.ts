@@ -73,7 +73,7 @@ function firstSeenMs(job: JobRecord, nowMs: number): number | null {
   if (typeof raw !== 'string' && typeof raw !== 'number') return null;
   const ms = typeof raw === 'number' ? raw : Date.parse(raw);
   // A timestamp from the future is a data error, not "newest": ignore it.
-  if (!Number.isFinite(ms) || ms <= 0 || ms > nowMs + 3_600_000) return null;
+  if (!Number.isFinite(ms) || ms <= 0 || ms > nowMs) return null;
   return ms;
 }
 
@@ -102,9 +102,13 @@ export function selectHomeNewJobs(options: {
     const ms = firstSeenMs(job, nowMs);
     if (ms !== null) dated.push({ job, ms });
   }
-  // Newest first; ties broken on a stable key so the output is deterministic.
+  // Newest first; ties broken on id/slug, then on the canonical URL, so the
+  // output is deterministic whatever the input order.
+  const stableKey = (job: JobRecord) => String(job.id ?? job.slug ?? '');
+  const hrefKey = (job: JobRecord) => options.hrefFor(job) ?? '';
   dated.sort((a, b) => b.ms - a.ms
-    || String(a.job.id ?? a.job.slug ?? '').localeCompare(String(b.job.id ?? b.job.slug ?? '')));
+    || stableKey(a.job).localeCompare(stableKey(b.job))
+    || hrefKey(a.job).localeCompare(hrefKey(b.job)));
 
   const picked: HomeNewJob[] = [];
   const seenHrefs = new Set<string>();

@@ -57,6 +57,33 @@ describe('selectHomeNewJobs', () => {
     ]);
   });
 
+  it('rejects any firstSeenAt later than now, even by a few minutes', () => {
+    const now = new Date('2026-12-04T12:00:00Z');
+    const jobs = [
+      job('passato', null, { firstSeenAt: '2026-12-04T11:00:00Z' }),
+      job('tra-poco', null, { firstSeenAt: '2026-12-04T12:00:01Z' }),
+      job('mezz-ora-avanti', null, { firstSeenAt: '2026-12-04T12:30:00Z' }),
+      job('adesso', null, { firstSeenAt: '2026-12-04T12:00:00Z' }),
+    ];
+    expect(select(jobs, () => true, { now }).map((j) => j.href)).toEqual([
+      '/cerca-lavoro-ticino/adesso/',
+      '/cerca-lavoro-ticino/passato/',
+    ]);
+  });
+
+  it('breaks firstSeenAt ties deterministically, independent of input order', () => {
+    const same = '2026-12-04T10:00:00Z';
+    const jobs = [
+      job('c', null, { firstSeenAt: same }),
+      job('a', null, { firstSeenAt: same }),
+      job('b', null, { firstSeenAt: same }),
+    ];
+    const forward = select(jobs).map((j) => j.href);
+    const backward = select([...jobs].reverse()).map((j) => j.href);
+    expect(forward).toEqual(['/cerca-lavoro-ticino/a/', '/cerca-lavoro-ticino/b/', '/cerca-lavoro-ticino/c/']);
+    expect(backward).toEqual(forward);
+  });
+
   it('does not use the publication date: only firstSeenAt counts', () => {
     const jobs = [
       job('vecchio-ma-nuovo-per-noi', 1, { datePosted: hoursAgo(24 * 40), postingDateSource: 'reported' }),

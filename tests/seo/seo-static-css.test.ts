@@ -108,6 +108,24 @@ describe('seo-static.css', () => {
   // una regola definita solo qui lascia i rail con i default del browser
   // (misurato in produzione il 2026-10-07: `display: inline` su ogni link). Una
   // seconda copia qui, oltre a non servire alla home, diverge dalla prima.
+  // Il blocco «Appena aggiunti» a 390px ha titoli e metadati che vanno a capo:
+  // content-visibility con una contain-intrinsic-size fissa si correggerebbe
+  // all'ingresso in vista (CLS). L'altezza piena deve stare nel layout iniziale.
+  it('keeps the home new-jobs block out of content-visibility/intrinsic-size', () => {
+    const root = postcss.parse(fs.readFileSync(SPA_CSS_PATH, 'utf8'), { from: SPA_CSS_PATH });
+    const props: string[] = [];
+    let seen = false;
+    root.walkRules((rule) => {
+      if (!rule.selectors.some((s) => s.includes('hp-discovery-block--new-jobs'))) return;
+      seen = true;
+      rule.walkDecls((decl) => {
+        if (/^(content-visibility|contain-intrinsic-size|contain)$/.test(decl.prop)) props.push(decl.prop);
+      });
+    });
+    expect(seen).toBe(true);
+    expect(props).toEqual([]);
+  });
+
   it('does not carry a second copy of the static pre-footer rules', () => {
     const css = fs.readFileSync(CSS_PATH, 'utf8');
     const root = postcss.parse(css, { from: CSS_PATH });
