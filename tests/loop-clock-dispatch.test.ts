@@ -14,6 +14,7 @@ import {
   loopClockSlot,
 } from '../functions/src/loopClockDispatch.js';
 import { dueGenerationSlotEntries } from '../functions/src/generationSlotSchedule.js';
+import { LOOP_CLOCK_CORPUS_PAUSED } from '../functions/src/loopClockCorpusPause.js';
 import {
   LOOP_CLOCK_CORPUS_REPOSITORY,
   LOOP_CLOCK_INPUT,
@@ -126,6 +127,13 @@ describe('loop clock table and cadence', () => {
       Object.keys(entry).filter((field) => !read.has(field)).map((field) => `${entry.id}.${field}`)
     ));
     expect(unread).toEqual([]);
+  });
+
+  it('keeps both corpus triage schedules on the dedicated sweep workflow', () => {
+    expect(LOOP_CLOCK_ENTRIES.filter(({ id }) => id.startsWith('corpus-triage-'))).toEqual([
+      { id: 'corpus-triage-pending', repo: 'corpus', workflow: 'issue-triage-sweep.yml', everyMinutes: 10, condition: 'untriaged-issues' },
+      { id: 'corpus-triage-sweep', repo: 'corpus', workflow: 'issue-triage-sweep.yml', everyMinutes: 240 },
+    ]);
   });
 
   it('aligns every entry to a tick and visits the whole table over its longest period', () => {
@@ -385,6 +393,17 @@ describe('loop clock dispatch', () => {
     expect(JSON.stringify(report)).not.toContain('secret-token');
   });
 
+  it('keeps the corpus follow-up drainer on the clock every 20 minutes with only the marker input', () => {
+    const entry = LOOP_CLOCK_ENTRIES.find((candidate) => candidate.id === 'corpus-followup-drainer');
+    expect(entry).toEqual({
+      id: 'corpus-followup-drainer',
+      repo: 'corpus',
+      workflow: 'followup-drainer.yml',
+      everyMinutes: 20,
+      introducedAt: '2026-11-28T21:00:00Z',
+    });
+  });
+
   it.each([
     {
       id: 'corpus-section-page-reconcile',
@@ -418,7 +437,8 @@ describe('loop clock dispatch', () => {
       entries: [entry],
       fetchImpl,
       getRepoConfigImpl: repoConfig,
-      getRemoteConfigValueImpl: async (key: string) => key === 'GITHUB_PAT_NANAKO' ? 'corpus-test-token' : '',
+      getRemoteConfigValueImpl: async (key: string) => key === 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART' ? 'corpus-test-token' : '',
+      corpusPaused: false,
     });
 
     expect(fetchImpl).toHaveBeenCalledTimes(1);
@@ -449,6 +469,7 @@ describe('loop clock dispatch', () => {
         fetchImpl,
         getRepoConfigImpl: repoConfig,
         getRemoteConfigValueImpl: async () => '',
+        corpusPaused: false,
       });
     } catch (error) {
       caught = error;
@@ -473,6 +494,7 @@ describe('loop clock dispatch', () => {
         entries: [{ id: 'corpus-only', repo: 'corpus', workflow: 'x.yml', everyMinutes: 5 }],
         fetchImpl,
         getRemoteConfigValueImpl: async () => '',
+        corpusPaused: false,
       });
     } catch (error) {
       caught = error;
@@ -482,6 +504,103 @@ describe('loop clock dispatch', () => {
     expect(error.results[0].failed).toBe(true);
     expect(error.results[0].reason).toBe('corpus_token_missing');
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  describe('corpus pause', () => {
+    const corpusEntry = { ...customEntry('corpus-paused-entry', 'corpus'), everyMinutes: 5 };
+    const siteEntry = customEntry('site-running-entry');
+
+    it('ships paused by default', () => {
+      expect(LOOP_CLOCK_CORPUS_PAUSED).toBe(true);
+    });
+
+    it('sends no request to the corpus, reads no corpus token and still dispatches site entries', async () => {
+      const entries = [siteEntry, corpusEntry];
+      const tick = tickForEntries(entries);
+      const urls: string[] = [];
+      const fetchImpl = vi.fn(async (url: string) => {
+        urls.push(url);
+        return new Response(null, { status: 204 });
+      });
+      const reads: string[] = [];
+      const report = await dispatchLoopClock({
+        scheduledAt: tick,
+        entries,
+        fetchImpl,
+        getRepoConfigImpl: repoConfig,
+        getRemoteConfigValueImpl: async (key: string) => {
+          reads.push(key);
+          return '';
+        },
+        includeGenerationSlots: true,
+        corpusPaused: true,
+      });
+      expect(reads).not.toContain('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART');
+      expect(urls.some((url) => url.includes(LOOP_CLOCK_CORPUS_REPOSITORY))).toBe(false);
+      expect(urls).toEqual([`https://api.github.com/repos/owner/repo/actions/workflows/${siteEntry.workflow}/dispatches`]);
+      expect(report.corpusPaused).toBe(true);
+      expect(report.results).toEqual([expect.objectContaining({ id: siteEntry.id, dispatched: true })]);
+      expect(report.warnings).toEqual([]);
+    });
+
+    it('checks an editorial slot while recurring corpus workflows are paused', async () => {
+      const scheduledAt = '2026-11-06T10:10:00Z';
+      const [slot] = dueGenerationSlotEntries(scheduledAt);
+      const fetchImpl = vi.fn(async (url: string) => url.includes('canton-generation-slots.json')
+        ? new Response(null, { status: 404 })
+        : Response.json({ encoding: 'base64', content: Buffer.from('name: Contract missing').toString('base64') }));
+      const report = await dispatchLoopClock({
+        scheduledAt,
+        entries: [corpusEntry],
+        fetchImpl,
+        getRemoteConfigValueImpl: async (key: string) => key === 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART'
+          ? 'corpus-test-token'
+          : '',
+        includeGenerationSlots: true,
+        corpusPaused: true,
+        generationPaused: false,
+      });
+
+      expect(report).toMatchObject({ corpusPaused: true, dueCount: 1 });
+      expect(report.results).toEqual([expect.objectContaining({
+        id: slot.id,
+        dispatched: false,
+        reason: expect.stringMatching(/^shadow:/),
+      })]);
+      expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual([
+        `https://api.github.com/repos/${LOOP_CLOCK_CORPUS_REPOSITORY}/contents/generator/data/canton-generation-slots.json?ref=main`,
+        `https://api.github.com/repos/${LOOP_CLOCK_CORPUS_REPOSITORY}/contents/.github/workflows/${slot.workflow}?ref=main`,
+      ]);
+    });
+
+    it('is not a failure when only corpus entries are due', async () => {
+      const fetchImpl = vi.fn(async () => { throw new Error('no request may be made'); });
+      const reads: string[] = [];
+      const report = await dispatchLoopClock({
+        entries: [corpusEntry],
+        fetchImpl,
+        getRemoteConfigValueImpl: async (key: string) => { reads.push(key); return ''; },
+        includeGenerationSlots: true,
+        corpusPaused: true,
+      });
+      expect(report).toMatchObject({ corpusPaused: true, dueCount: 0, results: [] });
+      expect(fetchImpl).not.toHaveBeenCalled();
+      expect(reads).not.toContain('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART');
+    });
+
+    it('does not report the pause when it is off, and the corpus entry dispatches as before', async () => {
+      const tick = tickForEntries([corpusEntry]);
+      const fetchImpl = vi.fn(async () => new Response(null, { status: 204 }));
+      const report = await dispatchLoopClock({
+        scheduledAt: tick,
+        entries: [corpusEntry],
+        fetchImpl,
+        getRemoteConfigValueImpl: async (key: string) => (key === 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART' ? 'corpus-test-token' : ''),
+        corpusPaused: false,
+      });
+      expect(report).not.toHaveProperty('corpusPaused');
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('honours a single-id and wildcard Remote Config switch', async () => {
@@ -559,6 +678,8 @@ describe('loop clock observer', () => {
       tableChangedAtImpl: async () => Date.parse(minutesAgo(30 * 24 * 60)),
       createIssueImpl,
       resolveIssueImpl,
+      // The cases below observe the corpus entries; the pause has its own cases.
+      corpusPaused: false,
       ...options,
     }).then((report) => ({ report, createIssueImpl, resolveIssueImpl, listRunsImpl }));
   };
@@ -1162,6 +1283,30 @@ describe('loop clock observer', () => {
     const issue = (createIssueImpl.mock.calls[0] as unknown as [{ title: string; description: string }])[0];
     expect(issue.title).toBe(`Loop clock stale: ${corpus.id}`);
     expect(issue.description).toContain(LOOP_CLOCK_CORPUS_REPOSITORY);
+  });
+
+  it('paused: never reads the corpus and opens no delay issue for its entries, site stays observed', async () => {
+    const site = { ...customEntry('site-alive'), everyMinutes: 30 };
+    const siteSilent = { ...customEntry('site-silent'), everyMinutes: 60 };
+    const corpus = { ...customEntry('corpus-silent', 'corpus'), everyMinutes: 60 };
+    const listRunsImpl = vi.fn(async (repository: string) => {
+      if (repository === LOOP_CLOCK_CORPUS_REPOSITORY) throw new Error('corpus must not be read');
+      return [clockRun(site, 500), clockRun(site, 10)];
+    });
+    const untriagedIssuesImpl = vi.fn(async () => ({ count: 3, oldestCreatedAt: minutesAgo(600) }));
+    const pendingCorpus = { ...customEntry('corpus-pending', 'corpus'), everyMinutes: 10, condition: 'untriaged-issues' };
+    const { report, createIssueImpl } = await observe(
+      [site, siteSilent, corpus, pendingCorpus],
+      [],
+      { listRunsImpl, untriagedIssuesImpl, corpusPaused: true },
+    );
+    expect(listRunsImpl.mock.calls.map((call) => call[0]).every((repository) => repository === 'owner/site')).toBe(true);
+    expect(untriagedIssuesImpl).not.toHaveBeenCalled();
+    expect(report.results.map((result) => result.id).sort()).toEqual([site.id, siteSilent.id].sort());
+    expect(report.results.find((result) => result.id === site.id)).toMatchObject({ state: 'healthy' });
+    expect(report.results.find((result) => result.id === siteSilent.id)).toMatchObject({ state: 'stale' });
+    const titles = createIssueImpl.mock.calls.map((call) => (call as unknown as [{ title: string }])[0].title);
+    expect(titles).toEqual([`Loop clock stale: ${siteSilent.id}`]);
   });
 
   it('gives no verdict when the page read ends inside the threshold window', async () => {

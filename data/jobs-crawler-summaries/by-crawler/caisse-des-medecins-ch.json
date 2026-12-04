@@ -1,10 +1,10 @@
 {
   "key": "caisse-des-medecins-ch",
   "label": "Caisse des médecins",
-  "generatedAt": "2026-11-28T09:42:50.806Z",
-  "total": 5,
-  "discovered": 6,
-  "parsed": 5,
+  "generatedAt": "2026-12-04T09:49:23.803Z",
+  "total": 4,
+  "discovered": 5,
+  "parsed": 4,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "caisse-des-medecins-ch",
@@ -12,7 +12,7 @@
       "https://caisse-des-medecins.ch/a-propos-de-nous/carriere/postes-a-pourvoir/"
     ],
     "phase": "detail",
-    "pages": 12,
+    "pages": 11,
     "httpStatuses": [
       {
         "status": 200,
@@ -57,10 +57,6 @@
       {
         "status": 200,
         "url": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/"
-      },
-      {
-        "status": 200,
-        "url": "https://caisse-des-medecins.ch/job/test-automation-engineer-m-f/"
       }
     ],
     "listingTerminalStatus": 200,
@@ -71,8 +67,8 @@
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 5,
-  "detailCandidates": 6,
+  "written": 4,
+  "detailCandidates": 5,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
@@ -81,11 +77,11 @@
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 5,
-  "durationMs": 23858,
-  "avgDurationMs": 23858,
+  "unchangedCount": 4,
+  "durationMs": 21537,
+  "avgDurationMs": 21537,
   "durationHistory": [
-    23858
+    21537
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -103,7 +99,7 @@
       "url": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T09:42:15.726Z",
+      "crawledAt": "2026-12-04T09:48:57.041Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -126,52 +122,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:42:15.726Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 23
-      }
-    },
-    {
-      "id": "caisse-des-medecins-ch-646eae5f77b9",
-      "slug": "test-automation-ingegnere-m-f-caisse-des-medecins-urdorf",
-      "company": "Caisse des médecins",
-      "companyKey": "caisse-des-medecins-ch",
-      "companyDomain": "caisse-des-medecins.ch",
-      "title": "Test Automation Engineer (m/f)",
-      "location": "Urdorf",
-      "canton": "ZH",
-      "url": "https://caisse-des-medecins.ch/job/test-automation-engineer-m-f/",
-      "source": "Caisse des médecins Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-11-28T09:42:15.726Z",
-      "addressLocality": "Urdorf",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://caisse-des-medecins.ch/job/test-automation-engineer-m-f/",
-      "firstSeenAt": "2026-11-04T21:50:27.574Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "postalCode": "8902",
-      "streetAddress": "Urdorf",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:42:15.726Z",
+      "validThrough": "2027-02-03T09:48:57.041Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -193,7 +144,7 @@
       "url": "https://caisse-des-medecins.ch/job/it-operations-support-h-f-a-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:42:15.725Z",
+      "crawledAt": "2026-12-04T09:48:57.034Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -216,7 +167,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:42:15.725Z",
+      "validThrough": "2027-02-03T09:48:57.034Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -238,7 +189,7 @@
       "url": "https://caisse-des-medecins.ch/job/dba-sybase-ms-sql-h-f-a-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:42:15.723Z",
+      "crawledAt": "2026-12-04T09:48:57.033Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -261,7 +212,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:42:15.723Z",
+      "validThrough": "2027-02-03T09:48:57.033Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -283,7 +234,7 @@
       "url": "https://caisse-des-medecins.ch/job/dba-postgresql-exploitation-h-f-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:42:15.721Z",
+      "crawledAt": "2026-12-04T09:48:57.025Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -306,7 +257,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:42:15.721Z",
+      "validThrough": "2027-02-03T09:48:57.025Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -317,5 +268,5 @@
       }
     }
   ],
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

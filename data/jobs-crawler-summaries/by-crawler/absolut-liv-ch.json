@@ -1,10 +1,10 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-11-28T09:49:56.855Z",
+  "generatedAt": "2026-12-04T09:46:02.298Z",
   "total": 1,
-  "discovered": 111,
-  "parsed": 7,
+  "discovered": 104,
+  "parsed": 8,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "absolut-liv-ch",
@@ -12,7 +12,7 @@
       "https://absolut-liv.ch/jobs"
     ],
     "phase": "detail",
-    "pages": 115,
+    "pages": 108,
     "httpStatuses": [
       {
         "status": 200,
@@ -32,7 +32,71 @@
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100005-126-1"
+        "url": "https://absolut-liv.ch/jobs/2240-100015-25-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100216-1-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100161-5-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100084-12-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100045-28-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100150-3-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100073-3-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100011-32-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100073-4-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100013-25-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100150-4-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100198-2-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100011-30-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100034-40-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100071-7-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100005-130-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100014-47-1"
       },
       {
         "status": 200,
@@ -40,7 +104,19 @@
       },
       {
         "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100005-126-1"
+      },
+      {
+        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100005-127-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100025-5-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100005-128-1"
       },
       {
         "status": 200,
@@ -49,10 +125,6 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100005-129-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100005-128-1"
       },
       {
         "status": 200,
@@ -80,11 +152,11 @@
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100005-122-1"
+        "url": "https://absolut-liv.ch/jobs/2240-100005-116-1"
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100005-116-1"
+        "url": "https://absolut-liv.ch/jobs/2240-100005-122-1"
       },
       {
         "status": 200,
@@ -92,23 +164,11 @@
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100014-49-1"
+        "url": "https://absolut-liv.ch/jobs/2240-100097-8-1"
       },
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100213-1-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100015-24-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100181-11-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100097-8-1"
       },
       {
         "status": 200,
@@ -128,15 +188,15 @@
       },
       {
         "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100054-11-1"
+      },
+      {
+        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100209-1-1"
       },
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100103-12-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100054-11-1"
       },
       {
         "status": 200,
@@ -152,67 +212,7 @@
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100038-46-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100078-3-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100060-1-1"
-      },
-      {
-        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100023-39-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100178-6-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100005-114-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100005-115-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100010-18-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100162-3-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100015-22-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100010-17-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100010-16-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100038-38-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100084-11-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100021-42-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100084-9-1"
       }
     ],
     "listingTerminalStatus": 200,
@@ -224,20 +224,20 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 1,
-  "detailCandidates": 111,
+  "detailCandidates": 104,
   "detailGone": 0,
   "detailRejected": 8,
-  "resurrectedJobs": 0,
+  "resurrectedJobs": 1,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 1,
   "updatedCount": 0,
   "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 132430,
-  "avgDurationMs": 132430,
+  "durationMs": 252579,
+  "avgDurationMs": 252579,
   "durationHistory": [
-    132430
+    252579
   ],
   "newJobs": [
     {
@@ -252,7 +252,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100014-42-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:49:43.430Z",
+      "crawledAt": "2026-12-04T09:45:49.717Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -275,7 +275,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:49:43.430Z",
+      "validThrough": "2027-01-03T09:45:49.717Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-28T09:49:43.430Z",
       "_qualityScore": 84,
@@ -290,24 +290,24 @@
   "updatedJobs": [],
   "removedJobs": [
     {
-      "id": "absolut-liv-ch-62d97f62b188",
-      "slug": "assistente-nel-trust-absolutliv-ag-zurich",
+      "id": "absolut-liv-ch-2472e9498cb1",
+      "slug": "professionista-nel-settore-payroll-regione-di-baden-80-100-absolutliv-ag-baden",
       "company": "absolutLIV AG",
       "companyKey": "absolut-liv-ch",
       "companyDomain": "absolut-liv.ch",
-      "title": "Assistent*in Treuhand",
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://absolut-liv.ch/jobs/2240-100028-4-1",
+      "title": "Persönlichkeit im Payroll, Region Baden, 80 - 100%",
+      "location": "Baden",
+      "canton": "AG",
+      "url": "https://absolut-liv.ch/jobs/2240-100021-40-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-27T21:38:04.971Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
+      "crawledAt": "2026-12-03T21:32:47.895Z",
+      "addressLocality": "Baden",
+      "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
+      "postalCode": "5400",
+      "streetAddress": "Baden",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -318,13 +318,13 @@
       "datePosted": "1840-12-31",
       "postedDate": "1840-12-31",
       "postingDateSource": "reported",
-      "applyUrl": "https://absolut-liv.ch/jobs/2240-100028-4-1",
-      "firstSeenAt": "2026-11-23T21:46:25.482Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "applyUrl": "https://absolut-liv.ch/jobs/2240-100021-40-1",
+      "firstSeenAt": "2026-11-28T21:36:39.817Z",
+      "salaryMin": 62000,
+      "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-27T21:38:04.971Z",
+      "validThrough": "2027-01-02T21:32:47.895Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -336,5 +336,5 @@
     }
   ],
   "unchangedJobs": [],
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

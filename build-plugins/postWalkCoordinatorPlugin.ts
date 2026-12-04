@@ -777,6 +777,7 @@ function buildPostWalkCoordinatorPlugin(
         }
 
         // ── Phase A: enumerate every emitted HTML file once ──────────
+        console.log('[phase-start] post-walk:walk');
         const walkStartedAt = Date.now();
         const __tWalk = profileStart();
         const __tEnumeration = profileStart();
@@ -1248,6 +1249,7 @@ function buildPostWalkCoordinatorPlugin(
         }
 
         // ── Phase C: dispatch work ─────────────────────────────────
+        console.log('[phase-start] post-walk:dispatch');
         const processPhaseStartedAt = Date.now();
         const workerCount = resolveWorkerCount(processHtmlPaths.length);
         const merged: WorkerResult =

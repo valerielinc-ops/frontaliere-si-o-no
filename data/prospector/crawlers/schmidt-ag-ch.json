@@ -1,0 +1,25 @@
+{
+  "companyKey": "schmidt-ag-ch",
+  "companyName": "Ladenbau Schmidt AG",
+  "companyHost": "schmidt-ag.ch",
+  "verifiedEmployerDomain": "schmidt-ag.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://schmidt-ag.ch/jobs/"
+  ],
+  "detailTemplate": "/job-stellen/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Planer (m/w/d) 50 – 60%, Arbeitsort: Frenkendorf",
+    "Monteur Ladenbau (m/w/d) 100%, Arbeitsort: Liestal",
+    "Projektkoordinator (m/w/d) 60 – 100%, Arbeitsort: Frenkendorf"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-03T05:36:09.811Z",
+  "candidateKey": "ladenbau-schmidt@frenkendorf"
+}

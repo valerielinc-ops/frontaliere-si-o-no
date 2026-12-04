@@ -898,9 +898,10 @@ function parseArgs(argv) {
 
 async function main({ onlyEnvKeys = null } = {}) {
   const isCI = !!process.env.GITHUB_ENV;
+  const federatedAccessToken = process.env.REMOTE_CONFIG_ACCESS_TOKEN;
+  const federatedProjectId = process.env.REMOTE_CONFIG_PROJECT_ID;
 
-  // 1. Check for GOOGLE_APPLICATION_CREDENTIALS
-  if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
+  if (!federatedAccessToken && !process.env.GOOGLE_APPLICATION_CREDENTIALS) {
     console.warn('⚠️  GOOGLE_APPLICATION_CREDENTIALS not set — skipping RC secret loading.');
     console.warn('   Secrets must come from environment variables or GH Secrets.');
     process.exit(0);
@@ -908,16 +909,18 @@ async function main({ onlyEnvKeys = null } = {}) {
 
   // 2. Init Firebase Admin (absent on no-install fast paths — see step 3)
   let admin = null;
-  try {
-    const { applicationDefault, getApps, initializeApp } = await import('firebase-admin/app');
-    const { getRemoteConfig } = await import('firebase-admin/remote-config');
-    if (!getApps().length) {
-      initializeApp({ credential: applicationDefault() });
+  if (!federatedAccessToken) {
+    try {
+      const { applicationDefault, getApps, initializeApp } = await import('firebase-admin/app');
+      const { getRemoteConfig } = await import('firebase-admin/remote-config');
+      if (!getApps().length) {
+        initializeApp({ credential: applicationDefault() });
+      }
+      admin = { remoteConfig: getRemoteConfig };
+    } catch (err) {
+      console.warn(`ℹ️  Firebase Admin unavailable (${err.message}) — using the dependency-free REST path.`);
+      admin = null;
     }
-    admin = { remoteConfig: getRemoteConfig };
-  } catch (err) {
-    console.warn(`ℹ️  Firebase Admin unavailable (${err.message}) — using the dependency-free REST path.`);
-    admin = null;
   }
 
   // 3. Fetch the Remote Config template: admin SDK when installed, REST
@@ -926,7 +929,12 @@ async function main({ onlyEnvKeys = null } = {}) {
   //    zero secrets there.
   let template;
   try {
-    template = admin ? await admin.remoteConfig().getTemplate() : await fetchTemplateViaRest();
+    if (federatedAccessToken) {
+      if (!federatedProjectId) throw new Error('REMOTE_CONFIG_PROJECT_ID is missing');
+      template = await fetchRemoteConfigTemplate({ projectId: federatedProjectId, accessToken: federatedAccessToken });
+    } else {
+      template = admin ? await admin.remoteConfig().getTemplate() : await fetchTemplateViaRest();
+    }
   } catch (err) {
     console.warn(`⚠️  Failed to fetch Remote Config via ${admin ? 'admin SDK' : 'REST'}: ${err.message}`);
     if (admin) {

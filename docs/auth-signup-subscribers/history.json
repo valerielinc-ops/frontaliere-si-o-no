@@ -940,6 +940,96 @@
       },
       "subscribedWithoutCreatedAt": 0,
       "findings": []
+    },
+    {
+      "date": "2026-11-28",
+      "windowHours": 24,
+      "subscribersCreated": 75,
+      "authSubscribers": 56,
+      "accountsTotal": 76,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 76,
+        "stub": 0,
+        "missing": 0
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-11-29",
+      "windowHours": 24,
+      "subscribersCreated": 75,
+      "authSubscribers": 61,
+      "accountsTotal": 78,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 74,
+        "stub": 0,
+        "missing": 4
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-11-30",
+      "windowHours": 24,
+      "subscribersCreated": 129,
+      "authSubscribers": 104,
+      "accountsTotal": 129,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 129,
+        "stub": 0,
+        "missing": 0
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-12-02",
+      "windowHours": 24,
+      "subscribersCreated": 102,
+      "authSubscribers": 79,
+      "accountsTotal": 102,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 101,
+        "stub": 0,
+        "missing": 1
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-12-03",
+      "windowHours": 24,
+      "subscribersCreated": 107,
+      "authSubscribers": 80,
+      "accountsTotal": 109,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 107,
+        "stub": 0,
+        "missing": 2
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-12-04",
+      "windowHours": 24,
+      "subscribersCreated": 92,
+      "authSubscribers": 69,
+      "accountsTotal": 92,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 92,
+        "stub": 0,
+        "missing": 0
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
     }
   ]
 }

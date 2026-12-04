@@ -128,7 +128,25 @@ function cachedRemoteConfigValue(key) {
  return '';
 }
 
+export const CORPUS_GITHUB_PAT_KEY = 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART';
+
+async function readCorpusGitHubPat() {
+  let timer;
+  try {
+    const template = await Promise.race([
+      getRemoteConfig().getServerTemplate(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(createFetchTimeoutError()), REMOTE_CONFIG_FETCH_TIMEOUT_MS);
+      }),
+    ]);
+    return template.evaluate().getString(CORPUS_GITHUB_PAT_KEY);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function getRemoteConfigValue(key) {
+ if (key === CORPUS_GITHUB_PAT_KEY) return readCorpusGitHubPat();
  await getRemoteConfigTemplate();
  return cachedRemoteConfigValue(key);
 }

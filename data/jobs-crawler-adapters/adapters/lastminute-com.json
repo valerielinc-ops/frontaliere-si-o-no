@@ -10,7 +10,8 @@
     "jsonld"
   ],
   "seedUrls": [
-    "https://corporate.lastminute.com/careers/jobs/job?id=744000163679749&jobName=CRM+Application+Engineer",
+    "https://corporate.lastminute.com/careers/jobs/job?id=744000164618925&jobName=CRM+Application+Engineer",
+    "https://corporate.lastminute.com/careers/jobs/job?id=744000164565769&jobName=Media+Sales+Manager+%28IT%29",
     "https://corporate.lastminute.com/careers/jobs/job?id=744000163510650&jobName=Corporate+Affairs+Specialist+-+Fixed+Term+12+months",
     "https://corporate.lastminute.com/careers/jobs/job?id=744000160231309&jobName=Data+Architect",
     "https://corporate.lastminute.com/careers/jobs/job?id=744000158548501&jobName=Administrative+B2B+Specialist",
@@ -20,9 +21,16 @@
     "https://corporate.lastminute.com/careers/jobs/job?id=744000113487537&jobName=Global+Payroll"
   ],
   "notes": "Dedicated lastminute.com crawler reads the complete careers listing, resolves each posting through SmartRecruiters, keeps only Swiss locations with inferAnyCanton(), and canonicalizes detail URLs under corporate.lastminute.com/careers/jobs/job?id=...",
-  "updatedAt": "2026-11-28T09:37:51.816Z",
+  "updatedAt": "2026-12-04T09:40:13.064Z",
   "seedMetaByUrl": {
-    "https://corporate.lastminute.com/careers/jobs/job?id=744000163679749&jobName=CRM+Application+Engineer": {
+    "https://corporate.lastminute.com/careers/jobs/job?id=744000164618925&jobName=CRM+Application+Engineer": {
+      "location": "Chiasso",
+      "canton": "TI",
+      "country": "CH",
+      "company": "lastminute.com",
+      "companyDomain": "lastminute.com"
+    },
+    "https://corporate.lastminute.com/careers/jobs/job?id=744000164565769&jobName=Media+Sales+Manager+%28IT%29": {
       "location": "Chiasso",
       "canton": "TI",
       "country": "CH",

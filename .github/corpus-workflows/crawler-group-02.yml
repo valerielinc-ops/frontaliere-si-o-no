@@ -257,20 +257,29 @@ jobs:
           fi
       - name: Install Playwright browsers
         run: bash scripts/ci/crawler-retry-cmd.sh npx playwright install --with-deps chromium
-      - name: Prepare Firebase credentials and global data lease
-        env:
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+      - name: Prepare federated global data lease
         run: |-
-          if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
-            printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/firebase-sa.json
-          else
-            echo "::error::FIREBASE_SERVICE_ACCOUNT_JSON is required to acquire the global data pipeline lease; refusing to continue to shared crawler commits."
+          if [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+            echo "::error::GitHub OIDC is required for the global data pipeline lease."
             exit 1
           fi
-          echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
           echo "DATA_PIPELINE_LEASE=1" >> "$GITHUB_ENV"
+          echo "DATA_PIPELINE_LEASE_AUTH=github-oidc" >> "$GITHUB_ENV"
+      - name: Authenticate to Firebase Remote Config
+        id: corpus_remote_config_auth
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          workload_identity_provider: projects/957502085858/locations/global/workloadIdentityPools/corpus-github-actions/providers/github
+          service_account: corpus-actions-ci@frontaliere-ticino.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/firebase.remoteconfig
+          create_credentials_file: false
+          export_environment_variables: false
       - name: Load secrets from Remote Config
         run: node scripts/load-rc-env.mjs
+        env:
+          REMOTE_CONFIG_ACCESS_TOKEN: ${{ steps.corpus_remote_config_auth.outputs.access_token }}
+          REMOTE_CONFIG_PROJECT_ID: frontaliere-ticino
       - name: Bootstrap write auth for frontaliere-si-o-no (GITHUB_PAT from Remote Config)
         run: |-
           if [ -z "${GITHUB_PAT:-}" ]; then
@@ -423,7 +432,7 @@ jobs:
         continue-on-error: true
         uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
         with:
-          workload_identity_provider: projects/957502085858/locations/global/workloadIdentityPools/github-actions/providers/github
+          workload_identity_provider: projects/957502085858/locations/global/workloadIdentityPools/corpus-github-actions/providers/github
           service_account: jobs-source-relay-ci@frontaliere-ticino.iam.gserviceaccount.com
           token_format: id_token
           id_token_audience: https://jobssourcerelay-cekssc5eoa-oa.a.run.app

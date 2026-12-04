@@ -119,7 +119,7 @@ import {
   stripFabricatedExamples,
 } from './lib/article-sanitizers.mjs';
 import { decodeHtmlEntities } from './lib/decode-html-entities.mjs';
-import { readAttr, scanHtmlTags } from './lib/html-attr.mjs';
+import { readAttr, scanMarkupTags } from './lib/html-attr.mjs';
 import {
   PERFORMANCE_PATH as ARTICLE_PERF_PATH,
   CONSUMED_PATH as CONSUMED_TRACKER_PATH,
@@ -4597,7 +4597,7 @@ export function extractHeadlines(html, baseUrl) {
   // Match anchors with the quote-aware scanner. A `>` inside an attribute is
   // data, not the end of the opening tag; a malformed quote is abandoned at
   // the next `<` so it cannot borrow the href of the following anchor.
-  const tags = scanHtmlTags(html);
+  const tags = scanMarkupTags(html);
   for (let index = 0; index < tags.length; index += 1) {
     const opening = tags[index];
     if (opening.closing || opening.name !== 'a' || opening.selfClosing) continue;

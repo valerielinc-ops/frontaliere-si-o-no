@@ -1,7 +1,7 @@
 {
   "crawlerKey": "benu",
-  "assembledAt": "2026-11-28T09:16:30.702Z",
-  "runId": "46129152056",
+  "assembledAt": "2026-12-04T09:23:29.092Z",
+  "runId": "47303998406",
   "jobs": [
     {
       "id": "benu-ce3eda355b41",
@@ -34,7 +34,7 @@
       "url": "https://job.benu.ch/de/jobs/8505815-pharma-assistent-springer-w-m-60-80-benu-deutschschweiz",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:16:23.801Z",
+      "crawledAt": "2026-12-04T09:23:22.374Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T09:16:23.801Z",
+      "validThrough": "2027-01-05T09:23:22.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://job.benu.ch/de/jobs/8673824-pharma-assistent-w-m-60-benu-schwerzenbach",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:16:23.800Z",
+      "crawledAt": "2026-12-04T09:23:22.373Z",
       "addressLocality": "Schwerzenbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:16:23.800Z",
+      "validThrough": "2027-02-04T09:23:22.373Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://job.benu.ch/de/jobs/8780750-network-specialist-engineer-workplace-infrastructure-80-100-w-m-d",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:16:23.799Z",
+      "crawledAt": "2026-12-04T09:23:22.372Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -247,7 +247,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:16:23.799Z",
+      "validThrough": "2027-02-22T09:23:22.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +281,7 @@
       "url": "https://job.benu.ch/de/jobs/8786501-verantwortlicher-apotheker-w-m-80-100-benu-rotkreuz-arkadenhof",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:16:23.797Z",
+      "crawledAt": "2026-12-04T09:23:22.371Z",
       "addressLocality": "Risch",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -330,7 +330,7 @@
       "postalCode": "6343",
       "streetAddress": "Risch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:16:23.797Z",
+      "validThrough": "2027-02-22T09:23:22.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,7 +364,7 @@
       "url": "https://job.benu.ch/de/jobs/8794703-space-planning-manager-w-m-d-mutterschaftsvertretung",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:16:23.794Z",
+      "crawledAt": "2026-12-04T09:23:22.368Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -413,7 +413,173 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:16:23.794Z",
+      "validThrough": "2027-02-24T09:23:22.368Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "benu-131319b0b7e1",
+      "slug": "assistente-farmaceutico-m-f-80-100-benu-murten-benu-murten-fribourg",
+      "slugByLocale": {
+        "it": "assistente-farmaceutico-m-f-80-100-benu-murten-benu-murten-fribourg",
+        "en": "pharmaceutical-assistant-m-f-80-100-benu-murten-benu-murten-fribourg",
+        "de": "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch",
+        "fr": "assistant-pharmaceutique-h-f-80-100-benu-murten-benu-murten-fribourg"
+      },
+      "company": "benu",
+      "companyKey": "benu",
+      "companyDomain": "job.benu.ch",
+      "title": "Pharma-Assistent (w/m) 80-100% BENU Murten",
+      "titleByLocale": {
+        "it": "Assistente farmaceutico (m/f) 80-100% BENU Murten",
+        "en": "Pharmaceutical assistant (m/f) 80-100% BENU Murten",
+        "de": "Pharma-Assistent (w/m) 80-100% BENU Murten",
+        "fr": "Assistant pharmaceutique (h/f) 80-100% BENU Murten"
+      },
+      "description": "Apotheken\n·\nBENU Morat/ Murten\nPharma-Assistent (w/m) 80-100% BENU Murten\nBewerben\nWir antworten gewöhnlich innerhalb von 3 Tagen\nArbeite im Herzen des Gesundheitswesens und werde Teil des #teamBENU !\nJeden Tag haben wir bei BENU die Macht, Leben zu verändern. Als Teil der PHOENIX-Gruppe sind wir mehr als nur ein Lieferant von Medikamenten und Gesundheitsprodukten. Wir sind ein lebenswichtiges Bindeglied für Millionen von Menschen in der ganzen Schweiz. Unser Team von 1000 Mitarbeitern sorgt für eine zuverlässige und kontinuierliche Verteilung in der ganzen Schweiz. BENU wird von der Professionalität seiner Mitarbeiter angetrieben, die unsere Unternehmenskultur weitergeben. Sie sind es, denen wir unseren heutigen Erfolg verdanken. Be the Heartbeat of Healthcare\nPharma-Assistent (w/m) 80-100% BENU Murten\nSuchst du einen Job, bei dem jeder Tag anders ist? Dann suche nicht weiter! Hier schätzen wir dein Engagement und deine Fähigkeiten.\nDas Herz deiner Arbeit\n- Du liebst es, Kunden zu beraten und sie durch deine wissenschaftlichen und zwischenmenschlichen Fähigkeiten zu begeistern.\n- Pharma-Assistentin zu sein bedeutet für dich, vielseitig zu sein und dich jeden Tag verschiedenen Herausforderungen zu stellen.\n- Du schätzt die Teamarbeit in einem Umfeld, in dem man sich gegenseitig hilft und zusammenarbeitet.\n- Dein Wissen weiterzugeben und Lernende auszubilden motiviert dich.\nIm Herzen deiner Kompetenzen\n- Du verfügst über ein Schweizer Diplom als Pharma-Assistent EFZ oder vergleichbar.\n- Du sprichst fliessend Französisch oder Deutsch und beherrschst die andere Sprache mindestens auf Niveau B1/B2\nWas dein Herz schlagen lässt\n- Du spielst eine Schlüsselrolle und wirst zu einer echten Stütze unseres Teams.\n- Du kannst zur kontinuierlichen Entwicklung der Apotheke beitragen.\n- Weiterbildung ist eine Priorität für dich, genauso wie für uns.\nWas uns am Herzen liegt\n- Eine Branche mit Zukunft : Wir wachsen und expandieren. Wir sind einer der Marktführer.\n- Massgeschneiderte Vorteile: Wir bieten dir 5 Wochen Urlaub und vieles mehr (Mitarbeitervergünstigungen, betriebliche Altersvorsorge etc.).\n- Vereinbarkeit von Privat- und Berufsleben: Wir bieten dir, wenn möglich, eine 4-Tage-Woche an.\n- Karriere : Wir bieten dir die Möglichkeit, dich beruflich weiterzuentwickeln! Innerhalb der PHOENIX-Gruppe bieten sich dir grosse Chancen.\n- Weiterbildung: Schliesse dich der PHOENIX Academy an, um Weiterbildungen zu absolvieren, die auf deine Bedürfnisse zugeschnitten sind.\n- Teamgeist : So arbeiten wir. Wir fördern den Teamzusammenhalt durch kleine und grosse Events.\nMöchtest Du dich uns anschliessen?\nKlicke auf den Button unten. Wenn du vor deiner Bewerbung Fragen hast, wende dich bitte an Olivia Niekrasz, Verantwortliche Apothekerin, 026 670 07 70.\nLass dein Herz für die Gesundheit schlagen und werde Teil des #teamBENU!\nAbteilung\nApotheken\nRolle\nPharma-Assistent\nStandort\nBENU Morat/ Murten\nVertragsart\nVollzeit\nMindestbeschäftigungsrate\n50\nMaximale Beschäftigungsrate\n100\nBewerben\nApotheken\n·\nBENU Morat/ Murten\nPharma-Assistent (w/m) 80-100% BENU Murten\nBewerbungsformular wird geladen\nModal schließen",
+      "descriptionByLocale": {
+        "it": "Farmacie\n·\nBENU Morat/Murten\nAssistente farmaceutico (m/f) 80-100% BENU Murten\nApplicazione\nDi solito rispondiamo entro 3 giorni\nLavorare nel cuore della salute e diventare parte di #teamBENU!\nOgni giorno alla BENU, abbiamo il potere di cambiare vita. Nell'ambito del Gruppo PHOENIX, siamo più di un semplice fornitore di medicinali e prodotti per la salute. Siamo un collegamento vitale per milioni di persone in tutta la Svizzera. Il nostro team di 1000 dipendenti garantisce una distribuzione affidabile e continua in tutta la Svizzera. BENU è guidato dalla professionalità dei suoi dipendenti che passano alla nostra cultura aziendale. Sono a chi dobbiamo il nostro successo oggi. Essere il battito cardiaco della sanità\nAssistente farmaceutico (m/f) 80-100% BENU Murten\nStai cercando un lavoro dove ogni giorno è diverso? Allora non guardare oltre! Qui apprezziamo il vostro impegno e competenze.\nIl cuore del tuo lavoro\n- Ti piace consigliare i clienti e coinvolgerli attraverso le tue abilità scientifiche e interpersonali.\n- Per voi, essere un assistente farmaceutico significa essere versatile e affrontare diverse sfide ogni giorno.\n- Apprezzi il lavoro di squadra in un ambiente in cui ti aiuti e lavori insieme.\n- Passare sulla vostra conoscenza e formazione gli studenti ti motiva.\nAl centro delle vostre competenze\n- Ha un diploma svizzero come assistente farmaceutico EFZ o simile.\n- Si parla fluente francese o tedesco e padroneggiare l'altra lingua almeno al livello B1/B2\nCosa ti fa battere il cuore\n- Si gioca un ruolo chiave e diventare un vero supporto del nostro team.\n- È possibile contribuire allo sviluppo continuo della farmacia.\n- L'ulteriore istruzione è una priorità per voi, così come per noi.\nCosa ci interessa\n- Un'industria con un futuro: Cresciamo e espandiamo. Siamo uno dei leader del mercato.\n- Vantaggi su misura: Vi offriamo 5 settimane di vacanza e molto di più (benefici dipendenti, pensioni aziendali, ecc.).\n- Compatibilità della vita privata e professionale: Vi offriamo, se possibile, una settimana di 4 giorni.\n- Carriera: Vi offriamo l'opportunità di sviluppare professionalmente! All'interno del Gruppo PHOENIX avete grandi opportunità.\n- Formazione continua: Unisciti all'Accademia di PHOENIX per un'ulteriore formazione su misura per le tue esigenze.\n- Spirito di squadra: così lavoriamo. Promuoviamo la coesione del team attraverso piccoli e grandi eventi.\nVuoi unirti a noi?\nClicca sul pulsante qui sotto. Se avete domande prima di applicare, si prega di contattare Olivia Niekrasz, Responsible Pharmacist, 026 670 07 70.\nLasciate che il vostro cuore batte per la salute e diventa parte di #teamBENU!\nDivisione\nFarmacie\nRole\nAssistente di farmacia\nLocation\nBENU Morat/Murten\nTipo di contratto\nTempo pieno\nTasso di lavoro minimo\n50\nTasso massimo di occupazione\n100\nApplicazione\nFarmacie\n·\nBENU Morat/Murten\nAssistente farmaceutico (m/f) 80-100% BENU Murten\nIl modulo di richiesta è caricato\nChiudere il modal",
+        "en": "Pharmacies\n·\nBENU Morat/Murten\nPharmaceutical assistant (m/f) 80-100% BENU Murten\nApplying\nWe usually respond within 3 days\nWork at the heart of healthcare and become part of #teamBENU!\nEvery day at BENU, we have the power to change lives. As part of the PHOENIX Group, we are more than just a supplier of medicines and health products. We are a vital link for millions of people throughout Switzerland. Our team of 1000 employees ensures a reliable and continuous distribution throughout Switzerland. BENU is driven by the professionalism of its employees who pass on our corporate culture. They are to whom we owe our success today. Be the Heartbeat of Healthcare\nPharmaceutical assistant (m/f) 80-100% BENU Murten\nAre you looking for a job where every day is different? Then look no further! Here we appreciate your commitment and skills.\nThe Heart of Your Work\n- You love advising clients and engaging them through your scientific and interpersonal skills.\n- For you, being a pharmaceutical assistant means being versatile and facing different challenges every day.\n- You appreciate teamwork in an environment where you help each other and work together.\n- Passing on your knowledge and training learners motivates you.\nAt the heart of your competencies\n- You have a Swiss diploma as a pharmaceutical assistant EFZ or comparable.\n- You speak fluent French or German and master the other language at least at level B1/B2\nWhat makes your heart beat\n- You play a key role and become a real support of our team.\n- You can contribute to the continuous development of the pharmacy.\n- Further education is a priority for you, as well as for us.\nWhat we care about\n- An industry with a future: We grow and expand. We are one of the market leaders.\n- Tailor-made advantages: We offer you 5 weeks of vacation and much more (employee benefits, company pensions, etc.).\n- Compatibility of private and professional life: We offer you, if possible, a 4-day week.\n- Career: We offer you the opportunity to develop professionally! Within the PHOENIX Group you have great opportunities.\n- Continuing education: Join the PHOENIX Academy for further education tailored to your needs.\n- Team spirit: This is how we work. We promote team cohesion through small and large events.\nWould you like to join us?\nClick on the button below. If you have questions before applying, please contact Olivia Niekrasz, Responsible Pharmacist, 026 670 07 70.\nLet your heart beat for health and become part of #teamBENU!\nDivision\nPharmacies\nRole\nPharma assistant\nLocation\nBENU Morat/Murten\nContract type\nFull time\nMinimum employment rate\n50\nMaximum employment rate\n100\nApplying\nPharmacies\n·\nBENU Morat/Murten\nPharmaceutical assistant (m/f) 80-100% BENU Murten\nApplication form is loaded\nClose the modal",
+        "de": "Apotheken\n·\nBENU Morat/ Murten\nPharma-Assistent (w/m) 80-100% BENU Murten\nBewerben\nWir antworten gewöhnlich innerhalb von 3 Tagen\nArbeite im Herzen des Gesundheitswesens und werde Teil des #teamBENU !\nJeden Tag haben wir bei BENU die Macht, Leben zu verändern. Als Teil der PHOENIX-Gruppe sind wir mehr als nur ein Lieferant von Medikamenten und Gesundheitsprodukten. Wir sind ein lebenswichtiges Bindeglied für Millionen von Menschen in der ganzen Schweiz. Unser Team von 1000 Mitarbeitern sorgt für eine zuverlässige und kontinuierliche Verteilung in der ganzen Schweiz. BENU wird von der Professionalität seiner Mitarbeiter angetrieben, die unsere Unternehmenskultur weitergeben. Sie sind es, denen wir unseren heutigen Erfolg verdanken. Be the Heartbeat of Healthcare\nPharma-Assistent (w/m) 80-100% BENU Murten\nSuchst du einen Job, bei dem jeder Tag anders ist? Dann suche nicht weiter! Hier schätzen wir dein Engagement und deine Fähigkeiten.\nDas Herz deiner Arbeit\n- Du liebst es, Kunden zu beraten und sie durch deine wissenschaftlichen und zwischenmenschlichen Fähigkeiten zu begeistern.\n- Pharma-Assistentin zu sein bedeutet für dich, vielseitig zu sein und dich jeden Tag verschiedenen Herausforderungen zu stellen.\n- Du schätzt die Teamarbeit in einem Umfeld, in dem man sich gegenseitig hilft und zusammenarbeitet.\n- Dein Wissen weiterzugeben und Lernende auszubilden motiviert dich.\nIm Herzen deiner Kompetenzen\n- Du verfügst über ein Schweizer Diplom als Pharma-Assistent EFZ oder vergleichbar.\n- Du sprichst fliessend Französisch oder Deutsch und beherrschst die andere Sprache mindestens auf Niveau B1/B2\nWas dein Herz schlagen lässt\n- Du spielst eine Schlüsselrolle und wirst zu einer echten Stütze unseres Teams.\n- Du kannst zur kontinuierlichen Entwicklung der Apotheke beitragen.\n- Weiterbildung ist eine Priorität für dich, genauso wie für uns.\nWas uns am Herzen liegt\n- Eine Branche mit Zukunft : Wir wachsen und expandieren. Wir sind einer der Marktführer.\n- Massgeschneiderte Vorteile: Wir bieten dir 5 Wochen Urlaub und vieles mehr (Mitarbeitervergünstigungen, betriebliche Altersvorsorge etc.).\n- Vereinbarkeit von Privat- und Berufsleben: Wir bieten dir, wenn möglich, eine 4-Tage-Woche an.\n- Karriere : Wir bieten dir die Möglichkeit, dich beruflich weiterzuentwickeln! Innerhalb der PHOENIX-Gruppe bieten sich dir grosse Chancen.\n- Weiterbildung: Schliesse dich der PHOENIX Academy an, um Weiterbildungen zu absolvieren, die auf deine Bedürfnisse zugeschnitten sind.\n- Teamgeist : So arbeiten wir. Wir fördern den Teamzusammenhalt durch kleine und grosse Events.\nMöchtest Du dich uns anschliessen?\nKlicke auf den Button unten. Wenn du vor deiner Bewerbung Fragen hast, wende dich bitte an Olivia Niekrasz, Verantwortliche Apothekerin, 026 670 07 70.\nLass dein Herz für die Gesundheit schlagen und werde Teil des #teamBENU!\nAbteilung\nApotheken\nRolle\nPharma-Assistent\nStandort\nBENU Morat/ Murten\nVertragsart\nVollzeit\nMindestbeschäftigungsrate\n50\nMaximale Beschäftigungsrate\n100\nBewerben\nApotheken\n·\nBENU Morat/ Murten\nPharma-Assistent (w/m) 80-100% BENU Murten\nBewerbungsformular wird geladen\nModal schließen",
+        "fr": "Pharmacies\n·\nBENU Morat/Murten\nAssistant pharmaceutique (h/f) 80-100% BENU Murten\nApplication\nNous répondons généralement dans les 3 jours\nTravaillez au cœur de la santé et devenez membre de #teamBENU!\nChaque jour à BENU, nous avons le pouvoir de changer des vies. Dans le cadre du groupe PHOENIX, nous ne sommes pas seulement un fournisseur de médicaments et de produits de santé. Nous sommes un lien vital pour des millions de personnes dans toute la Suisse. Notre équipe de 1000 collaborateurs assure une distribution fiable et continue dans toute la Suisse. BENU est animé par le professionnalisme de ses employés qui transmettent notre culture d'entreprise. Ils sont à qui nous devons notre succès aujourd'hui. Soyez le cœur des soins de santé\nAssistant pharmaceutique (h/f) 80-100% BENU Murten\nVous cherchez un emploi où chaque jour est différent? Alors ne cherchez pas plus loin! Ici, nous apprécions votre engagement et vos compétences.\nLe cœur de votre travail\n- Vous aimez conseiller les clients et les engager grâce à vos compétences scientifiques et interpersonnelles.\n- Pour vous, être assistant pharmaceutique signifie être polyvalent et faire face à différents défis chaque jour.\n- Vous appréciez le travail d'équipe dans un environnement où vous vous aidez mutuellement et travaillez ensemble.\n- La transmission de vos connaissances et la formation des apprenants vous motive.\nAu cœur de vos compétences\n- Vous avez un diplôme suisse comme assistant pharmaceutique EFZ ou comparable.\n- Vous parlez couramment le français ou l'allemand et maîtrisez l'autre langue au moins au niveau B1/B2\nCe qui fait battre ton cœur\n- Vous jouez un rôle clé et devenez un véritable soutien de notre équipe.\n- Vous pouvez contribuer au développement continu de la pharmacie.\n- L'éducation continue est une priorité pour vous et pour nous.\nCe qui nous intéresse\n- Une industrie avec un avenir: nous croissons et nous nous développons. Nous sommes l'un des leaders du marché.\n- Avantages sur mesure: Nous vous offrons 5 semaines de vacances et bien plus (avantages sociaux, pensions d'entreprise, etc.).\n- Compatibilité de la vie privée et professionnelle: Nous vous offrons, si possible, une semaine de 4 jours.\n- Carrière: Nous vous offrons la possibilité de vous développer professionnellement! Au sein du groupe PHOENIX, vous avez de grandes opportunités.\n- Formation continue: Rejoignez l'Académie PHOENIX pour une formation continue adaptée à vos besoins.\n- Esprit d'équipe: C'est ainsi que nous travaillons. Nous promouvons la cohésion d'équipe par le biais de petits et grands événements.\nVoulez-vous vous joindre à nous?\nCliquez sur le bouton ci-dessous. Si vous avez des questions avant de postuler, veuillez contacter Olivia Niekrasz, pharmacienne responsable, 026 670 07 70.\nLaissez votre cœur battre pour la santé et devenez partie de #teamBENU!\nDivision\nPharmacies\nRôle\nAssistant pharmaceutique\nLieu\nBENU Morat/Murten\nType de contrat\nTemps plein\nTaux minimum d'emploi\n50\nTaux d'emploi maximal\n100\nApplication\nPharmacies\n·\nBENU Morat/Murten\nAssistant pharmaceutique (h/f) 80-100% BENU Murten\nLe formulaire de demande est chargé\nFermer le modal"
+      },
+      "location": "Murten, Fribourg",
+      "canton": "FR",
+      "url": "https://job.benu.ch/de/jobs/8829007-pharma-assistent-w-m-80-100-benu-murten",
+      "source": "benu Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T09:23:22.366Z",
+      "addressLocality": "Murten",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3280",
+      "streetAddress": "BENU Apotheke Murten/Morat",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-02T14:23:47+01:00",
+      "postedDate": "2026-12-02T14:23:47+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://job.benu.ch/de/jobs/8829007-pharma-assistent-w-m-80-100-benu-murten",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch"
+        ],
+        "en": [
+          "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch"
+        ],
+        "fr": [
+          "pharma-assistent-w-m-80-100-benu-murten-murten-fribourg-benu-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T15:01:38.578Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-03T09:23:22.366Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "benu-20bc680b75e1",
+      "slug": "impiegato-a-contabilita-fornitori-m-f-80-benu-koniz-berne",
+      "slugByLocale": {
+        "it": "impiegato-a-contabilita-fornitori-m-f-80-benu-koniz-berne",
+        "en": "accounts-payable-clerk-m-f-80-benu-koniz-berne",
+        "de": "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch",
+        "fr": "gestionnaire-des-comptes-fournisseurs-h-f-80-benu-koniz-berne"
+      },
+      "company": "benu",
+      "companyKey": "benu",
+      "companyDomain": "job.benu.ch",
+      "title": "Sachbearbeiter/in Kreditoren (w/m) 80%",
+      "titleByLocale": {
+        "it": "Impiegato/a contabilità fornitori (m/f) 80%",
+        "en": "Accounts Payable Clerk (m/f) 80%",
+        "de": "Sachbearbeiter/in Kreditoren (w/m) 80%",
+        "fr": "Gestionnaire des comptes fournisseurs (h/f) 80%"
+      },
+      "description": "Finanzen / Controlling\n·\nLiebefeld\nSachbearbeiter/in Kreditoren (w/m) 80%\nBewerben\nArbeite im Herzen des Gesundheitswesens und werde Teil des #teamBENU !\nJeden Tag haben wir bei PHOENIX Pharma Switzerland eine wichtige Aufgabe: Millionen von Menschen mit Medikamenten und Gesundheitsprodukten zu versorgen. Mit unserem Team aus 1000 engagierten Mitarbeitern sorgen wir dafür, dass diese Produkte zuverlässig und kontinuierlich in der ganzen Schweiz vertrieben werden. Unsere verschiedenen Geschäftseinheiten leisten einen aktiven Beitrag zur Gesundheit, und hier kommt deine Rolle voll zum Tragen. Unser Erfolg beruht auf der Professionalität und dem Engagement unserer Mitarbeitenden, die unsere Unternehmenskultur verkörpern. Be the heartbeat of healthcare.\nSachbearbeiter/in Kreditoren (w/m) 80%\nHier schätzen wir dein Engagement und deine Fähigkeiten.\nDas Herzstück deiner Arbeit:\nIn deiner Funktion als Sachbearbeiter/in Kreditoren (w/m) 80% bist du verantwortlich für:\n- Führung der Kreditorenbuchhaltung in SAP R/3, inklusive Betreuung des VIM‑Freigabeworkflows\n- Verbuchung und Kontierung von Rechnungen mit und ohne Bestellbezug (Rechnungen mit Bestellbezug: 3‑Way‑Match und Abgleich mit dem Bestelltool PEP)\n- Formelle Prüfung von Rechnungen\n- Bearbeitung von Mahnungen\n- Klärung verschiedener Anliegen mit internen und externen Ansprechpartnern\n- Betreuung des Abteilungspostfachs\n- Mitarbeit bei der Umsetzung von Digitalisierungsprojekten\nWas unser Herz höher schlagen lässt:\n- Kaufmännische oder gleichwertige Ausbildung\n- Mindestens zwei Jahre Berufserfahrung im Finanz- bzw. Rechnungswesen\n- Selbstständige, präzise und proaktive Arbeitsweise\n- Hohe Belastbarkeit, Zuverlässigkeit und Durchsetzungsvermögen\n- Sehr gute Deutschkenntnisse (C1) und gute Französischkenntnisse (mindestens B2), um schriftlich wie mündlich angemessen mit verschiedenen Anspruchsgruppen zu kommunizieren; Englischkenntnisse sind von Vorteil.\n- Sehr gute SAP-Kenntnisse von Vorteil\nWas uns am Herzen liegt:\n- Eine Branche mit Zukunft: Wir verzeichnen ein starkes Wachstum und sind einer der Marktführer.\n- Massgeschneiderte Vorteile: Wir bieten dir 6 Wochen Urlaub und weitere Benefits (Mitarbeitervergünstigungen, flexible Arbeitszeiten etc.).\n- Vereinbarkeit von Privat- und Berufsleben: Profitiere von bis zu 20% Mobile Office.\n- Weiterbildung: Schliesse dich der PHOENIX Academy an, um Weiterbildungen zu absolvieren, die auf deine Bedürfnisse zugeschnitten sind.\n- Karriere: Du hast die Möglichkeit, dich innerhalb der PHOENIX-Gruppe weiterzuentwickeln.\n- Teamgeist: Teamspirit ist uns wichtig. Wir fördern diesen mit regelmässigen kleinen und grossen Events.\nHaben wir dein Interesse geweckt??\nKlicke auf den Button unten.\nLass dein Herz für die Gesundheit schlagen und werde Teil des #teamBENU!\nAbteilung\nFinanzen / Controlling\nStandort\nLiebefeld\nVertragsart\nTeilzeit\nMindestbeschäftigungsrate\n80\nMaximale Beschäftigungsrate\n80\nBewerben\nFinanzen / Controlling\n·\nLiebefeld\nSachbearbeiter/in Kreditoren (w/m) 80%\nBewerbungsformular wird geladen\nModal schließen",
+      "descriptionByLocale": {
+        "it": "Finanza / Controllo\n·\nCampo d'amore\nPersona responsabile (m/f) 80 %\nApplicazione\nLavorare nel cuore della salute e diventare parte di #teamBENU!\nOgni giorno a PHOENIX Pharma Svizzera abbiamo un compito importante: fornire a milioni di persone medicinali e prodotti sanitari. Con il nostro team di 1000 dipendenti dedicati, garantiamo che questi prodotti siano distribuiti in modo affidabile e continuo in tutta la Svizzera. Le nostre varie unità di business danno un contributo attivo alla salute, e questo è dove il vostro ruolo entra in pieno vigore. Il nostro successo si basa sulla professionalità e l'impegno dei nostri dipendenti, che incarnano la nostra cultura aziendale. Sii il cuore della salute.\nResponsabile (m/f) 80 %\nQui apprezziamo il vostro impegno e competenze.\nIl cuore del vostro lavoro:\nNella vostra funzione di clerk/creditor (m/f) 80% siete responsabili di:\n- Mantenere i conti pagabili in SAP R/3, compreso il supporto del flusso di lavoro di rilascio VIM\n- Prenotazione e contabilità di fatture con e senza riferimento di ordine (fatture con riferimento di ordine: 3‐Way‐Match e confronto con lo strumento di ordine PEP)\n- Verifica formale dei conti\n- Elaborazione di promemoria\n- Chiarificazione di varie preoccupazioni con contatti interni ed esterni\n- Gestione della casella di posta del dipartimento\n- Partecipazione all'attuazione dei progetti di digitalizzazione\nCiò che rende i nostri cuori battere più velocemente:\n- Formazione commerciale o equivalente\n- Almeno due anni di esperienza professionale in finanza o contabilità\n- Metodo di lavoro indipendente, preciso e proattivo\n- Elevata resistenza, affidabilità e assertività\n- Conoscenza molto buona del tedesco (C1) e buona conoscenza del francese (almeno B2) per comunicare adeguatamente per iscritto e per via orale con diversi stakeholder; La conoscenza dell'inglese è un vantaggio.\n- Conoscenza SAP molto buona è un vantaggio\nCosa ci interessa:\n- Un'industria con un futuro: Stiamo vivendo una forte crescita e siamo uno dei leader di mercato.\n- Vantaggi su misura: Vi offriamo 6 settimane di vacanza e altri benefici (benefici del dipendente, orari di lavoro flessibili, ecc.).\n- Compatibilità della vita privata e professionale: Vantaggi fino al 20% Mobile Office.\n- Formazione continua: Unisciti all'Accademia di PHOENIX per un'ulteriore formazione su misura per le tue esigenze.\n- Carriera: Hai la possibilità di svilupparti all'interno del Gruppo PHOENIX.\n- Spirito di squadra: lo spirito di squadra è importante per noi. Promuoviamo questo con regolari piccoli e grandi eventi.\nAbbiamo avuto il tuo interesse?\nClicca sul pulsante qui sotto.\nLasciate che il vostro cuore batte per la salute e diventa parte di #teamBENU!\nDivisione\nFinanza / Controllo\nLocation\nCampo d'amore\nTipo di contratto\nTempo parziale\nTasso di lavoro minimo\n80\nTasso massimo di occupazione\n80\nApplicazione\nFinanza / Controllo\n·\nCampo d'amore\nResponsabile (m/f) 80 %\nIl modulo di richiesta è caricato\nChiudere il modal",
+        "en": "Finance / Controlling\n·\nLove Field\nPerson in charge (m/f) 80 %\nApplying\nWork at the heart of healthcare and become part of #teamBENU!\nEvery day at PHOENIX Pharma Switzerland we have an important task: to provide millions of people with medicines and health products. With our team of 1000 dedicated employees, we ensure that these products are reliably and continuously distributed throughout Switzerland. Our various business units make an active contribution to health, and this is where your role comes into full force. Our success is based on the professionalism and commitment of our employees, who embody our corporate culture. Be the heartbeat of healthcare.\nPerson in charge (m/f) 80 %\nHere we appreciate your commitment and skills.\nThe heart of your work:\nIn your function as clerk/creditor (m/f) 80% you are responsible for:\n- Maintaining the accounts payable in SAP R/3, including supporting the VIM release workflow\n- Booking and accounting of invoices with and without order reference (invoices with order reference: 3‐Way‐Match and comparison with the order tool PEP)\n- Formal verification of accounts\n- Processing of reminders\n- Clarification of various concerns with internal and external contacts\n- Management of the department mailbox\n- Participation in the implementation of digitalisation projects\nWhat makes our hearts beat faster:\n- Commercial or equivalent training\n- At least two years of professional experience in finance or Accounting\n- Independent, precise and proactive working method\n- High strength, reliability and assertiveness\n- Very good knowledge of German (C1) and good knowledge of French (at least B2) to communicate appropriately in writing and orally with different stakeholders; Knowledge of English is an advantage.\n- Very good SAP knowledge is an advantage\nWhat we care about:\n- An industry with a future: We are experiencing strong growth and are one of the market leaders.\n- Tailor-made advantages: We offer you 6 weeks of vacation and other benefits (employee benefits, flexible working hours, etc.).\n- Compatibility of private and professional life: Benefit from up to 20% Mobile Office.\n- Continuing education: Join the PHOENIX Academy for further education tailored to your needs.\n- Career: You have the opportunity to develop within the PHOENIX Group.\n- Team spirit: Team spirit is important to us. We promote this with regular small and large events.\nDid we get your interest?\nClick on the button below.\nLet your heart beat for health and become part of #teamBENU!\nDivision\nFinance / Controlling\nLocation\nLove Field\nContract type\nPart-time\nMinimum employment rate\n80\nMaximum employment rate\n80\nApplying\nFinance / Controlling\n·\nLove Field\nPerson in charge (m/f) 80 %\nApplication form is loaded\nClose the modal",
+        "de": "Finanzen / Controlling\n·\nLiebefeld\nSachbearbeiter/in Kreditoren (w/m) 80%\nBewerben\nArbeite im Herzen des Gesundheitswesens und werde Teil des #teamBENU !\nJeden Tag haben wir bei PHOENIX Pharma Switzerland eine wichtige Aufgabe: Millionen von Menschen mit Medikamenten und Gesundheitsprodukten zu versorgen. Mit unserem Team aus 1000 engagierten Mitarbeitern sorgen wir dafür, dass diese Produkte zuverlässig und kontinuierlich in der ganzen Schweiz vertrieben werden. Unsere verschiedenen Geschäftseinheiten leisten einen aktiven Beitrag zur Gesundheit, und hier kommt deine Rolle voll zum Tragen. Unser Erfolg beruht auf der Professionalität und dem Engagement unserer Mitarbeitenden, die unsere Unternehmenskultur verkörpern. Be the heartbeat of healthcare.\nSachbearbeiter/in Kreditoren (w/m) 80%\nHier schätzen wir dein Engagement und deine Fähigkeiten.\nDas Herzstück deiner Arbeit:\nIn deiner Funktion als Sachbearbeiter/in Kreditoren (w/m) 80% bist du verantwortlich für:\n- Führung der Kreditorenbuchhaltung in SAP R/3, inklusive Betreuung des VIM‑Freigabeworkflows\n- Verbuchung und Kontierung von Rechnungen mit und ohne Bestellbezug (Rechnungen mit Bestellbezug: 3‑Way‑Match und Abgleich mit dem Bestelltool PEP)\n- Formelle Prüfung von Rechnungen\n- Bearbeitung von Mahnungen\n- Klärung verschiedener Anliegen mit internen und externen Ansprechpartnern\n- Betreuung des Abteilungspostfachs\n- Mitarbeit bei der Umsetzung von Digitalisierungsprojekten\nWas unser Herz höher schlagen lässt:\n- Kaufmännische oder gleichwertige Ausbildung\n- Mindestens zwei Jahre Berufserfahrung im Finanz- bzw. Rechnungswesen\n- Selbstständige, präzise und proaktive Arbeitsweise\n- Hohe Belastbarkeit, Zuverlässigkeit und Durchsetzungsvermögen\n- Sehr gute Deutschkenntnisse (C1) und gute Französischkenntnisse (mindestens B2), um schriftlich wie mündlich angemessen mit verschiedenen Anspruchsgruppen zu kommunizieren; Englischkenntnisse sind von Vorteil.\n- Sehr gute SAP-Kenntnisse von Vorteil\nWas uns am Herzen liegt:\n- Eine Branche mit Zukunft: Wir verzeichnen ein starkes Wachstum und sind einer der Marktführer.\n- Massgeschneiderte Vorteile: Wir bieten dir 6 Wochen Urlaub und weitere Benefits (Mitarbeitervergünstigungen, flexible Arbeitszeiten etc.).\n- Vereinbarkeit von Privat- und Berufsleben: Profitiere von bis zu 20% Mobile Office.\n- Weiterbildung: Schliesse dich der PHOENIX Academy an, um Weiterbildungen zu absolvieren, die auf deine Bedürfnisse zugeschnitten sind.\n- Karriere: Du hast die Möglichkeit, dich innerhalb der PHOENIX-Gruppe weiterzuentwickeln.\n- Teamgeist: Teamspirit ist uns wichtig. Wir fördern diesen mit regelmässigen kleinen und grossen Events.\nHaben wir dein Interesse geweckt??\nKlicke auf den Button unten.\nLass dein Herz für die Gesundheit schlagen und werde Teil des #teamBENU!\nAbteilung\nFinanzen / Controlling\nStandort\nLiebefeld\nVertragsart\nTeilzeit\nMindestbeschäftigungsrate\n80\nMaximale Beschäftigungsrate\n80\nBewerben\nFinanzen / Controlling\n·\nLiebefeld\nSachbearbeiter/in Kreditoren (w/m) 80%\nBewerbungsformular wird geladen\nModal schließen",
+        "fr": "Finances / Contrôle\n·\nChamp d'amour\nResponsable (h/f) 80 %\nApplication\nTravaillez au cœur de la santé et devenez membre de #teamBENU!\nChaque jour chez PHOENIX Pharma Suisse, nous avons une tâche importante: fournir des millions de personnes des médicaments et des produits de santé. Avec notre équipe de 1000 collaborateurs dédiés, nous veillons à ce que ces produits soient distribués de manière fiable et continue dans toute la Suisse. Nos différentes unités d'affaires contribuent activement à la santé, et c'est là que votre rôle entre en vigueur. Notre succès repose sur le professionnalisme et l'engagement de nos employés, qui incarnent notre culture d'entreprise. Soyez le cœur de la santé.\nResponsable (h/f) 80 %\nIci, nous apprécions votre engagement et vos compétences.\nLe cœur de votre travail:\nDans votre fonction de commis/créancier (h/f) 80% vous êtes responsable de:\n- Maintenance des comptes créditeurs dans SAP R/3, y compris l'appui au flux de travail de sortie de VIM\n- Réservation et comptabilisation des factures avec et sans référence de commande (factures avec référence de commande: 3-Way-Match et comparaison avec l'outil de commande PEP)\n- Vérification formelle des comptes\n- Traitement des rappels\n- Clarification de diverses préoccupations concernant les contacts internes et externes\n- Gestion de la boîte aux lettres départementale\n- Participation à la mise en œuvre des projets de numérisation\nCe qui rend notre cœur plus rapide:\n- Formation commerciale ou équivalente\n- Au moins deux ans d'expérience professionnelle en finance ou en comptabilité\n- Méthode de travail indépendante, précise et proactive\n- Haute résistance, fiabilité et assurance\n- Très bonne connaissance de l'allemand (C1) et bonne connaissance du français (au moins B2) pour communiquer adéquatement par écrit et oralement avec les différents intervenants; Connaissance de l'anglais est un avantage.\n- Très bonne connaissance SAP est un avantage\nCe qui nous intéresse:\n- Une industrie avec un avenir: Nous vivons une forte croissance et sommes l'un des leaders du marché.\n- Avantages sur mesure: Nous vous offrons 6 semaines de vacances et autres avantages (avantages sociaux, horaires de travail flexibles, etc.).\n- Compatibilité de la vie privée et professionnelle: Bénéficiez d'un bureau mobile pouvant atteindre 20 %.\n- Formation continue: Rejoignez l'Académie PHOENIX pour une formation continue adaptée à vos besoins.\n- Carrière: Vous avez la possibilité de vous développer au sein du groupe PHOENIX.\n- Esprit d'équipe: L'esprit d'équipe est important pour nous. Nous en faisons la promotion avec des événements réguliers, petits et grands.\nOn a eu votre intérêt?\nCliquez sur le bouton ci-dessous.\nLaissez votre cœur battre pour la santé et devenez partie de #teamBENU!\nDivision\nFinances / Contrôle\nLieu\nChamp d'amour\nType de contrat\nTemps partiel\nTaux minimum d'emploi\n80\nTaux d'emploi maximal\n80\nApplication\nFinances / Contrôle\n·\nChamp d'amour\nResponsable (h/f) 80 %\nLe formulaire de demande est chargé\nFermer le modal"
+      },
+      "location": "Köniz, Berne",
+      "canton": "BE",
+      "url": "https://job.benu.ch/de/jobs/7487075-sachbearbeiter-in-kreditoren-w-m-80",
+      "source": "benu Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T09:23:22.363Z",
+      "addressLocality": "Köniz",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3098",
+      "streetAddress": "Liebefeld",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-03-30T23:01:04+02:00",
+      "postedDate": "2026-03-30T23:01:04+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://job.benu.ch/de/jobs/7487075-sachbearbeiter-in-kreditoren-w-m-80",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kreditoren-w-m-80-koniz-berne-benu-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T15:01:38.575Z",
+      "salaryMin": 54800,
+      "salaryMax": 83200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 54800,
+          "maxValue": 83200,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-03T09:23:22.363Z",
       "validThroughSource": "last-observed-window"
     }
   ]

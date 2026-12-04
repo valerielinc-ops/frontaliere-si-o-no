@@ -93,8 +93,8 @@
     "expiredAt": "2026-11-27T21:15:58.925Z",
     "previousSlugs": [
       "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi-2",
-      "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration",
       "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-ee04d054",
+      "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration",
       "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-integration"
     ],
     "previousSlugsByLocale": {
@@ -102,40 +102,49 @@
         "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi-2",
         "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi-99958376",
         "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-ee04d054",
-        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration"
+        "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-integration",
+        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration",
+        "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi"
       ],
       "en": [
         "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi",
-        "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-a4b265b9",
         "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration",
         "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-integration"
       ],
       "de": [
         "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration",
-        "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi"
+        "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-integration"
       ],
       "fr": [
-        "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi-99958376",
-        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration"
+        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration",
+        "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-integration",
+        "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
         "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi-2": "GE",
         "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi-99958376": "GE",
-        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-ee04d054": "GE"
+        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-ee04d054": "GE",
+        "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-integration": "GE",
+        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration": "GE",
+        "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi": "GE"
       },
       "en": {
         "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-a4b265b9": "GE",
         "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi": "GE",
-        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration": "GE"
+        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration": "GE",
+        "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-integration": "GE"
       },
       "de": {
-        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration": "GE"
+        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration": "GE",
+        "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-integration": "GE"
       },
       "fr": {
         "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi-99958376": "GE",
-        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration": "GE"
+        "program-manager-trasformazioni-organizzative-coordinamento-strategico-100-cdi-etablissements-publics-pour-l-integration": "GE",
+        "program-manager-organizational-transformations-strategic-coordination-100-cdi-etablissements-publics-pour-l-integration": "GE",
+        "chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi": "GE"
       }
     },
     "postalCode": "1201",
@@ -145,7 +154,19 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.smartrecruiters.com/etablissementspublicspourlintegration/744000163811730-chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi?oga=true",
-    "firstSeenAt": "2026-11-26T09:19:37.523Z"
+    "firstSeenAt": "2026-11-26T09:19:37.523Z",
+    "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://jobs.smartrecruiters.com/etablissementspublicspourlintegration/744000163811730-chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi?oga=true",
+        "firstSeenAt": "2026-11-26T09:19:37.523Z",
+        "title": "Chef.fe de programme – transformations organisationnelles, Coordination stratégique, 100%, CDI"
+      },
+      {
+        "sourceIdentity": "url:https://jobs.smartrecruiters.com/etablissementspublicspourlintegration/744000163846589-chef-fe-de-programme-transformations-organisationnelles-coordination-strategique-100-cdi?oga=true",
+        "firstSeenAt": "2026-11-26T09:19:37.523Z",
+        "title": "Chef.fe de programme – transformations organisationnelles, Coordination stratégique, 100%, CDI"
+      }
+    ]
   },
   {
     "id": "epi-geneve-43fe999670d9",
@@ -168,12 +189,7 @@
       "en": "• Integrate the people concerned into community life by highlighting their skills and resources, while respecting their rights and duties.\n\n• Develop personalized socio-educational support plans, ensure their follow-up, and engage team members in their day-to-day implementation.\n\n• Carry out delegated duties as the designated contact person for one or more people concerned and maintain regular contact with their network (legal representatives, close contacts, attending physician...).\n\n• Ensure that their educational practice is consistent with the principles set out in the institutional policy “Integration and Support”.\n\n• Maintain positive relationships with the people concerned in keeping with the socio-educational values of EPI.\n\n• Support people in their daily lives and provide assistance suited to their needs and resources.\n\n• Design, carry out and evaluate socio-educational activities, independently and/or as part of a multidisciplinary team.\n\n• Facilitate socialization, cultural, leisure and/or work activities.\n\n• Respond appropriately to difficult and/or complex situations.\n\n• Maintain direct, effective contacts and relationships with all departments and external partners.\n\n• Carry out the administrative tasks inherent to the position.\n\n• A Swiss degree in Social Work (HES level), Educational Sciences with a specialization in Special Education, or an equivalent qualification.\n\n• Knowledge of psychosocial and/or intellectual disabilities and/or alcohol-related issues, and a willingness to develop knowledge in these areas.\n\n• Previous experience in a similar position and with this population is an asset.\n\n• Demonstrate a service-oriented attitude toward populations in vulnerable situations.\n\n• Demonstrate a strong sense of responsibility focused on serving users, and an open mind.\n\n• Have strong interpersonal skills, communicate with ease, and have a pronounced taste for teamwork.\n\n• Have schedule flexibility.\n\n• Be proficient in standard office software (Word, Excel and Powerpoint) and the specialized tools available within the establishments.\n\n• Be proficient in French.\n\nEPI offers:\n\n• A varied role with responsibilities within a social-purpose institution pursuing ambitious and innovative objectives.\n\n• A motivating and dynamic work environment that encourages initiative and professional development.\n\n• A diverse continuing education program\n\n• Public-sector working conditions.\n Application deadline: November 26, 2026\n Start date: January 1, 2027\n Job class: 15\n ONLY COMPLETE APPLICATIONS WILL BE CONSIDERED (the following must be included: cover letter, curriculum vitae, copies of diplomas and employment certificates/references).\n OCE / External candidate:\n A clean criminal record extract, as well as a special criminal record extract, will always be required in the event of recruitment.\n Under the cross-cutting directive “Recruitment procedure within public-law institutions and subsidized entities - collaboration with the Cantonal Employment Office,” priority will be given to candidates domiciled in the Canton of Geneva.\n In the event of employment, your assignment and place of work may be changed during the contract to meet organizational needs.\n You can visit our website www.epi.ge.ch",
       "de": "• Die betroffenen Personen in das Gemeinwesen integrieren, indem ihre Kompetenzen und Ressourcen zur Geltung gebracht werden und ihre Rechte und Pflichten respektiert werden.\n\n• Personalisierte sozialpädagogische Begleitungsprojekte erarbeiten, deren Umsetzung begleiten und die Teammitglieder in deren tägliche Realisierung einbeziehen.\n\n• Die delegierten Aufgaben als Bezugsperson für eine oder mehrere betroffene Personen übernehmen und regelmäßige Kontakte zu deren Netzwerk (gesetzliche Vertretungen, Angehörige, behandelnder Arzt...) pflegen.\n\n• Das eigene pädagogische Handeln an den in der institutionellen Politik «Integration und Begleitung» dargelegten Grundsätzen ausrichten.\n\n• Mit den betroffenen Personen positive Kontakte pflegen, die den sozialpädagogischen Werten der EPI entsprechen.\n\n• Die Personen im Alltag begleiten und ihnen eine auf ihre Bedürfnisse und Ressourcen abgestimmte Unterstützung bieten.\n\n• Sozialpädagogische Aktivitäten allein und/oder in einem interdisziplinären Team konzipieren, durchführen und evaluieren.\n\n• Sozialisierungs-, Kultur-, Freizeit- und/oder Arbeitsaktivitäten erleichtern.\n\n• In schwierigen und/oder komplexen Situationen angemessen reagieren können.\n\n• Direkte funktionale Kontakte und Beziehungen zu sämtlichen Bereichen und den verschiedenen externen Partnern pflegen.\n\n• Die mit der Stelle verbundenen Verwaltungsaufgaben erledigen.\n\n• Ein Schweizer Diplom in Sozialer Arbeit (FH-Niveau), in Erziehungswissenschaften mit Schwerpunkt Sonderpädagogik oder ein als gleichwertig eingestufter Abschluss.\n\n• Kenntnisse über psychische und/oder geistige Behinderungen und/oder im Bereich der Alkoholologie sowie die Bereitschaft, die eigenen Kenntnisse in diesen Bereichen weiterzuentwickeln.\n\n• Erfahrung in einer ähnlichen Position und mit dieser Bevölkerungsgruppe ist von Vorteil.\n\n• Dienstleistungsorientierung gegenüber Menschen in vulnerablen Lebenssituationen beweisen.\n\n• Ein ausgeprägtes Verantwortungsbewusstsein mit Ausrichtung auf den Dienst an den Nutzenden und Aufgeschlossenheit beweisen.\n\n• Über ausgeprägte soziale Kompetenzen, Kommunikationsgeschick und eine ausgeprägte Vorliebe für Teamarbeit verfügen.\n\n• Zeitliche Flexibilität mitbringen.\n\n• Die üblichen Büroanwendungen (Word, Excel und Powerpoint) sowie die in den Einrichtungen verfügbaren spezifischen Fachtools beherrschen.\n\n• Die französische Sprache beherrschen.\n\nDie EPI bieten:\n\n• Ein vielfältiges Aufgabengebiet mit Verantwortung innerhalb einer sozialen Einrichtung, die ehrgeizige und innovative Ziele verfolgt.\n\n• Ein motivierendes und dynamisches Arbeitsumfeld, das Eigeninitiative und berufliche Weiterentwicklung ermöglicht.\n\n• Ein vielfältiges Angebot an kontinuierlichen Weiterbildungen\n\n• Die Arbeitsbedingungen des öffentlichen Dienstes.\n Bewerbungsfrist: 26. November 2026\n Stellenantritt: 1. Januar 2027\n Funktionsklasse: 15\n NUR VOLLSTÄNDIGE BEWERBUNGEN WERDEN BERÜCKSICHTIGT ( zwingend beizufügen: Motivationsschreiben, Lebenslauf, Kopien der Diplome und Arbeitszeugnisse/Arbeitsbescheinigungen).\n OCE-Kandidat/in / extern:\n Ein einwandfreier Strafregisterauszug sowie ein Sonderprivatauszug aus dem Strafregister werden bei einer Einstellung stets verlangt.\n Gemäß der bereichsübergreifenden Richtlinie « Einstellungsverfahren innerhalb der öffentlich-rechtlichen Institutionen und subventionierten Einrichtungen – Zusammenarbeit mit dem kantonalen Arbeitsamt » werden Personen mit Wohnsitz im Kanton Genf bevorzugt.\n Im Falle einer Anstellung können Ihr Einsatzbereich und Ihr Arbeitsort im Laufe des Vertrags aus organisatorischen Gründen geändert werden.\n Sie können unsere Website www.epi.ge.ch konsultieren"
     },
-    "slugByLocale": {
-      "fr": "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland",
-      "it": "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland",
-      "en": "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland",
-      "de": "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland"
-    },
+    "slugByLocale": {},
     "sector": "Sociale / Socio-sanitario",
     "expiredAt": "2026-11-27T21:15:58.923Z",
     "previousSlugs": [
@@ -230,7 +246,8 @@
         "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve",
         "a-socio-educator-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-ge-switzerland-1035a60d",
         "a-socio-educator-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-b0530d48",
-        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884"
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884",
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland"
       ],
       "de": [
         "ein-sozialpadagoge-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-ge-switzerland",
@@ -245,7 +262,8 @@
         "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve",
         "ein-sozialpadagoge-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-ge-switzerland-13fa26c3",
         "ein-sozialpadagoge-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-d0e26255",
-        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884"
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884",
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland"
       ],
       "fr": [
         "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve",
@@ -258,7 +276,8 @@
         "ein-sozialpadagoge-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-ge-switzerland",
         "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve-d0acb5d7",
         "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884",
-        "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve-cd3c91a1"
+        "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve-cd3c91a1",
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -290,7 +309,8 @@
         "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve": "GE",
         "a-socio-educator-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-ge-switzerland-1035a60d": "GE",
         "a-socio-educator-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-b0530d48": "GE",
-        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884": "GE"
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884": "GE",
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland": "GE"
       },
       "de": {
         "ein-sozialpadagoge-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-ge-switzerland": "GE",
@@ -305,7 +325,8 @@
         "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve": "GE",
         "ein-sozialpadagoge-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-ge-switzerland-13fa26c3": "GE",
         "ein-sozialpadagoge-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-d0e26255": "GE",
-        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884": "GE"
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884": "GE",
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland": "GE"
       },
       "fr": {
         "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve": "GE",
@@ -318,7 +339,8 @@
         "ein-sozialpadagoge-oak-studios-44-90-etablissements-publics-pour-l-integration-geneve-ge-switzerland": "GE",
         "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve-d0acb5d7": "GE",
         "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland-0c782884": "GE",
-        "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve-cd3c91a1": "GE"
+        "un-e-socio-educateur-trice-studios-chene-44-90-etablissements-publics-pour-l-integration-geneve-cd3c91a1": "GE",
+        "un-e-socio-educateur-trice-studios-chene-44-90-epi-geneve-geneve-ge-switzerland": "GE"
       }
     },
     "postalCode": "1201",
@@ -364,8 +386,6 @@
       "de": "• Integrieren Sie die betroffenen Personen in das Leben der Stadt, indem Sie ihre Fähigkeiten und Ressourcen entwickeln und gleichzeitig ihre Rechte und Pflichten respektieren.\n\n• Gewährleistung einer personalisierten sozialpädagogischen Unterstützung im Einklang mit der institutionellen Politik der \"Integration und Unterstützung\".\n\n• Pflegen Sie positive Kontakte mit den betroffenen Personen im Einklang mit den sozialpädagogischen Werten der PSA.\n\n• Menschen in ihrem täglichen Leben begleiten und ihnen Unterstützung bieten, die auf ihre Bedürfnisse und Ressourcen zugeschnitten ist\n\n• Beteiligen Sie sich an der Umsetzung und Bewertung sozialpädagogischer Aktivitäten innerhalb eines multidisziplinären Bildungsteams.\n\n• Erleichterung sozialer, kultureller, Freizeit- und/oder Arbeitsaktivitäten.\n\n• In der Lage sein, angemessen auf schwierige und / oder komplexe Situationen zu reagieren.\n\n• Gewährleistung direkter Kontakte und funktionaler Beziehungen zu allen Sektoren und verschiedenen externen Partnern.\n\n• Führen Sie die administrativen Aufgaben der Position aus.\n\n• Ein sozialpädagogischer Assistent CFC oder eine andere Ausbildung, die als gleichwertig angesehen wird.\n\n• Ein starkes Interesse an den Bereichen geistige Behinderung und/oder geistige Behinderung und/oder Alkoologie sowie die Bereitschaft, Wissen in diesen Bereichen zu entwickeln.\n\n• Vorerfahrung in einer ähnlichen Position und mit dieser Art von Bevölkerung ist ein Gewinn.\n\n• Demonstrieren Sie einen Geist des Dienstes für gefährdete Bevölkerungsgruppen.\n\n• Demonstrieren Sie ein wichtiges Verantwortungsbewusstsein und Offenheit.\n\n• Um einen entwickelten relationalen Sinn, Leichtigkeit in der Kommunikation und einen ausgeprägten Geschmack für Teamarbeit zu besitzen.\n\n• Zeitflexibilität.\n\n• Um die üblichen Office-Automatisierungstools (Word, Excel und Powerpoint) und spezifische Business-Tools zu beherrschen, die in den Einrichtungen verfügbar sind.\n\n• Um die französische Sprache zu beherrschen.\n\nPSA-Angebot:\n\n• Eine vielfältige Funktion mit Verantwortlichkeiten innerhalb einer sozialen Institution mit ehrgeizigen und innovativen Zielen.\n\n• Ein motivierender und dynamischer Rahmen für Führung und berufliche Entwicklung.\n\n• Ein diversifizierter Weiterbildungsprozess.\n\n• Die Arbeitsbedingungen des öffentlichen Dienstes.\n Antragsfrist: 26. November 2026\n Amtsantritt: 1. Januar 2027\n Funktionsklasse: 10\n NUR VOLLSTÄNDIGE KANDIDATEN WERDEN GELTEN (muss beigefügt werden: Anschreiben, Lebenslauf, Kopien von Diplomen und Bescheinigungen/Arbeitsurkunden).\n OCE Antragsteller / Extern:\n Für die Rekrutierung werden systematisch ein Auszug aus dem Blankospur-Strafregister sowie ein spezieller Auszug aus dem Strafregister benötigt.\n Im Rahmen der Querschnittsrichtlinie \"Einstellungsverfahren in öffentlich-rechtlichen Einrichtungen und geförderten Einrichtungen - Zusammenarbeit mit dem kantonalen Arbeitsamt\" werden Bewerber mit Sitz im Kanton Genf bevorzugt.\n Im Falle eines Termins können sich Ihre Aufgabe und Ihr Arbeitsplatz während des Vertrags zu organisatorischen Zwecken ändern.\n Sie können unsere Website besuchen www.epi.ge.ch"
     },
     "slugByLocale": {
-      "fr": "quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-epi-geneve-thonex-ge-1682386f",
-      "it": "quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-epi-geneve-thonex-ge-1682386f",
       "en": "quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-epi-geneve-thonex-ge",
       "de": "quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-epi-geneve-thonex-ge"
     },
@@ -381,7 +401,8 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-epi-geneve-thonex-ge-1682386f": "GE"
+        "quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-epi-geneve-thonex-ge-1682386f": "GE",
+        "quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-epi-geneve-thonex-ge-2": "GE"
       },
       "fr": {
         "quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-epi-geneve-thonex-ge-1682386f": "GE"
@@ -394,7 +415,19 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.smartrecruiters.com/etablissementspublicspourlintegration/744000163822929-quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-?oga=true",
-    "firstSeenAt": "2026-11-26T09:19:37.533Z"
+    "firstSeenAt": "2026-11-26T09:19:37.533Z",
+    "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://jobs.smartrecruiters.com/etablissementspublicspourlintegration/744000163822929-quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-?oga=true",
+        "firstSeenAt": "2026-11-26T09:19:37.533Z",
+        "title": "Quatre assistants-es socio-éducatifs-tives, Pool de renforcement A, 80 %"
+      },
+      {
+        "sourceIdentity": "url:https://jobs.smartrecruiters.com/etablissementspublicspourlintegration/744000163907514-quatre-assistants-es-socio-educatifs-tives-pool-de-renforcement-a-80-?oga=true",
+        "firstSeenAt": "2026-11-26T09:19:37.533Z",
+        "title": "Quatre assistants-es socio-éducatifs-tives, Pool de renforcement A, 80 %"
+      }
+    ]
   },
   {
     "id": "epi-geneve-089bb6ae80b1",
@@ -1157,14 +1190,23 @@
       "it": {
         "assistente-socio-educativo-servizio-b-residenza-tram-giallo-80-hom-fino-al-31-12-2026-etablissements-publics-pour-l": "GE",
         "un-e-assistant-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31": "GE",
-        "assistente-socio-educativo-servizio-b-residenza-tram-giallo-80-hom-fino-al-31-12-2026-etablissements-publics-pour-l-integration-dc688676f2": "GE"
+        "assistente-socio-educativo-servizio-b-residenza-tram-giallo-80-hom-fino-al-31-12-2026-etablissements-publics-pour-l-integration-dc688676f2": "GE",
+        "assistente-socio-educativo-servizio-b-residenza-tram-giallo-80-hom-fino-al-31-12-2026-etablissements-publics-df715e01": "GE",
+        "un-e-assistant-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31-8592976c": "GE"
       },
       "en": {
-        "un-e-assistant-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31": "GE"
+        "un-e-assistant-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31": "GE",
+        "a-socio-educational-assistant-service-b-tram-residence-yellow-80-hom-until-31-12-2026-etablissements-publics-a4146141": "GE",
+        "un-e-assistant-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31-8592976c": "GE"
       },
       "de": {
         "un-e-assistant-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31": "GE",
-        "un-e-assistent-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31-12-2026-etablissements-publics": "GE"
+        "un-e-assistent-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31-12-2026-etablissements-publics": "GE",
+        "ein-sozialpadagogischer-assistent-service-b-stra-enbahnwohnsitz-gelb-80-hom-bis-31-12-2026-etablissements-2303c818": "GE",
+        "un-e-assistant-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31-8592976c": "GE"
+      },
+      "fr": {
+        "un-e-assistant-e-socio-educatif-tive-service-b-residence-du-tram-jaune-80-cdm-jusqu-au-31-8592976c": "GE"
       }
     },
     "canton": "GE"
@@ -1716,16 +1758,335 @@
     "canton": "GE",
     "previousSlugCantonByLocale": {
       "it": {
-        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ea0956d6": "GE"
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ea0956d6": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-62098088": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7aaa2d8d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-72159f2a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e86112de": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3ae57c3f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-447f1df4": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7a882254": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7b204fd5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d915da14": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0cf95c24": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cbbdf519": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8f748f7d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f531a734": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d6def4cc": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-a48d63fd": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e52ddb50": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-88cdee86": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f1d82e33": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-37247225": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-23784da3": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-a9bc6ef1": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-5c39b7f9": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f99242da": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b359f422": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-14e7d74a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-1a8eb8b8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-16f6e2e5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-9732e385": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-04462e4d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-77697409": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-1687efbe": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-bce49672": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e1fc4a63": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4da0578b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-af34e64b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-46146238": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ee4ad4d1": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0cdbf220": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ea62cf86": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cb1de6ee": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-57634f8c": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d46f1d53": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cb598852": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-eb4c5c3a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7778ae6f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-52fc9869": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8ffb6f9b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3a792a6a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-6f2d7140": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-109d94f8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-9b1d2850": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-dc2b1ca2": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3ffdc806": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-fc6e162b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c68ac4fb": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c166791b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7871cfed": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-73ef7e1b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d3b7dd01": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b55ab15f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d4525b7a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-5dc560f3": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d40b9c6a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f058ebc1": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-95dcd029": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-76a30a69": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-9c105eef": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-51d93d6e": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d8ada47a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8ad2b8d7": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c9f01ce8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-510d6d4c": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-477ed88f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-1855ec64": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4329a7ac": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-57913885": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f1aafa52": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-bac7da6c": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-172a4c01": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e7e57776": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c6ffad92": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4b5b40f4": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-72db1867": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-6b0e8808": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f4fe9fe2": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f9ba2f7e": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3dc2a8a9": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ba2b764d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-31e22a8f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ac6fbb79": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-102b1eee": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c7826b8d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-9231b72d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-922226e5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-be51d60e": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d0dcb4be": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b39440a8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-835a37fa": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-bdd35e2a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f5876657": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e69f397d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-34073dd3": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e90ca734": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-86db168f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-a9c2d017": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-68dd6f12": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b21f148b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0dfc282d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-fdbbc498": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7e2e67bc": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e8ffa37e": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-2ef9cae8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-37b31129": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b05317d5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0357b907": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-984f0ff2": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-a299f67d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3bc3bcc6": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8cf03a22": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-855a66e5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-52670dac": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ac3f2448": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-35a2880a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-bebdf567": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f8e81bf1": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7c1ded58": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-2880adaf": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-13f59e5e": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-fba84234": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-74c25e4f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3e038a1b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4d35f1e4": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4a090949": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-40048da4": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c7910a8c": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0352f607": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cfb907ec": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8e916d06": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-62316ec2": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ffc65832": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0718e0bd": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-bdd25ef9": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-634a78b6": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-83823daa": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-60ec4fe4": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b179b53f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e32f9116": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-35ad4e42": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-11cc9d38": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7fff51ab": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f75683d0": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cfb808b8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d727ee18": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d21949f2": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0b6b81e0": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ab275d7c": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4bc21c2f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-2c54b75e": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8a325aac": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e3c445da": "GE"
       },
       "en": {
-        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge": "GE"
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ea0956d6": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-62098088": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7aaa2d8d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-72159f2a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e86112de": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3ae57c3f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-447f1df4": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7a882254": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7b204fd5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d915da14": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0cf95c24": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cbbdf519": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8f748f7d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f531a734": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d6def4cc": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-a48d63fd": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e52ddb50": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-88cdee86": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f1d82e33": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-37247225": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-23784da3": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-a9bc6ef1": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-5c39b7f9": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f99242da": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b359f422": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-14e7d74a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-1a8eb8b8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-16f6e2e5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-9732e385": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-04462e4d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-77697409": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-1687efbe": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-bce49672": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e1fc4a63": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4da0578b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-af34e64b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-46146238": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ee4ad4d1": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0cdbf220": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ea62cf86": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cb1de6ee": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-57634f8c": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d46f1d53": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cb598852": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-eb4c5c3a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7778ae6f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-52fc9869": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8ffb6f9b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3a792a6a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-6f2d7140": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-109d94f8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-9b1d2850": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-dc2b1ca2": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3ffdc806": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-fc6e162b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c68ac4fb": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c166791b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7871cfed": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-73ef7e1b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d3b7dd01": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b55ab15f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d4525b7a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-5dc560f3": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d40b9c6a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f058ebc1": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-95dcd029": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-76a30a69": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-9c105eef": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-51d93d6e": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d8ada47a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8ad2b8d7": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c9f01ce8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-510d6d4c": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-477ed88f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-1855ec64": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4329a7ac": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-57913885": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f1aafa52": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-bac7da6c": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-172a4c01": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e7e57776": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c6ffad92": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4b5b40f4": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-72db1867": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-6b0e8808": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f4fe9fe2": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f9ba2f7e": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3dc2a8a9": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ba2b764d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-31e22a8f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ac6fbb79": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-102b1eee": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-c7826b8d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-9231b72d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-922226e5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-be51d60e": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d0dcb4be": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b39440a8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-835a37fa": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-bdd35e2a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f5876657": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e69f397d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-34073dd3": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e90ca734": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-86db168f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-a9c2d017": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-68dd6f12": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b21f148b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0dfc282d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-fdbbc498": "GE"
       },
       "de": {
         "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge": "GE"
       },
       "fr": {
-        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ea0956d6": "GE"
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ea0956d6": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-62098088": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7aaa2d8d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-72159f2a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3ae57c3f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-447f1df4": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7a882254": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7b204fd5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d915da14": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0cf95c24": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cbbdf519": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8f748f7d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f531a734": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d6def4cc": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-a48d63fd": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e52ddb50": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-88cdee86": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f1d82e33": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-37247225": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-23784da3": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-a9bc6ef1": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-5c39b7f9": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-f99242da": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-b359f422": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-14e7d74a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-1a8eb8b8": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-16f6e2e5": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-9732e385": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-04462e4d": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-77697409": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-1687efbe": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-bce49672": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-e1fc4a63": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-4da0578b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-af34e64b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-46146238": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ee4ad4d1": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-0cdbf220": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-ea62cf86": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cb1de6ee": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-57634f8c": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-d46f1d53": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-cb598852": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-eb4c5c3a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-7778ae6f": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-52fc9869": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-8ffb6f9b": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-3a792a6a": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-6f2d7140": "GE",
+        "un-e-maitre-esse-d-atelier-menuiserie-spark-100-cdi-epi-geneve-plan-les-ouates-ge-109d94f8": "GE"
       }
     }
   },
@@ -1963,22 +2324,36 @@
         "a-socio-educational-assistant-upsa-70-8-month-hom-etablissements-publics-pour-l-integration-collonge-bellerive-ge": "GE",
         "un-e-assistent-e-socio-educatif-tive-upsa-70-cdm-de-8-mois-etablissements-publics-pour-l-integration-collonge-bellerive": "GE",
         "un-e-assistant-e-socio-educatif-tive-upsa-70-cdm-de-8-mois-etablissements-publics-pour-l-integration-collonge-bellerive": "GE",
-        "un-e-assistant-e-socio-educatif-tive-upsa-70-cdm-de-8-mois-epi-geneve-collonge-bellerive": "GE"
+        "un-e-assistant-e-socio-educatif-tive-upsa-70-cdm-de-8-mois-epi-geneve-collonge-bellerive": "GE",
+        "un-assistente-socio-educativo-upsa-70-8-mesi-hom-etablissements-publics-pour-l-integration-collonge-bellerive-ge": "GE"
       },
       "en": {
         "un-e-assistant-e-socio-educatif-tive-pool-de-renforcement-e-80-cdi-epi-geneve-collonge": "GE",
         "social-educational-assistant-60-cdi-pool-e-etablissements-publics-pour-l-integration-collonge-bellerive-ge-switzerland": "GE",
-        "a-socio-educational-assistant-amethyst-80-cdi-etablissements-publics-pour-l-integration-collonge-bellerive-ge": "GE"
+        "a-socio-educational-assistant-amethyst-80-cdi-etablissements-publics-pour-l-integration-collonge-bellerive-ge": "GE",
+        "a-socio-educational-assistant-upsa-70-8-month-hom-etablissements-publics-pour-l-integration-collonge-bellerive-ge": "GE",
+        "un-e-assistant-e-socio-educatif-tive-upsa-70-cdm-de-8-mois-epi-geneve-collonge-bellerive": "GE",
+        "un-e-assistant-e-socio-educatif-tive-amethyste-80-cdi-epi-geneve-collonge-bellerive-1i1ilx": "GE",
+        "assistant-e-socio-educatif-ve-60-cdi-pool-e-epi-geneve-collonge-bellerive-ge-switzerland": "GE",
+        "un-e-assistant-e-socio-educatif-tive-amethyste-80-cdi-epi-geneve-collonge-bellerive-ge": "GE"
       },
       "de": {
         "un-e-assistant-e-socio-educatif-tive-pool-de-renforcement-e-80-cdi-epi-geneve-collonge": "GE",
         "assistent-e-socio-educatif-ve-60-cdi-pool-e-etablissements-publics-pour-l-integration-collonge-bellerive": "GE",
-        "un-e-assistent-e-socio-educatif-tive-amethyste-80-cdi-etablissements-publics-pour-l-integration-collonge-bellerive": "GE"
+        "un-e-assistent-e-socio-educatif-tive-amethyste-80-cdi-etablissements-publics-pour-l-integration-collonge-bellerive": "GE",
+        "un-e-assistent-e-socio-educatif-tive-upsa-70-cdm-de-8-mois-etablissements-publics-pour-l-integration-collonge-bellerive": "GE",
+        "un-e-assistant-e-socio-educatif-tive-upsa-70-cdm-de-8-mois-epi-geneve-collonge-bellerive": "GE",
+        "assistant-e-socio-educatif-ve-60-cdi-pool-e-epi-geneve-collonge-bellerive-ge-switzerland": "GE",
+        "un-e-assistant-e-socio-educatif-tive-amethyste-80-cdi-epi-geneve-collonge-bellerive-ge": "GE"
       },
       "fr": {
         "assistant-e-socio-educatif-ve-60-cdi-pool-e-epi-geneve-collonge-bellerive-ge-switzerland": "GE",
         "un-e-assistant-e-socio-educatif-tive-pool-de-renforcement-e-80-cdi-etablissements-publics-pour-l-integration-collonge": "GE",
-        "un-e-assistant-e-socio-educatif-tive-amethyste-80-cdi-etablissements-publics-pour-l-integration-collonge-bellerive": "GE"
+        "un-e-assistant-e-socio-educatif-tive-amethyste-80-cdi-etablissements-publics-pour-l-integration-collonge-bellerive": "GE",
+        "un-e-assistant-e-socio-educatif-tive-upsa-70-cdm-de-8-mois-etablissements-publics-pour-l-integration-collonge-bellerive": "GE",
+        "un-e-assistant-e-socio-educatif-tive-upsa-70-cdm-de-8-mois-epi-geneve-collonge-bellerive": "GE",
+        "assistant-e-socio-educatif-ve-60-cdi-pool-e-etablissements-publics-pour-l-integration-collonge-bellerive": "GE",
+        "un-e-assistant-e-socio-educatif-tive-amethyste-80-cdi-epi-geneve-collonge-bellerive-ge": "GE"
       }
     }
   },
@@ -2265,7 +2640,8 @@
         "un-e-maitre-sse-d-hotel-assistant-e-socioprofessionnel-le-restauration-horaires-continus": "GE"
       },
       "de": {
-        "un-e-maitre-sse-d-hotel-assistant-e-socioprofessionnel-le-restauration-horaires-continus": "GE"
+        "un-e-maitre-sse-d-hotel-assistant-e-socioprofessionnel-le-restauration-horaires-continus": "GE",
+        "un-e-maitre-sse-d-hotel-assistent-e-socioprofessionnel-le-restauration-horaires-continus-100-cdi-etablissements-publics": "GE"
       }
     }
   },
@@ -2471,10 +2847,15 @@
         "un-agente-tecnico-commerciale-servizi-socioprofessionali-settore-commerciale-80-al-100-cdi-etablissements-publics-b39251": "GE"
       },
       "en": {
-        "un-e-agent-e-technico-commercial-e-services-socioprofessionnels-secteur-commercial-80-a": "GE"
+        "un-e-agent-e-technico-commercial-e-services-socioprofessionnels-secteur-commercial-80-a": "GE",
+        "a-technical-commercial-agent-socio-professional-services-commercial-sector-80-to-100-cdi-etablissements-publics-pour-l": "GE"
       },
       "de": {
-        "un-e-agent-e-technico-commercial-e-services-socioprofessionnels-secteur-commercial-80-a": "GE"
+        "un-e-agent-e-technico-commercial-e-services-socioprofessionnels-secteur-commercial-80-a": "GE",
+        "ein-technisch-kommerzieller-agent-sozio-professionelle-dienstleistungen-gewerblicher-sektor-80-bis-100-cdi": "GE"
+      },
+      "fr": {
+        "un-e-agent-e-technico-commercial-e-services-socioprofessionnels-secteur-commercial-80-a-n3sk2u": "GE"
       }
     }
   },
@@ -2549,10 +2930,12 @@
         "un-e-assistant-e-socio-educatif-tive-veilleur-euse-train-bleu-60-70-cdi-epi-geneve-geneve": "GE"
       },
       "en": {
-        "un-e-assistant-e-socio-educatif-tive-veilleur-euse-train-bleu-60-70-cdi-epi-geneve-geneve": "GE"
+        "un-e-assistant-e-socio-educatif-tive-veilleur-euse-train-bleu-60-70-cdi-epi-geneve-geneve": "GE",
+        "a-socio-educational-assistant-tive-watchman-train-bleu-60-70-cdi-etablissements-publics-pour-l-integration-geneve": "GE"
       },
       "de": {
-        "un-e-assistant-e-socio-educatif-tive-veilleur-euse-train-bleu-60-70-cdi-epi-geneve-geneve": "GE"
+        "un-e-assistant-e-socio-educatif-tive-veilleur-euse-train-bleu-60-70-cdi-epi-geneve-geneve": "GE",
+        "un-e-assistent-e-socio-educatif-tive-veilleur-euse-train-bleu-60-70-cdi-etablissements-publics-pour-l-integration-geneve": "GE"
       }
     }
   },

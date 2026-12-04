@@ -1,16 +1,16 @@
 {
   "key": "eoc-ente-ospedaliero-cantonale",
   "label": "EOC",
-  "generatedAt": "2026-11-28T09:43:33.854Z",
-  "total": 219,
+  "generatedAt": "2026-12-04T09:45:25.930Z",
+  "total": 216,
   "newCount": 0,
   "updatedCount": 32,
   "removedCount": 0,
-  "unchangedCount": 187,
-  "durationMs": 254629,
-  "avgDurationMs": 254629,
+  "unchangedCount": 184,
+  "durationMs": 227976,
+  "avgDurationMs": 227976,
   "durationHistory": [
-    254629
+    227976
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -31,7 +31,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -45,9 +45,22 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2670/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "medico-perito-sam-con-specializzazione-in-medicina-interna-generale-percentuale-lavorativa-da-definire-eoc-ente-ospedaliero-867099acb2": "TI",
+          "medico-perito-sam-con-specializzazione-in-medicina-interna-generale-percentuale-fefp1q": "TI",
+          "medico-perito-sam-con-specializzazione-in-medicina-interna-generale-percentuale-lavorativa-da-definire-eoc-ente-ospedali": "TI"
+        },
+        "en": {
+          "sam-medical-expert-with-specialization-in-general-internal-medicine-work-percentage-to-be-defined-eoc-ente-ospedaliero": "TI"
+        },
+        "fr": {
+          "docteur-perito-sam-avec-specialisation-en-medecine-interne-generale-pourcentage-a-definir-eoc-ente-ospedaliero-cantonale": "TI"
+        }
+      },
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -73,7 +86,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 51500,
@@ -87,9 +100,16 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1353/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "impiegato-a-amministrativo-a-eoc-ente-ospedaliero-cantonale-bellinzona-9c3e1bbaff": "TI",
+          "impiegato-a-amministrativo-a-eoc-ente-ospedaliero-cantonale-bellinzona-fef1x1": "TI",
+          "impiegato-a-amministrativo-a-eoc-ente-ospedaliero-cantonale-bellinzona": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -115,7 +135,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -129,9 +149,18 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1372/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "infermiere-a-in-cure-generali-eoc-ente-ospedaliero-cantonale-novaggio-bbdf540096": "TI",
+          "infermiere-a-in-cure-generali-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "en": {
+          "general-care-nurse-eoc-ente-ospedaliero-cantonale-novaggio-f2b1d1": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -157,7 +186,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -171,9 +200,24 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/947/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistente-di-cura-eoc-ente-ospedaliero-cantonale-novaggio-231b85a723": "TI",
+          "assistente-di-cura-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "en": {
+          "care-assistant-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "de": {
+          "karriere-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "fr": {
+          "carriere-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -199,7 +243,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -213,9 +257,15 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1010/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "assistente-di-studio-medico-eoc-ente-ospedaliero-cantonale-lugano-6ee461308f": "TI",
+          "assistente-di-studio-medico-eoc-ente-ospedaliero-cantonale-lugano": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -243,7 +293,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -255,9 +305,25 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/937/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "medico-assistente-medico-ospedaliero-eoc-ente-ospedaliero-cantonale-novaggio-cbe9ee9ca1": "TI",
+          "medico-assistente-medico-ospedaliero-eoc-ente-ospedaliero-cantonale-novaggio-4333hr": "TI",
+          "medico-assistente-medico-ospedaliero-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "en": {
+          "assistant-physician-hospital-physician-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "de": {
+          "medizinische-assistenz-medizinisches-krankenhaus-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "fr": {
+          "assistant-medical-hopital-medical-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        }
+      },
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -285,7 +351,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -297,9 +363,28 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/939/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "operatore-trice-socio-sanitario-a-eoc-ente-ospedaliero-cantonale-novaggio-9e0bc6aab7": "TI",
+          "operatore-trice-socio-sanitario-a-eoc-ente-ospedaliero-cantonale-novaggio-4333gz": "TI",
+          "operatore-trice-socio-sanitario-a-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "operatore-trice-socio-sanitario-a-eoc-ente-ospedaliero-cantonale-novaggio-c54f292ec4": "TI",
+          "operatore-trice-socio-sanitario-a-eoc-ente-ospedaliero-cantonale-novaggio-4333gy": "TI"
+        },
+        "en": {
+          "social-and-health-worker-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "operatore-trice-socio-sanitario-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333gy": "TI"
+        },
+        "de": {
+          "operatore-trice-socio-sanitario-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333gy": "TI"
+        },
+        "fr": {
+          "operatore-trice-socio-sanitario-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333gy": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -327,7 +412,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 63000,
@@ -339,9 +424,24 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/953/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "stage-servizio-infermieristico-eoc-ente-ospedaliero-cantonale-novaggio-5e452b8077": "TI",
+          "stage-servizio-infermieristico-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "en": {
+          "internship-nursing-service-eoc-ente-ospedaliero-cantonale-novaggio-a34f2a": "TI"
+        },
+        "de": {
+          "krankenpflegeleistungen-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "fr": {
+          "service-de-soins-infirmiers-de-stade-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -369,7 +469,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -381,9 +481,49 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/957/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-12780063ec": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333g1": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-2aee7196a8": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333g0": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-b54b46d502": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fe": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-27de2a7c67": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fd": "TI"
+        },
+        "en": {
+          "certified-physiotherapist-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333g1": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333g0": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333fe": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fe": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333fd": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fd": "TI"
+        },
+        "de": {
+          "absolvent-physiotherapeut-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333g1": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333g0": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333fe": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fe": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333fd": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fd": "TI"
+        },
+        "fr": {
+          "physiotherapeute-diplome-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333g1": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333g0": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333fe": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fe": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333fd": "TI",
+          "fisioterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fd": "TI"
+        }
+      },
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -411,7 +551,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -423,9 +563,40 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/962/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-6b886917c1": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fb": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-c8edb8e132": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333fa": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333fa": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-8edc268f7c": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333f9": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333f9": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-0deb10dfaf": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-novaggio-4333f8": "TI"
+        },
+        "en": {
+          "certified-ergotherapist-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "graduated-ergotherapist-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333f9": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333f8": "TI"
+        },
+        "de": {
+          "absolvent-ergotherapist-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333f9": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333f8": "TI"
+        },
+        "fr": {
+          "ergotherapeute-diplome-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333f9": "TI",
+          "ergoterapista-diplomato-a-eoc-ente-ospedaliero-cantonale-bellinzona-4333f8": "TI"
+        }
+      },
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -453,7 +624,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 51500,
@@ -465,9 +636,16 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1153/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "impiegato-a-amministrativo-eoc-ente-ospedaliero-cantonale-bellinzona-8802e10c91": "TI",
+          "impiegato-a-amministrativo-eoc-ente-ospedaliero-cantonale-bellinzona-43343a": "TI",
+          "impiegato-a-amministrativo-eoc-ente-ospedaliero-cantonale-bellinzona": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -495,7 +673,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -507,9 +685,16 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/930/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "collaboratore-trice-della-ristorazione-eoc-ente-ospedaliero-cantonale-novaggio-f5776693b0": "TI",
+          "collaboratore-trice-della-ristorazione-eoc-ente-ospedaliero-cantonale-novaggio-4333hy": "TI",
+          "collaboratore-trice-della-ristorazione-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        }
+      },
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -537,7 +722,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -549,9 +734,18 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/932/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "collaboratore-trice-dell-economia-domestica-eoc-ente-ospedaliero-cantonale-novaggio-4578898863": "TI",
+          "collaboratore-trice-dell-economia-domestica-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "en": {
+          "household-employee-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -579,7 +773,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -591,9 +785,26 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1009/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "collaboratore-trice-economia-domestica-eoc-ente-ospedaliero-cantonale-bellinzona-80b812d57f": "TI",
+          "collaboratore-trice-economia-domestica-eoc-ente-ospedaliero-cantonale-bellinzona-feezrd": "TI",
+          "collaboratore-trice-economia-domestica-eoc-ente-ospedaliero-cantonale-bellinzona": "TI",
+          "collaboratore-trice-economia-domestica-eoc-ente-ospedaliero-cantonale-bellinzona-feey98": "TI"
+        },
+        "en": {
+          "contributor-trice-domestic-economy-eoc-ente-ospedaliero-cantonale-bellinzona": "TI"
+        },
+        "de": {
+          "beitragszahler-inlandische-wirtschaft-eoc-ente-ospedaliero-cantonale-bellinzona": "TI"
+        },
+        "fr": {
+          "contributeurs-ordre-economique-national-eoc-ente-ospedaliero-cantonale-bellinzona": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -621,7 +832,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -633,9 +844,8 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2696/description/4",
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -663,7 +873,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -675,9 +885,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/933/description/4",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -705,7 +914,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -717,9 +926,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/931/description/4",
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -747,7 +955,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 51500,
@@ -759,9 +967,8 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1636/description/4",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -789,7 +996,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -801,9 +1008,8 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1591/description/4",
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -831,7 +1037,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 63000,
@@ -843,9 +1049,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1408/description/4",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -873,7 +1078,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -885,9 +1090,8 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1360/description/4",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -915,7 +1119,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 63000,
@@ -927,9 +1131,8 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1366/description/4",
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -957,7 +1160,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 63000,
@@ -969,9 +1172,8 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1367/description/4",
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -999,7 +1201,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -1011,9 +1213,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1373/description/4",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1041,7 +1242,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -1053,9 +1254,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/938/description/4",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1083,7 +1283,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -1095,9 +1295,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/945/description/4",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1125,7 +1324,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -1137,9 +1336,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/948/description/4",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1167,7 +1365,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 63000,
@@ -1179,9 +1377,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/954/description/4",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1209,7 +1406,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -1221,9 +1418,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/958/description/4",
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1251,7 +1447,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-25T12:37:29.985Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -1263,9 +1459,8 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/963/description/4",
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1294,7 +1489,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 63000,
@@ -1308,9 +1503,24 @@
       "postalCode": "6986",
       "streetAddress": "Novaggio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1407/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "tirocinio-formativo-pre-supsi-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "en": {
+          "stage-formativo-pre-supsi-eoc-ente-ospedaliero-cantonale-novaggio": "TI",
+          "stage-formativo-pre-supsi-eoc-ente-ospedaliero-cantonale-novaggio-fef0d4": "TI"
+        },
+        "de": {
+          "praktikum-vor-der-supsi-ausbildung-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        },
+        "fr": {
+          "stage-de-formation-pre-supsi-eoc-ente-ospedaliero-cantonale-novaggio": "TI"
+        }
+      },
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1336,7 +1546,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 63000,
@@ -1350,9 +1560,25 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/1361/description/4",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "stage-servizio-infermieristico-eoc-ente-ospedaliero-cantonale-bellinzona-4341b7efb5": "TI",
+          "stage-servizio-infermieristico-eoc-ente-ospedaliero-cantonale-bellinzona": "TI",
+          "stage-servizio-infermieristico-eoc-ente-ospedaliero-cantonale-bellinzona-f5699a847d": "TI"
+        },
+        "en": {
+          "nursing-service-internship-eoc-ente-ospedaliero-cantonale-bellinzona": "TI"
+        },
+        "de": {
+          "praktikum-im-pflegedienst-eoc-ente-ospedaliero-cantonale-bellinzona": "TI"
+        },
+        "fr": {
+          "stage-en-service-infirmier-eoc-ente-ospedaliero-cantonale-bellinzona": "TI"
+        }
+      },
       "_qualityScore": 94,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1377,7 +1603,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-09-11T13:45:31.457Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -1393,7 +1619,7 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -1419,7 +1645,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -1437,7 +1663,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -1463,7 +1689,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -1481,7 +1707,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1507,7 +1733,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -1525,7 +1751,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -1551,7 +1777,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 85500,
@@ -1569,7 +1795,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -1595,7 +1821,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 58000,
@@ -1613,7 +1839,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1639,7 +1865,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 51500,
@@ -1657,7 +1883,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -1683,7 +1909,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 24800,
@@ -1701,7 +1927,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1727,7 +1953,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -1745,7 +1971,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -1771,7 +1997,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -1789,7 +2015,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -1815,7 +2041,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 85500,
@@ -1833,7 +2059,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1859,7 +2085,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 85500,
@@ -1877,7 +2103,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1903,7 +2129,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -1921,7 +2147,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -1947,7 +2173,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -1965,7 +2191,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -1991,7 +2217,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -2009,7 +2235,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2035,7 +2261,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -2053,7 +2279,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2079,7 +2305,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -2097,7 +2323,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2123,7 +2349,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -2141,7 +2367,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2167,7 +2393,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -2185,7 +2411,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -2211,7 +2437,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -2229,7 +2455,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2255,7 +2481,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -2273,7 +2499,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2299,7 +2525,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -2317,7 +2543,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2343,7 +2569,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -2361,7 +2587,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -2387,7 +2613,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -2405,7 +2631,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -2431,7 +2657,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -2449,7 +2675,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2475,7 +2701,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -2493,7 +2719,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2519,7 +2745,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 49500,
@@ -2537,7 +2763,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -2563,7 +2789,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-11-28T09:42:40.991Z",
+      "crawledAt": "2026-12-04T09:44:51.404Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "sourceLang": "it",
       "salaryMin": 70500,
@@ -2581,7 +2807,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:42:40.991Z",
+      "validThrough": "2027-01-03T09:44:51.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -2592,5 +2818,5 @@
       }
     }
   ],
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

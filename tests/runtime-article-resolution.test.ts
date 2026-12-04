@@ -268,8 +268,8 @@ describe('resolveArticleBySlug — every failure resolves to null', () => {
 });
 
 describe('articlesApiBase', () => {
-  it('defaults to the corpus Pages origin — the JSON contract, not a module', () => {
-    expect(articlesApiBase()).toBe('https://nanakokyobashi-rgb.github.io/frontaliere-articles');
+  it('defaults to the CDN prefix that serves the corpus JSON — the contract, not a module', () => {
+    expect(articlesApiBase()).toBe('https://consolatoliechtenstein-art.github.io/frontaliere-articles');
   });
 });
 

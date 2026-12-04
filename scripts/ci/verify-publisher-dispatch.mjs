@@ -16,7 +16,7 @@ import { realpathSync } from 'node:fs';
  *   event_type: articles-published
  *   client_payload (exactly these keys):
  *     schema_version: 1
- *     source_repository: nanakokyobashi-rgb/frontaliere-articles
+ *     source_repository: consolatoliechtenstein-art/frontaliere-articles
  *     source_workflow: Publish article data API
  *     source_workflow_path: .github/workflows/publish-api.yml
  *     source_run_id: GITHUB_RUN_ID (string)
@@ -38,7 +38,7 @@ import fs from 'node:fs';
 
 export const PUBLISHER_DISPATCH_ACTION = 'articles-published';
 export const PUBLISHER_ATTESTATION_SCHEMA_VERSION = 1;
-export const PUBLISHER_SOURCE_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+export const PUBLISHER_SOURCE_REPOSITORY = 'consolatoliechtenstein-art/frontaliere-articles';
 export const PUBLISHER_SOURCE_WORKFLOW = 'Publish article data API';
 export const PUBLISHER_SOURCE_WORKFLOW_PATH = '.github/workflows/publish-api.yml';
 export const PUBLISHER_SOURCE_BRANCH = 'main';

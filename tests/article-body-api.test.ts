@@ -11,7 +11,7 @@ const META: { title: string; excerpt: string; imageAlt: string | null } = {
   title: 'Titolo verificato', excerpt: 'Estratto verificato', imageAlt: 'Alt verificato',
 };
 const TRANSLATIONS = { body1: 'Uno.', body2: 'Due.', body3: 'Tre.', faq: '[{"question":"D?","answer":"R."}]' };
-const BASE = 'https://nanakokyobashi-rgb.github.io/frontaliere-articles';
+const BASE = 'https://consolatoliechtenstein-art.github.io/frontaliere-articles';
 
 async function revision(
   locale: ArticleBodyApiLocale,

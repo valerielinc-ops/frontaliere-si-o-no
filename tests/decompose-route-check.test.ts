@@ -330,7 +330,8 @@ describe('contratto di issue-decompose.yml', () => {
     expect(check).toBeGreaterThan(agent);
     expect(telemetry).toBeGreaterThan(check);
     const step = steps[check];
-    expect(step.if).toBe('always()');
+    expect(step.if).toContain('always()');
+    expect(step.if).toContain("steps.corpus_pause.outputs.paused != 'true'");
     expect(step['continue-on-error']).toBe(true);
     expect(step.env?.GH_TOKEN).toBe('${{ secrets.GITHUB_TOKEN }}');
     expect(step.env?.ISSUE_NUMBER).toBe('${{ github.event.issue.number }}');
@@ -338,7 +339,10 @@ describe('contratto di issue-decompose.yml', () => {
 
   it('il prompt instrada nel corpus e vieta le schede «ritargettare»; il bridge ha lo scope del corpus', () => {
     const agent = steps[idx((s) => s.id === 'codex_decompose')];
-    expect(agent.with?.codex_corpus_github_token).toBe('${{ env.GITHUB_PAT_NANAKO || env.GITHUB_PAT }}');
+    expect(agent.with?.codex_corpus_github_token)
+      .toContain('env.GITHUB_PAT_NANAKO || env.GITHUB_PAT');
+    expect(agent.with?.codex_corpus_github_token)
+      .toContain("steps.corpus_pause.outputs.paused != 'true'");
     const prompt = String(agent.with?.prompt ?? '');
     expect(prompt).toContain('gh issue create --repo nanakokyobashi-rgb/frontaliere-articles');
     expect(prompt).toContain('git ls-tree --name-only HEAD -- <path>');

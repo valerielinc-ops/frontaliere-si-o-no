@@ -1,7 +1,7 @@
 {
   "key": "trafigura",
   "label": "Trafigura",
-  "generatedAt": "2026-11-28T09:26:46.885Z",
+  "generatedAt": "2026-12-04T09:19:41.225Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64",
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519",
   "workdayRateLimit": {
     "tenant": "https://trafigura.wd3.myworkdayjobs.com/wday/cxs/trafigura/TrafiguraCareerSite",
     "firstRateLimitedAt": "2026-11-27T21:27:01.412Z",
-    "lastRateLimitedAt": "2026-11-28T09:26:46.890Z",
-    "consecutiveRuns": 2,
-    "nextAttemptAfter": "2026-11-28T21:26:46.890Z",
-    "outcome": "rate-limited"
+    "lastRateLimitedAt": "2026-12-03T09:22:23.709Z",
+    "consecutiveRuns": 4,
+    "nextAttemptAfter": "2026-12-04T09:22:23.709Z",
+    "outcome": "rate-limited-cooldown"
   }
 }

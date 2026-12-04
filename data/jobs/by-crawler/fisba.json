@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fisba",
-  "assembledAt": "2026-11-28T09:45:34.756Z",
-  "runId": "46130298920",
+  "assembledAt": "2026-12-03T21:40:02.315Z",
+  "runId": "47206443487",
   "jobs": [
     {
       "id": "fisba-ab0ce5b2ce1c",
@@ -34,7 +34,7 @@
       "url": "https://fisba.com/en/jobs/lernender-mechanikpraktikerin-eba-werkstoff-glas-fur-2027",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:45:28.396Z",
+      "crawledAt": "2026-12-03T21:39:54.009Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -89,7 +89,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:45:28.396Z",
+      "validThrough": "2027-01-02T21:39:54.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://fisba.com/en/jobs/lernender-feinwerkoptikerin-efz-fur-2027",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:45:28.395Z",
+      "crawledAt": "2026-12-03T21:39:54.008Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -178,7 +178,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:45:28.395Z",
+      "validThrough": "2027-01-02T21:39:54.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +212,7 @@
       "url": "https://fisba.com/en/jobs/einkaufer-mw-100",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:45:28.394Z",
+      "crawledAt": "2026-12-03T21:39:54.005Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -261,7 +261,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T09:45:28.394Z",
+      "validThrough": "2027-01-19T21:39:54.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -295,7 +295,7 @@
       "url": "https://fisba.com/en/jobs/betriebsmechaniker-instandhaltungsmechaniker-mw",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:45:28.393Z",
+      "crawledAt": "2026-12-03T21:39:54.004Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -344,7 +344,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:45:28.393Z",
+      "validThrough": "2027-01-24T21:39:54.004Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -378,7 +378,7 @@
       "url": "https://fisba.com/en/jobs/operator-beschichtung-mw-100",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:45:28.391Z",
+      "crawledAt": "2026-12-03T21:39:54.003Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -427,7 +427,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:45:28.391Z",
+      "validThrough": "2027-02-15T21:39:54.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +461,7 @@
       "url": "https://fisba.com/en/jobs/projektleiter-fur-optische-systeme-mw",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:45:28.389Z",
+      "crawledAt": "2026-12-03T21:39:54.001Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -512,7 +512,87 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:45:28.389Z",
+      "validThrough": "2027-02-18T21:39:54.001Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "fisba-1f69fd8113a6",
+      "slug": "responsabile-vendite-m-f-fisba-ag-st-gallen",
+      "slugByLocale": {
+        "it": "responsabile-vendite-m-f-fisba-ag-st-gallen",
+        "en": "sales-manager-m-w-st-gallen-fisba-ch",
+        "de": "sales-manager-m-w-st-gallen-fisba-ch",
+        "fr": "directeur-des-ventes-h-f-fisba-ag-st-gallen"
+      },
+      "company": "FISBA AG",
+      "companyKey": "fisba",
+      "companyDomain": "fisba.com",
+      "title": "Sales Manager (m/w)",
+      "titleByLocale": {
+        "it": "Responsabile vendite (m/f)",
+        "en": "Sales Manager (m/f)",
+        "de": "Sales Manager (m/w)",
+        "fr": "Directeur des ventes (h/f)"
+      },
+      "description": "Geben Sie Ihrem Job eine neue Optik\nFISBA zählt zu den weltweit führenden Anbietern in der Optikindustrie und steht für hervorragende Leistungen vom optischen Design und System Engineering bis hin zur hochpräzisen Serienproduktion und Beschichtung. Die FISBA agiert von ihrem Hauptsitz in der Schweiz und Niederlassungen in Deutschland, den USA und China. Das Unternehmen befindet sich in Privatbesitz. Wir beschäftigen weltweit über 360 Mitarbeiter aus 30 Nationen.\nFür unser Sales Team suchen wir eine Persönlichkeit, die Technik versteht, Chancen erkennt und Kundenbeziehungen konsequent weiterentwickelt. Sind Sie unser künftiger\nMöchten Sie nicht einfach Produkte verkaufen, sondern technische Lösungen gemeinsam mit Kunden entwickeln und daraus ein langfristiges Geschäft aufbauen?\nDas ist Ihre zukünftige Tätigkeit\n- Sie betreuen Ihre Bestandskunden regelmässig und begleiten sie bei neuen Anfragen, laufenden Projekten und Folgeaufträgen.\n- Sie bauen Key Accounts gezielt aus, erschliessen weitere Anwendungen und sichern langfristiges Seriengeschäft.\n- Sie identifizieren und akquirieren neue Kunden passend zu den FISBA Geschäfts- und Marktstrategien.\n- Sie verantworten Kundenangebote und Konditionen und führen Verhandlungen bis zum Abschluss.\n- Sie vertreten die Kundensicht intern und agieren als Auftraggeber. Mit den Fachbereichen prüfen Sie die Machbarkeit, erarbeiten Lösungsvorschläge und geben dem Kunden zeitnah eine abgestimmte Rückmeldung.\n- Sie verantworten Umsatz, Auftragseingang und Auftragsbestand Ihres Portfolios, pflegen Ihre Verkaufschancen im CRM und erstellen Umsatzprognosen.\n- Sie stimmen Prioritäten und nächste Schritte mit Ihren KollegInnen in den Schnittstellen ab, teilen Erkenntnisse aus Kundengesprächen und sprechen Risiken im laufenden Geschäft frühzeitig an.\n- Sie besuchen Kunden und vertreten FISBA an internationalen Fachmessen, Konferenzen und Workshops.\nDas bringen Sie mit\n- Technische Ausbildung oder Studium, beispielsweise in Optik/Photonik, Physik, Mikrotechnik, Maschinenbau, Mechatronik oder einer vergleichbaren Fachrichtung\n- Erfahrung im beratungsintensiven B2B-Vertrieb technischer Produkte, Komponenten oder Systeme\n- Idealerweise Kenntnisse in Optik und Photonik oder die Motivation, sich rasch in dieses Umfeld einzuarbeiten\n- Freude daran, Neukunden zu gewinnen und bestehende Kunden strategisch weiterzuentwickeln\n- Verhandlungsgeschick, unternehmerisches Denken und Abschlussstärke\n- Sehr gute Deutsch- und Englischkenntnisse\n- Bereitschaft zu internationalen Reisen von bis zu 30 %\n- Erfahrung mit CRM-Systemen sowie SAP-Kenntnisse sind ein Plus",
+      "descriptionByLocale": {
+        "it": "Dai un'occhiata al tuo lavoro\nFISBA è uno dei principali fornitori al mondo nel settore ottico e si distingue per le prestazioni eccezionali dal design ottico e dall’ingegneria del sistema alla produzione e al rivestimento di serie ad alta precisione. FISBA opera dal suo quartier generale in Svizzera e rami in Germania, Stati Uniti e Cina. L'azienda è di proprietà privata. Usiamo oltre 360 dipendenti da 30 nazioni in tutto il mondo.\nPer il nostro team di vendita, stiamo cercando una personalità che comprende la tecnologia, riconosce le opportunità e sviluppa costantemente relazioni con i clienti. Sei il nostro futuro\nNon si vuole solo vendere prodotti, ma sviluppare soluzioni tecniche insieme ai clienti e costruire un business a lungo termine da loro?\nQuesta è la tua futura attività\n- Si prende regolarmente cura dei clienti esistenti e li accompagna con nuove richieste, progetti in corso e ordini di follow-up.\n- Essi espandere i conti chiave in modo mirato, sviluppare ulteriori applicazioni e garantire business seriale a lungo termine.\n- Identificherai e acquisirai nuovi clienti in linea con le strategie aziendali e di mercato FISBA.\n- Essi sono responsabili delle offerte e condizioni del cliente e condurre negoziati fino alla conclusione.\n- Rappresentano la visione interna del cliente e agiscono come clienti. Con le aree specialistiche, si controlla la fattibilità, sviluppare soluzioni e dare al cliente feedback prontamente coordinato.\n- Sei responsabile per le vendite, l'acquisto e il portafoglio ordini del tuo portafoglio, mantenere le tue opportunità di vendita nel CRM e creare previsioni di vendita.\n- Coordinate le priorità e i prossimi passi con i vostri colleghi nelle interfacce, condividete le informazioni sulle discussioni dei clienti e affrontate i rischi nel business in corso in una fase iniziale.\n- Visitano i clienti e rappresentano FISBA in fiere internazionali, conferenze e workshop.\nEcco cosa portano con loro.\n- Istruzione tecnica o studi, ad esempio in ottica/fotonica, fisica, microtecnologia, ingegneria meccanica, meccatronica o una specializzazione comparabile\n- Esperienza nella vendita di prodotti tecnici, componenti o sistemi di consulenza B2B\n- Idealmente, la conoscenza di ottica e fotonica o la motivazione per familiarizzare rapidamente con questo ambiente\n- Goditi nuovi clienti vincenti e sviluppi strategicamente i clienti esistenti\n- Capacità di negoziazione, pensiero imprenditoriale e forza finale\n- Molto buona conoscenza del tedesco e dell'inglese\n- Volontà di viaggiare a livello internazionale fino al 30%\n- Esperienza con sistemi CRM e conoscenze SAP sono un plus",
+        "en": "Give your job a new look\nFISBA is one of the world’s leading suppliers in the optics industry and stands for outstanding performance from optical design and system engineering to high-precision series production and coating. FISBA operates from its headquarters in Switzerland and branches in Germany, the USA and China. The company is privately owned. We employ over 360 employees from 30 nations worldwide.\nFor our sales team, we are looking for a personality who understands technology, recognizes opportunities and consistently develops customer relationships. Are you our future\nDo you not just want to sell products, but develop technical solutions together with customers and build a long-term business from them?\nThis is your future activity\n- You regularly look after your existing customers and accompany them with new inquiries, ongoing projects and follow-up orders.\n- They expand key accounts in a targeted manner, develop further applications and secure long-term serial business.\n- You will identify and acquire new customers in line with FISBA business and market strategies.\n- They are responsible for customer offers and conditions and conduct negotiations until conclusion.\n- They represent the customer’s view internally and act as clients. With the specialist areas, you check the feasibility, develop solutions and give the customer promptly coordinated feedback.\n- You are responsible for the sales, order intake and order backlog of your portfolio, maintain your sales opportunities in the CRM and create sales forecasts.\n- You coordinate priorities and next steps with your colleagues in the interfaces, share insights from customer discussions and address risks in the ongoing business at an early stage.\n- They visit customers and represent FISBA at international trade fairs, conferences and workshops.\nThis is what they bring with them.\n- Technical education or studies, for example in optics/photonics, physics, microtechnology, mechanical engineering, mechatronics or a comparable specialisation\n- Experience in consulting-intensive B2B sales of technical products, components or systems\n- Ideally, knowledge of optics and photonics or the motivation to quickly familiarize yourself with this environment\n- Enjoy winning new customers and strategically developing existing customers\n- Negotiation skills, entrepreneurial thinking and final strength\n- Very good knowledge of German and English\n- Willingness to travel internationally up to 30%\n- Experience with CRM systems and SAP knowledge are a plus",
+        "de": "Geben Sie Ihrem Job eine neue Optik\nFISBA zählt zu den weltweit führenden Anbietern in der Optikindustrie und steht für hervorragende Leistungen vom optischen Design und System Engineering bis hin zur hochpräzisen Serienproduktion und Beschichtung. Die FISBA agiert von ihrem Hauptsitz in der Schweiz und Niederlassungen in Deutschland, den USA und China. Das Unternehmen befindet sich in Privatbesitz. Wir beschäftigen weltweit über 360 Mitarbeiter aus 30 Nationen.\nFür unser Sales Team suchen wir eine Persönlichkeit, die Technik versteht, Chancen erkennt und Kundenbeziehungen konsequent weiterentwickelt. Sind Sie unser künftiger\nMöchten Sie nicht einfach Produkte verkaufen, sondern technische Lösungen gemeinsam mit Kunden entwickeln und daraus ein langfristiges Geschäft aufbauen?\nDas ist Ihre zukünftige Tätigkeit\n- Sie betreuen Ihre Bestandskunden regelmässig und begleiten sie bei neuen Anfragen, laufenden Projekten und Folgeaufträgen.\n- Sie bauen Key Accounts gezielt aus, erschliessen weitere Anwendungen und sichern langfristiges Seriengeschäft.\n- Sie identifizieren und akquirieren neue Kunden passend zu den FISBA Geschäfts- und Marktstrategien.\n- Sie verantworten Kundenangebote und Konditionen und führen Verhandlungen bis zum Abschluss.\n- Sie vertreten die Kundensicht intern und agieren als Auftraggeber. Mit den Fachbereichen prüfen Sie die Machbarkeit, erarbeiten Lösungsvorschläge und geben dem Kunden zeitnah eine abgestimmte Rückmeldung.\n- Sie verantworten Umsatz, Auftragseingang und Auftragsbestand Ihres Portfolios, pflegen Ihre Verkaufschancen im CRM und erstellen Umsatzprognosen.\n- Sie stimmen Prioritäten und nächste Schritte mit Ihren KollegInnen in den Schnittstellen ab, teilen Erkenntnisse aus Kundengesprächen und sprechen Risiken im laufenden Geschäft frühzeitig an.\n- Sie besuchen Kunden und vertreten FISBA an internationalen Fachmessen, Konferenzen und Workshops.\nDas bringen Sie mit\n- Technische Ausbildung oder Studium, beispielsweise in Optik/Photonik, Physik, Mikrotechnik, Maschinenbau, Mechatronik oder einer vergleichbaren Fachrichtung\n- Erfahrung im beratungsintensiven B2B-Vertrieb technischer Produkte, Komponenten oder Systeme\n- Idealerweise Kenntnisse in Optik und Photonik oder die Motivation, sich rasch in dieses Umfeld einzuarbeiten\n- Freude daran, Neukunden zu gewinnen und bestehende Kunden strategisch weiterzuentwickeln\n- Verhandlungsgeschick, unternehmerisches Denken und Abschlussstärke\n- Sehr gute Deutsch- und Englischkenntnisse\n- Bereitschaft zu internationalen Reisen von bis zu 30 %\n- Erfahrung mit CRM-Systemen sowie SAP-Kenntnisse sind ein Plus",
+        "fr": "Donnez un nouveau look à votre travail\nFISBA est l'un des principaux fournisseurs mondiaux dans l'industrie de l'optique et représente une performance exceptionnelle de la conception optique et de l'ingénierie de système à la production et au revêtement de série de haute précision. FISBA opère depuis son siège en Suisse et ses succursales en Allemagne, aux États-Unis et en Chine. La société est privée. Nous employons plus de 360 employés de 30 pays dans le monde.\nPour notre équipe commerciale, nous recherchons une personnalité qui comprend la technologie, reconnaît les opportunités et développe constamment des relations client. Êtes-vous notre avenir\nVoulez-vous non seulement vendre des produits, mais développer des solutions techniques avec les clients et construire une entreprise à long terme à partir d'eux?\nC'est votre activité future\n- Vous veillez régulièrement sur vos clients existants et les accompagnez de nouvelles demandes, de projets en cours et de commandes de suivi.\n- Ils élargissent les comptes clés de manière ciblée, développent d'autres applications et sécurisent les activités de série à long terme.\n- Vous identifierez et acquerrez de nouveaux clients conformément aux stratégies commerciales et commerciales de FISBA.\n- Ils sont responsables des offres et des conditions des clients et mènent les négociations jusqu'à la conclusion.\n- Ils représentent le client. Avec les domaines spécialisés, vous vérifiez la faisabilité, développez des solutions et donnez rapidement au client une rétroaction coordonnée.\n- Vous êtes responsable des ventes, de l'entrée de commande et de l'arriéré de commande de votre portefeuille, maintenez vos opportunités de vente dans le CRM et créez des prévisions de vente.\n- Vous coordonnez les priorités et les prochaines étapes avec vos collègues dans les interfaces, partagez les points de vue des discussions avec les clients et abordez les risques dans les activités en cours à un stade précoce.\n- Ils visitent les clients et représentent FISBA à des foires, conférences et ateliers internationaux.\nC'est ce qu'ils apportent.\n- Formation ou études techniques, par exemple en optique/photonique, physique, microtechnologie, génie mécanique, mécatronique ou spécialisation comparable\n- Expérience dans les ventes de produits, composants ou systèmes techniques à forte intensité de conseil B2B\n- Idéalement, la connaissance de l'optique et de la photonique ou la motivation pour se familiariser rapidement avec cet environnement\n- Profitez de la réussite de nouveaux clients et développez stratégiquement des clients existants\n- Compétences en négociation, esprit d'entreprise et force finale\n- Très bonne connaissance de l'allemand et de l'anglais\n- Volonté de voyager à l'étranger jusqu'à 30%\n- Expérience avec les systèmes CRM et les connaissances SAP sont un plus"
+      },
+      "location": "St. Gallen",
+      "canton": "SG",
+      "url": "https://fisba.com/en/jobs/sales-manager-mw",
+      "source": "FISBA AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-03T21:39:53.993Z",
+      "addressLocality": "St. Gallen",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9000",
+      "category": "Commerciale",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01",
+      "postedDate": "2026-12-01",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fisba.com/en/jobs/sales-manager-mw",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "sales-manager-m-w-st-gallen-fisba-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-manager-m-w-st-gallen-fisba-ch"
+        ],
+        "fr": [
+          "sales-manager-m-w-st-gallen-fisba-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T15:20:41.718Z",
+      "salaryMin": 96000,
+      "salaryMax": 147500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 96000,
+          "maxValue": 147500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "St. Gallen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-01T21:39:53.993Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,0 +1,24 @@
+{
+  "companyKey": "scintilla-ch",
+  "companyName": "Scintilla AG",
+  "companyHost": "bosch.ch",
+  "verifiedEmployerDomain": "scintilla.ch",
+  "platform": "bosch.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.bosch.ch/karriere/"
+  ],
+  "detailTemplate": "/karriere/warum-bosch/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Unsere Kultur",
+    "Unser Business"
+  ],
+  "canton": "VS",
+  "sourceLang": "de",
+  "learnedAt": "2026-11-29T14:27:23.535Z",
+  "candidateKey": "scintilla@st-niklaus-vs"
+}

@@ -18,6 +18,8 @@
  * I tempi usano `performance.now()`: il clock congelato del banco
  * (freeze_clock/compare_variants) blocca `Date.now()` e li azzererebbe.
  *
+ * `[phase-start]` precede ogni fase avvolta (vedi runInstrumentedPhase).
+ *
  * Senza env il wrapper e' l'identita' sul comportamento: non cambia ordine,
  * `order`/`sequential` dell'hook, ne' l'output del build.
  */
@@ -68,6 +70,9 @@ async function startCpuProfile(label: string): Promise<(() => Promise<void>) | n
 
 /** Esegue `run` loggando `[phase-io]` ed eventualmente profilando la CPU. */
 export async function runInstrumentedPhase<T>(label: string, run: () => Promise<T> | T): Promise<T> {
+  // Il battito off-runner (scripts/ci/host-heartbeat.sh) legge questa riga: una
+  // fase che perde il runner non arriva mai a chiudersi.
+  console.log(`[phase-start] ${label}`);
   const stopProfile = await startCpuProfile(label);
   const wall0 = performance.now();
   const cpu0 = process.cpuUsage();

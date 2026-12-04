@@ -62,7 +62,8 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "senior-account-manager-beekeeper-zurich": "ZH"
+        "senior-account-manager-beekeeper-zurich": "ZH",
+        "account-manager-zurich-beekeeper-zurich": "ZH"
       },
       "fr": {
         "senior-account-manager-beekeeper-zurich": "ZH"
@@ -251,14 +252,21 @@
     "previousSlugCantonByLocale": {
       "it": {
         "business-development-representative-dach-beekeeper-zurich": "ZH",
-        "business-development-representative-zurich-beekeeper-zurich": "ZH"
+        "business-development-representative-zurich-beekeeper-zurich": "ZH",
+        "rappresentante-per-lo-sviluppo-delle-imprese-dach-beekeeper-zurich": "ZH"
       },
       "de": {
-        "business-development-representative-zurich-beekeeper-zurich": "ZH"
+        "business-development-representative-zurich-beekeeper-zurich": "ZH",
+        "business-development-representative-dach-beekeeper-zurich": "ZH",
+        "geschaftsentwicklungsbeauftragte-dach-beekeeper-zurich": "ZH"
       },
       "fr": {
         "business-development-representative-dach-beekeeper-zurich": "ZH",
-        "business-development-representative-zurich-beekeeper-zurich": "ZH"
+        "business-development-representative-zurich-beekeeper-zurich": "ZH",
+        "representant-pour-le-developpement-des-entreprises-dach-beekeeper-zurich": "ZH"
+      },
+      "en": {
+        "business-development-representative-dach-beekeeper-zurich": "ZH"
       }
     }
   },

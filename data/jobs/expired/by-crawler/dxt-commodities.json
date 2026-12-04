@@ -148,7 +148,7 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://dxt.com/careers?panel=20897_2",
-    "firstSeenAt": "2026-09-11T13:33:33.445Z",
+    "firstSeenAt": "2026-07-10T12:04:35.208Z",
     "sourceIdentityHistory": [
       {
         "sourceIdentity": "url:https://dxt.com/careers?panel=20897_1",
@@ -232,11 +232,16 @@
     "sector": "Energia / Trading materie prime",
     "expiredAt": "2026-05-18",
     "previousSlugs": [
-      "gas-lng-logistics-j-dxt-commodities-s-a-lugano"
+      "gas-lng-logistics-j-dxt-commodities-s-a-lugano",
+      "database-administrator-postgresql-dxt"
     ],
     "previousSlugsByLocale": {
       "en": [
-        "gas-lng-logistics-j-dxt-commodities-s-a-lugano"
+        "gas-lng-logistics-j-dxt-commodities-s-a-lugano",
+        "database-administrator-postgresql-dxt"
+      ],
+      "it": [
+        "database-administrator-postgresql-dxt"
       ]
     },
     "postalCode": "6900",
@@ -246,7 +251,15 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://dxt.com/careers?panel=24059_1",
-    "firstSeenAt": "2026-05-18T21:48:37.846Z"
+    "firstSeenAt": "2026-05-18T21:48:37.846Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "database-administrator-postgresql-dxt": "TI"
+      },
+      "en": {
+        "database-administrator-postgresql-dxt": "TI"
+      }
+    }
   },
   {
     "slug": "junior-legale-dxt-commodities-s-a-lugano",

@@ -1,0 +1,12 @@
+{
+  "_comment": "TEMPORARY quarantine of section shards whose origin is gone because the GitHub account that hosted them is suspended. Read by scripts/lib/section-origin-quarantine.mjs. It only takes effect for a (section, locale) pair whose owner account, repository AND origin URL all answer 404 when the publisher probes them. It lasts at most 7 days: to renew, open a PR that moves BOTH declaredAt and expiresAt. To lift it, set sections to [] or delete this file. Do not use *_BUILD_EMIT_SKIP or *_SHARD_LIVE for this.",
+  "version": 1,
+  "owner": "nanakokyobashi-rgb",
+  "declaredAt": "2026-11-29T00:00:00Z",
+  "expiresAt": "2026-12-06T00:00:00Z",
+  "reason": "GitHub account suspended, appeal open without an answer",
+  "sections": [
+    "articolifrontaliere",
+    "articolisvizzera"
+  ]
+}

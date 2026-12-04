@@ -1,3 +1,4 @@
+import { originQuarantineReason } from './lib/origin-quarantine';
 import { test, expect } from 'playwright/test';
 import {
   countRenderedTables,
@@ -73,6 +74,8 @@ const editionDate = () => new Date().toISOString().slice(0, 10);
 test.describe('daily brief — pipe tables survive both renders', () => {
   for (const { locale, hub, slug } of LOCALES) {
     test(`${locale}: static and hydrated table markup stay lossless`, async ({ page }) => {
+      const quarantine = originQuarantineReason(hub);
+      test.skip(quarantine !== '', quarantine);
       const url = `${BASE}${hub}${slug}-${editionDate()}/`;
 
       // The navigation response body IS the static HTML the browser got. Read it

@@ -21,6 +21,8 @@
  * `cf: { cacheEverything, cacheTtlByStatus }` on the origin fetch — keyed on
  * the origin-{loc} URL, tiered across colos. Positive responses keep the
  * configured TTL; 5xx responses are never cached.
+ * Editorial Project Pages bypass this cache because the zone cannot purge the
+ * external origin URL. Public apex cache behavior is independent.
  *
  * Cache API (caches.default): apex-keyed last-good copies are WRITTEN on every
  * happy-path shard 200 (below) and READ when the origin fails (5xx / timeout /
@@ -864,6 +866,8 @@ const COMPANY_PREFIX_BY_LOCALE = { en: 'company', de: 'unternehmen', fr: 'entrep
 const COMPANY_PREFIX_RE = /^(?:azienda|company|unternehmen|entreprise)-(.+)$/;
 const COMPANY_HUB_RE =
   /^(\/(?:en|de|fr)\/(?:cerca-lavoro|find-jobs|jobs-im|jobs-in|trouver-emploi|job-search|jobsuche|recherche-emploi)-[a-z-]+)\/([^/]+)\/?$/;
+// Same shape without a locale prefix: the Italian section (`/cerca-lavoro-<canton>/`).
+const COMPANY_HUB_IT_RE = /^(\/cerca-lavoro-[a-z-]+)\/([^/]+)\/?$/;
 
 // Legacy related-search CLUSTER orphans (last segment `ricerca-/search-/suche-/
 // recherche-…`, the old per-canton cluster format migrated to
@@ -900,11 +904,13 @@ export async function serveUnknownSearchCluster(request, response, dispatch) {
     // only an internal handoff signal and must never reach the public response.
     const headers = new Headers(response.headers);
     headers.delete(JOB_CANON_MARKER_UNAVAILABLE_HEADER);
-    return new Response(request.method === 'HEAD' ? null : response.body, {
+    const stripped = new Response(request.method === 'HEAD' ? null : response.body, {
       status: response.status,
       statusText: response.statusText,
       headers,
     });
+    // Same answer, rebuilt: keep its provenance (offline section bridge).
+    return isGithubOriginAbsent(response) ? markGithubOriginAbsent(stripped) : stripped;
   }
   if (response.status !== 404 || (request.method !== 'GET' && request.method !== 'HEAD')) return response;
   const { pathname } = new URL(request.url);
@@ -983,7 +989,19 @@ const CANTON_ROOT_GUARD_TIMEOUT_MS = 2000;
 // same canton) cost a single origin round trip. ORIGIN_CACHE_TTL (2 h) reused
 // for the same reason it exists elsewhere: bounds a 404-vs-200 flip around a
 // deploy without inventing a parallel TTL knob.
-async function redirectTargetAvailability(pathname, origin) {
+// `probe`, when given, receives why the answer was 'unavailable' (log only).
+async function redirectTargetAvailability(pathname, origin, probe = null, scope = null) {
+  if (isShardMirrorEnabled() && isOfflineSectionOrigin(origin)) {
+    // The R2 mirror answers for these origins; null means the unit's pointer is
+    // off and the cutoff is not active, so the previous origin probe applies.
+    const viaMirror = await shardMirrorTargetAvailability(pathname, origin, probe, scope);
+    if (viaMirror !== null) return viaMirror;
+  }
+  if (isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin)) {
+    // These shard origins are unavailable while the cutoff is active: answer
+    // 'missing' without sending a recovery probe to them.
+    return 'missing';
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), CANTON_ROOT_GUARD_TIMEOUT_MS);
   try {
@@ -994,8 +1012,10 @@ async function redirectTargetAvailability(pathname, origin) {
     });
     if (resp.status === 200) return 'live';
     if (resp.status === 404 || resp.status === 410) return 'missing';
+    if (probe) Object.assign(probe, { cause: 'http-status', upstreamStatus: resp.status });
     return 'unavailable';
-  } catch {
+  } catch (error) {
+    if (probe) Object.assign(probe, verificationFailure(error, controller.signal));
     return 'unavailable';
   } finally {
     clearTimeout(timer);
@@ -1004,16 +1024,33 @@ async function redirectTargetAvailability(pathname, origin) {
 
 // Ancestor guesses still need a positive 200 before any redirect. Exact
 // registry aliases additionally distinguish transient failure from absence.
-async function redirectTargetIsLive(pathname, origin) {
-  return (await redirectTargetAvailability(pathname, origin)) === 'live';
+async function redirectTargetIsLive(pathname, origin, scope = null) {
+  return (await redirectTargetAvailability(pathname, origin, null, scope)) === 'live';
 }
 
-function aliasVerificationUnavailable(url) {
+// Why a verification fetch or its JSON parse threw. Only the error class is
+// logged: the message could quote the requested URL.
+function verificationFailure(error, signal) {
+  if (signal?.aborted) return { cause: 'timeout' };
+  if (error instanceof SyntaxError) return { cause: 'invalid-json' };
+  return { cause: 'exception', error: error instanceof Error ? error.name : 'NonErrorThrow' };
+}
+
+function httpStatusFailure(response) {
+  return { cause: 'http-status', upstreamStatus: response.status };
+}
+
+// A deliberate fail-closed 503: the Worker could not prove that the redirect
+// target is live or absent. `stage` names the check that could not answer and
+// `cause` why, so these lines can be told apart from `router-exception`. Both
+// are log fields only; the response is the same for every stage and cause.
+function aliasVerificationUnavailable(url, stage, failure) {
   return edgeFailureResponse(
     url,
     'alias-verification',
     'Redirect verification temporarily unavailable',
     { 'Retry-After': '60', 'Cache-Control': 'no-store' },
+    { stage, ...failure },
   );
 }
 
@@ -1109,8 +1146,6 @@ export const APPLE_PAY_DOMAIN_VERIFICATION_CACHE_TTL = 300;
 // GSC also discovers article ids and other languages' slugs under a localized
 // section. Resolve only an exact, unambiguous identity in the publisher's
 // registry, and verify the same-language page before sending a permanent 301.
-const ARTICLE_SLUG_REGISTRY_URL = 'https://nanakokyobashi-rgb.github.io/frontaliere-articles/slugs.json';
-
 function articleAliasRows(route, registry) {
   const group = route?.section === 'articolifrontaliere' ? 'blog'
     : route?.section === 'articolisvizzera' ? 'swiss' : null;
@@ -1184,7 +1219,12 @@ export function articleAliasTarget(pathname, registry) {
   return target;
 }
 
-async function recoverArticleAlias(url, origin, corpusEntry = null) {
+async function recoverArticleAlias(url, origin, corpusEntry = null, mirrorWasLive = false) {
+  // While the origin cutoff is active the slug registry is not read for any
+  // path. Its answer is currently 404, which already resolves to `null`
+  // (no redirect) below, so skipping the fetch keeps the same outcome.
+  const mirrorServesArticles = mirrorWasLive || await shardMirrorServesArticles(url);
+  if (isOfflineSectionOriginCutoffActive() && !mirrorServesArticles) return null;
   const route = corpusEntry ? matchCorpusSection(url.pathname) : matchSection(url.pathname);
   if (corpusEntry ? corpusEntry.status !== 'live'
     : !['articolifrontaliere', 'articolisvizzera'].includes(route?.section)) return null;
@@ -1197,17 +1237,19 @@ async function recoverArticleAlias(url, origin, corpusEntry = null) {
   const timer = setTimeout(() => controller.abort(), 5000);
   let target;
   try {
-    const response = await fetch(ARTICLE_SLUG_REGISTRY_URL, {
+    const response = await fetch(`${ARTICLES_API_BASE_INJECTED_URL}/slugs.json`, {
       signal: controller.signal,
       cf: publicOriginCacheOptions(300),
     });
     if (response.status === 404 || response.status === 410) return null;
-    if (!response.ok) return aliasVerificationUnavailable(url);
+    if (!response.ok) return aliasVerificationUnavailable(url, 'article-registry', httpStatusFailure(response));
     const registry = await response.json();
-    if (!articleAliasRows(route, registry)) return aliasVerificationUnavailable(url);
+    if (!articleAliasRows(route, registry)) {
+      return aliasVerificationUnavailable(url, 'article-registry', { cause: 'invalid-shape' });
+    }
     target = articleAliasTarget(url.pathname, registry);
-  } catch {
-    return aliasVerificationUnavailable(url);
+  } catch (error) {
+    return aliasVerificationUnavailable(url, 'article-registry', verificationFailure(error, controller.signal));
   } finally {
     clearTimeout(timer);
   }
@@ -1216,14 +1258,19 @@ async function recoverArticleAlias(url, origin, corpusEntry = null) {
   let targetEntry = corpusEntry;
   if (targetRoute && !targetEntry) {
     const sections = await loadCorpusSectionRegistry();
-    if (!sections) return aliasVerificationUnavailable(url);
+    if (!sections) {
+      return aliasVerificationUnavailable(url, 'article-section-registry', { cause: 'registry-unavailable' });
+    }
     targetEntry = sections.sections[targetRoute.section];
     if (!targetEntry || targetEntry.status !== 'live') return null;
   }
   if (targetEntry && (targetEntry.gone.has(target) || targetEntry.redirects.has(target))) return null;
-  const availability = await redirectTargetAvailability(targetRoute ? corpusSectionCdnKey(target) : target,
-    targetRoute ? new URL(CDN_BASE).hostname : origin);
-  if (availability === 'unavailable') return aliasVerificationUnavailable(url);
+  const probe = {};
+  const availability = mirrorWasLive
+    ? await shardMirrorTargetAvailability(target, origin, probe, url)
+    : await redirectTargetAvailability(targetRoute ? corpusSectionCdnKey(target) : target,
+      targetRoute ? new URL(CDN_BASE).hostname : origin, probe, url);
+  if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'article-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, {
     status: 301,
@@ -1269,14 +1316,24 @@ async function recoverOrphanQueryAlias(url, origin, originIsLive = false) {
       cf: publicOriginCacheOptions(300),
     });
     if (response.status === 404 || response.status === 410) return null;
-    if (!response.ok) return originIsLive ? null : aliasVerificationUnavailable(url);
+    if (!response.ok) {
+      return originIsLive ? null
+        : aliasVerificationUnavailable(url, 'orphan-query-registry', httpStatusFailure(response));
+    }
     const registry = await response.json();
-    if (!orphanQueryAliasRows(registry)) return originIsLive ? null : aliasVerificationUnavailable(url);
+    if (!orphanQueryAliasRows(registry)) {
+      return originIsLive ? null
+        : aliasVerificationUnavailable(url, 'orphan-query-registry', { cause: 'invalid-shape' });
+    }
     target = orphanQueryAliasTarget(url.pathname, registry);
-  } catch { return originIsLive ? null : aliasVerificationUnavailable(url); } finally { clearTimeout(timer); }
+  } catch (error) {
+    return originIsLive ? null
+      : aliasVerificationUnavailable(url, 'orphan-query-registry', verificationFailure(error, controller.signal));
+  } finally { clearTimeout(timer); }
   if (!target) return null;
-  const availability = await redirectTargetAvailability(target, origin);
-  if (availability === 'unavailable') return aliasVerificationUnavailable(url);
+  const probe = {};
+  const availability = await redirectTargetAvailability(target, origin, probe, url);
+  if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'orphan-query-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, { status: 301, headers: { Location: target + url.search, 'Cache-Control': RETIRED_MOVED_CACHE_CONTROL } });
 }
@@ -1299,8 +1356,9 @@ async function recoverEmployerProfileAlias(url, origin) {
   if (!match || !Object.prototype.hasOwnProperty.call(EMPLOYER_PROFILE_ALIAS_SLUGS, match[2])) return null;
   const target = `${match[1]}${EMPLOYER_PROFILE_ALIAS_SLUGS[match[2]]}/`;
   if (lookupRetired(target) !== undefined) return null;
-  const availability = await redirectTargetAvailability(target, origin);
-  if (availability === 'unavailable') return aliasVerificationUnavailable(url);
+  const probe = {};
+  const availability = await redirectTargetAvailability(target, origin, probe, url);
+  if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'employer-profile-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, { status: 301, headers: { Location: target + url.search, 'Cache-Control': RETIRED_MOVED_CACHE_CONTROL } });
 }
@@ -1363,13 +1421,13 @@ async function fetchJobCanonMap(slug, buildId) {
       cf: publicOriginCacheOptions(JOB_CANON_CACHE_TTL),
     });
     if (resp.status === 404 || resp.status === 410) return { kind: 'missing' };
-    if (!resp.ok) return { kind: 'unavailable' };
+    if (!resp.ok) return { kind: 'unavailable', failure: httpStatusFailure(resp) };
     const map = await resp.json();
-    if (!isPlainObject(map)) return { kind: 'unavailable' };
+    if (!isPlainObject(map)) return { kind: 'unavailable', failure: { cause: 'invalid-shape' } };
     logJobCanonV2Success();
     return { kind: 'map', map };
-  } catch {
-    return { kind: 'unavailable' };
+  } catch (error) {
+    return { kind: 'unavailable', failure: verificationFailure(error, controller.signal) };
   } finally {
     clearTimeout(timer);
   }
@@ -1497,9 +1555,13 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
   const slug = lowerSegment(m[1]);
   const mapResult = await fetchJobCanonMap(slug, buildId);
   if (mapResult.kind === 'missing') return CANTON_DRIFT_CANONICAL_NULL;
-  if (mapResult.kind === 'unavailable') return aliasVerificationUnavailable(url);
+  if (mapResult.kind === 'unavailable') {
+    return aliasVerificationUnavailable(url, 'job-canon-map', mapResult.failure);
+  }
   const map = mapResult.map;
-  if (!isPlainObject(map)) return aliasVerificationUnavailable(url);
+  if (!isPlainObject(map)) {
+    return aliasVerificationUnavailable(url, 'job-canon-map', { cause: 'invalid-shape' });
+  }
   const entry = map[slug];
   // Per-locale object only: a legacy string value (IT-only map from a stale
   // deploy) or a missing per-locale prefix → null, so we never 301 cross-locale.
@@ -1525,12 +1587,13 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
     if (!targetOrigin) return null;
     let availability = 'missing';
     const fannedSections = await sectionTreeLayoutReader.sections();
+    const probe = {};
     for (const physical of sectionShardPhysicalPaths(canonical, route, fannedSections)) {
-      const state = await redirectTargetAvailability(physical, targetOrigin);
+      const state = await redirectTargetAvailability(physical, targetOrigin, probe, url);
       if (state === 'live') { availability = 'live'; break; }
       if (state === 'unavailable') availability = 'unavailable';
     }
-    if (availability === 'unavailable') return aliasVerificationUnavailable(url);
+    if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'job-canon-target', probe);
     if (availability !== 'live') return null;
     destinationVerified = true;
   }
@@ -3373,9 +3436,15 @@ function recoverCrossLocaleCompanyPrefix(url, locale) {
 // after the map miss and the cross-locale-prefix miss, so a real job slug or a
 // fixable wrong-prefix hub is never hijacked.
 async function recoverPrunedCompanyHub(url, locale, origin) {
-  const correct = COMPANY_PREFIX_BY_LOCALE[locale];
+  // Italian hubs (`/cerca-lavoro-<canton>/azienda-<slug>/`, no locale prefix)
+  // are recovered here too, with the SAME already-canonical-prefix rule. They
+  // are deliberately NOT part of recoverCrossLocaleCompanyPrefix: a prefix
+  // swap is only deterministic when the foreign prefix cannot start a real job
+  // slug, and Italian job slugs may legitimately begin with `company-`,
+  // `unternehmen-` or `entreprise-`.
+  const correct = locale === 'it' ? 'azienda' : COMPANY_PREFIX_BY_LOCALE[locale];
   if (!correct) return null;
-  const m = url.pathname.match(COMPANY_HUB_RE);
+  const m = url.pathname.match(locale === 'it' ? COMPANY_HUB_IT_RE : COMPANY_HUB_RE);
   if (!m) return null;
   const [, routePrefix, lastSeg] = m;
   const pm = lastSeg.match(COMPANY_PREFIX_RE);
@@ -3384,7 +3453,7 @@ async function recoverPrunedCompanyHub(url, locale, origin) {
   // deterministic same-resource swap, not a guess) by recoverCrossLocaleCompanyPrefix above.
   if (lastSeg !== `${correct}-${pm[1]}`) return null;
   const sectionRoot = `${routePrefix}/`;
-  if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → soft 404
+  if (!(await redirectTargetIsLive(sectionRoot, origin, url))) return null; // unverified → soft 404
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3421,7 +3490,7 @@ function recoverLegacyPagination(url) {
 async function recoverFuelStationAlias(url, origin) {
   const station = resolveFuelStation(url.pathname);
   if (!station) return null;
-  if (!(await redirectTargetIsLive(station.canonicalPath, origin))) return null;
+  if (!(await redirectTargetIsLive(station.canonicalPath, origin, url))) return null;
   const location = station.canonicalPath + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3435,11 +3504,14 @@ async function recoverFuelStationAlias(url, origin) {
 // recoverCantonDriftOrphan, so on the 404 chain this is an edge-cache hit.
 // 'unknown' = the shard is absent or has no row for the slug; 'unavailable' =
 // the registry could not be read, which must not be mistaken for absence.
-async function jobCanonSlugState(slug, buildId) {
+async function jobCanonSlugState(slug, buildId, probe = null) {
   if (!isValidJobCanonBuildId(buildId)) return 'unknown';
   const mapResult = await fetchJobCanonMap(slug, buildId);
   if (mapResult.kind === 'missing') return 'unknown';
-  if (mapResult.kind === 'unavailable' || !isPlainObject(mapResult.map)) return 'unavailable';
+  if (mapResult.kind === 'unavailable' || !isPlainObject(mapResult.map)) {
+    if (probe) Object.assign(probe, mapResult.failure ?? { cause: 'invalid-shape' });
+    return 'unavailable';
+  }
   return Object.prototype.hasOwnProperty.call(mapResult.map, slug) && isPlainObject(mapResult.map[slug])
     ? 'known'
     : 'unknown';
@@ -3467,10 +3539,11 @@ async function recoverExpiredJobToCantonRoot(url, origin, buildId) {
   // Loop guard (unreachable: JOB_DETAIL_RE always leaves a trailing slug segment
   // beyond the section root), kept for parity with the sibling recoveries.
   if (url.pathname.replace(/\/+$/, '') + '/' === sectionRoot) return null;
-  const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId);
-  if (slugState === 'unavailable') return aliasVerificationUnavailable(url);
+  const probe = {};
+  const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe);
+  if (slugState === 'unavailable') return aliasVerificationUnavailable(url, 'expired-job-slug', probe);
   if (slugState !== 'known') return null; // unknown slug → real 404, not a soft one
-  if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → 404
+  if (!(await redirectTargetIsLive(sectionRoot, origin, url))) return null; // unverified → 404
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3504,10 +3577,13 @@ export function isDocumentPath(pathname) {
   return DOCUMENT_PATH_RE.test(String(pathname || ''));
 }
 
+const EDITORIAL_PROJECT_PAGES_HOST = 'consolatoliechtenstein-art.github.io';
+
 async function fetchOriginOnce(upstream, request, cfOpts) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ORIGIN_TIMEOUT_MS);
   const originRequest = new Request(upstream, request);
+  const projectPages = upstream.hostname === EDITORIAL_PROJECT_PAGES_HOST;
   if (isDocumentPath(new URL(originRequest.url).pathname)) {
     // A byte range of an HTML page is never served (RFC 9110 lets a server
     // ignore Range and answer 200). The edge cache slices the gzip
@@ -3527,10 +3603,15 @@ async function fetchOriginOnce(upstream, request, cfOpts) {
     originRequest.headers.set('Accept-Encoding', 'identity');
   }
   try {
-    return await fetch(originRequest, {
+    const response = await fetch(originRequest, {
       signal: controller.signal,
-      ...(cfOpts ? { cf: cfOpts } : {}),
+      ...(projectPages ? { cache: 'no-store' } : cfOpts ? { cf: cfOpts } : {}),
     });
+    if (projectPages && response.status >= 300 && response.status < 400) {
+      void response.body?.cancel().catch(() => {});
+      return new Response(null, { status: 502 });
+    }
+    return response;
   } finally {
     clearTimeout(timer);
   }
@@ -3752,11 +3833,13 @@ const NOT_FOUND_SPA_FALLBACK_SCRIPT = '<script>(function(){var p=location.pathna
 // Returns the localized 404 HTML for `pathname`, or null when the origin body
 // should be kept (IT non-job paths, non-document paths). `sectionRoute` is the
 // SECTION_ROUTES entry serveShard was called with (else looked up from the path).
-export function renderNotFoundPage(pathname, locale, sectionRoute = null) {
+export function renderNotFoundPage(pathname, locale, sectionRoute = null, { force = false } = {}) {
   const copy = NOT_FOUND_COPY[locale];
   if (!copy) return null;
   const isJob = JOB_DETAIL_RE.test(pathname);
-  if (!isJob && (locale === 'it' || !isDocumentPath(pathname))) return null;
+  // `force`: the R2 mirror has no origin body to keep, so an IT document path
+  // gets the same localized page as en/de/fr.
+  if (!isJob && ((locale === 'it' && !force) || !isDocumentPath(pathname))) return null;
   const links = [];
   const route = sectionRoute || matchSection(pathname);
   // Only a section the router knows: a free-form canton segment could 404.
@@ -3922,12 +4005,902 @@ async function lookupExpiredJobEdgePage(request, url, sectionRoute, { allowInact
   }
 }
 
+// ── Offline section bridge: data and provenance ─────────────────────────────
+// Temporary 503 bridge plus an origin-fetch cutoff (2026-11-29): these shard
+// origins are unavailable and GitHub Pages answers their URLs with its own
+// «Site not found» 404. The Worker synthesizes that marked 404 and does not
+// contact those origins while the cutoff is true; before the deadline it
+// answers 503 + Retry-After so crawlers keep the URLs.
+//
+// The bridge ends by itself at OFFLINE_SECTIONS_503_UNTIL_MS: a long 503 leads
+// to deindexing too, so from then on the previous 404 is served again. The
+// origin-fetch cutoff does not expire with that deadline: re-enabling origin
+// fetches requires changing the single switch below in a PR and deploying it.
+//
+// PROVENANCE CONTRACT. Only a 404 marked with markGithubOriginAbsent() may
+// become a 503. The shard pipeline marks one after reading GitHub's «Site not
+// found» page from an allowed origin, or when the single cutoff synthesizes
+// that exact response for one of the declared suspended origins. Every other
+// 404 (R2, a Worker route, a published site's own 404.html) is unmarked and
+// stays a 404. A branch serving these sections from another source therefore
+// needs to do nothing, and must never call markGithubOriginAbsent(). The mark
+// lives in memory: it never reaches the wire and no upstream header can forge it.
+//
+// Kept in this file, not in a module of its own: the article replay loads the
+// router (article-chunk-publish-freshness.mjs lists what it reaches).
+// tests/locale-router-offline-sections.test.ts pins the list to
+// scripts/lib/section-shard-slugs.json and section-shard-owners.json.
+
+export const OFFLINE_SECTIONS_503_UNTIL_MS = Date.parse('2026-12-06T00:00:00Z');
+/**
+ * Single production value of the origin-fetch cutoff for the unavailable shard
+ * origins. To restore origin fetches, change this value in a PR and deploy it;
+ * do not add a date, environment or remote-flag fallback. The 503 deadline
+ * above is intentionally separate and may expire while the cutoff stays active.
+ */
+export const OFFLINE_SECTION_ORIGIN_CUTOFF = true;
+
+let offlineSectionOriginCutoffForTests = OFFLINE_SECTION_ORIGIN_CUTOFF;
+
+export function isOfflineSectionOriginCutoffActive() {
+  return offlineSectionOriginCutoffForTests;
+}
+
+/** Test seam: switch the cutoff; no argument restores the production value. */
+export function setOfflineSectionOriginCutoffForTests(enabled = OFFLINE_SECTION_ORIGIN_CUTOFF) {
+  offlineSectionOriginCutoffForTests = Boolean(enabled);
+}
+const OFFLINE_SECTION_RETRY_AFTER_SECONDS = 3600;
+export const OFFLINE_SECTION_HEADER = 'x-frontaliere-offline-section';
+
+export const OFFLINE_SECTION_PREFIXES = Object.freeze({
+  uri: Object.freeze([
+    '/cerca-lavoro-uri',
+    '/en/find-jobs-uri',
+    '/de/jobs-in-uri',
+    '/fr/trouver-emploi-uri',
+  ]),
+  vaud: Object.freeze([
+    '/cerca-lavoro-vaud',
+    '/en/find-jobs-vaud',
+    '/de/jobs-in-der-waadt',
+    '/fr/trouver-emploi-vaud',
+  ]),
+  vallese: Object.freeze([
+    '/cerca-lavoro-vallese',
+    '/en/find-jobs-valais',
+    '/de/jobs-im-wallis',
+    '/fr/trouver-emploi-valais',
+  ]),
+  articolifrontaliere: Object.freeze([
+    '/articoli-frontaliere',
+    '/en/cross-border-articles',
+    '/de/grenzgaenger-artikel',
+    '/fr/articles-frontalier',
+  ]),
+  articolisvizzera: Object.freeze([
+    '/articoli-svizzera',
+    '/en/swiss-articles',
+    '/de/schweiz-artikel',
+    '/fr/articles-suisse',
+  ]),
+});
+
+// These shards have returned to Pages. Editorial shards retain their R2
+// mirror as a fallback if Pages cannot serve the request.
+const RESTORED_PAGES_SECTIONS = new Set([
+  'uri', 'vaud', 'vallese', 'articolifrontaliere', 'articolisvizzera',
+]);
+let restoredPagesSections = RESTORED_PAGES_SECTIONS;
+
+export function setRestoredPagesSectionsForTests(sections) {
+  restoredPagesSections = sections === undefined ? RESTORED_PAGES_SECTIONS : new Set(sections);
+}
+
+const OFFLINE_SECTION_ORIGINS = new Map(
+  Object.keys(OFFLINE_SECTION_PREFIXES).flatMap((section) =>
+    Object.values(SECTION_ORIGIN[section] || {}).map((origin) => [origin, section])),
+);
+
+function isOfflineSectionOrigin(origin) {
+  const section = OFFLINE_SECTION_ORIGINS.get(String(origin || '').toLowerCase());
+  return section !== undefined && !restoredPagesSections.has(section);
+}
+
+function isOfflineSectionBridgeActive(now = Date.now()) {
+  return now < OFFLINE_SECTIONS_503_UNTIL_MS;
+}
+
+/** Section root, its flat .html form, or anything under it. */
+export function isOfflineSectionPath(pathname) {
+  return Object.entries(OFFLINE_SECTION_PREFIXES).some(([section, prefixes]) =>
+    !restoredPagesSections.has(section) && prefixes.some((prefix) =>
+      pathname === prefix || pathname === `${prefix}.html` || pathname.startsWith(`${prefix}/`)));
+}
+
+const githubOriginAbsentResponses = new WeakSet();
+
+export function markGithubOriginAbsent(response) {
+  githubOriginAbsentResponses.add(response);
+  return response;
+}
+
+function isGithubOriginAbsent(response) {
+  return githubOriginAbsentResponses.has(response);
+}
+
+// Both strings of the GitHub Pages page served when no site owns the host. A
+// missing page inside a published site serves that site's own 404.html instead.
+function isGithubPagesSiteNotFound(body) {
+  return body.includes('<title>Site not found &middot; GitHub Pages</title>')
+    && body.includes("There isn't a GitHub Pages site here.");
+}
+
+const GITHUB_SITE_NOT_FOUND_HTML = '<html><head><title>Site not found &middot; GitHub Pages</title></head>'
+  + "<body><p><strong>There isn't a GitHub Pages site here.</strong></p></body></html>";
+
+function syntheticGithubOriginAbsentResponse(request) {
+  const response = new Response(request.method === 'HEAD' ? null : GITHUB_SITE_NOT_FOUND_HTML, {
+    status: 404,
+    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  });
+  return markGithubOriginAbsent(response);
+}
+
+// ── R2 mirror of the unavailable shard origins ──────────────────────────────
+// Each of the 20 units (<section>-<locale>, the same prefixes as
+// OFFLINE_SECTION_PREFIXES) can be served from immutable R2 copies on the CDN
+// host instead of its shard origin. Two switches:
+//   1. SHARD_MIRROR_ENABLED (code): off means none of the code below runs, no
+//      request goes to /edge/shard-mirror/, and every answer is the cutoff
+//      answer above. It is on; turning it off is a one-line PR (false + deploy).
+//   2. The unit's pointer on the CDN (data): absent or `status: off` keeps the
+//      cutoff answer for that unit; `live` serves the release it names.
+// Contract:
+//  - No origin-* host of the 20 units is contacted for a unit whose pointer is
+//    live: not for the page, not for any recovery probe.
+//  - R2 404 is the only miss, and an unmarked 404 (markGithubOriginAbsent()
+//    is never called here), so it stays a 404 before and after the 503
+//    deadline. Timeout, 5xx, 403, 429 and 3xx are errors: last-good copy, else
+//    a 503 without OFFLINE_SECTION_HEADER.
+//  - The pointer is read once per request; the isolate keeps the last valid
+//    value (an unreadable or 404 pointer after `live` does not switch the unit
+//    off, only `status: off` does); no promise is shared between requests.
+//  - Response headers come from an allow list: nothing the CDN adds (notably
+//    X-Robots-Tag) reaches the apex. The CDN request carries no cookie and no
+//    header of the visitor beyond the conditional/range ones listed below.
+// No import here (see the note above): article-chunk-publish-freshness.mjs
+// lists what the article replay reaches.
+export const SHARD_MIRROR_ENABLED = true;
+
+let shardMirrorEnabledForTests = SHARD_MIRROR_ENABLED;
+
+export function isShardMirrorEnabled() {
+  return shardMirrorEnabledForTests;
+}
+
+/** Test seam: switch the mirror; no argument restores the production value. */
+export function setShardMirrorEnabledForTests(enabled = SHARD_MIRROR_ENABLED) {
+  shardMirrorEnabledForTests = Boolean(enabled);
+}
+
+export const SHARD_MIRROR_HEADER = 'x-frontaliere-shard-mirror';
+const SHARD_MIRROR_ROOT = 'edge/shard-mirror';
+const SHARD_MIRROR_POINTER_TTL_MS = 60_000;
+const SHARD_MIRROR_POINTER_RETRY_MS = 15_000;
+const SHARD_MIRROR_POINTER_TIMEOUT_MS = 2000;
+const SHARD_MIRROR_POINTER_MAX_BYTES = 16 * 1024;
+const SHARD_MIRROR_MARKER_MAX_BYTES = 1024 * 1024;
+const SHARD_MIRROR_KEY_MAX_BYTES = 880; // 1024 minus the release prefix
+const SHARD_MIRROR_KEY_MAX_SEGMENTS = 8;
+const SHARD_MIRROR_PATH_MAX_CHARS = 600;
+const SHARD_MIRROR_RELEASE_RE = /^\d{8}T\d{4}(?:\d{2})?-[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/;
+const SHARD_MIRROR_SHA256_RE = /^[0-9a-f]{64}$/;
+const SHARD_MIRROR_TIMESTAMP_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
+const SHARD_MIRROR_DOCUMENT_CACHE_CONTROL = 'public, max-age=600, s-maxage=600';
+const SHARD_MIRROR_ARTICLE_SECTIONS = new Set(['articolifrontaliere', 'articolisvizzera']);
+
+// Only the 200 is stored for a day. Every other status is never stored (a 403
+// or 429 must not become a day of absence) except the 404, kept short.
+function shardMirrorCacheOptions(ttl, negativeTtl) {
+  return {
+    cacheEverything: true,
+    cacheTtlByStatus: { '200-299': ttl, '300-403': -1, '404': negativeTtl, '405-599': -1 },
+  };
+}
+const SHARD_MIRROR_POINTER_CF = shardMirrorCacheOptions(30, 30);
+const SHARD_MIRROR_MARKER_CF = shardMirrorCacheOptions(60, 60);
+const SHARD_MIRROR_OBJECT_CF = shardMirrorCacheOptions(86400, 3600);
+
+// unit -> route and origin host -> {unit, route}, derived from SECTION_ROUTES
+// (no slug literal of its own).
+const SHARD_MIRROR_UNITS = new Map();
+const SHARD_MIRROR_ORIGIN_UNITS = new Map();
+for (const route of SECTION_ROUTES) {
+  if (!(OFFLINE_SECTION_PREFIXES[route.section] || []).includes(route.prefix)) continue;
+  const unit = `${route.section}-${route.locale}`;
+  SHARD_MIRROR_UNITS.set(unit, route);
+  const origin = SECTION_ORIGIN[route.section]?.[route.locale];
+  if (origin) SHARD_MIRROR_ORIGIN_UNITS.set(origin.toLowerCase(), { unit, route });
+}
+
+export function shardMirrorUnits() {
+  return [...SHARD_MIRROR_UNITS].filter(([, route]) => !restoredPagesSections.has(route.section)).map(([unit]) => unit);
+}
+
+function shardMirrorUnitForRoute(route, pathname, allowRestoredRoute = false) {
+  if (!route) return null;
+  if (allowRestoredRoute ? matchSection(pathname) !== route : !isOfflineSectionPath(pathname)) return null;
+  const unit = `${route.section}-${route.locale}`;
+  return SHARD_MIRROR_UNITS.has(unit) ? unit : null;
+}
+
+/** The unit that owns a public path, or null. */
+export function shardMirrorUnitForPath(pathname) {
+  return shardMirrorUnitForRoute(matchSection(pathname), pathname);
+}
+
+function shardMirrorBase(unit, release) {
+  return `${SHARD_MIRROR_ROOT}/_releases/${unit}/${release}/`;
+}
+
+function shardMirrorPointerUrl(unit) {
+  return new URL(`${SHARD_MIRROR_ROOT}/_pointers/${unit}.json`, CDN_BASE).toString();
+}
+
+function utf8ByteLength(text) {
+  return new TextEncoder().encode(text).length;
+}
+
+function validShardMirrorRelease(release) {
+  return typeof release === 'string' && SHARD_MIRROR_RELEASE_RE.test(release) && !release.includes('..');
+}
+
+function validShardMirrorTimestamp(value, now, toleranceMs) {
+  if (typeof value !== 'string' || !SHARD_MIRROR_TIMESTAMP_RE.test(value)) return false;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && time <= now + toleranceMs;
+}
+
+/**
+ * Strict reading of a unit pointer (text of the CDN object). Returns
+ * {kind:'off'}, {kind:'live', ...} with the base recomputed here, or null for
+ * anything outside the contract. Unknown fields are ignored; the fields used
+ * are all validated. `off` is trusted for nothing else: the tool keeps the old
+ * fields when it switches a unit off.
+ */
+export function parseShardMirrorPointer(text, unit, now = Date.now()) {
+  if (typeof text !== 'string' || !SHARD_MIRROR_UNITS.has(unit)) return null;
+  if (text.charCodeAt(0) === 0xfeff || utf8ByteLength(text) > SHARD_MIRROR_POINTER_MAX_BYTES) return null;
+  let raw;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!isPlainObject(raw) || raw.version !== 1 || raw.unit !== unit) return null;
+  if (raw.status === 'off') return Object.freeze({ kind: 'off' });
+  if (raw.status !== 'live') return null;
+  if (!validShardMirrorRelease(raw.release)) return null;
+  const base = shardMirrorBase(unit, raw.release);
+  if (raw.base !== base) return null;
+  if (!Number.isSafeInteger(raw.objects) || raw.objects <= 0) return null;
+  if (!Number.isSafeInteger(raw.bytes) || raw.bytes <= 0) return null;
+  if (typeof raw.manifestSha256 !== 'string' || !SHARD_MIRROR_SHA256_RE.test(raw.manifestSha256)) return null;
+  if (!validShardMirrorTimestamp(raw.activatedAt, now, 86_400_000)) return null;
+  if (raw.previous !== null) {
+    if (!isPlainObject(raw.previous) || !validShardMirrorRelease(raw.previous.release)
+      || raw.previous.base !== shardMirrorBase(unit, raw.previous.release)) return null;
+  }
+  // Optional and informational: when the dataset was captured.
+  if (raw.dataAsOf !== undefined && !validShardMirrorTimestamp(raw.dataAsOf, now, 300_000)) return null;
+  return Object.freeze({
+    kind: 'live',
+    unit,
+    release: raw.release,
+    base,
+    objects: raw.objects,
+    bytes: raw.bytes,
+    manifestSha256: raw.manifestSha256,
+    activatedAt: raw.activatedAt,
+    dataAsOf: raw.dataAsOf ?? null,
+  });
+}
+
+async function readShardMirrorText(response, maxBytes) {
+  const bytes = await response.arrayBuffer();
+  if (bytes.byteLength > maxBytes) return null;
+  return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+}
+
+// A pointer that names a release the tool has not finished (or gc removed)
+// would turn every request into a false 404: the marker written last proves
+// the release is complete and is the one the pointer says.
+async function verifyShardMirrorMarker(pointer) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SHARD_MIRROR_POINTER_TIMEOUT_MS);
+  try {
+    const response = await fetch(new URL(`${pointer.base}_COMPLETE.json`, CDN_BASE).toString(), {
+      signal: controller.signal,
+      redirect: 'manual',
+      cf: SHARD_MIRROR_MARKER_CF,
+    });
+    if (response.status !== 200) return false;
+    const text = await readShardMirrorText(response, SHARD_MIRROR_MARKER_MAX_BYTES);
+    if (text === null) return false;
+    const marker = JSON.parse(text);
+    return isPlainObject(marker)
+      && marker.unit === pointer.unit
+      && marker.release === pointer.release
+      && marker.manifestSha256 === pointer.manifestSha256;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// {absent: true} for a 404, {state} for a valid pointer, null for any failure.
+async function fetchShardMirrorPointer(unit) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SHARD_MIRROR_POINTER_TIMEOUT_MS);
+  try {
+    const response = await fetch(shardMirrorPointerUrl(unit), {
+      signal: controller.signal,
+      redirect: 'manual',
+      cf: SHARD_MIRROR_POINTER_CF,
+    });
+    if (response.status === 404) return { absent: true };
+    if (response.status !== 200) return null;
+    const text = await readShardMirrorText(response, SHARD_MIRROR_POINTER_MAX_BYTES);
+    if (text === null) return null;
+    const pointer = parseShardMirrorPointer(text, unit);
+    if (!pointer) return null;
+    if (pointer.kind === 'off') return { state: { kind: 'off' } };
+    if (!(await verifyShardMirrorMarker(pointer))) return null;
+    return { state: { kind: 'live', pointer } };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const shardMirrorPointerMemo = new Map();
+const SHARD_MIRROR_ERROR_STATE = Object.freeze({ kind: 'error' });
+const SHARD_MIRROR_ABSENT_STATE = Object.freeze({ kind: 'off', absent: true });
+
+/** Test seam: a cold isolate. */
+export function resetShardMirrorForTests() {
+  shardMirrorPointerMemo.clear();
+}
+
+/**
+ * The state of one unit for this isolate: {kind:'off'}, {kind:'live', pointer}
+ * or {kind:'error'} (never a valid pointer yet and the read failed). Fresh for
+ * one minute, retried every 15 seconds after a failure, and the last valid
+ * value survives failures for the life of the isolate. A 404 after a valid
+ * pointer counts as a failure, not as `off`. A request awaits only its own
+ * fetch: no promise is shared between requests, whose context may be cancelled.
+ */
+export async function loadShardMirrorPointer(unit, now = Date.now()) {
+  let memo = shardMirrorPointerMemo.get(unit);
+  if (!memo) {
+    memo = { value: null, checkedAt: 0, nextAttemptAt: 0 };
+    shardMirrorPointerMemo.set(unit, memo);
+  }
+  if (memo.value && now - memo.checkedAt < SHARD_MIRROR_POINTER_TTL_MS) return memo.value;
+  if (now < memo.nextAttemptAt) return memo.value ?? SHARD_MIRROR_ERROR_STATE;
+  const fresh = await fetchShardMirrorPointer(unit);
+  if (fresh?.absent && (!memo.value || memo.value.absent)) {
+    memo.value = SHARD_MIRROR_ABSENT_STATE;
+    memo.checkedAt = now;
+    memo.nextAttemptAt = 0;
+    return memo.value;
+  }
+  if (fresh?.state) {
+    memo.value = fresh.state;
+    memo.checkedAt = now;
+    memo.nextAttemptAt = 0;
+    return memo.value;
+  }
+  memo.nextAttemptAt = now + SHARD_MIRROR_POINTER_RETRY_MS;
+  return memo.value ?? SHARD_MIRROR_ERROR_STATE;
+}
+
+// One value per unit for the whole request: the URL object of the request is
+// the key (it travels through every recovery), so a pointer switched while the
+// request runs never mixes two releases.
+const shardMirrorRequestStates = new WeakMap();
+
+async function shardMirrorState(unit, scope = null) {
+  let states = null;
+  if (scope && typeof scope === 'object') {
+    states = shardMirrorRequestStates.get(scope);
+    if (!states) {
+      states = new Map();
+      shardMirrorRequestStates.set(scope, states);
+    }
+    if (states.has(unit)) return states.get(unit);
+  }
+  const state = await loadShardMirrorPointer(unit);
+  if (states) states.set(unit, state);
+  return state;
+}
+
+/**
+ * Public path -> object key under the release `tree/` (decoded once, no
+ * normalisation), or null for anything that must not reach R2: no leading
+ * slash, an empty inner segment, `.`/`..`, an encoded slash or backslash, a
+ * control character, bad escapes, too long. `%252e` stays the text `%2e`.
+ */
+export function shardMirrorKeyForPath(pathname) {
+  if (typeof pathname !== 'string' || !pathname.startsWith('/') || pathname.length > SHARD_MIRROR_PATH_MAX_CHARS) {
+    return null;
+  }
+  const segments = pathname.slice(1).split('/');
+  const decoded = [];
+  for (let index = 0; index < segments.length; index += 1) {
+    const segment = segments[index];
+    if (segment === '') {
+      if (index !== segments.length - 1) return null;
+      decoded.push('');
+      continue;
+    }
+    let value;
+    try {
+      value = decodeURIComponent(segment);
+    } catch {
+      return null;
+    }
+    if (value === '.' || value === '..' || /[\u0000-\u001f\u007f\\/]/u.test(value)) return null;
+    decoded.push(value);
+  }
+  const key = decoded.join('/');
+  return utf8ByteLength(key) > SHARD_MIRROR_KEY_MAX_BYTES ? null : key;
+}
+
+/** Key -> URL path of the object, one segment at a time. */
+export function shardMirrorEncodeKey(key) {
+  return key.split('/').map(encodeURIComponent).join('/');
+}
+
+/**
+ * The objects that can answer a public path, in Pages order, or null (404 with
+ * no subrequest). `directory` marks the `<x>/index.html` candidate of a path
+ * without extension: found, it is a 301 to the slash form. The same function
+ * serves pages and probes.
+ *   /x/            x/index.html
+ *   /x.ext         x.ext exactly (also .html, assets)
+ *   /x             x.html, then x/index.html (301)
+ */
+export function resolveShardMirrorTarget(pathname, route) {
+  const key = shardMirrorKeyForPath(pathname);
+  if (key === null || !route) return null;
+  const segments = key.split('/');
+  if (segments.filter(Boolean).length > SHARD_MIRROR_KEY_MAX_SEGMENTS) return null;
+  // `_tree/` is a storage layout of the shard repositories, never public.
+  if (segments.includes(SECTION_TREE_FANOUT_DIR)) return null;
+  const last = segments[segments.length - 1];
+  let candidates;
+  if (last === '') candidates = [{ key: `${key}index.html`, directory: false }];
+  else if (last.includes('.')) candidates = [{ key, directory: false }];
+  else candidates = [{ key: `${key}.html`, directory: false }, { key: `${key}/index.html`, directory: true }];
+  const prefix = route.prefix.slice(1);
+  candidates = candidates.filter((candidate) => candidate.key === `${prefix}.html`
+    || candidate.key.startsWith(`${prefix}/`));
+  return candidates.length ? { candidates } : null;
+}
+
+const SHARD_MIRROR_CONTENT_TYPES = {
+  html: 'text/html; charset=utf-8',
+  xml: 'application/xml; charset=utf-8',
+  json: 'application/json; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  gif: 'image/gif',
+  ico: 'image/x-icon',
+  woff: 'font/woff',
+  woff2: 'font/woff2',
+  pdf: 'application/pdf',
+  webmanifest: 'application/manifest+json',
+  map: 'application/json; charset=utf-8',
+};
+
+export function shardMirrorContentType(key) {
+  const name = key.slice(key.lastIndexOf('/') + 1);
+  const dot = name.lastIndexOf('.');
+  const extension = dot === -1 ? '' : name.slice(dot + 1).toLowerCase();
+  return Object.hasOwn(SHARD_MIRROR_CONTENT_TYPES, extension)
+    ? SHARD_MIRROR_CONTENT_TYPES[extension]
+    : 'application/octet-stream';
+}
+
+function shardMirrorObjectUrl(pointer, key) {
+  return new URL(`${pointer.base}tree/${shardMirrorEncodeKey(key)}`, CDN_BASE).toString();
+}
+
+// Headers built from nothing: the visitor's cookie and credentials never go to
+// the CDN. Conditional headers let the CDN answer 304; a range is forwarded
+// only for what is not a document (same rule as fetchOriginOnce).
+function shardMirrorRequestHeaders(request, url, candidate) {
+  const headers = new Headers({ 'Accept-Encoding': 'identity' });
+  if (candidate.directory) return headers;
+  for (const name of ['If-None-Match', 'If-Modified-Since']) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  if (!isDocumentPath(url.pathname)) {
+    for (const name of ['Range', 'If-Range']) {
+      const value = request.headers.get(name);
+      if (value) headers.set(name, value);
+    }
+  }
+  return headers;
+}
+
+async function fetchShardMirrorOnce(href, init) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ORIGIN_TIMEOUT_MS);
+  try {
+    return await fetch(href, { ...init, signal: controller.signal, redirect: 'manual' });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// One retry on a thrown error or a 5xx, like fetchOriginWithRetry.
+async function fetchShardMirrorWithRetry(href, init) {
+  let lastError;
+  for (let attempt = 0; attempt <= ORIGIN_RETRIES; attempt += 1) {
+    try {
+      const response = await fetchShardMirrorOnce(href, init);
+      if (response.status < 500 || attempt === ORIGIN_RETRIES) return response;
+    } catch (error) {
+      lastError = error;
+      if (attempt === ORIGIN_RETRIES) throw error;
+    }
+  }
+  throw lastError;
+}
+
+function discardBody(response) {
+  try {
+    response.body?.cancel();
+  } catch {
+    // Nothing to release.
+  }
+}
+
+/**
+ * Looks the request up in the release the pointer names.
+ * hit {resp, candidate} | redirect {response} | miss | error {cause}.
+ * Only a 404 is a miss.
+ */
+async function fetchShardMirror(request, url, sectionRoute, pointer) {
+  const target = resolveShardMirrorTarget(url.pathname, sectionRoute);
+  if (!target) return { kind: 'miss' };
+  for (const candidate of target.candidates) {
+    let resp;
+    try {
+      resp = await fetchShardMirrorWithRetry(shardMirrorObjectUrl(pointer, candidate.key), {
+        method: candidate.directory ? 'GET' : request.method,
+        headers: shardMirrorRequestHeaders(request, url, candidate),
+        cf: SHARD_MIRROR_OBJECT_CF,
+      });
+    } catch (error) {
+      return { kind: 'error', cause: error?.name === 'AbortError' ? 'timeout' : 'exception' };
+    }
+    if (resp.status === 404) {
+      discardBody(resp);
+      continue;
+    }
+    if (resp.status === 200 || resp.status === 206 || resp.status === 304) {
+      if (!candidate.directory) return { kind: 'hit', resp, candidate };
+      discardBody(resp);
+      return {
+        kind: 'redirect',
+        response: new Response(null, {
+          status: 301,
+          headers: {
+            Location: `${url.origin}${url.pathname}/${url.search}`,
+            'Cache-Control': SHARD_MIRROR_DOCUMENT_CACHE_CONTROL,
+            [SHARD_MIRROR_HEADER]: `${pointer.unit}@${pointer.release}`,
+          },
+        }),
+      };
+    }
+    discardBody(resp);
+    return { kind: 'error', cause: `status-${resp.status}` };
+  }
+  return { kind: 'miss' };
+}
+
+function shardMirrorMissResponse(request) {
+  // Not marked: bridgeOfflineSection never turns it into a 503.
+  return new Response(request.method === 'HEAD' ? null : 'Not found\n', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}
+
+// Never the offline header and never marked: a mirror failure must not be
+// mistaken for the planned outage by the smoke or the 5xx watchdog.
+async function shardMirrorUnavailable(request, url, cause, unit) {
+  const reason = `shard-mirror-${cause}`;
+  if (request.method === 'GET') {
+    const stale = await serveStaleOnError(url, reason, { unit });
+    if (stale) return stale;
+  } else {
+    logEdgeFailure(reason, url, { unit });
+  }
+  return new Response(request.method === 'HEAD' ? null : 'Section mirror unavailable', {
+    status: 503,
+    headers: { 'Retry-After': '30', 'Cache-Control': 'no-store' },
+  });
+}
+
+const SHARD_MIRROR_FORWARDED_HEADERS = ['ETag', 'Last-Modified', 'Accept-Ranges', 'Content-Range'];
+
+// A 200 served from R2 gets the same two catalog-declared identity recoveries
+// as a 200 from a live origin (the generic 200 block of serveShardFromOrigin,
+// and the HEAD check above it), in the same order and with the same arguments;
+// their probes are answered from R2. A 206 or 304 skips them, as the generic
+// code does for those statuses. The other differences from that block are
+// intended: Cache-Control is the mirror policy (not determineCachePolicy), the
+// headers are the allow list, Content-Type comes from the extension.
+async function finishShardMirrorHit(request, url, ctx, got, pointer, origin) {
+  const { resp, candidate } = got;
+  const marker = `${pointer.unit}@${pointer.release}`;
+  const isDocument = candidate.key.endsWith('.html');
+  const cacheControl = isDocument
+    ? SHARD_MIRROR_DOCUMENT_CACHE_CONTROL
+    : `public, max-age=${CACHE_MAX_AGE}, s-maxage=${CACHE_MAX_AGE}`;
+  const headers = new Headers();
+  for (const name of SHARD_MIRROR_FORWARDED_HEADERS) {
+    const value = resp.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  headers.set('Cache-Control', cacheControl);
+  headers.set(SHARD_MIRROR_HEADER, marker);
+  if (resp.status === 304) {
+    discardBody(resp);
+    return new Response(null, { status: 304, headers });
+  }
+  headers.set('Content-Type', shardMirrorContentType(candidate.key));
+  headers.set('X-Content-Type-Options', 'nosniff');
+  if (request.method === 'HEAD') {
+    if (resp.status === 200) {
+      const queryRedirect = await recoverOrphanQueryAlias(url, origin, true);
+      if (queryRedirect) return queryRedirect;
+      const employerRedirect = await recoverEmployerProfileAlias(url, origin);
+      if (employerRedirect) return employerRedirect;
+    }
+    const length = resp.headers.get('Content-Length');
+    if (length) headers.set('Content-Length', length);
+    discardBody(resp);
+    return new Response(null, { status: resp.status, headers });
+  }
+  let body;
+  try {
+    body = await resp.arrayBuffer();
+  } catch {
+    return shardMirrorUnavailable(request, url, 'body', pointer.unit);
+  }
+  if (resp.status === 200) {
+    const queryRedirect = await recoverOrphanQueryAlias(url, origin, true);
+    if (queryRedirect) return queryRedirect;
+    const employerRedirect = await recoverEmployerProfileAlias(url, origin);
+    if (employerRedirect) return employerRedirect;
+    storeLastGoodCopy(request, url, ctx, body, headers);
+  }
+  return new Response(body, { status: resp.status, headers });
+}
+
+// Same question as the origin probe, answered from R2. Returns 'live',
+// 'missing', 'unavailable', or null when the unit is off and the origin-fetch
+// cutoff is not active (the caller then asks the origin, as before).
+async function shardMirrorTargetAvailability(pathname, origin, probe, scope) {
+  const ref = SHARD_MIRROR_ORIGIN_UNITS.get(String(origin || '').toLowerCase());
+  if (!ref) return isOfflineSectionOriginCutoffActive() ? 'missing' : null;
+  const state = await shardMirrorState(ref.unit, scope);
+  if (state.kind === 'off') return isOfflineSectionOriginCutoffActive() ? 'missing' : null;
+  if (state.kind === 'error') {
+    if (probe) Object.assign(probe, { cause: 'mirror-pointer' });
+    return 'unavailable';
+  }
+  const target = resolveShardMirrorTarget(pathname, ref.route);
+  if (!target) return 'missing';
+  for (const candidate of target.candidates) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CANTON_ROOT_GUARD_TIMEOUT_MS);
+    try {
+      const resp = await fetch(shardMirrorObjectUrl(state.pointer, candidate.key), {
+        signal: controller.signal,
+        redirect: 'manual',
+        headers: { 'Accept-Encoding': 'identity' },
+        cf: SHARD_MIRROR_OBJECT_CF,
+      });
+      discardBody(resp);
+      if (resp.status === 200) return 'live';
+      if (resp.status === 404) continue;
+      if (probe) Object.assign(probe, { cause: 'http-status', upstreamStatus: resp.status });
+      return 'unavailable';
+    } catch (error) {
+      if (probe) Object.assign(probe, verificationFailure(error, controller.signal));
+      return 'unavailable';
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return 'missing';
+}
+
+// The slug registry of the two national article sections moves to the CDN only
+// while the mirror serves the unit the request belongs to.
+async function shardMirrorServesArticles(url) {
+  if (!isShardMirrorEnabled()) return false;
+  const route = matchSection(url.pathname);
+  if (!route || !SHARD_MIRROR_ARTICLE_SECTIONS.has(route.section)) return false;
+  const unit = shardMirrorUnitForRoute(route, url.pathname);
+  return unit !== null && (await shardMirrorState(unit, url)).kind === 'live';
+}
+
+/**
+ * Public view of every unit's pointer for scripts that run in CI (the 5xx
+ * watchdog): 'live', 'off' (also an absent pointer) or 'unreadable'. One small
+ * GET per unit; the marker is not checked here.
+ */
+export async function readShardMirrorPublicPointers(fetchImpl = fetch) {
+  const states = new Map();
+  await Promise.all(shardMirrorUnits().map(async (unit) => {
+    try {
+      const response = await fetchImpl(shardMirrorPointerUrl(unit), {
+        signal: AbortSignal.timeout(SHARD_MIRROR_POINTER_TIMEOUT_MS * 2),
+        redirect: 'manual',
+      });
+      if (response.status === 404) {
+        states.set(unit, 'off');
+        return;
+      }
+      const text = response.status === 200 ? await readShardMirrorText(response, SHARD_MIRROR_POINTER_MAX_BYTES) : null;
+      const pointer = text === null ? null : parseShardMirrorPointer(text, unit);
+      states.set(unit, pointer ? pointer.kind : 'unreadable');
+    } catch {
+      states.set(unit, 'unreadable');
+    }
+  }));
+  return states;
+}
+
+const OFFLINE_SECTION_COPY = {
+  it: {
+    title: 'Sezione temporaneamente non disponibile',
+    message: 'Questa sezione è temporaneamente non disponibile e tornerà presto.',
+    home: 'Torna alla home',
+    otherSections: 'Esplora altre sezioni',
+  },
+  en: {
+    title: 'Section temporarily unavailable',
+    message: 'This section is temporarily unavailable and will be back soon.',
+    home: 'Back to the home page',
+    otherSections: 'Explore other sections',
+  },
+  de: {
+    title: 'Bereich vorübergehend nicht verfügbar',
+    message: 'Dieser Bereich ist vorübergehend nicht verfügbar und bald wieder da.',
+    home: 'Zur Startseite',
+    otherSections: 'Andere Bereiche entdecken',
+  },
+  fr: {
+    title: 'Section temporairement indisponible',
+    message: 'Cette section est temporairement indisponible et sera bientôt de retour.',
+    home: "Retour à l'accueil",
+    otherSections: "Découvrir d'autres sections",
+  },
+};
+
+const OFFLINE_SECTION_LABELS = {
+  it: { ticino: 'Ticino', svizzera: 'Svizzera', zurigo: 'Zurigo', argovia: 'Argovia' },
+  en: { ticino: 'Ticino', svizzera: 'Switzerland', zurigo: 'Zurich', argovia: 'Aargau' },
+  de: { ticino: 'Tessin', svizzera: 'Schweiz', zurigo: 'Zürich', argovia: 'Aargau' },
+  fr: { ticino: 'Tessin', svizzera: 'Suisse', zurigo: 'Zurich', argovia: 'Argovie' },
+};
+
+function capitalizeWords(text) {
+  return text.replace(/(^|\s)(\p{L})/gu, (_, space, letter) => space + letter.toLocaleUpperCase());
+}
+
+const OFFLINE_SECTION_STYLE = 'body{margin:0;padding:24px 16px;font:16px/1.5 system-ui,-apple-system,sans-serif;'
+  + 'color:#1a1a1a;background:#fff}main{max-width:36rem;margin:0 auto}h1{font-size:1.5rem;line-height:1.25}'
+  + 'h2{font-size:1.125rem;margin-top:2rem}ul{padding-left:1.25rem}li{margin:.5rem 0}a{color:#0b5cad}';
+
+function offlineSectionLinks(locale) {
+  const seen = new Set();
+  return [...SECTION_ROUTES, ...CORPUS_SECTION_ROUTES]
+    .filter((route) => route.locale === locale && !isOfflineSectionPath(route.prefix))
+    .map((route) => ({
+      href: `${route.prefix}/`,
+      label: OFFLINE_SECTION_LABELS[locale]?.[route.section.replace(/^canton-/, '')]
+        || capitalizeWords(route.section.replace(/^canton-/, '').replace(/-/g, ' ')),
+    }))
+    .filter(({ href }) => {
+      if (seen.has(href)) return false;
+      seen.add(href);
+      return true;
+    })
+    .slice(0, 4);
+}
+
+function renderOfflineSectionPage(locale) {
+  const copy = OFFLINE_SECTION_COPY[locale] || OFFLINE_SECTION_COPY.it;
+  const links = offlineSectionLinks(locale)
+    .map(({ href, label }) => `<li><a href="${escapeHtmlText(href)}">${escapeHtmlText(label)}</a></li>`)
+    .join('');
+  const home = NOT_FOUND_COPY[locale]?.links.home || '/';
+  return '<!doctype html>'
+    + `<html lang="${escapeHtmlText(locale)}"><head><meta charset="utf-8">`
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + `<title>${escapeHtmlText(copy.title)}</title><style>${OFFLINE_SECTION_STYLE}</style></head><body><main>`
+    + `<h1>${escapeHtmlText(copy.title)}</h1>`
+    + `<p>${escapeHtmlText(copy.message)}</p>`
+    + `<p><a href="${escapeHtmlText(home)}">${escapeHtmlText(copy.home)}</a></p>`
+    + `<h2>${escapeHtmlText(copy.otherSections)}</h2><ul>${links}</ul>`
+    + '</main></body></html>';
+}
+
+const OFFLINE_ORIGIN_HEAD_PROBE_TIMEOUT_MS = 2000;
+
+/**
+ * Whether this origin 404 is GitHub's «Site not found» page. A GET reads the
+ * body it already holds (no extra subrequest); it is buffered and rebuilt for
+ * the recovery chain. A HEAD has no body, so it costs one GET of the same URL
+ * under the same one-minute negative cache. Anything unreadable is not proof.
+ */
+async function inspectBridgedOrigin404(request, resp, upstream, cfOpts) {
+  if (request.method === 'GET') {
+    try {
+      const bytes = await resp.arrayBuffer();
+      return {
+        resp: new Response(bytes, resp),
+        githubOriginAbsent: isGithubPagesSiteNotFound(new TextDecoder().decode(bytes)),
+      };
+    } catch {
+      return { resp: new Response(null, resp), githubOriginAbsent: false };
+    }
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), OFFLINE_ORIGIN_HEAD_PROBE_TIMEOUT_MS);
+  try {
+    const probe = await fetch(upstream.toString(), { signal: controller.signal, cf: cfOpts });
+    return { resp, githubOriginAbsent: probe.status === 404 && isGithubPagesSiteNotFound(await probe.text()) };
+  } catch {
+    return { resp, githubOriginAbsent: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // Cache-Control stamping, apex-keyed fail-open warmup on 200s, and the job-orphan
 // 301 recoveries on 404s. `recoveryLocale` (it|en|de|fr) selects which
 // within-locale recovery map/board to use — for an IT section subtree it is
 // 'it', so only the canton-drift map recovery (which has IT entries) can fire and
 // the en/de/fr-only company/cluster/board recoveries safely no-op.
 async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRoute = null, fannedSections = STATIC_SECTION_TREE_FANOUT) {
+  const evidence = { githubOriginAbsent: false };
+  const response = await serveShardFromOrigin(
+    request, url, origin, recoveryLocale, ctx, sectionRoute, fannedSections, evidence,
+  );
+  return evidence.githubOriginAbsent && response.status === 404 ? markGithubOriginAbsent(response) : response;
+}
+
+async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, sectionRoute, fannedSections, evidence) {
   // Verification requests deliberately render the published edge record even
   // while the section is inactive and its static file still exists. This lets
   // rollout checks validate the exact Worker HTML before static suppression.
@@ -3955,29 +4928,86 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
   upstream.hostname = origin; // rewrite Host only; path + query preserved
   const articleSection = sectionRoute?.section === 'articolifrontaliere'
     || sectionRoute?.section === 'articolisvizzera';
-  const originCacheOptions = articleSection ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
+  // A bridged section keeps origin 404s for one minute only, so a recovered
+  // origin is not hidden behind a two-hour negative entry.
+  const bridged = isOfflineSectionBridgeActive() && isOfflineSectionPath(url.pathname);
+  const shortNegativeTtl = articleSection || bridged;
+  const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
+  const offlineOriginCutoff = isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin);
+
+  const pagesPreferred = articleSection && !offlineOriginCutoff
+    && isShardMirrorEnabled() && (request.method === 'GET' || request.method === 'HEAD');
+  const projectPagesPreferred = pagesPreferred && restoredPagesSections.has(sectionRoute.section);
+  const pagesPrefix = projectPagesPreferred ? `/frontaliere-${sectionRoute.section}-${sectionRoute.locale}` : '';
+  const originRequest = projectPagesPreferred
+    ? new Request(request.url, { method: request.method, redirect: 'manual' })
+    : request;
+  if (projectPagesPreferred) {
+    upstream.hostname = EDITORIAL_PROJECT_PAGES_HOST;
+    upstream.search = '';
+  }
+
+  async function readOrigin() {
+    let response;
+    for (const pathname of storagePaths) {
+      upstream.pathname = pagesPrefix + pathname;
+      response = await fetchOriginWithRetry(upstream, originRequest, originCacheOptions);
+      if (response.status !== 404) break;
+    }
+    return response;
+  }
 
   let resp;
-  try {
-    for (let index = 0; index < storagePaths.length; index += 1) {
-      upstream.pathname = storagePaths[index];
-      resp = await fetchOriginWithRetry(upstream, request, {
-        ...originCacheOptions,
+  if (pagesPreferred) {
+    try { resp = await readOrigin(); } catch { /* The R2 pointer can recover an origin failure. */ }
+  }
+
+  // Keep the editorial mirror available after switching Pages back on. A
+  // healthy Pages response needs no R2 pointer lookup.
+  let mirror = null;
+  if (isShardMirrorEnabled() && (!resp || resp.status >= 400)) {
+    const mirrorUnit = shardMirrorUnitForRoute(sectionRoute, url.pathname, projectPagesPreferred);
+    if (mirrorUnit) {
+      const mirrorState = await shardMirrorState(mirrorUnit, url);
+      if (mirrorState.kind === 'error') return shardMirrorUnavailable(request, url, 'pointer', mirrorUnit);
+      if (mirrorState.kind === 'live') mirror = mirrorState.pointer;
+    }
+  }
+  const localizedNotFound = isShardMirrorEnabled() && (mirror !== null || offlineOriginCutoff);
+
+  if (mirror) {
+    void resp?.body?.cancel().catch(() => {});
+    // Only GET and HEAD are served; any other method of a live unit gets the
+    // plain 404, never an origin request.
+    const got = request.method === 'GET' || request.method === 'HEAD'
+      ? await fetchShardMirror(request, url, sectionRoute, mirror)
+      : { kind: 'miss' };
+    if (got.kind === 'error') return shardMirrorUnavailable(request, url, got.cause, mirror.unit);
+    if (got.kind === 'redirect') return got.response;
+    // A hit never reaches the generic 200 block below: its body retry would
+    // fetch the origin host.
+    if (got.kind === 'hit') return finishShardMirrorHit(request, url, ctx, got, mirror, origin);
+    resp = shardMirrorMissResponse(request);
+  } else if (offlineOriginCutoff) {
+    resp = syntheticGithubOriginAbsentResponse(request);
+    evidence.githubOriginAbsent = isGithubOriginAbsent(resp);
+  } else if (!resp) {
+    if (!pagesPreferred) {
+      try { resp = await readOrigin(); } catch { /* Handled below. */ }
+    }
+    if (!resp) {
+      // Every attempt timed out / threw — no origin response. Prefer a last-good
+      // stale copy (stale-if-error) over an error page.
+      if (request.method === 'GET') {
+        const stale = await serveStaleOnError(url, 'origin-timeout');
+        if (stale) return stale;
+      }
+      if (request.method !== 'GET') logEdgeFailure('origin-timeout', url);
+      return new Response('Shard origin unavailable', {
+        status: 503,
+        headers: { 'Retry-After': '30' },
       });
-      if (resp.status !== 404 || index === storagePaths.length - 1) break;
     }
-  } catch {
-    // Every attempt timed out / threw — no origin response. Prefer a last-good
-    // stale copy (stale-if-error) over an error page.
-    if (request.method === 'GET') {
-      const stale = await serveStaleOnError(url, 'origin-timeout');
-      if (stale) return stale;
-    }
-    if (request.method !== 'GET') logEdgeFailure('origin-timeout', url);
-    return new Response('Shard origin unavailable', {
-      status: 503,
-      headers: { 'Retry-After': '30' },
-    });
   }
 
   // Stale-if-error: origin answered but with a 5xx after retries. Serve the
@@ -3987,6 +5017,13 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
     if (stale) return stale;
   } else if (resp.status >= 500) {
     logUpstreamFailure(`origin-${resp.status}`, url, resp);
+  }
+
+  if (!offlineOriginCutoff && !mirror && bridged && resp.status === 404
+    && (request.method === 'GET' || request.method === 'HEAD')) {
+    const inspected = await inspectBridgedOrigin404(originRequest, resp, upstream, originCacheOptions);
+    resp = inspected.resp;
+    evidence.githubOriginAbsent = inspected.githubOriginAbsent;
   }
 
   // Only consult the compact edge archive after the shard confirms the page is
@@ -4011,7 +5048,7 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
       } else {
         logEdgeFailure('expired-job-edge', url);
       }
-      const page = renderNotFoundPage(url.pathname, recoveryLocale, sectionRoute);
+      const page = renderNotFoundPage(url.pathname, recoveryLocale, sectionRoute, { force: localizedNotFound });
       return new Response(request.method === 'HEAD' ? null : page, {
         status: resp.status,
         headers: {
@@ -4042,7 +5079,7 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
       ({ resp, body } = await readShardBodyWithRetry(
         resp,
         upstream,
-        request,
+        originRequest,
         { ...originCacheOptions },
       ));
     } catch {
@@ -4106,7 +5143,7 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
   // Article identity and destination verification use GET subrequests for
   // both methods, so a HEAD must advertise the same permanent redirect.
   if ((request.method === 'GET' || request.method === 'HEAD') && (resp.status === 404 || resp.status === 410)) {
-    const articleRedirect = await recoverArticleAlias(url, origin);
+    const articleRedirect = await recoverArticleAlias(url, origin, null, projectPagesPreferred && mirror !== null);
     if (articleRedirect) return articleRedirect;
   }
 
@@ -4189,13 +5226,14 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
     // Content-Length/ETag describe the Italian 404.html, not this document.
     const negativeCacheControl = jobCanonMarkerUnavailable ? 'no-store'
       : articleSection ? CORPUS_NOT_FOUND_CACHE_CONTROL : NOT_FOUND_CACHE_CONTROL;
-    const page = renderNotFoundPage(url.pathname, recoveryLocale, sectionRoute);
+    const page = renderNotFoundPage(url.pathname, recoveryLocale, sectionRoute, { force: localizedNotFound });
     if (page !== null) {
       const headers = new Headers({
         'Content-Type': 'text/html; charset=utf-8',
         'Content-Language': recoveryLocale,
         'Cache-Control': negativeCacheControl,
       });
+      if (mirror) headers.set(SHARD_MIRROR_HEADER, `${mirror.unit}@${mirror.release}`);
       if (negativeAliasCacheCandidate && jobAliasCacheKey) {
         headers.set(JOB_ALIAS_CACHE_DIAGNOSTIC_HEADER, 'miss');
       }
@@ -4207,6 +5245,7 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
     }
     const headers = new Headers(resp.headers);
     headers.set('Cache-Control', negativeCacheControl);
+    if (mirror) headers.set(SHARD_MIRROR_HEADER, `${mirror.unit}@${mirror.release}`);
     if (jobCanonMarkerUnavailable) {
       headers.delete('Location');
       headers.delete('Retry-After');
@@ -4261,11 +5300,107 @@ export function stripStaleAssetIntegrity(request, response) {
     if (response.status === 206 || response.headers.has('Content-Range')) return response;
     const contentType = response.headers.get('Content-Type') || '';
     if (!/^text\/html\b/i.test(contentType)) return response;
-    return new Rewriter()
-      .on('script[integrity], link[integrity]', staleAssetIntegrityHandler)
-      .transform(response);
+    const rewriter = new Rewriter().on('script[integrity], link[integrity]', staleAssetIntegrityHandler);
+    if (!shouldInjectArticlesApiBase(request, response)) return rewriter.transform(response);
+    // Same single pass: one more selector on the same rewriter.
+    const rewritten = rewriter.on('head', createArticlesApiBaseHeadHandler()).transform(response);
+    // Only the article sections (whose pages the SPA empties without the
+    // script) lose their validators; every other page keeps them as today.
+    if (!isArticleSectionPath(new URL(request.url).pathname)) return rewritten;
+    const headers = new Headers(rewritten.headers);
+    headers.delete('ETag');
+    headers.delete('Last-Modified');
+    return new Response(rewritten.body, {
+      status: rewritten.status,
+      statusText: rewritten.statusText,
+      headers,
+    });
   } catch {
     return response;
+  }
+}
+
+// ── Corpus API base for the browser (recovery, 2026-11-29) ──────────────────
+// The client reads `window.__ARTICLES_API_BASE__` (services/articlesApiBase.ts)
+// before falling back to a host that is not reachable from the browser, and
+// article pages are emptied when that fetch fails. With the switch on, the
+// Worker puts a one-line inline script as the FIRST child of <head> of the
+// apex HTML it already rewrites; the script only sets the global when nothing
+// defined it before, so a second injection is harmless. With
+// the switch off (setArticlesApiBaseInjectionForTests(false)) nothing here
+// runs and the pipeline is byte-identical to the one above. The configured
+// origin is deployed by the corpus publish-api workflow.
+export const ARTICLES_API_BASE_INJECTION_ENABLED = true;
+export const ARTICLES_API_BASE_INJECTED_URL = 'https://consolatoliechtenstein-art.github.io/frontaliere-articles';
+const ARTICLES_API_BASE_APEX_HOST = 'frontaliereticino.ch';
+
+let articlesApiBaseInjectionForTests = ARTICLES_API_BASE_INJECTION_ENABLED;
+
+export function isArticlesApiBaseInjectionActive() {
+  return articlesApiBaseInjectionForTests;
+}
+
+/** Test seam: switch the injection; no argument restores the production value. */
+export function setArticlesApiBaseInjectionForTests(enabled = ARTICLES_API_BASE_INJECTION_ENABLED) {
+  articlesApiBaseInjectionForTests = Boolean(enabled);
+}
+
+export function articlesApiBaseScriptTag(base = ARTICLES_API_BASE_INJECTED_URL) {
+  return `<script>window.__ARTICLES_API_BASE__=window.__ARTICLES_API_BASE__||${JSON.stringify(base)}</script>`;
+}
+
+/**
+ * One handler per response: the rewriter matches every `head` start tag (it
+ * builds no tree, so a `<head>` inside <svg>/<template> would match too), and
+ * only the first one may receive the script.
+ */
+export function createArticlesApiBaseHeadHandler() {
+  let injected = false;
+  return {
+    element(element) {
+      if (injected) return;
+      injected = true;
+      element.prepend(articlesApiBaseScriptTag(), { html: true });
+    },
+  };
+}
+
+/** Only a complete apex GET 200 HTML document: never 206/3xx/4xx/5xx or HEAD. */
+export function shouldInjectArticlesApiBase(request, response) {
+  if (!isArticlesApiBaseInjectionActive()) return false;
+  if (request.method !== 'GET' || response.status !== 200) return false;
+  try {
+    return new URL(request.url).hostname === ARTICLES_API_BASE_APEX_HOST;
+  } catch {
+    return false;
+  }
+}
+
+/** Article sections: corpus cantons (R2) plus articolifrontaliere / articolisvizzera, root, hubs and articles, 4 locales. */
+export function isArticleSectionPath(pathname) {
+  if (matchCorpusSection(pathname)) return true;
+  const route = matchSection(pathname);
+  return !!route && (route.section === 'articolifrontaliere' || route.section === 'articolisvizzera');
+}
+
+/**
+ * With the injection on, an article-section document is always answered in
+ * full (no 304 into a copy without the script). Every other page keeps its
+ * conditional headers exactly as before.
+ */
+export function withoutConditionalHeaders(request) {
+  try {
+    if (!isArticlesApiBaseInjectionActive() || request.method !== 'GET') return request;
+    const url = new URL(request.url);
+    if (url.hostname !== ARTICLES_API_BASE_APEX_HOST || !isDocumentPath(url.pathname)) return request;
+    if (!isArticleSectionPath(url.pathname)) return request;
+    if (!request.headers.has('If-None-Match') && !request.headers.has('If-Modified-Since')) return request;
+    const headers = new Headers(request.headers);
+    headers.delete('If-None-Match');
+    headers.delete('If-Modified-Since');
+    return new Request(request, { headers });
+  } catch {
+    return request;
   }
 }
 
@@ -4574,8 +5709,54 @@ export const router = {
   },
 };
 
+// ── Offline section bridge (data and contract above) ────────────────────────
+/**
+ * Runs LAST, on the answer the whole router settled on: only a final 404 that
+ * carries the provenance mark changes, so 200s, redirects, 410s, the
+ * search-cluster fallback and every 404 from another source stay as they are.
+ * No subrequest here.
+ */
+export function bridgeOfflineSection(request, url, response) {
+  if (!isOfflineSectionOriginCutoffActive()) {
+    // Cutoff off: the answer of the previous bridge, unchanged.
+    if (response.status !== 404 || !isGithubOriginAbsent(response)) return response;
+    return edgeFailureResponse(
+      url,
+      'origin-offline-section',
+      request.method === 'HEAD' ? null : 'Temporarily unavailable',
+      {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Retry-After': String(OFFLINE_SECTION_RETRY_AFTER_SECONDS),
+        [OFFLINE_SECTION_HEADER]: '1',
+      },
+      { status: 503 },
+    );
+  }
+  if (!isOfflineSectionBridgeActive()
+    || !isOfflineSectionPath(url.pathname)
+    || (request.method !== 'GET' && request.method !== 'HEAD')
+    || response.status !== 404
+    || !isGithubOriginAbsent(response)) return response;
+  const locale = matchSection(url.pathname)?.locale || 'it';
+  return edgeFailureResponse(
+    url,
+    'origin-offline-section',
+    request.method === 'HEAD' ? null : renderOfflineSectionPage(locale),
+    {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Language': locale,
+      'Cache-Control': 'no-store',
+      'Retry-After': String(OFFLINE_SECTION_RETRY_AFTER_SECONDS),
+      [OFFLINE_SECTION_HEADER]: '1',
+    },
+    { status: 503 },
+  );
+}
+
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(inbound, env, ctx) {
+    const request = withoutConditionalHeaders(inbound);
     const url = new URL(request.url);
     try {
       const response = await upgradeLegacyStub(
@@ -4586,7 +5767,7 @@ export default {
       const served = await serveUnknownSearchCluster(request, response, (boardRequest) =>
         router.fetch(boardRequest, env, ctx),
       );
-      return stripStaleAssetIntegrity(request, served);
+      return stripStaleAssetIntegrity(request, bridgeOfflineSection(request, url, served));
     } catch (error) {
       if (request.method === 'GET' && url.pathname === PUBLIC_CONFIG_PATH) {
         logEdgeFailure('public-config', url, { stage: 'router', errorMessage: sanitizeErrorMessage(error) });

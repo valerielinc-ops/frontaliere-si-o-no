@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-2677",
-  "assembledAt": "2026-11-28T09:19:58.807Z",
-  "runId": "46129483321",
+  "assembledAt": "2026-12-04T09:31:48.786Z",
+  "runId": "47304669821",
   "jobs": [
     {
       "id": "recruitingapp-2677-6c562fdc855c",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2013/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:19:21.278Z",
+      "crawledAt": "2026-12-04T09:31:22.897Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -83,17 +83,17 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:19:21.278Z",
+      "validThrough": "2027-02-04T09:31:22.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "recruitingapp-2677-9091ecfa79c7",
-      "slug": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch",
+      "slug": "responsabile-regionale-della-clientela-aziendale-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen",
       "slugByLocale": {
-        "de": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch",
-        "it": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch",
-        "en": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch",
-        "fr": "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        "de": "regionenleiter-in-firmenkunden-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen",
+        "it": "responsabile-regionale-della-clientela-aziendale-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen",
+        "en": "regional-manager-corporate-clients-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen",
+        "fr": "responsable-regional-e-clientele-entreprises-lachen-uznach-e-recruiting-llb-gruppe-stellen-lachen"
       },
       "company": "E-Recruiting LLB-Gruppe Stellen",
       "companyKey": "recruitingapp-2677",
@@ -117,7 +117,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2022/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:19:20.975Z",
+      "crawledAt": "2026-12-04T09:31:22.593Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -135,6 +135,23 @@
       "applyUrl": "https://recruitingapp-2677.umantis.com/Vacancies/2022/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        ],
+        "en": [
+          "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        ],
+        "de": [
+          "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        ],
+        "fr": [
+          "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+        ]
+      },
+      "previousSlugs": [
+        "regionenleiter-in-firmenkunden-lachen-uznach-recruitingapp-2677-ch"
+      ],
       "firstSeenAt": "2026-11-25T21:21:35.129Z",
       "salaryMin": 96000,
       "salaryMax": 146000,
@@ -152,17 +169,17 @@
       "postalCode": "8853",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:19:20.975Z",
+      "validThrough": "2027-02-24T09:31:22.593Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "recruitingapp-2677-b1e84cb2af91",
-      "slug": "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
+      "slug": "valutatore-trice-immobiliare-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
       "slugByLocale": {
         "de": "immobilienbewerter-in-recruitingapp-2677-ch",
-        "it": "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
-        "en": "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
-        "fr": "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
+        "it": "valutatore-trice-immobiliare-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
+        "en": "real-estate-valuer-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
+        "fr": "evaluateur-trice-immobilier-ere-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
       },
       "company": "E-Recruiting LLB-Gruppe Stellen",
       "companyKey": "recruitingapp-2677",
@@ -186,7 +203,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:19:20.672Z",
+      "crawledAt": "2026-12-04T09:31:22.291Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -205,11 +222,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "immobilienbewerter-in-recruitingapp-2677-ch"
+        "immobilienbewerter-in-recruitingapp-2677-ch",
+        "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "immobilienbewerter-in-recruitingapp-2677-ch"
+          "immobilienbewerter-in-recruitingapp-2677-ch",
+          "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
+        ],
+        "en": [
+          "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
+        ],
+        "fr": [
+          "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
         ]
       },
       "firstSeenAt": "2026-11-25T21:21:34.826Z",
@@ -229,7 +254,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:19:20.672Z",
+      "validThrough": "2027-02-24T09:31:22.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -263,7 +288,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:19:20.368Z",
+      "crawledAt": "2026-12-04T09:31:21.988Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -298,7 +323,93 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T09:19:20.368Z",
+      "validThrough": "2027-02-25T09:31:21.988Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "recruitingapp-2677-53ea76f7de87",
+      "slug": "assistente-alla-consulenza-clienti-private-banking-e-recruiting-llb-gruppe-stellen-winterthur",
+      "slugByLocale": {
+        "de": "assistent-in-kundenberatung-private-banking-e-recruiting-llb-gruppe-stellen-winterthur",
+        "it": "assistente-alla-consulenza-clienti-private-banking-e-recruiting-llb-gruppe-stellen-winterthur",
+        "en": "private-banking-customer-advisor-assistant-e-recruiting-llb-gruppe-stellen-winterthur",
+        "fr": "assistant-e-au-conseil-a-la-clientele-private-banking-e-recruiting-llb-gruppe-stellen-winterthur"
+      },
+      "company": "E-Recruiting LLB-Gruppe Stellen",
+      "companyKey": "recruitingapp-2677",
+      "companyDomain": "recruitingapp-2677.umantis.com",
+      "title": "Assistent:in Kundenberatung Private Banking",
+      "titleByLocale": {
+        "it": "Assistente alla consulenza clienti Private Banking",
+        "en": "Private Banking Customer Advisor Assistant",
+        "de": "Assistent:in Kundenberatung Private Banking",
+        "fr": "Assistant·e au conseil à la clientèle Private Banking"
+      },
+      "description": "Assistent:in Kundenberatung Private Banking\n80 - 100% ◆ Winterthur ◆ w / m / d\nIhre Rolle:\n• Sie unterstützen unsere Berater:innen bei der Bearbeitung von Kundenanliegen in Anlage-, Finanzierungs-, Vorsorge- und Zahlungsgeschäften\n• Sie arbeiten bei der Koordination, Vor- und Nachbearbeitung sowie Begleitung von Kundenterminen aktiv mit\n• Selbstständige Erstellung von Anlage- und Hypothekarvorschlägen sowie Analyse von Kundenportfolios\n• Sie sind zentrale Anlaufstelle für unsere Kundinnen und Kunden, erkennen rasch deren Bedürfnisse und bieten einen exzellenten Service\n• Bearbeitung von Produktefälligkeiten und Mitarbeit bei Vertriebsaktionen\n• Unterstützung bei der Organisation von Kundenanlässen\nIhre Ausbildung und Erfahrung:\n• Abgeschlossene Banklehre oder vergleichbare Ausbildung im Banking\n• Erste Erfahrung im Front- oder Backofficebereich im Finanzumfeld mit anspruchsvollen Kundenanliegen\n• Idealerweise vertieftes Wissen in den Bereichen Anlagen und Finanzierung\n• Gepflegte Ausdrucksweise, sehr gute Deutschkenntnisse\n• Ausgezeichnete MS Office-Skills\n• Avaloq-Kenntnisse von Vorteil\nIhre Arbeitsweise:\n• Sie sind aufgeschlossen und hilfsbereit, handeln integer und denken vernetzt\n• Die prioritäre und professionelle Bearbeitung von Kundenanliegen ist für Sie selbstverständlich\n• Sie kommunizieren offen und pflegen einen respektvollen Umgang\n• Sie fühlen sich in einem dynamischen, lebhaften Umfeld wohl und sind offen für Veränderungen\n• Als hilfsbereite:r und partnerschaftliche:r Teamplayer:in packen Sie proaktiv und selbstständig an\nIhr Team:\nDie gegenseitige Unterstützung zur Erbringung eines hochstehenden Services für unsere Kundinnen und Kunden hat Vorrang. Das kollegiale und dynamische Team bietet Ihnen Freiraum in der Bearbeitung Ihres breiten Aufgabengebietes.\nIhre Perspektive bei uns:\nSie erhalten spannende Einblicke ins Private Banking und können Ihr Fachwissen gezielt einbringen sowie weiterentwickeln. Es erwartet Sie eine vielseitige Assistenzfunktion in einem innovativen und wertschätzenden Umfeld mit modernen Arbeitsplätzen im Zentrum von Winterthur.\nSie sind dabei?\nNachfolgend finden Sie mehr zu uns als Arbeitgeberin und Beatrice Knopf (055 285 71 58) aus dem HR Team beantwortet gerne Ihre Fragen.\nJetzt online bewerben\nDie LLB (Schweiz) als Arbeitgeberin\nUnsere Benefits\nIhre Ansprechpartner",
+      "descriptionByLocale": {
+        "it": "Assistente: nella consulenza clienti Private Banking\n80 - 100% ◆ Winterthur ◆ m/f/d\nIl loro ruolo:\n• Lei sostiene i nostri consulenti: nel trattamento delle preoccupazioni dei clienti nelle operazioni di investimento, finanziamento, pensione e pagamento\n• Sei attivamente coinvolto nel coordinamento, pre- e post-elaborazione e supporto degli appuntamenti dei clienti\n• Preparazione indipendente di investimenti e proposte ipoteche e analisi dei portafogli dei clienti\n• Sono il punto centrale di contatto per i nostri clienti, riconoscono rapidamente le loro esigenze e offrono un servizio eccellente.\n• Elaborazione delle passività del prodotto e cooperazione nelle campagne di vendita\n• Supporto per l'organizzazione degli eventi dei clienti\nLa tua istruzione e esperienza:\n• Studi bancari completi o formazione bancaria comparabile\n• Prima esperienza nella zona anteriore o posteriore dell'ufficio nell'ambiente finanziario con esigenti preoccupazioni del cliente\n• Idealmente, conoscenza approfondita degli investimenti e del finanziamento\n• Espressione mantenuta, buona conoscenza del tedesco\n• Capacità di MS Office eccellenti\n• La conoscenza di Avaloq è utile\nIl loro modo di lavorare:\n• Sono di mentalità aperta e utile, agire con integrità e pensare in modo in rete.\n• La priorità e l'elaborazione professionale delle preoccupazioni dei clienti è una questione naturalmente per voi\n• Comunicano apertamente e mantengono un approccio rispettoso\n• Si sentono a proprio agio in un ambiente dinamico e vivace e sono aperti al cambiamento\n• Come un giocatore di squadra disponibile e cooperativo: in si affronta in modo proattivo e indipendente\nLa tua squadra:\nIl supporto reciproco per fornire un servizio di alta qualità ai nostri clienti è una priorità. Il team collegiale e dinamico vi offre la libertà di lavorare sulla vostra vasta gamma di compiti.\nLa tua prospettiva con noi:\nSi otterrà interessanti intuizioni nel private banking e può utilizzare la vostra esperienza in modo mirato e sviluppare ulteriormente. Vi offre una versatile funzione di assistenza in un ambiente innovativo e apprezzativo con posti di lavoro moderni nel centro di Winterthur.\nCi sei?\nQui di seguito troverete di più su di noi come datore di lavoro e Beatrice Knopf (055 285 71 58) dal team HR felice di rispondere alle vostre domande.\nApplicare online ora\nLLB (Svizzera) come datore di lavoro\nI nostri vantaggi\nI tuoi contatti",
+        "en": "Assistant:in Customer Consulting Private Banking\n80 - 100% ◆ Winterthur ◆ m/f/d\nTheir role:\n• You support our consultants: in the processing of customer concerns in investment, financing, pension and payment transactions\n• You are actively involved in the coordination, pre- and post-processing and support of customer appointments\n• Independent preparation of investment and mortgage proposals and analysis of customer portfolios\n• They are the central point of contact for our customers, quickly recognize their needs and offer an excellent service.\n• Processing of product liabilities and cooperation in sales campaigns\n• Support for the organisation of customer events\nYour education and experience:\n• Completed banking studies or comparable banking training\n• First experience in the front or back office area in the financial environment with demanding customer concerns\n• Ideally, in-depth knowledge of investments and financing\n• Maintained expression, very good knowledge of German\n• Excellent MS Office skills\n• Avaloq knowledge is beneficial\nTheir way of working:\n• They are open-minded and helpful, act with integrity and think in a networked way.\n• The priority and professional processing of customer concerns is a matter of course for you\n• They communicate openly and maintain a respectful approach\n• They feel comfortable in a dynamic, lively environment and are open to change\n• As a helpful and cooperative team player:in you tackle proactively and independently\nYour team:\nMutual support to provide a high-quality service to our customers is a priority. The collegial and dynamic team offers you freedom to work on your wide range of tasks.\nYour perspective with us:\nYou will get exciting insights into private banking and can use your expertise in a targeted manner and further develop it. It offers you a versatile assistance function in an innovative and appreciative environment with modern workplaces in the center of Winterthur.\nAre you in?\nBelow you will find more about us as an employer and Beatrice Knopf (055 285 71 58) from the HR team happy to answer your questions.\nApply online now\nThe LLB (Switzerland) as an employer\nOur Benefits\nYour contacts",
+        "de": "Assistent:in Kundenberatung Private Banking\n80 - 100% ◆ Winterthur ◆ w / m / d\nIhre Rolle:\n• Sie unterstützen unsere Berater:innen bei der Bearbeitung von Kundenanliegen in Anlage-, Finanzierungs-, Vorsorge- und Zahlungsgeschäften\n• Sie arbeiten bei der Koordination, Vor- und Nachbearbeitung sowie Begleitung von Kundenterminen aktiv mit\n• Selbstständige Erstellung von Anlage- und Hypothekarvorschlägen sowie Analyse von Kundenportfolios\n• Sie sind zentrale Anlaufstelle für unsere Kundinnen und Kunden, erkennen rasch deren Bedürfnisse und bieten einen exzellenten Service\n• Bearbeitung von Produktefälligkeiten und Mitarbeit bei Vertriebsaktionen\n• Unterstützung bei der Organisation von Kundenanlässen\nIhre Ausbildung und Erfahrung:\n• Abgeschlossene Banklehre oder vergleichbare Ausbildung im Banking\n• Erste Erfahrung im Front- oder Backofficebereich im Finanzumfeld mit anspruchsvollen Kundenanliegen\n• Idealerweise vertieftes Wissen in den Bereichen Anlagen und Finanzierung\n• Gepflegte Ausdrucksweise, sehr gute Deutschkenntnisse\n• Ausgezeichnete MS Office-Skills\n• Avaloq-Kenntnisse von Vorteil\nIhre Arbeitsweise:\n• Sie sind aufgeschlossen und hilfsbereit, handeln integer und denken vernetzt\n• Die prioritäre und professionelle Bearbeitung von Kundenanliegen ist für Sie selbstverständlich\n• Sie kommunizieren offen und pflegen einen respektvollen Umgang\n• Sie fühlen sich in einem dynamischen, lebhaften Umfeld wohl und sind offen für Veränderungen\n• Als hilfsbereite:r und partnerschaftliche:r Teamplayer:in packen Sie proaktiv und selbstständig an\nIhr Team:\nDie gegenseitige Unterstützung zur Erbringung eines hochstehenden Services für unsere Kundinnen und Kunden hat Vorrang. Das kollegiale und dynamische Team bietet Ihnen Freiraum in der Bearbeitung Ihres breiten Aufgabengebietes.\nIhre Perspektive bei uns:\nSie erhalten spannende Einblicke ins Private Banking und können Ihr Fachwissen gezielt einbringen sowie weiterentwickeln. Es erwartet Sie eine vielseitige Assistenzfunktion in einem innovativen und wertschätzenden Umfeld mit modernen Arbeitsplätzen im Zentrum von Winterthur.\nSie sind dabei?\nNachfolgend finden Sie mehr zu uns als Arbeitgeberin und Beatrice Knopf (055 285 71 58) aus dem HR Team beantwortet gerne Ihre Fragen.\nJetzt online bewerben\nDie LLB (Schweiz) als Arbeitgeberin\nUnsere Benefits\nIhre Ansprechpartner",
+        "fr": "Assistant:dans Customer Consulting Private Banking\n\" 80 - 100% \"\nLeur rôle :\n• Vous soutenez nos consultants: dans le traitement des préoccupations des clients dans les opérations d'investissement, de financement, de pension et de paiement\n• Vous participez activement à la coordination, au traitement préalable et post-traitement et au soutien des rendez-vous clients\n• Préparation indépendante des propositions d'investissement et d'hypothèques et analyse des portefeuilles de clients\n• Ils sont le point de contact central pour nos clients, reconnaissent rapidement leurs besoins et offrent un excellent service.\n• Traitement des engagements de produits et coopération dans les campagnes de vente\n• Soutien à l'organisation des événements clients\nVotre éducation et votre expérience :\n• Études bancaires terminées ou formation bancaire comparable\n• Première expérience dans la zone de front ou back office dans l'environnement financier avec des préoccupations exigeantes des clients\n• Idéalement, une connaissance approfondie des investissements et du financement\n• Maintien de l'expression, très bonne connaissance de l'allemand\n• Excellentes compétences MS Office\n• La connaissance de l'avaloq est bénéfique\nLeur façon de travailler :\n• Ils sont ouverts d'esprit et utiles, agissent avec intégrité et pensent en réseau.\n• La priorité et le traitement professionnel des préoccupations des clients est une question bien sûr pour vous\n• Ils communiquent ouvertement et maintiennent une approche respectueuse\n• Ils se sentent à l'aise dans un environnement dynamique et animé et sont ouverts au changement\n• En tant que joueur d'équipe utile et coopératif: en vous abordant de manière proactive et indépendante\nVotre équipe :\nLe soutien mutuel pour fournir un service de haute qualité à nos clients est une priorité. L'équipe collégiale et dynamique vous offre la liberté de travailler sur votre large gamme de tâches.\nVotre point de vue avec nous:\nVous obtiendrez des informations passionnantes sur la banque privée et pouvez utiliser votre expertise d'une manière ciblée et le développer davantage. Il vous offre une fonction d'assistance polyvalente dans un environnement innovant et apprécié avec des lieux de travail modernes dans le centre de Winterthur.\nVous êtes là ?\nCi-dessous vous trouverez plus d'informations sur nous en tant qu'employeur et Beatrice Knopf (055 285 71 58) de l'équipe RH heureux de répondre à vos questions.\nPostulez en ligne maintenant\nLa LLB (Suisse) en tant qu'employeur\nNos avantages\nVos contacts"
+      },
+      "location": "Winterthur",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2677.umantis.com/Vacancies/2019/Description/1",
+      "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T09:31:21.685Z",
+      "addressLocality": "Winterthur",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2677.umantis.com/Vacancies/2019/Description/1",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+        ],
+        "en": [
+          "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+        ],
+        "fr": [
+          "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+        ],
+        "de": [
+          "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+        ]
+      },
+      "previousSlugs": [
+        "assistent-in-kundenberatung-private-banking-recruitingapp-2677-ch"
+      ],
+      "firstSeenAt": "2026-12-02T14:59:52.243Z",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8400",
+      "streetAddress": "Winterthur",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-03T09:31:21.685Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swisslog",
-  "assembledAt": "2026-11-28T09:19:39.331Z",
-  "runId": "46128989728",
+  "assembledAt": "2026-12-04T09:20:40.067Z",
+  "runId": "47303661608",
   "jobs": [
     {
       "id": "swisslog-34572dec2de5",
@@ -34,7 +34,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/automatikerin-efz-4097",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:46.801Z",
+      "crawledAt": "2026-12-04T09:19:48.852Z",
       "addressLocality": "Buchs",
       "addressRegion": "AG",
       "streetAddress": "Webereiweg 3",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:18:46.801Z",
+      "validThrough": "2027-01-03T09:19:48.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/instandhaltungstechniker-mwd-4963",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:46.800Z",
+      "crawledAt": "2026-12-04T09:19:48.851Z",
       "addressLocality": "Buchs",
       "addressRegion": "AG",
       "streetAddress": "Webereiweg 3",
@@ -164,7 +164,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-31T09:18:46.800Z",
+      "validThrough": "2027-01-03T09:19:48.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +198,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/apprentice-computer-scientist-mwd-4458",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:46.800Z",
+      "crawledAt": "2026-12-04T09:19:48.851Z",
       "addressLocality": "Buchs",
       "addressRegion": "AG",
       "streetAddress": "Webereiweg 3",
@@ -245,7 +245,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:18:46.800Z",
+      "validThrough": "2027-01-03T09:19:48.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -279,7 +279,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/instandhaltungstechniker-mwd-4964",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:46.799Z",
+      "crawledAt": "2026-12-04T09:19:48.850Z",
       "addressLocality": "Mägenwil",
       "addressRegion": "AG",
       "streetAddress": "Mägenwil",
@@ -329,14 +329,14 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:18:46.799Z",
+      "validThrough": "2027-02-20T09:19:48.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "swisslog-057262777e94",
-      "slug": "field-service-ingegnere-swisslog-buchs",
+      "slug": "field-service-ingegnere-swisslog-aarau",
       "slugByLocale": {
-        "it": "field-service-ingegnere-swisslog-buchs",
+        "it": "field-service-ingegnere-swisslog-aarau",
         "en": "field-service-engineer-swisslog-buchs-switzerland",
         "de": "field-service-engineer-swisslog-aarau-switzerland",
         "fr": "field-service-ingenieur-swisslog-buchs"
@@ -363,7 +363,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/field-service-engineer-4740",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:46.799Z",
+      "crawledAt": "2026-12-04T09:19:48.849Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Aarau",
@@ -386,12 +386,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "field-service-engineer-swisslog-buchs-switzerland",
-        "field-service-engineer-swisslog-aarau-switzerland"
+        "field-service-engineer-swisslog-aarau-switzerland",
+        "field-service-ingegnere-swisslog-buchs"
       ],
       "previousSlugsByLocale": {
         "it": [
           "field-service-engineer-swisslog-buchs-switzerland",
-          "field-service-engineer-swisslog-aarau-switzerland"
+          "field-service-engineer-swisslog-aarau-switzerland",
+          "field-service-ingegnere-swisslog-buchs"
         ],
         "de": [
           "field-service-engineer-swisslog-buchs-switzerland"
@@ -416,14 +418,14 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:18:46.799Z",
+      "validThrough": "2027-01-03T09:19:48.849Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "swisslog-a66d00936b9d",
-      "slug": "support-coordinatore-field-service-m-w-d-swisslog-buchs",
+      "slug": "support-coordinatore-field-service-m-w-d-swisslog-aarau",
       "slugByLocale": {
-        "it": "support-coordinatore-field-service-m-w-d-swisslog-buchs",
+        "it": "support-coordinatore-field-service-m-w-d-swisslog-aarau",
         "en": "support-coordinator-field-service-m-w-d-swisslog-buchs-switzerland",
         "de": "support-coordinator-field-service-m-w-d-swisslog-aarau-switzerland",
         "fr": "support-coordinateur-field-service-m-w-d-swisslog-buchs"
@@ -450,7 +452,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/support-coordinator-field-service-mwd-4677",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:46.797Z",
+      "crawledAt": "2026-12-04T09:19:48.847Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Aarau",
@@ -473,12 +475,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "support-coordinator-field-service-m-w-d-swisslog-buchs-switzerland",
-        "support-coordinator-field-service-m-w-d-swisslog-aarau-switzerland"
+        "support-coordinator-field-service-m-w-d-swisslog-aarau-switzerland",
+        "support-coordinatore-field-service-m-w-d-swisslog-buchs"
       ],
       "previousSlugsByLocale": {
         "it": [
           "support-coordinator-field-service-m-w-d-swisslog-buchs-switzerland",
-          "support-coordinator-field-service-m-w-d-swisslog-aarau-switzerland"
+          "support-coordinator-field-service-m-w-d-swisslog-aarau-switzerland",
+          "support-coordinatore-field-service-m-w-d-swisslog-buchs"
         ],
         "de": [
           "support-coordinator-field-service-m-w-d-swisslog-buchs-switzerland"
@@ -503,7 +507,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T09:18:46.797Z",
+      "validThrough": "2027-02-11T09:19:48.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -537,7 +541,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/controls-project-manager-3751",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:46.796Z",
+      "crawledAt": "2026-12-04T09:19:48.846Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Aarau",
@@ -586,7 +590,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:18:46.796Z",
+      "validThrough": "2027-02-03T09:19:48.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,7 +624,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/instandhaltungstechniker-mwd-4982",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:46.793Z",
+      "crawledAt": "2026-12-04T09:19:48.843Z",
       "addressLocality": "Kaiseraugst",
       "addressRegion": "AG",
       "streetAddress": "Kaiseraugst",
@@ -670,7 +674,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:18:46.793Z",
+      "validThrough": "2027-02-22T09:19:48.843Z",
       "validThroughSource": "last-observed-window"
     }
   ]

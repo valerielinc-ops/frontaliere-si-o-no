@@ -120,6 +120,11 @@ jobs:
             /packages/articles/articleSections.ts
             /.github/actions/setup-claude-haiku-fallback/codex-auth-broker.mjs
             /scripts/ci/apply-corpus-image-broker-patch.mjs
+            /scripts/ci/lib/corpus-account-pause.mjs
+            /scripts/ci/run-corpus-gh-shell.mjs
+            /scripts/lib/corpus-github-pat.mjs
+            /scripts/lib/google-service-account-token.mjs
+            /scripts/lib/remote-config-template-url.mjs
             /scripts/ci/pr-body-check-gate.mjs
             /scripts/ci/lib/false-positive-declaration.mjs
             /scripts/ci/lib/hook-command-parser.mjs
@@ -129,6 +134,15 @@ jobs:
             /scripts/lib/pr-body-closes-check.mjs
             /scripts/lib/pr-body-sections-check.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --consolato-sync)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Engine mirror staging and corpus PR are skipped; the site checkout sanity check remains active.'
+          fi
 
       - name: Sanity - the engine actually materialised
         # A sparse pattern that selects nothing leaves an empty directory and
@@ -159,14 +173,9 @@ jobs:
 
       - name: Stage the engine and adapted image broker into a clone of the corpus repo
         id: stage
-        env:
-          PAT: ${{ secrets.ARTICLES_REPO_PAT }}
+        if: steps.corpus_pause.outputs.paused != 'true'
         run: |
           set -euo pipefail
-          if [ -z "${PAT:-}" ]; then
-            echo "::error::ARTICLES_REPO_PAT is not set — cannot mirror"
-            exit 1
-          fi
 
           work=$(mktemp -d)
           echo "work=$work" >> "$GITHUB_OUTPUT"
@@ -187,13 +196,13 @@ jobs:
           echo "source_tree_sha=$source_tree_sha" >> "$GITHUB_OUTPUT"
           echo "broker_sha=$broker_sha" >> "$GITHUB_OUTPUT"
 
-          # Always branch from nanako's CURRENT main, never from whatever the
+          # Always branch from the corpus's CURRENT main, never from whatever the
           # side branch happens to hold. The side branch is derived state; if
           # it were continued instead, a run whose PR was never merged would
           # keep replaying an old base and the PR diff would drift away from
           # what merging it would actually do.
           git clone --depth 1 --branch main \
-            "https://x-access-token:${PAT}@github.com/nanakokyobashi-rgb/frontaliere-articles.git" \
+            "https://github.com/consolatoliechtenstein-art/frontaliere-articles.git" \
             "$work"
 
           # The whole safety argument, in three lines: engine/ is REPLACED,
@@ -260,10 +269,9 @@ jobs:
           git diff --cached --stat | tail -20
 
       - name: Push the side branch and open the lockstep PR
-        if: steps.stage.outputs.changed == 'true' && inputs.dry_run != true
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.stage.outputs.changed == 'true' && inputs.dry_run != true
         env:
-          PAT: ${{ secrets.ARTICLES_REPO_PAT }}
-          GH_TOKEN: ${{ secrets.ARTICLES_REPO_PAT }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           # Read-only, and deliberately NOT the PAT: the commit range below is
           # read from THIS repo, and GITHUB_TOKEN already has `contents: read`
           # here. Reaching for the corpus PAT to read the site would widen its
@@ -273,6 +281,7 @@ jobs:
           WORK: ${{ steps.stage.outputs.work }}
           SHA: ${{ github.sha }}
         run: |
+          node "$GITHUB_WORKSPACE/scripts/ci/run-corpus-gh-shell.mjs" <<'BASH'
           set -euo pipefail
           cd "$WORK"
           test -f scripts/ci/pr-body-contract.mjs
@@ -310,7 +319,7 @@ jobs:
           # push has already happened by this point, so every call is guarded
           # and the whole thing degrades to the head commit alone rather than
           # failing a mirror that has done its real work.
-          prev=$(gh api "repos/nanakokyobashi-rgb/frontaliere-articles/commits?path=engine&per_page=30" \
+          prev=$(gh api "repos/consolatoliechtenstein-art/frontaliere-articles/commits?path=engine&per_page=30" \
                    --jq '.[].commit.message' 2>/dev/null \
                  | grep -oiE 'frontaliere-si-o-no@[0-9a-f]{7,40}' | head -1 | cut -d@ -f2 || true)
           carried=''
@@ -462,10 +471,10 @@ jobs:
           # place, which is the desired behaviour: the open PR IS the drift
           # alarm, and a second one would split the signal. Its body is refreshed
           # rather than left alone: the branch is derived state rebuilt from
-          # nanako's main on every run, so a body describing the previous run
+          # the corpus main on every run, so a body describing the previous run
           # describes a diff that no longer exists — and a stale body is how a
           # PR opened before this fix would keep failing `contract` forever.
-          if ! open=$(gh pr list --repo nanakokyobashi-rgb/frontaliere-articles \
+          if ! open=$(gh pr list --repo consolatoliechtenstein-art/frontaliere-articles \
                    --head "${TARGET_BRANCH}" --state open --json number \
                    --jq '.[0].number // empty'); then
             echo "::warning::gh pr list non ha risposto — diff già pushato, PR non scritta."
@@ -473,17 +482,18 @@ jobs:
           fi
           if [ -n "$open" ]; then
             echo "existing PR #$open updated in place"
-            gh pr edit "$open" --repo nanakokyobashi-rgb/frontaliere-articles \
+            gh pr edit "$open" --repo consolatoliechtenstein-art/frontaliere-articles \
               --body-file "$body" \
               || echo "::warning::could not refresh the body of PR #$open — check it against the contract by hand"
           else
-            if ! gh pr create --repo nanakokyobashi-rgb/frontaliere-articles \
+            if ! gh pr create --repo consolatoliechtenstein-art/frontaliere-articles \
                 --head "${TARGET_BRANCH}" --base main \
                 --title "🔗 Lockstep engine/ with the site" \
                 --body-file "$body"; then
               echo "::warning::gh pr create non ha risposto — diff già pushato, PR non scritta."
             fi
           fi
+          BASH
 
       - name: Job summary
         if: always()

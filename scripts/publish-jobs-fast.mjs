@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { parseQuarantinePairs, quarantinedPairForUrl } from "./lib/section-origin-quarantine.mjs";
 import { spawn, spawnSync } from "node:child_process";
 import fs, { realpathSync } from "node:fs";
 import os from "node:os";
@@ -38,7 +39,10 @@ import {
   buildActiveJobPathOwners,
   localizedActiveJobSlug,
 } from "../build-plugins/shared/activeJobPageSelection.ts";
-import { getJobSitemapAllowlist } from "../build-plugins/shared/buildSignals.ts";
+import {
+  getEmittedJobCategoryHubLocs,
+  getJobSitemapAllowlist,
+} from "../build-plugins/shared/buildSignals.ts";
 import {
   isListingInventoryJob,
   normalizeListingIdentity,
@@ -889,6 +893,7 @@ async function prepareSitemapUpdates(
   const stalePublishedRemovals = stalePublishedActiveJobDetailLocs(
     activeSitemapSources,
     fullBuildSitemapLocs,
+    getEmittedJobCategoryHubLocs(),
   );
   const stalePublishedCount = [...stalePublishedRemovals.values()].reduce(
     (count, locs) => count + locs.size,
@@ -1382,12 +1387,9 @@ function assertPublishPrerequisites(rootDir, scopes) {
     "R2_BUCKET",
   ];
   const missing = required.filter((name) => !process.env[name]);
-  const owners = JSON.parse(
-    fs.readFileSync(
-      path.join(rootDir, "scripts/lib/section-shard-owners.json"),
-      "utf8",
-    ),
-  );
+  const owners = Object.assign({}, ...["section-shard-owners.json", "section-shard-site-owners.json"].map(
+    (file) => JSON.parse(fs.readFileSync(path.join(rootDir, "scripts/lib", file), "utf8")),
+  ));
   for (const { section, locale } of scopes) {
     if (section === "__sitemaps__") continue;
     const owner = owners[section] || "valerielinc-ops";
@@ -1624,7 +1626,23 @@ export async function runJobsFastPublish({
           : ""),
     );
   }
+  // Origin quarantine: an offer with a page on an absent shard stays pending
+  // (never marked published) so the other cantons keep flowing. A separate
+  // variable on purpose: push-section-shard.sh must not see it here.
+  const quarantinedPairs = parseQuarantinePairs(process.env.JOBS_FAST_ORIGIN_QUARANTINE);
+  const deferredByQuarantine = new Set(
+    quarantinedPairs.size === 0 ? [] : discovered
+      .filter((candidate) => [
+        ...(discoveredPagePlan.pagesById.get(candidate.id) || []).map((page) => page.path),
+        ...((discoveredPagePlan.pagesById.get(candidate.id) || []).length ? candidate.previousPaths || [] : []),
+      ].some((pagePath) => quarantinedPairForUrl(pagePath, quarantinedPairs)))
+      .map((candidate) => candidate.id),
+  );
+  if (deferredByQuarantine.size > 0) {
+    console.log(`::warning title=Origin quarantine::[jobs-fast] ${deferredByQuarantine.size} offer(s) on quarantined shards left pending (${[...quarantinedPairs].join(',')})`);
+  }
   const publishableDiscovered = discovered.filter((candidate) => {
+    if (deferredByQuarantine.has(candidate.id)) return false;
     const pageCount =
       (discoveredPagePlan.pagesById.get(candidate.id) || []).length;
     return (

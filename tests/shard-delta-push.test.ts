@@ -4,6 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import {
   chmodSync,
   cpSync,
+  existsSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -415,6 +416,26 @@ function injectRemoteFile(scenario: Scenario, path: string, content: string): vo
 }
 
 describe('delta push degli shard', () => {
+  it.each(['', 'origin.example.invalid'])('syncs a pre-existing CNAME in the full overlay (host %s)', (host) => {
+    const stage = mkdtempSync(join(tmpdir(), 'shard-full-cname-'));
+    try {
+      const cname = join(stage, 'CNAME');
+      const script = readFileSync(PUSH_SECTION, 'utf8');
+      const start = script.indexOf('      if [ -n "$ORIGIN_HOST" ]; then', script.indexOf('      : > "$stage/.nojekyll"'));
+      const end = script.indexOf('      if [ -f "$stage_src/dist/404.html" ]', start);
+      expect(start).toBeGreaterThanOrEqual(0);
+      expect(end).toBeGreaterThan(start);
+      writeFileSync(cname, 'retired.example.invalid');
+      const program = ['stage="$1"', 'ORIGIN_HOST="$2"', script.slice(start, end)].join('\n');
+      execFileSync('bash', ['-euc', program, 'full-cname-fixture', stage, host]);
+
+      if (host) expect(readFileSync(cname, 'utf8')).toBe(host);
+      else expect(existsSync(cname)).toBe(false);
+    } finally {
+      rmSync(stage, { recursive: true, force: true });
+    }
+  });
+
   it('gestisce add/change/reuse/delete e il primo push con fallback full', () => {
     const scenario = createScenario('lifecycle');
     try {

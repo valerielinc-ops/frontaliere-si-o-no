@@ -4544,6 +4544,11 @@
       },
       "queries": [
         {
+          "query": "tirocinio ticino",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
           "query": "a fribourg",
           "clicks": 1,
           "impressions": 1
@@ -4579,17 +4584,22 @@
           "impressions": 1
         },
         {
+          "query": "posti apprendistato ticino",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "praktikum bellinzona",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
           "query": "si",
           "clicks": 0,
           "impressions": 1
         },
         {
           "query": "stipendi apprendisti ticino 2026",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "tirocinio ticino",
           "clicks": 0,
           "impressions": 1
         },
@@ -4609,9 +4619,9 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 13,
+      "totalImpressions": 16,
       "totalClicks": 1,
-      "topQuery": "a fribourg",
+      "topQuery": "tirocinio ticino",
       "title": "Apprenticeships",
       "titleByLocale": {
         "it": "",
@@ -6092,10 +6102,10 @@
         "fr": "assistant-commercial-alimentaire-coop-genossenschaft-killwangen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/assistant-commercial-alimentaire-coop-genossenschaft-killwangen",
-        "en": "/en/find-jobs-ticino/assistant-commercial-alimentaire-coop-genossenschaft-killwangen",
-        "de": "/de/jobs-im-tessin/assistant-commercial-alimentaire-coop-genossenschaft-killwangen",
-        "fr": "/fr/trouver-emploi-tessin/assistant-commercial-alimentaire-coop-genossenschaft-killwangen"
+        "it": "/cerca-lavoro-zugo/assistant-commercial-alimentaire-coop-genossenschaft-killwangen",
+        "en": "/en/find-jobs-zug/assistant-commercial-alimentaire-coop-genossenschaft-killwangen",
+        "de": "/de/jobs-in-zug/assistant-commercial-alimentaire-coop-genossenschaft-killwangen",
+        "fr": "/fr/trouver-emploi-zoug/assistant-commercial-alimentaire-coop-genossenschaft-killwangen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -6526,10 +6536,10 @@
         "fr": "assistant-commercial-alimentaire-incluant-la-gestion-des-equipes-coop-genossenschaft-thun-nxjnup"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/assistant-commercial-alimentaire-incluant-la-gestion-des-equipes-coop-genossenschaft-thun-nxjnup",
-        "en": "/en/find-jobs-ticino/assistant-commercial-alimentaire-incluant-la-gestion-des-equipes-coop-genossenschaft-thun-nxjnup",
-        "de": "/de/jobs-im-tessin/assistant-commercial-alimentaire-incluant-la-gestion-des-equipes-coop-genossenschaft-thun-nxjnup",
-        "fr": "/fr/trouver-emploi-tessin/assistant-commercial-alimentaire-incluant-la-gestion-des-equipes-coop-genossenschaft-thun-nxjnup"
+        "it": "/cerca-lavoro-berna/assistant-commercial-alimentaire-incluant-la-gestion-des-equipes-coop-genossenschaft-thun-nxjnup",
+        "en": "/en/find-jobs-bern/assistant-commercial-alimentaire-incluant-la-gestion-des-equipes-coop-genossenschaft-thun-nxjnup",
+        "de": "/de/jobs-in-bern/assistant-commercial-alimentaire-incluant-la-gestion-des-equipes-coop-genossenschaft-thun-nxjnup",
+        "fr": "/fr/trouver-emploi-berne/assistant-commercial-alimentaire-incluant-la-gestion-des-equipes-coop-genossenschaft-thun-nxjnup"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -11016,6 +11026,58 @@
       ]
     },
     {
+      "slug": "back-office-contributor-in-private-credits-bank-now-ubs-zurich",
+      "locale": "en",
+      "path": "/en/find-jobs-zurich/back-office-contributor-in-private-credits-bank-now-ubs-zurich",
+      "observedPaths": {
+        "en": "/en/find-jobs-zurich/back-office-contributor-in-private-credits-bank-now-ubs-zurich"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Back office contributor in private credits bank now",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "UBS",
+      "companyKey": "ubs",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "back-office-contributor-in-private-credits-bank-now-ubs-zurich",
+        "en": "back-office-contributor-in-private-credits-bank-now-ubs-zurich",
+        "de": "back-office-contributor-in-private-credits-bank-now-ubs-zurich",
+        "fr": "back-office-contributor-in-private-credits-bank-now-ubs-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/back-office-contributor-in-private-credits-bank-now-ubs-zurich",
+        "en": "/en/find-jobs-zurich/back-office-contributor-in-private-credits-bank-now-ubs-zurich",
+        "de": "/de/jobs-im-zurich/back-office-contributor-in-private-credits-bank-now-ubs-zurich",
+        "fr": "/fr/trouver-emploi-zurich/back-office-contributor-in-private-credits-bank-now-ubs-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "bagnini-presso-la-piscina-s-martino-di-mendrisio-e-il-lido-di-capolago-per-la-stagione-balneare-2026-citta-di-mendrisio-mendrisio",
       "locale": "it",
       "path": "/cerca-lavoro-ticino/bagnini-presso-la-piscina-s-martino-di-mendrisio-e-il-lido-di-capolago-per-la-stagione-balneare-2026-citta-di-mendrisio-mendrisio/",
@@ -11277,7 +11339,7 @@
         {
           "query": "jobs bellinzona",
           "clicks": 0,
-          "impressions": 49
+          "impressions": 51
         },
         {
           "query": "bestbezahlte jobs bellinzona",
@@ -11307,12 +11369,12 @@
         {
           "query": "cerco lavoro bellinzona",
           "clicks": 0,
-          "impressions": 2
+          "impressions": 3
         },
         {
           "query": "posti vacanti bellinzona",
           "clicks": 0,
-          "impressions": 2
+          "impressions": 3
         },
         {
           "query": "bitte links dazu",
@@ -11328,9 +11390,14 @@
           "query": "homeoffice jobs bellinzona",
           "clicks": 0,
           "impressions": 1
+        },
+        {
+          "query": "jobs im tessin",
+          "clicks": 0,
+          "impressions": 1
         }
       ],
-      "totalImpressions": 130,
+      "totalImpressions": 135,
       "totalClicks": 0,
       "topQuery": "jobs bellinzona",
       "title": "bellinzona",
@@ -11390,12 +11457,17 @@
           "impressions": 7
         },
         {
+          "query": "cerco lavoro bellinzona",
+          "clicks": 0,
+          "impressions": 6
+        },
+        {
           "query": "part time jobs near me",
           "clicks": 0,
           "impressions": 6
         },
         {
-          "query": "cerco lavoro bellinzona",
+          "query": "posti vacanti bellinzona",
           "clicks": 0,
           "impressions": 4
         },
@@ -11406,11 +11478,6 @@
         },
         {
           "query": "nebenjobs bellinzona",
-          "clicks": 0,
-          "impressions": 3
-        },
-        {
-          "query": "posti vacanti bellinzona",
           "clicks": 0,
           "impressions": 3
         },
@@ -11475,7 +11542,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 254,
+      "totalImpressions": 258,
       "totalClicks": 0,
       "topQuery": "full time jobs near me",
       "title": "bellinzona",
@@ -11535,9 +11602,14 @@
           "query": "lavoro bellinzona svizzera",
           "clicks": 0,
           "impressions": 1
+        },
+        {
+          "query": "posti vacanti bellinzona",
+          "clicks": 0,
+          "impressions": 1
         }
       ],
-      "totalImpressions": 5,
+      "totalImpressions": 6,
       "totalClicks": 0,
       "topQuery": "spaas bellinzona",
       "title": "bellinzona",
@@ -11581,22 +11653,22 @@
         {
           "query": "offerte di lavoro bellinzona",
           "clicks": 2,
-          "impressions": 36
+          "impressions": 37
         },
         {
           "query": "offerte lavoro bellinzona",
           "clicks": 1,
-          "impressions": 27
+          "impressions": 30
         },
         {
           "query": "lavoro bellinzona",
           "clicks": 0,
-          "impressions": 23
+          "impressions": 29
         },
         {
           "query": "bellinzona lavoro",
           "clicks": 0,
-          "impressions": 18
+          "impressions": 19
         },
         {
           "query": "bellinzona offerte di lavoro",
@@ -11606,17 +11678,17 @@
         {
           "query": "agenzie lavoro bellinzona",
           "clicks": 0,
+          "impressions": 11
+        },
+        {
+          "query": "cerco lavoro a bellinzona",
+          "clicks": 0,
           "impressions": 10
         },
         {
           "query": "offerte di lavoro a bellinzona",
           "clicks": 0,
           "impressions": 10
-        },
-        {
-          "query": "cerco lavoro a bellinzona",
-          "clicks": 0,
-          "impressions": 9
         },
         {
           "query": "cerco lavoro bellinzona",
@@ -11654,12 +11726,17 @@
           "impressions": 4
         },
         {
-          "query": "il team bellinzona",
+          "query": "offerte di lavoro: bellinzona",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "citta di bellinzona lavoro",
           "clicks": 0,
           "impressions": 3
         },
         {
-          "query": "offerte di lavoro: bellinzona",
+          "query": "il team bellinzona",
           "clicks": 0,
           "impressions": 3
         },
@@ -11672,14 +11749,9 @@
           "query": "agenzie di lavoro bellinzona",
           "clicks": 0,
           "impressions": 2
-        },
-        {
-          "query": "bellinzona annunci lavoro",
-          "clicks": 0,
-          "impressions": 2
         }
       ],
-      "totalImpressions": 226,
+      "totalImpressions": 242,
       "totalClicks": 3,
       "topQuery": "offerte di lavoro bellinzona",
       "title": "bellinzona",
@@ -12664,10 +12736,10 @@
         "fr": "boulanger-coop-genossenschaft-zug-vs8k0u"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/boulanger-coop-genossenschaft-zug-vs8k0u",
-        "en": "/en/find-jobs-ticino/boulanger-coop-genossenschaft-zug-vs8k0u",
-        "de": "/de/jobs-im-tessin/boulanger-coop-genossenschaft-zug-vs8k0u",
-        "fr": "/fr/trouver-emploi-tessin/boulanger-coop-genossenschaft-zug-vs8k0u"
+        "it": "/cerca-lavoro-zugo/boulanger-coop-genossenschaft-zug-vs8k0u",
+        "en": "/en/find-jobs-zug/boulanger-coop-genossenschaft-zug-vs8k0u",
+        "de": "/de/jobs-in-zug/boulanger-coop-genossenschaft-zug-vs8k0u",
+        "fr": "/fr/trouver-emploi-zoug/boulanger-coop-genossenschaft-zug-vs8k0u"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -14294,6 +14366,58 @@
       ]
     },
     {
+      "slug": "care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern",
+      "locale": "en",
+      "path": "/en/find-jobs-bern/care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern",
+      "observedPaths": {
+        "en": "/en/find-jobs-bern/care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Care expert care expert apn palliative care lindenhofgruppe",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Bern",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern",
+        "en": "care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern",
+        "de": "care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern",
+        "fr": "care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern",
+        "en": "/en/find-jobs-bern/care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern",
+        "de": "/de/jobs-im-bern/care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern",
+        "fr": "/fr/trouver-emploi-berne/care-expert-care-expert-apn-palliative-care-lindenhofgruppe-bern"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "care-helpers-in-srk-in-intensive-care-kantonsspital-glarus-ksgl-glarus",
       "locale": "en",
       "path": "/en/find-jobs-glarus/care-helpers-in-srk-in-intensive-care-kantonsspital-glarus-ksgl-glarus/",
@@ -14594,6 +14718,59 @@
       ]
     },
     {
+      "slug": "carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-lucerne/carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-lucerne/carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5",
+        "de": "/de/jobs-in-luzern/carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Carpenter anker swiss ag buron 8326cbd2 efa351e5",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Ticino",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5",
+        "en": "carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5",
+        "de": "carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5",
+        "fr": "carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-lucerna/carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5",
+        "en": "/en/find-jobs-lucerne/carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5",
+        "de": "/de/jobs-im-luzern/carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5",
+        "fr": "/fr/trouver-emploi-lucerne/carpenter-100-anker-swiss-ticino-ag-buron-8326cbd2-efa351e5"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "carpenter-for-varied-workshop-and-assembly-work-fachkraft-ch-gmbh-schwyz",
       "locale": "en",
       "path": "/en/find-jobs-schwyz/carpenter-for-varied-workshop-and-assembly-work-fachkraft-ch-gmbh-schwyz",
@@ -14642,6 +14819,109 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden",
+      "locale": "en",
+      "path": "/en/find-jobs-thurgau/carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden",
+      "observedPaths": {
+        "en": "/en/find-jobs-thurgau/carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Carpenter joiner for high quality furniture and carpentry work sta personal ag weinfelden",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden",
+        "en": "carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden",
+        "de": "carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden",
+        "fr": "carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-turgovia/carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden",
+        "en": "/en/find-jobs-thurgau/carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden",
+        "de": "/de/jobs-im-thurgau/carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden",
+        "fr": "/fr/trouver-emploi-thurgovie/carpenter-joiner-for-high-quality-furniture-and-carpentry-work-sta-personal-ag-weinfelden"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "carpenter-m-f-yellowshark-ag-luzern-26a6056046",
+      "locale": "it",
+      "path": "/cerca-lavoro-lucerna/carpenter-m-f-yellowshark-ag-luzern-26a6056046",
+      "observedPaths": {
+        "it": "/cerca-lavoro-lucerna/carpenter-m-f-yellowshark-ag-luzern-26a6056046"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Carpenter yellowshark ag 26a6056046",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Luzern",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "carpenter-m-f-yellowshark-ag-luzern-26a6056046",
+        "en": "carpenter-m-f-yellowshark-ag-luzern-26a6056046",
+        "de": "carpenter-m-f-yellowshark-ag-luzern-26a6056046",
+        "fr": "carpenter-m-f-yellowshark-ag-luzern-26a6056046"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-lucerna/carpenter-m-f-yellowshark-ag-luzern-26a6056046",
+        "en": "/en/find-jobs-lucerne/carpenter-m-f-yellowshark-ag-luzern-26a6056046",
+        "de": "/de/jobs-im-luzern/carpenter-m-f-yellowshark-ag-luzern-26a6056046",
+        "fr": "/fr/trouver-emploi-lucerne/carpenter-m-f-yellowshark-ag-luzern-26a6056046"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -15168,6 +15448,57 @@
         "en": "/en/find-jobs-valais/cdd-coordinatore-del-progetto-di-manutenzione-f-h-hermes-alle",
         "de": "/de/jobs-im-wallis/cdd-coordinatore-del-progetto-di-manutenzione-f-h-hermes-alle",
         "fr": "/fr/trouver-emploi-valais/cdd-coordinatore-del-progetto-di-manutenzione-f-h-hermes-alle"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle",
+      "locale": "it",
+      "path": "/cerca-lavoro-grigioni/cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle",
+      "observedPaths": {
+        "it": "/cerca-lavoro-grigioni/cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Cdi sales associate zurich 5 giorni h hermes alle",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle",
+        "en": "cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle",
+        "de": "cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle",
+        "fr": "cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-grigioni/cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle",
+        "en": "/en/find-jobs-graubunden/cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle",
+        "de": "/de/jobs-im-graubunden/cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle",
+        "fr": "/fr/trouver-emploi-grisons/cdi-sales-associate-zurich-80-5-giorni-h-f-hermes-alle"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -15966,6 +16297,58 @@
         "en": "/en/find-jobs-ticino/chef-d-equipe-stv-au-restaurant-h-kantonsspital-graubunden-chur",
         "de": "/de/jobs-im-tessin/chef-d-equipe-stv-au-restaurant-h-kantonsspital-graubunden-chur",
         "fr": "/fr/trouver-emploi-tessin/chef-d-equipe-stv-au-restaurant-h-kantonsspital-graubunden-chur"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-tessin/chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-tessin/chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Chef de l equipe des systemes de securite de 2e niveau regions ouest sud pollegio",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "FFS Officine (Ferrovie Federali)",
+      "companyKey": "ffs-officine-ferrovie-federali",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio",
+        "en": "chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio",
+        "de": "chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio",
+        "fr": "chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio",
+        "en": "/en/find-jobs-ticino/chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio",
+        "de": "/de/jobs-im-tessin/chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio",
+        "fr": "/fr/trouver-emploi-tessin/chef-de-l-equipe-des-systemes-de-securite-de-2e-niveau-regions-ouest-sud-ffs-officine-ferrovie-federali-pollegio"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -17601,6 +17984,84 @@
       ]
     },
     {
+      "slug": "collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-bale/collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-bale/collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel/"
+      },
+      "queries": [
+        {
+          "query": "ikea emploi",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "ikea jobs basel",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "ikea poste",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "job ikea",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "lavorare ikea",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 5,
+      "totalClicks": 0,
+      "topQuery": "ikea emploi",
+      "title": "Collaborateur rice au restaurant ikea et en cuisine 40 ikea",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Basel",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel",
+        "en": "collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel",
+        "de": "collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel",
+        "fr": "collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-basilea/collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel",
+        "en": "/en/find-jobs-basel/collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel",
+        "de": "/de/jobs-im-basel/collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel",
+        "fr": "/fr/trouver-emploi-bale/collaborateur-rice-au-restaurant-ikea-et-en-cuisine-40-ikea-basel"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "collaborateur-trice-en-agronomie-biologie-selection-des-abricots-agroscope-1964-conthey",
       "locale": "fr",
       "path": "/fr/trouver-emploi-valais/collaborateur-trice-en-agronomie-biologie-selection-des-abricots-agroscope-1964-conthey/",
@@ -18134,10 +18595,10 @@
         "fr": "collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-lucerna/collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen",
-        "en": "/en/find-jobs-lucerne/collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen",
+        "it": "/cerca-lavoro-sciaffusa/collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen",
+        "en": "/en/find-jobs-schaffhausen/collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen",
         "de": "/de/jobs-im-luzern/collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen",
-        "fr": "/fr/trouver-emploi-lucerne/collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen"
+        "fr": "/fr/trouver-emploi-schaffhouse/collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -22600,6 +23061,58 @@
       ]
     },
     {
+      "slug": "cuoca-cuoco-afc-a-100-hirslanden-klinik-bern",
+      "locale": "it",
+      "path": "/cerca-lavoro-berna/cuoca-cuoco-afc-a-100-hirslanden-klinik-bern",
+      "observedPaths": {
+        "it": "/cerca-lavoro-berna/cuoca-cuoco-afc-a-100-hirslanden-klinik-bern"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Cuoca cuoco hirslanden klinik",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Bern",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "cuoca-cuoco-afc-a-100-hirslanden-klinik-bern",
+        "en": "cuoca-cuoco-afc-a-100-hirslanden-klinik-bern",
+        "de": "cuoca-cuoco-afc-a-100-hirslanden-klinik-bern",
+        "fr": "cuoca-cuoco-afc-a-100-hirslanden-klinik-bern"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/cuoca-cuoco-afc-a-100-hirslanden-klinik-bern",
+        "en": "/en/find-jobs-bern/cuoca-cuoco-afc-a-100-hirslanden-klinik-bern",
+        "de": "/de/jobs-im-bern/cuoca-cuoco-afc-a-100-hirslanden-klinik-bern",
+        "fr": "/fr/trouver-emploi-berne/cuoca-cuoco-afc-a-100-hirslanden-klinik-bern"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "cuoco-cuoca-m-f-d-coop-ristorante-grigioni",
       "locale": "it",
       "path": "/cerca-lavoro-ticino/cuoco-cuoca-m-f-d-coop-ristorante-grigioni",
@@ -23189,6 +23702,58 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "data-ingenieur-80-100-vontobel-zurich",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-zurich/data-ingenieur-80-100-vontobel-zurich",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-zurich/data-ingenieur-80-100-vontobel-zurich"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Data ingenieur vontobel",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "data-ingenieur-80-100-vontobel-zurich",
+        "en": "data-ingenieur-80-100-vontobel-zurich",
+        "de": "data-ingenieur-80-100-vontobel-zurich",
+        "fr": "data-ingenieur-80-100-vontobel-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/data-ingenieur-80-100-vontobel-zurich",
+        "en": "/en/find-jobs-zurich/data-ingenieur-80-100-vontobel-zurich",
+        "de": "/de/jobs-im-zurich/data-ingenieur-80-100-vontobel-zurich",
+        "fr": "/fr/trouver-emploi-zurich/data-ingenieur-80-100-vontobel-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -24219,10 +24784,10 @@
         "fr": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-grigioni-2"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-basilea/detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-grigioni-2",
-        "en": "/en/find-jobs-basel/detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-grigioni-2",
-        "de": "/de/jobs-in-basel/detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-grigioni-2",
-        "fr": "/fr/trouver-emploi-bale/detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-grigioni-2"
+        "it": "/cerca-lavoro-zurigo/detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-grigioni-2",
+        "en": "/en/find-jobs-zurich/detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-grigioni-2",
+        "de": "/de/jobs-in-zurich/detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-grigioni-2",
+        "fr": "/fr/trouver-emploi-zurich/detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-jumbo-grigioni-2"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -24725,6 +25290,108 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "dipendente-commerciale-food-non-food-otto-s-ag-gamsen",
+      "locale": "it",
+      "path": "/cerca-lavoro-basilea/dipendente-commerciale-food-non-food-otto-s-ag-gamsen",
+      "observedPaths": {
+        "it": "/cerca-lavoro-basilea/dipendente-commerciale-food-non-food-otto-s-ag-gamsen"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Dipendente commerciale food non food otto s ag gamsen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "dipendente-commerciale-food-non-food-otto-s-ag-gamsen",
+        "en": "dipendente-commerciale-food-non-food-otto-s-ag-gamsen",
+        "de": "dipendente-commerciale-food-non-food-otto-s-ag-gamsen",
+        "fr": "dipendente-commerciale-food-non-food-otto-s-ag-gamsen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-basilea/dipendente-commerciale-food-non-food-otto-s-ag-gamsen",
+        "en": "/en/find-jobs-basel/dipendente-commerciale-food-non-food-otto-s-ag-gamsen",
+        "de": "/de/jobs-im-basel/dipendente-commerciale-food-non-food-otto-s-ag-gamsen",
+        "fr": "/fr/trouver-emploi-bale/dipendente-commerciale-food-non-food-otto-s-ag-gamsen"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "dipendente-di-affari-neo-pro-conseils-sa-geneve",
+      "locale": "it",
+      "path": "/cerca-lavoro-ginevra/dipendente-di-affari-neo-pro-conseils-sa-geneve",
+      "observedPaths": {
+        "it": "/cerca-lavoro-ginevra/dipendente-di-affari-neo-pro-conseils-sa-geneve"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Dipendente di affari neo pro conseils sa geneve",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "dipendente-di-affari-neo-pro-conseils-sa-geneve",
+        "en": "dipendente-di-affari-neo-pro-conseils-sa-geneve",
+        "de": "dipendente-di-affari-neo-pro-conseils-sa-geneve",
+        "fr": "dipendente-di-affari-neo-pro-conseils-sa-geneve"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ginevra/dipendente-di-affari-neo-pro-conseils-sa-geneve",
+        "en": "/en/find-jobs-geneva/dipendente-di-affari-neo-pro-conseils-sa-geneve",
+        "de": "/de/jobs-im-genf/dipendente-di-affari-neo-pro-conseils-sa-geneve",
+        "fr": "/fr/trouver-emploi-geneve/dipendente-di-affari-neo-pro-conseils-sa-geneve"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -25663,10 +26330,10 @@
         "fr": "dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital",
-        "en": "/en/find-jobs-ticino/dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital",
-        "de": "/de/jobs-im-tessin/dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital",
-        "fr": "/fr/trouver-emploi-tessin/dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital"
+        "it": "/cerca-lavoro-berna/dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital",
+        "en": "/en/find-jobs-bern/dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital",
+        "de": "/de/jobs-in-bern/dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital",
+        "fr": "/fr/trouver-emploi-berne/dipl-pflegefachfrau-mann-hf-fh-con-zusatzfunktion-berufsbilder-in-lindenhofgruppe-sonnenhofspital"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -27803,6 +28470,57 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis",
+      "locale": "en",
+      "path": "/en/find-jobs-valais/dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis",
+      "observedPaths": {
+        "en": "/en/find-jobs-valais/dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Dryers opus personal ag zweigniederlassung altdorf oberwallis",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis",
+        "en": "dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis",
+        "de": "dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis",
+        "fr": "dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-vallese/dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis",
+        "en": "/en/find-jobs-valais/dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis",
+        "de": "/de/jobs-im-wallis/dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis",
+        "fr": "/fr/trouver-emploi-valais/dryers-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-oberwallis"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -30366,6 +31084,58 @@
       ]
     },
     {
+      "slug": "fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Fachfrau fachmann fahrzeugbeschaffung kantonale verwaltung zurich",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich",
+        "en": "fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich",
+        "de": "fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich",
+        "fr": "fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich",
+        "en": "/en/find-jobs-zurich/fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich",
+        "de": "/de/jobs-im-zurich/fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich",
+        "fr": "/fr/trouver-emploi-zurich/fachfrau-fachmann-fahrzeugbeschaffung-kantonale-verwaltung-zurich-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "fachfrau-fachmann-gesundheit-pool-im-stundenlohn-auf-abruf-spital-zollikerberg",
       "locale": "de",
       "path": "/de/jobs-im-tessin/fachfrau-fachmann-gesundheit-pool-im-stundenlohn-auf-abruf-spital-zollikerberg",
@@ -30399,10 +31169,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "fachfrau-fachmann-gesundheit-pool-im-stundenlohn-auf-abruf-spital-zollikerberg",
-        "en": "fachfrau-fachmann-gesundheit-pool-im-stundenlohn-auf-abruf-spital-zollikerberg",
+        "it": "professional-professional-health-pool-su-richiesta-spital-zollikerberg-zollikerberg",
+        "en": "professional-professional-health-pool-on-demand-spital-zollikerberg-zollikerberg",
         "de": "fachfrau-fachmann-gesundheit-pool-im-stundenlohn-auf-abruf-spital-zollikerberg",
-        "fr": "fachfrau-fachmann-gesundheit-pool-im-stundenlohn-auf-abruf-spital-zollikerberg"
+        "fr": "pool-de-sante-professionnelle-sur-demande-spital-zollikerberg-zollikerberg"
       },
       "localePaths": {
         "it": "/cerca-lavoro-zurigo/fachfrau-fachmann-gesundheit-pool-im-stundenlohn-auf-abruf-spital-zollikerberg",
@@ -30416,6 +31186,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -30471,6 +31242,58 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern",
+      "locale": "it",
+      "path": "/cerca-lavoro-basilea/fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern",
+      "observedPaths": {
+        "it": "/cerca-lavoro-basilea/fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Fachperson apotheke cfc medizinische praxisassistenz cfc luzerner psychiatrie lups",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Luzern",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "en": "fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "de": "fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "fr": "fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-basilea/fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "en": "/en/find-jobs-basel/fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "de": "/de/jobs-im-basel/fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "fr": "/fr/trouver-emploi-bale/fachperson-apotheke-cfc-medizinische-praxisassistenz-cfc-60-m-w-d-luzerner-psychiatrie-lups-luzern"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -30950,6 +31773,58 @@
       ]
     },
     {
+      "slug": "falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld",
+      "locale": "it",
+      "path": "/cerca-lavoro-turgovia/falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld",
+      "observedPaths": {
+        "it": "/cerca-lavoro-turgovia/falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Falegname per interventi di assistenza stellentreff ag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Frauenfeld",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld",
+        "en": "falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld",
+        "de": "falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld",
+        "fr": "falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-turgovia/falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld",
+        "en": "/en/find-jobs-thurgau/falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld",
+        "de": "/de/jobs-im-thurgau/falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld",
+        "fr": "/fr/trouver-emploi-thurgovie/falegname-per-interventi-di-assistenza-stellentreff-ag-frauenfeld"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "fehlerbehebung-prozess-qualitat-techniker-80-100-f-m-d-hitachi-energy-zurich",
       "locale": "en",
       "path": "/en/find-jobs-ticino/fehlerbehebung-prozess-qualitat-techniker-80-100-f-m-d-hitachi-energy-zurich",
@@ -31113,6 +31988,58 @@
         "en": "/en/find-jobs-basel/field-application-specialista-specialty-aragon-roche-basel",
         "de": "/de/jobs-im-basel/field-application-specialista-specialty-aragon-roche-basel",
         "fr": "/fr/trouver-emploi-bale/field-application-specialista-specialty-aragon-roche-basel"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Financial crime compliance methodology spezialist",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Julius Baer",
+      "companyKey": "julius-baer",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich",
+        "en": "financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich",
+        "de": "financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich",
+        "fr": "financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich",
+        "en": "/en/find-jobs-zurich/financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich",
+        "de": "/de/jobs-im-zurich/financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich",
+        "fr": "/fr/trouver-emploi-zurich/financial-crime-compliance-methodology-spezialist-100-m-w-d-julius-baer-zurich"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -32245,10 +33172,10 @@
         "fr": "food-salesperson-coop-genossenschaft-wangen-an-der-aare-bd268b"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/food-salesperson-coop-genossenschaft-wangen-an-der-aare-bd268b",
-        "en": "/en/find-jobs-ticino/food-salesperson-coop-genossenschaft-wangen-an-der-aare-bd268b",
-        "de": "/de/jobs-im-tessin/food-salesperson-coop-genossenschaft-wangen-an-der-aare-bd268b",
-        "fr": "/fr/trouver-emploi-tessin/food-salesperson-coop-genossenschaft-wangen-an-der-aare-bd268b"
+        "it": "/cerca-lavoro-berna/food-salesperson-coop-genossenschaft-wangen-an-der-aare-bd268b",
+        "en": "/en/find-jobs-bern/food-salesperson-coop-genossenschaft-wangen-an-der-aare-bd268b",
+        "de": "/de/jobs-in-bern/food-salesperson-coop-genossenschaft-wangen-an-der-aare-bd268b",
+        "fr": "/fr/trouver-emploi-berne/food-salesperson-coop-genossenschaft-wangen-an-der-aare-bd268b"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -34327,6 +35254,57 @@
       ]
     },
     {
+      "slug": "giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b",
+      "locale": "de",
+      "path": "/de/jobs-in-luzern/giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b",
+      "observedPaths": {
+        "de": "/de/jobs-in-luzern/giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Giardiniere costruzione di giardini paesaggistica per nuove realizzazioni manutenzione fachkraft ch gmbh faa6437b",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b",
+        "en": "giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b",
+        "de": "giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b",
+        "fr": "giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-lucerna/giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b",
+        "en": "/en/find-jobs-lucerne/giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b",
+        "de": "/de/jobs-im-luzern/giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b",
+        "fr": "/fr/trouver-emploi-lucerne/giardiniere-a-costruzione-di-giardini-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-fachkraft-ch-gmbh-faa6437b"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "giardiniere-a-eba-per-la-cura-del-giardino-e-nuovi-impianti-stellenpartner-ag-kreuzlingen",
       "locale": "it",
       "path": "/cerca-lavoro-turgovia/giardiniere-a-eba-per-la-cura-del-giardino-e-nuovi-impianti-stellenpartner-ag-kreuzlingen",
@@ -35382,6 +36360,58 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+      "locale": "en",
+      "path": "/en/find-jobs-valais/heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+      "observedPaths": {
+        "en": "/en/find-jobs-valais/heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Heating installer opus personal ag zweigniederlassung altdorf",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Brig",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "en": "heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "de": "heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "fr": "heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-vallese/heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "en": "/en/find-jobs-valais/heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "de": "/de/jobs-im-wallis/heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "fr": "/fr/trouver-emploi-valais/heating-installer-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -38371,6 +39401,57 @@
       ]
     },
     {
+      "slug": "ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59",
+      "locale": "it",
+      "path": "/cerca-lavoro-ticino/ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59",
+      "observedPaths": {
+        "it": "/cerca-lavoro-ticino/ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Ingenieur de recherche ai pre entrainement remote tether operations islamabad 2dac8c59",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59",
+        "en": "ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59",
+        "de": "ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59",
+        "fr": "ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59",
+        "en": "/en/find-jobs-ticino/ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59",
+        "de": "/de/jobs-im-tessin/ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59",
+        "fr": "/fr/trouver-emploi-tessin/ingenieur-de-recherche-ai-pre-entrainement-100-remote-tether-operations-islamabad-2dac8c59"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "ingenieur-electrique-h-f-80-100-yellowshark-ag-cham",
       "locale": "fr",
       "path": "/fr/trouver-emploi-zoug/ingenieur-electrique-h-f-80-100-yellowshark-ag-cham",
@@ -38732,6 +39813,110 @@
       ]
     },
     {
+      "slug": "insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern",
+      "locale": "it",
+      "path": "/cerca-lavoro-berna/insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern",
+      "observedPaths": {
+        "it": "/cerca-lavoro-berna/insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Insegnante di classe 22 lezioni setana ksml kantonaler stellenmarkt fur lehrerinnen und lehrer kanton",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "ti&m",
+      "companyKey": "tim",
+      "location": "Bern",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern",
+        "en": "insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern",
+        "de": "insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern",
+        "fr": "insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern",
+        "en": "/en/find-jobs-bern/insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern",
+        "de": "/de/jobs-im-bern/insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern",
+        "fr": "/fr/trouver-emploi-berne/insegnante-di-classe-22-lezioni-settimana-ksml-kantonaler-stellenmarkt-fur-lehrerinnen-und-lehrer-kanton-bern"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen",
+      "locale": "it",
+      "path": "/cerca-lavoro-basilea/insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen",
+      "observedPaths": {
+        "it": "/cerca-lavoro-basilea/insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Insegnante di classe 6 classe kantonale verwaltung landschaft diepflingen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Basel",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen",
+        "en": "insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen",
+        "de": "insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen",
+        "fr": "insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-basilea/insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen",
+        "en": "/en/find-jobs-basel/insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen",
+        "de": "/de/jobs-im-basel/insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen",
+        "fr": "/fr/trouver-emploi-bale/insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "insegnante-di-scuola-media-mba-per-economia-e-diritto-kantonale-verwaltung-zurich-zurich",
       "locale": "it",
       "path": "/cerca-lavoro-zurigo/insegnante-di-scuola-media-mba-per-economia-e-diritto-kantonale-verwaltung-zurich-zurich/",
@@ -38908,6 +40093,121 @@
       ]
     },
     {
+      "slug": "installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-zurich/installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-zurich/installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag/"
+      },
+      "queries": [
+        {
+          "query": "salaire electricien",
+          "clicks": 0,
+          "impressions": 2
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "salaire electricien",
+      "title": "Installateur electricien installatrice electricienne pour le service et les interventions sur le terrain sta personal ag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag",
+        "en": "installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag",
+        "de": "installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag",
+        "en": "/en/find-jobs-zurich/installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag",
+        "de": "/de/jobs-im-zurich/installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag",
+        "fr": "/fr/trouver-emploi-zurich/installateur-electricien-installatrice-electricienne-pour-le-service-et-les-interventions-sur-le-terrain-sta-personal-ag"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-valais/installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-valais/installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41/"
+      },
+      "queries": [
+        {
+          "query": "emploi valais 3 derniers jours",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "emploi valais 3 derniers jours",
+      "title": "Installateur sanitaire experimente h agat placements fixes et temporaires sa 671f6f41",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Sion",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41",
+        "en": "installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41",
+        "de": "installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41",
+        "fr": "installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-vallese/installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41",
+        "en": "/en/find-jobs-valais/installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41",
+        "de": "/de/jobs-im-wallis/installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41",
+        "fr": "/fr/trouver-emploi-valais/installateur-sanitaire-experimente-100-h-f-agat-placements-fixes-et-temporaires-sa-sion-671f6f41"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "installateur-trice-electricien-ne-mit-servicetatigkeiten-fachkraft-ch-gmbh-sursee",
       "locale": "fr",
       "path": "/fr/trouver-emploi-lucerne/installateur-trice-electricien-ne-mit-servicetatigkeiten-fachkraft-ch-gmbh-sursee",
@@ -38948,6 +40248,57 @@
         "en": "/en/find-jobs-lucerne/installateur-trice-electricien-ne-mit-servicetatigkeiten-fachkraft-ch-gmbh-sursee",
         "de": "/de/jobs-im-luzern/installateur-trice-electricien-ne-mit-servicetatigkeiten-fachkraft-ch-gmbh-sursee",
         "fr": "/fr/trouver-emploi-lucerne/installateur-trice-electricien-ne-mit-servicetatigkeiten-fachkraft-ch-gmbh-sursee"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug",
+      "locale": "it",
+      "path": "/cerca-lavoro-zugo/installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug",
+      "observedPaths": {
+        "it": "/cerca-lavoro-zugo/installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Installatore trice elettrico per diversi lavori di installazione stellentreff ag zug",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug",
+        "en": "installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug",
+        "de": "installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug",
+        "fr": "installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zugo/installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug",
+        "en": "/en/find-jobs-zug/installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug",
+        "de": "/de/jobs-im-zug/installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug",
+        "fr": "/fr/trouver-emploi-zoug/installatore-trice-elettrico-a-per-diversi-lavori-di-installazione-stellentreff-ag-zug"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -40453,6 +41804,58 @@
       ]
     },
     {
+      "slug": "kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich",
+      "locale": "de",
+      "path": "/de/jobs-im-tessin/kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich",
+      "observedPaths": {
+        "de": "/de/jobs-im-tessin/kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Kinderarztin kinderarzt 50 mehr zeit fur kinder weniger fur administration medimeo ag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich",
+        "en": "kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich",
+        "de": "kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich",
+        "fr": "kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich",
+        "en": "/en/find-jobs-ticino/kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich",
+        "de": "/de/jobs-im-tessin/kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich",
+        "fr": "/fr/trouver-emploi-tessin/kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "kinderarztin-kinderarzt-60-100-etablierte-padiatrie-in-moderner-gruppenpraxis-medimeo-ag-olten",
       "locale": "de",
       "path": "/de/jobs-in-solothurn/kinderarztin-kinderarzt-60-100-etablierte-padiatrie-in-moderner-gruppenpraxis-medimeo-ag-olten/",
@@ -41095,6 +42498,57 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo",
+      "locale": "de",
+      "path": "/de/jobs-in-st-gallen/kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo",
+      "observedPaths": {
+        "de": "/de/jobs-in-st-gallen/kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Kundenbetreuer leistungen krankentaggeld helsana san gallo",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo",
+        "en": "kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo",
+        "de": "kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo",
+        "fr": "kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-san-gallo/kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo",
+        "en": "/en/find-jobs-st-gallen/kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo",
+        "de": "/de/jobs-im-st-gallen/kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo",
+        "fr": "/fr/trouver-emploi-saint-gall/kundenbetreuer-leistungen-krankentaggeld-a-80-100-helsana-san-gallo"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -43734,6 +45188,57 @@
       ]
     },
     {
+      "slug": "localita-hitzkirch-romerswil-aesch",
+      "locale": "it",
+      "path": "/cerca-lavoro-ticino/localita-hitzkirch-romerswil-aesch",
+      "observedPaths": {
+        "it": "/cerca-lavoro-ticino/localita-hitzkirch-romerswil-aesch"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Localita hitzkirch romerswil aesch",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "localita-hitzkirch-romerswil-aesch",
+        "en": "localita-hitzkirch-romerswil-aesch",
+        "de": "localita-hitzkirch-romerswil-aesch",
+        "fr": "localita-hitzkirch-romerswil-aesch"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/localita-hitzkirch-romerswil-aesch",
+        "en": "/en/find-jobs-ticino/localita-hitzkirch-romerswil-aesch",
+        "de": "/de/jobs-im-tessin/localita-hitzkirch-romerswil-aesch",
+        "fr": "/fr/trouver-emploi-tessin/localita-hitzkirch-romerswil-aesch"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "localita-johannesburg-za",
       "locale": "it",
       "path": "/cerca-lavoro-ticino/localita-johannesburg-za",
@@ -43987,6 +45492,57 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "localita-muri-ag-aargau",
+      "locale": "it",
+      "path": "/cerca-lavoro-ticino/localita-muri-ag-aargau",
+      "observedPaths": {
+        "it": "/cerca-lavoro-ticino/localita-muri-ag-aargau"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Localita muri ag aargau",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "localita-muri-ag-aargau",
+        "en": "localita-muri-ag-aargau",
+        "de": "localita-muri-ag-aargau",
+        "fr": "localita-muri-ag-aargau"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/localita-muri-ag-aargau",
+        "en": "/en/find-jobs-ticino/localita-muri-ag-aargau",
+        "de": "/de/jobs-im-tessin/localita-muri-ag-aargau",
+        "fr": "/fr/trouver-emploi-tessin/localita-muri-ag-aargau"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -44964,6 +46520,57 @@
       ]
     },
     {
+      "slug": "localite-hfr-meyriez-murten",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-tessin/localite-hfr-meyriez-murten",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-tessin/localite-hfr-meyriez-murten"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Localite hfr meyriez murten",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "localite-hfr-meyriez-murten",
+        "en": "localite-hfr-meyriez-murten",
+        "de": "localite-hfr-meyriez-murten",
+        "fr": "localite-hfr-meyriez-murten"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/localite-hfr-meyriez-murten",
+        "en": "/en/find-jobs-ticino/localite-hfr-meyriez-murten",
+        "de": "/de/jobs-im-tessin/localite-hfr-meyriez-murten",
+        "fr": "/fr/trouver-emploi-tessin/localite-hfr-meyriez-murten"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "localite-hirzel",
       "locale": "fr",
       "path": "/fr/trouver-emploi-tessin/localite-hirzel",
@@ -45015,6 +46622,57 @@
       ]
     },
     {
+      "slug": "localite-ittigen",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-tessin/localite-ittigen",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-tessin/localite-ittigen"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Localite ittigen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "localite-ittigen",
+        "en": "localite-ittigen",
+        "de": "localite-ittigen",
+        "fr": "localite-ittigen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/localite-ittigen",
+        "en": "/en/find-jobs-ticino/localite-ittigen",
+        "de": "/de/jobs-im-tessin/localite-ittigen",
+        "fr": "/fr/trouver-emploi-tessin/localite-ittigen"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "localite-mittelhausern-gemeinde-koniz",
       "locale": "fr",
       "path": "/fr/trouver-emploi-tessin/localite-mittelhausern-gemeinde-koniz",
@@ -45055,6 +46713,108 @@
         "en": "/en/find-jobs-ticino/localite-mittelhausern-gemeinde-koniz",
         "de": "/de/jobs-im-tessin/localite-mittelhausern-gemeinde-koniz",
         "fr": "/fr/trouver-emploi-tessin/localite-mittelhausern-gemeinde-koniz"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "localite-niederweningen",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-tessin/localite-niederweningen",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-tessin/localite-niederweningen"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Localite niederweningen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "localite-niederweningen",
+        "en": "localite-niederweningen",
+        "de": "localite-niederweningen",
+        "fr": "localite-niederweningen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/localite-niederweningen",
+        "en": "/en/find-jobs-ticino/localite-niederweningen",
+        "de": "/de/jobs-im-tessin/localite-niederweningen",
+        "fr": "/fr/trouver-emploi-tessin/localite-niederweningen"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "localite-region-aletsch-goms",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-tessin/localite-region-aletsch-goms",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-tessin/localite-region-aletsch-goms"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Localite region aletsch goms",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "localite-region-aletsch-goms",
+        "en": "localite-region-aletsch-goms",
+        "de": "localite-region-aletsch-goms",
+        "fr": "localite-region-aletsch-goms"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/localite-region-aletsch-goms",
+        "en": "/en/find-jobs-ticino/localite-region-aletsch-goms",
+        "de": "/de/jobs-im-tessin/localite-region-aletsch-goms",
+        "fr": "/fr/trouver-emploi-tessin/localite-region-aletsch-goms"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -45158,6 +46918,57 @@
         "en": "/en/find-jobs-ticino/localite-riyadh-mecca-province",
         "de": "/de/jobs-im-tessin/localite-riyadh-mecca-province",
         "fr": "/fr/trouver-emploi-tessin/localite-riyadh-mecca-province"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "localite-rothenbrunnen",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-tessin/localite-rothenbrunnen",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-tessin/localite-rothenbrunnen"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Localite rothenbrunnen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "localite-rothenbrunnen",
+        "en": "localite-rothenbrunnen",
+        "de": "localite-rothenbrunnen",
+        "fr": "localite-rothenbrunnen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/localite-rothenbrunnen",
+        "en": "/en/find-jobs-ticino/localite-rothenbrunnen",
+        "de": "/de/jobs-im-tessin/localite-rothenbrunnen",
+        "fr": "/fr/trouver-emploi-tessin/localite-rothenbrunnen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -45373,6 +47184,58 @@
       ]
     },
     {
+      "slug": "localite-zaziwil",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-tessin/localite-zaziwil",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-tessin/localite-zaziwil"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Localite zazi",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Wil",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "localite-zaziwil",
+        "en": "localite-zaziwil",
+        "de": "localite-zaziwil",
+        "fr": "localite-zaziwil"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/localite-zaziwil",
+        "en": "/en/find-jobs-ticino/localite-zaziwil",
+        "de": "/de/jobs-im-tessin/localite-zaziwil",
+        "fr": "/fr/trouver-emploi-tessin/localite-zaziwil"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "localite-zufikon",
       "locale": "fr",
       "path": "/fr/trouver-emploi-tessin/localite-zufikon",
@@ -45524,6 +47387,58 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "location-aarau",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-aarau",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-aarau"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Aarau",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-aarau",
+        "en": "location-aarau",
+        "de": "location-aarau",
+        "fr": "location-aarau"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-aarau",
+        "en": "/en/find-jobs-ticino/location-aarau",
+        "de": "/de/jobs-im-tessin/location-aarau",
+        "fr": "/fr/trouver-emploi-tessin/location-aarau"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -45679,6 +47594,108 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "location-bruchsal",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-bruchsal",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-bruchsal"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location bruchsal",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-bruchsal",
+        "en": "location-bruchsal",
+        "de": "location-bruchsal",
+        "fr": "location-bruchsal"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-bruchsal",
+        "en": "/en/find-jobs-ticino/location-bruchsal",
+        "de": "/de/jobs-im-tessin/location-bruchsal",
+        "fr": "/fr/trouver-emploi-tessin/location-bruchsal"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "location-buckten",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-buckten",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-buckten"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location buckten",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-buckten",
+        "en": "location-buckten",
+        "de": "location-buckten",
+        "fr": "location-buckten"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-buckten",
+        "en": "/en/find-jobs-ticino/location-buckten",
+        "de": "/de/jobs-im-tessin/location-buckten",
+        "fr": "/fr/trouver-emploi-tessin/location-buckten"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -45988,6 +48005,57 @@
       ]
     },
     {
+      "slug": "location-giumaglio",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-giumaglio",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-giumaglio"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location giumaglio",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-giumaglio",
+        "en": "location-giumaglio",
+        "de": "location-giumaglio",
+        "fr": "location-giumaglio"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-giumaglio",
+        "en": "/en/find-jobs-ticino/location-giumaglio",
+        "de": "/de/jobs-im-tessin/location-giumaglio",
+        "fr": "/fr/trouver-emploi-tessin/location-giumaglio"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "location-goldach",
       "locale": "en",
       "path": "/en/find-jobs-ticino/location-goldach",
@@ -46087,6 +48155,160 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "location-hildisrieden",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-hildisrieden",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-hildisrieden"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location hildisrieden",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-hildisrieden",
+        "en": "location-hildisrieden",
+        "de": "location-hildisrieden",
+        "fr": "location-hildisrieden"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-hildisrieden",
+        "en": "/en/find-jobs-ticino/location-hildisrieden",
+        "de": "/de/jobs-im-tessin/location-hildisrieden",
+        "fr": "/fr/trouver-emploi-tessin/location-hildisrieden"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "location-hinterkappelen",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-hinterkappelen",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-hinterkappelen"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location hinterkappelen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-hinterkappelen",
+        "en": "location-hinterkappelen",
+        "de": "location-hinterkappelen",
+        "fr": "location-hinterkappelen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-hinterkappelen",
+        "en": "/en/find-jobs-ticino/location-hinterkappelen",
+        "de": "/de/jobs-im-tessin/location-hinterkappelen",
+        "fr": "/fr/trouver-emploi-tessin/location-hinterkappelen"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "location-hirslanden-klinik-aarau",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-hirslanden-klinik-aarau",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-hirslanden-klinik-aarau"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location hirslanden klinik",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Aarau",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-hirslanden-klinik-aarau",
+        "en": "location-hirslanden-klinik-aarau",
+        "de": "location-hirslanden-klinik-aarau",
+        "fr": "location-hirslanden-klinik-aarau"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-hirslanden-klinik-aarau",
+        "en": "/en/find-jobs-ticino/location-hirslanden-klinik-aarau",
+        "de": "/de/jobs-im-tessin/location-hirslanden-klinik-aarau",
+        "fr": "/fr/trouver-emploi-tessin/location-hirslanden-klinik-aarau"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -46294,6 +48516,108 @@
       ]
     },
     {
+      "slug": "location-suhr-reiden",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-suhr-reiden",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-suhr-reiden"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location suhr reiden",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-suhr-reiden",
+        "en": "location-suhr-reiden",
+        "de": "location-suhr-reiden",
+        "fr": "location-suhr-reiden"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-suhr-reiden",
+        "en": "/en/find-jobs-ticino/location-suhr-reiden",
+        "de": "/de/jobs-im-tessin/location-suhr-reiden",
+        "fr": "/fr/trouver-emploi-tessin/location-suhr-reiden"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "location-uri",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-uri",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-uri"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location uri",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-uri",
+        "en": "location-uri",
+        "de": "location-uri",
+        "fr": "location-uri"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-uri",
+        "en": "/en/find-jobs-ticino/location-uri",
+        "de": "/de/jobs-im-tessin/location-uri",
+        "fr": "/fr/trouver-emploi-tessin/location-uri"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "location-winterthur-ch",
       "locale": "en",
       "path": "/en/find-jobs-ticino/location-winterthur-ch",
@@ -46334,6 +48658,58 @@
         "en": "/en/find-jobs-ticino/location-winterthur-ch",
         "de": "/de/jobs-im-tessin/location-winterthur-ch",
         "fr": "/fr/trouver-emploi-tessin/location-winterthur-ch"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "location-wohlen-bei-bern",
+      "locale": "en",
+      "path": "/en/find-jobs-ticino/location-wohlen-bei-bern",
+      "observedPaths": {
+        "en": "/en/find-jobs-ticino/location-wohlen-bei-bern"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Location bei",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Bern",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "location-wohlen-bei-bern",
+        "en": "location-wohlen-bei-bern",
+        "de": "location-wohlen-bei-bern",
+        "fr": "location-wohlen-bei-bern"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/location-wohlen-bei-bern",
+        "en": "/en/find-jobs-ticino/location-wohlen-bei-bern",
+        "de": "/de/jobs-im-tessin/location-wohlen-bei-bern",
+        "fr": "/fr/trouver-emploi-tessin/location-wohlen-bei-bern"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -48042,10 +50418,10 @@
         "fr": "material-testing-laboratory-technician-m-w-d-100-ems-chemie-domat-ems"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/material-testing-laboratory-technician-m-w-d-100-ems-chemie-domat-ems",
-        "en": "/en/find-jobs-ticino/material-testing-laboratory-technician-m-w-d-100-ems-chemie-domat-ems",
-        "de": "/de/jobs-im-tessin/material-testing-laboratory-technician-m-w-d-100-ems-chemie-domat-ems",
-        "fr": "/fr/trouver-emploi-tessin/material-testing-laboratory-technician-m-w-d-100-ems-chemie-domat-ems"
+        "it": "/cerca-lavoro-grigioni/material-testing-laboratory-technician-m-w-d-100-ems-chemie-domat-ems",
+        "en": "/en/find-jobs-graubunden/material-testing-laboratory-technician-m-w-d-100-ems-chemie-domat-ems",
+        "de": "/de/jobs-in-graubunden/material-testing-laboratory-technician-m-w-d-100-ems-chemie-domat-ems",
+        "fr": "/fr/trouver-emploi-grisons/material-testing-laboratory-technician-m-w-d-100-ems-chemie-domat-ems"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -48106,6 +50482,58 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur",
+      "locale": "it",
+      "path": "/cerca-lavoro-zurigo/meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur",
+      "observedPaths": {
+        "it": "/cerca-lavoro-zurigo/meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Meccanico di macchine agricole con interessanti opportunita di sviluppo sta personal ag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Winterthur",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur",
+        "en": "meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur",
+        "de": "meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur",
+        "fr": "meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur",
+        "en": "/en/find-jobs-zurich/meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur",
+        "de": "/de/jobs-im-zurich/meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur",
+        "fr": "/fr/trouver-emploi-zurich/meccanico-a-di-macchine-agricole-con-interessanti-opportunita-di-sviluppo-sta-personal-ag-winterthur"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -48617,6 +51045,58 @@
         "en": "/en/find-jobs-ticino/media-specialist-the-swatch-group-ltd-rue-nicolas-g-hayek-strasse-2502-biel-bienne-bern-suisse-adr-7ubeic",
         "de": "/de/jobs-im-tessin/media-specialist-the-swatch-group-ltd-rue-nicolas-g-hayek-strasse-2502-biel-bienne-bern-suisse-adr-7ubeic",
         "fr": "/fr/trouver-emploi-tessin/media-specialist-the-swatch-group-ltd-rue-nicolas-g-hayek-strasse-2502-biel-bienne-bern-suisse-adr-7ubeic"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne",
+      "locale": "it",
+      "path": "/cerca-lavoro-berna/mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne",
+      "observedPaths": {
+        "it": "/cerca-lavoro-berna/mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Mediamatico grafico ca 20 con salario orario hirslanden klinik bienne",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Biel",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne",
+        "en": "mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne",
+        "de": "mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne",
+        "fr": "mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne",
+        "en": "/en/find-jobs-bern/mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne",
+        "de": "/de/jobs-im-bern/mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne",
+        "fr": "/fr/trouver-emploi-berne/mediamatico-a-grafico-a-a-ca-20-con-salario-orario-hirslanden-klinik-biel-bienne"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -50328,6 +52808,11 @@
           "impressions": 4
         },
         {
+          "query": "agenzia del lavoro mendrisio",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
           "query": "lavoro mendrisio part time",
           "clicks": 0,
           "impressions": 3
@@ -50338,12 +52823,22 @@
           "impressions": 3
         },
         {
+          "query": "agenzie mendrisio lavoro",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
           "query": "in euro",
           "clicks": 0,
           "impressions": 2
         },
         {
           "query": "lavoro mendrisio",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "lavoro svizzera mendrisio",
           "clicks": 0,
           "impressions": 2
         },
@@ -50368,7 +52863,7 @@
           "impressions": 1
         },
         {
-          "query": "agenzia del lavoro mendrisio",
+          "query": "agenzia di lavoro mendrisio",
           "clicks": 0,
           "impressions": 1
         },
@@ -50378,37 +52873,22 @@
           "impressions": 1
         },
         {
-          "query": "agenzie lavoro svizzera mendrisio",
+          "query": "agenzia per il lavoro mendrisio",
           "clicks": 0,
           "impressions": 1
         },
         {
-          "query": "cerco lavoro mendrisio",
+          "query": "agenzie di lavoro mendrisio",
           "clicks": 0,
           "impressions": 1
         },
         {
-          "query": "citta di mendrisio offerte di lavoro",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "jobs",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "jobs mendrisio",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "jobs near me",
+          "query": "agenzie lavoro mendrisio",
           "clicks": 0,
           "impressions": 1
         }
       ],
-      "totalImpressions": 113,
+      "totalImpressions": 122,
       "totalClicks": 0,
       "topQuery": "full time jobs near me",
       "title": "mendrisio",
@@ -50450,6 +52930,11 @@
       },
       "queries": [
         {
+          "query": "indeed ch mendrisio",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
           "query": "jobs mendrisio",
           "clicks": 0,
           "impressions": 1
@@ -50465,6 +52950,11 @@
           "impressions": 1
         },
         {
+          "query": "offre d'emploi tessin",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
           "query": "sintetica couvet",
           "clicks": 0,
           "impressions": 1
@@ -50475,9 +52965,9 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 5,
+      "totalImpressions": 7,
       "totalClicks": 0,
-      "topQuery": "jobs mendrisio",
+      "topQuery": "indeed ch mendrisio",
       "title": "mendrisio",
       "titleByLocale": {
         "it": "",
@@ -50522,17 +53012,27 @@
         {
           "query": "offerte di lavoro mendrisio negli ultimi 3 giorni",
           "clicks": 1,
-          "impressions": 73
+          "impressions": 77
         },
         {
           "query": "lavoro mendrisio",
           "clicks": 0,
-          "impressions": 55
+          "impressions": 65
         },
         {
           "query": "offerte di lavoro mendrisio",
           "clicks": 0,
-          "impressions": 21
+          "impressions": 25
+        },
+        {
+          "query": "aziende mendrisio che assumono",
+          "clicks": 1,
+          "impressions": 18
+        },
+        {
+          "query": "offerte lavoro mendrisio",
+          "clicks": 1,
+          "impressions": 18
         },
         {
           "query": "\"das\" \"assicurazioni\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\"",
@@ -50540,34 +53040,39 @@
           "impressions": 18
         },
         {
-          "query": "aziende mendrisio che assumono",
-          "clicks": 1,
-          "impressions": 17
-        },
-        {
-          "query": "offerte lavoro mendrisio",
-          "clicks": 1,
-          "impressions": 15
+          "query": "cerco lavoro mendrisio",
+          "clicks": 0,
+          "impressions": 12
         },
         {
           "query": "lavoro mendrisio chiasso",
           "clicks": 0,
-          "impressions": 11
+          "impressions": 12
         },
         {
           "query": "mendrisio lavoro",
           "clicks": 0,
-          "impressions": 11
-        },
-        {
-          "query": "cerco lavoro mendrisio",
-          "clicks": 0,
-          "impressions": 10
+          "impressions": 12
         },
         {
           "query": "offerte di lavoro mendrisio svizzera",
           "clicks": 0,
-          "impressions": 9
+          "impressions": 10
+        },
+        {
+          "query": "lavoro in svizzera mendrisio",
+          "clicks": 0,
+          "impressions": 7
+        },
+        {
+          "query": "lavoro svizzera mendrisio",
+          "clicks": 0,
+          "impressions": 7
+        },
+        {
+          "query": "offerte di lavoro mendrisiotto",
+          "clicks": 0,
+          "impressions": 7
         },
         {
           "query": "ti offro lavoro mendrisio",
@@ -50581,21 +53086,6 @@
         },
         {
           "query": "fabbriche mendrisio offerta lavoro",
-          "clicks": 0,
-          "impressions": 6
-        },
-        {
-          "query": "lavoro in svizzera mendrisio",
-          "clicks": 0,
-          "impressions": 6
-        },
-        {
-          "query": "lavoro svizzera mendrisio",
-          "clicks": 0,
-          "impressions": 6
-        },
-        {
-          "query": "offerte di lavoro mendrisiotto",
           "clicks": 0,
           "impressions": 6
         },
@@ -50615,13 +53105,13 @@
           "impressions": 5
         },
         {
-          "query": "lavoro grafico",
+          "query": "job mendrisio",
           "clicks": 0,
           "impressions": 5
         }
       ],
-      "totalImpressions": 408,
-      "totalClicks": 6,
+      "totalImpressions": 459,
+      "totalClicks": 7,
       "topQuery": "offerte di lavoro mendrisio negli ultimi 3 giorni",
       "title": "mendrisio",
       "titleByLocale": {
@@ -50874,6 +53364,58 @@
       ]
     },
     {
+      "slug": "metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau",
+      "locale": "en",
+      "path": "/en/find-jobs-aargau/metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau",
+      "observedPaths": {
+        "en": "/en/find-jobs-aargau/metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Metal construction practitioner for workshop work sta personal ag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Aarau",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau",
+        "en": "metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau",
+        "de": "metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau",
+        "fr": "metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-argovia/metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau",
+        "en": "/en/find-jobs-aargau/metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau",
+        "de": "/de/jobs-im-aargau/metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau",
+        "fr": "/fr/trouver-emploi-argovie/metal-construction-practitioner-for-workshop-work-sta-personal-ag-aarau"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "metal-inventory-controller-mks-pamp-castel-san-pietro-wfpikp",
       "locale": "fr",
       "path": "/fr/trouver-emploi-tessin/metal-inventory-controller-mks-pamp-castel-san-pietro-wfpikp",
@@ -50978,6 +53520,57 @@
       ]
     },
     {
+      "slug": "metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee",
+      "locale": "de",
+      "path": "/de/jobs-in-luzern/metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee",
+      "observedPaths": {
+        "de": "/de/jobs-in-luzern/metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Metallbauer in fur tormontagen mit service und elektrischen installationen stellentreff ag sursee",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee",
+        "en": "metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee",
+        "de": "metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee",
+        "fr": "metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-lucerna/metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee",
+        "en": "/en/find-jobs-lucerne/metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee",
+        "de": "/de/jobs-im-luzern/metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee",
+        "fr": "/fr/trouver-emploi-lucerne/metallbauer-in-fur-tormontagen-mit-service-und-elektrischen-installationen-stellentreff-ag-sursee"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "metallbauer-in-fur-try-hire-sta-personal-ag-gosgen",
       "locale": "de",
       "path": "/de/jobs-in-solothurn/metallbauer-in-fur-try-hire-sta-personal-ag-gosgen",
@@ -51075,6 +53668,58 @@
         "en": "/en/find-jobs-thurgau/metallbauer-in-mit-chromstahl-schweissen-fachkraft-ch-gmbh-wil-sg",
         "de": "/de/jobs-im-thurgau/metallbauer-in-mit-chromstahl-schweissen-fachkraft-ch-gmbh-wil-sg",
         "fr": "/fr/trouver-emploi-thurgovie/metallbauer-in-mit-chromstahl-schweissen-fachkraft-ch-gmbh-wil-sg"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden",
+      "locale": "en",
+      "path": "/en/find-jobs-aargau/metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden",
+      "observedPaths": {
+        "en": "/en/find-jobs-aargau/metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Metallbauer project manager with project responsibility sta personal ag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Baden",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden",
+        "en": "metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden",
+        "de": "metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden",
+        "fr": "metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-argovia/metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden",
+        "en": "/en/find-jobs-aargau/metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden",
+        "de": "/de/jobs-im-aargau/metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden",
+        "fr": "/fr/trouver-emploi-argovie/metallbauer-project-manager-with-project-responsibility-sta-personal-ag-baden"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -52075,6 +54720,58 @@
       ]
     },
     {
+      "slug": "mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel",
+      "locale": "de",
+      "path": "/de/jobs-in-basel/mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel",
+      "observedPaths": {
+        "de": "/de/jobs-in-basel/mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Mitarbeiter in verkauf herrenkonfektion 20",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Manor AG",
+      "companyKey": "manor-ag",
+      "location": "Basel",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel",
+        "en": "mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel",
+        "de": "mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel",
+        "fr": "mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-basilea/mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel",
+        "en": "/en/find-jobs-basel/mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel",
+        "de": "/de/jobs-im-basel/mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel",
+        "fr": "/fr/trouver-emploi-bale/mitarbeiter-in-verkauf-herrenkonfektion-20-manor-ag-basel"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "mitarbeiter-m-w-d-im-sales-80-new-yorker-interlaken",
       "locale": "en",
       "path": "/en/find-jobs-bern/mitarbeiter-m-w-d-im-sales-80-new-yorker-interlaken/",
@@ -52455,6 +55152,58 @@
         "en": "/en/find-jobs-ticino/mitglied-der-geschaftsleitung-abteilungsleitung-ressourcen-leitung-bereich-technik-confederazione-svizzera-mittelhausern",
         "de": "/de/jobs-im-tessin/mitglied-der-geschaftsleitung-abteilungsleitung-ressourcen-leitung-bereich-technik-confederazione-svizzera-mittelhausern",
         "fr": "/fr/trouver-emploi-tessin/mitglied-der-geschaftsleitung-abteilungsleitung-ressourcen-leitung-bereich-technik-confederazione-svizzera-mittelhausern"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "mobile-developpeur-kotlin-mp-native-fincons-group-lugano",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-tessin/mobile-developpeur-kotlin-mp-native-fincons-group-lugano",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-tessin/mobile-developpeur-kotlin-mp-native-fincons-group-lugano"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Mobile developpeur kotlin mp native",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Fincons Group",
+      "companyKey": "fincons-group",
+      "location": "Lugano",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "mobile-developpeur-kotlin-mp-native-fincons-group-lugano",
+        "en": "mobile-developpeur-kotlin-mp-native-fincons-group-lugano",
+        "de": "mobile-developpeur-kotlin-mp-native-fincons-group-lugano",
+        "fr": "mobile-developpeur-kotlin-mp-native-fincons-group-lugano"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/mobile-developpeur-kotlin-mp-native-fincons-group-lugano",
+        "en": "/en/find-jobs-ticino/mobile-developpeur-kotlin-mp-native-fincons-group-lugano",
+        "de": "/de/jobs-im-tessin/mobile-developpeur-kotlin-mp-native-fincons-group-lugano",
+        "fr": "/fr/trouver-emploi-tessin/mobile-developpeur-kotlin-mp-native-fincons-group-lugano"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -54797,6 +57546,69 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "paralegale-specializzato-in-contenzioso-ubs-zurich",
+      "locale": "it",
+      "path": "/cerca-lavoro-zurigo/paralegale-specializzato-in-contenzioso-ubs-zurich/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-zurigo/paralegale-specializzato-in-contenzioso-ubs-zurich"
+      },
+      "queries": [
+        {
+          "query": "ubs job",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "cerco lavoro a zurigo svizzera",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 3,
+      "totalClicks": 0,
+      "topQuery": "ubs job",
+      "title": "Paralegale specializzato in contenzioso",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "UBS",
+      "companyKey": "ubs",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "paralegale-specializzato-in-contenzioso-ubs-zurich",
+        "en": "paralegale-specializzato-in-contenzioso-ubs-zurich",
+        "de": "paralegale-specializzato-in-contenzioso-ubs-zurich",
+        "fr": "paralegale-specializzato-in-contenzioso-ubs-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/paralegale-specializzato-in-contenzioso-ubs-zurich",
+        "en": "/en/find-jobs-zurich/paralegale-specializzato-in-contenzioso-ubs-zurich",
+        "de": "/de/jobs-im-zurich/paralegale-specializzato-in-contenzioso-ubs-zurich",
+        "fr": "/fr/trouver-emploi-zurich/paralegale-specializzato-in-contenzioso-ubs-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -60232,6 +63044,57 @@
       ]
     },
     {
+      "slug": "quality-inspector-in-comadur-sa-le-locle",
+      "locale": "en",
+      "path": "/en/find-jobs-neuchatel/quality-inspector-in-comadur-sa-le-locle",
+      "observedPaths": {
+        "en": "/en/find-jobs-neuchatel/quality-inspector-in-comadur-sa-le-locle"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Quality inspector in comadur sa le locle",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "quality-inspector-in-comadur-sa-le-locle",
+        "en": "quality-inspector-in-comadur-sa-le-locle",
+        "de": "quality-inspector-in-comadur-sa-le-locle",
+        "fr": "quality-inspector-in-comadur-sa-le-locle"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-neuchatel/quality-inspector-in-comadur-sa-le-locle",
+        "en": "/en/find-jobs-neuchatel/quality-inspector-in-comadur-sa-le-locle",
+        "de": "/de/jobs-im-neuenburg/quality-inspector-in-comadur-sa-le-locle",
+        "fr": "/fr/trouver-emploi-neuchatel/quality-inspector-in-comadur-sa-le-locle"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "quant-analista-stress-loss-risk-monitoring-fixed-term-contract-ubs-ticino",
       "locale": "it",
       "path": "/cerca-lavoro-ticino/quant-analista-stress-loss-risk-monitoring-fixed-term-contract-ubs-ticino",
@@ -60752,10 +63615,10 @@
         "fr": "rayonleiter-in-grundnahrungsmittel-coop-genossenschaft-meggen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-lucerna/rayonleiter-in-grundnahrungsmittel-coop-genossenschaft-meggen",
-        "en": "/en/find-jobs-lucerne/rayonleiter-in-grundnahrungsmittel-coop-genossenschaft-meggen",
+        "it": "/cerca-lavoro-svitto/rayonleiter-in-grundnahrungsmittel-coop-genossenschaft-meggen",
+        "en": "/en/find-jobs-schwyz/rayonleiter-in-grundnahrungsmittel-coop-genossenschaft-meggen",
         "de": "/de/jobs-im-solothurn/rayonleiter-in-grundnahrungsmittel-coop-genossenschaft-meggen",
-        "fr": "/fr/trouver-emploi-lucerne/rayonleiter-in-grundnahrungsmittel-coop-genossenschaft-meggen"
+        "fr": "/fr/trouver-emploi-schwytz/rayonleiter-in-grundnahrungsmittel-coop-genossenschaft-meggen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -65522,6 +68385,58 @@
       ]
     },
     {
+      "slug": "sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich",
+      "locale": "en",
+      "path": "/en/find-jobs-zurich/sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich",
+      "observedPaths": {
+        "en": "/en/find-jobs-zurich/sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Sachbearbeiter in operations pensionskasse mit fachverantwortung vz vermogenszentrum",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich",
+        "en": "sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich",
+        "de": "sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich",
+        "fr": "sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich",
+        "en": "/en/find-jobs-zurich/sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich",
+        "de": "/de/jobs-im-zurich/sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich",
+        "fr": "/fr/trouver-emploi-zurich/sachbearbeiter-in-operations-pensionskasse-mit-fachverantwortung-80-100-vz-vermogenszentrum-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "sachbearbeiter-ktg-uvg-unternehmensgeschaft-a-helsana-ticino",
       "locale": "fr",
       "path": "/fr/trouver-emploi-tessin/sachbearbeiter-ktg-uvg-unternehmensgeschaft-a-helsana-ticino",
@@ -66852,6 +69767,58 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "sales-associate-m-w-d-60-lidl-svizzera-courgevaux",
+      "locale": "en",
+      "path": "/en/find-jobs-fribourg/sales-associate-m-w-d-60-lidl-svizzera-courgevaux",
+      "observedPaths": {
+        "en": "/en/find-jobs-fribourg/sales-associate-m-w-d-60-lidl-svizzera-courgevaux"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Sales associate courgevaux",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Lidl Svizzera",
+      "companyKey": "lidl-svizzera",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "sales-associate-m-w-d-60-lidl-svizzera-courgevaux",
+        "en": "sales-associate-m-w-d-60-lidl-svizzera-courgevaux",
+        "de": "sales-associate-m-w-d-60-lidl-svizzera-courgevaux",
+        "fr": "sales-associate-m-w-d-60-lidl-svizzera-courgevaux"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-friburgo/sales-associate-m-w-d-60-lidl-svizzera-courgevaux",
+        "en": "/en/find-jobs-fribourg/sales-associate-m-w-d-60-lidl-svizzera-courgevaux",
+        "de": "/de/jobs-im-freiburg/sales-associate-m-w-d-60-lidl-svizzera-courgevaux",
+        "fr": "/fr/trouver-emploi-fribourg/sales-associate-m-w-d-60-lidl-svizzera-courgevaux"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -69667,6 +72634,58 @@
       ]
     },
     {
+      "slug": "seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen",
+      "locale": "en",
+      "path": "/en/find-jobs-st-gallen/seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen",
+      "observedPaths": {
+        "en": "/en/find-jobs-st-gallen/seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Seller 20 st margrethen st margrethen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Lidl Svizzera",
+      "companyKey": "lidl-svizzera",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen",
+        "en": "seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen",
+        "de": "seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen",
+        "fr": "seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-san-gallo/seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen",
+        "en": "/en/find-jobs-st-gallen/seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen",
+        "de": "/de/jobs-im-st-gallen/seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen",
+        "fr": "/fr/trouver-emploi-saint-gall/seller-m-f-d-20-60-st-margrethen-lidl-svizzera-st-margrethen"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "seller-m-f-d-volg-hofstetten-fluh-dfa168",
       "locale": "de",
       "path": "/de/jobs-im-tessin/seller-m-f-d-volg-hofstetten-fluh-dfa168",
@@ -69982,6 +73001,58 @@
         "en": "/en/find-jobs-zurich/senior-associate-contabilita-fiscale-pwc-switzerland-zug-0qtn53",
         "de": "/de/jobs-im-zug/senior-associate-contabilita-fiscale-pwc-switzerland-zug-0qtn53",
         "fr": "/fr/trouver-emploi-zurich/senior-associate-contabilita-fiscale-pwc-switzerland-zug-0qtn53"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich",
+      "locale": "it",
+      "path": "/cerca-lavoro-zurigo/senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich",
+      "observedPaths": {
+        "it": "/cerca-lavoro-zurigo/senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Senior associate manager pension consulting fornimento pensione professionale",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "PwC Switzerland",
+      "companyKey": "pwc-switzerland",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich",
+        "en": "senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich",
+        "de": "senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich",
+        "fr": "senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich",
+        "en": "/en/find-jobs-zurich/senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich",
+        "de": "/de/jobs-im-zurich/senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich",
+        "fr": "/fr/trouver-emploi-zurich/senior-associate-manager-pension-consulting-fornimento-pensione-professionale-80-100-pwc-switzerland-zurich"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -71189,6 +74260,57 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "server-leader-m-f-x-ibis-budget-geneve",
+      "locale": "en",
+      "path": "/en/find-jobs-aargau/server-leader-m-f-x-ibis-budget-geneve",
+      "observedPaths": {
+        "en": "/en/find-jobs-aargau/server-leader-m-f-x-ibis-budget-geneve"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Server leader x ibis budget geneve",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "server-leader-m-f-x-ibis-budget-geneve",
+        "en": "server-leader-m-f-x-ibis-budget-geneve",
+        "de": "server-leader-m-f-x-ibis-budget-geneve",
+        "fr": "server-leader-m-f-x-ibis-budget-geneve"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-argovia/server-leader-m-f-x-ibis-budget-geneve",
+        "en": "/en/find-jobs-aargau/server-leader-m-f-x-ibis-budget-geneve",
+        "de": "/de/jobs-im-aargau/server-leader-m-f-x-ibis-budget-geneve",
+        "fr": "/fr/trouver-emploi-argovie/server-leader-m-f-x-ibis-budget-geneve"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -73843,6 +76965,58 @@
         "en": "/en/find-jobs-ticino/specialista-in-salute-e-sicurezza-ambientale-e-dei-lavoratori-80-100-m-f-d-hitachi-energy-",
         "de": "/de/jobs-im-tessin/specialista-in-salute-e-sicurezza-ambientale-e-dei-lavoratori-80-100-m-f-d-hitachi-energy-",
         "fr": "/fr/trouver-emploi-tessin/specialista-in-salute-e-sicurezza-ambientale-e-dei-lavoratori-80-100-m-f-d-hitachi-energy-"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil",
+      "locale": "it",
+      "path": "/cerca-lavoro-basilea/specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil",
+      "observedPaths": {
+        "it": "/cerca-lavoro-basilea/specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Specialista insegnante inglese kantonale verwaltung landschaft reigolds",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Wil",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil",
+        "en": "specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil",
+        "de": "specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil",
+        "fr": "specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-basilea/specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil",
+        "en": "/en/find-jobs-basel/specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil",
+        "de": "/de/jobs-im-basel/specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil",
+        "fr": "/fr/trouver-emploi-bale/specialista-insegnante-inglese-kantonale-verwaltung-basel-landschaft-reigoldswil"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -76635,6 +79809,108 @@
       ]
     },
     {
+      "slug": "standort-aarberg",
+      "locale": "de",
+      "path": "/de/jobs-im-tessin/standort-aarberg",
+      "observedPaths": {
+        "de": "/de/jobs-im-tessin/standort-aarberg"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Standort aarberg",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "standort-aarberg",
+        "en": "standort-aarberg",
+        "de": "standort-aarberg",
+        "fr": "standort-aarberg"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/standort-aarberg",
+        "en": "/en/find-jobs-ticino/standort-aarberg",
+        "de": "/de/jobs-im-tessin/standort-aarberg",
+        "fr": "/fr/trouver-emploi-tessin/standort-aarberg"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "standort-adelboden",
+      "locale": "de",
+      "path": "/de/jobs-im-tessin/standort-adelboden",
+      "observedPaths": {
+        "de": "/de/jobs-im-tessin/standort-adelboden"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Standort adelboden",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "standort-adelboden",
+        "en": "standort-adelboden",
+        "de": "standort-adelboden",
+        "fr": "standort-adelboden"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/standort-adelboden",
+        "en": "/en/find-jobs-ticino/standort-adelboden",
+        "de": "/de/jobs-im-tessin/standort-adelboden",
+        "fr": "/fr/trouver-emploi-tessin/standort-adelboden"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "standort-alchenfluh-lyssach",
       "locale": "de",
       "path": "/de/jobs-im-tessin/standort-alchenfluh-lyssach",
@@ -77506,6 +80782,57 @@
       ]
     },
     {
+      "slug": "standort-waldstatt",
+      "locale": "de",
+      "path": "/de/jobs-im-tessin/standort-waldstatt",
+      "observedPaths": {
+        "de": "/de/jobs-im-tessin/standort-waldstatt"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Standort waldstatt",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "standort-waldstatt",
+        "en": "standort-waldstatt",
+        "de": "standort-waldstatt",
+        "fr": "standort-waldstatt"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/standort-waldstatt",
+        "en": "/en/find-jobs-ticino/standort-waldstatt",
+        "de": "/de/jobs-im-tessin/standort-waldstatt",
+        "fr": "/fr/trouver-emploi-tessin/standort-waldstatt"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "standort-worblaufen-ittigen",
       "locale": "de",
       "path": "/de/jobs-im-tessin/standort-worblaufen-ittigen",
@@ -78237,10 +81564,10 @@
         "fr": "stv-filialleiter-in-in-ausbildung-denner"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zurigo/stv-filialleiter-in-in-ausbildung-denner",
-        "en": "/en/find-jobs-zurich/stv-filialleiter-in-in-ausbildung-denner",
-        "de": "/de/jobs-in-zurich/stv-filialleiter-in-in-ausbildung-denner",
-        "fr": "/fr/trouver-emploi-zurich/stv-filialleiter-in-in-ausbildung-denner"
+        "it": "/cerca-lavoro-basilea/stv-filialleiter-in-in-ausbildung-denner",
+        "en": "/en/find-jobs-basel/stv-filialleiter-in-in-ausbildung-denner",
+        "de": "/de/jobs-in-basel/stv-filialleiter-in-in-ausbildung-denner",
+        "fr": "/fr/trouver-emploi-bale/stv-filialleiter-in-in-ausbildung-denner"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -81390,6 +84717,58 @@
         "en": "/en/find-jobs-ticino/tecnico-di-sala-operatoria-tso-e-o-infermiere-a-strumentista-eoc-ente-ospedaliero-cantonale-bellinzona-uil16f",
         "de": "/de/jobs-im-tessin/tecnico-di-sala-operatoria-tso-e-o-infermiere-a-strumentista-eoc-ente-ospedaliero-cantonale-bellinzona-uil16f",
         "fr": "/fr/trouver-emploi-tessin/tecnico-di-sala-operatoria-tso-e-o-infermiere-a-strumentista-eoc-ente-ospedaliero-cantonale-bellinzona-uil16f"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel",
+      "locale": "it",
+      "path": "/cerca-lavoro-basilea/tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel",
+      "observedPaths": {
+        "it": "/cerca-lavoro-basilea/tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel"
+      },
+      "queries": [],
+      "totalImpressions": 0,
+      "totalClicks": 0,
+      "topQuery": null,
+      "title": "Tecnico di servizio in campo yellowshark ag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Basel",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel",
+        "en": "tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel",
+        "de": "tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel",
+        "fr": "tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-basilea/tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel",
+        "en": "/en/find-jobs-basel/tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel",
+        "de": "/de/jobs-im-basel/tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel",
+        "fr": "/fr/trouver-emploi-bale/tecnico-di-servizio-in-campo-m-f-100-yellowshark-ag-basel"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -84581,10 +87960,10 @@
         "fr": "vendeur-euse-food-coop-genossenschaft-wangen-an-der-aare-lfj45r"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/vendeur-euse-food-coop-genossenschaft-wangen-an-der-aare-lfj45r",
-        "en": "/en/find-jobs-ticino/vendeur-euse-food-coop-genossenschaft-wangen-an-der-aare-lfj45r",
-        "de": "/de/jobs-im-tessin/vendeur-euse-food-coop-genossenschaft-wangen-an-der-aare-lfj45r",
-        "fr": "/fr/trouver-emploi-tessin/vendeur-euse-food-coop-genossenschaft-wangen-an-der-aare-lfj45r"
+        "it": "/cerca-lavoro-berna/vendeur-euse-food-coop-genossenschaft-wangen-an-der-aare-lfj45r",
+        "en": "/en/find-jobs-bern/vendeur-euse-food-coop-genossenschaft-wangen-an-der-aare-lfj45r",
+        "de": "/de/jobs-in-bern/vendeur-euse-food-coop-genossenschaft-wangen-an-der-aare-lfj45r",
+        "fr": "/fr/trouver-emploi-berne/vendeur-euse-food-coop-genossenschaft-wangen-an-der-aare-lfj45r"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -87114,10 +90493,10 @@
         "fr": "verkaufer-in-denner-ag-interlaken-vz3gdz"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/verkaufer-in-denner-ag-interlaken-vz3gdz",
-        "en": "/en/find-jobs-bern/verkaufer-in-denner-ag-interlaken-vz3gdz",
-        "de": "/de/jobs-in-bern/verkaufer-in-denner-ag-interlaken-vz3gdz",
-        "fr": "/fr/trouver-emploi-berne/verkaufer-in-denner-ag-interlaken-vz3gdz"
+        "it": "/cerca-lavoro-basilea/verkaufer-in-denner-ag-interlaken-vz3gdz",
+        "en": "/en/find-jobs-basel/verkaufer-in-denner-ag-interlaken-vz3gdz",
+        "de": "/de/jobs-in-basel/verkaufer-in-denner-ag-interlaken-vz3gdz",
+        "fr": "/fr/trouver-emploi-bale/verkaufer-in-denner-ag-interlaken-vz3gdz"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -90598,6 +93977,64 @@
       ]
     },
     {
+      "slug": "volketswil",
+      "locale": "en",
+      "path": "/en/find-jobs-zurich/volketswil/",
+      "observedPaths": {
+        "en": "/en/find-jobs-zurich/volketswil/"
+      },
+      "queries": [
+        {
+          "query": "jobs volketswil",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "jobs volketswil",
+      "title": "Volkets",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Wil",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "volketswil",
+        "en": "volketswil",
+        "de": "volketswil",
+        "fr": "volketswil"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/volketswil",
+        "en": "/en/find-jobs-zurich/volketswil",
+        "de": "/de/jobs-im-zurich/volketswil",
+        "fr": "/fr/trouver-emploi-zurich/volketswil"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "volontario-civico-per-attivita-di-magazzino-farmaceutico-luzerner-kantonsspital-luks-luzern",
       "locale": "de",
       "path": "/de/jobs-im-tessin/volontario-civico-per-attivita-di-magazzino-farmaceutico-luzerner-kantonsspital-luks-luzern",
@@ -90746,10 +94183,10 @@
         "fr": "vorsorgeberater-in-fur-die-generalagentur-vorsorge-vermogen-berner-oberland-axa-thu-ish6gz"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/vorsorgeberater-in-fur-die-generalagentur-vorsorge-vermogen-berner-oberland-axa-thu-ish6gz",
-        "en": "/en/find-jobs-ticino/vorsorgeberater-in-fur-die-generalagentur-vorsorge-vermogen-berner-oberland-axa-thu-ish6gz",
-        "de": "/de/jobs-im-tessin/vorsorgeberater-in-fur-die-generalagentur-vorsorge-vermogen-berner-oberland-axa-thu-ish6gz",
-        "fr": "/fr/trouver-emploi-tessin/vorsorgeberater-in-fur-die-generalagentur-vorsorge-vermogen-berner-oberland-axa-thu-ish6gz"
+        "it": "/cerca-lavoro-berna/vorsorgeberater-in-fur-die-generalagentur-vorsorge-vermogen-berner-oberland-axa-thu-ish6gz",
+        "en": "/en/find-jobs-bern/vorsorgeberater-in-fur-die-generalagentur-vorsorge-vermogen-berner-oberland-axa-thu-ish6gz",
+        "de": "/de/jobs-in-bern/vorsorgeberater-in-fur-die-generalagentur-vorsorge-vermogen-berner-oberland-axa-thu-ish6gz",
+        "fr": "/fr/trouver-emploi-berne/vorsorgeberater-in-fur-die-generalagentur-vorsorge-vermogen-berner-oberland-axa-thu-ish6gz"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

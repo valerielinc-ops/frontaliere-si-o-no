@@ -2744,7 +2744,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Collapses the 300px xlw rail gutter (both auth-gate and job-detail views
  // below) when ArticleRailAdStack resolves an all-empty verdict per side —
  // shared with JobOrphanView/JobExpiredView/BlogArticles (issue 4830).
- const { onLeftEmptyResolved, onRightEmptyResolved, style: railStyle } = useRailGridCollapse({ collapseOnEmpty: true });
+ const { onLeftEmptyResolved, onRightEmptyResolved, style: railStyle } = useRailGridCollapse({ collapseOnEmpty: false });
 
  // Canton-aware {canton}/{cantonPrep} interpolation params for the H1,
  // subtitle and CTAs. Derived from the URL-driven `initialFilterCanton`
@@ -11673,7 +11673,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      blocks below the fold, while the gated header (`!hasAccess`) has always
      carried the same six values directly under the h1. Same values, same
      order, one position; the two branches now agree. */}
- <JobDetailMetadataRow>
+ <JobDetailMetadataRow reserveRows={2}>
  <JobDetailMetaPill tone="neutral">
  {t(categoryTranslationKey(selectedJob))}
  </JobDetailMetaPill>

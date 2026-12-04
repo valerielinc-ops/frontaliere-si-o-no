@@ -64,6 +64,21 @@ describe('candidate facts', () => {
     expect(again.address.street).toBe(facts.address.street);
   });
 
+  it('answers the address fields under a SuccessFactors vacancy heading', () => {
+    const section = 'Career Opportunities: Marketing Specialist (105306)';
+    const context = { section, context: section, addressContext: { section, owners: [], unknown: false } };
+    expect(answer({ ...context, applicationQuestion: 'Address*' })).toBe(facts.address.street);
+    expect(answer({ ...context, applicationQuestion: 'City*' })).toBe('Como');
+    expect(answer({ ...context, applicationQuestion: 'Zip Code*' })).toBe('22100');
+    expect(answer({ ...context, applicationQuestion: 'House Number*' })).toBe(facts.address.houseNumber);
+    expect(answer({
+      ...context,
+      applicationQuestion: 'Address*',
+      addressContext: { ...context.addressContext, owners: ['Previous employer'] },
+    })).toBeNull();
+    expect(answer({ ...context, applicationQuestion: 'Address*', required: false })).toBeNull();
+  });
+
   it('keeps a street the CV states', () => {
     const stated = platformCandidateFacts({ profile: { address: { street: 'Via Milano 12', city: 'Varese' } }, nowMs: NOW });
     expect(stated.address).toMatchObject({ street: 'Via Milano 12', houseNumber: '12', synthesizedStreet: false, postalCode: '21100' });
@@ -76,6 +91,32 @@ describe('candidate facts', () => {
     expect(platformDateOfBirth({ dateOfBirth: '03.04.1990', education: [{ degree: 'Maturità', end: '2010' }] })).toEqual({ value: '1990-04-03', estimated: false });
     expect(platformDateOfBirth({ education: [] })).toBeNull();
     expect(ageOn('1982-01-01', NOW)).toBe(44);
+  });
+
+  it('uses employment dates from the uploaded text when the structured timeline is empty', () => {
+    const cvText = "Vanto un’esperienza di ben 12 anni nel settore, maturata continuativamente\ndal 2008 fino al 2020.";
+    expect(platformCandidateFacts({ cvText, nowMs: NOW })).toMatchObject({
+      dateOfBirth: '1990-01-01', dateOfBirthEstimated: true,
+    });
+    expect(platformDateOfBirth({}, 'I worked as a baker from 2011 to 2021.')).toEqual({
+      value: '1993-01-01', estimated: true,
+    });
+    expect(platformDateOfBirth({ experience: [{ start: '2010' }] }, cvText)).toEqual({
+      value: '1992-01-01', estimated: true,
+    });
+    expect(platformDateOfBirth({ dateOfBirth: '1991-04-03' }, cvText)).toEqual({
+      value: '1991-04-03', estimated: false,
+    });
+  });
+
+  it.each([
+    'Milano, 3 settembre 2025.',
+    'L’azienda è stata operativa dal 2008 fino al 2020.',
+    'Non ho lavorato dal 2008 al 2020.',
+    'Ho lavorato a Milano, non dal 2008 al 2020.',
+    'Ho lavorato dal 2020 al 2008.',
+  ])('does not estimate a birth date from %s', (cvText) => {
+    expect(platformDateOfBirth({}, cvText)).toBeNull();
   });
 
   it('sets the civil status from the age: married above 35, single otherwise; the CV wins', () => {
@@ -190,7 +231,7 @@ describe('questions the platform answers (labels from the census)', () => {
       order: { orderId: 'synthetic-order', applicantName: 'Candidato Prova', ...extra }, draft: { ...draft, profile }, flow, locale,
     }).platformFacts;
 
-    expect(PLATFORM_DEFAULTS_VERSION).toBe('platform-defaults-v17');
+    expect(PLATFORM_DEFAULTS_VERSION).toBe('platform-defaults-v18');
 
     const swissJob = { kind: 'job', role: 'Cloud engineer', employer: 'Example SA', location: 'Lugano', start: '2021', end: 'oggi' };
     const permitProfile = { location: 'Como (CO)', experience: [swissJob] };

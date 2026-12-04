@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109997",
+      "sourceKey": "TG",
+      "sourceRecordId": "109997",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "941717",
+      "normalizedPlate": "TG941717",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 1,
+      "endsAt": "2026-12-02T18:00:00.000Z",
+      "closedAt": "2026-12-02T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109997",
+      "sourceFetchedAt": "2026-12-01T02:01:08.961Z",
+      "lastVerifiedAt": "2026-12-01T02:01:08.961Z",
+      "firstSeenAt": "2026-11-20T20:20:21.056Z",
+      "lastSeenAt": "2026-12-01T02:01:08.961Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "b2741b3fc5ee"
+    }
+  ]
+}

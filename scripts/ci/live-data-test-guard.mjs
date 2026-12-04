@@ -526,11 +526,25 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
  */
 export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
   {
+    file: 'tests/git-commit-data-job-slice-ceiling.test.ts',
+    roots: ['data/jobs/'],
+    since: '2026-11-28',
+    evidence: 'review',
+    reason: 'le slice data/jobs/ sono scritte e lette solo in repository git temporanei (mkdtemp) creati dal test; dal checkout legge gli script sotto prova',
+  },
+  {
     file: 'tests/fiscal-facts-forbidden-phrases.test.ts',
     roots: ['services/locales/'],
     since: '2026-10-31',
     evidence: 'review',
     reason: 'scansiona solo i file regolari di services/locales, tradotti a mano: i blog-meta e blog-body del corpus sono symlink e listFiles li salta con entry.isFile()',
+  },
+  {
+    file: 'tests/ci/assemble-key-inputs-changed.test.ts',
+    roots: ['data/job-canton-pins.json', 'data/jobs-crawler-summaries/', 'data/jobs.json', 'data/jobs/', 'data/url-first-seen/'],
+    since: '2026-11-28',
+    evidence: 'review',
+    reason: 'i letterali data/... sono solo stringhe passate a una funzione pura che confronta path; dal checkout il test legge soltanto il sorgente di assemble-jobs-dataset.mjs, mai i file in data/',
   },
   {
     file: 'tests/git-commit-data-decontamination.test.ts',

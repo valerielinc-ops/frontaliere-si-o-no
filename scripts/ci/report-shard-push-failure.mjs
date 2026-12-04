@@ -83,7 +83,7 @@ export function buildFailureIssue({ locale, shards, runUrl, reasons = {} }) {
       '   fallisce: se questa issue esiste, **anche il fallback PAT ha fallito**.',
       '2. **Owner del repo shard**: `gh api repos/<owner>/frontaliere-<section>-<locale> --jq .full_name`',
       '   — il path vecchio resta vivo per redirect dopo un transfer, quindi non dedurre',
-      '   l’owner dal fatto che una URL risponda (`scripts/lib/section-shard-owners.json`).',
+      '   l’owner dal fatto che una URL risponda (`scripts/lib/section-shard-site-owners.json` precede la mappa condivisa).',
       '3. **Shrink guard**: `would shrink N -> M files` → è la build che ha smesso di',
       '   emettere la sezione, non il push. Non forzare l’override senza aver capito perché.',
       '',

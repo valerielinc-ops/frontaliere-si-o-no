@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T15:40:08.784Z",
+  "updatedAt": "2026-12-04T06:25:49.724Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -2104,153 +2104,6 @@
         ]
       }
     },
-    "greenhouse:on-running-2c2afe61aee4:8caa1c74c4db": {
-      "provider": "greenhouse",
-      "jobId": "on-running-2c2afe61aee4",
-      "jobSlug": "store-consulente-part-time-on-running-zurich",
-      "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/4565069",
-      "snapshot": {
-        "provider": "greenhouse",
-        "sourceUrl": "https://boards.greenhouse.io/onrunning/jobs/4565069",
-        "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/4565069",
-        "checkedAt": "2026-11-17T14:58:39.808Z",
-        "stage": "Store Advisor (Part time)",
-        "fields": [
-          {
-            "label": "First Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn Profile or Website",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "How did you hear about this job?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Facebook",
-              "LinkedIn",
-              "Stack Overflow",
-              "On Career Site",
-              "Referral through On Employee",
-              "Events",
-              "Jobboards (University)",
-              "Other"
-            ]
-          },
-          {
-            "label": "Your Pronouns",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Prefer not to answer",
-              "She/Her/Hers",
-              "He/Him/His",
-              "They/Them/Their",
-              "Another option not listed"
-            ]
-          },
-          {
-            "label": "Please indicate your level of German",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Do you speak any other language? If yes, which one?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Are you available to work on weekends (Thursday's to Saturday's)?",
-            "type": "select",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your preferred work pensum?",
-            "type": "multiselect",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "40%",
-              "50%",
-              "60%",
-              "80%",
-              "100%",
-              "I am flexible"
-            ]
-          },
-          {
-            "label": "Please enter your hourly salary expectation",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Would On need to apply for a working permit or visa on your behalf?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "Data Transfer",
-            "type": "multiselect",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "By continuing, you acknowledge that you have read our Privacy Policy above."
-            ]
-          }
-        ]
-      }
-    },
     "ncoreplat:company-ega1k:1245cb7081ea": {
       "provider": "ncoreplat",
       "jobId": "company-ega1k",
@@ -2524,164 +2377,6 @@
             "type": "checkbox",
             "required": false,
             "kind": "consent"
-          }
-        ]
-      }
-    },
-    "greenhouse:on-running-328167925f3a:979d4ccc600e": {
-      "provider": "greenhouse",
-      "jobId": "on-running-328167925f3a",
-      "jobSlug": "senior-lead-calzature-design-performance-running-on-running-zurich",
-      "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/8054998",
-      "snapshot": {
-        "provider": "greenhouse",
-        "sourceUrl": "https://boards.greenhouse.io/onrunning/jobs/8054998",
-        "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/8054998",
-        "checkedAt": "2026-11-17T14:58:42.573Z",
-        "stage": "Senior Lead - Footwear Design, Performance Running",
-        "fields": [
-          {
-            "label": "First Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn Profile or Website",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "How did you hear about this job?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Facebook",
-              "LinkedIn",
-              "Stack Overflow",
-              "On Career Site",
-              "Events",
-              "Jobboards (University)",
-              "Other"
-            ]
-          },
-          {
-            "label": "Your Nationality",
-            "type": "multiselect",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Afghan",
-              "Albanian",
-              "Algerian",
-              "American",
-              "Andorran",
-              "Angolan",
-              "Antiguans",
-              "Argentinean",
-              "Armenian",
-              "Australian",
-              "Austrian",
-              "Azerbaijani",
-              "Bahamian",
-              "Bahraini",
-              "Bangladeshi",
-              "Barbadian",
-              "Barbudans",
-              "Batswana",
-              "Belarusian",
-              "Belgian",
-              "Belizean",
-              "Beninese",
-              "Bhutanese",
-              "Bolivian",
-              "Bosnian",
-              "Brazilian",
-              "British",
-              "Bruneian",
-              "Bulgarian",
-              "Burkinabe",
-              "Burmese",
-              "Burundian",
-              "Cambodian",
-              "Cameroonian",
-              "Canadian",
-              "Cape Verdean",
-              "Central African",
-              "Chadian",
-              "Chilean",
-              "Chinese"
-            ]
-          },
-          {
-            "label": "Would On need to apply for a working permit or visa on your behalf?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "Your Pronouns",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Prefer not to answer",
-              "She/Her/Hers",
-              "He/Him/His",
-              "They/Them/Their",
-              "Another option not listed"
-            ]
-          },
-          {
-            "label": "Data Transfer",
-            "type": "multiselect",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "By continuing, you acknowledge that you have read our Privacy Policy above."
-            ]
-          },
-          {
-            "label": "Portfolio or link to website",
-            "type": "file",
-            "required": true,
-            "kind": "question"
           }
         ]
       }
@@ -3049,93 +2744,6 @@
             "required": true,
             "kind": "question",
             "section": "Details"
-          }
-        ]
-      }
-    },
-    "teamtailor:axpo-group-3cc283de69f4:ae9417657226": {
-      "provider": "teamtailor",
-      "jobId": "axpo-group-3cc283de69f4",
-      "jobSlug": "responsabile-di-gruppo-per-gli-acquisti-operativi-e-tattici-m-f-d-kernkraftwerk-leibstadt-ag-leibstadt",
-      "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8567198-gruppenleiter-operativer-und-taktischer-einkauf-m-w-d",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8567198-gruppenleiter-operativer-und-taktischer-einkauf-m-w-d/applications/new",
-        "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8567198-gruppenleiter-operativer-und-taktischer-einkauf-m-w-d",
-        "checkedAt": "2026-11-17T14:58:45.105Z",
-        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
-        "fields": [
-          {
-            "label": "Wie bist Du auf uns aufmerksam geworden?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Wann kannst Du bei uns frühestens starten?",
-            "type": "date",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Relevante Arbeitserfahrung in Jahren",
-            "type": "number",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Für diese Position ist eine Schweizer Arbeitsbewilligung erforderlich. Welche Staatsangehörigkeit(en) besitzt Du?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Jährliche Lohnvorstellungen (100% Arbeitspensum, Gesamtentschädigung)",
-            "type": "number",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Vorname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nachname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Telefon",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Bewerbungsschreiben",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Mit dem Absenden meiner Bewerbung bestätige ich, dass ich die Datenschutzerklärung gelesen habe. Weiterhin bestätige ich, dass Kernkraftwerk Leibstadt AG meine personenbezogenen Daten zum Zweck der Bearbeitung meiner Bewerbung speichern dar",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ja, Kernkraftwerk Leibstadt AG kann mich direkt über bestimmte zukünftige Stellen informieren.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
           }
         ]
       }
@@ -5964,167 +5572,6 @@
         ]
       }
     },
-    "lever:anybotics-c9a3ed6ee0f2:bf9dd9012fd8": {
-      "provider": "lever",
-      "jobId": "anybotics-c9a3ed6ee0f2",
-      "jobSlug": "tecnologia-di-produzione-ii-robotics-anybotics-zurich-switzerland",
-      "jobUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d/apply",
-        "jobUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d",
-        "checkedAt": "2026-11-17T14:59:07.993Z",
-        "stage": "Production Technician II (Robotics)",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other website",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Nationality",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Afghanistan",
-              "Albania",
-              "Algeria",
-              "Andorra",
-              "Angola",
-              "Antigua and Barbuda",
-              "Argentina",
-              "Armenia",
-              "Australia",
-              "Austria",
-              "Azerbaijan",
-              "Bahamas",
-              "Bahrain",
-              "Bangladesh",
-              "Barbados",
-              "Belarus",
-              "Belgium",
-              "Belize",
-              "Benin",
-              "Bhutan",
-              "Bolivia",
-              "Bosnia and Herzegovina",
-              "Botswana",
-              "Brazil",
-              "Brunei",
-              "Bulgaria",
-              "Burkina Faso",
-              "Burundi",
-              "Cabo Verde",
-              "Cambodia",
-              "Cameroon",
-              "Canada",
-              "Central African Republic",
-              "Chad",
-              "Chile",
-              "China",
-              "Colombia",
-              "Comoros",
-              "Congo (Congo-Brazzaville)"
-            ]
-          },
-          {
-            "label": "Work Permit",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "No Permit",
-              "B",
-              "C",
-              "L",
-              "Swiss Citizen"
-            ]
-          },
-          {
-            "label": "When are you able to start?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Upload Letter of Motivation",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Upload Reference Letters",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Upload Grade Transcript",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other Uploads",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Yes, ANYbotics can contact me about future job opportunities for up to 2 years",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "greenhouse:proton-413579452a2b:fb36afd65b81": {
       "provider": "greenhouse",
       "jobId": "proton-413579452a2b",
@@ -8789,57 +8236,6 @@
           {
             "label": "file 5",
             "type": "file",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
-    "lever:engel-voelkers-38ef8fd704df:5d538038c58c": {
-      "provider": "lever",
-      "jobId": "engel-voelkers-38ef8fd704df",
-      "jobSlug": "marketing-communication-manager-team-support-lugano-ticino-premium-properties-sa-lugano",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/a6b47bf4-6819-48a4-bdab-f6160bd496ec/apply",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.eu.lever.co/engelvoelkers/a6b47bf4-6819-48a4-bdab-f6160bd496ec/apply",
-        "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/a6b47bf4-6819-48a4-bdab-f6160bd496ec/apply",
-        "checkedAt": "2026-11-17T14:59:24.695Z",
-        "stage": "Marketing & Communication Manager | Team support (Lugano)",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
             "required": false,
             "kind": "question"
           }
@@ -11838,135 +11234,6 @@
         ]
       }
     },
-    "lever:sonarsource-f0bf6ad5d9f9:08386dd47e03": {
-      "provider": "lever",
-      "jobId": "sonarsource-f0bf6ad5d9f9",
-      "jobSlug": "gestione-principale-degli-incidenti-sonarsource-sonar-geneva",
-      "jobUrl": "https://jobs.lever.co/sonarsource/d5981b28-b059-4540-a332-c9e29ec044dd",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/sonarsource/d5981b28-b059-4540-a332-c9e29ec044dd/apply",
-        "jobUrl": "https://jobs.lever.co/sonarsource/d5981b28-b059-4540-a332-c9e29ec044dd",
-        "checkedAt": "2026-11-17T15:00:23.165Z",
-        "stage": "Major Incident Management",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your current notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Additional comments surrounding your application",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your age range?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "18-20",
-              "21-29",
-              "30-39",
-              "40-49",
-              "50-59",
-              "60 or older"
-            ]
-          },
-          {
-            "label": "I identify my ethnicity asSelect all that apply",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "What gender do you identify as?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Female",
-              "Male",
-              "Non-binary",
-              "Prefer not to say"
-            ]
-          },
-          {
-            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "lever:sonarsource-ee043eb91b1d:577398eecca3": {
       "provider": "lever",
       "jobId": "sonarsource-ee043eb91b1d",
@@ -14837,164 +14104,6 @@
         "jobUrl": "https://jobs.lever.co/tsmg/f03f05b6-8ac6-41c6-9ea5-753dabb81df7/apply",
         "checkedAt": "2026-11-17T15:01:26.109Z",
         "stage": "Driver / Data Collector in Wil, Switzerland",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Twitter URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "GitHub URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Portfolio URL",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Other website",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Please, add a brief comment on your experience and qualifications",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "By clicking 'I agree,' you are confirming that you have read and agree to the Privacy Policy (https://tsmg.io/privacy-policy/), Terms & Conditions (https://tsmg.io/terms-and-conditions/) and Whistleblowers Policy (https://tsmg.io/whistleblo",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "I agree"
-            ]
-          },
-          {
-            "label": "I would like to receive information about training opportunities and courses from TSMG Academy in addition to recruitment-related communication",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your level of English?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "A1 (Beginner)",
-              "A2 (Pre-Intermediate)",
-              "B1 (Intermediate)",
-              "B2 (Upper-Intermediate)",
-              "C1 (Advanced)",
-              "C2 (Native)"
-            ]
-          },
-          {
-            "label": "What other languages do you speak and what is the level?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "How many years of driving experience do you have?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Have you ever worked on similar projects?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What are your salary expectations?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Yes, TSMG can contact me about future job opportunities for up to 10 yearsPrivacy policy",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:tsmg-2d2283cb9788:498178ac5f4b": {
-      "provider": "lever",
-      "jobId": "tsmg-2d2283cb9788",
-      "jobSlug": "autista-addetto-raccolta-dati-in-chur-switzerland-tsmg-chur-dfa1adf1",
-      "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
-        "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
-        "checkedAt": "2026-11-17T15:01:28.531Z",
-        "stage": "Driver / Data Collector in Chur, Switzerland",
         "fields": [
           {
             "label": "Resume/CV",
@@ -22232,139 +21341,6 @@
             "type": "textarea",
             "required": false,
             "kind": "question"
-          }
-        ]
-      }
-    },
-    "teamtailor:axpo-group-206261ebe250:bc2abc3c7603": {
-      "provider": "teamtailor",
-      "jobId": "axpo-group-206261ebe250",
-      "jobSlug": "vice-responsabile-della-sede-elektro-hunenberg-m-f-d-ckw-hunenberg",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8535976-stv-leiter-in-geschaeftsstelle-elektro-huenenberg-w-m-d",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://ckw.teamtailor.com/jobs/8535976-stv-leiter-in-geschaeftsstelle-elektro-huenenberg-w-m-d/applications/new",
-        "jobUrl": "https://ckw.teamtailor.com/jobs/8535976-stv-leiter-in-geschaeftsstelle-elektro-huenenberg-w-m-d",
-        "checkedAt": "2026-11-18T14:38:06.376Z",
-        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
-        "fields": [
-          {
-            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "E-Mail der Person, die dich empfohlen hat:",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Verfügst du über eine Grundausbildung in Elektroinstallation (EFZ)?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "In welchem Land hast du deine Ausbildung in Elektro absolviert?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Schweiz",
-              "EU / EFTA",
-              "Ausserhalb Europa"
-            ]
-          },
-          {
-            "label": "Hast du eine Anerkennung deiner Ausbildung durch das ESTI erhalten?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Weiblich",
-              "Männlich",
-              "Divers"
-            ]
-          },
-          {
-            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
-            "type": "date",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Willst du noch etwas mitteilen?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Vorname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nachname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Telefon",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Bewerbungsschreiben",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
           }
         ]
       }
@@ -30871,77 +29847,6 @@
         ]
       }
     },
-    "workable:guess-europe-cf4fbddf454c:6c32444bf5af": {
-      "provider": "workable",
-      "jobId": "guess-europe-cf4fbddf454c",
-      "jobSlug": "content-production-tirocinante-guess-europe-sagl-bioggio",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/981E625698/apply",
-      "snapshot": {
-        "provider": "workable",
-        "sourceUrl": "https://apply.workable.com/guess-europe-sagl/j/981E625698/apply/",
-        "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/981E625698/apply/",
-        "checkedAt": "2026-11-22T13:41:24.555Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Resume",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Are you currently enrolled in a university path, master course or similar?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Are you available to start in December?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          }
-        ]
-      }
-    },
     "recruitee:climeworks-1d5d4c093735:84b7901809f4": {
       "provider": "recruitee",
       "jobId": "climeworks-1d5d4c093735",
@@ -33951,6 +32856,3186 @@
           }
         ]
       }
+    },
+    "recruitee:climeworks-e0a512b8b849:dda610e0d7cc": {
+      "provider": "recruitee",
+      "jobId": "climeworks-e0a512b8b849",
+      "jobSlug": "business-operations-manager-commercial-100-climeworks-zurich",
+      "jobUrl": "https://climeworks.recruitee.com/o/business-operations-manager-commercial-100",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://climeworks.recruitee.com/o/business-operations-manager-commercial-100",
+        "jobUrl": "https://climeworks.recruitee.com/o/business-operations-manager-commercial-100",
+        "checkedAt": "2026-11-28T14:36:28.807Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Why do you think you are a good fit for this position?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "As of when are you available / What is your notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What would be your salary expectations for this position?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Degrees and Certificates",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Further documents (cover letter, work certificates, etc.)",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Through which channel did you first learn about our job opportunity?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Company website (climeworks.com)",
+              "LinkedIn",
+              "Google",
+              "Indeed",
+              "Jobs.ch",
+              "Jobscout",
+              "Stepstone",
+              "Job fair or similar",
+              "Referral",
+              "Your network",
+              "Other"
+            ]
+          },
+          {
+            "label": "I confirm to have read the Privacy Notice.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "workable:seco-jobroom-c921d91c-642d-4c95-8843-4ae4a8dace37:1eb297dd2197": {
+      "provider": "workable",
+      "jobId": "seco-jobroom-c921d91c-642d-4c95-8843-4ae4a8dace37",
+      "jobSlug": "laboratorio-tecnico-r-d-bioanalisi-debiopharm-martigny-c921d91c",
+      "jobUrl": "https://apply.workable.com/debiopharm/j/C796856137",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/debiopharm/j/C796856137/",
+        "jobUrl": "https://apply.workable.com/debiopharm/j/C796856137/",
+        "checkedAt": "2026-12-03T05:39:51.085Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Where did you hear about the role?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "If referred by an employee of our company, please specify their name:",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have a Valid Work Permit for Switzerland?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Please state your nationality:",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Notice period (months)",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Current salary",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Current bonus",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Quel est votre niveau d'études ?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "De combien d'années d'expérience en bioanalyse bénéficiez-vous ?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Avez-vous de l'expérience en traitement de matrices biologiques ? Si oui, combien d'annnées d'expérience ?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Quel est votre lieu de domicile actuel (NPA / Ville) ?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "recruitee:climeworks-4fc99a0029c6:fbd67374ef3e": {
+      "provider": "recruitee",
+      "jobId": "climeworks-4fc99a0029c6",
+      "jobSlug": "research-assistant-80-100-climeworks-zurich",
+      "jobUrl": "https://climeworks.recruitee.com/o/research-assistant-80-100",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://climeworks.recruitee.com/o/research-assistant-80-100",
+        "jobUrl": "https://climeworks.recruitee.com/o/research-assistant-80-100",
+        "checkedAt": "2026-12-03T05:39:51.110Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Why do you think you are a good fit for this position?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "As of when are you available / What is your notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What would be your salary expectations for this position?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Degrees and Certificates",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Further documents (cover letter, work certificates, etc.)",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Through which channel did you first learn about our job opportunity?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Company website (climeworks.com)",
+              "LinkedIn",
+              "Google",
+              "Indeed",
+              "Jobs.ch",
+              "Jobscout",
+              "Stepstone",
+              "Job fair or similar",
+              "Referral",
+              "Your network",
+              "Other"
+            ]
+          },
+          {
+            "label": "I confirm to have read the Privacy Notice.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "lever:sonarsource-4edbeba0959e:38c5f531b1e7": {
+      "provider": "lever",
+      "jobId": "sonarsource-4edbeba0959e",
+      "jobSlug": "sr-gestione-della-governance-della-sicurezza-delle-informazioni-sonarsource-sonar-geneva",
+      "jobUrl": "https://jobs.lever.co/sonarsource/2b4785f0-9fea-4a0a-952b-30f030904b20",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/sonarsource/2b4785f0-9fea-4a0a-952b-30f030904b20/apply",
+        "jobUrl": "https://jobs.lever.co/sonarsource/2b4785f0-9fea-4a0a-952b-30f030904b20",
+        "checkedAt": "2026-12-03T05:39:51.337Z",
+        "stage": "Sr. Information Security Governance Manager",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What is your current notice period?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please confirm that you are able to work in the office in which this role is advertised at minimum on Mondays, Tuesdays, and Thursdays (some teams are onsite Mon-Thurs)",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "If you have additional details around your answer, please share below.",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What is your age range?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "18-20",
+              "21-29",
+              "30-39",
+              "40-49",
+              "50-59",
+              "60 or older"
+            ]
+          },
+          {
+            "label": "I identify my ethnicity asSelect all that apply",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What gender do you identify as?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Female",
+              "Male",
+              "Non-binary",
+              "Prefer not to say"
+            ]
+          },
+          {
+            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "recruitee:climeworks-d84bc9ab4a81:5675bb7173c3": {
+      "provider": "recruitee",
+      "jobId": "climeworks-d84bc9ab4a81",
+      "jobSlug": "payroll-specialist-100-climeworks-zurich",
+      "jobUrl": "https://climeworks.recruitee.com/o/payroll-specialist-100",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://climeworks.recruitee.com/o/payroll-specialist-100",
+        "jobUrl": "https://climeworks.recruitee.com/o/payroll-specialist-100",
+        "checkedAt": "2026-12-03T05:39:54.064Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Why do you think you are a good fit for this position?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "As of when are you available / What is your notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What would be your salary expectations for this position?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Degrees and Certificates",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Further documents (cover letter, work certificates, etc.)",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Through which channel did you first learn about our job opportunity?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Company website (climeworks.com)",
+              "LinkedIn",
+              "Google",
+              "Indeed",
+              "Jobs.ch",
+              "Jobscout",
+              "Stepstone",
+              "Job fair or similar",
+              "Referral",
+              "Your network",
+              "Other"
+            ]
+          },
+          {
+            "label": "I confirm to have read the Privacy Notice.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "ncoreplat:company-sja65e:911bc98f902f": {
+      "provider": "ncoreplat",
+      "jobId": "company-sja65e",
+      "jobSlug": "junior-accountant-di-cantiere-csc-costruzioni-sa-lugano-sja65e",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/820729/junior-accountant-di-cantiere-ch/csc-costruzioni-sa",
+      "snapshot": {
+        "provider": "ncoreplat",
+        "sourceUrl": "https://app.ncoreplat.com/jobposition/820729/junior-accountant-di-cantiere-ch/csc-costruzioni-sa",
+        "checkedAt": "2026-12-03T05:39:51.111Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Nome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cognome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Curriculum Vitae",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ho letto e accetto l'Informativa",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ],
+        "jobUrl": "https://app.ncoreplat.com/jobposition/820729/junior-accountant-di-cantiere-ch/csc-costruzioni-sa"
+      }
+    },
+    "teamtailor:axpo-group-81e0fe9a1d2b:9c0ee9ce43e2": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-81e0fe9a1d2b",
+      "jobSlug": "responsabile-geschaftsstelle-elektro-lostorf-m-w-d-ckw-lostorf",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8813394-leiter-in-geschaeftsstelle-elektro-lostorf-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8813394-leiter-in-geschaeftsstelle-elektro-lostorf-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8813394-leiter-in-geschaeftsstelle-elektro-lostorf-w-m-d",
+        "checkedAt": "2026-12-03T05:39:51.108Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "Verfügst du über eine Grundausbildung in Elektroinstallation (EFZ)?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "In welchem Land hast du deine Ausbildung in Elektro absolviert?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Schweiz",
+              "EU / EFTA",
+              "Ausserhalb Europa"
+            ]
+          },
+          {
+            "label": "Hast du eine Anerkennung deiner Ausbildung durch das ESTI erhalten?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Weiblich",
+              "Männlich",
+              "Divers"
+            ]
+          },
+          {
+            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Willst du noch etwas mitteilen?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "lever:sonarsource-72059ea37058:c017c2b5d8c0": {
+      "provider": "lever",
+      "jobId": "sonarsource-72059ea37058",
+      "jobSlug": "gestione-dei-prodotti-della-piattaforma-sonarsource-sonar-geneva",
+      "jobUrl": "https://jobs.lever.co/sonarsource/c496f66e-364d-4978-9a1d-c4b409e55855",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/sonarsource/c496f66e-364d-4978-9a1d-c4b409e55855/apply",
+        "jobUrl": "https://jobs.lever.co/sonarsource/c496f66e-364d-4978-9a1d-c4b409e55855",
+        "checkedAt": "2026-12-03T05:39:54.074Z",
+        "stage": "Platform Product Manager",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your current notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Additional comments surrounding your application",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your age range?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "18-20",
+              "21-29",
+              "30-39",
+              "40-49",
+              "50-59",
+              "60 or older"
+            ]
+          },
+          {
+            "label": "I identify my ethnicity asSelect all that apply",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What gender do you identify as?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Female",
+              "Male",
+              "Non-binary",
+              "Prefer not to say"
+            ]
+          },
+          {
+            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "teamtailor:axpo-group-ada4e20913a3:23afaa128f47": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-ada4e20913a3",
+      "jobSlug": "responsabile-dell-area-di-rete-m-f-d-ckw-knutwil",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8820357-leiter-in-netzgebiet-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8820357-leiter-in-netzgebiet-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8820357-leiter-in-netzgebiet-w-m-d",
+        "checkedAt": "2026-12-03T05:39:51.531Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Weiblich",
+              "Männlich",
+              "Divers"
+            ]
+          },
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "E-Mail der Person, die dich empfohlen hat:",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Nenne uns deine jährliche Salärerwartung in CHF für ein 100% Pensum inkl. allfälligen Bonuszahlungen",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "St. Erhard",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Adresse",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "lever:tsmg-2d2283cb9788:498178ac5f4b": {
+      "provider": "lever",
+      "jobId": "tsmg-2d2283cb9788",
+      "jobSlug": "autista-addetto-raccolta-dati-in-chur-switzerland-tsmg-chur-dfa1adf1",
+      "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
+        "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
+        "checkedAt": "2026-12-03T05:39:56.334Z",
+        "stage": "Driver / Data Collector in Chur, Switzerland",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Twitter URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "GitHub URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Portfolio URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other website",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Please, add a brief comment on your experience and qualifications",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "By clicking 'I agree,' you are confirming that you have read and agree to the Privacy Policy (https://tsmg.io/privacy-policy/), Terms & Conditions (https://tsmg.io/terms-and-conditions/) and Whistleblowers Policy (https://tsmg.io/whistleblo",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "I agree"
+            ]
+          },
+          {
+            "label": "I would like to receive information about training opportunities and courses from TSMG Academy in addition to recruitment-related communication",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your level of English?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "A1 (Beginner)",
+              "A2 (Pre-Intermediate)",
+              "B1 (Intermediate)",
+              "B2 (Upper-Intermediate)",
+              "C1 (Advanced)",
+              "C2 (Native)"
+            ]
+          },
+          {
+            "label": "What other languages do you speak and what is the level?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "How many years of driving experience do you have?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Have you ever worked on similar projects?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Yes, TSMG can contact me about future job opportunities for up to 10 yearsPrivacy policy",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "recruitee:tether-2abf2bc84079:755f9488ab7d": {
+      "provider": "recruitee",
+      "jobId": "tether-2abf2bc84079",
+      "jobSlug": "responsabile-del-prodotto-tecnico-p2p-core-100-remote-tether-operations-lugano-ticino",
+      "jobUrl": "https://tether.recruitee.com/o/technical-product-manager-p2p-core-100-remote-sw/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://tether.recruitee.com/o/technical-product-manager-p2p-core-100-remote-sw/c/new",
+        "jobUrl": "https://tether.recruitee.com/o/technical-product-manager-p2p-core-100-remote-sw/c/new",
+        "checkedAt": "2026-12-03T05:39:54.391Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Why are you interested in working at Tether? *Please, note that any submission with unrelated content will be considered incomplete and may be automatically rejected.",
+            "type": "video",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Which of the following options best describes your experience with product management?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "I have 1-4 years of experience in product engineering and leading teams of engineers.",
+              "I have 4-6 years of experience in product engineering and leading teams of engineers.",
+              "I have more than 7 years of experience in product engineering and leading teams of engineers"
+            ]
+          },
+          {
+            "label": "Tell us about a breaking change you shipped on a platform other teams depended on. How did you decide it was worth it, how did you migrate them, and what broke anyway?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hypercore is a single writer append only log. How would you build multiwriter consistency on top of it, and what does an approach like Autobee give up to get there?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Describe something you built in the last six months with AI coding tools. Where did the model get it wrong, and how did you catch it?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Keet and WDK each need a change to Hyperswarm, and the two conflict. How do you choose, and how do you tell the team that loses?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Considering this is a remote role, from which country will you be working?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What is your expected salary? (annual USD)",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Linkedin Profile",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:tether-6856e457380a:91816633c126": {
+      "provider": "recruitee",
+      "jobId": "tether-6856e457380a",
+      "jobSlug": "expansion-performance-and-insights-analyst-tether-ch",
+      "jobUrl": "https://tether.recruitee.com/o/expansion-performance-and-insights-analyst-5/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://tether.recruitee.com/o/expansion-performance-and-insights-analyst-5/c/new",
+        "jobUrl": "https://tether.recruitee.com/o/expansion-performance-and-insights-analyst-5/c/new",
+        "checkedAt": "2026-12-03T05:39:56.455Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Why are you interested in working at Tether?",
+            "type": "video",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Considering this is a remote role, from which country will you be working?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What's your expected annual salary for this role? (in USD)",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Linkedin profile",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Useful links (e.g. GitHub)",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "How did you hear about this opportunity?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Company website",
+              "LinkedIn",
+              "HackerNews",
+              "Wellfound",
+              "Networking event or conference",
+              "Referral",
+              "Other"
+            ]
+          }
+        ]
+      }
+    },
+    "teamtailor:axpo-group-c34fe4e8bb2b:caec7740cb0c": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-c34fe4e8bb2b",
+      "jobSlug": "network-system-ingegnere-it-ot-m-w-d-kernkraftwerk-leibstadt-ag-leibstadt",
+      "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d/applications/new",
+        "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d",
+        "checkedAt": "2026-12-03T05:39:54.186Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Wie bist Du auf uns aufmerksam geworden?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wann kannst Du bei uns frühestens starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Relevante Arbeitserfahrung in Jahren",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Für diese Position ist eine Schweizer Arbeitsbewilligung erforderlich. Welche Staatsangehörigkeit(en) besitzt Du?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Jährliche Lohnvorstellungen (100% Arbeitspensum, Gesamtentschädigung)",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Adresse",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Mit dem Absenden meiner Bewerbung bestätige ich, dass ich die Datenschutzerklärung gelesen habe. Weiterhin bestätige ich, dass Kernkraftwerk Leibstadt AG meine personenbezogenen Daten zum Zweck der Bearbeitung meiner Bewerbung speichern dar",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ja, Kernkraftwerk Leibstadt AG kann mich direkt über bestimmte zukünftige Stellen informieren.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "workable:sophia-genetics-3720e1aa6428:de732cdbd805": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-3720e1aa6428",
+      "jobSlug": "ngs-scienziato-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/FC044D8835",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/FC044D8835/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/FC044D8835/",
+        "checkedAt": "2026-12-04T06:25:44.295Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "section": "Profile",
+            "options": [
+              "333681",
+              "333682"
+            ]
+          },
+          {
+            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your notice period/availability?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "392436",
+              "392437",
+              "392438",
+              "392439",
+              "392440",
+              "392441",
+              "392442"
+            ]
+          },
+          {
+            "label": "Are you legally authorized to work in Switzerland ?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What type of work authorization currently allows you to work in Switzerland? For example, citizenship, a residence permit, or a work permit. If it's time-limited, please include the expiry date.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "PhD in a relevant life science discipline (e.g. Molecular Biology, Genetics, Biotechnology or related field)",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Minimum of 2 years of proven, hands-on experience with NGS-based assays in an industrial, academic, or clinical setting (this experience may be partly gained during the PhD)",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have solid technical understanding in molecular biology techniques relevant to NGS (e.g. nucleic acid extraction, library preparation, targeted enrichment, PCR)",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience in assay development and optimization (including experimental design, troubleshooting, and workflow improvement) alongside?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience working under design control or within regulated environments (e.g. IVD/IVDR, FDA submissions, CDx)?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What has been your proudest or most impactful achievement during your career? (Suitable to this role)",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Where do you find AI most useful in your daily work— or where do you consciously choose not to use it?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "We love curiosity - What's the last interesting thing you learnt?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "lever:engel-voelkers-737feebbc4cb:35bbd738e35d": {
+      "provider": "lever",
+      "jobId": "engel-voelkers-737feebbc4cb",
+      "jobSlug": "front-office-m-w-d-100-liestal-engel-voelkers-liestal",
+      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/f3f16f2e-302b-4a9a-b72b-18518e533e35/apply",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.eu.lever.co/engelvoelkers/f3f16f2e-302b-4a9a-b72b-18518e533e35/apply",
+        "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/f3f16f2e-302b-4a9a-b72b-18518e533e35/apply",
+        "checkedAt": "2026-12-04T06:25:44.315Z",
+        "stage": "Front Office (m/w/d) 100% | Liestal",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "greenhouse:proton-05f1170c9855:d51857da0a36": {
+      "provider": "greenhouse",
+      "jobId": "proton-05f1170c9855",
+      "jobSlug": "gestione-dell-ingegneria-proton-geneva",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5056937101",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5056937101",
+        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5056937101",
+        "checkedAt": "2026-12-04T06:25:44.548Z",
+        "stage": "Engineering Manager",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Preferred First Name",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Do you have a work permit or eligibility to work in the office location you're applying for? If so, please specify your work permit or visa type.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Where are you currently located? Please state the country.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Share a link to, or briefly describe, something you built that had real impact on users.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Proton exists to make privacy the default on the internet. Why does that matter to you, and where would you make the biggest difference in this role? Write it yourself — we read every answer, and the specific, personal ones stand out.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Anything else you want to share?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "ncoreplat:company-3xap7:2d91fc788883": {
+      "provider": "ncoreplat",
+      "jobId": "company-3xap7",
+      "jobSlug": "technical-office-ingegnere-csc-costruzioni-sa-geneve-03xap7",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/817733/technical-office-engineer-civil-amp-architectural-works-ch/csc-costruzioni-sa",
+      "snapshot": {
+        "provider": "ncoreplat",
+        "sourceUrl": "https://app.ncoreplat.com/jobposition/817733/technical-office-engineer-civil-amp-architectural-works-ch/csc-costruzioni-sa",
+        "checkedAt": "2026-12-04T06:25:44.314Z",
+        "stage": "Apply now",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please annex your CV.",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "I have read and accept the privacy policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ],
+        "jobUrl": "https://app.ncoreplat.com/jobposition/817733/technical-office-engineer-civil-amp-architectural-works-ch/csc-costruzioni-sa"
+      }
+    },
+    "teamtailor:axpo-group-1633f674998b:6f6c7d8756b0": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-1633f674998b",
+      "jobSlug": "junior-responsabile-di-cantiere-elettrico-suhr-m-f-d-ckw-suhr",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8832054-junior-elektro-bauleiter-in-suhr-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8832054-junior-elektro-bauleiter-in-suhr-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8832054-junior-elektro-bauleiter-in-suhr-w-m-d",
+        "checkedAt": "2026-12-04T06:25:44.313Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "E-Mail der Person, die dich empfohlen hat:",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Verfügst du über eine Grundausbildung in Elektroinstallation (EFZ)?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "In welchem Land hast du deine Ausbildung in Elektro absolviert?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Schweiz",
+              "EU / EFTA",
+              "Ausserhalb Europa"
+            ]
+          },
+          {
+            "label": "Hast du eine Anerkennung deiner Ausbildung durch das ESTI erhalten?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Weiblich",
+              "Männlich",
+              "Divers"
+            ]
+          },
+          {
+            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Willst du noch etwas mitteilen?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "greenhouse:proton-bfab0f91265c:be073ffdffe3": {
+      "provider": "greenhouse",
+      "jobId": "proton-bfab0f91265c",
+      "jobSlug": "engineering-manager-vpn-proton-ch",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049597101",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049597101",
+        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049597101",
+        "checkedAt": "2026-12-04T06:25:46.606Z",
+        "stage": "Engineering Manager - VPN",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Preferred First Name",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Do you have a work permit or eligibility to work in the office location you're applying for? If so, please specify your work permit or visa type.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Where are you currently located? Please state the country.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Share a link to, or briefly describe, something you built that had real impact on users.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Proton exists to make privacy the default on the internet. Why does that matter to you, and where would you make the biggest difference in this role? Write it yourself — we read every answer, and the specific, personal ones stand out.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Anything else you want to share?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "teamtailor:axpo-group-2415a58b5f92:1f3c77be504d": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-2415a58b5f92",
+      "jobSlug": "fachverantwortlicher-netzbetriebsfuhrung-w-m-d-ckw-emmen",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortlicher-netzbetriebsfuehrung-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortlicher-netzbetriebsfuehrung-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortlicher-netzbetriebsfuehrung-w-m-d",
+        "checkedAt": "2026-12-04T06:25:46.749Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Weiblich",
+              "Männlich",
+              "Divers"
+            ]
+          },
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "E-Mail der Person, die dich empfohlen hat:",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Nenne uns deine jährliche Salärerwartung in CHF für ein 100% Pensum inkl. allfälligen Bonuszahlungen",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "greenhouse:proton-c13c54a8c803:5d660da171b3": {
+      "provider": "greenhouse",
+      "jobId": "proton-c13c54a8c803",
+      "jobSlug": "site-reliability-ingegnere-meet-proton-geneva",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4996808101",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4996808101",
+        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4996808101",
+        "checkedAt": "2026-12-04T06:25:47.247Z",
+        "stage": "Site Reliability Engineer (Meet)",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Why do you think this role is a good fit for you?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What it is about Proton that excites you?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What are your salary expectations? Base salary only and including currency. (We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.)",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "When can you start working with us?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Do you have an eligibility / working permit to work in this particular location?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "If \"yes\" can you specify the type of working permit you posses (citizenship, permanent residency, type of visa etc.)?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Anything else you want to share?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "teamtailor:axpo-group-1a1f78c23928:b94c5f76a6db": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-1a1f78c23928",
+      "jobSlug": "bauleitende-r-monteur-in-warmetechnik-sursee-w-m-d-362dbcb9-3b85-4d34-a151-b599ab88dce2",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8835855-bauleitende-r-monteur-in-waermetechnik-sursee-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8835855-bauleitende-r-monteur-in-waermetechnik-sursee-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8835855-bauleitende-r-monteur-in-waermetechnik-sursee-w-m-d",
+        "checkedAt": "2026-12-04T06:25:46.505Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "E-Mail der Person, die dich empfohlen hat:",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Weiblich",
+              "Männlich",
+              "Divers"
+            ]
+          },
+          {
+            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Willst du noch etwas mitteilen?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "teamtailor:axpo-group-9750c599e0ba:7365dfa32018": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-9750c599e0ba",
+      "jobSlug": "installatore-trice-elettrico-a-in-suhr-m-w-d-ckw-suhr",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8832238-elektroinstallateur-in-suhr-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8832238-elektroinstallateur-in-suhr-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8832238-elektroinstallateur-in-suhr-w-m-d",
+        "checkedAt": "2026-12-04T06:25:47.389Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "E-Mail der Person, die dich empfohlen hat:",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Verfügst du über eine Grundausbildung in Elektroinstallation (EFZ)?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "In welchem Land hast du deine Ausbildung in Elektro absolviert?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Schweiz",
+              "EU / EFTA",
+              "Ausserhalb Europa"
+            ]
+          },
+          {
+            "label": "Hast du eine Anerkennung deiner Ausbildung durch das ESTI erhalten?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Weiblich",
+              "Männlich",
+              "Divers"
+            ]
+          },
+          {
+            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Willst du noch etwas mitteilen?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "ncoreplat:sintetica-031c77af8c00:59e81481d087": {
+      "provider": "ncoreplat",
+      "jobId": "sintetica-031c77af8c00",
+      "jobSlug": "apprendista-laboratorista-in-chimica-afc-sintetica",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821067/apprendista-laboratorista-in-chimica-afc-ch/sintetica",
+      "snapshot": {
+        "provider": "ncoreplat",
+        "sourceUrl": "https://app.ncoreplat.com/jobposition/821067/apprendista-laboratorista-in-chimica-afc-ch/sintetica",
+        "checkedAt": "2026-12-04T06:25:46.510Z",
+        "stage": "Inoltra ora la candidatura",
+        "fields": [
+          {
+            "label": "Nome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cognome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ho letto ed accetto la Privacy Policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Ho letto e accetto i Termini e condizioni",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ],
+        "jobUrl": "https://app.ncoreplat.com/jobposition/821067/apprendista-laboratorista-in-chimica-afc-ch/sintetica"
+      }
+    },
+    "greenhouse:vaxcyte-ccfce226d684:52429096d87d": {
+      "provider": "greenhouse",
+      "jobId": "vaxcyte-ccfce226d684",
+      "jobSlug": "staff-engineer-msat-proteins-vaxcyte-ch",
+      "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5493892008",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5493892008",
+        "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5493892008",
+        "checkedAt": "2026-12-04T06:25:47.834Z",
+        "stage": "Staff Engineer, MSAT, Proteins",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Preferred First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn Profile",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Are you willing to relocate?",
+            "type": "select",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "Do you have any non-compete, non-solicitation, or confidentiality/non-disclosure agreements with a current or former employer?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "If yes, please briefly describe the nature of the restriction(s), including the employer, general scope, and expiration date (if known):",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Where did you hear about this job?",
+            "type": "select",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Career Site",
+              "Job Board (Linkedin, Indeed, etc)",
+              "Employee Referral",
+              "Vaxcyte Talent Acquisition Team",
+              "Previous Employee"
+            ]
+          },
+          {
+            "label": "VeteranStatus",
+            "type": "select",
+            "required": false,
+            "kind": "consent",
+            "section": "eeoc",
+            "options": [
+              "I don't wish to answer",
+              "I identify as one or more of the classifications of a protected veteran",
+              "I am not a protected veteran"
+            ]
+          },
+          {
+            "label": "Race",
+            "type": "select",
+            "required": false,
+            "kind": "consent",
+            "section": "eeoc",
+            "options": [
+              "Decline To Self Identify",
+              "Two or More Races",
+              "Native Hawaiian or Other Pacific Islander",
+              "White",
+              "Hispanic or Latino",
+              "Black or African American",
+              "Asian",
+              "American Indian or Alaskan Native"
+            ]
+          },
+          {
+            "label": "Gender",
+            "type": "select",
+            "required": false,
+            "kind": "consent",
+            "section": "eeoc",
+            "options": [
+              "Decline To Self Identify",
+              "Female",
+              "Male"
+            ]
+          }
+        ]
+      }
+    },
+    "ncoreplat:sintetica-39232befb7a2:ca5526aa6db2": {
+      "provider": "ncoreplat",
+      "jobId": "sintetica-39232befb7a2",
+      "jobSlug": "apprendista-informatico-afc-gestione-infrastrutture-sintetica",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821072/apprendista-informatico-afc-gestione-infrastrutture-ch/sintetica",
+      "snapshot": {
+        "provider": "ncoreplat",
+        "sourceUrl": "https://app.ncoreplat.com/jobposition/821072/apprendista-informatico-afc-gestione-infrastrutture-ch/sintetica",
+        "checkedAt": "2026-12-04T06:25:46.758Z",
+        "stage": "Inoltra ora la candidatura",
+        "fields": [
+          {
+            "label": "Nome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cognome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ho letto ed accetto la Privacy Policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Ho letto e accetto i Termini e condizioni",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ],
+        "jobUrl": "https://app.ncoreplat.com/jobposition/821072/apprendista-informatico-afc-gestione-infrastrutture-ch/sintetica"
+      }
+    },
+    "ncoreplat:sintetica-4c3023fe1978:d2dbccaaba56": {
+      "provider": "ncoreplat",
+      "jobId": "sintetica-4c3023fe1978",
+      "jobSlug": "apprendista-impiegato-di-commercio-afc-sintetica",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821069/apprendista-impiegato-di-commercio-afc-ch/sintetica",
+      "snapshot": {
+        "provider": "ncoreplat",
+        "sourceUrl": "https://app.ncoreplat.com/jobposition/821069/apprendista-impiegato-di-commercio-afc-ch/sintetica",
+        "checkedAt": "2026-12-04T06:25:47.486Z",
+        "stage": "Inoltra ora la candidatura",
+        "fields": [
+          {
+            "label": "Nome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cognome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ho letto ed accetto la Privacy Policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Ho letto e accetto i Termini e condizioni",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ],
+        "jobUrl": "https://app.ncoreplat.com/jobposition/821069/apprendista-impiegato-di-commercio-afc-ch/sintetica"
+      }
+    },
+    "ncoreplat:sintetica-b6a408fa81db:ccf2f0c49ce3": {
+      "provider": "ncoreplat",
+      "jobId": "sintetica-b6a408fa81db",
+      "jobSlug": "apprendista-laboratorista-in-biologia-afc-sintetica",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821068/apprendista-laboratorista-in-biologia-afc-ch/sintetica",
+      "snapshot": {
+        "provider": "ncoreplat",
+        "sourceUrl": "https://app.ncoreplat.com/jobposition/821068/apprendista-laboratorista-in-biologia-afc-ch/sintetica",
+        "checkedAt": "2026-12-04T06:25:48.133Z",
+        "stage": "Inoltra ora la candidatura",
+        "fields": [
+          {
+            "label": "Nome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cognome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ho letto ed accetto la Privacy Policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Ho letto e accetto i Termini e condizioni",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ],
+        "jobUrl": "https://app.ncoreplat.com/jobposition/821068/apprendista-laboratorista-in-biologia-afc-ch/sintetica"
+      }
+    },
+    "ncoreplat:sintetica-df914e871038:0ec99a3f75f8": {
+      "provider": "ncoreplat",
+      "jobId": "sintetica-df914e871038",
+      "jobSlug": "apprendista-tecnologo-di-chimica-e-chimica-farmaceutica-con-maturita-professionale-mendrisio-site-ticino-sintetica",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821066/apprendista-tecnologo-di-chimica-e-chimica-farmaceutica-con-maturita-professionale-mendrisio-site-ticino-ch/sintetica",
+      "snapshot": {
+        "provider": "ncoreplat",
+        "sourceUrl": "https://app.ncoreplat.com/jobposition/821066/apprendista-tecnologo-di-chimica-e-chimica-farmaceutica-con-maturita-professionale-mendrisio-site-ticino-ch/sintetica",
+        "checkedAt": "2026-12-04T06:25:48.622Z",
+        "stage": "Inoltra ora la candidatura",
+        "fields": [
+          {
+            "label": "Nome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cognome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ho letto ed accetto la Privacy Policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Ho letto e accetto i Termini e condizioni",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ],
+        "jobUrl": "https://app.ncoreplat.com/jobposition/821066/apprendista-tecnologo-di-chimica-e-chimica-farmaceutica-con-maturita-professionale-mendrisio-site-ticino-ch/sintetica"
+      }
+    },
+    "ncoreplat:sintetica-9b92e467fed7:a67655bedd41": {
+      "provider": "ncoreplat",
+      "jobId": "sintetica-9b92e467fed7",
+      "jobSlug": "apprendista-operatore-di-edifici-e-infrastrutture-afc-sintetica",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821070/apprendista-operatore-di-edifici-e-infrastrutture-afc-ch/sintetica",
+      "snapshot": {
+        "provider": "ncoreplat",
+        "sourceUrl": "https://app.ncoreplat.com/jobposition/821070/apprendista-operatore-di-edifici-e-infrastrutture-afc-ch/sintetica",
+        "checkedAt": "2026-12-04T06:25:47.918Z",
+        "stage": "Inoltra ora la candidatura",
+        "fields": [
+          {
+            "label": "Nome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cognome",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ho letto ed accetto la Privacy Policy",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Ho letto e accetto i Termini e condizioni",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          }
+        ],
+        "jobUrl": "https://app.ncoreplat.com/jobposition/821070/apprendista-operatore-di-edifici-e-infrastrutture-afc-ch/sintetica"
+      }
+    },
+    "teamtailor:mks-pamp-5110e47e8200:3bdb23668c9d": {
+      "provider": "teamtailor",
+      "jobId": "mks-pamp-5110e47e8200",
+      "jobSlug": "responsabile-legal-mks-pamp-geneve",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8820536-head-of-legal",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://careers.mkspamp.com/jobs/8820536-head-of-legal/applications/new",
+        "jobUrl": "https://careers.mkspamp.com/jobs/8820536-head-of-legal",
+        "checkedAt": "2026-12-04T06:25:47.878Z",
+        "stage": "This website uses cookies to ensure you get the best experience.",
+        "fields": [
+          {
+            "label": "Do you have a Bachelor in Law from a Swiss University?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "Do you have 5 -10 years of experience in a similar position in an international Company?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "How many years of experience do you have in a senior legal role leading or supervising a legal team?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Do you have experience working in the commodities, metals, or related industries?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "Are you admitted to the Swiss bar?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "Please describe yourself in one minute",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Are you fully professionally proficient in English and French?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Work history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Education history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "By submitting this application, I agree that I have read the Privacy Policy and confirm that MKS PAMP store my personal details to be able to process my job application.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Yes, MKS PAMP can contact me directly about specific future job opportunities.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          },
+          {
+            "label": "MKS PAMP can use my phone number for recruiting-related communication via SMS.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -34061,9 +36146,9 @@
     "ashby:mistral-ai-01b2b0d2cc89:82cf28a4b3c4": {
       "provider": "ashby",
       "jobUrl": "https://jobs.ashbyhq.com/mistral.ai/865fced4-d279-4073-848d-f078c0053155",
-      "attemptedAt": "2026-11-24T16:32:50.395Z",
-      "nextAttemptAt": "2026-12-01T16:32:50.515Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-02T00:28:59.697Z",
+      "nextAttemptAt": "2026-12-09T00:28:59.786Z",
+      "attemptCount": 3,
       "outcome": "gone",
       "status": 404
     },
@@ -34078,9 +36163,9 @@
     "ashby:mistral-ai-c24d6a4a84d2:2133e2a3526a": {
       "provider": "ashby",
       "jobUrl": "https://jobs.ashbyhq.com/mistral.ai/19026237-fb3d-480d-a1a3-27204bcb154a",
-      "attemptedAt": "2026-11-24T16:32:50.656Z",
-      "nextAttemptAt": "2026-12-01T16:32:50.745Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-02T00:28:59.700Z",
+      "nextAttemptAt": "2026-12-09T00:28:59.785Z",
+      "attemptCount": 3,
       "outcome": "gone",
       "status": 404
     },
@@ -34103,9 +36188,9 @@
     "workable:debiopharm-60b50584043a:ad60971590e5": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/D4AF57DF23/apply",
-      "attemptedAt": "2026-11-24T16:32:50.179Z",
-      "nextAttemptAt": "2026-12-01T16:32:50.395Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-02T00:28:59.673Z",
+      "nextAttemptAt": "2026-12-09T00:28:59.782Z",
+      "attemptCount": 3,
       "outcome": "gone",
       "status": 404
     },
@@ -34114,14 +36199,6 @@
       "jobUrl": "https://jobs.lever.co/anybotics/53462ccd-2b76-4cd5-b8c5-32c329e3c05d",
       "attemptedAt": "2026-11-17T14:58:39.783Z",
       "nextAttemptAt": "2026-12-17T14:58:42.381Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "greenhouse:on-running-2c2afe61aee4:8caa1c74c4db": {
-      "provider": "greenhouse",
-      "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/4565069",
-      "attemptedAt": "2026-11-17T14:58:39.808Z",
-      "nextAttemptAt": "2026-12-17T14:58:42.384Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -34152,19 +36229,11 @@
     "workable:debiopharm-a0cab5a687f9:3d54056eb3ab": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/6024013BC6/apply",
-      "attemptedAt": "2026-11-24T16:32:50.401Z",
-      "nextAttemptAt": "2026-12-01T16:32:50.573Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-02T00:28:59.699Z",
+      "nextAttemptAt": "2026-12-09T00:28:59.781Z",
+      "attemptCount": 3,
       "outcome": "gone",
       "status": 404
-    },
-    "greenhouse:on-running-328167925f3a:979d4ccc600e": {
-      "provider": "greenhouse",
-      "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/8054998",
-      "attemptedAt": "2026-11-17T14:58:42.573Z",
-      "nextAttemptAt": "2026-12-17T14:58:45.105Z",
-      "attemptCount": 1,
-      "outcome": "captured"
     },
     "ncoreplat:company-fmdin5:4dcfa0a549f0": {
       "provider": "ncoreplat",
@@ -34195,14 +36264,6 @@
       "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/9AB5DFE4AC/apply",
       "attemptedAt": "2026-11-17T14:58:45.462Z",
       "nextAttemptAt": "2026-12-17T14:58:45.596Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "teamtailor:axpo-group-3cc283de69f4:ae9417657226": {
-      "provider": "teamtailor",
-      "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8567198-gruppenleiter-operativer-und-taktischer-einkauf-m-w-d",
-      "attemptedAt": "2026-11-17T14:58:45.105Z",
-      "nextAttemptAt": "2026-12-17T14:58:45.974Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -34446,14 +36507,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "lever:anybotics-c9a3ed6ee0f2:bf9dd9012fd8": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d",
-      "attemptedAt": "2026-11-17T14:59:07.993Z",
-      "nextAttemptAt": "2026-12-17T14:59:10.820Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "greenhouse:proton-413579452a2b:fb36afd65b81": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4999112101",
@@ -34611,14 +36664,6 @@
       "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/8e22d987-4b2a-4689-ac1e-79592a539204/apply",
       "attemptedAt": "2026-11-17T14:59:24.462Z",
       "nextAttemptAt": "2026-12-17T14:59:27.567Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "lever:engel-voelkers-38ef8fd704df:5d538038c58c": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/a6b47bf4-6819-48a4-bdab-f6160bd496ec/apply",
-      "attemptedAt": "2026-11-17T14:59:24.695Z",
-      "nextAttemptAt": "2026-12-17T14:59:29.985Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -34846,14 +36891,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "lever:sonarsource-f0bf6ad5d9f9:08386dd47e03": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/sonarsource/d5981b28-b059-4540-a332-c9e29ec044dd",
-      "attemptedAt": "2026-11-17T15:00:23.165Z",
-      "nextAttemptAt": "2026-12-17T15:00:28.243Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "lever:sonarsource-ee043eb91b1d:577398eecca3": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/0104318d-b772-4696-aa3f-e41e3a5be35e",
@@ -35067,14 +37104,6 @@
       "jobUrl": "https://jobs.lever.co/tsmg/f03f05b6-8ac6-41c6-9ea5-753dabb81df7/apply",
       "attemptedAt": "2026-11-17T15:01:26.109Z",
       "nextAttemptAt": "2026-12-17T15:01:30.935Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "lever:tsmg-2d2283cb9788:498178ac5f4b": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
-      "attemptedAt": "2026-11-17T15:01:28.531Z",
-      "nextAttemptAt": "2026-12-17T15:01:33.354Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -35774,14 +37803,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "teamtailor:axpo-group-206261ebe250:bc2abc3c7603": {
-      "provider": "teamtailor",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8535976-stv-leiter-in-geschaeftsstelle-elektro-huenenberg-w-m-d",
-      "attemptedAt": "2026-11-18T14:38:06.376Z",
-      "nextAttemptAt": "2026-12-18T14:38:07.439Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "ncoreplat:company-wp8fnl:8c0e006094d2": {
       "provider": "ncoreplat",
       "jobUrl": "https://app.ncoreplat.com/jobposition/819487/junior-civil-engineer-internship-ch/csc-costruzioni-sa",
@@ -36126,14 +38147,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "workable:guess-europe-cf4fbddf454c:6c32444bf5af": {
-      "provider": "workable",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/981E625698/apply",
-      "attemptedAt": "2026-11-22T13:41:24.555Z",
-      "nextAttemptAt": "2026-12-22T13:41:24.702Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "recruitee:climeworks-1d5d4c093735:84b7901809f4": {
       "provider": "recruitee",
       "jobUrl": "https://climeworks.recruitee.com/o/development-specialist-sorbent-structures-80-100",
@@ -36323,6 +38336,254 @@
       "jobUrl": "https://ckw.teamtailor.com/jobs/8800543-sales-manager-in-flex-solar-w-m-d",
       "attemptedAt": "2026-11-27T15:40:07.570Z",
       "nextAttemptAt": "2026-12-27T15:40:08.782Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:climeworks-e0a512b8b849:dda610e0d7cc": {
+      "provider": "recruitee",
+      "jobUrl": "https://climeworks.recruitee.com/o/business-operations-manager-commercial-100",
+      "attemptedAt": "2026-11-28T14:36:28.807Z",
+      "nextAttemptAt": "2026-12-28T14:36:29.215Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:seco-jobroom-c921d91c-642d-4c95-8843-4ae4a8dace37:1eb297dd2197": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/debiopharm/j/C796856137",
+      "attemptedAt": "2026-12-03T05:39:51.085Z",
+      "nextAttemptAt": "2027-01-02T05:39:51.337Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:climeworks-4fc99a0029c6:fbd67374ef3e": {
+      "provider": "recruitee",
+      "jobUrl": "https://climeworks.recruitee.com/o/research-assistant-80-100",
+      "attemptedAt": "2026-12-03T05:39:51.110Z",
+      "nextAttemptAt": "2027-01-02T05:39:51.531Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:sonarsource-4edbeba0959e:38c5f531b1e7": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/sonarsource/2b4785f0-9fea-4a0a-952b-30f030904b20",
+      "attemptedAt": "2026-12-03T05:39:51.337Z",
+      "nextAttemptAt": "2027-01-02T05:39:54.064Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:climeworks-d84bc9ab4a81:5675bb7173c3": {
+      "provider": "recruitee",
+      "jobUrl": "https://climeworks.recruitee.com/o/payroll-specialist-100",
+      "attemptedAt": "2026-12-03T05:39:54.064Z",
+      "nextAttemptAt": "2027-01-02T05:39:54.074Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ncoreplat:company-sja65e:911bc98f902f": {
+      "provider": "ncoreplat",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/820729/junior-accountant-di-cantiere-ch/csc-costruzioni-sa",
+      "attemptedAt": "2026-12-03T05:39:51.111Z",
+      "nextAttemptAt": "2027-01-02T05:39:54.186Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-81e0fe9a1d2b:9c0ee9ce43e2": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8813394-leiter-in-geschaeftsstelle-elektro-lostorf-w-m-d",
+      "attemptedAt": "2026-12-03T05:39:51.108Z",
+      "nextAttemptAt": "2027-01-02T05:39:54.391Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:sonarsource-72059ea37058:c017c2b5d8c0": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/sonarsource/c496f66e-364d-4978-9a1d-c4b409e55855",
+      "attemptedAt": "2026-12-03T05:39:54.074Z",
+      "nextAttemptAt": "2027-01-02T05:39:56.333Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-ada4e20913a3:23afaa128f47": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8820357-leiter-in-netzgebiet-w-m-d",
+      "attemptedAt": "2026-12-03T05:39:51.531Z",
+      "nextAttemptAt": "2027-01-02T05:39:56.455Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:tsmg-2d2283cb9788:498178ac5f4b": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
+      "attemptedAt": "2026-12-03T05:39:56.334Z",
+      "nextAttemptAt": "2027-01-02T05:39:58.377Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:tether-2abf2bc84079:755f9488ab7d": {
+      "provider": "recruitee",
+      "jobUrl": "https://tether.recruitee.com/o/technical-product-manager-p2p-core-100-remote-sw/c/new",
+      "attemptedAt": "2026-12-03T05:39:54.391Z",
+      "nextAttemptAt": "2027-01-02T05:39:58.449Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:tether-6856e457380a:91816633c126": {
+      "provider": "recruitee",
+      "jobUrl": "https://tether.recruitee.com/o/expansion-performance-and-insights-analyst-5/c/new",
+      "attemptedAt": "2026-12-03T05:39:56.455Z",
+      "nextAttemptAt": "2027-01-02T05:39:58.449Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-c34fe4e8bb2b:caec7740cb0c": {
+      "provider": "teamtailor",
+      "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d",
+      "attemptedAt": "2026-12-03T05:39:54.186Z",
+      "nextAttemptAt": "2027-01-02T05:39:59.491Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-3720e1aa6428:de732cdbd805": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/FC044D8835",
+      "attemptedAt": "2026-12-04T06:25:44.295Z",
+      "nextAttemptAt": "2027-01-03T06:25:44.548Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:engel-voelkers-737feebbc4cb:35bbd738e35d": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/f3f16f2e-302b-4a9a-b72b-18518e533e35/apply",
+      "attemptedAt": "2026-12-04T06:25:44.315Z",
+      "nextAttemptAt": "2027-01-03T06:25:46.504Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:proton-05f1170c9855:d51857da0a36": {
+      "provider": "greenhouse",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5056937101",
+      "attemptedAt": "2026-12-04T06:25:44.548Z",
+      "nextAttemptAt": "2027-01-03T06:25:46.510Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ncoreplat:company-3xap7:2d91fc788883": {
+      "provider": "ncoreplat",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/817733/technical-office-engineer-civil-amp-architectural-works-ch/csc-costruzioni-sa",
+      "attemptedAt": "2026-12-04T06:25:44.314Z",
+      "nextAttemptAt": "2027-01-03T06:25:46.606Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-1633f674998b:6f6c7d8756b0": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8832054-junior-elektro-bauleiter-in-suhr-w-m-d",
+      "attemptedAt": "2026-12-04T06:25:44.313Z",
+      "nextAttemptAt": "2027-01-03T06:25:46.749Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:proton-bfab0f91265c:be073ffdffe3": {
+      "provider": "greenhouse",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049597101",
+      "attemptedAt": "2026-12-04T06:25:46.606Z",
+      "nextAttemptAt": "2027-01-03T06:25:46.758Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-2415a58b5f92:1f3c77be504d": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortlicher-netzbetriebsfuehrung-w-m-d",
+      "attemptedAt": "2026-12-04T06:25:46.749Z",
+      "nextAttemptAt": "2027-01-03T06:25:47.247Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:proton-c13c54a8c803:5d660da171b3": {
+      "provider": "greenhouse",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4996808101",
+      "attemptedAt": "2026-12-04T06:25:47.247Z",
+      "nextAttemptAt": "2027-01-03T06:25:47.389Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-1a1f78c23928:b94c5f76a6db": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8835855-bauleitende-r-monteur-in-waermetechnik-sursee-w-m-d",
+      "attemptedAt": "2026-12-04T06:25:46.505Z",
+      "nextAttemptAt": "2027-01-03T06:25:47.486Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-9750c599e0ba:7365dfa32018": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8832238-elektroinstallateur-in-suhr-w-m-d",
+      "attemptedAt": "2026-12-04T06:25:47.389Z",
+      "nextAttemptAt": "2027-01-03T06:25:47.834Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ncoreplat:sintetica-031c77af8c00:59e81481d087": {
+      "provider": "ncoreplat",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821067/apprendista-laboratorista-in-chimica-afc-ch/sintetica",
+      "attemptedAt": "2026-12-04T06:25:46.510Z",
+      "nextAttemptAt": "2027-01-03T06:25:47.878Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:vaxcyte-ccfce226d684:52429096d87d": {
+      "provider": "greenhouse",
+      "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5493892008",
+      "attemptedAt": "2026-12-04T06:25:47.834Z",
+      "nextAttemptAt": "2027-01-03T06:25:47.918Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ncoreplat:sintetica-39232befb7a2:ca5526aa6db2": {
+      "provider": "ncoreplat",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821072/apprendista-informatico-afc-gestione-infrastrutture-ch/sintetica",
+      "attemptedAt": "2026-12-04T06:25:46.758Z",
+      "nextAttemptAt": "2027-01-03T06:25:48.133Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ncoreplat:sintetica-4c3023fe1978:d2dbccaaba56": {
+      "provider": "ncoreplat",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821069/apprendista-impiegato-di-commercio-afc-ch/sintetica",
+      "attemptedAt": "2026-12-04T06:25:47.486Z",
+      "nextAttemptAt": "2027-01-03T06:25:48.622Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ncoreplat:sintetica-b6a408fa81db:ccf2f0c49ce3": {
+      "provider": "ncoreplat",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821068/apprendista-laboratorista-in-biologia-afc-ch/sintetica",
+      "attemptedAt": "2026-12-04T06:25:48.133Z",
+      "nextAttemptAt": "2027-01-03T06:25:48.832Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ncoreplat:sintetica-df914e871038:0ec99a3f75f8": {
+      "provider": "ncoreplat",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821066/apprendista-tecnologo-di-chimica-e-chimica-farmaceutica-con-maturita-professionale-mendrisio-site-ticino-ch/sintetica",
+      "attemptedAt": "2026-12-04T06:25:48.622Z",
+      "nextAttemptAt": "2027-01-03T06:25:49.197Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "ncoreplat:sintetica-9b92e467fed7:a67655bedd41": {
+      "provider": "ncoreplat",
+      "jobUrl": "https://app.ncoreplat.com/jobposition/821070/apprendista-operatore-di-edifici-e-infrastrutture-afc-ch/sintetica",
+      "attemptedAt": "2026-12-04T06:25:47.918Z",
+      "nextAttemptAt": "2027-01-03T06:25:49.298Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:mks-pamp-5110e47e8200:3bdb23668c9d": {
+      "provider": "teamtailor",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8820536-head-of-legal",
+      "attemptedAt": "2026-12-04T06:25:47.878Z",
+      "nextAttemptAt": "2027-01-03T06:25:49.722Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

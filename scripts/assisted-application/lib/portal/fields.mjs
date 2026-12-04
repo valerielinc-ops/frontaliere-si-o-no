@@ -425,6 +425,14 @@ function nativeQuestionText(value, counter = null) {
         && (linked.length > 0 || oneQuestion);
     });
   };
+  const fileCaptionText = (node, element, source = node) => {
+    const text = node?.innerText || node?.textContent || '';
+    // Workable upload icons contain SVG fallback copy. It is not a field
+    // label, even when textContent exposes it inside an ARIA reference.
+    if (element?.type !== 'file' || !source?.matches
+      || !(source.closest('svg') || source.querySelector('svg'))) return text;
+    return text.replace(/\bSVGs not supported by this browser\.?/gi, '');
+  };
   const accessibleDescriptionFor = (element) => {
     const values = [];
     const direct = clean(element.getAttribute('aria-description'));
@@ -437,7 +445,10 @@ function nativeQuestionText(value, counter = null) {
         ambiguous = true;
         continue;
       }
-      const text = clean(nodes[0].innerText || nodes[0].textContent);
+      const source = nodes[0];
+      const text = clean(fileCaptionText(source, element));
+      // An empty result from removing known SVG fallback is not a missing reference.
+      if (!text && clean(source.innerText || source.textContent)) continue;
       if (!text) ambiguous = true;
       else values.push(text);
     }
@@ -447,17 +458,17 @@ function nativeQuestionText(value, counter = null) {
   // the label. Its button name is an action, not part of the field caption;
   // keeping it in the caption hides the password words from the semantic
   // classifier when the control is temporarily rendered as `type=text`.
-  const captionTextWithoutInteractiveControls = (node) => {
+  const captionTextWithoutInteractiveControls = (node, element) => {
     if (!node) return '';
     const clone = typeof node.cloneNode === 'function' ? node.cloneNode(true) : null;
-    if (!clone) return nativeQuestionText(node.innerText || node.textContent || '');
+    if (!clone) return nativeQuestionText(fileCaptionText(node, element));
     for (const control of clone.querySelectorAll?.('button, [role="button"]') || []) control.remove();
-    return nativeQuestionText(clone.innerText || clone.textContent || '');
+    return nativeQuestionText(fileCaptionText(clone, element, node));
   };
   // Only a counter leaf belonging unambiguously to this control may lose
   // its live numerator. Requirements containing ratios remain literal text.
   const captionText = (node, element) => {
-    let text = captionTextWithoutInteractiveControls(node);
+    let text = captionTextWithoutInteractiveControls(node, element);
     const maximum = element?.getAttribute('maxlength');
     if (!node || !element || !/^\d{1,6}$/.test(maximum || '') || typeof element.value !== 'string') return text;
     const unique = id => [...document.querySelectorAll('[id]')].filter(candidate => candidate.id === id).length === 1;
@@ -514,7 +525,7 @@ function nativeQuestionText(value, counter = null) {
     // Last resort: the closest container's own text before the control.
     const container = element.closest('li, .field, .form-group, [class*="question"], [class*="field"]');
     const text = container && ownContext && (!group || container === group || container.closest(QUESTION_GROUP_SELECTOR) === group)
-      ? clean((container.innerText || '').split('\n')[0]) : '';
+      ? clean((element.type === 'file' ? fileCaptionText(container, element) : container.innerText || '').split('\n')[0]) : '';
     if (text) return text;
     // The first of name and id that is not generated ("input-7" never hides "email-address").
     const names = [element.getAttribute('name'), element.id].map(clean).filter(Boolean);
@@ -994,6 +1005,7 @@ function nativeQuestionText(value, counter = null) {
           const siblingWalker = document.createTreeWalker(sibling, 4);
           const siblingParts = [];
           for (let siblingText = siblingWalker.nextNode(); siblingText; siblingText = siblingWalker.nextNode()) {
+            if (file && siblingText.parentElement?.closest('svg')) continue;
             if (siblingText.parentElement?.closest(`${QUESTION_CONTROL_SELECTOR}, select, option, textarea, [role="listbox"], [role="option"], h1, h2, h3, h4, legend`)) continue;
             siblingParts.push(siblingText.textContent || '');
           }
@@ -1018,6 +1030,7 @@ function nativeQuestionText(value, counter = null) {
       for (let text = walker.nextNode(); text; text = walker.nextNode()) {
         // Never from inside a control: a select's first option is an answer, not a question.
         const owner = text.parentElement;
+        if (file && owner?.closest('svg')) continue;
         if (owner?.closest(`${QUESTION_CONTROL_SELECTOR}, select, option, textarea, [role="listbox"], [role="option"], h1, h2, h3, h4, legend`)) continue;
         if (questionSiblings.some((sibling) => sibling.contains(owner))) continue;
         const value = clean(text.textContent);
@@ -1476,7 +1489,21 @@ function nativeQuestionText(value, counter = null) {
     if (type === 'checkbox') field.checked = element.checked;
     fields.push(field);
   }
-  for (const entry of radios.values()) fields.push(entry);
+  // SuccessFactors validates this registration group on the server even
+  // when the mandatory heading sits outside the native radios.
+  const successFactorsVisibilityOptions = [
+    'any company recruiter worldwide',
+    'any company recruiter in my country/region of residence',
+    'only recruiters managing jobs i apply to',
+  ];
+  for (const entry of radios.values()) {
+    if (isSuccessFactorsPage() && entry.options.length === successFactorsVisibilityOptions.length
+      && successFactorsVisibilityOptions.every(label => entry.options.some(option => normalizeInstructionText(option.label) === label))) {
+      entry.label = 'Make My Profile Visible to';
+      entry.required = true;
+    }
+    fields.push(entry);
+  }
   // SAP UI5's date picker (SuccessFactors' «Geburtsdatum», Coop 2026-10-03):
   // a web component whose input lives in its shadow root, out of the loop above.
   for (const element of document.querySelectorAll('[ui5-date-picker]')) {
@@ -1588,10 +1615,8 @@ function nativeQuestionText(value, counter = null) {
       ? (native.length === 1 && native[0].tagName === 'SELECT' ? native[0] : null)
       : identifiedElements.get(field.id);
     const form = node?.form || node?.closest?.('form');
-    if (form) {
-      field.form = forms.indexOf(form);
-      field.formId = idFor(form);
-    }
+    field.form = form ? forms.indexOf(form) : -1;
+    field.formId = form ? idFor(form) : '';
   }
   let pinpointApplicantBinding = applyPinpointApplicantAddressOwnership();
   if (pinpointApplicantBinding?.fieldIds?.length) {
@@ -1603,6 +1628,47 @@ function nativeQuestionText(value, counter = null) {
       fields.splice(0, fields.length, ...applicantFields);
     } else {
       pinpointApplicantBinding = null;
+    }
+  }
+  // A single address block in the applicant's native form can establish ownership
+  // even when its fields have generic labels and no personal-information heading.
+  const addressRole = (field) => {
+    const token = String(field.autocomplete || '').trim().split(/\s+/).at(-1);
+    if (['street-address', 'address-line1'].includes(token)) return 'street';
+    if (token === 'address-level2') return 'city';
+    if (token === 'postal-code') return 'postalCode';
+    const caption = pinpointCaption(field);
+    if (/^(?:address|street address|street|via|indirizzo|rue|adresse|stra(?:ss|ß)e)$/i.test(caption)) return 'street';
+    if (/^(?:house number|street number|civico|numero civico|hausnummer|numéro de rue)$/i.test(caption)) return 'house';
+    if (/^(?:city|town|città|comune|località|ville|stadt|ort)$/i.test(caption)) return 'city';
+    if (/^(?:zip(?: code)?|post\s*code|postal code|cap|code postal|plz|npa)$/i.test(caption)) return 'postalCode';
+    return '';
+  };
+  const applicantAddressSection = /^(?:address|postal address|residential address|home address|applicant address|indirizzo|indirizzo di residenza|adresse|adresse personnelle|adresse postale|anschrift|adresse privat|wohnadresse)$/i;
+  // Match both Référence and Références after folding each metadata value.
+  const unrelatedAddress = /\b(?:emergency|billing|shipping|delivery|references?|referees?|employer|company|office|guardian|corrispondenza|fatturazione|emergenza|datore|azienda|referenze|facturation|employeur|arbeitgeber|notfall|rechnung)\b/i;
+  for (const [formIndex] of forms.entries()) {
+    const group = fields.filter(field => field.form === formIndex);
+    if (!['given', 'family', 'email'].every(kind =>
+      group.filter(field => pinpointIdentityField(field, kind)).length === 1)) continue;
+    if (!group.some(field => field.kind === 'file'
+      && /\b(?:cv|resume|curriculum|lebenslauf)\b/i.test(normalizeInstructionText(field.label)))) continue;
+    const address = group.map((field, index) => ({ field, index, role: addressRole(field) })).filter(item => item.role);
+    if (!['street', 'city', 'postalCode'].every(role => address.filter(item => item.role === role).length === 1)) continue;
+    if (address.filter(item => item.role === 'house').length > 1 || address.at(-1).index - address[0].index > 6) continue;
+    const containers = new Set(address.map(({ field }) =>
+      identifiedElements.get(field.id)?.closest('fieldset, [role="group"]') || null));
+    if (containers.size !== 1 || new Set(address.map(({ field }) => field.sectionGroupId || '')).size !== 1) continue;
+    if (address.some(({ field }) => {
+      const contract = field.addressContext;
+      return !contract || contract.unknown || (contract.owners || []).length > 0
+        || [field.sectionGroup, contract.section].some(value => value
+          && !applicantAddressSection.test(normalizeInstructionText(value)))
+        || [field.label, field.name, field.section, field.sectionGroup, contract.section, field.autocomplete]
+          .some(value => unrelatedAddress.test(normalizeInstructionText(value)));
+    })) continue;
+    for (const { field } of address) {
+      if (field.required) field.addressContext = { ...field.addressContext, owners: ['Personal information'] };
     }
   }
   // aria-hidden is about the accessibility tree, not about what is drawn: a button with it is still one to

@@ -62,7 +62,16 @@
         "apprendistato-commercio-al-dettaglio-cfc-do-it-hornbach-biel-bienne-fhwmml": "BE"
       },
       "en": {
-        "apprenticeship-for-retail-trade-efz-do-it-hornbach-biel-bienne": "BE"
+        "apprenticeship-for-retail-trade-efz-do-it-hornbach-biel-bienne": "BE",
+        "lehrstelle-detailhandel-efz-do-it-hornbach-biel-bienne": "BE",
+        "apprendistato-commercio-al-dettaglio-cfc-do-it-hornbach-biel-bienne": "BE"
+      },
+      "de": {
+        "apprendistato-commercio-al-dettaglio-cfc-do-it-hornbach-biel-bienne": "BE"
+      },
+      "fr": {
+        "lehrstelle-detailhandel-efz-do-it-hornbach-biel-bienne": "BE",
+        "apprendistato-commercio-al-dettaglio-cfc-do-it-hornbach-biel-bienne": "BE"
       }
     },
     "postalCode": "2502",
@@ -214,11 +223,16 @@
       },
       "en": {
         "bathroom-and-kitchen-planner-in-hornbach-biel-bienne": "BE",
-        "bad-und-kuchenplaner-in-hornbach-biel-bienne": "BE"
+        "bad-und-kuchenplaner-in-hornbach-biel-bienne": "BE",
+        "bad-e-kuchenplaner-in-hornbach-biel-bienne": "BE"
       },
       "fr": {
         "planificateur-salle-de-bains-et-cuisine-in-hornbach-biel-bienne": "BE",
-        "bad-und-kuchenplaner-in-hornbach-biel-bienne": "BE"
+        "bad-und-kuchenplaner-in-hornbach-biel-bienne": "BE",
+        "bad-e-kuchenplaner-in-hornbach-biel-bienne": "BE"
+      },
+      "de": {
+        "bad-e-kuchenplaner-in-hornbach-biel-bienne": "BE"
       }
     },
     "postalCode": "2502",
@@ -415,6 +429,17 @@
         "associate-kundendienst-hornbach-sirnach": "TG",
         "mitarbeiter-in-kundendienst-hornbach-sirnach": "TG",
         "collaboratore-trice-kundendienst-hornbach-sirnach-pwizpe": "TG"
+      },
+      "en": {
+        "mitarbeiter-in-kundendienst-hornbach-sirnach": "TG",
+        "collaboratore-trice-kundendienst-hornbach-sirnach": "TG"
+      },
+      "de": {
+        "collaboratore-trice-kundendienst-hornbach-sirnach": "TG"
+      },
+      "fr": {
+        "mitarbeiter-in-kundendienst-hornbach-sirnach": "TG",
+        "collaboratore-trice-kundendienst-hornbach-sirnach": "TG"
       }
     }
   },
@@ -498,6 +523,17 @@
         "associate-warenausgang-hornbach-sirnach": "TG",
         "mitarbeiter-in-warenausgang-hornbach-sirnach": "TG",
         "collaboratore-trice-warenausgang-hornbach-sirnach-d6jhlg": "TG"
+      },
+      "en": {
+        "mitarbeiter-in-warenausgang-hornbach-sirnach": "TG",
+        "collaboratore-trice-warenausgang-hornbach-sirnach": "TG"
+      },
+      "de": {
+        "collaboratore-trice-warenausgang-hornbach-sirnach": "TG"
+      },
+      "fr": {
+        "mitarbeiter-in-warenausgang-hornbach-sirnach": "TG",
+        "collaboratore-trice-warenausgang-hornbach-sirnach": "TG"
       }
     }
   },
@@ -666,13 +702,36 @@
         "vendeur-dans-les-outils-en-ferrie-hornbach-sirnach": "TG",
         "seller-in-ironware-tools-hornbach-sirnach": "TG",
         "venditore-in-utensili-da-stiro-hornbach-sirnach": "TG",
-        "verkaufer-in-eisenwaren-werkzeuge-hornbach-sirnach": "TG"
+        "verkaufer-in-eisenwaren-werkzeuge-hornbach-sirnach": "TG",
+        "vendeur-dans-les-outils-en-ferrie-hornbach-sirnach-7996f986": "TG",
+        "seller-in-ironware-tools-hornbach-sirnach-5b1c1335": "TG",
+        "verkaufer-in-eisenwaren-werkzeuge-hornbach-sirnach-7f99d831": "TG",
+        "verkaufer-in-eisenwaren-e-werkzeuge-hornbach-luzern-littau-3dwc9j": "TG",
+        "verkaufer-in-eisenwaren-und-werkzeuge-hornbach-luzern-littau": "TG",
+        "strumenti-hardware-per-venditori-hornbach-sirnach": "TG",
+        "verkaufer-in-eisenwaren-e-werkzeuge-hornbach-luzern-littau": "TG"
       },
       "en": {
-        "seller-in-ironware-tools-hornbach-sirnach": "TG"
+        "seller-in-ironware-tools-hornbach-sirnach": "TG",
+        "vendeur-dans-les-outils-en-ferrie-hornbach-sirnach": "TG",
+        "verkaufer-in-eisenwaren-werkzeuge-hornbach-sirnach": "TG",
+        "seller-in-ironware-and-tools-hornbach-luzern-littau": "TG",
+        "verkaufer-in-eisenwaren-und-werkzeuge-hornbach-luzern-littau": "TG",
+        "verkaufer-in-eisenwaren-e-werkzeuge-hornbach-luzern-littau": "TG"
       },
       "fr": {
-        "vendeur-dans-les-outils-en-ferrie-hornbach-sirnach": "TG"
+        "vendeur-dans-les-outils-en-ferrie-hornbach-sirnach": "TG",
+        "seller-in-ironware-tools-hornbach-sirnach": "TG",
+        "verkaufer-in-eisenwaren-werkzeuge-hornbach-sirnach": "TG",
+        "vendeur-en-ironware-et-outils-hornbach-luzern-littau": "TG",
+        "verkaufer-in-eisenwaren-und-werkzeuge-hornbach-luzern-littau": "TG",
+        "verkaufer-in-eisenwaren-e-werkzeuge-hornbach-luzern-littau": "TG"
+      },
+      "de": {
+        "vendeur-dans-les-outils-en-ferrie-hornbach-sirnach": "TG",
+        "seller-in-ironware-tools-hornbach-sirnach": "TG",
+        "verkaufer-in-eisenwaren-und-werkzeuge-hornbach-luzern-littau": "TG",
+        "verkaufer-in-eisenwaren-e-werkzeuge-hornbach-luzern-littau": "TG"
       }
     }
   },
@@ -921,15 +980,21 @@
       "it": {
         "verkaufer-in-gartenmaschinen-und-bewasserung-hornbach-affoltern-am-albis": "ZH",
         "fournisseur-dans-les-machines-de-jardinage-et-d-arrosage-hornbach-affoltern-am-albis": "ZH",
-        "vendor-in-gardening-machinery-and-watering-hornbach-affoltern-am-albis": "ZH"
+        "vendor-in-gardening-machinery-and-watering-hornbach-affoltern-am-albis": "ZH",
+        "verkaufer-in-gartenmaschinen-e-bewasserung-hornbach-affoltern-am-albis-u5mv1j": "ZH"
       },
       "en": {
         "vendor-in-gardening-machinery-and-watering-hornbach-affoltern-am-albis": "ZH",
-        "verkaufer-in-gartenmaschinen-und-bewasserung-hornbach-affoltern-am-albis": "ZH"
+        "verkaufer-in-gartenmaschinen-und-bewasserung-hornbach-affoltern-am-albis": "ZH",
+        "verkaufer-in-gartenmaschinen-e-bewasserung-hornbach-affoltern-am-albis": "ZH"
       },
       "fr": {
         "fournisseur-dans-les-machines-de-jardinage-et-d-arrosage-hornbach-affoltern-am-albis": "ZH",
-        "verkaufer-in-gartenmaschinen-und-bewasserung-hornbach-affoltern-am-albis": "ZH"
+        "verkaufer-in-gartenmaschinen-und-bewasserung-hornbach-affoltern-am-albis": "ZH",
+        "verkaufer-in-gartenmaschinen-e-bewasserung-hornbach-affoltern-am-albis": "ZH"
+      },
+      "de": {
+        "verkaufer-in-gartenmaschinen-e-bewasserung-hornbach-affoltern-am-albis": "ZH"
       }
     }
   },
@@ -1025,7 +1090,22 @@
         "collaboratore-trice-warenausgabe-hornbach-affoltern-am-albis": "ZH",
         "collaborateur-trice-kundendienst-hornbach-affoltern-am-albis": "ZH",
         "associate-kundendienst-hornbach-affoltern-am-albis": "ZH",
-        "mitarbeiter-in-kundendienst-hornbach-affoltern-am-albis": "ZH"
+        "mitarbeiter-in-kundendienst-hornbach-affoltern-am-albis": "ZH",
+        "collaboratore-trice-kundendienst-hornbach-affoltern-am-albis-59lts9": "ZH"
+      },
+      "en": {
+        "mitarbeiter-in-kundendienst-hornbach-affoltern-am-albis": "ZH",
+        "associate-warenausgabe-hornbach-affoltern-am-albis": "ZH",
+        "collaboratore-trice-kundendienst-hornbach-affoltern-am-albis": "ZH"
+      },
+      "de": {
+        "mitarbeiter-in-warenausgabe-hornbach-affoltern-am-albis": "ZH",
+        "collaboratore-trice-kundendienst-hornbach-affoltern-am-albis": "ZH"
+      },
+      "fr": {
+        "mitarbeiter-in-kundendienst-hornbach-affoltern-am-albis": "ZH",
+        "collaborateur-trice-warenausgabe-hornbach-affoltern-am-albis": "ZH",
+        "collaboratore-trice-kundendienst-hornbach-affoltern-am-albis": "ZH"
       }
     }
   },
@@ -1192,7 +1272,11 @@
         "verkaufer-in-garten-hornbach-sirnach": "TG"
       },
       "en": {
-        "seller-in-garden-hornbach-sirnach": "TG"
+        "seller-in-garden-hornbach-sirnach": "TG",
+        "verkaufer-in-garten-hornbach-sirnach": "TG"
+      },
+      "fr": {
+        "verkaufer-in-garten-hornbach-sirnach": "TG"
       }
     }
   },
@@ -1275,13 +1359,21 @@
       "it": {
         "apprentissage-logistique-efz-hornbach-biel-bienne": "BE",
         "apprenticeship-logistics-efz-hornbach-biel-bienne": "BE",
-        "lehrstelle-logistik-efz-hornbach-biel-bienne": "BE"
+        "lehrstelle-logistik-efz-hornbach-biel-bienne": "BE",
+        "apprendistato-logistik-cfc-hornbach-biel-bienne-m49dot": "BE"
       },
       "en": {
-        "apprenticeship-logistics-efz-hornbach-biel-bienne": "BE"
+        "apprenticeship-logistics-efz-hornbach-biel-bienne": "BE",
+        "lehrstelle-logistik-efz-hornbach-biel-bienne": "BE",
+        "apprendistato-logistik-cfc-hornbach-biel-bienne": "BE"
       },
       "fr": {
-        "apprentissage-logistique-efz-hornbach-biel-bienne": "BE"
+        "apprentissage-logistique-efz-hornbach-biel-bienne": "BE",
+        "lehrstelle-logistik-efz-hornbach-biel-bienne": "BE",
+        "apprendistato-logistik-cfc-hornbach-biel-bienne": "BE"
+      },
+      "de": {
+        "apprendistato-logistik-cfc-hornbach-biel-bienne": "BE"
       }
     }
   },
@@ -1364,15 +1456,21 @@
       "it": {
         "verkaufer-in-dekoration-und-bilderrahmen-hornbach-biel-bienne": "BE",
         "vendeur-dans-la-decoration-et-les-cadres-d-image-hornbach-biel-bienne": "BE",
-        "seller-in-decoration-and-picture-frames-hornbach-biel-bienne": "BE"
+        "seller-in-decoration-and-picture-frames-hornbach-biel-bienne": "BE",
+        "verkaufer-in-dekoration-e-bilderrahmen-hornbach-biel-bienne-qcp2vu": "BE"
       },
       "en": {
         "seller-in-decoration-and-picture-frames-hornbach-biel-bienne": "BE",
-        "verkaufer-in-dekoration-und-bilderrahmen-hornbach-biel-bienne": "BE"
+        "verkaufer-in-dekoration-und-bilderrahmen-hornbach-biel-bienne": "BE",
+        "verkaufer-in-dekoration-e-bilderrahmen-hornbach-biel-bienne": "BE"
       },
       "fr": {
         "vendeur-dans-la-decoration-et-les-cadres-d-image-hornbach-biel-bienne": "BE",
-        "verkaufer-in-dekoration-und-bilderrahmen-hornbach-biel-bienne": "BE"
+        "verkaufer-in-dekoration-und-bilderrahmen-hornbach-biel-bienne": "BE",
+        "verkaufer-in-dekoration-e-bilderrahmen-hornbach-biel-bienne": "BE"
+      },
+      "de": {
+        "verkaufer-in-dekoration-e-bilderrahmen-hornbach-biel-bienne": "BE"
       }
     }
   },
@@ -1506,7 +1604,11 @@
         "verkaufer-in-baustoffe-hornbach-luzern-littau": "LU"
       },
       "fr": {
-        "vendeur-dans-les-materiaux-de-construction-hornbach-luzern-littau": "LU"
+        "vendeur-dans-les-materiaux-de-construction-hornbach-luzern-littau": "LU",
+        "verkaufer-in-baustoffe-hornbach-luzern-littau": "LU"
+      },
+      "en": {
+        "verkaufer-in-baustoffe-hornbach-luzern-littau": "LU"
       }
     }
   },
@@ -1731,16 +1833,77 @@
         "apprentissage-en-logistique-en-efz-hornbach-luzern-littau": "LU",
         "apprenticeship-in-logistics-in-efz-hornbach-luzern-littau": "LU",
         "lehrstelle-logistiker-in-efz-hornbach-luzern-littau": "LU",
-        "lehrstelle-logistiker-in-efz-hornbach-luzern": "LU"
+        "lehrstelle-logistiker-in-efz-hornbach-luzern": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-sizwoz": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-3e2157f6": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-872f5401": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-a680c8a4": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-11cc15cc": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-d9a8c1b4": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-abbaa973": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-c47d331a": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-e93eb909": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-90018f28": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-75d6c13a": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-99ffd813": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-31b650b2": "LU"
       },
       "en": {
-        "apprenticeship-in-logistics-in-efz-hornbach-luzern-littau": "LU"
+        "apprenticeship-in-logistics-in-efz-hornbach-luzern-littau": "LU",
+        "apprenticeship-in-logistics-in-efz-hornbach-luzern-littau-80bf5cab": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-3e2157f6": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-872f5401": "LU",
+        "apprenticeship-in-logistics-in-efz-hornbach-luzern-littau-67f9fc40": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-a680c8a4": "LU",
+        "apprenticeship-in-logistics-in-efz-hornbach-luzern-littau-875d70d7": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-11cc15cc": "LU",
+        "apprenticeship-in-logistics-in-efz-hornbach-luzern-littau-ac3b5943": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-d9a8c1b4": "LU",
+        "apprenticeship-in-logistics-in-efz-hornbach-luzern-littau-cad36077": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-abbaa973": "LU",
+        "apprenticeship-in-logistics-in-efz-hornbach-luzern-littau-dc4bad64": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-c47d331a": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-e93eb909": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-90018f28": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-75d6c13a": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-99ffd813": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-31b650b2": "LU"
       },
       "de": {
-        "lehrstelle-logistiker-in-efz-hornbach-luzern": "LU"
+        "lehrstelle-logistiker-in-efz-hornbach-luzern": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-3e2157f6": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-c47d331a": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-e93eb909": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-90018f28": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-75d6c13a": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-99ffd813": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-31b650b2": "LU"
       },
       "fr": {
-        "apprentissage-en-logistique-en-efz-hornbach-luzern-littau": "LU"
+        "apprentissage-en-logistique-en-efz-hornbach-luzern-littau": "LU",
+        "apprentissage-en-logistique-en-efz-hornbach-luzern-littau-8365bf29": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-3e2157f6": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-872f5401": "LU",
+        "apprentissage-en-logistique-en-efz-hornbach-luzern-littau-315d2a51": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-a680c8a4": "LU",
+        "apprentissage-en-logistique-en-efz-hornbach-luzern-littau-e93707fc": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-11cc15cc": "LU",
+        "apprentissage-en-logistique-en-efz-hornbach-luzern-littau-168d89c5": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-d9a8c1b4": "LU",
+        "apprentissage-en-logistique-en-efz-hornbach-luzern-littau-8bd03e5e": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau-abbaa973": "LU",
+        "apprentissage-en-logistique-en-efz-hornbach-luzern-littau-cb65d1f4": "LU",
+        "lehrstelle-logistiker-in-efz-hornbach-luzern-littau": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-c47d331a": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-e93eb909": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-90018f28": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-75d6c13a": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-99ffd813": "LU",
+        "apprendistato-impiegata-impiegato-in-logistica-cfc-hornbach-luzern-littau-31b650b2": "LU"
       }
     }
   },
@@ -1885,13 +2048,21 @@
       "it": {
         "apprentissage-kv-femme-d-affaires-homme-efz-hornbach-luzern-littau": "LU",
         "kv-apprenticeship-businesswoman-man-efz-hornbach-luzern-littau": "LU",
-        "kv-lehrstelle-kauffrau-mann-efz-hornbach-luzern-littau": "LU"
+        "kv-lehrstelle-kauffrau-mann-efz-hornbach-luzern-littau": "LU",
+        "kv-apprendistato-kauffrau-mann-cfc-hornbach-luzern-littau-6n2k0p": "LU"
       },
       "en": {
-        "kv-apprenticeship-businesswoman-man-efz-hornbach-luzern-littau": "LU"
+        "kv-apprenticeship-businesswoman-man-efz-hornbach-luzern-littau": "LU",
+        "kv-lehrstelle-kauffrau-mann-efz-hornbach-luzern-littau": "LU",
+        "kv-apprendistato-kauffrau-mann-cfc-hornbach-luzern-littau": "LU"
       },
       "fr": {
-        "apprentissage-kv-femme-d-affaires-homme-efz-hornbach-luzern-littau": "LU"
+        "apprentissage-kv-femme-d-affaires-homme-efz-hornbach-luzern-littau": "LU",
+        "kv-lehrstelle-kauffrau-mann-efz-hornbach-luzern-littau": "LU",
+        "kv-apprendistato-kauffrau-mann-cfc-hornbach-luzern-littau": "LU"
+      },
+      "de": {
+        "kv-apprendistato-kauffrau-mann-cfc-hornbach-luzern-littau": "LU"
       }
     }
   },
@@ -1977,11 +2148,13 @@
         "verkaufer-in-sanitar-hornbach-biel-bienne": "BE"
       },
       "en": {
-        "seller-in-sanitary-hornbach-biel-bienne": "BE"
+        "seller-in-sanitary-hornbach-biel-bienne": "BE",
+        "verkaufer-in-sanitar-hornbach-biel-bienne": "BE"
       },
       "fr": {
         "fournisseur-de-produits-sanitaires-hornbach-biel-bienne": "BE",
-        "vendeur-dans-sanitaire-hornbach-biel-bienne": "BE"
+        "vendeur-dans-sanitaire-hornbach-biel-bienne": "BE",
+        "verkaufer-in-sanitar-hornbach-biel-bienne": "BE"
       }
     }
   },
@@ -2062,13 +2235,19 @@
       "it": {
         "mitarbeiter-in-holzzuschnitt-hornbach-biel-bienne": "BE",
         "collaborateur-trice-holzzuschnitt-hornbach-biel-bienne": "BE",
-        "associate-holzzuschnitt-hornbach-biel-bienne": "BE"
+        "associate-holzzuschnitt-hornbach-biel-bienne": "BE",
+        "collaboratore-trice-holzzuschnitt-hornbach-biel-bienne-fhg5j3": "BE"
       },
       "en": {
-        "mitarbeiter-in-holzzuschnitt-hornbach-biel-bienne": "BE"
+        "mitarbeiter-in-holzzuschnitt-hornbach-biel-bienne": "BE",
+        "collaboratore-trice-holzzuschnitt-hornbach-biel-bienne": "BE"
       },
       "fr": {
-        "mitarbeiter-in-holzzuschnitt-hornbach-biel-bienne": "BE"
+        "mitarbeiter-in-holzzuschnitt-hornbach-biel-bienne": "BE",
+        "collaboratore-trice-holzzuschnitt-hornbach-biel-bienne": "BE"
+      },
+      "de": {
+        "collaboratore-trice-holzzuschnitt-hornbach-biel-bienne": "BE"
       }
     }
   },
@@ -2149,13 +2328,19 @@
       "it": {
         "mitarbeiter-in-logistik-hornbach-sirnach": "TG",
         "collaborateur-trice-logistik-hornbach-sirnach": "TG",
-        "associate-logistik-hornbach-sirnach": "TG"
+        "associate-logistik-hornbach-sirnach": "TG",
+        "addetto-a-alla-logistica-hornbach-sirnach-evnse4": "TG"
       },
       "en": {
-        "mitarbeiter-in-logistik-hornbach-sirnach": "TG"
+        "mitarbeiter-in-logistik-hornbach-sirnach": "TG",
+        "addetto-a-alla-logistica-hornbach-sirnach": "TG"
       },
       "fr": {
-        "mitarbeiter-in-logistik-hornbach-sirnach": "TG"
+        "mitarbeiter-in-logistik-hornbach-sirnach": "TG",
+        "addetto-a-alla-logistica-hornbach-sirnach": "TG"
+      },
+      "de": {
+        "addetto-a-alla-logistica-hornbach-sirnach": "TG"
       }
     }
   },
@@ -3089,14 +3274,20 @@
     "sector": "Retail / Bricolage e Giardinaggio",
     "expiredAt": "2026-10-01T09:17:08.142Z",
     "previousSlugs": [
-      "verkaufer-in-baustoffe-hornbach-sirnach"
+      "verkaufer-in-baustoffe-hornbach-sirnach",
+      "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-sirnach",
+      "building-materials-salesperson-hornbach-sirnach"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "verkaufer-in-baustoffe-hornbach-sirnach"
+        "verkaufer-in-baustoffe-hornbach-sirnach",
+        "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-sirnach",
+        "vendeur-dans-les-materiaux-de-construction-hornbach-sirnach",
+        "seller-in-building-materials-hornbach-sirnach"
       ],
       "en": [
-        "verkaufer-in-baustoffe-hornbach-sirnach"
+        "verkaufer-in-baustoffe-hornbach-sirnach",
+        "building-materials-salesperson-hornbach-sirnach"
       ],
       "fr": [
         "verkaufer-in-baustoffe-hornbach-sirnach"
@@ -3121,7 +3312,17 @@
         "firstSeenAt": "2026-07-27T12:35:32.957Z",
         "title": "Verkäufer:in Baustoffe"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "addetto-a-alla-vendita-di-materiali-da-costruzione-hornbach-sirnach": "TG",
+        "vendeur-dans-les-materiaux-de-construction-hornbach-sirnach": "TG",
+        "seller-in-building-materials-hornbach-sirnach": "TG"
+      },
+      "en": {
+        "building-materials-salesperson-hornbach-sirnach": "TG"
+      }
+    }
   },
   {
     "slug": "venditore-vernici-carta-da-parati-e-tappeti-hornbach-sirnach",
@@ -5302,7 +5503,9 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mitarbeiter-in-wareneingang-hornbach-affoltern-am-albis"
+        "mitarbeiter-in-wareneingang-hornbach-affoltern-am-albis",
+        "collaborateur-trice-wareneingang-hornbach-affoltern-am-albis",
+        "associate-wareneingang-hornbach-affoltern-am-albis"
       ],
       "en": [
         "mitarbeiter-in-wareneingang-hornbach-affoltern-am-albis"
@@ -5331,7 +5534,13 @@
         "firstSeenAt": "2026-09-19T22:54:52.081Z",
         "title": "Mitarbeiter:in Wareneingang"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "collaborateur-trice-wareneingang-hornbach-affoltern-am-albis": "ZH",
+        "associate-wareneingang-hornbach-affoltern-am-albis": "ZH"
+      }
+    }
   },
   {
     "slug": "collaboratore-trice-wareneingang-hornbach-luzern-littau-ewnatu",
@@ -6714,7 +6923,8 @@
       "mitarbeiter-in-holzzuschnitt-hornbach-luzern-littau",
       "collaborateur-trice-holzzuschnitt-hornbach-luzern-littau",
       "associate-wareneingang-hornbach-luzern-littau",
-      "collaborateur-trice-wareneingang-hornbach-luzern-littau"
+      "collaborateur-trice-wareneingang-hornbach-luzern-littau",
+      "mitarbeiter-in-wareneingang-hornbach-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -7704,7 +7914,9 @@
         "collaboratore-trice-holzzuschnitt-hornbach-luzern-littau",
         "associate-holzzuschnitt-hornbach-luzern-littau",
         "mitarbeiter-in-holzzuschnitt-hornbach-luzern-littau",
-        "collaborateur-trice-holzzuschnitt-hornbach-luzern-littau"
+        "collaborateur-trice-holzzuschnitt-hornbach-luzern-littau",
+        "collaboratore-trice-wareneingang-hornbach-luzern-littau",
+        "mitarbeiter-in-wareneingang-hornbach-luzern"
       ],
       "en": [
         "associate-holzzuschnitt-hornbach-luzern-littau-f4eaee4d",
@@ -8316,7 +8528,8 @@
         "mitarbeiter-in-wareneingang-hornbach-luzern-littau-26747530",
         "mitarbeiter-in-wareneingang-hornbach-luzern-littau-1202b536",
         "mitarbeiter-in-wareneingang-hornbach-luzern-littau-243fa781",
-        "mitarbeiter-in-wareneingang-hornbach-luzern-littau"
+        "mitarbeiter-in-wareneingang-hornbach-luzern-littau",
+        "mitarbeiter-in-wareneingang-hornbach-luzern"
       ],
       "fr": [
         "collaborateur-trice-holzzuschnitt-hornbach-luzern-littau-d33642e4",
@@ -8767,7 +8980,16 @@
         "firstSeenAt": "2026-07-21T11:20:39.857Z",
         "title": "Mitarbeiter:in Wareneingang"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "collaboratore-trice-wareneingang-hornbach-luzern-littau": "LU",
+        "mitarbeiter-in-wareneingang-hornbach-luzern": "LU"
+      },
+      "de": {
+        "mitarbeiter-in-wareneingang-hornbach-luzern": "LU"
+      }
+    }
   },
   {
     "slug": "praktikum-wms-risorse-umane-hornbach-sursee",

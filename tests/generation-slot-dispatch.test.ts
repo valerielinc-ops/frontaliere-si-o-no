@@ -12,6 +12,8 @@ import {
 } from '../functions/src/generationSlotLedger.js';
 import { GENERATION_SLOT_ENTRIES, parseCantonGenerationSchedule, parseHighCadenceSections } from '../functions/src/generationSlotSchedule.js';
 import { dispatchLoopClock } from '../functions/src/loopClockDispatch.js';
+import { LOOP_CLOCK_CORPUS_REPOSITORY } from '../functions/src/loopClockTable.js';
+import { CORPUS_GITHUB_PAT_KEY } from '../functions/src/remoteConfigSecrets.js';
 import {
   allowGenerationClaimRequest,
   GENERATION_CLAIM_REQUESTS_PER_IP,
@@ -20,6 +22,8 @@ import {
   resetGithubActionsOidcStateForTests,
   verifyGithubActionsIdToken,
 } from '../functions/src/githubActionsOidc.js';
+
+const [corpusOwner, corpusRepo] = LOOP_CLOCK_CORPUS_REPOSITORY.split('/');
 
 const workflow = `name: Generate Blog Article
 run-name: \${{ github.event_name == 'workflow_dispatch' && inputs.loop_clock != '' && format('Generate Blog Article [loop-clock {0}] [generation-slot {1}]', inputs.loop_clock, inputs.recovery_slot) || 'Generate Blog Article' }}
@@ -131,10 +135,10 @@ describe('generation claim endpoint authentication', () => {
     const claims = {
       iss: GITHUB_ACTIONS_OIDC_ISSUER,
       aud: GENERATION_SLOT_CLAIM_AUDIENCE,
-      sub: 'repo:nanakokyobashi-rgb/frontaliere-articles:ref:refs/heads/main',
-      repository: 'nanakokyobashi-rgb/frontaliere-articles',
+      sub: `repo:${LOOP_CLOCK_CORPUS_REPOSITORY}:ref:refs/heads/main`,
+      repository: LOOP_CLOCK_CORPUS_REPOSITORY,
       ref: 'refs/heads/main',
-      workflow_ref: 'nanakokyobashi-rgb/frontaliere-articles/.github/workflows/generate-article.yml@refs/heads/main',
+      workflow_ref: `${LOOP_CLOCK_CORPUS_REPOSITORY}/.github/workflows/generate-article.yml@refs/heads/main`,
       event_name: 'workflow_dispatch',
       run_id: '123456',
       iat: Math.floor(now / 1000),
@@ -148,7 +152,7 @@ describe('generation claim endpoint authentication', () => {
       audience: GENERATION_SLOT_CLAIM_AUDIENCE,
       now,
       fetchImpl,
-    })).toMatchObject({ run_id: '123456', repository: 'nanakokyobashi-rgb/frontaliere-articles' });
+    })).toMatchObject({ run_id: '123456', repository: LOOP_CLOCK_CORPUS_REPOSITORY });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
 
     const wrongWorkflow = `${encode({ alg: 'RS256', kid: 'test-key' })}.${encode({ ...claims, workflow_ref: 'other.yml' })}`;
@@ -335,7 +339,7 @@ describe('generation slot dispatch', () => {
       entry,
       scheduledAt: '2026-11-06T10:10:00Z',
       now: Date.parse('2026-11-06T10:10:00Z'),
-      context: { pat: 'test-token', owner: 'nanakokyobashi-rgb', repo: 'frontaliere-articles' },
+      context: { pat: 'test-token', owner: corpusOwner, repo: corpusRepo },
       fetchImpl,
       getAdminDbImpl: () => db,
     });
@@ -363,7 +367,7 @@ describe('generation slot dispatch', () => {
       entry,
       scheduledAt: '2026-11-06T10:15:00Z',
       now: Date.parse('2026-11-06T10:15:00Z'),
-      context: { pat: 'test-token', owner: 'nanakokyobashi-rgb', repo: 'frontaliere-articles' },
+      context: { pat: 'test-token', owner: corpusOwner, repo: corpusRepo },
       fetchImpl,
       getAdminDbImpl: () => db,
     });
@@ -383,8 +387,9 @@ describe('generation slot dispatch', () => {
       scheduledAt: new Date('2026-11-20T09:25:00Z'),
       entries: [{ id: 'idle', repo: 'site', workflow: 'idle.yml', everyMinutes: 1440 }],
       includeGenerationSlots: true,
+      corpusPaused: false,
       fetchImpl,
-      getRemoteConfigValueImpl: async (name: string) => name === 'GITHUB_PAT_NANAKO' ? 'test-token' : '',
+      getRemoteConfigValueImpl: async (name: string) => name === CORPUS_GITHUB_PAT_KEY ? 'test-token' : '',
     });
     expect(report.results).toEqual([expect.objectContaining({
       generationSlot: 'canton-ow',
@@ -411,7 +416,7 @@ describe('generation slot dispatch', () => {
       entry,
       scheduledAt: new Date(now),
       now,
-      context: { pat: 'test-token', owner: 'nanakokyobashi-rgb', repo: 'frontaliere-articles' },
+      context: { pat: 'test-token', owner: corpusOwner, repo: corpusRepo },
       fetchImpl,
       getAdminDbImpl: () => db,
     });
@@ -427,7 +432,7 @@ describe('generation slot dispatch', () => {
       runId: '123456',
       claimToken: claim.claimToken,
     } };
-    const ref = 'nanakokyobashi-rgb/frontaliere-articles/.github/workflows';
+    const ref = `${LOOP_CLOCK_CORPUS_REPOSITORY}/.github/workflows`;
     const claims = { run_id: '123456', workflow_ref: `${ref}/generate-article-ti.yml@refs/heads/main` };
     expect(await handleGenerationSlotClaimRequest(req, db, { now, claims })).toMatchObject({ status: 401 });
     claims.workflow_ref = `${ref}/generate-article-ow.yml@refs/heads/main`;
@@ -481,7 +486,7 @@ describe('generation slot dispatch', () => {
       entry,
       scheduledAt: '2026-11-06T10:15:00Z',
       now: Date.parse('2026-11-06T10:15:00Z'),
-      context: { pat: 'test-token', owner: 'nanakokyobashi-rgb', repo: 'frontaliere-articles' },
+      context: { pat: 'test-token', owner: corpusOwner, repo: corpusRepo },
       fetchImpl,
       getAdminDbImpl: () => db,
     });
@@ -522,7 +527,7 @@ describe('generation slot dispatch', () => {
       entry,
       scheduledAt: '2026-11-06T10:15:00Z',
       now: Date.parse('2026-11-06T10:15:00Z'),
-      context: { pat: 'test-token', owner: 'nanakokyobashi-rgb', repo: 'frontaliere-articles' },
+      context: { pat: 'test-token', owner: corpusOwner, repo: corpusRepo },
       fetchImpl,
       getAdminDbImpl: () => db,
     });
@@ -545,7 +550,7 @@ describe('generation slot dispatch', () => {
     const result = await dispatchGenerationSlot({
       entry,
       scheduledAt: '2026-11-06T10:40:00Z',
-      context: { pat: 'test-token', owner: 'nanakokyobashi-rgb', repo: 'frontaliere-articles' },
+      context: { pat: 'test-token', owner: corpusOwner, repo: corpusRepo },
       fetchImpl,
       getAdminDbImpl: () => { throw new Error('database must not be opened while in shadow'); },
     });
@@ -599,10 +604,11 @@ describe('canton base cadence filter', () => {
       scheduledAt: new Date(tick),
       entries: [{ id: 'idle', repo: 'site', workflow: 'idle.yml', everyMinutes: 1440 }],
       includeGenerationSlots: true,
+      corpusPaused: false,
       fetchImpl,
       getRemoteConfigValueImpl: async (name: string) => {
         rcReads.push(name);
-        if (name === 'GITHUB_PAT_NANAKO') return 'test-token';
+        if (name === CORPUS_GITHUB_PAT_KEY) return 'test-token';
         if (name === 'CANTON_HIGH_CADENCE_SECTIONS') {
           if (rc instanceof Error) throw rc;
           return rc;

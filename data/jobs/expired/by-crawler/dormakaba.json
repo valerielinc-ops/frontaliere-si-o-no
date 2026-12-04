@@ -29,7 +29,9 @@
     "sector": "Sicurezza / Controllo accessi (hardware per porte e sistemi di accesso)",
     "expiredAt": "2026-11-27T09:31:19.878Z",
     "previousSlugs": [
-      "coordinateur-de-commandes-f-m-d-dormakaba-ch"
+      "coordinateur-de-commandes-f-m-d-dormakaba-ch",
+      "coordinateur-de-commandes-m-w-d-dormakaba-le-mont-sur-lausanne",
+      "coordinateur-de-commandes-f-m-d-dormakaba-le-mont-sur-lausanne"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -770,6 +772,9 @@
       },
       "fr": {
         "lean-agile-center-of-excellence-80-100-m-f-d-dormakaba-ch": "ZH"
+      },
+      "it": {
+        "centro-agile-lean-di-eccellenza-80-100-m-f-d-dormakaba-rumlang": "ZH"
       }
     }
   },
@@ -867,7 +872,8 @@
       "tecnico-di-assistenza-f-m-d-st-gallen-rheintal-dormakaba-st-gallen",
       "tecnico-in-servizio-f-m-d-st-gallen-rheintal-dormakaba-st-gallen",
       "technicien-in-f-m-d-dormakaba-st-gallen-627471",
-      "servicetechniker-in-w-m-d-st-gallen-rheintal-dormakaba-ch"
+      "servicetechniker-in-w-m-d-st-gallen-rheintal-dormakaba-ch",
+      "technicien-in-f-m-d-dormakaba-st-gallen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -902,15 +908,20 @@
         "tecnico-di-assistenza-f-m-d-valle-di-san-gallo-reno-dormakaba-st-gallen": "SG",
         "tecnico-di-assistenza-f-m-d-st-gallen-rheintal-dormakaba-st-gallen": "SG",
         "tecnico-in-servizio-f-m-d-st-gallen-rheintal-dormakaba-st-gallen": "SG",
-        "servicetechniker-in-w-m-d-st-gallen-rheintal-dormakaba-ch": "SG"
+        "servicetechniker-in-w-m-d-st-gallen-rheintal-dormakaba-ch": "SG",
+        "technicien-in-f-m-d-dormakaba-st-gallen": "SG"
       },
       "en": {
-        "servicetechniker-in-w-m-d-st-gallen-rheintal-dormakaba-ch": "SG"
+        "servicetechniker-in-w-m-d-st-gallen-rheintal-dormakaba-ch": "SG",
+        "technicien-in-f-m-d-dormakaba-st-gallen": "SG"
       },
       "fr": {
         "technicien-in-f-m-d-dormakaba-st-gallen-627471": "SG",
         "servicetechniker-in-w-m-d-st-gallen-rheintal-dormakaba-ch": "SG",
         "technicien-in-f-m-d-dormakaba-st-gallen-506d5110": "SG"
+      },
+      "de": {
+        "technicien-in-f-m-d-dormakaba-st-gallen": "SG"
       }
     }
   },

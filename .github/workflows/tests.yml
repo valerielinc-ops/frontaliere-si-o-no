@@ -2264,7 +2264,7 @@ jobs:
             # Apici singoli voluti: TWIN_GATE_BASE si espande quando il gate gira
             # in background, dall'env dello step, non qui.
             # shellcheck disable=SC2016
-            start_gate twin-imports 'node scripts/ci/identical-twin-import-gate.mjs ${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'
+            start_gate twin-imports 'CORPUS_REPO=consolatoliechtenstein-art/frontaliere-articles node scripts/ci/identical-twin-import-gate.mjs ${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'
           fi
           if [ "$RUN_GENERATED_SITE_IMAGES" = "true" ]; then
             start_gate generated-site-images 'npm run validate:generated-images'

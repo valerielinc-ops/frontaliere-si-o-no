@@ -7,29 +7,29 @@
     "https://www.ofct.ch/biasca-e-valli/",
     "https://www.farmacielocarnese.ch/"
   ],
-  "_fetchedAt": "2026-11-28T13:32:04.507Z",
-  "_attemptedAt": "2026-11-28T13:32:04.507Z",
-  "_lastSuccessfulFetchAt": "2026-11-28T13:32:04.507Z",
-  "_lastStaticRefreshAt": "2026-11-28T13:32:04.507Z",
+  "_fetchedAt": "2026-12-04T17:05:28.830Z",
+  "_attemptedAt": "2026-12-04T17:05:28.830Z",
+  "_lastSuccessfulFetchAt": "2026-12-04T17:05:28.830Z",
+  "_lastStaticRefreshAt": "2026-12-04T17:05:28.830Z",
   "_successfulRegions": [
     "mendrisiotto",
     "luganese",
     "bellinzonese",
-    "biasca-e-valli"
+    "locarnese"
   ],
   "_preservedRegions": [
-    "locarnese"
+    "biasca-e-valli"
   ],
   "_allRegionsFailed": false,
   "_errors": [
-    "locarnese: 1 Locarnese row(s) have no unique Ticino catalogue identity"
+    "biasca-e-valli: fetch failed"
   ],
   "_warnings": [
     "mendrisiotto: last source row retained as boundary-only and not published",
     "luganese: last source row retained as boundary-only and not published",
     "bellinzonese: last source row retained as boundary-only and not published",
-    "biasca-e-valli: last source row retained as boundary-only and not published",
-    "locarnese: preserved 9 previous interval(s); fetchedAt not renewed"
+    "biasca-e-valli: preserved 7 previous interval(s); fetchedAt not renewed",
+    "locarnese: last source row retained as boundary-only and not published"
   ],
   "_release": {
     "version": 1,
@@ -49,13 +49,13 @@
     "snapshots": {
       "catalogue": {
         "path": "data/pharmacies-ticino-complete.json",
-        "sha256": "546333abe2113a9f1ba9d9378bda1c3a88d35a3679fbb770f88d4bc351cbb52e",
-        "fetchedAt": "2026-11-28T13:32:59.414Z"
+        "sha256": "d8a5b8e6e019d778b42d33a9e06230078d47873224f86435ea7db9e6dff2dfad",
+        "fetchedAt": "2026-12-04T17:06:27.046Z"
       },
       "duties": {
         "path": "data/pharmacy-duties-ticino.json",
-        "sha256": "53100e731dd55efe394f45cd8209947f27056e260e61fe00c9df75cd3f68384b",
-        "fetchedAt": "2026-11-28T13:32:04.507Z"
+        "sha256": "cf9b4a95740b3a5fdfca3c82028b368ab7f02b29e038cc5ce7b077b3ce9d1101",
+        "fetchedAt": "2026-12-04T17:05:28.830Z"
       }
     },
     "regions": {
@@ -63,7 +63,7 @@
         "name": "Mendrisiotto",
         "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
         "dutyCount": 14,
-        "fetchedAt": "2026-11-28T13:32:04.507Z",
+        "fetchedAt": "2026-12-04T17:05:28.830Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -72,8 +72,8 @@
       "luganese": {
         "name": "Luganese",
         "sourceUrl": "https://www.ofct.ch/luganese/",
-        "dutyCount": 8,
-        "fetchedAt": "2026-11-28T13:32:04.507Z",
+        "dutyCount": 7,
+        "fetchedAt": "2026-12-04T17:05:28.830Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -82,8 +82,8 @@
       "bellinzonese": {
         "name": "Bellinzonese",
         "sourceUrl": "https://www.ofct.ch/bellinzonese/",
-        "dutyCount": 9,
-        "fetchedAt": "2026-11-28T13:32:04.507Z",
+        "dutyCount": 7,
+        "fetchedAt": "2026-12-04T17:05:28.830Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -92,24 +92,24 @@
       "biasca-e-valli": {
         "name": "Biasca e Valli",
         "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
-        "dutyCount": 8,
-        "fetchedAt": "2026-11-28T13:32:04.507Z",
+        "dutyCount": 7,
+        "fetchedAt": "2026-12-04T08:15:10.508Z",
         "freshness": "fresh",
-        "coverage": "covered",
-        "state": "fresh",
-        "preserved": false
+        "coverage": "partial",
+        "state": "partial",
+        "preserved": true
       },
       "locarnese": {
         "name": "Locarnese",
         "sourceUrl": "https://www.farmacielocarnese.ch/",
         "dutyCount": 9,
-        "fetchedAt": "2026-11-27T14:16:33.130Z",
+        "fetchedAt": "2026-12-04T17:05:28.830Z",
         "freshness": "fresh",
-        "coverage": "partial",
-        "state": "partial",
-        "preserved": true
+        "coverage": "covered",
+        "state": "fresh",
+        "preserved": false
       }
     },
-    "releaseId": "pharmacy-v1-4c4e2b6fdea06a24c8ffe8128434fcbb7731c605c5537397a7300cfe4755c41a"
+    "releaseId": "pharmacy-v1-60ffb8c4fdd73dea14bfd4da33a2964c3736c7dc0170aeba4170bf5163718092"
   }
 }

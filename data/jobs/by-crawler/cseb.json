@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cseb",
-  "assembledAt": "2026-11-28T09:40:13.022Z",
-  "runId": "46129965590",
+  "assembledAt": "2026-12-04T09:40:42.750Z",
+  "runId": "47305675238",
   "jobs": [
     {
       "id": "cseb-9853e3fe8e87",
@@ -34,7 +34,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/9a9485d9-f2ed-e134-c7e3-e9a1cd37376f",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.780Z",
+      "crawledAt": "2026-12-04T09:40:32.673Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -57,15 +57,11 @@
       "pensumMax": 100,
       "pensum": "100%",
       "contactPerson": "Corsina Feuerstein Betschart",
-      "previousSlugs": [
-        "koch-kochin-100-cseb-ch",
-        "koch-kochin-100-cseb-ch-5c949d22",
-        "cucinare-cucinare-100-center-da-sanadad-engiadina-bassa-scuol-afe67b3b",
-        "cook-cook-100-center-da-sanadad-engiadina-bassa-scuol-97d28686",
-        "cuisiniere-cuisiniere-100-center-da-sanadad-engiadina-bassa-scuol-ddb73348",
-        "koch-kochin-100-center-da-sanadad-engiadina-bassa-scuol"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "koch-kochin-100-cseb-ch-5c949d22",
+          "koch-kochin-100-center-da-sanadad-engiadina-bassa-scuol"
+        ],
         "it": [
           "koch-kochin-100-cseb-ch",
           "koch-kochin-100-cseb-ch-5c949d22",
@@ -76,14 +72,18 @@
         "en": [
           "koch-kochin-100-cseb-ch"
         ],
-        "de": [
-          "koch-kochin-100-cseb-ch-5c949d22",
-          "koch-kochin-100-center-da-sanadad-engiadina-bassa-scuol"
-        ],
         "fr": [
           "koch-kochin-100-cseb-ch"
         ]
       },
+      "previousSlugs": [
+        "koch-kochin-100-cseb-ch",
+        "koch-kochin-100-cseb-ch-5c949d22",
+        "cucinare-cucinare-100-center-da-sanadad-engiadina-bassa-scuol-afe67b3b",
+        "cook-cook-100-center-da-sanadad-engiadina-bassa-scuol-97d28686",
+        "cuisiniere-cuisiniere-100-center-da-sanadad-engiadina-bassa-scuol-ddb73348",
+        "koch-kochin-100-center-da-sanadad-engiadina-bassa-scuol"
+      ],
       "firstSeenAt": "2026-07-10T22:41:03.087Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -100,7 +100,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T09:40:01.780Z",
+      "validThrough": "2027-02-14T09:40:32.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/83d87eb4-3acc-86af-0636-ef3cdee84024",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.776Z",
+      "crawledAt": "2026-12-04T09:40:32.670Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -157,12 +157,11 @@
       "pensumMax": 80,
       "pensum": "75 - 80%",
       "contactPerson": "Corsina Feuerstein Betschart",
-      "previousSlugs": [
-        "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch",
-        "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-cseb",
-        "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-center-da-sanadad-engiadina-bassa"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch",
+          "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-center-da-sanadad-engiadina-bassa"
+        ],
         "it": [
           "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch",
           "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-cseb"
@@ -170,14 +169,15 @@
         "en": [
           "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch"
         ],
-        "de": [
-          "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch",
-          "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-center-da-sanadad-engiadina-bassa"
-        ],
         "fr": [
           "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch"
         ]
       },
+      "previousSlugs": [
+        "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch",
+        "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-cseb",
+        "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-center-da-sanadad-engiadina-bassa"
+      ],
       "firstSeenAt": "2026-10-30T21:42:41.574Z",
       "salaryMin": 88400,
       "salaryMax": 123200,
@@ -194,7 +194,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:40:01.776Z",
+      "validThrough": "2027-01-28T09:40:32.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -228,7 +228,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/a9ca581b-8d0a-0482-de04-bf3dc66b811a",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.772Z",
+      "crawledAt": "2026-12-04T09:40:32.668Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -251,11 +251,10 @@
       "pensumMax": 40,
       "pensum": "40%",
       "contactPerson": "Corsina Feuerstein Betschart",
-      "previousSlugs": [
-        "dipl-experte-expertin-anasthesiepflege-nds-hf-40-cseb-ch",
-        "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol"
+        ],
         "it": [
           "dipl-experte-expertin-anasthesiepflege-nds-hf-40-cseb-ch",
           "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol"
@@ -263,13 +262,14 @@
         "en": [
           "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol"
         ],
-        "de": [
-          "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol"
-        ],
         "fr": [
           "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol"
         ]
       },
+      "previousSlugs": [
+        "dipl-experte-expertin-anasthesiepflege-nds-hf-40-cseb-ch",
+        "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol"
+      ],
       "firstSeenAt": "2026-10-16T21:41:16.240Z",
       "salaryMin": 32600,
       "salaryMax": 45600,
@@ -286,7 +286,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T09:40:01.772Z",
+      "validThrough": "2027-01-14T09:40:32.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -320,7 +320,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/483a1989-909c-f906-1dee-ab44b41e4e1a",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.768Z",
+      "crawledAt": "2026-12-04T09:40:32.665Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -367,7 +367,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.768Z",
+      "validThrough": "2027-01-03T09:40:32.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -401,7 +401,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/0cff7fb9-949b-90f2-ec4e-0c777297d67b",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.764Z",
+      "crawledAt": "2026-12-04T09:40:32.662Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -448,7 +448,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.764Z",
+      "validThrough": "2027-01-03T09:40:32.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -482,7 +482,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/f910b490-39a2-ff4d-6a4e-cd4be69a89dc",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.761Z",
+      "crawledAt": "2026-12-04T09:40:32.659Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -586,11 +586,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-9785b778",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-f2fa3125",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-d4e9f950",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-4e7fb2bb",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-858977fb",
           "mitarbeiterin-mitarbeiter-aktivierung-40-60-cseb-ch",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-8152df3c",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-e3f793bd",
@@ -605,7 +600,12 @@
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-e84419da",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-86dea197",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-3a03a1c3",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-2948fca9"
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-2948fca9",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-9785b778",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-f2fa3125",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-d4e9f950",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-4e7fb2bb",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-858977fb"
         ],
         "en": [
           "mitarbeiterin-mitarbeiter-aktivierung-40-60-center-da-sanadad-engiadina-bassa-scuol"
@@ -630,7 +630,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.761Z",
+      "validThrough": "2027-01-03T09:40:32.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -664,7 +664,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/503105ab-ee65-b500-19e8-988c5592f6c5",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.759Z",
+      "crawledAt": "2026-12-04T09:40:32.657Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -721,7 +721,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.759Z",
+      "validThrough": "2027-01-03T09:40:32.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -755,7 +755,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/439cb41c-0371-94c9-6c59-909203c12844",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.756Z",
+      "crawledAt": "2026-12-04T09:40:32.654Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -809,7 +809,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.756Z",
+      "validThrough": "2027-01-03T09:40:32.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -843,7 +843,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/08090cea-a5af-e391-1b01-d1e40cf402a3",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.754Z",
+      "crawledAt": "2026-12-04T09:40:32.651Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -905,7 +905,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.754Z",
+      "validThrough": "2027-01-03T09:40:32.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -939,7 +939,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/0aae7b8e-6401-ca9e-3f64-552a05cd547d",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.751Z",
+      "crawledAt": "2026-12-04T09:40:32.649Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1043,11 +1043,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-f73e7183",
-          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-3ed7f5f8",
-          "apprenti-en-sante-efz-fage-center-da-sanadad-engiadina-bassa-scuol-f34f1fe3",
-          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-01e5b919",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-bassa",
           "psychologiepraktikant-in-clinica-curativa-60-100-cseb-ch",
           "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-8617b6ae",
@@ -1062,7 +1057,12 @@
           "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-06337104",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-2251086a",
           "apprendista-in-salute-efz-fage-center-da-sanadad-engiadina-bassa-scuol-28c9eae6",
-          "healthcare-efz-fage-apprentice-center-da-sanadad-engiadina-bassa-scuol-9030be36"
+          "healthcare-efz-fage-apprentice-center-da-sanadad-engiadina-bassa-scuol-9030be36",
+          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-f73e7183",
+          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-3ed7f5f8",
+          "apprenti-en-sante-efz-fage-center-da-sanadad-engiadina-bassa-scuol-f34f1fe3",
+          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-01e5b919"
         ]
       },
       "firstSeenAt": "2026-04-13T10:23:37.991Z",
@@ -1081,7 +1081,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.751Z",
+      "validThrough": "2027-01-03T09:40:32.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1115,7 +1115,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/18e63da7-2e49-eb9c-601d-b22238e3ef49",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.748Z",
+      "crawledAt": "2026-12-04T09:40:32.646Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1216,11 +1216,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-550db2bb",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-688f4b76",
-          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-32b606ee",
-          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-355261a0",
-          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
           "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol",
           "unterassistenten-innen-pj-jahr-cseb-ch",
           "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-cf1640f2",
@@ -1235,7 +1230,12 @@
           "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-655f196a",
           "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-d8156a61",
           "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-501f58af",
-          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-109a8947"
+          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-109a8947",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-550db2bb",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-688f4b76",
+          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-32b606ee",
+          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-355261a0",
+          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol"
         ],
         "en": [
           "healthcare-assistant-pj-year-center-da-sanadad-engiadina-bassa-scuol"
@@ -1263,7 +1263,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.748Z",
+      "validThrough": "2027-01-03T09:40:32.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1297,7 +1297,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/14b338b2-6622-bade-427a-7760f0bba7f7",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.747Z",
+      "crawledAt": "2026-12-04T09:40:32.644Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1401,11 +1401,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "staff-in-gastronomia-chasa-puntota-50-center-da-sanadad-engiadina-bassa-scuol-7712cf11",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-2ff53524",
-          "analista-biomedico-in-hf-med-techn-assistente-di-laboratorio-in-mtla-80-100-center-da-sanadad-engiadina-bassa-15d99a50",
-          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-2216afb0",
-          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-e741f2c6",
           "assistent-in-gesundheit-und-soziales-pflegehelfer-in-srk-oder-sozialbetreuer-in-50-90-cseb",
           "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-4553dd59",
           "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-8e51cce4",
@@ -1420,7 +1415,12 @@
           "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-dd7a416c",
           "infermiere-diplomato-a-in-assistenza-chirurgica-80-100-center-da-sanadad-engiadina-bassa-scuol-bbccdbeb",
           "arztliche-co-leitung-o-leitende-r-arztin-arzt-stationare-schmerztherapie-60-80-center-da-sanadad-engiadina-a9568372",
-          "dipendente-del-bagno-romano-irlandese-40-60-center-da-sanadad-engiadina-bassa-scuol-1e777185"
+          "dipendente-del-bagno-romano-irlandese-40-60-center-da-sanadad-engiadina-bassa-scuol-1e777185",
+          "staff-in-gastronomia-chasa-puntota-50-center-da-sanadad-engiadina-bassa-scuol-7712cf11",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-2ff53524",
+          "analista-biomedico-in-hf-med-techn-assistente-di-laboratorio-in-mtla-80-100-center-da-sanadad-engiadina-bassa-15d99a50",
+          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-2216afb0",
+          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-e741f2c6"
         ],
         "de": [
           "assistent-in-gesundheit-und-soziales-pflegehelfer-in-srk-oder-sozialbetreuer-in-50-90-center-da-sanadad-engiadina-bassa-"
@@ -1445,7 +1445,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.747Z",
+      "validThrough": "2027-01-03T09:40:32.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1479,7 +1479,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/a356d4be-f8e0-8a97-0c2c-121cd5f89c14",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.745Z",
+      "crawledAt": "2026-12-04T09:40:32.643Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1583,11 +1583,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipendente-del-bagno-romano-irlandese-40-60-center-da-sanadad-engiadina-bassa-scuol-311de34f",
-          "staff-in-gastronomia-chasa-puntota-50-center-da-sanadad-engiadina-bassa-scuol-e0eff97e",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-4c29a44e",
-          "analista-biomedico-in-hf-med-techn-assistente-di-laboratorio-in-mtla-80-100-center-da-sanadad-engiadina-bassa-9dcced70",
-          "dipl-rettungssanitater-in-hf-40-100-center-da-sanadad-engiadina-bassa-scuol",
           "dipl-soccorritore-sanitario-srk-hf-40-100-center-da-sanadad-engiadina-bassa-scuol",
           "dipl-rettungssanitater-in-hf-40-100-cseb-ch",
           "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-d59d8b36",
@@ -1602,7 +1597,12 @@
           "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-cd6e363d",
           "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-53dd2cbb",
           "infermiere-diplomato-a-in-assistenza-chirurgica-80-100-center-da-sanadad-engiadina-bassa-scuol-9424649e",
-          "arztliche-co-leitung-o-leitende-r-arztin-arzt-stationare-schmerztherapie-60-80-center-da-sanadad-engiadina-87330e26"
+          "arztliche-co-leitung-o-leitende-r-arztin-arzt-stationare-schmerztherapie-60-80-center-da-sanadad-engiadina-87330e26",
+          "dipendente-del-bagno-romano-irlandese-40-60-center-da-sanadad-engiadina-bassa-scuol-311de34f",
+          "staff-in-gastronomia-chasa-puntota-50-center-da-sanadad-engiadina-bassa-scuol-e0eff97e",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-4c29a44e",
+          "analista-biomedico-in-hf-med-techn-assistente-di-laboratorio-in-mtla-80-100-center-da-sanadad-engiadina-bassa-9dcced70",
+          "dipl-rettungssanitater-in-hf-40-100-center-da-sanadad-engiadina-bassa-scuol"
         ],
         "en": [
           "dipl-emergency-medical-technician-srk-hf-40-100-center-da-sanadad-engiadina-bassa-scuol"
@@ -1631,7 +1631,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.745Z",
+      "validThrough": "2027-01-03T09:40:32.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1665,7 +1665,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/9789088f-9f3e-b7a4-bf69-6d9c765dbea3",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.743Z",
+      "crawledAt": "2026-12-04T09:40:32.641Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1766,11 +1766,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-74f064e4",
-          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-a1267a2f",
-          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-fc47bab9",
-          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-b20eb570",
           "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol",
           "lehrstelle-als-kauffrau-kaufmann-efz-cseb-ch",
           "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch-16169ddb",
@@ -1785,7 +1780,12 @@
           "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-1e7247fb",
           "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-b0be4e08",
           "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-9d69f30c",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-5da1ab96"
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-5da1ab96",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-74f064e4",
+          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-a1267a2f",
+          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-fc47bab9",
+          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-b20eb570"
         ],
         "en": [
           "apprenticeship-as-commercial-employee-efz-center-da-sanadad-engiadina-bassa-scuol"
@@ -1813,7 +1813,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.743Z",
+      "validThrough": "2027-01-03T09:40:32.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1847,7 +1847,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/4fd73428-f73e-6f49-2855-8204b00cbdc0",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.740Z",
+      "crawledAt": "2026-12-04T09:40:32.639Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1948,11 +1948,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-9007edd1",
-          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-96d12fd2",
-          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-0cbce546",
-          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-5776eacc",
           "apprendista-assistente-sanita-e-sociale-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
           "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch",
           "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-f570e823",
@@ -1967,7 +1962,12 @@
           "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-7dc2508b",
           "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-301ad591",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-18ed9be4",
-          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-d8c6c3be"
+          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-d8c6c3be",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-9007edd1",
+          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-96d12fd2",
+          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-0cbce546",
+          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-5776eacc"
         ],
         "de": [
           "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-center-da-sanadad-engiadina-bassa-scuol"
@@ -1992,7 +1992,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.740Z",
+      "validThrough": "2027-01-03T09:40:32.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2026,7 +2026,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/1ef3689c-79c6-eae7-139e-1ad10eb84ac7",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.734Z",
+      "crawledAt": "2026-12-04T09:40:32.637Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2127,11 +2127,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "infermiere-diplomato-a-in-assistenza-chirurgica-80-100-center-da-sanadad-engiadina-bassa-scuol-17a9a56e",
-          "arztliche-co-leitung-o-leitende-r-arztin-arzt-stationare-schmerztherapie-60-80-center-da-sanadad-engiadina-830ad78b",
-          "dipendente-del-bagno-romano-irlandese-40-60-center-da-sanadad-engiadina-bassa-scuol-2408989b",
-          "staff-in-gastronomia-chasa-puntota-50-center-da-sanadad-engiadina-bassa-scuol-ca6bfde7",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-d5163fd2",
           "apprendista-cucina-cuoco-efz-center-da-sanadad-engiadina-bassa-scuol",
           "lehrstelle-als-kochin-koch-efz-cseb-ch",
           "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-36bd11b4",
@@ -2146,7 +2141,12 @@
           "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-05e2431d",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-0f858996",
           "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-aa18345e",
-          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-361eec10"
+          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-361eec10",
+          "infermiere-diplomato-a-in-assistenza-chirurgica-80-100-center-da-sanadad-engiadina-bassa-scuol-17a9a56e",
+          "arztliche-co-leitung-o-leitende-r-arztin-arzt-stationare-schmerztherapie-60-80-center-da-sanadad-engiadina-830ad78b",
+          "dipendente-del-bagno-romano-irlandese-40-60-center-da-sanadad-engiadina-bassa-scuol-2408989b",
+          "staff-in-gastronomia-chasa-puntota-50-center-da-sanadad-engiadina-bassa-scuol-ca6bfde7",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-d5163fd2"
         ],
         "en": [
           "apprentice-kitchen-cook-efz-center-da-sanadad-engiadina-bassa-scuol"
@@ -2174,7 +2174,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.734Z",
+      "validThrough": "2027-01-03T09:40:32.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2196,11 +2196,11 @@
         "de": "Assistenzärztinnen / Assistenzärzte (70-100%)",
         "fr": "Médecins assistants (70-100 %)"
       },
-      "description": "Im Betrieb Ospidal suchen wir laufend, aktuell per 01.11.2028 / 01.02.2029\n\nAufgaben:\nTätigkeitsbereich\n\nInterdisziplinäre Betreuung von ambulanten und stationären Patienten der Abteilungen Innere Medizin, Chirurgie und Gynäkologie/Geburtshilfe im Turnus sowie Teilnahme am spitalgestützten Rettungsdienst. Wegen dieses breitgefächerten Ausbildungsspektrums eignet sich die Stelle vor allem für Bewerber mit Ziel einer Ausbildung in Allgemeiner Innerer Medizin sowie Allgemeinchirurgie.\n\nAnstellungsdauer\n\nIn der Regel mindestens 18 Monate (oder nach spezieller Vereinbarung). Anrechnung 1 Jahr Innere Medizin und/oder 1 Jahr Chirurgie (nach Schwerpunkt/Wunsch).\n\nAnforderungen:\nWir erwarten\n\n• Sozialkompetenz\n\n• Lern- und Leistungsbereitschaft\n\n• Teamfähigkeit\n\nWir bieten:\nUnser Angebot\n\n• Vielseitige klinische Ausbildung in kleinen Teams\n\n• Ausbildung/Fortbildung in Sonografie des Abdomens, Gipsen, Wundversorgung\n\n• Modernes Klinikinformations- und Bildverwaltungssystem, Arzneimittelinteraktionsprogramm\n\n• Breitgefächerte strukturierte interne und externe Fortbildung (u.a. Videokonferenzen mit Universitätsspitälern, Journal Club, Fallvorstellungen, themenorientierte Referate)\n\n• Als Ausgleich für die anspruchsvolle Tätigkeit eine wunderbare Umgebung mit vielfachen Sport und Erholungsmöglichkeiten (Nationalparkregion, Bike- und Skigebiete)\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Sie eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\nDas Ospidal ist als Regionalspital für die medizinische Grund- und Notfallversorgung im Unterengadin zuständig. Es bietet modernste Schul- aber auch Komplementärmedizin an und nimmt in der Schweiz eine Vorreiterrolle im Bereich der Patientensicherheit ein. Es werden die Bereiche Chirurgie, Traumatologie, Orthopädie, Gynäkologie und Geburtshilfe, Innere Medizin und Palliative Care, Integrative Medizin, Anästhesiologie und Schmerztherapie inkl. einer IMC-Station angeboten. Das Spital verfügt über modernste Infrastruktur mit KIS, RIS, PACS inkl. zahlreicher fortschrittlicher telemedizinischer Lösungen sowie über einen modernen Operationstrakt.\n\nGemäss schweizerischem Migrationsrecht ist es uns nur möglich Bewerbungen mit Schweizer oder EU/EFTA-Staatsangehörigkeit zu berücksichtigen. Ausserdem muss bis zum Stellenantritt die Anerkennung durch die Mebeko erfolgt sein.\n\nFür weitere Auskünfte steht Ihnen das Sekretariat Chirurgie, Telefon +41 81 861 10 07, gerne zur Verfügung.\n\nWir freuen uns auf Ihre Online-Bewerbung.",
+      "description": "Im Betrieb Ospidal suchen wir laufend, aktuell per 01.02.2027 / 01.11.2028 / 01.02.2029\n\nAufgaben:\nTätigkeitsbereich\n\nInterdisziplinäre Betreuung von ambulanten und stationären Patienten der Abteilungen Innere Medizin, Chirurgie und Gynäkologie/Geburtshilfe im Turnus sowie Teilnahme am spitalgestützten Rettungsdienst. Wegen dieses breitgefächerten Ausbildungsspektrums eignet sich die Stelle vor allem für Bewerber mit Ziel einer Ausbildung in Allgemeiner Innerer Medizin sowie Allgemeinchirurgie.\n\nAnstellungsdauer\n\nIn der Regel mindestens 18 Monate (oder nach spezieller Vereinbarung). Anrechnung 1 Jahr Innere Medizin und/oder 1 Jahr Chirurgie (nach Schwerpunkt/Wunsch).\n\nAnforderungen:\nWir erwarten\n\n• Sozialkompetenz\n\n• Lern- und Leistungsbereitschaft\n\n• Teamfähigkeit\n\nWir bieten:\nUnser Angebot\n\n• Vielseitige klinische Ausbildung in kleinen Teams\n\n• Ausbildung/Fortbildung in Sonografie des Abdomens, Gipsen, Wundversorgung\n\n• Modernes Klinikinformations- und Bildverwaltungssystem, Arzneimittelinteraktionsprogramm\n\n• Breitgefächerte strukturierte interne und externe Fortbildung (u.a. Videokonferenzen mit Universitätsspitälern, Journal Club, Fallvorstellungen, themenorientierte Referate)\n\n• Als Ausgleich für die anspruchsvolle Tätigkeit eine wunderbare Umgebung mit vielfachen Sport und Erholungsmöglichkeiten (Nationalparkregion, Bike- und Skigebiete)\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Sie eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\nDas Ospidal ist als Regionalspital für die medizinische Grund- und Notfallversorgung im Unterengadin zuständig. Es bietet modernste Schul- aber auch Komplementärmedizin an und nimmt in der Schweiz eine Vorreiterrolle im Bereich der Patientensicherheit ein. Es werden die Bereiche Chirurgie, Traumatologie, Orthopädie, Gynäkologie und Geburtshilfe, Innere Medizin und Palliative Care, Integrative Medizin, Anästhesiologie und Schmerztherapie inkl. einer IMC-Station angeboten. Das Spital verfügt über modernste Infrastruktur mit KIS, RIS, PACS inkl. zahlreicher fortschrittlicher telemedizinischer Lösungen sowie über einen modernen Operationstrakt.\n\nGemäss schweizerischem Migrationsrecht ist es uns nur möglich Bewerbungen mit Schweizer oder EU/EFTA-Staatsangehörigkeit zu berücksichtigen. Ausserdem muss bis zum Stellenantritt die Anerkennung durch die Mebeko erfolgt sein.\n\nFür weitere Auskünfte steht Ihnen das Sekretariat Chirurgie, Telefon +41 81 861 10 07, gerne zur Verfügung.\n\nWir freuen uns auf Ihre Online-Bewerbung.",
       "descriptionByLocale": {
         "it": "All'Ospidal siamo costantemente alla ricerca di compiti: assistenza interdisciplinare di pazienti ambulatoriali e stazionari nei reparti di medicina interna, chirurgia e ginecologia/ostetricia a rotazione, nonché partecipazione al servizio di soccorso ospedaliero. Grazie a questo ampio spettro di formazione, la posizione è particolarmente adatta per i candidati che mirano a una formazione in medicina interna generale e chirurgia generale. Durata del rapporto di lavoro Tipicamente almeno 18 mesi (o previo accordo speciale). Credito per 1 anno di medicina interna e/o 1 anno di chirurgia (a seconda del focus/desiderato). Requisiti: Ci aspettiamo:\n• Competenze sociali\n• Disponibilità ad apprendere ed eseguire\n• Capacità di lavorare in squadra Offriamo: La nostra offerta\n• Formazione clinica versatile in piccoli team\n• Formazione/aggiornamento in ecografia dell'addome, cerotti, cura delle ferite\n• Moderno sistema di gestione delle informazioni e delle immagini cliniche, programma di interazione farmacologica\n• Ampia formazione strutturata interna ed esterna (comprese videoconferenze con ospedali universitari, journal club, presentazioni di casi, presentazioni tematiche)\n• Per compensare il lavoro impegnativo un ambiente meraviglioso con una varietà di opportunità sportive e ricreative (regione del parco nazionale, comprensori ciclabili e sciistici). Sotto l’egida del “Center da sandà Engiadina Bassa” (CSEB) / “Centro sanitario della Bassa Engadina”, importanti fornitori regionali nei settori della sanità e del benessere stanno seguendo un percorso comune. Nella regione del Parco Nazionale vi aspetta un ambiente meraviglioso con una vasta gamma di opportunità ricreative e sportive. In quanto ospedale regionale, l'Ospidal è competente per l'assistenza medica di base e d'urgenza nella Bassa Engadina. Offre la medicina convenzionale e complementare più moderna e svolge un ruolo pionieristico nel campo della sicurezza dei pazienti in Svizzera. Vengono offerti i settori della chirurgia, traumatologia, ortopedia, ginecologia e ostetricia, medicina interna e cure palliative, medicina integrativa, anestesiologia e terapia del dolore compreso un reparto IMC. L'ospedale dispone delle più moderne infrastrutture con HIS, RIS, PACS comprese numerose soluzioni avanzate di telemedicina oltre ad una moderna ala operativa. Secondo la legge svizzera sull'immigrazione possiamo prendere in considerazione solo candidati con cittadinanza svizzera o UE/AELS. Se desiderate ulteriori informazioni contattate la Segreteria della Chirurgia al numero 41 81 861 10 07. Attendiamo con ansia la vostra candidatura online.",
         "en": "At Ospidal we are constantly looking for tasks: Interdisciplinary care of outpatient and inpatient patients in the departments of internal medicine, surgery and gynecology/obstetrics on a rotating basis as well as participation in the hospital-based rescue service. Because of this broad spectrum of training, the position is particularly suitable for applicants who are aiming for training in general internal medicine and general surgery. Duration of employment Typically at least 18 months (or by special agreement). Credit for 1 year of internal medicine and/or 1 year of surgery (according to focus/desired). Requirements: We expect\n• Social skills\n• Willingness to learn and perform\n• Ability to work in a team We offer: Our offer\n• Versatile clinical training in small teams\n• Training/further training in sonography of the abdomen, plastering, wound care\n• Modern clinical information and image management system, drug interaction program\n• Wide-ranging structured internal and external training (including video conferences with university hospitals, journal club, case presentations, topic-oriented presentations)\n• To compensate for the demanding job a wonderful environment with a variety of sports and recreational opportunities (national park region, bike and ski areas). Under the umbrella of the “Center da sandà Engiadina Bassa” (CSEB) / “Lower Engadine Health Center”, important regional providers in the areas of health care and wellness are following a common path. A wonderful environment with a wide range of recreational and sporting opportunities awaits you in the national park region. As a regional hospital, the Ospidal is responsible for basic and emergency medical care in the Lower Engadine. It offers the most modern conventional and complementary medicine and plays a pioneering role in the area of ​​patient safety in Switzerland. The areas of surgery, traumatology, orthopedics, gynecology and obstetrics, internal medicine and palliative care, integrative medicine, anesthesiology and pain therapy including an IMC ward are offered. The hospital has the most modern infrastructure with HIS, RIS, PACS including numerous advanced telemedicine solutions as well as a modern operating wing. According to Swiss migration law, we are only able to consider applicants with Swiss or EU/EFTA citizenship. If you would like further information, please contact the Surgery Secretariat on 41 81 861 10 07. We look forward to your online application.",
-        "de": "Im Betrieb Ospidal suchen wir laufend, aktuell per 01.11.2028 / 01.02.2029\n\nAufgaben:\nTätigkeitsbereich\n\nInterdisziplinäre Betreuung von ambulanten und stationären Patienten der Abteilungen Innere Medizin, Chirurgie und Gynäkologie/Geburtshilfe im Turnus sowie Teilnahme am spitalgestützten Rettungsdienst. Wegen dieses breitgefächerten Ausbildungsspektrums eignet sich die Stelle vor allem für Bewerber mit Ziel einer Ausbildung in Allgemeiner Innerer Medizin sowie Allgemeinchirurgie.\n\nAnstellungsdauer\n\nIn der Regel mindestens 18 Monate (oder nach spezieller Vereinbarung). Anrechnung 1 Jahr Innere Medizin und/oder 1 Jahr Chirurgie (nach Schwerpunkt/Wunsch).\n\nAnforderungen:\nWir erwarten\n\n• Sozialkompetenz\n\n• Lern- und Leistungsbereitschaft\n\n• Teamfähigkeit\n\nWir bieten:\nUnser Angebot\n\n• Vielseitige klinische Ausbildung in kleinen Teams\n\n• Ausbildung/Fortbildung in Sonografie des Abdomens, Gipsen, Wundversorgung\n\n• Modernes Klinikinformations- und Bildverwaltungssystem, Arzneimittelinteraktionsprogramm\n\n• Breitgefächerte strukturierte interne und externe Fortbildung (u.a. Videokonferenzen mit Universitätsspitälern, Journal Club, Fallvorstellungen, themenorientierte Referate)\n\n• Als Ausgleich für die anspruchsvolle Tätigkeit eine wunderbare Umgebung mit vielfachen Sport und Erholungsmöglichkeiten (Nationalparkregion, Bike- und Skigebiete)\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Sie eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\nDas Ospidal ist als Regionalspital für die medizinische Grund- und Notfallversorgung im Unterengadin zuständig. Es bietet modernste Schul- aber auch Komplementärmedizin an und nimmt in der Schweiz eine Vorreiterrolle im Bereich der Patientensicherheit ein. Es werden die Bereiche Chirurgie, Traumatologie, Orthopädie, Gynäkologie und Geburtshilfe, Innere Medizin und Palliative Care, Integrative Medizin, Anästhesiologie und Schmerztherapie inkl. einer IMC-Station angeboten. Das Spital verfügt über modernste Infrastruktur mit KIS, RIS, PACS inkl. zahlreicher fortschrittlicher telemedizinischer Lösungen sowie über einen modernen Operationstrakt.\n\nGemäss schweizerischem Migrationsrecht ist es uns nur möglich Bewerbungen mit Schweizer oder EU/EFTA-Staatsangehörigkeit zu berücksichtigen. Ausserdem muss bis zum Stellenantritt die Anerkennung durch die Mebeko erfolgt sein.\n\nFür weitere Auskünfte steht Ihnen das Sekretariat Chirurgie, Telefon +41 81 861 10 07, gerne zur Verfügung.\n\nWir freuen uns auf Ihre Online-Bewerbung.",
+        "de": "Im Betrieb Ospidal suchen wir laufend, aktuell per 01.02.2027 / 01.11.2028 / 01.02.2029\n\nAufgaben:\nTätigkeitsbereich\n\nInterdisziplinäre Betreuung von ambulanten und stationären Patienten der Abteilungen Innere Medizin, Chirurgie und Gynäkologie/Geburtshilfe im Turnus sowie Teilnahme am spitalgestützten Rettungsdienst. Wegen dieses breitgefächerten Ausbildungsspektrums eignet sich die Stelle vor allem für Bewerber mit Ziel einer Ausbildung in Allgemeiner Innerer Medizin sowie Allgemeinchirurgie.\n\nAnstellungsdauer\n\nIn der Regel mindestens 18 Monate (oder nach spezieller Vereinbarung). Anrechnung 1 Jahr Innere Medizin und/oder 1 Jahr Chirurgie (nach Schwerpunkt/Wunsch).\n\nAnforderungen:\nWir erwarten\n\n• Sozialkompetenz\n\n• Lern- und Leistungsbereitschaft\n\n• Teamfähigkeit\n\nWir bieten:\nUnser Angebot\n\n• Vielseitige klinische Ausbildung in kleinen Teams\n\n• Ausbildung/Fortbildung in Sonografie des Abdomens, Gipsen, Wundversorgung\n\n• Modernes Klinikinformations- und Bildverwaltungssystem, Arzneimittelinteraktionsprogramm\n\n• Breitgefächerte strukturierte interne und externe Fortbildung (u.a. Videokonferenzen mit Universitätsspitälern, Journal Club, Fallvorstellungen, themenorientierte Referate)\n\n• Als Ausgleich für die anspruchsvolle Tätigkeit eine wunderbare Umgebung mit vielfachen Sport und Erholungsmöglichkeiten (Nationalparkregion, Bike- und Skigebiete)\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Sie eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\nDas Ospidal ist als Regionalspital für die medizinische Grund- und Notfallversorgung im Unterengadin zuständig. Es bietet modernste Schul- aber auch Komplementärmedizin an und nimmt in der Schweiz eine Vorreiterrolle im Bereich der Patientensicherheit ein. Es werden die Bereiche Chirurgie, Traumatologie, Orthopädie, Gynäkologie und Geburtshilfe, Innere Medizin und Palliative Care, Integrative Medizin, Anästhesiologie und Schmerztherapie inkl. einer IMC-Station angeboten. Das Spital verfügt über modernste Infrastruktur mit KIS, RIS, PACS inkl. zahlreicher fortschrittlicher telemedizinischer Lösungen sowie über einen modernen Operationstrakt.\n\nGemäss schweizerischem Migrationsrecht ist es uns nur möglich Bewerbungen mit Schweizer oder EU/EFTA-Staatsangehörigkeit zu berücksichtigen. Ausserdem muss bis zum Stellenantritt die Anerkennung durch die Mebeko erfolgt sein.\n\nFür weitere Auskünfte steht Ihnen das Sekretariat Chirurgie, Telefon +41 81 861 10 07, gerne zur Verfügung.\n\nWir freuen uns auf Ihre Online-Bewerbung.",
         "fr": "Chez Ospidal, nous sommes constamment à la recherche de tâches : prise en charge interdisciplinaire des patients ambulatoires et hospitaliers dans les services de médecine interne, de chirurgie et de gynécologie/obstétrique par rotation ainsi que participation au service de secours hospitalier. En raison de ce large spectre de formation, le poste est particulièrement adapté aux candidats qui visent une formation en médecine interne générale et en chirurgie générale. Durée de l'emploi Généralement au moins 18 mois (ou par accord spécial). Crédit pour 1 an de médecine interne et/ou 1 an de chirurgie (selon orientation/souhaité). Exigences : Nous attendons\n• Compétences sociales\n• Volonté d'apprendre et de performer\n• Capacité à travailler en équipe Nous proposons : Notre offre\n• Formation clinique polyvalente en petites équipes\n• Formation/perfectionnement en échographie de l'abdomen, plâtrage, soin des plaies\n• Système moderne de gestion de l'information et de l'image clinique, programme d'interaction médicamenteuse\n• Large formation interne et externe structurée (y compris vidéoconférences avec des hôpitaux universitaires, club de lecture, présentations de cas, présentations thématiques)\n• Pour compenser le travail exigeant, un environnement merveilleux avec une variété de sports et possibilités de loisirs (région du parc national, domaines cyclables et skiables). Sous l'égide du « Centre da sandà Engiadina Bassa » (CSEB) / « Centre de santé de Basse-Engadine », d'importants prestataires régionaux dans les domaines de la santé et du bien-être suivent un chemin commun. Un environnement merveilleux offrant une panoplie de possibilités récréatives et sportives vous attend dans la région du parc national. En tant qu'hôpital régional, l'Ospidal est responsable des soins médicaux de base et d'urgence en Basse-Engadine. Elle propose la médecine conventionnelle et complémentaire la plus moderne et joue un rôle de pionnier dans le domaine de la sécurité des patients en Suisse. Les domaines de chirurgie, traumatologie, orthopédie, gynécologie et obstétrique, médecine interne et soins palliatifs, médecine intégrative, anesthésiologie et thérapie de la douleur, y compris un service IMC, sont proposés. L'hôpital dispose de l'infrastructure la plus moderne avec HIS, RIS, PACS comprenant de nombreuses solutions de télémédecine avancées ainsi qu'une aile d'opération moderne. Conformément à la loi suisse sur les migrations, nous ne pouvons prendre en compte que les candidats ayant la nationalité suisse ou UE/AELE. Si vous souhaitez de plus amples informations, veuillez contacter le Secrétariat de Chirurgie au 41 81 861 10 07. Nous attendons avec impatience votre candidature en ligne."
       },
       "location": "Scuol",
@@ -2208,7 +2208,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/e9f51ab1-b60e-a609-9b43-ea1cde468af8",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.729Z",
+      "crawledAt": "2026-12-04T09:40:32.634Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2312,11 +2312,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-44ba221a",
-          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-b82f046f",
-          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-165e4edd",
-          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-eaae40a5",
           "assistenzarztinnen-assistenzarzte-70-100-cseb-ch",
           "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch-d5f9a54f",
           "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-bbf3dab6",
@@ -2331,7 +2326,12 @@
           "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-4619cb27",
           "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-bc71fd5e",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-19b47ca0",
-          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-b85b550a"
+          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-b85b550a",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-44ba221a",
+          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-b82f046f",
+          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-165e4edd",
+          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-eaae40a5"
         ],
         "en": [
           "resident-physicians-70-100-center-da-sanadad-engiadina-bassa-scuol"
@@ -2356,7 +2356,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.729Z",
+      "validThrough": "2027-01-03T09:40:32.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2390,7 +2390,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/9b888521-c84d-59c9-4222-e9cc2d551af6",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.719Z",
+      "crawledAt": "2026-12-04T09:40:32.632Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2491,11 +2491,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-0c510ff0",
-          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-f27edd31",
-          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-2019b378",
-          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-1aa99564",
           "famulatore-center-da-sanadad-engiadina-bassa-scuol",
           "famulatur-stelle-cseb-ch",
           "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-fdcfe87b",
@@ -2510,7 +2505,12 @@
           "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-77c84ab5",
           "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-e3b97f7e",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-b09b839d",
-          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-d07eec89"
+          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-d07eec89",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-0c510ff0",
+          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-f27edd31",
+          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-2019b378",
+          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-1aa99564"
         ],
         "en": [
           "famulature-position-center-da-sanadad-engiadina-bassa-scuol",
@@ -2542,7 +2542,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.719Z",
+      "validThrough": "2027-01-03T09:40:32.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2576,7 +2576,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/b572e71d-482e-bc3a-6aef-b24595f38cb4",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.714Z",
+      "crawledAt": "2026-12-04T09:40:32.629Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2677,11 +2677,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-b88c58ed",
-          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-29297581",
-          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-f9ba2b20",
-          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-777e326c",
-          "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-ea8d62c7",
           "lehrstellen-als-fachfrau-fachmann-gesundheit-efz-fage-cseb-ch",
           "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-c802e940",
           "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-9140a59b",
@@ -2696,7 +2691,12 @@
           "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-03210aee",
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-82d45d71",
           "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-2c39ad52",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-96179121"
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-96179121",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-b88c58ed",
+          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-29297581",
+          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-f9ba2b20",
+          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-777e326c",
+          "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-ea8d62c7"
         ],
         "en": [
           "healthcare-efz-fage-apprentice-center-da-sanadad-engiadina-bassa-scuol"
@@ -2727,7 +2727,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.714Z",
+      "validThrough": "2027-01-03T09:40:32.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2761,7 +2761,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/d42b368b-500b-999e-0f77-ed4017b03b98",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:40:01.703Z",
+      "crawledAt": "2026-12-04T09:40:32.617Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2862,11 +2862,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-86348328",
-          "analista-biomedico-in-hf-med-techn-assistente-di-laboratorio-in-mtla-80-100-center-da-sanadad-engiadina-bassa-897efb09",
-          "apprendista-in-salute-efz-fage-center-da-sanadad-engiadina-bassa-scuol",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-f0b2ce0f",
-          "healthcare-efz-fage-apprentice-center-da-sanadad-engiadina-bassa-scuol",
           "mitarbeiterin-collaboratore-trice-aktivierung-40-60-center-da-sanadad-engiadina-bassa-scuol",
           "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch",
           "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-7e92b0dc",
@@ -2881,7 +2876,12 @@
           "infermiere-diplomato-a-in-assistenza-chirurgica-80-100-center-da-sanadad-engiadina-bassa-scuol-f90e9b0f",
           "arztliche-co-leitung-o-leitende-r-arztin-arzt-stationare-schmerztherapie-60-80-center-da-sanadad-engiadina-713fa081",
           "dipendente-del-bagno-romano-irlandese-40-60-center-da-sanadad-engiadina-bassa-scuol-291dc77b",
-          "staff-in-gastronomia-chasa-puntota-50-center-da-sanadad-engiadina-bassa-scuol-ee6952b7"
+          "staff-in-gastronomia-chasa-puntota-50-center-da-sanadad-engiadina-bassa-scuol-ee6952b7",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-86348328",
+          "analista-biomedico-in-hf-med-techn-assistente-di-laboratorio-in-mtla-80-100-center-da-sanadad-engiadina-bassa-897efb09",
+          "apprendista-in-salute-efz-fage-center-da-sanadad-engiadina-bassa-scuol",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-f0b2ce0f",
+          "healthcare-efz-fage-apprentice-center-da-sanadad-engiadina-bassa-scuol"
         ],
         "en": [
           "employee-activation-40-60-center-da-sanadad-engiadina-bassa-scuol"
@@ -2911,7 +2911,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:40:01.703Z",
+      "validThrough": "2027-01-03T09:40:32.617Z",
       "validThroughSource": "last-observed-window"
     }
   ]

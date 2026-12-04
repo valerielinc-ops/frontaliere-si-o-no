@@ -1,16 +1,16 @@
 {
   "crawlerKey": "frutiger-com",
-  "assembledAt": "2026-11-28T09:46:19.967Z",
-  "runId": "46130298920",
+  "assembledAt": "2026-12-04T09:43:27.445Z",
+  "runId": "47306338239",
   "jobs": [
     {
       "id": "frutiger-com-5e07574878c2",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-8c24900d7d",
+      "slug": "carpentiera-carpentiere-frutiger-ag-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-8c24900d7d",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
+        "it": "carpentiera-carpentiere-frutiger-ag-thun",
+        "en": "carpenter-frutiger-ag-3600-thun",
         "de": "zimmerin-zimmermann-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2"
+        "fr": "charpentiere-charpentier-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -34,7 +34,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/zimmermann-zimmerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.707Z",
+      "crawledAt": "2026-12-04T09:43:22.921Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -60,113 +60,27 @@
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-j1q4s8",
         "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "zimmerin-zimmermann-3600-thun-frutiger-com-ch"
+        "zimmerin-zimmermann-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-8c24900d7d"
       ],
       "previousSlugsByLocale": {
         "it": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
-          "zimmerin-zimmermann-3600-thun-frutiger-com-ch"
+          "zimmerin-zimmermann-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-8c24900d7d"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-j1q4s8",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
-        ]
-      },
-      "firstSeenAt": "2026-11-21T21:45:49.037Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.707Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "frutiger-com-f04f2260c83f",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-13ea61a688",
-      "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-13ea61a688",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "de": "strassenbauerin-strassenbauer-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
-      },
-      "company": "Frutiger AG",
-      "companyKey": "frutiger-com",
-      "companyDomain": "frutiger-gruppe.com",
-      "title": "Strassenbauerin / Strassenbauer",
-      "titleByLocale": {
-        "it": "costruttore di strada / costruttore stradale",
-        "en": "Road builder/road builder",
-        "de": "Strassenbauerin / Strassenbauer",
-        "fr": "Constructeur/constructeur de routes"
-      },
-      "description": "-->\n-->\n- Frutiger Gruppe\n- Karriere\n- Ausbildung\n- Strassenbauerin / Strassenbauer\n-->\n-->\nStrassenbauerin / Strassenbauer\nStandorte\nThun, Bern, Interlaken, Savigny\nDauer der Lehre\n3 Jahre\nNächster Lehrbeginn\nAugust 2027\nJetzt bewerben\nSkip Leg Day.\nAls Strassenbauer/-in EFZ übernimmst du die Arbeiten an Strassen, Plätzen und Leitungen. Unsere Strassen tragen täglich tonnenschweren Verkehr. Bei deren Aus- und Neubau kommst du zum Einsatz. Zudem treffen wir dich vermehrt im Kanalbau für Strassen- und Siedlungsentwässerungen an.\nDeine Aufgaben\n- Du unterstützt dein Team bei Vermessungs- und Asphaltarbeiten sowie Pflästerungen. Zudem treffen wir dich vermehrt im Kanalbau an.\n- Die von dir angefertigten Infrastrukturbauten dienen der Gesellschaft.\n- Du arbeitest den ganzen Tag draussen an der frischen Luft. Dank der körperlichen Arbeit bleibst du fit!\n- Unser moderner Maschinenpark erleichtert dir deine tägliche Arbeit und bringt Dynamik in deinen Alltag.\n- Dein Fundament\n- Du bist handwerklich geschickt und körperlich fit.\n- Du arbeitest gerne im Freien und im Team.\n- Du bringst räumliches Vorstellungsvermögen mit.\n- Unser Angebot\n- Praxisorientierte Ausbildung.\n- Unkomplizierte und teamorientierte Kultur.\n- Abwechslungsreiche Baustellen.\n- Nach der Ausbildung\nBist du sehr gefragt in der Berufswelt und dir stehen viele Türen offen. Mit deinem praktischen Know-How erwarten dich viele Weiterbildungsmöglichkeiten in der Bauwirtschaft!\nDiese Unternehmen bieten die Ausbildung an\n- Frutiger AG\nThun, Bern, Interlaken, Savigny\nInteressierst du dich für die Ausbildung?\nDiese Möglichkeiten hast du bei uns:\nSchnuppereinsatz\nIm Rahmen eines mehrtägigen Schnuppereinsatzes kannst du in unseren Berufs- und Arbeitsalltag eintauchen und herausfinden, ob wir zusammenpassen. Hier geht's zur Bewerbung für die Schnupperlehre .\nLehre\nDu weisst bereits, welche Ausbildung du absolvieren möchtest und hast auch schon bei uns geschnuppert? Super, dann geht’s hier weiter – wir freuen uns auf deine Bewerbung! Übrigens, bei uns ist es in einigen Ausbildungen auch möglich, berufliche Grundbildungen mit Berufsattest (EBA), diese dauert 2 Jahre, zu absolvieren.\nVorlehre\nBei uns kannst du in verschiedenen Berufen eine Vorlehre absolvieren. Lass uns gemeinsam herausfinden, welche Optionen für dich und uns in Frage kommen.\nFragen zur Ausbildung oder zur Bewerbung?\n- Richard Winkler\nAnsprechperson Lernende Strassenbau\nKontakt\n-->\nTelefon\n+41 79 798 68 63\nE-Mail\nrichard.winkler@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\n- Bastien Schlatter\nBauführer\nBerusfsbildner Strassenbauer/innen (Savigny)\nKontakt\n-->\nTelefon\n+41 79 453 50 91\nE-Mail\nbastien.schlatter@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\nHäufige Fragen\nKann ich nach der Ausbildung bleiben?\nEs freut uns immer sehr, wenn wir Lernende nach der Ausbildung weiterbeschäftigen können. Die Möglichkeit besteht durchaus.\nHat es noch andere Lernende?\nOb auf der Baustelle, im Büro oder in der Werkstatt: Die Frutiger Gruppe bildet jährlich rund 30 Lernende in 14 vielfältigen Lehrberufen aus.\nWie viele Ferien habe ich?\nAlle Lernenden können von sechs Wochen bezahlten Ferien profitieren. Hinzu kommen noch diverse arbeitsfreie Tage (z.B. zwischen Weihnachten und Neujahr) sowie bis zu neun Feiertage.\nMuss ich meinen eigenen Helm mitbringen?\nNein, beim Lehrbeginn erhältst du direkt am ersten Tag deine eigene persönliche Schutzausrüstung (PSA) von Kopf bis Fuss, damit du sicher unterwegs bist. Auch wenn du nicht auf der Baustelle tätig bist, erhältst du diese spätestens bei deinem Einsatz im Lernendenlager.\nLernendenlager\nIn deinem letzten Ausbildungsjahr bei uns wirst du Teil unseres beliebten Lernendenlagers. Neugierig? Hier erhältst du einen Einblick.\nZum Video\nWeitere Ausbildungen\n- Maurer/in\nMinecraft im echten Leben\n- Baumaschinenmechaniker/in\nAuf dem Bau unverzichtbar\n- Metallbauer/in\nLehre auf Biege und Brechen?",
-      "descriptionByLocale": {
-        "it": "-->\n-->\n- Gruppo di frutta\n- Carriera\n- Formazione\n- costruttore di strada / costruttore stradale\n-->\n-->\ncostruttore di strada / costruttore stradale\nLocalità\nThun, Bern, Interlaken, Savigny\nDurata dell'insegnamento\n3 anni\nProssimo inizio di insegnamento\nagosto 2027\nApplicare ora\nSkip Leg Day.\nCome costruttore / in EFZ si prende il sopravvento su strade, piazze e linee. Le nostre strade trasportano traffico pesante ogni giorno. Nella loro espansione e nuova costruzione sarete utilizzati. Inoltre, ci incontriamo sempre più nella costruzione del canale per il drenaggio stradale e insediamento.\nI tuoi compiti\n- Sostieni il tuo team con il lavoro di rilevamento e asfalto, così come la pavimentazione. Inoltre, ci incontriamo sempre più nella costruzione del canale.\n- L'infrastruttura che fai serve la società.\n- Lavori all'aria aperta tutto il giorno. Grazie al lavoro fisico, rimani in forma!\n- Il nostro moderno parco macchine rende il vostro lavoro quotidiano più facile e porta il dinamismo nella vostra vita quotidiana.\n- La tua fondazione\n- Sei esperto e fisicamente in forma.\n- Ti piace lavorare all'aperto e in una squadra.\n- Porti l'immaginazione spaziale.\n- La nostra offerta\n- Allenamento pratico.\n- Una cultura semplice e orientata al team.\n- Varied cantieri.\n- Dopo l'allenamento\nSei molto richiesto nel mondo professionale e molte porte sono aperte a te. Con il vostro know-how pratico, molte ulteriori opportunità di formazione vi aspettano nel settore delle costruzioni!\nQueste aziende offrono la formazione\n- Frutiger AG\nThun, Bern, Interlaken, Savigny\nSei interessato alla formazione?\nHai queste opzioni con noi:\nInserto produttore\nCome parte di un compito di prova di più giorni, è possibile immergersi nella nostra routine quotidiana di lavoro e di lavoro e scoprire se ci adattiamo insieme. Ecco la domanda per l'apprendistato di prova.\nInsegnamento\nSai già che formazione vuoi fare e hai già sniffato con noi? Grande, quindi continuare qui – non vediamo l'ora della vostra applicazione! A proposito, in alcuni corsi di formazione è anche possibile per noi completare la formazione professionale di base con un certificato professionale (EBA), che richiede 2 anni.\nPre-learning\nCon noi è possibile completare un apprendistato preliminare in varie professioni. Scopriamo insieme quali opzioni sono adatte per voi e noi.\nDomande sulla formazione o l'applicazione?\n- Richard Winkler\nPersona di contatto Imparare la costruzione stradale\nInformazioni di contatto\n-->\nTelefono\n+41 79 798 68 63\nE-mail\nrichard.winkler@ frutiger frutiger .com \"class=\"underline underline-offset-3 decorazione-1 transizione hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\n- Bastien Schlatten\nResponsabile della costruzione\nBerusfskünstler Strassenbauer/innen (Savigny)\nInformazioni di contatto\n-->\nTelefono\n+41 79 453 50 91\nE-mail\nbassotien.schlatter@ frutiger frutiger .com \"class=\"underline underline-offset-3 decorazione-1 passaggio hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\nDomande frequenti\nPosso restare dopo l'allenamento?\nSiamo sempre molto felici quando possiamo continuare ad assumere gli studenti dopo l'allenamento. La possibilità esiste.\nHa altri studenti?\nSia sul cantiere, in ufficio o in officina: ogni anno, il Gruppo Frutiger allena circa 30 studenti in 14 diversi apprendisti.\nQuante vacanze ho?\nTutti gli studenti possono beneficiare di sei settimane di vacanza a pagamento. Inoltre, ci sono diversi giorni non lavorativi (ad esempio tra Natale e Capodanno) e fino a nove giorni festivi.\nDevo portare il mio casco?\nNo, all'inizio della lezione riceverete la vostra attrezzatura protettiva personale (PSA) dalla testa alla punta il primo giorno, in modo che siate al sicuro sulla strada. Anche se non si lavora sul cantiere, lo riceverai al più tardi quando si lavora nel campo di apprendimento.\nCampi di apprendimento\nNel vostro ultimo anno di formazione con noi, diventerete parte del nostro campo di apprendimento popolare. Curioso? Eccoti qui.\nVideo\nFormazione continua\n- Maurer/in\nMinecraft nella vita reale\n- Meccanico di costruzione\nEssenziale per la costruzione\n- Lavoratori di metallo\nInsegnare a piegare e rompere?",
-        "en": "-->\n-->\n- Fruit group\n- Career\n- Training\n- Road builder/road builder\n-->\n-->\nRoad builder/road builder\nLocations\nThun, Bern, Interlaken, Savigny\nDuration of teaching\n3 years\nNext teaching start\nAugust 2027\nApply now\nSkip Leg Day.\nAs a road builder/in EFZ you take over the work on roads, squares and lines. Our roads carry heavy traffic every day. In their expansion and new construction you will be used. In addition, we increasingly meet you in the canal construction for road and settlement drainage.\nYour tasks\n- You support your team with surveying and asphalt work as well as paving. In addition, we meet you increasingly in canal construction.\n- The infrastructure you make serves society.\n- You work outside in the fresh air all day. Thanks to physical work, you stay fit!\n- Our modern machine park makes your daily work easier and brings dynamism into your everyday life.\n- Your foundation\n- You are skilled and physically fit.\n- You like working outdoors and in a team.\n- You bring spatial imagination.\n- Our offer\n- Practical training.\n- Uncomplicated and team-oriented culture.\n- Varied construction sites.\n- After training\nAre you in great demand in the professional world and many doors are open to you. With your practical know-how, many further training opportunities await you in the construction industry!\nThese companies offer the training\n- Frutiger AG\nThun, Bern, Interlaken, Savigny\nAre you interested in training?\nYou have these options with us:\nProducer insert\nAs part of a multi-day trial assignment, you can immerse yourself in our daily work and work routine and find out if we fit together. Here's the application for the trial apprenticeship.\nTeaching\nYou already know what training you want to do and have already sniffed with us? Great, then continue here – we look forward to your application! By the way, in some training courses it is also possible for us to complete basic vocational training with a professional certificate (EBA), which takes 2 years.\nPre-learning\nWith us you can complete a preliminary apprenticeship in various professions. Let’s find out together which options are suitable for you and us.\nQuestions about training or application?\n- Richard Winkler\nContact person Learning road construction\nContact details\n-->\nTelephone\n+41 79 798 68 63\nE-mail\nrichard.winkler@ frutiger frutiger .com \"class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\n- Bastien Schlatten\nConstruction manager\nBerusfskünstler Strassenbauer/innen (Savigny)\nContact details\n-->\nTelephone\n+41 79 453 50 91\nE-mail\nbastien.schlatter@ frutiger frutiger .com \"class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\nFrequent questions\nCan I stay after training?\nWe are always very happy when we can continue to employ learners after training. The possibility does exist.\nDoes it have other learners?\nWhether on the construction site, in the office or in the workshop: Every year, the Frutiger Group trains around 30 learners in 14 different apprenticeships.\nHow many holidays do I have?\nAll learners can benefit from six weeks of paid vacation. In addition, there are various non-working days (e.g. between Christmas and New Year) as well as up to nine holidays.\nDo I have to bring my own helmet?\nNo, at the beginning of the lesson you will receive your own personal protective equipment (PSA) from head to toe on the first day, so that you are safe on the road. Even if you are not working on the construction site, you will receive it at the latest when you work in the learning camp.\nLearning camps\nIn your last year of training with us, you will become part of our popular learning camp. Curious? Here you get an insight.\nVideo\nFurther training\n- Maurer/in\nMinecraft in real life\n- Construction machinery mechanic\nEssential for construction\n- Metalworker\nTeaching on bending and breaking?",
-        "de": "-->\n-->\n- Frutiger Gruppe\n- Karriere\n- Ausbildung\n- Strassenbauerin / Strassenbauer\n-->\n-->\nStrassenbauerin / Strassenbauer\nStandorte\nThun, Bern, Interlaken, Savigny\nDauer der Lehre\n3 Jahre\nNächster Lehrbeginn\nAugust 2027\nJetzt bewerben\nSkip Leg Day.\nAls Strassenbauer/-in EFZ übernimmst du die Arbeiten an Strassen, Plätzen und Leitungen. Unsere Strassen tragen täglich tonnenschweren Verkehr. Bei deren Aus- und Neubau kommst du zum Einsatz. Zudem treffen wir dich vermehrt im Kanalbau für Strassen- und Siedlungsentwässerungen an.\nDeine Aufgaben\n- Du unterstützt dein Team bei Vermessungs- und Asphaltarbeiten sowie Pflästerungen. Zudem treffen wir dich vermehrt im Kanalbau an.\n- Die von dir angefertigten Infrastrukturbauten dienen der Gesellschaft.\n- Du arbeitest den ganzen Tag draussen an der frischen Luft. Dank der körperlichen Arbeit bleibst du fit!\n- Unser moderner Maschinenpark erleichtert dir deine tägliche Arbeit und bringt Dynamik in deinen Alltag.\n- Dein Fundament\n- Du bist handwerklich geschickt und körperlich fit.\n- Du arbeitest gerne im Freien und im Team.\n- Du bringst räumliches Vorstellungsvermögen mit.\n- Unser Angebot\n- Praxisorientierte Ausbildung.\n- Unkomplizierte und teamorientierte Kultur.\n- Abwechslungsreiche Baustellen.\n- Nach der Ausbildung\nBist du sehr gefragt in der Berufswelt und dir stehen viele Türen offen. Mit deinem praktischen Know-How erwarten dich viele Weiterbildungsmöglichkeiten in der Bauwirtschaft!\nDiese Unternehmen bieten die Ausbildung an\n- Frutiger AG\nThun, Bern, Interlaken, Savigny\nInteressierst du dich für die Ausbildung?\nDiese Möglichkeiten hast du bei uns:\nSchnuppereinsatz\nIm Rahmen eines mehrtägigen Schnuppereinsatzes kannst du in unseren Berufs- und Arbeitsalltag eintauchen und herausfinden, ob wir zusammenpassen. Hier geht's zur Bewerbung für die Schnupperlehre .\nLehre\nDu weisst bereits, welche Ausbildung du absolvieren möchtest und hast auch schon bei uns geschnuppert? Super, dann geht’s hier weiter – wir freuen uns auf deine Bewerbung! Übrigens, bei uns ist es in einigen Ausbildungen auch möglich, berufliche Grundbildungen mit Berufsattest (EBA), diese dauert 2 Jahre, zu absolvieren.\nVorlehre\nBei uns kannst du in verschiedenen Berufen eine Vorlehre absolvieren. Lass uns gemeinsam herausfinden, welche Optionen für dich und uns in Frage kommen.\nFragen zur Ausbildung oder zur Bewerbung?\n- Richard Winkler\nAnsprechperson Lernende Strassenbau\nKontakt\n-->\nTelefon\n+41 79 798 68 63\nE-Mail\nrichard.winkler@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\n- Bastien Schlatter\nBauführer\nBerusfsbildner Strassenbauer/innen (Savigny)\nKontakt\n-->\nTelefon\n+41 79 453 50 91\nE-Mail\nbastien.schlatter@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\nHäufige Fragen\nKann ich nach der Ausbildung bleiben?\nEs freut uns immer sehr, wenn wir Lernende nach der Ausbildung weiterbeschäftigen können. Die Möglichkeit besteht durchaus.\nHat es noch andere Lernende?\nOb auf der Baustelle, im Büro oder in der Werkstatt: Die Frutiger Gruppe bildet jährlich rund 30 Lernende in 14 vielfältigen Lehrberufen aus.\nWie viele Ferien habe ich?\nAlle Lernenden können von sechs Wochen bezahlten Ferien profitieren. Hinzu kommen noch diverse arbeitsfreie Tage (z.B. zwischen Weihnachten und Neujahr) sowie bis zu neun Feiertage.\nMuss ich meinen eigenen Helm mitbringen?\nNein, beim Lehrbeginn erhältst du direkt am ersten Tag deine eigene persönliche Schutzausrüstung (PSA) von Kopf bis Fuss, damit du sicher unterwegs bist. Auch wenn du nicht auf der Baustelle tätig bist, erhältst du diese spätestens bei deinem Einsatz im Lernendenlager.\nLernendenlager\nIn deinem letzten Ausbildungsjahr bei uns wirst du Teil unseres beliebten Lernendenlagers. Neugierig? Hier erhältst du einen Einblick.\nZum Video\nWeitere Ausbildungen\n- Maurer/in\nMinecraft im echten Leben\n- Baumaschinenmechaniker/in\nAuf dem Bau unverzichtbar\n- Metallbauer/in\nLehre auf Biege und Brechen?",
-        "fr": "-->\n-->\n- Groupe de fruits\n- Carrière\n- Formation\n- Constructeur/constructeur de routes\n-->\n-->\nConstructeur/constructeur de routes\nEmplacements\nThun, Berne, Interlaken, Savigny\nDurée de l'enseignement\n3 ans\nProchain début de l'enseignement\nAoût 2027\nAppliquer maintenant\nPassez la journée des jambes.\nEn tant que constructeur de routes/dans EFZ, vous prenez en charge les travaux sur les routes, les places et les lignes. Nos routes transportent un trafic lourd tous les jours. Dans leur expansion et nouvelle construction, vous serez utilisé. De plus, nous vous rencontrons de plus en plus dans la construction du canal pour le drainage des routes et des colonies.\nVos tâches\n- Vous soutenez votre équipe avec des travaux d'arpentage et d'asphalte ainsi que le pavage. De plus, nous vous rencontrons de plus en plus dans la construction de canaux.\n- L'infrastructure que vous fabriquez sert la société.\n- Tu travailles dehors toute la journée. Grâce au travail physique, vous restez en forme !\n- Notre parc de machines moderne facilite votre travail quotidien et apporte du dynamisme dans votre vie quotidienne.\n- Votre fondation\n- Vous êtes habile et physiquement en forme.\n- Tu aimes travailler en plein air et en équipe.\n- Vous apportez de l'imagination spatiale.\n- Notre offre\n- Formation pratique.\n- Culture simple et axée sur l'équipe.\n- Divers sites de construction.\n- Après la formation\nÊtes-vous en grande demande dans le monde professionnel et de nombreuses portes sont ouvertes à vous. Avec votre savoir-faire pratique, de nombreuses possibilités de formation vous attendent dans le secteur de la construction !\nCes entreprises offrent la formation\n- Frutiger AG\nThun, Berne, Interlaken, Savigny\nÊtes-vous intéressé par la formation?\nVous avez ces options avec nous:\nInsert producteur\nDans le cadre d'une mission d'essai de plusieurs jours, vous pouvez vous immerger dans notre travail quotidien et votre routine de travail et savoir si nous nous marions. Voici la demande d'apprentissage.\nEnseignement\nVous savez déjà quelle formation vous voulez faire et avez déjà reniflé avec nous ? Super, puis continuez ici – nous attendons avec impatience votre candidature! D'ailleurs, dans certains cours de formation, il est également possible d'achever la formation professionnelle de base avec un certificat professionnel (EBA), qui dure deux ans.\nPréapprentissage\nAvec nous vous pouvez terminer un apprentissage préliminaire dans différentes professions. Découvrez ensemble quelles sont les options qui conviennent à vous et à nous.\nDes questions sur la formation ou l'application?\n- Richard Winkler\nPersonne à contacter Apprentissage de la construction routière\nCoordonnées\n-->\nTéléphone\n+41 79 798 68 63\nCourriel\nrichard.winkler@ frutiger frutiger .com \"class\"underline souligne-offset-3 décoration-1 hover transition:opacity-50 focus-visible:opacity-50\"> Courriel\n-->\n- Bastien Schlatten\nDirecteur des travaux\nBerusfskünstler Strassenbauer/innen (Savigny)\nCoordonnées\n-->\nTéléphone\n+41 79 453 50 91\nCourriel\nbastien.schlatter@ frutiger frutiger .com \"class\"underline souligne-offset-3 décoration-1 hover transition:opacity-50 focus-visible:opacity-50\"> Courriel\n-->\nQuestions fréquentes\nJe peux rester après l'entraînement ?\nNous sommes toujours très heureux quand nous pouvons continuer à employer des apprenants après la formation. La possibilité existe.\nY a-t-il d'autres apprenants?\nQue ce soit sur le chantier, dans le bureau ou dans l'atelier : Chaque année, le groupe Frutiger forme environ 30 apprenants en 14 apprentissages différents.\nCombien de vacances ai-je ?\nTous les apprenants peuvent bénéficier de six semaines de vacances rémunérées. En outre, il existe plusieurs jours non ouvrables (entre Noël et le Nouvel An, par exemple) ainsi que jusqu'à neuf jours fériés.\nDois-je apporter mon propre casque ?\nNon, au début de la leçon, vous recevrez votre propre équipement de protection personnelle (PSA) de la tête aux pieds le premier jour, afin que vous soyez en sécurité sur la route. Même si vous ne travaillez pas sur le chantier, vous le recevrez au plus tard lorsque vous travaillerez dans le camp d'apprentissage.\nCamps d'apprentissage\nAu cours de votre dernière année de formation avec nous, vous deviendrez membre de notre camp d'apprentissage populaire. Curieux ? Voilà un aperçu.\nVidéo\nFormation continue\n- Maur/in\nMinecraft dans la vie réelle\n- Mécanicien des machines de construction\nEssentiel pour la construction\n- Métaux\nEnseigner sur la flexion et la rupture ?"
-      },
-      "location": "3600 Thun",
-      "canton": "BE",
-      "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/strassenbauerin",
-      "source": "Frutiger AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.706Z",
-      "addressLocality": "Thun",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3600",
-      "streetAddress": "Thun",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/strassenbauerin",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
-        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
-        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
-        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3",
-        "strassenbauerin-strassenbauer-3600-thun-frutiger-com-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
-          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3",
-          "strassenbauerin-strassenbauer-3600-thun-frutiger-com-ch"
-        ],
-        "en": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover"
-        ],
-        "de": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.037Z",
@@ -184,17 +98,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.706Z",
+      "validThrough": "2027-02-20T09:43:22.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-85fc266b98ef",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-467bdfb213",
+      "slug": "metalworker-metalworker-frutiger-ag-3600-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-467bdfb213",
+        "it": "metalworker-metalworker-frutiger-ag-3600-thun",
         "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4",
         "de": "metallbauerin-metallbauer-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4"
+        "fr": "metaux-metaux-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -218,7 +132,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/metallbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.705Z",
+      "crawledAt": "2026-12-04T09:43:22.920Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -246,7 +160,8 @@
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "metallbauerin-metallbauer-3600-thun-frutiger-com-ch"
+        "metallbauerin-metallbauer-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-467bdfb213"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -254,12 +169,16 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
-          "metallbauerin-metallbauer-3600-thun-frutiger-com-ch"
+          "metallbauerin-metallbauer-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-467bdfb213"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-qotkot",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.036Z",
@@ -277,17 +196,116 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.705Z",
+      "validThrough": "2027-02-20T09:43:22.920Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "frutiger-com-f04f2260c83f",
+      "slug": "costruttore-di-strada-costruttore-stradale-frutiger-ag-3600-thun",
+      "slugByLocale": {
+        "it": "costruttore-di-strada-costruttore-stradale-frutiger-ag-3600-thun",
+        "en": "road-builder-road-builder-frutiger-ag-3600-thun",
+        "de": "strassenbauerin-strassenbauer-3600-thun-frutiger-com-ch",
+        "fr": "constructeur-constructeur-de-routes-frutiger-ag-3600-thun"
+      },
+      "company": "Frutiger AG",
+      "companyKey": "frutiger-com",
+      "companyDomain": "frutiger-gruppe.com",
+      "title": "Strassenbauerin / Strassenbauer",
+      "titleByLocale": {
+        "it": "costruttore di strada / costruttore stradale",
+        "en": "Road builder/road builder",
+        "de": "Strassenbauerin / Strassenbauer",
+        "fr": "Constructeur/constructeur de routes"
+      },
+      "description": "-->\n-->\n- Frutiger Gruppe\n- Karriere\n- Ausbildung\n- Strassenbauerin / Strassenbauer\n-->\n-->\nStrassenbauerin / Strassenbauer\nStandorte\nThun, Bern, Interlaken, Savigny\nDauer der Lehre\n3 Jahre\nNächster Lehrbeginn\nAugust 2027\nJetzt bewerben\nSkip Leg Day.\nAls Strassenbauer/-in EFZ übernimmst du die Arbeiten an Strassen, Plätzen und Leitungen. Unsere Strassen tragen täglich tonnenschweren Verkehr. Bei deren Aus- und Neubau kommst du zum Einsatz. Zudem treffen wir dich vermehrt im Kanalbau für Strassen- und Siedlungsentwässerungen an.\nDeine Aufgaben\n- Du unterstützt dein Team bei Vermessungs- und Asphaltarbeiten sowie Pflästerungen. Zudem treffen wir dich vermehrt im Kanalbau an.\n- Die von dir angefertigten Infrastrukturbauten dienen der Gesellschaft.\n- Du arbeitest den ganzen Tag draussen an der frischen Luft. Dank der körperlichen Arbeit bleibst du fit!\n- Unser moderner Maschinenpark erleichtert dir deine tägliche Arbeit und bringt Dynamik in deinen Alltag.\n- Dein Fundament\n- Du bist handwerklich geschickt und körperlich fit.\n- Du arbeitest gerne im Freien und im Team.\n- Du bringst räumliches Vorstellungsvermögen mit.\n- Unser Angebot\n- Praxisorientierte Ausbildung.\n- Unkomplizierte und teamorientierte Kultur.\n- Abwechslungsreiche Baustellen.\n- Nach der Ausbildung\nBist du sehr gefragt in der Berufswelt und dir stehen viele Türen offen. Mit deinem praktischen Know-How erwarten dich viele Weiterbildungsmöglichkeiten in der Bauwirtschaft!\nDiese Unternehmen bieten die Ausbildung an\n- Frutiger AG\nThun, Bern, Interlaken, Savigny\nInteressierst du dich für die Ausbildung?\nDiese Möglichkeiten hast du bei uns:\nSchnuppereinsatz\nIm Rahmen eines mehrtägigen Schnuppereinsatzes kannst du in unseren Berufs- und Arbeitsalltag eintauchen und herausfinden, ob wir zusammenpassen. Hier geht's zur Bewerbung für die Schnupperlehre .\nLehre\nDu weisst bereits, welche Ausbildung du absolvieren möchtest und hast auch schon bei uns geschnuppert? Super, dann geht’s hier weiter – wir freuen uns auf deine Bewerbung! Übrigens, bei uns ist es in einigen Ausbildungen auch möglich, berufliche Grundbildungen mit Berufsattest (EBA), diese dauert 2 Jahre, zu absolvieren.\nVorlehre\nBei uns kannst du in verschiedenen Berufen eine Vorlehre absolvieren. Lass uns gemeinsam herausfinden, welche Optionen für dich und uns in Frage kommen.\nFragen zur Ausbildung oder zur Bewerbung?\n- Richard Winkler\nAnsprechperson Lernende Strassenbau\nKontakt\n-->\nTelefon\n+41 79 798 68 63\nE-Mail\nrichard.winkler@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\n- Bastien Schlatter\nBauführer\nBerusfsbildner Strassenbauer/innen (Savigny)\nKontakt\n-->\nTelefon\n+41 79 453 50 91\nE-Mail\nbastien.schlatter@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\nHäufige Fragen\nKann ich nach der Ausbildung bleiben?\nEs freut uns immer sehr, wenn wir Lernende nach der Ausbildung weiterbeschäftigen können. Die Möglichkeit besteht durchaus.\nHat es noch andere Lernende?\nOb auf der Baustelle, im Büro oder in der Werkstatt: Die Frutiger Gruppe bildet jährlich rund 30 Lernende in 14 vielfältigen Lehrberufen aus.\nWie viele Ferien habe ich?\nAlle Lernenden können von sechs Wochen bezahlten Ferien profitieren. Hinzu kommen noch diverse arbeitsfreie Tage (z.B. zwischen Weihnachten und Neujahr) sowie bis zu neun Feiertage.\nMuss ich meinen eigenen Helm mitbringen?\nNein, beim Lehrbeginn erhältst du direkt am ersten Tag deine eigene persönliche Schutzausrüstung (PSA) von Kopf bis Fuss, damit du sicher unterwegs bist. Auch wenn du nicht auf der Baustelle tätig bist, erhältst du diese spätestens bei deinem Einsatz im Lernendenlager.\nLernendenlager\nIn deinem letzten Ausbildungsjahr bei uns wirst du Teil unseres beliebten Lernendenlagers. Neugierig? Hier erhältst du einen Einblick.\nZum Video\nWeitere Ausbildungen\n- Maurer/in\nMinecraft im echten Leben\n- Baumaschinenmechaniker/in\nAuf dem Bau unverzichtbar\n- Metallbauer/in\nLehre auf Biege und Brechen?",
+      "descriptionByLocale": {
+        "it": "-->\n-->\n- Gruppo di frutta\n- Carriera\n- Formazione\n- costruttore di strada / costruttore stradale\n-->\n-->\ncostruttore di strada / costruttore stradale\nLocalità\nThun, Bern, Interlaken, Savigny\nDurata dell'insegnamento\n3 anni\nProssimo inizio di insegnamento\nagosto 2027\nApplicare ora\nSkip Leg Day.\nCome costruttore / in EFZ si prende il sopravvento su strade, piazze e linee. Le nostre strade trasportano traffico pesante ogni giorno. Nella loro espansione e nuova costruzione sarete utilizzati. Inoltre, ci incontriamo sempre più nella costruzione del canale per il drenaggio stradale e insediamento.\nI tuoi compiti\n- Sostieni il tuo team con il lavoro di rilevamento e asfalto, così come la pavimentazione. Inoltre, ci incontriamo sempre più nella costruzione del canale.\n- L'infrastruttura che fai serve la società.\n- Lavori all'aria aperta tutto il giorno. Grazie al lavoro fisico, rimani in forma!\n- Il nostro moderno parco macchine rende il vostro lavoro quotidiano più facile e porta il dinamismo nella vostra vita quotidiana.\n- La tua fondazione\n- Sei esperto e fisicamente in forma.\n- Ti piace lavorare all'aperto e in una squadra.\n- Porti l'immaginazione spaziale.\n- La nostra offerta\n- Allenamento pratico.\n- Una cultura semplice e orientata al team.\n- Varied cantieri.\n- Dopo l'allenamento\nSei molto richiesto nel mondo professionale e molte porte sono aperte a te. Con il vostro know-how pratico, molte ulteriori opportunità di formazione vi aspettano nel settore delle costruzioni!\nQueste aziende offrono la formazione\n- Frutiger AG\nThun, Bern, Interlaken, Savigny\nSei interessato alla formazione?\nHai queste opzioni con noi:\nInserto produttore\nCome parte di un compito di prova di più giorni, è possibile immergersi nella nostra routine quotidiana di lavoro e di lavoro e scoprire se ci adattiamo insieme. Ecco la domanda per l'apprendistato di prova.\nInsegnamento\nSai già che formazione vuoi fare e hai già sniffato con noi? Grande, quindi continuare qui – non vediamo l'ora della vostra applicazione! A proposito, in alcuni corsi di formazione è anche possibile per noi completare la formazione professionale di base con un certificato professionale (EBA), che richiede 2 anni.\nPre-learning\nCon noi è possibile completare un apprendistato preliminare in varie professioni. Scopriamo insieme quali opzioni sono adatte per voi e noi.\nDomande sulla formazione o l'applicazione?\n- Richard Winkler\nPersona di contatto Imparare la costruzione stradale\nInformazioni di contatto\n-->\nTelefono\n+41 79 798 68 63\nE-mail\nrichard.winkler@ frutiger frutiger .com \"class=\"underline underline-offset-3 decorazione-1 transizione hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\n- Bastien Schlatten\nResponsabile della costruzione\nBerusfskünstler Strassenbauer/innen (Savigny)\nInformazioni di contatto\n-->\nTelefono\n+41 79 453 50 91\nE-mail\nbassotien.schlatter@ frutiger frutiger .com \"class=\"underline underline-offset-3 decorazione-1 passaggio hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\nDomande frequenti\nPosso restare dopo l'allenamento?\nSiamo sempre molto felici quando possiamo continuare ad assumere gli studenti dopo l'allenamento. La possibilità esiste.\nHa altri studenti?\nSia sul cantiere, in ufficio o in officina: ogni anno, il Gruppo Frutiger allena circa 30 studenti in 14 diversi apprendisti.\nQuante vacanze ho?\nTutti gli studenti possono beneficiare di sei settimane di vacanza a pagamento. Inoltre, ci sono diversi giorni non lavorativi (ad esempio tra Natale e Capodanno) e fino a nove giorni festivi.\nDevo portare il mio casco?\nNo, all'inizio della lezione riceverete la vostra attrezzatura protettiva personale (PSA) dalla testa alla punta il primo giorno, in modo che siate al sicuro sulla strada. Anche se non si lavora sul cantiere, lo riceverai al più tardi quando si lavora nel campo di apprendimento.\nCampi di apprendimento\nNel vostro ultimo anno di formazione con noi, diventerete parte del nostro campo di apprendimento popolare. Curioso? Eccoti qui.\nVideo\nFormazione continua\n- Maurer/in\nMinecraft nella vita reale\n- Meccanico di costruzione\nEssenziale per la costruzione\n- Lavoratori di metallo\nInsegnare a piegare e rompere?",
+        "en": "-->\n-->\n- Fruit group\n- Career\n- Training\n- Road builder/road builder\n-->\n-->\nRoad builder/road builder\nLocations\nThun, Bern, Interlaken, Savigny\nDuration of teaching\n3 years\nNext teaching start\nAugust 2027\nApply now\nSkip Leg Day.\nAs a road builder/in EFZ you take over the work on roads, squares and lines. Our roads carry heavy traffic every day. In their expansion and new construction you will be used. In addition, we increasingly meet you in the canal construction for road and settlement drainage.\nYour tasks\n- You support your team with surveying and asphalt work as well as paving. In addition, we meet you increasingly in canal construction.\n- The infrastructure you make serves society.\n- You work outside in the fresh air all day. Thanks to physical work, you stay fit!\n- Our modern machine park makes your daily work easier and brings dynamism into your everyday life.\n- Your foundation\n- You are skilled and physically fit.\n- You like working outdoors and in a team.\n- You bring spatial imagination.\n- Our offer\n- Practical training.\n- Uncomplicated and team-oriented culture.\n- Varied construction sites.\n- After training\nAre you in great demand in the professional world and many doors are open to you. With your practical know-how, many further training opportunities await you in the construction industry!\nThese companies offer the training\n- Frutiger AG\nThun, Bern, Interlaken, Savigny\nAre you interested in training?\nYou have these options with us:\nProducer insert\nAs part of a multi-day trial assignment, you can immerse yourself in our daily work and work routine and find out if we fit together. Here's the application for the trial apprenticeship.\nTeaching\nYou already know what training you want to do and have already sniffed with us? Great, then continue here – we look forward to your application! By the way, in some training courses it is also possible for us to complete basic vocational training with a professional certificate (EBA), which takes 2 years.\nPre-learning\nWith us you can complete a preliminary apprenticeship in various professions. Let’s find out together which options are suitable for you and us.\nQuestions about training or application?\n- Richard Winkler\nContact person Learning road construction\nContact details\n-->\nTelephone\n+41 79 798 68 63\nE-mail\nrichard.winkler@ frutiger frutiger .com \"class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\n- Bastien Schlatten\nConstruction manager\nBerusfskünstler Strassenbauer/innen (Savigny)\nContact details\n-->\nTelephone\n+41 79 453 50 91\nE-mail\nbastien.schlatter@ frutiger frutiger .com \"class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\nFrequent questions\nCan I stay after training?\nWe are always very happy when we can continue to employ learners after training. The possibility does exist.\nDoes it have other learners?\nWhether on the construction site, in the office or in the workshop: Every year, the Frutiger Group trains around 30 learners in 14 different apprenticeships.\nHow many holidays do I have?\nAll learners can benefit from six weeks of paid vacation. In addition, there are various non-working days (e.g. between Christmas and New Year) as well as up to nine holidays.\nDo I have to bring my own helmet?\nNo, at the beginning of the lesson you will receive your own personal protective equipment (PSA) from head to toe on the first day, so that you are safe on the road. Even if you are not working on the construction site, you will receive it at the latest when you work in the learning camp.\nLearning camps\nIn your last year of training with us, you will become part of our popular learning camp. Curious? Here you get an insight.\nVideo\nFurther training\n- Maurer/in\nMinecraft in real life\n- Construction machinery mechanic\nEssential for construction\n- Metalworker\nTeaching on bending and breaking?",
+        "de": "-->\n-->\n- Frutiger Gruppe\n- Karriere\n- Ausbildung\n- Strassenbauerin / Strassenbauer\n-->\n-->\nStrassenbauerin / Strassenbauer\nStandorte\nThun, Bern, Interlaken, Savigny\nDauer der Lehre\n3 Jahre\nNächster Lehrbeginn\nAugust 2027\nJetzt bewerben\nSkip Leg Day.\nAls Strassenbauer/-in EFZ übernimmst du die Arbeiten an Strassen, Plätzen und Leitungen. Unsere Strassen tragen täglich tonnenschweren Verkehr. Bei deren Aus- und Neubau kommst du zum Einsatz. Zudem treffen wir dich vermehrt im Kanalbau für Strassen- und Siedlungsentwässerungen an.\nDeine Aufgaben\n- Du unterstützt dein Team bei Vermessungs- und Asphaltarbeiten sowie Pflästerungen. Zudem treffen wir dich vermehrt im Kanalbau an.\n- Die von dir angefertigten Infrastrukturbauten dienen der Gesellschaft.\n- Du arbeitest den ganzen Tag draussen an der frischen Luft. Dank der körperlichen Arbeit bleibst du fit!\n- Unser moderner Maschinenpark erleichtert dir deine tägliche Arbeit und bringt Dynamik in deinen Alltag.\n- Dein Fundament\n- Du bist handwerklich geschickt und körperlich fit.\n- Du arbeitest gerne im Freien und im Team.\n- Du bringst räumliches Vorstellungsvermögen mit.\n- Unser Angebot\n- Praxisorientierte Ausbildung.\n- Unkomplizierte und teamorientierte Kultur.\n- Abwechslungsreiche Baustellen.\n- Nach der Ausbildung\nBist du sehr gefragt in der Berufswelt und dir stehen viele Türen offen. Mit deinem praktischen Know-How erwarten dich viele Weiterbildungsmöglichkeiten in der Bauwirtschaft!\nDiese Unternehmen bieten die Ausbildung an\n- Frutiger AG\nThun, Bern, Interlaken, Savigny\nInteressierst du dich für die Ausbildung?\nDiese Möglichkeiten hast du bei uns:\nSchnuppereinsatz\nIm Rahmen eines mehrtägigen Schnuppereinsatzes kannst du in unseren Berufs- und Arbeitsalltag eintauchen und herausfinden, ob wir zusammenpassen. Hier geht's zur Bewerbung für die Schnupperlehre .\nLehre\nDu weisst bereits, welche Ausbildung du absolvieren möchtest und hast auch schon bei uns geschnuppert? Super, dann geht’s hier weiter – wir freuen uns auf deine Bewerbung! Übrigens, bei uns ist es in einigen Ausbildungen auch möglich, berufliche Grundbildungen mit Berufsattest (EBA), diese dauert 2 Jahre, zu absolvieren.\nVorlehre\nBei uns kannst du in verschiedenen Berufen eine Vorlehre absolvieren. Lass uns gemeinsam herausfinden, welche Optionen für dich und uns in Frage kommen.\nFragen zur Ausbildung oder zur Bewerbung?\n- Richard Winkler\nAnsprechperson Lernende Strassenbau\nKontakt\n-->\nTelefon\n+41 79 798 68 63\nE-Mail\nrichard.winkler@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\n- Bastien Schlatter\nBauführer\nBerusfsbildner Strassenbauer/innen (Savigny)\nKontakt\n-->\nTelefon\n+41 79 453 50 91\nE-Mail\nbastien.schlatter@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\nHäufige Fragen\nKann ich nach der Ausbildung bleiben?\nEs freut uns immer sehr, wenn wir Lernende nach der Ausbildung weiterbeschäftigen können. Die Möglichkeit besteht durchaus.\nHat es noch andere Lernende?\nOb auf der Baustelle, im Büro oder in der Werkstatt: Die Frutiger Gruppe bildet jährlich rund 30 Lernende in 14 vielfältigen Lehrberufen aus.\nWie viele Ferien habe ich?\nAlle Lernenden können von sechs Wochen bezahlten Ferien profitieren. Hinzu kommen noch diverse arbeitsfreie Tage (z.B. zwischen Weihnachten und Neujahr) sowie bis zu neun Feiertage.\nMuss ich meinen eigenen Helm mitbringen?\nNein, beim Lehrbeginn erhältst du direkt am ersten Tag deine eigene persönliche Schutzausrüstung (PSA) von Kopf bis Fuss, damit du sicher unterwegs bist. Auch wenn du nicht auf der Baustelle tätig bist, erhältst du diese spätestens bei deinem Einsatz im Lernendenlager.\nLernendenlager\nIn deinem letzten Ausbildungsjahr bei uns wirst du Teil unseres beliebten Lernendenlagers. Neugierig? Hier erhältst du einen Einblick.\nZum Video\nWeitere Ausbildungen\n- Maurer/in\nMinecraft im echten Leben\n- Baumaschinenmechaniker/in\nAuf dem Bau unverzichtbar\n- Metallbauer/in\nLehre auf Biege und Brechen?",
+        "fr": "-->\n-->\n- Groupe de fruits\n- Carrière\n- Formation\n- Constructeur/constructeur de routes\n-->\n-->\nConstructeur/constructeur de routes\nEmplacements\nThun, Berne, Interlaken, Savigny\nDurée de l'enseignement\n3 ans\nProchain début de l'enseignement\nAoût 2027\nAppliquer maintenant\nPassez la journée des jambes.\nEn tant que constructeur de routes/dans EFZ, vous prenez en charge les travaux sur les routes, les places et les lignes. Nos routes transportent un trafic lourd tous les jours. Dans leur expansion et nouvelle construction, vous serez utilisé. De plus, nous vous rencontrons de plus en plus dans la construction du canal pour le drainage des routes et des colonies.\nVos tâches\n- Vous soutenez votre équipe avec des travaux d'arpentage et d'asphalte ainsi que le pavage. De plus, nous vous rencontrons de plus en plus dans la construction de canaux.\n- L'infrastructure que vous fabriquez sert la société.\n- Tu travailles dehors toute la journée. Grâce au travail physique, vous restez en forme !\n- Notre parc de machines moderne facilite votre travail quotidien et apporte du dynamisme dans votre vie quotidienne.\n- Votre fondation\n- Vous êtes habile et physiquement en forme.\n- Tu aimes travailler en plein air et en équipe.\n- Vous apportez de l'imagination spatiale.\n- Notre offre\n- Formation pratique.\n- Culture simple et axée sur l'équipe.\n- Divers sites de construction.\n- Après la formation\nÊtes-vous en grande demande dans le monde professionnel et de nombreuses portes sont ouvertes à vous. Avec votre savoir-faire pratique, de nombreuses possibilités de formation vous attendent dans le secteur de la construction !\nCes entreprises offrent la formation\n- Frutiger AG\nThun, Berne, Interlaken, Savigny\nÊtes-vous intéressé par la formation?\nVous avez ces options avec nous:\nInsert producteur\nDans le cadre d'une mission d'essai de plusieurs jours, vous pouvez vous immerger dans notre travail quotidien et votre routine de travail et savoir si nous nous marions. Voici la demande d'apprentissage.\nEnseignement\nVous savez déjà quelle formation vous voulez faire et avez déjà reniflé avec nous ? Super, puis continuez ici – nous attendons avec impatience votre candidature! D'ailleurs, dans certains cours de formation, il est également possible d'achever la formation professionnelle de base avec un certificat professionnel (EBA), qui dure deux ans.\nPréapprentissage\nAvec nous vous pouvez terminer un apprentissage préliminaire dans différentes professions. Découvrez ensemble quelles sont les options qui conviennent à vous et à nous.\nDes questions sur la formation ou l'application?\n- Richard Winkler\nPersonne à contacter Apprentissage de la construction routière\nCoordonnées\n-->\nTéléphone\n+41 79 798 68 63\nCourriel\nrichard.winkler@ frutiger frutiger .com \"class\"underline souligne-offset-3 décoration-1 hover transition:opacity-50 focus-visible:opacity-50\"> Courriel\n-->\n- Bastien Schlatten\nDirecteur des travaux\nBerusfskünstler Strassenbauer/innen (Savigny)\nCoordonnées\n-->\nTéléphone\n+41 79 453 50 91\nCourriel\nbastien.schlatter@ frutiger frutiger .com \"class\"underline souligne-offset-3 décoration-1 hover transition:opacity-50 focus-visible:opacity-50\"> Courriel\n-->\nQuestions fréquentes\nJe peux rester après l'entraînement ?\nNous sommes toujours très heureux quand nous pouvons continuer à employer des apprenants après la formation. La possibilité existe.\nY a-t-il d'autres apprenants?\nQue ce soit sur le chantier, dans le bureau ou dans l'atelier : Chaque année, le groupe Frutiger forme environ 30 apprenants en 14 apprentissages différents.\nCombien de vacances ai-je ?\nTous les apprenants peuvent bénéficier de six semaines de vacances rémunérées. En outre, il existe plusieurs jours non ouvrables (entre Noël et le Nouvel An, par exemple) ainsi que jusqu'à neuf jours fériés.\nDois-je apporter mon propre casque ?\nNon, au début de la leçon, vous recevrez votre propre équipement de protection personnelle (PSA) de la tête aux pieds le premier jour, afin que vous soyez en sécurité sur la route. Même si vous ne travaillez pas sur le chantier, vous le recevrez au plus tard lorsque vous travaillerez dans le camp d'apprentissage.\nCamps d'apprentissage\nAu cours de votre dernière année de formation avec nous, vous deviendrez membre de notre camp d'apprentissage populaire. Curieux ? Voilà un aperçu.\nVidéo\nFormation continue\n- Maur/in\nMinecraft dans la vie réelle\n- Mécanicien des machines de construction\nEssentiel pour la construction\n- Métaux\nEnseigner sur la flexion et la rupture ?"
+      },
+      "location": "3600 Thun",
+      "canton": "BE",
+      "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/strassenbauerin",
+      "source": "Frutiger AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T09:43:22.920Z",
+      "addressLocality": "Thun",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3600",
+      "streetAddress": "Thun",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/strassenbauerin",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3",
+        "strassenbauerin-strassenbauer-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-13ea61a688",
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-2",
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3",
+          "strassenbauerin-strassenbauer-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-13ea61a688"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "de": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ]
+      },
+      "firstSeenAt": "2026-11-21T21:45:49.037Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-20T09:43:22.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-8ca77cf99dc2",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-897b6cdee1",
+      "slug": "pittore-pittore-frutiger-ag-3600-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-897b6cdee1",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6",
+        "it": "pittore-pittore-frutiger-ag-3600-thun",
+        "en": "painter-painter-frutiger-ag-3600-thun",
         "de": "malerin-maler-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6"
+        "fr": "peintre-peintre-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -311,7 +329,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/malerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.704Z",
+      "crawledAt": "2026-12-04T09:43:22.919Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -340,7 +358,8 @@
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "malerin-maler-3600-thun-frutiger-com-ch"
+        "malerin-maler-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-897b6cdee1"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -349,12 +368,19 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4",
-          "malerin-maler-3600-thun-frutiger-com-ch"
+          "malerin-maler-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-897b6cdee1"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-eoz5pg",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.035Z",
@@ -372,17 +398,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.704Z",
+      "validThrough": "2027-02-20T09:43:22.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-209dd2d4621d",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-043fcd26d6",
+      "slug": "maurerin-maurer-frutiger-ag-3600-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-043fcd26d6",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3",
+        "it": "maurerin-maurer-frutiger-ag-3600-thun",
+        "en": "maurerin-maurer-frutiger-ag-3600-thun",
         "de": "maurerin-maurer-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-dernier-enfant-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover"
+        "fr": "maurerin-maurer-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -406,7 +432,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/maurerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.704Z",
+      "crawledAt": "2026-12-04T09:43:22.919Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -434,7 +460,9 @@
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "maurerin-maurer-3600-thun-frutiger-com-ch"
+        "maurerin-maurer-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-043fcd26d6",
+        "pt-0-dernier-enfant-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -442,7 +470,11 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-4",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5",
-          "maurerin-maurer-3600-thun-frutiger-com-ch"
+          "maurerin-maurer-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-043fcd26d6"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -450,7 +482,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-3",
+          "pt-0-dernier-enfant-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.036Z",
@@ -468,17 +501,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.704Z",
+      "validThrough": "2027-02-20T09:43:22.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-d4c2e30168d4",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6ededa3931",
+      "slug": "logisticista-logistica-frutiger-ag-3600-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6ededa3931",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5",
+        "it": "logisticista-logistica-frutiger-ag-3600-thun",
+        "en": "logistician-logistician-frutiger-ag-3600-thun",
         "de": "logistikerin-logistiker-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5"
+        "fr": "logisticien-logisticien-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -502,7 +535,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/logistikerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.703Z",
+      "crawledAt": "2026-12-04T09:43:22.918Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -530,7 +563,8 @@
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "logistikerin-logistiker-3600-thun-frutiger-com-ch"
+        "logistikerin-logistiker-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6ededa3931"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -538,12 +572,19 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7",
-          "logistikerin-logistiker-3600-thun-frutiger-com-ch"
+          "logistikerin-logistiker-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6ededa3931"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-jrolfk",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.035Z",
@@ -561,17 +602,116 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.703Z",
+      "validThrough": "2027-02-20T09:43:22.918Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "frutiger-com-b059cf3986f5",
+      "slug": "scienza-informatica-sviluppo-della-piattaforma-informatica-frutiger-ag-thun",
+      "slugByLocale": {
+        "it": "scienza-informatica-sviluppo-della-piattaforma-informatica-frutiger-ag-thun",
+        "en": "computer-scientist-computer-science-platform-development-frutiger-ag-3600-thun",
+        "de": "informatikerin-informatiker-plattformentwicklung-3600-thun-frutiger-com-ch",
+        "fr": "computer-scientist-developpement-d-une-plateforme-informatique-frutiger-ag-3600-thun"
+      },
+      "company": "Frutiger AG",
+      "companyKey": "frutiger-com",
+      "companyDomain": "frutiger-gruppe.com",
+      "title": "Informatikerin / Informatiker Plattformentwicklung",
+      "titleByLocale": {
+        "it": "Scienza informatica / Sviluppo della piattaforma informatica",
+        "en": "Computer Scientist / Computer Science Platform Development",
+        "de": "Informatikerin / Informatiker Plattformentwicklung",
+        "fr": "Computer Scientist / Développement d'une plateforme informatique"
+      },
+      "description": "-->\n-->\n- Frutiger Gruppe\n- Karriere\n- Ausbildung\n- Informatikerin / Informatiker Plattformentwicklung\n-->\n-->\nInformatikerin / Informatiker Plattformentwicklung\nStandorte\nThun\nDauer der Lehre\n4 Jahre\nNächster Lehrbeginn\nAugust 2027\nJetzt bewerben\nComputer, Netzwerke und digitale Lösungen sind dein Ding?\nDu begeisterst dich für Technik und digitale Innovationen? Als Informatiker/-in Plattformentwicklung EFZ entwickelst, betreibst und optimierst du moderne ICT-Lösungen. Ob Netzwerke, Server oder Support: Du sorgst dafür, dass Systeme zuverlässig funktionieren und unterstützt Mitarbeitende dabei, digitale Herausforderungen zu meistern.\nDeine Aufgaben\n- Du entwickelst, betreibst und optimierst ICT-Lösungen und digitale Anwendungen.\n- Du analysierst Anforderungen und setzt passende technische Lösungen um.\n- Du richtest Netzwerke, Server und Arbeitsplätze ein und stellst deren Betrieb sicher.\n- Du unterstützt Anwenderinnen und Anwender bei technischen Fragen und Störungen.\n- Du arbeitest in Projekten mit und entwickelst gemeinsam mit verschiedenen Anspruchsgruppen innovative Lösungen.\n- Dein Fundament\n- Du interessierst dich für Computer, Netzwerke und digitale Technologien.\n- Du denkst logisch und löst Probleme gerne selbstständig.\n- Du arbeitest sorgfältig und gerne im Team.\n- Motivation und die Lust, Neues zu lernen und Verantwortung zu übernehmen zeichnen dich aus.\n- Unser Angebot\n- Eine abwechslungsreiche und praxisnahe Ausbildung\n- Einblick in eine professionelle IT-Landschaft mit rund 100 Servern und über 200 Applikationen\n- Ein dynamisches, junges Team\n- Ein moderner und zentraler Arbeitsplatz\n- Nach der Ausbildung\nBist du sehr gefragt in der Berufswelt und dir stehen viele Türen offen. Mit deinem praktischen Know-How erwarten dich viele Weiterbildungsmöglichkeiten in und ausserhalb der Bauwirtschaft!\nInteressierst du dich für die Ausbildung?\nDiese Möglichkeiten hast du bei uns:\nSchnuppereinsatz\nIm Rahmen eines mehrtägigen Schnuppereinsatzes kannst du in unseren Berufs- und Arbeitsalltag eintauchen und herausfinden, ob wir zusammenpassen. Hier geht's zur Bewerbung für die Schnupperlehre .\nLehre\nDu weisst bereits, welche Ausbildung du absolvieren möchtest und hast auch schon bei uns geschnuppert? Super, dann geht’s hier weiter – wir freuen uns auf deine Bewerbung! Übrigens, bei uns ist es in einigen Ausbildungen auch möglich, berufliche Grundbildungen mit Berufsattest (EBA), diese dauert 2 Jahre, zu absolvieren.\nVorlehre\nBei uns kannst du in verschiedenen Berufen eine Vorlehre absolvieren. Lass uns gemeinsam herausfinden, welche Optionen für dich und uns in Frage kommen.\nFragen zur Ausbildung oder zur Bewerbung?\n- Lilian Burgener\nVerantwortliche Young Talents\nKontakt\n-->\nTelefon\n+41 79 351 35 58\nE-Mail\nlilian.burgener@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\nHäufige Fragen\nKann ich nach der Ausbildung bleiben?\nEs freut uns immer sehr, wenn wir Lernende nach der Ausbildung weiterbeschäftigen können. Die Möglichkeit besteht durchaus.\nHat es noch andere Lernende?\nOb auf der Baustelle, im Büro oder in der Werkstatt: Die Frutiger Gruppe bildet jährlich rund 30 Lernende in 14 vielfältigen Lehrberufen aus.\nWie viele Ferien habe ich?\nAlle Lernenden können von sechs Wochen bezahlten Ferien profitieren. Hinzu kommen noch diverse arbeitsfreie Tage (z.B. zwischen Weihnachten und Neujahr) sowie bis zu neun Feiertage.\nMuss ich meinen eigenen Helm mitbringen?\nNein, beim Lehrbeginn erhältst du direkt am ersten Tag deine eigene persönliche Schutzausrüstung (PSA) von Kopf bis Fuss, damit du sicher unterwegs bist. Auch wenn du nicht auf der Baustelle tätig bist, erhältst du diese spätestens bei deinem Einsatz im Lernendenlager.\nLernendenlager\nIn deinem letzten Ausbildungsjahr bei uns wirst du Teil unseres beliebten Lernendenlagers. Neugierig? Hier erhältst du einen Einblick.\nZum Video\nWeitere Ausbildungen\n- Kauffrau / Kaufmann\nOrganisation und Kommunikation\n- Logistiker/in\nDu hast noch mehr auf Lager?\n- Maurer/in\nMinecraft im echten Leben",
+      "descriptionByLocale": {
+        "it": "-->\n-->\n- Gruppo di frutta\n- Carriera\n- Formazione\n- Scienza informatica / Sviluppo della piattaforma informatica\n-->\n-->\nScienza informatica / Sviluppo della piattaforma informatica\nLocalità\n#\nDurata dell'insegnamento\n4 anni\nProssimo inizio di insegnamento\nagosto 2027\nApplicare ora\nComputer, reti e soluzioni digitali sono la vostra cosa?\nSei entusiasta della tecnologia e delle innovazioni digitali? Come informatico / nello sviluppo della piattaforma EFZ, si sviluppa, opera e ottimizza le moderne soluzioni ICT. Che si tratti di reti, server o supporto: ti assicuri che i sistemi funzionino in modo affidabile e supportino i dipendenti nella gestione delle sfide digitali.\nI tuoi compiti\n- Sviluppi, utilizzi e ottimizza soluzioni ICT e applicazioni digitali.\n- Si analizzano i requisiti e si implementano soluzioni tecniche adeguate.\n- Impostare reti, server e workstation e garantire il loro funzionamento.\n- Supporti gli utenti con domande tecniche e interruzioni.\n- Lavori in progetti e sviluppi soluzioni innovative insieme a vari stakeholder.\n- La tua fondazione\n- Sei interessato a computer, reti e tecnologie digitali.\n- Pensi logicamente e come risolvere i problemi indipendentemente.\n- Si lavora con attenzione e godere di lavorare in una squadra.\n- La motivazione e il desiderio di imparare cose nuove e di assumersi la responsabilità ti fanno a pezzi.\n- La nostra offerta\n- Una formazione varia e pratica\n- Insight in un panorama IT professionale con circa 100 server e oltre 200 applicazioni\n- Un team dinamico e giovane\n- Un luogo di lavoro moderno e centrale\n- Dopo l'allenamento\nSei molto richiesto nel mondo professionale e molte porte sono aperte a te. Con il vostro know-how pratico, ci si può aspettare molte ulteriori opportunità di formazione in e fuori del settore edile!\nSei interessato alla formazione?\nHai queste opzioni con noi:\nInserto produttore\nCome parte di un compito di prova di più giorni, è possibile immergersi nella nostra routine quotidiana di lavoro e di lavoro e scoprire se ci adattiamo insieme. Ecco la domanda per l'apprendistato di prova.\nInsegnamento\nSai già che formazione vuoi fare e hai già sniffato con noi? Grande, quindi continuare qui – non vediamo l'ora della vostra applicazione! A proposito, in alcuni corsi di formazione è anche possibile per noi completare la formazione professionale di base con un certificato professionale (EBA), che richiede 2 anni.\nPre-learning\nCon noi è possibile completare un apprendistato preliminare in varie professioni. Scopriamo insieme quali opzioni sono adatte per voi e noi.\nDomande sulla formazione o l'applicazione?\n- Lilian Burgener\nGiovani Talenti responsabili\nInformazioni di contatto\n-->\nTelefono\n+41 79 351 35 58\nE-mail\nlilian.burgener@ frutiger frutiger .com \"class=\"underline underline-offset-3 decorazione-1 transizione hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\nDomande frequenti\nPosso restare dopo l'allenamento?\nSiamo sempre molto felici quando possiamo continuare ad assumere gli studenti dopo l'allenamento. La possibilità esiste.\nHa altri studenti?\nSia sul cantiere, in ufficio o in officina: ogni anno, il Gruppo Frutiger allena circa 30 studenti in 14 diversi apprendisti.\nQuante vacanze ho?\nTutti gli studenti possono beneficiare di sei settimane di vacanza a pagamento. Inoltre, ci sono diversi giorni non lavorativi (ad esempio tra Natale e Capodanno) e fino a nove giorni festivi.\nDevo portare il mio casco?\nNo, all'inizio della lezione riceverete la vostra attrezzatura protettiva personale (PSA) dalla testa alla punta il primo giorno, in modo che siate al sicuro sulla strada. Anche se non si lavora sul cantiere, lo riceverai al più tardi quando si lavora nel campo di apprendimento.\nCampi di apprendimento\nNel vostro ultimo anno di formazione con noi, diventerete parte del nostro campo di apprendimento popolare. Curioso? Eccoti qui.\nVideo\nFormazione continua\n- Kauffrau / Kaufmann\nOrganizzazione e comunicazione\n- Logisticista\nNe hai ancora in negozio?\n- Maurer/in\nMinecraft nella vita reale",
+        "en": "-->\n-->\n- Fruit group\n- Career\n- Training\n- Computer Scientist / Computer Science Platform Development\n-->\n-->\nComputer Scientist / Computer Science Platform Development\nLocations\nThunder\nDuration of teaching\n4 years\nNext teaching start\nAugust 2027\nApply now\nComputers, networks and digital solutions are your thing?\nAre you enthusiastic about technology and digital innovations? As a computer scientist / in platform development EFZ, you develop, operate and optimize modern ICT solutions. Whether networks, servers or support: You ensure that systems work reliably and support employees in mastering digital challenges.\nYour tasks\n- You develop, operate and optimize ICT solutions and digital applications.\n- You analyze requirements and implement suitable technical solutions.\n- You set up networks, servers and workstations and ensure their operation.\n- You support users with technical questions and disruptions.\n- You work in projects and develop innovative solutions together with various stakeholders.\n- Your foundation\n- You are interested in computers, networks and digital technologies.\n- You think logically and like to solve problems independently.\n- You work carefully and enjoy working in a team.\n- Motivation and the desire to learn new things and take on responsibility set you apart.\n- Our offer\n- A varied and practical training\n- Insight into a professional IT landscape with around 100 servers and over 200 applications\n- A dynamic, young team\n- A modern and central workplace\n- After training\nAre you in great demand in the professional world and many doors are open to you. With your practical know-how, you can expect many further training opportunities in and outside the construction industry!\nAre you interested in training?\nYou have these options with us:\nProducer insert\nAs part of a multi-day trial assignment, you can immerse yourself in our daily work and work routine and find out if we fit together. Here's the application for the trial apprenticeship.\nTeaching\nYou already know what training you want to do and have already sniffed with us? Great, then continue here – we look forward to your application! By the way, in some training courses it is also possible for us to complete basic vocational training with a professional certificate (EBA), which takes 2 years.\nPre-learning\nWith us you can complete a preliminary apprenticeship in various professions. Let’s find out together which options are suitable for you and us.\nQuestions about training or application?\n- Lilian Burgener\nResponsible Young Talents\nContact details\n-->\nTelephone\n+41 79 351 35 58\nE-mail\nlilian.burgener@ frutiger frutiger .com \"class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\nFrequent questions\nCan I stay after training?\nWe are always very happy when we can continue to employ learners after training. The possibility does exist.\nDoes it have other learners?\nWhether on the construction site, in the office or in the workshop: Every year, the Frutiger Group trains around 30 learners in 14 different apprenticeships.\nHow many holidays do I have?\nAll learners can benefit from six weeks of paid vacation. In addition, there are various non-working days (e.g. between Christmas and New Year) as well as up to nine holidays.\nDo I have to bring my own helmet?\nNo, at the beginning of the lesson you will receive your own personal protective equipment (PSA) from head to toe on the first day, so that you are safe on the road. Even if you are not working on the construction site, you will receive it at the latest when you work in the learning camp.\nLearning camps\nIn your last year of training with us, you will become part of our popular learning camp. Curious? Here you get an insight.\nVideo\nFurther training\n- Kauffrau / Kaufmann\nOrganisation and communication\n- Logistician\nDo you have more in store?\n- Maurer/in\nMinecraft in real life",
+        "de": "-->\n-->\n- Frutiger Gruppe\n- Karriere\n- Ausbildung\n- Informatikerin / Informatiker Plattformentwicklung\n-->\n-->\nInformatikerin / Informatiker Plattformentwicklung\nStandorte\nThun\nDauer der Lehre\n4 Jahre\nNächster Lehrbeginn\nAugust 2027\nJetzt bewerben\nComputer, Netzwerke und digitale Lösungen sind dein Ding?\nDu begeisterst dich für Technik und digitale Innovationen? Als Informatiker/-in Plattformentwicklung EFZ entwickelst, betreibst und optimierst du moderne ICT-Lösungen. Ob Netzwerke, Server oder Support: Du sorgst dafür, dass Systeme zuverlässig funktionieren und unterstützt Mitarbeitende dabei, digitale Herausforderungen zu meistern.\nDeine Aufgaben\n- Du entwickelst, betreibst und optimierst ICT-Lösungen und digitale Anwendungen.\n- Du analysierst Anforderungen und setzt passende technische Lösungen um.\n- Du richtest Netzwerke, Server und Arbeitsplätze ein und stellst deren Betrieb sicher.\n- Du unterstützt Anwenderinnen und Anwender bei technischen Fragen und Störungen.\n- Du arbeitest in Projekten mit und entwickelst gemeinsam mit verschiedenen Anspruchsgruppen innovative Lösungen.\n- Dein Fundament\n- Du interessierst dich für Computer, Netzwerke und digitale Technologien.\n- Du denkst logisch und löst Probleme gerne selbstständig.\n- Du arbeitest sorgfältig und gerne im Team.\n- Motivation und die Lust, Neues zu lernen und Verantwortung zu übernehmen zeichnen dich aus.\n- Unser Angebot\n- Eine abwechslungsreiche und praxisnahe Ausbildung\n- Einblick in eine professionelle IT-Landschaft mit rund 100 Servern und über 200 Applikationen\n- Ein dynamisches, junges Team\n- Ein moderner und zentraler Arbeitsplatz\n- Nach der Ausbildung\nBist du sehr gefragt in der Berufswelt und dir stehen viele Türen offen. Mit deinem praktischen Know-How erwarten dich viele Weiterbildungsmöglichkeiten in und ausserhalb der Bauwirtschaft!\nInteressierst du dich für die Ausbildung?\nDiese Möglichkeiten hast du bei uns:\nSchnuppereinsatz\nIm Rahmen eines mehrtägigen Schnuppereinsatzes kannst du in unseren Berufs- und Arbeitsalltag eintauchen und herausfinden, ob wir zusammenpassen. Hier geht's zur Bewerbung für die Schnupperlehre .\nLehre\nDu weisst bereits, welche Ausbildung du absolvieren möchtest und hast auch schon bei uns geschnuppert? Super, dann geht’s hier weiter – wir freuen uns auf deine Bewerbung! Übrigens, bei uns ist es in einigen Ausbildungen auch möglich, berufliche Grundbildungen mit Berufsattest (EBA), diese dauert 2 Jahre, zu absolvieren.\nVorlehre\nBei uns kannst du in verschiedenen Berufen eine Vorlehre absolvieren. Lass uns gemeinsam herausfinden, welche Optionen für dich und uns in Frage kommen.\nFragen zur Ausbildung oder zur Bewerbung?\n- Lilian Burgener\nVerantwortliche Young Talents\nKontakt\n-->\nTelefon\n+41 79 351 35 58\nE-Mail\nlilian.burgener@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\nHäufige Fragen\nKann ich nach der Ausbildung bleiben?\nEs freut uns immer sehr, wenn wir Lernende nach der Ausbildung weiterbeschäftigen können. Die Möglichkeit besteht durchaus.\nHat es noch andere Lernende?\nOb auf der Baustelle, im Büro oder in der Werkstatt: Die Frutiger Gruppe bildet jährlich rund 30 Lernende in 14 vielfältigen Lehrberufen aus.\nWie viele Ferien habe ich?\nAlle Lernenden können von sechs Wochen bezahlten Ferien profitieren. Hinzu kommen noch diverse arbeitsfreie Tage (z.B. zwischen Weihnachten und Neujahr) sowie bis zu neun Feiertage.\nMuss ich meinen eigenen Helm mitbringen?\nNein, beim Lehrbeginn erhältst du direkt am ersten Tag deine eigene persönliche Schutzausrüstung (PSA) von Kopf bis Fuss, damit du sicher unterwegs bist. Auch wenn du nicht auf der Baustelle tätig bist, erhältst du diese spätestens bei deinem Einsatz im Lernendenlager.\nLernendenlager\nIn deinem letzten Ausbildungsjahr bei uns wirst du Teil unseres beliebten Lernendenlagers. Neugierig? Hier erhältst du einen Einblick.\nZum Video\nWeitere Ausbildungen\n- Kauffrau / Kaufmann\nOrganisation und Kommunikation\n- Logistiker/in\nDu hast noch mehr auf Lager?\n- Maurer/in\nMinecraft im echten Leben",
+        "fr": "-->\n-->\n- Groupe de fruits\n- Carrière\n- Formation\n- Computer Scientist / Développement d'une plateforme informatique\n-->\n-->\nComputer Scientist / Développement d'une plateforme informatique\nEmplacements\nTonner\nDurée de l'enseignement\n4 ans\nProchain début de l'enseignement\nAoût 2027\nAppliquer maintenant\nLes ordinateurs, les réseaux et les solutions numériques sont votre truc ?\nÊtes-vous enthousiaste à l'égard de la technologie et des innovations numériques? En tant qu'informatologue / en développement de plateforme EFZ, vous développez, exploitez et optimisez des solutions TIC modernes. Qu'il s'agisse de réseaux, de serveurs ou de support : Vous assurez que les systèmes fonctionnent de manière fiable et supportez les employés dans la maîtrise des défis numériques.\nVos tâches\n- Vous développez, exploitez et optimisez les solutions TIC et les applications numériques.\n- Vous analysez les exigences et mettez en œuvre des solutions techniques appropriées.\n- Vous créez des réseaux, des serveurs et des postes de travail et assurez leur fonctionnement.\n- Vous aidez les utilisateurs avec des questions techniques et des perturbations.\n- Vous travaillez dans des projets et développez des solutions innovantes avec différents intervenants.\n- Votre fondation\n- Vous êtes intéressé par les ordinateurs, les réseaux et les technologies numériques.\n- Vous pensez logiquement et aimez résoudre les problèmes indépendamment.\n- Vous travaillez avec soin et aimez travailler en équipe.\n- La motivation et le désir d'apprendre de nouvelles choses et d'assumer la responsabilité vous distinguent.\n- Notre offre\n- Une formation variée et pratique\n- Découvrez un paysage informatique professionnel avec environ 100 serveurs et plus de 200 applications\n- Une équipe jeune et dynamique\n- Un lieu de travail moderne et central\n- Après la formation\nÊtes-vous en grande demande dans le monde professionnel et de nombreuses portes sont ouvertes à vous. Avec votre savoir-faire pratique, vous pouvez vous attendre à de nombreuses possibilités de formation continue dans et en dehors de l'industrie de la construction!\nÊtes-vous intéressé par la formation?\nVous avez ces options avec nous:\nInsert producteur\nDans le cadre d'une mission d'essai de plusieurs jours, vous pouvez vous immerger dans notre travail quotidien et votre routine de travail et savoir si nous nous marions. Voici la demande d'apprentissage.\nEnseignement\nVous savez déjà quelle formation vous voulez faire et avez déjà reniflé avec nous ? Super, puis continuez ici – nous attendons avec impatience votre candidature! D'ailleurs, dans certains cours de formation, il est également possible d'achever la formation professionnelle de base avec un certificat professionnel (EBA), qui dure deux ans.\nPréapprentissage\nAvec nous vous pouvez terminer un apprentissage préliminaire dans différentes professions. Découvrez ensemble quelles sont les options qui conviennent à vous et à nous.\nDes questions sur la formation ou l'application?\n- Lilian Burgener\nJeunes talents responsables\nCoordonnées\n-->\nTéléphone\n+41 79 351 35 58\nCourriel\nlilian.burgener@ frutiger frutiger .com \"class\"underline souligne-offset-3 décoration-1 hover transition:opacity-50 focus-visible:opacity-50\"> Courriel\n-->\nQuestions fréquentes\nJe peux rester après l'entraînement ?\nNous sommes toujours très heureux quand nous pouvons continuer à employer des apprenants après la formation. La possibilité existe.\nY a-t-il d'autres apprenants?\nQue ce soit sur le chantier, dans le bureau ou dans l'atelier : Chaque année, le groupe Frutiger forme environ 30 apprenants en 14 apprentissages différents.\nCombien de vacances ai-je ?\nTous les apprenants peuvent bénéficier de six semaines de vacances rémunérées. En outre, il existe plusieurs jours non ouvrables (entre Noël et le Nouvel An, par exemple) ainsi que jusqu'à neuf jours fériés.\nDois-je apporter mon propre casque ?\nNon, au début de la leçon, vous recevrez votre propre équipement de protection personnelle (PSA) de la tête aux pieds le premier jour, afin que vous soyez en sécurité sur la route. Même si vous ne travaillez pas sur le chantier, vous le recevrez au plus tard lorsque vous travaillerez dans le camp d'apprentissage.\nCamps d'apprentissage\nAu cours de votre dernière année de formation avec nous, vous deviendrez membre de notre camp d'apprentissage populaire. Curieux ? Voilà un aperçu.\nVidéo\nFormation continue\n- Kauffrau / Kaufmann\nOrganisation et communication\n- Logisticien\nVous en avez plus en réserve ?\n- Maur/in\nMinecraft dans la vie réelle"
+      },
+      "location": "3600 Thun",
+      "canton": "BE",
+      "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/informatikerin-plattformentwicklung",
+      "source": "Frutiger AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T09:43:22.917Z",
+      "addressLocality": "Thun",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3600",
+      "streetAddress": "Thun",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/informatikerin-plattformentwicklung",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9",
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-ner18r",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8",
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
+        "informatikerin-informatiker-plattformentwicklung-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-bb0cffde67"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8",
+          "informatikerin-informatiker-plattformentwicklung-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-bb0cffde67"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9"
+        ],
+        "de": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-ner18r",
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9"
+        ]
+      },
+      "firstSeenAt": "2026-11-21T21:45:49.033Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-20T09:43:22.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-e0a44440cad6",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-761fa01d38",
+      "slug": "impiegata-di-commercio-impiegato-di-commercio-frutiger-ag-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-761fa01d38",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7",
+        "it": "impiegata-di-commercio-impiegato-di-commercio-frutiger-ag-thun",
+        "en": "commercial-clerk-frutiger-ag-3600-thun",
         "de": "kauffrau-kaufmann-3600-thun-frutiger-com-ch",
-        "fr": "p-t-0-last-child-p-b-0-transition-colors-pointer-automatic-text-current-group-hover-children-text-slate-200-hover-text"
+        "fr": "employee-de-commerce-employe-de-commerce-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -595,7 +735,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/kauffrau-kaufmann",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.702Z",
+      "crawledAt": "2026-12-04T09:43:22.917Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -623,7 +763,9 @@
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "kauffrau-kaufmann-3600-thun-frutiger-com-ch"
+        "kauffrau-kaufmann-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-761fa01d38",
+        "p-t-0-last-child-p-b-0-transition-colors-pointer-automatic-text-current-group-hover-children-text-slate-200-hover-text"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -631,7 +773,11 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-5",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-6",
-          "kauffrau-kaufmann-3600-thun-frutiger-com-ch"
+          "kauffrau-kaufmann-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-761fa01d38"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
@@ -639,7 +785,8 @@
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
         ],
         "fr": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7"
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-7",
+          "p-t-0-last-child-p-b-0-transition-colors-pointer-automatic-text-current-group-hover-children-text-slate-200-hover-text"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.034Z",
@@ -657,108 +804,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.702Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "frutiger-com-b059cf3986f5",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-bb0cffde67",
-      "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-bb0cffde67",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9",
-        "de": "informatikerin-informatiker-plattformentwicklung-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9"
-      },
-      "company": "Frutiger AG",
-      "companyKey": "frutiger-com",
-      "companyDomain": "frutiger-gruppe.com",
-      "title": "Informatikerin / Informatiker Plattformentwicklung",
-      "titleByLocale": {
-        "it": "Scienza informatica / Sviluppo della piattaforma informatica",
-        "en": "Computer Scientist / Computer Science Platform Development",
-        "de": "Informatikerin / Informatiker Plattformentwicklung",
-        "fr": "Computer Scientist / Développement d'une plateforme informatique"
-      },
-      "description": "-->\n-->\n- Frutiger Gruppe\n- Karriere\n- Ausbildung\n- Informatikerin / Informatiker Plattformentwicklung\n-->\n-->\nInformatikerin / Informatiker Plattformentwicklung\nStandorte\nThun\nDauer der Lehre\n4 Jahre\nNächster Lehrbeginn\nAugust 2027\nJetzt bewerben\nComputer, Netzwerke und digitale Lösungen sind dein Ding?\nDu begeisterst dich für Technik und digitale Innovationen? Als Informatiker/-in Plattformentwicklung EFZ entwickelst, betreibst und optimierst du moderne ICT-Lösungen. Ob Netzwerke, Server oder Support: Du sorgst dafür, dass Systeme zuverlässig funktionieren und unterstützt Mitarbeitende dabei, digitale Herausforderungen zu meistern.\nDeine Aufgaben\n- Du entwickelst, betreibst und optimierst ICT-Lösungen und digitale Anwendungen.\n- Du analysierst Anforderungen und setzt passende technische Lösungen um.\n- Du richtest Netzwerke, Server und Arbeitsplätze ein und stellst deren Betrieb sicher.\n- Du unterstützt Anwenderinnen und Anwender bei technischen Fragen und Störungen.\n- Du arbeitest in Projekten mit und entwickelst gemeinsam mit verschiedenen Anspruchsgruppen innovative Lösungen.\n- Dein Fundament\n- Du interessierst dich für Computer, Netzwerke und digitale Technologien.\n- Du denkst logisch und löst Probleme gerne selbstständig.\n- Du arbeitest sorgfältig und gerne im Team.\n- Motivation und die Lust, Neues zu lernen und Verantwortung zu übernehmen zeichnen dich aus.\n- Unser Angebot\n- Eine abwechslungsreiche und praxisnahe Ausbildung\n- Einblick in eine professionelle IT-Landschaft mit rund 100 Servern und über 200 Applikationen\n- Ein dynamisches, junges Team\n- Ein moderner und zentraler Arbeitsplatz\n- Nach der Ausbildung\nBist du sehr gefragt in der Berufswelt und dir stehen viele Türen offen. Mit deinem praktischen Know-How erwarten dich viele Weiterbildungsmöglichkeiten in und ausserhalb der Bauwirtschaft!\nInteressierst du dich für die Ausbildung?\nDiese Möglichkeiten hast du bei uns:\nSchnuppereinsatz\nIm Rahmen eines mehrtägigen Schnuppereinsatzes kannst du in unseren Berufs- und Arbeitsalltag eintauchen und herausfinden, ob wir zusammenpassen. Hier geht's zur Bewerbung für die Schnupperlehre .\nLehre\nDu weisst bereits, welche Ausbildung du absolvieren möchtest und hast auch schon bei uns geschnuppert? Super, dann geht’s hier weiter – wir freuen uns auf deine Bewerbung! Übrigens, bei uns ist es in einigen Ausbildungen auch möglich, berufliche Grundbildungen mit Berufsattest (EBA), diese dauert 2 Jahre, zu absolvieren.\nVorlehre\nBei uns kannst du in verschiedenen Berufen eine Vorlehre absolvieren. Lass uns gemeinsam herausfinden, welche Optionen für dich und uns in Frage kommen.\nFragen zur Ausbildung oder zur Bewerbung?\n- Lilian Burgener\nVerantwortliche Young Talents\nKontakt\n-->\nTelefon\n+41 79 351 35 58\nE-Mail\nlilian.burgener@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\nHäufige Fragen\nKann ich nach der Ausbildung bleiben?\nEs freut uns immer sehr, wenn wir Lernende nach der Ausbildung weiterbeschäftigen können. Die Möglichkeit besteht durchaus.\nHat es noch andere Lernende?\nOb auf der Baustelle, im Büro oder in der Werkstatt: Die Frutiger Gruppe bildet jährlich rund 30 Lernende in 14 vielfältigen Lehrberufen aus.\nWie viele Ferien habe ich?\nAlle Lernenden können von sechs Wochen bezahlten Ferien profitieren. Hinzu kommen noch diverse arbeitsfreie Tage (z.B. zwischen Weihnachten und Neujahr) sowie bis zu neun Feiertage.\nMuss ich meinen eigenen Helm mitbringen?\nNein, beim Lehrbeginn erhältst du direkt am ersten Tag deine eigene persönliche Schutzausrüstung (PSA) von Kopf bis Fuss, damit du sicher unterwegs bist. Auch wenn du nicht auf der Baustelle tätig bist, erhältst du diese spätestens bei deinem Einsatz im Lernendenlager.\nLernendenlager\nIn deinem letzten Ausbildungsjahr bei uns wirst du Teil unseres beliebten Lernendenlagers. Neugierig? Hier erhältst du einen Einblick.\nZum Video\nWeitere Ausbildungen\n- Kauffrau / Kaufmann\nOrganisation und Kommunikation\n- Logistiker/in\nDu hast noch mehr auf Lager?\n- Maurer/in\nMinecraft im echten Leben",
-      "descriptionByLocale": {
-        "it": "-->\n-->\n- Gruppo di frutta\n- Carriera\n- Formazione\n- Scienza informatica / Sviluppo della piattaforma informatica\n-->\n-->\nScienza informatica / Sviluppo della piattaforma informatica\nLocalità\n#\nDurata dell'insegnamento\n4 anni\nProssimo inizio di insegnamento\nagosto 2027\nApplicare ora\nComputer, reti e soluzioni digitali sono la vostra cosa?\nSei entusiasta della tecnologia e delle innovazioni digitali? Come informatico / nello sviluppo della piattaforma EFZ, si sviluppa, opera e ottimizza le moderne soluzioni ICT. Che si tratti di reti, server o supporto: ti assicuri che i sistemi funzionino in modo affidabile e supportino i dipendenti nella gestione delle sfide digitali.\nI tuoi compiti\n- Sviluppi, utilizzi e ottimizza soluzioni ICT e applicazioni digitali.\n- Si analizzano i requisiti e si implementano soluzioni tecniche adeguate.\n- Impostare reti, server e workstation e garantire il loro funzionamento.\n- Supporti gli utenti con domande tecniche e interruzioni.\n- Lavori in progetti e sviluppi soluzioni innovative insieme a vari stakeholder.\n- La tua fondazione\n- Sei interessato a computer, reti e tecnologie digitali.\n- Pensi logicamente e come risolvere i problemi indipendentemente.\n- Si lavora con attenzione e godere di lavorare in una squadra.\n- La motivazione e il desiderio di imparare cose nuove e di assumersi la responsabilità ti fanno a pezzi.\n- La nostra offerta\n- Una formazione varia e pratica\n- Insight in un panorama IT professionale con circa 100 server e oltre 200 applicazioni\n- Un team dinamico e giovane\n- Un luogo di lavoro moderno e centrale\n- Dopo l'allenamento\nSei molto richiesto nel mondo professionale e molte porte sono aperte a te. Con il vostro know-how pratico, ci si può aspettare molte ulteriori opportunità di formazione in e fuori del settore edile!\nSei interessato alla formazione?\nHai queste opzioni con noi:\nInserto produttore\nCome parte di un compito di prova di più giorni, è possibile immergersi nella nostra routine quotidiana di lavoro e di lavoro e scoprire se ci adattiamo insieme. Ecco la domanda per l'apprendistato di prova.\nInsegnamento\nSai già che formazione vuoi fare e hai già sniffato con noi? Grande, quindi continuare qui – non vediamo l'ora della vostra applicazione! A proposito, in alcuni corsi di formazione è anche possibile per noi completare la formazione professionale di base con un certificato professionale (EBA), che richiede 2 anni.\nPre-learning\nCon noi è possibile completare un apprendistato preliminare in varie professioni. Scopriamo insieme quali opzioni sono adatte per voi e noi.\nDomande sulla formazione o l'applicazione?\n- Lilian Burgener\nGiovani Talenti responsabili\nInformazioni di contatto\n-->\nTelefono\n+41 79 351 35 58\nE-mail\nlilian.burgener@ frutiger frutiger .com \"class=\"underline underline-offset-3 decorazione-1 transizione hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\nDomande frequenti\nPosso restare dopo l'allenamento?\nSiamo sempre molto felici quando possiamo continuare ad assumere gli studenti dopo l'allenamento. La possibilità esiste.\nHa altri studenti?\nSia sul cantiere, in ufficio o in officina: ogni anno, il Gruppo Frutiger allena circa 30 studenti in 14 diversi apprendisti.\nQuante vacanze ho?\nTutti gli studenti possono beneficiare di sei settimane di vacanza a pagamento. Inoltre, ci sono diversi giorni non lavorativi (ad esempio tra Natale e Capodanno) e fino a nove giorni festivi.\nDevo portare il mio casco?\nNo, all'inizio della lezione riceverete la vostra attrezzatura protettiva personale (PSA) dalla testa alla punta il primo giorno, in modo che siate al sicuro sulla strada. Anche se non si lavora sul cantiere, lo riceverai al più tardi quando si lavora nel campo di apprendimento.\nCampi di apprendimento\nNel vostro ultimo anno di formazione con noi, diventerete parte del nostro campo di apprendimento popolare. Curioso? Eccoti qui.\nVideo\nFormazione continua\n- Kauffrau / Kaufmann\nOrganizzazione e comunicazione\n- Logisticista\nNe hai ancora in negozio?\n- Maurer/in\nMinecraft nella vita reale",
-        "en": "-->\n-->\n- Fruit group\n- Career\n- Training\n- Computer Scientist / Computer Science Platform Development\n-->\n-->\nComputer Scientist / Computer Science Platform Development\nLocations\nThunder\nDuration of teaching\n4 years\nNext teaching start\nAugust 2027\nApply now\nComputers, networks and digital solutions are your thing?\nAre you enthusiastic about technology and digital innovations? As a computer scientist / in platform development EFZ, you develop, operate and optimize modern ICT solutions. Whether networks, servers or support: You ensure that systems work reliably and support employees in mastering digital challenges.\nYour tasks\n- You develop, operate and optimize ICT solutions and digital applications.\n- You analyze requirements and implement suitable technical solutions.\n- You set up networks, servers and workstations and ensure their operation.\n- You support users with technical questions and disruptions.\n- You work in projects and develop innovative solutions together with various stakeholders.\n- Your foundation\n- You are interested in computers, networks and digital technologies.\n- You think logically and like to solve problems independently.\n- You work carefully and enjoy working in a team.\n- Motivation and the desire to learn new things and take on responsibility set you apart.\n- Our offer\n- A varied and practical training\n- Insight into a professional IT landscape with around 100 servers and over 200 applications\n- A dynamic, young team\n- A modern and central workplace\n- After training\nAre you in great demand in the professional world and many doors are open to you. With your practical know-how, you can expect many further training opportunities in and outside the construction industry!\nAre you interested in training?\nYou have these options with us:\nProducer insert\nAs part of a multi-day trial assignment, you can immerse yourself in our daily work and work routine and find out if we fit together. Here's the application for the trial apprenticeship.\nTeaching\nYou already know what training you want to do and have already sniffed with us? Great, then continue here – we look forward to your application! By the way, in some training courses it is also possible for us to complete basic vocational training with a professional certificate (EBA), which takes 2 years.\nPre-learning\nWith us you can complete a preliminary apprenticeship in various professions. Let’s find out together which options are suitable for you and us.\nQuestions about training or application?\n- Lilian Burgener\nResponsible Young Talents\nContact details\n-->\nTelephone\n+41 79 351 35 58\nE-mail\nlilian.burgener@ frutiger frutiger .com \"class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-mail\n-->\nFrequent questions\nCan I stay after training?\nWe are always very happy when we can continue to employ learners after training. The possibility does exist.\nDoes it have other learners?\nWhether on the construction site, in the office or in the workshop: Every year, the Frutiger Group trains around 30 learners in 14 different apprenticeships.\nHow many holidays do I have?\nAll learners can benefit from six weeks of paid vacation. In addition, there are various non-working days (e.g. between Christmas and New Year) as well as up to nine holidays.\nDo I have to bring my own helmet?\nNo, at the beginning of the lesson you will receive your own personal protective equipment (PSA) from head to toe on the first day, so that you are safe on the road. Even if you are not working on the construction site, you will receive it at the latest when you work in the learning camp.\nLearning camps\nIn your last year of training with us, you will become part of our popular learning camp. Curious? Here you get an insight.\nVideo\nFurther training\n- Kauffrau / Kaufmann\nOrganisation and communication\n- Logistician\nDo you have more in store?\n- Maurer/in\nMinecraft in real life",
-        "de": "-->\n-->\n- Frutiger Gruppe\n- Karriere\n- Ausbildung\n- Informatikerin / Informatiker Plattformentwicklung\n-->\n-->\nInformatikerin / Informatiker Plattformentwicklung\nStandorte\nThun\nDauer der Lehre\n4 Jahre\nNächster Lehrbeginn\nAugust 2027\nJetzt bewerben\nComputer, Netzwerke und digitale Lösungen sind dein Ding?\nDu begeisterst dich für Technik und digitale Innovationen? Als Informatiker/-in Plattformentwicklung EFZ entwickelst, betreibst und optimierst du moderne ICT-Lösungen. Ob Netzwerke, Server oder Support: Du sorgst dafür, dass Systeme zuverlässig funktionieren und unterstützt Mitarbeitende dabei, digitale Herausforderungen zu meistern.\nDeine Aufgaben\n- Du entwickelst, betreibst und optimierst ICT-Lösungen und digitale Anwendungen.\n- Du analysierst Anforderungen und setzt passende technische Lösungen um.\n- Du richtest Netzwerke, Server und Arbeitsplätze ein und stellst deren Betrieb sicher.\n- Du unterstützt Anwenderinnen und Anwender bei technischen Fragen und Störungen.\n- Du arbeitest in Projekten mit und entwickelst gemeinsam mit verschiedenen Anspruchsgruppen innovative Lösungen.\n- Dein Fundament\n- Du interessierst dich für Computer, Netzwerke und digitale Technologien.\n- Du denkst logisch und löst Probleme gerne selbstständig.\n- Du arbeitest sorgfältig und gerne im Team.\n- Motivation und die Lust, Neues zu lernen und Verantwortung zu übernehmen zeichnen dich aus.\n- Unser Angebot\n- Eine abwechslungsreiche und praxisnahe Ausbildung\n- Einblick in eine professionelle IT-Landschaft mit rund 100 Servern und über 200 Applikationen\n- Ein dynamisches, junges Team\n- Ein moderner und zentraler Arbeitsplatz\n- Nach der Ausbildung\nBist du sehr gefragt in der Berufswelt und dir stehen viele Türen offen. Mit deinem praktischen Know-How erwarten dich viele Weiterbildungsmöglichkeiten in und ausserhalb der Bauwirtschaft!\nInteressierst du dich für die Ausbildung?\nDiese Möglichkeiten hast du bei uns:\nSchnuppereinsatz\nIm Rahmen eines mehrtägigen Schnuppereinsatzes kannst du in unseren Berufs- und Arbeitsalltag eintauchen und herausfinden, ob wir zusammenpassen. Hier geht's zur Bewerbung für die Schnupperlehre .\nLehre\nDu weisst bereits, welche Ausbildung du absolvieren möchtest und hast auch schon bei uns geschnuppert? Super, dann geht’s hier weiter – wir freuen uns auf deine Bewerbung! Übrigens, bei uns ist es in einigen Ausbildungen auch möglich, berufliche Grundbildungen mit Berufsattest (EBA), diese dauert 2 Jahre, zu absolvieren.\nVorlehre\nBei uns kannst du in verschiedenen Berufen eine Vorlehre absolvieren. Lass uns gemeinsam herausfinden, welche Optionen für dich und uns in Frage kommen.\nFragen zur Ausbildung oder zur Bewerbung?\n- Lilian Burgener\nVerantwortliche Young Talents\nKontakt\n-->\nTelefon\n+41 79 351 35 58\nE-Mail\nlilian.burgener@ frutiger frutiger .com \" class=\"underline underline-offset-3 decoration-1 transition hover:opacity-50 focus-visible:opacity-50\"> E-Mail\n-->\nHäufige Fragen\nKann ich nach der Ausbildung bleiben?\nEs freut uns immer sehr, wenn wir Lernende nach der Ausbildung weiterbeschäftigen können. Die Möglichkeit besteht durchaus.\nHat es noch andere Lernende?\nOb auf der Baustelle, im Büro oder in der Werkstatt: Die Frutiger Gruppe bildet jährlich rund 30 Lernende in 14 vielfältigen Lehrberufen aus.\nWie viele Ferien habe ich?\nAlle Lernenden können von sechs Wochen bezahlten Ferien profitieren. Hinzu kommen noch diverse arbeitsfreie Tage (z.B. zwischen Weihnachten und Neujahr) sowie bis zu neun Feiertage.\nMuss ich meinen eigenen Helm mitbringen?\nNein, beim Lehrbeginn erhältst du direkt am ersten Tag deine eigene persönliche Schutzausrüstung (PSA) von Kopf bis Fuss, damit du sicher unterwegs bist. Auch wenn du nicht auf der Baustelle tätig bist, erhältst du diese spätestens bei deinem Einsatz im Lernendenlager.\nLernendenlager\nIn deinem letzten Ausbildungsjahr bei uns wirst du Teil unseres beliebten Lernendenlagers. Neugierig? Hier erhältst du einen Einblick.\nZum Video\nWeitere Ausbildungen\n- Kauffrau / Kaufmann\nOrganisation und Kommunikation\n- Logistiker/in\nDu hast noch mehr auf Lager?\n- Maurer/in\nMinecraft im echten Leben",
-        "fr": "-->\n-->\n- Groupe de fruits\n- Carrière\n- Formation\n- Computer Scientist / Développement d'une plateforme informatique\n-->\n-->\nComputer Scientist / Développement d'une plateforme informatique\nEmplacements\nTonner\nDurée de l'enseignement\n4 ans\nProchain début de l'enseignement\nAoût 2027\nAppliquer maintenant\nLes ordinateurs, les réseaux et les solutions numériques sont votre truc ?\nÊtes-vous enthousiaste à l'égard de la technologie et des innovations numériques? En tant qu'informatologue / en développement de plateforme EFZ, vous développez, exploitez et optimisez des solutions TIC modernes. Qu'il s'agisse de réseaux, de serveurs ou de support : Vous assurez que les systèmes fonctionnent de manière fiable et supportez les employés dans la maîtrise des défis numériques.\nVos tâches\n- Vous développez, exploitez et optimisez les solutions TIC et les applications numériques.\n- Vous analysez les exigences et mettez en œuvre des solutions techniques appropriées.\n- Vous créez des réseaux, des serveurs et des postes de travail et assurez leur fonctionnement.\n- Vous aidez les utilisateurs avec des questions techniques et des perturbations.\n- Vous travaillez dans des projets et développez des solutions innovantes avec différents intervenants.\n- Votre fondation\n- Vous êtes intéressé par les ordinateurs, les réseaux et les technologies numériques.\n- Vous pensez logiquement et aimez résoudre les problèmes indépendamment.\n- Vous travaillez avec soin et aimez travailler en équipe.\n- La motivation et le désir d'apprendre de nouvelles choses et d'assumer la responsabilité vous distinguent.\n- Notre offre\n- Une formation variée et pratique\n- Découvrez un paysage informatique professionnel avec environ 100 serveurs et plus de 200 applications\n- Une équipe jeune et dynamique\n- Un lieu de travail moderne et central\n- Après la formation\nÊtes-vous en grande demande dans le monde professionnel et de nombreuses portes sont ouvertes à vous. Avec votre savoir-faire pratique, vous pouvez vous attendre à de nombreuses possibilités de formation continue dans et en dehors de l'industrie de la construction!\nÊtes-vous intéressé par la formation?\nVous avez ces options avec nous:\nInsert producteur\nDans le cadre d'une mission d'essai de plusieurs jours, vous pouvez vous immerger dans notre travail quotidien et votre routine de travail et savoir si nous nous marions. Voici la demande d'apprentissage.\nEnseignement\nVous savez déjà quelle formation vous voulez faire et avez déjà reniflé avec nous ? Super, puis continuez ici – nous attendons avec impatience votre candidature! D'ailleurs, dans certains cours de formation, il est également possible d'achever la formation professionnelle de base avec un certificat professionnel (EBA), qui dure deux ans.\nPréapprentissage\nAvec nous vous pouvez terminer un apprentissage préliminaire dans différentes professions. Découvrez ensemble quelles sont les options qui conviennent à vous et à nous.\nDes questions sur la formation ou l'application?\n- Lilian Burgener\nJeunes talents responsables\nCoordonnées\n-->\nTéléphone\n+41 79 351 35 58\nCourriel\nlilian.burgener@ frutiger frutiger .com \"class\"underline souligne-offset-3 décoration-1 hover transition:opacity-50 focus-visible:opacity-50\"> Courriel\n-->\nQuestions fréquentes\nJe peux rester après l'entraînement ?\nNous sommes toujours très heureux quand nous pouvons continuer à employer des apprenants après la formation. La possibilité existe.\nY a-t-il d'autres apprenants?\nQue ce soit sur le chantier, dans le bureau ou dans l'atelier : Chaque année, le groupe Frutiger forme environ 30 apprenants en 14 apprentissages différents.\nCombien de vacances ai-je ?\nTous les apprenants peuvent bénéficier de six semaines de vacances rémunérées. En outre, il existe plusieurs jours non ouvrables (entre Noël et le Nouvel An, par exemple) ainsi que jusqu'à neuf jours fériés.\nDois-je apporter mon propre casque ?\nNon, au début de la leçon, vous recevrez votre propre équipement de protection personnelle (PSA) de la tête aux pieds le premier jour, afin que vous soyez en sécurité sur la route. Même si vous ne travaillez pas sur le chantier, vous le recevrez au plus tard lorsque vous travaillerez dans le camp d'apprentissage.\nCamps d'apprentissage\nAu cours de votre dernière année de formation avec nous, vous deviendrez membre de notre camp d'apprentissage populaire. Curieux ? Voilà un aperçu.\nVidéo\nFormation continue\n- Kauffrau / Kaufmann\nOrganisation et communication\n- Logisticien\nVous en avez plus en réserve ?\n- Maur/in\nMinecraft dans la vie réelle"
-      },
-      "location": "3600 Thun",
-      "canton": "BE",
-      "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/informatikerin-plattformentwicklung",
-      "source": "Frutiger AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.701Z",
-      "addressLocality": "Thun",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3600",
-      "streetAddress": "Thun",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/informatikerin-plattformentwicklung",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
-        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9",
-        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-ner18r",
-        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
-        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8",
-        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "informatikerin-informatiker-plattformentwicklung-3600-thun-frutiger-com-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9",
-          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8",
-          "informatikerin-informatiker-plattformentwicklung-3600-thun-frutiger-com-ch"
-        ],
-        "de": [
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-ner18r",
-          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
-        ]
-      },
-      "firstSeenAt": "2026-11-21T21:45:49.033Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.701Z",
+      "validThrough": "2027-02-20T09:43:22.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-c05ecfb951f3",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d60112d89",
+      "slug": "agricoltore-di-base-agricoltore-di-base-frutiger-ag-3600-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d60112d89",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10",
+        "it": "agricoltore-di-base-agricoltore-di-base-frutiger-ag-3600-thun",
+        "en": "basic-farmer-basic-farmer-frutiger-ag-3600-thun",
         "de": "grundbauerin-grundbauer-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10"
+        "fr": "agriculteur-de-base-agriculteur-de-base-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -782,7 +838,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/grundbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.700Z",
+      "crawledAt": "2026-12-04T09:43:22.916Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -810,7 +866,8 @@
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "grundbauerin-grundbauer-3600-thun-frutiger-com-ch"
+        "grundbauerin-grundbauer-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d60112d89"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -818,12 +875,19 @@
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-9",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11",
-          "grundbauerin-grundbauer-3600-thun-frutiger-com-ch"
+          "grundbauerin-grundbauer-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d60112d89"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-j8iaz2",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.031Z",
@@ -841,17 +905,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.700Z",
+      "validThrough": "2027-02-20T09:43:22.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-84e7aba18d3c",
-      "slug": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8",
+      "slug": "costruttrice-costruttore-di-pavimenti-industriali-e-sottofondi-frutiger-ag-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8",
+        "it": "costruttrice-costruttore-di-pavimenti-industriali-e-sottofondi-frutiger-ag-thun",
+        "en": "industrial-and-screed-flooring-installer-frutiger-ag-thun",
         "de": "industrie-und-unterlagsbodenbauer-in-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8"
+        "fr": "constructrice-constructeur-de-sols-industriels-et-de-chapes-frutiger-ag-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -875,7 +939,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/industrie-unterlagsbodenbauerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.700Z",
+      "crawledAt": "2026-12-04T09:43:22.916Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -900,17 +964,25 @@
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-egyudx",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8-2",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "industrie-und-unterlagsbodenbauer-in-3600-thun-frutiger-com-ch"
+        "industrie-und-unterlagsbodenbauer-in-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8"
       ],
       "previousSlugsByLocale": {
         "it": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8-2",
-          "industrie-und-unterlagsbodenbauer-in-3600-thun-frutiger-com-ch"
+          "industrie-und-unterlagsbodenbauer-in-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-egyudx",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-8"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.033Z",
@@ -928,17 +1000,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.700Z",
+      "validThrough": "2027-02-20T09:43:22.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-1af5eed1bba9",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6110b0b7ef",
+      "slug": "gessatrice-gessatore-frutiger-ag-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6110b0b7ef",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11",
+        "it": "gessatrice-gessatore-frutiger-ag-thun",
+        "en": "plasterer-frutiger-ag-3600-thun",
         "de": "gipserin-gipser-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11"
+        "fr": "platriere-platrier-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -962,7 +1034,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/gipserin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.698Z",
+      "crawledAt": "2026-12-04T09:43:22.915Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -989,19 +1061,27 @@
         "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "gipserin-gipser-3600-thun-frutiger-com-ch"
+        "gipserin-gipser-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6110b0b7ef"
       ],
       "previousSlugsByLocale": {
         "it": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11",
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-10",
-          "gipserin-gipser-3600-thun-frutiger-com-ch"
+          "gipserin-gipser-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-6110b0b7ef"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-o3bhtv",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.030Z",
@@ -1019,17 +1099,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.698Z",
+      "validThrough": "2027-02-20T09:43:22.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-38a3ba48fcde",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-d0f4e36e2f",
+      "slug": "separatore-di-lavoro-separatore-di-lavoro-frutiger-ag-3600-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-d0f4e36e2f",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12",
+        "it": "separatore-di-lavoro-separatore-di-lavoro-frutiger-ag-3600-thun",
+        "en": "works-separator-works-separator-frutiger-ag-3600-thun",
         "de": "bauwerktrennerin-bauwerktrenner-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12"
+        "fr": "separateur-de-travaux-separateur-de-travaux-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -1053,7 +1133,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/bauwerktrennerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.697Z",
+      "crawledAt": "2026-12-04T09:43:22.914Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1080,19 +1160,27 @@
         "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "bauwerktrennerin-bauwerktrenner-3600-thun-frutiger-com-ch"
+        "bauwerktrennerin-bauwerktrenner-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-d0f4e36e2f"
       ],
       "previousSlugsByLocale": {
         "it": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12",
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-11",
-          "bauwerktrennerin-bauwerktrenner-3600-thun-frutiger-com-ch"
+          "bauwerktrennerin-bauwerktrenner-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-d0f4e36e2f"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-jqqxtq",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.029Z",
@@ -1110,17 +1198,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.697Z",
+      "validThrough": "2027-02-20T09:43:22.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-05b9b840788d",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d4a00afef",
+      "slug": "meccanico-per-macchine-da-costruzione-meccanico-per-macchine-da-costruzione-frutiger-ag-3600-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d4a00afef",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13",
+        "it": "meccanico-per-macchine-da-costruzione-meccanico-per-macchine-da-costruzione-frutiger-ag-3600-thun",
+        "en": "construction-machinery-mechanic-construction-machinery-mechanic-frutiger-ag-3600-thun",
         "de": "baumaschinenmechanikerin-baumaschinenmechaniker-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13"
+        "fr": "mecanicien-des-machines-de-construction-mecanicien-des-machines-de-construction-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -1144,7 +1232,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/baumaschinenmechanikerin",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.695Z",
+      "crawledAt": "2026-12-04T09:43:22.912Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1171,19 +1259,27 @@
         "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "baumaschinenmechanikerin-baumaschinenmechaniker-3600-thun-frutiger-com-ch"
+        "baumaschinenmechanikerin-baumaschinenmechaniker-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d4a00afef"
       ],
       "previousSlugsByLocale": {
         "it": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13",
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-12",
-          "baumaschinenmechanikerin-baumaschinenmechaniker-3600-thun-frutiger-com-ch"
+          "baumaschinenmechanikerin-baumaschinenmechaniker-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-5d4a00afef"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-j51fq8",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.028Z",
@@ -1201,17 +1297,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.695Z",
+      "validThrough": "2027-02-20T09:43:22.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "frutiger-com-5e19b1ba8a27",
-      "slug": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-80d7022786",
+      "slug": "dispositivo-di-tenuta-sigillante-frutiger-ag-thun",
       "slugByLocale": {
-        "it": "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-80d7022786",
-        "en": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-14",
+        "it": "dispositivo-di-tenuta-sigillante-frutiger-ag-thun",
+        "en": "sealing-device-sealer-frutiger-ag-3600-thun",
         "de": "abdichterin-abdichter-3600-thun-frutiger-com-ch",
-        "fr": "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-14"
+        "fr": "dispositif-d-etancheite-scelleur-frutiger-ag-3600-thun"
       },
       "company": "Frutiger AG",
       "companyKey": "frutiger-com",
@@ -1235,7 +1331,7 @@
       "url": "https://www.frutiger-gruppe.com/de/karriere/ausbildung/abdichterin-abdichter",
       "source": "Frutiger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:46:13.692Z",
+      "crawledAt": "2026-12-04T09:43:22.910Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1262,19 +1358,27 @@
         "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13",
         "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text",
-        "abdichterin-abdichter-3600-thun-frutiger-com-ch"
+        "abdichterin-abdichter-3600-thun-frutiger-com-ch",
+        "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-80d7022786"
       ],
       "previousSlugsByLocale": {
         "it": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-14",
           "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-13",
-          "abdichterin-abdichter-3600-thun-frutiger-com-ch"
+          "abdichterin-abdichter-3600-thun-frutiger-com-ch",
+          "pt-0-last-child-pb-0-transizione-colori-puntatore-events-auto-text-current-group-hover-children-text-slate-200-hover-text-current-80d7022786"
+        ],
+        "en": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-14"
         ],
         "de": [
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-pa7hxa",
           "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-children-text-slate-200-hover-text"
+        ],
+        "fr": [
+          "pt-0-last-child-pb-0-transition-colors-pointer-events-auto-text-current-group-hover-14"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:49.024Z",
@@ -1292,7 +1396,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T09:46:13.692Z",
+      "validThrough": "2027-02-20T09:43:22.910Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -911,7 +911,9 @@ function hasResendVerificationControl(snapshot = {}) {
 
 function successFactorsModuleIdentity(url) {
   if (!url || !isSuccessFactorsPortalUrl(url) || url.username || url.password || url.hash
-    || url.pathname.replace(/\/+$/, '') !== '/career') return null;
+    // `/careers` is the module path some tenants publish in their own «Apply» links
+
+    || !['/career', '/careers'].includes(url.pathname.replace(/\/+$/, ''))) return null;
   const valuesFor = (key) => [...url.searchParams.entries()]
     .filter(([name]) => name.toLowerCase() === key)
     .map(([, value]) => value);
@@ -1538,6 +1540,25 @@ function isStadtZurichPostingRoute({ pageUrl, postingUrl } = {}) {
 export function isPostingRouteBound({ pageUrl, postingUrl, postingRouteProof } = {}) {
   return isStadtZurichPostingRoute({ pageUrl, postingUrl })
     || isVerifiedPostingEntry({ applyUrl: pageUrl, postingUrl, postingRouteProof });
+}
+
+/** A same-site Jobs2Web redirect can expose the module's requisition in the canonical posting path. */
+export function successFactorsRedirectedPostingTarget({ entryUrl, landedUrl, applyUrl, postingRouteProof } = {}) {
+  if (!isSuccessFactorsPostingEntry({ applyUrl, postingUrl: entryUrl, postingRouteProof })) return '';
+  try {
+    const entry = new URL(entryUrl);
+    const landed = new URL(landedUrl);
+    const apply = new URL(applyUrl);
+    const module = successFactorsModuleIdentity(apply);
+    if (!module || landed.origin !== entry.origin || landed.username || landed.password || landed.hash) return '';
+    const detail = /^(\/(?:[a-z0-9%._-]+\/)?job\/[^/]+\/)([0-9]+)(?:-[a-z]{2}_[a-z]{2})?\/?$/i;
+    const source = detail.exec(entry.pathname);
+    const target = detail.exec(landed.pathname);
+    return source && target && source[1] === target[1] && source[2] !== target[2]
+      && target[2] === module.requisition ? apply.href : '';
+  } catch {
+    return '';
+  }
 }
 
 export function portalEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {}) {
@@ -3584,7 +3605,7 @@ export async function clickPortalLink(page, link, { context = null } = {}) {
       resolve(opened);
     });
   }) : null;
-  if (opened) return opened;
+  if (opened) return adoptOpenedPage(page, opened, { href, baseUrl: before });
   if (page.url() !== before) return null;
   if (clickError) {
     if (!href || /^(?:#|javascript:|mailto:|tel:)/i.test(String(href).trim())) throw clickError;
@@ -3611,6 +3632,32 @@ export async function clickPortalLink(page, link, { context = null } = {}) {
   const target = opensAnotherWindow(linkTarget) ? linkNavigationTarget(href, before) : '';
   if (target && target !== before) await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   return null;
+}
+
+/**
+ * A window the click opened is adopted only once it has left about:blank: Chromium announces it before its first
+ * navigation, and settle() waits the full POPUP_WAIT_TIMEOUT_MS for that. One that is still blank after that wait
+ * never answered (the portal_needs_candidate on an empty /blank page): it is closed and the link's own http(s)
+ * address (a relative href resolved against the origin URL captured before the click, since the click may move the
+ * origin) is opened once in the page the click came from, where it loads or fails as a navigation
+ * (net::ERR_*, timeout: navigation_unavailable in submit.mjs, retried by the transport ladder). Without such an
+ * address the run stops the same way. Nothing is ever sent from a blank page.
+ */
+async function adoptOpenedPage(origin, opened, { href = '', baseUrl = '' } = {}) {
+  if (!opened || opened === origin) return opened || origin;
+  if (await waitForNonBlankPage(opened)) return opened;
+  await opened.close?.().catch?.(() => {});
+  const target = linkNavigationTarget(href, baseUrl || origin.url());
+  if (!target) throw blankPopupNeverNavigated();
+  await origin.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+  if (origin.url() === 'about:blank') throw blankPopupNeverNavigated();
+  return origin;
+}
+
+function blankPopupNeverNavigated() {
+  const error = new Error('popup_never_navigated: the window the application entry opened stayed about:blank');
+  error.code = 'popup_never_navigated';
+  return error;
 }
 
 /** A link target that opens another browsing context: `_blank` or a named window, not this page or its parents. */
@@ -4969,8 +5016,9 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
         page = (await clickPortalLink(page, locatorFor(page, manual || apply), { context })) || page;
       } else {
         const popup = context.waitForEvent('page', { timeout: POPUP_GRACE_MS }).catch(() => null);
+        const urlBeforeClick = page.url();
         await clickButton(page, manual || apply);
-        page = (await popup) || page;
+        page = await adoptOpenedPage(page, await popup, { href: (manual || apply)?.href, baseUrl: urlBeforeClick });
       }
     } else {
       followedApplicationEntryThisHop = true;
@@ -5550,6 +5598,22 @@ const PLACEMENT_PROSE_NOUNS = new Set(['fragen', 'ruckfragen', 'rueckfragen', 'i
 const ORGANISATION_NOUNS = new Set(['employer', 'employers', 'arbeitgeber', 'unternehmen', 'firma', 'company', 'datore', 'azienda', 'societe', 'entreprise', 'employeur']);
 // A line of business next to the employer's name is the same group's entity, not another employer: «Deloitte»,
 // «Deloitte AG» and «Deloitte Consulting AG» name one employer. International/Europe stay names (review of #12292).
+// A word of corporate grouping next to the order's distinctive name says the same group, for any employer: «du groupe
+// Migros» (the portal's own header «Le portail de l'emploi du groupe Migros»), «X-Gruppe», «X Holding». It is another
+// employer only when what stands on its far side is another name («Migros Group Beta», «Migros Gruppe Muster»), or
+// when it forms its own legal entity elsewhere (the title rules: «Muster Group AG»).
+const CORPORATE_GROUP_WORDS = new Set(['groupe', 'gruppe', 'gruppo', 'group', 'konzern', 'holding', 'unternehmensgruppe', 'groupement', 'firmengruppe', 'gruppen']);
+// The months of a date next to the employer's name (read only beside a number, never as a general neutral word) («Société coopérative Migros Genève20 novembre 2026»).
+const DATE_MONTH_WORDS = new Set([
+  // French
+  'janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre',
+  // German (March also as «März» / «Maerz»)
+  'januar', 'februar', 'marz', 'maerz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember',
+  // Italian
+  'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre',
+  // English
+  'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december',
+]);
 const CORPORATE_DESCRIPTOR_WORDS = new Set(['consulting', 'advisory', 'services']);
 // Calls to action and sentence openers that stand next to the employer's name in its own marketing copy
 // («Why join Deloitte?», «Join Deloitte today», «Life at Deloitte»): grammar, not another name.
@@ -5592,7 +5656,8 @@ function foreignEmployerEvidenceInSegment(segment, { neutral, job, agency, known
   const nameWord = (index) => {
     const word = norm[index];
     if (!word || word.includes(' ')) return Boolean(word) && capitalised(index);
-    return capitalised(index) && !neutral.has(word) && !filler(word) && !LEGAL_FORM_TOKENS.has(raw[index]) && !EMPLOYER_KIND_WORDS.has(word);
+    // A word of grouping is never itself the name next to another group word («Acme Group Holding»).
+    return capitalised(index) && !neutral.has(word) && !filler(word) && !LEGAL_FORM_TOKENS.has(raw[index]) && !EMPLOYER_KIND_WORDS.has(word) && !CORPORATE_GROUP_WORDS.has(word);
   };
   const companyWords = jobCompanyWords(job);
   // An entity is the order's own agency only when it carries the order's distinctive name («STA») and the rest of
@@ -5646,7 +5711,7 @@ function foreignEmployerEvidenceInSegment(segment, { neutral, job, agency, known
       if (hit) return hit;
     }
     // 5. A kind of employer with a capitalised name next to it («Hotel Splendide», «Muster Bank»).
-    if (EMPLOYER_KIND_WORDS.has(norm[index]) && capitalised(index)) {
+    if ((EMPLOYER_KIND_WORDS.has(norm[index]) || CORPORATE_GROUP_WORDS.has(norm[index])) && capitalised(index)) {
       for (const neighbour of [index + 1, index - 1]) {
         if (neighbour >= 0 && neighbour < raw.length && nameWord(neighbour)) {
           const hit = found('kind_with_name', [Math.min(index, neighbour), Math.max(index, neighbour)]);
@@ -5914,6 +5979,18 @@ export function namesAnotherEmployer(formText, job = {}, { allowPostingLocation 
         // A lower-case word of a sentence in normal case next to the employer's name is prose, not a name
         // («Why join Deloitte?»): only a capitalised word, a marker («other») or a kind of employer («hotel») names someone.
         if (proseWord(at) && !OTHER_EMPLOYER_MARKER_WORDS.has(words[at]) && !EMPLOYER_KIND_WORDS.has(words[at])) continue;
+        // «Teil der Migros-Gruppe», «Mitglied du groupe Migros»: a noun joined to the name by a preposition, with the group
+        // word right after the name, describes the group's member and names nobody.
+        if (step === -1 && separated && CORPORATE_GROUP_WORDS.has(words[index + 1])) continue;
+        // A month next to a number is a date («Genève20 novembre 2026»); a month on its own is a name («April GmbH»).
+        if (DATE_MONTH_WORDS.has(words[at]) && (/^\d+$/.test(words[at - 1] || '') || /^\d+$/.test(words[at + 1] || ''))) continue;
+        if (CORPORATE_GROUP_WORDS.has(words[at])) {
+          // The word on the far side of the group word: a function word, a legal form, the end of the phrase or a
+          // lower-case word of a sentence leave it the same group; a capitalised name there is someone else.
+          const farAt = at + step;
+          const far = words[farAt];
+          if (far === undefined || neutral.has(far) || filler(far) || NOT_A_NAME.has(far) || CORPORATE_GROUP_WORDS.has(far) || proseWord(farAt)) continue;
+        }
         if (!neutral.has(words[at]) && !labels?.has(words[at])
           && !(EMPLOYER_KIND_CLASS.has(words[at]) && ourKinds.has(EMPLOYER_KIND_CLASS.get(words[at])))
           && !isSelectOneLabelToken(words, at)
@@ -10441,6 +10518,8 @@ export async function openVerifiedSignInNavigation(page, snapshot) {
     currentSnapshot = cookieResult?.snapshot || await extractFields(page, NAVIGATION).catch(() => null);
     if (!currentSnapshot || currentSnapshot.dialogs?.length) return false;
   }
+  // Coop's registration screen calls this link «Melde dich hier an.».
+  // Use the navigation classifier here, then verify the live link and its destination.
   const candidates = [...(currentSnapshot?.links || []), ...(currentSnapshot?.buttons || [])]
     .filter((control) => !control.dialog && isExplicitSignInNavigationLabel(
       control.text, control.label, control.title, control.ariaLabel,
@@ -10791,6 +10870,26 @@ async function awaitPasswordResetRequestSurface(page, before) {
   return { snapshot, surface: null };
 }
 
+/**
+ * The page a reset link opens can sit behind the portal's cookie manager and draw its form late, exactly like the
+ * request page. Resolve the consent once (same origin) and observe, bounded, until the two password fields show;
+ * a page that says the link is expired or used ends the wait at once. Reads only: nothing is typed or sent here.
+ */
+async function awaitPasswordResetLinkSurface(page, view) {
+  const refused = (snapshot) => PASSWORD_RESET_REFUSED_RE.test([snapshot?.text, ...(snapshot?.errors || [])].filter(Boolean).join(' '));
+  const observations = Math.ceil(AUTH_VIEW_TIMEOUT_MS / AUTH_OUTCOME_POLL_MS) + 1;
+  let current = view;
+  if (resetPasswordFields(current)) return current;
+  // The consent layer's own text is not the portal's verdict on the link: judge only what is read after it.
+  await resolveCookieConsent(page, current).catch(() => null);
+  for (let observation = 0; observation < observations; observation += 1) {
+    current = await extractFields(page, NAVIGATION).catch(() => null) || current;
+    if (resetPasswordFields(current) || refused(current)) return current;
+    if (observation + 1 < observations) await page.waitForTimeout(AUTH_OUTCOME_POLL_MS);
+  }
+  return current;
+}
+
 function passwordResetRequestFailure(snapshot) {
   const refused = PASSWORD_RESET_REFUSED_RE.test([snapshot?.text, ...(snapshot?.errors || [])].filter(Boolean).join(' '));
   return refused ? 'account_recovery_rejected' : 'account_recovery_timeout';
@@ -10877,6 +10976,7 @@ export async function recoverAccountPassword({ page, snapshot, ctx, host, accoun
       await page.goto(resetUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
       await settle(page);
       resetView = await extractFields(page, NAVIGATION);
+      if (!temporaryPassword) resetView = await awaitPasswordResetLinkSurface(page, resetView);
     }
     const pageUrl = new URL(page.url());
     const resetFields = resetView ? resetPasswordFields(resetView) : null;
@@ -13164,7 +13264,10 @@ const RATE_LIMITED_PAGE_STOPS = new Set([
 // a navigation is its own «this job can no longer be applied for», which reads as another posting, as no
 // application stage, or (with no form control left) as a page for the candidate. The closure is the cause
 // (the flow notifies and refunds it), not a page to teach.
-const CLOSURE_RECHECK_STOPS = new Set(['posting_mismatch', 'application_stage_unknown', 'portal_needs_candidate']);
+const CLOSURE_RECHECK_STOPS = new Set(['posting_mismatch', 'application_stage_unknown', 'portal_needs_candidate', 'posting_unbound']);
+// Stops on a page that names no posting (a portal's home or hub): only the order's own address can say whether the
+// posting still exists.
+const POSTING_NOT_NAMED_STOPS = new Set(['posting_unbound', 'posting_mismatch']);
 const PORTAL_AUTH_FIELD_RE = /(?:login|sign[\s-]?in|username|user\s*id|password|account|anmeldung|connexion|identifiant|accedi|accesso)/iu;
 
 function isApplicationOwnedPortalField(field) {
@@ -13292,6 +13395,7 @@ export async function submitViaPortal(ctx) {
   const keptCvUrls = new Set();
   const cvFileNames = documentPaths(ctx.files, 'cv').map((file) => path.basename(file));
   let accountRecoveryUsed = false;
+  let unboundPostingRecheckUsed = false;
   let recoveryMarkerUnreadable = false;
   let recoveredApplicationHistoryChecked = false;
   // Where the runner stopped, for whoever takes over (encrypted with the rest of the evidence).
@@ -13316,9 +13420,43 @@ export async function submitViaPortal(ctx) {
           applyControls,
           locale: ctx.language,
         });
-        if (isHardClosed(current)) {
+        // The current page of a stop that names no posting is not bound to the order's posting, so its closure
+        // text (a hub saying another job is filled) proves nothing: only the order-URL recheck decides.
+        if (!POSTING_NOT_NAMED_STOPS.has(reason) && isHardClosed(current)) {
           evidence.livenessAtStop = { result: current.result, code: current.code, stop: reason };
           return { event: { type: 'posting_closed', reason: current.code }, evidence };
+        }
+        // A page with no application field and no posting id (a portal's home or hub) says nothing of the posting
+        // itself: read the order's own posting address once, through the entry URL, and stop as closed only on a
+        // hard closure. Bounded by a marker, never presses the final submit; a live posting keeps its stop.
+        if (POSTING_NOT_NAMED_STOPS.has(reason) && !unboundPostingRecheckUsed) {
+          unboundPostingRecheckUsed = true;
+          const recheckUrl = portalEntryUrl(ctx);
+          if (recheckUrl) {
+            try {
+              const recheckResponse = await page.goto(recheckUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+              await settle(page);
+              const recheckSnapshot = await extractFields(page, NAVIGATION).catch(() => null);
+              const recheck = classifyLiveness({
+                status: recheckResponse?.status?.() || 0,
+                requestedUrl: recheckUrl,
+                finalUrl: page.url(),
+                bodyText: await pageText(page).catch(() => ''),
+                applyControls: [
+                  ...(recheckSnapshot?.buttons || []).map((button) => button.text || button.label || ''),
+                  ...(recheckSnapshot?.links || []).map((link) => link.text || link.label || ''),
+                ],
+                locale: ctx.language,
+              });
+              evidence.unboundPostingRecheck = { result: recheck.result, code: recheck.code, reentered: true };
+              if (isHardClosed(recheck)) {
+                evidence.livenessAtStop = { result: recheck.result, code: recheck.code, stop: reason };
+                return { event: { type: 'posting_closed', reason: recheck.code }, evidence };
+              }
+            } catch {
+              evidence.unboundPostingRecheck = { result: 'uncertain', code: 'recheck_failed', reentered: true };
+            }
+          }
         }
       }
     }
@@ -13589,6 +13727,17 @@ export async function submitViaPortal(ctx) {
     await settle(page);
     const initialChallenge = await passAssistedPortalChallenge(page, browser, log);
     if (!initialChallenge.passed) return await handoff('captcha');
+    const redirectedModule = successFactorsRedirectedPostingTarget({
+      entryUrl, landedUrl: page.url(), applyUrl: ctx.applyUrl, postingRouteProof: ctx.postingRouteProof,
+    });
+    if (redirectedModule) {
+      response = await page.goto(redirectedModule, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+      const moduleRateLimit = portalRateLimitOf(response);
+      if (moduleRateLimit) return await handoff('portal_rate_limited', moduleRateLimit);
+      await settle(page);
+      const moduleChallenge = await passAssistedPortalChallenge(page, browser, log);
+      if (!moduleChallenge.passed) return await handoff('captcha');
+    }
     let snapshot = await extractFields(page, NAVIGATION);
     const bareLocaleFallback = workdayBareLocaleFallbackUrl(page.url());
     if (bareLocaleFallback && isWorkdayBareLocaleSearchShell(snapshot, await page.title().catch(() => ''))) {
@@ -13716,6 +13865,11 @@ export async function submitViaPortal(ctx) {
     const selectedPostingIsApplicationUrl = Boolean(ctx.applyUrl && ctx.postingUrl
       && (samePostingAddress(ctx.applyUrl, ctx.postingUrl) || sameBrassRingPostingAddress(ctx.applyUrl, ctx.postingUrl))
       && (samePostingAddress(postingUrl, ctx.postingUrl) || sameBrassRingPostingAddress(postingUrl, ctx.postingUrl)));
+    // An explicit title for a different role on the selected posting wins
+    // over body text and over the entry link when the page has no role heading.
+    if (selectedPostingIsApplicationUrl && !postingHeading
+      && hasExplicitFormRoleHeading(postingTitle, portalJob)
+      && !titleMatchesJob(postingTitle, portalJob)) return await handoff('posting_mismatch');
     // When the selected posting URL is the page currently open, a failed
     // vacancy-identity check is terminal. Do not let a company-only match on
     // the same page turn a stale role into an application form.

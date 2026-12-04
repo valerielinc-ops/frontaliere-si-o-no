@@ -1,0 +1,24 @@
+{
+  "companyKey": "notterkran-ch",
+  "companyName": "Notterkran AG",
+  "companyHost": "notterkran.ch",
+  "verifiedEmployerDomain": "notterkran.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.notterkran.ch/de/jobs/jobs.php"
+  ],
+  "detailTemplate": "/de/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Ausbildung bei Notterkran",
+    "Jobs bei Notterkran"
+  ],
+  "canton": "VD",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-03T05:33:06.814Z",
+  "candidateKey": "notterkran@aclens"
+}

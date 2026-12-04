@@ -8,10 +8,6 @@
 # writes therefore survive without a Firestore lease in this workflow.
 name: Translate Pending Jobs (sparse cross-repo execution)
 on:
-  schedule:
-    - cron: 0 7 * * *
-    - cron: 0 13 * * *
-    - cron: 0 1 * * *
   workflow_dispatch:
     inputs:
       max_jobs:

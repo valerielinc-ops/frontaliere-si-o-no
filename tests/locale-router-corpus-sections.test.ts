@@ -24,6 +24,9 @@ import {
   shardOriginForApexUrl,
   workerRouteForUrl,
 } from '../scripts/lib/cf-worker-routes.mjs';
+import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
+
+useOfflineSectionCutoffOff();
 
 const {
   CORPUS_CANTON_SECTION_SLUGS,
@@ -304,17 +307,19 @@ describe('NO REGRESSION on the URLs that exist today', () => {
   });
 
   it.each([
-    ['/articoli-frontaliere/', 'origin-articolifrontaliere-it.frontaliereticino.ch'],
-    ['/articoli-frontaliere/un-articolo/', 'origin-articolifrontaliere-it.frontaliereticino.ch'],
-    ['/articoli-svizzera/', 'origin-articolisvizzera-it.frontaliereticino.ch'],
-    ['/articoli-svizzera/tutti/', 'origin-articolisvizzera-it.frontaliereticino.ch'],
-    ['/en/cross-border-articles/x/', 'origin-articolifrontaliere-en.frontaliereticino.ch'],
-    ['/de/schweiz-artikel/', 'origin-articolisvizzera-de.frontaliereticino.ch'],
-    ['/fr/articles-suisse/x/', 'origin-articolisvizzera-fr.frontaliereticino.ch'],
-    ['/fr/articles-frontalier/', 'origin-articolifrontaliere-fr.frontaliereticino.ch'],
-  ])('article section %s still goes to its shard, registry untouched', async (p, host) => {
+    ['/articoli-frontaliere/', 'frontaliere-articolifrontaliere-it'],
+    ['/articoli-frontaliere/un-articolo/', 'frontaliere-articolifrontaliere-it'],
+    ['/articoli-svizzera/', 'frontaliere-articolisvizzera-it'],
+    ['/articoli-svizzera/tutti/', 'frontaliere-articolisvizzera-it'],
+    ['/en/cross-border-articles/x/', 'frontaliere-articolifrontaliere-en'],
+    ['/de/schweiz-artikel/', 'frontaliere-articolisvizzera-de'],
+    ['/fr/articles-suisse/x/', 'frontaliere-articolisvizzera-fr'],
+    ['/fr/articles-frontalier/', 'frontaliere-articolifrontaliere-fr'],
+  ])('article section %s goes to its Project Pages shard without reading the canton registry', async (p, project) => {
     const res = await get(p);
+    const host = 'consolatoliechtenstein-art.github.io';
     expect(await answeredBy(res)).toBe(host);
+    expect(fetched).toContain(`https://${host}/${project}${p}`);
     expect(registryFetches()).toEqual([]);
   });
 

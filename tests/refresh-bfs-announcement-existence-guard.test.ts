@@ -88,7 +88,12 @@ describe('la sonda di esistenza dell articolo e cablata', () => {
 
   it('il report considera fallito solo un dispatch realmente tentato', () => {
     const reportStep = steps.find((s) => s.name === 'Report a failed corpus dispatch (never silent)')!;
-    expect(reportStep.if).toBe("steps.refresh.outputs.new_quarter != '' && steps.dispatch.outcome == 'failure'");
+    // The corpus pause adds exactly one leading clause; the original condition
+    // must be unchanged once that clause is removed.
+    expect(reportStep.if).toContain("steps.corpus_pause.outputs.paused != 'true' && ");
+    expect(reportStep.if!.replace("steps.corpus_pause.outputs.paused != 'true' && ", '')).toBe(
+      "steps.refresh.outputs.new_quarter != '' && steps.dispatch.outcome == 'failure'",
+    );
   });
 
   it('il refresh non legge il ledger locale: l idempotenza appartiene alla sonda canonica', () => {

@@ -31,9 +31,9 @@ if ! jq -e --arg section "$section" --arg locale "$loc" \
   echo "::error::unsupported heartbeat section '$section' / locale '$loc'" >&2
   exit 2
 fi
-if ! shard_owner="$(jq -er --arg section "$section" \
-    'if has($section) then .[$section] else "valerielinc-ops" end | select(type == "string" and length > 0)' \
-    "$owners_json")"; then
+if ! shard_owner="$(jq -ers --arg section "$section" \
+    'add | if has($section) then .[$section] else "valerielinc-ops" end | select(type == "string" and length > 0)' \
+    "$owners_json" "$script_dir/section-shard-site-owners.json")"; then
   echo "::error::cannot resolve heartbeat owner for '$section'" >&2
   exit 1
 fi

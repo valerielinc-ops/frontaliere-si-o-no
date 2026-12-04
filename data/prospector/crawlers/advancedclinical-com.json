@@ -1,0 +1,27 @@
+{
+  "companyKey": "advancedclinical-com",
+  "companyName": "Advanced Clinical",
+  "companyHost": "advancedclinical.com",
+  "verifiedEmployerDomain": "advancedclinical.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.advancedclinical.com/jobs/"
+  ],
+  "detailTemplate": "/aji_job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 88,
+  "sampleTitles": [
+    "Switzerland - Hybrid - Senior Specialist Medical Information",
+    "Sr Clinical Research Spec - Exempt",
+    "Denmark - Study Site Management Specialist",
+    "Chemist I",
+    "WEST COAST U.S. - Sr. CRA"
+  ],
+  "canton": "VD",
+  "sourceLang": "en",
+  "learnedAt": "2026-11-30T16:48:58.951Z",
+  "candidateKey": "advanced-clinical@villars-tiercelin"
+}

@@ -12,7 +12,7 @@ import { sourcePostingDateCandidatesFields, mergeSourcePostingDates, withLegacyP
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, fetchJson, slugify, stripHtml } from './crawler-template.mjs';
-import { readAttr, scanHtmlTags, scanStartTags } from './html-attr.mjs';
+import { readAttr, scanMarkupTags, scanStartTags } from './html-attr.mjs';
 import { inferAnyCanton } from './target-swiss-locations.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
@@ -149,7 +149,7 @@ function extractElementInnerHtml(source, tags, startIndex) {
 function findItemPropElement(source, itemprop, className = '') {
   const target = normalize(itemprop);
   const expectedClass = normalize(className);
-  const tags = scanHtmlTags(source);
+  const tags = scanMarkupTags(source);
   for (let index = 0; index < tags.length; index += 1) {
     const tag = tags[index];
     if (tag.closing) continue;
@@ -184,7 +184,7 @@ function hasProtectasCounterHint(rawTag) {
 
 function extractAuthoritativeEmptyEvidence(html = '') {
   const content = extractMainHtml(html) || String(html);
-  const tags = scanHtmlTags(content);
+  const tags = scanMarkupTags(content);
 
   for (let index = 0; index < tags.length; index += 1) {
     const tag = tags[index];
@@ -627,13 +627,13 @@ function extractProtectasPublication(html, detailUrl, semanticTitle) {
 
   // Microdata may provide a valid fallback independently of malformed JSON-LD.
   // Only the sole JobPosting scope containing the page heading is eligible.
-  const tags = scanHtmlTags(html);
+  const tags = scanMarkupTags(html);
   const scopes = tags.map((tag, index) => ({ tag, index })).filter(({ tag }) => !tag.closing && readAttr(tag.raw, 'itemtype').split(/\s+/).some((type) => /\/JobPosting$/.test(type)));
   let microDate = '';
   if (semanticTitle && scopes.length === 1) {
     const scope = extractElementInnerHtml(html, tags, scopes[0].index);
     const heading = stripHtml(scope.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0] || '');
-    const scopeTags = scanHtmlTags(scope);
+    const scopeTags = scanMarkupTags(scope);
     const nestedEntities = scopeTags.flatMap((tag, index) => !tag.closing && /\bitemscope(?:\s|=|>)/i.test(tag.raw)
       ? [{ start: tag.index, end: tag.end + extractElementInnerHtml(scope, scopeTags, index).length }] : []);
     const ownTags = scopeTags.filter((tag) => !tag.closing && !nestedEntities.some((entity) => tag.index >= entity.start && tag.index < entity.end));

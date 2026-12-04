@@ -519,12 +519,12 @@
     },
     {
       "id": "sulzer-27935a540830",
-      "slug": "global-licensing-director-sustainable-fuels-sulzer-ch",
+      "slug": "global-licensing-direttore-sustainable-fuels-sulzer-winterthur",
       "slugByLocale": {
         "en": "global-licensing-director-sustainable-fuels-sulzer-ch",
-        "it": "global-licensing-director-sustainable-fuels-sulzer-ch",
-        "de": "global-licensing-director-sustainable-fuels-sulzer-ch",
-        "fr": "global-licensing-director-sustainable-fuels-sulzer-ch"
+        "it": "global-licensing-direttore-sustainable-fuels-sulzer-winterthur",
+        "de": "global-licensing-direktor-sustainable-fuels-sulzer-winterthur",
+        "fr": "global-licensing-directeur-sustainable-fuels-sulzer-winterthur"
       },
       "company": "Sulzer",
       "companyKey": "sulzer",
@@ -588,7 +588,21 @@
       "validThrough": "2027-02-22T21:34:41.498Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-24T21:34:41.498Z",
-      "sourceIdentity": "url:https://sulzer.wd502.myworkdayjobs.com/en-us/sulzerjobs/job/winterthur/global-licensing-dir-sustainable-fuels_jr105716-1"
+      "sourceIdentity": "url:https://sulzer.wd502.myworkdayjobs.com/en-us/sulzerjobs/job/winterthur/global-licensing-dir-sustainable-fuels_jr105716-1",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-licensing-director-sustainable-fuels-sulzer-ch"
+        ],
+        "de": [
+          "global-licensing-director-sustainable-fuels-sulzer-ch"
+        ],
+        "fr": [
+          "global-licensing-director-sustainable-fuels-sulzer-ch"
+        ]
+      },
+      "previousSlugs": [
+        "global-licensing-director-sustainable-fuels-sulzer-ch"
+      ]
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
   "key": "efg-international",
   "label": "EFG",
-  "generatedAt": "2026-11-28T09:15:39.371Z",
-  "total": 23,
+  "generatedAt": "2026-12-04T09:16:11.740Z",
+  "total": 24,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 23,
-  "durationMs": 18430,
-  "avgDurationMs": 18430,
+  "unchangedCount": 24,
+  "durationMs": 18238,
+  "avgDurationMs": 18238,
   "durationHistory": [
-    18430
+    18238
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -53,7 +53,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.963Z",
+      "crawledAt": "2026-12-04T09:15:54.636Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 63000,
@@ -64,7 +64,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:15:27.963Z",
+      "validThrough": "2027-02-04T09:15:54.636Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-05T21:13:58.262Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6560",
@@ -113,7 +113,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.961Z",
+      "crawledAt": "2026-12-04T09:15:54.632Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 113000,
@@ -135,7 +135,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2026-12-28T09:15:27.961Z",
+      "validThrough": "2027-01-03T09:15:54.632Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T22:20:59.183Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6550",
@@ -184,7 +184,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.957Z",
+      "crawledAt": "2026-12-04T09:15:54.627Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 174500,
@@ -195,7 +195,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:15:27.957Z",
+      "validThrough": "2027-02-02T09:15:54.627Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.747Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6549",
@@ -244,7 +244,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.954Z",
+      "crawledAt": "2026-12-04T09:15:54.622Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 104500,
@@ -255,7 +255,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:15:27.954Z",
+      "validThrough": "2027-02-02T09:15:54.622Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.740Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6548",
@@ -304,7 +304,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.952Z",
+      "crawledAt": "2026-12-04T09:15:54.618Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 63000,
@@ -315,7 +315,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:15:27.952Z",
+      "validThrough": "2027-02-12T09:15:54.618Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.870Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6515",
@@ -361,7 +361,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.949Z",
+      "crawledAt": "2026-12-04T09:15:54.614Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-09-14T14:56:06+00:00",
@@ -377,7 +377,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:15:27.949Z",
+      "validThrough": "2027-01-03T09:15:54.614Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -503,7 +503,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.946Z",
+      "crawledAt": "2026-12-04T09:15:54.609Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-09-16T14:22:35+00:00",
@@ -519,7 +519,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6436",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:15:27.946Z",
+      "validThrough": "2027-01-03T09:15:54.609Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -566,7 +566,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.934Z",
+      "crawledAt": "2026-12-04T09:15:54.589Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 85500,
@@ -588,7 +588,7 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-18T09:15:27.934Z",
+      "validThrough": "2027-01-18T09:15:54.589Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6221",
       "_qualityScore": 99,
@@ -703,7 +703,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.932Z",
+      "crawledAt": "2026-12-04T09:15:54.585Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-01-19T13:28:38+00:00",
@@ -720,7 +720,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6066",
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:15:27.932Z",
+      "validThrough": "2027-01-03T09:15:54.585Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -764,7 +764,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.929Z",
+      "crawledAt": "2026-12-04T09:15:54.581Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-07-20T07:37:07+00:00",
@@ -781,7 +781,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6039",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:15:27.929Z",
+      "validThrough": "2027-01-03T09:15:54.581Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -898,7 +898,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.919Z",
+      "crawledAt": "2026-12-04T09:15:54.576Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "sourceLang": "en",
@@ -926,252 +926,12 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2026-12-28T09:15:27.919Z",
+      "validThrough": "2027-01-03T09:15:54.576Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 25,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "efg-6562",
-      "slug": "responsabile-globale-dell-it-della-governance-dell-identita-e-del-controllo-dell-accesso-efg-international-ag-geneve",
-      "company": "EFG International AG",
-      "title": "Global IT head of Identity Governance & Access Control",
-      "location": "Geneve",
-      "canton": "GE",
-      "category": "tech",
-      "contract": "permanent",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-20T16:01:28+00:00",
-      "postedDate": "2026-11-20T16:01:28+00:00",
-      "postingDateSource": "reported",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6562",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "source": "Oracle HCM API",
-      "sourceLang": "en",
-      "companyKey": "efg-international",
-      "companyDomain": "efginternational.com",
-      "canonicalContent": {
-        "byLocale": {
-          "en": {
-            "summary": [
-              "<p><span><strong>General Info</strong></span></p><p><span>· Department: IT & Digital</span></p><p><span>· Work time Percentage: 100%</span></p><p><span>· Location: Geneva</span></p><p><span><strong>Our Company</strong></span></p><p><span>EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation.</span></p><p><span><strong>Our Purpose and Mission</strong></span></p><p><span>Empowering entrepreneurial minds to create value – today and for the future. We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.</span></p><p> </p><p><span><strong>Job Description</strong></span></p><p><span>We are looking for a Global Head of Identity Governance & Access Control to lead EFG’s global User Access Management (UAM) and Identity Governance function.</span></p><p><span>In this role, you will be responsible for defining and executing the bank’s strategy for identity lifecycle and access governance, ensuring secure, accurate and compliant access to systems and data across entities and business lines.</span></p><p><span>Reporting to the Global Head of IT Support, you will manage a global team and oversee the end‑to‑end access lifecycle, including access provisioning and deprovisioning, periodic access reviews and recertifications, and the design and maintenance of role‑based access models.</span></p><p><span>You will drive the implementation and continuous enhancement of the bank’s identity governance framework and tools, working closely with IT, Information Security, Architecture, Business and HR stakeholders.</span></p><p><span>You will act as the primary point of contact for internal and external audits on identity and access topics, ensuring robust controls, clear documentation and effective remediation of findings.</span></p><p><span>The role combines strategic leadership, operational excellence and strong stakeholder management in a highly regulated, control‑intensive environment.</span></p><p><span>For this IT / technology‑focused role, we keep the description of tools and platforms at a high level in the job ad. More detailed information on the technology stack and specific solutions can be shared with shortlisted candidates at a later stage of the recruitment process. No confidential or security‑sensitive details about EFG’s internal security architecture or processes are disclosed externally.</span></p><p> </p><p><span><strong>Key Responsibilities</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>Lead and develop the global User Access Management and Identity Governance function, providing strategic direction, coaching and day‑to‑day leadership to a team and additional indirect reports.</span></li><li><span>Oversee end‑to‑end identity and access lifecycle processes (joiners, movers, leavers), ensuring timely, accurate and compliant access provisioning and deprovisioning across systems and applications, while keeping external communications free of sensitive security configurations or architectures.</span></li><li><span>Design, maintain and continuously improve the bank’s role‑based access and business role models, including the management of deviations and segregation‑of‑duties considerations, in close collaboration with Business, IT, Information Security, Risk, Compliance and HR stakeholders.</span></li><li><span>Plan and run periodic access review and recertification campaigns, ensuring that access rights remain appropriate, well‑controlled and aligned with regulatory and internal policy requirements.</span></li><li><span>Lead the bank’s identity governance programme, defining the roadmap, onboarding applications to the central governance platform, and simplifying and standardising access‑related processes in partnership with IT, Security, Architecture, Business and HR.</span></li><li><span>Act as primary point of contact for internal and external auditors on identity and access topics, preparing and presenting evidence, reports and remediation plans, while ensuring that externally shared information remains high‑level and does not reveal sensitive security details.</span></li><li><span>Establish and monitor key performance and risk indicators for identity and access management, driving continuous improvement initiatives to enhance control effectiveness, operational efficiency and user experience.</span></li><li><span>Manage the relationship and service delivery with external providers supporting identity and access services, including performance oversight and budget responsibility for both run‑the‑bank and change‑the‑bank activities.</span></li><li><span>Represent the UAM/IGA function in steering committees, governance forums and senior management meetings, providing clear, business‑oriented updates on key initiatives, risks and issues related to identity and access.</span></li></ul><p> </p><p><span><strong>Requirements and Qualifications</strong></span></p><p><span><strong>Education</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>Master’s degree (or equivalent) in Computer Science, Information Systems, Information Security, Engineering or a related field (minimum requirement).</span></li><li><span>Additional business or management education (for example an MBA) is an asset.</span></li><li><span>Relevant security or identity & access management certifications (for example in information security or audit) are a strong advantage.</span></li><li><p><span>Project or programme management certifications are considered an advantage.</span></p><p> </p></li></ul><p><span><strong>Professional Experience</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>At least 5 years of experience in Identity & Access Management / Identity Governance, including several years in a senior leadership role with responsibility for teams and complex environments.</span></li><li><span>Proven track record in implementing and operating identity governance solutions and role‑based access models in a large, regulated organisation.</span></li><li><span>Experience in banking or another highly regulated, control‑intensive industry (for example financial services, luxury, pharmaceuticals).</span></li><li><p><span>Demonstrated experience managing complex, multi‑stakeholder programmes and interacting with internal and external auditors and senior management.</span></p><p> </p></li></ul><p><span><strong>Technical and Functional Knowledge</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>Deep understanding of identity and access management concepts, including identity lifecycle, provisioning and deprovisioning, access recertification, role‑based access control and segregation of duties.</span></li><li><span>Strong knowledge of access control models and business role design, with the ability to define pragmatic, scalable solutions that balance control and usability.</span></li><li><span>Familiarity with information security standards and control frameworks and with regulatory expectations in the financial sector.</span></li><li><span>Good understanding of application architectures and integration patterns (on‑premise, cloud, SaaS) relevant to access management, without disclosing internal security architecture or specific configurations in external materials.</span></li><li><p><span>Ability to translate technical identity and access topics into clear, business‑oriented language and governance decisions for senior stakeholders.</span></p><p> </p></li></ul><p><span><strong>Languages and Personal Skills</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>Fluency in English and French (spoken and written) is required; additional languages are an advantage.</span></li><li><span>Strong analytical and problem‑solving skills, with a rigorous risk and control mindset and a focus on continuous improvement.</span></li><li><span>Mature leadership capabilities, with the ability to coach and develop a senior team and to influence stakeholders across Business, IT, Security and senior management.</span></li><li><p><span>High level of integrity, accountability and professionalism, aligned with EFG’s values and culture.</span></p><p> </p></li></ul><p><span><strong>Our Values</strong></span></p><p><span>· Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></p><p><span>· Hands-on: Being proactive to rapidly deliver high-quality results</span></p><p><span>· Passionate: Being committed and striving for excellence</span></p><p><span>· Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></p><p><span>· Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></p><p> </p>"
-            ],
-            "responsibilities": [],
-            "requirements": [],
-            "benefits": [],
-            "process": [],
-            "highlights": [],
-            "keywords": [],
-            "sections": [],
-            "readingMinutes": 6
-          }
-        }
-      },
-      "crawledAt": "2026-11-28T09:15:27.916Z",
-      "addressLocality": "Geneve",
-      "addressCountry": "CH",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
-      "salarySource": "estimated",
-      "addressRegion": "GE",
-      "employmentType": "FULL_TIME",
-      "postalCode": "1201",
-      "streetAddress": "Geneve",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:15:27.916Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:19:37.019Z",
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6562",
-      "_qualityScore": 99,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "efg-6597",
-      "slug": "erp-project-tirocinante-finanza-geneva-efg-international-ag-geneve",
-      "company": "EFG International AG",
-      "title": "ERP Project Intern - Finance (Geneva)",
-      "location": "Geneve",
-      "canton": "GE",
-      "category": "finance",
-      "contract": "temporary",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-24T16:42:16+00:00",
-      "postedDate": "2026-11-24T16:42:16+00:00",
-      "postingDateSource": "reported",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6597",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "source": "Oracle HCM API",
-      "sourceLang": "en",
-      "companyKey": "efg-international",
-      "companyDomain": "efginternational.com",
-      "canonicalContent": {
-        "byLocale": {
-          "en": {
-            "summary": [
-              "<p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Job Title</span></span></p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\">ERP Project Intern - Finance</p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"> </p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Department</span></span></p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\">Finance</p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"> </p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Location</span></span></p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\">Geneva</p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"> </p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Job Description</span></span></p><p><span>The ERP Project Finance intern will support the Finance department in a strategic project to select and implement a new ERP system for the bank. Working closely with Finance, IT and Project Management, the intern will help gather and structure requirements, analyse ERP solutions, support vendor evaluations, contribute to project documentation and coordination, and, after selection, participate in the preparation and early stages of the ERP implementation.</span></p><p> </p><p><span style=\"display: none;\">Top of Form</span></p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Main Responsibilities</span></span></p><ul style=\"list-style-type: square;\"><li><span style=\"color: rgb(51, 59, 64);\">Project & Coordination Support</span><ul><li><span style=\"color: rgb(51, 59, 64);\">Assist the project manager and Finance lead in planning and tracking project activities, milestones and deliverables.</span></li><li><span style=\"color: rgb(51, 59, 64);\">Prepare and maintain project documentation (meeting minutes, action logs, status reports, presentations).</span></li></ul></li><li><span style=\"color: rgb(51, 59, 64);\">Finance Requirements & Process Analysis</span><ul><li><span style=\"color: rgb(51, 59, 64);\">Support the collection and documentation of Finance requirements (e.g. general ledger, AP/AR, fixed assets, consolidation, reporting).</span></li><li><span style=\"color: rgb(51, 59, 64);\">Help map and document current Finance processes and contribute to defining target (“to be”) processes.</span></li><li><span style=\"color: rgb(51, 59, 64);\">Assist in structuring and prioritising requirements into clear lists or matrices.</span></li></ul></li><li><span style=\"color: rgb(51, 59, 64);\">ERP & Vendor Evaluation Support</span><ul><li><span style=\"color: rgb(51, 59, 64);\">Contribute to the preparation of RFI/RFP materials (questionnaires, requirement catalogues, evaluation criteria).</span></li><li><span style=\"color: rgb(51, 59, 64);\">Help collect and compare information on ERP vendors and solutions from a Finance perspective (functional coverage, reporting, controls, integration with banking systems).</span></li><li><span style=\"color: rgb(51, 59, 64);\">Support the preparation of comparison summaries, evaluation scorecards and decision support material.</span></li></ul></li><li><span style=\"color: rgb(51, 59, 64);\">Workshops, Demos & Stakeholder Engagement</span><ul><li><span style=\"color: rgb(51, 59, 64);\">Help organise workshops, vendor demos and Finance stakeholder meetings.</span></li><li><span style=\"color: rgb(51, 59, 64);\">Support the preparation of demo scripts and use cases relevant for Finance.</span></li><li><span style=\"color: rgb(51, 59, 64);\">Capture feedback from participants and help consolidate it into structured evaluation outputs.</span></li></ul></li><li><span style=\"color: rgb(51, 59, 64);\">Data, Reporting & Documentation</span><ul><li>Assist in preparing data samples, templates and simple analyses required during the selection phase.</li><li>Maintain well-structured documentation and shared repositories (requirements, decisions, risks, open points).</li></ul></li><li>Risk, Controls & Compliance (Finance Focus)<ul><li>Support the documentation of key Finance control and compliance aspects (e.g. segregation of duties, audit trail, closing controls), under guidance from senior staff.</li></ul></li><li>Implementation Preparation & Support (Post Selection)<ul><li>After ERP selection, support preparation activities for implementation (e.g. refinement of requirements, validation of design assumptions, planning of Finance-related tasks).</li><li>Assist in activities such as test case preparation, data preparation, and coordination with Finance users during early implementation phases.</li><li>Help document lessons learned and feedback from Finance stakeholders during the initial implementation steps.</li></ul></li></ul><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"> </p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Profile / Background</span></span></p><ul style=\"list-style-type: square;\"><li>Education<ul><li>Currently enrolled in a Bachelor’s or Master’s degree in Finance, Accounting, Business Administration, Information Systems, or a related field.</li></ul></li><li>Technical & Analytical Skills<ul><li>Strong analytical skills and ability to structure and synthesise information.</li><li>Good command of office tools, in particular spreadsheets and presentations.</li><li>Interest in ERP systems and Finance/Accounting processes.</li></ul></li><li>Soft Skills<ul><li>Strong written and verbal communication skills.</li><li>Ability to work collaboratively with Finance, IT and other stakeholders.</li><li>High attention to detail, reliability and good organisational skills.</li><li>Proactive, curious and willing to learn in a project driven environment.</li></ul></li><li>Languages<ul><li>Very good command of English and French (written and spoken).</li></ul></li></ul><p> </p><p><span style=\"color: rgb(140, 63, 62);\"><span style=\"font-size: 14pt; line-height: 107%;\">Skills and experience</span></span></p><ul style=\"list-style-type: square;\"><li>Preferred initial exposure to accounting or ERP/finance systems (e.g. through coursework, internships or student projects).</li><li>Basic understanding of banking or financial services.</li><li>Experience working in teams on projects or case studies.</li></ul><p> </p><p><span style=\"color: rgb(140, 63, 62);\"><span style=\"font-size: 14pt; line-height: 107%;\">What we Offer</span></span></p><ul style=\"list-style-type: square;\"><li>Direct involvement in a strategic ERP selection and early implementation project within the Finance function.</li><li>Practical exposure to Finance processes, ERP solutions and project management in a banking environment.</li><li>Opportunity to collaborate with experienced Finance and IT professionals.</li><li>A learning oriented environment with regular guidance and feedback.</li></ul><p> </p><p><span style=\"color: rgb(140, 63, 62);\"><span style=\"font-size: 14pt; line-height: 107%;\">Our Values</span></span></p><ul style=\"list-style-type: square;\"><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Accountability</strong></span><span style=\"color: rgb(51, 60, 64);\">: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></p></li><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Hands-on</strong></span><span style=\"color: rgb(51, 60, 64);\">: Being proactive to rapidly deliver high-quality results</span></p></li><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Passionate</strong></span><span style=\"color: rgb(51, 60, 64);\">: Being committed and striving for excellence</span></p></li><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Solution-driven</strong></span><span style=\"color: rgb(51, 60, 64);\">: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></p></li><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Partnership-oriented</strong></span><span style=\"color: rgb(51, 60, 64);\">: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></p></li></ul>"
-            ],
-            "responsibilities": [],
-            "requirements": [],
-            "benefits": [],
-            "process": [],
-            "highlights": [],
-            "keywords": [],
-            "sections": [],
-            "readingMinutes": 5
-          }
-        }
-      },
-      "crawledAt": "2026-11-28T09:15:27.913Z",
-      "addressLocality": "Geneve",
-      "addressCountry": "CH",
-      "salaryMin": 73000,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "addressRegion": "GE",
-      "employmentType": "FULL_TIME",
-      "postalCode": "1201",
-      "streetAddress": "Geneve",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-09T09:15:27.913Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-24T21:16:44.042Z",
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6597",
-      "_qualityScore": 99,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "efg-6541",
-      "slug": "amministratore-di-backup-commvault-efg-international-ag-geneve",
-      "company": "EFG International AG",
-      "title": "IT Backup Specialist",
-      "location": "Geneve",
-      "canton": "GE",
-      "category": "tech",
-      "contract": "permanent",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-13T11:18:50+00:00",
-      "postedDate": "2026-11-13T11:18:50+00:00",
-      "postingDateSource": "reported",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6541",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "source": "Oracle HCM API",
-      "sourceLang": "en",
-      "companyKey": "efg-international",
-      "companyDomain": "efginternational.com",
-      "canonicalContent": {
-        "byLocale": {
-          "en": {
-            "summary": [
-              "<p><span><strong>General Info</strong></span></p><p><span>· Department: IT & Digital</span></p><p><span>· Work time Percentage: 100%</span></p><p><span>· Location: Geneva, Switzerland</span></p><p><span><strong>Our Company</strong></span></p><p><span>EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation.</span></p><p><span><strong>Our Purpose and Mission</strong></span></p><p><span>Empowering entrepreneurial minds to create value – today and for the future. We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.</span></p><p><span><strong>Job Description</strong></span></p><p><span>As an <strong>IT Backup and Recovery Specialist</strong>, you will take technical ownership of the administration, operation and continuous improvement of enterprise backup and recovery services. You will help ensure that data can be reliably protected and restored in line with business, security and regulatory requirements.</span></p><p><span>This is an individual contributor role working closely with infrastructure and application specialists, Information Security, Risk and Compliance. You will also participate in a 24/7 on-call rotation.</span></p><p><span><strong>Key Responsibilities</strong></span></p><p><span>· <strong>Administer</strong> enterprise backup and recovery services, maintaining their reliability and availability.</span></p><p><span>· <strong>Monitor</strong> backup operations, investigate failures and implement improvements to meet agreed service requirements.</span></p><p><span>· <strong>Perform</strong> and validate data restores across a range of enterprise workloads, documenting outcomes and addressing issues.</span></p><p><span>· <strong>Maintain</strong> backup and retention arrangements in line with business, security, audit and regulatory requirements.</span></p><p><span>· <strong>Coordinate</strong> service changes and improvements with Infrastructure, Information Security and Risk stakeholders.</span></p><p><span>· <strong>Participate</strong> in recovery exercises and document results and follow-up actions for relevant stakeholders and auditors.</span></p><p><span>· <strong>Manage</strong> capacity and performance in collaboration with infrastructure and storage specialists.</span></p><p><span>· <strong>Provide</strong> specialist operational assistance and participate in a 24/7 on-call rotation, including work outside normal business hours when required.</span></p><p><span><strong>Requirements and Qualifications</strong></span></p><p><span><strong>Education</strong></span></p><p><span>· Minimum: Bachelor’s degree in Computer Science, Information Technology or a closely related field, or an equivalent combination of education and professional experience.</span></p><p><span>· Preferred: A professional certification in backup and recovery; an enterprise storage certification is an advantage.</span></p><p><span><strong>Professional experience</strong></span></p><p><span>· At least 3 years of hands-on experience administering backup and recovery services in a complex enterprise environment.</span></p><p><span>· Experience managing backup operations, resolving failures, maintaining performance and capacity, and conducting end-to-end restorations.</span></p><p><span>· Experience in a regulated or banking environment is an advantage.</span></p><p><span>· Experience participating in recovery exercises and supporting 24/7 on-call operations is preferred.</span></p><p><span><strong>Technical and functional knowledge</strong></span></p><p><span>· Strong knowledge of enterprise backup and recovery practices, including data protection, retention and restoration.</span></p><p><span>· Experience protecting and restoring a range of enterprise workloads, including servers, virtual environments, collaboration services and databases.</span></p><p><span>· Understanding of enterprise storage concepts and experience working with storage specialists.</span></p><p><span>· Ability to maintain operational documentation and reports, troubleshoot issues and prioritise work effectively.</span></p><p><span>· Familiarity with automation for monitoring, reporting or recurring administration is an advantage.</span></p><p><span>· Strong communication and collaboration skills when working with technical specialists, application owners, Information Security, Risk, auditors and external partners.</span></p><p><span><strong>Languages</strong></span></p><p><span>· Fluent in French and English, both spoken and written.</span></p><p><span><strong>Our Values</strong></span></p><p><span>· Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></p><p><span>· Hands-on: Being proactive to rapidly deliver high-quality results</span></p><p><span>· Passionate: Being committed and striving for excellence</span></p><p><span>· Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></p><p><span>· Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></p><p><span>Please ensure to attach a cover letter to your CV when filling the application.</span></p><p> </p>"
-            ],
-            "responsibilities": [],
-            "requirements": [],
-            "benefits": [],
-            "process": [],
-            "highlights": [],
-            "keywords": [],
-            "sections": [],
-            "readingMinutes": 3
-          }
-        }
-      },
-      "crawledAt": "2026-11-28T09:15:27.910Z",
-      "addressLocality": "Geneve",
-      "addressCountry": "CH",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "addressRegion": "GE",
-      "employmentType": "FULL_TIME",
-      "postalCode": "1201",
-      "streetAddress": "Geneve",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:15:27.910Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-14T09:15:44.873Z",
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6541",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "efg-6349",
-      "slug": "gestione-configurazione-efg-international-ag-geneve",
-      "company": "EFG International AG",
-      "title": "IT Configuration Manager",
-      "location": "Geneve",
-      "canton": "GE",
-      "category": "tech",
-      "contract": "permanent",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23T16:19:21+00:00",
-      "postedDate": "2026-11-23T16:19:21+00:00",
-      "postingDateSource": "reported",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6349",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "source": "Oracle HCM API",
-      "sourceLang": "en",
-      "companyKey": "efg-international",
-      "companyDomain": "efginternational.com",
-      "canonicalContent": {
-        "byLocale": {
-          "en": {
-            "summary": [
-              "<p><span><strong>IT Configuration Manager</strong></span></p><p><span><strong>General Info</strong></span></p><p><span>· Department: IT & Digital</span></p><p><span>· Work time Percentage: 100%</span></p><p><span>· Location: Geneva </span></p><p><span><strong>Our Company</strong></span></p><p><span>EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation.</span></p><p><span><strong>Our Purpose and Mission</strong></span></p><p><span>Empowering entrepreneurial minds to create value – today and for the future. We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.</span></p><p><span><strong>Job Description</strong></span></p><p><span>We are looking for an <strong>IT Configuration Manager</strong> to maintain reliable information about IT assets and services. You will work with IT colleagues and other stakeholders to improve data quality, provide information for reporting and audits, and contribute to effective IT service management.</span></p><p><span>Configuration management is the primary focus of the role. You will also provide backup for change management and contribute to incident resolution and root cause analysis when needed. </span></p><p><span><strong>Key Responsibilities</strong></span></p><ul style=\"list-style-type: disc;\"><li><span><strong>Maintain</strong> accurate and complete configuration records throughout the lifecycle of IT assets, working with IT colleagues to document changes. </span></li><li><span><strong>Review</strong> configuration data, resolve inconsistencies and identify opportunities to improve data quality. </span></li><li><span><strong>Develop and maintain</strong> configuration management documentation and standards, and help IT colleagues understand and apply them. </span></li><li><span><strong>Provide</strong> configuration information and reports to support internal and external audits and compliance requirements. </span></li><li><span><strong>Collaborate</strong> with IT service management colleagues to ensure configuration information supports change, incident and problem management. </span></li><li><span><strong>Provide</strong> backup for change management and contribute to incident resolution and root cause analysis when needed. </span></li><li><span><strong>Track</strong> configuration data quality and prepare reports to inform stakeholders and support improvements. </span></li></ul><p><span><strong>Requirements and Qualifications</strong></span></p><ul style=\"list-style-type: disc;\"><li><span><strong>Education:</strong> No minimum or preferred formal educational qualification is specified.</span></li><li><span><strong>Professional experience:</strong> At least six years’ experience in IT change and configuration management. Experience in banking or financial services is preferred. </span></li><li><span><strong>Technical and functional knowledge:</strong> Strong understanding of IT service management practices, including ITIL; experience managing configuration data, improving data quality and producing reports; and the ability to coordinate with technical stakeholders. ITIL certification is a strong asset. </span></li><li><span><strong>Languages:</strong> Fluent spoken and written French and English. </span></li></ul><p> </p><p><span><strong>Our Values</strong></span></p><p><span>· Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></p><p><span>· Hands-on: Being proactive to rapidly deliver high-quality results</span></p><p><span>· Passionate: Being committed and striving for excellence</span></p><p><span>· Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></p><p><span>· Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></p><p> </p><p><span>Please ensure to attach a cover letter to your CV when filling the application.</span></p><p> </p>"
-            ],
-            "responsibilities": [],
-            "requirements": [],
-            "benefits": [],
-            "process": [],
-            "highlights": [],
-            "keywords": [],
-            "sections": [],
-            "readingMinutes": 3
-          }
-        }
-      },
-      "crawledAt": "2026-11-28T09:15:27.908Z",
-      "addressLocality": "Geneve",
-      "addressCountry": "CH",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
-      "salarySource": "estimated",
-      "addressRegion": "GE",
-      "employmentType": "FULL_TIME",
-      "postalCode": "1201",
-      "streetAddress": "Geneve",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:15:27.908Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-23T21:17:47.178Z",
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6349",
-      "_qualityScore": 99,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
         "translation": 25,
         "completeness": 25
       }
@@ -1262,7 +1022,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.907Z",
+      "crawledAt": "2026-12-04T09:15:54.573Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "salaryMin": 49500,
@@ -1273,7 +1033,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T09:15:27.907Z",
+      "validThrough": "2027-02-25T09:15:54.573Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.234Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6613",
@@ -1281,6 +1041,126 @@
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 25,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "efg-6562",
+      "slug": "responsabile-globale-dell-it-della-governance-dell-identita-e-del-controllo-dell-accesso-efg-international-ag-geneve",
+      "company": "EFG International AG",
+      "title": "Global IT head of Identity Governance & Access Control",
+      "location": "Geneve",
+      "canton": "GE",
+      "category": "tech",
+      "contract": "permanent",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-20T16:01:28+00:00",
+      "postedDate": "2026-11-20T16:01:28+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6562",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [
+              "<p><span><strong>General Info</strong></span></p><p><span>· Department: IT & Digital</span></p><p><span>· Work time Percentage: 100%</span></p><p><span>· Location: Geneva</span></p><p><span><strong>Our Company</strong></span></p><p><span>EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation.</span></p><p><span><strong>Our Purpose and Mission</strong></span></p><p><span>Empowering entrepreneurial minds to create value – today and for the future. We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.</span></p><p> </p><p><span><strong>Job Description</strong></span></p><p><span>We are looking for a Global Head of Identity Governance & Access Control to lead EFG’s global User Access Management (UAM) and Identity Governance function.</span></p><p><span>In this role, you will be responsible for defining and executing the bank’s strategy for identity lifecycle and access governance, ensuring secure, accurate and compliant access to systems and data across entities and business lines.</span></p><p><span>Reporting to the Global Head of IT Support, you will manage a global team and oversee the end‑to‑end access lifecycle, including access provisioning and deprovisioning, periodic access reviews and recertifications, and the design and maintenance of role‑based access models.</span></p><p><span>You will drive the implementation and continuous enhancement of the bank’s identity governance framework and tools, working closely with IT, Information Security, Architecture, Business and HR stakeholders.</span></p><p><span>You will act as the primary point of contact for internal and external audits on identity and access topics, ensuring robust controls, clear documentation and effective remediation of findings.</span></p><p><span>The role combines strategic leadership, operational excellence and strong stakeholder management in a highly regulated, control‑intensive environment.</span></p><p><span>For this IT / technology‑focused role, we keep the description of tools and platforms at a high level in the job ad. More detailed information on the technology stack and specific solutions can be shared with shortlisted candidates at a later stage of the recruitment process. No confidential or security‑sensitive details about EFG’s internal security architecture or processes are disclosed externally.</span></p><p> </p><p><span><strong>Key Responsibilities</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>Lead and develop the global User Access Management and Identity Governance function, providing strategic direction, coaching and day‑to‑day leadership to a team and additional indirect reports.</span></li><li><span>Oversee end‑to‑end identity and access lifecycle processes (joiners, movers, leavers), ensuring timely, accurate and compliant access provisioning and deprovisioning across systems and applications, while keeping external communications free of sensitive security configurations or architectures.</span></li><li><span>Design, maintain and continuously improve the bank’s role‑based access and business role models, including the management of deviations and segregation‑of‑duties considerations, in close collaboration with Business, IT, Information Security, Risk, Compliance and HR stakeholders.</span></li><li><span>Plan and run periodic access review and recertification campaigns, ensuring that access rights remain appropriate, well‑controlled and aligned with regulatory and internal policy requirements.</span></li><li><span>Lead the bank’s identity governance programme, defining the roadmap, onboarding applications to the central governance platform, and simplifying and standardising access‑related processes in partnership with IT, Security, Architecture, Business and HR.</span></li><li><span>Act as primary point of contact for internal and external auditors on identity and access topics, preparing and presenting evidence, reports and remediation plans, while ensuring that externally shared information remains high‑level and does not reveal sensitive security details.</span></li><li><span>Establish and monitor key performance and risk indicators for identity and access management, driving continuous improvement initiatives to enhance control effectiveness, operational efficiency and user experience.</span></li><li><span>Manage the relationship and service delivery with external providers supporting identity and access services, including performance oversight and budget responsibility for both run‑the‑bank and change‑the‑bank activities.</span></li><li><span>Represent the UAM/IGA function in steering committees, governance forums and senior management meetings, providing clear, business‑oriented updates on key initiatives, risks and issues related to identity and access.</span></li></ul><p> </p><p><span><strong>Requirements and Qualifications</strong></span></p><p><span><strong>Education</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>Master’s degree (or equivalent) in Computer Science, Information Systems, Information Security, Engineering or a related field (minimum requirement).</span></li><li><span>Additional business or management education (for example an MBA) is an asset.</span></li><li><span>Relevant security or identity & access management certifications (for example in information security or audit) are a strong advantage.</span></li><li><p><span>Project or programme management certifications are considered an advantage.</span></p><p> </p></li></ul><p><span><strong>Professional Experience</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>At least 5 years of experience in Identity & Access Management / Identity Governance, including several years in a senior leadership role with responsibility for teams and complex environments.</span></li><li><span>Proven track record in implementing and operating identity governance solutions and role‑based access models in a large, regulated organisation.</span></li><li><span>Experience in banking or another highly regulated, control‑intensive industry (for example financial services, luxury, pharmaceuticals).</span></li><li><p><span>Demonstrated experience managing complex, multi‑stakeholder programmes and interacting with internal and external auditors and senior management.</span></p><p> </p></li></ul><p><span><strong>Technical and Functional Knowledge</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>Deep understanding of identity and access management concepts, including identity lifecycle, provisioning and deprovisioning, access recertification, role‑based access control and segregation of duties.</span></li><li><span>Strong knowledge of access control models and business role design, with the ability to define pragmatic, scalable solutions that balance control and usability.</span></li><li><span>Familiarity with information security standards and control frameworks and with regulatory expectations in the financial sector.</span></li><li><span>Good understanding of application architectures and integration patterns (on‑premise, cloud, SaaS) relevant to access management, without disclosing internal security architecture or specific configurations in external materials.</span></li><li><p><span>Ability to translate technical identity and access topics into clear, business‑oriented language and governance decisions for senior stakeholders.</span></p><p> </p></li></ul><p><span><strong>Languages and Personal Skills</strong></span></p><ul style=\"list-style-type: disc;\"><li><span>Fluency in English and French (spoken and written) is required; additional languages are an advantage.</span></li><li><span>Strong analytical and problem‑solving skills, with a rigorous risk and control mindset and a focus on continuous improvement.</span></li><li><span>Mature leadership capabilities, with the ability to coach and develop a senior team and to influence stakeholders across Business, IT, Security and senior management.</span></li><li><p><span>High level of integrity, accountability and professionalism, aligned with EFG’s values and culture.</span></p><p> </p></li></ul><p><span><strong>Our Values</strong></span></p><p><span>· Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></p><p><span>· Hands-on: Being proactive to rapidly deliver high-quality results</span></p><p><span>· Passionate: Being committed and striving for excellence</span></p><p><span>· Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></p><p><span>· Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></p><p> </p>"
+            ],
+            "responsibilities": [],
+            "requirements": [],
+            "benefits": [],
+            "process": [],
+            "highlights": [],
+            "keywords": [],
+            "sections": [],
+            "readingMinutes": 6
+          }
+        }
+      },
+      "crawledAt": "2026-12-04T09:15:54.554Z",
+      "addressLocality": "Geneve",
+      "addressCountry": "CH",
+      "salaryMin": 97500,
+      "salaryMax": 165500,
+      "salarySource": "estimated",
+      "addressRegion": "GE",
+      "employmentType": "FULL_TIME",
+      "postalCode": "1201",
+      "streetAddress": "Geneve",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-19T09:15:54.554Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-21T21:19:37.019Z",
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6562",
+      "_qualityScore": 99,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "efg-6541",
+      "slug": "amministratore-di-backup-commvault-efg-international-ag-geneve",
+      "company": "EFG International AG",
+      "title": "IT Backup Specialist",
+      "location": "Geneve",
+      "canton": "GE",
+      "category": "tech",
+      "contract": "permanent",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-13T11:18:50+00:00",
+      "postedDate": "2026-11-13T11:18:50+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6541",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [
+              "<p><span><strong>General Info</strong></span></p><p><span>· Department: IT & Digital</span></p><p><span>· Work time Percentage: 100%</span></p><p><span>· Location: Geneva, Switzerland</span></p><p><span><strong>Our Company</strong></span></p><p><span>EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation.</span></p><p><span><strong>Our Purpose and Mission</strong></span></p><p><span>Empowering entrepreneurial minds to create value – today and for the future. We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.</span></p><p><span><strong>Job Description</strong></span></p><p><span>As an <strong>IT Backup and Recovery Specialist</strong>, you will take technical ownership of the administration, operation and continuous improvement of enterprise backup and recovery services. You will help ensure that data can be reliably protected and restored in line with business, security and regulatory requirements.</span></p><p><span>This is an individual contributor role working closely with infrastructure and application specialists, Information Security, Risk and Compliance. You will also participate in a 24/7 on-call rotation.</span></p><p><span><strong>Key Responsibilities</strong></span></p><p><span>· <strong>Administer</strong> enterprise backup and recovery services, maintaining their reliability and availability.</span></p><p><span>· <strong>Monitor</strong> backup operations, investigate failures and implement improvements to meet agreed service requirements.</span></p><p><span>· <strong>Perform</strong> and validate data restores across a range of enterprise workloads, documenting outcomes and addressing issues.</span></p><p><span>· <strong>Maintain</strong> backup and retention arrangements in line with business, security, audit and regulatory requirements.</span></p><p><span>· <strong>Coordinate</strong> service changes and improvements with Infrastructure, Information Security and Risk stakeholders.</span></p><p><span>· <strong>Participate</strong> in recovery exercises and document results and follow-up actions for relevant stakeholders and auditors.</span></p><p><span>· <strong>Manage</strong> capacity and performance in collaboration with infrastructure and storage specialists.</span></p><p><span>· <strong>Provide</strong> specialist operational assistance and participate in a 24/7 on-call rotation, including work outside normal business hours when required.</span></p><p><span><strong>Requirements and Qualifications</strong></span></p><p><span><strong>Education</strong></span></p><p><span>· Minimum: Bachelor’s degree in Computer Science, Information Technology or a closely related field, or an equivalent combination of education and professional experience.</span></p><p><span>· Preferred: A professional certification in backup and recovery; an enterprise storage certification is an advantage.</span></p><p><span><strong>Professional experience</strong></span></p><p><span>· At least 3 years of hands-on experience administering backup and recovery services in a complex enterprise environment.</span></p><p><span>· Experience managing backup operations, resolving failures, maintaining performance and capacity, and conducting end-to-end restorations.</span></p><p><span>· Experience in a regulated or banking environment is an advantage.</span></p><p><span>· Experience participating in recovery exercises and supporting 24/7 on-call operations is preferred.</span></p><p><span><strong>Technical and functional knowledge</strong></span></p><p><span>· Strong knowledge of enterprise backup and recovery practices, including data protection, retention and restoration.</span></p><p><span>· Experience protecting and restoring a range of enterprise workloads, including servers, virtual environments, collaboration services and databases.</span></p><p><span>· Understanding of enterprise storage concepts and experience working with storage specialists.</span></p><p><span>· Ability to maintain operational documentation and reports, troubleshoot issues and prioritise work effectively.</span></p><p><span>· Familiarity with automation for monitoring, reporting or recurring administration is an advantage.</span></p><p><span>· Strong communication and collaboration skills when working with technical specialists, application owners, Information Security, Risk, auditors and external partners.</span></p><p><span><strong>Languages</strong></span></p><p><span>· Fluent in French and English, both spoken and written.</span></p><p><span><strong>Our Values</strong></span></p><p><span>· Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></p><p><span>· Hands-on: Being proactive to rapidly deliver high-quality results</span></p><p><span>· Passionate: Being committed and striving for excellence</span></p><p><span>· Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></p><p><span>· Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></p><p><span>Please ensure to attach a cover letter to your CV when filling the application.</span></p><p> </p>"
+            ],
+            "responsibilities": [],
+            "requirements": [],
+            "benefits": [],
+            "process": [],
+            "highlights": [],
+            "keywords": [],
+            "sections": [],
+            "readingMinutes": 3
+          }
+        }
+      },
+      "crawledAt": "2026-12-04T09:15:54.550Z",
+      "addressLocality": "Geneve",
+      "addressCountry": "CH",
+      "salaryMin": 63000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "addressRegion": "GE",
+      "employmentType": "FULL_TIME",
+      "postalCode": "1201",
+      "streetAddress": "Geneve",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T09:15:54.550Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-14T09:15:44.873Z",
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6541",
+      "_qualityScore": 95,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 20,
         "translation": 25,
         "completeness": 25
       }
@@ -1322,7 +1202,7 @@
           }
         }
       },
-      "crawledAt": "2026-11-28T09:15:27.891Z",
+      "crawledAt": "2026-12-04T09:15:54.547Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 63000,
@@ -1333,10 +1213,386 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:15:27.891Z",
+      "validThrough": "2027-02-25T09:15:54.547Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.211Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6496",
+      "_qualityScore": 99,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "efg-6349",
+      "slug": "gestione-configurazione-efg-international-ag-geneve",
+      "company": "EFG International AG",
+      "title": "IT Configuration Manager",
+      "location": "Geneve",
+      "canton": "GE",
+      "category": "tech",
+      "contract": "permanent",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-23T16:19:21+00:00",
+      "postedDate": "2026-11-23T16:19:21+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6349",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [
+              "<p><span><strong>IT Configuration Manager</strong></span></p><p><span><strong>General Info</strong></span></p><p><span>· Department: IT & Digital</span></p><p><span>· Work time Percentage: 100%</span></p><p><span>· Location: Geneva </span></p><p><span><strong>Our Company</strong></span></p><p><span>EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation.</span></p><p><span><strong>Our Purpose and Mission</strong></span></p><p><span>Empowering entrepreneurial minds to create value – today and for the future. We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.</span></p><p><span><strong>Job Description</strong></span></p><p><span>We are looking for an <strong>IT Configuration Manager</strong> to maintain reliable information about IT assets and services. You will work with IT colleagues and other stakeholders to improve data quality, provide information for reporting and audits, and contribute to effective IT service management.</span></p><p><span>Configuration management is the primary focus of the role. You will also provide backup for change management and contribute to incident resolution and root cause analysis when needed. </span></p><p><span><strong>Key Responsibilities</strong></span></p><ul style=\"list-style-type: disc;\"><li><span><strong>Maintain</strong> accurate and complete configuration records throughout the lifecycle of IT assets, working with IT colleagues to document changes. </span></li><li><span><strong>Review</strong> configuration data, resolve inconsistencies and identify opportunities to improve data quality. </span></li><li><span><strong>Develop and maintain</strong> configuration management documentation and standards, and help IT colleagues understand and apply them. </span></li><li><span><strong>Provide</strong> configuration information and reports to support internal and external audits and compliance requirements. </span></li><li><span><strong>Collaborate</strong> with IT service management colleagues to ensure configuration information supports change, incident and problem management. </span></li><li><span><strong>Provide</strong> backup for change management and contribute to incident resolution and root cause analysis when needed. </span></li><li><span><strong>Track</strong> configuration data quality and prepare reports to inform stakeholders and support improvements. </span></li></ul><p><span><strong>Requirements and Qualifications</strong></span></p><ul style=\"list-style-type: disc;\"><li><span><strong>Education:</strong> No minimum or preferred formal educational qualification is specified.</span></li><li><span><strong>Professional experience:</strong> At least six years’ experience in IT change and configuration management. Experience in banking or financial services is preferred. </span></li><li><span><strong>Technical and functional knowledge:</strong> Strong understanding of IT service management practices, including ITIL; experience managing configuration data, improving data quality and producing reports; and the ability to coordinate with technical stakeholders. ITIL certification is a strong asset. </span></li><li><span><strong>Languages:</strong> Fluent spoken and written French and English. </span></li></ul><p> </p><p><span><strong>Our Values</strong></span></p><p><span>· Accountability: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></p><p><span>· Hands-on: Being proactive to rapidly deliver high-quality results</span></p><p><span>· Passionate: Being committed and striving for excellence</span></p><p><span>· Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></p><p><span>· Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></p><p> </p><p><span>Please ensure to attach a cover letter to your CV when filling the application.</span></p><p> </p>"
+            ],
+            "responsibilities": [],
+            "requirements": [],
+            "benefits": [],
+            "process": [],
+            "highlights": [],
+            "keywords": [],
+            "sections": [],
+            "readingMinutes": 3
+          }
+        }
+      },
+      "crawledAt": "2026-12-04T09:15:54.545Z",
+      "addressLocality": "Geneve",
+      "addressCountry": "CH",
+      "salaryMin": 97500,
+      "salaryMax": 165500,
+      "salarySource": "estimated",
+      "addressRegion": "GE",
+      "employmentType": "FULL_TIME",
+      "postalCode": "1201",
+      "streetAddress": "Geneve",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-22T09:15:54.545Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-23T21:17:47.178Z",
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6349",
+      "_qualityScore": 99,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "efg-6610",
+      "slug": "responsabile-financial-institutions-administration-efg-international-ag-lugano",
+      "company": "EFG International AG",
+      "title": "Head of Financial Institutions Administration",
+      "location": "Lugano",
+      "canton": "TI",
+      "category": "finance",
+      "contract": "permanent",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01T13:26:24+00:00",
+      "postedDate": "2026-12-01T13:26:24+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6610",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [
+              "The role leads the administration and onboarding of financial institution counterparties (primarily banks) within the Global Markets & Treasury organisation, acting as the primary point of contact for all administrative and documentation matters with third‑party banks.",
+              "It operates as an Associate Director‑level individual contributor, working independently across a broad spectrum of onboarding, KYCIAML, trading documentation, and client instruction processes, with guidance from senior colleagues on more complex issues.",
+              "The role collaborates closely with Global Markets & Treasury, Risk, Legal & Compliance, Operations, Tax Competence Center, Tax Operations, and Data Service Administration to ensure that bank counterparties and banking client accounts are onboarded, maintained, and documented in line with internal policies and external regulations."
+            ],
+            "responsibilities": [
+              "Serve as the main entry point for all general enquiries from third party banks regarding administrative and documentation matters related to their relationship with EFG Bank AG.",
+              "Coordinate the onboarding of banks (including trading counterparties, cash correspondents, and custodians) in line with internal policies and external regulations, ensuring that all required steps and approvals are completed.",
+              "Coordinate and provide timely, accurate, and complete KYCIAML information to third party banks in cooperation with Compliance, ensuring they receive all required details on EFG Bank AG.",
+              "Act as Relationship Manager for existing banking client accounts and process client instructions (such as fund redemptions and securities transfers) in the relevant IT systems, ensuring correct execution and documentation.",
+              "Collect, verify, and organise KYCIAML documentation from third party banks in scope (counterparties and banking clients), ensuring completeness and consistency in close collaboration with Compliance and Tax colleagues.",
+              "Monitor onboarding and KYCIAML review progress and proactively follow up on outstanding items with internal and external stakeholders to ensure timely completion.",
+              "Coordinate trading documentation for bank counterparties, including ISDA Master Agreements, Credit Support Annexes (CSA), FX, repo, securities lending, and other trading related agreements, liaising with Legal, Risk, Tax, and Global Markets & Treasury to support the negotiation process from an administrative perspective.",
+              "Ensure proper version control, execution tracking, and archiving of signed agreements, both electronically and physically, in accordance with internal standards.",
+              "Maintain data quality and accuracy by keeping up to date information on banks’ name changes, addresses, and mergers in the relevant IT systems.",
+              "Contribute to projects enhancing EFG’s banking network, supporting process improvements and efficiency gains in onboarding, documentation, and data management. Support projects aimed at enhancing EFG’s banking network, including initiatives to streamline onboarding workflows, improve documentation processes, and strengthen data quality for financial institution counterparties.",
+              "Participate in cross functional process improvement initiatives involving Global Markets & Treasury, Risk, Legal & Compliance, Operations, Tax Competence",
+              "Center, Tax Operations, and Data Service Administration, providing subject matter input on administrative and documentation requirements for financial institutions."
+            ],
+            "requirements": [
+              "Commercial school qualification. Bachelor’s degree in Finance or a related field is preferred.",
+              "6 or more years of relevant experience in private banking or a comparable financial services environment",
+              "Knowledge of financial institution onboarding, including trading counterparties, cash correspondents and custodians.",
+              "Strong understanding of KYC/AML requirements and documentation standards for banks and banking clients, with the ability to coordinate with Compliance and Tax teams.",
+              "Familiarity with trading documentation frameworks, including ISDA Master Agreements, Credit Support Annexes, FX, repo, securities lending and other trading-related agreements.",
+              "Understanding of internal policies and external regulatory requirements relevant to financial institution relationships.<br>Ability to process client instructions, including fund redemptions and securities transfers, and maintain counterparty data in relevant systems.",
+              "Fluency in English. Italian or German are a plus.",
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results",
+              "<strong>Passionate</strong>: Being committed and striving for excellence",
+              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset",
+              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit."
+            ],
+            "benefits": [],
+            "process": [],
+            "highlights": [
+              "Serve as the main entry point for all general enquiries from third party banks regarding administrative and documentation matters related to their relationship with EFG Bank AG.",
+              "Coordinate the onboarding of banks (including trading counterparties, cash correspondents, and custodians) in line with internal policies and external regulations, ensuring that all required steps and approvals are completed.",
+              "Coordinate and provide timely, accurate, and complete KYCIAML information to third party banks in cooperation with Compliance, ensuring they receive all required details on EFG Bank AG.",
+              "Commercial school qualification. Bachelor’s degree in Finance or a related field is preferred.",
+              "6 or more years of relevant experience in private banking or a comparable financial services environment",
+              "Knowledge of financial institution onboarding, including trading counterparties, cash correspondents and custodians."
+            ],
+            "keywords": [
+              "Commercial school qualification. Bachelor’s degree in Finance or a related field is preferred.",
+              "6 or more years of relevant experience in private banking or a comparable financial services environment",
+              "Knowledge of financial institution onboarding",
+              "Strong understanding of KYC/AML requirements and documentation standards for banks and banking clients",
+              "Familiarity with trading documentation frameworks",
+              "Serve as the main entry point for all general enquiries from third party banks regarding administrative and documentation matters related to their relationship with EFG Bank AG.",
+              "Coordinate the onboarding of banks (including trading counterparties",
+              "Coordinate and provide timely",
+              "Act as Relationship Manager for existing banking client accounts and process client instructions (such as fund redemptions and securities transfers) in the relevant IT systems"
+            ],
+            "sections": [
+              {
+                "id": "company",
+                "heading": "Our Company",
+                "paragraphs": [
+                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice. <br>EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
+                ],
+                "bullets": []
+              },
+              {
+                "id": "company",
+                "heading": "Our Purpose and Mission",
+                "paragraphs": [
+                  "Empowering entrepreneurial minds to create value – today and for the future.",
+                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value."
+                ],
+                "bullets": []
+              }
+            ],
+            "readingMinutes": 5
+          }
+        }
+      },
+      "crawledAt": "2026-12-04T09:15:54.541Z",
+      "addressLocality": "Lugano",
+      "addressCountry": "CH",
+      "salaryMin": 142000,
+      "salaryMax": 249500,
+      "salarySource": "estimated",
+      "streetAddress": "Via Pretorio 22",
+      "postalCode": "6900",
+      "addressRegion": "TI",
+      "employmentType": "FULL_TIME",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-02T09:15:54.541Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T14:58:57.654Z",
+      "_qualityScore": 100,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 25,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "efg-6365",
+      "slug": "consulente-senior-per-la-pianificazione-patrimoniale-efg-international-ag-zurich",
+      "company": "EFG International AG",
+      "title": "Senior Wealth Planner",
+      "location": "Zurich",
+      "canton": "ZH",
+      "category": "finance",
+      "contract": "permanent",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-02T14:24:05+00:00",
+      "postedDate": "2026-12-02T14:24:05+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6365",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [
+              "The Senior Wealth Planner is the region specific subject matter expert responsible to address (primarily Swiss) but also Austrian, German or Italian clients wealth planning needs and objectives - including relocation to and within Switzerland & Italy, & structuring through Civil & common law solutions, including wills, gifts, usufructs, companies, trust, foundations, Family office, insurance solutions and other constellations."
+            ],
+            "responsibilities": [
+              "Work directly with CROs (Client Relationship Officers), clients and prospects to support clients on their wealth planning related needs.",
+              "In specific support in succession and estate planning, relocation, tax & philanthropic planning as well as corporate restructuring.",
+              "As DACH and Italy subject matter expert, conduct awareness training/discussions with EFG CROs and other internal functions on relevant technical product/market updates relevant to the wealth planning space.",
+              "Work with EFG Wealth Solutions (trustees) to facilitate the establishment of EFG trust structures for clients, when appropriate.",
+              "Work with all relevant parties (internal and external to EFG) to assist in the processing and closure of wealth planning cases with DACH or Italy focus or nexus.",
+              "Develop and maintain strong network of external advisors (Lawyers, Accountants, etc), Insurance brokers and other counterparties with a particular focus on the Swiss market.",
+              "Work closely with the Global Head of Wealth Planning and Regional Head of Wealth Planning on the achievement, monitoring and regularly reporting of financial performance and business development efforts.",
+              "Contribute to content for publications etc generated by Global Wealth Planning team."
+            ],
+            "requirements": [
+              "Proven working experience of at least 10 years within Swiss focused wealth planning (financial planning, tax, inheritance) ideally in a private bank/trust company/ insurance brokerage/law or accounting firm.",
+              "In-depth knowledge, understanding and experience of (a) the uses wealth planning tools from Civil & Common law jurisdictions such as wills, gifts, usufructs, trusts, foundations, Family office and companies and (b) UHNW insurance solutions.",
+              "Swiss qualified lawyer; holding additional qualifications linked to the area of interest (e.g., TEP, LL.M. in tax).",
+              "Sound proven knowledge of the tax, legal & regulatory landscape in Switzerland primary and in above mentioned other locations would be appreciated.",
+              "High client -and service- orientation as well as strong communication skills and stakeholder management skills on all levels.",
+              "Strong organisational skills, structured approach, strict adherence to compliance requirements.",
+              "Committed team player with a good interpersonal skill set.",
+              "Strong ability to cope under pressure, a great level of flexibility combined with a strong motivation and hands-on attitude.",
+              "Strong risk awareness and the willingness to work in an international, fast paced environment.",
+              "Languages: German, English, and any other languages such as Italian would be appreciated."
+            ],
+            "benefits": [
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement.",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results.",
+              "<strong>Passionate</strong>: Being committed and striving for excellence",
+              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset.",
+              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.<br>"
+            ],
+            "process": [],
+            "highlights": [
+              "Work directly with CROs (Client Relationship Officers), clients and prospects to support clients on their wealth planning related needs.",
+              "In specific support in succession and estate planning, relocation, tax & philanthropic planning as well as corporate restructuring.",
+              "As DACH and Italy subject matter expert, conduct awareness training/discussions with EFG CROs and other internal functions on relevant technical product/market updates relevant to the wealth planning space.",
+              "Proven working experience of at least 10 years within Swiss focused wealth planning (financial planning, tax, inheritance) ideally in a private bank/trust company/ insurance brokerage/law or accounting firm.",
+              "In-depth knowledge, understanding and experience of (a) the uses wealth planning tools from Civil & Common law jurisdictions such as wills, gifts, usufructs, trusts, foundations, Family office and companies and (b) UHNW insurance solutions.",
+              "Swiss qualified lawyer; holding additional qualifications linked to the area of interest (e.g., TEP, LL.M. in tax).",
+              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement.",
+              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results."
+            ],
+            "keywords": [
+              "Proven working experience of at least 10 years within Swiss focused wealth planning (financial planning",
+              "In-depth knowledge",
+              "Swiss qualified lawyer",
+              "Sound proven knowledge of the tax",
+              "High client -and service- orientation as well as strong communication skills and stakeholder management skills on all levels.",
+              "Work directly with CROs (Client Relationship Officers)",
+              "In specific support in succession and estate planning",
+              "As DACH and Italy subject matter expert",
+              "Work with EFG Wealth Solutions (trustees) to facilitate the establishment of EFG trust structures for clients"
+            ],
+            "sections": [
+              {
+                "id": "company",
+                "heading": "Our Company",
+                "paragraphs": [
+                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.",
+                  "EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
+                ],
+                "bullets": []
+              },
+              {
+                "id": "company",
+                "heading": "Our Purpose and Mission",
+                "paragraphs": [
+                  "Empowering entrepreneurial minds to create value – today and for the future.",
+                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value."
+                ],
+                "bullets": []
+              }
+            ],
+            "readingMinutes": 4
+          }
+        }
+      },
+      "crawledAt": "2026-12-04T09:15:54.514Z",
+      "addressLocality": "Zurich",
+      "addressCountry": "CH",
+      "salaryMin": 189000,
+      "salaryMax": 331500,
+      "salarySource": "estimated",
+      "addressRegion": "ZH",
+      "employmentType": "FULL_TIME",
+      "postalCode": "8001",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "EFG International AG",
+        "streetAddress": "Bleicherweg 8",
+        "postalCode": "8001",
+        "addressLocality": "Zurich",
+        "addressRegion": "ZH",
+        "checkedAt": "2026-10-31T20:48:45.577Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Bleicherweg 8",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-03T09:15:54.514Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T14:58:57.635Z",
+      "_qualityScore": 100,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 25,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "efg-6597",
+      "slug": "erp-project-tirocinante-finanza-geneva-efg-international-ag-geneve",
+      "company": "EFG International AG",
+      "title": "ERP Project Intern - Finance (Geneva)",
+      "location": "Geneve",
+      "canton": "GE",
+      "category": "finance",
+      "contract": "temporary",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-24T16:42:16+00:00",
+      "postedDate": "2026-11-24T16:42:16+00:00",
+      "postingDateSource": "reported",
+      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6597",
+      "applyUrl": "https://www.efginternational.com/us/about/careers",
+      "source": "Oracle HCM API",
+      "sourceLang": "en",
+      "companyKey": "efg-international",
+      "companyDomain": "efginternational.com",
+      "canonicalContent": {
+        "byLocale": {
+          "en": {
+            "summary": [
+              "<p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Job Title</span></span></p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\">ERP Project Intern - Finance</p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"> </p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Department</span></span></p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\">Finance</p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"> </p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Location</span></span></p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\">Geneva</p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"> </p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Job Description</span></span></p><p><span>The ERP Project Finance intern will support the Finance department in a strategic project to select and implement a new ERP system for the bank. Working closely with Finance, IT and Project Management, the intern will help gather and structure requirements, analyse ERP solutions, support vendor evaluations, contribute to project documentation and coordination, and, after selection, participate in the preparation and early stages of the ERP implementation.</span></p><p> </p><p><span style=\"display: none;\">Top of Form</span></p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Main Responsibilities</span></span></p><ul style=\"list-style-type: square;\"><li><span style=\"color: rgb(51, 59, 64);\">Project & Coordination Support</span><ul><li><span style=\"color: rgb(51, 59, 64);\">Assist the project manager and Finance lead in planning and tracking project activities, milestones and deliverables.</span></li><li><span style=\"color: rgb(51, 59, 64);\">Prepare and maintain project documentation (meeting minutes, action logs, status reports, presentations).</span></li></ul></li><li><span style=\"color: rgb(51, 59, 64);\">Finance Requirements & Process Analysis</span><ul><li><span style=\"color: rgb(51, 59, 64);\">Support the collection and documentation of Finance requirements (e.g. general ledger, AP/AR, fixed assets, consolidation, reporting).</span></li><li><span style=\"color: rgb(51, 59, 64);\">Help map and document current Finance processes and contribute to defining target (“to be”) processes.</span></li><li><span style=\"color: rgb(51, 59, 64);\">Assist in structuring and prioritising requirements into clear lists or matrices.</span></li></ul></li><li><span style=\"color: rgb(51, 59, 64);\">ERP & Vendor Evaluation Support</span><ul><li><span style=\"color: rgb(51, 59, 64);\">Contribute to the preparation of RFI/RFP materials (questionnaires, requirement catalogues, evaluation criteria).</span></li><li><span style=\"color: rgb(51, 59, 64);\">Help collect and compare information on ERP vendors and solutions from a Finance perspective (functional coverage, reporting, controls, integration with banking systems).</span></li><li><span style=\"color: rgb(51, 59, 64);\">Support the preparation of comparison summaries, evaluation scorecards and decision support material.</span></li></ul></li><li><span style=\"color: rgb(51, 59, 64);\">Workshops, Demos & Stakeholder Engagement</span><ul><li><span style=\"color: rgb(51, 59, 64);\">Help organise workshops, vendor demos and Finance stakeholder meetings.</span></li><li><span style=\"color: rgb(51, 59, 64);\">Support the preparation of demo scripts and use cases relevant for Finance.</span></li><li><span style=\"color: rgb(51, 59, 64);\">Capture feedback from participants and help consolidate it into structured evaluation outputs.</span></li></ul></li><li><span style=\"color: rgb(51, 59, 64);\">Data, Reporting & Documentation</span><ul><li>Assist in preparing data samples, templates and simple analyses required during the selection phase.</li><li>Maintain well-structured documentation and shared repositories (requirements, decisions, risks, open points).</li></ul></li><li>Risk, Controls & Compliance (Finance Focus)<ul><li>Support the documentation of key Finance control and compliance aspects (e.g. segregation of duties, audit trail, closing controls), under guidance from senior staff.</li></ul></li><li>Implementation Preparation & Support (Post Selection)<ul><li>After ERP selection, support preparation activities for implementation (e.g. refinement of requirements, validation of design assumptions, planning of Finance-related tasks).</li><li>Assist in activities such as test case preparation, data preparation, and coordination with Finance users during early implementation phases.</li><li>Help document lessons learned and feedback from Finance stakeholders during the initial implementation steps.</li></ul></li></ul><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"> </p><p style=\"margin-left: 8.5pt; text-indent: -8.5pt;\"><span style=\"color: rgb(140, 63, 62);\"><span lang=\"DE\" style=\"font-size: 14pt;\">Profile / Background</span></span></p><ul style=\"list-style-type: square;\"><li>Education<ul><li>Currently enrolled in a Bachelor’s or Master’s degree in Finance, Accounting, Business Administration, Information Systems, or a related field.</li></ul></li><li>Technical & Analytical Skills<ul><li>Strong analytical skills and ability to structure and synthesise information.</li><li>Good command of office tools, in particular spreadsheets and presentations.</li><li>Interest in ERP systems and Finance/Accounting processes.</li></ul></li><li>Soft Skills<ul><li>Strong written and verbal communication skills.</li><li>Ability to work collaboratively with Finance, IT and other stakeholders.</li><li>High attention to detail, reliability and good organisational skills.</li><li>Proactive, curious and willing to learn in a project driven environment.</li></ul></li><li>Languages<ul><li>Very good command of English and French (written and spoken).</li></ul></li></ul><p> </p><p><span style=\"color: rgb(140, 63, 62);\"><span style=\"font-size: 14pt; line-height: 107%;\">Skills and experience</span></span></p><ul style=\"list-style-type: square;\"><li>Preferred initial exposure to accounting or ERP/finance systems (e.g. through coursework, internships or student projects).</li><li>Basic understanding of banking or financial services.</li><li>Experience working in teams on projects or case studies.</li></ul><p> </p><p><span style=\"color: rgb(140, 63, 62);\"><span style=\"font-size: 14pt; line-height: 107%;\">What we Offer</span></span></p><ul style=\"list-style-type: square;\"><li>Direct involvement in a strategic ERP selection and early implementation project within the Finance function.</li><li>Practical exposure to Finance processes, ERP solutions and project management in a banking environment.</li><li>Opportunity to collaborate with experienced Finance and IT professionals.</li><li>A learning oriented environment with regular guidance and feedback.</li></ul><p> </p><p><span style=\"color: rgb(140, 63, 62);\"><span style=\"font-size: 14pt; line-height: 107%;\">Our Values</span></span></p><ul style=\"list-style-type: square;\"><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Accountability</strong></span><span style=\"color: rgb(51, 60, 64);\">: Taking ownership for tasks and challenges, as well as seeking continuous improvement</span></p></li><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Hands-on</strong></span><span style=\"color: rgb(51, 60, 64);\">: Being proactive to rapidly deliver high-quality results</span></p></li><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Passionate</strong></span><span style=\"color: rgb(51, 60, 64);\">: Being committed and striving for excellence</span></p></li><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Solution-driven</strong></span><span style=\"color: rgb(51, 60, 64);\">: Focusing on client outcomes and treating clients fairly with a risk-aware mindset</span></p></li><li><p class=\"Bulletlist\"><span style=\"color: rgb(51, 60, 64); font-family: \"Fira Sans\", sans-serif;\"><strong>Partnership-oriented</strong></span><span style=\"color: rgb(51, 60, 64);\">: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.</span></p></li></ul>"
+            ],
+            "responsibilities": [],
+            "requirements": [],
+            "benefits": [],
+            "process": [],
+            "highlights": [],
+            "keywords": [],
+            "sections": [],
+            "readingMinutes": 5
+          }
+        }
+      },
+      "crawledAt": "2026-12-02T14:58:57.692Z",
+      "addressLocality": "Geneve",
+      "addressCountry": "CH",
+      "salaryMin": 73000,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "addressRegion": "GE",
+      "employmentType": "FULL_TIME",
+      "postalCode": "1201",
+      "streetAddress": "Geneve",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-09T14:58:57.692Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-24T21:16:44.042Z",
+      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6597",
       "_qualityScore": 99,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -1792,179 +2048,7 @@
         "translation": 25,
         "completeness": 25
       }
-    },
-    {
-      "id": "efg-6336",
-      "slug": "responsabile-governance-e-supervisione-del-rischio-legale-e-conformita-efg-international-ag-geneve",
-      "company": "EFG International AG",
-      "title": "Governance & Risk Oversight Manager Legal & Compliance",
-      "location": "Geneve",
-      "canton": "GE",
-      "category": "finance",
-      "contract": "permanent",
-      "currency": "CHF",
-      "featured": false,
-      "postedDate": "",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6336",
-      "source": "Oracle HCM API",
-      "sourceLang": "en",
-      "companyKey": "efg-international",
-      "companyDomain": "efginternational.com",
-      "canonicalContent": {
-        "byLocale": {
-          "en": {
-            "summary": [
-              "This senior role sits at the core of the Legal & Compliance COO Office and directly supports the COO in leading the Group’s compliance risk management and control agenda.",
-              "The role provides structure, coordination, and analytical oversight across all key compliance risk processes. Acting as the COO’s delegate in selected committees and internal governance forums, the incumbent also liaises with Global & Swiss Head of Sanction, Global & Swiss Head of FCC and Global & Swiss Head of CRC to ensure risk alignment and actionable reporting across the Compliance function."
-            ],
-            "responsibilities": [],
-            "requirements": [
-              "Solid understanding of compliance environments and internal control frameworks in banking or financial services.",
-              "Autonomy, reliability, and high ownership mindset; able to deliver in fast-paced and high-responsibility contexts.",
-              "Global mindset with excellent cross-cultural communication skills.",
-              "Excellent analytical and report structuring skills (Excel, PowerPoint; Power BI is a plus).",
-              "Able to constructively challenge, consolidate inputs, and ensure data integrity.",
-              "Fluency in English",
-              "Minimum 10 years’ experience in financial crime compliance, sanctions advisory, or internal controls within private banking or financial institutions.",
-              "Demonstrated experience leading or coordinating risk frameworks, control testing, and monitoring activities.",
-              "Prior exposure to high-level governance, audit interaction, and regulatory scrutiny.",
-              "University degree in Law, Economics, Business Administration, or related field.",
-              "Accountability: Taking ownership for tasks and challenges as well as seeking continuous improvement",
-              "Hands-on: Being proactive to rapidly deliver high-quality results",
-              "Passionate: Being committed and striving for excellence",
-              "Solution-driven: Focusing on client outcomes and treating clients fairly with a risk-aware mindset",
-              "Partnership-oriented: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit."
-            ],
-            "benefits": [],
-            "process": [],
-            "highlights": [
-              "Solid understanding of compliance environments and internal control frameworks in banking or financial services.",
-              "Autonomy, reliability, and high ownership mindset; able to deliver in fast-paced and high-responsibility contexts.",
-              "Global mindset with excellent cross-cultural communication skills."
-            ],
-            "keywords": [
-              "Solid understanding of compliance environments and internal control frameworks in banking or financial services.",
-              "Autonomy",
-              "Global mindset with excellent cross-cultural communication skills.",
-              "Excellent analytical and report structuring skills (Excel",
-              "Able to constructively challenge"
-            ],
-            "sections": [
-              {
-                "id": "company",
-                "heading": "Our Company",
-                "paragraphs": [
-                  "EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.",
-                  "EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation."
-                ],
-                "bullets": []
-              },
-              {
-                "id": "company",
-                "heading": "Our Purpose and Mission",
-                "paragraphs": [
-                  "Empowering entrepreneurial minds to create value – today and for the future.",
-                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value."
-                ],
-                "bullets": []
-              },
-              {
-                "id": "details",
-                "heading": "Risk Framework Governance",
-                "paragraphs": [],
-                "bullets": [
-                  "Act as the Global point of contact for all matters related to the Legal & Compliance risk framework.",
-                  "Maintain and regularly review the risk taxonomy and mapping of compliance risks, ensuring alignment with the Global Risk function’s methodology and updates.",
-                  "Oversee the consistency of risk classification across the Compliance function and ensure traceability with Group Risk definitions.",
-                  "Coordinate the periodic review of the Compliance Risk Appetite Statement, in collaboration with the Global & Swiss Head of Sanction, Global & Swiss Head of FCC and Global & Swiss Head of CRC (hereafter the “SMEs”) and Group Risk, to ensure alignment with regulatory expectations and internal strategy.",
-                  "Support the integration of key risk processes (RCSA, KRI/KPI, CRA, monitoring outcomes, and audit themes) into a coherent and documented compliance risk framework.",
-                  "Ensure the availability of clear supporting documentation and act as guardian of methodology, definitions, and governance files.",
-                  "Participate in methodological discussions with Group Risk and contribute to the evolution of risk identification and measurement standard."
-                ]
-              },
-              {
-                "id": "details",
-                "heading": "Controls & Monitoring",
-                "paragraphs": [],
-                "bullets": [
-                  "Design and document 2LOD regulatory controls for the Legal & Compliance function in coordination with the SMEs.",
-                  "Develop and maintain the monitoring plan covering all compliance risks, ensuring clarity of scope, methodology, and frequency.",
-                  "Coordinate the execution of 2LOD monitoring activities with local teams and follow up on timely completion.",
-                  "Consolidate results from monitoring activities and thematic reviews, ensuring quality and consistency of findings.",
-                  "Assess whether identified findings impact the residual risk profile of the function and ensure appropriate escalation.",
-                  "Track remediation actions linked to monitoring outcomes and validate closure in coordination with control owners.",
-                  "Ensure documentation of controls and monitoring results is complete, traceable, and audit-ready.",
-                  "Act as point of contact for external auditors and internal assurance teams on monitoring-related topics."
-                ]
-              },
-              {
-                "id": "details",
-                "heading": "Compliance Risk Assessment (CRA)",
-                "paragraphs": [],
-                "bullets": [
-                  "Lead the annual Compliance Risk Assessment for all entities.",
-                  "Challenge local submissions and engage with stakeholders to ensure accurate risk scoring and appropriate mitigation measures.",
-                  "Consolidate results and produce executive-level reporting and dashboards.",
-                  "Track and report progress of CRA related action plans.",
-                  "Collaborate with the SMEs to update the CRA along the regulatory and internal risk framework.",
-                  "Collaborate with the Head of L&C Transformation on related system and process enhancements."
-                ]
-              },
-              {
-                "id": "details",
-                "heading": "Key Risk & Performance Indicators Governance",
-                "paragraphs": [],
-                "bullets": [
-                  "Consolidate and analyse reported data, trends, and actions from local teams and SMEs.",
-                  "Coordinate and challenge the KRI/KPI results including path to green where required.",
-                  "Facilitate the annual review cycle: propose new indicators and decommission outdated ones.",
-                  "Validate changes with SMEs to ensure consistency and relevance.",
-                  "Prepare reporting and narrative for governance committees",
-                  "Ensure linkage between indicators and other compliance risk processes (e.g., RCSA, audit)."
-                ]
-              },
-              {
-                "id": "details",
-                "heading": "Governance, COO Support",
-                "paragraphs": [],
-                "bullets": [
-                  "Provide risk insights and briefing materials to the COO and Group Head of Legal and Compliance for governance meetings.",
-                  "Represent the COO in internal committees and working groups as needed.",
-                  "Maintain oversight of open actions related to audits, risk assessments, and Board requests."
-                ]
-              }
-            ],
-            "readingMinutes": 5
-          }
-        }
-      },
-      "crawledAt": "2026-10-01T09:17:04.463Z",
-      "addressLocality": "Geneve",
-      "addressCountry": "CH",
-      "datePosted": "",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
-      "addressRegion": "GE",
-      "employmentType": "FULL_TIME",
-      "postalCode": "1201",
-      "country": "CH",
-      "firstSeenAt": "2026-06-25T22:13:58.906Z",
-      "salarySource": "estimated",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6336",
-      "postingDateSource": "unknown",
-      "streetAddress": "Geneve",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:21:01.758Z",
-      "validThroughSource": "build-clock-fallback",
-      "_qualityScore": 98,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 25,
-        "translation": 25,
-        "completeness": 23
-      }
     }
   ],
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

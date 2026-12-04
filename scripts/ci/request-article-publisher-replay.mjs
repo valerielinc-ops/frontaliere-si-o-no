@@ -14,12 +14,14 @@
 import { execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { readCorpusGitHubPat } from '../lib/corpus-github-pat.mjs';
+import { PUBLISHER_SOURCE_REPOSITORY } from './verify-publisher-dispatch.mjs';
 
 export const ARTICLE_SYNC_ISSUE_TITLE =
   'Article sync skipped: corpus mirror behind the published API';
 export const ARTICLE_L0_ISSUE_TITLE =
   'L0 Data Truth: corpus manifest is not usable';
-export const PUBLISHER_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+export const PUBLISHER_REPOSITORY = PUBLISHER_SOURCE_REPOSITORY;
 export const PUBLISHER_WORKFLOW = 'publish-api.yml';
 export const PUBLISHER_REF = 'main';
 export const REPLAY_MARKER = '<!-- ARTICLE_PUBLISHER_REPLAY: publish-api.yml -->';
@@ -347,7 +349,8 @@ const isMain = process.argv[1]
 
 if (isMain) {
   try {
-    requestPublisherReplay();
+    const publisherToken = await readCorpusGitHubPat();
+    requestPublisherReplay({ env: { ...process.env, PUBLISHER_GH_TOKEN: publisherToken } });
   } catch (error) {
     console.error(`[article-publisher-replay] ${error.message}`);
     process.exitCode = 1;

@@ -1,3 +1,5 @@
+import { evaluateExpression } from './helpers/workflowNeedsSimulator';
+import YAML from 'yaml';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -649,7 +651,32 @@ describe('runtime reliability watchdog', () => {
     const cathedralStart = job.indexOf('- name: Dispatch exact published dist to Cathedral SEO gates');
     const watchdogStep = job.slice(watchdogStart, job.indexOf('\n      - name:', watchdogStart + 1));
     const cathedralStep = job.slice(cathedralStart);
-    expect(job).toContain('needs: [deploy, resolve-nonit-publish, validate-dist, validate-live, publish]');
+    // Evaluated, not only matched: every outcome of every dependency, with and
+    // without an origin quarantine. Only the Pages deploy may decide.
+    const definition = YAML.parse(publishWorkflow).jobs['runtime-watchdog'];
+    const needs: string[] = definition.needs;
+    // resolve-publish-plan is listed for its quarantine outputs only.
+    expect(needs).toEqual([
+      'resolve-publish-plan', 'deploy', 'resolve-nonit-publish', 'validate-dist', 'validate-live', 'publish',
+    ]);
+    let combinations: Array<Record<string, string>> = [{}];
+    for (const need of needs) {
+      combinations = combinations.flatMap((entry) => ['success', 'failure', 'skipped', 'cancelled']
+        .map((outcome) => ({ ...entry, [need]: outcome })));
+    }
+    expect(combinations).toHaveLength(4 ** needs.length);
+    for (const quarantine of ['', 'true', 'false']) {
+      const wrong = combinations.filter((results) => Boolean(evaluateExpression(String(definition.if), {
+        result: (name) => results[name]!,
+        output: () => quarantine,
+        input: () => '',
+      })) !== (results.deploy === 'success'));
+      expect(wrong).toEqual([]);
+    }
+    // A step `if` would let a skipped job or a quarantine drop the dispatch.
+    const dispatch = definition.steps[0];
+    expect(dispatch.name).toBe('Dispatch runtime reliability watchdog');
+    expect(dispatch.if).toBeUndefined();
     expect(job).toMatch(/if:\s*>-\s*\n\s*\$\{\{ always\(\)/);
     expect(job).toContain("needs.deploy.result == 'success'");
     // The old gate skipped the watchdog exactly when the live site was broken.

@@ -295,6 +295,8 @@ describe('every workflow PR body writer crosses the deterministic gate', () => {
     const seedRepo = path.join(tempRoot, 'seed');
     const fakeBin = path.join(tempRoot, 'bin');
     const ghLog = path.join(tempRoot, 'gh-calls.log');
+    const sweepPath = '.github/workflows/issue-triage-sweep.yml';
+    const sweepBranch = 'loop-clock-triage-sweep-contract-sync';
     fs.mkdirSync(fakeBin);
 
     const isolatedGitEnv = {
@@ -313,12 +315,23 @@ describe('every workflow PR body writer crosses the deterministic gate', () => {
       run('git', ['init', '--initial-branch=main', seedRepo]);
       run('git', ['-C', seedRepo, 'config', 'user.name', 'fixture']);
       run('git', ['-C', seedRepo, 'config', 'user.email', 'fixture@example.invalid']);
-      const workflowPath = path.join(seedRepo, '.github', 'workflows', 'issue-triage.yml');
+      const workflowPath = path.join(seedRepo, sweepPath);
       fs.mkdirSync(path.dirname(workflowPath), { recursive: true });
       fs.writeFileSync(workflowPath, [
-        'name: Issue triage',
+        'name: Issue triage sweep',
         'on:',
         '  workflow_dispatch:',
+        'jobs:',
+        '  sweep:',
+        '    runs-on: ubuntu-latest',
+        '    steps:',
+        '      - run: echo triage',
+        '',
+      ].join('\n'));
+      const eventPath = '.github/workflows/issue-triage.yml';
+      const eventSource = [
+        'name: Issue triage',
+        'on:',
         '  issues:',
         '    types: [opened]',
         'jobs:',
@@ -327,15 +340,23 @@ describe('every workflow PR body writer crosses the deterministic gate', () => {
         '    steps:',
         '      - run: echo triage',
         '',
-      ].join('\n'));
-      run('git', ['-C', seedRepo, 'add', '--', '.github/workflows/issue-triage.yml']);
-      run('git', ['-C', seedRepo, 'commit', '-m', 'create base workflow']);
+      ].join('\n');
+      fs.writeFileSync(path.join(seedRepo, eventPath), eventSource);
+      run('git', ['-C', seedRepo, 'add', '--', sweepPath, eventPath]);
+      run('git', ['-C', seedRepo, 'commit', '-m', 'create base workflows']);
       run('git', ['-C', seedRepo, 'remote', 'add', 'origin', bareRepo]);
       run('git', ['-C', seedRepo, 'push', 'origin', 'main']);
+      run('git', ['-C', seedRepo, 'checkout', '-b', 'loop-clock-contract-sync']);
+      fs.appendFileSync(path.join(seedRepo, eventPath), '# old transport target\n');
+      run('git', ['-C', seedRepo, 'add', '--', eventPath]);
+      run('git', ['-C', seedRepo, 'commit', '-m', 'legacy transport change']);
+      run('git', ['-C', seedRepo, 'push', 'origin', 'loop-clock-contract-sync']);
+      const legacyHead = run('git', ['-C', seedRepo, 'rev-parse', 'HEAD']);
+      run('git', ['-C', seedRepo, 'checkout', 'main']);
       run(process.execPath, [path.join(ROOT, 'scripts/ci/patch-corpus-loop-clock-workflow.mjs'), '--file', workflowPath]);
-      run('git', ['-C', seedRepo, 'add', '--', '.github/workflows/issue-triage.yml']);
+      run('git', ['-C', seedRepo, 'add', '--', sweepPath]);
       run('git', ['-C', seedRepo, 'commit', '-m', 'add loop-clock contract']);
-      run('git', ['-C', seedRepo, 'push', 'origin', 'HEAD:loop-clock-contract-sync']);
+      run('git', ['-C', seedRepo, 'push', 'origin', `HEAD:${sweepBranch}`]);
       run('git', ['--git-dir', bareRepo, 'symbolic-ref', 'HEAD', 'refs/heads/main']);
 
       const fakeGh = path.join(fakeBin, 'gh');
@@ -367,12 +388,15 @@ describe('every workflow PR body writer crosses the deterministic gate', () => {
         PATH: `${fakeBin}${path.delimiter}${process.env.PATH ?? ''}`,
       };
       run('bash', [path.join(ROOT, 'scripts/ci/sync-loop-clock-to-corpus.sh')], ROOT, env);
-      expect(fs.readFileSync(ghLog, 'utf8')).toContain('pr create');
+      expect(fs.readFileSync(ghLog, 'utf8')).toContain(`--head ${sweepBranch}`);
+      expect(run('git', ['--git-dir', bareRepo, 'rev-parse', 'refs/heads/loop-clock-contract-sync'])).toBe(legacyHead);
+      expect(run('git', ['--git-dir', bareRepo, 'show', `${sweepBranch}:${eventPath}`])).toBe(eventSource);
+      expect(run('git', ['--git-dir', bareRepo, 'diff', '--name-only', 'main', sweepBranch]).trim()).toBe(sweepPath);
 
       const validOpenPr = [{
         baseRefName: 'main',
-        headRefName: 'loop-clock-contract-sync',
-        headRepositoryOwner: { login: 'nanakokyobashi-rgb' },
+        headRefName: sweepBranch,
+        headRepositoryOwner: { login: 'consolatoliechtenstein-art' },
         headRepository: { name: 'frontaliere-articles' },
         author: { login: 'fixture-bot' },
         isCrossRepository: false,
@@ -383,7 +407,7 @@ describe('every workflow PR body writer crosses the deterministic gate', () => {
       });
       expect(fs.readFileSync(ghLog, 'utf8').match(/pr create/g)).toHaveLength(1);
 
-      run('git', ['--git-dir', bareRepo, 'update-ref', 'refs/heads/main', 'refs/heads/loop-clock-contract-sync']);
+      run('git', ['--git-dir', bareRepo, 'update-ref', 'refs/heads/main', `refs/heads/${sweepBranch}`]);
       run('bash', [path.join(ROOT, 'scripts/ci/sync-loop-clock-to-corpus.sh')], ROOT, {
         ...env,
         OPEN_PR_JSON: '[]',

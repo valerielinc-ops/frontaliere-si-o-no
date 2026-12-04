@@ -303,16 +303,14 @@
     "slugByLocale": {
       "it": "campo-di-prova-tecnico-gn-oerlikon-wohlen",
       "en": "technician-gn-test-field-oerlikon-wohlen",
-      "de": "techniker-gn-pruffeld-oerlikon-ch",
+      "de": "techniker-gn-pruffeld-oerlikon-ch-4283b64f",
       "fr": "champ-d-essai-du-technicien-gn-oerlikon-wohlen"
     },
     "sector": "Tecnologia / Ingegneria di superficie",
     "expiredAt": "2026-11-09T21:46:03.585Z",
-    "previousSlugs": [
-      "techniker-gn-pruffeld-oerlikon-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "techniker-gn-pruffeld-oerlikon-ch-4283b64f",
         "techniker-gn-pruffeld-oerlikon-ch"
       ],
       "en": [
@@ -333,15 +331,21 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "techniker-gn-pruffeld-oerlikon-ch": "AG"
+        "techniker-gn-pruffeld-oerlikon-ch-4283b64f": "AG"
       },
       "en": {
         "techniker-gn-pruffeld-oerlikon-ch": "AG"
       },
       "fr": {
         "techniker-gn-pruffeld-oerlikon-ch": "AG"
+      },
+      "de": {
+        "techniker-gn-pruffeld-oerlikon-ch-4283b64f": "AG"
       }
-    }
+    },
+    "previousSlugs": [
+      "techniker-gn-pruffeld-oerlikon-ch"
+    ]
   },
   {
     "slug": "capo-team-electrical-engineering-oerlikon-wohlen-78f0a5d0",

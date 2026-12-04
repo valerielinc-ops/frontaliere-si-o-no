@@ -2296,9 +2296,26 @@ old_history_guard_main() {
 # global_data_pipeline_lease_release_for_backoff for the measurement that
 # changed this, and why narrowing the lock is safe here.
 GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=0
+GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID=""
 GROUPED_OWNERSHIP_VIEW_DIR=""
 GROUPED_OWNERSHIP_VIEW_SHA=""
 GROUPED_OWNERSHIP_CHANGED_COUNT=0
+global_data_pipeline_lease_start_heartbeat() {
+  [ "${DATA_PIPELINE_LEASE_AUTH:-}" = "github-oidc" ] || return 0
+  local lease_script="$1"
+  local parent_pid="$BASHPID"
+  node "$lease_script" heartbeat "$parent_pid" &
+  GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID=$!
+}
+
+global_data_pipeline_lease_stop_heartbeat() {
+  local pid="$GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID"
+  [ -n "$pid" ] || return 0
+  kill "$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null || true
+  GLOBAL_DATA_PIPELINE_LEASE_HEARTBEAT_PID=""
+}
+
 global_data_pipeline_lease_acquire() {
   [ "${DATA_PIPELINE_LEASE:-0}" = "1" ] || return 0
   local lease_script
@@ -2306,6 +2323,7 @@ global_data_pipeline_lease_acquire() {
   lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
   if node "$lease_script" acquire; then
     GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=1
+    global_data_pipeline_lease_start_heartbeat "$lease_script"
     return 0
   else
     lease_status=$?
@@ -2319,8 +2337,22 @@ global_data_pipeline_lease_acquire() {
   return "$lease_status"
 }
 
+# The federated writer renews only its existing lease immediately before each
+# bounded push. Any lost lease or renewal failure stops this attempt.
+global_data_pipeline_lease_renew_for_push() {
+  [ "${DATA_PIPELINE_LEASE:-0}" = "1" ] || return 0
+  [ "${DATA_PIPELINE_LEASE_AUTH:-}" = "github-oidc" ] || return 0
+  local lease_script
+  lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
+  if [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" != "1" ] || [ "$1" -gt 1800 ] || ! node "$lease_script" renew; then
+    echo "::error::global data pipeline lease renewal failed before the bounded push"
+    return 45
+  fi
+}
+
 global_data_pipeline_lease_cleanup() {
   local exit_status=$?
+  global_data_pipeline_lease_stop_heartbeat
   if [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" = "1" ]; then
     local lease_script
     lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
@@ -2466,6 +2498,7 @@ global_data_pipeline_lease_release_for_backoff() {
   [ "${GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED:-0}" = "1" ] || return 0
   local lease_script
   lease_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/global-data-pipeline-lease.mjs"
+  global_data_pipeline_lease_stop_heartbeat
   if node "$lease_script" release; then
     GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=0
     return 0
@@ -2473,7 +2506,8 @@ global_data_pipeline_lease_release_for_backoff() {
   # Rilascio fallito: il flag resta a 1, quindi il writer continua a comportarsi
   # da detentore e l'EXIT trap riprovera' il rilascio. Nessun `--resume` seguira'
   # (vedi sotto), quindi non si acquisisce due volte.
-  echo "::warning::global data-pipeline lease release before backoff failed; keeping the lease for this attempt (expires at TTL)"
+  global_data_pipeline_lease_start_heartbeat "$lease_script"
+  echo "::warning::global data-pipeline lease release before backoff failed; retaining the current ownership check"
   return 1
 }
 
@@ -2497,6 +2531,7 @@ global_data_pipeline_lease_resume_after_backoff() {
   # forma che `global_data_pipeline_lease_acquire` usa da sempre, qui sopra.
   if node "$lease_script" acquire --resume-wait; then
     GLOBAL_DATA_PIPELINE_LEASE_ACQUIRED=1
+    global_data_pipeline_lease_start_heartbeat "$lease_script"
     return 0
   else
     lease_status=$?
@@ -2680,6 +2715,80 @@ stage_isolated_blob() {
     echo "❌ grouped-isolated: could not stage $path in the private index — refusing a commit that would silently leave it out"
     return 1
   fi
+}
+
+# A missing worktree file is a deletion only when git says so. A path the sparse
+# checkout never materialised is skip-worktree, not deleted: read as deleted, the
+# whole-archive merge would drop every row it holds.
+expired_file_deleted_since_checkout() {
+  local base_sha="$1" file_path="$2"
+  [[ "$(git ls-files -t -- "$file_path")" != "S "* ]] || return 1
+  [ -n "$(git diff --no-renames --name-only --diff-filter=D "$base_sha" -- "$file_path")" ]
+}
+
+# A deleted file skips the per-file integrity guard on this path, so judge the
+# whole archive: rows may leave it with their file, but not most of its bytes.
+guard_expired_archive_deletion() {
+  local locals="$1" key="$2" key_work="$3" label="$4"
+  awk -F '\t' -v key="$key" '
+    $2 == "absent" { name = $1; sub(/.*\//, "", name); sub(/(\.shard-[0-9]+)?\.json$/, "", name); if (name == key) found = 1 }
+    END { exit !found }
+  ' "$locals" || return 0
+  node "$(dirname "$0")/crawler-slice-integrity.mjs" "$label" "$key_work/remote.json" "$key_work/merged.json"
+}
+
+# The expired archive of a crawler is one logical array in several files. Redo
+# as a whole the keys the per-file merge above cannot handle exactly: a row that
+# changed file while both sides changed the archive, or a merged file above the
+# push-safety ceiling (scripts/lib/expired-archive-tree-merge.mjs).
+merge_expired_archives_in_index() {
+  local index_file="$1" base_sha="$2" remote_sha="$3" scratch_root="$4"
+  local f blob keys key key_work label
+  local helper
+  helper="$(dirname "$0")/expired-archive-tree-merge.mjs"
+  scratch_root="$scratch_root/expired-archive"
+  rm -rf -- "$scratch_root"
+  mkdir -p -- "$scratch_root"
+  : > "$scratch_root/locals.tsv"
+  for f in "${RESOLVED_FILES[@]}"; do
+    [[ "$f" == data/jobs/expired/by-crawler/*.json ]] || continue
+    if [ "$GROUP_BATCH" = true ]; then
+      [ "${_BATCH_SNAPSHOT_OPERATION[$f]:-unchanged}" != unchanged ] || continue
+      blob=absent
+      [ "${_BATCH_SNAPSHOT_STATE[$f]}" != present ] || blob="${_BATCH_SNAPSHOT_BLOB[$f]}"
+    elif [ -f "$f" ]; then
+      git check-ignore -q "$f" 2>/dev/null && continue
+      blob="$(git hash-object -w -- "$f")" || return 1
+    else
+      [ "$EXTRA_ONLY" = true ] || expired_file_deleted_since_checkout "$base_sha" "$f" || continue
+      blob=absent
+    fi
+    printf '%s\t%s\n' "$f" "$blob" >> "$scratch_root/locals.tsv"
+  done
+  [ -s "$scratch_root/locals.tsv" ] || return 0
+
+  if ! keys="$(node "$helper" plan --base "$base_sha" --remote "$remote_sha" \
+    --index "$index_file" --locals "$scratch_root/locals.tsv" --work "$scratch_root")"; then
+    echo "❌ grouped-isolated: could not plan the whole-archive expired merge — refusing to publish"
+    return 1
+  fi
+  for key in $keys; do
+    key_work="$scratch_root/$key"
+    label="data/jobs/expired/by-crawler/${key}.json"
+    # Three whole archives are in memory at once (coop-ticino: 135 MB each on
+    # 2026-11-28), well above what any single slice merge needs.
+    if ! NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=8192" \
+      merge_data_json_3way "$key_work/base.json" "$key_work/remote.json" "$key_work/local.json" \
+      "$key_work/merged.json" url "$label" \
+      || ! node "$(dirname "$0")/../ci/canonicalize-expired-archive-slice.mjs" "$key_work/merged.json" "$label" \
+      || ! guard_expired_archive_deletion "$scratch_root/locals.tsv" "$key" "$key_work" "$label" \
+      || ! node "$helper" apply --key "$key" --remote "$remote_sha" --index "$index_file" --work "$scratch_root"; then
+      echo "❌ grouped-isolated: whole-archive merge failed for expired archive ${key} — refusing to publish"
+      return 1
+    fi
+    rm -rf -- "$key_work"
+  done
+  rm -rf -- "$scratch_root"
 }
 
 # Prints the tree id on stdout. This function runs with errexit suspended
@@ -3498,6 +3607,7 @@ commit_isolated_from_worktree() {
     echo "ℹ️ grouped-isolated attempt ${push_attempt}: ${computed_count} file(s) computed, ${reused_count} reused from the previous attempt"
 
     isolated_mark phase_started
+    merge_expired_archives_in_index "$tmp_index" "$base_sha" "$remote_sha" "$merge_dir" || return 1
     new_tree="$(write_isolated_tree "$tmp_index")" || return 1
     if [ "$compat_store_touched" = true ]; then
       repair_compat_manifest_in_index "$tmp_index" "$new_tree" "$merge_dir" || return 1
@@ -3556,6 +3666,7 @@ commit_isolated_from_worktree() {
     ensure_git_auth
     guarded_deadline="$(guarded_push_deadline)"
     push_timeout="$(guarded_push_remaining_seconds "$guarded_deadline")" || return 1
+    global_data_pipeline_lease_renew_for_push "$push_timeout" || return $?
     if push_out="$(run_bounded "$push_timeout" \
       "git push --no-thin origin <commit>:refs/heads/main" \
       git -c pack.window=0 -c pack.threads=1 push --no-thin \
@@ -3937,6 +4048,7 @@ push_out=""
 ensure_git_auth
 GUARDED_PUSH_DEADLINE="$(guarded_push_deadline)"
 PUSH_TIMEOUT="$(guarded_push_remaining_seconds "$GUARDED_PUSH_DEADLINE")" || exit 1
+global_data_pipeline_lease_renew_for_push "$PUSH_TIMEOUT" || exit $?
 if push_out="$(run_bounded "$PUSH_TIMEOUT" \
   "git push --no-thin origin <commit>:refs/heads/main" \
   git -c pack.window=0 -c pack.threads=1 push --no-thin \

@@ -119,6 +119,15 @@ jobs:
             exit 2
           fi
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. The audited-cover corpus PR is skipped; site audit, CDN work and the site data report remain active.'
+          fi
+
       - name: Prepare Firebase credentials
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
@@ -132,6 +141,10 @@ jobs:
 
       - name: Load R2, Codex and PR credentials from Remote Config
         run: node scripts/load-rc-env.mjs
+
+      - name: Clear corpus token while calls are paused
+        if: steps.corpus_pause.outputs.paused == 'true'
+        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
 
       - name: Provision the existing R2 client for the inventory probe
         run: |
@@ -271,7 +284,7 @@ jobs:
           fi
 
       - name: Sync audited blog covers into the corpus publisher
-        if: always() && env.APPLY_REQUESTED == 'true'
+        if: always() && env.APPLY_REQUESTED == 'true' && steps.corpus_pause.outputs.paused != 'true'
         run: |
           set -euo pipefail
           article_count="$(node --input-type=module -e "import fs from 'node:fs'; const x=JSON.parse(fs.readFileSync(process.argv[1])); console.log((x.actions?.generated || []).filter((item) => item.kind === 'article-hero').length);" "$RUNNER_TEMP/license-audit-final.json" 2>/dev/null || echo 0)"

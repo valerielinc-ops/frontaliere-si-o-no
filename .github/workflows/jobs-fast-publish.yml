@@ -83,6 +83,13 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: node scripts/assemble-jobs-dataset.mjs --stats
 
+      - name: Resolve section origin quarantine (live, fail-closed)
+        id: origin-quarantine
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/lib/section-origin-quarantine.mjs --github-output "$GITHUB_OUTPUT"
+
       - name: Render and publish active-job delta
         id: fast-publish
         if: steps.gate.outputs.run == 'true'
@@ -189,6 +196,8 @@ jobs:
           SHARD_ZURIGO_DE_DEPLOY_KEY: ${{ secrets.SHARD_ZURIGO_DE_DEPLOY_KEY }}
           SHARD_ZURIGO_FR_DEPLOY_KEY: ${{ secrets.SHARD_ZURIGO_FR_DEPLOY_KEY }}
           MANUAL_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
+          # Not SECTION_ORIGIN_QUARANTINE: see scripts/publish-jobs-fast.mjs.
+          JOBS_FAST_ORIGIN_QUARANTINE: ${{ steps.origin-quarantine.outputs.origin_quarantine }}
           JOBS_FAST_DIST_DIR: ${{ runner.temp }}/jobs-fast-dist
           JOBS_FAST_PRIORITY_FILE: ${{ runner.temp }}/jobs-fast-priority.json
           STATIC_BUILD_ID_META: ${{ vars.STATIC_BUILD_ID_META }}

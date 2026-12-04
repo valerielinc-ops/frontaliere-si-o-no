@@ -5,10 +5,10 @@ set -euo pipefail
 : "${GITHUB_SHA:?GITHUB_SHA is required for a deterministic transport branch}"
 
 site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
-target_repo=nanakokyobashi-rgb/frontaliere-articles
+target_repo=consolatoliechtenstein-art/frontaliere-articles
 target_url=${LOOP_CLOCK_CORPUS_URL:-https://github.com/${target_repo}.git}
-target_branch=loop-clock-contract-sync
-target_path=.github/workflows/issue-triage.yml
+target_branch=loop-clock-triage-sweep-contract-sync
+target_path=.github/workflows/issue-triage-sweep.yml
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
@@ -105,13 +105,13 @@ if git diff --cached --quiet; then
   committed=$(git diff --name-only origin/main...HEAD)
   if [ -z "$committed" ]; then
     if [ "$open_count" -gt 0 ]; then
-      echo 'Corpus issue-triage workflow already carries the loop-clock contract in its open PR.'
+      echo 'Corpus issue-triage-sweep workflow already carries the loop-clock contract in its open PR.'
     else
-      echo 'Corpus issue-triage workflow already carries the loop-clock contract; no transport PR is needed.'
+      echo 'Corpus issue-triage-sweep workflow already carries the loop-clock contract; no transport PR is needed.'
     fi
     exit 0
   fi
-  echo 'Corpus issue-triage workflow contract is already committed on the transport branch; delivering its PR.'
+  echo 'Corpus issue-triage-sweep workflow contract is already committed on the transport branch; delivering its PR.'
 else
   git commit -m 'fix(ci): identify corpus loop-clock triage dispatches'
 fi
@@ -122,7 +122,7 @@ body="$work/pr-body.md"
 cat > "$body" <<'BODY'
 ## Implementato
 
-- in questa PR: aggiunge a `.github/workflows/issue-triage.yml` l'input `loop_clock` e il `run-name` marcato che il dispatcher esterno usa per identificare il dispatch `corpus-triage-sweep`.
+- in questa PR: aggiunge a `.github/workflows/issue-triage-sweep.yml` l'input `loop_clock` e il `run-name` marcato che il dispatcher esterno usa per identificare il dispatch `corpus-triage-sweep`.
 - in questa PR: preserva tutti gli altri trigger e job del workflow; il trasporto modifica esclusivamente questo file.
 - in questa PR: applica il contratto di osservabilità della sorgente, secondo VISION D1/D2: il watchdog può distinguere un dispatch reale da cron e run manuali senza allargare la misura.
 

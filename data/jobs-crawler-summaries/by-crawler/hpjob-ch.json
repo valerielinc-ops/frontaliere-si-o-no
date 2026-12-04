@@ -1,7 +1,7 @@
 {
   "key": "hpjob-ch",
   "label": "HP Job GmbH",
-  "generatedAt": "2026-11-28T09:26:32.871Z",
+  "generatedAt": "2026-12-04T09:20:06.646Z",
   "total": 4,
   "discovered": 4,
   "parsed": 4,
@@ -32,6 +32,10 @@
       },
       {
         "status": 200,
+        "url": "https://hpjob.ch/jobs/servicetechniker-mit-elektro-know-how-altstaetten-2d248/"
+      },
+      {
+        "status": 200,
         "url": "https://hpjob.ch/jobs/konstrukteur-techniker-fuer-produktmanagement-au-de7ce/"
       },
       {
@@ -40,11 +44,7 @@
       },
       {
         "status": 200,
-        "url": "https://hpjob.ch/jobs/inbetriebnahmetechniker-monteur-mwd-st-margrethen-1fb88/"
-      },
-      {
-        "status": 200,
-        "url": "https://hpjob.ch/jobs/servicetechniker-fuer-digitale-druckmaschinen-im-weltweiten-einsatz-st-74850/"
+        "url": "https://hpjob.ch/jobs/polymechaniker-zum-inbetriebnahmetechniker-monteur-mwd-st-margrethen-1fb88/"
       }
     ],
     "listingTerminalStatus": 200,
@@ -64,20 +64,19 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
+  "removedCount": 1,
   "unchangedCount": 4,
-  "durationMs": 13197,
-  "avgDurationMs": 13197,
+  "durationMs": 11142,
+  "avgDurationMs": 11142,
   "durationHistory": [
-    13197
+    11142
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "id": "hpjob-ch-3ee7c2f9df93",
-      "slug": "servicetechniker-per-digitale-druckmaschinen-im-weltweiten-einsatz-hp-job-gmbh-st-gallen",
+      "slug": "tecnico-di-assistenza-per-macchine-da-stampa-digitali-operante-in-tutto-il-mondo-hp-job-gmbh-st-gallen",
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
       "companyDomain": "hpjob.ch",
@@ -87,7 +86,7 @@
       "url": "https://hpjob.ch/jobs/servicetechniker-fuer-digitale-druckmaschinen-im-weltweiten-einsatz-st-74850",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:26:03.389Z",
+      "crawledAt": "2026-12-02T15:01:31.914Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -110,8 +109,9 @@
       "salaryMax": 87000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:26:03.389Z",
+      "validThrough": "2027-02-23T15:01:31.914Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 2,
       "_qualityScore": 99,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -119,20 +119,22 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "unchangedJobs": [
     {
-      "id": "hpjob-ch-fb7a51a3af4d",
-      "slug": "inbetriebnahmetechniker-monteur-m-w-d-hp-job-gmbh-st-margrethen",
+      "id": "hpjob-ch-f19802d911eb",
+      "slug": "polimeccanica-per-la-messa-in-servizio-del-tecnico-assemblatore-m-w-d-hp-job-gmbh-st-margrethen-st-gallen",
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
       "companyDomain": "hpjob.ch",
-      "title": "Inbetriebnahmetechniker-Monteur (m,w,d",
+      "title": "Polymechaniker zum Inbetriebnahmetechniker-Monteur (m,w,d",
       "location": "St. Margrethen, St. Gallen",
       "canton": "SG",
-      "url": "https://hpjob.ch/jobs/inbetriebnahmetechniker-monteur-mwd-st-margrethen-1fb88",
+      "url": "https://hpjob.ch/jobs/polymechaniker-zum-inbetriebnahmetechniker-monteur-mwd-st-margrethen-1fb88",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:26:03.387Z",
+      "crawledAt": "2026-12-04T09:19:49.015Z",
       "addressLocality": "St. Margrethen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -149,13 +151,13 @@
       "datePosted": "2026-11-26",
       "postedDate": "2026-11-26",
       "postingDateSource": "reported",
-      "applyUrl": "https://hpjob.ch/jobs/inbetriebnahmetechniker-monteur-mwd-st-margrethen-1fb88",
-      "firstSeenAt": "2026-11-26T21:22:06.320Z",
+      "applyUrl": "https://hpjob.ch/jobs/polymechaniker-zum-inbetriebnahmetechniker-monteur-mwd-st-margrethen-1fb88",
+      "firstSeenAt": "2026-12-02T15:01:31.913Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:26:03.387Z",
+      "validThrough": "2027-02-24T09:19:49.015Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -167,7 +169,7 @@
     },
     {
       "id": "hpjob-ch-6bb0d784780c",
-      "slug": "automatiker-elektromechaniker-servicemonteur-hp-job-gmbh-diepoldsau",
+      "slug": "fitter-automatico-elettromeccanico-servizio-hp-job-gmbh-diepoldsau",
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
       "companyDomain": "hpjob.ch",
@@ -177,7 +179,7 @@
       "url": "https://hpjob.ch/jobs/automatiker-elektromechaniker-servicemonteur-diepoldsau-887c9",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:26:03.386Z",
+      "crawledAt": "2026-12-04T09:19:49.014Z",
       "addressLocality": "Diepoldsau",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -200,7 +202,7 @@
       "salaryMax": 102000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:26:03.386Z",
+      "validThrough": "2027-02-24T09:19:49.014Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -212,7 +214,7 @@
     },
     {
       "id": "hpjob-ch-d8426671478a",
-      "slug": "konstrukteur-techniker-per-produktmanagement-hp-job-gmbh-au",
+      "slug": "progettista-tecnico-per-la-gestione-del-prodotto-hp-job-gmbh-au-st-gallen",
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
       "companyDomain": "hpjob.ch",
@@ -222,7 +224,7 @@
       "url": "https://hpjob.ch/jobs/konstrukteur-techniker-fuer-produktmanagement-au-de7ce",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:26:03.384Z",
+      "crawledAt": "2026-12-04T09:19:49.012Z",
       "addressLocality": "Au",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -245,7 +247,7 @@
       "salaryMax": 102000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:26:03.384Z",
+      "validThrough": "2027-02-24T09:19:49.012Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -254,7 +256,52 @@
         "translation": 25,
         "completeness": 25
       }
+    },
+    {
+      "id": "hpjob-ch-44d4bc002f12",
+      "slug": "tecnico-di-assistenza-con-competenze-elettriche-hp-job-gmbh-altstatten-st-gallen",
+      "company": "HP Job GmbH",
+      "companyKey": "hpjob-ch",
+      "companyDomain": "hpjob.ch",
+      "title": "Servicetechniker mit Elektro Know-How",
+      "location": "Altstätten, St. Gallen",
+      "canton": "SG",
+      "url": "https://hpjob.ch/jobs/servicetechniker-mit-elektro-know-how-altstaetten-2d248",
+      "source": "HP Job GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-04T09:19:49.011Z",
+      "addressLocality": "Altstätten",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9450",
+      "streetAddress": "Altstätten",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-02",
+      "postedDate": "2026-12-02",
+      "postingDateSource": "reported",
+      "applyUrl": "https://hpjob.ch/jobs/servicetechniker-mit-elektro-know-how-altstaetten-2d248",
+      "firstSeenAt": "2026-12-03T09:22:23.081Z",
+      "salaryMin": 67000,
+      "salaryMax": 102000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T09:19:49.011Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
     }
   ],
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

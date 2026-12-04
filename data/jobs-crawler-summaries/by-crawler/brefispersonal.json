@@ -1,21 +1,18 @@
 {
-  "detailCandidates": 0,
-  "detailGone": 0,
-  "detailRejected": 0,
   "key": "brefispersonal",
   "label": "brefis personal ag",
-  "generatedAt": "2026-11-28T09:39:02.814Z",
+  "generatedAt": "2026-12-04T09:48:13.907Z",
   "total": 0,
-  "discovered": 0,
+  "discovered": 150,
   "parsed": 0,
-  "lastFetchOutcome": null,
+  "lastFetchOutcome": "selector_miss",
   "fetchReceipt": {
     "specKey": "brefispersonal",
     "seedUrls": [
       "https://brefis.ch/Vacancyboard/"
     ],
     "phase": "listing",
-    "pages": 2,
+    "pages": 20,
     "httpStatuses": [
       {
         "status": 403,
@@ -24,20 +21,101 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/",
-        "proxiedBy": "jina"
+        "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/2?occupationGroup=0&jobtitle=&place=0"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/2?occupationGroup=0&jobtitle=&place=0",
+        "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/3?occupationGroup=0&jobtitle=&place=0"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/3?occupationGroup=0&jobtitle=&place=0",
+        "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/4?occupationGroup=0&jobtitle=&place=0"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/4?occupationGroup=0&jobtitle=&place=0",
+        "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/5?occupationGroup=0&jobtitle=&place=0"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/5?occupationGroup=0&jobtitle=&place=0",
+        "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/6?occupationGroup=0&jobtitle=&place=0"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/6?occupationGroup=0&jobtitle=&place=0",
+        "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/7?occupationGroup=0&jobtitle=&place=0"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/7?occupationGroup=0&jobtitle=&place=0",
+        "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/8?occupationGroup=0&jobtitle=&place=0"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/8?occupationGroup=0&jobtitle=&place=0",
+        "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/9?occupationGroup=0&jobtitle=&place=0"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/9?occupationGroup=0&jobtitle=&place=0",
+        "proxiedBy": "browser"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/10?occupationGroup=0&jobtitle=&place=0"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/10?occupationGroup=0&jobtitle=&place=0",
+        "proxiedBy": "browser"
       }
     ],
     "listingTerminalStatus": 200,
-    "listingCompletion": "incomplete",
+    "listingCompletion": null,
     "proxiedBy": [
-      "jina"
+      "browser"
     ],
     "fetchOutcome": null,
-    "fetchDetail": null
+    "fetchDetail": "[prospector:brefispersonal] listing troncata: 10 pagine lette, maxPages=10 e un link rel=next ancora presente (https://brefis.ch/Vacancyboard/11?occupationGroup=0&jobtitle=&place=0)"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "no-jobs-parsed",
+  "abortKind": "source-extraction-failed",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -49,5 +127,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

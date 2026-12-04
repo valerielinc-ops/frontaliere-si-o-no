@@ -23,7 +23,7 @@ function entry({ group, token, reasons, at, runId = '100' }: Row) {
   return createCrawlerGenerationLedgerEntry({
     group,
     generationToken: token,
-    callerRepository: 'nanakokyobashi-rgb/frontaliere-articles',
+    callerRepository: 'consolatoliechtenstein-art/frontaliere-articles',
     callerRunId: runId,
     callerRunAttempt: 1,
     checkedAt: at,

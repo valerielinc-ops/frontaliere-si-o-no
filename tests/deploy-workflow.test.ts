@@ -646,6 +646,58 @@ describe('Pages artifact extraction disk lifetime', () => {
     expect(rehydrating.length).toBeGreaterThanOrEqual(8);
   });
 
+  // 2026-11-28 (#19102, #17161, #7421): after the cleanup the logical dist no
+  // longer fits the runner's ext4 root. Every job that assembles the whole
+  // site must put dist/ on the compressed volume while it is still empty.
+  it('every job that assembles the logical dist mounts the compressed volume before extracting', () => {
+    const workflowsDir = resolve(ROOT, '.github/workflows');
+    // Builds its own it-shard and compares it with the live one under
+    // tooling/dist; it does not run the audits on the whole logical site.
+    const partial = new Set(['matrix-equivalence-check.yml']);
+    const covered: string[] = [];
+    for (const file of readdirSync(workflowsDir).filter((f) => /\.ya?ml$/.test(f)).sort()) {
+      if (partial.has(file)) continue;
+      const workflow = YAML.parse(readFileSync(resolve(workflowsDir, file), 'utf-8')) as any;
+      for (const [jobName, job] of Object.entries<any>(workflow?.jobs ?? {})) {
+        const steps: any[] = Array.isArray(job?.steps) ? job.steps : [];
+        const runOf = (step: any) => (typeof step?.run === 'string' ? step.run : '');
+        const rehydrateIdx = steps.findIndex((step) => /rehydrate-section-shards\.sh/.test(runOf(step)));
+        if (rehydrateIdx === -1) continue;
+        const where = `${file} → ${jobName}`;
+        covered.push(where);
+        const mountIdx = steps.findIndex((step) => /mount-compressed-dist\.sh mount dist\b/.test(runOf(step)));
+        const extractIdx = steps.findIndex((step) => /\btar -xf\b[^\n]*-C dist\b/.test(runOf(step)));
+        const cleanupIdx = steps.findIndex((step) => /free-runner-disk\.sh\b/.test(runOf(step)));
+        expect(mountIdx, `${where}: no step mounts dist/ on the compressed volume`).toBeGreaterThan(cleanupIdx);
+        expect(extractIdx, `${where}: the volume must be mounted while dist/ is still empty`).toBeGreaterThan(mountIdx);
+        expect(rehydrateIdx).toBeGreaterThan(extractIdx);
+        for (const step of steps) {
+          // A mount point cannot be removed (EBUSY).
+          expect(runOf(step), `${where}: removes the dist/ mount point`).not.toMatch(/rm -rf +(\.\/)?dist\/?(\s|$)/m);
+        }
+        expect(
+          steps.some((step) => step?.if === 'always()' && /mount-compressed-dist\.sh report dist\b/.test(runOf(step))),
+          `${where}: no disk usage report that survives a failed rehydrate`,
+        ).toBe(true);
+        // A replay of an older build must not depend on that build shipping the
+        // script: the two replay workflows take it from their main checkout.
+        const mountPath = /bash (\S*)scripts\/ci\/mount-compressed-dist\.sh/.exec(runOf(steps[mountIdx]))?.[1] ?? '';
+        if (mountPath) {
+          const checkout = steps.find((step) => `${step?.with?.path}/` === mountPath);
+          expect(checkout?.with?.ref).toBe('refs/heads/main');
+          expect(checkout?.with?.['sparse-checkout']).toContain('/scripts/ci/mount-compressed-dist.sh');
+        } else {
+          expect(['audit-dist-from-run.yml', 'cathedral-seo-gates-check.yml']).not.toContain(file);
+        }
+      }
+    }
+    expect(covered).toEqual(expect.arrayContaining([
+      'cathedral-seo-gates-check.yml → check',
+      'audit-dist-from-run.yml → audit',
+    ]));
+    expect(covered.length).toBeGreaterThanOrEqual(7);
+  });
+
   it('the shared cleanup reports blocks AND inodes before and after, and keeps node in the tool cache', () => {
     const script = readFileSync(resolve(ROOT, 'scripts/ci/free-runner-disk.sh'), 'utf-8');
     const live = script.split('\n').filter((line) => !/^\s*#/.test(line)).join('\n');
@@ -1163,19 +1215,20 @@ describe('deploy.yml — non-IT legs reuse the IT Rollup bundle (#19575)', () =>
     expect(retry.with?.name).toBe(attemptScopedArtifactName);
     expect(retry.if).toContain('steps.upload-it-rollup-bundle.outcome == \'failure\'');
     expect(wait.if).toBe("matrix.locale != 'it'");
-    expect(wait.env?.BUNDLE_ARTIFACT_NAME).toBe(attemptScopedArtifactName);
-    expect(wait.env?.BUNDLE_ARTIFACT_NAME).toContain('${{ github.run_attempt }}');
-    expect(wait.run).toContain('--arg name "$BUNDLE_ARTIFACT_NAME"');
-    expect(wait.run).toContain('build-locale (it)');
-    expect(wait.run).toContain('completed:*');
-    expect(wait.run).toContain('exit 1');
+    // The script derives the name, because a rerun that does not run IT again
+    // must read the bundle of the attempt in which IT built it.
+    expect(wait.run).toBe('node scripts/ci/wait-it-rollup-bundle.mjs');
+    expect(wait.env?.IT_BUNDLE_RUN_ID).toBe('${{ github.run_id }}');
+    expect(wait.env?.IT_BUNDLE_RUN_ATTEMPT).toBe('${{ github.run_attempt }}');
     expect(download.if).toBe("matrix.locale != 'it'");
     expect(download.uses).toBe('actions/download-artifact@v8');
-    expect(download.with.name).toBe(attemptScopedArtifactName);
+    expect(download.with.name).toBe(`\${{ steps.${wait.id}.outputs.artifact_name }}`);
     expect(restore.if).toBe("matrix.locale != 'it'");
     expect(restore.run).toContain('dist/assets');
     expect(restore.run).toContain('route-chunks.json');
     expect(restore.run).toContain('job-canon-ordering-fields.json');
+    // A bundle of an earlier attempt is accepted only with this run's build id.
+    expect(restore.run).toContain('if [ "$(cat dist/build-id.txt)" != "$DEPLOY_BUILD_ID" ]; then');
     expect(steps.indexOf(upload)).toBeLessThan(steps.indexOf(wait));
     expect(steps.indexOf(wait)).toBeLessThan(steps.indexOf(download));
     expect(steps.indexOf(download)).toBeLessThan(steps.indexOf(restore));
@@ -1190,12 +1243,13 @@ describe('deploy.yml — non-IT legs reuse the IT Rollup bundle (#19575)', () =>
     const wait = named('Wait for IT Rollup bundle artifact');
     const download = named('Download IT Rollup bundle artifact');
 
-    expect(wait.run).toContain('actions/runs/${IT_BUNDLE_RUN_ID}/artifacts');
+    const waitScript = readFileSync(resolve(ROOT, 'scripts/ci/exchange-hreflang-manifests.mjs'), 'utf8');
+    expect(waitScript).toContain('actions/runs/${runId}/artifacts');
     // `github-token` is what switches download-artifact from the internal
     // results service to the REST API.
     expect(download.with).toMatchObject({
       'github-token': wait.env?.GH_TOKEN,
-      repository: wait.env?.IT_BUNDLE_REPOSITORY,
+      repository: wait.env?.GH_REPO,
       'run-id': wait.env?.IT_BUNDLE_RUN_ID,
     });
   });

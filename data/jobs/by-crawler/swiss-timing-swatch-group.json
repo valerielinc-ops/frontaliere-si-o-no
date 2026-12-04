@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swiss-timing-swatch-group",
-  "assembledAt": "2026-11-28T09:28:57.715Z",
-  "runId": "46128906806",
+  "assembledAt": "2026-12-04T09:30:15.325Z",
+  "runId": "47303493414",
   "jobs": [
     {
       "id": "company-f5up2w",
@@ -271,8 +271,8 @@
       "addressRegion": "BE",
       "streetAddress": "2606 Corgémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-11-29T09:23:49.431Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-01-16T15:09:59.659Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://www.swisstiming.com/company/job-offers?job=279470&company=81"
     }
   ]

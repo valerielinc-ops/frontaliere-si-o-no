@@ -227,6 +227,10 @@ export async function runGuard({
       warning(logger, `cross-entry crawler lease ${leaseDoc} was not acquired; proceeding with the bounded API probe fallback`);
     }
   } catch (errorValue) {
+    if (process.env.DATA_PIPELINE_LEASE_AUTH === 'github-oidc') {
+      error(logger, `could not acquire cross-entry crawler lease ${leaseDoc}; refusing to launch`);
+      return { proceed: false, reason: 'lease-error', leaseDoc, leaseOwned: false };
+    }
     warning(logger, `cross-entry crawler lease ${leaseDoc} is unavailable (${errorValue?.message || String(errorValue)}); proceeding with the bounded API probe fallback`);
   }
 

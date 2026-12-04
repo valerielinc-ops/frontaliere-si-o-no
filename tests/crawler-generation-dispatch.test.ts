@@ -33,7 +33,7 @@ import {
   validateCrawlerGenerationWorkflowRun,
 } from '../scripts/lib/crawler-generation-contract.mjs';
 
-const repository = 'nanakokyobashi-rgb/frontaliere-articles';
+const repository = 'consolatoliechtenstein-art/frontaliere-articles';
 const generationToken = '9001-2';
 const siteCodeCommit = 'a'.repeat(40);
 const corpusCodeCommit = 'b'.repeat(40);
@@ -72,8 +72,8 @@ describe('crawler generation dispatch protocol', () => {
         status: 200,
         body: {
           workflow_run_id: 7001,
-          run_url: 'https://api.github.com/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
-          html_url: 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+          run_url: 'https://api.github.com/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
+          html_url: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
         },
       };
       return { status: 200, body: boundRun('01', 7001, corpusCodeCommit) };
@@ -102,7 +102,7 @@ describe('crawler generation dispatch protocol', () => {
     expect(JSON.stringify(requests[0].body)).not.toContain('return_run_details');
     expect(requests[1]).toMatchObject({
       method: 'GET',
-      path: '/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+      path: '/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
     });
   });
 
@@ -231,8 +231,8 @@ describe('crawler generation dispatch protocol', () => {
     [{ workflow_run_id: 7001 }, 'missing URLs'],
     [{
       workflow_run_id: 7001,
-      run_url: 'https://api.github.com/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/9999',
-      html_url: 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+      run_url: 'https://api.github.com/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/9999',
+      html_url: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
     }, 'incoherent ID'],
     [{
       workflow_run_id: 7001,
@@ -241,8 +241,8 @@ describe('crawler generation dispatch protocol', () => {
     }, 'incoherent repository'],
     [{
       workflow_run_id: 7001,
-      run_url: 'https://api.github.com.attacker.invalid/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
-      html_url: 'https://github.com.attacker.invalid/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+      run_url: 'https://api.github.com.attacker.invalid/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
+      html_url: 'https://github.com.attacker.invalid/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
     }, 'untrusted hosts'],
   ];
 
@@ -290,6 +290,72 @@ describe('crawler generation dispatch protocol', () => {
     await expect(request({ method: 'GET', path: '/rate-limited' })).resolves.toMatchObject({
       status: 429, retryAfter: '3',
     });
+  });
+
+  // Run 46128375214: from group 10 the POSTs created their runs while the reads
+  // with the same PAT were refused for quota, so 16 launched groups were
+  // reported as failed and the wave was rejected.
+  const quotaRefusal = () => new Response(
+    JSON.stringify({ message: 'API rate limit exceeded for user ID 1.' }),
+    { status: 403, headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1795858000' } },
+  );
+  const acceptedPost = () => new Response(JSON.stringify({
+    workflow_run_id: 7001,
+    run_url: `https://api.github.com/repos/${repository}/actions/runs/7001`,
+    html_url: `https://github.com/${repository}/actions/runs/7001`,
+  }), { status: 200 });
+  const bearer = (init?: RequestInit) => (init?.headers as Record<string, string>).authorization;
+
+  it.each([
+    ['confirms the accepted run through the read fallback', 'read-token', corpusCodeCommit,
+      { status: 'direct', runId: '7001' }],
+    ['keeps the run unconfirmed without a read fallback', null, corpusCodeCommit,
+      { status: 'missing', runId: null }],
+    ['validates the fallback answer like the primary one', 'read-token', 'c'.repeat(40),
+      { status: 'binding_mismatch', runId: null }],
+  ])('when the dispatch PAT reads are refused for quota, %s', async (_label, readFallbackToken, headSha, expected) => {
+    const writes: string[] = [];
+    const refusals: any[] = [];
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      if (init?.method === 'POST') {
+        writes.push(bearer(init));
+        return acceptedPost();
+      }
+      if (bearer(init) !== 'Bearer read-token') return quotaRefusal();
+      return new Response(
+        JSON.stringify({ ...boundRun('01', 7001, corpusCodeCommit), head_sha: headSha }),
+        { status: 200 },
+      );
+    });
+    const request = createGitHubActionsRequester({
+      apiUrl: 'https://api.github.test', token: 'pat', readFallbackToken, fetchImpl,
+      onRateLimitRefusal: (refusal) => refusals.push(refusal),
+    });
+
+    await expect(dispatchWorkflowOnce({
+      repository, workflowFile: 'crawler-group-01.yml', group: '01', generationToken, corpusCodeCommit,
+      inputs: { generation_token: generationToken }, request, sleep: async () => {},
+    })).resolves.toEqual(expected);
+    expect(writes).toEqual(['Bearer pat']);
+    expect(refusals[0]).toMatchObject({
+      method: 'GET', status: 403, remaining: '0', fallbackStatus: readFallbackToken ? 200 : null,
+    });
+  });
+
+  it.each([
+    ['a refused write', 'POST', quotaRefusal],
+    ['a permission 403 on a read', 'GET', () => new Response(
+      JSON.stringify({ message: 'Resource not accessible by personal access token' }),
+      { status: 403, headers: { 'x-ratelimit-remaining': '4000' } },
+    )],
+  ])('never sends %s to the read fallback token', async (_label, method, answer) => {
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => answer());
+    const request = createGitHubActionsRequester({
+      apiUrl: 'https://api.github.test', token: 'pat', readFallbackToken: 'read-token', fetchImpl,
+    });
+
+    await expect(request({ method, path: '/repos/x/y' })).resolves.toMatchObject({ status: 403 });
+    expect(fetchImpl.mock.calls.map(([, init]) => bearer(init))).toEqual(['Bearer pat']);
   });
 
   it('pins one corpus ref so main advancing between dispatches cannot split workflow code', async () => {
@@ -537,8 +603,7 @@ describe('crawler generation dispatch protocol', () => {
       '--corpus-code-commit', corpusCodeCommit,
     ], {
       GITHUB_API_URL: 'https://api.github.test',
-      GITHUB_PAT_NANAKO: 'test-token',
-    })).resolves.toEqual({ status: 'deleted', dispatchRef });
+    }, async () => 'test-token')).resolves.toEqual({ status: 'deleted', dispatchRef });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -964,8 +1029,8 @@ describe('crawler generation dispatch protocol', () => {
           status: 200,
           body: {
             workflow_run_id: 7001,
-            run_url: 'https://api.github.com/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
-            html_url: 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+            run_url: 'https://api.github.com/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
+            html_url: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
           },
         };
       }
@@ -1061,8 +1126,8 @@ describe('crawler generation dispatch protocol', () => {
           status: 200,
           body: {
             workflow_run_id: 7001,
-            run_url: 'https://api.github.com/repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
-            html_url: 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/actions/runs/7001',
+            run_url: 'https://api.github.com/repos/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
+            html_url: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/actions/runs/7001',
           },
         };
       }
@@ -1347,7 +1412,7 @@ describe('generation checkpoint and preflight', () => {
   }
 
   function preflightResponse(input: any, contract: any, observer: Buffer, artifacts: Record<string, Buffer>) {
-    if (input.path.endsWith('/commits/main')) return { status: 200, body: { sha: corpusCodeCommit } };
+    if (input.path.endsWith('/git/ref/heads/main')) return { status: 200, body: { ref: 'refs/heads/main', object: { type: 'commit', sha: corpusCodeCommit } } };
     if (input.path.includes('/actions/workflows/')) {
       return { status: 200, body: { state: 'active', path: '.github/workflows/crawler-generation-observer-shadow.yml' } };
     }
@@ -1403,7 +1468,7 @@ describe('generation checkpoint and preflight', () => {
     const requests: any[] = [];
     const request = vi.fn(async (input: any) => {
       requests.push(input);
-      if (input.path.endsWith('/commits/main')) return { status: 200, body: { sha: corpusCodeCommit } };
+      if (input.path.endsWith('/git/ref/heads/main')) return { status: 200, body: { ref: 'refs/heads/main', object: { type: 'commit', sha: corpusCodeCommit } } };
       if (input.path.includes('/actions/workflows/')) {
         return {
           status: 200,
@@ -1428,7 +1493,7 @@ describe('generation checkpoint and preflight', () => {
       ready: true, dispatchMode: 'shadow', corpusCodeCommit, reasons: [], warnings: [],
     });
     expect(requests[0]).toMatchObject({
-      method: 'GET', path: `/repos/${repository}/commits/main`,
+      method: 'GET', path: `/repos/${repository}/git/ref/heads/main`,
     });
     const contentRequests = requests.filter(({ path: requestPath }) => requestPath.includes('/contents/'));
     expect(contentRequests).toHaveLength(GROUP_IDS.length + 2);
@@ -1449,7 +1514,7 @@ describe('generation checkpoint and preflight', () => {
     fs.writeFileSync(observerPath, observer);
     let attempts = 0;
     const request = vi.fn(async (input: any) => {
-      if (input.path.endsWith('/commits/main') && attempts++ === 0) return { status: 503, body: null };
+      if (input.path.endsWith('/git/ref/heads/main') && attempts++ === 0) return { status: 503, body: null };
       return preflightResponse(input, contract, observer, artifacts);
     });
     const sleep = vi.fn(async () => {});
@@ -1955,7 +2020,7 @@ describe('generation checkpoint and preflight', () => {
     fs.writeFileSync(contractPath, JSON.stringify(contract));
     fs.writeFileSync(observerPath, observer);
     const request = vi.fn(async (input: any) => (
-      input.path.endsWith('/commits/main') ? failure : preflightResponse(input, contract, observer, artifacts)
+      input.path.endsWith('/git/ref/heads/main') ? failure : preflightResponse(input, contract, observer, artifacts)
     ));
     const sleep = vi.fn(async () => {});
 
@@ -2397,8 +2462,7 @@ describe('generation checkpoint and preflight', () => {
       '--checkpoint', checkpointPath,
     ], {
       GITHUB_API_URL: 'https://api.github.test',
-      GITHUB_PAT_NANAKO: 'test-token',
-    })).rejects.toThrow('crawler_generation_ref_pin_failed');
+    }, async () => 'test-token')).rejects.toThrow('crawler_generation_ref_pin_failed');
     expect(fetchMock.mock.calls.filter(([input]) => String(input).includes('/actions/workflows/')))
       .toHaveLength(0);
     expect(fs.existsSync(checkpointPath)).toBe(false);
@@ -2497,8 +2561,7 @@ describe('generation checkpoint and preflight', () => {
         '--checkpoint', checkpointPath,
       ], {
         GITHUB_API_URL: 'https://api.github.test',
-        GITHUB_PAT_NANAKO: 'test-token',
-      });
+      }, async () => 'test-token');
       await vi.advanceTimersByTimeAsync(GROUP_IDS.length * 10_000);
       const result = await pending;
       expect(Object.values(result.dispatchDiagnostics).every(

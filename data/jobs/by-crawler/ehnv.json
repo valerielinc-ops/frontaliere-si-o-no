@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ehnv",
-  "assembledAt": "2026-11-28T09:24:12.031Z",
-  "runId": "46128906806",
+  "assembledAt": "2026-12-04T09:18:58.814Z",
+  "runId": "47303493414",
   "jobs": [
     {
       "id": "ehnv-0bb13e86b14a",
@@ -35,7 +35,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4094/une-medecin-agreee-ou-associe-interniste-bariatrique-a-100-min-60",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:24:05.062Z",
+      "crawledAt": "2026-12-04T09:18:49.539Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -96,7 +96,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:24:05.062Z",
+      "validThrough": "2027-01-03T09:18:49.539Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -130,7 +130,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4672/une-assistante-en-soins-et-sante-communautaire-assc-a-80-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:24:04.491Z",
+      "crawledAt": "2026-12-04T09:18:49.005Z",
       "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -174,107 +174,168 @@
       },
       "streetAddress": "Orbe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-31T09:24:04.491Z",
+      "validThrough": "2027-01-03T09:18:49.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "ehnv-0fd465309ab3",
-      "slug": "un-infermiera-a-80-100-ref-11-089-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains-ce60e591dd",
+      "id": "ehnv-43bceb77ef4a",
+      "slug": "70-80-infermiera-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples",
       "slugByLocale": {
-        "it": "un-infermiera-a-80-100-ref-11-089-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains-ce60e591dd",
-        "en": "a-nurse-at-80-100-ref-11-089-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "de": "eine-krankenschwester-bei-80-100-ref-11-089-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "fr": "un-e-infirmier-ere-a-80-100-ref-11-089-ehnv-yverdon-les-bains"
+        "it": "70-80-infermiera-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples",
+        "en": "70-80-nurse-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples",
+        "de": "un-e-infirmier-ere-a-70-80-etab-hospitaliers-du-nord-vaudois-ehnv-pompaples",
+        "fr": "un-e-infirmier-ere-a-70-80-ehnv-pompaples"
       },
       "company": "Étab. Hospitaliers du Nord Vaudois (eHnv)",
       "companyKey": "ehnv",
       "companyDomain": "ehnv.ch",
-      "title": "Un.e infirmier.ère à 80 -100% - réf. 11-089",
+      "title": "Un.e infirmier.ère à 70-80%",
       "titleByLocale": {
-        "it": "Un'infermiera a 80 - 100% - Ref. 11-089",
-        "en": "A nurse at 80 - 100% - Ref. 11-089",
-        "de": "Eine Krankenschwester bei 80 - 100% - Ref. 11-089",
-        "fr": "Un.e infirmier.ère à 80 -100% - réf. 11-089"
+        "it": "Un/una infermiere/a al 70-80%",
+        "en": "A nurse at 70-80%",
+        "de": "Pflegefachperson 70-80%",
+        "fr": "Un.e infirmier.ère à 70-80%"
       },
-      "description": "LE SERVICE DE LA SURVEILLANCE CONTINUE RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Prise en charge de personnes avec des pathologies diverses, nécessitant une surveillance rapprochée\n\n• Encadrement d’élèves infirmiers.ères\n\n• Jours/nuits/weekends, en 12h et 8h18\n\n• Participation active aux nouveaux défis du service et de l'institution\n\n• Collaboration avec une équipe pluridisciplinaire\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Diplôme d’infirmier.ère HES ou titre jugé équivalent reconnu par la Croix Rouge Suisse\n\n• Diplôme reconnu en soins intermédiaires ou soins intensifs ou obligation de se former\n\n• Expérience en soins aigus de 2 ans minimum\n\n• Sens de priorités et autonomie\n\n• Capacité réflexive et d’analyse\n\n• Motivation et dynamisme\n\n• Esprit d’équipe\n\n• Intérêt pour la formation\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : DE SUITE OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Stéphanie Lariviere, cadre de proximité, T +41 21 866 56 71.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 30 novembre 2026.",
+      "description": "Le Centre vaudois anorexie boulimie (abC) est le fruit d’une collaboration entre le Département de la santé publique et des affaires sociales, le Centre Hospitalier Universitaire Vaudois (CHUV) et les Etablissements Hospitaliers du Nord Vaudois (eHnv).\n Placé sous la responsabilité médicale du CHUV (Service de psychiatrie de liaison du Département de psychiatrie), l’abC est destiné aux adolescents et aux adultes souffrant de ces psychopathologies et est réparti sur deux sites, à Lausanne, « abC – espace Lausanne-CHUV » (activités communautaires, ambulatoires et intermédiaires), et à l’Hôpital de St-Loup des eHnv, « abC - espace St-Loup » (unité hospitalière). Dans ce contexte :\n\nL’UNITE HOSPITALIERE « ABC – ESPACE ST-LOUP » RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Accompagnement de patients souffrant de troubles alimentaires\n\n• Entretiens de suivis psychiatriques\n\n• Animations de groupes thérapeutiques\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Être titulaire d’un diplôme d’infirmier.ère niveau II, HES ou titre jugé équivalent, reconnu par la Croix Rouge Suisse\n\n• Expérience dans le domaine de la psychiatrie et dans l’accompagnement de patients souffrant de troubles anorexie-boulimie serait un atout\n\n• Capacité d’analyse et de travailler en équipe interprofessionnelle\n\n• Flexibilité\n\nNOUS OFFRONS\n\n• Un poste innovant dans le cadre d’un établissement en constant développement\n\n• Une place stable et un travail varié\n\n• Des méthodes et des outils de travail modernes\n\n• Des possibilités de développement et de formation continue\n\n• D’excellentes prestations sociales\n\n• Salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\nDATE D’ENTRÉE : DE SUITE OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. Gaël Massot, cadre de proximité abC, T. +41 021 866 55 20.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 30 novembre 2026 .",
       "descriptionByLocale": {
-        "it": "IL SERVIZIO DI SORVEGLIANZA CONTINUA LA RICERCA\n\nMISSIONI PRINCIPALI\n\n• Prendersi cura di persone con varie patologie, che richiedono un attento monitoraggio\n\n• Supervisione degli studenti di infermieristica\n\n• Giorni/notti/fine settimana, alle 12:00 e alle 8:18\n\n• Partecipazione attiva alle nuove sfide del servizio e dell'istituzione\n\n• Collaborazione con un team multidisciplinare\n\nCOMPETENZE – REQUISITI RICHIESTI\n\n• Diploma di infermieristica HES o titolo ritenuto equivalente riconosciuto dalla Croce Rossa Svizzera\n\n• Diploma riconosciuto di terapia intermedia o intensiva o obbligo di formazione\n\n• Esperienza di almeno 2 anni in terapia intensiva\n\n• Senso delle priorità e autonomia\n\n• Capacità riflessiva e analitica\n\n• Motivazione e dinamismo\n\n• Spirito di squadra\n\n• Interesse per la formazione\n\nOFFRIAMO\n\n• Un'attività varia\n\n• Opportunità di formazione continua\n\n• Uno stipendio secondo la scala della Fédération des Hôpitaux Vaudois (FHV)\n\n• Eccellenti prestazioni sociali\n\nDATA INGRESSO: IMMEDIATA O DA CONCORDARE\n\nUlteriori informazioni possono essere ottenute dalla Sig.ra Stéphanie Lariviere, responsabile locale, T +41 21 866 56 71.\n\nSEI INTERESSATO?\n\nLe offerte corredate della consueta documentazione dovranno essere inviate entro il 30 novembre 2026.",
-        "en": "THE SURVEILLANCE SERVICE CONTINUES RESEARCH\n\nMAIN MISSIONS\n\n• Caring for people with various pathologies, requiring close monitoring\n\n• Supervision of nursing students\n\n• Days/nights/weekends, in 12h and 8h18\n\n• Active participation in the new challenges of the service and the institution\n\n• Collaboration with a multidisciplinary team\n\nSKILLS – REQUIRED REQUIREMENTS\n\n• HES nursing diploma or title deemed equivalent recognized by the Swiss Red Cross\n\n• Recognized diploma in intermediate or intensive care or obligation to train\n\n• Minimum 2 years experience in acute care\n\n• Sense of priorities and autonomy\n\n• Reflective and analytical capacity\n\n• Motivation and dynamism\n\n• Team spirit\n\n• Interest in training\n\nWE OFFER\n\n• A varied activity\n\n• Continuing education opportunities\n\n• A salary according to the scale of the Fédération des Hôpitaux Vaudois (FHV)\n\n• Excellent social benefits\n\nENTRY DATE: IMMEDIATELY OR TO BE AGREED\n\nAdditional information can be obtained from Ms. Stéphanie Lariviere, local manager, T +41 21 866 56 71.\n\nARE YOU INTERESTED?\n\nOffers with usual documents must be sent by November 30, 2026.",
-        "de": "Der Überwachungsdienst setzt seine Forschung fort\n\nHAUPTMISSIONEN\n\n• Betreuung von Menschen mit verschiedenen Pathologien, die eine engmaschige Überwachung erfordern\n\n• Betreuung von Krankenpflegeschülern\n\n• Tage/Nacht/Wochenende, in 12h und 8h18\n\n• Aktive Teilnahme an den neuen Herausforderungen des Dienstes und der Institution\n\n• Zusammenarbeit mit einem multidisziplinären Team\n\nFÄHIGKEITEN – ERFORDERLICHE ANFORDERUNGEN\n\n• HES-Pflegediplom oder gleichwertiger, vom Schweizerischen Roten Kreuz anerkannter Titel\n\n• Anerkannter Abschluss in der Mittel- oder Intensivpflege oder Ausbildungspflicht\n\n• Mindestens 2 Jahre Erfahrung in der Akutversorgung\n\n• Sinn für Prioritäten und Autonomie\n\n• Reflexions- und Analysefähigkeit\n\n• Motivation und Dynamik\n\n• Teamgeist\n\n• Interesse an einer Ausbildung\n\nWIR BIETEN\n\n• Eine abwechslungsreiche Aktivität\n\n• Weiterbildungsmöglichkeiten\n\n• Ein Gehalt nach der Tarifordnung der Fédération des Hôpitaux Vaudois (FHV)\n\n• Ausgezeichnete Sozialleistungen\n\nANMELDTERMIN: SOFORT ODER NACH VEREINBARUNG\n\nWeitere Informationen erhalten Sie bei Frau Stéphanie Lariviere, lokale Leiterin, T +41 21 866 56 71.\n\nSIND SIE INTERESSE?\n\nAngebote mit üblichen Unterlagen müssen bis zum 30. November 2026 eingereicht werden.",
-        "fr": "LE SERVICE DE LA SURVEILLANCE CONTINUE RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Prise en charge de personnes avec des pathologies diverses, nécessitant une surveillance rapprochée\n\n• Encadrement d’élèves infirmiers.ères\n\n• Jours/nuits/weekends, en 12h et 8h18\n\n• Participation active aux nouveaux défis du service et de l'institution\n\n• Collaboration avec une équipe pluridisciplinaire\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Diplôme d’infirmier.ère HES ou titre jugé équivalent reconnu par la Croix Rouge Suisse\n\n• Diplôme reconnu en soins intermédiaires ou soins intensifs ou obligation de se former\n\n• Expérience en soins aigus de 2 ans minimum\n\n• Sens de priorités et autonomie\n\n• Capacité réflexive et d’analyse\n\n• Motivation et dynamisme\n\n• Esprit d’équipe\n\n• Intérêt pour la formation\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : DE SUITE OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Stéphanie Lariviere, cadre de proximité, T +41 21 866 56 71.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 30 novembre 2026."
+        "it": "Il Centre Vaudois anorexia bulimie (abC) è il risultato di una collaborazione tra il Dipartimento della Salute Pubblica e gli Affari Sociali, il Centre Hospitalier Universitaire Vaudois (CHUV) e le Istituzioni Ospedalieri del Nord Vaudois (eHnv).\nSituato sotto la responsabilità medica del CHUV (Service de psychiatrie de liaison du Département de psychiatrie), l'abC è destinato ad adolescenti e adulti affetti da queste psicopatologia ed è distribuito in due sedi, a Losanna, \"abC – espace Lausanne-CHUV\" (comunità, ambulatori e attività intermedie), e presso l'Ospedale di St-Loupspace eHubs In questo contesto:\n\nHOSPITALITÀ \"ABC – ST-LOUP AREA\"\n\nMISSIONI PRINCIPALI\n\n• Supporto per i pazienti con disturbi alimentari\n\n• Interviste di follow-up psichiatrico\n\n• Attività del gruppo terapeutico\n\nSKILLS – PRESCRIZIONI\n\n• Titolare di un diploma di livello II, HES o equivalente, riconosciuto dalla Croce Rossa svizzera\n\n• Esperienza in psichiatria e accompagnamento di pazienti con disturbi anoressia-boulimia sarebbe un bene\n\n• Capacità di analizzare e lavorare come team interprofessionale\n\n• Flessibilità\n\nUFFICIO\n\n• Una posizione innovativa in uno stabilimento in costante sviluppo\n\n• Un luogo stabile e un lavoro vario\n\n• Metodi e strumenti di lavoro moderni\n\n• Possibilità di formazione continua\n\n• Vantaggi sociali eccellenti\n\n• Salario secondo la scala della Federazione Ospedaliera Vaudiana (FHV)\n\nDICHIARAZIONE:\n\nUlteriori informazioni possono essere ottenute dal Sig. Gaël Massot, una zona locale ABC, T. +41 021 866 55 20.\n\nSei interessato?\n\nLe offerte con documenti abituali devono essere inviate entro il 30 novembre 2026 .",
+        "en": "The Centre Vaudois anorexia bulimie (abC) is the result of a collaboration between the Department of Public Health and Social Affairs, the Centre Hospitalier Universitaire Vaudois (CHUV) and the Hospitaller Institutions of the Nord Vaudois (eHnv).\nPlaced under the medical responsibility of the CHUV (Service de psychiatrie de liaison du Département de psychiatrie), theabC is intended for adolescents and adults suffering from these psychopathologies and is distributed at two sites, in Lausanne, \"abC – espace Lausanne-CHUV\" (community, outpatient and intermediate activities), and at the Hospital of St-Loup des eHnv, \"abC - espace St-Loup\" (hospital unit). In this context:\n\nHOSPITALITY \"ABC – ST-LOUP AREA\" RESEARCH\n\nMAIN MISSIONS\n\n• Support for patients with eating disorders\n\n• Psychiatric follow-up interviews\n\n• Therapeutic group activities\n\nSKILLS – REQUIREMENTS REQUIRED\n\n• Holder of a level II, HES or equivalent diploma, recognised by the Swiss Red Cross\n\n• Experience in psychiatry and accompaniment of patients with anorexia-boulimia disorders would be an asset\n\n• Ability to analyse and work as an interprofessional team\n\n• Flexibility\n\nWE OFFER\n\n• An innovative position in a constantly developing establishment\n\n• A stable place and varied work\n\n• Modern working methods and tools\n\n• Development and continuing training opportunities\n\n• Excellent social benefits\n\n• Salary according to the scale of the Vaudian Hospital Federation (FHV)\n\nDATE OF COMMENCEMENT:\n\nFurther information may be obtained from Mr. Gaël Massot, a local area ABC, T. +41 021 866 55 20.\n\nAre you interested?\n\nOffers with usual documents should be sent by 30 November 2026 .",
+        "de": "Das Centre Vaudois anorexia bulimie (abC) ist das Ergebnis einer Zusammenarbeit zwischen dem Department of Public Health and Social Affairs, dem Centre Hospitalier Universitaire Vaudois (CHUV) und den Hospitaler Institutions of the Nord Vaudois (eHnv).\nUnter der medizinischen Verantwortung des CHUV (Service de psychiatrie de liaison du Département de psychiatrie) ist theabC für Jugendliche und Erwachsene gedacht, die an diesen Psychopathologien leiden, und wird an zwei Standorten verteilt, in Lausanne, \"abC - espace Lausanne-CHUV\" (Gemeinschaft, ambulante und mittlere Aktivitäten) und im Krankenhaus von St-Loup des eHnv, \"abC - espace St-Loup\" (Krankenhaus). In diesem Zusammenhang:\n\nHOSPITALITÄT \"ABC – ST-LOUP AREA\" FORSCHUNG\n\nWICHTIGSTE MISSIONEN\n\n• Unterstützung für Patienten mit Essstörungen\n\n• Psychiatrische Follow-up Interviews\n\n• Therapeutische Gruppenaktivitäten\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• Inhaber eines vom Schweizerischen Roten Kreuz anerkannten Diploms der Stufe II, HES oder eines gleichwertigen Diploms\n\n• Erfahrung in der Psychiatrie und Begleitung von Patienten mit Magersucht-Boulimie-Störungen wäre ein Gewinn\n\n• Fähigkeit zur Analyse und Arbeit als interprofessionelles Team\n\n• Flexibilität\n\nWIR ANGEBOT\n\n• Eine innovative Position in einer sich ständig entwickelnden Einrichtung\n\n• Ein stabiler Ort und abwechslungsreiche Arbeit\n\n• Moderne Arbeitsmethoden und Werkzeuge\n\n• Entwicklung und Weiterbildungsmöglichkeiten\n\n• Hervorragende Sozialleistungen\n\n• Gehalt nach der Skala des Vaudian Hospital Federation (FHV)\n\nDATUM DER VERPFLICHTUNG:\n\nWeitere Informationen erhalten Sie bei Herrn Gaël Massot, einem lokalen Gebiet ABC, T. +41 021 866 55 20.\n\nSind Sie interessiert?\n\nAngebote mit üblichen Unterlagen sollten bis zum 30. November 2026 gesendet werden.",
+        "fr": "Le Centre vaudois anorexie boulimie (abC) est le fruit d’une collaboration entre le Département de la santé publique et des affaires sociales, le Centre Hospitalier Universitaire Vaudois (CHUV) et les Etablissements Hospitaliers du Nord Vaudois (eHnv).\nPlacé sous la responsabilité médicale du CHUV (Service de psychiatrie de liaison du Département de psychiatrie), l’abC est destiné aux adolescents et aux adultes souffrant de ces psychopathologies et est réparti sur deux sites, à Lausanne, « abC – espace Lausanne-CHUV » (activités communautaires, ambulatoires et intermédiaires), et à l’Hôpital de St-Loup des eHnv, « abC - espace St-Loup » (unité hospitalière). Dans ce contexte :\n\nL’UNITE HOSPITALIERE « ABC – ESPACE ST-LOUP » RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Accompagnement de patients souffrant de troubles alimentaires\n\n• Entretiens de suivis psychiatriques\n\n• Animations de groupes thérapeutiques\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Être titulaire d’un diplôme d’infirmier.ère niveau II, HES ou titre jugé équivalent, reconnu par la Croix Rouge Suisse\n\n• Expérience dans le domaine de la psychiatrie et dans l’accompagnement de patients souffrant de troubles anorexie-boulimie serait un atout\n\n• Capacité d’analyse et de travailler en équipe interprofessionnelle\n\n• Flexibilité\n\nNOUS OFFRONS\n\n• Un poste innovant dans le cadre d’un établissement en constant développement\n\n• Une place stable et un travail varié\n\n• Des méthodes et des outils de travail modernes\n\n• Des possibilités de développement et de formation continue\n\n• D’excellentes prestations sociales\n\n• Salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\nDATE D’ENTRÉE : DE SUITE OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. Gaël Massot, cadre de proximité abC, T. +41 021 866 55 20.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 30 novembre 2026 ."
       },
-      "location": "Yverdon-les-Bains",
+      "needsRetranslation": false,
+      "location": "Pompaples",
       "canton": "VD",
-      "url": "https://www.ehnv.ch/emplois#offer/4747/une-infirmierere-a-80-100-ref-11-089",
+      "url": "https://www.ehnv.ch/emplois#offer/4719/une-infirmierere-a-70-80",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:24:03.906Z",
-      "addressLocality": "Yverdon-les-Bains",
+      "crawledAt": "2026-12-04T09:18:48.436Z",
+      "addressLocality": "Pompaples",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "1400",
+      "postalCode": "1318",
       "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
       "experienceLevel": "mid",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-10-14",
-      "postedDate": "2026-10-14",
+      "datePosted": "2026-10-09",
+      "postedDate": "2026-10-09",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.ehnv.ch/emplois#offer/4747/une-infirmierere-a-80-100-ref-11-089",
+      "applyUrl": "https://www.ehnv.ch/emplois#offer/4719/une-infirmierere-a-70-80",
       "requirements": [],
       "requirementsByLocale": {},
-      "externalId": "4747",
+      "externalId": "4719",
       "previousSlugs": [
-        "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains",
-        "un-infermiera-a-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "a-nurse-at-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "eine-krankenschwester-bei-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "un-e-infirmier-ere-a-80-100-ref-11-089-ehnv-yverdon-les-bains",
-        "un-infermiera-a-80-100-ref-11-089-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "un-infermiera-a-80-100-ref-11-089-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains-22f2d2974c"
+        "un-e-infirmier-ere-a-70-80-ehnv-pompaples"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains",
-          "un-infermiera-a-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-          "un-e-infirmier-ere-a-80-100-ref-11-089-ehnv-yverdon-les-bains",
-          "un-infermiera-a-80-100-ref-11-089-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-          "un-infermiera-a-80-100-ref-11-089-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains-22f2d2974c"
-        ],
-        "en": [
-          "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains",
-          "a-nurse-at-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains"
-        ],
-        "de": [
-          "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains",
-          "eine-krankenschwester-bei-80-100-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-          "un-e-infirmier-ere-a-80-100-ref-11-089-ehnv-yverdon-les-bains"
-        ],
-        "fr": [
-          "un-e-infirmier-ere-a-80-100-ehnv-yverdon-les-bains"
+          "un-e-infirmier-ere-a-70-80-ehnv-pompaples"
         ]
       },
-      "firstSeenAt": "2026-10-14T07:52:47.447Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "firstSeenAt": "2026-10-09T09:17:27.025Z",
+      "salaryMin": 69200,
+      "salaryMax": 96400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 69200,
+          "maxValue": 96400,
           "unitText": "YEAR"
         }
       },
-      "streetAddress": "Yverdon-les-Bains",
+      "streetAddress": "Pompaples",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-12T09:24:03.906Z",
+      "validThrough": "2027-01-07T09:18:48.436Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ehnv-1fe8cf60f6be",
+      "slug": "un-neuropsicologo-60-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon",
+      "slugByLocale": {
+        "it": "un-neuropsicologo-60-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon",
+        "en": "a-60-neuropsychologist-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon",
+        "de": "60-neuropsychologe-etab-hospitaliers-du-nord-vaudois-ehnv-chamblon",
+        "fr": "un-e-neuropsychologue-a-60-ehnv-chamblon"
+      },
+      "company": "Étab. Hospitaliers du Nord Vaudois (eHnv)",
+      "companyKey": "ehnv",
+      "companyDomain": "ehnv.ch",
+      "title": "Un.e neuropsychologue à 60%",
+      "titleByLocale": {
+        "it": "Un/a neuropsicologo/a al 60%",
+        "en": "A neuropsychologist at 60%",
+        "de": "Neuropsycholog:in (60 %)",
+        "fr": "Un.e neuropsychologue à 60%"
+      },
+      "description": "LE CENTRE DE TRAITEMENT ET DE READAPTATION D' ORBE RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Réaliser des bilans neuropsychologiques standardisés auprès de patients gériatriques\n\n• Interpréter les résultats\n\n• Rédiger les synthèses et restituer les conclusions\n\n• Concevoir et mettre en œuvre des plans de réhabilitation cognitive personnalisés\n\n• Proposer et animer des ateliers de stimulation cognitive et d’accompagnement psychologique\n\n• Soutenir les patients et leurs familles dans la compréhension et l’adaptation aux troubles cognitifs\n\n• Conduire des entretiens avec les proches des patients\n\n• Formation auprès des équipes médico-soignante\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Être titulaire d’un master en neuropsychologie reconnu au niveau fédéral (EAN)\n\n• Expérience en gériatrie exigée de 3 ans\n\n• Intérêt pour la réadaptation et la rééducation\n\n• Manifester de l’intérêt pour la collaboration transverse et interdisciplinaire\n\n• Être à l’aise dans l’utilisation des outils informatiques\n\n• Bonne connaissance de l’environnement sanitaire\n\n• Faire preuve d’esprit d’entreprise\n\n• Travailler en interdisciplinarité\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : DE SUITE OU À CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Habiba Bechnoune, Directrice des soins adjointe, T +41 24 442 64 29.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 31 janvier 2027.",
+      "descriptionByLocale": {
+        "it": "IL CENTRO DI TRATTAMENTO E RIABILITAZIONE DI ORBE RICERCA\n\nPRINCIPALI MANSIONI\n\n• Eseguire valutazioni neuropsicologiche standardizzate su pazienti geriatrici\n\n• Interpretare i risultati\n\n• Redigere le sintesi e comunicare le conclusioni\n\n• Progettare e attuare piani personalizzati di riabilitazione cognitiva\n\n• Proporre e condurre laboratori di stimolazione cognitiva e di supporto psicologico\n\n• Sostenere i pazienti e le loro famiglie nella comprensione e nell’adattamento ai disturbi cognitivi\n\n• Condurre colloqui con i familiari dei pazienti\n\n• Formazione rivolta alle équipe medico-assistenziali\n\nCOMPETENZE – REQUISITI RICHIESTI\n\n• Essere in possesso di un master in neuropsicologia riconosciuto a livello federale (EAN)\n\n• È richiesta un’esperienza di 3 anni in geriatria\n\n• Interesse per la riabilitazione e il recupero funzionale\n\n• Manifestare interesse per la collaborazione trasversale e interdisciplinare\n\n• Avere dimestichezza con l’utilizzo degli strumenti informatici\n\n• Buona conoscenza del contesto sanitario\n\n• Dimostrare spirito imprenditoriale\n\n• Lavorare in un contesto interdisciplinare\n\nOFFRIAMO\n\n• Un’attività variegata\n\n• Possibilità di formazione continua\n\n• Uno stipendio secondo il tariffario della Fédération des Hôpitaux Vaudois (FHV)\n\n• Eccellenti prestazioni sociali\n\nDATA DI INIZIO: IMMEDIATA O DA CONCORDARE\n\nUlteriori informazioni possono essere richieste alla signora Habiba Bechnoune, vice direttrice delle cure, T +41 24 442 64 29.\n\nSEI INTERESSATO/A?\n\nLe candidature corredate dai documenti consueti devono essere inviate entro il 31 gennaio 2027.",
+        "en": "THE CENTRE FOR TREATMENT AND READAPTATION OF ORBE RESEARCH\n\nMAIN MISSIONS\n\n• Perform standardized neuropsychological checks in geriatric patients\n\n• Interpret results\n\n• Write summaries and give back conclusions\n\n• Design and implement custom cognitive rehabilitation plans\n\n• Propose and lead cognitive stimulation and psychological support workshops\n\n• Support patients and their families in understanding and adapting to cognitive disorders\n\n• Conduct interviews with patient relatives\n\n• Training for medical teams\n\nSKILLS – REQUIREMENTS REQUIRED\n\n• To hold a master's degree in neuropsychology recognized at the federal level (EAN)\n\n• Geriatric experience required of 3 years\n\n• Interest in rehabilitation and rehabilitation\n\n• Demonstrate interest in cross-cutting and interdisciplinary collaboration\n\n• Being comfortable using computer tools\n\n• Good knowledge of the health environment\n\n• Entrepreneurship\n\n• Interdisciplinarity\n\nWE OFFER\n\n• A varied activity\n\n• Opportunities for continuing training\n\n• A salary according to the scale of the Vaudian Hospital Federation (FHV)\n\n• Excellent social benefits\n\nDATE OF ENTERPRISES:\n\nFurther information may be obtained from Ms. Habiba Bechnoune, Assistant Director of Care, T +41 24,442 64 29.\n\nAre you interested?\n\nOffers with standard documents should be sent by 31 January 2027.",
+        "de": "ZENTRUM ZUR BEHANDLUNG UND READAPTATION DER ORBEFORSCHUNG\n\nWICHTIGSTE MISSIONEN\n\n• Führen Sie standardisierte neuropsychologische Kontrollen bei geriatrischen Patienten durch\n\n• Interpretationsergebnisse\n\n• Zusammenfassungen schreiben und Schlussfolgerungen zurückgeben\n\n• Konzipieren und implementieren Sie benutzerdefinierte kognitive Rehabilitationspläne\n\n• Vorschlagen und leiten Sie kognitive Stimulation und psychologische Unterstützung Workshops\n\n• Unterstützung von Patienten und ihren Familien beim Verständnis und bei der Anpassung an kognitive Störungen\n\n• Führen Sie Interviews mit Patientenangehörigen\n\n• Schulung von medizinischen Teams\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• Um einen Master-Abschluss in Neuropsychologie auf Bundesebene anerkannt zu halten (EAN)\n\n• Geriatrische Erfahrung erforderlich für 3 Jahre\n\n• Interesse an Rehabilitation und Rehabilitation\n\n• Interesse an Querschnitts- und interdisziplinärer Zusammenarbeit demonstrieren\n\n• Bequem sein mit Computer-Tools\n\n• Gute Kenntnisse des Gesundheitsumfelds\n\n• Unternehmergeist\n\n• Interdisziplinarität\n\nWIR ANGEBOT\n\n• Eine abwechslungsreiche Aktivität\n\n• Weiterbildungsmöglichkeiten\n\n• Ein Gehalt nach der Skala des Vaudian Hospital Federation (FHV)\n\n• Hervorragende Sozialleistungen\n\nDATUM DER UNTERNEHMEN:\n\nWeitere Informationen erhalten Sie bei Frau Habiba Bechnoune, Assistant Director of Care, T +41 24,442 64 29.\n\nSind Sie interessiert?\n\nAngebote mit Standarddokumenten sollten bis zum 31. Januar 2027 übermittelt werden.",
+        "fr": "LE CENTRE DE TRAITEMENT ET DE READAPTATION D' ORBE RECHERCHE\n\nMISSIONS PRINCIPALES\n\n• Réaliser des bilans neuropsychologiques standardisés auprès de patients gériatriques\n\n• Interpréter les résultats\n\n• Rédiger les synthèses et restituer les conclusions\n\n• Concevoir et mettre en œuvre des plans de réhabilitation cognitive personnalisés\n\n• Proposer et animer des ateliers de stimulation cognitive et d’accompagnement psychologique\n\n• Soutenir les patients et leurs familles dans la compréhension et l’adaptation aux troubles cognitifs\n\n• Conduire des entretiens avec les proches des patients\n\n• Formation auprès des équipes médico-soignante\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Être titulaire d’un master en neuropsychologie reconnu au niveau fédéral (EAN)\n\n• Expérience en gériatrie exigée de 3 ans\n\n• Intérêt pour la réadaptation et la rééducation\n\n• Manifester de l’intérêt pour la collaboration transverse et interdisciplinaire\n\n• Être à l’aise dans l’utilisation des outils informatiques\n\n• Bonne connaissance de l’environnement sanitaire\n\n• Faire preuve d’esprit d’entreprise\n\n• Travailler en interdisciplinarité\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : DE SUITE OU À CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Habiba Bechnoune, Directrice des soins adjointe, T +41 24 442 64 29.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 31 janvier 2027."
+      },
+      "needsRetranslation": false,
+      "location": "Orbe",
+      "canton": "VD",
+      "url": "https://www.ehnv.ch/emplois#offer/2624/une-neuropsychologue-a-60",
+      "source": "eHnv Dedicated Parser (Johdi Suite)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-04T09:18:47.886Z",
+      "addressLocality": "Orbe",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1350",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-21",
+      "postedDate": "2026-10-21",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.ehnv.ch/emplois#offer/2624/une-neuropsychologue-a-60",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "externalId": "2624",
+      "previousSlugsByLocale": {
+        "fr": [
+          "un-e-neuropsychologue-a-60-ehnv-orbe"
+        ],
+        "it": [
+          "un-e-neuropsychologue-a-60-ehnv-orbe"
+        ]
+      },
+      "previousSlugs": [
+        "un-e-neuropsychologue-a-60-ehnv-orbe"
+      ],
+      "firstSeenAt": "2026-07-08T10:56:30.405Z",
+      "salaryMin": 51900,
+      "salaryMax": 72300,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 51900,
+          "maxValue": 72300,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Orbe",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-19T09:18:47.886Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +370,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4786/une-medecin-cheffe-a-80-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:24:03.327Z",
+      "crawledAt": "2026-12-04T09:18:47.316Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -359,91 +420,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:24:03.327Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ehnv-4d190c1f77bf",
-      "slug": "70-100-terapista-professionale-etab-hospitaliers-du-nord-vaudois-ehnv-orbe-et-yverdon",
-      "slugByLocale": {
-        "it": "70-100-terapista-professionale-etab-hospitaliers-du-nord-vaudois-ehnv-orbe-et-yverdon",
-        "en": "70-100-occupational-therapist-etab-hospitaliers-du-nord-vaudois-ehnv-orbe-et-yverdon",
-        "de": "70-100-ergotherapeut-etab-hospitaliers-du-nord-vaudois-ehnv-orbe-et-yverdon",
-        "fr": "un-e-ergotherapeute-a-70-100-ehnv-orbe-et-yverdon"
-      },
-      "company": "Étab. Hospitaliers du Nord Vaudois (eHnv)",
-      "companyKey": "ehnv",
-      "companyDomain": "ehnv.ch",
-      "title": "Un.e ergothérapeute à 70-100 %",
-      "titleByLocale": {
-        "it": "70-100% terapista professionale",
-        "en": "70-100% occupational therapist",
-        "de": "70-100% Ergotherapeut",
-        "fr": "Un.e ergothérapeute à 70-100 %"
-      },
-      "description": "LE SERVICE D’ERGOTHERAPIE DE L’HÔPITAL D’ORBE ET YVERDON RECHERCHE\n\nMISSION PRINCIPALE\n\nPoste d’ergothérapeute dans le secteur de réadaptation d’Yverdon et d’Orbe ainsi que les soins palliatifs\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Être titulaire du diplôme suisse d’ergothérapeute ou reconnu CRS\n\n• Posséder une expérience dans le domaine de la gériatrie\n\n• Faire preuve d’autonomie et d’initiative\n\n• Avoir le sens des priorités et bonne communication\n\n• Savoir travailler avec une équipe interdisciplinaire\n\nNOUS OFFRONS\n\n• Une activité variée dans un environnement favorisant la mise en valeur de vos compétences\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : DE SUITE OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. R. Garrido Cañas, cadre de proximité de physiothérapie et d’ergothérapie, T. +41 24 442 60 16\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à transmettre d’ici le 30 novembre 2026.",
-      "descriptionByLocale": {
-        "it": "IL SERVIZIO ERGOTHERAPY DELLA D'ORBE HOSPITALE E DELLA RICERCA YVERDON\n\nMISSIONE PRIMA\n\nPosizione del terapeuta occupazionale nel settore riabilitazione di Yverdon e Orb e cura palliativa\n\nSKILLS – PRESCRIZIONI\n\n• Titolare del diploma di terapista professionale svizzero o riconosciuto CRS\n\n• Esperienza in geriatria\n\n• Dimostrare autonomia e iniziativa\n\n• Un senso di priorità e di buona comunicazione\n\n• Sapere come lavorare con un team interdisciplinare\n\nUFFICIO\n\n• Una variegata attività in un ambiente che promuove lo sviluppo delle tue competenze\n\n• Opportunità di formazione continua\n\n• Uno stipendio secondo la scala della Federazione Ospedaliera Vaudiana (FHV)\n\n• Vantaggi sociali eccellenti\n\nDICHIARAZIONE:\n\nUlteriori informazioni possono essere ottenute dal Sig. R. Garrido Cañas, una fisioterapia e una comunità di terapia occupazionale, T. +41 24 442 60 16\n\nSei interessato?\n\nLe offerte con documenti abituali (lettera di motivazione, CV, diplomi e certificati di lavoro) devono essere presentate entro il 30 novembre 2026.",
-        "en": "THE ERGOTHERAPY SERVICE OF THE HOSPITAL D'ORBE AND YVERDON RESEARCH\n\nMAIN MISSION\n\nOccupational therapist position in the rehabilitation sector of Yverdon and Orb and palliative care\n\nSKILLS – REQUIREMENTS REQUIRED\n\n• Holder of the Swiss occupational therapist degree or recognized CRS\n\n• Experience in geriatrics\n\n• Demonstrate autonomy and initiative\n\n• A sense of priority and good communication\n\n• Know how to work with an interdisciplinary team\n\nWE OFFER\n\n• A varied activity in an environment that promotes the development of your skills\n\n• Opportunities for continuing training\n\n• A salary according to the scale of the Vaudian Hospital Federation (FHV)\n\n• Excellent social benefits\n\nDATE OF COMMENCEMENT:\n\nFurther information can be obtained from Mr. R. Garrido Cañas, a physiotherapy and occupational therapy community setting, T. +41 24 442 60 16\n\nAre you interested?\n\nOffers with usual documents (motivation letter, CV, diplomas and certificates of employment) are to be submitted by 30 November 2026.",
-        "de": "DIE ERGOTHERAPIEDIENSTLEISTUNG DES HOSPITAL D'ORBE UND YVERDON FORSCHUNG\n\nWICHTIGKEIT\n\nErgotherapeut Position im Rehabilitationssektor von Yverdon und Orb und Palliativmedizin\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• Inhaber des Schweizer Ergotherapeutenabschlusses oder anerkannten CRS\n\n• Erfahrung in der Geriatrie\n\n• Demonstrieren Sie Autonomie und Initiative\n\n• Ein Gefühl der Priorität und gute Kommunikation\n\n• Wissen, wie man mit einem interdisziplinären Team arbeitet\n\nWIR ANGEBOT\n\n• Eine abwechslungsreiche Aktivität in einem Umfeld, das die Entwicklung Ihrer Fähigkeiten fördert\n\n• Weiterbildungsmöglichkeiten\n\n• Ein Gehalt nach der Skala des Vaudian Hospital Federation (FHV)\n\n• Hervorragende Sozialleistungen\n\nDATUM DER VERPFLICHTUNG:\n\nWeitere Informationen erhalten Sie bei Herrn R. Garrido Cañas, einer Physiotherapie- und Beschäftigungstherapiegemeinschaft, T. +41 24 442 60 16\n\nSind Sie interessiert?\n\nAngebote mit üblichen Unterlagen (Motivationsschreiben, Lebenslauf, Diplome und Arbeitsbescheinigungen) sind bis zum 30. November 2026 einzureichen.",
-        "fr": "LE SERVICE D’ERGOTHERAPIE DE L’HÔPITAL D’ORBE ET YVERDON RECHERCHE\n\nMISSION PRINCIPALE\n\nPoste d’ergothérapeute dans le secteur de réadaptation d’Yverdon et d’Orbe ainsi que les soins palliatifs\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Être titulaire du diplôme suisse d’ergothérapeute ou reconnu CRS\n\n• Posséder une expérience dans le domaine de la gériatrie\n\n• Faire preuve d’autonomie et d’initiative\n\n• Avoir le sens des priorités et bonne communication\n\n• Savoir travailler avec une équipe interdisciplinaire\n\nNOUS OFFRONS\n\n• Une activité variée dans un environnement favorisant la mise en valeur de vos compétences\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : DE SUITE OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. R. Garrido Cañas, cadre de proximité de physiothérapie et d’ergothérapie, T. +41 24 442 60 16\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à transmettre d’ici le 30 novembre 2026."
-      },
-      "location": "Orbe et Yverdon",
-      "canton": "VD",
-      "url": "https://www.ehnv.ch/emplois#offer/4825/une-ergotherapeute-a-70-100",
-      "source": "eHnv Dedicated Parser (Johdi Suite)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:24:02.741Z",
-      "addressLocality": "Orbe et Yverdon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1350",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-29",
-      "postedDate": "2026-10-29",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.ehnv.ch/emplois#offer/4825/une-ergotherapeute-a-70-100",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4825",
-      "previousSlugs": [
-        "un-e-ergotherapeute-a-70-100-ehnv-orbe-et-yverdon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "un-e-ergotherapeute-a-70-100-ehnv-orbe-et-yverdon"
-        ],
-        "en": [
-          "un-e-ergotherapeute-a-70-100-ehnv-orbe-et-yverdon"
-        ],
-        "de": [
-          "un-e-ergotherapeute-a-70-100-ehnv-orbe-et-yverdon"
-        ]
-      },
-      "firstSeenAt": "2026-10-29T09:30:01.174Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Orbe et Yverdon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:24:02.741Z",
+      "validThrough": "2027-01-20T09:18:47.316Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -478,7 +455,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4861/une-candidate-pour-la-formation-de-technicienne-en-salle-doperation-tso",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:24:02.069Z",
+      "crawledAt": "2026-12-04T09:18:46.727Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -528,7 +505,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:24:02.069Z",
+      "validThrough": "2027-02-04T09:18:46.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -562,7 +539,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4941/une-aide-infirmierere-a-70-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:24:01.436Z",
+      "crawledAt": "2026-12-04T09:18:46.183Z",
       "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -612,7 +589,7 @@
       },
       "streetAddress": "Orbe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:24:01.436Z",
+      "validThrough": "2027-02-21T09:18:46.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -646,7 +623,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4604/une-infirmierere-clinicienne-specialisee-icls-a-80-100-40-de-clinique",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:24:00.825Z",
+      "crawledAt": "2026-12-04T09:18:45.536Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -690,7 +667,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:24:00.825Z",
+      "validThrough": "2027-02-23T09:18:45.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -725,7 +702,7 @@
       "url": "https://www.ehnv.ch/emplois#offer/4958/une-assistante-sociale-a-50-100",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-28T09:24:00.248Z",
+      "crawledAt": "2026-12-04T09:18:44.949Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -775,136 +752,112 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:24:00.248Z",
+      "validThrough": "2027-02-24T09:18:44.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "ehnv-06f46908f429",
-      "slug": "80-cornice-di-prossimita-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
+      "id": "ehnv-5e617b43269b",
+      "slug": "un-e-hr-business-partner-a-50-60-ehnv-yverdon-les-bains",
       "slugByLocale": {
-        "it": "80-cornice-di-prossimita-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "en": "80-proximity-frame-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "de": "80-naherungsrahmen-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "fr": "un-e-cadre-de-proximite-a-80-ehnv-yverdon-les-bains"
+        "it": "un-e-hr-business-partner-a-50-60-ehnv-yverdon-les-bains",
+        "en": "un-e-hr-business-partner-a-50-60-ehnv-yverdon-les-bains",
+        "de": "un-e-hr-business-partner-a-50-60-ehnv-yverdon-les-bains",
+        "fr": "un-e-hr-business-partner-a-50-60-ehnv-yverdon-les-bains"
       },
       "company": "Étab. Hospitaliers du Nord Vaudois (eHnv)",
       "companyKey": "ehnv",
       "companyDomain": "ehnv.ch",
-      "title": "Un.e cadre de proximité à 80 %",
+      "title": "Un.e HR Business Partner à 50-60 %",
       "titleByLocale": {
-        "it": "80 % cornice di prossimità",
-        "en": "80 % proximity frame",
-        "de": "80 % Näherungsrahmen",
-        "fr": "Un.e cadre de proximité à 80 %"
+        "it": "Un.e Risorse Umane Business Partner à 50-60 %",
+        "en": "A 50-60% HR Business Partner",
+        "de": "Un.e Personalwesen Business Partner à 50-60 %",
+        "fr": "Un.e HR Business Partner à 50-60 %"
       },
-      "description": "LE SERVICE DE CHIRURGIE GENERALE DES EHNV – SITE D’YVERDON RECHERCHE\n\n« QU’EST-CE QUI VOUS ATTEND ? »\n\n• Une équipe à emmener de manière dynamique et inspirante\n\n• Une autonomie dans vos projets et idées novatrices\n\n• Un challenge stimulant dans une institution qui prône une gouvernance horizontale\n\n« QU’EST-CE QUE NOUS ATTENDONS ? »\n\n• Une communication fluide, spontanée et transparente\n\n• Une envie de penser autrement\n\n• Des idées inspirantes dans votre management d'équipe\n\nLE.A CANDIDAT.E IDEAL.E\n\nVous disposez d’une expérience confirmée dans une fonction managériale ou d’encadrement d’équipe, idéalement dans le domaine des soins aigus. Vous êtes titulaire d’un Bachelor en soins infirmiers ou d’un diplôme reconnu équivalent par la Croix—Rouge suisse. Vous bénéficiez d’au moins cinq années d’expérience professionnelle dans un service de soins aigus. Vous souhaitez mettre vos compétences de leadership au service des équipes et vous investir pleinement dans un rôle de cadre de proximité. Rejoignez-nous et contribuez activement à l’évolution de notre institution ainsi qu’à la construction d’un nouvel hôpital.\n\nDATE D’ENTRÉE : DE SUITE OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Habiba Bechnoune, Directrice des soins adjointe, au Tél. +41 24 442 64 29\n\nCE POSTE VOUS CAPTIVE ?\n\nSaisissez l’opportunité de faire une différence significative dans la vie des individus. Postulez dès maintenant pour rejoindre nos équipes dynamiques !\n\nLes offres avec documents usuels sont à adresser d’ici au 27 novembre 2026.",
+      "description": "LE SERVICE DES RESSOURCES HUMAINES RECHERCHE\n\nACTIVITÉS PRINCIPALES\n\n• Conseiller et accompagner les responsables dans l’ensemble des thématiques RH (gestion des équipes, performance, évaluation et développement des compétences)\n\n• Agir en véritable partenaire RH de proximité auprès des responsables, en développant avec eux une relation de confiance et de collaboration durable\n\n• Anticiper les enjeux humains, organisationnels et accompagner les responsables dans leurs réflexions et leurs prises de décision\n\n• Faciliter la résolution de situations complexes, favoriser l’émergence de solutions constructives et veiller à leur mise en œuvre\n\n• Identifier les opportunités d’amélioration des pratiques RH et managériales et proposer des actions concrètes adaptées aux besoins du terrain\n\n• Contribuer activement aux projets RH, accompagner le changement et favoriser l’appropriation des outils et processus internes\n\n• Promouvoir les valeurs institutionnelles et veiller à la cohérence des pratiques RH ainsi qu’au respect du droit du travail et des conventions collectives de travail (CCT)\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Brevet fédéral de spécialiste RH ou titre jugé équivalent\n\n• Expérience professionnelle confirmée dans une fonction de HR Business Partner ou de conseil RH auprès de responsables\n\n• Excellente maîtrise des outils informatiques usuels et spécialisés (Opale, PEP)\n\n• Très bonne maitrise du droit du travail suisse (CO, Ltr, CCT)\n\n• Excellentes compétences relationnelles et communicationnelles\n\n• Capacité à conseiller, à accompagner et à challenger de manière constructive\n\n• Autonomie, esprit d’équipe et capacité à collaborer de manière transversale\n\n• Approche proactive, constructive et orientée solutions\n\n• Rigueur, sens de l’organisation, faculté d’adaptation et capacité à gérer les priorités\n\n• Connaissance du domaine hospitalier serait un atout\n\nNOUS OFFRONS\n\n• Une activité variée dans une équipe dynamique\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er MAI 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. Yannick Bovay, Responsable Ressources Humaines, T. 024 424 53 59.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 22 décembre 2026.",
       "descriptionByLocale": {
-        "it": "IL SERVIZIO GENERALE DELLA CHIRURGIA – SITO DI RICERCA\n\n\"Cosa vuoi dire?\"\n\n• Un team per prendere un modo dinamico e stimolante\n\n• Autonomia nei vostri progetti e idee innovativi\n\n• Una sfida stimolante in un'istituzione che sostiene la governance orizzontale\n\n\"Cosa ci aspettiamo?\"\n\n• Comunicazione fluida, spontanea e trasparente\n\n• Un desiderio di pensare diversamente\n\n• Idee ispirate nella gestione del team\n\nLE.A CANDIDAT.E IDEAL. E\n\nHai una comprovata esperienza nella supervisione manageriale o di squadra, idealmente nel campo della cura acuta. Hai una laurea in Infermieristica o un diploma riconosciuto come equivalente dalla Croce Rossa svizzera. Hai almeno cinque anni di esperienza professionale in cura acuta. Vuoi mettere le tue capacità di leadership al servizio delle squadre e investire pienamente in un ruolo di impostazione della comunità. Unisciti a noi e contribuire attivamente all'evoluzione della nostra istituzione e alla costruzione di un nuovo ospedale.\n\nDICHIARAZIONE:\n\nUlteriori informazioni possono essere ottenute dalla sig.ra Habiba Bechnoune, vicedirettore della cura, Tel. +41 24 442 64 29\n\nE' la tua capacita'?\n\nCogliete l'opportunità di fare una differenza significativa nella vita degli individui. Applicare ora per unirsi ai nostri team dinamici!\n\nLe offerte con documenti abituali devono essere inviate entro il 27 novembre 2026.",
-        "en": "THE EHNV GENERAL CHIRURGY SERVICE – RESEARCH SITE\n\n\"What is your point?\"\n\n• A team to take in a dynamic and inspiring way\n\n• Autonomy in your innovative projects and ideas\n\n• A stimulating challenge in an institution that advocates horizontal governance\n\n\"What do we expect?\"\n\n• Fluid, spontaneous and transparent communication\n\n• A desire to think differently\n\n• Inspired ideas in your team management\n\nLE.A CANDIDAT.E IDEAL. E\n\nYou have a proven experience in managerial or team supervision, ideally in the field of acute care. You have a Bachelor of Nursing degree or a diploma recognised as equivalent by the Swiss Red Cross. You have at least five years of professional experience in acute care. You want to put your leadership skills at the service of teams and fully invest in a community setting role. Join us and actively contribute to the evolution of our institution and to the construction of a new hospital.\n\nDATE OF COMMENCEMENT:\n\nFurther information can be obtained from Ms. Habiba Bechnoune, Assistant Director of Care, Tel. +41 24 442 64 29\n\nIT'S YOUR CAPTIVITY?\n\nTake the opportunity to make a significant difference in the lives of individuals. Apply now to join our dynamic teams!\n\nOffers with usual documents should be sent by 27 November 2026.",
-        "de": "DIE ALLGEMEINE CHIRURGIE-DIENSTLEISTUNG DER EHNV — FORSCHUNGSSTELLE\n\n\"Was ist dein Punkt?\"\n\n• Ein Team auf dynamische und inspirierende Weise\n\n• Autonomie in Ihren innovativen Projekten und Ideen\n\n• Eine stimulierende Herausforderung in einer Institution, die sich für horizontale Governance einsetzt\n\n\"Was erwarten wir?\"\n\n• Fluide, spontane und transparente Kommunikation\n\n• Der Wunsch, anders zu denken\n\n• Inspirierte Ideen in Ihrem Teammanagement\n\nLE.A CANDIDAT.E IDEAL. E\n\nSie verfügen über ausgewiesene Erfahrung in der Führungs- oder Teamaufsicht, idealerweise im Bereich der Akutversorgung. Sie haben einen Bachelor of Nursing oder ein vom Schweizerischen Roten Kreuz als gleichwertig anerkanntes Diplom. Sie haben mindestens fünf Jahre Berufserfahrung in der Akutpflege. Sie möchten Ihre Führungsqualitäten in den Dienst von Teams stellen und vollständig in eine Community-Einstellungsrolle investieren. Begleiten Sie uns und tragen Sie aktiv zur Entwicklung unserer Einrichtung und zum Bau eines neuen Krankenhauses bei.\n\nDATUM DER VERPFLICHTUNG:\n\nWeitere Informationen erhalten Sie bei Frau Habiba Bechnoune, Assistant Director of Care, Tel. +41 24 442 64 29\n\nIst es Ihre Fähigkeit?\n\nNutzen Sie die Gelegenheit, einen signifikanten Unterschied im Leben von Individuen zu machen. Bewerben Sie sich jetzt, um unseren dynamischen Teams beizutreten!\n\nAngebote mit üblichen Unterlagen sollten bis zum 27. November 2026 übermittelt werden.",
-        "fr": "LE SERVICE DE CHIRURGIE GENERALE DES EHNV – SITE D’YVERDON RECHERCHE\n\n« QU’EST-CE QUI VOUS ATTEND ? »\n\n• Une équipe à emmener de manière dynamique et inspirante\n\n• Une autonomie dans vos projets et idées novatrices\n\n• Un challenge stimulant dans une institution qui prône une gouvernance horizontale\n\n« QU’EST-CE QUE NOUS ATTENDONS ? »\n\n• Une communication fluide, spontanée et transparente\n\n• Une envie de penser autrement\n\n• Des idées inspirantes dans votre management d'équipe\n\nLE.A CANDIDAT.E IDEAL.E\n\nVous disposez d’une expérience confirmée dans une fonction managériale ou d’encadrement d’équipe, idéalement dans le domaine des soins aigus. Vous êtes titulaire d’un Bachelor en soins infirmiers ou d’un diplôme reconnu équivalent par la Croix—Rouge suisse. Vous bénéficiez d’au moins cinq années d’expérience professionnelle dans un service de soins aigus. Vous souhaitez mettre vos compétences de leadership au service des équipes et vous investir pleinement dans un rôle de cadre de proximité. Rejoignez-nous et contribuez activement à l’évolution de notre institution ainsi qu’à la construction d’un nouvel hôpital.\n\nDATE D’ENTRÉE : DE SUITE OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Habiba Bechnoune, Directrice des soins adjointe, au Tél. +41 24 442 64 29\n\nCE POSTE VOUS CAPTIVE ?\n\nSaisissez l’opportunité de faire une différence significative dans la vie des individus. Postulez dès maintenant pour rejoindre nos équipes dynamiques !\n\nLes offres avec documents usuels sont à adresser d’ici au 27 novembre 2026."
+        "it": "LA RICERCA SERVIZIO\n\nATTIVITÀ PRINCIPALI\n\n• Consigli e support manager in tutti i temi HR (gestione del team, performance, valutazione e sviluppo delle competenze)\n\n• Agire come un vero partner HR in prossimità dei manager, sviluppando un rapporto di fiducia e collaborazione sostenibile con loro\n\n• Anticipazione delle questioni umane, organizzative e decisionali\n\n• Facilitare la risoluzione di situazioni complesse, promuovere l'emergere di soluzioni costruttive e garantire la loro attuazione\n\n• Identificare le opportunità per migliorare le pratiche HR e manageriali e proporre azioni concrete su misura per le esigenze di campo\n\n• Contribuire attivamente ai progetti HR, sostenere il cambiamento e promuovere la proprietà di strumenti e processi interni\n\n• Promuovere i valori istituzionali e garantire la coerenza delle pratiche HR e il rispetto del diritto del lavoro e degli accordi collettivi di lavoro (CTC)\n\nSKILLS – PRESCRIZIONI\n\n• Brevetto specialistico delle risorse umane federali o equivalente\n\n• Esperienza professionale confermata in HR Business Partner o consulenza HR con manager\n\n• Eccellente padronanza degli strumenti informatici comuni e specializzati (Opal, PEP)\n\n• Ottima padronanza del diritto del lavoro svizzero (CO, Ltr, CTC)\n\n• Eccellente capacità relazionali e di comunicazione\n\n• Capacità di consigliare, accompagnare e sfidare costruttivamente\n\n• Autonomia, spirito di squadra e capacità di collaborare in modo trasversale\n\n• Approccio proattivo, costruttivo e orientato alle soluzioni\n\n• Rigor, senso organizzativo, adattabilità e capacità di gestire le priorità\n\n• La conoscenza del dominio ospedaliero sarebbe un bene\n\nUFFICIO\n\n• Una variegata attività in un team dinamico\n\n• Uno stipendio secondo la scala della Federazione Ospedaliera Vaudiana (FHV)\n\n• Vantaggi sociali eccellenti\n\nDATE ENTRY: 1 MAGGIO 2027 O SALUTE\n\nUlteriori informazioni possono essere ottenute da Mr. Yannick Bovay, Human Resources Manager, T. 024 424 53 59.\n\nSei interessato?\n\nLe offerte con documenti standard devono essere inviate entro il 22 dicembre 2026.",
+        "en": "THE HUMAN RESOURCES SERVICE RESEARCH\n\nMAIN ACTIVITIES\n\n• Advise and support managers in all HR themes (team management, performance, assessment and skills development)\n\n• Acting as a true HR partner in close proximity to managers, developing a relationship of trust and sustainable collaboration with them\n\n• Anticipating human, organisational and decision-making issues\n\n• Facilitate the resolution of complex situations, promote the emergence of constructive solutions and ensure their implementation\n\n• Identify opportunities for improving HR and managerial practices and propose concrete actions tailored to field needs\n\n• Actively contribute to HR projects, support change and promote ownership of internal tools and processes\n\n• Promote institutional values and ensure consistency of HR practices and respect for labour law and collective labour agreements (CTC)\n\nSKILLS – REQUIREMENTS REQUIRED\n\n• Federal HR specialist patent or equivalent\n\n• Professional experience confirmed in HR Business Partner or HR consulting with managers\n\n• Excellent mastery of common and specialized computer tools (Opal, PEP)\n\n• Very good mastery of Swiss labour law (CO, Ltr, CTC)\n\n• Excellent relational and communication skills\n\n• Ability to advise, accompany and challenge constructively\n\n• Autonomy, team spirit and ability to collaborate cross-cuttingly\n\n• Proactive, constructive and solutions-oriented approach\n\n• Rigor, organizational sense, adaptability and ability to manage priorities\n\n• Knowledge of the hospital domain would be an asset\n\nWE OFFER\n\n• A varied activity in a dynamic team\n\n• A salary according to the scale of the Vaudian Hospital Federation (FHV)\n\n• Excellent social benefits\n\nDATE ENTRY: 1 MAY 2027 OR TO BE AGREED\n\nFurther information can be obtained from Mr. Yannick Bovay, Human Resources Manager, T. 024 424 53 59.\n\nAre you interested?\n\nOffers with standard documents should be sent by 22 December 2026.",
+        "de": "DIE FORSCHUNG VON MENSCHENMITTELN\n\nWICHTIGKEITEN\n\n• Beratung und Unterstützung von Führungskräften in allen HR-Themen (Teammanagement, Performance, Assessment und Kompetenzentwicklung)\n\n• Als echter HR-Partner in unmittelbarer Nähe zu Führungskräften agieren, ein Vertrauensverhältnis und eine nachhaltige Zusammenarbeit mit ihnen aufbauen\n\n• Antizipieren von menschlichen, organisatorischen und Entscheidungsfragen\n\n• Erleichterung der Lösung komplexer Situationen, Förderung der Entstehung konstruktiver Lösungen und Gewährleistung ihrer Umsetzung\n\n• Identifizieren Sie Möglichkeiten zur Verbesserung der Personal- und Managementpraktiken und schlagen Sie konkrete Maßnahmen vor, die auf die Bedürfnisse vor Ort zugeschnitten sind\n\n• Aktiv zu HR-Projekten beitragen, Veränderungen unterstützen und die Eigenverantwortung für interne Tools und Prozesse fördern\n\n• Förderung institutioneller Werte und Gewährleistung der Kohärenz der Personalpraktiken sowie der Achtung des Arbeitsrechts und der Tarifverträge (CTC)\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• Federal HR Special Patent oder gleichwertiges Patent\n\n• Berufserfahrung bestätigt in HR Business Partner oder HR Consulting mit Managern\n\n• Ausgezeichnete Beherrschung von gängigen und spezialisierten Computer-Tools (Opal, PEP)\n\n• Sehr gute Beherrschung des Schweizer Arbeitsrechts (CO, Ltr, CTC)\n\n• Hervorragende relationale und kommunikative Fähigkeiten\n\n• Fähigkeit, konstruktiv zu beraten, zu begleiten und herauszufordern\n\n• Autonomie, Teamgeist und Fähigkeit zur übergreifenden Zusammenarbeit\n\n• Proaktiver, konstruktiver und lösungsorientierter Ansatz\n\n• Strenge, organisatorischer Sinn, Anpassungsfähigkeit und Fähigkeit, Prioritäten zu verwalten\n\n• Die Kenntnis der Krankenhausdomäne wäre ein Vorteil\n\nWIR ANGEBOT\n\n• Eine abwechslungsreiche Aktivität in einem dynamischen Team\n\n• Ein Gehalt nach der Skala des Vaudian Hospital Federation (FHV)\n\n• Hervorragende Sozialleistungen\n\nDATUM EINTRAG: 1. MAI 2027 ODER ZU VEREINBAREN\n\nWeitere Informationen erhalten Sie bei Yannick Bovay, Human Resources Manager, T. 024 424 53 59.\n\nSind Sie interessiert?\n\nAngebote mit Standarddokumenten sollten bis zum 22. Dezember 2026 übermittelt werden.",
+        "fr": "LE SERVICE DES RESSOURCES HUMAINES RECHERCHE\n\nACTIVITÉS PRINCIPALES\n\n• Conseiller et accompagner les responsables dans l’ensemble des thématiques RH (gestion des équipes, performance, évaluation et développement des compétences)\n\n• Agir en véritable partenaire RH de proximité auprès des responsables, en développant avec eux une relation de confiance et de collaboration durable\n\n• Anticiper les enjeux humains, organisationnels et accompagner les responsables dans leurs réflexions et leurs prises de décision\n\n• Faciliter la résolution de situations complexes, favoriser l’émergence de solutions constructives et veiller à leur mise en œuvre\n\n• Identifier les opportunités d’amélioration des pratiques RH et managériales et proposer des actions concrètes adaptées aux besoins du terrain\n\n• Contribuer activement aux projets RH, accompagner le changement et favoriser l’appropriation des outils et processus internes\n\n• Promouvoir les valeurs institutionnelles et veiller à la cohérence des pratiques RH ainsi qu’au respect du droit du travail et des conventions collectives de travail (CCT)\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Brevet fédéral de spécialiste RH ou titre jugé équivalent\n\n• Expérience professionnelle confirmée dans une fonction de HR Business Partner ou de conseil RH auprès de responsables\n\n• Excellente maîtrise des outils informatiques usuels et spécialisés (Opale, PEP)\n\n• Très bonne maitrise du droit du travail suisse (CO, Ltr, CCT)\n\n• Excellentes compétences relationnelles et communicationnelles\n\n• Capacité à conseiller, à accompagner et à challenger de manière constructive\n\n• Autonomie, esprit d’équipe et capacité à collaborer de manière transversale\n\n• Approche proactive, constructive et orientée solutions\n\n• Rigueur, sens de l’organisation, faculté d’adaptation et capacité à gérer les priorités\n\n• Connaissance du domaine hospitalier serait un atout\n\nNOUS OFFRONS\n\n• Une activité variée dans une équipe dynamique\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er MAI 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. Yannick Bovay, Responsable Ressources Humaines, T. 024 424 53 59.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 22 décembre 2026."
       },
-      "needsRetranslation": false,
       "location": "Yverdon-les-Bains",
       "canton": "VD",
-      "url": "https://www.ehnv.ch/emplois#offer/4458/une-cadre-de-proximite-a-80",
+      "url": "https://www.ehnv.ch/emplois#offer/4970/une-hr-business-partner-a-50-60",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-27T21:27:05.555Z",
+      "crawledAt": "2026-12-04T09:18:44.354Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1400",
-      "category": "IT",
+      "category": "Risorse Umane",
       "contract": "part-time",
       "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
+      "experienceLevel": "mid",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-08-26",
-      "postedDate": "2026-08-26",
+      "datePosted": "2026-11-30",
+      "postedDate": "2026-11-30",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.ehnv.ch/emplois#offer/4458/une-cadre-de-proximite-a-80",
+      "applyUrl": "https://www.ehnv.ch/emplois#offer/4970/une-hr-business-partner-a-50-60",
       "requirements": [],
       "requirementsByLocale": {},
-      "externalId": "4458",
-      "previousSlugs": [
-        "un-e-cadre-de-proximite-a-80-ehnv-yverdon-les-bains",
-        "un-e-cadre-de-proximite-a-80-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "un-dietista-all-80-in-csd-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "a-dietician-at-80-in-csd-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "ein-ernahrungsberater-bei-80-in-csd-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "un-e-dieteticien-ne-a-80-en-cdd-ehnv-yverdon-les-bains"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "un-e-cadre-de-proximite-a-80-ehnv-yverdon-les-bains",
-          "un-dietista-all-80-in-csd-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-          "a-dietician-at-80-in-csd-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-          "ein-ernahrungsberater-bei-80-in-csd-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-          "un-e-dieteticien-ne-a-80-en-cdd-ehnv-yverdon-les-bains"
-        ],
-        "en": [
-          "un-e-cadre-de-proximite-a-80-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains"
-        ],
-        "de": [
-          "un-e-cadre-de-proximite-a-80-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains"
-        ]
-      },
-      "firstSeenAt": "2026-08-26T09:55:31.765Z",
-      "salaryMin": 50400,
-      "salaryMax": 86000,
+      "externalId": "4970",
+      "firstSeenAt": "2026-12-02T15:07:35.530Z",
+      "salaryMin": 36300,
+      "salaryMax": 54900,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 50400,
-          "maxValue": 86000,
+          "minValue": 36300,
+          "maxValue": 54900,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-27T21:27:05.555Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "validThrough": "2027-02-28T09:18:44.354Z",
+      "validThroughSource": "last-observed-window"
     },
     {
-      "id": "ehnv-6c230a55580e",
-      "slug": "una-segretaria-medica-del-30-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
+      "id": "ehnv-917cecf09677",
+      "slug": "80-assc-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
       "slugByLocale": {
-        "it": "una-segretaria-medica-del-30-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "en": "a-30-medical-secretary-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "de": "eine-30-medizinische-sekretarin-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
-        "fr": "un-e-secretaire-medical-e-a-30-ehnv-yverdon-les-bains"
+        "it": "80-assc-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
+        "en": "80-assc-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
+        "de": "80-assc-etab-hospitaliers-du-nord-vaudois-ehnv-yverdon-les-bains",
+        "fr": "des-assc-a-80-ehnv-yverdon-les-bains"
       },
       "company": "Étab. Hospitaliers du Nord Vaudois (eHnv)",
       "companyKey": "ehnv",
       "companyDomain": "ehnv.ch",
-      "title": "Un.e secrétaire médical.e à 30 %",
+      "title": "Des ASSC à 80 %",
       "titleByLocale": {
-        "it": "Una segretaria medica del 30%",
-        "en": "A 30% medical secretary",
-        "de": "Eine 30% medizinische Sekretärin",
-        "fr": "Un.e secrétaire médical.e à 30 %"
+        "it": "80 % ASSC",
+        "en": "80 % ASSC",
+        "de": "80 % ASSC",
+        "fr": "Des ASSC à 80 %"
       },
-      "description": "LE SERVICE DE GASTROENTEROLOGIE DES EHNV RECHERCHE\n\nACTIVITES PRINCIPALES\n\n• Accueil des patients et admissions\n\n• Gestion des appels téléphoniques et des mails\n\n• Gestion de l’agenda\n\n• Planification et organisation des endoscopies\n\n• Préparation et suivi des consultations\n\n• Suivi des demandes des médecins et des patients\n\n• Mise en page, relecture et envoi des rapports médicaux\n\n• Présence souhaitée le vendredi et un mardi sur deux\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• CFC d’employé.e de commerce ou titre jugé équivalent\n\n• Diplôme de secrétaire médical.e exigé\n\n• Minimum 3 ans d’expérience dans un poste similaire\n\n• Maîtrise des outils informatiques usuels et spécialisés (Opale – Soarian- Ultragenda)\n\n• Connaissance en gastroentérologie (un atout)\n\n• Maîtrise de la terminologie médicale\n\n• Sens de l’accueil et de la communication\n\n• Capacité à travailler en équipe pluridisciplinaire\n\n• Collaboration avec le corps médical\n\n• Autonomie, sens de l’organisation et capacité à établir des priorités\n\n• Résistance au stress\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er JANVIER 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme M. Correvon, responsable du secrétariat de la policlinique, T +41 24 424 42 19.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 27 novembre 2026.",
+      "description": "LES ÉTABLISSEMENTS HOSPITALIERS DU NORD VAUDOIS RECHERCHENT POUR LE SERVICE DE MÉDECINE A D’YVERDON\n\nRejoignez une équipe dynamique au sein du service de Médecine et participez activement à la prise en charge de patients dans un cadre stimulant, où la qualité des soins et le travail d’équipe sont des valeurs esentielles.\n\nMISSIONS PRINCIPALES\n\n• Assurer la prise en charge de patients en soins aigus avec professionnalisme et bienveillance\n\n• Collaborer étroitement au sein d’une équipe pluridisciplinaire et développer un véritable partenariat avec le corps infirmier\n\n• Prodiguer des soins variés et personnalisés sous délégation infirmière, de manière responsable et autonome conformément au cahier des charges\n\n• Garantir la continuité et la qualité des soins grâce à des transmissions écrites et orales précises, structurées et rigoureuses\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Etre titulaire d’un CFC d’assistant.e en soins et santé communautaire (ASSC)\n\n• Une expérience en soins aigus, idéalement dans un service de médecine, constitue un avantage\n\n• Faire preuve d’engagement, de dynamisme et de motivation\n\n• Apprécier le travail en équipe et faire preuve de flexibilité dans l’organisation au travail\n\n• Posséder d’excellentes capacités relationnelles, un bon sens des responsabilités et de bonnes capacités d’adaptation\n\nNOUS OFFRONS\n\n• Une activité variée et enrichissante\n\n• Une intégration structurée dans une équipe engagée, bienveillante et collaborative\n\n• Des possibilités de formation continue\n\n• Une rémunération selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er FEVRIER 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Marie Dutoit, cadre de proximité, T +41 24 424 51 44.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nNous nous réjouissons de recevoir un dossier complet (lettre de motivation, CV, diplômes et certificats de travail) d’ici au 15 janvier 2027.",
       "descriptionByLocale": {
-        "it": "LA SERVIZIO DI RICERCA EHNV\n\nATTIVITÀ PRINCIPALI\n\n• Ricevimento e ammissioni dei pazienti\n\n• Gestione del telefono e della posta\n\n• Gestione dell'ordine\n\n• Pianificazione endoscopia e organizzazione\n\n• Preparazione e follow-up delle consultazioni\n\n• Seguire le richieste di medico e paziente\n\n• Layout, revisione e spedizione di relazioni mediche\n\n• Presenza desiderata il venerdì e ogni martedì\n\nSKILLS – PRESCRIZIONI\n\n• SWC o equivalente\n\n• Diploma di segretaria medica richiesto\n\n• Minimo 3 anni di esperienza in una posizione simile\n\n• Mastery degli strumenti informatici abituali e specializzati (Opale – Soarian- Ultragenda)\n\n• Conoscenza della gastroenterologia (un bene)\n\n• Masterizzazione della terminologia medica\n\n• Significato di ricezione e comunicazione\n\n• Capacità di lavorare in un team multidisciplinare\n\n• Collaborazione con la professione medica\n\n• Autonomia, senso organizzativo e capacità di fissare priorità\n\n• Resistenza allo stress\n\nUFFICIO\n\n• Una variegata attività\n\n• Opportunità di formazione continua\n\n• Uno stipendio secondo la scala della Federazione Ospedaliera Vaudiana (FHV)\n\n• Vantaggi sociali eccellenti\n\nDATA DI ENTRY: 1 GENNAIO 2027 O DA CONVENERE\n\nUlteriori informazioni possono essere ottenute dalla sig.ra M. Correvon, Capo della Segreteria di Policlinic, T +41 24 424 42 19.\n\nSei interessato?\n\nLe offerte con documenti abituali devono essere inviate entro il 27 novembre 2026.",
-        "en": "THE GASTROENTEROLOGY SERVICE OF EHNV RESEARCH\n\nMAIN ACTIVITIES\n\n• Patient reception and admissions\n\n• Telephone and mail management\n\n• Agenda Management\n\n• Endoscopy planning and organization\n\n• Preparation and follow-up of consultations\n\n• Follow-up of physician and patient requests\n\n• Layout, review and dispatch of medical reports\n\n• Desired presence on Friday and every other Tuesday\n\nSKILLS – REQUIREMENTS REQUIRED\n\n• SWC or equivalent\n\n• Diploma of medical secretary required\n\n• Minimum 3 years of experience in a similar position\n\n• Mastery of the usual and specialized computer tools (Opale – Soarian- Ultragenda)\n\n• Knowledge of gastroenterology (an asset)\n\n• Mastery of medical terminology\n\n• Meaning of reception and communication\n\n• Ability to work in a multidisciplinary team\n\n• Collaboration with the medical profession\n\n• Autonomy, organizational sense and ability to set priorities\n\n• Stress resistance\n\nWE OFFER\n\n• A varied activity\n\n• Opportunities for continuing training\n\n• A salary according to the scale of the Vaudian Hospital Federation (FHV)\n\n• Excellent social benefits\n\nDATE OF ENTRY: 1 JANUARY 2027 OR TO BE AGREED\n\nFurther information may be obtained from Ms. M. Correvon, Head of the Secretariat of Policlinic, T +41 24 424 42 19.\n\nAre you interested?\n\nOffers with usual documents should be sent by 27 November 2026.",
-        "de": "DIE GASTROENTEROLOGIE DER EHNV-FORSCHUNG\n\nWICHTIGKEITEN\n\n• Aufnahme und Aufnahme von Patienten\n\n• Telefon- und Postverwaltung\n\n• Agendamanagement\n\n• Endoskopie Planung und Organisation\n\n• Vorbereitung und Weiterverfolgung der Konsultationen\n\n• Follow-up von Arzt- und Patientenanfragen\n\n• Layout, Überprüfung und Versand von medizinischen Berichten\n\n• Gewünschte Anwesenheit am Freitag und jeden zweiten Dienstag\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• SWC oder gleichwertig\n\n• Diplom des medizinischen Sekretärs erforderlich\n\n• Mindestens 3 Jahre Erfahrung in einer ähnlichen Position\n\n• Beherrschung der üblichen und spezialisierten Computer-Tools (Opale – Soarian- Ultragenda)\n\n• Kenntnisse der Gastroenterologie (ein Asset)\n\n• Beherrschung der medizinischen Terminologie\n\n• Bedeutung von Empfang und Kommunikation\n\n• Fähigkeit, in einem multidisziplinären Team zu arbeiten\n\n• Zusammenarbeit mit der Ärzteschaft\n\n• Autonomie, Organisationssinn und Fähigkeit, Prioritäten zu setzen\n\n• Stressresistenz\n\nWIR ANGEBOT\n\n• Eine abwechslungsreiche Aktivität\n\n• Weiterbildungsmöglichkeiten\n\n• Ein Gehalt nach der Skala des Vaudian Hospital Federation (FHV)\n\n• Hervorragende Sozialleistungen\n\nEINFUHRDATUM: 1. JANUAR 2027 ODER ZU VEREINBAREN\n\nWeitere Informationen erhalten Sie bei Frau M. Correvon, Leiterin des Sekretariats der Policlinic, T +41 24 424 42 19.\n\nSind Sie interessiert?\n\nAngebote mit üblichen Unterlagen sollten bis zum 27. November 2026 übermittelt werden.",
-        "fr": "LE SERVICE DE GASTROENTEROLOGIE DES EHNV RECHERCHE\n\nACTIVITES PRINCIPALES\n\n• Accueil des patients et admissions\n\n• Gestion des appels téléphoniques et des mails\n\n• Gestion de l’agenda\n\n• Planification et organisation des endoscopies\n\n• Préparation et suivi des consultations\n\n• Suivi des demandes des médecins et des patients\n\n• Mise en page, relecture et envoi des rapports médicaux\n\n• Présence souhaitée le vendredi et un mardi sur deux\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• CFC d’employé.e de commerce ou titre jugé équivalent\n\n• Diplôme de secrétaire médical.e exigé\n\n• Minimum 3 ans d’expérience dans un poste similaire\n\n• Maîtrise des outils informatiques usuels et spécialisés (Opale – Soarian- Ultragenda)\n\n• Connaissance en gastroentérologie (un atout)\n\n• Maîtrise de la terminologie médicale\n\n• Sens de l’accueil et de la communication\n\n• Capacité à travailler en équipe pluridisciplinaire\n\n• Collaboration avec le corps médical\n\n• Autonomie, sens de l’organisation et capacité à établir des priorités\n\n• Résistance au stress\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er JANVIER 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme M. Correvon, responsable du secrétariat de la policlinique, T +41 24 424 42 19.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels sont à adresser d’ici au 27 novembre 2026."
+        "it": "VAUDIAN NORTHERN HOSPITAL STABLISHMENTS SEARCH FOR MEDICINE SERVICE IN DYVERDON\n\nUnisciti a un team dinamico all'interno del Dipartimento Medico e partecipa attivamente alla cura del paziente in un ambiente stimolante, dove la qualità della cura e del lavoro di squadra sono valori essenziali.\n\nMISSIONI PRINCIPALI\n\n• Fornire la cura di pazienti con cura acuta con professionalità e gentilezza\n\n• Lavorare a stretto contatto con un team multidisciplinare e sviluppare una vera partnership con il corpo di cura\n\n• Fornire cure varie e personalizzate sotto la delegazione di cura, in modo responsabile e autonomo secondo le specifiche\n\n• Garantire continuità e qualità della cura attraverso trasmissioni scritte e orali accurate, strutturate e rigorose\n\nSKILLS – PRESCRIZIONI\n\n• Tenere un SWC di Assistente per la Cura e la Salute della Comunità (CHS)\n\n• Un'esperienza nella cura acuta, idealmente in un reparto medico, è un vantaggio.\n\n• Dimostrare impegno, dinamismo e motivazione\n\n• Apprezzamento del lavoro di squadra e flessibilità nell'organizzazione del lavoro\n\n• Avere eccellenti capacità di relazione, buon senso di responsabilità e buone capacità di coping\n\nUFFICIO\n\n• Un'attività variegata e gratificante\n\n• Integrazione strutturata in un team impegnato, attento e collaborativo\n\n• Opportunità di formazione continua\n\n• Una remunerazione secondo la scala della Federazione degli Ospedali di Vaudois (FHV)\n\n• Vantaggi sociali eccellenti\n\nDATA DI ENTRY: 1 FEBBRAIO 2027 O DA CONVENERE\n\nUlteriori informazioni possono essere ottenute da Marie Dutoit, località, T +41 24 424 51 44.\n\nSei interessato?\n\nNon vediamo l'ora di ricevere un dossier completo (lettera di motivazione, CV, diplomi e certificati di lavoro) entro il 15 gennaio 2027.",
+        "en": "VAUDIAN NORTHERN HOSPITAL ESTABLISHMENTS SEARCH FOR MEDICINE SERVICE IN DYVERDON\n\nJoin a dynamic team within the Medical Department and actively participate in patient care in a stimulating setting, where quality of care and teamwork are essential values.\n\nMAIN MISSIONS\n\n• Provide care for acute care patients with professionalism and kindness\n\n• Work closely with a multidisciplinary team and develop a true partnership with the nursing corps\n\n• Provide varied and personalized care under nursing delegation, in a responsible and autonomous manner in accordance with the specifications\n\n• Ensuring continuity and quality of care through accurate, structured and rigorous written and oral transmissions\n\nSKILLS – REQUIREMENTS REQUIRED\n\n• To hold an SWC of Community Care and Health Assistant (CHS)\n\n• An experience in acute care, ideally in a medical department, is an advantage.\n\n• Demonstrate commitment, dynamism and motivation\n\n• Appreciation of teamwork and flexibility in work organisation\n\n• Have excellent relationship skills, common sense of responsibility and good coping skills\n\nWE OFFER\n\n• A varied and rewarding activity\n\n• Structured integration into a committed, caring and collaborative team\n\n• Opportunities for continuing training\n\n• A remuneration according to the scale of the Federation of Vaudois Hospitals (FHV)\n\n• Excellent social benefits\n\nDATE OF ENTRY: 1 FEBRUARY 2027 OR TO BE AGREED\n\nFurther information can be obtained from Marie Dutoit, locality, T +41 24 424 51 44.\n\nAre you interested?\n\nWe look forward to receiving a complete dossier (motivation letter, CV, diplomas and certificates of employment) by 15 January 2027.",
+        "de": "VAUDIAN NORTHERN HOSPITAL ESTABLISHMENTS FOR MEDICINE SERVICE IN DYVERDON\n\nSchließen Sie sich einem dynamischen Team innerhalb der medizinischen Abteilung an und beteiligen Sie sich aktiv an der Patientenversorgung in einem anregenden Umfeld, in dem Qualität der Versorgung und Teamarbeit wesentliche Werte sind.\n\nWICHTIGSTE MISSIONEN\n\n• Pflege von Akutpatienten mit Professionalität und Freundlichkeit\n\n• Enge Zusammenarbeit mit einem multidisziplinären Team und Entwicklung einer echten Partnerschaft mit dem Pflegekorps\n\n• Abwechslungsreiche und personalisierte Betreuung unter Pflegedelegation, verantwortungsvoll und autonom gemäß den Spezifikationen\n\n• Gewährleistung der Kontinuität und Qualität der Pflege durch genaue, strukturierte und strenge schriftliche und mündliche Übermittlungen\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• Um eine SWC von Community Care and Health Assistant (CHS) zu halten\n\n• Eine Erfahrung in der Akutversorgung, idealerweise in einer medizinischen Abteilung, ist von Vorteil.\n\n• Nachweis von Engagement, Dynamik und Motivation\n\n• Wertschätzung der Teamarbeit und Flexibilität in der Arbeitsorganisation\n\n• Haben Sie ausgezeichnete Beziehung Fähigkeiten, gesunden Sinn für Verantwortung und gute Bewältigung Fähigkeiten\n\nWIR ANGEBOT\n\n• Eine abwechslungsreiche und lohnende Aktivität\n\n• Strukturierte Integration in ein engagiertes, fürsorgliches und kollaboratives Team\n\n• Weiterbildungsmöglichkeiten\n\n• Eine Vergütung nach der Skala des Verbandes der Waadtländer Krankenhäuser (FHV)\n\n• Hervorragende Sozialleistungen\n\nEINFUHRDATUM: 1. FEBRUAR 2027 ODER ZU VEREINBAREN\n\nWeitere Informationen erhalten Sie bei Marie Dutoit, Ortschaft, T +41 24 424 51 44.\n\nSind Sie interessiert?\n\nWir freuen uns auf ein vollständiges Dossier (Motivationsschreiben, Lebenslauf, Diplome und Arbeitsbescheinigungen) bis zum 15. Januar 2027.",
+        "fr": "LES ÉTABLISSEMENTS HOSPITALIERS DU NORD VAUDOIS RECHERCHENT POUR LE SERVICE DE MÉDECINE A D’YVERDON\n\nRejoignez une équipe dynamique au sein du service de Médecine et participez activement à la prise en charge de patients dans un cadre stimulant, où la qualité des soins et le travail d’équipe sont des valeurs esentielles.\n\nMISSIONS PRINCIPALES\n\n• Assurer la prise en charge de patients en soins aigus avec professionnalisme et bienveillance\n\n• Collaborer étroitement au sein d’une équipe pluridisciplinaire et développer un véritable partenariat avec le corps infirmier\n\n• Prodiguer des soins variés et personnalisés sous délégation infirmière, de manière responsable et autonome conformément au cahier des charges\n\n• Garantir la continuité et la qualité des soins grâce à des transmissions écrites et orales précises, structurées et rigoureuses\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• Etre titulaire d’un CFC d’assistant.e en soins et santé communautaire (ASSC)\n\n• Une expérience en soins aigus, idéalement dans un service de médecine, constitue un avantage\n\n• Faire preuve d’engagement, de dynamisme et de motivation\n\n• Apprécier le travail en équipe et faire preuve de flexibilité dans l’organisation au travail\n\n• Posséder d’excellentes capacités relationnelles, un bon sens des responsabilités et de bonnes capacités d’adaptation\n\nNOUS OFFRONS\n\n• Une activité variée et enrichissante\n\n• Une intégration structurée dans une équipe engagée, bienveillante et collaborative\n\n• Des possibilités de formation continue\n\n• Une rémunération selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er FEVRIER 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme Marie Dutoit, cadre de proximité, T +41 24 424 51 44.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nNous nous réjouissons de recevoir un dossier complet (lettre de motivation, CV, diplômes et certificats de travail) d’ici au 15 janvier 2027."
       },
+      "needsRetranslation": false,
       "location": "Yverdon-les-Bains",
       "canton": "VD",
-      "url": "https://www.ehnv.ch/emplois#offer/4862/une-secretaire-medicale-a-30",
+      "url": "https://www.ehnv.ch/emplois#offer/4976/des-assc-a-80",
       "source": "eHnv Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-11-27T21:27:02.605Z",
+      "crawledAt": "2026-12-04T09:18:43.767Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -917,46 +870,117 @@
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-06",
-      "postedDate": "2026-11-06",
+      "datePosted": "2026-12-01",
+      "postedDate": "2026-12-01",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.ehnv.ch/emplois#offer/4862/une-secretaire-medicale-a-30",
+      "applyUrl": "https://www.ehnv.ch/emplois#offer/4976/des-assc-a-80",
       "requirements": [],
       "requirementsByLocale": {},
-      "externalId": "4862",
+      "externalId": "4976",
       "previousSlugs": [
-        "un-e-secretaire-medical-e-a-30-ehnv-yverdon-les-bains"
+        "des-assc-a-80-ehnv-yverdon-les-bains"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "un-e-secretaire-medical-e-a-30-ehnv-yverdon-les-bains"
+          "des-assc-a-80-ehnv-yverdon-les-bains"
         ],
         "en": [
-          "un-e-secretaire-medical-e-a-30-ehnv-yverdon-les-bains"
+          "des-assc-a-80-ehnv-yverdon-les-bains"
         ],
         "de": [
-          "un-e-secretaire-medical-e-a-30-ehnv-yverdon-les-bains"
+          "des-assc-a-80-ehnv-yverdon-les-bains"
         ]
       },
-      "firstSeenAt": "2026-11-06T09:21:12.073Z",
-      "salaryMin": 26000,
-      "salaryMax": 36200,
+      "firstSeenAt": "2026-12-02T15:07:34.973Z",
+      "salaryMin": 69200,
+      "salaryMax": 96400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 26000,
-          "maxValue": 36200,
+          "minValue": 69200,
+          "maxValue": 96400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:27:02.605Z",
+      "validThrough": "2027-03-01T09:18:43.767Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ehnv-e13322b32fd4",
+      "slug": "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains",
+      "slugByLocale": {
+        "fr": "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains",
+        "it": "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains",
+        "en": "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains",
+        "de": "un-e-secretaire-medical-e-a-70-ehnv-yverdon-les-bains"
+      },
+      "company": "Étab. Hospitaliers du Nord Vaudois (eHnv)",
+      "companyKey": "ehnv",
+      "companyDomain": "ehnv.ch",
+      "title": "Un.e secrétaire médical.e à 70 %",
+      "titleByLocale": {
+        "fr": "Un.e secrétaire médical.e à 70 %",
+        "it": "Un 70% di segretaria medica",
+        "en": "A 70% medical secretary",
+        "de": "Eine 70% medizinische Sekretärin"
+      },
+      "description": "LE SECRETARIAT TRANSVERSE DE READAPTATION ET GERIATRIE DES EHNV RECHERCHE\n\nACTIVITES PRINCIPALES\n\n• Frappe des rapports médicaux, gestion des lettres de sorties\n\n• Gestion et suivi administratif des dossiers patients\n\n• Permanence téléphonique et traitement des e-mails\n\n• Soutien aux médecins assistants du service\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• CFC d’employé.e de commerce ou titre jugé équivalent\n\n• Diplôme de secrétaire médical.e exigé\n\n• Minimum 3 ans d’expérience dans un cabinet médical ou en milieu hospitalier\n\n• Maîtrise des outils informatiques usuels et spécialisés (Opale – Soarian – Medex – Winscrib -UGpro, un atout)\n\n• Maîtrise de la terminologie médicale, de la langue française, excellente orthographe et sens de la communication\n\n• Capacité à travailler de manière autonome tout en sachant collaborer en équipe multidisciplinaire\n\n• Sens de l’organisation et capacité à établir les priorités\n\n• Grande flexibilité\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er AVRIL 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme I. Hugot responsable administration des patients, T +41 21 866 55 59.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à adresser d’ici au 20 décembre 2026.",
+      "descriptionByLocale": {
+        "fr": "LE SECRETARIAT TRANSVERSE DE READAPTATION ET GERIATRIE DES EHNV RECHERCHE\n\nACTIVITES PRINCIPALES\n\n• Frappe des rapports médicaux, gestion des lettres de sorties\n\n• Gestion et suivi administratif des dossiers patients\n\n• Permanence téléphonique et traitement des e-mails\n\n• Soutien aux médecins assistants du service\n\nCOMPÉTENCES – EXIGENCES REQUISES\n\n• CFC d’employé.e de commerce ou titre jugé équivalent\n\n• Diplôme de secrétaire médical.e exigé\n\n• Minimum 3 ans d’expérience dans un cabinet médical ou en milieu hospitalier\n\n• Maîtrise des outils informatiques usuels et spécialisés (Opale – Soarian – Medex – Winscrib -UGpro, un atout)\n\n• Maîtrise de la terminologie médicale, de la langue française, excellente orthographe et sens de la communication\n\n• Capacité à travailler de manière autonome tout en sachant collaborer en équipe multidisciplinaire\n\n• Sens de l’organisation et capacité à établir les priorités\n\n• Grande flexibilité\n\nNOUS OFFRONS\n\n• Une activité variée\n\n• Des possibilités de formation continue\n\n• Un salaire selon le barème de la Fédération des Hôpitaux Vaudois (FHV)\n\n• D’excellentes prestations sociales\n\nDATE D’ENTRÉE : 1er AVRIL 2027 OU A CONVENIR\n\nDes renseignements complémentaires peuvent être obtenus auprès de Mme I. Hugot responsable administration des patients, T +41 21 866 55 59.\n\nVOUS ÊTES INTÉRESSÉ.E ?\n\nLes offres avec documents usuels (lettre de motivation, CV, diplômes et certificats de travail) sont à adresser d’ici au 20 décembre 2026.",
+        "it": "SEGRETARIATO DEI TRASVERSI DELLA READATTAZIONE E DELLA GERIATERIA DI RICERCA EHNV\n\nATTIVITÀ PRINCIPALI\n\n• Relazioni mediche, gestione delle lettere di uscita\n\n• Gestione e controllo amministrativo dei registri dei pazienti\n\n• Permanenza del telefono e elaborazione e-mail\n\n• Supporto per assistenti medici in servizio\n\nSKILLS – PRESCRIZIONI\n\n• SWC o equivalente\n\n• Diploma di segretaria medica richiesto\n\n• Minimo 3 anni di esperienza in una pratica medica o in ospedale\n\n• Mastery degli strumenti informatici abituali e specializzati (Opale – Soarian – Medex – Winscrib -UGpro, un bene)\n\n• Mastery di terminologia medica, lingua francese, eccellente ortografia e senso di comunicazione\n\n• Capacità di lavorare in modo indipendente collaborando in un team multidisciplinare\n\n• Senso organizzativo e capacità di priorità\n\n• Alta flessibilità\n\nUFFICIO\n\n• Una variegata attività\n\n• Opportunità di formazione continua\n\n• Uno stipendio secondo la scala della Federazione Ospedaliera Vaudiana (FHV)\n\n• Vantaggi sociali eccellenti\n\nDATE ENTRY: APRILE 1, 2027 O DA CONVENERE\n\nUlteriori informazioni possono essere ottenute dalla signora I. Hugot responsabile dell'amministrazione del paziente, T +41 21 866 55 59.\n\nSei interessato?\n\nLe offerte con documenti abituali (lettera di motivazione, CV, diplomi e certificati di lavoro) devono essere inviate entro il 20 dicembre 2026.",
+        "en": "THE TRANSVERSE SECRETARIAT OF READAPTATION AND GERIATRY OF EHNV RESEARCH\n\nMAIN ACTIVITIES\n\n• Medical reports, exit letter management\n\n• Management and administrative follow-up of patient records\n\n• Telephone permanence and e-mail processing\n\n• Support for medical assistants in the service\n\nSKILLS – REQUIREMENTS REQUIRED\n\n• SWC or equivalent\n\n• Diploma of medical secretary required\n\n• Minimum 3 years of experience in a medical practice or hospital\n\n• Mastery of the usual and specialized computer tools (Opale – Soarian – Medex – Winscrib -UGpro, an asset)\n\n• Mastery of medical terminology, French language, excellent spelling and sense of communication\n\n• Ability to work independently while collaborating in a multidisciplinary team\n\n• Organizational sense and ability to prioritize\n\n• High flexibility\n\nWE OFFER\n\n• A varied activity\n\n• Opportunities for continuing training\n\n• A salary according to the scale of the Vaudian Hospital Federation (FHV)\n\n• Excellent social benefits\n\nDATE ENTRY: APRIL 1, 2027 OR TO BE AGREED\n\nFurther information may be obtained from Mrs I. Hugot in charge of patient administration, T +41 21 866 55 59.\n\nAre you interested?\n\nOffers with usual documents (motivation letter, CV, diplomas and certificates of employment) are to be sent by 20 December 2026.",
+        "de": "DAS TRANSVERSEKRETARIAT DER READAPTATION UND GERIATRIE DER EHNV-FORSCHUNG\n\nWICHTIGKEITEN\n\n• Medizinische Berichte, Exit Letter Management\n\n• Verwaltung und administrative Nachverfolgung von Patientenakten\n\n• Dauerhaftigkeit der Telefonie und E-Mail-Verarbeitung\n\n• Unterstützung für medizinische Assistenten im Service\n\nFÄHLE — ERFORDERLICHE ANFORDERUNGEN\n\n• SWC oder gleichwertig\n\n• Diplom des medizinischen Sekretärs erforderlich\n\n• Mindestens 3 Jahre Erfahrung in einer Arztpraxis oder einem Krankenhaus\n\n• Beherrschung der üblichen und spezialisierten Computer-Tools (Opale - Soarian - Medex - Winscrib -UGpro, ein Asset)\n\n• Beherrschung der medizinischen Terminologie, Französisch Sprache, ausgezeichnete Rechtschreibung und Sinn für Kommunikation\n\n• Fähigkeit, in einem multidisziplinären Team unabhängig zu arbeiten\n\n• Organisatorischer Sinn und Fähigkeit, Prioritäten zu setzen\n\n• Hohe Flexibilität\n\nWIR ANGEBOT\n\n• Eine abwechslungsreiche Aktivität\n\n• Weiterbildungsmöglichkeiten\n\n• Ein Gehalt nach der Skala des Vaudian Hospital Federation (FHV)\n\n• Hervorragende Sozialleistungen\n\nDATUM EINTRAG: APRIL 1, 2027 ODER ZU ÜBEREINKOMMEN\n\nWeitere Informationen erhalten Sie bei Frau I. Hugot, zuständig für die Patientenverwaltung, T +41 21 866 55 59.\n\nSind Sie interessiert?\n\nAngebote mit üblichen Unterlagen (Motivationsschreiben, Lebenslauf, Diplome und Arbeitsbescheinigungen) sind bis zum 20. Dezember 2026 zu übermitteln."
+      },
+      "location": "Yverdon-les-Bains",
+      "canton": "VD",
+      "url": "https://www.ehnv.ch/emplois#offer/4996/une-secretaire-medicale-a-70",
+      "source": "eHnv Dedicated Parser (Johdi Suite)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-04T09:18:43.182Z",
+      "addressLocality": "Yverdon-les-Bains",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1400",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-04",
+      "postedDate": "2026-12-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.ehnv.ch/emplois#offer/4996/une-secretaire-medicale-a-70",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "externalId": "4996",
+      "salaryMin": 60500,
+      "salaryMax": 84400,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 60500,
+          "maxValue": 84400,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Yverdon-les-Bains",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-04T09:18:43.182Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "firstSeenAt": "2026-12-04T09:18:43.182Z"
     }
   ]
 }

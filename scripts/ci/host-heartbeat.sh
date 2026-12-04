@@ -28,7 +28,23 @@
 #   ld    load a 1 minuto
 #   d     GB liberi su / e su /mnt (dove vive lo swapfile)
 #   rss   somma degli RSS / processo piu' grande (nome)
-#   at    ultimo plugin chiuso secondo i log del build
+#   at    ultimo plugin chiuso secondo i log del build; con `>` davanti, la fase
+#         appena APERTA (`[phase-start]`). Il solo «ultimo chiuso» inganna: nella
+#         run 46193902963 `at=llms-txt-update` era il post-walk-coordinator, che
+#         non stampa nulla per circa 5 minuti.
+#
+# Secondo contesto `deploy-host/<locale>/mem`, solo in osservazione ravvicinata
+# (host sotto pressione o post-walk aperto). `av` alta non dice quale memoria
+# c'e': cache e slab recuperabili contano come disponibili.
+#   fre   MemFree
+#   an    AnonPages ora / massima fra i giri dall'ultimo invio
+#   fc    cache file (Active(file) + Inactive(file))
+#   sr su slab recuperabile (dentry/inode) / non recuperabile
+#   dw    Dirty + Writeback
+#   rf    pagine rilette dopo lo sfratto (refault anon+file) dall'ultimo invio, in MB
+#   as    ingressi in direct reclaim (allocstall) dall'ultimo invio
+#   b     processi bloccati in attesa di I/O (procs_blocked)
+#   top   i 3 processi per RSS: nome:RSS+VmSwap
 #
 # Lettura: av, swf in calo con si/so e pm alti = memoria o thrash; d → 0 = disco;
 # ld e pc alti a memoria sana = CPU; ultimo campione sano e poi silenzio = rete o
@@ -41,12 +57,14 @@
 set -u
 
 PROC_ROOT="${HEARTBEAT_PROC_ROOT:-/proc}"
-TICK_S="${HEARTBEAT_TICK_S:-15}"
-# 120 s a regime: quattro gambe fanno 120 richieste l'ora. 30 s sotto pressione.
+TICK_S="${HEARTBEAT_TICK_S:-5}"
+# 120 s a regime: quattro gambe fanno 120 richieste l'ora. 20 s in osservazione
+# ravvicinata (pressione o post-walk), dove ogni campione sono due richieste.
 NORMAL_S="${HEARTBEAT_NORMAL_S:-120}"
-PRESSURE_S="${HEARTBEAT_PRESSURE_S:-30}"
+PRESSURE_S="${HEARTBEAT_PRESSURE_S:-20}"
 # GitHub accetta al piu' 1000 status per SHA e contesto.
-MAX_POSTS="${HEARTBEAT_MAX_POSTS:-300}"
+MAX_POSTS="${HEARTBEAT_MAX_POSTS:-600}"
+MAX_DETAILS="${HEARTBEAT_MAX_DETAILS:-300}"
 # Sotto questa quota residua il battito rallenta: la quota serve al deploy.
 QUOTA_FLOOR="${HEARTBEAT_QUOTA_FLOOR:-500}"
 SLOW_S=600
@@ -87,13 +105,42 @@ last_plugin() {
     if [ -z "$newest" ] || [ "$f" -nt "$newest" ]; then newest="$f"; fi
   done
   [ -n "$newest" ] || return 0
-  tail -c 200000 "$newest" 2>/dev/null | awk '$1 == "[profile-mem]" { p = $2 } END { printf "%s", substr(p, 1, 28) }'
+  tail -c 200000 "$newest" 2>/dev/null | awk '$1 == "[profile-mem]" { p = $2 } $1 == "[phase-start]" { p = ">" $2 } END { printf "%s", substr(p, 1, 28) }'
+}
+
+# "<MemFree> <AnonPages> <cache file> <SReclaimable> <SUnreclaim> <Dirty+Writeback>" in MB.
+mem_breakdown() {
+  awk '{ v[$1] = $2 / 1024 } END { printf "%d %d %d %d %d %d", v["MemFree:"], v["AnonPages:"], v["Active(file):"] + v["Inactive(file):"], v["SReclaimable:"], v["SUnreclaim:"], v["Dirty:"] + v["Writeback:"] }' \
+    "$PROC_ROOT/meminfo" 2>/dev/null || printf '0 0 0 0 0 0'
+}
+
+# "<pagine rilette dopo lo sfratto> <ingressi in direct reclaim>", contatori cumulativi.
+reclaim_counters() {
+  awk '$1 ~ /^workingset_refault(_anon|_file)?$/ { r += $2 } $1 ~ /^allocstall/ { a += $2 } END { printf "%d %d", r, a }' \
+    "$PROC_ROOT/vmstat" 2>/dev/null || printf '0 0'
+}
+
+blocked_procs() {
+  awk '$1 == "procs_blocked" { printf "%d", $2; f = 1 } END { if (!f) printf "-1" }' "$PROC_ROOT/stat" 2>/dev/null || printf -- '-1'
+}
+
+# Solo il nome del processo (comm): la riga di comando potrebbe contenere segreti.
+top_processes() {
+  local rss pid name swap out=''
+  while read -r rss pid name; do
+    [ -n "$pid" ] || continue
+    swap=$(awk '$1 == "VmSwap:" { printf "%d", $2 / 1024; f = 1 } END { if (!f) printf "0" }' "$PROC_ROOT/$pid/status" 2>/dev/null) || swap=0
+    out="${out}${out:+,}${name:0:8}:$(( rss / 1024 ))+${swap:-0}"
+  done < <(ps -eo rss=,pid=,comm= 2>/dev/null | sort -k1,1nr | head -n 3)
+  printf '%s' "$out"
 }
 
 started_at=$(date +%s)
 prev_in=$(swap_pages pswpin)
 prev_out=$(swap_pages pswpout)
 min_avail=-1
+read -r prev_refault prev_stall <<< "$(reclaim_counters)"
+max_anon=0
 
 # Aggiorna il minimo di MemAvailable e dice se l'host e' sotto pressione.
 tick() {
@@ -109,6 +156,27 @@ tick() {
   else
     under_pressure=0
   fi
+  local anon
+  anon=$(meminfo_mb AnonPages)
+  [ "$anon" -gt "$max_anon" ] && max_anon=$anon
+  # Osservazione ravvicinata anche per tutto il post-walk, sani compresi: serve
+  # il confronto con le gambe che sopravvivono.
+  watch=$under_pressure
+  case "$(last_plugin)" in '>post-walk'*) watch=1 ;; esac
+}
+
+# Dettaglio di memoria dell'ultimo giro: `description` del contesto `/mem`.
+compose_detail() {
+  local fre anon fc sr su dw refault stall line
+  read -r fre anon fc sr su dw <<< "$(mem_breakdown)"
+  read -r refault stall <<< "$(reclaim_counters)"
+  [ "$anon" -gt "$max_anon" ] && max_anon=$anon
+  line="fre=$fre an=$anon/$max_anon fc=$fc sr=$sr su=$su dw=$dw rf=$(( (refault - prev_refault) / 256 )) as=$(( stall - prev_stall ))"
+  line="$line b=$(blocked_procs) top=$(top_processes)"
+  prev_refault=$refault
+  prev_stall=$stall
+  max_anon=0
+  detail=$(printf '%s' "$line" | tr -d '"\\\n' | cut -c1-140)
 }
 
 compose() {
@@ -129,13 +197,13 @@ compose() {
   min_avail=-1
 }
 
-# Ritorna 0 se GitHub ha accettato lo status.
+# publish <contesto> <descrizione>. Ritorna 0 se GitHub ha accettato lo status.
 publish() {
   [ -n "${HEARTBEAT_TOKEN:-}" ] || return 1
   local url body code
   url="${GITHUB_API_URL:-https://api.github.com}/repos/${GITHUB_REPOSITORY:-}/statuses/${GITHUB_SHA:-}"
-  body=$(printf '{"state":"success","context":"deploy-host/%s","description":"%s","target_url":"%s/%s/actions/runs/%s/attempts/%s"}' \
-    "$LOCALE_ID" "$description" "${GITHUB_SERVER_URL:-https://github.com}" "${GITHUB_REPOSITORY:-}" "${GITHUB_RUN_ID:-}" "${GITHUB_RUN_ATTEMPT:-1}")
+  body=$(printf '{"state":"success","context":"%s","description":"%s","target_url":"%s/%s/actions/runs/%s/attempts/%s"}' \
+    "$1" "$2" "${GITHUB_SERVER_URL:-https://github.com}" "${GITHUB_REPOSITORY:-}" "${GITHUB_RUN_ID:-}" "${GITHUB_RUN_ATTEMPT:-1}")
   : > "$HEADERS_FILE" 2>/dev/null || true
   # Il token passa da stdin (-K -), mai in argv: `ps` e' leggibile dagli altri processi.
   code=$(printf 'header = "Authorization: Bearer %s"\n' "$HEARTBEAT_TOKEN" |
@@ -149,12 +217,24 @@ quota_remaining() {
   awk 'tolower($1) == "x-ratelimit-remaining:" { gsub(/\r/, "", $2); v = $2 } END { printf "%s", v }' "$HEADERS_FILE" 2>/dev/null || true
 }
 
+# Vero se l'ultima risposta dichiara una quota residua sotto la soglia.
+low_quota() {
+  local remaining
+  remaining=$(quota_remaining)
+  case "$remaining" in
+    ''|*[!0-9]*) return 1 ;;
+  esac
+  [ "$remaining" -lt "$QUOTA_FLOOR" ]
+}
+
 if [ "${1:-}" = "--once" ]; then
   # Un campione sincrono: nel log dello step si vede se il canale funziona.
   tick
   compose
   echo "[host-heartbeat] $description"
-  if publish; then
+  compose_detail
+  echo "[host-heartbeat] $detail"
+  if publish "deploy-host/${LOCALE_ID}" "$description" && publish "deploy-host/${LOCALE_ID}/mem" "$detail"; then
     echo "[host-heartbeat] status deploy-host/${LOCALE_ID} pubblicato"
   else
     echo "::warning::[host-heartbeat] status non pubblicato (HTTP ${last_code:-nessun token}): se questa gamba perde il runner non restera' alcun campione"
@@ -163,18 +243,15 @@ if [ "${1:-}" = "--once" ]; then
 fi
 
 posts=0
+details=0
 failures=0
 last_post=0
-was_pressure=0
+was_watch=0
 while [ "$posts" -lt "$MAX_POSTS" ] && [ $(( $(date +%s) - started_at )) -lt "$LIFETIME_S" ]; do
   tick
   interval=$NORMAL_S
-  [ "$under_pressure" = 1 ] && interval=$PRESSURE_S
-  remaining=$(quota_remaining)
-  case "$remaining" in
-    ''|*[!0-9]*) ;;
-    *) [ "$remaining" -lt "$QUOTA_FLOOR" ] && interval=$SLOW_S ;;
-  esac
+  [ "$watch" = 1 ] && interval=$PRESSURE_S
+  low_quota && interval=$SLOW_S
   # Errori ripetuti (403/429/rete): attesa crescente, fino a SLOW_S.
   if [ "$failures" -gt 0 ]; then
     backoff=$(( NORMAL_S * failures ))
@@ -182,15 +259,21 @@ while [ "$posts" -lt "$MAX_POSTS" ] && [ $(( $(date +%s) - started_at )) -lt "$L
     [ "$backoff" -gt "$interval" ] && interval=$backoff
   fi
   now=$(date +%s)
-  # L'ingresso in pressione esce subito: e' il campione che puo' non avere un seguito.
+  # L'ingresso in osservazione ravvicinata esce subito: e' il campione che puo' non avere un seguito.
   if [ $(( now - last_post )) -ge "$interval" ] ||
-    { [ "$under_pressure" = 1 ] && [ "$was_pressure" = 0 ] && [ "$failures" = 0 ] && [ $(( now - last_post )) -ge "$PRESSURE_S" ]; }; then
+    { [ "$watch" = 1 ] && [ "$was_watch" = 0 ] && [ "$failures" = 0 ] && [ $(( now - last_post )) -ge "$PRESSURE_S" ]; }; then
     compose
-    if publish; then failures=0; else failures=$(( failures + 1 )); fi
+    if publish "deploy-host/${LOCALE_ID}" "$description"; then failures=0; else failures=$(( failures + 1 )); fi
     echo "$(date -u +%FT%TZ) http=${last_code:-000} $description"
+    if [ "$watch" = 1 ] && [ "$failures" = 0 ] && ! low_quota && [ "$details" -lt "$MAX_DETAILS" ]; then
+      compose_detail
+      publish "deploy-host/${LOCALE_ID}/mem" "$detail" || failures=$(( failures + 1 ))
+      echo "$(date -u +%FT%TZ) http=${last_code:-000} $detail"
+      details=$(( details + 1 ))
+    fi
     posts=$(( posts + 1 ))
     last_post=$now
-    was_pressure=$under_pressure
+    was_watch=$watch
   fi
   sleep "$TICK_S"
 done

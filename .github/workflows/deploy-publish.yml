@@ -215,6 +215,9 @@ jobs:
       recovery_required: ${{ steps.plan.outputs.recovery_required }}
       recovery_reason: ${{ steps.plan.outputs.recovery_reason }}
       reason: ${{ steps.plan.outputs.reason }}
+      origin_quarantine: ${{ steps.origin-quarantine.outputs.origin_quarantine }}
+      origin_quarantine_locales: ${{ steps.origin-quarantine.outputs.origin_quarantine_locales }}
+      origin_quarantine_articles: ${{ steps.origin-quarantine.outputs.origin_quarantine_articles }}
     steps:
       - name: Checkout admission validator
         uses: actions/checkout@v7
@@ -300,6 +303,16 @@ jobs:
             --source-run-id "$SOURCE_RUN_ID" \
             --source-sha "$SOURCE_SHA" \
             --github-output "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # ONE live decision per publisher run (scripts/lib/section-origin-quarantine.mjs):
+      # push, heartbeat, strip, assemble, receipts and validators must agree.
+      # Fail-closed: anything but a 404 from account, repo and origin leaves a
+      # section on the normal path.
+      - name: Resolve section origin quarantine (live, fail-closed)
+        id: origin-quarantine
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/lib/section-origin-quarantine.mjs --github-output "$GITHUB_OUTPUT"
 
   # A source run created before the build→publish split can leave non-IT
   # receipts in the old full-publish shape, and a source stamped with a
@@ -443,6 +456,8 @@ jobs:
       actions: read
     outputs:
       ready: ${{ steps.preflight.outputs.ready }}
+    env:
+      SECTION_ORIGIN_QUARANTINE: ${{ needs.resolve-publish-plan.outputs.origin_quarantine }}
     steps:
       - name: Checkout current layout publisher
         uses: actions/checkout@v7
@@ -1087,6 +1102,8 @@ jobs:
       actions: read
       issues: write
       statuses: write   # durable IT group receipt
+    env:
+      SECTION_ORIGIN_QUARANTINE: ${{ needs.resolve-publish-plan.outputs.origin_quarantine }}
     steps:
       - name: Record IT shard group job start (#7106 deadline safety margin)
         run: echo "CDN_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
@@ -1268,6 +1285,7 @@ jobs:
             ${{ runner.temp }}/it-shard-results/*.tar
             ${{ runner.temp }}/shard-content-manifests/it/*.json
             ${{ runner.temp }}/shard-ok-*-it
+            ${{ runner.temp }}/shard-quarantine-staged-*-it
           compression-level: 0
           retention-days: 2
           if-no-files-found: ignore
@@ -1281,6 +1299,7 @@ jobs:
             ${{ runner.temp }}/it-shard-results/*.tar
             ${{ runner.temp }}/shard-content-manifests/it/*.json
             ${{ runner.temp }}/shard-ok-*-it
+            ${{ runner.temp }}/shard-quarantine-staged-*-it
           compression-level: 0
           retention-days: 2
           if-no-files-found: ignore
@@ -1295,6 +1314,7 @@ jobs:
         if: >-
           always() &&
           steps.push-section-group.outcome == 'success' &&
+          steps.push-section-group.outputs.quarantined == '' &&
           (steps.upload-group-results-retry.outcome == 'success' || steps.upload-group-results.outcome == 'success')
         continue-on-error: true
         env:
@@ -1366,6 +1386,8 @@ jobs:
       actions: read
       issues: write
       statuses: write
+    env:
+      SECTION_ORIGIN_QUARANTINE: ${{ needs.resolve-publish-plan.outputs.origin_quarantine }}
     steps:
       - name: Record IT finalizer job start (#7106 deadline safety margin)
         run: echo "CDN_JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
@@ -1406,6 +1428,11 @@ jobs:
           SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
         run: |
           set -euo pipefail
+          source scripts/lib/section-origin-quarantine.sh
+          if section_origin_quarantined articolisvizzera it; then
+            echo "::warning title=Origin quarantine::SKIPPED articolisvizzera-it heartbeat: its origin is absent and .shard-source was NOT advanced"
+            exit 0
+          fi
           export GITHUB_SHA="$DEPLOY_HEAD_SHA"
           timeout --verbose --signal=TERM --kill-after=120s 4200s \
             node scripts/ci/with-shard-writer-lock.mjs \
@@ -1702,9 +1729,9 @@ jobs:
       - name: Strip section subtrees (IT)
         run: |
           set -euo pipefail
-          for marker in "$RUNNER_TEMP"/shard-ok-*-it; do
+          for marker in "$RUNNER_TEMP"/shard-ok-*-it "$RUNNER_TEMP"/shard-quarantine-staged-*-it; do
             [ -e "$marker" ] || continue
-            section="$(basename "$marker" | sed -e 's/^shard-ok-//' -e 's/-it$//')"
+            section="$(basename "$marker" | sed -e 's/^shard-ok-//' -e 's/^shard-quarantine-staged-//' -e 's/-it$//')"
             slug="$(jq -er --arg section "$section" '.[$section].it' scripts/lib/section-shard-slugs.json)"
             if [ -d "dist/$slug" ]; then
               bash scripts/lib/strip-section-subtree.sh "$section" it dist
@@ -1942,7 +1969,8 @@ jobs:
       - name: Write durable IT shard receipt
         if: >-
           ${{ always() && steps.finalize-section-manifests-it.outcome == 'success' &&
-              steps.deploy-prep-it.outcome == 'success' }}
+              steps.deploy-prep-it.outcome == 'success' &&
+              !contains(fromJSON(needs.resolve-publish-plan.outputs.origin_quarantine_locales || '[]'), 'it') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
@@ -2022,6 +2050,7 @@ jobs:
       issues: write
       statuses: write
     env:
+      SECTION_ORIGIN_QUARANTINE: ${{ needs.resolve-publish-plan.outputs.origin_quarantine }}
       BUILD_LOCALE: ${{ matrix.locale }}
       DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
       SOURCE_RUN_ID: ${{ inputs.source_run_id }}
@@ -2356,6 +2385,12 @@ jobs:
           set -euo pipefail
           export GITHUB_SHA="$DEPLOY_HEAD_SHA"
           cd "$PUBLISHER_ROOT"
+          source scripts/lib/section-origin-quarantine.sh
+          if section_origin_quarantined articolisvizzera "${BUILD_LOCALE}"; then
+            echo "::warning title=Origin quarantine::SKIPPED articolisvizzera-${BUILD_LOCALE} heartbeat: its origin is absent and .shard-source was NOT advanced"
+            echo 'articolisvizzera_heartbeat_quarantined=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           timeout --verbose --signal=TERM --kill-after=120s 4200s \
             node scripts/ci/with-shard-writer-lock.mjs \
               --section articolisvizzera --locale "${BUILD_LOCALE}" --policy wait --timeout-ms 3600000 -- \
@@ -2659,8 +2694,13 @@ jobs:
         env:
           ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
           HEARTBEAT_SUCCEEDED: ${{ steps.heartbeat-excluded-articolisvizzera-nonit.outputs.articolisvizzera_heartbeat_succeeded || 'false' }}
+          HEARTBEAT_QUARANTINED: ${{ steps.heartbeat-excluded-articolisvizzera-nonit.outputs.articolisvizzera_heartbeat_quarantined || 'false' }}
         run: |
           set -euo pipefail
+          if [ "$HEARTBEAT_QUARANTINED" = true ]; then
+            echo "::warning title=Origin quarantine::articolisvizzera-${{ matrix.locale }} heartbeat requirement waived: origin proven absent for this run"
+            exit 0
+          fi
           if [ "$ARTICOLISVIZZERA_BUILD_EMIT_SKIP" = true ] && [ "$HEARTBEAT_SUCCEEDED" != true ]; then
             echo "::error::articolisvizzera-${{ matrix.locale }} heartbeat did not update .shard-source; refusing a green non-IT tail"
             exit 1
@@ -2781,9 +2821,17 @@ jobs:
             # Gate on the push ok-marker — see the IT leg's "Pack section
             # shard dist" step above (issue #4881 Fase 5 audit finding) for
             # the full rationale.
+            local -a publication_args=()
             if [ ! -f "$RUNNER_TEMP/shard-ok-$section-$loc" ]; then
-              echo "no push ok-marker for $section-$loc (push skipped/failed this run) — validate-dist will fall back to git clone"
-              return 0
+              source "$PUBLISHER_ROOT/scripts/lib/section-origin-quarantine.sh"
+              if section_origin_quarantined "$section" "$loc" \
+                && [ -f "$(section_origin_quarantine_marker "$RUNNER_TEMP" "$section" "$loc")" ]; then
+                # Not published: the tar below keeps its content recoverable.
+                publication_args=(--publication quarantined-not-published)
+              else
+                echo "no push ok-marker for $section-$loc (push skipped/failed this run) — validate-dist will fall back to git clone"
+                return 0
+              fi
             fi
             # Never pack a staged copy the deferred CDN rewrite did not complete.
             shard_cdn_rewrite_ready "$RUNNER_TEMP" "$section" "$loc" || return 0
@@ -2846,7 +2894,8 @@ jobs:
               --tar "$RUNNER_TEMP/$section-dist-$loc.tar" \
               --page-manifest "$RUNNER_TEMP/locale-sitemap-manifest-$loc.json" \
               --evidence-manifest "$PUBLISHER_DIST/assets/expired-archive-evidence-$loc.json" \
-              --out "$RUNNER_TEMP/shard-content-manifests/$loc/$section.json"
+              --out "$RUNNER_TEMP/shard-content-manifests/$loc/$section.json" \
+              ${publication_args[@]+"${publication_args[@]}"}
             rm -rf "$src"
           }
           # Degrade to the plain list rather than pack nothing — see the IT
@@ -3376,6 +3425,7 @@ jobs:
         if: >-
           ${{ always() && matrix.locale != 'it' &&
               env.DURABLE_LOCALE_PUBLISHED != 'true' &&
+              !contains(fromJSON(needs.resolve-publish-plan.outputs.origin_quarantine_locales || '[]'), matrix.locale) &&
               steps.require-excluded-articolisvizzera-heartbeat.outcome == 'success' &&
               steps.push-section-shards-nonit.outcome == 'success' &&
               steps.push-shard.outcome == 'success' }}
@@ -4490,6 +4540,7 @@ jobs:
       deploy_ref: ${{ inputs.source_sha }}
       healthy_locales: ${{ needs.resolve-nonit-publish.outputs.healthy_locales }}
       stale_locales: ${{ needs.resolve-nonit-publish.outputs.stale_locales }}
+      origin_quarantine: ${{ needs.resolve-publish-plan.outputs.origin_quarantine }}
     secrets: inherit
     permissions:
       contents: write   # sync previous-slug winners (git push)
@@ -4614,7 +4665,7 @@ jobs:
   # watchdog also runs on the build's completion (when the CDN half lands) and
   # on its schedule.
   runtime-watchdog:
-    needs: [deploy, resolve-nonit-publish, validate-dist, validate-live, publish]
+    needs: [resolve-publish-plan, deploy, resolve-nonit-publish, validate-dist, validate-live, publish]
     if: >-
       ${{ always() &&
           needs.deploy.result == 'success' }}
@@ -4669,9 +4720,15 @@ jobs:
       # has just repaired. Use explicit workflow_dispatch rather than a
       # workflow_run subscription; this caller is itself started with
       # GITHUB_TOKEN, so its completion is not a reliable downstream event.
+      # The article rerender writers push to the article shards. While any of
+      # them is in origin quarantine they cannot succeed: say so, do not dispatch.
+      - name: Report article rerenders skipped by origin quarantine
+        if: needs.resolve-publish-plan.outputs.origin_quarantine_articles == 'true'
+        run: echo "::warning title=Origin quarantine::SKIPPED the article hub and article corpus rerender dispatches (${{ needs.resolve-publish-plan.outputs.origin_quarantine }})"
       - name: Dispatch article hub rerender after validated publish
         if: >-
-          ${{ needs.publish.result == 'success' &&
+          ${{ needs.resolve-publish-plan.outputs.origin_quarantine_articles != 'true' &&
+              needs.publish.result == 'success' &&
               needs.validate-dist.result == 'success' &&
               needs.validate-live.result == 'success' }}
         env:
@@ -4691,7 +4748,8 @@ jobs:
       # is the durable publication point.
       - name: Dispatch article corpus rerender after validated publish
         if: >-
-          ${{ needs.publish.result == 'success' &&
+          ${{ needs.resolve-publish-plan.outputs.origin_quarantine_articles != 'true' &&
+              needs.publish.result == 'success' &&
               needs.validate-dist.result == 'success' &&
               needs.validate-live.result == 'success' }}
         env:

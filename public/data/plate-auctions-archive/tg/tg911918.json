@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110001",
+      "sourceKey": "TG",
+      "sourceRecordId": "110001",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "911918",
+      "normalizedPlate": "TG911918",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 610,
+      "bidCount": 2,
+      "endsAt": "2026-12-02T18:00:00.000Z",
+      "closedAt": "2026-12-02T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110001",
+      "sourceFetchedAt": "2026-12-01T02:01:08.961Z",
+      "lastVerifiedAt": "2026-12-01T02:01:08.961Z",
+      "firstSeenAt": "2026-11-23T07:35:56.520Z",
+      "lastSeenAt": "2026-12-01T02:01:08.961Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "18e6ee3b7f99"
+    }
+  ]
+}

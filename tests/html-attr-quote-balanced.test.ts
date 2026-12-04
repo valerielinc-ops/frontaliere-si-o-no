@@ -153,6 +153,13 @@ describe('readAttr — quote balanced', () => {
 });
 
 describe('remaining attribute consumers — quote balanced (#6574)', () => {
+  it('reads live headlines after script text with incomplete markup', () => {
+    const url = 'https://example.ch/notizie/lavoro/';
+    const html = `<script>if (a < b) { const example = "<div title='unterminated>"; }</script>
+      <a href="${url}">Notizia importante per i frontalieri</a>`;
+    expect(extractHeadlines(html, 'https://example.ch/').map((headline) => headline.url)).toContain(url);
+  });
+
   it('scarta un anchor malformato senza prendere il suo href per quello valido successivo', () => {
     const goodUrl = 'https://example.ch/notizie/giusta/';
     const html = `<a href="/sbagliata/" title="attributo rotto > <a href="${goodUrl}">Notizia importante per i frontalieri</a>`;

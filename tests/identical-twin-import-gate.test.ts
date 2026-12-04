@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -6,7 +7,17 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { declaredTwinPaths, identicalTwinEntries } from '@/scripts/ci/corpus-ahead-check.mjs';
-import { splitIntroducedHazards, transportPathsAtBase } from '@/scripts/ci/identical-twin-import-gate.mjs';
+import {
+  FALLBACK_PROTECTED_PATHS,
+  SNAPSHOT_EXPIRES_AT,
+  SNAPSHOT_PATH,
+  SNAPSHOT_SHA256,
+  isExpiryOnlyChange,
+  snapshotBlockedPaths,
+  splitIntroducedHazards,
+  transportPathsAtBase,
+  verifySnapshot,
+} from '@/scripts/ci/identical-twin-import-gate.mjs';
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 
@@ -281,6 +292,173 @@ describe('identical-twin-import-gate.mjs end-to-end', () => {
     expect(out).toContain('::error::identical-twin-import-gate: manifest del corpus illeggibile');
   });
 
+  // Il ripiego vero, con `main()` della copia nel repo temporaneo e un `fetch`
+  // simulato. L'orologio e' relativo alla scadenza: un rinnovo non rompe i test.
+  describe('ripiego sull\'istantanea con corpus simulato', () => {
+    const GATE = 'scripts/ci/identical-twin-import-gate.mjs';
+    const DAY = 86_400_000;
+    const deadline = Date.parse(SNAPSHOT_EXPIRES_AT);
+    const snapshotText = fs.readFileSync(path.join(REPO_ROOT, SNAPSHOT_PATH), 'utf8');
+    const gateText = fs.readFileSync(path.join(REPO_ROOT, GATE), 'utf8');
+    const withSnapshot = { ...baseFiles, [SNAPSHOT_PATH]: snapshotText };
+    const unrelated = { 'services/x.ts': 'export const x = 1;\n' };
+
+    type Reply = number | 'network';
+    interface Plan {
+      manifest?: Reply;
+      readme?: Reply;
+      /** Risposta alle richieste senza `Authorization`, se diversa. */
+      anonymousManifest?: Reply;
+      liveBody?: string;
+      token?: string;
+      now?: number;
+    }
+
+    const RUNNER = `
+      const plan = JSON.parse(process.env.TWIN_TEST_PLAN);
+      const { main } = await import(process.cwd() + '/scripts/ci/identical-twin-import-gate.mjs');
+      const fetchImpl = async (url, init) => {
+        const authorized = Boolean(init.headers.Authorization);
+        const isReadme = url.endsWith('/README.md');
+        let reply = isReadme ? plan.readme : plan.manifest;
+        if (!isReadme && !authorized && plan.anonymousManifest !== undefined) reply = plan.anonymousManifest;
+        console.log('FETCH ' + (isReadme ? 'readme' : 'manifest') + (authorized ? ' auth' : ' anon'));
+        if (reply === 'network') throw new TypeError('fetch failed');
+        return new Response(reply === 200 ? plan.liveBody ?? 'ok' : 'x', { status: reply });
+      };
+      process.exit(await main([], { fetchImpl, now: plan.now, retryDelayMs: 0 }));
+    `;
+
+    function runFallback(root: string, plan: Plan = {}) {
+      const env: NodeJS.ProcessEnv = {
+        ...process.env,
+        TWIN_TEST_PLAN: JSON.stringify({ manifest: 404, readme: 404, now: deadline - DAY, ...plan }),
+      };
+      delete env.CORPUS_REPO;
+      delete env.CORPUS_REF;
+      delete env.GH_TOKEN;
+      if (plan.token) env.GH_TOKEN = plan.token;
+      const res = spawnSync(process.execPath, ['--input-type=module', '-e', RUNNER], { cwd: root, encoding: 'utf8', env });
+      return { status: res.status, out: `${res.stdout}${res.stderr}` };
+    }
+
+    const USED = 'uso l\'istantanea';
+
+    it('l\'istantanea committata ha il digest fissato e dichiara identical il gemello di prova', () => {
+      expect(createHash('sha256').update(snapshotText, 'utf8').digest('hex')).toBe(SNAPSHOT_SHA256);
+      expect(identicalTwinEntries(JSON.parse(snapshotText)).map((e) => e.path)).toContain(IMPORTER);
+    });
+
+    it('404 su manifest e README: verde con avviso, sia ordinaria sia introduttiva', () => {
+      for (const root of [repo(withSnapshot, [unrelated]), repo(baseFiles, [{ [SNAPSHOT_PATH]: snapshotText }])]) {
+        const { status, out } = runFallback(root);
+        expect(out).toContain(`::warning::identical-twin-import-gate: corpus in 404, ${USED}`);
+        expect(out).toContain(`manifest ISTANTANEA ${SNAPSHOT_PATH}`);
+        expect(status).toBe(0);
+      }
+    });
+
+    it.each<Reply>([401, 403, 429, 500, 503, 'network'])('manifest %s: rosso, nessun ripiego', (reply) => {
+      const { status, out } = runFallback(repo(withSnapshot, [unrelated]), { manifest: reply });
+      expect(status).toBe(1);
+      expect(out).not.toContain(USED);
+    });
+
+    it.each<Reply>([200, 401, 403, 429, 500, 'network'])('manifest 404 ma README %s: rosso, nessun ripiego', (reply) => {
+      const { status, out } = runFallback(repo(withSnapshot, [unrelated]), { readme: reply });
+      expect(status).toBe(1);
+      expect(out).not.toContain(USED);
+    });
+
+    it.each<Reply>([200, 401, 429])('404 col token ma conferma anonima %s: rosso, e la conferma non porta credenziali', (reply) => {
+      const { status, out } = runFallback(repo(withSnapshot, [unrelated]), { token: 'non-valido', anonymousManifest: reply });
+      expect(out).toContain('FETCH manifest anon');
+      expect(out).not.toContain(USED);
+      expect(status).toBe(1);
+    });
+
+    it('con GH_TOKEN anche la conferma sul README e\' anonima', () => {
+      const { status, out } = runFallback(repo(withSnapshot, [unrelated]), { token: 'qualunque' });
+      expect(out).toContain('FETCH readme anon');
+      expect(out).not.toContain('FETCH readme auth');
+      expect(status).toBe(0);
+    });
+
+    it('il manifest vivo ha la precedenza, anche a istantanea alterata e scaduta', () => {
+      const root = repo({ ...baseFiles, [SNAPSHOT_PATH]: '{}' }, [prFiles]);
+      const { status, out } = runFallback(root, { manifest: 200, liveBody: JSON.stringify(manifest), now: deadline + DAY });
+      expect(out).not.toContain(USED);
+      expect(out).toContain('1 introdotti da questa PR');
+      expect(status).toBe(1);
+    });
+
+    it('un manifest vivo malformato e\' rosso, non apre il ripiego', () => {
+      for (const liveBody of ['{', '{}']) {
+        const { status, out } = runFallback(repo(withSnapshot, [unrelated]), { manifest: 200, liveBody });
+        expect(out).not.toContain(USED);
+        expect(status).toBe(1);
+      }
+    });
+
+    it.each<[string, string | null]>([
+      ['modificato', `${before}// ritocco\n`],
+      ['cancellato', null],
+    ])('gemello identical %s: rosso, anche nella PR introduttiva', (_label, content) => {
+      for (const root of [
+        repo(withSnapshot, [{ [IMPORTER]: content }]),
+        repo(baseFiles, [{ [SNAPSHOT_PATH]: snapshotText, [IMPORTER]: content }]),
+      ]) {
+        const { status, out } = runFallback(root);
+        expect(out).toContain(`la PR tocca file non verificabili senza il manifest vivo: ${IMPORTER}`);
+        expect(status).toBe(1);
+      }
+    });
+
+    it('istantanea alterata: rosso, sia introdotta sia cambiata dalla PR', () => {
+      const tampered = `${snapshotText} `;
+      const introduced = runFallback(repo(baseFiles, [{ [SNAPSHOT_PATH]: tampered }]));
+      expect(introduced.out).toContain('digest');
+      expect(introduced.status).toBe(1);
+      const changed = runFallback(repo(withSnapshot, [{ [SNAPSHOT_PATH]: tampered }]));
+      expect(changed.out).toContain(`non verificabili senza il manifest vivo: ${SNAPSHOT_PATH}`);
+      expect(changed.status).toBe(1);
+    });
+
+    it('alla scadenza: rosso', () => {
+      const { status, out } = runFallback(repo(withSnapshot, [unrelated]), { now: deadline });
+      expect(out).toContain('istantanea scaduta');
+      expect(status).toBe(1);
+    });
+
+    it('rinnovo: passa a scadenza superata solo se cambia la sola data', () => {
+      const next = new Date(deadline + 7 * DAY).toISOString().replace('.000Z', 'Z');
+      const renewed = gateText.replace(
+        `export const SNAPSHOT_EXPIRES_AT = '${SNAPSHOT_EXPIRES_AT}';`,
+        `export const SNAPSHOT_EXPIRES_AT = '${next}';`,
+      );
+      const now = deadline + DAY;
+      const pure = runFallback(repo(withSnapshot, [{ [GATE]: renewed }]), { now });
+      expect(pure.out).toContain(USED);
+      expect(pure.status).toBe(0);
+      for (const extra of [{ [GATE]: renewed, ...unrelated }, { [GATE]: `${renewed}// altro\n` }]) {
+        const { status, out } = runFallback(repo(withSnapshot, [extra]), { now });
+        expect(out).toContain(`non verificabili senza il manifest vivo: ${GATE}`);
+        expect(status).toBe(1);
+      }
+    });
+
+    it('l\'analisi degli import resta attiva sull\'istantanea', () => {
+      // Il gemello non cambia: la PR aggiunge il file che importa, non dichiarato.
+      const target = 'scripts/lib/twin-test-new-module.mjs';
+      const importing = `${before}import { y } from '../lib/twin-test-new-module.mjs';\n`;
+      const root = repo({ ...withSnapshot, [IMPORTER]: importing }, [{ [target]: 'export const y = 1;\n' }]);
+      const { status, out } = runFallback(root);
+      expect(out).toContain(USED);
+      expect(out).toContain('1 introdotti da questa PR');
+      expect(status).toBe(1);
+    });
+  });
+
   it('base non risolvibile: rosso', () => {
     const root = repo(baseFiles, [prFiles]);
     const { status, out } = run(root, manifest, ['--base', 'deadbeefdeadbeefdeadbeefdeadbeefdeadbeef']);
@@ -295,7 +473,7 @@ describe('tests.yml', () => {
   it('il cancello e\' nel roster dei gate indipendenti, solo su PR e merge queue', () => {
     expect(workflow).toContain('expected_labels+=(twin-imports)');
     expect(workflow).toContain(
-      `start_gate twin-imports 'node scripts/ci/identical-twin-import-gate.mjs \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
+      `start_gate twin-imports 'CORPUS_REPO=consolatoliechtenstein-art/frontaliere-articles node scripts/ci/identical-twin-import-gate.mjs \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
     );
     expect(workflow).toContain(
       'TWIN_GATE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}',
@@ -303,5 +481,48 @@ describe('tests.yml', () => {
     expect(workflow).toMatch(
       /RUN_TWIN_IMPORTS: \$\{\{ steps\.body_contract\.outcome != 'failure' && \(github\.event_name == 'pull_request' \|\| github\.event_name == 'merge_group'\) \}\}/,
     );
+  });
+});
+
+describe('ripiego temporaneo sull\'istantanea', () => {
+  const manifest = { files: [{ path: 'scripts/ci/a.mjs', mode: 'identical' }, { path: 'scripts/ci/b.mjs', mode: 'adapted' }] };
+  const text = JSON.stringify(manifest);
+  const sha256 = createHash('sha256').update(text, 'utf8').digest('hex');
+  const expiresAt = '2026-12-06T00:00:00Z';
+
+  it('accetta solo digest esatto e prima della scadenza', () => {
+    const now = Date.parse('2026-12-05T23:59:59Z');
+    expect(verifySnapshot({ text, now, sha256, expiresAt })).toEqual(manifest);
+    expect(() => verifySnapshot({ text: `${text} `, now, sha256, expiresAt })).toThrow(/digest/);
+    expect(() => verifySnapshot({ text, now: Date.parse(expiresAt), sha256, expiresAt })).toThrow(/scaduta/);
+  });
+
+  it('blocca i gemelli identical sempre; la PR introduttiva cambia solo gate e istantanea', () => {
+    const changed = new Set(['scripts/ci/a.mjs', 'scripts/ci/b.mjs', ...FALLBACK_PROTECTED_PATHS]);
+    expect(snapshotBlockedPaths({ manifest, changed, bootstrap: true })).toEqual(
+      [
+        'scripts/ci/a.mjs',
+        ...FALLBACK_PROTECTED_PATHS.filter(
+          (p) => p !== 'scripts/ci/identical-twin-import-gate.mjs' && p !== 'scripts/ci/data/identical-twin-manifest-snapshot.json',
+        ),
+      ].sort(),
+    );
+    expect(snapshotBlockedPaths({ manifest, changed, bootstrap: false })).toEqual(
+      ['scripts/ci/a.mjs', ...FALLBACK_PROTECTED_PATHS].sort(),
+    );
+  });
+
+  it('rinnovo: passa solo la PR che cambia la sola riga di scadenza', () => {
+    const line = (d: string) => `a\nexport const SNAPSHOT_EXPIRES_AT = '${d}';\nb\n`;
+    expect(isExpiryOnlyChange(line('2026-12-06T00:00:00Z'), line('2026-12-13T00:00:00Z'))).toBe(true);
+    expect(isExpiryOnlyChange(line('2026-12-06T00:00:00Z'), `${line('2026-12-13T00:00:00Z')}c\n`)).toBe(false);
+    const gate = 'scripts/ci/identical-twin-import-gate.mjs';
+    expect(snapshotBlockedPaths({ manifest, changed: new Set([gate]), bootstrap: false, renewal: true })).toEqual([]);
+    expect(snapshotBlockedPaths({ manifest, changed: new Set([gate, 'x']), bootstrap: false, renewal: true })).toEqual([gate]);
+  });
+
+  it('rifiuta una scadenza oltre la finestra massima', () => {
+    const now = Date.parse('2026-11-01T00:00:00Z');
+    expect(() => verifySnapshot({ text, now, sha256, expiresAt })).toThrow(/finestra massima/);
   });
 });

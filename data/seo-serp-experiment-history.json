@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-24T17:40:17.680Z",
+  "updatedAt": "2026-12-02T02:12:36.503Z",
   "lastSwitchAt": "2026-11-24T17:40:17.680Z",
   "lastVariant": "year_intent",
   "snapshots": [
@@ -521,6 +521,20 @@
         "exposures": 203
       },
       "period": "2026-10-25 → 2026-11-22"
+    },
+    {
+      "createdAt": "2026-12-02T02:12:36.503Z",
+      "variant": "year_intent",
+      "enabled": true,
+      "kpi": {
+        "consideredPages": 20,
+        "totalImpressions": 64796,
+        "totalClicks": 4647,
+        "weightedCtr": 7.172,
+        "opportunities": 1,
+        "exposures": 226
+      },
+      "period": "2026-11-02 → 2026-11-30"
     }
   ]
 }

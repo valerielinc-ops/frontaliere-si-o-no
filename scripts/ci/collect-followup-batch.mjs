@@ -149,6 +149,8 @@ const REPO = process.env.GH_REPO || process.env.GITHUB_REPOSITORY || '';
 const repoArgs = REPO
   ? ['--repo', REPO]
   : [];
+const FOLLOWUP_CORPUS_REPO = process.env.FOLLOWUP_CORPUS_REPO || 'nanakokyobashi-rgb/frontaliere-articles';
+const CORPUS_ACCOUNT_PAUSED = process.env.CORPUS_ACCOUNT_PAUSED === 'true';
 
 /**
  * I repository in cui puo' vivere un bucket giornaliero: un item del sito con
@@ -160,8 +162,8 @@ const repoArgs = REPO
 const BUCKET_REPOS = [...new Set([
   REPO,
   process.env.FOLLOWUP_SITE_REPO || 'valerielinc-ops/frontaliere-si-o-no',
-  process.env.FOLLOWUP_CORPUS_REPO || 'nanakokyobashi-rgb/frontaliere-articles',
-].filter(Boolean))];
+  FOLLOWUP_CORPUS_REPO,
+].filter((repo) => repo && !(CORPUS_ACCOUNT_PAUSED && repo === FOLLOWUP_CORPUS_REPO)))];
 
 function gh(args, token = '') {
   try {
@@ -186,6 +188,7 @@ export function bucketRepoToken(repo, env = process.env) {
   const site = env.FOLLOWUP_SITE_REPO || 'valerielinc-ops/frontaliere-si-o-no';
   const corpus = env.FOLLOWUP_CORPUS_REPO || 'nanakokyobashi-rgb/frontaliere-articles';
   if (repo === site) return env.GITHUB_PAT_SITE || env.GITHUB_PAT || env.GH_TOKEN || '';
+  if (repo === corpus && env.CORPUS_ACCOUNT_PAUSED === 'true') return '';
   if (repo === corpus) return env.GITHUB_PAT_NANAKO || env.GITHUB_PAT || env.GH_TOKEN || '';
   return env.GH_TOKEN || env.GITHUB_PAT || '';
 }

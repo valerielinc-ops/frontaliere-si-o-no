@@ -48,9 +48,9 @@ for (const kind of ['valid', 'missing', 'invalid', 'future', 'foreign-url', 'for
 }
 for (const kind of ['valid', 'missing', 'invalid', 'future']) {
   it(`Reboot Monkey never equates creation with publication: ${kind}`, async () => {
-    const url = 'https://www.rebootmonkey.com/en/jobs/technician';
-    const row = { id: 'fixture', title: 'Data Center Technician', city: 'Lugano', country_code: 'CH', description: body, url, created_at: publication(kind) };
-    const transport = vi.fn(async () => new Response(JSON.stringify({ total: 1, count: 1, pages: 1, results: [row] }), { status: 200 }));
+    const url = 'https://jobs.rebootmonkey.com/o/technician';
+    const row = { id: 1, title: 'Data Center Technician', city: 'Lugano', country_code: 'CH', status: 'published', description: body, careers_url: url, created_at: publication(kind) };
+    const transport = vi.fn(async () => new Response(JSON.stringify({ offers: [row] }), { status: 200 }));
     vi.stubGlobal('fetch', transport);
     const pending = fetchAllRebootMonkeyJobs(); await vi.runAllTimersAsync(); const jobs = await pending;
     expect(jobs).toHaveLength(1); expect(jobs[0]).toMatchObject({ ...unknown, url });
@@ -60,11 +60,11 @@ for (const kind of ['valid', 'missing', 'invalid', 'future']) {
 }
 
 it('Reboot Monkey uses the title-matched public JobPosting date', async () => {
-  const url = 'https://www.rebootmonkey.com/en/jobs/technician';
+  const url = 'https://jobs.rebootmonkey.com/o/technician';
   const datePosted = publication('valid');
-  const row = { id: 'fixture', title: 'Data Center Technician', city: 'Lugano', country_code: 'CH', description: body, url, created_at: publication('future') };
-  const transport = vi.fn(async (target: string) => target.includes('/api/jobs')
-    ? new Response(JSON.stringify({ total: 1, count: 1, pages: 1, results: [row] }), { status: 200 })
+  const row = { id: 1, title: 'Data Center Technician', city: 'Lugano', country_code: 'CH', status: 'published', description: body, careers_url: url, created_at: publication('future') };
+  const transport = vi.fn(async (target: string) => target === 'https://jobs.rebootmonkey.com/api/offers'
+    ? new Response(JSON.stringify({ offers: [row] }), { status: 200 })
     : new Response(`<script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', title: row.title, datePosted })}</script>`, { status: 200, headers: { 'content-type': 'text/html' } }));
   vi.stubGlobal('fetch', transport);
   const pending = fetchAllRebootMonkeyJobs(); await vi.runAllTimersAsync(); const jobs = await pending;

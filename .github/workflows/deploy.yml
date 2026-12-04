@@ -700,8 +700,10 @@ jobs:
       # `deploy-host/<locale>`. Campi e lettura nello script. Il token resta
       # nell'ambiente di questo step: gli step di build non lo vedono.
       # Spegnimento: variabile di repository DEPLOY_HOST_HEARTBEAT=0.
+      # format() confronta stringhe: con `vars.X != '0'` una variabile assente
+      # (null → 0, come '0') faceva saltare lo step (run 46169147819).
       - name: Start off-runner host heartbeat
-        if: vars.DEPLOY_HOST_HEARTBEAT != '0'
+        if: format('{0}', vars.DEPLOY_HOST_HEARTBEAT) != '0'
         continue-on-error: true
         env:
           HEARTBEAT_TOKEN: ${{ github.token }}
@@ -860,6 +862,15 @@ jobs:
           key: og-jobs-${{ runner.os }}-${{ steps.job_og_image_version.outputs.version }}-${{ hashFiles('build-plugins/jobOgImagesPlugin.ts', 'public/fonts/Roboto-*.ttf', 'data/company-logos-manifest.json') }}-${{ github.run_id }}
           restore-keys: |
             og-jobs-${{ runner.os }}-${{ steps.job_og_image_version.outputs.version }}-
+
+      # actions/cache shares 10 GB with far larger caches and evicts this one
+      # (a miss costs the whole JOB_OG_RENDER_BUDGET_S). R2 is the
+      # second tier, used only on a miss. Rationale in the script.
+      - name: Hydrate per-job OG images from R2 on cache miss
+        if: matrix.locale == 'it' && steps.job_og_images_cache.outputs.cache-matched-key == ''
+        timeout-minutes: 10
+        continue-on-error: true
+        run: node scripts/ci/job-og-cache-r2.mjs restore
 
       # This compact manifest records the OG bytes from the last successful
       # R2 copy of that prefix. A failure in a later, unrelated prefix does not
@@ -1096,44 +1107,19 @@ jobs:
       # on only build-locale(it) in GitHub's matrix DAG. Poll the same-run
       # artifact and the IT job identity instead: an IT failure fails closed,
       # while a transient Actions API response keeps the bounded wait alive.
+      # The artifact carries the attempt in which IT really ran. "Re-run failed
+      # jobs" (and the targeted one-leg rerun in rearm-deploy-build.mjs) does
+      # not run a successful IT leg again, so the script traces the copied job
+      # entry back to that attempt instead of waiting for a name nobody writes.
       - name: Wait for IT Rollup bundle artifact
         if: matrix.locale != 'it'
-        shell: bash
+        id: wait-it-rollup-bundle
         env:
           GH_TOKEN: ${{ github.token }}
-          BUNDLE_ARTIFACT_NAME: it-rollup-bundle-${{ github.run_id }}-${{ github.run_attempt }}
+          GH_REPO: ${{ github.repository }}
           IT_BUNDLE_RUN_ID: ${{ github.run_id }}
-          IT_BUNDLE_REPOSITORY: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          for attempt in $(seq 1 720); do
-            artifact_id="$(
-              gh api "repos/${IT_BUNDLE_REPOSITORY}/actions/runs/${IT_BUNDLE_RUN_ID}/artifacts?per_page=100" 2>/dev/null \
-                | jq -r --arg name "$BUNDLE_ARTIFACT_NAME" '[.artifacts[] | select(.name == $name and .expired == false)] | first | .id // empty' \
-                || true
-            )"
-            if [ -n "$artifact_id" ]; then
-              echo "IT Rollup bundle artifact is available (id=$artifact_id, attempt=$attempt)"
-              exit 0
-            fi
-
-            it_state="$(
-              gh api "repos/${IT_BUNDLE_REPOSITORY}/actions/runs/${IT_BUNDLE_RUN_ID}/jobs?per_page=100" 2>/dev/null \
-                | jq -r '[.jobs[] | select(.name == "build-locale (it)")] | first | if . == null then "missing" else (.status + ":" + (.conclusion // "")) end' \
-                || true
-            )"
-            case "$it_state" in
-              completed:success) ;;
-              completed:*)
-                echo "::error::build-locale (it) ended as $it_state before publishing $BUNDLE_ARTIFACT_NAME"
-                exit 1
-                ;;
-            esac
-            echo "Waiting for $BUNDLE_ARTIFACT_NAME (attempt $attempt/720; IT job=$it_state)"
-            sleep 15
-          done
-          echo "::error::Timed out waiting for $BUNDLE_ARTIFACT_NAME"
-          exit 1
+          IT_BUNDLE_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: node scripts/ci/wait-it-rollup-bundle.mjs
 
       # `github-token` + `run-id` make the action look the artifact up through
       # the REST API, the view the wait step above has just confirmed. Without
@@ -1144,7 +1130,7 @@ jobs:
         if: matrix.locale != 'it'
         uses: actions/download-artifact@v8
         with:
-          name: it-rollup-bundle-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.wait-it-rollup-bundle.outputs.artifact_name }}
           path: ${{ runner.temp }}/it-rollup-bundle-download
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
@@ -1170,7 +1156,13 @@ jobs:
           if [ -f "$extracted/metadata/content-manifest-bundle.tsv" ]; then
             cp "$extracted/metadata/content-manifest-bundle.tsv" .
           fi
-          test -s dist/build-id.txt
+          # A reused bundle may come from an earlier attempt of this run. The
+          # build id is minted once per matrix-setup execution (same run, SHA
+          # and inputs), so any other bundle is refused before the SEO build.
+          if [ "$(cat dist/build-id.txt)" != "$DEPLOY_BUILD_ID" ]; then
+            echo "::error::IT Rollup bundle has build id $(cat dist/build-id.txt), this leg expects $DEPLOY_BUILD_ID: re-run all jobs"
+            exit 1
+          fi
 
       - name: Build (BUILD_LOCALE=${{ matrix.locale }})
         id: build_step
@@ -1454,6 +1446,12 @@ jobs:
         with:
           path: .cache/og-jobs
           key: og-jobs-${{ runner.os }}-${{ steps.job_og_image_version.outputs.version }}-${{ hashFiles('build-plugins/jobOgImagesPlugin.ts', 'public/fonts/Roboto-*.ttf', 'data/company-logos-manifest.json') }}-${{ github.run_id }}
+
+      - name: Persist per-job OG images to R2
+        if: ${{ always() && matrix.locale == 'it' && steps.job_og_images_cache.outcome == 'success' && hashFiles('.cache/og-jobs/.complete') != '' && (steps.build_step.outcome == 'success' || steps.build_step.outcome == 'failure') }}
+        timeout-minutes: 10
+        continue-on-error: true
+        run: node scripts/ci/job-og-cache-r2.mjs save
 
       # Non-IT publisher tails and section-shard staging run in separate
       # directories/runners. Hand off the exact list the IT renderer deferred

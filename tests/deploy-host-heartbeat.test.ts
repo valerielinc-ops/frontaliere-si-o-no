@@ -4,7 +4,8 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { runInstrumentedPhase } from '../build-plugins/shared/phaseInstrument';
 
 const SCRIPT = path.resolve('scripts/ci/host-heartbeat.sh');
 const TOKEN = 'ghs_heartbeat_test_token';
@@ -46,7 +47,9 @@ function run(args: string[], env: Record<string, string> = {}) {
 }
 
 const read = (name: string) => fs.readFileSync(path.join(dir, name), 'utf8');
-const bodies = () => read('bodies').trim().split('\n').map((line) => JSON.parse(line));
+const allBodies = () => read('bodies').trim().split('\n').map((line) => JSON.parse(line));
+const bodies = () => allBodies().filter((body) => body.context === 'deploy-host/de');
+const details = () => allBodies().filter((body) => body.context === 'deploy-host/de/mem');
 
 beforeEach(() => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'host-heartbeat-'));
@@ -108,11 +111,57 @@ describe('host-heartbeat.sh', () => {
     expect(result.stdout).toContain('::warning::[host-heartbeat] status non pubblicato (HTTP 403)');
   });
 
+  it('adds the memory breakdown and the three largest processes under /mem', () => {
+    const proc = path.join(dir, 'proc');
+    fs.writeFileSync(
+      path.join(proc, 'meminfo'),
+      [
+        'MemFree: 184320 kB', 'MemAvailable: 8460288 kB', 'SwapFree: 9927680 kB', 'AnonPages: 6144000 kB',
+        'Active(file): 1024000 kB', 'Inactive(file): 2048000 kB', 'SReclaimable: 2560000 kB',
+        'SUnreclaim: 614400 kB', 'Dirty: 102400 kB', 'Writeback: 20480 kB', '',
+      ].join('\n'),
+    );
+    fs.writeFileSync(path.join(proc, 'stat'), 'procs_running 2\nprocs_blocked 7\n');
+    fs.mkdirSync(path.join(proc, '11'));
+    fs.writeFileSync(path.join(proc, '11', 'status'), 'VmSwap: 2048000 kB\n');
+    fs.writeFileSync(
+      path.join(dir, 'bin', 'ps'),
+      `#!/usr/bin/env bash
+case "$2" in
+  rss=,comm=) printf '100 bash\\n' ;;
+  *) printf '1024 14 bash\\n6225920 11 node\\n307200 12 esbuild\\n204800 13 Runner.Worker\\n' ;;
+esac
+`,
+      { mode: 0o755 },
+    );
+    run(['--once']);
+    const [detail] = details();
+    expect(detail.state).toBe('success');
+    expect(detail.description).toBe(
+      'fre=180 an=6000/6000 fc=3000 sr=2500 su=600 dw=120 rf=0 as=0 b=7 top=node:6080+2000,esbuild:300+0,Runner.W:200+0',
+    );
+  });
+
+  it('names the phase still open and watches the whole post-walk closely, healthy or not', () => {
+    fs.appendFileSync(path.join(dir, 'build.log'), '[phase-start] post-walk:dispatch\n');
+    run([], { HEARTBEAT_TICK_S: '1', HEARTBEAT_LIFETIME_S: '4', HEARTBEAT_NORMAL_S: '60', HEARTBEAT_PRESSURE_S: '1' });
+    expect(bodies().length).toBeGreaterThanOrEqual(2);
+    expect(bodies()[0].description).toContain('at=>post-walk:dispatch');
+    expect(details()).toHaveLength(bodies().length);
+  });
+
+  it('goes back to the last closed plugin once the open phase has closed', () => {
+    fs.writeFileSync(path.join(dir, 'build.log'), '[phase-start] sitemap-alias\n[profile-mem] sitemap-alias rss_mb=1\n');
+    run(['--once']);
+    expect(bodies()[0].description).toMatch(/at=sitemap-alias$/);
+  });
+
   const loop = { HEARTBEAT_TICK_S: '1', HEARTBEAT_LIFETIME_S: '4', HEARTBEAT_NORMAL_S: '60', HEARTBEAT_PRESSURE_S: '1' };
 
   it('stays at the slow cadence on a healthy host and speeds up under pressure', () => {
     run([], loop);
     expect(bodies()).toHaveLength(1);
+    expect(details()).toHaveLength(0);
     fs.rmSync(path.join(dir, 'bodies'));
     writeProc(400);
     run([], loop);
@@ -122,10 +171,32 @@ describe('host-heartbeat.sh', () => {
   it('slows down when the remaining API quota is below the floor, and honours the post cap', () => {
     writeProc(400);
     run([], { ...loop, FAKE_REMAINING: '100' });
-    expect(bodies()).toHaveLength(1);
+    expect(allBodies()).toHaveLength(1);
     fs.rmSync(path.join(dir, 'bodies'));
     run([], { ...loop, HEARTBEAT_MAX_POSTS: '1' });
     expect(bodies()).toHaveLength(1);
+    expect(details()).toHaveLength(1);
+  });
+});
+
+describe('phase markers read by the heartbeat', () => {
+  it('prints [phase-start] before the wrapped phase runs, even if it never closes', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      let seenWhileRunning: unknown[] = [];
+      await runInstrumentedPhase('post-walk-coordinator', () => {
+        seenWhileRunning = log.mock.calls.map((call) => call[0]);
+      });
+      expect(seenWhileRunning).toEqual(['[phase-start] post-walk-coordinator']);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it('the post-walk coordinator opens a marker for the walk and one for the dispatch', () => {
+    const source = fs.readFileSync(path.resolve('build-plugins/postWalkCoordinatorPlugin.ts'), 'utf8');
+    expect(source).toContain("console.log('[phase-start] post-walk:walk')");
+    expect(source).toContain("console.log('[phase-start] post-walk:dispatch')");
   });
 });
 
@@ -138,7 +209,7 @@ describe('deploy.yml wiring', () => {
     expect(start).toBeGreaterThan(job.indexOf('bash scripts/ci/grow-build-swap.sh'));
     expect(start).toBeLessThan(job.indexOf('- name: Build IT Rollup bundle'));
     const step = job.slice(start, job.indexOf('- name: Setup Node.js', start));
-    expect(step).toContain("if: vars.DEPLOY_HOST_HEARTBEAT != '0'");
+    expect(step).toContain("if: format('{0}', vars.DEPLOY_HOST_HEARTBEAT) != '0'");
     expect(step).toContain('continue-on-error: true');
     expect(step).toContain('nohup bash scripts/ci/host-heartbeat.sh');
   });
@@ -146,5 +217,51 @@ describe('deploy.yml wiring', () => {
   it('keeps the token in that one step and has the scope to write statuses', () => {
     expect(workflow.match(/HEARTBEAT_TOKEN:/g)).toHaveLength(1);
     expect(job).toMatch(/\n {6}statuses: write\b/);
+  });
+});
+
+// Actions compares loosely: an undefined variable is null, and null and '0' are
+// both coerced to the number 0, so `vars.X != '0'` (meant as "on unless set to
+// 0") is false when X is absent. `format('{0}', vars.X) != '0'` compares strings.
+describe('workflow expressions on possibly undefined vars', () => {
+  // Literals that Actions coerces to 0, like null. `!= ''` is left out on
+  // purpose: skipping an unset variable is what it asks for.
+  const zeroLike = String.raw`(?:'0'|0(?![\w.])|false(?!\w))`;
+  const ref = String.raw`(?<![\w.])vars\.\w+`;
+  const unsafe = new RegExp(
+    `${ref}\\s*!=\\s*${zeroLike}|(?<![\\w'])${zeroLike}\\s*!=\\s*${ref}(?!\\w)`,
+  );
+
+  it('tells the broken form from the safe ones', () => {
+    for (const bad of ["if: vars.X != '0'", 'if: vars.X != false', 'if: vars.X!=0', "if: '0' != vars.X"]) {
+      expect(bad).toMatch(unsafe);
+    }
+    for (const good of [
+      "if: format('{0}', vars.X) != '0'",
+      "if: vars.X != '1'",
+      "if: vars.X != 'false'",
+      "if: vars.X != ''",
+      "if: env.RESOLVED_GATE != '0'",
+    ]) {
+      expect(good).not.toMatch(unsafe);
+    }
+  });
+
+  it('no workflow or composite action uses the broken form', () => {
+    const files = ['.github/workflows', '.github/actions'].flatMap((root) =>
+      (fs.readdirSync(path.resolve(root), { recursive: true }) as string[])
+        .filter((name) => /\.ya?ml$/.test(name))
+        .map((name) => path.join(root, name)),
+    );
+    expect(files).toContain(path.join('.github/workflows', 'deploy.yml'));
+    const offenders = files.flatMap((file) =>
+      fs
+        .readFileSync(path.resolve(file), 'utf8')
+        .split('\n')
+        .flatMap((line, index) =>
+          !line.trimStart().startsWith('#') && unsafe.test(line) ? [`${file}:${index + 1}: ${line.trim()}`] : [],
+        ),
+    );
+    expect(offenders).toEqual([]);
   });
 });

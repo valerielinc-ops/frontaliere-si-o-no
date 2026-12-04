@@ -22,35 +22,50 @@
     },
     "slugByLocale": {
       "it": "cuoco-cuoca-efz-100-spital-nidwalden-stans",
-      "en": "cook-efz-100-spital-nidwalden-stans",
-      "de": "koch-kochin-efz-100-spital-nidwalden-stans",
-      "fr": "cuisinier-cuisiniere-cfc-100-spital-nidwalden-stans"
+      "en": "cook-efz-100-spital-nidwalden-stans-8b63a0cc",
+      "de": "koch-kochin-efz-100-spital-nidwalden-stans-dd3d273f",
+      "fr": "cuisinier-cuisiniere-cfc-100-spital-nidwalden-stans-ed46a5dc"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-26T09:41:00.280Z",
-    "previousSlugs": [
-      "koch-kochin-efz-100-spital-nidwalden-stans"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "koch-kochin-efz-100-spital-nidwalden-stans-dd3d273f",
+        "cook-efz-100-spital-nidwalden-stans",
+        "cuisinier-cuisiniere-cfc-100-spital-nidwalden-stans",
         "koch-kochin-efz-100-spital-nidwalden-stans"
       ],
       "en": [
-        "koch-kochin-efz-100-spital-nidwalden-stans"
+        "koch-kochin-efz-100-spital-nidwalden-stans-dd3d273f",
+        "cuisinier-cuisiniere-cfc-100-spital-nidwalden-stans",
+        "koch-kochin-efz-100-spital-nidwalden-stans",
+        "cook-efz-100-spital-nidwalden-stans"
       ],
       "fr": [
-        "koch-kochin-efz-100-spital-nidwalden-stans"
+        "koch-kochin-efz-100-spital-nidwalden-stans-dd3d273f",
+        "cook-efz-100-spital-nidwalden-stans",
+        "koch-kochin-efz-100-spital-nidwalden-stans",
+        "cuisinier-cuisiniere-cfc-100-spital-nidwalden-stans"
+      ],
+      "de": [
+        "cook-efz-100-spital-nidwalden-stans",
+        "cuisinier-cuisiniere-cfc-100-spital-nidwalden-stans"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "koch-kochin-efz-100-spital-nidwalden-stans": "NW"
+        "koch-kochin-efz-100-spital-nidwalden-stans-dd3d273f": "NW"
       },
       "en": {
-        "koch-kochin-efz-100-spital-nidwalden-stans": "NW"
+        "cook-efz-100-spital-nidwalden-stans-8b63a0cc": "NW",
+        "koch-kochin-efz-100-spital-nidwalden-stans-dd3d273f": "NW"
       },
       "fr": {
-        "koch-kochin-efz-100-spital-nidwalden-stans": "NW"
+        "cuisinier-cuisiniere-cfc-100-spital-nidwalden-stans-ed46a5dc": "NW",
+        "koch-kochin-efz-100-spital-nidwalden-stans-dd3d273f": "NW"
+      },
+      "de": {
+        "koch-kochin-efz-100-spital-nidwalden-stans-dd3d273f": "NW"
       }
     },
     "postalCode": "6370",
@@ -60,7 +75,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.luks.ch/offene-stellen/koch-koechin-efz/11968f64-a727-47db-859e-e736409fb39f",
-    "firstSeenAt": "2026-11-19T09:36:34.270Z"
+    "firstSeenAt": "2026-11-19T09:36:34.270Z",
+    "previousSlugs": [
+      "koch-kochin-efz-100-spital-nidwalden-stans",
+      "cook-efz-100-spital-nidwalden-stans",
+      "cuisinier-cuisiniere-cfc-100-spital-nidwalden-stans"
+    ]
   },
   {
     "id": "spital-nidwalden-dfc9a361b9d3",

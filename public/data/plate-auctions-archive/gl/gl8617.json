@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "gl-1658",
+      "sourceKey": "GL",
+      "sourceRecordId": "1658",
+      "canton": "Glarona",
+      "platePrefix": "GL",
+      "plateNumber": "8617",
+      "normalizedPlate": "GL8617",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 300,
+      "closedAt": "2026-12-01T23:47:06.258Z",
+      "officialAuctionUrl": "https://www.gl.ch/verwaltung/sicherheit-und-justiz/justiz/strassenverkehrsamt/strassenverkehr/kontrollschilder/wunschkontrollschilder.html/450",
+      "officialDetailUrl": "https://eschild.gl.ch/api/v1/plate",
+      "sourceFetchedAt": "2026-12-01T23:47:06.258Z",
+      "lastVerifiedAt": "2026-12-01T23:47:06.258Z",
+      "firstSeenAt": "2026-11-19T20:35:39.301Z",
+      "lastSeenAt": "2026-12-01T23:47:06.258Z",
+      "sourceCategory": "fixed-price-api",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "a116a73d4e52"
+    }
+  ]
+}

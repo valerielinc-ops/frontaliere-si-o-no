@@ -1,11 +1,14 @@
 {
+  "detailCandidates": 0,
+  "detailGone": 0,
+  "detailRejected": 0,
   "key": "sintio-ch",
   "label": "Sintio",
-  "generatedAt": "2026-11-28T09:41:48.757Z",
+  "generatedAt": "2026-12-04T09:44:52.478Z",
   "total": 0,
   "discovered": 0,
   "parsed": 0,
-  "lastFetchOutcome": "ok",
+  "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "sintio-ch",
     "seedUrls": [
@@ -20,32 +23,24 @@
       }
     ],
     "listingTerminalStatus": 200,
-    "listingCompletion": "complete",
+    "listingCompletion": "incomplete",
     "proxiedBy": [],
-    "fetchOutcome": "ok",
+    "fetchOutcome": null,
     "fetchDetail": null
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
+  "abortKind": "no-jobs-parsed",
   "written": 0,
-  "detailCandidates": 0,
-  "detailGone": 0,
-  "detailRejected": 0,
-  "resurrectedJobs": 0,
-  "resurrectedWindowDays": 7,
-  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 1974,
-  "avgDurationMs": 1974,
-  "durationHistory": [
-    1974
-  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64"
+  "earlyExit": true,
+  "exitCode": 0,
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

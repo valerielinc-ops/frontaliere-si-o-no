@@ -1,5 +1,6 @@
 import { createPublicKey, verify as verifySignature } from 'node:crypto';
 import { cancelReaderWithDeadline } from './lib/boundedReaderCleanup.js';
+import { LOOP_CLOCK_CORPUS_REPOSITORY } from './loopClockTable.js';
 
 export const GITHUB_OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 export const GITHUB_OIDC_AUDIENCE = 'frontaliere-jobs-source-relay';
@@ -18,7 +19,7 @@ export const RELAY_WORKDAY_MAX_UPSTREAM_PER_DAY = 3_000;
 export const RELAY_MAX_REQUEST_BODY_BYTES = 4_096;
 
 const ALLOWED_REPOSITORIES = new Set([
-  'nanakokyobashi-rgb/frontaliere-articles',
+  LOOP_CLOCK_CORPUS_REPOSITORY,
   'valerielinc-ops/frontaliere-si-o-no',
 ]);
 const ALLOWED_CONTENT_TYPES = new Set(['text/html', 'application/json']);
@@ -252,7 +253,8 @@ export async function verifyGithubOidcToken(token, { fetchImpl = globalThis.fetc
     throw authError('invalid_jwt_issuer', { iss: safeClaim(claims.iss) });
   }
   if (!allowedAudience(claims.aud)) throw authError('invalid_jwt_audience', { aud: safeClaim(claims.aud) });
-  if (!ALLOWED_REPOSITORIES.has(claims.repository)) {
+  if (!ALLOWED_REPOSITORIES.has(claims.repository)
+    || (claims.repository === LOOP_CLOCK_CORPUS_REPOSITORY && claims.ref !== 'refs/heads/main')) {
     throw authError('invalid_jwt_repository', {
       repository: safeClaim(claims.repository),
       jobWorkflowRef: safeClaim(claims.job_workflow_ref),

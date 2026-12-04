@@ -17,10 +17,13 @@
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_mitarbeiter_in_restaurant_80__785965013f.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_leitung_fakturierung_100__87c105f729.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_praktikant_in_fakturierung_fd237c6182.pdf",
+    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_dipl._fachperson_op_technik__80__db527de639.pdf",
+    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_dipl._pflegefachperson_hf_im_aufwachraum_100__0bd8b6dd2e.pdf",
+    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_praktikant_in_pflege__100___93b16a583f.pdf",
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_sachbearbeiter_in_empfang_50__26b59428aa.pdf"
   ],
   "notes": "Dedicated Berit Klinik crawler parses the Next.js careers page and extracts descriptions from CMS-hosted Stelleninserat PDFs.",
-  "updatedAt": "2026-11-28T09:24:20.700Z",
+  "updatedAt": "2026-12-04T09:21:49.578Z",
   "seedMetaByUrl": {
     "https://cms-berit-klinik.deployco.de/api/media/file/ausbildungsstelle_zur_dipl._pflegefachperson_hf_dbd1e8bae0.pdf": {
       "location": "Speicher",
@@ -79,6 +82,30 @@
       "postingDateSource": "unknown"
     },
     "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_praktikant_in_fakturierung_fd237c6182.pdf": {
+      "location": "Speicher",
+      "canton": "AR",
+      "company": "Berit Klinik",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown"
+    },
+    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_dipl._fachperson_op_technik__80__db527de639.pdf": {
+      "location": "Speicher",
+      "canton": "AR",
+      "company": "Berit Klinik",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown"
+    },
+    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_dipl._pflegefachperson_hf_im_aufwachraum_100__0bd8b6dd2e.pdf": {
+      "location": "Speicher",
+      "canton": "AR",
+      "company": "Berit Klinik",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown"
+    },
+    "https://cms-berit-klinik.deployco.de/api/media/file/stelleninserat_praktikant_in_pflege__100___93b16a583f.pdf": {
       "location": "Speicher",
       "canton": "AR",
       "company": "Berit Klinik",

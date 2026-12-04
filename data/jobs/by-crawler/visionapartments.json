@@ -1,16 +1,16 @@
 {
   "crawlerKey": "visionapartments",
-  "assembledAt": "2026-11-28T09:47:43.837Z",
-  "runId": "46130055565",
+  "assembledAt": "2026-12-04T09:39:47.299Z",
+  "runId": "47305839370",
   "jobs": [
     {
       "id": "visionapartments-0f19e6b85eb7",
-      "slug": "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich",
+      "slug": "risorse-umane-payroll-specialista-schweiz-100-vision-management-services-gmbh-zurich",
       "slugByLocale": {
-        "it": "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich",
+        "it": "risorse-umane-payroll-specialista-schweiz-100-vision-management-services-gmbh-zurich",
         "en": "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich",
         "de": "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
-        "fr": "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
+        "fr": "ressources-humaines-payroll-specialiste-schweiz-100-vision-management-services-gmbh-zurich"
       },
       "company": "Vision Management Services GmbH",
       "companyKey": "visionapartments",
@@ -35,7 +35,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/199d0138-9f34-4bdc-b003-758d4a180feb/",
       "source": "VISIONAPARTMENTS Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:47:38.154Z",
+      "crawledAt": "2026-12-04T09:39:40.055Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -56,11 +56,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "hr-payroll-specialist-schweiz-100-visionapartments-zurich"
+        "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
+        "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "hr-payroll-specialist-schweiz-100-visionapartments-zurich"
+          "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
+          "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
+        ],
+        "de": [
+          "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
+        ],
+        "fr": [
+          "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
         ]
       },
       "firstSeenAt": "2026-11-27T09:56:37.788Z",
@@ -78,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T09:47:38.154Z",
+      "validThrough": "2027-02-25T09:39:40.055Z",
       "validThroughSource": "last-observed-window"
     }
   ]

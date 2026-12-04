@@ -10,6 +10,7 @@ import {
   registerSectionTreeFanout,
 } from '../lib/section-tree-layout-registry.mjs';
 import { requireWorkerSectionTreeLayout } from '../lib/section-tree-layout-stage.mjs';
+import { parseQuarantinePairs, QUARANTINE_ENV } from '../lib/section-origin-quarantine.mjs';
 import { sectionTreeLayoutSections } from '../../infra/cloudflare-worker/section-tree-layout-schema.js';
 
 const LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
@@ -121,9 +122,19 @@ export async function runSectionTreeLayoutPreflight({
   readRegistry = readSectionTreeLayoutRegistry,
   register = registerSectionTreeFanout,
   probeWorker = requireWorkerSectionTreeLayout,
+  quarantinedPairs = new Set(),
   stderr = console.error,
 } = {}) {
   const pushLocales = normalizeLocales(locales);
+  // A quarantined shard is not pushed: do not probe the Worker through its
+  // absent origin, and do not change its layout in the durable R2 registry.
+  const probeSection = async (section, slugMap) => Promise.all(pushLocales.map(async (locale) => {
+    if (quarantinedPairs.has(`${section}-${locale}`)) {
+      stderr(`::warning::[origin-quarantine] SKIPPED layout probe for ${section}-${locale}`);
+      return;
+    }
+    await probeWorker(section, sectionSubPath(slugMap, section, locale));
+  }));
   if (typeof sourceRunId !== 'string' || !/^\d+$/u.test(sourceRunId)) throw new Error('sourceRunId must be a decimal run id');
   if (typeof sourceSha !== 'string' || !/^[a-f0-9]{40}$/iu.test(sourceSha)) throw new Error('sourceSha must be a 40-character Git SHA');
   if (!Number.isSafeInteger(treeLimitBytes) || treeLimitBytes <= 0) throw new Error('treeLimitBytes must be a positive safe integer');
@@ -134,9 +145,7 @@ export async function runSectionTreeLayoutPreflight({
 
   if (metricsByLocale === null) {
     stderr('[section-tree-layout] legacy source without metrics: sticky registry only');
-    await Promise.all(registeredSections.flatMap((section) => pushLocales.map(async (locale) => {
-      await probeWorker(section, sectionSubPath(sectionSlugs, section, locale));
-    })));
+    await Promise.all(registeredSections.map((section) => probeSection(section, sectionSlugs)));
     return { ready: true, legacy: true, decisions: {}, sections: registeredSections, locales: pushLocales };
   }
 
@@ -166,7 +175,11 @@ export async function runSectionTreeLayoutPreflight({
       stderr(`[tree-fanout] section=${section} locale=${locale} pct=${displayPct(pct)} decision=${decision}`);
     }
 
-    if (decision === 'fan') pendingProbes.push({ section, locale: maximum.locale, pct: maximum.pct });
+    if (decision === 'fan' && pushLocales.some((locale) => quarantinedPairs.has(`${section}-${locale}`))) {
+      stderr(`::warning::[origin-quarantine] SKIPPED fan-out registration for ${section}: the R2 layout registry stays unchanged`);
+    } else if (decision === 'fan') {
+      pendingProbes.push({ section, locale: maximum.locale, pct: maximum.pct });
+    }
   }
 
   // Finish every monotonic registry write before the first probe. The Worker
@@ -188,9 +201,7 @@ export async function runSectionTreeLayoutPreflight({
   // leaving sticky sections to fail later in parallel shard jobs while the
   // Worker rollout was still propagating.
   const sectionsToProbe = registeredSections.filter((section) => sectionNames.includes(section));
-  await Promise.all(sectionsToProbe.flatMap((section) => pushLocales.map(async (locale) => {
-    await probeWorker(section, sectionSubPath(sectionSlugs, section, locale));
-  })));
+  await Promise.all(sectionsToProbe.map((section) => probeSection(section, sectionSlugs)));
   return { ready: true, decisions, sections: registeredSections, locales: pushLocales };
 }
 
@@ -226,6 +237,7 @@ async function main(args = process.argv.slice(2)) {
   });
   const result = await runSectionTreeLayoutPreflight({
     metricsByLocale, locales, sourceRunId, sourceRunAttempt, sourceSha, threshold, treeLimitBytes,
+    quarantinedPairs: parseQuarantinePairs(process.env[QUARANTINE_ENV]),
   });
   const output = flag(args, '--github-output', process.env.GITHUB_OUTPUT);
   if (output) await writeFile(output, 'ready=true\n', { flag: 'a' });
