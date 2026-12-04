@@ -5766,6 +5766,29 @@ export function bridgeOfflineSection(request, url, response) {
   );
 }
 
+// sitemap-new-jobs.xml must never carry a row past its 72-hour window, whichever
+// layer produced the answer: the R2 copy (already pruned in servePushedEdgeFile),
+// the origin passthrough when R2 is down or has no object, or a last-good copy
+// served on an origin error. So the window is applied once more at the outer
+// layer, to every 200 GET answer for this path. Only a 200 is touched: a 404 or
+// a 5xx is returned as is, because an empty urlset served by mistake to Google is
+// worse than a temporary error. A HEAD has no body to prune. A body that cannot
+// be read throws into the router's 503 handler, not into an empty sitemap.
+export async function pruneNewJobsSitemapResponse(request, response, nowMs = Date.now()) {
+  if (request.method !== 'GET') return response;
+  if (!response || response.status !== 200) return response;
+  if (new URL(request.url).pathname !== NEW_JOBS_SITEMAP_PATH) return response;
+  const xml = await response.text();
+  const headers = new Headers(response.headers);
+  // The body is decoded and re-sized: validators and encoding no longer describe it.
+  headers.delete('Content-Length');
+  headers.delete('Content-Encoding');
+  headers.delete('ETag');
+  headers.delete('Last-Modified');
+  headers.set('Content-Type', 'application/xml; charset=utf-8');
+  return new Response(pruneNewJobsSitemapForServing(xml, nowMs), { status: 200, headers });
+}
+
 export default {
   async fetch(inbound, env, ctx) {
     const request = withoutConditionalHeaders(inbound);
@@ -5779,7 +5802,10 @@ export default {
       const served = await serveUnknownSearchCluster(request, response, (boardRequest) =>
         router.fetch(boardRequest, env, ctx),
       );
-      return stripStaleAssetIntegrity(request, bridgeOfflineSection(request, url, served));
+      return await pruneNewJobsSitemapResponse(
+        request,
+        stripStaleAssetIntegrity(request, bridgeOfflineSection(request, url, served)),
+      );
     } catch (error) {
       if (request.method === 'GET' && url.pathname === PUBLIC_CONFIG_PATH) {
         logEdgeFailure('public-config', url, { stage: 'router', errorMessage: sanitizeErrorMessage(error) });
