@@ -82,5 +82,10 @@ describe('corpus loop-clock workflow transport', () => {
     expect(workflow).toContain('sync-loop-clock-to-corpus.sh');
     expect(workflow).toContain("'functions/src/loopClockTable.js'");
     expect(workflow).toContain("'scripts/ci/patch-corpus-loop-clock-workflow.mjs'");
+    expect(workflow).not.toContain("'.github/workflows/issue-triage.yml'");
+    const transport = readFileSync(resolve(ROOT, 'scripts/ci/sync-loop-clock-to-corpus.sh'), 'utf8');
+    expect(transport).toContain('target_path=.github/workflows/issue-triage-sweep.yml');
+    expect(transport).not.toContain('.github/workflows/issue-triage.yml');
+    expect(transport).toContain('target_branch=loop-clock-triage-sweep-contract-sync');
   });
 });

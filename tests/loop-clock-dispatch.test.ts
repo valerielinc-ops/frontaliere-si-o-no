@@ -129,6 +129,13 @@ describe('loop clock table and cadence', () => {
     expect(unread).toEqual([]);
   });
 
+  it('keeps both corpus triage schedules on the dedicated sweep workflow', () => {
+    expect(LOOP_CLOCK_ENTRIES.filter(({ id }) => id.startsWith('corpus-triage-'))).toEqual([
+      { id: 'corpus-triage-pending', repo: 'corpus', workflow: 'issue-triage-sweep.yml', everyMinutes: 10, condition: 'untriaged-issues' },
+      { id: 'corpus-triage-sweep', repo: 'corpus', workflow: 'issue-triage-sweep.yml', everyMinutes: 240 },
+    ]);
+  });
+
   it('aligns every entry to a tick and visits the whole table over its longest period', () => {
     const observed = new Set<string>();
     const longestCadence = Math.max(...LOOP_CLOCK_ENTRIES.map((entry) => entry.everyMinutes));
