@@ -1,7 +1,7 @@
 {
   "crawlerKey": "somedia",
-  "assembledAt": "2026-12-04T09:43:10.990Z",
-  "runId": "47304847288",
+  "assembledAt": "2026-12-04T21:29:22.349Z",
+  "runId": "47426829108",
   "jobs": [
     {
       "id": "somedia-84086ed690e0",
@@ -34,7 +34,7 @@
       "url": "https://jobs.somedia.ch/Head-of-Business-IT-80-100-de-j440.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:24.372Z",
+      "crawledAt": "2026-12-04T21:29:12.472Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -82,8 +82,9 @@
         "identifier": "",
         "hiringOrganization": "Somedia Services AG"
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-03T21:21:38.045Z",
+      "previousSlugs": [
+        "head-of-business-it-80-100-somedia-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "head-of-business-it-80-100-somedia-ch"
@@ -92,9 +93,8 @@
           "head-of-business-it-80-100-somedia-ch"
         ]
       },
-      "previousSlugs": [
-        "head-of-business-it-80-100-somedia-ch"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-03T21:21:38.045Z",
       "salaryMin": 92000,
       "salaryMax": 140000,
       "salarySource": "estimated",
@@ -143,7 +143,7 @@
       "url": "https://jobs.somedia.ch/Projektleiterin-Marketing-Zeitungen-Kundenbindung-50-de-j434.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:23.589Z",
+      "crawledAt": "2026-12-04T21:29:11.661Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -244,7 +244,7 @@
       "url": "https://jobs.somedia.ch/Sales-Managerin-Aussendienst-80-100-de-j416.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:22.604Z",
+      "crawledAt": "2026-12-04T21:29:10.594Z",
       "addressLocality": "Glarus",
       "addressCountry": "CH",
       "country": "CH",
@@ -338,7 +338,7 @@
       "url": "https://jobs.somedia.ch/Senior-Product-Managerin-Abo-Retention-80100-de-j430.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:21.628Z",
+      "crawledAt": "2026-12-04T21:29:09.538Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -385,25 +385,25 @@
         "identifier": "",
         "hiringOrganization": "Somedia Press AG"
       },
-      "previousSlugsByLocale": {
-        "de": [
-          "senior-subscription-digital-marketing-manager-in-80-100-somedia-ch",
-          "senior-marketing-automation-manager-in-80-100-somedia-ch"
-        ],
-        "it": [
-          "senior-subscription-digital-marketing-manager-in-80-100-somedia-ch",
-          "senior-marketing-automation-manager-in-80-100-somedia-ch",
-          "senior-product-manager-in-abo-retention-80-100-somedia-ch"
-        ],
-        "fr": [
-          "senior-subscription-digital-marketing-manager-in-80-100-somedia-ch"
-        ]
-      },
       "previousSlugs": [
         "senior-subscription-digital-marketing-manager-in-80-100-somedia-ch",
         "senior-marketing-automation-manager-in-80-100-somedia-ch",
         "senior-product-manager-in-abo-retention-80-100-somedia-ch"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-subscription-digital-marketing-manager-in-80-100-somedia-ch",
+          "senior-marketing-automation-manager-in-80-100-somedia-ch",
+          "senior-product-manager-in-abo-retention-80-100-somedia-ch"
+        ],
+        "de": [
+          "senior-subscription-digital-marketing-manager-in-80-100-somedia-ch",
+          "senior-marketing-automation-manager-in-80-100-somedia-ch"
+        ],
+        "fr": [
+          "senior-subscription-digital-marketing-manager-in-80-100-somedia-ch"
+        ]
+      },
       "needsRetranslation": true,
       "firstSeenAt": "2026-10-22T09:32:43.209Z",
       "salaryMin": 79000,

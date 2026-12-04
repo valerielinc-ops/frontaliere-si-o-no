@@ -1,7 +1,7 @@
 {
   "key": "abbott",
   "label": "Abbott",
-  "generatedAt": "2026-12-04T09:39:49.868Z",
+  "generatedAt": "2026-12-04T21:27:45.697Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519",
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3",
   "workdayRateLimit": {
     "tenant": "https://abbott.wd5.myworkdayjobs.com/wday/cxs/abbott/abbottcareers",
     "firstRateLimitedAt": "2026-11-27T21:34:14.060Z",
-    "lastRateLimitedAt": "2026-12-03T21:20:49.057Z",
-    "consecutiveRuns": 5,
-    "nextAttemptAfter": "2026-12-04T21:20:49.057Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-04T21:27:45.713Z",
+    "consecutiveRuns": 6,
+    "nextAttemptAfter": "2026-12-05T21:27:45.713Z",
+    "outcome": "rate-limited"
   }
 }
