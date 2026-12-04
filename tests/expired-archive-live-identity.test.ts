@@ -109,6 +109,18 @@ describe('archiveRemovedJobsToSlice: a posting that is still active does not exp
     expect(active.previousSlugsByLocale).toBeUndefined();
   });
 
+  it('archives every removed job when there are no active jobs (verified zero)', () => {
+    const first = job();
+    const second = job({ id: 'acme-2002', slug: 'magazziniere-acme-testwerke-lugano', slugByLocale: { it: 'magazziniere-acme-testwerke-lugano' }, url: 'https://careers.acme-testwerke.example/jobs/2002' });
+    const retainedLive: Job[] = [];
+
+    const added = archiveRemovedJobsToSlice([first, second], KEY, { dir, activeJobs: [], retainedLive });
+
+    expect(added).toBe(2);
+    expect(retainedLive).toEqual([]);
+    expect(readArchive(dir).map((entry) => entry.slug).sort()).toEqual([first.slug, second.slug].sort());
+  });
+
   it('archives a posting that really left the source', () => {
     const removed = job();
     const other = job({
