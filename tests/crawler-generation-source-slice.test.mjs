@@ -32,6 +32,9 @@ test('missing rows, changed source facts and absent files fail verification', ()
   assert.equal(matches({ ...original, jobs: [] }), false);
   assert.equal(matches({ ...original, jobs: [{ ...original.jobs[0], id: 'other' }] }), false);
   assert.equal(matches({ ...original, jobs: [{
+    ...original.jobs[0], titleByLocale: { de: 'Geändert' },
+  }] }), false);
+  assert.equal(matches({ ...original, jobs: [{
     ...original.jobs[0], descriptionByLocale: { de: 'Geändert' },
   }] }), false);
   assert.equal(crawlerSourceBlobMatches(() => assert.fail(), null, { state: 'present', blobOid: 'before' }), false);
