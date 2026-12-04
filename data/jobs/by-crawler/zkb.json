@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zkb",
-  "assembledAt": "2026-12-03T21:18:43.111Z",
-  "runId": "47202594873",
+  "assembledAt": "2026-12-04T09:20:20.074Z",
+  "runId": "47303008261",
   "jobs": [
     {
       "id": "zkb-6d1065ba32f2",
@@ -35,7 +35,7 @@
       "url": "https://jobs.zkb.ch/job/DevOps-Engineer-Workplace-Client-Engineering-%28mwd%29/48-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:15.804Z",
+      "crawledAt": "2026-12-04T09:19:41.618Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -93,9 +93,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-02T21:18:15.804Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-03T09:19:41.618Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-8107adbe0ee6",
@@ -129,7 +128,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/51-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:15.383Z",
+      "crawledAt": "2026-12-04T09:19:41.221Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -185,7 +184,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:18:15.383Z",
+      "validThrough": "2027-01-03T09:19:41.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +219,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenberaterin-Direktbank/49-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:14.954Z",
+      "crawledAt": "2026-12-04T09:19:40.807Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -277,7 +276,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-11T21:18:14.954Z",
+      "validThrough": "2027-01-11T09:19:40.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -312,7 +311,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden/63-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:14.526Z",
+      "crawledAt": "2026-12-04T09:19:40.401Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -368,7 +367,7 @@
       },
       "streetAddress": "Meilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:14.526Z",
+      "validThrough": "2027-01-07T09:19:40.401Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -403,7 +402,7 @@
       "url": "https://jobs.zkb.ch/job/Fullstack-DevOps-Engineer-Java-Cyber-Security-%28mwd%29/56-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:14.093Z",
+      "crawledAt": "2026-12-04T09:19:39.967Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -463,7 +462,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-08T21:18:14.093Z",
+      "validThrough": "2027-01-08T09:19:39.967Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -498,7 +497,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/65-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:13.662Z",
+      "crawledAt": "2026-12-04T09:19:39.567Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -554,7 +553,7 @@
       },
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:18:13.662Z",
+      "validThrough": "2027-01-03T09:19:39.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -589,7 +588,7 @@
       "url": "https://jobs.zkb.ch/job/Platform-Engineer-PostgreSQL-%28mwd%29/66-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:13.235Z",
+      "crawledAt": "2026-12-04T09:19:39.159Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -644,7 +643,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-10T21:18:13.235Z",
+      "validThrough": "2027-01-10T09:19:39.159Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -679,7 +678,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden/70-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:12.805Z",
+      "crawledAt": "2026-12-04T09:19:38.750Z",
       "addressLocality": "Rüti",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -737,7 +736,7 @@
       },
       "streetAddress": "Rüti",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:18:12.805Z",
+      "validThrough": "2027-01-03T09:19:38.750Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -772,7 +771,7 @@
       "url": "https://jobs.zkb.ch/job/Platform-Engineer-Observability-%28mwd%29/67-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:12.366Z",
+      "crawledAt": "2026-12-04T09:19:38.293Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -819,7 +818,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:12.366Z",
+      "validThrough": "2027-02-27T09:19:38.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -854,7 +853,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenberaterin-Direktbank/74-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:11.943Z",
+      "crawledAt": "2026-12-04T09:19:37.886Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -898,7 +897,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-11T21:18:11.943Z",
+      "validThrough": "2027-01-11T09:19:37.886Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -933,7 +932,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden/75-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:11.485Z",
+      "crawledAt": "2026-12-04T09:19:37.463Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -977,7 +976,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-27T21:18:11.485Z",
+      "validThrough": "2027-02-27T09:19:37.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1012,7 +1011,7 @@
       "url": "https://jobs.zkb.ch/job/Product-Manager-Workplace-Client-Engineering-%28mwd%29/77-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:11.049Z",
+      "crawledAt": "2026-12-04T09:19:37.032Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1064,9 +1063,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-21T21:18:11.049Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-22T09:19:37.032Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-4e11ab47ee03",
@@ -1100,7 +1098,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-DevOps-Engineer-Application-Integration-%28wmd%29/78-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:10.627Z",
+      "crawledAt": "2026-12-04T09:19:36.601Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1155,9 +1153,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-06T21:18:10.627Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-06T09:19:36.601Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-a6039aaf8137",
@@ -1190,7 +1187,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-MQ-Engineer-im-Bereich-Application-Integration-%28mwd%29/81-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:10.204Z",
+      "crawledAt": "2026-12-04T09:19:36.184Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1250,7 +1247,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-02T21:18:10.204Z",
+      "validThrough": "2027-01-03T09:19:36.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1285,7 +1282,7 @@
       "url": "https://jobs.zkb.ch/job/Solution-Architect-Workplace-Client-Engineering-%28mwd%29/83-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:09.740Z",
+      "crawledAt": "2026-12-04T09:19:35.773Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1339,9 +1336,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-04T21:18:09.740Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-02-04T09:19:35.773Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-ddf88de57042",
@@ -1375,7 +1371,7 @@
       "url": "https://jobs.zkb.ch/job/Steuerberaterin-mit-Mandatsverantwortung/86-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:09.308Z",
+      "crawledAt": "2026-12-04T09:19:35.356Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1431,7 +1427,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-02T21:18:09.308Z",
+      "validThrough": "2027-01-03T09:19:35.356Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1465,7 +1461,7 @@
       "url": "https://jobs.zkb.ch/job/Teamleiter%28in%29-Steuern/87-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:08.887Z",
+      "crawledAt": "2026-12-04T09:19:34.946Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1515,7 +1511,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-04T21:18:08.887Z",
+      "validThrough": "2027-01-04T09:19:34.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1550,7 +1546,7 @@
       "url": "https://jobs.zkb.ch/job/Privileged-Access-Management-%28PAM%29-Engineer-%28DevOps%29-%28wmd%29/85-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:08.457Z",
+      "crawledAt": "2026-12-04T09:19:34.528Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1597,9 +1593,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:08.457Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-02-27T09:19:34.528Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-389840d738db",
@@ -1633,7 +1628,7 @@
       "url": "https://jobs.zkb.ch/job/Software-Engineer-im-Asset-Management-%28wmd%29/89-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:08.028Z",
+      "crawledAt": "2026-12-04T09:19:34.102Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1683,9 +1678,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:08.028Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-02-27T09:19:34.102Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-c5aceadb028d",
@@ -1719,7 +1713,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Developer-im-SAP-S4HANA-Finance-%28mwd%29/95-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:07.584Z",
+      "crawledAt": "2026-12-04T09:19:33.695Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1763,9 +1757,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-02T21:18:07.584Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-03T09:19:33.695Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-437635e67534",
@@ -1799,7 +1792,7 @@
       "url": "https://jobs.zkb.ch/job/Spezialistin-Architektur-Governance-%26-Enablement/59-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:07.155Z",
+      "crawledAt": "2026-12-04T09:19:33.283Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1849,7 +1842,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:07.155Z",
+      "validThrough": "2027-02-27T09:19:33.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1883,7 +1876,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Business-Engineer-Billing-%26-Payments-%28mwd%29/57-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:06.725Z",
+      "crawledAt": "2026-12-04T09:19:32.874Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1943,7 +1936,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-02T21:18:06.725Z",
+      "validThrough": "2027-01-03T09:19:32.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1978,7 +1971,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Product-Manager-Business-Engineer-ServiceNow-%28mwd%29/58-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:06.302Z",
+      "crawledAt": "2026-12-04T09:19:32.471Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2029,9 +2022,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-30T21:18:06.302Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-30T09:19:32.471Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-1fccc4a7a56d",
@@ -2065,7 +2057,7 @@
       "url": "https://jobs.zkb.ch/job/System-Architektin-f%C3%BCr-die-Banksteuerung-%28wmd%29/93-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:05.868Z",
+      "crawledAt": "2026-12-04T09:19:32.039Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2115,7 +2107,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:05.868Z",
+      "validThrough": "2027-02-27T09:19:32.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2149,7 +2141,7 @@
       "url": "https://jobs.zkb.ch/job/Teamleiterin-Audit-Risk/97-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:05.413Z",
+      "crawledAt": "2026-12-04T09:19:31.621Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2199,7 +2191,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:05.413Z",
+      "validThrough": "2027-02-27T09:19:31.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2233,7 +2225,7 @@
       "url": "https://jobs.zkb.ch/job/Business-Engineer-Core-Banking-Fokus-Kontof%C3%BChrung-Einlagengesch%C3%A4ft-%28mwd%29/50-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:04.990Z",
+      "crawledAt": "2026-12-04T09:19:31.218Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2283,7 +2275,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:04.990Z",
+      "validThrough": "2027-02-27T09:19:31.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2318,7 +2310,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden/76-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:04.562Z",
+      "crawledAt": "2026-12-04T09:19:30.813Z",
       "addressLocality": "Witikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2374,7 +2366,7 @@
       },
       "streetAddress": "Witikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-02T21:18:04.562Z",
+      "validThrough": "2027-01-03T09:19:30.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2409,7 +2401,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden/71-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:04.128Z",
+      "crawledAt": "2026-12-04T09:19:30.393Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2453,7 +2445,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-02T21:18:04.128Z",
+      "validThrough": "2027-01-03T09:19:30.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2488,7 +2480,7 @@
       "url": "https://jobs.zkb.ch/job/Teamleiterin-Privatkunden/60-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:03.685Z",
+      "crawledAt": "2026-12-04T09:19:29.955Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2549,7 +2541,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:18:03.685Z",
+      "validThrough": "2027-01-19T09:19:29.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2584,7 +2576,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/107-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:03.245Z",
+      "crawledAt": "2026-12-04T09:19:29.501Z",
       "addressLocality": "Andelfingen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2628,7 +2620,7 @@
       },
       "streetAddress": "Andelfingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-27T21:18:03.245Z",
+      "validThrough": "2027-02-27T09:19:29.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2662,7 +2654,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Business-Engineer-Digitalisierung-Anlagegesch%C3%A4ft-%28mwd%29/96-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:02.801Z",
+      "crawledAt": "2026-12-04T09:19:29.042Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2706,7 +2698,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-02T21:18:02.801Z",
+      "validThrough": "2027-01-03T09:19:29.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2740,7 +2732,7 @@
       "url": "https://jobs.zkb.ch/job/Software-Engineer-Cash-%26-Collateral-Mgmt_-%28mwd%29/103-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:02.358Z",
+      "crawledAt": "2026-12-04T09:19:28.628Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2787,7 +2779,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:02.358Z",
+      "validThrough": "2027-02-27T09:19:28.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2822,7 +2814,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-BauImmobilien-Fokus-Neukundenakquise-Ostschweiz/121-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:01.929Z",
+      "crawledAt": "2026-12-04T09:19:28.221Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2872,7 +2864,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:01.929Z",
+      "validThrough": "2027-02-27T09:19:28.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2907,7 +2899,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-Markt-Schweiz-Fokus-Neukundenakquise-Ostschweiz/119-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:01.504Z",
+      "crawledAt": "2026-12-04T09:19:27.810Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2957,7 +2949,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:01.504Z",
+      "validThrough": "2027-02-27T09:19:27.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2992,7 +2984,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-BauImmobilien-Fokus-Neukundenakquise-Bern/118-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:01.080Z",
+      "crawledAt": "2026-12-04T09:19:27.394Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3042,7 +3034,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:01.080Z",
+      "validThrough": "2027-02-27T09:19:27.394Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3077,7 +3069,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-Markt-Schweiz-Fokus-Neukundenakquise-Bern/117-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:00.657Z",
+      "crawledAt": "2026-12-04T09:19:26.982Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3127,7 +3119,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:00.657Z",
+      "validThrough": "2027-02-27T09:19:26.982Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3162,7 +3154,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-Markt-Schweiz-Fokus-Neukundenakquise-Basel/116-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:18:00.238Z",
+      "crawledAt": "2026-12-04T09:19:26.568Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3212,7 +3204,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:18:00.238Z",
+      "validThrough": "2027-02-27T09:19:26.568Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3247,7 +3239,7 @@
       "url": "https://jobs.zkb.ch/job/Vertriebsmanagerin-Privatkunden/53-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:59.769Z",
+      "crawledAt": "2026-12-04T09:19:26.158Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3291,7 +3283,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:17:59.769Z",
+      "validThrough": "2027-02-27T09:19:26.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3326,7 +3318,7 @@
       "url": "https://jobs.zkb.ch/job/%28Senior%29-Marketing-Automation-Managerin-BSI/111-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:59.347Z",
+      "crawledAt": "2026-12-04T09:19:25.745Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3373,9 +3365,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:17:59.347Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-02-27T09:19:25.745Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-ce078235e38a",
@@ -3409,7 +3400,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Direktbank/64-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:58.875Z",
+      "crawledAt": "2026-12-04T09:19:25.337Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3453,7 +3444,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-06T21:17:58.875Z",
+      "validThrough": "2027-01-06T09:19:25.337Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3487,7 +3478,7 @@
       "url": "https://jobs.zkb.ch/job/Junior-Exchange-Operations-Specialist-%28mwd%29/109-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:58.441Z",
+      "crawledAt": "2026-12-04T09:19:24.921Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3537,7 +3528,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-02T21:17:58.441Z",
+      "validThrough": "2027-03-03T09:19:24.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3571,7 +3562,7 @@
       "url": "https://jobs.zkb.ch/job/Mitarbeiterin-Stab/136-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:57.996Z",
+      "crawledAt": "2026-12-04T09:19:24.491Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3615,7 +3606,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:17:57.996Z",
+      "validThrough": "2027-03-03T09:19:24.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3650,7 +3641,7 @@
       "url": "https://jobs.zkb.ch/job/Analystin-Data-Leakage-Prevention/141-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:57.571Z",
+      "crawledAt": "2026-12-04T09:19:24.041Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3697,9 +3688,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-02T21:17:57.571Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-03T09:19:24.041Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-02188fe672f7",
@@ -3733,7 +3723,7 @@
       "url": "https://jobs.zkb.ch/job/Leiterin-Unternehmens-kommunikation/135-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:57.143Z",
+      "crawledAt": "2026-12-04T09:19:23.626Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3783,7 +3773,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-02T21:17:57.143Z",
+      "validThrough": "2027-03-03T09:19:23.626Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3818,7 +3808,7 @@
       "url": "https://jobs.zkb.ch/job/Spezialistin-Information-%26-Cyber-Risk-%28wmd%29/47-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:56.707Z",
+      "crawledAt": "2026-12-04T09:19:23.162Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3865,7 +3855,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-03T21:17:56.707Z",
+      "validThrough": "2027-03-04T09:19:23.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3900,7 +3890,7 @@
       "url": "https://jobs.zkb.ch/job/Produktmanager-Finanzierungsgesch%C3%A4ft-%28mwd%29/130-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:56.257Z",
+      "crawledAt": "2026-12-04T09:19:22.739Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3944,16 +3934,16 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-02T21:17:56.257Z",
+      "validThrough": "2027-03-03T09:19:22.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-a54e0ff2f1bd",
       "slug": "consulente-front-office-leasing-exp-zurcher-kantonalbank-zurich",
       "slugByLocale": {
-        "de": "berater-in-frontoffice-leasing-exp-zkb-zurich",
         "it": "consulente-front-office-leasing-exp-zurcher-kantonalbank-zurich",
         "en": "front-office-leasing-advisor-exp-zurcher-kantonalbank-zurich",
+        "de": "berater-in-frontoffice-leasing-exp-zkb-zurich",
         "fr": "conseiller-ere-front-office-leasing-exp-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
@@ -3961,24 +3951,25 @@
       "companyDomain": "zkb.ch",
       "title": "Berater:in Frontoffice Leasing Exp.",
       "titleByLocale": {
-        "de": "Berater:in Frontoffice Leasing Exp.",
         "it": "Consulente front office leasing Exp.",
         "en": "Front Office Leasing Advisor Exp.",
+        "de": "Berater:in Frontoffice Leasing Exp.",
         "fr": "Conseiller·ère Front Office Leasing Exp."
       },
       "description": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nBist Du fasziniert von kommerziellen Fragestellungen und begeisterst Dich für die Unterstützung unserer Vertriebsmitarbeitenden im Leasing? Bist Du dynamisch, dienstleistungsorientiert und gerne im direkten Kontakt mit dem Endkunden? Dann bist Du bei uns goldrichtig!\n\nAls Beraterin oder Berater im Frontoffice Leasing erfasst und bewilligst Du selbständig Kreditanträge im Ratingmodell Leasing, Du beurteilst und erfasst die Jahresrechnungen unserer Kunden und Du bist mitverantwortlich für die Erstellung rein kommerzieller Kreditvorlagen sowie den Know-How Aufbau deiner Teamkolleg:innen. Du sicherst eine hohe Qualität in der Geschäftsaufbereitung sowie der -abwicklung und eine kundengerechte, zentrale Betreuung der Geschäftskunden.\n\nDeine Aufgaben\n\n- Als Sparringspartner:in der Firmenkundenbetreuenden stellst du die Kunden-, fach- und termingerechte Geschäftsabwicklung bei komplexen Geschäftsvorfällen im Finanzierungsbereich sicher\n\n- Vorbereiten der Kundengespräche sowie Unterstützen der Firmenkundenbetreuenden an Kundenbesprechungen\n\n- Erstellung von rein kommerziellen Finanzierungsvorlagen\n\n- Know-How Aufbau deiner Teamkolleg:innen in kommerziellen Belangen\n\n- Finanzierungsanträge im Bereich Investitionsgüterleasing im Rahmen deiner Kreditkompetenzen selbständig und risikobewusst entscheiden\n\n- Das ganze Firmenkundegeschäft der Bank in Fach- und Produktfragen im Bereich Investitionsgüterleasing beraten\n\n- Lieferanten bei der Anwendung des Vertriebssystems unterstützen\n\n- Geschäftskunden im telefonischen Kontakt aktiv betreuen und entwickeln, Leasingofferten erstellen und Geschäftsabschluss forcieren\n\n- Lösungsvorschläge entwickeln, die auf das Kundenbedürfnis abgestimmt sind\n\nDein Profil\n\n- Abgeschlossene kaufmännische Grundausbildung, vorzugsweise in der Bankbranche\n\n- Abgeschlossene weiterführende höhere Ausbildung (Fachausweis, HF, Bachelor oder vergleichbarer Abschluss)\n\n- Mehrjährige Erfahrung im Finanzierungsgeschäft und im Firmenkundenbereich (KMU), idealerweise mit Vertriebserfahrung\n\n- Punktest mit vernetztem Denken und erkennst gesamtwirtschaftliche und unternehmensspezifische Zusammenhänge\n\n- Lernwillige, motivierte und agile Persönlichkeit mit schneller Auffassungsgabe\n\n- Kommunizierst gerne mit Kundschaft und internen Partnern auf Augenhöhe und schätzt den Austausch sowie die Zusammenarbeit im Team\n\n- Repräsentierst gemeinsam mit den Kundenbetreuenden die Zürcher Kantonalbank intern und extern im Bereich Investitionsgüterleasing",
       "descriptionByLocale": {
-        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nBist Du fasziniert von kommerziellen Fragestellungen und begeisterst Dich für die Unterstützung unserer Vertriebsmitarbeitenden im Leasing? Bist Du dynamisch, dienstleistungsorientiert und gerne im direkten Kontakt mit dem Endkunden? Dann bist Du bei uns goldrichtig!\n\nAls Beraterin oder Berater im Frontoffice Leasing erfasst und bewilligst Du selbständig Kreditanträge im Ratingmodell Leasing, Du beurteilst und erfasst die Jahresrechnungen unserer Kunden und Du bist mitverantwortlich für die Erstellung rein kommerzieller Kreditvorlagen sowie den Know-How Aufbau deiner Teamkolleg:innen. Du sicherst eine hohe Qualität in der Geschäftsaufbereitung sowie der -abwicklung und eine kundengerechte, zentrale Betreuung der Geschäftskunden.\n\nDeine Aufgaben\n\n- Als Sparringspartner:in der Firmenkundenbetreuenden stellst du die Kunden-, fach- und termingerechte Geschäftsabwicklung bei komplexen Geschäftsvorfällen im Finanzierungsbereich sicher\n\n- Vorbereiten der Kundengespräche sowie Unterstützen der Firmenkundenbetreuenden an Kundenbesprechungen\n\n- Erstellung von rein kommerziellen Finanzierungsvorlagen\n\n- Know-How Aufbau deiner Teamkolleg:innen in kommerziellen Belangen\n\n- Finanzierungsanträge im Bereich Investitionsgüterleasing im Rahmen deiner Kreditkompetenzen selbständig und risikobewusst entscheiden\n\n- Das ganze Firmenkundegeschäft der Bank in Fach- und Produktfragen im Bereich Investitionsgüterleasing beraten\n\n- Lieferanten bei der Anwendung des Vertriebssystems unterstützen\n\n- Geschäftskunden im telefonischen Kontakt aktiv betreuen und entwickeln, Leasingofferten erstellen und Geschäftsabschluss forcieren\n\n- Lösungsvorschläge entwickeln, die auf das Kundenbedürfnis abgestimmt sind\n\nDein Profil\n\n- Abgeschlossene kaufmännische Grundausbildung, vorzugsweise in der Bankbranche\n\n- Abgeschlossene weiterführende höhere Ausbildung (Fachausweis, HF, Bachelor oder vergleichbarer Abschluss)\n\n- Mehrjährige Erfahrung im Finanzierungsgeschäft und im Firmenkundenbereich (KMU), idealerweise mit Vertriebserfahrung\n\n- Punktest mit vernetztem Denken und erkennst gesamtwirtschaftliche und unternehmensspezifische Zusammenhänge\n\n- Lernwillige, motivierte und agile Persönlichkeit mit schneller Auffassungsgabe\n\n- Kommunizierst gerne mit Kundschaft und internen Partnern auf Augenhöhe und schätzt den Austausch sowie die Zusammenarbeit im Team\n\n- Repräsentierst gemeinsam mit den Kundenbetreuenden die Zürcher Kantonalbank intern und extern im Bereich Investitionsgüterleasing",
         "it": "La Banca vicina\n\nLa Zürcher Kantonalbank è la seconda più grande banca universale e la più grande banca cantonale in Svizzera. Con forti radici regionali nell'area economica di Zurigo, siamo stati per stabilità, fiducia e azione sostenibile per oltre 150 anni. Ci assumiamo la responsabilità per i nostri clienti, dipendenti e società e quindi creiamo un valore aggiunto reale per la regione.\n\nSei affascinato da questioni commerciali e entusiasta di sostenere il nostro staff commerciale in leasing? Sei dinamico, orientato al servizio e felice di essere in contatto diretto con il cliente finale? Allora sei d'oro con noi!\n\nRegistrato e approvato come consulente nel leasing dell'ufficio anteriore Si applicano indipendentemente per i prestiti nel modello di rating di leasing, si valuta e registra i conti annuali dei nostri clienti e si è congiuntamente responsabili per la preparazione di modelli di prestito puramente commerciali, nonché il know-how del vostro compagno di squadra. Garantisci un'alta qualità nella preparazione aziendale, nonché la lavorazione e il supporto centrale per i clienti aziendali.\n\nI tuoi compiti\n\n- In qualità di partner risparmiatore: nel fornitore del servizio clienti aziendale, si garantisce il cliente, l'elaborazione professionale e tempestiva del business per complesse transazioni commerciali nell'area di finanziamento\n\n- Preparazione delle riunioni dei clienti e supporto dei rappresentanti dei clienti aziendali alle riunioni dei clienti\n\n- Preparazione di modelli di finanziamento puramente commerciali\n\n- Costruisci il tuo compagno di squadra: in questioni commerciali\n\n- Decidere sul finanziamento delle applicazioni nel settore dei beni di investimento leasing come parte delle vostre competenze di credito in modo indipendente e sicuro\n\n- Consultare l'intera attività bancaria aziendale della banca su questioni tecniche e di prodotto nel settore del leasing di beni di capitale\n\n- Fornitori di supporto nell'applicazione del sistema di distribuzione\n\n- Supporto attivo e sviluppo di clienti aziendali in contatto telefonico, creare leasing offerte e accelerare le transazioni commerciali\n\n- Sviluppare soluzioni su misura per le esigenze del cliente\n\nIl tuo profilo\n\n- Formazione commerciale completata, preferibilmente nel settore bancario\n\n- Completato l'ulteriore istruzione superiore (certificato specialistico, HF, Bachelor o grado comparabile)\n\n- Diversi anni di esperienza nel settore finanziario e nel settore dei clienti aziendali (PMI), idealmente con esperienza di vendita\n\n- Punti con il pensiero in rete e riconoscere relazioni macroeconomiche e specifiche dell'azienda\n\n- Volendo imparare, motivato e agile personalità con rapida comprensione\n\n- Comunicare con clienti e partner interni a livello degli occhi e apprezzare lo scambio e la cooperazione nel team\n\n- Rappresentare la Zürcher Kantonalbank internamente ed esternamente nel settore dei beni di investimento leasing",
         "en": "The Near Bank\n\nThe Zürcher Kantonalbank is the second largest universal bank and the largest cantonal bank in Switzerland. With strong regional roots in the Zurich economic area, we have stood for stability, trust and sustainable action for more than 150 years. We take responsibility for our customers, employees and society and thus create real added value for the region.\n\nAre you fascinated by commercial issues and enthusiastic about supporting our sales staff in leasing? Are you dynamic, service-oriented and happy to be in direct contact with the end customer? Then you are golden with us!\n\nRecorded and approved as a consultant in front office leasing You independently apply for loans in the leasing rating model, you assess and record the annual accounts of our customers and you are jointly responsible for the preparation of purely commercial loan templates as well as the know-how of your teammate. You ensure high quality in business preparation as well as processing and customer-friendly, central support for business customers.\n\nYour tasks\n\n- As a sparring partner: in the corporate customer service provider, you ensure customer, professional and timely business processing for complex business transactions in the financing area\n\n- Preparation of customer meetings and support of corporate customer representatives at customer meetings\n\n- Preparation of purely commercial financing templates\n\n- Know-how Building your teammate: in commercial matters\n\n- Deciding on financing applications in the area of investment goods leasing as part of your credit skills independently and risk-consciously\n\n- Advising the entire corporate banking business of the bank on technical and product issues in the area of capital goods leasing\n\n- Support suppliers in the application of the distribution system\n\n- Actively support and develop business customers in telephone contact, create leasing offers and accelerate business transactions\n\n- Develop solutions that are tailored to customer needs\n\nYour profile\n\n- Completed basic commercial training, preferably in the banking industry\n\n- Completed further higher education (specialist certificate, HF, Bachelor or comparable degree)\n\n- Several years of experience in the financing business and in the corporate customer sector (SMEs), ideally with sales experience\n\n- Points with networked thinking and recognize macroeconomic and company-specific relationships\n\n- Willing to learn, motivated and agile personality with quick comprehension\n\n- Communicate with customers and internal partners at eye level and appreciate the exchange and cooperation in the team\n\n- Represent the Zürcher Kantonalbank internally and externally in the area of investment goods leasing",
+        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nBist Du fasziniert von kommerziellen Fragestellungen und begeisterst Dich für die Unterstützung unserer Vertriebsmitarbeitenden im Leasing? Bist Du dynamisch, dienstleistungsorientiert und gerne im direkten Kontakt mit dem Endkunden? Dann bist Du bei uns goldrichtig!\n\nAls Beraterin oder Berater im Frontoffice Leasing erfasst und bewilligst Du selbständig Kreditanträge im Ratingmodell Leasing, Du beurteilst und erfasst die Jahresrechnungen unserer Kunden und Du bist mitverantwortlich für die Erstellung rein kommerzieller Kreditvorlagen sowie den Know-How Aufbau deiner Teamkolleg:innen. Du sicherst eine hohe Qualität in der Geschäftsaufbereitung sowie der -abwicklung und eine kundengerechte, zentrale Betreuung der Geschäftskunden.\n\nDeine Aufgaben\n\n- Als Sparringspartner:in der Firmenkundenbetreuenden stellst du die Kunden-, fach- und termingerechte Geschäftsabwicklung bei komplexen Geschäftsvorfällen im Finanzierungsbereich sicher\n\n- Vorbereiten der Kundengespräche sowie Unterstützen der Firmenkundenbetreuenden an Kundenbesprechungen\n\n- Erstellung von rein kommerziellen Finanzierungsvorlagen\n\n- Know-How Aufbau deiner Teamkolleg:innen in kommerziellen Belangen\n\n- Finanzierungsanträge im Bereich Investitionsgüterleasing im Rahmen deiner Kreditkompetenzen selbständig und risikobewusst entscheiden\n\n- Das ganze Firmenkundegeschäft der Bank in Fach- und Produktfragen im Bereich Investitionsgüterleasing beraten\n\n- Lieferanten bei der Anwendung des Vertriebssystems unterstützen\n\n- Geschäftskunden im telefonischen Kontakt aktiv betreuen und entwickeln, Leasingofferten erstellen und Geschäftsabschluss forcieren\n\n- Lösungsvorschläge entwickeln, die auf das Kundenbedürfnis abgestimmt sind\n\nDein Profil\n\n- Abgeschlossene kaufmännische Grundausbildung, vorzugsweise in der Bankbranche\n\n- Abgeschlossene weiterführende höhere Ausbildung (Fachausweis, HF, Bachelor oder vergleichbarer Abschluss)\n\n- Mehrjährige Erfahrung im Finanzierungsgeschäft und im Firmenkundenbereich (KMU), idealerweise mit Vertriebserfahrung\n\n- Punktest mit vernetztem Denken und erkennst gesamtwirtschaftliche und unternehmensspezifische Zusammenhänge\n\n- Lernwillige, motivierte und agile Persönlichkeit mit schneller Auffassungsgabe\n\n- Kommunizierst gerne mit Kundschaft und internen Partnern auf Augenhöhe und schätzt den Austausch sowie die Zusammenarbeit im Team\n\n- Repräsentierst gemeinsam mit den Kundenbetreuenden die Zürcher Kantonalbank intern und extern im Bereich Investitionsgüterleasing",
         "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous avons défendu la stabilité, la confiance et l'action durable depuis plus de 150 ans. Nous assumons la responsabilité de nos clients, de nos employés et de notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nÊtes-vous fasciné par les problèmes commerciaux et enthousiaste à soutenir notre personnel de vente dans la location? Êtes-vous dynamique, orienté vers le service et heureux d'être en contact direct avec le client final? Alors tu es en or avec nous !\n\nEnregistré et approuvé à titre de consultant en location-bail Vous faites une demande indépendante de prêts dans le modèle de notation de crédit-bail, vous évaluez et enregistrez les comptes annuels de nos clients et vous êtes conjointement responsable de la préparation de modèles de prêts purement commerciaux ainsi que le savoir-faire de votre coéquipier. Vous assurez une haute qualité dans la préparation des affaires ainsi que le traitement et le client-friendly, le soutien central pour les clients d'affaires.\n\nVos tâches\n\n- En tant que partenaire d'éparpillement: dans le fournisseur de services à la clientèle d'entreprise, vous assurez le traitement client, professionnel et opportun des transactions commerciales complexes dans le domaine du financement\n\n- Préparation des réunions des clients et soutien des représentants des clients lors des réunions des clients\n\n- Élaboration de modèles de financement purement commerciaux\n\n- Savoir-faire Construire votre coéquipier : en matière commerciale\n\n- Décider des demandes de financement dans le domaine de la location de biens d'investissement dans le cadre de vos compétences en crédit de manière indépendante et consciente des risques\n\n- Conseiller l'ensemble des activités bancaires de la banque sur les questions techniques et de produits dans le domaine de la location de biens d'équipement\n\n- Aide aux fournisseurs dans l'application du système de distribution\n\n- Soutenir et développer activement les clients d'affaires en contact téléphonique, créer des offres de location et accélérer les transactions commerciales\n\n- Développer des solutions adaptées aux besoins des clients\n\nVotre profil\n\n- Formation commerciale de base, de préférence dans le secteur bancaire\n\n- Études supérieures complétées (certificat spécialisé, HF, baccalauréat ou diplôme comparable)\n\n- Plusieurs années d'expérience dans le financement et dans le secteur des entreprises clientes (PME), idéalement avec une expérience de vente\n\n- Points avec une réflexion en réseau et reconnaître les relations macroéconomiques et spécifiques à l'entreprise\n\n- Volonté d'apprendre, motivation et agile personnalité avec compréhension rapide\n\n- Communiquer avec les clients et les partenaires internes au niveau des yeux et apprécier l'échange et la coopération au sein de l'équipe\n\n- Représentation interne et externe de la Zürcher Kantonalbank dans le domaine de la location de biens d'investissement"
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://jobs.zkb.ch/job/Beraterin-Frontoffice-Leasing-Exp_/148-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:55.824Z",
+      "crawledAt": "2026-12-04T09:19:22.321Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3996,10 +3987,23 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.zkb.ch/job/Beraterin-Frontoffice-Leasing-Exp_/148-de_DE/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "148",
+      "previousSlugs": [
+        "berater-in-frontoffice-leasing-exp-zkb-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "berater-in-frontoffice-leasing-exp-zkb-zurich"
+        ],
+        "en": [
+          "berater-in-frontoffice-leasing-exp-zkb-zurich"
+        ],
+        "fr": [
+          "berater-in-frontoffice-leasing-exp-zkb-zurich"
+        ]
+      },
+      "firstSeenAt": "2026-12-03T21:17:55.824Z",
       "salaryMin": 113000,
       "salaryMax": 198500,
       "salarySource": "estimated",
@@ -4015,31 +4019,16 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-03T21:17:55.824Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:17:55.824Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "berater-in-frontoffice-leasing-exp-zkb-zurich"
-        ],
-        "en": [
-          "berater-in-frontoffice-leasing-exp-zkb-zurich"
-        ],
-        "fr": [
-          "berater-in-frontoffice-leasing-exp-zkb-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "berater-in-frontoffice-leasing-exp-zkb-zurich"
-      ]
+      "validThrough": "2027-03-04T09:19:22.321Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-3535306b54fc",
       "slug": "lettore-lettrice-traduttore-traduttrice-zurcher-kantonalbank-zurich",
       "slugByLocale": {
-        "de": "lektor-in-ubersetzer-in-zkb-zurich",
         "it": "lettore-lettrice-traduttore-traduttrice-zurcher-kantonalbank-zurich",
         "en": "editor-translator-zurcher-kantonalbank-zurich",
+        "de": "lektor-in-ubersetzer-in-zkb-zurich",
         "fr": "correcteur-rice-traducteur-rice-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
@@ -4047,24 +4036,25 @@
       "companyDomain": "zkb.ch",
       "title": "Lektor:in & Übersetzer:in",
       "titleByLocale": {
-        "de": "Lektor:in & Übersetzer:in",
         "it": "Revisore/revisora e traduttore/traduttrice",
         "en": "Editor & Translator",
+        "de": "Lektor:in & Übersetzer:in",
         "fr": "Éditeur·rice et traducteur·rice"
       },
       "description": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nDas Research der Zürcher Kantonalbank deckt schweizweit rund 190 Aktiengesellschaften, Immobilienfonds und Anlagestiftungen sowie über 160 Bond-Emittenten ab – mehr als jedes andere Institut in der Schweiz. Dank der breiten Abdeckung und des engen Kontakts zu den Unternehmen verfügt unser Expertenteam über ein fundiertes Wissen über den Schweizer Markt. Die Finanzanalyst:innen fassen ihre Erkenntnisse in schriftlichen Investment-Empfehlungen für die Kunden der Zürcher Kantonalbank, oft Vermögensverwalter oder Kantonalbanken, zusammen, wobei die Mehrzahl der Texte zeitgleich auf Deutsch und Englisch publiziert wird. Da jede neue Entwicklung die Börsenkurse beeinflusst, ist das Research mit seinen hoch spezialisierten Publikationen und der «Daily Market Opinion», die jeden Morgen vor Börsenöffnung publiziert wird, stets am Puls der Zeit.\n\nDiese Stelle ist mit einem Pensum von 40% zu besetzen.\n\nDeine Aufgaben\n\n- Unterstützung des Lektoratsteams jeweils montags und mittwochs ab 7:00 Uhr\n\n- Lektorieren anspruchsvoller deutscher und englischer Texte – vom Zweizeiler bis zur mehrseitigen Branchenstudie\n\n- Übersetzen und Überarbeiten von Texten unter Zeitdruck, mit Unterstützung moderner Tools (DeepL Übersetzer / DeepL Write / KI), sowohl auf Englisch als auch auf Deutsch\n\n- Erteilen von konstruktivem Feedback mit konkreten Verbesserungsvorschlägen zu Inhalt und Sprache\n\n- Verfassen von prägnanten Texten auf Basis vorgegebener Inhalte\n\nDein Profil\n\n- Diplom als Korrektor:in oder Uni-/FH-Abschluss als Übersetzer:in E–D und D–E (bzw. gleichwertige Ausbildung oder entsprechende Berufserfahrung)\n\n- Nachweislich langjährige Berufserfahrung im Lektorat\n\n- Hohe Eigenständigkeit und Sorgfalt; Fähigkeit, Texte in druckreifer Qualität zu liefern\n\n- Sehr gutes Verständnis wirtschaftlicher Zusammenhänge\n\n- Sicheres und freundliches Auftreten auch unter Belastung\n\n- Ausgeprägte Teamfähigkeit\n\n- Hervorragende Deutsch- und Englischkenntnisse",
       "descriptionByLocale": {
-        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nDas Research der Zürcher Kantonalbank deckt schweizweit rund 190 Aktiengesellschaften, Immobilienfonds und Anlagestiftungen sowie über 160 Bond-Emittenten ab – mehr als jedes andere Institut in der Schweiz. Dank der breiten Abdeckung und des engen Kontakts zu den Unternehmen verfügt unser Expertenteam über ein fundiertes Wissen über den Schweizer Markt. Die Finanzanalyst:innen fassen ihre Erkenntnisse in schriftlichen Investment-Empfehlungen für die Kunden der Zürcher Kantonalbank, oft Vermögensverwalter oder Kantonalbanken, zusammen, wobei die Mehrzahl der Texte zeitgleich auf Deutsch und Englisch publiziert wird. Da jede neue Entwicklung die Börsenkurse beeinflusst, ist das Research mit seinen hoch spezialisierten Publikationen und der «Daily Market Opinion», die jeden Morgen vor Börsenöffnung publiziert wird, stets am Puls der Zeit.\n\nDiese Stelle ist mit einem Pensum von 40% zu besetzen.\n\nDeine Aufgaben\n\n- Unterstützung des Lektoratsteams jeweils montags und mittwochs ab 7:00 Uhr\n\n- Lektorieren anspruchsvoller deutscher und englischer Texte – vom Zweizeiler bis zur mehrseitigen Branchenstudie\n\n- Übersetzen und Überarbeiten von Texten unter Zeitdruck, mit Unterstützung moderner Tools (DeepL Übersetzer / DeepL Write / KI), sowohl auf Englisch als auch auf Deutsch\n\n- Erteilen von konstruktivem Feedback mit konkreten Verbesserungsvorschlägen zu Inhalt und Sprache\n\n- Verfassen von prägnanten Texten auf Basis vorgegebener Inhalte\n\nDein Profil\n\n- Diplom als Korrektor:in oder Uni-/FH-Abschluss als Übersetzer:in E–D und D–E (bzw. gleichwertige Ausbildung oder entsprechende Berufserfahrung)\n\n- Nachweislich langjährige Berufserfahrung im Lektorat\n\n- Hohe Eigenständigkeit und Sorgfalt; Fähigkeit, Texte in druckreifer Qualität zu liefern\n\n- Sehr gutes Verständnis wirtschaftlicher Zusammenhänge\n\n- Sicheres und freundliches Auftreten auch unter Belastung\n\n- Ausgeprägte Teamfähigkeit\n\n- Hervorragende Deutsch- und Englischkenntnisse",
         "it": "La Banca vicina\n\nLa Zürcher Kantonalbank è la seconda più grande banca universale e la più grande banca cantonale in Svizzera. Con forti radici regionali nell'area economica di Zurigo, siamo stati per stabilità, fiducia e azione sostenibile per oltre 150 anni. Ci assumiamo la responsabilità per i nostri clienti, dipendenti e società e quindi creiamo un valore aggiunto reale per la regione.\n\nLa ricerca della Zürcher Kantonalbank copre circa 190 aziende pubbliche, fondi immobiliari e fondazioni di investimento, oltre a oltre 160 emittenti obbligazionari in tutta la Svizzera – più di qualsiasi altra istituzione in Svizzera. Grazie all'ampia copertura e al contatto con le aziende, il nostro team di esperti ha una solida conoscenza del mercato svizzero. Gli analisti finanziari sintetizzano i loro risultati in raccomandazioni di investimento scritte per i clienti della Zürcher Kantonalbank, spesso gestori di asset o banche cantonali, con la maggior parte dei testi pubblicati simultaneamente in tedesco e inglese. Dal momento che ogni nuovo sviluppo influenza i prezzi del mercato azionario, la ricerca con le sue pubblicazioni altamente specializzate e il “Daily Market Opinion”, che viene pubblicato ogni mattina prima che il mercato azionario si apre, è sempre sul polso dei tempi.\n\nQuesta posizione deve essere riempita con una percentuale del 40%.\n\nI tuoi compiti\n\n- Sostegno della redazione ogni lunedì e mercoledì dalle ore 7:00\n\n- Lettura di testi tedeschi e inglesi sofisticati – da due righe a studi di settore multipagina\n\n- Traduzione e revisione dei testi sotto la pressione del tempo, con il supporto di strumenti moderni (DeepL traduttore / DeepL Write / AI), sia in inglese che in tedesco\n\n- Fornire feedback costruttivi con suggerimenti concreti per il miglioramento dei contenuti e della lingua\n\n- Scrivere testi concisi basati su contenuti predefiniti\n\nIl tuo profilo\n\n- Diploma come correttore di prova: in o laurea / laurea come traduttore: in E–D e D–E (o istruzione equivalente o esperienza professionale)\n\n- Dimostrabilmente molti anni di esperienza professionale nel montaggio\n\n- alto grado di autonomia e cura; Capacità di fornire testo in qualità stampabile\n\n- Ottima comprensione delle relazioni economiche\n\n- Aspetto sicuro e amichevole anche sotto stress\n\n- Forte abilità di squadra\n\n- Ottima conoscenza del tedesco e dell'inglese",
         "en": "The Near Bank\n\nThe Zürcher Kantonalbank is the second largest universal bank and the largest cantonal bank in Switzerland. With strong regional roots in the Zurich economic area, we have stood for stability, trust and sustainable action for more than 150 years. We take responsibility for our customers, employees and society and thus create real added value for the region.\n\nThe research of the Zürcher Kantonalbank covers around 190 public companies, real estate funds and investment foundations as well as over 160 bond issuers throughout Switzerland – more than any other institution in Switzerland. Thanks to the wide coverage and close contact with the companies, our team of experts has a sound knowledge of the Swiss market. The financial analysts summarize their findings in written investment recommendations for the clients of the Zürcher Kantonalbank, often asset managers or cantonal banks, with the majority of the texts being published simultaneously in German and English. Since every new development influences stock market prices, research with its highly specialized publications and the “Daily Market Opinion”, which is published every morning before the stock market opens, is always on the pulse of the times.\n\nThis position is to be filled with a percentage of 40%.\n\nYour tasks\n\n- Support of the editorial team every Monday and Wednesday from 7:00 am\n\n- Reading sophisticated German and English texts – from two-liners to multi-page industry studies\n\n- Translation and revision of texts under time pressure, with the support of modern tools (DeepL translator / DeepL Write / AI), both in English and in German\n\n- Providing constructive feedback with concrete suggestions for improvement of content and language\n\n- Writing concise texts based on predefined content\n\nYour profile\n\n- Diploma as proofreader:in or university/FH degree as translator:in E–D and D–E (or equivalent education or professional experience)\n\n- Demonstrably many years of professional experience in editing\n\n- high degree of autonomy and care; Ability to deliver text in printable quality\n\n- Very good understanding of economic relationships\n\n- Safe and friendly appearance even under stress\n\n- Strong team skills\n\n- Excellent knowledge of German and English",
+        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nDas Research der Zürcher Kantonalbank deckt schweizweit rund 190 Aktiengesellschaften, Immobilienfonds und Anlagestiftungen sowie über 160 Bond-Emittenten ab – mehr als jedes andere Institut in der Schweiz. Dank der breiten Abdeckung und des engen Kontakts zu den Unternehmen verfügt unser Expertenteam über ein fundiertes Wissen über den Schweizer Markt. Die Finanzanalyst:innen fassen ihre Erkenntnisse in schriftlichen Investment-Empfehlungen für die Kunden der Zürcher Kantonalbank, oft Vermögensverwalter oder Kantonalbanken, zusammen, wobei die Mehrzahl der Texte zeitgleich auf Deutsch und Englisch publiziert wird. Da jede neue Entwicklung die Börsenkurse beeinflusst, ist das Research mit seinen hoch spezialisierten Publikationen und der «Daily Market Opinion», die jeden Morgen vor Börsenöffnung publiziert wird, stets am Puls der Zeit.\n\nDiese Stelle ist mit einem Pensum von 40% zu besetzen.\n\nDeine Aufgaben\n\n- Unterstützung des Lektoratsteams jeweils montags und mittwochs ab 7:00 Uhr\n\n- Lektorieren anspruchsvoller deutscher und englischer Texte – vom Zweizeiler bis zur mehrseitigen Branchenstudie\n\n- Übersetzen und Überarbeiten von Texten unter Zeitdruck, mit Unterstützung moderner Tools (DeepL Übersetzer / DeepL Write / KI), sowohl auf Englisch als auch auf Deutsch\n\n- Erteilen von konstruktivem Feedback mit konkreten Verbesserungsvorschlägen zu Inhalt und Sprache\n\n- Verfassen von prägnanten Texten auf Basis vorgegebener Inhalte\n\nDein Profil\n\n- Diplom als Korrektor:in oder Uni-/FH-Abschluss als Übersetzer:in E–D und D–E (bzw. gleichwertige Ausbildung oder entsprechende Berufserfahrung)\n\n- Nachweislich langjährige Berufserfahrung im Lektorat\n\n- Hohe Eigenständigkeit und Sorgfalt; Fähigkeit, Texte in druckreifer Qualität zu liefern\n\n- Sehr gutes Verständnis wirtschaftlicher Zusammenhänge\n\n- Sicheres und freundliches Auftreten auch unter Belastung\n\n- Ausgeprägte Teamfähigkeit\n\n- Hervorragende Deutsch- und Englischkenntnisse",
         "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous avons défendu la stabilité, la confiance et l'action durable depuis plus de 150 ans. Nous assumons la responsabilité de nos clients, de nos employés et de notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nLa recherche de la Zürcher Kantonalbank couvre environ 190 sociétés publiques, fonds immobiliers et fondations d'investissement ainsi que plus de 160 émetteurs d'obligations dans toute la Suisse – plus que toute autre institution en Suisse. Grâce à une large couverture et à un contact étroit avec les entreprises, notre équipe d'experts a une bonne connaissance du marché suisse. Les analystes financiers résument leurs conclusions dans des recommandations écrites d'investissement pour les clients de la Zürcher Kantonalbank, souvent gestionnaires d'actifs ou banques cantonales, la majorité des textes étant publiés simultanément en allemand et en anglais. Comme chaque nouveau développement influence les prix boursiers, la recherche avec ses publications hautement spécialisées et l'avis quotidien du marché, qui est publié chaque matin avant l'ouverture du marché boursier, est toujours sur le pouls de l'époque.\n\nCe poste doit être pourvu avec un pourcentage de 40 %.\n\nVos tâches\n\n- Soutien de l'équipe éditoriale tous les lundis et mercredis à partir de 7h00\n\n- Lecture de textes allemands et anglais sophistiqués – de deux liners à des études industrielles de plusieurs pages\n\n- Traduction et révision de textes sous pression temporelle, avec le soutien d'outils modernes (Traducteur DeepL / DeepL Write / AI), à la fois en anglais et en allemand\n\n- Fournir des commentaires constructifs avec des suggestions concrètes pour améliorer le contenu et le langage\n\n- Rédaction de textes concis basés sur un contenu prédéfini\n\nVotre profil\n\n- Diplôme de relecteur d'épreuves:diplôme en E-D et D-E (ou formation équivalente ou expérience professionnelle)\n\n- De nombreuses années d'expérience professionnelle en édition\n\n- un degré élevé d'autonomie et de soins;\n\n- Très bonne compréhension des relations économiques\n\n- Aspect sûr et amical même sous le stress\n\n- Fortes compétences en équipe\n\n- Excellente connaissance de l'allemand et de l'anglais"
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://jobs.zkb.ch/job/Lektorin-%26-%C3%9Cbersetzerin/120-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:55.386Z",
+      "crawledAt": "2026-12-04T09:19:21.914Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4082,9 +4072,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.zkb.ch/job/Lektorin-%26-%C3%9Cbersetzerin/120-de_DE/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "120",
       "previousSlugs": [
         "lektor-in-ubersetzer-in-zkb-zurich"
@@ -4100,6 +4088,7 @@
           "lektor-in-ubersetzer-in-zkb-zurich"
         ]
       },
+      "firstSeenAt": "2026-11-28T21:32:26.592Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -4115,42 +4104,42 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-27T21:17:55.386Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-28T21:32:26.592Z"
+      "validThrough": "2027-02-27T09:19:21.914Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-43cce9ad7337",
       "slug": "devops-solution-ingegnere-zurcher-kantonalbank-zurich",
       "slugByLocale": {
-        "de": "devops-solution-engineer-zkb-zurich",
         "it": "devops-solution-ingegnere-zurcher-kantonalbank-zurich",
-        "fr": "devops-solution-ingenieur-zurcher-kantonalbank-zurich",
-        "en": "devops-solution-ingegnere-zurcher-kantonalbank-zurich"
+        "en": "devops-solution-ingegnere-zurcher-kantonalbank-zurich",
+        "de": "devops-solution-engineer-zkb-zurich",
+        "fr": "devops-solution-ingenieur-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
       "companyDomain": "zkb.ch",
       "title": "DevOps Solution Engineer (m/w/d)",
       "titleByLocale": {
-        "de": "DevOps Solution Engineer (m/w/d)",
         "it": "DevOps Solution Ingegnere (m/w/d)",
         "en": "DevOps Solution Engineer (m/f/d)",
+        "de": "DevOps Solution Engineer (m/w/d)",
         "fr": "DevOps Solution Ingénieur (m/w/d)"
       },
       "description": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nIn unserer IT entwickeln über 1'000 Kolleginnen und Kollegen mitten im Herzen von Zürich die Technologie von morgen. Gemeinsam mit dir wollen wir Erfolge feiern und unsere Werte leben: handle mutig, bringe Ideen ein, liefere mit Blick aufs Ganze und lebe deine Begeisterung. Du denkst in Architekturen, liebst sauberen Code und möchtest AI-Technologien gezielt für bessere Software-Entwicklung nutzen – in einem hochregulierten Enterprise-Umfeld. Dann bist du bei uns richtig: Du prägst unsere AI-unterstützte Entwicklungsplattform von der Vision bis zur produktiven Umsetzung.\n\nDeine Aufgaben\n\n- Mitarbeiten am Design und Aufbauen einer robusten, sicheren AI-Plattform für die Software-Entwicklung auf den ZKB-Technologiestacks (z.B. Java, Kotlin, Spring Boot, TypeScript)\n\n- Konzipieren und Implementieren von AI-basierten Services (z.B. AI-Funktionen, agentische Workflows, Code-Assistenten) und Integrieren in bestehende Systeme und Entwicklungsprozesse\n\n- Erarbeiten von tragfähigen Architektur-Blueprints und Varianten für AI-unterstützte, agentische Software-Entwicklung in einem hochregulierten Umfeld\n\n- Entwickeln und Validieren von Softwarekomponenten im Java-/Spring- und Kotlin-Stack sowie im TypeScript-Umfeld für Frontends und Developer-Tools\n\n- Weiterentwickeln und Automatisieren von CI/CD-Pipelines (z.B. GitLab, Azure DevOps) inklusive AI-unterstützter DevOps-Workflows wie Context-Engineering und Quality Gates\n\n- Definieren und Umsetzen von spezifischen Guardrails für Sicherheit, Compliance und Governance in AI-gestützten Entwicklungsprozessen\n\n- Aufbereiten komplexer Lösungsansätze für verschiedene Anspruchsgruppen mit klarer Gesamtperspektive und Entscheidungsgrundlagen\n\n- Enges Zusammenarbeiten mit Product Ownern, Business Engineers, Architekt:innen und Security, um AI-getriebene Lösungen im Enterprise-Umfeld zu verankern\n\nDein Profil\n\n- Abgeschlossenes Studium in Informatik oder in einem vergleichbaren Fachgebiet\n\n- Mindestens 7 Jahre relevante Berufserfahrung auf Senior Level in grösseren Unternehmen in den Rollen Domänen- oder Solution-Architekt:in und Software-Entwickler:in (hands-on)\n\n- Sehr fundierte Erfahrung in der Software-Entwicklung mit modernen Technologien, idealerweise mit Schwerpunkt auf Java, Spring Boot, Kotlin und TypeScript\n\n- Nachweisliche Erfahrung in der langfristigen Begleitung und Mitgestaltung von Vorhaben als Domänen- oder Solution-Architekt:in\n\n- Gute Kenntnisse in Azure Cloud Services und Azure AI Services (z.B. App Services, Kubernetes, Storage, Identity)\n\n- Praxiserfahrung in der Konzeption und im Aufbau von Agents für die Software-Entwicklung in einem Enterprise-Setup sowie idealerweise mit agentischen Workflows (z.B. GitHub Copilot, Microsoft Agent Foundry, GitLab Duo oder ähnlichen Lösungen)\n\n- Du überzeugst mit der Fähigkeit, eine technische Vision zu formulieren, Entscheidungen zu erklären und Menschen für Lösungen zu gewinnen; Teamorientierung, Offenheit und Kommunikationsstärke runden dein Profil ab\n\n- Sehr gute Deutschkenntnisse und gute Englischkenntnisse sind für dich selbstverständliche, Identity).",
       "descriptionByLocale": {
-        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nIn unserer IT entwickeln über 1'000 Kolleginnen und Kollegen mitten im Herzen von Zürich die Technologie von morgen. Gemeinsam mit dir wollen wir Erfolge feiern und unsere Werte leben: handle mutig, bringe Ideen ein, liefere mit Blick aufs Ganze und lebe deine Begeisterung. Du denkst in Architekturen, liebst sauberen Code und möchtest AI-Technologien gezielt für bessere Software-Entwicklung nutzen – in einem hochregulierten Enterprise-Umfeld. Dann bist du bei uns richtig: Du prägst unsere AI-unterstützte Entwicklungsplattform von der Vision bis zur produktiven Umsetzung.\n\nDeine Aufgaben\n\n- Mitarbeiten am Design und Aufbauen einer robusten, sicheren AI-Plattform für die Software-Entwicklung auf den ZKB-Technologiestacks (z.B. Java, Kotlin, Spring Boot, TypeScript)\n\n- Konzipieren und Implementieren von AI-basierten Services (z.B. AI-Funktionen, agentische Workflows, Code-Assistenten) und Integrieren in bestehende Systeme und Entwicklungsprozesse\n\n- Erarbeiten von tragfähigen Architektur-Blueprints und Varianten für AI-unterstützte, agentische Software-Entwicklung in einem hochregulierten Umfeld\n\n- Entwickeln und Validieren von Softwarekomponenten im Java-/Spring- und Kotlin-Stack sowie im TypeScript-Umfeld für Frontends und Developer-Tools\n\n- Weiterentwickeln und Automatisieren von CI/CD-Pipelines (z.B. GitLab, Azure DevOps) inklusive AI-unterstützter DevOps-Workflows wie Context-Engineering und Quality Gates\n\n- Definieren und Umsetzen von spezifischen Guardrails für Sicherheit, Compliance und Governance in AI-gestützten Entwicklungsprozessen\n\n- Aufbereiten komplexer Lösungsansätze für verschiedene Anspruchsgruppen mit klarer Gesamtperspektive und Entscheidungsgrundlagen\n\n- Enges Zusammenarbeiten mit Product Ownern, Business Engineers, Architekt:innen und Security, um AI-getriebene Lösungen im Enterprise-Umfeld zu verankern\n\nDein Profil\n\n- Abgeschlossenes Studium in Informatik oder in einem vergleichbaren Fachgebiet\n\n- Mindestens 7 Jahre relevante Berufserfahrung auf Senior Level in grösseren Unternehmen in den Rollen Domänen- oder Solution-Architekt:in und Software-Entwickler:in (hands-on)\n\n- Sehr fundierte Erfahrung in der Software-Entwicklung mit modernen Technologien, idealerweise mit Schwerpunkt auf Java, Spring Boot, Kotlin und TypeScript\n\n- Nachweisliche Erfahrung in der langfristigen Begleitung und Mitgestaltung von Vorhaben als Domänen- oder Solution-Architekt:in\n\n- Gute Kenntnisse in Azure Cloud Services und Azure AI Services (z.B. App Services, Kubernetes, Storage, Identity)\n\n- Praxiserfahrung in der Konzeption und im Aufbau von Agents für die Software-Entwicklung in einem Enterprise-Setup sowie idealerweise mit agentischen Workflows (z.B. GitHub Copilot, Microsoft Agent Foundry, GitLab Duo oder ähnlichen Lösungen)\n\n- Du überzeugst mit der Fähigkeit, eine technische Vision zu formulieren, Entscheidungen zu erklären und Menschen für Lösungen zu gewinnen; Teamorientierung, Offenheit und Kommunikationsstärke runden dein Profil ab\n\n- Sehr gute Deutschkenntnisse und gute Englischkenntnisse sind für dich selbstverständliche, Identity).",
         "it": "La Banca vicina\n\nLa Zürcher Kantonalbank è la seconda più grande banca universale e la più grande banca cantonale in Svizzera. Con forti radici regionali nell'area economica di Zurigo, siamo stati per stabilità, fiducia e azione sostenibile per oltre 150 anni. Ci assumiamo la responsabilità per i nostri clienti, dipendenti e società e quindi creiamo un valore aggiunto reale per la regione.\n\nNel nostro IT, più di 1.000 colleghi nel cuore di Zurigo stanno sviluppando la tecnologia di domani. Insieme a voi, vogliamo celebrare i successi e vivere i nostri valori: agire coraggiosamente, portare idee, consegnare al tutto e vivere il vostro entusiasmo. Pensi nelle architetture, ami il codice pulito e vuoi usare le tecnologie AI specificamente per migliorare lo sviluppo del software – in un ambiente aziendale altamente regolamentato. Allora avete ragione con noi: plasmate la nostra piattaforma di sviluppo supportata dall'IA dalla visione all'implementazione produttiva.\n\nI tuoi compiti\n\n- Lavorare sulla progettazione e la costruzione di una piattaforma AI robusta e sicura per lo sviluppo del software sugli stack della tecnologia ZKB (ad esempio Java, Kotlin, Spring Boot, TypeScript)\n\n- Progettazione e realizzazione di servizi basati su AI (ad esempio funzioni AI, flussi di lavoro di agente, assistenti di codice) e integrazione nei sistemi e processi di sviluppo esistenti\n\n- Sviluppo di validi progetti e varianti di architettura per lo sviluppo di software agentic e assistiti da AI in un ambiente altamente regolamentato\n\n- Sviluppare e convalidare i componenti software nello stack Java/Spring e Kotlin, nonché nell'ambiente TypeScript per gli strumenti di frontend e sviluppatori\n\n- Ulteriore sviluppo e automazione delle tubazioni CI/CD (ad esempio GitLab, Azure DevOps) tra cui i flussi di lavoro DevOps supportati dall'IA come l'ingegneria del contesto e i cancelli di qualità\n\n- Definire e implementare specifiche protezioni per la sicurezza, la conformità e la governance nei processi di sviluppo supportati da AI\n\n- Preparazione di soluzioni complesse per le diverse parti interessate con una chiara prospettiva globale e base per il processo decisionale\n\n- Lavorare a stretto contatto con i proprietari di prodotti, gli ingegneri aziendali, gli architetti e la sicurezza per ancorare soluzioni AI-driven nell'ambiente aziendale\n\nIl tuo profilo\n\n- Laurea completa in informatica o in un campo comparabile di competenze\n\n- Almeno 7 anni di esperienza professionale rilevante a livello senior in aziende più grandi nei ruoli di domini o soluzioni architetto:in e sviluppatore di software:in (hands-on)\n\n- Esperienza molto profonda nello sviluppo del software con tecnologie moderne, idealmente con un focus su Java, Spring Boot, Kotlin e TypeScript\n\n- Esperienza dimostrabile nel monitoraggio a lungo termine e nella co-creazione di progetti come architetto di dominio o di soluzione:in\n\n- Buona conoscenza di Azure Cloud Services e Azure AI Services (ad esempio App Services, Kubernetes, Storage, Identity)\n\n- Esperienza pratica nella progettazione e nello sviluppo di agenti per lo sviluppo di software in una configurazione aziendale e idealmente con flussi di lavoro di agente (ad esempio GitHub Copilot, Microsoft Agent Foundry, GitLab Duo o soluzioni simili)\n\n- Convinci con la capacità di formulare una visione tecnica, spiegare le decisioni e vincere le persone alle soluzioni; L'orientamento del team, l'apertura e la forza di comunicazione completano il tuo profilo\n\n- Conoscenza molto buona di tedesco e buona conoscenza dell'inglese sono per voi auto-evidente, identità.",
         "en": "The Near Bank\n\nThe Zürcher Kantonalbank is the second largest universal bank and the largest cantonal bank in Switzerland. With strong regional roots in the Zurich economic area, we have stood for stability, trust and sustainable action for more than 150 years. We take responsibility for our customers, employees and society and thus create real added value for the region.\n\nIn our IT, more than 1,000 colleagues in the heart of Zurich are developing the technology of tomorrow. Together with you, we want to celebrate successes and live our values: act courageously, bring in ideas, deliver with a view to the whole and live your enthusiasm. You think in architectures, love clean code and want to use AI technologies specifically for better software development – in a highly regulated enterprise environment. Then you are right with us: You shape our AI-supported development platform from vision to productive implementation.\n\nYour tasks\n\n- Working on designing and building a robust, secure AI platform for software development on the ZKB technology stacks (e.g. Java, Kotlin, Spring Boot, TypeScript)\n\n- Design and implement AI-based services (e.g. AI functions, agent workflows, code assistants) and integrate into existing systems and development processes\n\n- Development of viable architecture blueprints and variants for AI-supported, agentic software development in a highly regulated environment\n\n- Develop and validate software components in the Java/Spring and Kotlin stack as well as in the TypeScript environment for frontends and developer tools\n\n- Further development and automation of CI/CD pipelines (e.g. GitLab, Azure DevOps) including AI-supported DevOps workflows such as context engineering and quality gates\n\n- Define and implement specific guardrails for security, compliance and governance in AI-supported development processes\n\n- Preparation of complex solutions for different stakeholders with a clear overall perspective and basis for decision-making\n\n- Working closely with product owners, business engineers, architects and security to anchor AI-driven solutions in the enterprise environment\n\nYour profile\n\n- Completed degree in computer science or in a comparable field of expertise\n\n- At least 7 years of relevant professional experience at senior level in larger companies in the roles of domain or solution architect:in and software developer:in (hands-on)\n\n- Very deep experience in software development with modern technologies, ideally with a focus on Java, Spring Boot, Kotlin and TypeScript\n\n- Demonstrable experience in the long-term monitoring and co-creation of projects as a domain or solution architect:in\n\n- Good knowledge of Azure Cloud Services and Azure AI Services (e.g. App Services, Kubernetes, Storage, Identity)\n\n- Practical experience in the design and development of agents for software development in an enterprise setup as well as ideally with agent workflows (e.g. GitHub Copilot, Microsoft Agent Foundry, GitLab Duo or similar solutions)\n\n- You convince with the ability to formulate a technical vision, explain decisions and win people to solutions; Team orientation, openness and communication strength round off your profile\n\n- Very good knowledge of German and good knowledge of English are for you self-evident, identity.",
+        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nIn unserer IT entwickeln über 1'000 Kolleginnen und Kollegen mitten im Herzen von Zürich die Technologie von morgen. Gemeinsam mit dir wollen wir Erfolge feiern und unsere Werte leben: handle mutig, bringe Ideen ein, liefere mit Blick aufs Ganze und lebe deine Begeisterung. Du denkst in Architekturen, liebst sauberen Code und möchtest AI-Technologien gezielt für bessere Software-Entwicklung nutzen – in einem hochregulierten Enterprise-Umfeld. Dann bist du bei uns richtig: Du prägst unsere AI-unterstützte Entwicklungsplattform von der Vision bis zur produktiven Umsetzung.\n\nDeine Aufgaben\n\n- Mitarbeiten am Design und Aufbauen einer robusten, sicheren AI-Plattform für die Software-Entwicklung auf den ZKB-Technologiestacks (z.B. Java, Kotlin, Spring Boot, TypeScript)\n\n- Konzipieren und Implementieren von AI-basierten Services (z.B. AI-Funktionen, agentische Workflows, Code-Assistenten) und Integrieren in bestehende Systeme und Entwicklungsprozesse\n\n- Erarbeiten von tragfähigen Architektur-Blueprints und Varianten für AI-unterstützte, agentische Software-Entwicklung in einem hochregulierten Umfeld\n\n- Entwickeln und Validieren von Softwarekomponenten im Java-/Spring- und Kotlin-Stack sowie im TypeScript-Umfeld für Frontends und Developer-Tools\n\n- Weiterentwickeln und Automatisieren von CI/CD-Pipelines (z.B. GitLab, Azure DevOps) inklusive AI-unterstützter DevOps-Workflows wie Context-Engineering und Quality Gates\n\n- Definieren und Umsetzen von spezifischen Guardrails für Sicherheit, Compliance und Governance in AI-gestützten Entwicklungsprozessen\n\n- Aufbereiten komplexer Lösungsansätze für verschiedene Anspruchsgruppen mit klarer Gesamtperspektive und Entscheidungsgrundlagen\n\n- Enges Zusammenarbeiten mit Product Ownern, Business Engineers, Architekt:innen und Security, um AI-getriebene Lösungen im Enterprise-Umfeld zu verankern\n\nDein Profil\n\n- Abgeschlossenes Studium in Informatik oder in einem vergleichbaren Fachgebiet\n\n- Mindestens 7 Jahre relevante Berufserfahrung auf Senior Level in grösseren Unternehmen in den Rollen Domänen- oder Solution-Architekt:in und Software-Entwickler:in (hands-on)\n\n- Sehr fundierte Erfahrung in der Software-Entwicklung mit modernen Technologien, idealerweise mit Schwerpunkt auf Java, Spring Boot, Kotlin und TypeScript\n\n- Nachweisliche Erfahrung in der langfristigen Begleitung und Mitgestaltung von Vorhaben als Domänen- oder Solution-Architekt:in\n\n- Gute Kenntnisse in Azure Cloud Services und Azure AI Services (z.B. App Services, Kubernetes, Storage, Identity)\n\n- Praxiserfahrung in der Konzeption und im Aufbau von Agents für die Software-Entwicklung in einem Enterprise-Setup sowie idealerweise mit agentischen Workflows (z.B. GitHub Copilot, Microsoft Agent Foundry, GitLab Duo oder ähnlichen Lösungen)\n\n- Du überzeugst mit der Fähigkeit, eine technische Vision zu formulieren, Entscheidungen zu erklären und Menschen für Lösungen zu gewinnen; Teamorientierung, Offenheit und Kommunikationsstärke runden dein Profil ab\n\n- Sehr gute Deutschkenntnisse und gute Englischkenntnisse sind für dich selbstverständliche, Identity).",
         "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous avons défendu la stabilité, la confiance et l'action durable depuis plus de 150 ans. Nous assumons la responsabilité de nos clients, de nos employés et de notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nDans notre informatique, plus de 1000 collègues au cœur de Zurich développent la technologie de demain. Avec vous, nous voulons célébrer les succès et vivre nos valeurs : agir courageusement, apporter des idées, livrer en vue de l'ensemble et vivre votre enthousiasme. Vous pensez dans les architectures, aimez le code propre et voulez utiliser les technologies d'IA spécifiquement pour un meilleur développement logiciel – dans un environnement d'entreprise hautement réglementé. Ensuite, vous avez raison avec nous: Vous façonnez notre plateforme de développement soutenue par l'IA de la vision à la mise en œuvre productive.\n\nVos tâches\n\n- Travailler à la conception et la construction d'une plate-forme d'IA robuste et sécurisée pour le développement de logiciels sur les piles de technologie ZKB (par exemple Java, Kotlin, Spring Boot, TypeScript)\n\n- Concevoir et mettre en œuvre des services basés sur l'intelligence artificielle (p. ex. fonctions d'intelligence artificielle, flux de travail des agents, assistants de code) et s'intégrer aux systèmes et processus de développement existants\n\n- Élaboration de plans d'architecture viables et de variantes pour le développement de logiciels d'agents soutenus par l'IA dans un environnement hautement réglementé\n\n- Développer et valider des composants logiciels dans la pile Java/Spring et Kotlin ainsi que dans l'environnement TypeScript pour les frontends et les outils de développement\n\n- Poursuite du développement et de l'automatisation des pipelines CI/CD (p. ex. GitLab, Azure DevOps) y compris les workflows DevOps soutenus par l'IA, comme l'ingénierie du contexte et les barrières de qualité\n\n- Définir et mettre en œuvre des garde-corps spécifiques pour la sécurité, la conformité et la gouvernance dans les processus de développement soutenus par l'IA\n\n- Préparation de solutions complexes pour les différentes parties prenantes avec une perspective générale claire et une base claire pour la prise de décisions\n\n- Collaborer étroitement avec les propriétaires de produits, les ingénieurs d'entreprise, les architectes et la sécurité pour ancrer les solutions pilotées par l'IA dans l'environnement d'entreprise\n\nVotre profil\n\n- Diplômé en informatique ou dans un domaine d'expertise comparable\n\n- Au moins 7 ans d'expérience professionnelle pertinente au niveau supérieur dans les grandes entreprises dans les rôles d'architecte de domaine ou de solution:in et développeur de logiciel:in (hands-on)\n\n- Expérience très profonde dans le développement de logiciels avec des technologies modernes, idéalement avec un accent sur Java, Spring Boot, Kotlin et TypeScript\n\n- Expérience démontrée dans le suivi et la co-création à long terme de projets en tant qu'architecte de domaine ou de solution:\n\n- Bonne connaissance des services Azure Cloud et Azure AI (p. ex., App Services, Kubernetes, Stockage, Identité)\n\n- Expérience pratique dans la conception et le développement d'agents pour le développement de logiciels dans une configuration d'entreprise ainsi que idéalement avec des workflows d'agents (par exemple GitHub Copilot, Microsoft Agent Foundry, GitLab Duo ou des solutions similaires)\n\n- Vous convainquez avec la capacité de formuler une vision technique, d'expliquer les décisions et de gagner les gens à des solutions; Orientation de l'équipe, ouverture et force de communication complètent votre profil\n\n- Une très bonne connaissance de l'allemand et une bonne connaissance de l'anglais sont pour vous une évidence, identité."
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://jobs.zkb.ch/job/DevOps-Solution-Engineer-%28mwd%29/123-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:54.948Z",
+      "crawledAt": "2026-12-04T09:19:21.509Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4168,9 +4157,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.zkb.ch/job/DevOps-Solution-Engineer-%28mwd%29/123-de_DE/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "123",
       "previousSlugs": [
         "devops-solution-engineer-zkb-zurich",
@@ -4181,16 +4168,17 @@
           "devops-solution-engineer-zkb-zurich",
           "devops-solution-engineer-m-w-d-zkb-zurich"
         ],
-        "fr": [
-          "devops-solution-engineer-zkb-zurich"
-        ],
         "en": [
           "devops-solution-engineer-zkb-zurich"
         ],
         "de": [
           "devops-solution-engineer-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "devops-solution-engineer-zkb-zurich"
         ]
       },
+      "firstSeenAt": "2026-12-03T21:17:54.948Z",
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -4206,17 +4194,16 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-03T21:17:54.948Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:17:54.948Z"
+      "validThrough": "2027-03-04T09:19:21.509Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-36077d17acf8",
       "slug": "firmenkundenbetreuer-in-zurcher-kantonalbank-horgen",
       "slugByLocale": {
-        "de": "firmenkundenbetreuer-in-zkb-horgen",
         "it": "firmenkundenbetreuer-in-zurcher-kantonalbank-horgen",
         "en": "firmenkundenbetreuer-in-zurcher-kantonalbank-horgen",
+        "de": "firmenkundenbetreuer-in-zkb-horgen",
         "fr": "firmenkundenbetreuer-in-zurcher-kantonalbank-horgen"
       },
       "company": "Zürcher Kantonalbank",
@@ -4224,24 +4211,25 @@
       "companyDomain": "zkb.ch",
       "title": "Firmenkundenbetreuer:in",
       "titleByLocale": {
-        "de": "Firmenkundenbetreuer:in",
         "it": "Responsabile clienti aziendali",
         "en": "Corporate Client Advisor",
+        "de": "Firmenkundenbetreuer:in",
         "fr": "Gestionnaire de clientèle entreprises"
       },
       "description": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nWir sind stolz darauf, am linken Zürichseeufer anspruchsvolle Unternehmerinnen und Unternehmer mit ihren KMU-Betrieben in allen Finanzfragen zu beraten und zu begleiten. Dabei setzt du deine Erfahrung ein, um für unsere Kundschaft tragfähige Lösungen zu entwickeln, die Unternehmen nachhaltig stärken. Du arbeitest eigeninitiativ, übernimmst Verantwortung und trägst so dazu bei, dass wir als nahe Bank vor Ort wahrgenommen werden.\n\nDeine Aufgaben\n\n- Betreuen eines attraktiven bestehenden Firmenkundenportfolios (KMU und deren Inhaber:innen) entlang unserer Betreuungs- und Beratungsgrundsätze\n\n- Beraten von Unternehmen und ihren Entscheidungstragenden zu Finanzierungen, Anlagen, Vorsorge, Nachfolge und Cash Management\n\n- Erkennen und Ausschöpfen des Potenzials bestehender Kundschaft sowie Gewinnen von Neukunden\n\n- Wahrnehmen von vielseitigen Repräsentationsaufgaben als Vertretung unserer Bank in der Region\n\n- Prüfen, Beantragen und Bewilligen von Finanzierungsgesuchen unter Berücksichtigung von Ertrags- und Risikoaspekten\n\n- Überwachen von Kreditengagements inklusive laufender Beurteilung der wirtschaftlichen Verhältnisse\n\nDein Profil\n\n- Abgeschlossene Bankfachausbildung oder gleichwertige Ausbildung, idealerweise ergänzt mit einer bankfachlichen oder betriebswirtschaftlichen Weiterbildung, z.B. HFBF, Bachelor in Banking & Finance\n\n- Mehrjährige Erfahrung in der Betreuung von Privat- oder Firmenkundschaft sowie im Aufbereiten und Abwickeln von Finanzierungsgeschäften\n\n- Gute Kenntnisse im Anlage- und Finanzierungsgeschäft sowie in Recht, Steuern, Volks- und Betriebswirtschaft\n\n- Ausgeprägtes Verkaufstalent und Verhandlungsgeschick im direkten Kundenkontakt\n\n- Affinität und Freude am Einsatz digitaler Technologien im gesamten Beratungsprozess\n\n- Du punktest mit Teamfähigkeit, Leistungsorientierung und einer positiven Ausstrahlung\n\n- Sehr gute Deutschkenntnisse, jede weitere Sprache ist ein Pluspunkt",
       "descriptionByLocale": {
-        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nWir sind stolz darauf, am linken Zürichseeufer anspruchsvolle Unternehmerinnen und Unternehmer mit ihren KMU-Betrieben in allen Finanzfragen zu beraten und zu begleiten. Dabei setzt du deine Erfahrung ein, um für unsere Kundschaft tragfähige Lösungen zu entwickeln, die Unternehmen nachhaltig stärken. Du arbeitest eigeninitiativ, übernimmst Verantwortung und trägst so dazu bei, dass wir als nahe Bank vor Ort wahrgenommen werden.\n\nDeine Aufgaben\n\n- Betreuen eines attraktiven bestehenden Firmenkundenportfolios (KMU und deren Inhaber:innen) entlang unserer Betreuungs- und Beratungsgrundsätze\n\n- Beraten von Unternehmen und ihren Entscheidungstragenden zu Finanzierungen, Anlagen, Vorsorge, Nachfolge und Cash Management\n\n- Erkennen und Ausschöpfen des Potenzials bestehender Kundschaft sowie Gewinnen von Neukunden\n\n- Wahrnehmen von vielseitigen Repräsentationsaufgaben als Vertretung unserer Bank in der Region\n\n- Prüfen, Beantragen und Bewilligen von Finanzierungsgesuchen unter Berücksichtigung von Ertrags- und Risikoaspekten\n\n- Überwachen von Kreditengagements inklusive laufender Beurteilung der wirtschaftlichen Verhältnisse\n\nDein Profil\n\n- Abgeschlossene Bankfachausbildung oder gleichwertige Ausbildung, idealerweise ergänzt mit einer bankfachlichen oder betriebswirtschaftlichen Weiterbildung, z.B. HFBF, Bachelor in Banking & Finance\n\n- Mehrjährige Erfahrung in der Betreuung von Privat- oder Firmenkundschaft sowie im Aufbereiten und Abwickeln von Finanzierungsgeschäften\n\n- Gute Kenntnisse im Anlage- und Finanzierungsgeschäft sowie in Recht, Steuern, Volks- und Betriebswirtschaft\n\n- Ausgeprägtes Verkaufstalent und Verhandlungsgeschick im direkten Kundenkontakt\n\n- Affinität und Freude am Einsatz digitaler Technologien im gesamten Beratungsprozess\n\n- Du punktest mit Teamfähigkeit, Leistungsorientierung und einer positiven Ausstrahlung\n\n- Sehr gute Deutschkenntnisse, jede weitere Sprache ist ein Pluspunkt",
         "it": "La Banca vicina\n\nLa Zürcher Kantonalbank è la seconda più grande banca universale e la più grande banca cantonale in Svizzera. Con forti radici regionali nell'area economica di Zurigo, siamo stati per stabilità, fiducia e azione sostenibile per oltre 150 anni. Ci assumiamo la responsabilità per i nostri clienti, dipendenti e società e quindi creiamo un valore aggiunto reale per la regione.\n\nSiamo orgogliosi di consigliare e accompagnare imprenditori esigenti sulla riva sinistra del Lago di Zurigo con le loro PMI in tutte le questioni finanziarie. Usa la tua esperienza per sviluppare soluzioni valide per i nostri clienti che rafforzano in modo sostenibile le aziende. Voi lavorate su vostra iniziativa, assumetevi la responsabilità e quindi contribuire al nostro essere percepito come una banca vicina sul posto.\n\nI tuoi compiti\n\n- Supervisione di un attraente portafoglio clienti aziendale esistente (PMI e loro proprietari) lungo i nostri principi di supporto e consulenza\n\n- Consultare le imprese e i loro decisori sul finanziamento, gli investimenti, la fornitura, la successione e la gestione dei contanti\n\n- Riconoscere e sfruttare il potenziale dei clienti esistenti e ottenere nuovi clienti\n\n- Percepire compiti di rappresentanza versatili come una rappresentazione della nostra banca nella regione\n\n- Esame, applicazione e approvazione delle domande di finanziamento, tenendo conto degli aspetti del reddito e del rischio\n\n- Monitoraggio delle esposizioni di credito, compresa la valutazione continua delle condizioni economiche\n\nIl tuo profilo\n\n- Completato l'istruzione bancaria o la formazione equivalente, idealmente integrato con l'istruzione bancaria o aziendale, ad esempio HFBF, Bachelor in Banking & Finance\n\n- Diversi anni di esperienza nel supporto di clienti privati o aziendali, nonché nella preparazione e gestione di operazioni di finanziamento\n\n- Buona conoscenza degli investimenti e del finanziamento delle imprese così come nella legge, fiscale, economia e amministrazione aziendale\n\n- Forte talento di vendita e competenze di negoziazione in contatto diretto con i clienti\n\n- Affinità e gioia nell'utilizzo delle tecnologie digitali durante il processo di consulenza\n\n- Si segna con il lavoro di squadra, l'orientamento delle prestazioni e un carisma positivo\n\n- Molto buona conoscenza del tedesco, ogni altra lingua è un plus",
         "en": "The Near Bank\n\nThe Zürcher Kantonalbank is the second largest universal bank and the largest cantonal bank in Switzerland. With strong regional roots in the Zurich economic area, we have stood for stability, trust and sustainable action for more than 150 years. We take responsibility for our customers, employees and society and thus create real added value for the region.\n\nWe are proud to advise and accompany discerning entrepreneurs on the left shore of Lake Zurich with their SME companies in all financial matters. You use your experience to develop viable solutions for our customers that sustainably strengthen companies. You work on your own initiative, take responsibility and thus contribute to our being perceived as a close bank on site.\n\nYour tasks\n\n- Supervising an attractive existing corporate client portfolio (SMEs and their owners) along our support and consulting principles\n\n- Advising companies and their decision-makers on financing, investments, provision, succession and cash management\n\n- Recognizing and exploiting the potential of existing customers and gaining new customers\n\n- Perceiving versatile representation tasks as a representation of our bank in the region\n\n- Examination, application and approval of applications for financing, taking into account income and risk aspects\n\n- Monitoring credit exposures including ongoing assessment of economic conditions\n\nYour profile\n\n- Completed banking education or equivalent training, ideally supplemented with banking or business education, e.g. HFBF, Bachelor in Banking & Finance\n\n- Several years of experience in the support of private or corporate customers as well as in the preparation and handling of financing transactions\n\n- Good knowledge in investment and financing business as well as in law, tax, economics and business administration\n\n- Strong sales talent and negotiating skills in direct customer contact\n\n- Affinity and joy of using digital technologies throughout the consulting process\n\n- You score with teamwork, performance orientation and a positive charisma\n\n- Very good knowledge of German, every other language is a plus",
+        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nWir sind stolz darauf, am linken Zürichseeufer anspruchsvolle Unternehmerinnen und Unternehmer mit ihren KMU-Betrieben in allen Finanzfragen zu beraten und zu begleiten. Dabei setzt du deine Erfahrung ein, um für unsere Kundschaft tragfähige Lösungen zu entwickeln, die Unternehmen nachhaltig stärken. Du arbeitest eigeninitiativ, übernimmst Verantwortung und trägst so dazu bei, dass wir als nahe Bank vor Ort wahrgenommen werden.\n\nDeine Aufgaben\n\n- Betreuen eines attraktiven bestehenden Firmenkundenportfolios (KMU und deren Inhaber:innen) entlang unserer Betreuungs- und Beratungsgrundsätze\n\n- Beraten von Unternehmen und ihren Entscheidungstragenden zu Finanzierungen, Anlagen, Vorsorge, Nachfolge und Cash Management\n\n- Erkennen und Ausschöpfen des Potenzials bestehender Kundschaft sowie Gewinnen von Neukunden\n\n- Wahrnehmen von vielseitigen Repräsentationsaufgaben als Vertretung unserer Bank in der Region\n\n- Prüfen, Beantragen und Bewilligen von Finanzierungsgesuchen unter Berücksichtigung von Ertrags- und Risikoaspekten\n\n- Überwachen von Kreditengagements inklusive laufender Beurteilung der wirtschaftlichen Verhältnisse\n\nDein Profil\n\n- Abgeschlossene Bankfachausbildung oder gleichwertige Ausbildung, idealerweise ergänzt mit einer bankfachlichen oder betriebswirtschaftlichen Weiterbildung, z.B. HFBF, Bachelor in Banking & Finance\n\n- Mehrjährige Erfahrung in der Betreuung von Privat- oder Firmenkundschaft sowie im Aufbereiten und Abwickeln von Finanzierungsgeschäften\n\n- Gute Kenntnisse im Anlage- und Finanzierungsgeschäft sowie in Recht, Steuern, Volks- und Betriebswirtschaft\n\n- Ausgeprägtes Verkaufstalent und Verhandlungsgeschick im direkten Kundenkontakt\n\n- Affinität und Freude am Einsatz digitaler Technologien im gesamten Beratungsprozess\n\n- Du punktest mit Teamfähigkeit, Leistungsorientierung und einer positiven Ausstrahlung\n\n- Sehr gute Deutschkenntnisse, jede weitere Sprache ist ein Pluspunkt",
         "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous avons défendu la stabilité, la confiance et l'action durable depuis plus de 150 ans. Nous assumons la responsabilité de nos clients, de nos employés et de notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nNous sommes fiers de conseiller et d'accompagner des entrepreneurs éclairés sur la rive gauche du lac de Zurich avec leurs PME dans tous les domaines financiers. Vous utilisez votre expérience pour développer des solutions viables pour nos clients qui renforcent durablement les entreprises. Vous travaillez de votre propre initiative, prenez vos responsabilités et contribuez ainsi à notre perception comme une banque proche sur le site.\n\nVos tâches\n\n- Superviser un portefeuille de clients corporatifs attrayant (PME et leurs propriétaires) selon nos principes de soutien et de consultation\n\n- Conseiller les entreprises et leurs décideurs sur le financement, les investissements, la provision, la succession et la gestion de la trésorerie\n\n- Reconnaître et exploiter le potentiel des clients existants et gagner de nouveaux clients\n\n- Percevoir des tâches de représentation polyvalentes comme représentation de notre banque dans la région\n\n- Examen, demande et approbation des demandes de financement, compte tenu des aspects liés au revenu et aux risques\n\n- Surveillance des risques de crédit, y compris évaluation continue des conditions économiques\n\nVotre profil\n\n- Études bancaires terminées ou formation équivalente, idéalement complétée par des études bancaires ou commerciales, p.ex. HFBF, Bachelor in Banking & Finance\n\n- Plusieurs années d'expérience dans le soutien de clients privés ou d'entreprises ainsi que dans la préparation et le traitement des opérations de financement\n\n- Bonne connaissance de l'investissement et du financement des entreprises ainsi que du droit, de l'impôt, de l'économie et de l'administration des entreprises\n\n- Fort talent de vente et compétences de négociation en contact direct avec le client\n\n- Affinité et joie d'utiliser les technologies numériques tout au long du processus de consultation\n\n- Vous marquez avec du travail d'équipe, une orientation de performance et un charisme positif\n\n- Très bonne connaissance de l'allemand, toutes les autres langues sont un plus"
       },
+      "needsRetranslation": false,
       "location": "Horgen",
       "canton": "ZH",
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin/99-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:54.507Z",
+      "crawledAt": "2026-12-04T09:19:21.099Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4259,44 +4247,42 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin/99-de_DE/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "99",
+      "previousSlugs": [
+        "firmenkundenbetreuer-in-zkb-horgen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "firmenkundenbetreuer-in-zkb-horgen"
         ]
       },
-      "previousSlugs": [
-        "firmenkundenbetreuer-in-zkb-horgen"
-      ],
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "firstSeenAt": "2026-12-03T21:17:54.507Z",
+      "salaryMin": 101500,
+      "salaryMax": 154000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 101500,
+          "maxValue": 154000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:17:54.507Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:17:54.507Z"
+      "validThrough": "2027-03-04T09:19:21.099Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-a9398a688e6c",
-      "slug": "senior-innovation-manager-m-w-d-zkb-zurich",
+      "slug": "senior-innovation-manager-m-f-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
+        "it": "senior-innovation-manager-m-f-d-zurcher-kantonalbank-zurich",
+        "en": "senior-innovation-manager-m-f-d-zurcher-kantonalbank-zurich",
         "de": "senior-innovation-manager-m-w-d-zkb-zurich",
-        "it": "senior-innovation-manager-m-w-d-zkb-zurich",
-        "en": "senior-innovation-manager-m-w-d-zkb-zurich",
         "fr": "directeur-principal-de-l-innovation-h-f-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
@@ -4304,16 +4290,16 @@
       "companyDomain": "zkb.ch",
       "title": "Senior Innovation Manager (m/w/d)",
       "titleByLocale": {
-        "de": "Senior Innovation Manager (m/w/d)",
         "it": "Senior Innovation Manager (m/f/d)",
         "en": "Senior Innovation Manager (m/f/d)",
+        "de": "Senior Innovation Manager (m/w/d)",
         "fr": "Directeur principal de l'innovation (h/f/d)"
       },
       "description": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nWir gestalten die Zukunft unserer Kundenkanäle – gestalte mit!\n\nDer Bereich \"Client Channels\" ist verantwortlich für die zukunftsfähige und sichere Ausgestaltung unserer digitalen und physischen Kanäle, um ein erstklassiges, effizientes und effektives Kundenerlebnis zu schaffen.\n\nAls Senior Innovation Manager treibst du die Bank bei der Entwicklung, Evaluation und Marktvalidierung innovativer Lösungen in unseren digitalen Kundenkanälen voran. Du arbeitest an der Schnittstelle zwischen Channel Management und InnoLab, und verantwortest die Business Innovation und Inkubation von kanalbezogenen Use Cases. In dieser Rolle wirkst du aktiv an der strategischen und langfristigen Weiterentwicklung der digitalen Kundenkanäle der Zürcher Kantonalbank mit.\n\nWir legen grossen Wert auf Verantwortung, Zusammenarbeit, Vielfalt und Vertrauen . Wenn du dich in einem dynamischen Umfeld wohlfühlst, Herausforderungen mit einem kühlen Kopf meisterst und mit kreativen, lösungsorientierten Ansätzen überzeugst, freuen wir uns darauf, dich in unserem Team willkommen zu heissen.\n\nDeine Aufgaben\n\n- Analysieren von Kanalperformance sowie Kunden-, Markt- und Trendanalysen und Ableiten relevanter Innovationsfelder für unsere digitalen Kundenkanäle\n\n- Identifizieren, Bewerten und Fördern technologiebasierter Innovationsfelder und des Potenzials für die Weiterentwicklung der digitalen Kundenkanäle und Kundenerlebnisse\n\n- Leiten von Innovationsvorhaben von der Konzeption bis zur Durchführung von Piloten, PoCs und MVPs in Zusammenarbeit mit IT, Produktmanagement und Vertrieb sowie Auswerten des Marktfeedbacks und iteratives Weiterentwickeln der Lösungen\n\n- Ableiten strategischer Stossrichtungen und Erarbeiten von Entscheidungsgrundlagen für die Weiterentwicklung unseres Digital Bankings\n\n- Übernehmen der Projektleitung und Mitarbeiten in bereichsübergreifenden Initiativen und Agieren als Bindeglied zwischen Strategie und Konzeption sowie Kanalmanagement, Produktmanagement und Vertrieb\n\n- Enges Zusammenarbeiten mit internen und externen Stakeholdern zur Abstimmung und Steuerung strategischer Initiativen\n\nDein Profil\n\n- Abgeschlossenes Studium in Betriebswirtschaft, Wirtschaftsinformatik oder einem vergleichbaren Bereich\n\n- Mindestens 5 Jahre Erfahrung im Digital Banking, (Omni-) Kundenkanäle oder Innovationsmanagement (Finanzindustrie, Technologie, Consulting)\n\n- Ausgeprägtes Verständnis einer Banking-Infrastruktur, hohe Affinität für Strategie- und Konzeptentwicklung sowie Inkubation innovativer Use Cases\n\n- Fundierte Erfahrung im Projektmanagement, analytisches Denkvermögen und die Fähigkeit, komplexe Zusammenhänge klar und lösungsorientiert zu strukturieren und zu kommunizieren\n\n- Kommunikative Persönlichkeit mit hoher Lernbereitschaft, die gerne im Team arbeitet und andere inspiriert\n\n- Erfahrung im Vertriebsbereich eines Finanzinstitutes ist ein Plus\n\n- Hervorragende Deutsch- und Englischkenntnisse in Wort und Schrift",
       "descriptionByLocale": {
-        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nWir gestalten die Zukunft unserer Kundenkanäle – gestalte mit!\n\nDer Bereich \"Client Channels\" ist verantwortlich für die zukunftsfähige und sichere Ausgestaltung unserer digitalen und physischen Kanäle, um ein erstklassiges, effizientes und effektives Kundenerlebnis zu schaffen.\n\nAls Senior Innovation Manager treibst du die Bank bei der Entwicklung, Evaluation und Marktvalidierung innovativer Lösungen in unseren digitalen Kundenkanälen voran. Du arbeitest an der Schnittstelle zwischen Channel Management und InnoLab, und verantwortest die Business Innovation und Inkubation von kanalbezogenen Use Cases. In dieser Rolle wirkst du aktiv an der strategischen und langfristigen Weiterentwicklung der digitalen Kundenkanäle der Zürcher Kantonalbank mit.\n\nWir legen grossen Wert auf Verantwortung, Zusammenarbeit, Vielfalt und Vertrauen . Wenn du dich in einem dynamischen Umfeld wohlfühlst, Herausforderungen mit einem kühlen Kopf meisterst und mit kreativen, lösungsorientierten Ansätzen überzeugst, freuen wir uns darauf, dich in unserem Team willkommen zu heissen.\n\nDeine Aufgaben\n\n- Analysieren von Kanalperformance sowie Kunden-, Markt- und Trendanalysen und Ableiten relevanter Innovationsfelder für unsere digitalen Kundenkanäle\n\n- Identifizieren, Bewerten und Fördern technologiebasierter Innovationsfelder und des Potenzials für die Weiterentwicklung der digitalen Kundenkanäle und Kundenerlebnisse\n\n- Leiten von Innovationsvorhaben von der Konzeption bis zur Durchführung von Piloten, PoCs und MVPs in Zusammenarbeit mit IT, Produktmanagement und Vertrieb sowie Auswerten des Marktfeedbacks und iteratives Weiterentwickeln der Lösungen\n\n- Ableiten strategischer Stossrichtungen und Erarbeiten von Entscheidungsgrundlagen für die Weiterentwicklung unseres Digital Bankings\n\n- Übernehmen der Projektleitung und Mitarbeiten in bereichsübergreifenden Initiativen und Agieren als Bindeglied zwischen Strategie und Konzeption sowie Kanalmanagement, Produktmanagement und Vertrieb\n\n- Enges Zusammenarbeiten mit internen und externen Stakeholdern zur Abstimmung und Steuerung strategischer Initiativen\n\nDein Profil\n\n- Abgeschlossenes Studium in Betriebswirtschaft, Wirtschaftsinformatik oder einem vergleichbaren Bereich\n\n- Mindestens 5 Jahre Erfahrung im Digital Banking, (Omni-) Kundenkanäle oder Innovationsmanagement (Finanzindustrie, Technologie, Consulting)\n\n- Ausgeprägtes Verständnis einer Banking-Infrastruktur, hohe Affinität für Strategie- und Konzeptentwicklung sowie Inkubation innovativer Use Cases\n\n- Fundierte Erfahrung im Projektmanagement, analytisches Denkvermögen und die Fähigkeit, komplexe Zusammenhänge klar und lösungsorientiert zu strukturieren und zu kommunizieren\n\n- Kommunikative Persönlichkeit mit hoher Lernbereitschaft, die gerne im Team arbeitet und andere inspiriert\n\n- Erfahrung im Vertriebsbereich eines Finanzinstitutes ist ein Plus\n\n- Hervorragende Deutsch- und Englischkenntnisse in Wort und Schrift",
         "it": "La Banca vicina\n\nLa Zürcher Kantonalbank è la seconda più grande banca universale e la più grande banca cantonale in Svizzera. Con forti radici regionali nell'area economica di Zurigo, siamo stati per stabilità, fiducia e azione sostenibile per oltre 150 anni. Ci assumiamo la responsabilità per i nostri clienti, dipendenti e società e quindi creiamo un valore aggiunto reale per la regione.\n\nFormiamo il futuro dei nostri canali clienti – aiutate a modellarlo!\n\nI canali client sono responsabili della progettazione sicura e sicura dei nostri canali digitali e fisici per creare un'esperienza clienti di prima classe, efficiente ed efficace.\n\nIn qualità di Senior Innovation Manager, guidi la banca in avanti per lo sviluppo, la valutazione e la convalida del mercato di soluzioni innovative nei nostri canali di clienti digitali. Si lavora all'interfaccia tra la gestione dei canali e InnoLab, e sono responsabili per l'innovazione di business e l'incubazione dei casi di utilizzo correlati al canale. In questo ruolo, partecipa attivamente allo sviluppo strategico e a lungo termine dei canali digitali di Zürcher Kantonalbank.\n\nRivolgiamo grande attenzione alla responsabilità, alla cooperazione, alla diversità e alla fiducia. Se ti senti a tuo agio in un ambiente dinamico, padroneggia le sfide con una testa fresca e convinci con approcci creativi e orientati alla soluzione, non vediamo l'ora di darti il benvenuto al nostro team.\n\nI tuoi compiti\n\n- Analizzare le prestazioni del canale e l'analisi del cliente, del mercato e della tendenza e derivare campi di innovazione rilevanti per i nostri canali digitali del cliente\n\n- Identificare, valutare e promuovere campi di innovazione basati sulla tecnologia e il potenziale per un ulteriore sviluppo dei canali digitali dei clienti e delle esperienze dei clienti\n\n- Piombo progetti di innovazione dalla concezione alla realizzazione di piloti, PoC e MVP in collaborazione con IT, gestione dei prodotti e vendite, nonché la valutazione del feedback di mercato e lo sviluppo iterativo di soluzioni\n\n- Derivazione di direzioni strategiche e sviluppo di basi decisionali per l'ulteriore sviluppo del nostro digital banking\n\n- Assumendo la gestione dei progetti e dei dipendenti in iniziative cross-divisionali e agendo come un collegamento tra strategia e concezione, oltre alla gestione dei canali, gestione dei prodotti e vendite\n\n- Lavorare a stretto contatto con gli stakeholder interni ed esterni per coordinare e gestire iniziative strategiche\n\nIl tuo profilo\n\n- Studi completi in amministrazione aziendale, informatica aziendale o un campo comparabile\n\n- Almeno 5 anni di esperienza nel digital banking, (omni-) canali di clienti o gestione dell'innovazione (industria finanziaria, tecnologia, consulenza)\n\n- Forte comprensione di un'infrastruttura bancaria, alta affinità per la strategia e lo sviluppo del concetto e l'incubazione di casi di uso innovativo\n\n- Esperienza approfondita nella gestione del progetto, capacità di pensiero analitico e capacità di strutturare e comunicare relazioni complesse chiaramente e orientate alla soluzione\n\n- Personalità comunicativa con un'elevata disponibilità ad imparare, che ama lavorare in una squadra e ispira gli altri\n\n- L'esperienza nella zona di distribuzione di un istituto finanziario è un plus\n\n- Ottima conoscenza del tedesco e dell'inglese nelle parole e nella scrittura",
         "en": "The Near Bank\n\nThe Zürcher Kantonalbank is the second largest universal bank and the largest cantonal bank in Switzerland. With strong regional roots in the Zurich economic area, we have stood for stability, trust and sustainable action for more than 150 years. We take responsibility for our customers, employees and society and thus create real added value for the region.\n\nWe shape the future of our customer channels – help shape it!\n\nClient Channels is responsible for the future-proof and secure design of our digital and physical channels to create a first-class, efficient and effective customer experience.\n\nAs a Senior Innovation Manager, you drive the bank forward in the development, evaluation and market validation of innovative solutions in our digital customer channels. You work at the interface between channel management and InnoLab, and are responsible for business innovation and incubation of channel-related use cases. In this role, you actively participate in the strategic and long-term development of Zürcher Kantonalbank’s digital customer channels.\n\nWe place great emphasis on responsibility, cooperation, diversity and trust. If you feel comfortable in a dynamic environment, master challenges with a cool head and convince with creative, solution-oriented approaches, we look forward to welcoming you to our team.\n\nYour tasks\n\n- Analyze channel performance as well as customer, market and trend analysis and derive relevant innovation fields for our digital customer channels\n\n- Identify, evaluate and promote technology-based innovation fields and the potential for the further development of digital customer channels and customer experiences\n\n- Lead innovation projects from conception to implementation of pilots, PoCs and MVPs in cooperation with IT, product management and sales as well as evaluation of market feedback and iterative development of solutions\n\n- Derivation of strategic directions and development of decision-making bases for the further development of our digital banking\n\n- Assuming project management and employees in cross-divisional initiatives and acting as a link between strategy and conception as well as channel management, product management and sales\n\n- Working closely with internal and external stakeholders to coordinate and manage strategic initiatives\n\nYour profile\n\n- Completed studies in business administration, business informatics or a comparable field\n\n- At least 5 years of experience in digital banking, (omni-) customer channels or innovation management (financial industry, technology, consulting)\n\n- Strong understanding of a banking infrastructure, high affinity for strategy and concept development and incubation of innovative use cases\n\n- In-depth experience in project management, analytical thinking skills and the ability to structure and communicate complex relationships clearly and solution-oriented\n\n- Communicative personality with a high willingness to learn, who likes to work in a team and inspires others\n\n- Experience in the distribution area of a financial institution is a plus\n\n- Excellent knowledge of German and English in words and writing",
+        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nWir gestalten die Zukunft unserer Kundenkanäle – gestalte mit!\n\nDer Bereich \"Client Channels\" ist verantwortlich für die zukunftsfähige und sichere Ausgestaltung unserer digitalen und physischen Kanäle, um ein erstklassiges, effizientes und effektives Kundenerlebnis zu schaffen.\n\nAls Senior Innovation Manager treibst du die Bank bei der Entwicklung, Evaluation und Marktvalidierung innovativer Lösungen in unseren digitalen Kundenkanälen voran. Du arbeitest an der Schnittstelle zwischen Channel Management und InnoLab, und verantwortest die Business Innovation und Inkubation von kanalbezogenen Use Cases. In dieser Rolle wirkst du aktiv an der strategischen und langfristigen Weiterentwicklung der digitalen Kundenkanäle der Zürcher Kantonalbank mit.\n\nWir legen grossen Wert auf Verantwortung, Zusammenarbeit, Vielfalt und Vertrauen . Wenn du dich in einem dynamischen Umfeld wohlfühlst, Herausforderungen mit einem kühlen Kopf meisterst und mit kreativen, lösungsorientierten Ansätzen überzeugst, freuen wir uns darauf, dich in unserem Team willkommen zu heissen.\n\nDeine Aufgaben\n\n- Analysieren von Kanalperformance sowie Kunden-, Markt- und Trendanalysen und Ableiten relevanter Innovationsfelder für unsere digitalen Kundenkanäle\n\n- Identifizieren, Bewerten und Fördern technologiebasierter Innovationsfelder und des Potenzials für die Weiterentwicklung der digitalen Kundenkanäle und Kundenerlebnisse\n\n- Leiten von Innovationsvorhaben von der Konzeption bis zur Durchführung von Piloten, PoCs und MVPs in Zusammenarbeit mit IT, Produktmanagement und Vertrieb sowie Auswerten des Marktfeedbacks und iteratives Weiterentwickeln der Lösungen\n\n- Ableiten strategischer Stossrichtungen und Erarbeiten von Entscheidungsgrundlagen für die Weiterentwicklung unseres Digital Bankings\n\n- Übernehmen der Projektleitung und Mitarbeiten in bereichsübergreifenden Initiativen und Agieren als Bindeglied zwischen Strategie und Konzeption sowie Kanalmanagement, Produktmanagement und Vertrieb\n\n- Enges Zusammenarbeiten mit internen und externen Stakeholdern zur Abstimmung und Steuerung strategischer Initiativen\n\nDein Profil\n\n- Abgeschlossenes Studium in Betriebswirtschaft, Wirtschaftsinformatik oder einem vergleichbaren Bereich\n\n- Mindestens 5 Jahre Erfahrung im Digital Banking, (Omni-) Kundenkanäle oder Innovationsmanagement (Finanzindustrie, Technologie, Consulting)\n\n- Ausgeprägtes Verständnis einer Banking-Infrastruktur, hohe Affinität für Strategie- und Konzeptentwicklung sowie Inkubation innovativer Use Cases\n\n- Fundierte Erfahrung im Projektmanagement, analytisches Denkvermögen und die Fähigkeit, komplexe Zusammenhänge klar und lösungsorientiert zu strukturieren und zu kommunizieren\n\n- Kommunikative Persönlichkeit mit hoher Lernbereitschaft, die gerne im Team arbeitet und andere inspiriert\n\n- Erfahrung im Vertriebsbereich eines Finanzinstitutes ist ein Plus\n\n- Hervorragende Deutsch- und Englischkenntnisse in Wort und Schrift",
         "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous avons défendu la stabilité, la confiance et l'action durable depuis plus de 150 ans. Nous assumons la responsabilité de nos clients, de nos employés et de notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nNous façonnons l'avenir de nos canaux clients – aidez-le!\n\nCustomer Channels est responsable de la conception future et sécurisée de nos canaux numériques et physiques pour créer une expérience client de première classe, efficace et efficiente.\n\nEn tant que Senior Innovation Manager, vous faites avancer la banque dans le développement, l'évaluation et la validation du marché de solutions innovantes dans nos canaux clients numériques. Vous travaillez à l'interface entre la gestion des canaux et InnoLab, et êtes responsable de l'innovation commerciale et de l'incubation des cas d'utilisation liés aux canaux. Dans ce rôle, vous participez activement au développement stratégique et à long terme des canaux clients numériques de Zürcher Kantonalbank.\n\nNous mettons l'accent sur la responsabilité, la coopération, la diversité et la confiance. Si vous vous sentez à l'aise dans un environnement dynamique, maîtrisez les défis avec une tête cool et convainquez avec des approches créatives, orientées vers la solution, nous sommes impatients de vous accueillir dans notre équipe.\n\nVos tâches\n\n- Analyser les performances des canaux ainsi que l'analyse des clients, du marché et des tendances, et dégager les domaines d'innovation pertinents pour nos canaux clients numériques\n\n- Identifier, évaluer et promouvoir les domaines d'innovation axés sur la technologie et les possibilités de développer davantage les canaux et l'expérience des clients numériques\n\n- Diriger les projets d'innovation depuis la conception jusqu'à la mise en œuvre des projets pilotes, des programmes d'action et des programmes à moyen terme, en coopération avec l'informatique, la gestion des produits et les ventes, ainsi que l'évaluation des réactions du marché et le développement itératif des solutions\n\n- Dérivation des orientations stratégiques et développement des bases de décision pour le développement de notre banque numérique\n\n- En supposant la gestion de projet et les employés dans les initiatives interdivisionnelles et agissant comme un lien entre la stratégie et la conception ainsi que la gestion des canaux, la gestion des produits et les ventes\n\n- Collaborer étroitement avec les intervenants internes et externes pour coordonner et gérer les initiatives stratégiques\n\nVotre profil\n\n- Études terminées en administration des affaires, en informatique des affaires ou dans un domaine comparable\n\n- Au moins 5 ans d'expérience en banque numérique, (omni-) canaux clients ou gestion de l'innovation (industrie financière, technologie, conseil)\n\n- Une bonne compréhension d'une infrastructure bancaire, une grande affinité pour l'élaboration de stratégies et de concepts et l'incubation de cas d'utilisation innovants\n\n- Expérience approfondie de la gestion de projet, des aptitudes à la réflexion analytique et de la capacité de structurer et de communiquer des relations complexes clairement et orientées vers la solution\n\n- Personnalité communicative avec une grande volonté d'apprendre, qui aime travailler en équipe et inspire les autres\n\n- L'expérience dans le domaine de la distribution d'une institution financière est\n\n- Excellente connaissance de l'allemand et de l'anglais en mots et en écriture"
       },
       "location": "Zürich",
@@ -4321,7 +4307,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Innovation-Manager-%28mwd%29/144-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:54.061Z",
+      "crawledAt": "2026-12-04T09:19:20.650Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4339,10 +4325,23 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.zkb.ch/job/Senior-Innovation-Manager-%28mwd%29/144-de_DE/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "144",
+      "previousSlugs": [
+        "senior-innovation-manager-m-w-d-zkb-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-innovation-manager-m-w-d-zkb-zurich"
+        ],
+        "it": [
+          "senior-innovation-manager-m-w-d-zkb-zurich"
+        ],
+        "en": [
+          "senior-innovation-manager-m-w-d-zkb-zurich"
+        ]
+      },
+      "firstSeenAt": "2026-12-03T21:17:54.061Z",
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -4358,25 +4357,16 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-03T21:17:54.061Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:17:54.061Z",
-      "previousSlugsByLocale": {
-        "fr": [
-          "senior-innovation-manager-m-w-d-zkb-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "senior-innovation-manager-m-w-d-zkb-zurich"
-      ]
+      "validThrough": "2027-03-04T09:19:20.650Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-1f680fe9cc13",
       "slug": "business-analyst-fatturazione-e-pagamenti-zurcher-kantonalbank-zurich",
       "slugByLocale": {
-        "de": "business-analyst-billing-payments-m-w-d-zkb-zurich",
         "it": "business-analyst-fatturazione-e-pagamenti-zurcher-kantonalbank-zurich",
         "en": "business-analyst-billing-payments-m-w-d-zkb-zurich",
+        "de": "business-analyst-billing-payments-m-w-d-zkb-zurich",
         "fr": "analyste-metier-facturation-et-paiements-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
@@ -4384,24 +4374,25 @@
       "companyDomain": "zkb.ch",
       "title": "Business Analyst - Billing & Payments (m/w/d)",
       "titleByLocale": {
-        "de": "Business Analyst - Billing & Payments (m/w/d)",
         "it": "Business Analyst – Fatturazione e pagamenti",
         "en": "Business Analyst – Billing & Payments",
+        "de": "Business Analyst - Billing & Payments (m/w/d)",
         "fr": "Analyste métier – Facturation et paiements"
       },
-      "description": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nDer Bereich «Projekte & Engineering» im Billing & Payments verantwortet die strategische Weiterentwicklung und Umsetzung von Digitalisierung, Automatisierung und Modernisierung unserer Services und Lösungen. Unser Fokus liegt darauf, nachhaltige Mehrwerte für unsere Kunden und die Bank zu schaffen. Als zentrale Einheit begleiten wir Projekte von der Konzeption bis zur erfolgreichen Implementierung und treiben innovative Vorhaben im gesamten Billing und Payments Umfeld voran. Dazu gehören Themen wie ISO20022, Instant Payment, SIC, SEPA, SWIFT, TWINT, eBill und weitere zukunftsweisende Technologien.\n\nIn dieser Rolle übernimmst du eine zentrale Funktion zwischen Business und IT und stellst sicher, dass unsere Payment-Lösungen technisch wie fachlich überzeugen.\n\nDeine Aufgaben\n\n- Erarbeiten und Bewerten von Lösungsansätzen für unsere Billing- & Payments-Services\n\n- Mitarbeiten an EPIC-Konzepten in enger Zusammenarbeit mit dem Produktmanagement sowie Erstellen von Features, User Stories und UI-Prototypen in einem agilen Umfeld (z.B. SAFe)\n\n- Definiieren von Testfällen zur Abnahme von Features sowie kontinuierlicher Ausbau der Regressionstests\n\n- Enges Zusammenarbeiten mit Product Ownern, Release Train Engineers (RTEs) und interdisziplinären Teams\n\n- Durchführen von Analysen, Ausarbeiten von Entscheidungsgrundlagen und Präsentation der Ergebnisse vor Fach- und Führungsgremien\n\nDein Profil\n\n- Hochschulabschluss in Wirtschaftsinformatik, Betriebswirtschaft oder einer vergleichbaren Fachrichtung\n\n- Mindestens 3 Jahre Erfahrung im Business Engineering bzw. in der Business Analyse in einem agilen Umfeld (z.B. SAFe), idealerweise mit einer Zertifizierung im Business Engineering (z.B. IREB)\n\n- Vertieftes Know-how in den Bereichen SWIFT, ISO 20022, SEPA und Zahlungsverkehr im Allgemeinen\n\n- Weiterbildung im Projekt- oder Portfoliomanagement von Vorteil\n\n- Überzeugende Kommunikations-, Präsentations- und Verhandlungsfähigkeiten\n\n- Analytisches, strategisches und vernetztes Denken\n\n- Vertrautheit mit bereichsübergreifender Zusammenarbeit und effektivem Stakeholder-Management\n\n- Sehr gute Deutschkenntnisse in Wort und Schrift",
+      "description": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nDer Bereich «Projekte & Engineering» im Billing & Payments verantwortet die strategische Weiterentwicklung und Umsetzung von Digitalisierung, Automatisierung und Modernisierung unserer Services und Lösungen. Unser Fokus liegt darauf, nachhaltige Mehrwerte für unsere Kunden und die Bank zu schaffen. Als zentrale Einheit begleiten wir Projekte von der Konzeption bis zur erfolgreichen Implementierung und treiben innovative Vorhaben im gesamten Billing und Payments Umfeld voran. Dazu gehören Themen wie ISO20022, Instant Payment, SIC, SEPA, SWIFT, TWINT, eBill und weitere zukunftsweisende Technologien.\n\nIn dieser Rolle übernimmst du eine zentrale Funktion zwischen Business und IT und stellst sicher, dass unsere Payment-Lösungen technisch wie fachlich überzeugen.\n\nDeine Aufgaben\n\n- Erarbeiten und Bewerten von Lösungsansätzen für unsere Billing- & Payments-Services\n\n- Mitarbeiten an EPIC-Konzepten in enger Zusammenarbeit mit dem Produktmanagement sowie Erstellen von Features, User Stories und UI-Prototypen in einem agilen Umfeld (z.B. SAFe)\n\n- Definieren von Testfällen zur Abnahme von Features sowie kontinuierlicher Ausbau der Regressionstests\n\n- Enges Zusammenarbeiten mit Product Ownern, Release Train Engineers (RTEs) und interdisziplinären Teams\n\n- Durchführen von Analysen, Ausarbeiten von Entscheidungsgrundlagen und Präsentation der Ergebnisse vor Fach- und Führungsgremien\n\nDein Profil\n\n- Hochschulabschluss in Wirtschaftsinformatik, Betriebswirtschaft oder einer vergleichbaren Fachrichtung\n\n- Mindestens 3 Jahre Erfahrung im Business Engineering bzw. in der Business Analyse in einem agilen Umfeld (z.B. SAFe), idealerweise mit einer Zertifizierung im Business Engineering (z.B. IREB)\n\n- Vertieftes Know-how in den Bereichen SWIFT, ISO 20022, SEPA und Zahlungsverkehr im Allgemeinen\n\n- Weiterbildung im Projekt- oder Portfoliomanagement von Vorteil\n\n- Überzeugende Kommunikations-, Präsentations- und Verhandlungsfähigkeiten\n\n- Analytisches, strategisches und vernetztes Denken\n\n- Vertrautheit mit bereichsübergreifender Zusammenarbeit und effektivem Stakeholder-Management\n\n- Sehr gute Deutschkenntnisse in Wort und Schrift",
       "descriptionByLocale": {
-        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nDer Bereich «Projekte & Engineering» im Billing & Payments verantwortet die strategische Weiterentwicklung und Umsetzung von Digitalisierung, Automatisierung und Modernisierung unserer Services und Lösungen. Unser Fokus liegt darauf, nachhaltige Mehrwerte für unsere Kunden und die Bank zu schaffen. Als zentrale Einheit begleiten wir Projekte von der Konzeption bis zur erfolgreichen Implementierung und treiben innovative Vorhaben im gesamten Billing und Payments Umfeld voran. Dazu gehören Themen wie ISO20022, Instant Payment, SIC, SEPA, SWIFT, TWINT, eBill und weitere zukunftsweisende Technologien.\n\nIn dieser Rolle übernimmst du eine zentrale Funktion zwischen Business und IT und stellst sicher, dass unsere Payment-Lösungen technisch wie fachlich überzeugen.\n\nDeine Aufgaben\n\n- Erarbeiten und Bewerten von Lösungsansätzen für unsere Billing- & Payments-Services\n\n- Mitarbeiten an EPIC-Konzepten in enger Zusammenarbeit mit dem Produktmanagement sowie Erstellen von Features, User Stories und UI-Prototypen in einem agilen Umfeld (z.B. SAFe)\n\n- Definiieren von Testfällen zur Abnahme von Features sowie kontinuierlicher Ausbau der Regressionstests\n\n- Enges Zusammenarbeiten mit Product Ownern, Release Train Engineers (RTEs) und interdisziplinären Teams\n\n- Durchführen von Analysen, Ausarbeiten von Entscheidungsgrundlagen und Präsentation der Ergebnisse vor Fach- und Führungsgremien\n\nDein Profil\n\n- Hochschulabschluss in Wirtschaftsinformatik, Betriebswirtschaft oder einer vergleichbaren Fachrichtung\n\n- Mindestens 3 Jahre Erfahrung im Business Engineering bzw. in der Business Analyse in einem agilen Umfeld (z.B. SAFe), idealerweise mit einer Zertifizierung im Business Engineering (z.B. IREB)\n\n- Vertieftes Know-how in den Bereichen SWIFT, ISO 20022, SEPA und Zahlungsverkehr im Allgemeinen\n\n- Weiterbildung im Projekt- oder Portfoliomanagement von Vorteil\n\n- Überzeugende Kommunikations-, Präsentations- und Verhandlungsfähigkeiten\n\n- Analytisches, strategisches und vernetztes Denken\n\n- Vertrautheit mit bereichsübergreifender Zusammenarbeit und effektivem Stakeholder-Management\n\n- Sehr gute Deutschkenntnisse in Wort und Schrift",
         "it": "La banca vicina\n\nLa Zürcher Kantonalbank è la seconda banca universale più grande e la più grande banca cantonale della Svizzera. Con solide radici regionali nell’area economica di Zurigo, da oltre 150 anni rappresentiamo stabilità, fiducia e sostenibilità. Ci assumiamo le nostre responsabilità nei confronti dei clienti, dei collaboratori e della società, creando così un autentico valore aggiunto per la regione.\n\nIl reparto «Progetti e ingegneria» nell’ambito della fatturazione e dei pagamenti è responsabile dell’evoluzione strategica e dell’attuazione della digitalizzazione, dell’automazione e della modernizzazione dei nostri servizi e delle nostre soluzioni. Il nostro obiettivo è creare valore aggiunto sostenibile per i nostri clienti e per la banca. In qualità di unità centrale, accompagniamo i progetti dalla fase di ideazione fino alla corretta implementazione e promuoviamo iniziative innovative in tutti gli ambiti della fatturazione e dei pagamenti. Tra questi figurano temi quali ISO20022, Instant Payment, SIC, SEPA, SWIFT, TWINT, eBill e altre tecnologie all’avanguardia.\n\nIn questo ruolo svolgerai una funzione centrale tra il business e l’IT e ti assicurerai che le nostre soluzioni di pagamento siano convincenti sia sotto il profilo tecnico che funzionale.\n\nLe tue mansioni\n\n- Elaborare e valutare soluzioni per i nostri servizi di fatturazione e pagamenti\n\n- Collaborare alla definizione dei concetti EPIC in stretta collaborazione con la gestione del prodotto, nonché creare funzionalità, User Stories e prototipi UI in un contesto agile (ad es. SAFe)\n\n- Definire casi di test per l’accettazione delle funzionalità e ampliare costantemente i test di regressione\n\n- Collaborare a stretto contatto con i Product Owner, i Release Train Engineers (RTEs) e team interdisciplinari\n\n- Condurre analisi, elaborare basi decisionali e presentare i risultati a commissioni specialistiche e dirigenziali\n\nIl tuo profilo\n\n- Laurea in informatica aziendale, economia aziendale o in un indirizzo di studio equivalente\n\n- Almeno 3 anni di esperienza nell’ingegneria aziendale o nell’analisi aziendale in un contesto agile (ad es. SAFe), idealmente con una certificazione in ingegneria aziendale (ad es. IREB)\n\n- Conoscenze approfondite in ambito SWIFT, ISO 20022, SEPA e dei pagamenti in generale\n\n- La formazione continua nella gestione di progetti o portafogli costituisce un vantaggio\n\n- Spiccate capacità comunicative, di presentazione e negoziazione\n\n- Capacità di pensiero analitico, strategico e sistemico\n\n- Familiarità con la collaborazione interfunzionale e con un’efficace gestione degli stakeholder\n\n- Ottima conoscenza del tedesco, parlato e scritto",
         "en": "The bank nearby\n\nZürcher Kantonalbank is the second-largest universal bank and the largest cantonal bank in Switzerland. With strong regional roots in the Zurich economic region, we have stood for stability, trust and sustainable action for over 150 years. We take responsibility for our customers, employees and society, thereby creating real value for the region.\n\nThe “Projects & Engineering” department in Billing & Payments is responsible for the strategic development and implementation of the digitalization, automation and modernization of our services and solutions. Our focus is on creating sustainable value for our customers and the bank. As a central unit, we support projects from conception through successful implementation and drive innovative initiatives across the entire Billing and Payments environment. These include topics such as ISO20022, Instant Payment, SIC, SEPA, SWIFT, TWINT, eBill and other forward-looking technologies.\n\nIn this role, you will take on a key function between the business and IT and ensure that our payment solutions are compelling both technically and functionally.\n\nYour responsibilities\n\n- Developing and evaluating solution approaches for our Billing & Payments services\n\n- Contributing to EPIC concepts in close collaboration with Product Management, and creating features, user stories and UI prototypes in an agile environment (e.g. SAFe)\n\n- Defining test cases for feature acceptance and continuously expanding regression tests\n\n- Working closely with Product Owners, Release Train Engineers (RTEs) and interdisciplinary teams\n\n- Conducting analyses, preparing decision-making materials and presenting results to business and management committees\n\nYour profile\n\n- University degree in business informatics, business administration or a comparable field\n\n- At least 3 years of experience in business engineering or business analysis in an agile environment (e.g. SAFe), ideally with a business engineering certification (e.g. IREB)\n\n- In-depth expertise in SWIFT, ISO 20022, SEPA and payments in general\n\n- Further training in project or portfolio management is an advantage\n\n- Persuasive communication, presentation and negotiation skills\n\n- Analytical, strategic and systems thinking\n\n- Familiarity with cross-functional collaboration and effective stakeholder management\n\n- Very good command of German, both spoken and written",
+        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nDer Bereich «Projekte & Engineering» im Billing & Payments verantwortet die strategische Weiterentwicklung und Umsetzung von Digitalisierung, Automatisierung und Modernisierung unserer Services und Lösungen. Unser Fokus liegt darauf, nachhaltige Mehrwerte für unsere Kunden und die Bank zu schaffen. Als zentrale Einheit begleiten wir Projekte von der Konzeption bis zur erfolgreichen Implementierung und treiben innovative Vorhaben im gesamten Billing und Payments Umfeld voran. Dazu gehören Themen wie ISO20022, Instant Payment, SIC, SEPA, SWIFT, TWINT, eBill und weitere zukunftsweisende Technologien.\n\nIn dieser Rolle übernimmst du eine zentrale Funktion zwischen Business und IT und stellst sicher, dass unsere Payment-Lösungen technisch wie fachlich überzeugen.\n\nDeine Aufgaben\n\n- Erarbeiten und Bewerten von Lösungsansätzen für unsere Billing- & Payments-Services\n\n- Mitarbeiten an EPIC-Konzepten in enger Zusammenarbeit mit dem Produktmanagement sowie Erstellen von Features, User Stories und UI-Prototypen in einem agilen Umfeld (z.B. SAFe)\n\n- Definieren von Testfällen zur Abnahme von Features sowie kontinuierlicher Ausbau der Regressionstests\n\n- Enges Zusammenarbeiten mit Product Ownern, Release Train Engineers (RTEs) und interdisziplinären Teams\n\n- Durchführen von Analysen, Ausarbeiten von Entscheidungsgrundlagen und Präsentation der Ergebnisse vor Fach- und Führungsgremien\n\nDein Profil\n\n- Hochschulabschluss in Wirtschaftsinformatik, Betriebswirtschaft oder einer vergleichbaren Fachrichtung\n\n- Mindestens 3 Jahre Erfahrung im Business Engineering bzw. in der Business Analyse in einem agilen Umfeld (z.B. SAFe), idealerweise mit einer Zertifizierung im Business Engineering (z.B. IREB)\n\n- Vertieftes Know-how in den Bereichen SWIFT, ISO 20022, SEPA und Zahlungsverkehr im Allgemeinen\n\n- Weiterbildung im Projekt- oder Portfoliomanagement von Vorteil\n\n- Überzeugende Kommunikations-, Präsentations- und Verhandlungsfähigkeiten\n\n- Analytisches, strategisches und vernetztes Denken\n\n- Vertrautheit mit bereichsübergreifender Zusammenarbeit und effektivem Stakeholder-Management\n\n- Sehr gute Deutschkenntnisse in Wort und Schrift",
         "fr": "La banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Fortement ancrés dans la région économique de Zurich, nous sommes depuis plus de 150 ans synonymes de stabilité, de confiance et d’action durable. Nous assumons nos responsabilités envers nos clientes et clients, notre personnel et la société, et créons ainsi une réelle valeur ajoutée pour la région.\n\nLe secteur « Projets & Engineering » au sein de Billing & Payments est responsable du développement stratégique et de la mise en œuvre de la numérisation, de l’automatisation et de la modernisation de nos services et solutions. Nous nous attachons à créer une valeur ajoutée durable pour nos clients et la banque. En tant qu’unité centrale, nous accompagnons les projets de la conception à leur mise en œuvre réussie et faisons avancer des initiatives novatrices dans l’ensemble du domaine de la facturation et des paiements. Cela comprend des sujets tels qu’ISO20022, les paiements instantanés, SIC, SEPA, SWIFT, TWINT, eBill et d’autres technologies d’avenir.\n\nDans ce rôle, vous assumez une fonction centrale entre les métiers et l’informatique, et veillez à ce que nos solutions de paiement soient convaincantes tant sur le plan technique que fonctionnel.\n\nVos tâches\n\n- Élaborer et évaluer des approches de solutions pour nos services de facturation et de paiements\n\n- Participer à l’élaboration de concepts EPIC en étroite collaboration avec la gestion de produits, ainsi que créer des fonctionnalités, des récits utilisateurs et des prototypes d’interface utilisateur dans un environnement agile (p. ex. SAFe)\n\n- Définition de cas de test pour la réception des fonctionnalités ainsi que développement continu des tests de régression\n\n- Collaboration étroite avec les Product Owners, les Release Train Engineers (RTE) et des équipes pluridisciplinaires\n\n- Réalisation d’analyses, élaboration de bases décisionnelles et présentation des résultats devant des instances métiers et de direction\n\nVotre profil\n\n- Diplôme universitaire en informatique de gestion, en administration des affaires ou dans une discipline comparable\n\n- Au moins 3 ans d’expérience en ingénierie métier ou en analyse métier dans un environnement agile (p. ex. SAFe), idéalement avec une certification en ingénierie métier (p. ex. IREB)\n\n- Connaissances approfondies dans les domaines de SWIFT, ISO 20022, SEPA et des paiements en général\n\n- Une formation complémentaire en gestion de projet ou de portefeuille constitue un avantage\n\n- Excellentes compétences en communication, en présentation et en négociation\n\n- Pensée analytique, stratégique et systémique\n\n- Familiarité avec la collaboration interfonctionnelle et la gestion efficace des parties prenantes\n\n- Très bonne maîtrise de l’allemand, à l’oral comme à l’écrit"
       },
+      "needsRetranslation": true,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://jobs.zkb.ch/job/Business-Analyst-Billing-%26-Payments-%28mwd%29/159-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-03T21:17:53.614Z",
+      "crawledAt": "2026-12-04T09:19:20.224Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4419,10 +4410,20 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.zkb.ch/job/Business-Analyst-Billing-%26-Payments-%28mwd%29/159-de_DE/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "159",
+      "previousSlugs": [
+        "business-analyst-billing-payments-m-w-d-zkb-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "business-analyst-billing-payments-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "business-analyst-billing-payments-m-w-d-zkb-zurich"
+        ]
+      },
+      "firstSeenAt": "2026-12-03T21:17:53.614Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -4438,101 +4439,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-03T21:17:53.614Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:17:53.614Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "business-analyst-billing-payments-m-w-d-zkb-zurich"
-        ],
-        "fr": [
-          "business-analyst-billing-payments-m-w-d-zkb-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "business-analyst-billing-payments-m-w-d-zkb-zurich"
-      ]
-    },
-    {
-      "id": "zkb-34f8bf5d654e",
-      "slug": "collaboratore-trice-investment-controlling-depotbank-zurcher-kantonalbank-zurich",
-      "slugByLocale": {
-        "de": "mitarbeiter-in-investment-controlling-depotbank-zkb-zurich",
-        "it": "collaboratore-trice-investment-controlling-depotbank-zurcher-kantonalbank-zurich",
-        "en": "mitarbeiter-in-investment-controlling-depotbank-zurcher-kantonalbank-zurich",
-        "fr": "mitarbeiter-in-investment-controlling-depotbank-zurcher-kantonalbank-zurich"
-      },
-      "company": "Zürcher Kantonalbank",
-      "companyKey": "zkb",
-      "companyDomain": "zkb.ch",
-      "title": "Mitarbeiter:in Investment Controlling Depotbank",
-      "titleByLocale": {
-        "de": "Mitarbeiter:in Investment Controlling Depotbank",
-        "it": "Collaboratore/trice Investment Controlling Depotbank",
-        "en": "Associate Investment Controlling Depotbank",
-        "fr": "Collaborateur/trice Investment Controlling Depotbank"
-      },
-      "description": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nAls Depotbank bewirtschaften wir in enger Zusammenarbeit mit verschiedenen Fondsleitungen und Vermögensverwaltern eines der grössten Fonds-Portfolios der Schweiz. Im Team Investment Controlling Wertschriftenfonds arbeitest du in einem spezialisierten Umfeld, in dem Fonds-Know-how, Qualität und regulatorische Sicherheit im Fokus stehen. Die Stelle ist als Einstieg im Investment Controlling konzipiert und bietet dir die Möglichkeit, dich schrittweise in die Themenwelt der Wertschriftenfonds einzuarbeiten. Gemeinsam leisten wir einen wichtigen Beitrag zu einer stabilen und effizienten Umsetzung der Anlagestrategien im Interesse unserer Kundschaft und zum Schutz der Anlegerinnen und Anleger.\n\nDeine Aufgaben\n\n- Mitwirken bei der Überwachung der Fondsleitungen im Rahmen des Investment Controllings\n\n- Abwickeln von Fondsprozessen im Depotbankgeschäft (z. B. NAV-Berechnungen, Abstimmungen und Plausibilisierungen)\n\n- Überwachen der Einhaltung der Anlage- und Risikopolitik sowie weiterer Vorgaben von Gesetz und Fondsvertrag\n\n- Unterstützen bei der Sicherstellung der Einhaltung regulatorischer Vorgaben (Kollektivanlagengesetz, Fondsreglemente, interne Richtlinien)\n\n- Mitwirken bei der Weiterentwicklung unseres Service-Angebots und der Optimierung unserer Prozesse mit Fokus auf Digitalisierung und Automatisierung\n\n- Übernehmen von Aufgaben in bereichsübergreifenden Projekten und Einbringen deiner Fachsicht\n\nDein Profil\n\n- Abgeschlossene kaufmännische Ausbildung oder eine vergleichbare Ausbildung im Finanzbereich\n\n- Erste Berufserfahrung im Wertschriften- oder Fondsgeschäft\n\n- Grundkenntnisse im Fondsgeschäft und in relevanten regulatorischen Grundlagen (z. B. Kollektivanlagengesetz) oder die Bereitschaft, dir diese anzueignen\n\n- Analytische Denkweise und Freude am Umgang mit Zahlen, Prozessen und IT-nahen Themen, idealerweise mit Interesse an digitalen Lösungen wie Automatisierung oder künstlicher Intelligenz\n\n- Hohe Lernbereitschaft sowie Interesse, dich in regulatorische und fachliche Themen zu vertiefen\n\n- Du überzeugst mit Eigeninitiative, einer zuverlässigen und strukturierten Arbeitsweise sowie ausgeprägtem Verantwortungs- und Qualitätsbewusstsein\n\n- Sehr gute Deutschkenntnisse in Wort und Schrift, Englischkenntnisse sind von Vorteil",
-      "descriptionByLocale": {
-        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nAls Depotbank bewirtschaften wir in enger Zusammenarbeit mit verschiedenen Fondsleitungen und Vermögensverwaltern eines der grössten Fonds-Portfolios der Schweiz. Im Team Investment Controlling Wertschriftenfonds arbeitest du in einem spezialisierten Umfeld, in dem Fonds-Know-how, Qualität und regulatorische Sicherheit im Fokus stehen. Die Stelle ist als Einstieg im Investment Controlling konzipiert und bietet dir die Möglichkeit, dich schrittweise in die Themenwelt der Wertschriftenfonds einzuarbeiten. Gemeinsam leisten wir einen wichtigen Beitrag zu einer stabilen und effizienten Umsetzung der Anlagestrategien im Interesse unserer Kundschaft und zum Schutz der Anlegerinnen und Anleger.\n\nDeine Aufgaben\n\n- Mitwirken bei der Überwachung der Fondsleitungen im Rahmen des Investment Controllings\n\n- Abwickeln von Fondsprozessen im Depotbankgeschäft (z. B. NAV-Berechnungen, Abstimmungen und Plausibilisierungen)\n\n- Überwachen der Einhaltung der Anlage- und Risikopolitik sowie weiterer Vorgaben von Gesetz und Fondsvertrag\n\n- Unterstützen bei der Sicherstellung der Einhaltung regulatorischer Vorgaben (Kollektivanlagengesetz, Fondsreglemente, interne Richtlinien)\n\n- Mitwirken bei der Weiterentwicklung unseres Service-Angebots und der Optimierung unserer Prozesse mit Fokus auf Digitalisierung und Automatisierung\n\n- Übernehmen von Aufgaben in bereichsübergreifenden Projekten und Einbringen deiner Fachsicht\n\nDein Profil\n\n- Abgeschlossene kaufmännische Ausbildung oder eine vergleichbare Ausbildung im Finanzbereich\n\n- Erste Berufserfahrung im Wertschriften- oder Fondsgeschäft\n\n- Grundkenntnisse im Fondsgeschäft und in relevanten regulatorischen Grundlagen (z. B. Kollektivanlagengesetz) oder die Bereitschaft, dir diese anzueignen\n\n- Analytische Denkweise und Freude am Umgang mit Zahlen, Prozessen und IT-nahen Themen, idealerweise mit Interesse an digitalen Lösungen wie Automatisierung oder künstlicher Intelligenz\n\n- Hohe Lernbereitschaft sowie Interesse, dich in regulatorische und fachliche Themen zu vertiefen\n\n- Du überzeugst mit Eigeninitiative, einer zuverlässigen und strukturierten Arbeitsweise sowie ausgeprägtem Verantwortungs- und Qualitätsbewusstsein\n\n- Sehr gute Deutschkenntnisse in Wort und Schrift, Englischkenntnisse sind von Vorteil",
-        "it": "La Banca vicina\n\nLa Zürcher Kantonalbank è la seconda più grande banca universale e la più grande banca cantonale in Svizzera. Con forti radici regionali nell'area economica di Zurigo, siamo stati per stabilità, fiducia e azione sostenibile per oltre 150 anni. Ci assumiamo la responsabilità per i nostri clienti, dipendenti e società e quindi creiamo un valore aggiunto reale per la regione.\n\nCome banca depositaria, gestiamo uno dei maggiori portafogli di fondi in Svizzera in stretta collaborazione con vari gestori di fondi e asset manager. Nel team Investment Controlling Securities Fund, lavori in un ambiente specializzato in cui il know-how, la qualità e la sicurezza regolamentare sono al centro. La posizione è progettata come punto di ingresso nel controllo degli investimenti e vi offre l'opportunità di familiarizzare gradualmente con il tema dei fondi di titoli. Insieme, forniamo un importante contributo all'implementazione stabile ed efficiente delle strategie di investimento negli interessi dei nostri clienti e alla protezione degli investitori.\n\nI tuoi compiti\n\n- Partecipazione alla supervisione della gestione dei fondi nel quadro del controllo degli investimenti\n\n- Stabilimento dei processi di fondo nel settore bancario custodito (ad esempio calcoli NAV, conciliazioni e controlli di plausibilità)\n\n- Monitorare la conformità alla politica degli investimenti e dei rischi, nonché altri requisiti di legge e contratto di fondo\n\n- Sostegno al rispetto dei requisiti normativi (legge sugli investimenti collettivi, regolamenti sui fondi, linee guida interne)\n\n- Partecipa all'ulteriore sviluppo della nostra offerta di servizi e all'ottimizzazione dei nostri processi con particolare attenzione alla digitalizzazione e all'automazione\n\n- Assumere compiti in progetti cross-divisionali e contribuire alla vostra competenza\n\nIl tuo profilo\n\n- Formazione commerciale completa o formazione comparabile in finanza\n\n- Esperienza professionale iniziale in titoli o attività di fondo\n\n- Conoscenza di base delle attività di fondo e dei principi normativi rilevanti (ad esempio la legge sugli investimenti collettivi) o la volontà di acquisirli\n\n- Il pensiero analitico e il piacere di affrontare numeri, processi e argomenti legati all'IT, idealmente con un interesse per soluzioni digitali come l'automazione o l'intelligenza artificiale\n\n- Alta disponibilità a imparare e interesse a approfondire argomenti normativi e professionali\n\n- Convinci con la tua iniziativa, con un metodo di lavoro affidabile e strutturato e con un forte senso di responsabilità e qualità\n\n- Molto buone competenze tedesche in parola e scrittura, le abilità inglesi sono un vantaggio",
-        "en": "The Near Bank\n\nThe Zürcher Kantonalbank is the second largest universal bank and the largest cantonal bank in Switzerland. With strong regional roots in the Zurich economic area, we have stood for stability, trust and sustainable action for more than 150 years. We take responsibility for our customers, employees and society and thus create real added value for the region.\n\nAs a custodian bank, we manage one of the largest fund portfolios in Switzerland in close cooperation with various fund managers and asset managers. In the Investment Controlling Securities Fund team, you work in a specialized environment where fund know-how, quality and regulatory security are the focus. The position is designed as an entry point in investment controlling and offers you the opportunity to gradually familiarize yourself with the topic of securities funds. Together, we make an important contribution to the stable and efficient implementation of investment strategies in the interests of our customers and to the protection of investors.\n\nYour tasks\n\n- Participation in the supervision of fund management within the framework of investment controlling\n\n- Settlement of fund processes in custodian banking (e.g. NAV calculations, reconciliations and plausibility checks)\n\n- Monitor compliance with investment and risk policy as well as other requirements of law and fund contract\n\n- Support in ensuring compliance with regulatory requirements (collective investment law, fund regulations, internal guidelines)\n\n- Participate in the further development of our service offering and the optimization of our processes with a focus on digitalization and automation\n\n- Assuming tasks in cross-divisional projects and contributing your expertise\n\nYour profile\n\n- Completed commercial training or comparable training in finance\n\n- Initial professional experience in securities or fund business\n\n- Basic knowledge of the fund business and relevant regulatory principles (e.g. Collective Investment Act) or the willingness to acquire them\n\n- Analytical thinking and pleasure in dealing with numbers, processes and IT-related topics, ideally with an interest in digital solutions such as automation or artificial intelligence\n\n- High willingness to learn and interest in delving into regulatory and professional topics\n\n- You convince with your own initiative, a reliable and structured working method as well as a strong sense of responsibility and quality\n\n- Very good German skills in word and writing, English skills are an advantage",
-        "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous sommes synonymes de stabilité, de confiance et d'action durable depuis plus de 150 ans. Nous prenons en charge nos clients, nos employés et notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nEn tant que banque dépositaire, nous gérons l'un des plus grands portefeuilles de fonds en Suisse en étroite collaboration avec divers gestionnaires de fonds et gestionnaires d'actifs. Dans l'équipe du Fonds de contrôle des placements, vous travaillez dans un environnement spécialisé où le savoir-faire, la qualité et la sécurité réglementaire sont au cœur des préoccupations. La position est conçue comme un point d'entrée dans le contrôle des investissements et vous offre la possibilité de vous familiariser progressivement avec le sujet des fonds de valeurs mobilières. Ensemble, nous apportons une contribution importante à la mise en œuvre stable et efficace des stratégies d'investissement dans l'intérêt de nos clients et à la protection des investisseurs.\n\nVos tâches\n\n- Participation à la supervision de la gestion des fonds dans le cadre du contrôle des investissements\n\n- Règlement des processus de fonds dans les banques dépositaires (p. ex. calculs de NAV, rapprochements et vérifications de plausibilité)\n\n- Surveiller le respect de la politique d'investissement et de risque ainsi que d'autres exigences du droit et du contrat de fonds\n\n- Appui au respect des exigences réglementaires (loi sur les investissements collectifs, règlement des fonds, lignes directrices internes)\n\n- Participer au développement de notre offre de services et à l'optimisation de nos processus en mettant l'accent sur la numérisation et l'automatisation\n\n- En assumant des tâches dans des projets interdivisionnels et en apportant votre expertise\n\nVotre profil\n\n- Formation commerciale terminée ou formation comparable en finance\n\n- Expérience professionnelle initiale en valeurs mobilières ou en fonds\n\n- Connaissance de base des activités du fonds et des principes réglementaires pertinents (p. ex. la Loi sur l'investissement collectif) ou volonté de les acquérir\n\n- Pensée analytique et plaisir à traiter des nombres, des processus et des sujets liés aux TI, idéalement avec un intérêt pour les solutions numériques telles que l'automatisation ou l'intelligence artificielle\n\n- Haute volonté d'apprendre et intérêt à explorer des sujets réglementaires et professionnels\n\n- Vous convainquez avec votre propre initiative, une méthode de travail fiable et structurée ainsi qu'un fort sens des responsabilités et de la qualité\n\n- Très bonnes compétences en allemand en paroles et en écriture, compétences en anglais sont un avantage"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.zkb.ch/job/Mitarbeiterin-Investment-Controlling-Depotbank/124-de_DE/",
-      "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-02T15:01:12.699Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Finanza",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Finanza / Banca",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.zkb.ch/job/Mitarbeiterin-Investment-Controlling-Depotbank/124-de_DE/",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "externalId": "124",
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-investment-controlling-depotbank-zkb-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "mitarbeiter-in-investment-controlling-depotbank-zkb-zurich"
-      ],
-      "salaryMin": 113000,
-      "salaryMax": 198500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Bahnhofstrasse 9",
-      "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-02T15:01:12.699Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:12.699Z",
-      "crawlerMissStreak": 2
+      "validThrough": "2027-03-04T09:19:20.224Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
