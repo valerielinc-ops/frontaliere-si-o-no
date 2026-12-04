@@ -324,10 +324,13 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
       job(`/fr/trouver-emploi-tessin/${slug}-fr/`),
     ].map((loc) => ({ loc, lastmod, group: it }));
   };
-  const seed = (entries: Array<{ loc: string; lastmod: string | null; group?: string; sourceLang?: string }>) => {
+  type Entry = { loc: string; lastmod: string | null; group?: string; sourceLang?: string };
+  /** `known` were already in the sitemaps on the day the ledger was created, so only their lastmod can make them new. */
+  const seed = (entries: Entry[], known: Entry[] = []) => {
     const l = createLedger(day0);
-    observeSitemap(l, entries, today);
-    return { l, groups: buildJobGroups(entries) };
+    observeSitemap(l, known, day0);
+    observeSitemap(l, [...known, ...entries], today);
+    return { l, groups: buildJobGroups([...known, ...entries]) };
   };
 
   it('reads the job identity from the hreflang x-default of a sitemap block', () => {
@@ -356,10 +359,7 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
   });
 
   it('once the job was notified, its other locales are covered: not new, not re-sent, behind the backlog of other jobs', () => {
-    const { l, groups } = seed([
-      ...fourLocales('one', '2026-12-04'),
-      { loc: job('/cerca-lavoro-berna/old/'), lastmod: '2026-11-01' },
-    ]);
+    const { l, groups } = seed(fourLocales('one', '2026-12-04'), [{ loc: job('/cerca-lavoro-berna/old/'), lastmod: '2026-11-01' }]);
     const [first] = planSubmissions(l, { today, max: 10, groups });
     recordOutcome(l, first, 'sent', today);
     const next = planSubmissions(l, { today, max: 10, groups });
@@ -393,7 +393,7 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
 
   it('a job stays new for 72 hours, then falls to the backlog', () => {
     expect(NEW_JOB_DAYS).toBe(3);
-    const { l, groups } = seed([{ loc: job('/cerca-lavoro-ticino/x/'), lastmod: '2026-12-01' }, { loc: job('/cerca-lavoro-ticino/y/'), lastmod: '2026-11-30' }]);
+    const { l, groups } = seed([], [{ loc: job('/cerca-lavoro-ticino/x/'), lastmod: '2026-12-01' }, { loc: job('/cerca-lavoro-ticino/y/'), lastmod: '2026-11-30' }]);
     const plan = planSubmissions(l, { today, max: 10, groups });
     expect(plan.map((p) => [p.tier, p.url])).toEqual([
       ['new', job('/cerca-lavoro-ticino/x/')],
