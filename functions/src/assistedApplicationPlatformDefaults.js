@@ -318,12 +318,29 @@ function yearOf(value) {
   return match ? Number(match[1]) : null;
 }
 
+// A first-person statement can supply employment dates even when the CV extractor
+// finds no structured roles, for example when the uploaded document is a letter.
+function narrativeEmploymentStart(cvText) {
+  const statements = String(cvText || '').normalize('NFC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+  const workStatement = /^(?:ho lavorato|lavoro|(?:vanto|ho maturato)\s+(?:un'\s*|una\s+|\d+\s+anni\s+di\s+)?esperienza|i (?:worked|have worked)|j'ai travaill[ée]|ich (?:arbeitete|habe gearbeitet))\b/iu;
+  const range = /\b(?:dal|da|from|de|du|von)\s+(\d{4})\s+(?:fino al|al|to|until|à|au|bis)\s+(\d{4})\b/iu;
+  const starts = [];
+  for (const statement of statements.split(/[.!?;]\s+/)) {
+    const sentence = statement.trim();
+    if (!workStatement.test(sentence) || /\b(?:non|not|jamais|nicht)\b/i.test(sentence)) continue;
+    const match = range.exec(sentence);
+    const first = yearOf(match?.[1]);
+    const last = yearOf(match?.[2]);
+    if (first && last && first < last) starts.push(first);
+  }
+  return starts.length ? Math.min(...starts) : null;
+}
+
 /**
- * The date of birth: the CV's own when it states one, else 1 January of the
- * year the candidate was 18 at the end of the Maturità (or, failing that, at
- * the start of university). `estimated` says which.
+ * Prefer the stated date. Otherwise estimate 1 January from the education or
+ * employment timeline, with employment stated in prose as the last fallback.
  */
-export function platformDateOfBirth(profile = {}) {
+export function platformDateOfBirth(profile = {}, cvText = '') {
   const stated = isoDateOf(profile?.dateOfBirth);
   if (stated) return { value: stated, estimated: false };
   const education = Array.isArray(profile?.education) ? profile.education : [];
@@ -344,8 +361,11 @@ export function platformDateOfBirth(profile = {}) {
     : university.length ? Math.min(...university) - PLATFORM_SCHOOL_LEAVING_AGE
       : leaving.length ? Math.min(...leaving) - PLATFORM_SCHOOL_LEAVING_AGE
         : started.length ? Math.min(...started) - PLATFORM_SCHOOL_LEAVING_AGE
-          : experienced.length ? Math.min(...experienced) - PLATFORM_SCHOOL_LEAVING_AGE : null;
-  return year ? { value: `${year}-01-01`, estimated: true } : null;
+          : experienced.length ? Math.min(...experienced) - PLATFORM_SCHOOL_LEAVING_AGE
+          : null;
+  const proseStart = year ? null : narrativeEmploymentStart(cvText);
+  const birthYear = year ?? (proseStart ? proseStart - PLATFORM_SCHOOL_LEAVING_AGE : null);
+  return birthYear ? { value: `${birthYear}-01-01`, estimated: true } : null;
 }
 
 // The level of a title of study, highest first (owner mandate 2026-11-10: the education level comes from the
@@ -517,7 +537,7 @@ export function platformCandidateFacts({ order = {}, profile = {}, identity = {}
   const streetName = statedStreet ? statedStreet.replace(/\s*,?\s*\d{1,5}[a-z]?\s*$/i, '').trim() || statedStreet
     : PLATFORM_STREETS[seedNumber(key, 'street') % PLATFORM_STREETS.length];
   const street = statedStreet && /\d/.test(statedStreet) ? statedStreet : `${streetName} ${houseNumber}`;
-  const birth = platformDateOfBirth(profile);
+  const birth = platformDateOfBirth(profile, cvText);
   const age = birth ? ageOn(birth.value, nowMs) : null;
   const statedCivil = civilStatusCode(personal?.civilStatus);
   const civilStatus = statedCivil || (age === null ? '' : age > PLATFORM_MARRIED_ABOVE_AGE ? 'married' : 'single');

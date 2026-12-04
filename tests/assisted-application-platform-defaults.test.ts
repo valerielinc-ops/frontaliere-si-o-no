@@ -93,6 +93,32 @@ describe('candidate facts', () => {
     expect(ageOn('1982-01-01', NOW)).toBe(44);
   });
 
+  it('uses employment dates from the uploaded text when the structured timeline is empty', () => {
+    const cvText = "Vanto un’esperienza di ben 12 anni nel settore, maturata continuativamente\ndal 2008 fino al 2020.";
+    expect(platformCandidateFacts({ cvText, nowMs: NOW })).toMatchObject({
+      dateOfBirth: '1990-01-01', dateOfBirthEstimated: true,
+    });
+    expect(platformDateOfBirth({}, 'I worked as a baker from 2011 to 2021.')).toEqual({
+      value: '1993-01-01', estimated: true,
+    });
+    expect(platformDateOfBirth({ experience: [{ start: '2010' }] }, cvText)).toEqual({
+      value: '1992-01-01', estimated: true,
+    });
+    expect(platformDateOfBirth({ dateOfBirth: '1991-04-03' }, cvText)).toEqual({
+      value: '1991-04-03', estimated: false,
+    });
+  });
+
+  it.each([
+    'Milano, 3 settembre 2025.',
+    'L’azienda è stata operativa dal 2008 fino al 2020.',
+    'Non ho lavorato dal 2008 al 2020.',
+    'Ho lavorato a Milano, non dal 2008 al 2020.',
+    'Ho lavorato dal 2020 al 2008.',
+  ])('does not estimate a birth date from %s', (cvText) => {
+    expect(platformDateOfBirth({}, cvText)).toBeNull();
+  });
+
   it('sets the civil status from the age: married above 35, single otherwise; the CV wins', () => {
     expect(facts).toMatchObject({ age: 34, civilStatus: 'single', civilStatusEstimated: true });
     const older = platformCandidateFacts({ profile: { education: [{ degree: 'Laurea', institution: 'Politecnico di Milano', start: '2000' }] }, nowMs: NOW });
