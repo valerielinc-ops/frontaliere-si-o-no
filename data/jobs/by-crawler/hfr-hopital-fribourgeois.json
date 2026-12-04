@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-03T21:34:36.761Z",
-  "runId": "47205688272",
+  "assembledAt": "2026-12-04T09:41:59.945Z",
+  "runId": "47305675238",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:28.354Z",
+      "crawledAt": "2026-12-04T09:41:15.242Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:34:28.354Z",
+      "validThrough": "2027-01-28T09:41:15.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:27.603Z",
+      "crawledAt": "2026-12-04T09:41:14.478Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:34:27.603Z",
+      "validThrough": "2027-01-28T09:41:14.478Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:27.082Z",
+      "crawledAt": "2026-12-04T09:41:13.702Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -264,7 +264,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:34:27.082Z",
+      "validThrough": "2027-01-28T09:41:13.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:26.559Z",
+      "crawledAt": "2026-12-04T09:41:13.151Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -354,7 +354,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:34:26.559Z",
+      "validThrough": "2027-01-28T09:41:13.151Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,7 +389,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:26.035Z",
+      "crawledAt": "2026-12-04T09:41:12.359Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -440,7 +440,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:34:26.035Z",
+      "validThrough": "2027-01-27T09:41:12.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -474,7 +474,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:25.525Z",
+      "crawledAt": "2026-12-04T09:41:11.581Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -522,7 +522,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:34:25.525Z",
+      "validThrough": "2027-02-03T09:41:11.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -556,7 +556,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:24.789Z",
+      "crawledAt": "2026-12-04T09:41:11.042Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -607,7 +607,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:34:24.789Z",
+      "validThrough": "2027-02-03T09:41:11.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -642,7 +642,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:24.029Z",
+      "crawledAt": "2026-12-04T09:41:10.268Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -693,7 +693,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:34:24.029Z",
+      "validThrough": "2027-02-03T09:41:10.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +727,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:23.507Z",
+      "crawledAt": "2026-12-04T09:41:09.501Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -775,7 +775,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:34:23.507Z",
+      "validThrough": "2027-02-03T09:41:09.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -810,7 +810,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:22.664Z",
+      "crawledAt": "2026-12-04T09:41:08.520Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -861,7 +861,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:34:22.664Z",
+      "validThrough": "2027-02-04T09:41:08.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -895,7 +895,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:21.895Z",
+      "crawledAt": "2026-12-04T09:41:07.976Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -946,7 +946,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:34:21.895Z",
+      "validThrough": "2027-02-04T09:41:07.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -981,7 +981,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1591",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:21.143Z",
+      "crawledAt": "2026-12-04T09:41:07.209Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1032,7 +1032,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:34:21.143Z",
+      "validThrough": "2027-02-07T09:41:07.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1067,7 +1067,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:20.624Z",
+      "crawledAt": "2026-12-04T09:41:06.581Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -1118,7 +1118,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:34:20.624Z",
+      "validThrough": "2027-02-09T09:41:06.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1152,7 +1152,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:20.101Z",
+      "crawledAt": "2026-12-04T09:41:05.786Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1203,7 +1203,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:34:20.101Z",
+      "validThrough": "2027-02-12T09:41:05.786Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,7 +1238,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:19.587Z",
+      "crawledAt": "2026-12-04T09:41:05.014Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1299,7 +1299,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:34:19.587Z",
+      "validThrough": "2027-02-12T09:41:05.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1334,7 +1334,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:18.868Z",
+      "crawledAt": "2026-12-04T09:41:04.248Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1379,7 +1379,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:34:18.868Z",
+      "validThrough": "2027-02-16T09:41:04.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1413,7 +1413,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:18.326Z",
+      "crawledAt": "2026-12-04T09:41:03.409Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1464,7 +1464,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:34:18.326Z",
+      "validThrough": "2027-02-22T09:41:03.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1499,7 +1499,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1663",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:17.758Z",
+      "crawledAt": "2026-12-04T09:41:02.507Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1550,7 +1550,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:34:17.758Z",
+      "validThrough": "2027-02-25T09:41:02.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1585,7 +1585,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:17.244Z",
+      "crawledAt": "2026-12-04T09:41:01.951Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1636,7 +1636,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:34:17.244Z",
+      "validThrough": "2027-02-28T09:41:01.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1670,7 +1670,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:16.441Z",
+      "crawledAt": "2026-12-04T09:41:01.172Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1721,7 +1721,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:34:16.441Z",
+      "validThrough": "2027-02-28T09:41:01.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1756,7 +1756,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:15.642Z",
+      "crawledAt": "2026-12-04T09:41:00.256Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1807,7 +1807,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:34:15.642Z",
+      "validThrough": "2027-03-02T09:41:00.256Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1842,7 +1842,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:15.147Z",
+      "crawledAt": "2026-12-04T09:40:59.393Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1879,7 +1879,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:34:15.147Z",
+      "validThrough": "2027-03-03T09:40:59.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1914,7 +1914,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1622",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:14.409Z",
+      "crawledAt": "2026-12-04T09:40:58.505Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1967,41 +1967,42 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:34:14.409Z",
+      "validThrough": "2027-03-03T09:40:58.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-e84a530edcbc",
-      "slug": "aide-soignant-e-hfr-hopital-fribourgeois-fribourg",
+      "slug": "carriera-hopital-fribourgeois-hfr-fribourg",
       "slugByLocale": {
-        "fr": "aide-soignant-e-hfr-hopital-fribourgeois-fribourg",
-        "it": "aide-soignant-e-hfr-hopital-fribourgeois-fribourg",
-        "en": "aide-soignant-e-hfr-hopital-fribourgeois-fribourg",
-        "de": "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
+        "it": "carriera-hopital-fribourgeois-hfr-fribourg",
+        "en": "caregiver-hopital-fribourgeois-hfr-fribourg",
+        "de": "pflegeperson-hopital-fribourgeois-hfr-fribourg",
+        "fr": "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
       "companyDomain": "h-fr.ch",
       "title": "Aide-soignant-e",
       "titleByLocale": {
-        "fr": "Aide-soignant-e",
         "it": "Carriera",
         "en": "Caregiver",
-        "de": "Pflegeperson"
+        "de": "Pflegeperson",
+        "fr": "Aide-soignant-e"
       },
       "description": "Nous recherchons une personne qui apprécie de travailler en horaires de douze heures et à l'aise avec les horaires de travail de nuit\n\n• soutenir et aider le personnel soignant diplômé dans les situations de soins simples et complexes\n\n• accompagner les patients dans l'organisation de leur vie quotidienne en situation stable selon les instructions du personnel soignant\n\n• mener des actions visant à promouvoir la santé et la prévention chez la personne soignée\n\n• assurer les tâches logistiques et la maintenance de l’unité\n\n• collaborer avec l’ICUS dans la gestion des stocks et des besoins en matériel du service\n\n• assurer une certaine autonomie dans la gestion des stocks, d’intendance et de maintenance\n\n• formation d'auxiliaire de santé CRS ou d’aide soignant-e\n\n• expérience minimale de dix ans le domaine des soins\n\n• intérêt pour les soins, l'accompagnement et le soutien des personnes ayant besoin de soins\n\n• connaissances informatiques de base\n\n• maîtrise de la langue française et allemande\n\n• compétences sociales élevées, flexibilité, engagement et fiabilité\n\n• intérêt pour le travail en équipe, les tâches logistiques et ménagères\n\n• rigueur, flexibilité et autonomie, créativité",
       "descriptionByLocale": {
-        "fr": "Nous recherchons une personne qui apprécie de travailler en horaires de douze heures et à l'aise avec les horaires de travail de nuit\n\n• soutenir et aider le personnel soignant diplômé dans les situations de soins simples et complexes\n\n• accompagner les patients dans l'organisation de leur vie quotidienne en situation stable selon les instructions du personnel soignant\n\n• mener des actions visant à promouvoir la santé et la prévention chez la personne soignée\n\n• assurer les tâches logistiques et la maintenance de l’unité\n\n• collaborer avec l’ICUS dans la gestion des stocks et des besoins en matériel du service\n\n• assurer une certaine autonomie dans la gestion des stocks, d’intendance et de maintenance\n\n• formation d'auxiliaire de santé CRS ou d’aide soignant-e\n\n• expérience minimale de dix ans le domaine des soins\n\n• intérêt pour les soins, l'accompagnement et le soutien des personnes ayant besoin de soins\n\n• connaissances informatiques de base\n\n• maîtrise de la langue française et allemande\n\n• compétences sociales élevées, flexibilité, engagement et fiabilité\n\n• intérêt pour le travail en équipe, les tâches logistiques et ménagères\n\n• rigueur, flexibilité et autonomie, créativité",
         "it": "Stiamo cercando una persona che si diverte a lavorare in dodici ore e confortevole con orari di lavoro notturni\n\n• supporto e supporto ai laureati in situazioni di cura semplici e complesse\n\n• accompagnare i pazienti nell'organizzazione della loro vita quotidiana in una situazione stabile secondo le istruzioni del personale sanitario\n\n• intraprendere azioni volte a promuovere la salute e la prevenzione nell'ambito delle cure\n\n• fornire logistica e manutenzione unità\n\n• collaborare con ICUS nella gestione dei requisiti di inventario e attrezzature di servizio\n\n• garantire una certa autonomia nella gestione delle scorte, nella gestione e nella manutenzione\n\n• CRS/Career Assistant Training\n\n• esperienza minima di dieci anni nel campo della cura\n\n• interesse per la cura, il sostegno e il sostegno delle persone che hanno bisogno di cura\n\n• conoscenza del computer di base\n\n• padronanza delle lingue francese e tedesca\n\n• alte competenze sociali, flessibilità, impegno e affidabilità\n\n• interesse per il lavoro di squadra, la logistica e le attività domestiche\n\n• rigore, flessibilità e autonomia, creatività",
         "en": "We are looking for a person who enjoys working in twelve-hour hours and comfortable with night work schedules\n\n• support and support graduate caregivers in simple and complex care situations\n\n• accompanying patients in the organisation of their daily life in a stable situation according to the instructions of the healthcare staff\n\n• undertaking actions to promote health and prevention in the cared for\n\n• provide logistics and unit maintenance\n\n• collaborate with ICUS in the management of inventory and service equipment requirements\n\n• ensure some autonomy in stock management, stewardship and maintenance\n\n• CRS/Career Assistant Training\n\n• minimum experience of ten years in the field of care\n\n• interest in the care, support and support of people in need of care\n\n• basic computer knowledge\n\n• mastery of the French and German languages\n\n• high social skills, flexibility, commitment and reliability\n\n• interest in teamwork, logistics and household tasks\n\n• rigour, flexibility and autonomy, creativity",
-        "de": "Wir suchen eine Person, die gerne in zwölf Stunden arbeitet und sich mit Nachtarbeitsplänen wohl fühlt\n\n• Unterstützung und Unterstützung von Diplom-Betreuern in einfachen und komplexen Pflegesituationen\n\n• Patienten bei der Organisation ihres täglichen Lebens in einer stabilen Situation nach den Anweisungen des Gesundheitspersonals begleiten\n\n• Durchführung von Maßnahmen zur Förderung der Gesundheit und Prävention in der betreuten\n\n• Bereitstellung von Logistik und Instandhaltung von Einheiten\n\n• Zusammenarbeit mit ICUS bei der Verwaltung von Inventar- und Serviceausrüstungsanforderungen\n\n• Gewährleistung einer gewissen Autonomie bei der Bestandsverwaltung, Verwaltung und Wartung\n\n• CRS/Karriereassistenzausbildung\n\n• Mindesterfahrung von zehn Jahren im Bereich Pflege\n\n• Interesse an Pflege, Unterstützung und Unterstützung von Pflegebedürftigen\n\n• Computer-Grundkenntnisse\n\n• Beherrschung der französischen und deutschen Sprachen\n\n• hohe soziale Kompetenzen, Flexibilität, Engagement und Zuverlässigkeit\n\n• Interesse an Teamarbeit, Logistik und Haushaltsaufgaben\n\n• Strenge, Flexibilität und Autonomie, Kreativität"
+        "de": "Wir suchen eine Person, die gerne in zwölf Stunden arbeitet und sich mit Nachtarbeitsplänen wohl fühlt\n\n• Unterstützung und Unterstützung von Diplom-Betreuern in einfachen und komplexen Pflegesituationen\n\n• Patienten bei der Organisation ihres täglichen Lebens in einer stabilen Situation nach den Anweisungen des Gesundheitspersonals begleiten\n\n• Durchführung von Maßnahmen zur Förderung der Gesundheit und Prävention in der betreuten\n\n• Bereitstellung von Logistik und Instandhaltung von Einheiten\n\n• Zusammenarbeit mit ICUS bei der Verwaltung von Inventar- und Serviceausrüstungsanforderungen\n\n• Gewährleistung einer gewissen Autonomie bei der Bestandsverwaltung, Verwaltung und Wartung\n\n• CRS/Karriereassistenzausbildung\n\n• Mindesterfahrung von zehn Jahren im Bereich Pflege\n\n• Interesse an Pflege, Unterstützung und Unterstützung von Pflegebedürftigen\n\n• Computer-Grundkenntnisse\n\n• Beherrschung der französischen und deutschen Sprachen\n\n• hohe soziale Kompetenzen, Flexibilität, Engagement und Zuverlässigkeit\n\n• Interesse an Teamarbeit, Logistik und Haushaltsaufgaben\n\n• Strenge, Flexibilität und Autonomie, Kreativität",
+        "fr": "Nous recherchons une personne qui apprécie de travailler en horaires de douze heures et à l'aise avec les horaires de travail de nuit\n\n• soutenir et aider le personnel soignant diplômé dans les situations de soins simples et complexes\n\n• accompagner les patients dans l'organisation de leur vie quotidienne en situation stable selon les instructions du personnel soignant\n\n• mener des actions visant à promouvoir la santé et la prévention chez la personne soignée\n\n• assurer les tâches logistiques et la maintenance de l’unité\n\n• collaborer avec l’ICUS dans la gestion des stocks et des besoins en matériel du service\n\n• assurer une certaine autonomie dans la gestion des stocks, d’intendance et de maintenance\n\n• formation d'auxiliaire de santé CRS ou d’aide soignant-e\n\n• expérience minimale de dix ans le domaine des soins\n\n• intérêt pour les soins, l'accompagnement et le soutien des personnes ayant besoin de soins\n\n• connaissances informatiques de base\n\n• maîtrise de la langue française et allemande\n\n• compétences sociales élevées, flexibilité, engagement et fiabilité\n\n• intérêt pour le travail en équipe, les tâches logistiques et ménagères\n\n• rigueur, flexibilité et autonomie, créativité"
       },
+      "needsRetranslation": false,
       "location": "Fribourg, Switzerland",
       "canton": "FR",
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:34:13.828Z",
+      "crawledAt": "2026-12-04T09:40:57.587Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2022,9 +2023,22 @@
       "jobReqId": "1624",
       "externalId": "1624",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-03T21:34:13.828Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "en": [
+          "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "de": [
+          "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
+        ]
       },
+      "previousSlugs": [
+        "aide-soignant-e-hfr-hopital-fribourgeois-fribourg"
+      ],
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -2039,9 +2053,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:34:13.828Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:34:13.828Z"
+      "validThrough": "2027-03-04T09:40:57.587Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
