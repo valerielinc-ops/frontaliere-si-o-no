@@ -97,6 +97,7 @@ export const BOT_AUDIT_LIVE_DATA_ROOTS = Object.freeze([
   'data/keyword-pages-config.json',
   'data/linkedin-member-posted.json',
   'data/local-mt-negative-cache.json',
+  'data/locale-slug-route-owners.json',
   'data/noslash-keep.json',
   'data/orphan-indexed-job-slugs.json',
   'data/orphan-reconciliation-history.json',

@@ -393,6 +393,9 @@ jobs:
           if [ -f /tmp/winners/previous-slug-winners.json ]; then
             cp /tmp/winners/previous-slug-winners.json data/previous-slug-winners.json
           fi
+          if [ -f /tmp/winners/locale-slug-route-owners.json ]; then
+            cp /tmp/winners/locale-slug-route-owners.json data/locale-slug-route-owners.json
+          fi
           # Materialize one trusted snapshot for every consumer. Prefer the
           # exact build artifact; profile_sequential has no jobs-master, so
           # assemble the checked-in per-crawler slices at this build SHA.
@@ -462,14 +465,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet data/previous-slug-winners.json; then
+          # The locale slug route owners file (the memory of who holds each
+          # translated route) rides the same commit and the same guards.
+          if git diff --quiet data/previous-slug-winners.json data/locale-slug-route-owners.json; then
             echo "[previous-slug-winners] no changes to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/previous-slug-winners.json
-          git commit -m "chore(seo): sync previous-slug winners registry"
+          git add data/previous-slug-winners.json data/locale-slug-route-owners.json
+          git commit -m "chore(seo): sync previous-slug winners and locale route owners registries"
           # Same silent-stash-pop anti-pattern flagged in PR #3445 (review
           # 2026-07-04): `|| true` on push tolerated the benign "nothing to
           # stash" case, but also swallowed real push failures, and `|| true`
@@ -489,7 +494,7 @@ jobs:
             stashed=1
           fi
           bash scripts/lib/git-push-with-retry.sh \
-            --in-place-resolver-cmd "node scripts/lib/resolve-winners-conflict.mjs && git add -A"
+            --in-place-resolver-cmd "node scripts/lib/resolve-winners-conflict.mjs && node scripts/lib/resolve-route-owners-conflict.mjs && git add -A"
           if [ "$stashed" = "1" ]; then
             if ! git stash pop; then
               echo "::error::Failed to restore stashed validation-build-tree state after push-retry; stash left in stack for manual recovery"
