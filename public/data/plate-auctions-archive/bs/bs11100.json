@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "bs-motorcycle-11100",
+      "sourceKey": "BS",
+      "sourceRecordId": "motorcycle-11100",
+      "canton": "Basilea Città",
+      "platePrefix": "BS",
+      "plateNumber": "11100",
+      "normalizedPlate": "BS11100",
+      "listingType": "fixed-price",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "startingPriceChf": 250,
+      "closedAt": "2026-12-04T07:56:10.909Z",
+      "officialAuctionUrl": "https://www.bs.ch/themen/mobilitaet/kontrollschilder/wunschkontrollschilder",
+      "officialDetailUrl": "https://media.bs.ch/original_file/8b5d9be432ac02be18c1eea3238950eb683ae93a/wuko-mr-37.pdf",
+      "sourceFetchedAt": "2026-12-04T07:56:10.909Z",
+      "lastVerifiedAt": "2026-12-04T07:56:10.909Z",
+      "firstSeenAt": "2026-10-26T22:41:07.543Z",
+      "lastSeenAt": "2026-12-04T07:56:10.909Z",
+      "sourceCategory": "fixed-price-order",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "e603b9cb8d39"
+    }
+  ]
+}
