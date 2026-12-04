@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-04T09:05:28.593Z",
+  "generatedAt": "2026-12-04T11:29:50.109Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -41081,6 +41081,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-27T16:17:33.393Z"
+    },
+    "guidle:AcLSJun::6d8be89c3c166c0a704168b0c6ffc03b4a79f7fe536854e2e31b5226baf42812": {
+      "id": "guidle:AcLSJun",
+      "sourceDescriptionHash": "6d8be89c3c166c0a704168b0c6ffc03b4a79f7fe536854e2e31b5226baf42812",
+      "description": "La manifestazione a Zurigo comprende esibizioni di motocross freestyle. Il pilota svizzero di FMX Mike Pfister e il suo team propongono salti e acrobazie.",
+      "descriptionByLocale": {
+        "it": "La manifestazione a Zurigo comprende esibizioni di motocross freestyle. Il pilota svizzero di FMX Mike Pfister e il suo team propongono salti e acrobazie.",
+        "en": "The event in Zürich features freestyle motocross demonstrations. Jumps and stunts are performed by Mike Pfister, a Swiss FMX rider, alongside his team.",
+        "de": "Die Veranstaltung in Zürich umfasst Vorführungen im Freestyle-Motocross. Der Schweizer FMX-Fahrer Mike Pfister und sein Team zeigen dabei Sprünge und Stunts.",
+        "fr": "Des démonstrations de motocross freestyle figurent au programme à Zurich. Mike Pfister, pilote suisse de FMX, présente des sauts et des figures avec son équipe."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-04T11:25:39.553Z"
     },
     "guidle:ACLTp75::d620335c1505cb29ddbb241e38ffb6b513428f14241cc80f1105ae3cd4e17ad7": {
       "id": "guidle:ACLTp75",
@@ -217423,8 +217437,8 @@
       "id": "ge-agenda:ravember-2026",
       "sourceDescriptionHash": "85d229758868beab60e8eda788944623f4baa5d5d63e32a314572a3562563c1c",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T08:56:56.748Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-04T11:20:29.267Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -218265,15 +218279,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AcLSJun::6d8be89c3c166c0a704168b0c6ffc03b4a79f7fe536854e2e31b5226baf42812": {
-      "id": "guidle:AcLSJun",
-      "sourceDescriptionHash": "6d8be89c3c166c0a704168b0c6ffc03b4a79f7fe536854e2e31b5226baf42812",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T08:57:48.464Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AcmiPbr::8ab8119b1f9745cacea3c16748237f236926d184a57cd13c3308160ed4542abc": {
       "id": "guidle:AcmiPbr",
       "sourceDescriptionHash": "8ab8119b1f9745cacea3c16748237f236926d184a57cd13c3308160ed4542abc",
@@ -218413,8 +218418,8 @@
       "id": "guidle:AdTZrb3",
       "sourceDescriptionHash": "08ce00f5aea33b024f594afb58f0d05725027b39b003a2b9c22bc146ca57f814",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T08:51:54.272Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-04T11:21:41.850Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219205,8 +219210,8 @@
       "id": "guidle:Am9kJu4",
       "sourceDescriptionHash": "6a09e3ac0b3a08bca56fc627f5ae910d95b66651d2caaafb9ac5f5f997f2254e",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T08:56:45.477Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-04T11:25:15.695Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219547,8 +219552,8 @@
       "id": "guidle:APH5tGD",
       "sourceDescriptionHash": "6a09e3ac0b3a08bca56fc627f5ae910d95b66651d2caaafb9ac5f5f997f2254e",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T09:00:23.547Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-04T11:19:25.041Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220672,8 +220677,8 @@
       "id": "guidle:AYc5c4f",
       "sourceDescriptionHash": "08ce00f5aea33b024f594afb58f0d05725027b39b003a2b9c22bc146ca57f814",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T08:53:49.258Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-04T11:19:21.200Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220726,8 +220731,8 @@
       "id": "guidle:AYtQg6C",
       "sourceDescriptionHash": "bcb43fb6775cfebd8939bd961bfb437fee839ce6bef184b51ac2b48e5a1e1eca",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T08:59:04.227Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-04T11:20:24.393Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224605,8 +224610,8 @@
       "id": "myswitzerland:e8212e4b53a849248ead69cb4dcc9c1a",
       "sourceDescriptionHash": "c35fb978bc740595a112d6e493d383eeef2aa120e296215d26db97fa707b0676",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T08:53:53.610Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-04T11:23:19.891Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224668,8 +224673,8 @@
       "id": "myswitzerland:eab0cb976c25442f95e742b6859618b7",
       "sourceDescriptionHash": "a79495a5beb4c08cab2a3bc915d7c05135ff5a873981d1f9313ac4f81b250150",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T08:52:25.385Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-04T11:18:13.136Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224677,8 +224682,8 @@
       "id": "myswitzerland:ead902608ee3461ca23abd63f50ede4f",
       "sourceDescriptionHash": "9c321490deadf4eb3736ee14790dd390377a5f4e5c86d95ef4d13ba658a8c7d8",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-04T08:52:45.594Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-04T11:22:20.681Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
