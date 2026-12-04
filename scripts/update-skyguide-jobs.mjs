@@ -2,6 +2,7 @@
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { sourcePostingDateFields, mergeSourcePostingDates } from './lib/source-posting-date.mjs';
 import fs from 'node:fs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { safeLocationToken } from './lib/safe-location-token.mjs';
@@ -381,6 +382,36 @@ function mergeJobs(discoveredJobs) {
   return { total: mergedTarget.length, diff };
 }
 
+/**
+ * Rebuild one target job's per-locale slugs from its localized titles, through
+ * the published-slug guard. Returns the (copied) job and how many slots moved.
+ */
+export function refreshJobLocalizedSlugs(job) {
+  const next = { ...job, slugByLocale: { ...(job.slugByLocale || {}) } };
+  let changed = 0;
+  for (const locale of LOCALES) {
+    const localizedTitle = String(next.titleByLocale?.[locale] || '').trim();
+    if (!localizedTitle) continue;
+    // Slug-only guard: `addressLocality`/`location` can be the literal
+    // "undefined"/"null" string (truthy → slips past `|| 'Svizzera'`) → `-undefined`
+    // in an active slug (#952, class #900/#901). Stored addressLocality untouched.
+    // Guard each operand BEFORE the `||`: a literal "undefined" addressLocality is
+    // truthy, so `addressLocality || location` would short-circuit on it and mask a
+    // valid `location`, yielding the 'Svizzera' fallback instead of the real city
+    // (#1151). `safeLocationToken(x, null)` returns null for missing/"undefined"/
+    // "null", letting the `||` fall through to `location`.
+    const localizedLocation =
+      safeLocationToken(next.addressLocality, null) || safeLocationToken(next.location, 'Svizzera');
+    const slug = slugify(`${localizedTitle} ${COMPANY_NAME} ${localizedLocation}`);
+    // An empty slot served the master slug, which the guard then protects.
+    if (slug && next.slugByLocale[locale] !== slug
+      && assignTitleSlugGuarded(next, locale, slug, { company: COMPANY_NAME, location: localizedLocation }, { source: 'update-skyguide-jobs/refreshLocalizedSlugs', emptySlotServed: next.slug })) {
+      changed += 1;
+    }
+  }
+  return { next, changed };
+}
+
 function refreshLocalizedSlugs() {
   // The run's own working set, not the previous run's published slice:
   // reading through `readExistingCrawlerJobs()` here handed back the jobs this
@@ -389,27 +420,9 @@ function refreshLocalizedSlugs() {
   let changed = 0;
   const nextJobs = jobs.map((job) => {
     if (!isTargetJob(job)) return job;
-    const next = { ...job, slugByLocale: { ...(job.slugByLocale || {}) } };
-    for (const locale of LOCALES) {
-      const localizedTitle = String(next.titleByLocale?.[locale] || '').trim();
-      if (!localizedTitle) continue;
-      // Slug-only guard: `addressLocality`/`location` can be the literal
-      // "undefined"/"null" string (truthy → slips past `|| 'Svizzera'`) → `-undefined`
-      // in an active slug (#952, class #900/#901). Stored addressLocality untouched.
-      // Guard each operand BEFORE the `||`: a literal "undefined" addressLocality is
-      // truthy, so `addressLocality || location` would short-circuit on it and mask a
-      // valid `location`, yielding the 'Svizzera' fallback instead of the real city
-      // (#1151). `safeLocationToken(x, null)` returns null for missing/"undefined"/
-      // "null", letting the `||` fall through to `location`.
-      const localizedLocation =
-        safeLocationToken(next.addressLocality, null) || safeLocationToken(next.location, 'Svizzera');
-      const slug = slugify(`${localizedTitle} ${COMPANY_NAME} ${localizedLocation}`);
-      if (slug && next.slugByLocale[locale] !== slug
-        && assignTitleSlugGuarded(next, locale, slug, { company: COMPANY_NAME, location: localizedLocation }, { source: 'update-skyguide-jobs/refreshLocalizedSlugs' })) {
-        changed += 1;
-      }
-    }
-    return next;
+    const result = refreshJobLocalizedSlugs(job);
+    changed += result.changed;
+    return result.next;
   });
   if (changed > 0) {
     writeJson(DATA_JOBS, nextJobs);
@@ -535,4 +548,6 @@ async function main() {
   await assembleJobsDataset();
 }
 
-main().catch((err) => exitCrawlerOnError(err, 'Skyguide'));
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((err) => exitCrawlerOnError(err, 'Skyguide'));
+}

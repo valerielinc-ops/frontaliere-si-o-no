@@ -48,7 +48,10 @@ import {
   normalizeKey,
   isSlugStable,
   assignTitleSlugGuarded,
+  addPreviousSlugForLocale,
+  DEFAULT_PREV_SLUG_CAP,
 } from './lib/dedicated-crawler-common.mjs';
+import { mayReplacePublishedSlug } from './lib/published-slug-stability.mjs';
 import { parseSupsiJobDetail } from './lib/supsi-job-parser.mjs';
 import { getCompanyDefaults } from './lib/crawler-location-config.mjs';
 import { isAcceptableTranslation } from './lib/translation-quality.mjs';
@@ -593,7 +596,9 @@ function ensureLocaleFields(job) {
       descriptionByLocale[locale] = description;
     }
     if (!String(slugByLocale[locale] || '').trim()) {
-      const candidate = deriveLocalizedSlug(job, locale) || job?.slug || '';
+      // An empty slot served the master slug: keep it, the guarded rebuild in
+      // normalizeSupsiRow decides whether a title-derived slug may replace it.
+      const candidate = job?.slug || deriveLocalizedSlug(job, locale) || '';
       if (candidate) slugByLocale[locale] = candidate;
     }
   }
@@ -777,11 +782,19 @@ export function normalizeSupsiRow(job) {
         locale,
         candidate,
         { company: SUPSI_COMPANY_NAME, location: cleanedLocation },
-        { source: 'update-supsi-jobs/normalizeSupsiRow' },
+        { source: 'update-supsi-jobs/normalizeSupsiRow', emptySlotServed: job?.slug },
       );
     }
   }
   cleanedLocaleFields.slugByLocale = slugByLocale;
+  // The master slug serves the Italian path: it moves only when the guard
+  // would let the served slug be replaced.
+  const oldMaster = String(job?.slug || '').trim();
+  const masterMoves = !oldMaster || oldMaster === newSlug
+    || mayReplacePublishedSlug(oldMaster, { company: SUPSI_COMPANY_NAME, location: cleanedLocation }, { job: carrier, locale: 'it' });
+  if (oldMaster && masterMoves && oldMaster !== newSlug) {
+    addPreviousSlugForLocale(carrier, 'it', oldMaster, DEFAULT_PREV_SLUG_CAP, 'update-supsi-jobs/master');
+  }
   const slugJournal = {
     ...(carrier.previousSlugsByLocale ? { previousSlugsByLocale: carrier.previousSlugsByLocale } : {}),
     ...(carrier.previousSlugs ? { previousSlugs: carrier.previousSlugs } : {}),
@@ -791,7 +804,7 @@ export function normalizeSupsiRow(job) {
     ...job,
     url: canonicalUrl || job?.url || '',
     title: cleanedTitle,
-    slug: newSlug,
+    slug: masterMoves ? newSlug : oldMaster,
     company: SUPSI_COMPANY_NAME,
     companyKey: SUPSI_KEY,
     companyDomain: SUPSI_COMPANY_DOMAIN,

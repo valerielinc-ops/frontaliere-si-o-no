@@ -12,6 +12,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath.ts';
 import { assignTitleSlugGuarded } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { normalizeSupsiRow } from '../scripts/update-supsi-jobs.mjs';
+import { refreshUsiLocaleSlug, syncUsiMasterSlug } from '../scripts/update-usi-jobs.mjs';
+import { refreshJobLocalizedSlugs } from '../scripts/update-skyguide-jobs.mjs';
 
 const COMPANY = 'Synthetic Employer';
 const LOCATION = 'Sampletown';
@@ -127,5 +129,54 @@ describe('SUPSI normalizeSupsiRow', () => {
     const moved = normalizeSupsiRow(row('Totally different synthetic position name')) as any;
     expect(moved.slugByLocale.it).not.toBe(served);
     expect(moved.previousSlugsByLocale.it).toContain(served);
+  });
+});
+
+describe('empty Italian slot falls back to the served master slug', () => {
+  // slugByLocale.it is empty, job.slug is an Italian URL that was served, and
+  // a changed title would derive a different slug: the active Italian slug and
+  // the master must both stay on the served URL.
+  const activeIt = (j: any) => String(j.slugByLocale?.it || '').trim() || j.slug;
+
+  it('USI keeps the served master URL', () => {
+    const old = 'old-role-usi-sampletown';
+    const j: any = { id: 'synthetic-usi-1', slug: old, slugByLocale: {}, company: 'USI', location: 'Sampletown', canton: 'TI' };
+    useLedger({ [servedPath('it', j, old)]: day(60) });
+    expect(refreshUsiLocaleSlug(j, 'it', 'Completely different synthetic title', 'usi-sampletown')).toBe(false);
+    expect(syncUsiMasterSlug(j)).toBe(false);
+    expect(activeIt(j)).toBe(old);
+    expect(j.slug).toBe(old);
+  });
+
+  it('Skyguide keeps the served master URL', () => {
+    const old = 'old-role-skyguide-sampletown';
+    const j: any = {
+      id: 'synthetic-sky-1', slug: old, slugByLocale: {}, company: 'Skyguide', location: 'Sampletown', canton: 'TI',
+      titleByLocale: { it: 'Completely different synthetic title' },
+    };
+    useLedger({ [servedPath('it', j, old)]: day(60) });
+    const { next, changed } = refreshJobLocalizedSlugs(j);
+    expect(changed).toBe(0);
+    expect(activeIt(next)).toBe(old);
+    expect(next.slug).toBe(old);
+  });
+
+  it('SUPSI keeps the served master URL', () => {
+    const old = 'old-role-supsi-sampletown';
+    const title = 'Completely different synthetic title';
+    const probe = { company: 'SUPSI', location: 'Sampletown', canton: 'TI' };
+    useLedger({ [servedPath('it', probe, old)]: day(60) });
+    const out: any = normalizeSupsiRow({
+      url: 'https://example.invalid/supsi/0002',
+      title,
+      description: 'Synthetic description for a synthetic role.',
+      location: 'Sampletown',
+      canton: 'TI',
+      slug: old,
+      slugByLocale: {},
+      titleByLocale: { it: title },
+    });
+    expect(activeIt(out)).toBe(old);
+    expect(out.slug).toBe(old);
   });
 });
