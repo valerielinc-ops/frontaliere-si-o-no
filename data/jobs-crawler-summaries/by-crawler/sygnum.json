@@ -1,7 +1,7 @@
 {
   "key": "sygnum",
   "label": "Sygnum Bank",
-  "generatedAt": "2026-12-04T09:38:26.406Z",
+  "generatedAt": "2026-12-04T21:29:08.825Z",
   "total": 7,
   "discovered": null,
   "parsed": 4,
@@ -15,64 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 13182,
-  "avgDurationMs": 13182,
+  "durationMs": 11531,
+  "avgDurationMs": 11531,
   "durationHistory": [
-    13182
+    11531
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "sygnum-92b7e64f81bc",
-      "slug": "senior-relationship-manager-eam-mfo-suisse-romande-sygnum-zurich",
-      "company": "Sygnum Bank",
-      "companyKey": "sygnum",
-      "companyDomain": "sygnum.com",
-      "title": "(Senior) Relationship Manager EAM & MFO, Suisse Romande",
-      "location": "Zurich",
-      "canton": "ZH",
-      "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN233",
-      "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
-      "sourceLang": "en",
-      "crawledAt": "2026-11-28T21:58:19.080Z",
-      "addressLocality": "Zurich",
-      "addressRegion": "ZH",
-      "streetAddress": "Uetlibergstrasse 134A",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Finanza",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Finanza / Banche digitali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-04-01",
-      "postedDate": "2026-04-01",
-      "postingDateSource": "reported",
-      "applyUrl": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN233",
-      "jobReqId": "VN233",
-      "firstSeenAt": "2026-08-11T10:24:35.636Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T21:58:19.080Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "sygnum-f11752de2e9d",
@@ -86,7 +38,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN309",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:37:58.999Z",
+      "crawledAt": "2026-12-04T21:28:42.552Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -110,7 +62,7 @@
       "salaryMax": 206500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T09:37:58.999Z",
+      "validThrough": "2027-02-01T21:28:42.552Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -132,7 +84,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN288",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:37:54.638Z",
+      "crawledAt": "2026-12-04T21:28:39.742Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -156,7 +108,7 @@
       "salaryMax": 331500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:37:54.638Z",
+      "validThrough": "2027-01-03T21:28:39.742Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -178,7 +130,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN305",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:37:54.189Z",
+      "crawledAt": "2026-12-04T21:28:38.972Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -202,7 +154,7 @@
       "salaryMax": 331500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:37:54.189Z",
+      "validThrough": "2027-01-28T21:28:38.972Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -224,7 +176,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN240",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:37:52.963Z",
+      "crawledAt": "2026-12-04T21:28:38.127Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -248,7 +200,7 @@
       "salaryMax": 331500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:37:52.963Z",
+      "validThrough": "2027-01-03T21:28:38.127Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -297,7 +249,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-31T21:38:21.329Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -344,7 +296,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T21:38:20.583Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -391,7 +343,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:38:20.095Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -401,5 +353,5 @@
       }
     }
   ],
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
 }

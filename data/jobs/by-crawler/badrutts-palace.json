@@ -1,7 +1,7 @@
 {
   "crawlerKey": "badrutts-palace",
-  "assembledAt": "2026-12-04T09:42:43.952Z",
-  "runId": "47305341003",
+  "assembledAt": "2026-12-04T21:31:05.822Z",
+  "runId": "47427355661",
   "jobs": [
     {
       "id": "badrutts-palace-2c4d5b5f4a63",
@@ -34,7 +34,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8107575-director-of-brand-marketing-m-f-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:42:33.381Z",
+      "crawledAt": "2026-12-04T21:30:58.197Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:42:33.381Z",
+      "validThrough": "2027-01-03T21:30:58.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -142,7 +142,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8158231-assistant-head-of-technical-services-m-w-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:42:33.372Z",
+      "crawledAt": "2026-12-04T21:30:58.191Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -213,7 +213,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:42:33.372Z",
+      "validThrough": "2027-01-03T21:30:58.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -247,7 +247,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8537004-assistant-director-of-food-beverage-m-w-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:42:33.351Z",
+      "crawledAt": "2026-12-04T21:30:58.174Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -312,7 +312,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-11T09:42:33.351Z",
+      "validThrough": "2027-01-11T21:30:58.174Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -408,7 +408,7 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-24T21:42:06.506Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }

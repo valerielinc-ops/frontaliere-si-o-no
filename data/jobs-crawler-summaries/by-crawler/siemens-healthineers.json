@@ -1,7 +1,7 @@
 {
   "key": "siemens-healthineers",
   "label": "Siemens Healthineers",
-  "generatedAt": "2026-12-04T09:39:51.553Z",
+  "generatedAt": "2026-12-04T21:28:35.770Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519",
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3",
   "workdayRateLimit": {
     "tenant": "https://onehealthineers.wd3.myworkdayjobs.com/wday/cxs/onehealthineers/SHSJB",
     "firstRateLimitedAt": "2026-11-27T21:33:23.208Z",
     "lastRateLimitedAt": "2026-12-04T09:39:51.559Z",
     "consecutiveRuns": 5,
     "nextAttemptAfter": "2026-12-05T09:39:51.559Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }
