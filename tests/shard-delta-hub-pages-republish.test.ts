@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MANIFEST_VERSION, PAGE_KINDS } from '../build-plugins/shared/incrementalManifest.mjs';
+import { JOBS_SEO_EMITTER_KINDS } from '../build-plugins/shared/incrementalHtmlReuse.mjs';
 
 // Proof that a CODE-only change to the hub pages is republished by the shard
 // delta. The delta keys manifest-covered pages on their INPUT hash (job pages
@@ -19,6 +20,11 @@ const TOOL = join(process.cwd(), 'scripts/ci/shard-manifest-delta.mjs');
 const SCOPE = 'cerca-lavoro-ticino';
 const JOB_PAGES = ['job-a', 'job-b'];
 const HUB_PAGES = ['', 'ultimi-3-giorni', 'da-ieri'];
+// A real build always records the jobs emitter fingerprint (render identity of
+// the job pages). Without it the planner cannot vouch for the published bytes
+// and re-evaluates every manifest page: that is the render-fingerprint guard,
+// not an input change, so the fixture must carry it like a real manifest.
+const EMITTER = Object.fromEntries(JOBS_SEO_EMITTER_KINDS.map((kind: string) => [kind, `${kind}@render-v1`]));
 const roots: string[] = [];
 
 afterEach(() => {
@@ -43,7 +49,7 @@ function writeManifest(file: string): void {
   lines.push(JSON.stringify({ type: 'kind', kind: 'active-job', templateVersion: 'active-job@1', sourceVersion: 'input@1', state: 'live' }));
   for (const page of JOB_PAGES) lines.push(JSON.stringify({ path: `${SCOPE}/${page}/`, hash: sha(`input:${page}`) }));
   const byKind = Object.fromEntries((PAGE_KINDS as readonly string[]).map((kind) => [kind, kind === 'active-job' ? JOB_PAGES.length : 0]));
-  lines.push(JSON.stringify({ type: 'footer', counts: { total: JOB_PAGES.length, byKind } }));
+  lines.push(JSON.stringify({ type: 'footer', counts: { total: JOB_PAGES.length, byKind }, jobsSeoEmitterFingerprint: EMITTER }));
   writeFileSync(file, `${lines.join('\n')}\n`);
 }
 
