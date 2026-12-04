@@ -1,7 +1,7 @@
 {
   "crawlerKey": "premiumpflege24",
-  "assembledAt": "2026-12-04T09:40:17.266Z",
-  "runId": "47306338239",
+  "assembledAt": "2026-12-04T21:52:42.491Z",
+  "runId": "47428440586",
   "jobs": [
     {
       "id": "premiumpflege24-7a7d139b5aeb",
@@ -34,7 +34,7 @@
       "url": "https://premiumpflege24.ch/job-registrierung/",
       "source": "PremiumPflege24 GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:40:13.062Z",
+      "crawledAt": "2026-12-04T21:52:36.658Z",
       "addressLocality": "Schweiz",
       "addressRegion": "",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "firstSeenAt": "2026-09-26T14:26:12.841Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:40:13.062Z",
+      "validThrough": "2027-01-03T21:52:36.658Z",
       "validThroughSource": "last-observed-window"
     }
   ]
