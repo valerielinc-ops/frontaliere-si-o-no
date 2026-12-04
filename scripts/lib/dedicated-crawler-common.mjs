@@ -2,7 +2,8 @@ import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { PART_TIME_MAX_WORKLOAD, workloadPercent } from './employment-workload.mjs';
 import { repairJobTranslationSemanticsInPlace } from './job-title-semantic-repair.mjs';
 import { losslessSlugTitle, slugDropsSourceWords } from './job-title-identity.mjs';
-import { mayReplacePublishedSlug, slugWasServed } from './published-slug-stability.mjs';
+import { jobSlugsUnpublished, mayReplacePublishedSlug, slugWasServed } from './published-slug-stability.mjs';
+import { stripEntityArtifactTokens } from './entity-artifact-slug.mjs';
 import { decode as decodeHTML } from 'html-entities';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -1897,6 +1898,23 @@ export function hardenJobLocaleFields({ dataJobsPath, fillEmptyWithSourceCopy = 
             job.slugByLocale[locale] = pinnedSlug;
             jobChanged = true;
           }
+          continue;
+        }
+        // A double-encoded punctuation entity in a source title (`&amp;#8217;`)
+        // reaches a parser's own slugify as the tokens `amp-8217`. The title is
+        // decoded above, so the slug a NEW job would get is the entity-free one:
+        // use it only while the slug has not been served (the ledger says so,
+        // or the job is still held). A served slug, or a checkout without the
+        // ledger, keeps what it has (scripts/lib/published-slug-stability.mjs).
+        const entityFreeSlug = stripEntityArtifactTokens(existingSlug);
+        if (
+          entityFreeSlug
+          && entityFreeSlug !== existingSlug
+          && (jobSlugsUnpublished(job) || slugWasServed(locale, existingSlug, job) === false)
+        ) {
+          slugChangeCount.entity_artifact = (slugChangeCount.entity_artifact || 0) + 1;
+          job.slugByLocale[locale] = entityFreeSlug;
+          jobChanged = true;
           continue;
         }
         // FRO-284: Detect foreign words in slug (e.g. German compound words in IT slug)
