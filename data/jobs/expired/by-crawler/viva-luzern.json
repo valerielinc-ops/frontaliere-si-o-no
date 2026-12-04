@@ -29,7 +29,16 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-03T21:22:22.893Z",
     "previousSlugs": [
-      "mitarbeiter-in-restauration-80-100-viva-luzern-luzern"
+      "mitarbeiter-in-restauration-80-100-viva-luzern-luzern",
+      "mitarbeiter-in-restauration-80-100-viva-luzern-luzern-d891176c",
+      "employee-in-restoration-80-100-viva-luzern-luzern",
+      "employe-en-restauration-80-100-viva-luzern-luzern",
+      "collaboratore-trice-hauswirtschaft-viva-luzern",
+      "employees-housekeeping-viva-luzern-luzern",
+      "mitarbeiter-in-hauswirtschaft-viva-luzern-luzern",
+      "employes-menages-viva-luzern-luzern",
+      "collaboratore-trice-restauration-80-100-viva-luzern-bc679874",
+      "mitarbeiter-in-restauration-80-100-viva-luzern-luzern-e733ee33"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -209,7 +218,16 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-28T21:34:24.642Z",
     "previousSlugs": [
-      "kochin-koch-viva-luzern-luzern"
+      "kochin-koch-viva-luzern-luzern",
+      "kochin-koch-viva-luzern-luzern-35a3d7c8",
+      "kochin-koch-viva-luzern-luzern-a857f027",
+      "cuocere-cucinare-viva-luzern-luzern-bb562be2",
+      "kochin-koch-viva-luzern-luzern-b86d4589",
+      "kochin-koch-viva-luzern",
+      "cook-viva-luzern-luzern",
+      "cook-cook-viva-luzern-luzern-1d444418",
+      "cuire-cuire-viva-luzern-luzern",
+      "cuisiniere-viva-luzern-luzern-c5272c91"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -644,7 +662,8 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-30T09:27:07.285Z",
     "previousSlugs": [
-      "stv-teamleiter-in-pflege-viva-luzern-luzern-1011f7cb"
+      "stv-teamleiter-in-pflege-viva-luzern-luzern-1011f7cb",
+      "stv-teamleiter-in-pflege-viva-luzern-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -949,20 +968,28 @@
       "pflegefachfrau-mann-hf-viva-luzern",
       "pflegefachfrau-mann-hf-viva-luzern-feex39",
       "pflegefachfrau-mann-hf-viva-luzern-luzern",
-      "pflegefachfrau-mann-hf-viva-luzern-luzern-1zbr3c"
+      "pflegefachfrau-mann-hf-viva-luzern-luzern-1zbr3c",
+      "infermiere-a-sss-viva-luzern-luzern-388f24",
+      "pflegefachfrau-mann-hf-viva-luzern-luzern-a45139a224",
+      "registered-nurse-hf-viva-luzern-luzern-388f24",
+      "infirmiere-infirmier-es-viva-luzern-luzern-388f24"
     ],
     "previousSlugsByLocale": {
       "it": [
         "pflegefachfrau-mann-hf-viva-luzern-luzern-2",
         "pflegefachfrau-mann-hf-viva-luzern-feex39",
         "pflegefachfrau-mann-hf-viva-luzern-luzern",
-        "pflegefachfrau-mann-hf-viva-luzern-luzern-1zbr3c"
+        "pflegefachfrau-mann-hf-viva-luzern-luzern-1zbr3c",
+        "infermiere-a-sss-viva-luzern-luzern-388f24",
+        "pflegefachfrau-mann-hf-viva-luzern-luzern-a45139a224"
       ],
       "en": [
-        "pflegefachfrau-mann-hf-viva-luzern-luzern"
+        "pflegefachfrau-mann-hf-viva-luzern-luzern",
+        "registered-nurse-hf-viva-luzern-luzern-388f24"
       ],
       "fr": [
-        "pflegefachfrau-mann-hf-viva-luzern-luzern"
+        "pflegefachfrau-mann-hf-viva-luzern-luzern",
+        "infirmiere-infirmier-es-viva-luzern-luzern-388f24"
       ],
       "de": [
         "pflegefachfrau-mann-hf-viva-luzern-luzern-1zbr3c"
@@ -993,7 +1020,19 @@
         "firstSeenAt": "2026-07-06T15:43:44.088Z",
         "title": "Pflegefachfrau/-mann HF"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "infermiere-a-sss-viva-luzern-luzern-388f24": "LU",
+        "pflegefachfrau-mann-hf-viva-luzern-luzern-a45139a224": "LU"
+      },
+      "en": {
+        "registered-nurse-hf-viva-luzern-luzern-388f24": "LU"
+      },
+      "fr": {
+        "infirmiere-infirmier-es-viva-luzern-luzern-388f24": "LU"
+      }
+    }
   },
   {
     "slug": "team-leader-cuisine-viva-luzern-luzern",
@@ -1615,7 +1654,8 @@
     "expiredAt": "2026-09-16T22:33:53.546Z",
     "previousSlugs": [
       "fachfrau-mann-gesundheit-efz-viva-luzern-luzern",
-      "fachfrau-mann-gesundheit-efz-viva-luzern-luzern-2-dd04880a"
+      "fachfrau-mann-gesundheit-efz-viva-luzern-luzern-2-dd04880a",
+      "fachfrau-mann-gesundheit-efz-viva-luzern-luzern-2"
     ],
     "previousSlugsByLocale": {
       "it": [

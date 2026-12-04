@@ -1,12 +1,12 @@
 {
-  "detailCandidates": 210,
+  "detailCandidates": 208,
   "detailGone": 0,
-  "detailRejected": 139,
+  "detailRejected": 175,
   "key": "richemont",
   "label": "Richemont",
-  "generatedAt": "2026-12-03T21:33:06.176Z",
+  "generatedAt": "2026-12-04T09:29:26.638Z",
   "total": 0,
-  "discovered": 210,
+  "discovered": 208,
   "parsed": 0,
   "lastFetchOutcome": "selector_miss",
   "fetchReceipt": null,
@@ -24,5 +24,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

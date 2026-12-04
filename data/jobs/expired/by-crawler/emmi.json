@@ -37926,25 +37926,29 @@
     "slugByLocale": {
       "it": "laboratorio-in-emmi-dagmersellen-luzern",
       "en": "laboratory-in-emmi-dagmersellen-luzern",
-      "de": "laborant-in-emmi-ch",
+      "de": "laborant-in-emmi-ch-4ab2a189",
       "fr": "laboratoire-en-emmi-dagmersellen-luzern"
     },
     "sector": "Food & Beverage (dairy)",
     "expiredAt": "2026-09-27T15:00:40.373Z",
     "previousSlugs": [
-      "laborant-in-emmi-ch",
-      "laboratorio-in-emmi-dagmersellen"
+      "laboratorio-in-emmi-dagmersellen",
+      "laborant-in-emmi-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "laborant-in-emmi-ch",
-        "laboratorio-in-emmi-dagmersellen"
+        "laborant-in-emmi-ch-4ab2a189",
+        "laboratorio-in-emmi-dagmersellen",
+        "laborant-in-emmi-ch"
       ],
       "en": [
         "laborant-in-emmi-ch"
       ],
       "fr": [
         "laborant-in-emmi-ch"
+      ],
+      "de": [
+        "laborant-in-emmi-ch-4ab2a189"
       ]
     },
     "postalCode": "6252",
@@ -37970,14 +37974,17 @@
     "canton": "LU",
     "previousSlugCantonByLocale": {
       "it": {
-        "laborant-in-emmi-ch": "LU",
-        "laboratorio-in-emmi-dagmersellen": "LU"
+        "laboratorio-in-emmi-dagmersellen": "LU",
+        "laborant-in-emmi-ch-4ab2a189": "LU"
       },
       "en": {
         "laborant-in-emmi-ch": "LU"
       },
       "fr": {
         "laborant-in-emmi-ch": "LU"
+      },
+      "de": {
+        "laborant-in-emmi-ch-4ab2a189": "LU"
       }
     }
   },

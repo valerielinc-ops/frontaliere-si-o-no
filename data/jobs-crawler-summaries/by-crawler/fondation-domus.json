@@ -1,28 +1,86 @@
 {
   "key": "fondation-domus",
   "label": "Fondation Domus",
-  "generatedAt": "2026-12-03T21:27:25.801Z",
-  "total": 1,
+  "generatedAt": "2026-12-04T09:20:48.938Z",
+  "total": 2,
   "discovered": null,
   "parsed": 1,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 1,
+  "written": 2,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 5161,
-  "avgDurationMs": 5161,
+  "durationMs": 5087,
+  "avgDurationMs": 5087,
   "durationHistory": [
-    5161
+    5087
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "id": "fondation-domus-c6db2c11769a",
+      "slug": "specialiste-rh-recrutement-accompagnement-rh-fondation-domus-ch",
+      "company": "Fondation Domus",
+      "companyKey": "fondation-domus",
+      "companyDomain": "fondation-domus.ch",
+      "title": "Spécialiste RH – Recrutement & accompagnement RH",
+      "location": "Ardon",
+      "canton": "VS",
+      "url": "https://www.jobup.ch/en/jobs/detail/6519b1b7-be6f-49f3-8c4c-018494e0bd51/?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
+      "source": "Fondation Domus Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-04T09:20:29.957Z",
+      "addressLocality": "Ardon",
+      "postalCode": "1957",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Social / Fondation",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.jobup.ch/en/jobs/detail/6519b1b7-be6f-49f3-8c4c-018494e0bd51/?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
+      "needsRetranslation": true,
+      "salaryMin": 60500,
+      "salaryMax": 91500,
+      "salarySource": "estimated",
+      "addressRegion": "VS",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Fondation Domus",
+        "streetAddress": "Route du Simplon 31",
+        "postalCode": "1957",
+        "addressLocality": "Ardon",
+        "addressRegion": "VS",
+        "checkedAt": "2026-10-31T20:48:57.846Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Route du Simplon 31",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-04T09:20:29.957Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:20:29.957Z",
+      "_qualityScore": 82,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 16,
+        "completeness": 23
+      }
+    }
+  ],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
@@ -74,6 +132,7 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-31T21:27:11.334Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -83,5 +142,5 @@
       }
     }
   ],
-  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df"
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
 }

@@ -8,6 +8,7 @@
     "html"
   ],
   "seedUrls": [
+    "https://jobs.ems-group.com/offene-stellen/leiter-technik-m-w-d/d6aee723-c684-4b01-8f0b-9cb81160e2e8",
     "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-automobil-m-w-d/3e7b3b79-a587-4c14-8d86-8cc60ee541dc",
     "https://jobs.ems-group.com/offene-stellen/event-kommunikationsmanager-m-w-d/902d7442-7823-495a-8548-7aa322777000",
     "https://jobs.ems-group.com/offene-stellen/leiter-produktionscontrolling-m-w-d/ae3f9c25-1a84-4b64-bc3a-56d5fa7cb5e9",
@@ -20,6 +21,10 @@
     "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-industrie-consumer-m-w-d/c321ad51-e806-4927-9d95-a04f501ab489"
   ],
   "seedMetaByUrl": {
+    "https://jobs.ems-group.com/offene-stellen/leiter-technik-m-w-d/d6aee723-c684-4b01-8f0b-9cb81160e2e8": {
+      "company": "EMS-Chemie AG",
+      "companyDomain": "ems-group.com"
+    },
     "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-automobil-m-w-d/3e7b3b79-a587-4c14-8d86-8cc60ee541dc": {
       "company": "EMS-Chemie AG",
       "companyDomain": "ems-group.com"
@@ -62,5 +67,5 @@
     }
   },
   "notes": "Career-portal HTML crawler tied to EMS-Chemie/EFTEC Swiss sites, centered on the Domat/Ems (GR) company seat; not a national employer search.",
-  "updatedAt": "2026-12-03T21:24:30.003Z"
+  "updatedAt": "2026-12-04T09:17:54.337Z"
 }
