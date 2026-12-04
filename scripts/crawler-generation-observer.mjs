@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { crawlerSourceBlobMatches } from './lib/crawler-generation-source-slice.mjs';
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
@@ -380,13 +381,13 @@ export async function observeCrawlerGeneration({
   });
 }
 
-function runGit(repository, args, encoding = 'utf8') {
+function runGit(repository, args, encoding = 'utf8', maxBuffer = 1024 * 1024) {
   return execFileSync('git', args, {
     cwd: repository,
     encoding,
     stdio: ['ignore', 'pipe', 'pipe'],
     timeout: GIT_TIMEOUT_MS,
-    killSignal: 'SIGTERM',
+    maxBuffer, killSignal: 'SIGTERM',
     env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
   });
 }
@@ -453,7 +454,10 @@ async function prepareGitSource(repository, manifests, sentinel) {
       sourceFileMatches: (commit, slice) => {
         if (commit !== derived.sourceCommit) return false;
         const blobOid = blobs.get(slice.path) ?? null;
-        return slice.state === 'absent' ? blobOid === null && slice.blobOid === null : blobOid === slice.blobOid;
+        return crawlerSourceBlobMatches(
+          (oid) => runGit(repository, ['cat-file', 'blob', oid], 'utf8', 128 * 1024 * 1024),
+          blobOid, slice,
+        );
       },
     };
   } catch (error) {
