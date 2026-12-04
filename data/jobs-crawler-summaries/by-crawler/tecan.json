@@ -1,7 +1,7 @@
 {
   "key": "tecan",
   "label": "Tecan",
-  "generatedAt": "2026-12-04T09:27:03.392Z",
+  "generatedAt": "2026-12-04T21:22:22.326Z",
   "total": 9,
   "discovered": null,
   "parsed": 9,
@@ -17,10 +17,10 @@
   "updatedCount": 4,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 8398,
-  "avgDurationMs": 8398,
+  "durationMs": 10265,
+  "avgDurationMs": 10265,
   "durationHistory": [
-    8398
+    10265
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -37,7 +37,7 @@
       "url": "https://careers.tecan.com/job/M%C3%A4nnedorf-Supply-Manager-Operations/1434868433/",
       "source": "Tecan Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:26:47.387Z",
+      "crawledAt": "2026-12-04T21:21:56.527Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,7 +60,7 @@
       "salarySource": "estimated",
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:26:47.387Z",
+      "validThrough": "2027-01-03T21:21:56.527Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 89,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://careers.tecan.com/job/M%C3%A4nnedorf-Production-Engineer-%2880-100%2C-Befristet-bis-Ende-Okt_-2028%29/1459353633/",
       "source": "Tecan Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:26:46.816Z",
+      "crawledAt": "2026-12-04T21:21:56.011Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "salarySource": "estimated",
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:26:46.816Z",
+      "validThrough": "2027-02-18T21:21:56.011Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -129,7 +129,7 @@
       "url": "https://careers.tecan.com/job/M%C3%A4nnedorf-Manufacturing-Engineer/1437075333/",
       "source": "Tecan Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:26:46.299Z",
+      "crawledAt": "2026-12-04T21:21:55.490Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -152,7 +152,7 @@
       "salarySource": "estimated",
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:26:46.299Z",
+      "validThrough": "2027-01-03T21:21:55.490Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -175,7 +175,7 @@
       "url": "https://careers.tecan.com/job/M%C3%A4nnedorf-Production-Engineer/1459360133/",
       "source": "Tecan Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:26:44.673Z",
+      "crawledAt": "2026-12-04T21:21:53.971Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -198,7 +198,7 @@
       "salarySource": "estimated",
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:26:44.673Z",
+      "validThrough": "2027-02-18T21:21:53.971Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -224,7 +224,7 @@
       "url": "https://careers.tecan.com/job/M%C3%A4nnedorf-Technical-Writer/1226895301/",
       "source": "Tecan Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:26:45.768Z",
+      "crawledAt": "2026-12-04T21:21:54.977Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -247,7 +247,7 @@
       "salarySource": "estimated",
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:26:45.768Z",
+      "validThrough": "2027-01-03T21:21:54.977Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -269,7 +269,7 @@
       "url": "https://careers.tecan.com/job/M%C3%A4nnedorf-Service-Team-Leader-Switzerland-&-Austria/1434115733/",
       "source": "Tecan Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:26:45.221Z",
+      "crawledAt": "2026-12-04T21:21:54.474Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -292,7 +292,7 @@
       "salarySource": "estimated",
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:26:45.221Z",
+      "validThrough": "2027-01-03T21:21:54.474Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -315,7 +315,7 @@
       "url": "https://careers.tecan.com/job/M%C3%A4nnedorf-Head-of-Investors-Relations/1453849833/",
       "source": "Tecan Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:26:44.139Z",
+      "crawledAt": "2026-12-04T21:21:53.416Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -338,7 +338,7 @@
       "salarySource": "estimated",
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:26:44.139Z",
+      "validThrough": "2027-02-01T21:21:53.416Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -361,7 +361,7 @@
       "url": "https://careers.tecan.com/job/M%C3%A4nnedorf-Internal-Communication-Trainee/1442940033/",
       "source": "Tecan Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:26:43.607Z",
+      "crawledAt": "2026-12-04T21:21:52.869Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -384,7 +384,7 @@
       "salarySource": "estimated",
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:26:43.607Z",
+      "validThrough": "2027-01-03T21:21:52.869Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -407,7 +407,7 @@
       "url": "https://careers.tecan.com/job/M%C3%A4nnedorf-Head-of-IT-Infrastructure-Services/1459660833/",
       "source": "Tecan Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:26:43.040Z",
+      "crawledAt": "2026-12-04T21:21:52.336Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -430,7 +430,7 @@
       "salarySource": "estimated",
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:26:43.040Z",
+      "validThrough": "2027-02-21T21:21:52.336Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -441,5 +441,5 @@
       }
     }
   ],
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
 }

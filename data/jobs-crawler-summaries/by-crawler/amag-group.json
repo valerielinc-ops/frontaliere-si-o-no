@@ -1,21 +1,20 @@
 {
   "key": "amag-group",
   "label": "AMAG Group",
-  "generatedAt": "2026-12-04T09:28:21.665Z",
-  "total": 5,
+  "generatedAt": "2026-12-04T21:25:07.647Z",
+  "total": 4,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 5,
-  "durationMs": 156020,
-  "avgDurationMs": 156020,
+  "removedCount": 1,
+  "unchangedCount": 4,
+  "durationMs": 138380,
+  "avgDurationMs": 138380,
   "durationHistory": [
-    156020
+    138380
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "title": "Consulente di vendita VW (f/m) - 100%",
       "slug": "consulente-di-vendita-vw-f-m-100-amag-group-bellinzona",
@@ -59,7 +58,9 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "unchangedJobs": [
     {
       "title": "Apprendista Impiegato/a in logistica AFC 2027",
       "slug": "apprendista-impiegato-a-in-logistica-afc-2027",
@@ -94,7 +95,7 @@
       "firstSeenAt": "2026-10-09T21:30:03.052Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-04T09:28:02.110Z",
+      "crawledAt": "2026-12-04T21:24:52.423Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-impiegatoa-in-logistica-afc-2027-it-j23749.html",
       "_qualityScore": 93,
@@ -139,7 +140,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-04T09:28:02.110Z",
+      "crawledAt": "2026-12-04T21:24:52.423Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-carrozzierea-verniciatore-trice-afc-mf-estate--it-j20676.html",
       "_qualityScore": 93,
@@ -184,7 +185,7 @@
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-04T09:28:02.110Z",
+      "crawledAt": "2026-12-04T21:24:52.423Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -229,7 +230,7 @@
       "streetAddress": "Breganzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-04T09:28:02.110Z",
+      "crawledAt": "2026-12-04T21:24:52.423Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -240,5 +241,5 @@
       }
     }
   ],
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
 }
