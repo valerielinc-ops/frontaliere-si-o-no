@@ -362,6 +362,7 @@ import {
 import { HUB_SLUG_BY_LOCALE, SEO_HUB_RESERVED_SLUGS, hubSlugFor } from './seoHubsData';
 import { buildCantonHubArchiveNavigation, buildCantonHubEditorial, buildCantonRealDataBlock } from './shared/cantonHubEditorial';
 import { renderCantonJobListingGrid } from './shared/cantonJobListingGrid';
+import { RECENCY_HUB_LINK_LABEL, recencyHubPath } from './shared/recencyHubLink';
 import { isRegionalJobGuidanceTarget, renderRegionalJobGuidance, type RegionalGuidanceCanton } from './shared/regionalJobGuidance';
 // Issue #4303 item 1 — real BFS/BAG-sourced axes for the cathedral canton
 // real-data block (wage-level factor + LAMal premium vs Ticino; no
@@ -4342,6 +4343,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
     stats: tiStats,
     todayHref: `${tiSectionPath}${getJobTodayLandingSlug(locale, 'TI')}/`,
     allHref: hubSlugFor('TI', locale, 'tutti'),
+    recencyHref: recencyHubPath(locale),
    });
   }
   setTiHubLatestJobsBlocks(tiBlocks);
@@ -13083,6 +13085,9 @@ ${staticAnalyticsHtml}
        `<a class="s-_B_R2g" href="${sectionBase}${subSlugs.all}/">${esc(subLabels.all)}</a>` +
        `<a class="s-vs4C20" href="${sectionBase}${subSlugs.sectors}/">${esc(subLabels.sectors)}</a>` +
        `<a class="s-A-Kq2m" href="${sectionBase}${subSlugs.companies}/">${esc(subLabels.companies)}</a>` +
+       // Every canton hub links the 72-hour recency hub (same anchor text and
+       // href as the Ticino hub block, one definition in recencyHubLink).
+       `<a class="s-_B_R2g" data-recency-hub-link href="${recencyHubPath(entry.locale)}">${esc(RECENCY_HUB_LINK_LABEL[entry.locale])}</a>` +
        `</nav>`;
      // P6 — aggregator landing (`/cerca-lavoro-svizzera/`) lists every
      // canton section so the link graph fans out from one root URL.

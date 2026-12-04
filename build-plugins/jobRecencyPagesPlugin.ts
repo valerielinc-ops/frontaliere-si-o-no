@@ -36,9 +36,17 @@ import { localeHomeUrl } from './shared/breadcrumbHome';
 import { jobBoardHeadTags } from './jobBoardGpt';
 import {
   JOB_RECENCY_LANDING_SLUGS,
+  RECENCY_HUB_MAX_LINKED_JOBS,
   type JobRecencyVariant,
+  type RecencyCompactJobLink,
   buildJobRecencyLandingModel,
 } from './jobRecencyLanding';
+import {
+  getActiveJobSitemapLocs,
+  jobsSeoPagesFlushed,
+  shouldAwaitJobsSeoPagesFlushed,
+} from './shared/buildSignals';
+import { shouldEmitLocale } from './shared/localeEmitFilter';
 import type { JobLandingLocale } from './jobEditorialLanding';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { renderLatestPostingKicker } from './shared/latestPostingDate';
@@ -130,6 +138,49 @@ function localizedJobSlug(job: Record<string, unknown>, locale: JobLandingLocale
 
 const VARIANTS: ReadonlyArray<JobRecencyVariant> = ['last-3-days', 'since-yesterday'];
 
+/** Rich cards at the top of a hub; the rest of the window is the compact list. */
+const RECENCY_HUB_CARD_LIMIT = 30;
+
+/** Heading of the link-only list that follows the cards. */
+const ALL_JOBS_HEADING: Record<JobRecencyVariant, Record<JobLandingLocale, string>> = {
+  'last-3-days': {
+    it: 'Tutti gli annunci degli ultimi 3 giorni',
+    en: 'All openings from the last 3 days',
+    de: 'Alle Stellen der letzten 3 Tage',
+    fr: 'Toutes les offres des 3 derniers jours',
+  },
+  'since-yesterday': {
+    it: 'Tutti gli annunci da ieri',
+    en: 'All openings since yesterday',
+    de: 'Alle Stellen seit gestern',
+    fr: 'Toutes les offres depuis hier',
+  },
+};
+
+/**
+ * Link-only list of the window jobs that did not fit the rich cards. Hrefs are
+ * site-relative (the page is on the canonical origin): a window can hold
+ * thousands of rows and the origin would be a third of every anchor. Each row
+ * is one tap target tall enough for a thumb (min-height 44px).
+ */
+export function renderRecencyCompactListHtml(
+  rows: ReadonlyArray<RecencyCompactJobLink>,
+  heading: string,
+  baseUrl: string = BASE_URL,
+): string {
+  if (rows.length === 0) return '';
+  const origin = baseUrl.replace(/\/+$/, '');
+  const items = rows.map((row) => {
+    const href = row.href.startsWith(origin) ? row.href.slice(origin.length) : row.href;
+    const meta = [row.company, row.location].filter(Boolean).join(' · ');
+    return `<li style="margin:0;border-bottom:1px solid var(--color-edge)"><a href="${esc(withSlash(href))}" style="${LINK_ACCENT_STYLE};display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 0;text-decoration:none;font-weight:600">${esc(row.title)}<span style="font-weight:400;font-size:13px;color:var(--color-subtle)">${esc(meta)}</span></a></li>`;
+  }).join('');
+  return `<section class="s-m_ILbB" data-recency-all-jobs>
+    <h2 style="${H2_STYLE}">${esc(heading)}</h2>
+    <ul style="list-style:none;margin:0;padding:0">${items}</ul>
+  </section>`;
+}
+
 /** Writer id used for every shared-write-registry claim of the recency hubs. */
 const JOB_RECENCY_WRITER = 'job-recency-pages';
 
@@ -160,6 +211,14 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
     async closeBundle() {
       const distDir = np.resolve(rootDir, 'dist');
       const jobsPath = np.resolve(rootDir, 'data/jobs.json');
+
+      // A hub may only link canonical, indexable job pages. The jobs SEO
+      // producer owns that decision (its active-detail registry) and publishes
+      // it at the end of its run, so wait for it exactly like
+      // tiHubLatestJobsPlugin does. FAST_BUILD omits the producer: then the
+      // registry stays null and the hubs keep their unfiltered window.
+      if (shouldAwaitJobsSeoPagesFlushed()) await jobsSeoPagesFlushed;
+      const activeJobLocs = getActiveJobSitemapLocs();
 
       // `dateStamp` is fixed once per build and baked into JSON-LD/sitemap.
       const dateStamp = new Date().toISOString().slice(0, 10);
@@ -226,11 +285,16 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             baseUrl: BASE_URL,
             sectionSlug: SECTION_BY_LOCALE[locale],
             localePrefix: LOCALE_PREFIX[locale],
-            // Capping at 30 keeps the recency window focused. Users searching
-            // for "lavoro Ticino da ieri"
-            // typically scan the top 20-30 results — the rest fall off the
-            // recency window quickly anyway.
-            maxJobs: 30,
+            // Rich cards for the freshest 30 (users scan the top 20-30), then a
+            // compact list so EVERY active indexable job of the window stays
+            // one click from a page Googlebot revisits all day.
+            maxJobs: RECENCY_HUB_CARD_LIMIT,
+            maxLinkedJobs: RECENCY_HUB_MAX_LINKED_JOBS,
+            // The registry only lists the locales this build renders (#14380):
+            // for any other locale (BUILD_LOCALE builds) keep the old window.
+            isLinkable: activeJobLocs && shouldEmitLocale(locale)
+              ? (_job, href) => activeJobLocs.has(href)
+              : undefined,
           });
 
           const canonicalPath = withSlash(
@@ -264,6 +328,11 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
     ${model.faq.map((f) => `<details class="s-card" style="border-radius:12px;margin-bottom:8px"><summary class="s-HBR0NM">${esc(f.question)}</summary><p class="s-bOIp6r">${esc(f.answer)}</p></details>`).join('')}
   </section>`
             : '';
+
+          const allJobsHtml = renderRecencyCompactListHtml(
+            model.moreJobs,
+            ALL_JOBS_HEADING[variant][locale],
+          );
 
           // SEO content gate (text-to-HTML ratio): the recency hubs were
           // flagged as <10 % visible text in the Apr 2026 audit because the
@@ -354,7 +423,7 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
           // variant x locale combo emits regardless of job count, so the
           // robots tag must be computed per-render from the actual assembled
           // body content instead of assumed indexable.
-          const recencyBodyHtml = `${jobsHtml}${proseHtml}${faqHtml}${commuterContextHtml}`;
+          const recencyBodyHtml = `${jobsHtml}${allJobsHtml}${proseHtml}${faqHtml}${commuterContextHtml}`;
           const recencyRobotsTag = robotsMetaEnhancedForContent(recencyBodyHtml);
 
           const html = `<!doctype html>
@@ -425,6 +494,7 @@ ${alternates}
         </div>
         ${jobsHtml}
       </section>
+      ${allJobsHtml}
       ${proseHtml}
       ${faqHtml}
       ${commuterContextHtml}
