@@ -118,6 +118,7 @@ import { salaryProfessionCantonLinksPlugin } from './build-plugins/salaryProfess
 import { salaryHubIndexLinkPlugin } from './build-plugins/salaryHubIndexLinkPlugin';
 import { sectorHubLinksPlugin } from './build-plugins/sectorHubLinksPlugin';
 import { tiHubLatestJobsPlugin } from './build-plugins/tiHubLatestJobsPlugin';
+import { homeNewJobsPlugin } from './build-plugins/homeNewJobsPlugin';
 import { autoSectorHubPagesPlugin } from './build-plugins/autoSectorHubPagesPlugin';
 import { comparisonsHubPlugin } from './build-plugins/comparisonsHubPlugin';
 import { comparisonsHubLinksPlugin } from './build-plugins/comparisonsHubLinksPlugin';
@@ -584,6 +585,12 @@ export default defineConfig(({ mode, command }) => {
  // staticPagesFlushed + jobsSeoPagesFlushed; registered before the sequential
  // postWalkCoordinator so the patch lands before the shared HTML walk.
  tiHubLatestJobsPlugin(__dirname),
+ // Homepage "just added" block — splice the 10 most recently seen active jobs
+ // (firstSeenAt, registry-checked) into `#homepage-discovery` of the four
+ // homepage roots. Awaits staticPagesFlushed + jobsSeoPagesFlushed; emits
+ // nothing without a producer block (FAST_BUILD). Registered before the
+ // postWalkCoordinator for the same reason as tiHubLatestJobsPlugin.
+ homeNewJobsPlugin(__dirname),
  llmsTxtPlugin(__dirname),
  webpPlugin(__dirname),
  pdfWhitepapersPlugin(__dirname),

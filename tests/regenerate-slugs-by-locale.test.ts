@@ -100,6 +100,20 @@ describe('Italian master route synchronization', () => {
     expect(job.previousSlugsByLocale.it).toEqual(['fallback-master-route']);
   });
 
+  it('preserves flat-only aliases at capacity when a master route is displaced', () => {
+    const legacy = Array.from({ length: 81 }, (_, index) => `historical-route-${index}`);
+    const job = {
+      slug: 'fallback-master-route',
+      slugByLocale: {},
+      previousSlugs: [...legacy],
+      previousSlugsByLocale: { it: [] as string[] },
+    };
+
+    expect(syncItalianMasterSlug(job, '', 'pinned-italian-route')).toBe(true);
+    expect(job.previousSlugs).toEqual(legacy);
+    expect(job.previousSlugsByLocale.it).toEqual(['fallback-master-route']);
+  });
+
   it('promotes the master route when the Italian slot already equals the pin', () => {
     const job = {
       slug: 'fallback-master-route',

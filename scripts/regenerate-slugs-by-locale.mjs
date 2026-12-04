@@ -508,7 +508,7 @@ async function main() {
             console.warn(`[registry-pin] ${locale} slug "${pinnedSlug}" registered to ${job.id} also owned by ${owner} — canonical split (pre-existing registry collision)`);
           }
           if (currentSlug && currentSlug !== pinnedSlug) {
-            addPreviousSlugForLocale(job, locale, currentSlug, 20);
+            addPreviousSlugForLocale(job, locale, currentSlug, 20, 'regenerate-slugs-by-locale', { syncLegacy: false });
             if (slugMap.get(currentSlug) === job.id) slugMap.delete(currentSlug);
             slugMap.set(pinnedSlug, job.id);
             sbl[locale] = pinnedSlug;
@@ -635,9 +635,9 @@ async function main() {
         }
 
         // Preserve old slug in previousSlugsByLocale for SEO bridge pages
-        // Uses locale-aware storage so bridge page is generated under correct locale prefix
+        // The locale bucket already serves the bridge without evicting flat-only aliases.
         if (currentSlug && currentSlug !== newSlug) {
-          addPreviousSlugForLocale(job, locale, currentSlug, 20);
+          addPreviousSlugForLocale(job, locale, currentSlug, 20, 'regenerate-slugs-by-locale', { syncLegacy: false });
         }
 
         // Update the cross-job uniqueness map: this job now owns newSlug
