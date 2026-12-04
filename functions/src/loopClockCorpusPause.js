@@ -9,7 +9,7 @@
  * again. It lives in its own dependency-free file, separate from the table, so
  * flipping it does not touch the table contract that is mirrored to the corpus.
  */
-export const LOOP_CLOCK_CORPUS_PAUSED = true;
+export const LOOP_CLOCK_CORPUS_PAUSED = false;
 export const LOOP_CLOCK_GENERATION_PAUSED = false;
 
 /** Entries the clock may use under the given pause state. */

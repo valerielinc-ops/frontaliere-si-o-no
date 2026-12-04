@@ -503,8 +503,8 @@ describe('loop clock dispatch', () => {
     const corpusEntry = { ...customEntry('corpus-paused-entry', 'corpus'), everyMinutes: 5 };
     const siteEntry = customEntry('site-running-entry');
 
-    it('ships paused by default', () => {
-      expect(LOOP_CLOCK_CORPUS_PAUSED).toBe(true);
+    it('enables recurring corpus workflows by default', () => {
+      expect(LOOP_CLOCK_CORPUS_PAUSED).toBe(false);
     });
 
     it('sends no request to the corpus, reads no corpus token and still dispatches site entries', async () => {
