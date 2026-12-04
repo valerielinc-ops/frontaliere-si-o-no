@@ -13,22 +13,25 @@
 // a Search Console impression, so one impression on the IT page used to list
 // the EN/DE/FR `<loc>` too, none of which anyone searches for. A language now
 // stays in the sitemap only when
-//   - the job expired less than EXPIRED_JOB_INDEX_GRACE_DAYS ago (Google must
+//   - the job expired less than EXPIRED_JOB_SITEMAP_GRACE_DAYS ago (Google must
 //     recrawl the URL to learn that it expired), or
 //   - that language's own URL (current path or legacy section path) has a
 //     Search Console impression in the last 90 days, or
 //   - the evidence cannot be trusted: a DORMANT gate (`active === false`) or an
-//     expired job with no recorded `expiredAt` keep every eligible language,
-//     exactly as P1 does, so a broken pull can never empty the sitemap.
+//     expired job with no recorded `expiredAt` (#5168) keep every eligible
+//     language, exactly as P1 does, so a broken pull can never empty the sitemap.
 //
-// The per-language verdict IS `isExpiredJobDemandIndexable` evaluated on that
-// language's paths: the grace window, the unknown-age rule (#5168) and the
-// dormant rule stay defined in one place.
+// The sitemap window (7 days) is deliberately SHORTER than the P1 indexability
+// window (EXPIRED_JOB_INDEX_GRACE_DAYS = 30), so a listed `<loc>` is always an
+// `index` page: inside 7 days P1 keeps the job indexable by age, and beyond 7
+// days a language with its own impression makes the whole job demand-indexable
+// in P1. P1 itself (robots, HTML, JSON-LD) is untouched. The invariant is
+// asserted in tests/expired-job-sitemap-policy.test.ts.
 
-import {
-  isExpiredJobDemandIndexable,
-  type ExpiredJobDemandEvidence,
-} from './expiredJobIndexPolicy';
+import type { ExpiredJobDemandEvidence } from './expiredJobIndexPolicy';
+
+/** Age below which an expired job stays in the sitemap in every eligible language. */
+export const EXPIRED_JOB_SITEMAP_GRACE_DAYS = 7;
 
 /**
  * Subset of `eligibleLocales` whose `<loc>` stays in the expired-jobs sitemap.
@@ -44,19 +47,14 @@ export function expiredJobSitemapLocales<TLocale extends string>(
   demand: ExpiredJobDemandEvidence,
   nowMs: number = Date.now(),
 ): ReadonlySet<TLocale> {
+  // Dormant evidence or unknown age keep every eligible language.
+  if (!demand.active) return eligibleLocales;
+  const expiredMs = Date.parse(String(job.expiredAt ?? ''));
+  if (!Number.isFinite(expiredMs)) return eligibleLocales;
+  if (nowMs - expiredMs < EXPIRED_JOB_SITEMAP_GRACE_DAYS * 86_400_000) return eligibleLocales;
   const kept = new Set<TLocale>();
   for (const locale of eligibleLocales) {
-    // `paths` is read by the P1 verdict only when grace, dormancy and unknown
-    // age have not already decided, so the array is built on demand.
-    const verdict = isExpiredJobDemandIndexable(
-      {
-        expiredAt: job.expiredAt,
-        get paths() { return pathsFor(locale); },
-      },
-      demand,
-      nowMs,
-    );
-    if (verdict) kept.add(locale);
+    if (demand.hasImpressions(pathsFor(locale))) kept.add(locale);
   }
   return kept;
 }

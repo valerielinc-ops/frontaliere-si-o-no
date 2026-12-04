@@ -8,8 +8,14 @@
 import { describe, it, expect } from 'vitest';
 
 import { buildExpiredSitemapClusterEntries } from '../build-plugins/shared/localeAlternateBlock';
-import { EXPIRED_JOB_INDEX_GRACE_DAYS } from '../build-plugins/shared/expiredJobIndexPolicy';
-import { expiredJobSitemapLocales } from '../build-plugins/shared/expiredJobSitemapPolicy';
+import {
+  EXPIRED_JOB_INDEX_GRACE_DAYS,
+  isExpiredJobDemandIndexable,
+} from '../build-plugins/shared/expiredJobIndexPolicy';
+import {
+  EXPIRED_JOB_SITEMAP_GRACE_DAYS,
+  expiredJobSitemapLocales,
+} from '../build-plugins/shared/expiredJobSitemapPolicy';
 
 const NOW = Date.parse('2026-12-04T00:00:00Z');
 const daysAgo = (n: number) => new Date(NOW - n * 86_400_000).toISOString();
@@ -25,6 +31,7 @@ const PATHS: Record<L, string[]> = {
   fr: ['/fr/emploi-tessin/x/', '/fr/emploi-ticino/x'],
 };
 const pathsFor = (locale: L) => PATHS[locale];
+const ALL_PATHS = () => (['it', 'en', 'de', 'fr'] as L[]).flatMap((locale) => PATHS[locale]);
 
 /** Search Console evidence that has impressions only on the given paths. */
 const demandOn = (...impressed: string[]) => ({
@@ -35,11 +42,21 @@ const noDemand = demandOn();
 const sorted = (set: ReadonlySet<L>) => [...set].sort();
 
 describe('expiredJobSitemapLocales', () => {
-  it('lists every eligible language inside the grace window, with or without demand', () => {
-    expect(EXPIRED_JOB_INDEX_GRACE_DAYS).toBe(30);
+  it('lists every eligible language inside the 7-day sitemap window, with or without demand', () => {
+    expect(EXPIRED_JOB_SITEMAP_GRACE_DAYS).toBe(7);
     expect(sorted(expiredJobSitemapLocales(
-      { expiredAt: daysAgo(29) }, ALL, pathsFor, noDemand, NOW,
+      { expiredAt: daysAgo(6) }, ALL, pathsFor, noDemand, NOW,
     ))).toEqual(['de', 'en', 'fr', 'it']);
+  });
+
+  it('the window is 7 days, not the 30 days of P1: day 8 to 29 needs own demand', () => {
+    expect(EXPIRED_JOB_INDEX_GRACE_DAYS).toBe(30);
+    for (const age of [8, 15, 29]) {
+      expect(sorted(expiredJobSitemapLocales({ expiredAt: daysAgo(age) }, ALL, pathsFor, noDemand, NOW)))
+        .toEqual([]);
+    }
+    expect(sorted(expiredJobSitemapLocales({ expiredAt: daysAgo(15) }, ALL, pathsFor, demandOn('/en/find-jobs-ticino/x/'), NOW)))
+      .toEqual(['en']);
   });
 
   it('keeps only the language with its own impression after the grace window', () => {
@@ -86,7 +103,7 @@ describe('expiredJobSitemapLocales', () => {
 
   it('never adds a language that was not eligible', () => {
     const kept = expiredJobSitemapLocales(
-      { expiredAt: daysAgo(10) }, new Set<L>(['en']), pathsFor, noDemand, NOW,
+      { expiredAt: daysAgo(3) }, new Set<L>(['en']), pathsFor, noDemand, NOW,
     );
     expect(sorted(kept)).toEqual(['en']);
   });
@@ -105,6 +122,32 @@ describe('expiredJobSitemapLocales', () => {
       { expiredAt: daysAgo(3) }, ALL, (locale) => { built++; return PATHS[locale]; }, noDemand, NOW,
     );
     expect(built).toBe(0);
+  });
+});
+
+describe('a listed <loc> is always an index page (sitemap window 7 < P1 window 30)', () => {
+  it('every language kept in the sitemap belongs to a job that P1 keeps indexable', () => {
+    expect(EXPIRED_JOB_SITEMAP_GRACE_DAYS).toBeLessThan(EXPIRED_JOB_INDEX_GRACE_DAYS);
+    const clusterPaths = ALL_PATHS();
+    const demands = [
+      noDemand,
+      demandOn(...PATHS.it),
+      demandOn(...PATHS.en),
+      demandOn(...PATHS.de),
+      demandOn(...PATHS.fr),
+      demandOn(...PATHS.en, ...PATHS.fr),
+      { active: false, hasImpressions: () => false },
+    ];
+    for (const age of [0, 1, 6, 7, 8, 29, 30, 31, 90, 400]) {
+      for (const demand of demands) {
+        for (const expiredAt of [daysAgo(age), undefined, 'not-a-date']) {
+          const kept = expiredJobSitemapLocales({ expiredAt }, ALL, pathsFor, demand, NOW);
+          if (kept.size === 0) continue;
+          // P1 verdict for the whole job: any URL of any language counts.
+          expect(isExpiredJobDemandIndexable({ expiredAt, paths: clusterPaths }, demand, NOW)).toBe(true);
+        }
+      }
+    }
   });
 });
 

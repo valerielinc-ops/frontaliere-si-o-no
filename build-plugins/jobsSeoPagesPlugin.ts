@@ -45,7 +45,7 @@ import { CompactStringHashSet } from './shared/compactStringHashSet';
 // staticPagesPlugin): le hero card venivano drenate prima di essere registrate.
 import fs from 'node:fs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
-import { expiredJobSitemapLocales } from './shared/expiredJobSitemapPolicy';
+import { EXPIRED_JOB_SITEMAP_GRACE_DAYS, expiredJobSitemapLocales } from './shared/expiredJobSitemapPolicy';
 import { jobSitemapLastmodDay, renderJobSitemapLastmod } from './shared/jobSitemapLastmod';
 import { decodeHtmlText } from '../packages/articles/engine/shared/htmlEntities';
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries';
@@ -16611,8 +16611,9 @@ ${staticAnalyticsHtml}
   (locale) => expiredIndexableLocales.has(locale),
  );
  // Sitemap membership only (HTML, robots, hreflang and publication stay as
- // P1 decided): a language is listed while the job is inside the grace window
- // or that language's own URL has Search Console demand. Dormant evidence or
+ // P1 decided): a language is listed while the job is inside the 7-day sitemap
+ // window (P1 keeps its own 30-day indexability window) or that language's own
+ // URL has Search Console demand. Dormant evidence or
  // an unknown `expiredAt` keep every indexable language.
  const expiredSitemapLocales = expiredJobSitemapLocales(
   { expiredAt: __slExpiredAt },
@@ -16698,7 +16699,7 @@ ${staticAnalyticsHtml}
  if (expiredCount > 0) {
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Generated ${expiredCount} soft-landing pages for ${expiredSlugs.length} expired jobs`);
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m P1 expired-job demand gate ${gscDemand.active ? 'active' : 'DORMANT'}: ${expiredDemandNoindexCount} job(s) noindex,follow (expired > 30 d, no GSC impression in 90 d)`);
- console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sitemap per-language rule: ${expiredSitemapEntryCount} <loc> listed, ${expiredSitemapLocaleDemandDropped} <loc> left out (expired > 30 d, no GSC impression on that language's own URL); pages unchanged`);
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sitemap per-language rule: ${expiredSitemapEntryCount} <loc> listed, ${expiredSitemapLocaleDemandDropped} <loc> left out (expired > ${EXPIRED_JOB_SITEMAP_GRACE_DAYS} d, no GSC impression on that language's own URL); pages unchanged`);
  // Backpressure between expired-soft-landing (~150k pages) and the
  // next big emit (previousSlugs full-content ~65k pages).
  await collector.awaitDrainSlot(2);
