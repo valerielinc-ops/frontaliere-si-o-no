@@ -1,7 +1,7 @@
 {
   "crawlerKey": "saint-gobain-weber-isover",
-  "assembledAt": "2026-12-04T09:36:48.631Z",
-  "runId": "47306172901",
+  "assembledAt": "2026-12-04T21:46:17.345Z",
+  "runId": "47428265828",
   "jobs": [
     {
       "id": "saint-gobain-weber-isover-50c496e06cd6",
@@ -34,7 +34,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/8817e689-bd0a-492a-82b9-103c586de7c3/",
       "source": "Saint-Gobain Weber/Isover Suisse Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:36:04.538Z",
+      "crawledAt": "2026-12-04T21:46:10.398Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T09:36:04.538Z",
+      "validThrough": "2027-02-07T21:46:10.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/9187c323-cfd1-4706-96eb-0b8fd9111d41/",
       "source": "Saint-Gobain Weber/Isover Suisse Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:36:03.578Z",
+      "crawledAt": "2026-12-04T21:46:08.735Z",
       "addressLocality": "Switzerland",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T09:36:03.578Z",
+      "validThrough": "2027-03-01T21:46:08.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/03f54408-868a-4ba1-95ee-0f9447d9cb12/",
       "source": "Saint-Gobain Weber/Isover Suisse Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:36:02.230Z",
+      "crawledAt": "2026-12-04T21:46:07.921Z",
       "addressLocality": "Switzerland",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -221,7 +221,9 @@
       "applyUrl": "https://www.jobs.ch/de/stellenangebote/detail/03f54408-868a-4ba1-95ee-0f9447d9cb12/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-03T21:41:12.044Z",
+      "previousSlugs": [
+        "technische-r-berater-in-gipser-fassadenbauer-100-saint-gobain-weber-isover-switzerland"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "technische-r-berater-in-gipser-fassadenbauer-100-saint-gobain-weber-isover-switzerland"
@@ -233,9 +235,7 @@
           "technische-r-berater-in-gipser-fassadenbauer-100-saint-gobain-weber-isover-switzerland"
         ]
       },
-      "previousSlugs": [
-        "technische-r-berater-in-gipser-fassadenbauer-100-saint-gobain-weber-isover-switzerland"
-      ],
+      "firstSeenAt": "2026-12-03T21:41:12.044Z",
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -250,7 +250,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:36:02.230Z",
+      "validThrough": "2027-03-03T21:46:07.921Z",
       "validThroughSource": "last-observed-window"
     }
   ]

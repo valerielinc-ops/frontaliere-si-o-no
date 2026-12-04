@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kudelski-nagra",
-  "assembledAt": "2026-12-04T09:37:12.218Z",
-  "runId": "47306172901",
+  "assembledAt": "2026-12-04T21:47:46.822Z",
+  "runId": "47428265828",
   "jobs": [
     {
       "id": "kudelski-nagra-61d77bbe9be2",
@@ -34,7 +34,7 @@
       "url": "https://careers.nagra.com/?page=advertisement_display&id=15882",
       "source": "Kudelski NAGRA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:37:03.269Z",
+      "crawledAt": "2026-12-04T21:47:39.130Z",
       "addressLocality": "Cheseaux-sur-Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T09:37:03.269Z",
+      "validThrough": "2027-02-07T21:47:39.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://careers.nagra.com/?page=advertisement_display&id=15881",
       "source": "Kudelski NAGRA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:37:02.452Z",
+      "crawledAt": "2026-12-04T21:47:38.340Z",
       "addressLocality": "Cheseaux-sur-Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T09:37:02.452Z",
+      "validThrough": "2027-02-07T21:47:38.340Z",
       "validThroughSource": "last-observed-window"
     }
   ]
