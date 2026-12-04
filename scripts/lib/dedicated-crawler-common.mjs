@@ -3,7 +3,7 @@ import { PART_TIME_MAX_WORKLOAD, workloadPercent } from './employment-workload.m
 import { repairJobTranslationSemanticsInPlace } from './job-title-semantic-repair.mjs';
 import { losslessSlugTitle, slugDropsSourceWords } from './job-title-identity.mjs';
 import { jobSlugsUnpublished, mayReplacePublishedSlug, slugWasServed } from './published-slug-stability.mjs';
-import { stripEntityArtifactTokens } from './slugify.mjs';
+import { stripEntityArtifactTokens } from './entity-artifact-slug.mjs';
 import { decode as decodeHTML } from 'html-entities';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';

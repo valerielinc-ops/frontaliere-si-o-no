@@ -9,12 +9,8 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath.ts';
 import { hardenJobLocaleFields } from '../scripts/lib/dedicated-crawler-common.mjs';
-import {
-  decodeHtmlEntitiesDeep,
-  slugify,
-  slugifyDecoded,
-  stripEntityArtifactTokens,
-} from '../scripts/lib/slugify.mjs';
+import { stripEntityArtifactTokens } from '../scripts/lib/entity-artifact-slug.mjs';
+import { decodeHtmlEntitiesDeep, slugify, slugifyDecoded } from '../scripts/lib/slugify.mjs';
 
 const ARTIFACT_SLUG = 'synthetic-clerk-d-amp-8217-interni-synthetic-employer-sampletown';
 const CLEAN_SLUG = 'synthetic-clerk-d-interni-synthetic-employer-sampletown';
