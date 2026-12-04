@@ -22,6 +22,7 @@
 import {
   compareValidatedPostingDates,
   resolveFirstSeenPostingDate,
+  resolveObservedPostingDate,
   resolveReportedPostingDate,
 } from './job-posting-date.mjs';
 
@@ -37,6 +38,15 @@ import {
  * Jobs with a reported date, or first seen later, are unaffected; the
  * expired-jobs sitemap uses `expiredAt` and does not read this module.
  */
+/*
+ * The exact second is the `updatedAt` of the 2026-10-24 21:20Z deploy run,
+ * 2026-10-25T00:55:10Z, read with `gh run list`.
+ *
+ * Pre-existence proof: `firstSeenAt` when present, else the earliest crawler
+ * observation (the same chain #15012 uses for datePosted). An observation is
+ * only EVIDENCE the job existed before the restoration; it is never the
+ * lastmod value itself (crawl heartbeats are excluded, see the header).
+ */
 export const JOBPOSTING_FALLBACK_RESTORED_AT = '2026-10-25T00:55:10Z';
 
 /** Most recent qualifying ISO date string for a job, or null when none exists. */
@@ -45,7 +55,8 @@ export function jobSitemapLastmodSource(job, now = new Date()) {
   let latest = null;
   const reported = resolveReportedPostingDate(job, now);
   const firstSeen = resolveFirstSeenPostingDate(job, now);
-  const restored = !reported && firstSeen && compareValidatedPostingDates(firstSeen, JOBPOSTING_FALLBACK_RESTORED_AT) < 0
+  const existedSince = firstSeen || resolveObservedPostingDate(job, now);
+  const restored = !reported && existedSince && compareValidatedPostingDates(existedSince, JOBPOSTING_FALLBACK_RESTORED_AT) < 0
     && compareValidatedPostingDates(JOBPOSTING_FALLBACK_RESTORED_AT, now.toISOString()) <= 0
     ? JOBPOSTING_FALLBACK_RESTORED_AT
     : null;

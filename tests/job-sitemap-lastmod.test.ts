@@ -70,6 +70,15 @@ describe('job sitemap <lastmod>', () => {
         .toBe('2026-09-20');
     });
 
+    it('uses an observation before the restoration only as proof of pre-existence', () => {
+      expect(jobSitemapLastmodDay({ postingDateSource: 'unknown', crawledAt: '2026-10-01T00:00:00Z' }, new Date('2026-12-04T00:00:00Z'))).toBe('2026-10-25');
+      expect(jobSitemapLastmodDay({ postingDateSource: 'unknown', scrapedAt: '2026-10-01T00:00:00Z' }, now)).toBe('2026-10-25');
+    });
+
+    it('does not treat an observation after the restoration as proof or as a value', () => {
+      expect(jobSitemapLastmodDay({ postingDateSource: 'unknown', crawledAt: '2026-11-10T00:00:00Z' }, now)).toBeUndefined();
+    });
+
     it('does not invent a lastmod for a job without any date', () => {
       expect(jobSitemapLastmodDay({ postingDateSource: 'unknown' }, now)).toBeUndefined();
       expect(jobSitemapLastmodDay({ postingDateSource: 'unknown', firstSeenAt: 'garbage' }, now)).toBeUndefined();
