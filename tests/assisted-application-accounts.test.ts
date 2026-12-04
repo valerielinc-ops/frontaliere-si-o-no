@@ -96,9 +96,21 @@ describe('portal account pages', () => {
     })).toBe(false);
   });
 
+  it('distinguishes the Coop registration heading from a duplicate account error', () => {
+    const fields = [
+      { label: 'E-Mail-Adresse: *', inputType: 'email' },
+      { inputType: 'password' },
+      { inputType: 'password' },
+    ];
+    const text = 'Karrierechancen: Konto anlegen Bereits registriert? Melde dich hier an. E-Mail-Adresse: *';
+    expect(hasExistingAccountPrompt({ fields, text })).toBe(false);
+    expect(hasExistingAccountPrompt({ fields, text, errors: ['Diese E-Mail-Adresse ist bereits registriert.'] })).toBe(true);
+  });
+
   it.each([
     'Already have an account? Sign in to continue',
     'Jetzt anmelden',
+    'Melde dich hier an.',
     'Accedi al tuo account',
     'Vous avez déjà un compte ? Se connecter',
     'Vous avez déjà un compte ? Connectez-vous',
@@ -112,6 +124,7 @@ describe('portal account pages', () => {
     'Continue',
     'Register now',
     'Konto erstellen oder anmelden',
+    'Konto erstellen oder melde dich hier an.',
     'Créer un compte ou se connecter',
   ])('does not treat a generic or account-creation control as a sign-in route: %s', (label) => {
     expect(isExplicitSignInNavigationLabel(label)).toBe(false);

@@ -10518,6 +10518,8 @@ export async function openVerifiedSignInNavigation(page, snapshot) {
     currentSnapshot = cookieResult?.snapshot || await extractFields(page, NAVIGATION).catch(() => null);
     if (!currentSnapshot || currentSnapshot.dialogs?.length) return false;
   }
+  // Coop's registration screen calls this link «Melde dich hier an.».
+  // Use the navigation classifier here, then verify the live link and its destination.
   const candidates = [...(currentSnapshot?.links || []), ...(currentSnapshot?.buttons || [])]
     .filter((control) => !control.dialog && isExplicitSignInNavigationLabel(
       control.text, control.label, control.title, control.ariaLabel,
