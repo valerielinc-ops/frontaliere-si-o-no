@@ -51,6 +51,19 @@ export interface RecencyJobLink {
   url?: string;
 }
 
+/**
+ * Link-only row for the compact list that follows the rich cards: every
+ * active, indexable job of the window beyond `maxJobs`, newest first. It
+ * carries only what an anchor needs, so a window with thousands of postings
+ * stays a few hundred KB of HTML instead of several MB of cards.
+ */
+export interface RecencyCompactJobLink {
+  title: string;
+  company: string;
+  location: string;
+  href: string;
+}
+
 export interface JobRecencyLandingModel {
   kind: 'recency';
   variant: JobRecencyVariant;
@@ -69,8 +82,17 @@ export interface JobRecencyLandingModel {
   sisterLinkLabel: string;
   sisterLinkHref: string;
   jobs: RecencyJobLink[];
+  /** Window jobs beyond the rich cards (see {@link RecencyCompactJobLink}). */
+  moreJobs: RecencyCompactJobLink[];
   faq: Array<{ question: string; answer: string }>;
 }
+
+/**
+ * Upper bound of window jobs linked from one recency hub (cards + compact
+ * list). Newest first, so what falls off the end is the oldest posting of the
+ * window, which every canton hub still links from its own latest-jobs grid.
+ */
+export const RECENCY_HUB_MAX_LINKED_JOBS = 3000;
 
 // ── Slug tables ──────────────────────────────────────────────────────
 
@@ -487,7 +509,19 @@ export function buildJobRecencyLandingModel(options: {
   sectionSlug: string;
   localePrefix: string;
   year?: number;
+  /** Rich cards rendered first (default 50). */
   maxJobs?: number;
+  /**
+   * Total jobs linked from the hub, cards included. Defaults to `maxJobs`,
+   * i.e. no compact list. The build passes {@link RECENCY_HUB_MAX_LINKED_JOBS}.
+   */
+  maxLinkedJobs?: number;
+  /**
+   * Admission gate applied BEFORE counting and slicing: a hub may only link
+   * canonical, indexable job pages. Receives the absolute detail href the
+   * model would emit. Omitted = every window job is admitted (router/tests).
+   */
+  isLinkable?: (job: Record<string, unknown>, href: string) => boolean;
 }): JobRecencyLandingModel {
   const { locale, variant } = options;
   const copy = COPY[variant][locale];
@@ -499,19 +533,40 @@ export function buildJobRecencyLandingModel(options: {
   const windowDays = windowDaysForVariant(variant);
   const year = options.year ?? now.getUTCFullYear();
   const maxJobs = options.maxJobs ?? 50;
+  const maxLinkedJobs = Math.max(maxJobs, options.maxLinkedJobs ?? maxJobs);
 
-  const matching = options.jobs.filter(
-    (job) => isWithinWindow(getJobFreshnessDate(job as JobLike, now), now, windowDays),
-  );
-  const sorted = sortByFreshness(matching as JobLike[], now).slice(0, maxJobs);
-  const count = matching.length;
+  // Resolve the href once per job: the admission gate, the cards and the
+  // compact list must all see the same URL.
+  const hrefByJob = new Map<JobLike, string>();
+  const hrefFor = (job: JobLike): string => {
+    let href = hrefByJob.get(job);
+    if (href === undefined) {
+      href = buildJobDetailHref(baseUrl, locale, job, options.localizedSlug(job, locale), options.sectionSlug);
+      hrefByJob.set(job, href);
+    }
+    return href;
+  };
+  const matching = options.jobs.filter((job) => (
+    isWithinWindow(getJobFreshnessDate(job as JobLike, now), now, windowDays)
+    && (!options.isLinkable || options.isLinkable(job as JobLike, hrefFor(job as JobLike)))
+  ));
+  // Two postings can share one canonical URL (the active emitter keeps the
+  // first); link each URL once, keeping the freshest posting.
+  const seenHrefs = new Set<string>();
+  const sortedAll = sortByFreshness(matching as JobLike[], now).filter((job) => {
+    const href = hrefFor(job);
+    if (seenHrefs.has(href)) return false;
+    seenHrefs.add(href);
+    return true;
+  });
+  const sorted = sortedAll.slice(0, maxJobs);
+  const count = sortedAll.length;
 
   const jobs: RecencyJobLink[] = sorted.map((job) => {
     const j = job as Record<string, unknown>;
     const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
     const localized = String(titleByLocale[locale] || j.title || 'Offerta lavoro');
-    const rawSlug = options.localizedSlug(job, locale);
-    const href = buildJobDetailHref(baseUrl, locale, job, rawSlug, options.sectionSlug);
+    const href = hrefFor(job);
     const posted = getJobFreshnessDate(job as JobLike, now);
     const titleByLocaleTyped = Object.fromEntries(
       Object.entries(titleByLocale).filter(([, v]) => typeof v === 'string'),
@@ -538,6 +593,17 @@ export function buildJobRecencyLandingModel(options: {
       id: typeof j.id === 'string' ? j.id : undefined,
       slug: typeof j.slug === 'string' ? j.slug : undefined,
       category: typeof j.category === 'string' ? j.category : undefined,
+    };
+  });
+
+  const moreJobs: RecencyCompactJobLink[] = sortedAll.slice(maxJobs, maxLinkedJobs).map((job) => {
+    const j = job as Record<string, unknown>;
+    const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
+    return {
+      title: normalizeSpace(String(titleByLocale[locale] || j.title || 'Offerta lavoro')),
+      company: normalizeSpace(j.company),
+      location: normalizeSpace(j.location),
+      href: hrefFor(job),
     };
   });
 
@@ -575,6 +641,7 @@ export function buildJobRecencyLandingModel(options: {
     sisterLinkLabel: copy.sisterLinkLabel,
     sisterLinkHref,
     jobs,
+    moreJobs,
     faq: copy.faq,
   };
 }

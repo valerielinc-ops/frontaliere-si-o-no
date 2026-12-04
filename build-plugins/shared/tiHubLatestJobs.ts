@@ -24,6 +24,7 @@ import {
   type JobCardJob,
   type JobCardLocale,
 } from './jobCardHtml';
+import { RECENCY_HUB_LINK_LABEL } from './recencyHubLink';
 
 /** Empty placeholder emitted by staticPagesPlugin under the TI hub H1. */
 export const TI_HUB_LATEST_JOBS_SLOT = '<section data-ti-hub-latest-jobs-slot hidden></section>';
@@ -53,6 +54,12 @@ export interface TiHubLatestJobsInput {
   todayHref: string;
   /** Full paginated archive of the TI section. */
   allHref: string;
+  /**
+   * The last-3-days recency hub (`recencyHubPath`). Linked from the data area
+   * so every fresh posting is two clicks from the hub Googlebot revisits most.
+   * Optional only so older callers keep rendering; the build always passes it.
+   */
+  recencyHref?: string;
 }
 
 function esc(s: string): string {
@@ -184,9 +191,12 @@ export function renderTiHubLatestJobsBlock(input: TiHubLatestJobsInput): string 
     );
   }
   const tileGrid = tiles.length > 0 ? `<div class="s-qkhIAD" data-stat-tile-grid>${tiles.join('')}</div>` : '';
+  const recencyLink = input.recencyHref
+    ? ` <a data-recency-hub-link href="${esc(input.recencyHref)}">${esc(RECENCY_HUB_LINK_LABEL[input.locale])}</a>`
+    : '';
   const cta =
     `<p class="s-ziawP1"><a class="s-yy370N" data-primary-cta href="${esc(input.todayHref)}">${esc(c.today)}</a> ` +
-    `<a href="${esc(input.allHref)}">${esc(c.all)}</a></p>`;
+    `<a href="${esc(input.allHref)}">${esc(c.all)}</a>${recencyLink}</p>`;
   const grid =
     `<div data-listing-grid class="space-y-3 min-h-[600px] my-6 [content-visibility:auto] [contain-intrinsic-size:auto_1800px]">` +
     JOB_CARD_ICON_SYMBOLS +
