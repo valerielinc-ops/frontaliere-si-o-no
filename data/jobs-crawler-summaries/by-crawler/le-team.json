@@ -1,7 +1,7 @@
 {
   "key": "le-team",
   "label": "le team sa",
-  "generatedAt": "2026-12-04T09:50:25.984Z",
+  "generatedAt": "2026-12-04T21:36:39.015Z",
   "total": 3,
   "discovered": 1,
   "parsed": 1,
@@ -45,63 +45,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 24947,
-  "avgDurationMs": 24947,
+  "durationMs": 45131,
+  "avgDurationMs": 45131,
   "durationHistory": [
-    24947
+    45131
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "le-team-5471092cce80",
-      "slug": "muratore-carpentiere-muratrice-carpentiera-m-f-d-le-team-sa-lausanne-5471092c",
-      "slugDisambiguator": "5471092c",
-      "company": "le team sa",
-      "companyKey": "le-team",
-      "companyDomain": "team.jobs",
-      "title": "Maçon Coffreur / Maçonne Coffreuse (H/F/D)",
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://team.jobs/fr/offres-demplois/schaler/macon-coffreur-maconne-coffreuse-(h-f-d)/HBoPJQhyTg5tWCB4yqghx",
-      "source": "le team sa Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-03T09:22:12.398Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://team.jobs/fr/offres-demplois/schaler/macon-coffreur-maconne-coffreuse-(h-f-d)/HBoPJQhyTg5tWCB4yqghx",
-      "firstSeenAt": "2026-12-02T15:04:16.762Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:22:12.398Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "le-team-b6ba3916dcf0",
@@ -116,7 +69,7 @@
       "url": "https://team.jobs/fr/offres-demplois/betonwerker-betonbauer/macon-b-h-f-d/Hagz1kmEzkUfZnEz9JwcJO",
       "source": "le team sa Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:49:56.338Z",
+      "crawledAt": "2026-12-04T21:35:38.157Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -138,7 +91,7 @@
       "postalCode": "2900",
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:49:56.338Z",
+      "validThrough": "2027-01-13T21:35:38.157Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -185,7 +138,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:26:41.058Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -231,7 +184,7 @@
       "validThrough": "2027-03-02T21:26:41.057Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T15:04:16.762Z",
-      "crawlerMissStreak": 1,
+      "crawlerMissStreak": 2,
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -241,5 +194,5 @@
       }
     }
   ],
-  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519"
+  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
 }

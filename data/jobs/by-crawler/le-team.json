@@ -1,7 +1,7 @@
 {
   "crawlerKey": "le-team",
-  "assembledAt": "2026-12-04T09:50:19.558Z",
-  "runId": "47305014876",
+  "assembledAt": "2026-12-04T21:36:23.800Z",
+  "runId": "47427007126",
   "jobs": [
     {
       "id": "le-team-b6ba3916dcf0",
@@ -35,7 +35,7 @@
       "url": "https://team.jobs/fr/offres-demplois/betonwerker-betonbauer/macon-b-h-f-d/Hagz1kmEzkUfZnEz9JwcJO",
       "source": "le team sa Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T09:49:56.338Z",
+      "crawledAt": "2026-12-04T21:35:38.157Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
       "postalCode": "2900",
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:49:56.338Z",
+      "validThrough": "2027-01-13T21:35:38.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -163,7 +163,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:26:41.058Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "le-team-e4e217240a3d",
@@ -258,7 +258,7 @@
       "validThrough": "2027-03-02T21:26:41.057Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T15:04:16.762Z",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }

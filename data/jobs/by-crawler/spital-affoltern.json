@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-affoltern",
-  "assembledAt": "2026-12-04T09:44:09.068Z",
-  "runId": "47305014876",
+  "assembledAt": "2026-12-04T21:34:48.747Z",
+  "runId": "47427007126",
   "jobs": [
     {
       "id": "spital-affoltern-e37eeab3e64b",
@@ -34,7 +34,7 @@
       "url": "https://jobs.dualoo.com/portal/vnt8c9rs/1bda14aa-42d9-45d4-9ff6-f32d38294fe3/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:37.491Z",
+      "crawledAt": "2026-12-04T21:34:39.063Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:37.491Z",
+      "validThrough": "2027-01-03T21:34:39.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://jobs.dualoo.com/portal/vnt8c9rs/136a014d-f8f4-4ecb-b089-97b2378f4299/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:36.980Z",
+      "crawledAt": "2026-12-04T21:34:38.604Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -185,7 +185,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:36.980Z",
+      "validThrough": "2027-01-03T21:34:38.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +219,7 @@
       "url": "https://jobs.dualoo.com/portal/gjjv3bg7/f2d5386e-9fd2-49a7-9fbe-b2f97dbb9f7d/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:36.472Z",
+      "crawledAt": "2026-12-04T21:34:38.138Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -238,7 +238,9 @@
       "applyUrl": "https://jobs.dualoo.com/portal/gjjv3bg7/f2d5386e-9fd2-49a7-9fbe-b2f97dbb9f7d/detail?lang=DE",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-03T21:21:07.937Z",
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-psychiatrie-spital-affoltern-affoltern-am-albis"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "arztsekretarin-arztsekretar-psychiatrie-spital-affoltern-affoltern-am-albis"
@@ -250,9 +252,7 @@
           "arztsekretarin-arztsekretar-psychiatrie-spital-affoltern-affoltern-am-albis"
         ]
       },
-      "previousSlugs": [
-        "arztsekretarin-arztsekretar-psychiatrie-spital-affoltern-affoltern-am-albis"
-      ],
+      "firstSeenAt": "2026-12-03T21:21:07.937Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -282,7 +282,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T09:43:36.472Z",
+      "validThrough": "2027-03-03T21:34:38.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -316,7 +316,7 @@
       "url": "https://jobs.dualoo.com/portal/gjjv3bg7/c8e4e777-91c4-4ca1-808b-66a07f8e27be/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:35.966Z",
+      "crawledAt": "2026-12-04T21:34:37.666Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -373,7 +373,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:35.966Z",
+      "validThrough": "2027-01-03T21:34:37.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -407,7 +407,7 @@
       "url": "https://jobs.dualoo.com/portal/gjjv3bg7/941b14fa-94c6-4b62-8f55-8f2df550fa44/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:35.371Z",
+      "crawledAt": "2026-12-04T21:34:37.136Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -456,7 +456,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T09:43:35.371Z",
+      "validThrough": "2027-01-27T21:34:37.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -491,7 +491,7 @@
       "url": "https://jobs.dualoo.com/portal/f1il0n9x/2dea1b35-f416-4ba9-a51b-33c1de2da84a/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:34.358Z",
+      "crawledAt": "2026-12-04T21:34:36.207Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -565,7 +565,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:34.358Z",
+      "validThrough": "2027-01-03T21:34:36.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -600,7 +600,7 @@
       "url": "https://jobs.dualoo.com/portal/f1il0n9x/c03cdaaf-bcfe-46a9-8853-83077d3b6790/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:33.858Z",
+      "crawledAt": "2026-12-04T21:34:35.736Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -657,7 +657,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:33.858Z",
+      "validThrough": "2027-01-03T21:34:35.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +692,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/1ad84c57-9538-4def-902f-bd50e20beaae/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:33.366Z",
+      "crawledAt": "2026-12-04T21:34:35.264Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -757,7 +757,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T09:43:33.366Z",
+      "validThrough": "2027-01-31T21:34:35.264Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -792,7 +792,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/f75b141e-bb7f-4f1f-be7b-86f436b9408e/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:32.857Z",
+      "crawledAt": "2026-12-04T21:34:34.795Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -855,7 +855,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T09:43:32.857Z",
+      "validThrough": "2027-03-03T21:34:34.795Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -889,7 +889,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/1421f34e-3082-4abb-8f29-b5aa2652599d/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:32.344Z",
+      "crawledAt": "2026-12-04T21:34:34.334Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -952,7 +952,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-11T09:43:32.344Z",
+      "validThrough": "2027-01-10T21:34:34.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -987,7 +987,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/260bbdf2-1a51-410e-a834-e8cc308bc259/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:31.838Z",
+      "crawledAt": "2026-12-04T21:34:33.877Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1055,7 +1055,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T09:43:31.838Z",
+      "validThrough": "2027-02-16T21:34:33.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1089,7 +1089,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/250e4ede-4521-45c0-b16a-022687a04e34/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:31.330Z",
+      "crawledAt": "2026-12-04T21:34:33.420Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1154,7 +1154,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T09:43:31.330Z",
+      "validThrough": "2027-01-20T21:34:33.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1188,7 +1188,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/6427188a-22f4-4a57-b0d6-e0d4b488dcbb/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:30.822Z",
+      "crawledAt": "2026-12-04T21:34:32.945Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1249,7 +1249,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:30.822Z",
+      "validThrough": "2027-01-03T21:34:32.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1283,7 +1283,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/5b8f0e31-bde0-4c38-a230-83815cbd5e7f/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:30.308Z",
+      "crawledAt": "2026-12-04T21:34:32.481Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1340,7 +1340,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T09:43:30.308Z",
+      "validThrough": "2027-01-04T21:34:32.481Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1375,7 +1375,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/3872f6fc-56e2-4b2a-87b1-51b3de8a4c67/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:29.804Z",
+      "crawledAt": "2026-12-04T21:34:32.012Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1440,7 +1440,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T09:43:29.804Z",
+      "validThrough": "2027-02-25T21:34:32.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1475,7 +1475,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/341211e5-4127-445d-8c60-94ee76bfa630/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:29.288Z",
+      "crawledAt": "2026-12-04T21:34:31.551Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1540,7 +1540,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T09:43:29.288Z",
+      "validThrough": "2027-02-08T21:34:31.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1575,7 +1575,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/e351e788-8c38-48f5-a43d-c8e8e0e83a81/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:28.785Z",
+      "crawledAt": "2026-12-04T21:34:31.093Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1645,7 +1645,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:28.785Z",
+      "validThrough": "2027-01-03T21:34:31.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1680,7 +1680,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/91de123b-3e5e-48e5-ac97-839fe294374a/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:27.796Z",
+      "crawledAt": "2026-12-04T21:34:30.160Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1757,7 +1757,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:27.796Z",
+      "validThrough": "2027-01-03T21:34:30.160Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1792,7 +1792,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/b1d231e6-528b-478a-a874-ec6f8c796497/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:27.298Z",
+      "crawledAt": "2026-12-04T21:34:29.692Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1873,7 +1873,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:27.298Z",
+      "validThrough": "2027-01-03T21:34:29.692Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1908,7 +1908,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/5e9f7eb0-f613-4905-a4ea-46af4ad3f117/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:26.803Z",
+      "crawledAt": "2026-12-04T21:34:29.207Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1971,7 +1971,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-13T09:43:26.803Z",
+      "validThrough": "2027-01-13T21:34:29.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2006,7 +2006,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/f8c87670-6b64-462d-93d4-b849feb63b38/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:26.296Z",
+      "crawledAt": "2026-12-04T21:34:28.742Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2069,7 +2069,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-11T09:43:26.296Z",
+      "validThrough": "2027-01-10T21:34:28.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2103,7 +2103,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/53073577-fa19-4d79-a116-f7599f2a53ea/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:25.796Z",
+      "crawledAt": "2026-12-04T21:34:28.286Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2179,7 +2179,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:25.796Z",
+      "validThrough": "2027-01-03T21:34:28.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2214,7 +2214,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/bacff699-1a39-4ff6-9972-5f353f05cd9a/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:25.269Z",
+      "crawledAt": "2026-12-04T21:34:27.811Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2277,7 +2277,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:25.269Z",
+      "validThrough": "2027-01-03T21:34:27.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2312,7 +2312,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/5c5db5c9-a498-4502-bc90-74027a1c8a07/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:24.257Z",
+      "crawledAt": "2026-12-04T21:34:26.888Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2375,7 +2375,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-11T09:43:24.257Z",
+      "validThrough": "2027-01-10T21:34:26.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2409,7 +2409,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/37adcc5b-6d64-4e96-bea0-053cce3bf824/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:23.755Z",
+      "crawledAt": "2026-12-04T21:34:26.429Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2466,7 +2466,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T09:43:23.755Z",
+      "validThrough": "2027-01-03T21:34:26.429Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2500,7 +2500,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/7ce09f9e-ccb1-4b84-bd5c-45b51265f44d/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:23.250Z",
+      "crawledAt": "2026-12-04T21:34:25.951Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2568,7 +2568,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-07T09:43:23.250Z",
+      "validThrough": "2027-01-07T21:34:25.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2603,7 +2603,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/7cabcb29-5e4c-427c-96bb-91c75f023bc7/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:43:22.745Z",
+      "crawledAt": "2026-12-04T21:34:25.483Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2666,7 +2666,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T09:43:22.745Z",
+      "validThrough": "2027-02-22T21:34:25.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2765,7 +2765,7 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-15T21:20:57.013Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
