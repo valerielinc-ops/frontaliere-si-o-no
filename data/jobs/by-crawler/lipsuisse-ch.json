@@ -210,7 +210,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/menuisier-atelier",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "menuisier-atelier-geneve-lipsuisse-ch-ch",
@@ -523,7 +522,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch",
@@ -761,7 +759,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/planificateur-electricien-h-f",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
@@ -920,7 +917,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-electricite-h-f",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "chef-de-projet-electricite-h-f-nyon-lipsuisse-ch-ch",
@@ -1079,7 +1075,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/machiniste-m2",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "machiniste-m2-geneve-lipsuisse-ch-ch",
@@ -1159,7 +1154,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/parqueteur-h-f-lausanne",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "parqueteur-h-f-lausanne-lausanne-lipsuisse-ch-ch",
@@ -1397,7 +1391,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/aide-monteur-fibre-optique",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch"
@@ -1475,7 +1468,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/dessinateur-chef-de-projet-en-construction-metallique-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch"
@@ -1553,7 +1545,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/serrurier-soudeur",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "serrurier-soudeur-geneve-lipsuisse-ch-ch"
@@ -1708,7 +1699,6 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/assistant-de-direction-batiment-h-f",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistant-de-direction-batiment-h-f-lausanne-lipsuisse-ch-ch"
@@ -3040,7 +3030,7 @@
       "slug": "senior-assistant-building-m-f-lip-suisse-lausanne-8f41cb4978",
       "slugByLocale": {
         "it": "senior-assistant-building-m-f-lip-suisse-lausanne-8f41cb4978",
-        "en": "senior-assistant-building-m-f-lip-suisse-lausanne",
+        "en": "senior-assistant-building-m-f-lip-suisse-lausanne-aqxjix",
         "de": "assistent-de-direction-batiment-h-f-lip-suisse-lausanne",
         "fr": "assistant-de-direction-batiment-h-f-lausanne-lipsuisse-ch-ch"
       },
@@ -3093,6 +3083,9 @@
       "previousSlugsByLocale": {
         "it": [
           "assistant-de-direction-batiment-h-f-lausanne-lipsuisse-ch-ch",
+          "senior-assistant-building-m-f-lip-suisse-lausanne"
+        ],
+        "en": [
           "senior-assistant-building-m-f-lip-suisse-lausanne"
         ]
       },

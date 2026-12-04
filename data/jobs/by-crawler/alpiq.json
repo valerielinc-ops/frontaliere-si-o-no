@@ -130,7 +130,7 @@
       "crawledAt": "2026-12-04T09:45:45.741Z",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
-      "retranslationAttempts": 55,
+      "retranslationAttempts": 56,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T09:45:45.741Z",
@@ -281,7 +281,6 @@
           "senior-option-trader-alpiq-lausanne"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-11-24T09:38:16.296Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T09:45:45.745Z",
@@ -299,7 +298,10 @@
           "unitText": "YEAR"
         }
       },
-      "retranslationAttempts": 2
+      "retranslationAttempts": 3,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 2216,
+      "needsRetranslation": true
     },
     {
       "id": "alpiq-fb57e3fc766f",
@@ -500,7 +502,6 @@
           "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-02T15:06:33.620Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:45:45.749Z",
@@ -518,7 +519,10 @@
           "unitText": "YEAR"
         }
       },
-      "retranslationAttempts": 2
+      "retranslationAttempts": 3,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 2396,
+      "needsRetranslation": true
     },
     {
       "id": "alpiq-7bbd67c3dfa0",

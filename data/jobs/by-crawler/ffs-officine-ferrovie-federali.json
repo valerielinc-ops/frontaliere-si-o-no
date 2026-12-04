@@ -3187,7 +3187,7 @@
       "id": "sbb-2d6719fccbc6",
       "slug": "assistente-incaricato-del-controllo-dei-documenti-di-trasporto-conversione-professionale-1-ffs-officine-ferrovie-federali-biel-b28b6c3879",
       "slugByLocale": {
-        "it": "assistente-incaricato-del-controllo-dei-documenti-di-trasporto-conversione-professionale-1-ffs-officine-ferrovie-federali-biel-b28b6c3879",
+        "it": "assistente-incaricato-del-controllo-dei-documenti-di-trasporto-conversione-professionale-1-ffs-officine-ferrovie",
         "en": "customer-assistant-in-charge-of-checking-transport-documents-professional-conversion-1-ffs-officine-ferrovie-federali",
         "de": "kundenbetreuer-in-fur-die-fahrscheinkontrolle-berufliche-neuorientierung-1-ffs-officine-ferrovie-federali-biel-bienne",
         "fr": "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne"
@@ -3227,13 +3227,11 @@
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-04T09:46:14.189Z",
       "previousSlugs": [
-        "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne",
-        "assistente-incaricato-del-controllo-dei-documenti-di-trasporto-conversione-professionale-1-ffs-officine-ferrovie"
+        "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne",
-          "assistente-incaricato-del-controllo-dei-documenti-di-trasporto-conversione-professionale-1-ffs-officine-ferrovie"
+          "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne"
         ],
         "en": [
           "assistant-e-clientele-en-charge-du-controle-des-titres-de-transport-reconversion-professionnelle-1-ffs-officine-ferrovie-federali-biel-bienne"
@@ -6488,7 +6486,6 @@
         "quereinstieg-lokfuhrer-in-bauzug-mit-handwerklicher-erfahrung-ffs-officine-ferrovie-federali-lenzburg"
       ],
       "firstSeenAt": "2026-11-17T08:20:32.224Z",
-      "needsRetranslation": true,
       "salaryMin": 64500,
       "salaryMax": 110000,
       "salarySource": "estimated",
@@ -7322,7 +7319,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:20:32.640Z",
-      "needsRetranslation": true,
       "salaryMin": 79500,
       "salaryMax": 135000,
       "salarySource": "estimated",
@@ -8989,7 +8985,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:20:33.581Z",
-      "needsRetranslation": true,
       "salaryMin": 79500,
       "salaryMax": 135000,
       "salarySource": "estimated",
@@ -11463,7 +11458,6 @@
         "gestionnaire-des-demandes-d-exploitation-m-w-d-ffs-officine-ferrovie-federali-yverdon-les-bains"
       ],
       "firstSeenAt": "2026-11-24T09:22:28.765Z",
-      "needsRetranslation": true,
       "salaryMin": 97500,
       "salaryMax": 165500,
       "salarySource": "estimated",
@@ -11842,7 +11836,6 @@
       "url": "https://careers.sbb.ch/job/Z%C3%BCrich-Altstetten-Koordinatorin-Transportpolizei-Region-Ost-Sicherheitsorganisation-Z%C3%BCrcher-Verkehrsverbund/1463299133",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-04T09:46:20.199Z",
-      "needsRetranslation": true,
       "salaryMin": 51500,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -12167,7 +12160,6 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:20:34.861Z",
-      "needsRetranslation": true,
       "salaryMin": 79500,
       "salaryMax": 135000,
       "salarySource": "estimated",

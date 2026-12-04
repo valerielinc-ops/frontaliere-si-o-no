@@ -58,7 +58,6 @@
           "hr-administration-agent-swiss-medical-network"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-02T14:57:05.985Z",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -78,7 +77,10 @@
           "unitText": "YEAR"
         }
       },
-      "retranslationAttempts": 2
+      "retranslationAttempts": 3,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 2446,
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000164552307-allgemeinmediziner-in-50-bis-100-",
@@ -2023,7 +2025,7 @@
       "sourceLang": "it",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3530,
-      "retranslationAttempts": 46,
+      "retranslationAttempts": 47,
       "firstSeenAt": "2026-11-19T21:25:53.861Z",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
@@ -4457,7 +4459,7 @@
       "slugByLocale": {
         "it": "specialista-in-medicina-interna-50-100-swiss-medical-network-basel",
         "en": "specialist-in-internal-medicine-50-100-swiss-medical-network-basel",
-        "de": "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network",
+        "de": "specialista-in-medicina-interna-50-100-swiss-medical-network-basel",
         "fr": "specialiste-en-medecine-interne-50-100-swiss-medical-network-basel"
       },
       "slug": "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network",
@@ -4477,11 +4479,11 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "de": [
-          "specialista-in-medicina-interna-50-100-swiss-medical-network-basel"
+          "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network"
         ]
       },
       "previousSlugs": [
-        "specialista-in-medicina-interna-50-100-swiss-medical-network-basel"
+        "facharztin-facharzt-innere-medizin-50-100-swiss-medical-network"
       ],
       "firstSeenAt": "2026-07-02T23:06:28.617Z",
       "streetAddress": "Basel",

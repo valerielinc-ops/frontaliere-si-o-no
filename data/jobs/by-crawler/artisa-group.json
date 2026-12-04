@@ -68,8 +68,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
       "crawledAt": "2026-12-04T09:42:22.477Z",
-      "crawledAtSource": "slice-writer",
-      "needsRetranslation": true
+      "crawledAtSource": "slice-writer"
     },
     {
       "title": "Calcolatore / Preventivista Impresa Totale",
@@ -136,8 +135,7 @@
       "validThroughSource": "last-observed-window",
       "crawledAt": "2026-12-04T09:42:22.477Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://artisagroup.com/carriera",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://artisagroup.com/carriera"
     }
   ]
 }

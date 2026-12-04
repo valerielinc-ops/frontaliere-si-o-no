@@ -153,7 +153,6 @@
           "agenturpartnerin-agenturpartner-prattigau-valora-graubunden"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-10-29T14:33:01.454Z",
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -170,8 +169,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T09:19:10.266Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "valora-6761901e907a",
