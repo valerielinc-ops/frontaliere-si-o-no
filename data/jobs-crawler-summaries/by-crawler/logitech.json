@@ -1,7 +1,7 @@
 {
   "key": "logitech",
   "label": "Logitech",
-  "generatedAt": "2026-12-03T21:41:07.705Z",
+  "generatedAt": "2026-12-04T09:41:53.210Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "4c2a7131ee2c9ae2f2e2cafe390ca7c22116c7df",
+  "codeCommit": "18025823792f2441de7ec6860fe0cac3dae54519",
   "workdayRateLimit": {
     "tenant": "https://logitech.wd5.myworkdayjobs.com/wday/cxs/logitech/Logitech",
     "firstRateLimitedAt": "2026-11-27T21:51:41.589Z",
     "lastRateLimitedAt": "2026-12-03T21:41:07.711Z",
     "consecutiveRuns": 4,
     "nextAttemptAfter": "2026-12-04T21:41:07.711Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }
