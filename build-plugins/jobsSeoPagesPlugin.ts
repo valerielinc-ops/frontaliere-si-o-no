@@ -128,9 +128,9 @@ import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEv
 import { augmentExpiredSliceIndex, ExpiredSliceOverflow } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
-import { resolveExpiredRouteCanton } from '../scripts/lib/expired-route-canton.mjs';
 import {
  archiveOwnedRoutePath,
+ resolveArchiveRouteCanton,
  expiredRouteLedgerKey,
  expiredRoutePrefix,
 } from './shared/expiredArchiveRoute';
@@ -15778,7 +15778,7 @@ ${staticAnalyticsHtml}
  const trackedPaths = tracking[slug];
  const routeAwarePaths = { ...trackedPaths };
  for (const locale of localeList) {
-  const routeCanton = resolveExpiredRouteCanton(expiredRouteOwner, locale, slug);
+  const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug);
   if (routeCanton) routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
  }
  let paths = routeAwarePaths;
@@ -17054,7 +17054,7 @@ ${staticAnalyticsHtml}
  // not let a job bridge occupy `/azienda-*` and produce a page without the
  // company-hub canonical contract (issue #2976).
  if (isCompanyHubNamespaceSlug(foreignSlug, baseLocale)) continue;
- const routeCanton = resolveExpiredRouteCanton(ej, baseLocale, foreignSlug);
+ const routeCanton = resolveArchiveRouteCanton(ej, baseLocale, foreignSlug);
  const trackedPath = routeCanton
   ? buildCanonicalJobDetailPath(baseLocale, routeCanton, foreignSlug)
   : `${localePrefix[baseLocale]}/${sectionByLocale[baseLocale]}/${foreignSlug}`.replace(/\/+/g, '/');

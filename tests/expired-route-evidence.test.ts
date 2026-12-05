@@ -11,6 +11,7 @@ import { LEGACY_PREV_SLUGS_CAP } from '../scripts/lib/dedicated-crawler-common.m
 import { resolveExpiredRouteCanton } from '../scripts/lib/expired-route-canton.mjs';
 import {
   archiveOwnedRoutePath,
+  resolveArchiveRouteCanton,
   expiredRouteLedgerKey,
   expiredRoutePrefix,
   parseExpiredRouteLedgerKey,
@@ -297,6 +298,20 @@ describe('archive-owned expired route', () => {
     expect(archiveOwnedRoutePath({ locale: 'de', slug: 'x', archive: {}, identityRecorded: true })).toBeNull();
     expect(archiveOwnedRoutePath({ locale: 'de', slug: 'x', archive: { canton: 'TI' }, identityRecorded: true })).toBeNull();
     expect(archiveOwnedRoutePath({ locale: 'it', slug: 'x', archive: { canton: 'LU' }, identityRecorded: true })).toBeNull();
+  });
+
+  it('owns the route of a canton recorded as a truncated name, but not of an ambiguous or unknown one', () => {
+    // Crawler payloads cut the canton name short ("Walli", "Lucer"): the archive
+    // still names exactly one canton, so it owns that canton's section.
+    expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Walli' }, identityRecorded: true }))
+      .toBe(buildCanonicalJobDetailPath('fr', 'VS', 'x'));
+    expect(archiveOwnedRoutePath({ locale: 'en', slug: 'x', archive: { canton: 'Lucer' }, identityRecorded: true }))
+      .toBe(buildCanonicalJobDetailPath('en', 'LU', 'x'));
+    expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Wal' }, identityRecorded: true })).toBeNull();
+    expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Nowhere' }, identityRecorded: true })).toBeNull();
+    expect(resolveArchiveRouteCanton({ canton: 'Walli' }, 'fr', 'x')).toBe('VS');
+    expect(resolveArchiveRouteCanton({ canton: 'Nowhere' }, 'fr', 'x')).toBe('NOWHERE');
+    expect(resolveArchiveRouteCanton({}, 'fr', 'x')).toBeUndefined();
   });
 
   it('round-trips the ledger key and derives the job-canon prefix from the emitted path', () => {

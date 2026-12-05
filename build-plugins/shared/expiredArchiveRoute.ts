@@ -31,6 +31,21 @@ export interface ExpiredArchiveRouteSource {
 }
 
 /**
+ * Canton that names the section of an archived route. A recorded value that is
+ * a known code, or a truncated canton name with one unique owner ("Walli"),
+ * resolves to its canton; an unresolvable one is returned as recorded.
+ */
+export function resolveArchiveRouteCanton(
+  entry: ExpiredArchiveRouteSource | null | undefined,
+  locale: ExpiredArchiveRouteLocale,
+  slug: string,
+): string | undefined {
+  const recorded = resolveExpiredRouteCanton(entry, locale, slug);
+  if (!recorded) return undefined;
+  return resolveKnownJobCanton({ canton: recorded }) ?? recorded;
+}
+
+/**
  * Section-aware path owned by an archive with a recorded identity and a known
  * non-Ticino canton, or `null` when the archive does not own a route of its own.
  */
@@ -43,12 +58,12 @@ export function archiveOwnedRoutePath(input: {
 }): string | null {
   const { locale, slug, archive, identityRecorded } = input;
   if (locale === 'it' || !identityRecorded || !archive || !slug) return null;
-  const routeCanton = resolveExpiredRouteCanton(archive, locale, slug);
+  const routeCanton = resolveArchiveRouteCanton(archive, locale, slug);
   if (!routeCanton) return null;
   // An unknown or conflicting canton is not evidence of a section.
   const known = resolveKnownJobCanton({ canton: routeCanton });
   if (!known || known === 'TI' || known === AGGREGATE_KEY) return null;
-  return buildCanonicalJobDetailPath(locale, routeCanton, slug);
+  return buildCanonicalJobDetailPath(locale, known, slug);
 }
 
 /** `/en/find-jobs-lucerne/slug/` -> `/en/find-jobs-lucerne` (the job-canon prefix). */
