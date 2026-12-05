@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-05T18:39:38.107Z",
+  "generatedAt": "2026-12-05T19:28:20.059Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -31478,6 +31478,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-25T21:17:43.268Z"
     },
+    "guidle:A4Vb6f5::3f5ef1caf700de679e69fa33d51307c9e3d59f4f9f4d6076ef2151a4b610ed02": {
+      "id": "guidle:A4Vb6f5",
+      "sourceDescriptionHash": "3f5ef1caf700de679e69fa33d51307c9e3d59f4f9f4d6076ef2151a4b610ed02",
+      "description": "Il corso ICDL Expert è dedicato all’uso avanzato di Word ed Excel nell’ambito dei programmi Office. Affronta funzioni e macro, calcoli e statistiche, presentazioni e preparazione agli esami modulari ICDL Advanced.",
+      "descriptionByLocale": {
+        "it": "Il corso ICDL Expert è dedicato all’uso avanzato di Word ed Excel nell’ambito dei programmi Office. Affronta funzioni e macro, calcoli e statistiche, presentazioni e preparazione agli esami modulari ICDL Advanced.",
+        "en": "This course focuses on advanced use of Word and Excel within the Office suite. Its topics include functions and macros, calculations and statistics, presentations, and preparation for the ICDL Advanced module exams.",
+        "de": "Der Kurs vermittelt fortgeschrittene Anwendungen von Word und Excel in der Office-Umgebung. Inhalte sind unter anderem Funktionen und Makros, Berechnungen und Statistiken sowie Präsentationen; außerdem bereitet er auf die ICDL-Advanced-Modulprüfungen vor.",
+        "fr": "Cette formation porte sur l’utilisation avancée de Word et d’Excel dans l’environnement Office. Elle traite notamment des fonctions et des macros, des calculs, des statistiques et des présentations, et prépare aux examens modulaires ICDL Advanced."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T19:20:29.412Z"
+    },
     "guidle:A4vUdqc::ad26b1ef314b08c3a78b0724a0ae68f1b2bfffd94ae583ca31aa9d69db82816b": {
       "id": "guidle:A4vUdqc",
       "sourceDescriptionHash": "ad26b1ef314b08c3a78b0724a0ae68f1b2bfffd94ae583ca31aa9d69db82816b",
@@ -54074,6 +54088,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-19T14:26:58.677Z"
     },
+    "guidle:AjF2TDK::3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42": {
+      "id": "guidle:AjF2TDK",
+      "sourceDescriptionHash": "3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42",
+      "description": "ICDL Base a Berna è un percorso introduttivo all’uso del computer, con nozioni su informatica e Internet e attività di base con Word ed Excel. Il programma sviluppa capacità per organizzare file, gestire posta elettronica e calendario, impaginare documenti, eseguire calcoli nei fogli elettronici e cercare informazioni online in modo sicuro.",
+      "descriptionByLocale": {
+        "it": "ICDL Base a Berna è un percorso introduttivo all’uso del computer, con nozioni su informatica e Internet e attività di base con Word ed Excel. Il programma sviluppa capacità per organizzare file, gestire posta elettronica e calendario, impaginare documenti, eseguire calcoli nei fogli elettronici e cercare informazioni online in modo sicuro.",
+        "en": "ICDL Basic in Bern is a foundational course in practical computer use, covering computer and internet basics alongside introductory work with Word and Excel. Participants develop skills in organizing files, using email and calendars, formatting documents, performing spreadsheet calculations, and searching online safely.",
+        "de": "ICDL Basic in Bern vermittelt grundlegende praktische Computerkenntnisse und behandelt neben Computer- und Internetwissen auch erste Anwendungen in Word und Excel. Die Teilnehmenden üben, Dateien zu ordnen, E-Mails und Kalender zu nutzen, Dokumente zu gestalten, Tabellenberechnungen auszuführen und Informationen sicher im Internet zu suchen.",
+        "fr": "PCIE Base à Berne est une formation d’initiation à l’informatique qui aborde les notions essentielles sur l’ordinateur et Internet, ainsi qu’une première pratique de Word et Excel. Les participants apprennent à classer leurs fichiers, à utiliser la messagerie et l’agenda, à mettre en forme des documents, à effectuer des calculs dans des tableurs et à rechercher des informations en ligne avec prudence."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T19:19:43.509Z"
+    },
     "guidle:AjF5Knu::db840fb23220d94ecc03507f025d6064585ef5a03e3c36c3a5969eff56930161": {
       "id": "guidle:AjF5Knu",
       "sourceDescriptionHash": "db840fb23220d94ecc03507f025d6064585ef5a03e3c36c3a5969eff56930161",
@@ -64476,6 +64504,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-19T14:35:51.192Z"
     },
+    "guidle:AQ6E4fv::e5e5ddaf2a41bc26a49c6edc7e68500123c1314bdb0b05963a22ff6bb81ed8de": {
+      "id": "guidle:AQ6E4fv",
+      "sourceDescriptionHash": "e5e5ddaf2a41bc26a49c6edc7e68500123c1314bdb0b05963a22ff6bb81ed8de",
+      "description": "Il corso ICDL Base a Olten sviluppa competenze informatiche per l’uso di Word, Excel e Outlook. Il programma affronta le basi del computer e dei servizi online, oltre alle funzioni essenziali per testi e fogli di calcolo; con la formula BYOD si utilizza un proprio computer compatibile.",
+      "descriptionByLocale": {
+        "it": "Il corso ICDL Base a Olten sviluppa competenze informatiche per l’uso di Word, Excel e Outlook. Il programma affronta le basi del computer e dei servizi online, oltre alle funzioni essenziali per testi e fogli di calcolo; con la formula BYOD si utilizza un proprio computer compatibile.",
+        "en": "The ICDL Base course in Olten develops practical computer skills with Word, Excel and Outlook. Its syllabus covers computer and online essentials, along with core word-processing and spreadsheet tasks; the BYOD format requires participants to use their own compatible computer.",
+        "de": "Der ICDL-Base-Kurs in Olten vermittelt Grundlagen für die Arbeit mit Word, Excel und Outlook. Behandelt werden Computer- und Online-Basics sowie wichtige Funktionen für Texte und Tabellen; beim BYOD-Format wird ein eigener, geeigneter Rechner verwendet.",
+        "fr": "À Olten, le cours ICDL Base consolide les compétences nécessaires pour travailler avec Word, Excel et Outlook. Le programme aborde l’informatique et les usages en ligne, ainsi que les fonctions essentielles du traitement de texte et des tableurs; le format BYOD prévoit l’utilisation d’un ordinateur personnel compatible."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T19:21:01.930Z"
+    },
     "guidle:Aq6k5Jt::9914ba80a06df7b0ab5b9cf1830f7a3a3e84e237953d6c87411db0886d1f9d85": {
       "id": "guidle:Aq6k5Jt",
       "sourceDescriptionHash": "9914ba80a06df7b0ab5b9cf1830f7a3a3e84e237953d6c87411db0886d1f9d85",
@@ -67836,6 +67878,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T23:33:51.018Z"
     },
+    "guidle:ARvNviy::06f4c6619ae96aa0be12d56f474606f4754bc084246520fd198b49e6b441b692": {
+      "id": "guidle:ARvNviy",
+      "sourceDescriptionHash": "06f4c6619ae96aa0be12d56f474606f4754bc084246520fd198b49e6b441b692",
+      "description": "L’appuntamento musicale riunisce Abel Ghekiere e Suzan Peeters a La Brèche. Il lavoro di Ghekiere esplora il jazz minimalista, il folk e le registrazioni sul campo.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento musicale riunisce Abel Ghekiere e Suzan Peeters a La Brèche. Il lavoro di Ghekiere esplora il jazz minimalista, il folk e le registrazioni sul campo.",
+        "en": "The musical event features Abel Ghekiere and Suzan Peeters at La Brèche. Ghekiere’s work moves across minimalist jazz, folk and field recordings.",
+        "de": "Der Musikabend bringt Abel Ghekiere und Suzan Peeters in La Brèche zusammen. Ghekiere bewegt sich musikalisch zwischen minimalistischem Jazz, Folk und Feldaufnahmen.",
+        "fr": "Le rendez-vous musical réunit Abel Ghekiere et Suzan Peeters à La Brèche. Le travail de Ghekiere circule entre jazz minimaliste, folk et enregistrements de terrain."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T19:19:45.638Z"
+    },
     "guidle:ArwC5MD::46dd71de499768d415b56815e71726e8c22eccbac6bd72c5c03d5fdcb434843e": {
       "id": "guidle:ArwC5MD",
       "sourceDescriptionHash": "46dd71de499768d415b56815e71726e8c22eccbac6bd72c5c03d5fdcb434843e",
@@ -68759,6 +68815,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-04T08:53:41.510Z"
+    },
+    "guidle:AsdvarB::086ec28c6c9b08e441148a29072872eba91f24cf528f8c12c31b19fe448bc0e6": {
+      "id": "guidle:AsdvarB",
+      "sourceDescriptionHash": "086ec28c6c9b08e441148a29072872eba91f24cf528f8c12c31b19fe448bc0e6",
+      "description": "Al Cinéma Cinécran di Crans-Montana, la giornalista Muriel Siki dialoga con Zep, autore svizzero di fumetti. L’incontro evoca anche Titeuf, il personaggio creato da Zep.",
+      "descriptionByLocale": {
+        "it": "Al Cinéma Cinécran di Crans-Montana, la giornalista Muriel Siki dialoga con Zep, autore svizzero di fumetti. L’incontro evoca anche Titeuf, il personaggio creato da Zep.",
+        "en": "At Cinéma Cinécran in Crans-Montana, journalist Muriel Siki speaks with Swiss comic artist Zep. The conversation also touches on Titeuf, the character he created.",
+        "de": "Im Cinéma Cinécran in Crans-Montana spricht die Journalistin Muriel Siki mit dem Schweizer Comiczeichner Zep. Im Gespräch geht es auch um Titeuf, die von ihm geschaffene Comicfigur.",
+        "fr": "La journaliste Muriel Siki s’entretient avec le dessinateur suisse Zep au Cinéma Cinécran, à Crans-Montana. L’échange évoque aussi Titeuf, le personnage de bande dessinée créé par Zep."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T19:19:45.665Z"
     },
     "guidle:ASdYK82::93fa38c0d6bccbda57764108c42dba8033fedcf508beca79aec81fc40bf06d63": {
       "id": "guidle:ASdYK82",
@@ -147972,6 +148042,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-18T07:16:11.251Z"
     },
+    "myswitzerland:8f34d01fd7f94f57a07fd18fbaef99cf::1b43b5f91ae6ddcacfd19689e26bbf5f251a26ce8f08e07f1c7006e722ec0e46": {
+      "id": "myswitzerland:8f34d01fd7f94f57a07fd18fbaef99cf",
+      "sourceDescriptionHash": "1b43b5f91ae6ddcacfd19689e26bbf5f251a26ce8f08e07f1c7006e722ec0e46",
+      "description": "A Loveresse, le bande musicali di Loveresse e Malleray si riuniscono per il loro concerto annuale. Partecipa anche la scuola di musica di Loveresse.",
+      "descriptionByLocale": {
+        "it": "A Loveresse, le bande musicali di Loveresse e Malleray si riuniscono per il loro concerto annuale. Partecipa anche la scuola di musica di Loveresse.",
+        "en": "The brass bands from Loveresse and Malleray hold their annual concert in Loveresse. The Loveresse music school also takes part.",
+        "de": "Die Musikgesellschaften aus Loveresse und Malleray geben ihr jährliches Konzert in Loveresse. Auch die Musikschule von Loveresse wirkt mit.",
+        "fr": "Les fanfares de Loveresse et de Malleray donnent leur concert annuel à Loveresse. L’école de musique de Loveresse participe également."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T19:22:25.757Z"
+    },
     "myswitzerland:8f3fb652a0624db6b507cfc302762aba::59fbaca7b35c86acf872d5cb8650ea11b6690529c7c7b5c3626f796d797719a0": {
       "id": "myswitzerland:8f3fb652a0624db6b507cfc302762aba",
       "sourceDescriptionHash": "59fbaca7b35c86acf872d5cb8650ea11b6690529c7c7b5c3626f796d797719a0",
@@ -219854,15 +219938,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:A4Vb6f5::3f5ef1caf700de679e69fa33d51307c9e3d59f4f9f4d6076ef2151a4b610ed02": {
-      "id": "guidle:A4Vb6f5",
-      "sourceDescriptionHash": "3f5ef1caf700de679e69fa33d51307c9e3d59f4f9f4d6076ef2151a4b610ed02",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:28:38.044Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:A4YMZCp::296c1d18accc5e5ae6e5c7e0738a536bd710bfeb95b59a73c807782b44c80a67": {
       "id": "guidle:A4YMZCp",
       "sourceDescriptionHash": "296c1d18accc5e5ae6e5c7e0738a536bd710bfeb95b59a73c807782b44c80a67",
@@ -220658,9 +220733,9 @@
     "guidle:AftEK2g::9f5d284a3ec3539ae2a5a15029f55b7464db71177cb72d6247f7160155235c24": {
       "id": "guidle:AftEK2g",
       "sourceDescriptionHash": "9f5d284a3ec3539ae2a5a15029f55b7464db71177cb72d6247f7160155235c24",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:31:37.897Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T19:20:01.609Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220677,8 +220752,8 @@
       "id": "guidle:AfvAWXU",
       "sourceDescriptionHash": "e5e5ddaf2a41bc26a49c6edc7e68500123c1314bdb0b05963a22ff6bb81ed8de",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:24:15.126Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T19:22:46.631Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220979,15 +221054,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AjF2TDK::3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42": {
-      "id": "guidle:AjF2TDK",
-      "sourceDescriptionHash": "3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:21:55.241Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AjFcWrv::2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869": {
       "id": "guidle:AjFcWrv",
       "sourceDescriptionHash": "2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869",
@@ -221046,8 +221112,8 @@
       "id": "guidle:AjsbaXk",
       "sourceDescriptionHash": "77a5f53e164960f0153818088c2500b8c8a11628721b14f954d25581be324fe8",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:22:59.243Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T19:21:19.430Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221568,8 +221634,8 @@
       "id": "guidle:ANxMB8t",
       "sourceDescriptionHash": "95be0bcbebd00b4cbaaccd7aeb2b66d336fcca7dfdcad3e11a147125a37aab36",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:20:34.806Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T19:21:40.579Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221585,9 +221651,9 @@
     "guidle:ANZbhub::3188a3859a4647b35fac81d3675ac34a76a95afe5b0fe31732b4f7af0d60f56c": {
       "id": "guidle:ANZbhub",
       "sourceDescriptionHash": "3188a3859a4647b35fac81d3675ac34a76a95afe5b0fe31732b4f7af0d60f56c",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:30:24.171Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T19:20:57.479Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221703,8 +221769,8 @@
       "id": "guidle:ApwFtBE",
       "sourceDescriptionHash": "28fbdf84693de3d722b580b9e25f5cd105e6d4520184b4de3b68e34d6fa5879e",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:22:40.861Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T19:20:27.032Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221714,15 +221780,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T14:29:18.717Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AQ6E4fv::e5e5ddaf2a41bc26a49c6edc7e68500123c1314bdb0b05963a22ff6bb81ed8de": {
-      "id": "guidle:AQ6E4fv",
-      "sourceDescriptionHash": "e5e5ddaf2a41bc26a49c6edc7e68500123c1314bdb0b05963a22ff6bb81ed8de",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:24:09.581Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221802,8 +221859,8 @@
       "id": "guidle:AQN3fy2",
       "sourceDescriptionHash": "adffc016ac66eb3dd03e845b485589d2fe0232d29fcb6685b60cc40dc86bacfb",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:29:16.509Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T19:23:37.054Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221924,15 +221981,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ARvNviy::06f4c6619ae96aa0be12d56f474606f4754bc084246520fd198b49e6b441b692": {
-      "id": "guidle:ARvNviy",
-      "sourceDescriptionHash": "06f4c6619ae96aa0be12d56f474606f4754bc084246520fd198b49e6b441b692",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:21:26.261Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ARw1Vb6::c0c96cb456d49744244d1e7d5c3b9679579799f917b5febec9358a34232abc3c": {
       "id": "guidle:ARw1Vb6",
       "sourceDescriptionHash": "c0c96cb456d49744244d1e7d5c3b9679579799f917b5febec9358a34232abc3c",
@@ -221993,15 +222041,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T16:46:14.329Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AsdvarB::086ec28c6c9b08e441148a29072872eba91f24cf528f8c12c31b19fe448bc0e6": {
-      "id": "guidle:AsdvarB",
-      "sourceDescriptionHash": "086ec28c6c9b08e441148a29072872eba91f24cf528f8c12c31b19fe448bc0e6",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:24:45.523Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225269,15 +225308,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T04:48:57.601Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:8f34d01fd7f94f57a07fd18fbaef99cf::1b43b5f91ae6ddcacfd19689e26bbf5f251a26ce8f08e07f1c7006e722ec0e46": {
-      "id": "myswitzerland:8f34d01fd7f94f57a07fd18fbaef99cf",
-      "sourceDescriptionHash": "1b43b5f91ae6ddcacfd19689e26bbf5f251a26ce8f08e07f1c7006e722ec0e46",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T17:28:16.668Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
