@@ -1,7 +1,7 @@
 {
   "key": "fondation-domus",
   "label": "Fondation Domus",
-  "generatedAt": "2026-12-05T09:34:57.752Z",
+  "generatedAt": "2026-12-05T22:10:27.396Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
-  "removedCount": 1,
-  "unchangedCount": 0,
-  "durationMs": 6019,
-  "avgDurationMs": 6019,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 1,
+  "durationMs": 6198,
+  "avgDurationMs": 6198,
   "durationHistory": [
-    6019
+    6198
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "fondation-domus-c6db2c11769a",
       "slug": "hr-specialist-hr-recruitment-support-fondation-domus-ardon",
@@ -36,7 +38,7 @@
       "url": "https://www.jobup.ch/en/jobs/detail/6519b1b7-be6f-49f3-8c4c-018494e0bd51/?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "source": "Fondation Domus Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T09:34:29.655Z",
+      "crawledAt": "2026-12-05T22:10:02.210Z",
       "addressLocality": "Ardon",
       "postalCode": "1957",
       "addressCountry": "CH",
@@ -81,7 +83,7 @@
       },
       "streetAddress": "Route du Simplon 31",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T09:34:29.655Z",
+      "validThrough": "2027-03-04T22:10:02.210Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -92,65 +94,5 @@
       }
     }
   ],
-  "removedJobs": [
-    {
-      "id": "fondation-domus-bd654b13f26b",
-      "slug": "fornello-70-fondation-domus-ardon",
-      "company": "Fondation Domus",
-      "companyKey": "fondation-domus",
-      "companyDomain": "fondation-domus.ch",
-      "title": "Cuisinier (70%)",
-      "location": "Ardon",
-      "canton": "VS",
-      "url": "https://www.jobup.ch/en/jobs/detail/cebd98e1-a150-49a5-ad6c-4858edba3422/?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
-      "source": "Fondation Domus Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-03T21:27:11.334Z",
-      "addressLocality": "Ardon",
-      "postalCode": "1957",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Social / Fondation",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-02",
-      "postedDate": "2026-11-02",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.jobup.ch/en/jobs/detail/cebd98e1-a150-49a5-ad6c-4858edba3422/?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
-      "firstSeenAt": "2026-11-02T21:30:16.456Z",
-      "salaryMin": 42400,
-      "salaryMax": 64000,
-      "salarySource": "estimated",
-      "addressRegion": "VS",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Fondation Domus",
-        "streetAddress": "Route du Simplon 31",
-        "postalCode": "1957",
-        "addressLocality": "Ardon",
-        "addressRegion": "VS",
-        "checkedAt": "2026-10-31T20:48:57.846Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Route du Simplon 31",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T21:27:11.334Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
-  "unchangedJobs": [],
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }

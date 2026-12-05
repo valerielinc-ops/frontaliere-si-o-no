@@ -329,8 +329,9 @@
     "sector": "Food & Beverage (dairy)",
     "expiredAt": "2026-12-05T09:35:54.736Z",
     "previousSlugs": [
+      "maschinenfuhrer-in-kaffeerahm-emmi-ch",
       "maschinenfuhrer-in-kaffeerahm-emmi-emmen",
-      "maschinenfuhrer-in-kaffeerahm-emmi-ch"
+      "maschinenfuhrer-in-kaffeerahm-emmi-emmen-1e17ce5d"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -342,7 +343,9 @@
         "maschinenfuhrer-in-kaffeerahm-emmi-ch"
       ],
       "de": [
-        "maschinenfuhrer-in-kaffeerahm-emmi-emmen"
+        "maschinenfuhrer-in-kaffeerahm-emmi-emmen",
+        "maschinenfuhrer-in-kaffeerahm-emmi-emmen-1e17ce5d",
+        "maschinenfuhrer-in-kaffeerahm-emmi-ch-309dc7c3"
       ],
       "fr": [
         "maschinenfuhrer-in-kaffeerahm-emmi-emmen",
@@ -360,7 +363,7 @@
       },
       "de": {
         "maschinenfuhrer-in-kaffeerahm-emmi-ch-309dc7c3": "LU",
-        "maschinenfuhrer-in-kaffeerahm-emmi-emmen": "LU"
+        "maschinenfuhrer-in-kaffeerahm-emmi-emmen-1e17ce5d": "LU"
       },
       "fr": {
         "maschinenfuhrer-in-kaffeerahm-emmi-emmen": "LU",
@@ -876,12 +879,12 @@
       "mitarbeiter-in-labor-emmi-suhr",
       "collaboratore-trice-labor-emmi-suhr-cc5fee65",
       "collaboratore-trice-labor-emmi-suhr",
-      "mitarbeiter-in-labor-emmi-ch",
       "collaboratore-trice-labor-emmi-dagmersellen-81bf843e",
       "mitarbeiter-in-labor-emmi-ch-2",
       "associate-labor-emmi-dagmersellen-luzern-601069bd",
       "mitarbeiter-in-labor-emmi-dagmersellen-2ff9ecac",
-      "collaborateur-trice-labor-emmi-dagmersellen-luzern-09f262d7"
+      "collaborateur-trice-labor-emmi-dagmersellen-luzern-09f262d7",
+      "mitarbeiter-in-labor-emmi-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -942,7 +945,7 @@
     "previousSlugCantonByLocale": {
       "it": {
         "collaboratore-trice-labor-emmi-suhr": "AG",
-        "mitarbeiter-in-labor-emmi-ch-4b207858": "LU",
+        "mitarbeiter-in-labor-emmi-ch-4b207858": "AG",
         "collaboratore-trice-labor-emmi-suhr-cc5fee65": "AG",
         "mitarbeiter-in-labor-emmi-ch-2": "LU",
         "collaboratore-trice-labor-emmi-dagmersellen-81bf843e": "LU"
@@ -4981,13 +4984,13 @@
       "betriebsmechaniker-in-emmi-dagmersellen",
       "betriebsmechaniker-in-emmi-ch",
       "meccanico-a-di-manutenzione-emmi-emmen-a53a8a1e92",
-      "meccanico-a-di-manutenzione-emmi-dagmersellen",
-      "operational-mechanic-emmi-dagmersellen",
-      "mecanicien-ne-d-exploitation-emmi-dagmersellen",
       "meccanico-a-di-manutenzione-emmi-dagmersellen-127e1623",
       "meccanico-a-di-manutenzione-emmi-dagmersellen-8928b3b67c",
       "operational-mechanic-emmi-dagmersellen-14dde00f",
-      "mecanicien-ne-d-exploitation-emmi-dagmersellen-05bb7d61"
+      "mecanicien-ne-d-exploitation-emmi-dagmersellen-05bb7d61",
+      "meccanico-a-di-manutenzione-emmi-dagmersellen",
+      "operational-mechanic-emmi-dagmersellen",
+      "mecanicien-ne-d-exploitation-emmi-dagmersellen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5677,12 +5680,12 @@
       "techniker-in-automation-emmi-dagmersellen-1c411709",
       "techniker-in-automation-emmi-dagmersellen-d8e50e20",
       "techniker-in-automation-emmi-dagmersellen-7a202808",
+      "tecnico-di-automazione-emmi-dagmersellen-434ce8f64b",
+      "tecnico-di-automazione-emmi-dagmersellen-b25b8b9c",
       "techniker-in-automation-emmi-dagmersellen",
       "automation-technician-emmi-dagmersellen",
       "technicien-ne-en-automatisation-emmi-dagmersellen",
-      "techniker-in-automation-emmi-ch",
-      "tecnico-di-automazione-emmi-dagmersellen-434ce8f64b",
-      "tecnico-di-automazione-emmi-dagmersellen-b25b8b9c"
+      "techniker-in-automation-emmi-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5781,9 +5784,10 @@
         "techniker-in-automation-emmi-dagmersellen-1c411709",
         "techniker-in-automation-emmi-dagmersellen-d8e50e20",
         "techniker-in-automation-emmi-dagmersellen-7a202808",
-        "techniker-in-automation-emmi-dagmersellen",
+        "techniker-in-automation-emmi-dagmersellen-e1c0fa5e",
         "automation-technician-emmi-dagmersellen",
         "technicien-ne-en-automatisation-emmi-dagmersellen",
+        "techniker-in-automation-emmi-dagmersellen",
         "techniker-in-automation-emmi-ch"
       ],
       "fr": [
@@ -5831,7 +5835,6 @@
         "techniker-in-automation-emmi-ch-acdeda0b": "LU"
       },
       "de": {
-        "techniker-in-automation-emmi-dagmersellen": "LU",
         "betriebselektriker-in-automatiker-in-emmi-ch-1a362813": "LU",
         "techniker-in-automation-emmi-ch-acdeda0b": "LU",
         "techniker-in-automation-emmi-dagmersellen-38b9d340": "LU",
@@ -5909,7 +5912,8 @@
         "techniker-in-automation-emmi-dagmersellen-02e08638": "LU",
         "techniker-in-automation-emmi-dagmersellen-1c411709": "LU",
         "techniker-in-automation-emmi-dagmersellen-d8e50e20": "LU",
-        "techniker-in-automation-emmi-dagmersellen-7a202808": "LU"
+        "techniker-in-automation-emmi-dagmersellen-7a202808": "LU",
+        "techniker-in-automation-emmi-dagmersellen-e1c0fa5e": "LU"
       },
       "fr": {
         "electricien-ne-d-exploitation-automaticien-ne-emmi-dagmersellen-luzern": "LU",
@@ -6109,11 +6113,11 @@
       "pipeline-and-plant-engineering-coordinator-emmi-dagmersellen-luzern",
       "coordinateur-dans-la-construction-de-conduites-et-d-installations-emmi-dagmersellen-luzern",
       "spezialist-in-rohrleitungsbau-instandhaltung-emmi-dagmersellen",
-      "spezialist-in-rohrleitungsbau-instandhaltung-emmi-ch",
       "specialista-in-costruzione-e-manutenzione-di-tubazioni-emmi-dagmersellen-f69554a237",
       "specialista-in-costruzione-e-manutenzione-di-tubazioni-emmi-dagmersellen-56381eab",
       "piping-maintenance-specialist-emmi-dagmersellen-c5cd4a39",
-      "specialiste-dans-la-construction-et-la-maintenance-de-conduites-emmi-dagmersellen-5fc62a18"
+      "specialiste-dans-la-construction-et-la-maintenance-de-conduites-emmi-dagmersellen-5fc62a18",
+      "spezialist-in-rohrleitungsbau-instandhaltung-emmi-ch"
     ],
     "previousSlugsByLocale": {
       "it": [

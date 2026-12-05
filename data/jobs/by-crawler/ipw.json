@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ipw",
-  "assembledAt": "2026-12-05T09:38:29.772Z",
-  "runId": "47502926176",
+  "assembledAt": "2026-12-05T22:10:36.578Z",
+  "runId": "47571162231",
   "jobs": [
     {
       "id": "ipw-fdcc221ef476",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Dipl.-Pflegefachfrau---Dipl.-Pflegefachmann-für-die-zentrale-Berufsbildung--4103706",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:42.198Z",
+      "crawledAt": "2026-12-05T22:09:41.259Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T09:37:42.198Z",
+      "validThrough": "2027-01-20T22:09:41.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Psychologin---Psychologe--4106223",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:41.642Z",
+      "crawledAt": "2026-12-05T22:09:40.714Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -183,7 +183,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:37:41.642Z",
+      "validThrough": "2027-01-04T22:09:40.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Informatikerin---Informatiker-Systemtechnik--4108361",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:41.078Z",
+      "crawledAt": "2026-12-05T22:09:40.171Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -271,7 +271,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:37:41.078Z",
+      "validThrough": "2027-02-24T22:09:40.171Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -306,7 +306,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Pflegefachfrau---Pflegefachmann-HF--4101680",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:40.510Z",
+      "crawledAt": "2026-12-05T22:09:39.624Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -376,7 +376,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:37:40.510Z",
+      "validThrough": "2027-01-05T22:09:39.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -410,7 +410,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Assistenzärztin--Assistenzarzt--4107936",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:39.840Z",
+      "crawledAt": "2026-12-05T22:09:39.073Z",
       "addressLocality": "Glattbrugg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -465,7 +465,7 @@
       },
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:37:39.840Z",
+      "validThrough": "2027-01-04T22:09:39.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -499,7 +499,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Assistenzärztin---Assistenzarzt--4102339",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:39.254Z",
+      "crawledAt": "2026-12-05T22:09:38.527Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -562,7 +562,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistenzarztin-assistenzarzt-ipw-winterthur-374c7e34",
           "assistenzarztin-assistenzarzt-ipw-winterthur-80092a97",
           "assistenzarztin-assistenzarzt-ipw-winterthur-a08c68fe",
           "assistenzarztin-assistenzarzt-ipw-winterthur-39d56570",
@@ -581,7 +580,8 @@
           "assistenzarztin-assistenzarzt-ipw-glattbrugg",
           "assistente-medico-assistente-medico-integrierte-psychiatrie-winterthur-ipw-winterthur-f7c8707a13",
           "assistenzarztin-assistenzarzt-ipw-winterthur",
-          "assistenzarztin-assistenzarzt-ipw-winterthur-0e081648"
+          "assistenzarztin-assistenzarzt-ipw-winterthur-0e081648",
+          "assistenzarztin-assistenzarzt-ipw-winterthur-374c7e34"
         ],
         "en": [
           "assistenzarztin-assistenzarzt-ipw-winterthur",
@@ -610,7 +610,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:37:39.254Z",
+      "validThrough": "2027-01-04T22:09:38.527Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -644,7 +644,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Vikarin---Vikar-Sekundarlehrperson---SHP--4110453",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:38.516Z",
+      "crawledAt": "2026-12-05T22:09:37.977Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -697,7 +697,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:37:38.516Z",
+      "validThrough": "2027-03-02T22:09:37.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -731,7 +731,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Zivildienstleistender-Altersbereich--4106751",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:37.819Z",
+      "crawledAt": "2026-12-05T22:09:37.433Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -784,7 +784,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:37:37.819Z",
+      "validThrough": "2027-02-22T22:09:37.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -819,7 +819,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Pflegefachfrau---Pflegefachmann-HF-oder-FH--4110138",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:37.275Z",
+      "crawledAt": "2026-12-05T22:09:36.888Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -874,7 +874,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:37:37.275Z",
+      "validThrough": "2027-01-04T22:09:36.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -909,7 +909,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Oberärztin---Oberarzt--4100873",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:36.733Z",
+      "crawledAt": "2026-12-05T22:09:36.345Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -974,7 +974,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:37:36.733Z",
+      "validThrough": "2027-01-04T22:09:36.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1009,7 +1009,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Fachfrau---Fachmann-Hauswirtschaft--4099121",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:36.137Z",
+      "crawledAt": "2026-12-05T22:09:35.802Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1113,7 +1113,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachfrau-fachmann-hauswirtschaft-ipw-winterthur-9184dea1",
           "fachfrau-fachmann-hauswirtschaft-ipw-winterthur-d6c3b926",
           "fachfrau-fachmann-hauswirtschaft-ipw-winterthur-98712724",
           "fachfrau-fachmann-hauswirtschaft-ipw-winterthur-9818a6f7",
@@ -1132,7 +1131,8 @@
           "fachfrau-fachmann-hauswirtschaft-ipw-winterthur-6fca8873",
           "fachfrau-fachmann-hauswirtschaft-ipw-winterthur",
           "fachfrau-fachmann-hauswirtschaft-ipw-winterthur-090d1fda",
-          "fachfrau-fachmann-hauswirtschaft-ipw-winterthur-c9d6b75b"
+          "fachfrau-fachmann-hauswirtschaft-ipw-winterthur-c9d6b75b",
+          "fachfrau-fachmann-hauswirtschaft-ipw-winterthur-9184dea1"
         ],
         "en": [
           "fachfrau-fachmann-hauswirtschaft-ipw-winterthur"
@@ -1160,7 +1160,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:37:36.137Z",
+      "validThrough": "2027-01-04T22:09:35.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1195,7 +1195,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Pflegefachfrau---Pflegefachmann-HF--4111134",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:35.598Z",
+      "crawledAt": "2026-12-05T22:09:35.258Z",
       "addressLocality": "Glattbrugg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1248,16 +1248,16 @@
       },
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:37:35.598Z",
+      "validThrough": "2027-03-03T22:09:35.258Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ipw-290a8b62aaaa",
       "slug": "medico-senior-medico-senior-integrierte-psychiatrie-winterthur-ipw-glattbrugg",
       "slugByLocale": {
-        "de": "oberarztin-oberarzt-ipw-glattbrugg",
         "it": "medico-senior-medico-senior-integrierte-psychiatrie-winterthur-ipw-glattbrugg",
         "en": "senior-physician-senior-physician-integrierte-psychiatrie-winterthur-ipw-glattbrugg",
+        "de": "oberarztin-oberarzt-ipw-glattbrugg",
         "fr": "medecin-superieur-medecin-superieur-integrierte-psychiatrie-winterthur-ipw-glattbrugg"
       },
       "company": "Integrierte Psychiatrie Winterthur (ipw)",
@@ -1277,12 +1277,13 @@
         "de": "Für das Ambulatorium und die Tagesklinik für ältere Menschen am Standort Glattbrugg suchen wir Sie Oberärztin / Oberarzt 80% Glattbrugg Jetzt bewerben Aufgaben\n• Leitung der medizinisch-therapeutischen Behandlung psychisch kranker Menschen, in der Regel im Pensionsalter oder mit für das Alter typischen Erkrankungen\n• Umsetzung fortschrittlicher Behandlungskonzepte sowie aktive Mitgestaltung und Vernetzung des Angebots\n• Teilnahme an der Mobilen Equipe (Behandlung zu Hause) im interprofessionellen Team\n• Konsiliar- und Liaisondienst in Alters- und Pflegezentren\n• Führung der Assistenzärzte\n• Integrative therapeutische Arbeit im interprofessionellen Team und Leistung von ambulantem Hintergrunddienst\n• Führen einer eigenen ambulanten Sprechstunde Profil\n• Abgeschlossener Facharzttitel in Psychiatrie und Psychotherapie oder fortgeschrittene Facharztausbildung, möglichst mit vorhandenem oder angestrebten Schwerpunkttitel „Alterspsychiatrie und -psychotherapie“ und guten somatischen Kenntnissen speziell bezogen auf das Alter\n• Teamfähige, belastbare und reflexionsfähige Persönlichkeit\n• Gute Beziehungs- und Kommunikationsfähigkeit\n• Sehr gute Deutschkenntnisse (Level C1)\n• CH- oder EU-Arztdiplom\n• Führerschein Kategorie B Angebot\n• Interessante, vielseitige Arbeit in einem erfahrenen, engagierten und motivierten Team\n• Gute, breitgefächerte fachliche und betriebliche Weiterbildungsmöglichkeiten und Übernahme von Supervisionskosten\n• Geregelte Arbeitszeiten\n• Möglichkeit zum Lunchcheck-Bezug\n• Zentraler Arbeitsplatz Eintritt Nach Vereinbarung Ihr Kontakt Frau Jeannette Werner, Chefärztin, T +41 52 264 35 37 Frau Dr. med. Ilyoung Choi, Leitende Ärztin, T +41 52 264 39 00 Bewerbung Bitte beachten Sie, dass nur vollständige Bewerbungsunterlagen berücksichtigt werden können. Massgebend sind dabei die unter den Themenschwerpunkten \"Das wünschen wir uns fürs Bewerbungsdossier\" aufgeführten Unterlagen. Die ipw verlangt kein Motivationsschreiben für Ihre Bewerbung. Dossiers von Personalvermittlern werden nicht berücksichtigt. Die ipw behandelt Jugendliche, Erwachsene und ältere Menschen mit unterschiedlichen psychischen Krankheitsbildern. Rund 1000 Mitarbeiterinnen und Mitarbeiter sind in den ambulanten, tagesklinischen und stationären Angeboten der ipw in Winterthur, Bülach, Dielsdorf und Glattbrugg tätig. Wirken Sie mit und bewirken Sie viel. Die ipw entdecken\n• Ihre Arbeitgeberin\n\nPensum: 80%",
         "fr": "Pour la clinique ambulatoire et de jour pour les personnes âgées à l'emplacement Glattbrugg nous sommes à votre recherche Oberarzttin / Oberarzt 80% Glattbrugg Maintenant en appliquant les tâches\n• Prise en charge du traitement médical et thérapeutique des malades mentaux, généralement à l'âge de la retraite ou avec des maladies typiques de la vieillesse\n• Mise en œuvre de concepts de traitement avancés ainsi que la participation active et la mise en réseau de l'offre\n• Participation à l'équipe mobile (traitement à domicile) dans l'équipe interprofessionnelle\n• Services de conseil et de liaison dans les centres de retraite et de soins\n• Direction des médecins adjoints\n• Travail thérapeutique intégratif au sein de l'équipe interprofessionnelle et performance du service de formation externe\n• Maintenir votre propre profil de consultation externe\n• Achevé le titre de spécialiste en psychiatrie et psychothérapie ou une formation spécialisée avancée, si possible avec le titre de focale existant ou souhaité, l'âge psychiatrie et psychothérapie et de bonnes connaissances somatiques spécifiquement liées à l'âge\n• Personnalité capable, résistante et réfléchissante\n• Bonnes relations et compétences en communication\n• Très bonne connaissance de l'allemand (niveau C1)\n• Diplôme de CH ou de médecin de l'UE\n• Offre de permis de conduire de catégorie B\n• Travail intéressant, polyvalent dans une équipe expérimentée, engagée et motivée\n• Bonnes possibilités de formation professionnelle et opérationnelle et prise en charge des coûts de supervision\n• Heures de travail réglementées\n• Option de contrôle du déjeuner\n• Par arrangement, votre contact Mme Jeannette Werner, médecin en chef, T +41 52 264 35 37 Mme Dr. med. Ilyoung Choi, médecin en chef, T +41 52 264 39 00 Demande Veuillez noter que seuls les documents de demande complets peuvent être pris en considération. Ce sont les documents énumérés sous les thèmes « C'est ce que nous voulons pour le dossier de candidature ». ipw ne nécessite pas de lettre de motivation pour votre demande. Les dossiers des agents de recrutement ne sont pas pris en considération. L'ipw traite les adolescents, les adultes et les personnes âgées souffrant de maladies mentales différentes. Environ 1000 employés travaillent dans les services ambulatoires, cliniques quotidiens et hospitaliers d'ipw à Winterthur, Bülach, Dielsdorf et Glattbrugg. S'impliquer et faire une différence. Découvrez l'IPW\n• Votre employeur\n\nPensum: 80 %"
       },
+      "needsRetranslation": false,
       "location": "Glattbrugg",
       "canton": "ZH",
       "url": "https://live.solique.ch/ipw/de/jobs/Oberärztin---Oberarzt--4109347",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:34.841Z",
+      "crawledAt": "2026-12-05T22:09:34.643Z",
       "addressLocality": "Glattbrugg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1305,14 +1306,15 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
+      "previousSlugs": [
+        "oberarztin-oberarzt-ipw-glattbrugg"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-ipw-glattbrugg"
         ]
       },
-      "previousSlugs": [
-        "oberarztin-oberarzt-ipw-glattbrugg"
-      ],
+      "firstSeenAt": "2026-09-01T23:14:18.629Z",
       "salaryMin": 124000,
       "salaryMax": 173000,
       "salarySource": "estimated",
@@ -1328,9 +1330,8 @@
       },
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:37:34.841Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-01T23:14:18.629Z"
+      "validThrough": "2027-01-04T22:09:34.643Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ipw-8c9c886ce4ca",
@@ -1363,7 +1364,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Physiotherapeutin---Physiotherapeut-FH--4106367",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:34.093Z",
+      "crawledAt": "2026-12-05T22:09:34.025Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1413,7 +1414,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:37:34.093Z",
+      "validThrough": "2027-01-05T22:09:34.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1448,7 +1449,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Dipl.-Pflegefachfrau---Dipl.-Pflegefachmann-HF-oder-FH-im-Nachtdienst--4108238",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:33.543Z",
+      "crawledAt": "2026-12-05T22:09:33.478Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1497,7 +1498,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:37:33.543Z",
+      "validThrough": "2027-02-24T22:09:33.478Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1532,7 +1533,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Dipl.-Pflegefachfrau---Pflegefachmann-\r\nHF-oder-FH--4104334",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:32.925Z",
+      "crawledAt": "2026-12-05T22:09:32.932Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1581,7 +1582,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:37:32.925Z",
+      "validThrough": "2027-01-04T22:09:32.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1615,7 +1616,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Assistenzärztin---Assistenzarzt-Home-Treatment--4108192",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:32.347Z",
+      "crawledAt": "2026-12-05T22:09:32.369Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1670,7 +1671,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:37:32.347Z",
+      "validThrough": "2027-01-04T22:09:32.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1705,7 +1706,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Pflegefachfrau---Pflegefachmann-HF---FH--4099135",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:31.629Z",
+      "crawledAt": "2026-12-05T22:09:31.812Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1758,7 +1759,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:37:31.629Z",
+      "validThrough": "2027-02-07T22:09:31.812Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1792,7 +1793,7 @@
       "url": "https://live.solique.ch/ipw/de/jobs/Praktikantin---Praktikant-Kindertagesstätte--4108179",
       "source": "Integrierte Psychiatrie Winterthur (ipw) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:37:31.072Z",
+      "crawledAt": "2026-12-05T22:09:31.249Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1841,7 +1842,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:37:31.072Z",
+      "validThrough": "2027-02-02T22:09:31.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1927,7 +1928,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T21:22:40.855Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-05T22:09:41.271Z"
     },
     {
       "id": "ipw-ce2bbf5d0575",
@@ -2017,7 +2019,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T21:22:36.795Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-05T22:09:41.271Z"
     }
   ]
 }
