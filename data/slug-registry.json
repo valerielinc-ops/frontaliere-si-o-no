@@ -982144,7 +982144,8 @@
     "slugByLocale": {
       "en": "collab-in-accounting-and-human-resources-bilingual-en-de-mitarb-buchhaltung-und-personalwesen-zweisprachig-en-88945018",
       "de": "collab-in-rechnungswesen-und-personalwesen-zweisprachig-en-de-mitarb-buchhaltung-und-personalwesen-zweisprachig-88945018",
-      "fr": "collab-en-comptabilite-et-ressources-humaines-bilingue-fr-de-mitarb-buchhaltung-88945018"
+      "fr": "collab-en-comptabilite-et-ressources-humaines-bilingue-fr-de-mitarb-buchhaltung-88945018",
+      "it": "collaboratore-trice-in-contabilita-e-risorse-umane-bilingue-fr-de-collaboratore-trice-in-contabilita-e-risorse-88945018"
     },
     "createdAt": "2026-11-08",
     "canton": "VS"
@@ -1107603,7 +1107604,9 @@
     "canonicalSlug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-schwyz",
     "slugByLocale": {
       "it": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-fust-schwyz",
-      "de": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-schwyz"
+      "de": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-schwyz",
+      "en": "retail-salesperson-efz-creating-shopping-experiences-fust-schwyz",
+      "fr": "employe-e-de-commerce-efc-creation-d-experiences-d-achat-fust-schwyz"
     },
     "createdAt": "2026-11-26",
     "canton": "SZ"
@@ -1107623,7 +1107626,9 @@
     "canonicalSlug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-bulach",
     "slugByLocale": {
       "it": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-fust-bulach",
-      "de": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-bulach"
+      "de": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-bulach",
+      "en": "retail-specialist-efz-designing-shopping-experiences-fust-bulach",
+      "fr": "specialiste-du-commerce-de-detail-efz-des-experiences-d-achats-fust-bulach"
     },
     "createdAt": "2026-11-26",
     "canton": "ZH"
@@ -1194189,5 +1194194,16 @@
     },
     "createdAt": "2026-12-05",
     "canton": "TI"
+  },
+  "id|job-room.ch|8d9c94f4-2921-4405-b3e2-4272368f849c": {
+    "canonicalSlug": "technicen-bois-es-001-un-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-acces-personnel-sa-sion-8d9c94f4",
+    "slugByLocale": {
+      "it": "technicen-bois-es-001-un-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-acces-personnel-sa-sion-8d9c94f4",
+      "en": "technicien-bois-es-001-un-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-acces-personnel-sa-sion-8d9c94f4",
+      "de": "technicien-bois-es-pour-un-engagement-fixe-au-sein-de-la-societe-acces-personnel-8d9c94f4",
+      "fr": "technicien-bois-es-pour-un-poste-a-duree-indeterminee-au-sein-de-l-entreprise-acces-personnel-sa-sion-8d9c94f4"
+    },
+    "createdAt": "2026-12-05",
+    "canton": "VS"
   }
 }
