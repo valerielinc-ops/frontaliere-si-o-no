@@ -365,12 +365,14 @@ jobs:
           for locale in en de fr; do
             tar_file="$locale_dist_root/locale-dist-$locale.tar"
             evidence_file="$sitemaps_dir/sitemap-family-bridge-evidence-$locale.json"
+            retention_file="$sitemaps_dir/sitemap-family-retention-evidence-$locale.json"
             node scripts/ci/build-sitemap-family-bridge-evidence.mjs \
               --locale "$locale" \
               --previous "$sitemaps_dir/pre-deploy-sitemap-urls.json" \
               --current "$sitemaps_dir/new-sitemap-urls.json" \
               --dist-tar "$tar_file" \
-              --out "$evidence_file"
+              --out "$evidence_file" \
+              --retention-out "$retention_file"
             rm -f "$tar_file"
           done
 

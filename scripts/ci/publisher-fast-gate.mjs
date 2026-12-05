@@ -11,6 +11,8 @@ import {
   filterExternallyServedUrlsFromSitemapCoverage,
   isExpiredJobSitemapKey,
   SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
+  SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
+  SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
 } from '../lib/sitemap-family-coverage.mjs';
 import { ownsSitemapUrl, sectionForUrl } from '../validate-sitemap-links.mjs';
 import { SHARD_VALIDATOR_VERSION } from './shard-content-manifest.mjs';
@@ -117,9 +119,10 @@ function isSupportedSnapshot(snapshot) {
 // snapshot, every page would otherwise be reported as "absent from the source
 // sitemap bundle" (200 345 cascading errors on publish 43692928043), burying
 // the single root cause reported here.
-function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEvidence, errors) {
+function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEvidence, retentionEvidence, errors) {
   const urlSet = new Map();
   const familyChurn = [];
+  const familyRetained = [];
   // Expired-archive sitemap URLs (url -> locale), kept ONLY to be counted and
   // tied to the archive canaries; they never enter the page-by-page comparison.
   const archiveUrls = new Map();
@@ -129,7 +132,7 @@ function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEviden
     currentSnapshot = readSitemapSnapshot(snapshotPath);
   } catch (error) {
     errors.push(`current sitemap snapshot is missing or invalid (${error.message}); skipping the URL-by-URL comparison against page manifests`);
-    return { urlSet, archiveUrls, files: [], usable: false, familyChurn: [] };
+    return { urlSet, archiveUrls, files: [], usable: false, familyChurn: [], familyRetained: [] };
   }
   if (!isSupportedSnapshot(currentSnapshot)) {
     errors.push('current sitemap snapshot must use schema version 3 or 4 with perSitemap URL sets; skipping the URL-by-URL comparison against page manifests');
@@ -178,7 +181,14 @@ function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEviden
       filteredCurrentSnapshot,
       declarations,
       bridgeEvidence,
+      retentionEvidence,
     );
+    for (const entry of coverage.retained) {
+      familyRetained.push({
+        ...entry,
+        ...diffSitemapFamilyUrls(filteredPreviousSnapshot, filteredCurrentSnapshot, entry.family),
+      });
+    }
     for (const entry of coverage.churn) {
       familyChurn.push({
         ...entry,
@@ -192,13 +202,14 @@ function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEviden
       errors.push(`sitemap coverage declaration is stale for ${stale.family}`);
     }
     errors.push(...coverage.bridgeEvidenceErrors);
+    errors.push(...coverage.retentionEvidenceErrors);
     for (const regression of coverage.regressions) {
       errors.push(
         `sitemap family coverage decreased for ${regression.family}: ${regression.previousCount} -> ${regression.currentCount}`,
       );
     }
   }
-  return { urlSet, archiveUrls, files, usable: true, familyChurn };
+  return { urlSet, archiveUrls, files, usable: true, familyChurn, familyRetained };
 }
 
 function assertManifestHeader(manifest, expected, errors, label) {
@@ -275,6 +286,8 @@ export function validatePublisherFastGate({
   archiveEvidenceManifests = null,
   sitemapFamilyBridgeEvidence = null,
   sitemapFamilyBridgeEvidenceFiles = [],
+  sitemapFamilyRetentionEvidence = null,
+  sitemapFamilyRetentionEvidenceFiles = [],
   sourceArtifacts,
   publisherArtifacts,
   manifestArtifactNames = [],
@@ -484,11 +497,13 @@ export function validatePublisherFastGate({
     files: sitemapFiles,
     usable: sitemapSnapshotUsable,
     familyChurn: sitemapFamilyChurn,
+    familyRetained: sitemapFamilyRetained,
   } = parseSitemapSnapshot(
     sitemapDir,
     previousSitemapSnapshot,
     sitemapCoverageDeclarations,
     sitemapFamilyBridgeEvidence,
+    sitemapFamilyRetentionEvidence,
     errors,
   );
   for (const [url, source] of urlSet) {
@@ -571,7 +586,9 @@ export function validatePublisherFastGate({
     expiredArchiveCanaryEntriesByLocale: archive.canaryEntriesByLocale,
     expiredArchiveCanaryVerifiedByLocale: archive.canaryVerifiedByLocale,
     sitemapFamilyChurn,
+    sitemapFamilyRetained,
     sitemapFamilyBridgeEvidenceFiles,
+    sitemapFamilyRetentionEvidenceFiles,
     sampleRate: 1,
     sampledPages: urlSet.size,
     offendersTotal: errors.length,
@@ -605,6 +622,22 @@ function readOptionalJson(file) {
 }
 
 function mergeSitemapFamilyBridgeEvidence(evidenceFiles) {
+  return mergeSitemapFamilyEvidence(evidenceFiles, {
+    schemaVersion: SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
+    kind: 'sitemap-family-bridge-evidence',
+    missingKey: 'missing',
+  });
+}
+
+function mergeSitemapFamilyRetentionEvidence(evidenceFiles) {
+  return mergeSitemapFamilyEvidence(evidenceFiles, {
+    schemaVersion: SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
+    kind: SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
+    missingKey: 'notRetained',
+  });
+}
+
+function mergeSitemapFamilyEvidence(evidenceFiles, { schemaVersion, kind, missingKey }) {
   if (evidenceFiles.length === 0) return null;
 
   const entries = new Map();
@@ -616,22 +649,22 @@ function mergeSitemapFamilyBridgeEvidence(evidenceFiles) {
       const key = family && url ? `${family}\0${url}` : `invalid:${JSON.stringify(entry)}`;
       if (!entries.has(key)) entries.set(key, entry);
     }
-    for (const item of Array.isArray(evidence?.missing) ? evidence.missing : []) {
+    for (const item of Array.isArray(evidence?.[missingKey]) ? evidence[missingKey] : []) {
       const key = JSON.stringify(item);
       if (!missing.has(key)) missing.set(key, item);
     }
   }
 
   return {
-    schemaVersion: SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
-    kind: 'sitemap-family-bridge-evidence',
+    schemaVersion,
+    kind,
     complete: evidenceFiles.every(({ evidence }) =>
-      evidence?.schemaVersion === SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION
-      && evidence?.kind === 'sitemap-family-bridge-evidence'
+      evidence?.schemaVersion === schemaVersion
+      && evidence?.kind === kind
       && evidence?.complete === true),
     entries: [...entries.values()].sort((a, b) =>
       `${a?.family ?? ''}\0${a?.url ?? ''}`.localeCompare(`${b?.family ?? ''}\0${b?.url ?? ''}`)),
-    missing: [...missing.values()].sort((a, b) =>
+    [missingKey]: [...missing.values()].sort((a, b) =>
       `${a?.family ?? ''}\0${a?.url ?? ''}\0${a?.reason ?? ''}`
         .localeCompare(`${b?.family ?? ''}\0${b?.url ?? ''}\0${b?.reason ?? ''}`)),
   };
@@ -650,6 +683,27 @@ export function readSitemapFamilyBridgeEvidence(sitemapsDir) {
     .map(({ name, file }) => ({ name, evidence: readOptionalJson(file) }));
   return {
     evidence: mergeSitemapFamilyBridgeEvidence(files),
+    files: files.map(({ name }) => name),
+  };
+}
+
+// The retention receipt rides the same bundle as the bridge receipt, one file
+// per locale leg (IT from the build, en/de/fr from the locale dist tars). An
+// absent file is not an error here: the family then simply has no retention
+// evidence and a decrease falls back to the tolerance/declaration paths.
+export function readSitemapFamilyRetentionEvidence(sitemapsDir) {
+  const names = [
+    'sitemap-family-retention-evidence.json',
+    'sitemap-family-retention-evidence-en.json',
+    'sitemap-family-retention-evidence-de.json',
+    'sitemap-family-retention-evidence-fr.json',
+  ];
+  const files = names
+    .map((name) => ({ name, file: path.join(sitemapsDir, name) }))
+    .filter(({ file }) => fs.existsSync(file))
+    .map(({ name, file }) => ({ name, evidence: readOptionalJson(file) }));
+  return {
+    evidence: mergeSitemapFamilyRetentionEvidence(files),
     files: files.map(({ name }) => name),
   };
 }
@@ -676,6 +730,7 @@ function main() {
   const sectionManifests = jsonFiles(args['section-manifests-dir']);
   const archiveEvidenceManifests = jsonFiles(args['archive-evidence-dir']);
   const bridgeEvidence = readSitemapFamilyBridgeEvidence(args['sitemaps-dir']);
+  const retentionEvidence = readSitemapFamilyRetentionEvidence(args['sitemaps-dir']);
   const manifestArtifactNames = [
     ...pageManifests.map((manifest) => manifest.manifestArtifactName),
     ...sectionManifests.map((manifest) => manifest.manifestArtifactName),
@@ -689,6 +744,8 @@ function main() {
     sitemapCoverageDeclarations: readJson('data/sitemap-family-coverage-declarations.json'),
     sitemapFamilyBridgeEvidence: bridgeEvidence.evidence,
     sitemapFamilyBridgeEvidenceFiles: bridgeEvidence.files,
+    sitemapFamilyRetentionEvidence: retentionEvidence.evidence,
+    sitemapFamilyRetentionEvidenceFiles: retentionEvidence.files,
     pageManifests,
     sectionManifests,
     archiveEvidenceManifests,
@@ -714,6 +771,14 @@ function main() {
       `[publisher-fast-gate] sitemap family churn (data-driven, within collapse bound): ${entry.family} `
       + `${entry.previousCount} -> ${entry.currentCount} (${entry.delta}, -${pct}% of ${entry.tolerance * 100}% bound; `
       + `removed=${entry.removed} added=${entry.added})`,
+    );
+  }
+  for (const entry of result.sitemapFamilyRetained) {
+    const pct = ((entry.previousCount - entry.currentCount) / entry.previousCount * 100).toFixed(1);
+    console.log(
+      `[publisher-fast-gate] sitemap family retained (left out of the sitemap, page still served index, canonical self, no percentage cap): ${entry.family} `
+      + `${entry.previousCount} -> ${entry.currentCount} (${entry.delta}, -${pct}%; `
+      + `removed=${entry.removed} retained=${entry.retainedCount} bridged=${entry.bridgedCount} added=${entry.added})`,
     );
   }
   for (const error of result.errors.slice(0, 100)) console.error(`  - ${error}`);

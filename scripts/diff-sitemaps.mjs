@@ -69,6 +69,9 @@ async function main() {
       const sign = delta > 0 ? '+' : '';
       console.log(`  ${family.padEnd(28)} ${previousCount} → ${currentCount} (${sign}${delta})`);
     }
+    for (const retained of coverage.retained) {
+      console.log(`  retained decrease: ${retained.family}: left out of the sitemap, page still served (retention evidence)`);
+    }
     for (const decrease of coverage.allowedDecreases) {
       console.log(`  declared decrease: ${decrease.family}: ${decrease.reason}`);
     }

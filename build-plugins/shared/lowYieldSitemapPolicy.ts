@@ -22,6 +22,10 @@
 //      i.e. the creation of the datum. The `lastmod` of a family is NOT used:
 //      fuel pages carry the day of the observed price, which renews every day
 //      without the page changing in a way that matters for a searcher;
+//   2b. (opt-in per family) the page changed in a way that matters for a
+//      searcher less than the family's window ago (`recent-change`). Only
+//      the events archive uses it: a past event ended recently and Google must
+//      recrawl the URL to learn it, as F4 does for an expired job (7 days);
 //   3. the evidence cannot be trusted (`dormant-evidence`: the demand gate is
 //      dormant or released) or the age of the URL is not proven
 //      (`unknown-age`: no ledger entry, or the ledger was released). Unknown
@@ -36,9 +40,27 @@ import type { GscDemandEvidence } from './trafficEvidenceFilter';
 /** A URL first listed less than this many days ago stays in the sitemap. */
 export const LOW_YIELD_SITEMAP_FRESH_DAYS = 30;
 
+/**
+ * Events archive only: a past event stays listed for this many days after it
+ * ended. Same window as F4's expired jobs (EXPIRED_JOB_SITEMAP_GRACE_DAYS): the
+ * page flips from "upcoming" to "archived" when the event ends, and Google must
+ * recrawl it to learn that. The url-first-seen ledger cannot cover this case:
+ * an archived event keeps the URL it had while upcoming, so its ledger date is
+ * the day the upcoming page was first listed, often months earlier.
+ */
+export const LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS = 7;
+
+/** `YYYY-MM-DD` (or ISO) event date -> epoch ms; undefined when absent or unreadable. */
+export function lowYieldEventEndedMs(event: { readonly endDate?: string | null; readonly startDate?: string | null } | undefined): number | undefined {
+  const raw = String(event?.endDate || event?.startDate || '');
+  const ms = Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T23:59:59Z` : raw);
+  return Number.isFinite(ms) ? ms : undefined;
+}
+
 export type LowYieldSitemapReason =
   | 'impressions'
   | 'fresh'
+  | 'recent-change'
   | 'dormant-evidence'
   | 'unknown-age'
   | 'left-out';
@@ -50,6 +72,14 @@ export interface LowYieldSitemapEvidence {
   readonly firstSeenMs: (urlPath: string) => number | undefined;
   /** "Today" in epoch ms. */
   readonly nowMs: number;
+}
+
+/** Optional per-URL hint: when the page last changed in a way that matters. */
+export interface LowYieldSitemapRecentChange {
+  /** Epoch ms of the substantive change (e.g. the end of an event). */
+  readonly changedAtMs?: number;
+  /** Window in days during which that change keeps the URL listed. */
+  readonly windowDays: number;
 }
 
 export interface LowYieldSitemapDecision {
@@ -66,9 +96,18 @@ export interface LowYieldSitemapDecision {
 export function lowYieldSitemapDecision(
   paths: readonly string[],
   evidence: LowYieldSitemapEvidence,
+  recentChange?: LowYieldSitemapRecentChange,
 ): LowYieldSitemapDecision {
   if (!evidence.demand.active) return { keep: true, reason: 'dormant-evidence' };
   if (evidence.demand.hasImpressions(paths)) return { keep: true, reason: 'impressions' };
+  if (
+    recentChange
+    && recentChange.changedAtMs !== undefined
+    && Number.isFinite(recentChange.changedAtMs)
+    && evidence.nowMs - recentChange.changedAtMs < recentChange.windowDays * 86_400_000
+  ) {
+    return { keep: true, reason: 'recent-change' };
+  }
   const firstSeen = paths.length > 0 ? evidence.firstSeenMs(paths[0]) : undefined;
   if (firstSeen === undefined || !Number.isFinite(firstSeen)) return { keep: true, reason: 'unknown-age' };
   if (evidence.nowMs - firstSeen < LOW_YIELD_SITEMAP_FRESH_DAYS * 86_400_000) return { keep: true, reason: 'fresh' };
@@ -79,7 +118,7 @@ export function lowYieldSitemapDecision(
 export interface LowYieldSitemapRule {
   readonly family: string;
   /** Decide one URL and count it. */
-  keeps(paths: readonly string[]): boolean;
+  keeps(paths: readonly string[], recentChange?: LowYieldSitemapRecentChange): boolean;
   readonly counts: Readonly<Record<LowYieldSitemapReason, number>>;
   /** Total `<loc>` kept and left out so far. */
   readonly listed: number;
@@ -88,29 +127,35 @@ export interface LowYieldSitemapRule {
   summary(): string;
 }
 
+function listedCount(counts: Readonly<Record<LowYieldSitemapReason, number>>): number {
+  return counts.impressions + counts.fresh + counts['recent-change']
+    + counts['dormant-evidence'] + counts['unknown-age'];
+}
+
 export function createLowYieldSitemapRule(family: string, evidence: LowYieldSitemapEvidence): LowYieldSitemapRule {
   const counts: Record<LowYieldSitemapReason, number> = {
     impressions: 0,
     fresh: 0,
+    'recent-change': 0,
     'dormant-evidence': 0,
     'unknown-age': 0,
     'left-out': 0,
   };
   return {
     family,
-    keeps(paths) {
-      const decision = lowYieldSitemapDecision(paths, evidence);
+    keeps(paths, recentChange) {
+      const decision = lowYieldSitemapDecision(paths, evidence, recentChange);
       counts[decision.reason] += 1;
       return decision.keep;
     },
     counts,
-    get listed() { return counts.impressions + counts.fresh + counts['dormant-evidence'] + counts['unknown-age']; },
+    get listed() { return listedCount(counts); },
     get leftOut() { return counts['left-out']; },
     summary() {
-      const listed = counts.impressions + counts.fresh + counts['dormant-evidence'] + counts['unknown-age'];
+      const listed = listedCount(counts);
       return `Low-yield sitemap rule [${family}]: ${listed} <loc> listed, ${counts['left-out']} <loc> left out `
         + `(first listed > ${LOW_YIELD_SITEMAP_FRESH_DAYS} d ago, no GSC impression in 90 d); `
-        + `kept by: impressions ${counts.impressions}, fresh ${counts.fresh}, `
+        + `kept by: impressions ${counts.impressions}, fresh ${counts.fresh}, recent change ${counts['recent-change']}, `
         + `dormant evidence ${counts['dormant-evidence']}, unknown age ${counts['unknown-age']}; pages unchanged`;
     },
   };
@@ -142,8 +187,9 @@ export function lowYieldSitemapLocales<TLocale extends string>(
   locales: readonly TLocale[],
   pathsFor: (locale: TLocale) => readonly string[],
   rule: Pick<LowYieldSitemapRule, 'keeps'>,
+  recentChange?: LowYieldSitemapRecentChange,
 ): TLocale[] {
-  return locales.filter((locale) => rule.keeps(pathsFor(locale)));
+  return locales.filter((locale) => rule.keeps(pathsFor(locale), recentChange));
 }
 
 /**

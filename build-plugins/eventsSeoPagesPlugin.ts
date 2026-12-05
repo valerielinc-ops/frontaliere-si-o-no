@@ -66,6 +66,16 @@ import { staticPagesFlushed } from './shared/buildSignals';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { dedupeUrlsetXmlByLoc } from './shared/sitemapUrlsetDedupe';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import {
+  LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS,
+  createLowYieldSitemapRule,
+  lowYieldEventEndedMs,
+  lowYieldSitemapAlternates,
+  lowYieldSitemapEvidenceFrom,
+  lowYieldSitemapLocales,
+  lowYieldSitemapNowMs,
+  type LowYieldSitemapRule,
+} from './shared/lowYieldSitemapPolicy';
 import { isPaginationNoindex, isPaginationSitemapEligible } from './shared/paginationIndexPolicy';
 import { retainPublishedPastEvents } from '../scripts/assemble-events-dataset.mjs';
 // Shared with the crawler + assembler + tests (AGENTS.md §6 — one source of truth).
@@ -4858,8 +4868,16 @@ export function buildSitemap(
  * date is not the page's modification date.
  */
 export function buildHistoricalSitemap(
-  historicalEntries: ReadonlyArray<{ canton: string; comune: string; slug: string; imageUrl?: string }>,
+  historicalEntries: ReadonlyArray<{ canton: string; comune: string; slug: string; imageUrl?: string; event?: Pick<SiteEvent, 'endDate' | 'startDate'> }>,
   historicalArchivePageCount = 0,
+  /**
+   * Low-yield rule (F8b). Absent = every detail is listed in all four locales
+   * (the pre-F8b output, used by the unit tests). Present = a detail is listed
+   * only in the languages whose own URL has a GSC impression, a first listing
+   * < 30 days ago, or an event that ended < 7 days ago. The archive pages
+   * (page 1 of the hub) are structural entry points and are always listed.
+   */
+  lowYield?: { readonly rule: LowYieldSitemapRule; readonly nowMs: number },
 ): string {
   const entries: string[] = [];
   // Only page 1 of the archive is advertised (P1 noindex plan,
@@ -4868,7 +4886,17 @@ export function buildHistoricalSitemap(
     if (isPaginationSitemapEligible(page)) entries.push(historicalEventsArchiveSitemapUrl(page));
   }
   for (const entry of historicalEntries) {
-    entries.push(eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl));
+    if (!lowYield) {
+      entries.push(eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl));
+      continue;
+    }
+    const kept = lowYieldSitemapLocales(
+      LOCALES,
+      (locale) => [pathForEventDetail(locale, entry.comune, entry.slug, entry.canton)],
+      lowYield.rule,
+      { changedAtMs: lowYieldEventEndedMs(entry.event), windowDays: LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS },
+    );
+    if (kept.length > 0) entries.push(eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl, kept));
   }
   return dedupeUrlsetXmlByLoc(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
 }
@@ -4883,22 +4911,29 @@ export function buildHistoricalSitemap(
  * were in no sitemap (SEO audit 2026-10-31). Listing the four locales is the
  * pattern of the other multilingual families (#3499, #5110).
  */
-function localeUrlBlocks(pathOf: (locale: Locale) => string, tags: string): string {
-  const alternates = LOCALES.map((locale) => `    <xhtml:link rel="alternate" hreflang="${locale}" href="${BASE_URL}${pathOf(locale)}" />`)
-    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${pathOf('it')}" />`)
+function localeUrlBlocks(pathOf: (locale: Locale) => string, tags: string, keptLocales: readonly Locale[] = LOCALES): string {
+  // A group that lost languages (low-yield rule) annotates only the kept ones,
+  // so it stays reciprocal; the full group is byte-identical to before.
+  const alternates = keptLocales.length === LOCALES.length
+    ? LOCALES.map((locale) => `    <xhtml:link rel="alternate" hreflang="${locale}" href="${BASE_URL}${pathOf(locale)}" />`)
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${pathOf('it')}" />`)
+      .join('\n')
+    : lowYieldSitemapAlternates(keptLocales, (locale) => `${BASE_URL}${pathOf(locale)}`, { xDefaultLocale: 'it' })
+      .replace(/"\/>/g, '" />');
+  return keptLocales
+    .map((locale) => `  <url>\n    <loc>${BASE_URL}${pathOf(locale)}</loc>\n${alternates ? `${alternates}\n` : ''}${tags}\n  </url>`)
     .join('\n');
-  return LOCALES.map((locale) => `  <url>\n    <loc>${BASE_URL}${pathOf(locale)}</loc>\n${alternates}\n${tags}\n  </url>`).join('\n');
 }
 
 function historicalEventsArchiveSitemapUrl(page: number): string {
   return localeUrlBlocks((locale) => historicalEventsArchivePath(locale, page), '    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>');
 }
 
-function eventDetailSitemapUrl(canton: string, comune: string, slug: string, imageUrl?: string): string {
+function eventDetailSitemapUrl(canton: string, comune: string, slug: string, imageUrl?: string, keptLocales?: readonly Locale[]): string {
   const image = imageUrl && (imageUrl.startsWith('/images/events/library/') || imageUrl.startsWith('/images/events/openagenda-'))
     ? `    <image:image><image:loc>${BASE_URL}${imageUrl}</image:loc></image:image>\n`
     : '';
-  return localeUrlBlocks((locale) => pathForEventDetail(locale, comune, slug, canton), `${image}    <changefreq>weekly</changefreq>\n    <priority>0.4</priority>`);
+  return localeUrlBlocks((locale) => pathForEventDetail(locale, comune, slug, canton), `${image}    <changefreq>weekly</changefreq>\n    <priority>0.4</priority>`, keptLocales);
 }
 
 function digestSitemapUrl(canton: string, slug: Record<Locale, string>): string {
@@ -5785,7 +5820,16 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const historicalSitemapEntries = historicalDetailEntries.filter((entry) => demandIndexable(entry, true) && detailContentIndexable(entry));
       console.log(`[events-seo] upcoming detail pages in sitemap: ${detailEntries.length}/${detailSlugs.size}; historical detail pages in archive sitemap: ${historicalSitemapEntries.length}/${historicalDetailEntries.length}`);
       const sitemapXml = buildSitemap(perCantonSitemap, detailEntries);
-      const historicalSitemapXml = buildHistoricalSitemap(historicalSitemapEntries, historicalArchivePageCount);
+      // Low-yield family (9.8 % of its URLs ever get an impression, F8b).
+      // SITEMAP MEMBERSHIP ONLY: every archived detail above is rendered,
+      // linked from the archive pages and published as before.
+      const lowYieldRule = createLowYieldSitemapRule(
+        'eventi-storici',
+        lowYieldSitemapEvidenceFrom(getTrafficEvidenceFilter(rootDir), lowYieldSitemapNowMs(BUILD_DATE_STAMP)),
+      );
+      const lowYieldHistorical = { rule: lowYieldRule, nowMs: lowYieldSitemapNowMs(BUILD_DATE_STAMP) };
+      const historicalSitemapXml = buildHistoricalSitemap(historicalSitemapEntries, historicalArchivePageCount, lowYieldHistorical);
+      console.log(`\x1b[36m[events-pages]\x1b[0m ${lowYieldRule.summary()}`);
       fs.mkdirSync(distDir, { recursive: true });
       fs.writeFileSync(path.join(distDir, SITEMAP_NAME), sitemapXml, 'utf-8');
       if (historicalArchivePageCount > 0) {
