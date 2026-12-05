@@ -2,7 +2,7 @@
  * cadenceController.js - controllore automatico della cadenza del corpus.
  *
  * Ogni 5 minuti legge i segnali (quota del PAT del corpus, run all'ora del
- * corpus) e sposta tre parametri attuatori di Remote Config
+ * corpus, run in coda del corpus al massimo ogni 10 minuti) e sposta tre parametri attuatori di Remote Config
  * (`CANTON_NONNEWS_SECTIONS`, `CANTON_HIGH_CADENCE_SECTIONS`,
  * `CANTON_GENERATION_MAX_PARALLEL`) lungo gli stadi 0, 1 e 2. Lo stato vive in
  * Firestore (`cadenceController/state`); quando scende apre, commenta e chiude
@@ -20,6 +20,15 @@
  * nemmeno i segnali); `observe` calcola e logga, aggiorna solo i campioni di
  * quota e non scrive ne' RC ne' issue; `on` scrive. Ogni valore mancante o non
  * valido ricade sul default sicuro: modo `off`, stadio 0, nessuna scrittura.
+ *
+ * Stadio 2: il parallelismo scritto in `CANTON_GENERATION_MAX_PARALLEL` e' il parametro
+ * `CADENCE_CONTROLLER_STAGE2_MAX_PARALLEL` (default 10, tetto 14: il piano Free ha 20 job
+ * concorrenti per tutto il corpus, CI e review comprese). Oltre il tetto o non valido
+ * torna al default con un warning. Lo stadio 1 non tocca il parallelismo.
+ *
+ * Coda dei runner: 2 letture consecutive oltre `CADENCE_CONTROLLER_MAX_QUEUED` (default 40)
+ * fanno scendere di uno stadio (trip, issue); l'ultima lettura oltre
+ * `CADENCE_CONTROLLER_UP_MAX_QUEUED` (default 15) blocca la salita.
  */
 
 import { githubApiHeaders } from './githubApiHeaders.js';
@@ -36,6 +45,9 @@ export const CADENCE_PARAMS = Object.freeze({
   PAT_MIN_PCT: 'CADENCE_CONTROLLER_PAT_MIN_PCT',
   MAX_RUNS_PER_HOUR: 'CADENCE_CONTROLLER_MAX_RUNS_PER_HOUR',
   BLIND_MINUTES: 'CADENCE_CONTROLLER_BLIND_MINUTES',
+  STAGE2_MAX_PARALLEL: 'CADENCE_CONTROLLER_STAGE2_MAX_PARALLEL',
+  MAX_QUEUED: 'CADENCE_CONTROLLER_MAX_QUEUED',
+  UP_MAX_QUEUED: 'CADENCE_CONTROLLER_UP_MAX_QUEUED',
 });
 
 /** Gli unici tre parametri che il controllore scrive. */
@@ -47,9 +59,13 @@ export const CADENCE_ACTUATORS = Object.freeze({
 export const CADENCE_ACTUATOR_KEYS = Object.freeze(Object.values(CADENCE_ACTUATORS));
 
 export const CADENCE_TOP_STAGE = 2;
-export const CADENCE_PARALLEL_AT_TOP_STAGE = '24';
+// Parallelismo dello stadio 2: parametro RC con default e tetto. Il piano Free ha 20 job
+// concorrenti per tutto il corpus (CI e review incluse): oltre il tetto i runner mancano.
+export const CADENCE_STAGE2_PARALLEL_DEFAULT = 10;
+export const CADENCE_STAGE2_PARALLEL_CAP = 14;
 
 export const CADENCE_ALARM_TITLE = 'Cadenza corpus: il controllore automatico ha abbassato lo stadio';
+export const CADENCE_QUEUE_CAUSE = 'coda dei runner satura';
 export const CADENCE_ALARM_LABELS = Object.freeze(['automation', 'priority:urgent']);
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -65,6 +81,14 @@ const DESCENT_MAX_SPAN_MS = 15 * MINUTE_MS;
 const RISE_MAX_SPAN_MS = 30 * MINUTE_MS;
 const RUNS_MAX_AGE_MS = 2 * HOUR_MS;
 const RUNS_REFRESH_MS = HOUR_MS;
+// Run in coda del corpus: al massimo una lettura ogni 10 minuti (cache nello stato).
+export const CADENCE_QUEUE_REFRESH_MS = 10 * MINUTE_MS;
+const QUEUE_SAMPLE_LIMIT = 6;
+const QUEUE_DESCENT_SAMPLES = 2;
+// Due letture sono "consecutive" se distano al massimo 30 minuti (la cadenza e' 10) e
+// l'ultima non e' piu' vecchia di 30 minuti; il blocco della salita guarda fino a 2 ore.
+const QUEUE_MAX_SPAN_MS = 30 * MINUTE_MS;
+const QUEUE_TRIP_MAX_AGE_MS = 30 * MINUTE_MS;
 const GITHUB_TIMEOUT_MS = 10_000;
 const GITHUB_API = 'https://api.github.com';
 const ISSUE_LOOKUP_MAX_PAGES = 5;
@@ -77,6 +101,9 @@ export const CADENCE_DEFAULTS = Object.freeze({
   patMinPct: 30,
   maxRunsPerHour: null,
   blindMinutes: 30,
+  stage2MaxParallel: CADENCE_STAGE2_PARALLEL_DEFAULT,
+  maxQueued: 40,
+  upMaxQueued: 15,
 });
 
 // ── Helpers di tempo (Europe/Zurich, ora legale inclusa) ────────────────────
@@ -181,6 +208,22 @@ export function normalizeConfig(raw) {
     if (value > 0 && value <= 1440) config.blindMinutes = value;
     else warnings.push('blind_minutes_invalid');
   }
+  if (!isBlank(source.stage2MaxParallel)) {
+    const value = parseNumber(source.stage2MaxParallel);
+    // Oltre il tetto o non valido: torna al default, mai al tetto.
+    if (Number.isInteger(value) && value >= 1 && value <= CADENCE_STAGE2_PARALLEL_CAP) config.stage2MaxParallel = value;
+    else warnings.push('stage2_max_parallel_invalid');
+  }
+  if (!isBlank(source.maxQueued)) {
+    const value = parseNumber(source.maxQueued);
+    if (Number.isInteger(value) && value > 0) config.maxQueued = value;
+    else warnings.push('max_queued_invalid');
+  }
+  if (!isBlank(source.upMaxQueued)) {
+    const value = parseNumber(source.upMaxQueued);
+    if (Number.isInteger(value) && value > 0) config.upMaxQueued = value;
+    else warnings.push('up_max_queued_invalid');
+  }
   return { ...config, warnings };
 }
 
@@ -217,6 +260,7 @@ export function defaultState(nowMs = 0) {
     baseline: null,
     alarmIssue: null,
     runs: null,
+    queued: [],
     lastDecision: null,
   };
 }
@@ -240,6 +284,10 @@ export function normalizeState(raw, nowMs = 0) {
     alarmIssue: validAlarm(raw.alarmIssue),
     runs: raw.runs && finite(raw.runs.t) && Number.isInteger(raw.runs.count) && raw.runs.count >= 0
       ? { t: raw.runs.t, count: raw.runs.count } : null,
+    queued: (Array.isArray(raw.queued) ? raw.queued : [])
+      .filter((q) => q && finite(q.t) && Number.isInteger(q.count) && q.count >= 0)
+      .map((q) => ({ t: q.t, count: q.count }))
+      .slice(-QUEUE_SAMPLE_LIMIT),
     lastDecision: raw.lastDecision && typeof raw.lastDecision === 'object' ? raw.lastDecision : null,
   };
 }
@@ -252,6 +300,12 @@ function normalizePat(raw) {
 }
 
 function normalizeRuns(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  if (!Number.isFinite(raw.t) || !Number.isInteger(raw.count) || raw.count < 0) return null;
+  return { t: raw.t, count: raw.count };
+}
+
+function normalizeQueued(raw) {
   if (!raw || typeof raw !== 'object') return null;
   if (!Number.isFinite(raw.t) || !Number.isInteger(raw.count) || raw.count < 0) return null;
   return { t: raw.t, count: raw.count };
@@ -270,16 +324,16 @@ function normalizeRc(raw) {
 // ── Valori per stadio ───────────────────────────────────────────────────────
 
 /** Valori che i tre attuatori devono avere in uno stadio, dato il baseline. */
-export function desiredActuatorValues(stage, baseline) {
+export function desiredActuatorValues(stage, baseline, stage2MaxParallel = CADENCE_STAGE2_PARALLEL_DEFAULT) {
   return {
     [CADENCE_ACTUATORS.NONNEWS]: stage >= 1 ? 'all' : baseline[CADENCE_ACTUATORS.NONNEWS],
     [CADENCE_ACTUATORS.HIGH]: stage >= 2 ? 'all' : baseline[CADENCE_ACTUATORS.HIGH],
-    [CADENCE_ACTUATORS.PARALLEL]: stage >= 2 ? CADENCE_PARALLEL_AT_TOP_STAGE : '',
+    [CADENCE_ACTUATORS.PARALLEL]: stage >= 2 ? String(stage2MaxParallel) : '',
   };
 }
 
-function planChanges(stage, baseline, current) {
-  const desired = desiredActuatorValues(stage, baseline);
+function planChanges(stage, baseline, current, stage2MaxParallel) {
+  const desired = desiredActuatorValues(stage, baseline, stage2MaxParallel);
   return CADENCE_ACTUATOR_KEYS
     .filter((key) => desired[key] !== current[key])
     .map((key) => ({ key, value: desired[key], previous: current[key] }));
@@ -306,6 +360,9 @@ function issueBody(kind, ctx) {
   lines.push(`- Residuo quota PAT del corpus: ${pctText(ctx.pct)} (soglia ${ctx.patMinPct}%)`);
   if (ctx.runsPerHour !== null && ctx.runsPerHour !== undefined) {
     lines.push(`- Run del corpus nell'ultima ora: ${ctx.runsPerHour}`);
+  }
+  if (ctx.queued !== null && ctx.queued !== undefined) {
+    lines.push(`- Run in coda del corpus: ${ctx.queued} (tetto di discesa ${ctx.maxQueued}, di salita ${ctx.upMaxQueued})`);
   }
   if (kind === 'open' || kind === 'comment') {
     lines.push('');
@@ -343,6 +400,7 @@ function lastDecisionRecord(nowMs, mode, log) {
  * @param {object} input.signals
  * @param {{remaining:number,limit:number}|null} input.signals.pat   quota core del PAT; null = non letta
  * @param {{t:number,count:number}|null} input.signals.runs          run all'ora e istante della lettura (cache oraria)
+ * @param {{t:number,count:number}|null} input.signals.queued        run in coda: lettura NUOVA di questo tick (al massimo una ogni 10 minuti); null = nessuna
  * @param {Record<string,string|null>|null} input.signals.rc         valori correnti dei tre attuatori; null = template non letto
  * @returns {{nextState:object, stage:number, rcChanges:Array<{key:string,value:string,previous:string}>, issueAction:object|null, log:object}}
  */
@@ -367,11 +425,16 @@ export function decide({ now, state, config, signals } = {}) {
   const pat = normalizePat(signals?.pat);
   const rc = normalizeRc(signals?.rc);
   const runs = normalizeRuns(signals?.runs) ?? prev.runs;
+  const freshQueued = normalizeQueued(signals?.queued);
+  const lastKnownQueued = prev.queued.length ? prev.queued[prev.queued.length - 1] : null;
+  const queued = freshQueued && (!lastKnownQueued || freshQueued.t > lastKnownQueued.t)
+    ? [...prev.queued, freshQueued].slice(-QUEUE_SAMPLE_LIMIT)
+    : prev.queued;
   const samples = pat ? [...prev.samples, { t: nowMs, pct: pat.pct }].slice(-SAMPLE_LIMIT) : prev.samples;
   const trips = prev.trips.filter((t) => t > nowMs - TRIP_WINDOW_MS && t <= nowMs);
 
   // Cio' che si salva sempre, anche in observe: i campioni e la cache delle run.
-  const sampled = { ...prev, samples, runs };
+  const sampled = { ...prev, samples, runs, queued };
 
   const finish = (partial, log, extra = {}) => {
     const record = lastDecisionRecord(nowMs, cfg.mode, log);
@@ -395,7 +458,10 @@ export function decide({ now, state, config, signals } = {}) {
   };
 
   const stage = prev.stage;
-  const logBase = { from: stage, to: stage, pct: pat?.pct ?? null, runsPerHour: runs?.count ?? null };
+  const lastQueued = queued.length ? queued[queued.length - 1] : null;
+  const logBase = {
+    from: stage, to: stage, pct: pat?.pct ?? null, runsPerHour: runs?.count ?? null, queued: lastQueued?.count ?? null,
+  };
 
   if (!rc) return finish({}, { ...logBase, action: 'hold', reason: 'rc_unavailable' });
 
@@ -427,6 +493,13 @@ export function decide({ now, state, config, signals } = {}) {
     && runs.t >= stageSince // una lettura precedente alla discesa non conta due volte
     && nowMs - runs.t <= RUNS_MAX_AGE_MS
     && runs.count > cfg.maxRunsPerHour;
+  // Coda dei runner: 2 letture consecutive oltre MAX_QUEUED (solo dopo l'ultimo cambio di stadio).
+  const queueSinceStage = queued.filter((q) => q.t >= stageSince);
+  const lastQueuedTwo = queueSinceStage.slice(-QUEUE_DESCENT_SAMPLES);
+  const queueTrip = lastQueuedTwo.length === QUEUE_DESCENT_SAMPLES
+    && lastQueuedTwo.every((q) => q.count > cfg.maxQueued)
+    && lastQueuedTwo[1].t - lastQueuedTwo[0].t <= QUEUE_MAX_SPAN_MS
+    && nowMs - lastQueuedTwo[1].t <= QUEUE_TRIP_MAX_AGE_MS;
 
   // Cecita' prolungata: stadio > 0 e nessun campione di quota valido da piu' di
   // BLIND_MINUTES (contati dall'ultimo campione o dall'ultimo cambio di stadio:
@@ -447,11 +520,12 @@ export function decide({ now, state, config, signals } = {}) {
     return transition(stage - 1, 'max_stage', `tetto di stadio ${cfg.maxStage}`, { trip: false, alarm: false });
   }
   // 2. Discesa immediata.
-  if (stage > 0 && (quotaTrip || runsTrip)) {
-    const reason = runsTrip
-      ? `run/h ${runs.count} oltre il tetto ${cfg.maxRunsPerHour}`
-      : `quota PAT ${pctText(lastTwo[0].pct)} e ${pctText(lastTwo[1].pct)} sotto ${cfg.patMinPct}%`;
-    return transition(stage - 1, 'descend', reason, { trip: true, alarm: true });
+  if (stage > 0 && (quotaTrip || runsTrip || queueTrip)) {
+    const reasons = [];
+    if (runsTrip) reasons.push(`run/h ${runs.count} oltre il tetto ${cfg.maxRunsPerHour}`);
+    if (quotaTrip && !runsTrip) reasons.push(`quota PAT ${pctText(lastTwo[0].pct)} e ${pctText(lastTwo[1].pct)} sotto ${cfg.patMinPct}%`);
+    if (queueTrip) reasons.push(`${CADENCE_QUEUE_CAUSE}: ${lastQueuedTwo[0].count} e ${lastQueuedTwo[1].count} run in coda oltre ${cfg.maxQueued}`);
+    return transition(stage - 1, 'descend', reasons.join('; '), { trip: true, alarm: true });
   }
   // 2b. Cecita' prolungata: scende di uno stadio, senza trip (niente anti-oscillazione).
   if (blind) {
@@ -459,6 +533,7 @@ export function decide({ now, state, config, signals } = {}) {
   }
   // A stadio 0 non c'e' nulla da abbassare: niente trip ne' issue.
   if (stage === 0 && (quotaTrip || runsTrip)) return hold('quota_low_stage0');
+  if (stage === 0 && queueTrip) return hold('queue_saturated_stage0');
   // 3. Salita.
   if (stage < cfg.maxStage) {
     const block = riseBlock();
@@ -482,6 +557,9 @@ export function decide({ now, state, config, signals } = {}) {
     if (!pat || lastThree.length < RISE_SAMPLES) return 'insufficient_samples';
     if (nowMs - lastThree[0].t > RISE_MAX_SPAN_MS) return 'samples_stale';
     if (lastThree.some((s) => s.pct < cfg.patMinPct + RISE_PCT_MARGIN)) return 'quota_not_healthy';
+    // Coda dei runner: l'ultimo campione sopra UP_MAX_QUEUED blocca la salita. Una lettura
+    // piu' vecchia di 2 ore o assente non e' un segnale: non blocca ne' sblocca.
+    if (lastQueued && nowMs - lastQueued.t <= RUNS_MAX_AGE_MS && lastQueued.count > cfg.upMaxQueued) return 'queue_high';
     return null;
   }
 
@@ -492,14 +570,15 @@ export function decide({ now, state, config, signals } = {}) {
   }
 
   function transition(to, action, reason, { trip: isTrip, alarm: raisesAlarm, blindMinutes }) {
-    const plan = cfg.mode === 'on' ? planChanges(to, baseline, rc) : [];
-    const log = { ...logBase, to, action, reason, wouldWrite: planChanges(to, baseline, rc).map((c) => c.key) };
+    const plan = cfg.mode === 'on' ? planChanges(to, baseline, rc, cfg.stage2MaxParallel) : [];
+    const log = { ...logBase, to, action, reason, wouldWrite: planChanges(to, baseline, rc, cfg.stage2MaxParallel).map((c) => c.key) };
     if (blindMinutes !== undefined) log.blindMinutes = blindMinutes;
 
     let alarm = prev.alarmIssue;
     let issueAction = null;
     const ctx = {
       from: stage, to, reason, pct: pat?.pct ?? null, runsPerHour: runs?.count ?? null,
+      queued: lastQueued?.count ?? null, maxQueued: cfg.maxQueued, upMaxQueued: cfg.upMaxQueued,
       patMinPct: cfg.patMinPct, stepHours: cfg.stepHours, alarmFromStage: stage,
     };
     if (raisesAlarm) {
@@ -535,6 +614,7 @@ export function samplesOnlyState(previous, next, failure) {
     ...prev,
     samples: next.samples,
     runs: next.runs,
+    queued: next.queued,
     lastDecision: { ...(next.lastDecision || {}), action: 'publish_failed', reason: failure || 'publish_failed' },
   };
 }
@@ -582,6 +662,9 @@ export function readControllerConfig(template) {
     patMinPct: read(CADENCE_PARAMS.PAT_MIN_PCT),
     maxRunsPerHour: read(CADENCE_PARAMS.MAX_RUNS_PER_HOUR),
     blindMinutes: read(CADENCE_PARAMS.BLIND_MINUTES),
+    stage2MaxParallel: read(CADENCE_PARAMS.STAGE2_MAX_PARALLEL),
+    maxQueued: read(CADENCE_PARAMS.MAX_QUEUED),
+    upMaxQueued: read(CADENCE_PARAMS.UP_MAX_QUEUED),
   };
 }
 
@@ -703,6 +786,19 @@ export async function fetchRunsLastHour({ fetch: fetchImpl, token, owner, repo, 
   if (!response.ok) throw new Error(`runs_http_${response.status}`);
   const body = await response.json();
   if (!Number.isInteger(body?.total_count) || body.total_count < 0) throw new Error('runs_shape');
+  return { t: nowMs, count: body.total_count };
+}
+
+/** Run in coda del corpus (`status=queued`, `total_count`). Una sola chiamata, `per_page=1`. */
+export async function fetchQueuedRuns({ fetch: fetchImpl, token, owner, repo, nowMs }) {
+  const query = new URLSearchParams({ status: 'queued', per_page: '1' });
+  const response = await fetchImpl(
+    `${GITHUB_API}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/runs?${query}`,
+    { headers: githubHeaders(token), signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS) },
+  );
+  if (!response.ok) throw new Error(`queued_http_${response.status}`);
+  const body = await response.json();
+  if (!Number.isInteger(body?.total_count) || body.total_count < 0) throw new Error('queued_shape');
   return { t: nowMs, count: body.total_count };
 }
 
@@ -836,7 +932,7 @@ export async function runCadenceControllerTick(deps) {
   const normalized = normalizeConfig(config);
   let token = null;
   try { token = await getToken(); } catch { token = null; }
-  const signals = { pat: null, runs: state.runs, rc: readActuatorValues(template) };
+  const signals = { pat: null, runs: state.runs, queued: null, rc: readActuatorValues(template) };
   const signalErrors = [];
   if (token) {
     try {
@@ -851,6 +947,17 @@ export async function runCadenceControllerTick(deps) {
         });
       } catch (error) {
         signalErrors.push(`runs:${String(error?.message || error).slice(0, 80)}`);
+      }
+    }
+    // Run in coda: al massimo una lettura ogni 10 minuti, in cache nello stato (anche in observe).
+    const lastQueuedRead = state.queued.length ? state.queued[state.queued.length - 1] : null;
+    if (!lastQueuedRead || nowMs - lastQueuedRead.t >= CADENCE_QUEUE_REFRESH_MS) {
+      try {
+        signals.queued = await fetchQueuedRuns({
+          fetch: fetchImpl, token, owner: corpus.owner, repo: corpus.repo, nowMs,
+        });
+      } catch (error) {
+        signalErrors.push(`queued:${String(error?.message || error).slice(0, 80)}`);
       }
     }
   } else {
@@ -910,7 +1017,8 @@ export async function runCadenceControllerTick(deps) {
     const stage = nextState.stage;
     const ctx = {
       from: stage, to: stage, reason: 'riconciliazione dell\'allarme', pct: decision.log.pct,
-      runsPerHour: decision.log.runsPerHour, patMinPct: normalized.patMinPct, stepHours: normalized.stepHours,
+      runsPerHour: decision.log.runsPerHour, queued: decision.log.queued, maxQueued: normalized.maxQueued,
+      upMaxQueued: normalized.upMaxQueued, patMinPct: normalized.patMinPct, stepHours: normalized.stepHours,
       alarmFromStage: nextState.alarmIssue.fromStage,
     };
     const retry = nextState.alarmIssue.closing

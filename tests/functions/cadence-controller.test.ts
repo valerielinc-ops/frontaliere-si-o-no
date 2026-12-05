@@ -18,8 +18,12 @@ import {
   applyIssueAction,
   decide,
   defaultState,
+  desiredActuatorValues,
   describeVersion,
   fetchPatQuota,
+  fetchQueuedRuns,
+  CADENCE_QUEUE_CAUSE,
+  CADENCE_QUEUE_REFRESH_MS,
   fetchRunsLastHour,
   loadCadenceState,
   nextZurichMidnightMs,
@@ -45,7 +49,7 @@ const EMPTY_BASELINE = { [NN]: '', [HI]: '', [PA]: '' };
 const rcAt = (stage: number, baseline: Record<string, string> = EMPTY_BASELINE) => ({
   [NN]: stage >= 1 ? 'all' : baseline[NN],
   [HI]: stage >= 2 ? 'all' : baseline[HI],
-  [PA]: stage >= 2 ? '24' : '',
+  [PA]: stage >= 2 ? '10' : '',
 });
 const pat = (pct: number) => ({ remaining: pct * 50, limit: 5000 });
 const healthySamples = [{ t: NOW - min(10), pct: 60 }, { t: NOW - min(5), pct: 60 }];
@@ -100,8 +104,31 @@ describe('normalizeConfig', () => {
     ['blindMinutes zero -> 30', { blindMinutes: '0' }, 'blindMinutes', 30],
     ['blindMinutes negativo -> 30', { blindMinutes: '-5' }, 'blindMinutes', 30],
     ['blindMinutes oltre un giorno -> 30', { blindMinutes: '1441' }, 'blindMinutes', 30],
+    ['stage2MaxParallel assente -> 10', {}, 'stage2MaxParallel', 10],
+    ['stage2MaxParallel valido', { stage2MaxParallel: '12' }, 'stage2MaxParallel', 12],
+    ['stage2MaxParallel al tetto 14', { stage2MaxParallel: '14' }, 'stage2MaxParallel', 14],
+    ['stage2MaxParallel oltre il tetto -> default, non tetto', { stage2MaxParallel: '15' }, 'stage2MaxParallel', 10],
+    ['stage2MaxParallel 24 (vecchio valore fisso) -> default', { stage2MaxParallel: '24' }, 'stage2MaxParallel', 10],
+    ['stage2MaxParallel non numerico -> default', { stage2MaxParallel: 'x' }, 'stage2MaxParallel', 10],
+    ['stage2MaxParallel zero -> default', { stage2MaxParallel: '0' }, 'stage2MaxParallel', 10],
+    ['stage2MaxParallel decimale -> default', { stage2MaxParallel: '8.5' }, 'stage2MaxParallel', 10],
+    ['stage2MaxParallel negativo -> default', { stage2MaxParallel: '-3' }, 'stage2MaxParallel', 10],
+    ['maxQueued assente -> 40', {}, 'maxQueued', 40],
+    ['maxQueued valido', { maxQueued: '25' }, 'maxQueued', 25],
+    ['maxQueued non valido -> 40', { maxQueued: '0' }, 'maxQueued', 40],
+    ['maxQueued decimale -> 40', { maxQueued: '2.5' }, 'maxQueued', 40],
+    ['upMaxQueued assente -> 15', {}, 'upMaxQueued', 15],
+    ['upMaxQueued valido', { upMaxQueued: '5' }, 'upMaxQueued', 5],
+    ['upMaxQueued non numerico -> 15', { upMaxQueued: 'abc' }, 'upMaxQueued', 15],
   ])('%s', (_name, raw, key, expected) => {
     expect((normalizeConfig(raw) as Record<string, unknown>)[key]).toBe(expected);
+  });
+
+  it('un parallelismo oltre il tetto o non valido lascia un warning', () => {
+    expect(normalizeConfig({ stage2MaxParallel: '15' }).warnings).toContain('stage2_max_parallel_invalid');
+    expect(normalizeConfig({ stage2MaxParallel: '14' }).warnings).not.toContain('stage2_max_parallel_invalid');
+    expect(normalizeConfig({ maxQueued: 'x', upMaxQueued: '-1' }).warnings)
+      .toEqual(expect.arrayContaining(['max_queued_invalid', 'up_max_queued_invalid']));
   });
 
   it('segnala i valori non validi nei warning', () => {
@@ -116,6 +143,15 @@ describe('normalizeState', () => {
     for (const raw of [null, undefined, 'x', 42]) {
       expect(normalizeState(raw, NOW)).toMatchObject({ stage: 0, stageSince: NOW, baseline: null, alarmIssue: null, samples: [] });
     }
+  });
+
+  it('le letture della coda: scarta le invalide e tiene le ultime 6', () => {
+    const queued = [...Array.from({ length: 9 }, (_, i) => ({ t: i + 1, count: i })), { t: 'x', count: 1 }, { t: 5, count: -1 }, { t: 5, count: 1.5 }];
+    const state = normalizeState({ queued }, NOW);
+    expect(state.queued).toHaveLength(6);
+    expect(state.queued[5]).toEqual({ t: 9, count: 8 });
+    expect(normalizeState({ queued: 'x' }, NOW).queued).toEqual([]);
+    expect(normalizeState(null, NOW).queued).toEqual([]);
   });
 
   it('scarta campi invalidi e tiene gli ultimi 12 campioni', () => {
@@ -233,12 +269,12 @@ describe('decide: salita', () => {
     expect(describeVersion(out.log)).toMatch(/^cadence-controller: stadio 0→1, /);
   });
 
-  it('1 -> 2: alta cadenza all e parallelismo 24, il non-news non si ripete', () => {
+  it('1 -> 2: alta cadenza all e parallelismo di stadio 2, il non-news non si ripete', () => {
     const out = run({ state: st({ stage: 1 }), signals: { pat: pat(60), rc: rcAt(1) } });
     expect(out.stage).toBe(2);
     expect(out.rcChanges).toEqual([
       { key: HI, value: 'all', previous: '' },
-      { key: PA, value: '24', previous: '' },
+      { key: PA, value: '10', previous: '' },
     ]);
   });
 
@@ -301,7 +337,7 @@ describe('decide: discesa', () => {
     expect(out.stage).toBe(1);
     expect(out.rcChanges).toEqual([
       { key: HI, value: 'ch', previous: 'all' },
-      { key: PA, value: '', previous: '24' },
+      { key: PA, value: '', previous: '10' },
     ]);
     expect(out.nextState.trips).toEqual([NOW]);
     expect(out.nextState.stageSince).toBe(NOW);
@@ -384,6 +420,180 @@ describe('decide: discesa', () => {
     expect(out.nextState.trips).toEqual([]);
     expect(out.issueAction).toBeNull();
     expect(out.rcChanges.map((c) => c.key)).toEqual([HI, PA]);
+  });
+});
+
+describe('decide: parallelismo dello stadio 2', () => {
+  const up = (config: unknown) => run({ state: st({ stage: 1 }), config, signals: { pat: pat(60), rc: rcAt(1) } });
+  const parallel = (out: ReturnType<typeof run>) => out.rcChanges.find((c) => c.key === PA)?.value;
+
+  it('di default scrive 10', () => {
+    expect(parallel(up(CFG))).toBe('10');
+  });
+  it('usa CADENCE_CONTROLLER_STAGE2_MAX_PARALLEL fino al tetto di 14', () => {
+    expect(parallel(up({ ...CFG, stage2MaxParallel: '12' }))).toBe('12');
+    expect(parallel(up({ ...CFG, stage2MaxParallel: '14' }))).toBe('14');
+  });
+  it.each(['15', '24', '100', 'x', '0', '-1', '9.5'])('il valore %s torna al default 10, mai al tetto', (value) => {
+    const out = up({ ...CFG, stage2MaxParallel: value });
+    expect(parallel(out)).toBe('10');
+    expect(out.log.warnings).toContain('stage2_max_parallel_invalid');
+  });
+  it('lo stadio 1 non tocca il parallelismo', () => {
+    const out = run();
+    expect(out.stage).toBe(1);
+    expect(out.rcChanges.map((c) => c.key)).toEqual([NN]);
+  });
+  it('desiredActuatorValues: stadio 2 usa il valore dato, gli altri stadi lo svuotano', () => {
+    expect(desiredActuatorValues(2, EMPTY_BASELINE, 14)[PA]).toBe('14');
+    expect(desiredActuatorValues(2, EMPTY_BASELINE)[PA]).toBe('10');
+    expect(desiredActuatorValues(1, EMPTY_BASELINE, 14)[PA]).toBe('');
+    expect(desiredActuatorValues(0, EMPTY_BASELINE, 14)[PA]).toBe('');
+  });
+  it('la discesa 2 -> 1 svuota il parallelismo qualunque fosse il valore scritto', () => {
+    const out = run({
+      state: st({ stage: 2, samples: [{ t: NOW - min(5), pct: 10 }] }),
+      config: { ...CFG, stage2MaxParallel: '14' },
+      signals: { pat: pat(10), rc: { ...rcAt(2), [PA]: '14' } },
+    });
+    expect(out.rcChanges).toContainEqual({ key: PA, value: '', previous: '14' });
+  });
+});
+
+describe('decide: coda dei runner', () => {
+  const q = (count: number, ago = 0) => ({ t: NOW - min(ago), count });
+  const at = (stage: number, over: Record<string, unknown> = {}) => st({
+    stage, samples: healthySamples, baseline: { ...EMPTY_BASELINE }, ...over,
+  });
+  const sig = (stage: number, queued: unknown = null) => ({ pat: pat(60), rc: rcAt(stage), queued });
+
+  it('2 letture consecutive oltre MAX_QUEUED: scende di uno stadio, trip e issue «coda dei runner satura»', () => {
+    const out = run({ state: at(2, { queued: [q(55, 10)] }), signals: sig(2, q(60)) });
+    expect(out.stage).toBe(1);
+    expect(out.log.action).toBe('descend');
+    expect(out.log.reason).toContain(CADENCE_QUEUE_CAUSE);
+    expect(out.log.reason).toContain('55 e 60');
+    expect(out.nextState.trips).toEqual([NOW]);
+    expect(out.nextState.stageSince).toBe(NOW);
+    expect(out.nextState.queued).toEqual([q(55, 10), q(60)]);
+    expect(out.rcChanges.map((c) => c.key)).toEqual([HI, PA]);
+    expect(out.issueAction).toMatchObject({ type: 'open', title: CADENCE_ALARM_TITLE, labels: ['automation', 'priority:urgent'] });
+    expect(out.issueAction?.body).toContain('Run in coda del corpus: 60');
+    expect(out.issueAction?.body).toContain(`Motivo: ${CADENCE_QUEUE_CAUSE}`);
+    expect(describeVersion(out.log)).toContain(CADENCE_QUEUE_CAUSE);
+  });
+
+  it('scende anche dallo stadio 1 al 0', () => {
+    const out = run({ state: at(1, { queued: [q(80, 10)] }), signals: sig(1, q(90)) });
+    expect(out.stage).toBe(0);
+    expect(out.rcChanges.map((c) => c.key)).toEqual([NN]);
+  });
+
+  it('al tetto esatto non scende (serve strettamente oltre)', () => {
+    const out = run({ state: at(2, { queued: [q(40, 10)] }), signals: sig(2, q(40)) });
+    expect(out.stage).toBe(2);
+    expect(out.nextState.trips).toEqual([]);
+  });
+
+  it.each([
+    ['una sola lettura', { queued: [] }, q(60)],
+    ['la precedente è sotto il tetto', { queued: [q(10, 10)] }, q(60)],
+    ['l\'ultima è sotto il tetto', { queued: [q(60, 10)] }, q(5)],
+    ['le due letture distano più di 30 minuti', { queued: [q(60, 45)] }, q(60)],
+    ['la lettura precedente è anteriore al cambio di stadio', { queued: [q(60, 10)], stageSince: NOW - min(2) }, q(60)],
+  ])('non scende: %s', (_name, over, fresh) => {
+    const out = run({ state: at(2, over), signals: sig(2, fresh) });
+    expect(out.stage).toBe(2);
+    expect(out.issueAction).toBeNull();
+    expect(out.nextState.trips).toEqual([]);
+  });
+
+  it('senza lettura nuova usa le due in cache, ma non se l\'ultima è più vecchia di 30 minuti', () => {
+    const fresh = run({ state: at(2, { queued: [q(60, 20), q(70, 10)] }), signals: sig(2) });
+    expect(fresh.stage).toBe(1);
+    const stale = run({ state: at(2, { queued: [q(60, 70), q(70, 60)] }), signals: sig(2) });
+    expect(stale.stage).toBe(2);
+  });
+
+  it('rispetta MAX_QUEUED del parametro', () => {
+    const state = at(2, { queued: [q(30, 10)] });
+    expect(run({ state, signals: sig(2, q(30)) }).stage).toBe(2);
+    expect(run({ state, config: { ...CFG, maxQueued: '20' }, signals: sig(2, q(30)) }).stage).toBe(1);
+  });
+
+  it('a stadio 0 non c\'è nulla da abbassare: niente trip né issue', () => {
+    const out = run({ state: at(0, { queued: [q(80, 10)] }), signals: sig(0, q(90)) });
+    expect(out.stage).toBe(0);
+    expect(out.nextState.trips).toEqual([]);
+    expect(out.issueAction).toBeNull();
+    expect(out.log.blockedBy).toBe('queue_saturated_stage0');
+  });
+
+  it('si somma a un trip di quota nello stesso motivo, con una sola discesa', () => {
+    const out = run({
+      state: at(2, { queued: [q(60, 10)], samples: [{ t: NOW - min(5), pct: 10 }] }),
+      signals: { pat: pat(10), rc: rcAt(2), queued: q(60) },
+    });
+    expect(out.stage).toBe(1);
+    expect(out.log.reason).toMatch(/quota PAT.*; coda dei runner satura/);
+  });
+
+  it('in observe registra le letture ma non scende ne\' scrive', () => {
+    const out = run({ state: at(2, { queued: [q(60, 10)] }), config: { ...CFG, mode: 'observe' }, signals: sig(2, q(70)) });
+    expect(out.stage).toBe(2);
+    expect(out.rcChanges).toEqual([]);
+    expect(out.issueAction).toBeNull();
+    expect(out.log).toMatchObject({ applied: false, wouldStage: 1 });
+    expect(out.nextState.queued).toEqual([q(60, 10), q(70)]);
+  });
+
+  it('in off non salva niente', () => {
+    const out = run({ state: at(2, { queued: [] }), config: { ...CFG, mode: 'off' }, signals: sig(2, q(70)) });
+    expect(out.nextState.queued).toEqual([]);
+  });
+
+  it('conserva solo le ultime 6 letture e ignora una lettura non piu\' recente', () => {
+    const many = Array.from({ length: 6 }, (_, i) => q(1, 100 - i * 10));
+    const out = run({ state: at(2, { queued: many }), signals: sig(2, q(1)) });
+    expect(out.nextState.queued).toHaveLength(6);
+    expect(out.nextState.queued[5]).toEqual(q(1));
+    const repeated = run({ state: at(2, { queued: [q(1, 10)] }), signals: sig(2, q(1, 10)) });
+    expect(repeated.nextState.queued).toEqual([q(1, 10)]);
+  });
+
+  describe('salita bloccata da UP_MAX_QUEUED', () => {
+    it('l\'ultimo campione sopra 15 blocca la salita', () => {
+      const out = run({ state: at(0, { queued: [q(5, 20)] }), signals: sig(0, q(16)) });
+      expect(out.stage).toBe(0);
+      expect(out.log.blockedBy).toBe('queue_high');
+      expect(out.rcChanges).toEqual([]);
+    });
+    it('a 15 esatti sale', () => {
+      const out = run({ state: at(0), signals: sig(0, q(15)) });
+      expect(out.stage).toBe(1);
+    });
+    it('conta l\'ultimo campione, non uno precedente', () => {
+      const out = run({ state: at(0, { queued: [q(30, 20)] }), signals: sig(0, q(3)) });
+      expect(out.stage).toBe(1);
+    });
+    it('rispetta UP_MAX_QUEUED del parametro', () => {
+      expect(run({ state: at(0), config: { ...CFG, upMaxQueued: '5' }, signals: sig(0, q(6)) }).stage).toBe(0);
+      expect(run({ state: at(0), config: { ...CFG, upMaxQueued: '50' }, signals: sig(0, q(30)) }).stage).toBe(1);
+    });
+    it('blocca anche 1 -> 2', () => {
+      const out = run({ state: at(1), signals: sig(1, q(20)) });
+      expect(out.stage).toBe(1);
+      expect(out.log.blockedBy).toBe('queue_high');
+    });
+    it('un campione di oltre 2 ore fa o l\'assenza di letture non e\' un segnale e non blocca', () => {
+      expect(run({ state: at(0, { queued: [q(30, 180)] }), signals: sig(0) }).stage).toBe(1);
+      expect(run({ state: at(0), signals: sig(0) }).stage).toBe(1);
+    });
+    it('tra MAX_QUEUED e UP_MAX_QUEUED non scende ma non sale', () => {
+      const out = run({ state: at(1, { queued: [q(30, 10)] }), signals: sig(1, q(30)) });
+      expect(out.stage).toBe(1);
+      expect(out.nextState.trips).toEqual([]);
+    });
   });
 });
 
@@ -573,7 +783,7 @@ describe('decide: cecita\' prolungata', () => {
     expect(out.stage).toBe(1);
     expect(out.rcChanges).toEqual([
       { key: HI, value: 'ch', previous: 'all' },
-      { key: PA, value: '', previous: '24' },
+      { key: PA, value: '', previous: '10' },
     ]);
   });
 
@@ -743,6 +953,7 @@ describe('template Remote Config', () => {
     const template = makeTemplate();
     expect(readControllerConfig(template)).toEqual({
       mode: 'on', maxStage: '2', stepHours: undefined, patMinPct: undefined, maxRunsPerHour: '',
+      blindMinutes: undefined, stage2MaxParallel: undefined, maxQueued: undefined, upMaxQueued: undefined,
     });
     expect(readActuatorValues(template)).toEqual({ [NN]: 'ti', [HI]: 'ch', [PA]: '' });
   });
@@ -753,7 +964,7 @@ describe('template Remote Config', () => {
     const next = applyChangesToTemplate(template, [
       { key: NN, value: 'all' },
       { key: HI, value: 'all' },
-      { key: PA, value: '24' },
+      { key: PA, value: '10' },
     ], 'cadence-controller: stadio 1→2, test');
     expect(template).toEqual(before); // input non mutato
     expect(next.etag).toBe('etag-1');
@@ -761,7 +972,7 @@ describe('template Remote Config', () => {
     expect(next.parameters[NN]).toEqual({ ...before.parameters[NN], defaultValue: { value: 'all' } }); // conditionalValues e descrizione intatti
     expect(next.parameterGroups.cadenza.parameters[HI]).toEqual({ ...before.parameterGroups.cadenza.parameters[HI], defaultValue: { value: 'all' } });
     expect(next.parameters[HI]).toBeUndefined(); // il parametro del gruppo non si duplica
-    expect(next.parameters[PA].defaultValue).toEqual({ value: '24' });
+    expect(next.parameters[PA].defaultValue).toEqual({ value: '10' });
     expect(next.conditions).toEqual(before.conditions);
     expect(next.version).toEqual({ description: 'cadence-controller: stadio 1→2, test' });
     const untouched = ['KEEP_ME', CADENCE_PARAMS.MODE, CADENCE_PARAMS.MAX_STAGE, CADENCE_PARAMS.MAX_RUNS_PER_HOUR];
@@ -851,6 +1062,22 @@ describe('segnali GitHub', () => {
     const [url, init] = fetch.mock.calls[0] as unknown as [string, { headers: Record<string, string> }];
     expect(url).toBe('https://api.github.com/rate_limit');
     expect(init.headers.Authorization).toBe('Bearer tok');
+  });
+
+  it('conta le run in coda con status=queued, total_count e per_page=1', async () => {
+    const fetch = vi.fn(async () => response({ total_count: 68, workflow_runs: [] }));
+    const out = await fetchQueuedRuns({ fetch, token: 'tok', owner: 'own', repo: 'rep', nowMs: NOW });
+    expect(out).toEqual({ t: NOW, count: 68 });
+    expect(fetch).toHaveBeenCalledTimes(1);
+    const url = new URL((fetch.mock.calls[0] as unknown as [string])[0]);
+    expect(url.pathname).toBe('/repos/own/rep/actions/runs');
+    expect(url.searchParams.get('status')).toBe('queued');
+    expect(url.searchParams.get('per_page')).toBe('1');
+  });
+
+  it('coda: errore HTTP o forma inattesa lanciano', async () => {
+    await expect(fetchQueuedRuns({ fetch: async () => response({}, 403), token: 't', owner: 'o', repo: 'r', nowMs: NOW })).rejects.toThrow('queued_http_403');
+    await expect(fetchQueuedRuns({ fetch: async () => response({ total_count: -1 }), token: 't', owner: 'o', repo: 'r', nowMs: NOW })).rejects.toThrow('queued_shape');
   });
 
   it('errore HTTP o forma inattesa: lancia', async () => {
@@ -962,7 +1189,7 @@ describe('issue d\'allarme', () => {
 function makeTick(opts: {
   mode?: string; extra?: Record<string, string>; state?: Record<string, unknown> | null;
   rcCurrent?: Record<string, string>; pctNow?: number; publishError?: Error; token?: string | null | 'throw';
-  issues?: Array<Record<string, unknown>>; issueStatus?: number; runsCount?: number; rateLimitStatus?: number;
+  issues?: Array<Record<string, unknown>>; issueStatus?: number; runsCount?: number; queuedCount?: number; queuedStatus?: number; rateLimitStatus?: number;
 } = {}) {
   const template = makeTemplate();
   template.parameters[CADENCE_PARAMS.MODE].defaultValue.value = opts.mode ?? 'on';
@@ -983,6 +1210,7 @@ function makeTick(opts: {
   const fetch = vi.fn(async (url: string, init?: { method?: string; body?: string }) => {
     if (url.endsWith('/rate_limit') && opts.rateLimitStatus) return response({}, opts.rateLimitStatus);
     if (url.endsWith('/rate_limit')) return response({ resources: { core: { limit: 5000, remaining: (opts.pctNow ?? 60) * 50, reset: 1 } } });
+    if (url.includes('/actions/runs?status=queued')) return response({ total_count: opts.queuedCount ?? 0 }, opts.queuedStatus ?? 200);
     if (url.includes('/actions/runs')) return response({ total_count: opts.runsCount ?? 0 });
     if (opts.issueStatus) return response({}, opts.issueStatus);
     return gh.fetch(url, init);
@@ -1033,6 +1261,74 @@ describe('runCadenceControllerTick', () => {
     expect(t.store.writes).toBe(1);
     expect(t.store.doc).toMatchObject({ stage: 1, rev: 5, trips: [], alarmIssue: null });
     expect((t.store.doc as { samples: unknown[] }).samples).toHaveLength(2);
+  });
+
+  describe('run in coda', () => {
+    const queuedUrls = (t: ReturnType<typeof makeTick>) => t.fetch.mock.calls
+      .map((c) => String((c as unknown as [string])[0]))
+      .filter((u) => u.includes('status=queued'));
+
+    it('legge la coda con una sola chiamata, la mette in cache e la salva nello stato', async () => {
+      const t = makeTick({ mode: 'observe', state: stored(), queuedCount: 7 });
+      await runCadenceControllerTick(t.deps);
+      expect(queuedUrls(t)).toHaveLength(1);
+      expect((t.store.doc as { queued: unknown[] }).queued).toEqual([{ t: NOW, count: 7 }]);
+    });
+
+    it('al massimo una chiamata ogni 10 minuti', async () => {
+      expect(CADENCE_QUEUE_REFRESH_MS).toBe(10 * 60_000);
+      const recent = makeTick({ mode: 'observe', state: stored({ queued: [{ t: NOW - min(5), count: 3 }] }) });
+      await runCadenceControllerTick(recent.deps);
+      expect(queuedUrls(recent)).toHaveLength(0);
+      const due = makeTick({ mode: 'observe', state: stored({ queued: [{ t: NOW - min(10), count: 3 }] }) });
+      await runCadenceControllerTick(due.deps);
+      expect(queuedUrls(due)).toHaveLength(1);
+    });
+
+    it('un errore della lettura non ferma il tick e non inventa un campione', async () => {
+      const t = makeTick({ mode: 'observe', state: stored(), queuedStatus: 500 });
+      const out = await runCadenceControllerTick(t.deps);
+      expect(out.ok).toBe(true);
+      expect((t.store.doc as { queued: unknown[] }).queued).toEqual([]);
+      const logged = JSON.parse(String(t.logger.info.mock.calls[0][1]));
+      expect(logged.signalErrors).toEqual([expect.stringContaining('queued:queued_http_500')]);
+    });
+
+    it('off non legge la coda', async () => {
+      const t = makeTick({ mode: 'off', state: stored() });
+      await runCadenceControllerTick(t.deps);
+      expect(t.fetch).not.toHaveBeenCalled();
+    });
+
+    it('on: due letture consecutive oltre il tetto fanno scendere, con issue sulla coda', async () => {
+      const t = makeTick({
+        state: stored({ stage: 2, baseline: { ...EMPTY_BASELINE }, queued: [{ t: NOW - min(10), count: 55 }] }),
+        rcCurrent: { [NN]: 'all', [HI]: 'all', [PA]: '10' }, queuedCount: 61,
+      });
+      const out = await runCadenceControllerTick(t.deps);
+      expect(out).toMatchObject({ ok: true, action: 'descend', from: 2, to: 1, rcPublished: true, issue: 'created' });
+      expect(t.gh.issues[0].title).toBe(CADENCE_ALARM_TITLE);
+      expect(String(t.gh.issues[0].body)).toContain(CADENCE_QUEUE_CAUSE);
+      const published = t.rc.publishTemplate.mock.calls[0][0] as ReturnType<typeof makeTemplate>;
+      expect(published.version.description).toContain(CADENCE_QUEUE_CAUSE);
+    });
+
+    it('on: con la coda sopra UP_MAX_QUEUED non sale', async () => {
+      const t = makeTick({ state: stored({ baseline: { ...EMPTY_BASELINE } }), queuedCount: 30 });
+      const out = await runCadenceControllerTick(t.deps);
+      expect(out).toMatchObject({ ok: true, action: 'hold', rcPublished: false });
+      expect(t.rc.publishTemplate).not.toHaveBeenCalled();
+    });
+
+    it('on: lo stadio 2 scrive il parallelismo del parametro, non 24', async () => {
+      const t = makeTick({
+        state: stored({ stage: 1, baseline: { ...EMPTY_BASELINE } }),
+        rcCurrent: { [NN]: 'all' }, extra: { [CADENCE_PARAMS.STAGE2_MAX_PARALLEL]: '12', [CADENCE_PARAMS.MAX_STAGE]: '2' },
+      });
+      await runCadenceControllerTick(t.deps);
+      const published = t.rc.publishTemplate.mock.calls[0][0] as ReturnType<typeof makeTemplate>;
+      expect(published.parameters[PA].defaultValue.value).toBe('12');
+    });
   });
 
   it('on: salita pubblicata con etag e descrizione, stato salvato', async () => {
@@ -1128,17 +1424,19 @@ describe('runCadenceControllerTick', () => {
   });
 
   it('le run all\'ora si leggono solo con il tetto impostato e una volta all\'ora', async () => {
+    // la lettura della coda usa lo stesso endpoint con status=queued: qui conta solo quella oraria
+    const hourlyRunsUrl = (u: unknown) => String(u).includes('/actions/runs') && !String(u).includes('status=queued');
     const without = makeTick({ state: stored() });
     await runCadenceControllerTick(without.deps);
-    expect(without.fetch.mock.calls.some(([u]) => String(u).includes('/actions/runs'))).toBe(false);
+    expect(without.fetch.mock.calls.some(([u]) => hourlyRunsUrl(u))).toBe(false);
 
     const withCap = makeTick({ state: stored({ stage: 1, runs: { t: NOW - min(30), count: 5 } }), extra: { [CADENCE_PARAMS.MAX_RUNS_PER_HOUR]: '100' }, rcCurrent: { [NN]: 'all' } });
     await runCadenceControllerTick(withCap.deps);
-    expect(withCap.fetch.mock.calls.some(([u]) => String(u).includes('/actions/runs'))).toBe(false); // cache ancora valida
+    expect(withCap.fetch.mock.calls.some(([u]) => hourlyRunsUrl(u))).toBe(false); // cache ancora valida
 
     const stale = makeTick({ state: stored({ stage: 1, runs: { t: NOW - hours(2), count: 5 } }), extra: { [CADENCE_PARAMS.MAX_RUNS_PER_HOUR]: '100' }, rcCurrent: { [NN]: 'all' }, runsCount: 250 });
     const out = await runCadenceControllerTick(stale.deps);
-    expect(stale.fetch.mock.calls.filter(([u]) => String(u).includes('/actions/runs'))).toHaveLength(1);
+    expect(stale.fetch.mock.calls.filter(([u]) => hourlyRunsUrl(u))).toHaveLength(1);
     expect(out).toMatchObject({ action: 'descend' });
     expect((stale.store.doc as { runs: unknown }).runs).toEqual({ t: NOW, count: 250 });
   });
