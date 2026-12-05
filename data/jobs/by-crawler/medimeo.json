@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medimeo",
-  "assembledAt": "2026-12-05T09:16:55.830Z",
-  "runId": "47502365767",
+  "assembledAt": "2026-12-05T21:36:58.877Z",
+  "runId": "47570539682",
   "jobs": [
     {
       "id": "medimeo-8e42aba82db8",
@@ -34,7 +34,7 @@
       "url": "https://medimeo.ch/job/oberarzt-oberaerztin-radiologie-80-100-schwerpunkt-kinderradiologie-3559/",
       "source": "Medimeo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:26.965Z",
+      "crawledAt": "2026-12-05T21:36:21.266Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -52,14 +52,14 @@
       "applyUrl": "https://medimeo.ch/job/oberarzt-oberaerztin-radiologie-80-100-schwerpunkt-kinderradiologie-3559/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "oberarzt-oberarztin-radiologie-80-100-schwerpunkt-kinderradiologie-region-basel-medimeo-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "oberarzt-oberarztin-radiologie-80-100-schwerpunkt-kinderradiologie-region-basel-medimeo-ch"
         ]
       },
-      "previousSlugs": [
-        "oberarzt-oberarztin-radiologie-80-100-schwerpunkt-kinderradiologie-region-basel-medimeo-ch"
-      ],
       "firstSeenAt": "2026-11-11T09:15:25.525Z",
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -77,7 +77,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:16:26.965Z",
+      "validThrough": "2027-03-04T21:36:21.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -111,7 +111,7 @@
       "url": "https://medimeo.ch/job/oberaerztin-oberarzt-radiologie-90-100-bereit-fuer-die-erste-oberarztstelle-3711/",
       "source": "Medimeo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:26.964Z",
+      "crawledAt": "2026-12-05T21:36:21.265Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -162,90 +162,7 @@
       "postalCode": "4500",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:16:26.964Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "medimeo-3e0b01ca292c",
-      "slug": "radiologia-specialistica-80-100-spettro-completo-messa-a-fuoco-propria-medimeo-ag-region-bern-berner-oberland-emmental",
-      "slugByLocale": {
-        "it": "radiologia-specialistica-80-100-spettro-completo-messa-a-fuoco-propria-medimeo-ag-region-bern-berner-oberland-emmental",
-        "en": "specialist-radiology-80-100-full-spectrum-own-focus-medimeo-ag-region-bern-berner-oberland-emmental",
-        "de": "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern",
-        "fr": "radiologie-specialisee-80-a-100-spectre-complet-propre-focalisation-medimeo-ag-region-bern-berner-oberland-emmental"
-      },
-      "company": "Medimeo AG",
-      "companyKey": "medimeo",
-      "companyDomain": "medimeo.ch",
-      "title": "Fachärztin / Facharzt Radiologie (80–100%) – volles Spektrum, eigener Schwerpunkt",
-      "titleByLocale": {
-        "it": "Radiologia specialistica (80-100%) – spettro completo, messa a fuoco propria",
-        "en": "Specialist radiology (80–100%) – full spectrum, own focus",
-        "de": "Fachärztin / Facharzt Radiologie (80–100%) – volles Spektrum, eigener Schwerpunkt",
-        "fr": "Radiologie spécialisée (80 à 100%) – spectre complet, propre focalisation"
-      },
-      "description": "- 4. Dezember 2026\n- 3893\nSie möchten sich radiologisch nicht auf eine Modalität beschränken, sondern alles befunden und trotzdem Ihr ganz persönliches Fachgebiet pflegen? Und wie wäre es, wenn Ihr Arbeitsweg an Berggipfeln und Seeufern vorbeiführt statt durch den Stau?\nEin regionales Spitalzentrum im Berner Oberland sucht eine Fachärztin oder einen Facharzt, die oder der Lust hat, sich fachlich einzubringen und dabei in einer der schönsten Regionen der Schweiz zu leben. Haben Sie Fragen? Schreiben Sie mir einfach per WhatsApp: +41 31 310 98 74, oder per E-Mail an a.amrein@medimeo.ch.\nHinter dieser Stelle steht eine Spitalgruppe mit mehr als 1'600 Mitarbeitenden, die für eine ganze Bergregion die medizinische Versorgung übernimmt, von der Notfallrettung bis zur stationären Behandlung.\nIn der Radiologie kommen pro Jahr über 50'000 Untersuchungen zusammen, vom Kind bis zum hochbetagten Menschen. Ihnen stehen unter anderem ein 3-Tesla- und ein 1,5-Tesla-MRT sowie zwei CT-Geräte zur Verfügung, ergänzt durch Sonografie, Mammografie, Durchleuchtung und konventionelles Röntgen. Der Arbeitsablauf ist durchgehend papierlos, diktiert wird mit Spracherkennung.\nDas Haus ist überschaubar, man kennt sich, und der Weg zu den klinischen Kolleginnen und Kollegen ist kurz. Sie können per sofort oder nach Vereinbarung starten.\nIhre Aufgaben:\n- Von der Sonografie bis zum 3-Tesla-MRT: Sie untersuchen und befunden eigenverantwortlich in allen Modalitäten\n- Sie wählen ein Gebiet, das Sie besonders reizt, etwa Tumordiagnostik oder bildgesteuerte Eingriffe, und bauen es gezielt aus\n- Sie stehen im täglichen Austausch mit den klinischen Teams und den Zuweisenden aus der Region\n- Sie bringen eigene Ideen ein, wenn das Institut sein Angebot erweitert oder Abläufe verbessert\nIhre Kompetenzen:\n- Facharzttitel Radiologie aus Deutschland oder einem anderen EU-Land (wir unterstützen Sie bei der Anerkennung)\n- Sie fühlen sich in Schnittbilddiagnostik, Sonografie und Projektionsradiologie gleichermassen wohl\n- Sie haben ein fachliches Interessengebiet, das Sie vertiefen möchten\n- Vorkenntnisse in Interventionen oder onkologischer Bildgebung sind willkommen\n- Auch an intensiven Tagen behalten Sie den Überblick und packen dort an, wo es Sie braucht\n- Sie arbeiten gerne Hand in Hand mit dem MTR-Team, der Pflege und der Ärzteschaft\nIhre Vorteile:\n- Ihr eigener Fokus: Neben der breiten Diagnostik bleibt Raum für ein Spezialgebiet, das Sie selbst wählen\n- Konditionen nach Mass: Ihr Vertrag wird individuell mit Ihnen vereinbart und richtet sich nicht starr nach einer Lohntabelle\n- Pensum, das zu Ihnen passt: Ob 80, 90 oder 100 %, Sie entscheiden; auch eine längere Auszeit als unbezahlter Urlaub lässt sich vereinbaren\n- Eine Willkommenskultur, die man spürt: Hier begegnen sich alle Berufsgruppen herzlich und unkompliziert, und Neue sind vom ersten Tag an Teil des Teams\n- Freizeit wie im Ferienprospekt: Im Sommer wandern, biken oder baden, im Winter Ski fahren und schlitteln, und mit dem Zug sind Sie trotzdem schnell in Bern oder Zürich\n- Persönliche Begleitung durch Medimeo: Wir sind von der ersten Kontaktaufnahme über die Anerkennung Ihres Titels und die Bewilligungen bis zum Vertragsgespräch und Ihrem Start in der Schweiz an Ihrer Seite\nIhr Kontakt:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch",
-      "descriptionByLocale": {
-        "it": "- 4. dicembre 2026\n- 3893\nNon vuoi limitarti radiologicamente ad una modalità, ma trovare tutto e mantenere ancora la tua personale area di competenza? E che ne dici se il tuo percorso di lavoro porta oltre le vette di montagna e le rive del lago invece che attraverso il traffico marmellata?\nUn centro ospedaliero regionale nell'Oberland bernese cerca uno specialista che vuole farsi coinvolgere e vivere in una delle regioni più belle della Svizzera. Hai delle domande? Basta scrivermi via WhatsApp: +41 31 310 98 74, o via e-mail a.amrein@medimeo.ch.\nDietro questa posizione si trova un gruppo ospedaliero con oltre 1.600 dipendenti, che si occupa di un'intera regione montana, dal soccorso di emergenza al trattamento ospedaliero.\nIn radiologia, più di 50.000 esami si riuniscono ogni anno, dai bambini agli anziani. Tra le altre cose, hanno una 3-Tesla e una MRI 1.5-Tesla e due dispositivi CT, integrati da sonografia, mammografia, fluoroscopia e raggi X convenzionali. Il flusso di lavoro è continuamente privo di carta, dettato dal riconoscimento vocale.\nLa casa è gestibile, vi conoscete, e la strada per i colleghi clinici è breve. È possibile iniziare immediatamente o con accordo.\nI loro compiti:\n- Dalla sonografia alla 3-Tesla MRI: Si indaga e si trova responsabile in tutte le modalità\n- Selezioni un'area particolarmente interessante per te, come la diagnostica del tumore o gli interventi guidati dalle immagini, e lo espandi in modo mirato\n- Sono in scambio quotidiano con i team clinici e gli arbitri della regione\n- Contribuisci le tue idee se l'istituto amplia la sua offerta o migliora i processi\nLe tue competenze:\n- Radiologia dalla Germania o da un altro paese dell'UE (vi sosteniamo nel riconoscimento)\n- Si sentono ugualmente a proprio agio nella diagnostica sezionale, nella sonografia e nella radiologia di proiezione\n- Hai una zona professionale di interesse che si desidera approfondire\n- Esperienza precedente in interventi o immagini oncologiche è gradita\n- Anche nei giorni intensi, tenere una panoramica e affrontare dove ne hai bisogno\n- A loro piace lavorare di pari passo con il team MTR, l'allattamento e la professione medica\nI loro vantaggi:\n- La vostra attenzione: Oltre alla diagnostica ampia, c'è spazio per un campo speciale che si sceglie da soli\n- Condizioni in base alla misura: il contratto viene concordato individualmente con voi e non dipende rigidamente da una tabella di pagamento\n- Pensum che ti si addice: Se 80, 90 o 100%, decidi; anche un time-out più lungo di congedo non pagato può essere organizzato\n- Una cultura di benvenuto che si può sentire: Tutti i gruppi professionali si incontrano qui calorosamente e senza complicazioni, e i nuovi arrivati fanno parte della squadra dal primo giorno\n- Tempo libero come nella brochure: escursioni estive, mountain bike o nuoto, sci e sci invernali, e in treno siete ancora veloci a Berna o Zurigo\n- Accompagnamento personale di Medimeo: Siamo al vostro fianco dal primo contatto al riconoscimento del vostro titolo e delle approvazioni fino alla discussione del contratto e alla vostra partenza in Svizzera\nIl tuo contatto:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch",
-        "en": "- 4. December 2026\n- 3893\nYou do not want to limit yourself radiologically to one modality, but find everything and still maintain your very personal area of expertise? And how about if your work path leads past mountain peaks and lake banks instead of through the traffic jam?\nA regional hospital center in the Bernese Oberland is looking for a specialist who wants to get involved and live in one of the most beautiful regions in Switzerland. Do you have questions? Just write to me via WhatsApp: +41 31 310 98 74, or by e-mail to a.amrein@medimeo.ch.\nBehind this position is a hospital group with more than 1,600 employees, which takes care of an entire mountain region, from emergency rescue to inpatient treatment.\nIn radiology, more than 50,000 examinations come together every year, from children to the elderly. Among other things, they have a 3-Tesla and a 1.5-Tesla MRI as well as two CT devices, supplemented by sonography, mammography, fluoroscopy and conventional X-ray. The workflow is continuously paperless, dictated by speech recognition.\nThe house is manageable, you know each other, and the way to the clinical colleagues is short. You can start immediately or by agreement.\nTheir tasks:\n- From sonography to 3-Tesla MRI: You investigate and find yourself responsible in all modalities\n- You select an area that is particularly interesting to you, such as tumor diagnostics or image-guided interventions, and expand it in a targeted manner\n- They are in daily exchange with the clinical teams and the referees from the region\n- You contribute your own ideas if the institute expands its offer or improves processes\nYour Competences:\n- Radiology from Germany or another EU country (we support you in the recognition)\n- They feel equally comfortable in sectional diagnostics, sonography and projection radiology\n- You have a professional area of interest that you want to deepen\n- Previous experience in interventions or oncological imaging is welcome\n- Even on intense days, keep an overview and tackle where you need it\n- They like to work hand in hand with the MTR team, the nursing and the medical profession\nTheir advantages:\n- Your own focus: In addition to broad diagnostics, there is room for a special field that you choose yourself\n- Conditions according to measure: Your contract is individually agreed with you and does not depend rigidly on a pay table\n- Pensum that suits you: Whether 80, 90 or 100%, you decide; even a longer time-out than unpaid leave can be arranged\n- A welcome culture that you can feel: All professional groups meet here warmly and uncomplicatedly, and newcomers are part of the team from day one\n- Leisure time as in the brochure: in summer hiking, biking or swimming, in winter skiing and skiing, and by train you are still fast in Bern or Zurich\n- Personal accompaniment by Medimeo: We are at your side from the first contact to the recognition of your title and the approvals until the contract discussion and your start in Switzerland\nYour contact:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch",
-        "de": "- 4. Dezember 2026\n- 3893\nSie möchten sich radiologisch nicht auf eine Modalität beschränken, sondern alles befunden und trotzdem Ihr ganz persönliches Fachgebiet pflegen? Und wie wäre es, wenn Ihr Arbeitsweg an Berggipfeln und Seeufern vorbeiführt statt durch den Stau?\nEin regionales Spitalzentrum im Berner Oberland sucht eine Fachärztin oder einen Facharzt, die oder der Lust hat, sich fachlich einzubringen und dabei in einer der schönsten Regionen der Schweiz zu leben. Haben Sie Fragen? Schreiben Sie mir einfach per WhatsApp: +41 31 310 98 74, oder per E-Mail an a.amrein@medimeo.ch.\nHinter dieser Stelle steht eine Spitalgruppe mit mehr als 1'600 Mitarbeitenden, die für eine ganze Bergregion die medizinische Versorgung übernimmt, von der Notfallrettung bis zur stationären Behandlung.\nIn der Radiologie kommen pro Jahr über 50'000 Untersuchungen zusammen, vom Kind bis zum hochbetagten Menschen. Ihnen stehen unter anderem ein 3-Tesla- und ein 1,5-Tesla-MRT sowie zwei CT-Geräte zur Verfügung, ergänzt durch Sonografie, Mammografie, Durchleuchtung und konventionelles Röntgen. Der Arbeitsablauf ist durchgehend papierlos, diktiert wird mit Spracherkennung.\nDas Haus ist überschaubar, man kennt sich, und der Weg zu den klinischen Kolleginnen und Kollegen ist kurz. Sie können per sofort oder nach Vereinbarung starten.\nIhre Aufgaben:\n- Von der Sonografie bis zum 3-Tesla-MRT: Sie untersuchen und befunden eigenverantwortlich in allen Modalitäten\n- Sie wählen ein Gebiet, das Sie besonders reizt, etwa Tumordiagnostik oder bildgesteuerte Eingriffe, und bauen es gezielt aus\n- Sie stehen im täglichen Austausch mit den klinischen Teams und den Zuweisenden aus der Region\n- Sie bringen eigene Ideen ein, wenn das Institut sein Angebot erweitert oder Abläufe verbessert\nIhre Kompetenzen:\n- Facharzttitel Radiologie aus Deutschland oder einem anderen EU-Land (wir unterstützen Sie bei der Anerkennung)\n- Sie fühlen sich in Schnittbilddiagnostik, Sonografie und Projektionsradiologie gleichermassen wohl\n- Sie haben ein fachliches Interessengebiet, das Sie vertiefen möchten\n- Vorkenntnisse in Interventionen oder onkologischer Bildgebung sind willkommen\n- Auch an intensiven Tagen behalten Sie den Überblick und packen dort an, wo es Sie braucht\n- Sie arbeiten gerne Hand in Hand mit dem MTR-Team, der Pflege und der Ärzteschaft\nIhre Vorteile:\n- Ihr eigener Fokus: Neben der breiten Diagnostik bleibt Raum für ein Spezialgebiet, das Sie selbst wählen\n- Konditionen nach Mass: Ihr Vertrag wird individuell mit Ihnen vereinbart und richtet sich nicht starr nach einer Lohntabelle\n- Pensum, das zu Ihnen passt: Ob 80, 90 oder 100 %, Sie entscheiden; auch eine längere Auszeit als unbezahlter Urlaub lässt sich vereinbaren\n- Eine Willkommenskultur, die man spürt: Hier begegnen sich alle Berufsgruppen herzlich und unkompliziert, und Neue sind vom ersten Tag an Teil des Teams\n- Freizeit wie im Ferienprospekt: Im Sommer wandern, biken oder baden, im Winter Ski fahren und schlitteln, und mit dem Zug sind Sie trotzdem schnell in Bern oder Zürich\n- Persönliche Begleitung durch Medimeo: Wir sind von der ersten Kontaktaufnahme über die Anerkennung Ihres Titels und die Bewilligungen bis zum Vertragsgespräch und Ihrem Start in der Schweiz an Ihrer Seite\nIhr Kontakt:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch",
-        "fr": "- 4. Décembre 2026\n- 3893\nVous ne voulez pas vous limiter radiologiquement à une seule modalité, mais trouver tout et maintenir votre domaine d'expertise très personnel? Et si votre chemin de travail mène au-delà des pics de montagne et des berges de lac au lieu de traverser les embouteillages ?\nUn centre hospitalier régional de l'Oberland bernois recherche un spécialiste qui veut s'impliquer et vivre dans l'une des plus belles régions de Suisse. Vous avez des questions ? Il suffit de m'écrire via WhatsApp: +41 31 310 98 74, ou par e-mail à a.amrein@medimeo.ch.\nDerrière ce poste se trouve un groupe hospitalier comptant plus de 1 600 employés, qui s'occupe de toute une région montagneuse, du sauvetage d'urgence au traitement en établissement hospitalier.\nEn radiologie, plus de 50 000 examens se réunissent chaque année, des enfants aux personnes âgées. Ils ont entre autres une IRM 3-Tesla et 1,5-Tesla ainsi que deux appareils CT, complétés par une sonographie, une mammographie, une fluoroscopie et des rayons X conventionnels. Le workflow est continuellement sans papier, dicté par la reconnaissance de la parole.\nLa maison est gérable, vous vous connaissez, et le chemin vers les collègues cliniques est court. Vous pouvez commencer immédiatement ou par accord.\nLeurs tâches :\n- De la sonographie à l'IRM 3-Tesla: Vous enquêtez et vous trouvez responsable dans toutes les modalités\n- Vous sélectionnez une zone particulièrement intéressante pour vous, comme le diagnostic de tumeurs ou les interventions guidées par l'image, et l'agrandir de manière ciblée\n- Ils sont en échange quotidien avec les équipes cliniques et les arbitres de la région\n- Vous apportez vos propres idées si l'institut élargit son offre ou améliore les processus\nVos compétences :\n- Radiologie d'Allemagne ou d'un autre pays de l'UE (nous vous soutenons dans la reconnaissance)\n- Ils se sentent également à l'aise dans le diagnostic sectionnel, la sonographie et la radiologie de projection\n- Vous avez un domaine d'intérêt professionnel que vous voulez approfondir\n- Une expérience antérieure dans les interventions ou l'imagerie oncologique est bienvenue\n- Même les jours intenses, garder une vue d'ensemble et s'attaquer là où vous en avez besoin\n- Ils aiment travailler main dans la main avec l'équipe MTR, les infirmières et la profession médicale\nLeurs avantages:\n- Votre propre objectif : En plus des diagnostics généraux, il ya de la place pour un champ spécial que vous choisissez vous-même\n- Conditions selon la mesure: Votre contrat est individuellement convenu avec vous et ne dépend pas rigidement d'une table de paye\n- Pensum qui vous convient : que 80, 90 ou 100%, vous décidez ; même un temps de congé plus long que les congés non payés peut être arrangé\n- Une culture de bienvenue que vous pouvez sentir: Tous les groupes professionnels se rencontrent ici chaleureusement et sans complications, et les nouveaux venus font partie de l'équipe dès le premier jour\n- Loisirs comme dans la brochure: en randonnée estivale, en vélo ou en natation, en ski d'hiver et en train, vous êtes toujours rapide à Berne ou Zurich\n- Accompagnement personnel de Medimeo: Nous sommes à vos côtés depuis le premier contact jusqu'à la reconnaissance de votre titre et des approbations jusqu'à la discussion du contrat et votre départ en Suisse\nVotre contact:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch"
-      },
-      "location": "Region Bern / Berner Oberland / Emmental",
-      "canton": "BE",
-      "url": "https://medimeo.ch/job/fachaerztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-3893/",
-      "source": "Medimeo AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:26.963Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-04T00:00:00+01:00",
-      "postedDate": "2026-12-04T00:00:00+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://medimeo.ch/job/fachaerztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-3893/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
-        ],
-        "en": [
-          "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
-        ],
-        "fr": [
-          "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
-        ]
-      },
-      "previousSlugs": [
-        "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
-      ],
-      "firstSeenAt": "2026-11-05T09:16:52.433Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:16:26.963Z",
+      "validThrough": "2027-03-04T21:36:21.265Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -279,7 +196,7 @@
       "url": "https://medimeo.ch/job/fachaerztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschaetzender-vorgesetzter-gesucht-3890/",
       "source": "Medimeo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:26.963Z",
+      "crawledAt": "2026-12-05T21:36:21.264Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -297,6 +214,9 @@
       "applyUrl": "https://medimeo.ch/job/fachaerztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschaetzender-vorgesetzter-gesucht-3890/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter"
@@ -308,9 +228,6 @@
           "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter"
         ]
       },
-      "previousSlugs": [
-        "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter"
-      ],
       "firstSeenAt": "2026-12-04T21:18:20.367Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -328,7 +245,90 @@
       "postalCode": "4600",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:16:26.963Z",
+      "validThrough": "2027-03-04T21:36:21.264Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "medimeo-3e0b01ca292c",
+      "slug": "radiologia-specialistica-80-100-spettro-completo-messa-a-fuoco-propria-medimeo-ag-region-bern-berner-oberland-emmental",
+      "slugByLocale": {
+        "it": "radiologia-specialistica-80-100-spettro-completo-messa-a-fuoco-propria-medimeo-ag-region-bern-berner-oberland-emmental",
+        "en": "specialist-radiology-80-100-full-spectrum-own-focus-medimeo-ag-region-bern-berner-oberland-emmental",
+        "de": "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern",
+        "fr": "radiologie-specialisee-80-a-100-spectre-complet-propre-focalisation-medimeo-ag-region-bern-berner-oberland-emmental"
+      },
+      "company": "Medimeo AG",
+      "companyKey": "medimeo",
+      "companyDomain": "medimeo.ch",
+      "title": "Fachärztin / Facharzt Radiologie (80–100%) – volles Spektrum, eigener Schwerpunkt",
+      "titleByLocale": {
+        "it": "Radiologia specialistica (80-100%) – spettro completo, messa a fuoco propria",
+        "en": "Specialist radiology (80–100%) – full spectrum, own focus",
+        "de": "Fachärztin / Facharzt Radiologie (80–100%) – volles Spektrum, eigener Schwerpunkt",
+        "fr": "Radiologie spécialisée (80 à 100%) – spectre complet, propre focalisation"
+      },
+      "description": "- 4. Dezember 2026\n- 3893\nSie möchten sich radiologisch nicht auf eine Modalität beschränken, sondern alles befunden und trotzdem Ihr ganz persönliches Fachgebiet pflegen? Und wie wäre es, wenn Ihr Arbeitsweg an Berggipfeln und Seeufern vorbeiführt statt durch den Stau?\nEin regionales Spitalzentrum im Berner Oberland sucht eine Fachärztin oder einen Facharzt, die oder der Lust hat, sich fachlich einzubringen und dabei in einer der schönsten Regionen der Schweiz zu leben. Haben Sie Fragen? Schreiben Sie mir einfach per WhatsApp: +41 31 310 98 74, oder per E-Mail an a.amrein@medimeo.ch.\nHinter dieser Stelle steht eine Spitalgruppe mit mehr als 1'600 Mitarbeitenden, die für eine ganze Bergregion die medizinische Versorgung übernimmt, von der Notfallrettung bis zur stationären Behandlung.\nIn der Radiologie kommen pro Jahr über 50'000 Untersuchungen zusammen, vom Kind bis zum hochbetagten Menschen. Ihnen stehen unter anderem ein 3-Tesla- und ein 1,5-Tesla-MRT sowie zwei CT-Geräte zur Verfügung, ergänzt durch Sonografie, Mammografie, Durchleuchtung und konventionelles Röntgen. Der Arbeitsablauf ist durchgehend papierlos, diktiert wird mit Spracherkennung.\nDas Haus ist überschaubar, man kennt sich, und der Weg zu den klinischen Kolleginnen und Kollegen ist kurz. Sie können per sofort oder nach Vereinbarung starten.\nIhre Aufgaben:\n- Von der Sonografie bis zum 3-Tesla-MRT: Sie untersuchen und befunden eigenverantwortlich in allen Modalitäten\n- Sie wählen ein Gebiet, das Sie besonders reizt, etwa Tumordiagnostik oder bildgesteuerte Eingriffe, und bauen es gezielt aus\n- Sie stehen im täglichen Austausch mit den klinischen Teams und den Zuweisenden aus der Region\n- Sie bringen eigene Ideen ein, wenn das Institut sein Angebot erweitert oder Abläufe verbessert\nIhre Kompetenzen:\n- Facharzttitel Radiologie aus Deutschland oder einem anderen EU-Land (wir unterstützen Sie bei der Anerkennung)\n- Sie fühlen sich in Schnittbilddiagnostik, Sonografie und Projektionsradiologie gleichermassen wohl\n- Sie haben ein fachliches Interessengebiet, das Sie vertiefen möchten\n- Vorkenntnisse in Interventionen oder onkologischer Bildgebung sind willkommen\n- Auch an intensiven Tagen behalten Sie den Überblick und packen dort an, wo es Sie braucht\n- Sie arbeiten gerne Hand in Hand mit dem MTR-Team, der Pflege und der Ärzteschaft\nIhre Vorteile:\n- Ihr eigener Fokus: Neben der breiten Diagnostik bleibt Raum für ein Spezialgebiet, das Sie selbst wählen\n- Konditionen nach Mass: Ihr Vertrag wird individuell mit Ihnen vereinbart und richtet sich nicht starr nach einer Lohntabelle\n- Pensum, das zu Ihnen passt: Ob 80, 90 oder 100 %, Sie entscheiden; auch eine längere Auszeit als unbezahlter Urlaub lässt sich vereinbaren\n- Eine Willkommenskultur, die man spürt: Hier begegnen sich alle Berufsgruppen herzlich und unkompliziert, und Neue sind vom ersten Tag an Teil des Teams\n- Freizeit wie im Ferienprospekt: Im Sommer wandern, biken oder baden, im Winter Ski fahren und schlitteln, und mit dem Zug sind Sie trotzdem schnell in Bern oder Zürich\n- Persönliche Begleitung durch Medimeo: Wir sind von der ersten Kontaktaufnahme über die Anerkennung Ihres Titels und die Bewilligungen bis zum Vertragsgespräch und Ihrem Start in der Schweiz an Ihrer Seite\nIhr Kontakt:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch",
+      "descriptionByLocale": {
+        "it": "- 4. dicembre 2026\n- 3893\nNon vuoi limitarti radiologicamente ad una modalità, ma trovare tutto e mantenere ancora la tua personale area di competenza? E che ne dici se il tuo percorso di lavoro porta oltre le vette di montagna e le rive del lago invece che attraverso il traffico marmellata?\nUn centro ospedaliero regionale nell'Oberland bernese cerca uno specialista che vuole farsi coinvolgere e vivere in una delle regioni più belle della Svizzera. Hai delle domande? Basta scrivermi via WhatsApp: +41 31 310 98 74, o via e-mail a.amrein@medimeo.ch.\nDietro questa posizione si trova un gruppo ospedaliero con oltre 1.600 dipendenti, che si occupa di un'intera regione montana, dal soccorso di emergenza al trattamento ospedaliero.\nIn radiologia, più di 50.000 esami si riuniscono ogni anno, dai bambini agli anziani. Tra le altre cose, hanno una 3-Tesla e una MRI 1.5-Tesla e due dispositivi CT, integrati da sonografia, mammografia, fluoroscopia e raggi X convenzionali. Il flusso di lavoro è continuamente privo di carta, dettato dal riconoscimento vocale.\nLa casa è gestibile, vi conoscete, e la strada per i colleghi clinici è breve. È possibile iniziare immediatamente o con accordo.\nI loro compiti:\n- Dalla sonografia alla 3-Tesla MRI: Si indaga e si trova responsabile in tutte le modalità\n- Selezioni un'area particolarmente interessante per te, come la diagnostica del tumore o gli interventi guidati dalle immagini, e lo espandi in modo mirato\n- Sono in scambio quotidiano con i team clinici e gli arbitri della regione\n- Contribuisci le tue idee se l'istituto amplia la sua offerta o migliora i processi\nLe tue competenze:\n- Radiologia dalla Germania o da un altro paese dell'UE (vi sosteniamo nel riconoscimento)\n- Si sentono ugualmente a proprio agio nella diagnostica sezionale, nella sonografia e nella radiologia di proiezione\n- Hai una zona professionale di interesse che si desidera approfondire\n- Esperienza precedente in interventi o immagini oncologiche è gradita\n- Anche nei giorni intensi, tenere una panoramica e affrontare dove ne hai bisogno\n- A loro piace lavorare di pari passo con il team MTR, l'allattamento e la professione medica\nI loro vantaggi:\n- La vostra attenzione: Oltre alla diagnostica ampia, c'è spazio per un campo speciale che si sceglie da soli\n- Condizioni in base alla misura: il contratto viene concordato individualmente con voi e non dipende rigidamente da una tabella di pagamento\n- Pensum che ti si addice: Se 80, 90 o 100%, decidi; anche un time-out più lungo di congedo non pagato può essere organizzato\n- Una cultura di benvenuto che si può sentire: Tutti i gruppi professionali si incontrano qui calorosamente e senza complicazioni, e i nuovi arrivati fanno parte della squadra dal primo giorno\n- Tempo libero come nella brochure: escursioni estive, mountain bike o nuoto, sci e sci invernali, e in treno siete ancora veloci a Berna o Zurigo\n- Accompagnamento personale di Medimeo: Siamo al vostro fianco dal primo contatto al riconoscimento del vostro titolo e delle approvazioni fino alla discussione del contratto e alla vostra partenza in Svizzera\nIl tuo contatto:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch",
+        "en": "- 4. December 2026\n- 3893\nYou do not want to limit yourself radiologically to one modality, but find everything and still maintain your very personal area of expertise? And how about if your work path leads past mountain peaks and lake banks instead of through the traffic jam?\nA regional hospital center in the Bernese Oberland is looking for a specialist who wants to get involved and live in one of the most beautiful regions in Switzerland. Do you have questions? Just write to me via WhatsApp: +41 31 310 98 74, or by e-mail to a.amrein@medimeo.ch.\nBehind this position is a hospital group with more than 1,600 employees, which takes care of an entire mountain region, from emergency rescue to inpatient treatment.\nIn radiology, more than 50,000 examinations come together every year, from children to the elderly. Among other things, they have a 3-Tesla and a 1.5-Tesla MRI as well as two CT devices, supplemented by sonography, mammography, fluoroscopy and conventional X-ray. The workflow is continuously paperless, dictated by speech recognition.\nThe house is manageable, you know each other, and the way to the clinical colleagues is short. You can start immediately or by agreement.\nTheir tasks:\n- From sonography to 3-Tesla MRI: You investigate and find yourself responsible in all modalities\n- You select an area that is particularly interesting to you, such as tumor diagnostics or image-guided interventions, and expand it in a targeted manner\n- They are in daily exchange with the clinical teams and the referees from the region\n- You contribute your own ideas if the institute expands its offer or improves processes\nYour Competences:\n- Radiology from Germany or another EU country (we support you in the recognition)\n- They feel equally comfortable in sectional diagnostics, sonography and projection radiology\n- You have a professional area of interest that you want to deepen\n- Previous experience in interventions or oncological imaging is welcome\n- Even on intense days, keep an overview and tackle where you need it\n- They like to work hand in hand with the MTR team, the nursing and the medical profession\nTheir advantages:\n- Your own focus: In addition to broad diagnostics, there is room for a special field that you choose yourself\n- Conditions according to measure: Your contract is individually agreed with you and does not depend rigidly on a pay table\n- Pensum that suits you: Whether 80, 90 or 100%, you decide; even a longer time-out than unpaid leave can be arranged\n- A welcome culture that you can feel: All professional groups meet here warmly and uncomplicatedly, and newcomers are part of the team from day one\n- Leisure time as in the brochure: in summer hiking, biking or swimming, in winter skiing and skiing, and by train you are still fast in Bern or Zurich\n- Personal accompaniment by Medimeo: We are at your side from the first contact to the recognition of your title and the approvals until the contract discussion and your start in Switzerland\nYour contact:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch",
+        "de": "- 4. Dezember 2026\n- 3893\nSie möchten sich radiologisch nicht auf eine Modalität beschränken, sondern alles befunden und trotzdem Ihr ganz persönliches Fachgebiet pflegen? Und wie wäre es, wenn Ihr Arbeitsweg an Berggipfeln und Seeufern vorbeiführt statt durch den Stau?\nEin regionales Spitalzentrum im Berner Oberland sucht eine Fachärztin oder einen Facharzt, die oder der Lust hat, sich fachlich einzubringen und dabei in einer der schönsten Regionen der Schweiz zu leben. Haben Sie Fragen? Schreiben Sie mir einfach per WhatsApp: +41 31 310 98 74, oder per E-Mail an a.amrein@medimeo.ch.\nHinter dieser Stelle steht eine Spitalgruppe mit mehr als 1'600 Mitarbeitenden, die für eine ganze Bergregion die medizinische Versorgung übernimmt, von der Notfallrettung bis zur stationären Behandlung.\nIn der Radiologie kommen pro Jahr über 50'000 Untersuchungen zusammen, vom Kind bis zum hochbetagten Menschen. Ihnen stehen unter anderem ein 3-Tesla- und ein 1,5-Tesla-MRT sowie zwei CT-Geräte zur Verfügung, ergänzt durch Sonografie, Mammografie, Durchleuchtung und konventionelles Röntgen. Der Arbeitsablauf ist durchgehend papierlos, diktiert wird mit Spracherkennung.\nDas Haus ist überschaubar, man kennt sich, und der Weg zu den klinischen Kolleginnen und Kollegen ist kurz. Sie können per sofort oder nach Vereinbarung starten.\nIhre Aufgaben:\n- Von der Sonografie bis zum 3-Tesla-MRT: Sie untersuchen und befunden eigenverantwortlich in allen Modalitäten\n- Sie wählen ein Gebiet, das Sie besonders reizt, etwa Tumordiagnostik oder bildgesteuerte Eingriffe, und bauen es gezielt aus\n- Sie stehen im täglichen Austausch mit den klinischen Teams und den Zuweisenden aus der Region\n- Sie bringen eigene Ideen ein, wenn das Institut sein Angebot erweitert oder Abläufe verbessert\nIhre Kompetenzen:\n- Facharzttitel Radiologie aus Deutschland oder einem anderen EU-Land (wir unterstützen Sie bei der Anerkennung)\n- Sie fühlen sich in Schnittbilddiagnostik, Sonografie und Projektionsradiologie gleichermassen wohl\n- Sie haben ein fachliches Interessengebiet, das Sie vertiefen möchten\n- Vorkenntnisse in Interventionen oder onkologischer Bildgebung sind willkommen\n- Auch an intensiven Tagen behalten Sie den Überblick und packen dort an, wo es Sie braucht\n- Sie arbeiten gerne Hand in Hand mit dem MTR-Team, der Pflege und der Ärzteschaft\nIhre Vorteile:\n- Ihr eigener Fokus: Neben der breiten Diagnostik bleibt Raum für ein Spezialgebiet, das Sie selbst wählen\n- Konditionen nach Mass: Ihr Vertrag wird individuell mit Ihnen vereinbart und richtet sich nicht starr nach einer Lohntabelle\n- Pensum, das zu Ihnen passt: Ob 80, 90 oder 100 %, Sie entscheiden; auch eine längere Auszeit als unbezahlter Urlaub lässt sich vereinbaren\n- Eine Willkommenskultur, die man spürt: Hier begegnen sich alle Berufsgruppen herzlich und unkompliziert, und Neue sind vom ersten Tag an Teil des Teams\n- Freizeit wie im Ferienprospekt: Im Sommer wandern, biken oder baden, im Winter Ski fahren und schlitteln, und mit dem Zug sind Sie trotzdem schnell in Bern oder Zürich\n- Persönliche Begleitung durch Medimeo: Wir sind von der ersten Kontaktaufnahme über die Anerkennung Ihres Titels und die Bewilligungen bis zum Vertragsgespräch und Ihrem Start in der Schweiz an Ihrer Seite\nIhr Kontakt:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch",
+        "fr": "- 4. Décembre 2026\n- 3893\nVous ne voulez pas vous limiter radiologiquement à une seule modalité, mais trouver tout et maintenir votre domaine d'expertise très personnel? Et si votre chemin de travail mène au-delà des pics de montagne et des berges de lac au lieu de traverser les embouteillages ?\nUn centre hospitalier régional de l'Oberland bernois recherche un spécialiste qui veut s'impliquer et vivre dans l'une des plus belles régions de Suisse. Vous avez des questions ? Il suffit de m'écrire via WhatsApp: +41 31 310 98 74, ou par e-mail à a.amrein@medimeo.ch.\nDerrière ce poste se trouve un groupe hospitalier comptant plus de 1 600 employés, qui s'occupe de toute une région montagneuse, du sauvetage d'urgence au traitement en établissement hospitalier.\nEn radiologie, plus de 50 000 examens se réunissent chaque année, des enfants aux personnes âgées. Ils ont entre autres une IRM 3-Tesla et 1,5-Tesla ainsi que deux appareils CT, complétés par une sonographie, une mammographie, une fluoroscopie et des rayons X conventionnels. Le workflow est continuellement sans papier, dicté par la reconnaissance de la parole.\nLa maison est gérable, vous vous connaissez, et le chemin vers les collègues cliniques est court. Vous pouvez commencer immédiatement ou par accord.\nLeurs tâches :\n- De la sonographie à l'IRM 3-Tesla: Vous enquêtez et vous trouvez responsable dans toutes les modalités\n- Vous sélectionnez une zone particulièrement intéressante pour vous, comme le diagnostic de tumeurs ou les interventions guidées par l'image, et l'agrandir de manière ciblée\n- Ils sont en échange quotidien avec les équipes cliniques et les arbitres de la région\n- Vous apportez vos propres idées si l'institut élargit son offre ou améliore les processus\nVos compétences :\n- Radiologie d'Allemagne ou d'un autre pays de l'UE (nous vous soutenons dans la reconnaissance)\n- Ils se sentent également à l'aise dans le diagnostic sectionnel, la sonographie et la radiologie de projection\n- Vous avez un domaine d'intérêt professionnel que vous voulez approfondir\n- Une expérience antérieure dans les interventions ou l'imagerie oncologique est bienvenue\n- Même les jours intenses, garder une vue d'ensemble et s'attaquer là où vous en avez besoin\n- Ils aiment travailler main dans la main avec l'équipe MTR, les infirmières et la profession médicale\nLeurs avantages:\n- Votre propre objectif : En plus des diagnostics généraux, il ya de la place pour un champ spécial que vous choisissez vous-même\n- Conditions selon la mesure: Votre contrat est individuellement convenu avec vous et ne dépend pas rigidement d'une table de paye\n- Pensum qui vous convient : que 80, 90 ou 100%, vous décidez ; même un temps de congé plus long que les congés non payés peut être arrangé\n- Une culture de bienvenue que vous pouvez sentir: Tous les groupes professionnels se rencontrent ici chaleureusement et sans complications, et les nouveaux venus font partie de l'équipe dès le premier jour\n- Loisirs comme dans la brochure: en randonnée estivale, en vélo ou en natation, en ski d'hiver et en train, vous êtes toujours rapide à Berne ou Zurich\n- Accompagnement personnel de Medimeo: Nous sommes à vos côtés depuis le premier contact jusqu'à la reconnaissance de votre titre et des approbations jusqu'à la discussion du contrat et votre départ en Suisse\nVotre contact:\n#3893\nAlexandra Amrein\n+41 (0)31 310 98 74\na.amrein@medimeo.ch"
+      },
+      "location": "Region Bern / Berner Oberland / Emmental",
+      "canton": "BE",
+      "url": "https://medimeo.ch/job/fachaerztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-3893/",
+      "source": "Medimeo AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:36:21.263Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-04T00:00:00+01:00",
+      "postedDate": "2026-12-04T00:00:00+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://medimeo.ch/job/fachaerztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-3893/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
+        ],
+        "en": [
+          "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
+        ],
+        "fr": [
+          "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
+        ]
+      },
+      "firstSeenAt": "2026-11-05T09:16:52.433Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3004",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-04T21:36:21.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -362,7 +362,7 @@
       "url": "https://medimeo.ch/job/oberaerztin-oberarzt-anaesthesie-50-100-breites-aufgabengebiet-direkt-am-zuerichsee-3661/",
       "source": "Medimeo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:26.961Z",
+      "crawledAt": "2026-12-05T21:36:21.262Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -380,6 +380,9 @@
       "applyUrl": "https://medimeo.ch/job/oberaerztin-oberarzt-anaesthesie-50-100-breites-aufgabengebiet-direkt-am-zuerichsee-3661/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
@@ -391,9 +394,6 @@
           "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
         ]
       },
-      "previousSlugs": [
-        "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
-      ],
       "firstSeenAt": "2026-12-04T21:18:20.365Z",
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -411,7 +411,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:16:26.961Z",
+      "validThrough": "2027-03-04T21:36:21.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -445,7 +445,7 @@
       "url": "https://medimeo.ch/job/fachaerztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in-deutschland-3894/",
       "source": "Medimeo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:26.960Z",
+      "crawledAt": "2026-12-05T21:36:21.260Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -463,6 +463,9 @@
       "applyUrl": "https://medimeo.ch/job/fachaerztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in-deutschland-3894/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in"
@@ -474,9 +477,6 @@
           "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in"
         ]
       },
-      "previousSlugs": [
-        "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in"
-      ],
       "firstSeenAt": "2026-12-04T21:18:20.364Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -494,7 +494,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:16:26.960Z",
+      "validThrough": "2027-03-04T21:36:21.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -528,7 +528,7 @@
       "url": "https://medimeo.ch/job/hausarzt-allgemeinmediziner-m-w-d-80-100-3896/",
       "source": "Medimeo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:26.958Z",
+      "crawledAt": "2026-12-05T21:36:21.257Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -546,6 +546,9 @@
       "applyUrl": "https://medimeo.ch/job/hausarzt-allgemeinmediziner-m-w-d-80-100-3896/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch"
@@ -557,9 +560,6 @@
           "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch"
         ]
       },
-      "previousSlugs": [
-        "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch"
-      ],
       "firstSeenAt": "2026-12-04T21:18:20.362Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -577,7 +577,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:16:26.958Z",
+      "validThrough": "2027-03-04T21:36:21.257Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -658,7 +658,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T09:19:24.364Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:36:21.272Z"
     },
     {
       "id": "medimeo-7f0f46e1fe8a",
@@ -747,7 +748,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:19:24.363Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:36:21.272Z"
     },
     {
       "id": "medimeo-e53a6c1a36bc",
@@ -835,7 +837,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T09:19:24.363Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:36:21.272Z"
     },
     {
       "id": "medimeo-833a3ef72570",
@@ -916,7 +919,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:19:24.362Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:36:21.272Z"
     },
     {
       "id": "medimeo-e7e348b03365",
@@ -1000,7 +1004,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:19:24.361Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:36:21.272Z"
     },
     {
       "id": "medimeo-d2d3f28dfae4",
@@ -1084,7 +1089,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:19:24.361Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:36:21.272Z"
     },
     {
       "id": "medimeo-b9f60179ec26",
@@ -1170,7 +1176,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:19:24.360Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:36:21.272Z"
     },
     {
       "id": "medimeo-e7dcfb30a245",
@@ -1256,7 +1263,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:19:24.359Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:36:21.272Z"
     }
   ]
 }

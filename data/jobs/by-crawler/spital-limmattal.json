@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-limmattal",
-  "assembledAt": "2026-12-05T09:14:16.238Z",
-  "runId": "47502365767",
+  "assembledAt": "2026-12-05T21:30:30.886Z",
+  "runId": "47570539682",
   "jobs": [
     {
       "id": "spital-limmattal-c0855818cba7",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/486538/0920/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:10.497Z",
+      "crawledAt": "2026-12-05T21:30:22.692Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -53,6 +53,9 @@
       "applyUrl": "https://apply.refline.ch/486538/0920/pub/1/index.html",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mpa-mpk-teamleitung-angiologie-spital-limmattal-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mpa-mpk-teamleitung-angiologie-spital-limmattal-ch"
@@ -64,9 +67,6 @@
           "mpa-mpk-teamleitung-angiologie-spital-limmattal-ch"
         ]
       },
-      "previousSlugs": [
-        "mpa-mpk-teamleitung-angiologie-spital-limmattal-ch"
-      ],
       "firstSeenAt": "2026-12-04T21:14:33.796Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T09:14:10.497Z",
+      "validThrough": "2027-03-04T21:30:22.692Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://apply.refline.ch/486538/0627/pub/6/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:09.999Z",
+      "crawledAt": "2026-12-05T21:30:22.266Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:14:09.999Z",
+      "validThrough": "2027-01-04T21:30:22.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://apply.refline.ch/486538/0919/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:09.500Z",
+      "crawledAt": "2026-12-05T21:30:21.838Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -254,7 +254,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:14:09.500Z",
+      "validThrough": "2027-03-01T21:30:21.838Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -288,7 +288,7 @@
       "url": "https://apply.refline.ch/486538/0918/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:09.002Z",
+      "crawledAt": "2026-12-05T21:30:21.410Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -331,7 +331,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T09:14:09.002Z",
+      "validThrough": "2027-02-25T21:30:21.410Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://apply.refline.ch/486538/0639/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:08.504Z",
+      "crawledAt": "2026-12-05T21:30:20.984Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -415,7 +415,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:14:08.504Z",
+      "validThrough": "2027-01-04T21:30:20.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +450,7 @@
       "url": "https://apply.refline.ch/486538/0917/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:08.005Z",
+      "crawledAt": "2026-12-05T21:30:20.558Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -499,7 +499,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:14:08.005Z",
+      "validThrough": "2027-02-23T21:30:20.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -534,7 +534,7 @@
       "url": "https://apply.refline.ch/486538/0915/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:07.507Z",
+      "crawledAt": "2026-12-05T21:30:20.131Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -583,7 +583,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:14:07.507Z",
+      "validThrough": "2027-02-21T21:30:20.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -618,7 +618,7 @@
       "url": "https://apply.refline.ch/486538/0909/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:07.005Z",
+      "crawledAt": "2026-12-05T21:30:19.706Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -667,7 +667,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:14:07.005Z",
+      "validThrough": "2027-02-17T21:30:19.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -702,7 +702,7 @@
       "url": "https://apply.refline.ch/486538/0906/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:06.508Z",
+      "crawledAt": "2026-12-05T21:30:19.281Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -754,7 +754,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:14:06.508Z",
+      "validThrough": "2027-02-17T21:30:19.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -789,7 +789,7 @@
       "url": "https://apply.refline.ch/486538/0916/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:06.010Z",
+      "crawledAt": "2026-12-05T21:30:18.852Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -841,7 +841,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:14:06.010Z",
+      "validThrough": "2027-02-21T21:30:18.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -876,7 +876,7 @@
       "url": "https://apply.refline.ch/486538/0880/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:05.511Z",
+      "crawledAt": "2026-12-05T21:30:18.424Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -930,7 +930,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:14:05.511Z",
+      "validThrough": "2027-01-04T21:30:18.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -965,7 +965,7 @@
       "url": "https://apply.refline.ch/486538/0579/pub/9/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:05.013Z",
+      "crawledAt": "2026-12-05T21:30:17.998Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1017,7 +1017,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:14:05.013Z",
+      "validThrough": "2027-01-04T21:30:17.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1051,7 +1051,7 @@
       "url": "https://apply.refline.ch/486538/0913/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:03.961Z",
+      "crawledAt": "2026-12-05T21:30:17.571Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1100,7 +1100,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:14:03.961Z",
+      "validThrough": "2027-02-18T21:30:17.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1135,7 +1135,7 @@
       "url": "https://apply.refline.ch/486538/0783/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:03.463Z",
+      "crawledAt": "2026-12-05T21:30:17.146Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1186,7 +1186,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:14:03.463Z",
+      "validThrough": "2027-01-04T21:30:17.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1221,7 +1221,7 @@
       "url": "https://apply.refline.ch/486538/0730/pub/8/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:02.963Z",
+      "crawledAt": "2026-12-05T21:30:16.720Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1284,7 +1284,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:14:02.963Z",
+      "validThrough": "2027-01-04T21:30:16.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1319,7 +1319,7 @@
       "url": "https://apply.refline.ch/486538/0912/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:02.465Z",
+      "crawledAt": "2026-12-05T21:30:16.283Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1368,7 +1368,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:14:02.465Z",
+      "validThrough": "2027-02-18T21:30:16.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1403,7 +1403,7 @@
       "url": "https://apply.refline.ch/486538/0616/pub/11/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:01.968Z",
+      "crawledAt": "2026-12-05T21:30:15.854Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1455,7 +1455,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "vocational-trainer-dipl-nurse-hf-fh-fur-medical-bed-station-spital-limmattal-schlieren",
           "berufsbildner-in-dipl-pflegefachperson-hf-fh-fur-medizinische-bettenstation-spital-limmattal-schlieren",
           "entraineur-professionnel-infirmiere-diplomee-hf-fh-spital-limmattal-schlieren",
           "berufsbildner-in-dipl-pflegefachperson-hf-fh-f-u00fcr-medizinische-bettenstation-spital",
@@ -1474,7 +1473,8 @@
           "dipl-pflegefachperson-hf-o-fh-pflegezentrum-spital-limmattal-schlieren",
           "dipl-pflegefachperson-hf-oder-fh-pflegezentrum-spital-limmattal-ch",
           "dipl-centro-di-assistenza-professionale-hf-o-fh-spital-limmattal-schlieren",
-          "dipl-pflegefachperson-hf-fh-fur-onkologie-hamatologie-80-spital-limmattal-ch"
+          "dipl-pflegefachperson-hf-fh-fur-onkologie-hamatologie-80-spital-limmattal-ch",
+          "vocational-trainer-dipl-nurse-hf-fh-fur-medical-bed-station-spital-limmattal-schlieren"
         ],
         "en": [
           "dipl-pflegefachperson-hf-oder-fh-pflegezentrum-spital-limmattal-ch"
@@ -1500,7 +1500,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:14:01.968Z",
+      "validThrough": "2027-01-04T21:30:15.854Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1535,7 +1535,7 @@
       "url": "https://apply.refline.ch/486538/0904/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:01.471Z",
+      "crawledAt": "2026-12-05T21:30:15.425Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1584,7 +1584,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:14:01.471Z",
+      "validThrough": "2027-02-15T21:30:15.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1619,7 +1619,7 @@
       "url": "https://apply.refline.ch/486538/0905/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:00.973Z",
+      "crawledAt": "2026-12-05T21:30:13.690Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1668,7 +1668,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:14:00.973Z",
+      "validThrough": "2027-02-15T21:30:13.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1703,7 +1703,7 @@
       "url": "https://apply.refline.ch/486538/0824/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:14:00.476Z",
+      "crawledAt": "2026-12-05T21:30:13.260Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1746,7 +1746,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:14:00.476Z",
+      "validThrough": "2027-01-04T21:30:13.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1781,7 +1781,7 @@
       "url": "https://apply.refline.ch/486538/0856/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:59.978Z",
+      "crawledAt": "2026-12-05T21:30:12.833Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1835,7 +1835,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:59.978Z",
+      "validThrough": "2027-01-04T21:30:12.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1869,7 +1869,7 @@
       "url": "https://apply.refline.ch/486538/0901/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:59.479Z",
+      "crawledAt": "2026-12-05T21:30:12.400Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1923,7 +1923,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:13:59.479Z",
+      "validThrough": "2027-02-03T21:30:12.400Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1958,7 +1958,7 @@
       "url": "https://apply.refline.ch/486538/0900/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:58.962Z",
+      "crawledAt": "2026-12-05T21:30:11.969Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2010,7 +2010,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:13:58.962Z",
+      "validThrough": "2027-02-02T21:30:11.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2045,7 +2045,7 @@
       "url": "https://apply.refline.ch/486538/0307/pub/6/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:58.460Z",
+      "crawledAt": "2026-12-05T21:30:11.541Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2094,7 +2094,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:58.460Z",
+      "validThrough": "2027-01-04T21:30:11.541Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2129,7 +2129,7 @@
       "url": "https://apply.refline.ch/486538/0897/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:57.961Z",
+      "crawledAt": "2026-12-05T21:30:11.111Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2183,7 +2183,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T09:13:57.961Z",
+      "validThrough": "2027-01-28T21:30:11.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2218,7 +2218,7 @@
       "url": "https://apply.refline.ch/486538/0762/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:57.461Z",
+      "crawledAt": "2026-12-05T21:30:10.681Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2267,7 +2267,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:57.461Z",
+      "validThrough": "2027-01-04T21:30:10.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2302,7 +2302,7 @@
       "url": "https://apply.refline.ch/486538/0895/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:56.959Z",
+      "crawledAt": "2026-12-05T21:30:10.244Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2351,7 +2351,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:13:56.959Z",
+      "validThrough": "2027-01-26T21:30:10.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2386,7 +2386,7 @@
       "url": "https://apply.refline.ch/486538/0894/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:56.458Z",
+      "crawledAt": "2026-12-05T21:30:09.815Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2438,7 +2438,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:13:56.458Z",
+      "validThrough": "2027-01-26T21:30:09.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2473,7 +2473,7 @@
       "url": "https://apply.refline.ch/486538/0888/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:55.957Z",
+      "crawledAt": "2026-12-05T21:30:09.385Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2527,7 +2527,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T09:13:55.957Z",
+      "validThrough": "2027-01-18T21:30:09.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2561,7 +2561,7 @@
       "url": "https://apply.refline.ch/486538/0749/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:55.455Z",
+      "crawledAt": "2026-12-05T21:30:08.952Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2609,7 +2609,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-591c6933",
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-784c41a3",
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-457af45e",
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-ad672ef1",
@@ -2628,7 +2627,8 @@
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-5d04f9e1",
           "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital",
           "operatrice-operatore-sociosanitario-afc-per-un-reparto-di-degenza-medica-o-chirurgica-spital-limmattal-schlieren",
-          "fachfrau-mann-gesundheit-cfc-per-eine-medizinische-o-chirurgische-bettenstation-spital-limmattal-schlieren"
+          "fachfrau-mann-gesundheit-cfc-per-eine-medizinische-o-chirurgische-bettenstation-spital-limmattal-schlieren",
+          "fachfrau-mann-gesundheit-efz-fur-eine-medizinische-oder-chirurgische-bettenstation-spital-591c6933"
         ],
         "en": [
           "healthcare-specialist-efz-for-a-medical-or-surgical-inpatient-ward-spital-limmattal-schlieren",
@@ -2660,7 +2660,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:55.455Z",
+      "validThrough": "2027-01-04T21:30:08.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2695,7 +2695,7 @@
       "url": "https://apply.refline.ch/486538/0711/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:54.080Z",
+      "crawledAt": "2026-12-05T21:30:08.523Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2744,7 +2744,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:54.080Z",
+      "validThrough": "2027-01-04T21:30:08.523Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2779,7 +2779,7 @@
       "url": "https://apply.refline.ch/486538/0887/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:53.580Z",
+      "crawledAt": "2026-12-05T21:30:08.087Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2846,7 +2846,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-08T09:13:53.580Z",
+      "validThrough": "2027-01-07T21:30:08.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2881,7 +2881,7 @@
       "url": "https://apply.refline.ch/486538/0883/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:53.077Z",
+      "crawledAt": "2026-12-05T21:30:07.659Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2930,7 +2930,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:13:53.077Z",
+      "validThrough": "2027-01-06T21:30:07.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2965,7 +2965,7 @@
       "url": "https://apply.refline.ch/486538/0882/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:52.574Z",
+      "crawledAt": "2026-12-05T21:30:07.213Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3014,7 +3014,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:13:52.574Z",
+      "validThrough": "2027-01-06T21:30:07.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3049,7 +3049,7 @@
       "url": "https://apply.refline.ch/486538/0886/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:52.075Z",
+      "crawledAt": "2026-12-05T21:30:06.784Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3098,7 +3098,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:13:52.075Z",
+      "validThrough": "2027-01-06T21:30:06.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3133,7 +3133,7 @@
       "url": "https://apply.refline.ch/486538/0885/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:51.567Z",
+      "crawledAt": "2026-12-05T21:30:06.354Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3182,7 +3182,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:13:51.567Z",
+      "validThrough": "2027-01-06T21:30:06.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3217,7 +3217,7 @@
       "url": "https://apply.refline.ch/486538/0884/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:51.060Z",
+      "crawledAt": "2026-12-05T21:30:05.925Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3266,7 +3266,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:13:51.060Z",
+      "validThrough": "2027-01-06T21:30:05.925Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3300,7 +3300,7 @@
       "url": "https://apply.refline.ch/486538/0868/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:50.559Z",
+      "crawledAt": "2026-12-05T21:30:05.476Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3349,7 +3349,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:50.559Z",
+      "validThrough": "2027-01-04T21:30:05.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3384,7 +3384,7 @@
       "url": "https://apply.refline.ch/486538/0860/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:50.057Z",
+      "crawledAt": "2026-12-05T21:30:04.970Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3436,7 +3436,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:50.057Z",
+      "validThrough": "2027-01-04T21:30:04.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3471,7 +3471,7 @@
       "url": "https://apply.refline.ch/486538/0859/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:49.554Z",
+      "crawledAt": "2026-12-05T21:30:03.938Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3538,7 +3538,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:49.554Z",
+      "validThrough": "2027-01-04T21:30:03.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3573,7 +3573,7 @@
       "url": "https://apply.refline.ch/486538/0854/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:49.050Z",
+      "crawledAt": "2026-12-05T21:30:03.510Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3654,7 +3654,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:49.050Z",
+      "validThrough": "2027-01-04T21:30:03.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3688,7 +3688,7 @@
       "url": "https://apply.refline.ch/486538/0851/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:48.550Z",
+      "crawledAt": "2026-12-05T21:30:03.082Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3737,7 +3737,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:48.550Z",
+      "validThrough": "2027-01-04T21:30:03.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3772,7 +3772,7 @@
       "url": "https://apply.refline.ch/486538/0853/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:48.049Z",
+      "crawledAt": "2026-12-05T21:30:02.656Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3824,7 +3824,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:48.049Z",
+      "validThrough": "2027-01-04T21:30:02.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3858,7 +3858,7 @@
       "url": "https://apply.refline.ch/486538/0708/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:47.543Z",
+      "crawledAt": "2026-12-05T21:30:02.230Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3914,7 +3914,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:47.543Z",
+      "validThrough": "2027-01-04T21:30:02.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3949,7 +3949,7 @@
       "url": "https://apply.refline.ch/486538/0803/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:47.042Z",
+      "crawledAt": "2026-12-05T21:30:01.798Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4001,7 +4001,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:47.042Z",
+      "validThrough": "2027-01-04T21:30:01.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4036,7 +4036,7 @@
       "url": "https://apply.refline.ch/486538/0694/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:46.519Z",
+      "crawledAt": "2026-12-05T21:30:01.371Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4092,7 +4092,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:46.519Z",
+      "validThrough": "2027-01-04T21:30:01.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4127,7 +4127,7 @@
       "url": "https://apply.refline.ch/486538/0835/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:46.020Z",
+      "crawledAt": "2026-12-05T21:30:00.940Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4201,7 +4201,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:46.020Z",
+      "validThrough": "2027-01-04T21:30:00.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4236,7 +4236,7 @@
       "url": "https://apply.refline.ch/486538/0836/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:45.491Z",
+      "crawledAt": "2026-12-05T21:30:00.511Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4289,7 +4289,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:45.491Z",
+      "validThrough": "2027-01-04T21:30:00.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4323,7 +4323,7 @@
       "url": "https://apply.refline.ch/486538/0819/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:43.650Z",
+      "crawledAt": "2026-12-05T21:30:00.084Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4376,7 +4376,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:43.650Z",
+      "validThrough": "2027-01-04T21:30:00.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4411,7 +4411,7 @@
       "url": "https://apply.refline.ch/486538/0410/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:43.148Z",
+      "crawledAt": "2026-12-05T21:29:59.656Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4467,7 +4467,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:43.148Z",
+      "validThrough": "2027-01-04T21:29:59.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4502,7 +4502,7 @@
       "url": "https://apply.refline.ch/486538/0831/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:42.649Z",
+      "crawledAt": "2026-12-05T21:29:59.228Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4554,7 +4554,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:42.649Z",
+      "validThrough": "2027-01-04T21:29:59.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4589,7 +4589,7 @@
       "url": "https://apply.refline.ch/486538/0738/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:42.150Z",
+      "crawledAt": "2026-12-05T21:29:58.800Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4655,7 +4655,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:42.150Z",
+      "validThrough": "2027-01-04T21:29:58.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4690,7 +4690,7 @@
       "url": "https://apply.refline.ch/486538/0710/pub/4/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:41.653Z",
+      "crawledAt": "2026-12-05T21:29:58.372Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4739,7 +4739,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:41.653Z",
+      "validThrough": "2027-01-04T21:29:58.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4774,7 +4774,7 @@
       "url": "https://apply.refline.ch/486538/0624/pub/5/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:41.153Z",
+      "crawledAt": "2026-12-05T21:29:57.940Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4832,7 +4832,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:41.153Z",
+      "validThrough": "2027-01-04T21:29:57.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4866,7 +4866,7 @@
       "url": "https://apply.refline.ch/486538/0748/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:40.654Z",
+      "crawledAt": "2026-12-05T21:29:57.505Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4944,7 +4944,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:40.654Z",
+      "validThrough": "2027-01-04T21:29:57.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4979,7 +4979,7 @@
       "url": "https://apply.refline.ch/486538/0552/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:40.151Z",
+      "crawledAt": "2026-12-05T21:29:57.075Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5044,7 +5044,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:40.151Z",
+      "validThrough": "2027-01-04T21:29:57.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5079,7 +5079,7 @@
       "url": "https://apply.refline.ch/486538/0665/pub/2/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:39.652Z",
+      "crawledAt": "2026-12-05T21:29:56.644Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5143,7 +5143,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:39.652Z",
+      "validThrough": "2027-01-04T21:29:56.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5178,7 +5178,7 @@
       "url": "https://apply.refline.ch/486538/0551/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:39.151Z",
+      "crawledAt": "2026-12-05T21:29:56.106Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5242,7 +5242,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:39.151Z",
+      "validThrough": "2027-01-04T21:29:56.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5277,7 +5277,7 @@
       "url": "https://apply.refline.ch/486538/0550/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:38.648Z",
+      "crawledAt": "2026-12-05T21:29:55.676Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5342,7 +5342,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:38.648Z",
+      "validThrough": "2027-01-04T21:29:55.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5377,7 +5377,7 @@
       "url": "https://apply.refline.ch/486538/0549/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:38.149Z",
+      "crawledAt": "2026-12-05T21:29:53.912Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5468,7 +5468,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:38.149Z",
+      "validThrough": "2027-01-04T21:29:53.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5503,7 +5503,7 @@
       "url": "https://apply.refline.ch/486538/0492/pub/3/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:37.648Z",
+      "crawledAt": "2026-12-05T21:29:53.481Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5566,7 +5566,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:37.648Z",
+      "validThrough": "2027-01-04T21:29:53.481Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5601,7 +5601,7 @@
       "url": "https://apply.refline.ch/486538/0484/pub/1/index.html",
       "source": "Spital Limmattal Dedicated Parser (Refline)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:13:37.133Z",
+      "crawledAt": "2026-12-05T21:29:53.008Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5664,7 +5664,7 @@
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:13:37.133Z",
+      "validThrough": "2027-01-04T21:29:53.008Z",
       "validThroughSource": "last-observed-window"
     }
   ]
