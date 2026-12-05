@@ -56,9 +56,14 @@ describe('articles API default base', () => {
     expect(articlesApiBase()).toBe('http://127.0.0.1:9/fixture');
   });
 
-  it('keeps the Worker injection and alias lookup aligned with the default', () => {
+  it('keeps the Worker injection and alias lookup aligned with the default', async () => {
+    // The Worker derives the API base from its single owner constant: the value
+    // must equal the shared default, and the registry read must use it.
+    const router = await import('../infra/cloudflare-worker/locale-router.js');
+    expect(router.ARTICLES_API_BASE_INJECTED_URL).toBe(DEFAULT_ARTICLES_API_BASE);
+    expect(router.ARTICLES_API_BASE_INJECTED_URL)
+      .toBe(`https://${router.CORPUS_PAGES_OWNER}.github.io/frontaliere-articles`);
     const worker = read('infra/cloudflare-worker/locale-router.js');
-    expect(worker).toContain(`ARTICLES_API_BASE_INJECTED_URL = '${DEFAULT_ARTICLES_API_BASE}'`);
     expect(worker).toContain('fetch(`${ARTICLES_API_BASE_INJECTED_URL}/slugs.json`');
   });
 });
