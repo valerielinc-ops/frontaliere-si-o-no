@@ -4,7 +4,7 @@
   "detailRejected": 1,
   "key": "careanesth-com",
   "label": "Careanesth AG",
-  "generatedAt": "2026-12-04T21:22:56.072Z",
+  "generatedAt": "2026-12-05T09:21:49.123Z",
   "total": 0,
   "discovered": 20,
   "parsed": 0,
@@ -20,6 +20,14 @@
       {
         "status": 200,
         "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/?mainDivision=acute&amp;profession%5B%5D=14926&amp;profession%5B%5D=7849&amp;profession%5B%5D=7851&amp;profession%5B%5D=7852&amp;profession%5B%5D=10252&amp;profession%5B%5D=7850&amp;profession%5B%5D=1092&amp;profession%5B%5D=1124&amp;profession%5B%5D=7853&amp;profession%5B%5D=10251&amp;profession%5B%5D=7855&amp;profession%5B%5D=14912&amp;division%5B%5D=1211&amp;division%5B%5D=1199&amp;division%5B%5D=1200&amp;division%5B%5D=1207&amp;division%"
+      },
+      {
+        "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-experte-in-notfallpflege-nds-hf-gesucht-in-zuerich-und-in-der-ostschweiz-952383/"
+      },
+      {
+        "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-pflegefachperson-akp-dnii-hf-fh-m-w-fuer-tageweise-einsaetze-20-40-am-oberen-zuerichsee-gesucht-960192/"
       },
       {
         "status": 200,
@@ -92,14 +100,6 @@
       {
         "status": 200,
         "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/fachfrau-fachmann-gesundheit-efz-gesucht-in-zuerich-und-in-der-ostschweiz-952346/"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/fachfrau-fachmann-gesundheit-efz-gesucht-in-basel-solothurn-und-bern-952352/"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-experte-in-notfallpflege-nds-hf-fuer-die-deutschschweiz-80-100-954853/"
       }
     ],
     "listingTerminalStatus": 200,
@@ -122,5 +122,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }
