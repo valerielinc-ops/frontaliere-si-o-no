@@ -948,6 +948,18 @@ it('binds an unproved external Apply link to its own vacancy card', () => {
     text: 'Application Manager · Andere GmbH Apply · Footer Muster AG',
     links: [{ ...apply, vacancyContext: 'Application Manager — Andere GmbH' }],
   }, context)).toEqual([]);
+  expect(applicationEntryControls({
+    links: [{
+      id: 'cta',
+      text: 'Jetzt bewerben!',
+      href: 'https://www.musterwerk.example/bewerbung-handwerk/?job-id=9001',
+      vacancyContext: 'Baumaschinenführer/in - musterwerk.example · Jetzt bewerben!',
+    }],
+  }, {
+    postingUrl: 'https://www.musterwerk.example/stellen/baumaschinenfuehrer-123/',
+    job: { title: 'Baumaschinenführer/in', company: 'Musterwerk GmbH' },
+    allowSingleExternalApplicationEntry: true,
+  })).toHaveLength(1);
 });
 
 it('does not launch a generic preflight when the public route cannot be resolved safely', async () => {
