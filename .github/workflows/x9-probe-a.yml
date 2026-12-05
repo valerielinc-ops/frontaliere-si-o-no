@@ -1,0 +1,10 @@
+name: x9 probe a trivial
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo probe
