@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-05T17:38:35.134Z",
+  "generatedAt": "2026-12-05T18:39:38.107Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -31408,6 +31408,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T07:30:19.334Z"
     },
+    "guidle:A4Td25g::1f7783053990b3f1ab54564b5d81a5d9c40826405f1971355b37447d4935f913": {
+      "id": "guidle:A4Td25g",
+      "sourceDescriptionHash": "1f7783053990b3f1ab54564b5d81a5d9c40826405f1971355b37447d4935f913",
+      "description": "Il corso affronta la progettazione di una storia, le riprese e il montaggio con Adobe Premiere, includendo composizione visiva, movimenti di camera, illuminazione e registrazione del suono. Per le riprese serve una videocamera o un dispositivo come smartphone o tablet; sceneggiatura e riprese non richiedono esperienza precedente, mentre il modulo di montaggio presuppone buone competenze informatiche e una licenza attiva del software.",
+      "descriptionByLocale": {
+        "it": "Il corso affronta la progettazione di una storia, le riprese e il montaggio con Adobe Premiere, includendo composizione visiva, movimenti di camera, illuminazione e registrazione del suono. Per le riprese serve una videocamera o un dispositivo come smartphone o tablet; sceneggiatura e riprese non richiedono esperienza precedente, mentre il modulo di montaggio presuppone buone competenze informatiche e una licenza attiva del software.",
+        "en": "The course covers story development, filming, and editing in Adobe Premiere, with attention to visual composition, camera movement, lighting, and sound recording. A filming device such as a smartphone, tablet, or camera is needed; no prior experience is required for the scriptwriting or filming modules, while the editing module calls for solid computer skills and an active software license.",
+        "de": "Der Kurs behandelt die Entwicklung einer Filmidee, die Aufnahme und den Schnitt mit Adobe Premiere; dazu gehören Bildgestaltung, Kameraführung, Licht und Tonaufnahme. Für die Dreheinheiten wird ein Gerät wie Smartphone, Tablet oder Kamera benötigt; für Drehbuch und Filmen sind keine Vorkenntnisse erforderlich, während das Schnittmodul gute PC-Kenntnisse und eine aktive Softwarelizenz voraussetzt.",
+        "fr": "Le cours aborde la construction d’une histoire, la prise de vue et le montage avec Adobe Premiere, ainsi que le cadrage, les mouvements de caméra, la lumière et la prise de son. Un appareil de tournage, tel qu’un smartphone, une tablette ou une caméra, est nécessaire ; aucune expérience préalable n’est demandée pour les volets scénario et tournage, tandis que le volet montage suppose une bonne maîtrise de l’ordinateur et une licence logicielle active."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:23:19.595Z"
+    },
     "guidle:A4TEQsr::61689f7b0db1e5392d78188d5d4e408d6945b812c3c2fc1f787624023618b8a9": {
       "id": "guidle:A4TEQsr",
       "sourceDescriptionHash": "61689f7b0db1e5392d78188d5d4e408d6945b812c3c2fc1f787624023618b8a9",
@@ -33297,6 +33311,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T11:33:51.818Z"
+    },
+    "guidle:A6TqgWP::06e158c81dd9cf5623f5882fd2f6978638d82139deaada541f67d4eca6d2fdef": {
+      "id": "guidle:A6TqgWP",
+      "sourceDescriptionHash": "06e158c81dd9cf5623f5882fd2f6978638d82139deaada541f67d4eca6d2fdef",
+      "description": "Il ciclo ricorrente presso il BIZ Berufsinformationszentrum si occupa di candidature e ricerca di lavoro. Specialisti del BIZ e del RAV possono chiarire dubbi sui documenti per candidarsi e su possibili situazioni di licenziamento o disoccupazione.",
+      "descriptionByLocale": {
+        "it": "Il ciclo ricorrente presso il BIZ Berufsinformationszentrum si occupa di candidature e ricerca di lavoro. Specialisti del BIZ e del RAV possono chiarire dubbi sui documenti per candidarsi e su possibili situazioni di licenziamento o disoccupazione.",
+        "en": "This recurring program at the BIZ Berufsinformationszentrum focuses on job applications and searching for work. Specialists from BIZ and RAV can address questions about application materials and the prospect of dismissal or unemployment.",
+        "de": "Die wiederkehrende Veranstaltung im BIZ Berufsinformationszentrum befasst sich mit Bewerbungen und der Arbeitssuche. Fachpersonen von BIZ und RAV können Fragen zu Bewerbungsunterlagen sowie zu drohender Kündigung oder Arbeitslosigkeit behandeln.",
+        "fr": "Ce rendez-vous récurrent au BIZ Berufsinformationszentrum est consacré aux candidatures et à la recherche d’emploi. Des spécialistes du BIZ et du RAV peuvent répondre aux interrogations sur les pièces de candidature, le risque de licenciement et le chômage."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:18:42.690Z"
     },
     "guidle:A6tx8LE::10929f36e745522d9570f1b6a20637573084d1aeb81040740dbe79db9ed1e8c6": {
       "id": "guidle:A6tx8LE",
@@ -41712,6 +41740,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T14:27:07.742Z"
     },
+    "guidle:AcPWabs::727cc24577c3d5ea1ddf79e1093184879c3afac9d0df8d1b93678b3cdf383be6": {
+      "id": "guidle:AcPWabs",
+      "sourceDescriptionHash": "727cc24577c3d5ea1ddf79e1093184879c3afac9d0df8d1b93678b3cdf383be6",
+      "description": "Un racconto tratto da una raccolta letteraria è presentato con la partecipazione di un’attrice e di una pianista. L’evento si svolge al Musée Alexis-Forel, a Morges.",
+      "descriptionByLocale": {
+        "it": "Un racconto tratto da una raccolta letteraria è presentato con la partecipazione di un’attrice e di una pianista. L’evento si svolge al Musée Alexis-Forel, a Morges.",
+        "en": "A story from a literary collection is presented with an actress and a pianist. The event takes place at Musée Alexis-Forel in Morges.",
+        "de": "Eine Erzählung aus einer literarischen Sammlung wird mit einer Schauspielerin und einer Pianistin präsentiert. Die Veranstaltung findet im Musée Alexis-Forel in Morges statt.",
+        "fr": "Un récit issu d’un recueil littéraire est présenté avec une actrice et une pianiste. L’événement a lieu au Musée Alexis-Forel, à Morges."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:24:42.595Z"
+    },
     "guidle:AcQj6WJ::979a3fa65fa771f472800cd36699a9937c2f7b60e6d660ef7fc789db25a8e5b8": {
       "id": "guidle:AcQj6WJ",
       "sourceDescriptionHash": "979a3fa65fa771f472800cd36699a9937c2f7b60e6d660ef7fc789db25a8e5b8",
@@ -49776,6 +49818,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-28T13:32:02.420Z"
     },
+    "guidle:AgNybDu::c47b303dc2efa2483b5474e0f28a2f97e6531e7d74d3668e7efe7e4f0ec3639a": {
+      "id": "guidle:AgNybDu",
+      "sourceDescriptionHash": "c47b303dc2efa2483b5474e0f28a2f97e6531e7d74d3668e7efe7e4f0ec3639a",
+      "description": "L’appuntamento affronta i legami familiari, che non dipendono da una scelta personale. Considera inoltre l’aspettativa di lealtà associata a questi rapporti.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento affronta i legami familiari, che non dipendono da una scelta personale. Considera inoltre l’aspettativa di lealtà associata a questi rapporti.",
+        "en": "The event explores family ties, which are not based on personal choice. It also considers the expectation of loyalty associated with these relationships.",
+        "de": "Die Veranstaltung beleuchtet familiäre Beziehungen, die man sich nicht selbst aussucht. Sie thematisiert auch die besondere Loyalität, die mit solchen Bindungen verbunden ist.",
+        "fr": "Le rendez-vous porte sur les liens familiaux, qui ne résultent pas d’un choix personnel. Il évoque aussi l’attente de loyauté associée à ces relations."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:24:58.735Z"
+    },
     "guidle:AGPb18Z::5715cb4a87c4fb9f20b2beb30e68ebfc33bcb560da2690b04a90604af2f91a1e": {
       "id": "guidle:AGPb18Z",
       "sourceDescriptionHash": "5715cb4a87c4fb9f20b2beb30e68ebfc33bcb560da2690b04a90604af2f91a1e",
@@ -55558,6 +55614,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T21:14:25.212Z"
     },
+    "guidle:AK5peVm::91cd0a63557c57d5b6fed5412e09eff58375d6e4abc3dbdead0c17e709b974e8": {
+      "id": "guidle:AK5peVm",
+      "sourceDescriptionHash": "91cd0a63557c57d5b6fed5412e09eff58375d6e4abc3dbdead0c17e709b974e8",
+      "description": "L’appuntamento a Luzern riguarda una prova di certificazione ICDL per un modulo di base. La verifica valuta competenze pratiche in ambiente Windows e Office, e al momento dell’iscrizione occorre indicare il modulo scelto.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento a Luzern riguarda una prova di certificazione ICDL per un modulo di base. La verifica valuta competenze pratiche in ambiente Windows e Office, e al momento dell’iscrizione occorre indicare il modulo scelto.",
+        "en": "The event in Luzern is an ICDL certification exam for a basic module. It assesses practical computer skills using Windows and Office, and the chosen module must be specified during registration.",
+        "de": "In Luzern findet eine ICDL-Zertifikatsprüfung zu einem Basismodul statt. Geprüft werden praktische Computerkenntnisse unter Windows und Office; bei der Anmeldung ist das gewünschte Modul anzugeben.",
+        "fr": "À Luzern, le rendez-vous porte sur un examen de certification ICDL lié à un module de base. Il évalue des compétences informatiques pratiques sur Windows et Office, et le module concerné doit être précisé lors de l’inscription."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:24:10.678Z"
+    },
     "guidle:Ak5SJAH::32a2d91696d356b1664969c825e89f6026004e93f656b9bcc7338d0a107b792b": {
       "id": "guidle:Ak5SJAH",
       "sourceDescriptionHash": "32a2d91696d356b1664969c825e89f6026004e93f656b9bcc7338d0a107b792b",
@@ -59197,6 +59267,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-23T19:06:07.792Z"
+    },
+    "guidle:AMg3ZyT::9e78d7277239b87a809baa892f8ec8680d6a290e4588ae5f23a523f5e702c840": {
+      "id": "guidle:AMg3ZyT",
+      "sourceDescriptionHash": "9e78d7277239b87a809baa892f8ec8680d6a290e4588ae5f23a523f5e702c840",
+      "description": "L’evento è dedicato ad alcune fughe di Bach. Si svolge al Conservatoire de musique neuchâtelois, a La Chaux-de-Fonds.",
+      "descriptionByLocale": {
+        "it": "L’evento è dedicato ad alcune fughe di Bach. Si svolge al Conservatoire de musique neuchâtelois, a La Chaux-de-Fonds.",
+        "en": "The event is devoted to several fugues by Bach. It takes place at the Conservatoire de musique neuchâtelois in La Chaux-de-Fonds.",
+        "de": "Die Veranstaltung widmet sich mehreren Fugen von Bach. Sie findet im Conservatoire de musique neuchâtelois in La Chaux-de-Fonds statt.",
+        "fr": "L’événement est consacré à plusieurs fugues de Bach. Il se déroule au Conservatoire de musique neuchâtelois, à La Chaux-de-Fonds."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:32:29.484Z"
     },
     "guidle:AMGFSfw::a817cc2f0c589b0cf89fc349705c2ab404f570c2a6d1816a80d0e93b22edfb78": {
       "id": "guidle:AMGFSfw",
@@ -218280,6 +218364,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T07:34:48.428Z"
     },
+    "tio-agenda:65300::eadbe538a1ba8c0965ffee8183c0d85b45fbbcded006adae281351818b054cc6": {
+      "id": "tio-agenda:65300",
+      "sourceDescriptionHash": "eadbe538a1ba8c0965ffee8183c0d85b45fbbcded006adae281351818b054cc6",
+      "description": "Lo spettacolo teatrale accosta la fiaba di Rosaspina a testimonianze legate al disagio psichico, integrando parola, musica e movimento. La rappresentazione si tiene al Teatro Centro Sociale di Mendrisio.",
+      "descriptionByLocale": {
+        "it": "Lo spettacolo teatrale accosta la fiaba di Rosaspina a testimonianze legate al disagio psichico, integrando parola, musica e movimento. La rappresentazione si tiene al Teatro Centro Sociale di Mendrisio.",
+        "en": "The theatre piece connects the Rosaspina fairy tale with perspectives shaped by experiences of mental distress, combining text, music and movement. It is presented at Teatro Centro Sociale in Mendrisio.",
+        "de": "Das Theaterstück verbindet das Märchen von Rosaspina mit Erfahrungen psychischer Belastung und arbeitet mit Sprache, Musik und Bewegung. Es wird im Teatro Centro Sociale in Mendrisio gezeigt.",
+        "fr": "Cette pièce de théâtre met en relation le conte de Rosaspina avec des expériences de souffrance psychique, en associant texte, musique et mouvement. Elle est présentée au Teatro Centro Sociale de Mendrisio."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:19:11.793Z"
+    },
     "tio-agenda:65301::0d515ffde0a45cecbb27ba9829330dd14d22064ae6310e66bef15ec8adbf020e": {
       "id": "tio-agenda:65301",
       "sourceDescriptionHash": "0d515ffde0a45cecbb27ba9829330dd14d22064ae6310e66bef15ec8adbf020e",
@@ -218546,6 +218644,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T07:37:13.207Z"
     },
+    "tio-agenda:65325::7df3d1c235863b1fb564fb1a21e2fabc87705b4082bc5df4b0531709efd134db": {
+      "id": "tio-agenda:65325",
+      "sourceDescriptionHash": "7df3d1c235863b1fb564fb1a21e2fabc87705b4082bc5df4b0531709efd134db",
+      "description": "A Muralto, la Sala Congressi ospita uno spettacolo teatrale ispirato a una fiaba di Andersen, in cui una ragazza attraversa paesaggi innevati per ritrovare il fratello. La vicenda mette in risalto il coraggio, i legami familiari e le emozioni, ed è adatta anche a un pubblico di famiglie.",
+      "descriptionByLocale": {
+        "it": "A Muralto, la Sala Congressi ospita uno spettacolo teatrale ispirato a una fiaba di Andersen, in cui una ragazza attraversa paesaggi innevati per ritrovare il fratello. La vicenda mette in risalto il coraggio, i legami familiari e le emozioni, ed è adatta anche a un pubblico di famiglie.",
+        "en": "The Sala Congressi in Muralto hosts a theatre production inspired by an Andersen fairy tale, following a girl who travels through a snowy landscape to find her brother. The story highlights courage, family bonds and emotions, and is also suitable for families.",
+        "de": "In der Sala Congressi in Muralto wird ein Theaterstück nach einem Märchen von Andersen gezeigt, in dem ein Mädchen durch eine verschneite Landschaft reist, um ihren Bruder zu finden. Die Handlung thematisiert Mut, familiäre Verbundenheit und Gefühle und eignet sich auch für Familien.",
+        "fr": "La Sala Congressi de Muralto accueille une pièce de théâtre inspirée d’un conte d’Andersen, où une jeune fille traverse des paysages enneigés pour retrouver son frère. Le récit met en avant le courage, les liens familiaux et les émotions, et s’adresse également aux familles."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:20:13.906Z"
+    },
     "tio-agenda:65326::e2810624df08b7745343a4ddd64ebc248d07a5288a0f5539a0d41c7f41c28462": {
       "id": "tio-agenda:65326",
       "sourceDescriptionHash": "e2810624df08b7745343a4ddd64ebc248d07a5288a0f5539a0d41c7f41c28462",
@@ -218587,6 +218699,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-05T16:20:15.878Z"
+    },
+    "tio-agenda:65329::32ea90f9e8ed1d51265b62b925fe16d1edd3ca52266098ec9f633390da3aafb9": {
+      "id": "tio-agenda:65329",
+      "sourceDescriptionHash": "32ea90f9e8ed1d51265b62b925fe16d1edd3ca52266098ec9f633390da3aafb9",
+      "description": "La lettura con kamishibai presenta un racconto sui legami d’amicizia, sul percorso di crescita e sull’inclusione. L’appuntamento si svolge in Piazza Indipendenza a Chiasso; la narrazione è affiancata dalla lingua dei segni e da una merenda offerta dal Comune.",
+      "descriptionByLocale": {
+        "it": "La lettura con kamishibai presenta un racconto sui legami d’amicizia, sul percorso di crescita e sull’inclusione. L’appuntamento si svolge in Piazza Indipendenza a Chiasso; la narrazione è affiancata dalla lingua dei segni e da una merenda offerta dal Comune.",
+        "en": "The kamishibai reading presents a story about friendship, personal growth and inclusion. At Piazza Indipendenza in Chiasso, the presentation is also available in sign language and concludes with a snack provided by the municipality.",
+        "de": "Die Kamishibai-Lesung erzählt von Freundschaft, persönlicher Entwicklung und Inklusion. Auf der Piazza Indipendenza in Chiasso wird sie auch in Gebärdensprache angeboten und endet mit einem von der Gemeinde bereitgestellten Imbiss.",
+        "fr": "La lecture en kamishibai présente une histoire autour de l’amitié, du développement personnel et de l’inclusion. Sur la Piazza Indipendenza à Chiasso, elle est également proposée en langue des signes et se termine par un goûter offert par la commune."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:17:36.158Z"
     },
     "tio-agenda:65331::7cadb48216c1338d72f65f736a1184f162baaf660d237e3180cab3aae8ee062d": {
       "id": "tio-agenda:65331",
@@ -218671,6 +218797,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-05T16:17:53.978Z"
+    },
+    "tio-agenda:65338::93c7cae88bc2a53dd1fbb33ab275428b2abf696270ea59724aca7d2028571404": {
+      "id": "tio-agenda:65338",
+      "sourceDescriptionHash": "93c7cae88bc2a53dd1fbb33ab275428b2abf696270ea59724aca7d2028571404",
+      "description": "HAARA presenta un nuovo album al Teatro Cambusa di Locarno in un appuntamento dedicato alla musica. La proposta fonde sonorità world e fusion psichedelica con una componente visiva e scenica.",
+      "descriptionByLocale": {
+        "it": "HAARA presenta un nuovo album al Teatro Cambusa di Locarno in un appuntamento dedicato alla musica. La proposta fonde sonorità world e fusion psichedelica con una componente visiva e scenica.",
+        "en": "HAARA presents a new album at Teatro Cambusa in Locarno in an event dedicated to music. The sound blends world music and psychedelic fusion with visual and stage elements.",
+        "de": "HAARA stellt im Teatro Cambusa in Locarno ein neues Album vor und gestaltet damit einen Musikabend. Der Klang verbindet Einflüsse aus Weltmusik und psychedelischer Fusion mit visuellen und szenischen Elementen.",
+        "fr": "HAARA présente un nouvel album au Teatro Cambusa de Locarno lors d’un rendez-vous musical. La proposition associe des références aux musiques du monde et à la fusion psychédélique à une dimension visuelle et scénique."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T18:21:04.101Z"
     },
     "tio-agenda:65340::20c20a8e4efa4297299dc449157e81ff7b0c90fd454fc1371b1df446272b0a58": {
       "id": "tio-agenda:65340",
@@ -219493,8 +219633,8 @@
       "id": "guidle:A1DkJB4",
       "sourceDescriptionHash": "344c3be88716e16616f84676c02defb2c06df298a265e09c0f1297558322f73f",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:44:52.912Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:35:15.322Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219714,15 +219854,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:A4Td25g::1f7783053990b3f1ab54564b5d81a5d9c40826405f1971355b37447d4935f913": {
-      "id": "guidle:A4Td25g",
-      "sourceDescriptionHash": "1f7783053990b3f1ab54564b5d81a5d9c40826405f1971355b37447d4935f913",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:31:31.242Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:A4Vb6f5::3f5ef1caf700de679e69fa33d51307c9e3d59f4f9f4d6076ef2151a4b610ed02": {
       "id": "guidle:A4Vb6f5",
       "sourceDescriptionHash": "3f5ef1caf700de679e69fa33d51307c9e3d59f4f9f4d6076ef2151a4b610ed02",
@@ -219790,8 +219921,8 @@
       "id": "guidle:A5qagfy",
       "sourceDescriptionHash": "4c0ed3e119685ed6f8bdc27990ff97e8ac59247bb1cd2bdc32840b17727dcac8",
       "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:39:47.269Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:25:36.490Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219819,15 +219950,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-12T23:33:35.581Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A6TqgWP::06e158c81dd9cf5623f5882fd2f6978638d82139deaada541f67d4eca6d2fdef": {
-      "id": "guidle:A6TqgWP",
-      "sourceDescriptionHash": "06e158c81dd9cf5623f5882fd2f6978638d82139deaada541f67d4eca6d2fdef",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:26:58.633Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220114,8 +220236,8 @@
       "id": "guidle:ABWmNgt",
       "sourceDescriptionHash": "4c426189240844fac5d95f941ef958f84077505aed6bd25dd4b3e6b6b8972a75",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:26:03.480Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:25:23.757Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220215,15 +220337,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T11:34:03.519Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AcPWabs::727cc24577c3d5ea1ddf79e1093184879c3afac9d0df8d1b93678b3cdf383be6": {
-      "id": "guidle:AcPWabs",
-      "sourceDescriptionHash": "727cc24577c3d5ea1ddf79e1093184879c3afac9d0df8d1b93678b3cdf383be6",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:30:33.401Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220528,8 +220641,8 @@
       "id": "guidle:AFNnZji",
       "sourceDescriptionHash": "ecae4e9bbfc66be0b85a554b73e481e35e522b64d1c718857a2065f25ca4a6e0",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:37:50.298Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:24:14.817Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220629,15 +220742,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-16T08:26:44.500Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AgNybDu::c47b303dc2efa2483b5474e0f28a2f97e6531e7d74d3668e7efe7e4f0ec3639a": {
-      "id": "guidle:AgNybDu",
-      "sourceDescriptionHash": "c47b303dc2efa2483b5474e0f28a2f97e6531e7d74d3668e7efe7e4f0ec3639a",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:31:42.047Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220752,9 +220856,9 @@
     "guidle:AhpAJNy::4bf8263f426c6e6bbc429dcae1779429d6eaf53ef92a71f1a2938699197a3d66": {
       "id": "guidle:AhpAJNy",
       "sourceDescriptionHash": "4bf8263f426c6e6bbc429dcae1779429d6eaf53ef92a71f1a2938699197a3d66",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:29:41.408Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:27:59.127Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220915,8 +221019,8 @@
       "id": "guidle:AJkCsfS",
       "sourceDescriptionHash": "f88a40ebfe3ef574982a48baebb673edcf27cfbbf26d6f93e230dc24e9209b92",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:34:51.478Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:26:53.469Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220953,15 +221057,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T22:23:45.801Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AK5peVm::91cd0a63557c57d5b6fed5412e09eff58375d6e4abc3dbdead0c17e709b974e8": {
-      "id": "guidle:AK5peVm",
-      "sourceDescriptionHash": "91cd0a63557c57d5b6fed5412e09eff58375d6e4abc3dbdead0c17e709b974e8",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:34:18.228Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221241,15 +221336,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-28T18:25:02.297Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AMg3ZyT::9e78d7277239b87a809baa892f8ec8680d6a290e4588ae5f23a523f5e702c840": {
-      "id": "guidle:AMg3ZyT",
-      "sourceDescriptionHash": "9e78d7277239b87a809baa892f8ec8680d6a290e4588ae5f23a523f5e702c840",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:47:22.314Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221932,8 +222018,8 @@
       "id": "guidle:AsfN35L",
       "sourceDescriptionHash": "3310321c34907eb8bf17dc4e41f8e11f26aa58583b99e6c2f6e0a6dd31148461",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:43:36.640Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:34:19.331Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222003,9 +222089,9 @@
     "guidle:ASTxxmc::690cc529269159682cfc2eef361e295f48df26370319354d75a2867ffd3bd443": {
       "id": "guidle:ASTxxmc",
       "sourceDescriptionHash": "690cc529269159682cfc2eef361e295f48df26370319354d75a2867ffd3bd443",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:31:45.268Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:19:37.704Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222723,9 +222809,9 @@
     "guidle:AXyfSqG::657e4ee2d3add820545a0942aa90e2a3ae8c69b2920c5bea08a35a00b6f3bb28": {
       "id": "guidle:AXyfSqG",
       "sourceDescriptionHash": "657e4ee2d3add820545a0942aa90e2a3ae8c69b2920c5bea08a35a00b6f3bb28",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:42:48.095Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:33:26.664Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225198,9 +225284,9 @@
     "myswitzerland:92843ec8d1d5485fb4894593e895f81c::a4f70ec8b33b0dc767fdfcc5fd1b40a681009b79d426a1d0c67fe63d0a3c5df9": {
       "id": "myswitzerland:92843ec8d1d5485fb4894593e895f81c",
       "sourceDescriptionHash": "a4f70ec8b33b0dc767fdfcc5fd1b40a681009b79d426a1d0c67fe63d0a3c5df9",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:30:52.540Z",
+      "code": "source-ngram-8",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:29:47.484Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225208,8 +225294,8 @@
       "id": "myswitzerland:9294bf45b8644deb88df4d8b602909c2",
       "sourceDescriptionHash": "799234566ee9efd4c64e36320ab17e61e7ebf46ec6305e44f45f24aba1c93aa9",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:25:16.560Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:20:45.606Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227772,9 +227858,9 @@
     "tio-agenda:64219::68af9d24b76ac08555926e5b21f0181a32a777d0249b8740166b9fc200f256a8": {
       "id": "tio-agenda:64219",
       "sourceDescriptionHash": "68af9d24b76ac08555926e5b21f0181a32a777d0249b8740166b9fc200f256a8",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:33:20.521Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:26:28.363Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228147,66 +228233,30 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "tio-agenda:65300::eadbe538a1ba8c0965ffee8183c0d85b45fbbcded006adae281351818b054cc6": {
-      "id": "tio-agenda:65300",
-      "sourceDescriptionHash": "eadbe538a1ba8c0965ffee8183c0d85b45fbbcded006adae281351818b054cc6",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:27:56.196Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "tio-agenda:65305::6d2deda546407b6f1253b799278f283dd5bd94b2d131f1cdcb36017f828ad1af": {
       "id": "tio-agenda:65305",
       "sourceDescriptionHash": "6d2deda546407b6f1253b799278f283dd5bd94b2d131f1cdcb36017f828ad1af",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:23:18.081Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65325::7df3d1c235863b1fb564fb1a21e2fabc87705b4082bc5df4b0531709efd134db": {
-      "id": "tio-agenda:65325",
-      "sourceDescriptionHash": "7df3d1c235863b1fb564fb1a21e2fabc87705b4082bc5df4b0531709efd134db",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:21:15.411Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65329::32ea90f9e8ed1d51265b62b925fe16d1edd3ca52266098ec9f633390da3aafb9": {
-      "id": "tio-agenda:65329",
-      "sourceDescriptionHash": "32ea90f9e8ed1d51265b62b925fe16d1edd3ca52266098ec9f633390da3aafb9",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:21:12.110Z",
+      "code": "source-ngram-8",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:21:00.819Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "tio-agenda:65330::06127d6f4020c34d817a5e978dd68505a9afb5eaa6db705f096f40d3b1ad80a6": {
       "id": "tio-agenda:65330",
       "sourceDescriptionHash": "06127d6f4020c34d817a5e978dd68505a9afb5eaa6db705f096f40d3b1ad80a6",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:28:25.726Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:19:09.565Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "tio-agenda:65335::f4d9b31e86245b431cc9efae6ca3719851b59abbaab7bc7eb77484ae4af0dc0a": {
       "id": "tio-agenda:65335",
       "sourceDescriptionHash": "f4d9b31e86245b431cc9efae6ca3719851b59abbaab7bc7eb77484ae4af0dc0a",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:22:13.161Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65338::93c7cae88bc2a53dd1fbb33ab275428b2abf696270ea59724aca7d2028571404": {
-      "id": "tio-agenda:65338",
-      "sourceDescriptionHash": "93c7cae88bc2a53dd1fbb33ab275428b2abf696270ea59724aca7d2028571404",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:26:05.313Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:21:42.582Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228214,8 +228264,8 @@
       "id": "tio-agenda:65339",
       "sourceDescriptionHash": "4536e503f03dd75ebfb7c641e91cf179de74c6a4e9fa9d5137b5bb74559b7c9d",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:26:42.708Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:27:26.892Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228223,8 +228273,8 @@
       "id": "tio-agenda:65341",
       "sourceDescriptionHash": "f690844d94213f273aa4e3b14d124b5310b081f6ff970b965615c05334129c41",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:22:33.053Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:21:58.461Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228232,8 +228282,8 @@
       "id": "tio-agenda:65342",
       "sourceDescriptionHash": "3c70f8ec211ce8acea2374e36999c0865049a61c2cc85721b76e2bd2e44a7928",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-05T16:29:46.001Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-05T18:19:53.693Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
