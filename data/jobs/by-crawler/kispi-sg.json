@@ -1734,12 +1734,12 @@
     },
     {
       "id": "kispi-sg-f6ffe4747846",
-      "slug": "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
+      "slug": "dipl-cura-professionale-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
       "slugByLocale": {
-        "it": "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
-        "en": "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
-        "de": "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen",
-        "fr": "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
+        "it": "dipl-cura-professionale-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
+        "en": "dipl-care-professional-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
+        "de": "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
+        "fr": "dipl-soins-professionnels-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
       "companyKey": "kispi-sg",
@@ -1788,7 +1788,17 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen",
+          "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
+        ],
+        "de": [
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
         ]
       },
       "firstSeenAt": "2026-12-04T09:40:56.286Z",

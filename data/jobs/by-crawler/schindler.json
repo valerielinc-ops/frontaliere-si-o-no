@@ -9548,24 +9548,6 @@
         "cookie-consent-manager-schindler-sion-qcokaf"
       ],
       "firstSeenAt": "2026-08-24T21:32:06.358Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-sion": "VS",
-          "polymechanical-cfc-elevator-mounter-learning-per-2027-schindler-sion": "VS",
-          "apprentissage-de-polymecanicien-ne-cfc-monteur-euse-d-ascenseurs-pour-2027-schindler-sion": "VS",
-          "polymechanical-cfc-elevator-mounter-learning-for-2027-schindler-sion": "VS",
-          "polymechanic-cfc-elevator-mounter-for-2027-schindler-sion": "VS",
-          "polymechanisches-cfc-elevator-mounter-learning-fur-2027-schindler-sion": "VS",
-          "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-sion": "VS",
-          "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion": "VS"
-        },
-        "en": {
-          "cookie-consent-manager-schindler-sion": "VS"
-        },
-        "fr": {
-          "gestionnaire-de-consentements-pour-les-cookies-schindler-sion": "VS"
-        }
-      },
       "salaryMin": 72000,
       "salaryMax": 111000,
       "salarySource": "estimated",
@@ -9583,7 +9565,25 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T09:17:30.952Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-sion": "VS",
+          "polymechanical-cfc-elevator-mounter-learning-per-2027-schindler-sion": "VS",
+          "apprentissage-de-polymecanicien-ne-cfc-monteur-euse-d-ascenseurs-pour-2027-schindler-sion": "VS",
+          "polymechanical-cfc-elevator-mounter-learning-for-2027-schindler-sion": "VS",
+          "polymechanic-cfc-elevator-mounter-for-2027-schindler-sion": "VS",
+          "polymechanisches-cfc-elevator-mounter-learning-fur-2027-schindler-sion": "VS",
+          "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-sion": "VS",
+          "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion": "VS"
+        },
+        "en": {
+          "cookie-consent-manager-schindler-sion": "VS"
+        },
+        "fr": {
+          "gestionnaire-de-consentements-pour-les-cookies-schindler-sion": "VS"
+        }
+      }
     },
     {
       "id": "schindler-5ce0113bb788",
@@ -10404,23 +10404,6 @@
         "cookie-consent-manager-schindler-bussigny-qcnbsr"
       ],
       "firstSeenAt": "2026-08-24T21:32:05.582Z",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler": "VD",
-          "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-bussigny": "VD",
-          "swc-trade-employee-learning-for-2027-schindler-bussigny": "VD",
-          "swc-trade-employee-learning-fur-2027-schindler-bussigny": "VD",
-          "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny": "VD",
-          "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny": "VD"
-        },
-        "en": {
-          "cookie-consent-manager-schindler-bussigny": "VD"
-        },
-        "fr": {
-          "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny": "VD",
-          "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler-bussigny": "VD"
-        }
-      },
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -10438,7 +10421,24 @@
       "streetAddress": "Bussigny",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T09:17:25.078Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler": "VD",
+          "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-bussigny": "VD",
+          "swc-trade-employee-learning-for-2027-schindler-bussigny": "VD",
+          "swc-trade-employee-learning-fur-2027-schindler-bussigny": "VD",
+          "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny": "VD",
+          "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny": "VD"
+        },
+        "en": {
+          "cookie-consent-manager-schindler-bussigny": "VD"
+        },
+        "fr": {
+          "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny": "VD",
+          "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler-bussigny": "VD"
+        }
+      }
     },
     {
       "id": "schindler-c6f765471b8d",

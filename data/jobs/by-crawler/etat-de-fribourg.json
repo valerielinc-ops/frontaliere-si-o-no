@@ -10364,10 +10364,10 @@
       "id": "etat-de-fribourg-87c16c714987",
       "slug": "ricevitore-etat-de-fribourg-bulle",
       "slugByLocale": {
+        "fr": "receptionniste-etat-de-fribourg-bulle",
         "it": "ricevitore-etat-de-fribourg-bulle",
         "en": "receptionist-etat-de-fribourg-bulle",
-        "de": "rezeptionist-etat-de-fribourg-bulle",
-        "fr": "receptionniste-etat-de-fribourg-bulle"
+        "de": "rezeptionist-etat-de-fribourg-bulle"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10413,24 +10413,6 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "previousSlugs": [
-        "receptionniste-etat-de-fribourg-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "receptionniste-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "receptionniste-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "receptionniste-etat-de-fribourg-ch"
-        ],
-        "fr": [
-          "receptionniste-etat-de-fribourg-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T09:44:19.650Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -10448,7 +10430,25 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:32:47.486Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:19.650Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "receptionniste-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "receptionniste-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "receptionniste-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "receptionniste-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "receptionniste-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-580fd9d156ff",
