@@ -49,4 +49,17 @@ describe('hub "latest jobs" order follows the date the card shows', () => {
     expect(picked.every(({ job }) => !blocked.has(job.id))).toBe(true);
     expect(picked.map(({ job }) => job.id)).toEqual(sorted.slice(5, 17).map((j) => j.id));
   });
+
+  it('grid and ItemList share one selection: an unlinkable job among the first 12 is skipped in both', () => {
+    const thirteen = Array.from({ length: 13 }, (_, i) => reported(`k${String(i).padStart(2, '0')}`, `2026-11-${String(30 - i).padStart(2, '0')}`));
+    const newest = [...thirteen].sort(compareHubLatestJobs)[0].id;
+    const hrefFor = (j: { id: string }) => (j.id === newest ? null : `/x/${j.id}/`);
+    const grid = pickHubLatestJobs(thirteen, 12, hrefFor);
+    // the plugin hands this very array to the ItemList (linkableCollectionJobs = linkableCantonJobs)
+    const itemList = grid.map(({ job, href }) => ({ id: job.id, href }));
+    expect(grid).toHaveLength(12);
+    expect(itemList.map((x) => x.id)).toEqual(grid.map((x) => x.job.id));
+    expect(itemList.some((x) => x.id === newest)).toBe(false);
+    expect(itemList.map((x) => x.id)).toEqual([...thirteen].sort(compareHubLatestJobs).slice(1).map((j) => j.id));
+  });
 });

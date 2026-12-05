@@ -13089,22 +13089,17 @@ ${staticAnalyticsHtml}
      // The list and its counters use the same canton membership as the SPA,
      // including half-canton groups and the complete national inventory.
      const cantonJobsAll = selectJobBoardInventory(validJobs, entry.key);
-     const cantonJobs = [...cantonJobsAll]
-       .sort(compareHubLatestJobs)
-       .slice(0, TI_HUB_LATEST_JOBS_LIMIT);
      const realDataJobPool = cantonJobsAll;
-     const collectionListJobs = cantonJobs;
      const collectionListTotal = cantonCount;
-     // Cards: filter by linkability BEFORE the cut to 12, so the grid keeps
-     // its full size (the cut used to precede the filter: 7-10 cards).
+     // Cards AND ItemList JSON-LD come from this one selection: shown-date
+     // order, linkable only, filtered BEFORE the cut to 12 (the cut used to
+     // precede the filter: 7-10 cards, and the ItemList could differ).
      const linkableCantonJobs = pickHubLatestJobs(
        cantonJobsAll,
        TI_HUB_LATEST_JOBS_LIMIT,
        (job) => activeCanonicalJobHref(job, entry.locale),
      );
-     const linkableCollectionJobs = collectionListJobs
-       .map((job) => ({ job, href: activeCanonicalJobHref(job, entry.locale) }))
-       .filter((item): item is { job: any; href: string } => item.href !== null);
+     const linkableCollectionJobs = linkableCantonJobs;
 
      // Aggregate stats for the tile grid.
      const totalJobs = cantonCount;
