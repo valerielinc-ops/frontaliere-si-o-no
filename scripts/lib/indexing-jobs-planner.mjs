@@ -556,16 +556,24 @@ function metaElements(html) {
       if (html.startsWith('<!-->', i)) { i += 5; }
       else if (html.startsWith('<!--->', i)) { i += 6; }
       else {
-        const a = html.indexOf('-->', i + 4);
-        const b = html.indexOf('--!>', i + 4);
-        const ends = [a === -1 ? -1 : a + 3, b === -1 ? -1 : b + 4].filter((n) => n !== -1);
-        if (!ends.length) break; // unclosed comment runs to the end of the document
-        i = Math.min(...ends);
+        const close = /--!?>/g; // one scan, stops at the first `-->` or `--!>`
+        close.lastIndex = i + 4;
+        const m = close.exec(html);
+        if (!m) break; // unclosed comment runs to the end of the document
+        i = m.index + m[0].length;
       }
-    } else if (/^<[a-zA-Z]/.test(html.slice(i, i + 2))) {
+    } else if (html[i + 1] === '!' || html[i + 1] === '?' || (html[i + 1] === '/' && !/[a-zA-Z]/.test(html[i + 2] ?? ''))) {
+      // Bogus comment (`<!DOCTYPE`, `<![CDATA[`, `<?`, `</` + non-letter): runs to the first `>`, or to the end of the document. `</>` is just ignored.
+      if (html.startsWith('</>', i)) { i += 3; }
+      else {
+        const e = html.indexOf('>', i + 2);
+        if (e === -1) break;
+        i = e + 1;
+      }
+    } else if (/^<\/?[a-zA-Z]/.test(html.slice(i, i + 3))) {
       const end = tagEnd(html, i);
       if (end === -1) break;
-      const raw = RAW_TEXT_TAGS.exec(html.slice(i, i + 12));
+      const raw = html[i + 1] === '/' ? null : RAW_TEXT_TAGS.exec(html.slice(i, i + 12));
       if (raw) {
         const closer = new RegExp(`</${raw[1]}(?=[\\s/>])`, 'ig');
         closer.lastIndex = end + 1;
