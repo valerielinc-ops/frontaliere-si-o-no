@@ -56,6 +56,21 @@ describe('assistedPriorityState', () => {
     expect(lines.join('\n')).not.toContain('ghp_testtoken');
   });
 
+  it('reads GH_TOKEN or GITHUB_TOKEN, never the GITHUB_PAT Remote Config secret', async () => {
+    const touched: string[] = [];
+    const guarded = (values: Record<string, string>) => new Proxy(values, {
+      get(target, name) { touched.push(String(name)); return target[name as string]; },
+    });
+    const viaGithubToken = fetchOf([]);
+    await assistedPriorityState({ env: guarded({ GITHUB_TOKEN: 'ghs_builtin' }), fetchImpl: viaGithubToken as never, now: () => NOW });
+    expect((viaGithubToken.mock.calls[0] as unknown as [string, { headers: Record<string, string> }])[1].headers.Authorization).toBe('Bearer ghs_builtin');
+    // A PAT alone is not a token for this module: no signal, no seat.
+    const patOnly = fetchOf([]);
+    expect(await assistedPriorityState({ env: guarded({ GITHUB_PAT: 'ghp_secret' }), fetchImpl: patOnly as never, now: () => NOW })).toBe('unknown');
+    expect(patOnly).not.toHaveBeenCalled();
+    expect(touched).not.toContain('GITHUB_PAT');
+  });
+
   it.each([
     ['no token', { env: {}, fetchImpl: fetchOf([]) }],
     ['a GitHub error', { env, fetchImpl: fetchOf(403) }],

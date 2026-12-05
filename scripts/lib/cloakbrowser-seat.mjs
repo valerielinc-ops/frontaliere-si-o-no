@@ -7,7 +7,7 @@
  * different GitHub runners and the crawler runners carry no Firestore
  * credentials (their lease goes through a Cloud Function that knows only the
  * data-pipeline documents), so the signal is the assisted workflow's own run
- * state, read with the token the crawler already has:
+ * state, read with the GH_TOKEN (or GITHUB_TOKEN) the crawler job already has:
  *
  *   - 'idle'     no assisted run is live: the crawler may take the seat;
  *   - 'active'   an assisted run is queued or running: the crawler stays on
@@ -60,7 +60,11 @@ export async function assistedPriorityState({
   now = Date.now,
   log = () => {},
 } = {}) {
-  const token = String(env.GH_TOKEN || env.GITHUB_PAT || env.GITHUB_TOKEN || '').trim();
+  // GH_TOKEN is the crawler jobs' write token (they export it to the job env);
+  // GITHUB_PAT is deliberately NOT read: it is a Remote Config secret that the
+  // jobs importing this module through stealth-browser (e-mail senders) must
+  // not receive.
+  const token = String(env.GH_TOKEN || env.GITHUB_TOKEN || '').trim();
   if (!token || typeof fetchImpl !== 'function') {
     log('[cloakbrowser-seat] no GitHub token to read the assisted runs: the crawler keeps off the seat');
     return 'unknown';
