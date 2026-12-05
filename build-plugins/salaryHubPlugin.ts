@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import type { Plugin } from 'vite';
 import { WriteCollector } from './batchWrite';
 import { declareSharedPath } from './sharedWriteRegistry';
-import { BASE_URL } from './constants';
+import { BASE_URL, BUILD_DATE_STAMP } from './constants';
 import {
   generateAllScenarios,
   scenarioToInputs,
@@ -26,6 +26,14 @@ import { EVERGREEN_ARTICLES, generateArticleHtml } from './salaryHubArticles';
 import { calculateSimulation } from '../services/calculationService';
 import { buildScenarioIndexHtml, SCENARIO_INDEX_PATH } from './salaryHubIndex';
 import { resolveSalaryHubFlushed } from './shared/buildSignals';
+import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import {
+  createLowYieldSitemapRule,
+  lowYieldSitemapAlternates,
+  lowYieldSitemapEvidenceFrom,
+  lowYieldSitemapLocales,
+  lowYieldSitemapNowMs,
+} from './shared/lowYieldSitemapPolicy';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 type Locale = (typeof LOCALES)[number];
@@ -72,6 +80,22 @@ declareSharedPath({
     'salaryHubPlugin emits the browseable scenario index for every locale. staticPagesPlugin can derive the same locale paths from sitemap alternates, but those fallback pages miss the salary landing shell.',
 });
 
+/**
+ * Known alternate URLs of a salary-hub page, for the low-yield sitemap rule
+ * (an impression on one of them keeps the current URL listed).
+ *
+ * Scenario and evergreen-article pages have NO historical redirect map: a scan
+ * of the repo's redirect and alias sources (legacyRedirectsPlugin, the worker
+ * legacy stubs, legacy-aliases, article-redirects) finds none that targets
+ * them, and `data/seo-404-compat` only lists dead URLs without a target. The
+ * one alternate URL the build itself emits for every page is the flat
+ * `<path>.html` file (flatHtmlRedirectPlugin turns it into a bridge to the
+ * trailing-slash page), so that is the probe.
+ */
+export function salaryHubLegacyPaths(currentPath: string): string[] {
+  return currentPath.length > 1 && currentPath.endsWith('/') ? [`${currentPath.slice(0, -1)}.html`] : [];
+}
+
 export function salaryHubPlugin(rootDir: string): Plugin {
   return {
     name: 'salary-hub-seo',
@@ -101,19 +125,32 @@ export function salaryHubPlugin(rootDir: string): Plugin {
       const sitemapEntries: string[] = [];
       let pageCount = 0;
 
+      // Low-yield family (7 % of its URLs ever get an impression): a URL
+      // stays in sitemap-salary-hub.xml only with a 90-day GSC impression or
+      // when it was first listed < 30 days ago. SITEMAP MEMBERSHIP ONLY: every
+      // page below is still written, linked and published exactly as before.
+      const lowYieldFilter = getTrafficEvidenceFilter(rootDir);
+      const lowYieldRule = createLowYieldSitemapRule(
+        'salary-hub',
+        lowYieldSitemapEvidenceFrom(lowYieldFilter, lowYieldSitemapNowMs(BUILD_DATE_STAMP)),
+      );
+      // One <url> per kept language; hreflang annotations only among the kept
+      // ones so the sitemap group stays reciprocal.
+      const pushSitemapGroup = (
+        pathFor: (locale: Locale) => string,
+        tags: string,
+      ): void => {
+        const kept = lowYieldSitemapLocales(LOCALES, (locale) => [pathFor(locale), ...salaryHubLegacyPaths(pathFor(locale))], lowYieldRule);
+        const alternates = lowYieldSitemapAlternates(kept, (locale) => `${BASE_URL}${pathFor(locale)}`, { xDefaultLocale: 'it' });
+        for (const locale of kept) {
+          sitemapEntries.push(
+            `  <url>\n    <loc>${BASE_URL}${pathFor(locale)}</loc>\n${tags}${alternates ? `\n${alternates}` : ''}\n  </url>`,
+          );
+        }
+      };
+
       for (const scenario of scenarios) {
         const result = results.get(scenario)!;
-
-        // Build hreflang alternates for sitemap
-        const hreflangAlts = LOCALES.map((loc) => {
-          const href = `${BASE_URL}${buildFullPath(scenario, loc)}`;
-          return `    <xhtml:link rel="alternate" hreflang="${loc}" href="${href}"/>`;
-        });
-        const xDefaultHref = `${BASE_URL}${buildFullPath(scenario, 'it')}`;
-        hreflangAlts.push(
-          `    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefaultHref}"/>`,
-        );
-        const hreflangBlock = hreflangAlts.join('\n');
 
         for (const locale of LOCALES) {
           const html = generatePageHtml(scenario, result, locale, scenarios, distDir);
@@ -128,14 +165,14 @@ export function salaryHubPlugin(rootDir: string): Plugin {
           const flatPath = path.join(distDir, `${flatSlug}.html`);
           collector.add(flatPath, html);
 
-          // Sitemap entry
-          const fullUrl = `${BASE_URL}${urlPath}`;
-          sitemapEntries.push(
-            `  <url>\n    <loc>${fullUrl}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n${hreflangBlock}\n  </url>`,
-          );
-
           pageCount++;
         }
+
+        // Sitemap group (kept languages only; see pushSitemapGroup)
+        pushSitemapGroup(
+          (loc) => buildFullPath(scenario, loc),
+          '    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>',
+        );
       }
 
       // ── Generate evergreen blog articles ──────────────────
@@ -149,15 +186,6 @@ export function salaryHubPlugin(rootDir: string): Plugin {
       };
 
       for (const article of EVERGREEN_ARTICLES) {
-        const articleHreflangAlts = LOCALES.map((loc) => {
-          const href = `${BASE_URL}${ARTICLE_PREFIX[loc]}/${article.slugs[loc]}/`;
-          return `    <xhtml:link rel="alternate" hreflang="${loc}" href="${href}"/>`;
-        });
-        articleHreflangAlts.push(
-          `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${ARTICLE_PREFIX.it}/${article.slugs.it}/"/>`,
-        );
-        const articleHreflang = articleHreflangAlts.join('\n');
-
         for (const locale of LOCALES) {
           const html = generateArticleHtml(article, locale, scenarioData, distDir);
           const urlPath = `${ARTICLE_PREFIX[locale]}/${article.slugs[locale]}/`;
@@ -165,26 +193,17 @@ export function salaryHubPlugin(rootDir: string): Plugin {
           collector.add(path.join(distDir, urlPath, 'index.html'), html);
           collector.add(path.join(distDir, `${urlPath.replace(/\/$/, '')}.html`), html);
 
-          const fullUrl = `${BASE_URL}${urlPath}`;
-          sitemapEntries.push(
-            `  <url>\n    <loc>${fullUrl}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n${articleHreflang}\n  </url>`,
-          );
-
           articleCount++;
         }
+
+        pushSitemapGroup(
+          (loc) => `${ARTICLE_PREFIX[loc]}/${article.slugs[loc]}/`,
+          '    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>',
+        );
       }
       console.log(`\x1b[35m[salary-hub]\x1b[0m Generated ${articleCount} evergreen article pages`);
 
       // ── Emit browseable scenario index (eliminates 1 732 orphans)
-      const indexHreflangAlts = LOCALES.map((loc) => {
-        const href = `${BASE_URL}${SCENARIO_INDEX_PATH[loc]}`;
-        return `    <xhtml:link rel="alternate" hreflang="${loc}" href="${href}"/>`;
-      });
-      indexHreflangAlts.push(
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${SCENARIO_INDEX_PATH.it}"/>`,
-      );
-      const indexHreflangBlock = indexHreflangAlts.join('\n');
-
       const relatedArticlesByLocale: Record<Locale, Array<{ title: string; href: string }>> = {
         it: [],
         en: [],
@@ -213,12 +232,12 @@ export function salaryHubPlugin(rootDir: string): Plugin {
         const flatSlug = indexPath.replace(/\/$/, '');
         collector.add(path.join(distDir, `${flatSlug}.html`), indexHtml);
 
-        const fullUrl = `${BASE_URL}${indexPath}`;
-        sitemapEntries.push(
-          `  <url>\n    <loc>${fullUrl}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n${indexHreflangBlock}\n  </url>`,
-        );
         indexCount++;
       }
+      pushSitemapGroup(
+        (loc) => SCENARIO_INDEX_PATH[loc],
+        '    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>',
+      );
       console.log(
         `\x1b[35m[salary-hub]\x1b[0m Generated ${indexCount} scenario index pages (one per locale)`,
       );
@@ -235,35 +254,52 @@ export function salaryHubPlugin(rootDir: string): Plugin {
       // ── Write sitemap-salary-hub.xml ────────────────────
       // No per-URL <lastmod> in this sitemap, so the bytes are a pure
       // function of the (deterministic) sitemapEntries.
-      const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapEntries.join('\n')}\n</urlset>\n`;
+      // A sitemap with no <url> is neither emitted nor listed in the index:
+      // the stale file and any index entry left by an incremental dist are
+      // removed.
+      console.log(`\x1b[35m[salary-hub]\x1b[0m ${lowYieldRule.summary()}`);
       fs.mkdirSync(distDir, { recursive: true });
       const sitemapPath = path.join(distDir, 'sitemap-salary-hub.xml');
-      fs.writeFileSync(sitemapPath, sitemapContent, 'utf-8');
-      console.log(
-        `\x1b[35m[salary-hub]\x1b[0m Generated sitemap-salary-hub.xml with ${sitemapEntries.length} URLs`,
-      );
-
-      // ── Patch sitemap.xml index with today's date ────────────────
-      // The sitemap.xml index file is re-emitted by other plugins each
-      // build, so our entry's <lastmod> would otherwise drop out. Date
-      // is intentionally today (the index advertises "this submap was
-      // last touched on date X").
-      const dateStamp = new Date().toISOString().slice(0, 10);
       const sitemapIndexPath = path.join(distDir, 'sitemap.xml');
-      if (fs.existsSync(sitemapIndexPath)) {
-        let idx = fs.readFileSync(sitemapIndexPath, 'utf-8');
-        if (!idx.includes('sitemap-salary-hub.xml')) {
-          idx = idx.replace(
-            '</sitemapindex>',
-            `  <sitemap>\n    <loc>${BASE_URL}/sitemap-salary-hub.xml</loc>\n    <lastmod>${dateStamp}</lastmod>\n  </sitemap>\n</sitemapindex>`,
+      if (sitemapEntries.length === 0) {
+        fs.rmSync(sitemapPath, { force: true });
+        if (fs.existsSync(sitemapIndexPath)) {
+          const idx = fs.readFileSync(sitemapIndexPath, 'utf-8');
+          const pruned = idx.replace(
+            /[ \t]*<sitemap>\s*<loc>https:\/\/frontaliereticino\.ch\/sitemap-salary-hub\.xml<\/loc>[\s\S]*?<\/sitemap>\n?/,
+            '',
           );
-        } else {
-          idx = idx.replace(
-            /(<loc>https:\/\/frontaliereticino\.ch\/sitemap-salary-hub\.xml<\/loc>\s*<lastmod>)\d{4}-\d{2}-\d{2}(<\/lastmod>)/,
-            `$1${dateStamp}$2`,
-          );
+          if (pruned !== idx) fs.writeFileSync(sitemapIndexPath, pruned, 'utf-8');
         }
-        fs.writeFileSync(sitemapIndexPath, idx, 'utf-8');
+        console.log('\x1b[35m[salary-hub]\x1b[0m sitemap-salary-hub.xml has no URL left: not emitted');
+      } else {
+        const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapEntries.join('\n')}\n</urlset>\n`;
+        fs.writeFileSync(sitemapPath, sitemapContent, 'utf-8');
+        console.log(
+          `\x1b[35m[salary-hub]\x1b[0m Generated sitemap-salary-hub.xml with ${sitemapEntries.length} URLs`,
+        );
+
+        // ── Patch sitemap.xml index with today's date ────────────────
+        // The sitemap.xml index file is re-emitted by other plugins each
+        // build, so our entry's <lastmod> would otherwise drop out. Date
+        // is intentionally today (the index advertises "this submap was
+        // last touched on date X").
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        if (fs.existsSync(sitemapIndexPath)) {
+          let idx = fs.readFileSync(sitemapIndexPath, 'utf-8');
+          if (!idx.includes('sitemap-salary-hub.xml')) {
+            idx = idx.replace(
+              '</sitemapindex>',
+              `  <sitemap>\n    <loc>${BASE_URL}/sitemap-salary-hub.xml</loc>\n    <lastmod>${dateStamp}</lastmod>\n  </sitemap>\n</sitemapindex>`,
+            );
+          } else {
+            idx = idx.replace(
+              /(<loc>https:\/\/frontaliereticino\.ch\/sitemap-salary-hub\.xml<\/loc>\s*<lastmod>)\d{4}-\d{2}-\d{2}(<\/lastmod>)/,
+              `$1${dateStamp}$2`,
+            );
+          }
+          fs.writeFileSync(sitemapIndexPath, idx, 'utf-8');
+        }
       }
 
       // ── Always-run: signal downstream linker plugins ─────────────

@@ -53,6 +53,13 @@ import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
 import { WriteCollector } from './batchWrite';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
+import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import {
+  createLowYieldSitemapRule,
+  lowYieldSitemapEvidenceFrom,
+  lowYieldSitemapNowMs,
+  type LowYieldSitemapRule,
+} from './shared/lowYieldSitemapPolicy';
 import {
   FUEL_DAILY_LOCALES,
   FUEL_SITEMAP_FILES,
@@ -81,6 +88,8 @@ import {
   type ItalianCityEntry,
 } from './fuelDailyData';
 import { assignItalianStationSlugs } from '../scripts/lib/fuel-italian-station-routes.mjs';
+import { LEGACY_FUEL_SECTIONS } from '../scripts/lib/fuel-station-aliases.mjs';
+import { FUEL_ITALY_SLUG, FUEL_SECTION_SLUG } from './shared/fuelRouteSlugs.mjs';
 import { generateRelatedLinksBlock, JOB_LISTING_ROOT, renderAboveFoldJobCta } from './shared/relatedLinks';
 import {
   generateFuelIndexPages,
@@ -208,6 +217,25 @@ const FUEL_BRIDGE_COPY: Record<FuelDailyLocale, { title: string; description: st
     ctaLabel: 'Voir les statistiques des prix du carburant',
   },
 };
+
+/**
+ * Known legacy URLs of an Italian-city fuel page, for the low-yield sitemap
+ * rule (impressions on them keep the current URL listed). The source is the
+ * repo's own retired-section table (`LEGACY_FUEL_SECTIONS`, the one the
+ * legacy-station redirects resolve through): each retired section slug served
+ * one locale and one fuel, so the page `<prefix>/<section>/<italy>/<city>/<today>/`
+ * of that locale and fuel used to live under it. Empty for a path that is not
+ * an Italian-city page or whose locale and fuel have no retired section.
+ */
+export function legacyItalianCityFuelPaths(currentPath: string): string[] {
+  const out: string[] = [];
+  for (const [legacySection, { locale, fuel }] of LEGACY_FUEL_SECTIONS as Map<string, { locale: FuelDailyLocale; fuel: FuelType }>) {
+    const prefix = locale === 'it' ? '' : `/${locale}`;
+    const head = `${prefix}/${FUEL_SECTION_SLUG[locale][fuel]}/${FUEL_ITALY_SLUG[locale]}/`;
+    if (currentPath.startsWith(head)) out.push(`${prefix}/${legacySection}/${currentPath.slice(`${prefix}/${FUEL_SECTION_SLUG[locale][fuel]}/`.length)}`);
+  }
+  return out;
+}
 
 export function renderFuelBelowFloorBridge(
   path: string,
@@ -6283,7 +6311,17 @@ export function fuelDailyPagesPlugin(rootDir: string): Plugin {
       // of `dist/sitemap.xml` is needed here.
       // The day of the data each page shows: never the build day, which would
       // relabel a carried-over MIMIT snapshot as fresh. No known day, no tag.
-      const writeSitemap = (paths: string[], filename: string, changefreq: string): void => {
+      const writeSitemap = (
+        pathsIn: string[],
+        filename: string,
+        changefreq: string,
+        // Low-yield family (F8): keep a URL in this sitemap only with a 90-day
+        // GSC impression or a first listing < 30 days ago. The page, its links
+        // and the index pages above are built from the UNFILTERED path list.
+        lowYieldRule?: LowYieldSitemapRule,
+      ): void => {
+        const paths = lowYieldRule ? pathsIn.filter((p) => lowYieldRule.keeps([p, ...legacyItalianCityFuelPaths(p)])) : pathsIn;
+        if (lowYieldRule) console.log(`\x1b[36m[fuel-daily-pages]\x1b[0m ${lowYieldRule.summary()}`);
         if (paths.length === 0) return;
         try {
           const urlEntries = paths
@@ -6315,7 +6353,16 @@ ${urlEntries}
       ] = FUEL_SITEMAP_FILES;
       writeSitemap(sitemapPaths, fuelDailySitemapFile, 'daily');
       writeSitemap(stationSitemapPaths, fuelStationsSitemapFile, 'daily');
-      writeSitemap(italianCitySitemapPaths, fuelItalianCitiesSitemapFile, 'daily');
+      const lowYieldFuelFilter = getTrafficEvidenceFilter(rootDir);
+      writeSitemap(
+        italianCitySitemapPaths,
+        fuelItalianCitiesSitemapFile,
+        'daily',
+        createLowYieldSitemapRule(
+          'fuel-italian-cities',
+          lowYieldSitemapEvidenceFrom(lowYieldFuelFilter, lowYieldSitemapNowMs(BUILD_DATE_STAMP)),
+        ),
+      );
       writeSitemap(italianStationSitemapPaths, fuelItalianStationsSitemapFile, 'daily');
       writeSitemap(indexSitemapPaths, fuelIndexesSitemapFile, 'daily');
       resolveFuelDailyPagesFlushed();
