@@ -1,0 +1,14 @@
+name: x9 probe b perms pr-write issues-write
+on:
+  pull_request_target:
+    branches: [x9-probe-base]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo probe-b

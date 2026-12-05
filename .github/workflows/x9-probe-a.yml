@@ -1,0 +1,10 @@
+name: x9 probe a trivial
+on:
+  pull_request_target:
+    branches: [x9-probe-base]
+    types: [opened, synchronize, reopened]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo probe-a

@@ -1,0 +1,13 @@
+name: x9 probe d concurrency
+on:
+  pull_request_target:
+    branches: [x9-probe-base]
+    types: [opened, synchronize, reopened]
+concurrency:
+  group: x9-probe-d-${{ github.event.pull_request.number || 'sweep' }}
+  cancel-in-progress: false
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo probe-d
