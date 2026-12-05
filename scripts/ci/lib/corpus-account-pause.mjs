@@ -3,9 +3,9 @@
  * corpus repository. Keep this file dependency-free so every workflow can read
  * the same state before loading or using a corpus credential.
  *
- * Re-enable the corpus by changing ONLY this constant to `false` in a reviewed
- * PR after the corpus repository is reachable again. Do not edit the workflow guards to
- * bypass the switch. The loop-clock switch in functions/src/loopClockCorpusPause.js
+ * The corpus is live again (account recreated on 2026-12-05), so the constant is `false`.
+ * To pause corpus calls again, change ONLY this constant to `true` in a reviewed PR; to
+ * resume, change it back. Do not edit the workflow guards to bypass the switch. The loop-clock switch in functions/src/loopClockCorpusPause.js
  * is a separate, already-paused boundary and is intentionally not changed here.
  */
 import { realpathSync } from 'node:fs';
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 import { CORPUS_FULL_NAME } from '../../lib/corpus-identity.mjs';
 
-export const CORPUS_ACCOUNT_PAUSED = true;
+export const CORPUS_ACCOUNT_PAUSED = false;
 
 // The verified Consolato mirrors can resume while callers that still use
 // the legacy corpus contract remain paused.

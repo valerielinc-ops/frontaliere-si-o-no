@@ -295,7 +295,7 @@ describe('corpus account pause switch', () => {
     expect(importedModules.length).toBeGreaterThan(0);
     expect(importedModules.every((specifier) => specifier.startsWith('node:') || specifier === '../../lib/corpus-identity.mjs')).toBe(true);
     expect((source.match(/CORPUS_ACCOUNT_PAUSED\s*=/gu) ?? [])).toHaveLength(1);
-    expect(CORPUS_ACCOUNT_PAUSED).toBe(true);
+    expect(CORPUS_ACCOUNT_PAUSED).toBe(false);
     expect(CORPUS_REPOSITORY).toBe(corpusIdentity.fullName);
     expect(filterCorpusTargets(`valerielinc-ops/frontaliere-si-o-no ${corpusIdentity.fullName}`, true))
       .toBe('valerielinc-ops/frontaliere-si-o-no');
@@ -304,7 +304,7 @@ describe('corpus account pause switch', () => {
 
     const cli = spawnSync(process.execPath, [SWITCH], { encoding: 'utf8' });
     expect(cli.status).toBe(0);
-    expect(cli.stdout.trim()).toBe('true');
+    expect(cli.stdout.trim()).toBe('false');
     expect(cli.stderr).toBe('');
   });
 
@@ -324,7 +324,7 @@ describe('corpus account pause switch', () => {
   it('resumes only the migrated Consolato synchronization workflows', () => {
     const cli = spawnSync(process.execPath, [SWITCH, '--consolato-sync'], { encoding: 'utf8' });
     expect(cli.status).toBe(0);
-    expect(cli.stdout.trim()).toBe('true');
+    expect(cli.stdout.trim()).toBe('false');
 
     for (const file of [
       'mirror-articles-engine',
