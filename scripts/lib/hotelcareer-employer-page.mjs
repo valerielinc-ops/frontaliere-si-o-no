@@ -116,13 +116,16 @@ function canonicalUrl(html) {
  * @param {string} baseUrl
  */
 function hasVacancyLink(html, employerPath, baseUrl) {
+  const alternatePath = employerPath.replace(/^\/(jobs|emploi)\//, (_, localePath) =>
+    localePath === 'jobs' ? '/emploi/' : '/jobs/');
   return scanMarkupStartTags(html, 'a').some(({ raw }) => {
     const href = readAttr(raw, 'href');
     if (!href) return false;
     let url;
     try { url = new URL(href.replace(/&amp;/g, '&'), baseUrl); } catch { return false; }
     if (!hotelcareerUrl(url.href)) return false;
-    return normalizePath(url.pathname).startsWith(`${employerPath}/`);
+    const pathname = normalizePath(url.pathname);
+    return pathname.startsWith(`${employerPath}/`) || pathname.startsWith(`${alternatePath}/`);
   });
 }
 

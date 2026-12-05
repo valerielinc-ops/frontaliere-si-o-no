@@ -115,6 +115,15 @@ describe('hotelcareerEmptyEmployerPageEvidence', () => {
     expect(hotelcareerEmptyEmployerPageEvidence(withVacancy, GRACE_FR_PATH)).toBeNull();
   });
 
+  it('rejects vacancy links for the same employer under the alternate locale path', () => {
+    const alternatePath = GRACE_FR_PATH.replace('/emploi/', '/jobs/');
+    const withVacancy = GRACE_FR_ZERO_PAGE.replace('</body>',
+      `<a href="https://www.hotelcareer.com${alternatePath}/chef-123">Chef</a></body>`);
+    const unrelated = withVacancy.replace(alternatePath, '/jobs/another-hotel-987');
+    expect(hotelcareerEmptyEmployerPageEvidence(withVacancy, GRACE_FR_PATH)).toBeNull();
+    expect(hotelcareerEmptyEmployerPageEvidence(unrelated, GRACE_FR_PATH)).not.toBeNull();
+  });
+
   it('rejects unknown French wording instead of treating any empty-looking message as proof', () => {
     const unknown = GRACE_FR_ZERO_PAGE.replace(
       "Nous n&#39;avons aucune offre d&apos;emploi qui corresponde &agrave; vos crit&egrave;res pour le moment",
