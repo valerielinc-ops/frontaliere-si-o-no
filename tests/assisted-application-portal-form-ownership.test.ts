@@ -98,3 +98,48 @@ it('recognizes the SuccessFactors server-required recruiter visibility group fro
   expect(radio(options.slice(1), 'successfactors')).toMatchObject({ required: false });
   expect(radio(options, 'employer_site')).toMatchObject({ required: false });
 });
+
+it('recognizes multilingual applicant forms with paired hidden-mirror uploads, split zip/city autocomplete, and offscreen honeypots', () => {
+  const html = `<form id="lbwpForm">
+    <div class="forms-item"><label for="given">Vorname *</label><input id="given" name="application_firstname" required></div>
+    <div class="forms-item"><label for="family">Name *</label><input id="family" name="application_lastname" required></div>
+    <div class="forms-item"><label for="addr">Strasse / Nr. *</label><input id="addr" name="application_address" required></div>
+    <div class="forms-item zipcity-field">
+      <label for="zip">PLZ / Ort *</label>
+      <div class="default-container">
+        <input id="zip" name="application_zipcity[zip]" autocomplete="postal-code" required>
+        <input id="city" name="application_zipcity[city]" autocomplete="address-level2" required>
+      </div>
+    </div>
+    <div class="forms-item"><label for="mail">E-Mail *</label><input id="mail" name="application_email" type="email" required></div>
+    <div class="forms-item upload-field">
+      <label for="application_cv">Lebenslauf</label>
+      <div class="default-container"><div class="inner-container">
+        <input type="file" name="uploader_application_cv">
+        <input type="hidden" id="application_cv" name="application_cv">
+      </div></div>
+    </div>
+    <input type="text" name="to_recept_honeypot" class="field_email_to" value="trap">
+  </form>`;
+  const dom = new JSDOM(html, { url: 'https://careers.example/apply' });
+  opened.push(dom);
+  Object.defineProperty(dom.window.HTMLElement.prototype, 'innerText', { get() { return this.textContent || ''; } });
+  dom.window.Element.prototype.getBoundingClientRect = function () {
+    if ((this as HTMLElement).classList?.contains('field_email_to')) {
+      return { left: -5000, top: -500, right: -4800, bottom: -480, width: 200, height: 20 } as DOMRect;
+    }
+    return { left: 10, top: 10, right: 210, bottom: 34, width: 200, height: 24 } as DOMRect;
+  };
+  vi.stubGlobal('window', dom.window);
+  vi.stubGlobal('document', dom.window.document);
+  vi.stubGlobal('location', dom.window.location);
+  vi.stubGlobal('CSS', { escape: (value: string) => value });
+  const result = extractFieldsInPage({ channelType: 'employer_site' });
+  expect(result.fields.some((f: any) => f.name === 'to_recept_honeypot')).toBe(false);
+  const byName = (name: string) => result.fields.find((f: any) => f.name === name);
+  expect(byName('uploader_application_cv')?.label).toBe('Lebenslauf');
+  expect(byName('application_zipcity[city]')?.label).toBe('Ort *');
+  for (const name of ['application_address', 'application_zipcity[zip]', 'application_zipcity[city]']) {
+    expect(byName(name)?.addressContext?.owners).toContain('Personal information');
+  }
+});

@@ -162,6 +162,12 @@ function nativeQuestionText(value, counter = null) {
     if (element.type === 'file') return !hiddenAncestor(element);
     const min = typedInto(element) ? MIN_TYPED_BOX_PX : 0;
     const shown = !['hidden', 'collapse'].includes(style.visibility) && style.display !== 'none' && rect.width > 0 && rect.height > 0 && rect.width >= min && rect.height >= min;
+    if (shown && typedInto(element) && Number.isFinite(rect.right) && Number.isFinite(rect.bottom)) {
+      const offscreen = style.position === 'fixed'
+        ? (rect.right <= -100 || rect.bottom <= -100)
+        : (rect.right + (window.scrollX || 0) <= -100 || rect.bottom + (window.scrollY || 0) <= -100);
+      if (offscreen) return false;
+    }
     if (shown || !['checkbox', 'radio'].includes(element.type)) return shown;
     // Custom-styled checkbox/radio: the native input is hidden, its label is what people click.
     const label = (element.id && document.querySelector(`label[for="${CSS.escape(element.id)}"]`)) || element.closest('label');
@@ -517,6 +523,36 @@ function nativeQuestionText(value, counter = null) {
     const text = container && ownContext && (!group || container === group || container.closest(QUESTION_GROUP_SELECTOR) === group)
       ? clean((element.type === 'file' ? fileCaptionText(container, element) : container.innerText || '').split('\n')[0]) : '';
     if (text) return text;
+    if (element.type === 'file') {
+      const uploadWrap = element.closest('.upload-field, .forms-item, .field, .form-group, li');
+      if (uploadWrap && uploadWrap.querySelectorAll('input[type="file"]').length === 1
+        && uploadWrap.querySelectorAll('select, textarea, input:not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"])').length === 0) {
+        const hiddenIds = [...uploadWrap.querySelectorAll('input[type="hidden"][id]')].map(node => node.id).filter(Boolean);
+        for (const hiddenId of hiddenIds) {
+          const scope = element.form || document;
+          const hiddenLabels = [...scope.querySelectorAll(`label[for="${CSS.escape(hiddenId)}"]`)];
+          const hiddenLabel = hiddenLabels.length === 1 && uploadWrap.contains(hiddenLabels[0]) ? hiddenLabels[0] : null;
+          const hiddenText = hiddenLabel && clean(captionText(hiddenLabel, element));
+          if (hiddenText) return hiddenText;
+        }
+      }
+    }
+    const autocompleteToken = clean(element.getAttribute('autocomplete') || '').split(/\s+/).at(-1);
+    if (autocompleteToken === 'address-level2' || autocompleteToken === 'postal-code') {
+      const fieldWrap = element.closest('.forms-item, .field, .form-group, fieldset, li');
+      const wrapLabels = fieldWrap ? [...fieldWrap.querySelectorAll('label')] : [];
+      if (wrapLabels.length === 1) {
+        const rawWrapText = clean(captionText(wrapLabels[0], element));
+        if (rawWrapText.includes('/')) {
+          const requiredSuffix = /\*\s*$/.test(rawWrapText) ? ' *' : '';
+          const partMatcher = autocompleteToken === 'address-level2'
+            ? /^(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort)$/i
+            : /^(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa)$/i;
+          const part = rawWrapText.replace(/\s*\*+\s*$/, '').split('/').map(s => s.trim()).find(s => partMatcher.test(s));
+          if (part) return `${part}${requiredSuffix}`;
+        }
+      }
+    }
     // The first of name and id that is not generated ("input-7" never hides "email-address").
     const names = [element.getAttribute('name'), element.id].map(clean).filter(Boolean);
     const technical = names.find((value) => !GENERATED_ID_RE.test(value));
@@ -1628,11 +1664,23 @@ function nativeQuestionText(value, counter = null) {
     if (token === 'address-level2') return 'city';
     if (token === 'postal-code') return 'postalCode';
     const caption = pinpointCaption(field);
-    if (/^(?:address|street address|street|via|indirizzo|rue|adresse|stra(?:ss|ß)e)$/i.test(caption)) return 'street';
+    if (/^(?:address|street address|street|via|indirizzo|rue|adresse|stra(?:ss|ß)e)$/i.test(caption)
+      || /^(?:street|address|via|indirizzo|rue|strasse|straße)\s*(?:\/|\s+(?:and|e|et|und|&)\s+)\s*(?:(?:the|il|la|le|die)\s+)?(?:house number|street number|number|nr\.?|no\.?|n[°ºo]?|numero(?: civico)?|hausnummer|nummer)$/i.test(caption)) return 'street';
     if (/^(?:house number|street number|civico|numero civico|hausnummer|numéro de rue)$/i.test(caption)) return 'house';
     if (/^(?:city|town|città|comune|località|ville|stadt|ort)$/i.test(caption)) return 'city';
     if (/^(?:zip(?: code)?|post\s*code|postal code|cap|code postal|plz|npa)$/i.test(caption)) return 'postalCode';
     return '';
+  };
+  const applicantBlockIdentityField = (field, kind) => {
+    if (pinpointIdentityField(field, kind)) return true;
+    const caption = pinpointCaption(field);
+    const autocomplete = clean(field?.autocomplete || '');
+    const fieldName = clean(field?.name || '');
+    if (kind === 'email') return /^(?:e-?mail(?:\s*adresse)?|indirizzo\s+e-?mail|courriel)$/i.test(caption);
+    if (kind === 'given') return autocomplete === 'given-name' || /^(?:given\s*name|vorname|pr[ée]nom|nome)$/i.test(caption);
+    return autocomplete === 'family-name'
+      || /^(?:family\s*name|nachname|familienname|cognome|nom(?:\s+de\s+famille)?)$/i.test(caption)
+      || (/^name$/i.test(caption) && /(?:last|family|sur)_?name|nachname|cognome/i.test(fieldName));
   };
   const applicantAddressSection = /^(?:address|postal address|residential address|home address|applicant address|indirizzo|indirizzo di residenza|adresse|adresse personnelle|adresse postale|anschrift|adresse privat|wohnadresse)$/i;
   // Match both Référence and Références after folding each metadata value.
@@ -1640,7 +1688,7 @@ function nativeQuestionText(value, counter = null) {
   for (const [formIndex] of forms.entries()) {
     const group = fields.filter(field => field.form === formIndex);
     if (!['given', 'family', 'email'].every(kind =>
-      group.filter(field => pinpointIdentityField(field, kind)).length === 1)) continue;
+      group.filter(field => applicantBlockIdentityField(field, kind)).length === 1)) continue;
     if (!group.some(field => field.kind === 'file'
       && /\b(?:cv|resume|curriculum|lebenslauf)\b/i.test(normalizeInstructionText(field.label)))) continue;
     const address = group.map((field, index) => ({ field, index, role: addressRole(field) })).filter(item => item.role);
