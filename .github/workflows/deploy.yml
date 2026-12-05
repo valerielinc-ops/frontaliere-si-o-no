@@ -519,7 +519,11 @@ jobs:
       # failed, so it never will". Read-only, and the gate degrades to its old
       # blind 2700s wait if the scope is ever missing — never to an early
       # publish.
-      actions: read
+      #
+      # K3-2: `write` (was `read`) so the leg can delete the cache entries its
+      # own save supersedes (jobs-seo-html-<locale>-*, og-jobs-*) with the job
+      # token. The read uses above are unchanged; nothing else is deleted.
+      actions: write
     timeout-minutes: 360
     strategy:
       fail-fast: false
@@ -1444,12 +1448,29 @@ jobs:
       # a missing entry is rendered on the next run. The marker avoids saving a
       # cold/empty cache when the build failed before the plugin ran.
       - name: Save per-job OG images after successful build
+        id: save_job_og_images_cache
         if: ${{ always() && matrix.locale == 'it' && steps.job_og_images_cache.outcome == 'success' && hashFiles('.cache/og-jobs/.complete') != '' && (steps.build_step.outcome == 'success' || steps.build_step.outcome == 'failure') }}
         uses: actions/cache/save@v6
         continue-on-error: true
         with:
           path: .cache/og-jobs
           key: og-jobs-${{ runner.os }}-${{ steps.job_og_image_version.outputs.version }}-${{ hashFiles('build-plugins/jobOgImagesPlugin.ts', 'public/fonts/Roboto-*.ttf', 'data/company-logos-manifest.json') }}-${{ github.run_id }}
+
+      # K3-2: the og-jobs key carries the run id, so each IT run saved a new
+      # ~1 GiB entry next to the previous ones (and to other raster versions,
+      # which are never restored). Keep only the entry just saved.
+      - name: Prune superseded per-job OG image caches
+        if: ${{ always() && steps.save_job_og_images_cache.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PRUNE_REF: ${{ github.ref }}
+          PRUNE_PREFIX: og-jobs-${{ runner.os }}-
+          PRUNE_KEEP: og-jobs-${{ runner.os }}-${{ steps.job_og_image_version.outputs.version }}-${{ hashFiles('build-plugins/jobOgImagesPlugin.ts', 'public/fonts/Roboto-*.ttf', 'data/company-logos-manifest.json') }}-${{ github.run_id }}
+        run: bash scripts/ci/prune-actions-cache.sh
 
       - name: Persist per-job OG images to R2
         if: ${{ always() && matrix.locale == 'it' && steps.job_og_images_cache.outcome == 'success' && hashFiles('.cache/og-jobs/.complete') != '' && (steps.build_step.outcome == 'success' || steps.build_step.outcome == 'failure') }}
@@ -2118,6 +2139,32 @@ jobs:
         with:
           path: .cache/incremental-html
           key: jobs-seo-html-${{ matrix.locale }}-${{ steps.current-manifest-key.outputs.digest }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}
+
+      # K3-2: one live key per locale. The key embeds the manifest digest, so
+      # every deploy saves a NEW ~4 GiB entry per locale and the previous one
+      # lingered until LRU eviction; at peak the pool held two generations
+      # (~32 GiB against a 20 GiB cap) and the eviction removed a key the next
+      # deploy looks up exactly (`Cache not found ... jobs-seo-html-fr-...`:
+      # one leg re-rendered everything, +1.000-2.000 s). The previous entry of
+      # THIS locale was already restored at the start of the job, so it is safe
+      # to drop it once the new one exists. The script deletes nothing unless
+      # the key just saved is really present on this ref, only touches this ref
+      # and this locale's prefix, and never fails the build.
+      - name: Prune superseded jobs SEO HTML caches of this locale
+        if: >-
+          ${{ always() && env.JOBS_SEO_REUSE == '1' &&
+              (steps.jobs-seo-html-save.outcome == 'success' ||
+               steps.jobs-seo-html-barrier-save.outcome == 'success') }}
+        continue-on-error: true
+        timeout-minutes: 5
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PRUNE_REF: ${{ github.ref }}
+          PRUNE_PREFIX: jobs-seo-html-${{ matrix.locale }}-
+          PRUNE_KEEP: jobs-seo-html-${{ matrix.locale }}-${{ steps.current-manifest-key.outputs.digest }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}
+        run: bash scripts/ci/prune-actions-cache.sh
 
       # Read-only evidence for the opt-in HTML cache. The build logs
       # [jobs-seo-reuse] diagnostics as well as `mode=verify-sample` metric
