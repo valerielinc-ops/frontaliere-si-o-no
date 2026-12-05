@@ -1,0 +1,25 @@
+{
+  "companyKey": "icmbau-ch",
+  "companyName": "ICM Bau AG",
+  "companyHost": "icmbau.ch",
+  "verifiedEmployerDomain": "icmbau.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.icmbau.ch/jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Innenausbau, Umbau, Renovation",
+    "mehr erfahren",
+    "mehr erfahren"
+  ],
+  "canton": "SZ",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-05T14:55:48.945Z",
+  "candidateKey": "icm-bau@pfaffikon-sz"
+}
