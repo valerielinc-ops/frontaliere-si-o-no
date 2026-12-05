@@ -121,6 +121,28 @@ export function fetchOutcomeAllowsStampedEmpty(value) {
 }
 
 /**
+ * May a run charge a miss (`crawlerMissStreak + 1`) to the stored jobs it did
+ * not list?
+ *
+ * Only a successful, plausible observation of the source may: it listed at
+ * least one job, reported no failed fetch (transport error, timeout, block,
+ * retry budget exhausted, feed outage, selector drift) and counted no failed
+ * request (`fetchFailureCount` absent means none was reported). Anything else says nothing about whether the missing jobs are still
+ * on the source, so the merge keeps them with their streak UNCHANGED (neither
+ * advanced nor cleared). The reading is fail-closed: an outcome outside the
+ * vocabulary is a producer bug and does not count either.
+ *
+ * @param {{ observedCount?: unknown, fetchOutcome?: unknown, fetchFailureCount?: unknown }} [run]
+ * @returns {boolean}
+ */
+export function runMayCountMisses({ observedCount, fetchOutcome = null, fetchFailureCount = 0 } = {}) {
+  return Number.isSafeInteger(observedCount)
+    && observedCount > 0
+    && (fetchFailureCount ?? 0) === 0
+    && fetchOutcomeAllowsStampedEmpty(fetchOutcome);
+}
+
+/**
  * Whether a run explicitly proves that it observed candidates and filtered
  * every one of them before returning an empty job slice.
  *

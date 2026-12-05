@@ -797,6 +797,36 @@ describe('standard crawler authoritative-empty policy', () => {
     );
   });
 
+  it('hands a failure fetchOutcome to the merge so a partial batch charges no miss', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'partial-failure-outcome-root-'));
+    mocks.readExistingCrawlerJobs.mockReturnValueOnce([{
+      id: 'test-old-1',
+      slug: 'old-job',
+      companyKey: COMPANY_KEY,
+      description: SOURCE_BODY,
+    }]);
+    try {
+      await runStandardCrawlerPipeline({
+        companyKey: COMPANY_KEY,
+        companyLabel: 'Partial Failure Outcome Test',
+        root,
+        fetchJobs: async () => ({
+          jobs: [{ id: 'test-new-1', slug: 'new-job', url: 'https://example.com/new-job', description: SOURCE_BODY }],
+          fetchOutcome: 'connection_error',
+        }),
+        isCompanyJob: () => true,
+      });
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+
+    expect(mocks.mergePreserveLocaleData).toHaveBeenCalledWith(
+      expect.any(Array),
+      expect.any(Array),
+      expect.objectContaining({ fetchOutcome: 'connection_error' }),
+    );
+  });
+
   it('classifies a validated partial verdict as neither authoritative nor empty-proof', () => {
     expect(evaluateAuthoritativeSnapshot([{ id: 'job-1' }], {
       validateAuthoritativeSnapshot: () => SNAPSHOT_VALIDATED_PARTIAL,

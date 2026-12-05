@@ -135,7 +135,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbTicino: 'Ticino',
     metaTitle: (r, c) => `Lavoro ${r} ${c} — offerte e stipendio`,
-    metaDesc: (n, r, c) => `${n} offerte per ${r} a ${c}: datori reali, fonti salariali e candidatura diretta. Aggiornato ogni 12 ore.`,
+    metaDesc: (n, r, c) => `${n} offerte per ${r} a ${c}: datori reali, fonti salariali e candidatura diretta. Aggiornato ogni giorno.`,
   },
   en: {
     eyebrow: 'Jobs by profession',
@@ -149,7 +149,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbTicino: 'Ticino',
     metaTitle: (r, c) => `${r} jobs ${c} — openings and salary`,
-    metaDesc: (n, r, c) => `${n} ${r} openings in ${c}: real employers, salary sources and direct apply. Updated every 12 hours.`,
+    metaDesc: (n, r, c) => `${n} ${r} openings in ${c}: real employers, salary sources and direct apply. Updated daily.`,
   },
   de: {
     eyebrow: 'Stellen nach Beruf',
@@ -163,7 +163,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbTicino: 'Tessin',
     metaTitle: (r, c) => `${r} Stellen ${c} — Angebote und Lohn`,
-    metaDesc: (n, r, c) => `${n} ${r}-Stellen in ${c}: echte Arbeitgeber, Lohnquellen und Direktbewerbung. Alle 12 Stunden aktualisiert.`,
+    metaDesc: (n, r, c) => `${n} ${r}-Stellen in ${c}: echte Arbeitgeber, Lohnquellen und Direktbewerbung. Täglich aktualisiert.`,
   },
   fr: {
     eyebrow: 'Emplois par profession',
@@ -177,7 +177,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Accueil',
     breadcrumbTicino: 'Tessin',
     metaTitle: (r, c) => `Emploi ${r} ${c} — offres et salaire`,
-    metaDesc: (n, r, c) => `${n} offres ${r} à ${c} : employeurs réels, sources salariales et candidature directe. Mis à jour toutes les 12 heures.`,
+    metaDesc: (n, r, c) => `${n} offres ${r} à ${c} : employeurs réels, sources salariales et candidature directe. Mis à jour chaque jour.`,
   },
 };
 

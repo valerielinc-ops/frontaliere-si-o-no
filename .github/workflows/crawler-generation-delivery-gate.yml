@@ -16,14 +16,15 @@ name: Crawler generation delivery gate
 # Being red is the signal: `unreported-failure-issues.yml` turns it into an
 # issue, which a green group run never did.
 #
-# Schedule: orchestrate-crawlers dispatches at 09:00 and 21:00 UTC and a wave
-# finalizes over ~2h after queueing. The script only judges a generation with
-# no ledger write in the last 2h, so each run below sees the previous wave.
+# Schedule: orchestrate-crawlers dispatches once a day at 21:00 UTC (it was
+# 09:00 and 21:00 until 2026-12-05) and a wave finalizes over ~2h after
+# queueing. The script only judges a generation with no ledger write in the
+# last 2h, so the single run below sees the previous night's wave. A second
+# daily run would judge the same generation again.
 
 on:
   schedule:
     - cron: '35 7 * * *'
-    - cron: '35 19 * * *'
   workflow_dispatch:
     inputs:
       token:

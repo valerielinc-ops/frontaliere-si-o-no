@@ -129,7 +129,7 @@ export default function ConfigurazioneCrawlerSection() {
       const next = mapCrawlerConfig(data.config || payload);
       applyConfig(next);
       setMeta({ source: 'firestore', updatedAt: data.updatedAt ? String(data.updatedAt) : new Date().toISOString(), updatedBy: data.updatedBy ? String(data.updatedBy) : user.email || null });
-      setMessage({ kind: 'ok', text: 'Configurazione salvata. Verrà applicata al prossimo avvio dell’orchestratore (09:00 e 21:00 UTC).' });
+      setMessage({ kind: 'ok', text: 'Configurazione salvata. Verrà applicata al prossimo avvio dell’orchestratore (21:00 UTC).' });
     } catch (error) {
       setMessage({ kind: 'error', text: error instanceof Error ? error.message : 'Errore salvataggio configurazione crawler.' });
     } finally {
@@ -259,7 +259,7 @@ export default function ConfigurazioneCrawlerSection() {
         </div>
       </details>
 
-      <div className="flex flex-wrap items-center gap-3 pt-2"><AdminButton variant="primary" loading={saving} icon={<Database size={16} aria-hidden="true" />} onClick={() => void saveConfig()} disabled={loading}>Salva configurazione</AdminButton><span className="text-sm text-muted">Sorgente server-side · applicato al prossimo avvio orchestratore: 09:00 e 21:00 UTC.</span></div>
+      <div className="flex flex-wrap items-center gap-3 pt-2"><AdminButton variant="primary" loading={saving} icon={<Database size={16} aria-hidden="true" />} onClick={() => void saveConfig()} disabled={loading}>Salva configurazione</AdminButton><span className="text-sm text-muted">Sorgente server-side · applicato al prossimo avvio orchestratore: 21:00 UTC.</span></div>
     </div>
   );
 }

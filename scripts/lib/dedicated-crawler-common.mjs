@@ -87,6 +87,8 @@ import { buildStableJobIdentity } from './job-identity.mjs';
 import { createAwaitingAdmissionCheck } from './translation-publication-hold.mjs';
 import { inferCantonFromJobEvidence } from './canton-evidence.mjs';
 import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from './crawler-grace-policy.mjs';
+import { runMayCountMisses } from './crawler-fetch-outcome.mjs';
+import { chargeMiss } from './crawler-miss-accounting.mjs';
 import {
   getRetranslationBaseline,
   getRetranslationBaselineEntry,
@@ -8336,6 +8338,8 @@ function carryLocaleTextFromSameSourceTitle(fresh, previous) {
  * @param {Function} [opts.matchKey] – (job) => string – key for matching (default: stable URL/requisition key; ETA role discriminator is added only for collisions)
  * @param {boolean}  [opts.retainMissingJobs=true] – Keep unmatched jobs under the grace-period policy
  * @param {number}   [opts.nowMs] – Clock for the 60-day crawledAt retirement cap
+ * @param {string|null} [opts.fetchOutcome] – The run's self-reported fetch outcome; a failure outcome (see crawler-fetch-outcome.mjs) stops unmatched jobs being charged a miss
+ * @param {number}   [opts.fetchFailureCount] – Failed requests this run counted; above 0 stops unmatched jobs being charged a miss
  * @returns {object[]} Merged jobs array (fresh data wins for source fields, existing wins for translations)
  */
 export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
@@ -8696,13 +8700,37 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
   // Independently, crawledAt older than ACTIVE_JOB_RETIREMENT_DAYS leaves
   // the active slice even on miss 1: miss-streak grace never advanced for
   // EOC/JYSK rows that stayed "known" without a recrawl heartbeat.
+  //
+  // Only a successful, plausible crawl may charge a miss. An empty batch (the
+  // fetch failed, was blocked, timed out or parsed nothing) or a run that
+  // reports a failed fetch (`opts.fetchOutcome`, `opts.fetchFailureCount`)
+  // never observed the source, so the unmatched jobs are kept with their
+  // streak untouched: neither advanced towards retirement nor cleared.
+  const missesCountable = runMayCountMisses({
+    observedCount: freshJobs.length,
+    fetchOutcome: opts.fetchOutcome,
+    fetchFailureCount: opts.fetchFailureCount,
+  });
   const retainedJobs = [];
   for (const [key, old] of existingByKey) {
     if (matchedExistingKeys.has(key)) continue;
     if (isActiveJobPastRetirement(old, nowMs)) continue;
-    const missStreak = (Number(old.crawlerMissStreak) || 0) + 1;
-    if (missStreak > CRAWLER_GRACE_PERIOD_MAX_MISSES) continue;
-    retainedJobs.push({ ...old, ...mergeSourcePostingDates({}, old), crawlerMissStreak: missStreak });
+    if (!missesCountable) {
+      retainedJobs.push({ ...old, ...mergeSourcePostingDates({}, old) });
+      continue;
+    }
+    // The first miss is charged at once; each further one only after
+    // CRAWLER_MISS_MIN_INTERVAL_HOURS since the previous charged miss
+    // (crawler-miss-accounting.mjs): the ceiling counts real intervals, not
+    // crawl waves, so two waves 12 h apart cannot retire a job in 12 h.
+    const { counted, streak: missStreak, missAt } = chargeMiss(old, nowMs);
+    if (counted && missStreak > CRAWLER_GRACE_PERIOD_MAX_MISSES) continue;
+    retainedJobs.push({
+      ...old,
+      ...mergeSourcePostingDates({}, old),
+      ...(missStreak > 0 ? { crawlerMissStreak: missStreak } : {}),
+      ...(missAt ? { crawlerMissAt: missAt } : {}),
+    });
   }
 
   return retainedJobs.length ? [...mergedFresh, ...retainedJobs] : mergedFresh;

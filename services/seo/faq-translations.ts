@@ -3255,15 +3255,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Con quale frequenza vengono aggiornati i dati?": {
  en: {
  q: "How often is the data updated?",
- a: "The job-board observatory is updated twice a day with new listings. BFS data on cross-border workers is updated quarterly. Fuel prices are updated hourly. The SECO unemployment rate is updated monthly."
+ a: "The job-board observatory is updated once a day with new listings. BFS data on cross-border workers is updated quarterly. Fuel prices are updated hourly. The SECO unemployment rate is updated monthly."
  },
  de: {
  q: "Wie oft werden die Daten aktualisiert?",
- a: "Das Job-Board-Observatorium wird zweimal taeglich mit neuen Stellen aktualisiert. Die BFS-Daten zu Grenzgaengern werden vierteljaehrlich aktualisiert. Die Treibstoffpreise werden stuendlich aktualisiert. Die Arbeitslosenquote des SECO wird monatlich aktualisiert."
+ a: "Das Job-Board-Observatorium wird einmal taeglich mit neuen Stellen aktualisiert. Die BFS-Daten zu Grenzgaengern werden vierteljaehrlich aktualisiert. Die Treibstoffpreise werden stuendlich aktualisiert. Die Arbeitslosenquote des SECO wird monatlich aktualisiert."
  },
  fr: {
  q: "A quelle frequence les donnees sont-elles mises a jour ?",
- a: "L'observatoire de la plateforme emploi est mis a jour deux fois par jour avec les nouvelles offres. Les donnees OFS sur les frontaliers sont mises a jour trimestriellement. Les prix des carburants sont mis a jour toutes les heures. Le taux de chomage du SECO est mis a jour mensuellement."
+ a: "L'observatoire de la plateforme emploi est mis a jour une fois par jour avec les nouvelles offres. Les donnees OFS sur les frontaliers sont mises a jour trimestriellement. Les prix des carburants sont mis a jour toutes les heures. Le taux de chomage du SECO est mis a jour mensuellement."
  }
  },
 

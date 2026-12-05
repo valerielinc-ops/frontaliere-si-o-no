@@ -212,8 +212,8 @@ jobs:
     # that step running the FULL remaining job budget and getting cancelled
     # mid-loop (attempt ~20-26/40), never exhausting its own attempt cap.
     # The binding constraint was wall-clock, not attempt count. Contention
-    # clusters in the ~1-2h tail of orchestrate-crawlers' twice-daily dispatch
-    # (09:00/21:00 UTC, main sees a push every ~5-8s during that window) and
+    # clusters in the ~1-2h tail of orchestrate-crawlers' daily dispatch
+    # (21:00 UTC, main sees a push every ~5-8s during that window) and
     # this hourly job's actual start time drifts under GitHub Actions queueing
     # load, so it regularly lands inside that tail. 20 min gives the existing
     # 40-attempt budget realistic room to land a push outside the convoy's

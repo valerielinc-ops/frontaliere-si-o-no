@@ -25,6 +25,8 @@ import { stripHtmlTags } from '../../packages/articles/engine/shared/htmlMarkup.
 import { listSliceFileNames } from './crawler-slice-files.mjs';
 import { readJsonFile } from './read-large-json.mjs';
 import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from './crawler-grace-policy.mjs';
+import { CRAWLER_FETCH_FAILURE_OUTCOMES } from './crawler-fetch-outcome.mjs';
+import { chargeMiss } from './crawler-miss-accounting.mjs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -5165,6 +5167,16 @@ function toJobFromHtmlFallback(html, pageUrl, companyName, companyCity, options 
 
 // FRO-231: fingerprint, slug registry, dedup → moved to top of file (FRO-359)
 
+/**
+ * Statuses that say the request was refused or the server was unavailable, as
+ * opposed to a definitive answer about the page: 401 and 403 (auth wall or
+ * block), 408, 425, 429 and every 5xx. A 404/410 is an answer and is NOT a transport failure.
+ */
+function isTransportFailureStatus(status) {
+  const code = Number(status);
+  return code === 401 || code === 403 || code === 408 || code === 425 || code === 429 || code >= 500;
+}
+
 function pruneStaleCrawlerJobs(existingJobs, incomingJobs, results, options = {}) {
   const resolveCompanyKey = typeof options.resolveCompanyKey === 'function'
     ? options.resolveCompanyKey
@@ -5175,11 +5187,24 @@ function pruneStaleCrawlerJobs(existingJobs, incomingJobs, results, options = {}
   const activeResults = (results || [])
     .filter((r) => (r?.processedCandidates || 0) > 0 || (r?.scrapedJobPages || 0) > 0 || (r?.discardedCount || 0) > 0);
   const activeDomains = new Set();
+  // Domains whose run could not observe the whole source (failed request,
+  // block, timeout, feed outage): a job missing from such a run says nothing
+  // about whether it is still online, so it is kept without being charged a miss.
+  const unobservedDomains = new Set();
   const authoritativeFingerprintsByScope = new Map();
   const authoritativeLegacyAliasesByCompanyKey = new Map();
   for (const result of activeResults) {
     const companyDomain = normalizeHost(result?.companyDomain || '');
     if (companyDomain) activeDomains.add(companyDomain);
+    if (
+      companyDomain
+      && (
+        Number(result?.sourceFetchFailures) > 0
+        || CRAWLER_FETCH_FAILURE_OUTCOMES.has(result?.fetchOutcome)
+      )
+    ) {
+      unobservedDomains.add(companyDomain);
+    }
 
     const companyKey = resolveJobCompanyKey(result);
     const lifecycleDomains = Array.isArray(result?.authoritativeLifecycleDomains)
@@ -5251,9 +5276,27 @@ function pruneStaleCrawlerJobs(existingJobs, incomingJobs, results, options = {}
         // dedicated-crawler-common.mjs: a domain counting as "active" only
         // means SOME page scraped, not that every page did, so one run's
         // partial-page miss shouldn't be a permanent removal.
-        const missStreak = (Number(job?.crawlerMissStreak) || 0) + 1;
-        if (missStreak <= CRAWLER_GRACE_PERIOD_MAX_MISSES) {
-          prunedExisting.push({ ...job, crawlerMissStreak: missStreak });
+        // A run that failed requests on this domain did not observe the whole
+        // source: keep the job with its streak untouched (not advanced, not
+        // cleared) unless the adapter declared an authoritative snapshot, whose
+        // list is the observation itself.
+        if (!authoritativeFingerprints && unobservedDomains.has(domain)) {
+          prunedExisting.push(job);
+          continue;
+        }
+        // First miss at once, each further one only after the minimum interval
+        // since the previous charged miss (crawler-miss-accounting.mjs),
+        // whatever the wave cadence.
+        const { counted, streak: missStreak, missAt } = chargeMiss(
+          job,
+          Number.isFinite(options.nowMs) ? options.nowMs : Date.now(),
+        );
+        if (!counted || missStreak <= CRAWLER_GRACE_PERIOD_MAX_MISSES) {
+          prunedExisting.push({
+            ...job,
+            ...(missStreak > 0 ? { crawlerMissStreak: missStreak } : {}),
+            ...(missAt ? { crawlerMissAt: missAt } : {}),
+          });
           continue;
         }
         removed += 1;
@@ -5266,7 +5309,7 @@ function pruneStaleCrawlerJobs(existingJobs, incomingJobs, results, options = {}
         // Without this, mergeAndDeduplicate's `{ ...prev, ...next }` spread
         // downstream would carry the stale count forward forever, since the
         // freshly-scraped `next` job never has this field to overwrite it.
-        const { crawlerMissStreak, ...rest } = job;
+        const { crawlerMissStreak, crawlerMissAt, ...rest } = job;
         prunedExisting.push(rest);
         continue;
       }
@@ -5326,6 +5369,10 @@ async function processCompany(
     browserFallbackAttempted: 0,
     browserFallbackHits: 0,
     browserFallbackReason: '',
+    // Requests of this run that failed in transport (exception, timeout, block,
+    // 429, 5xx). pruneStaleCrawlerJobs does not charge a miss to the jobs of a
+    // company whose run could not observe its whole source.
+    sourceFetchFailures: 0,
   };
   const seenCompanyFingerprints = new Set();
   const adapter = getCompanyAdapter(company);
@@ -5378,6 +5425,9 @@ async function processCompany(
     const safeCount = Number.isFinite(Number(count)) ? Math.max(1, Math.floor(Number(count))) : 1;
     result.filteredOutCount += safeCount;
     result.filteredOutByReason[reason] = (result.filteredOutByReason[reason] || 0) + safeCount;
+  };
+  const registerFetchFailure = () => {
+    result.sourceFetchFailures += 1;
   };
   const registerDiscardReasons = (reasons) => {
     result.discardedCount += 1;
@@ -5450,6 +5500,7 @@ async function processCompany(
       } catch (err) {
         const outcome = err?.workdayFetchFailure ? 'connection_error' : 'feed_endpoint_unavailable';
         result.fetchOutcome = outcome;
+        registerFetchFailure();
         console.warn(`⚠️ VF Workday feed ${outcome}: ${err?.message || err}`);
         wdJobs = [];
       }
@@ -5469,6 +5520,7 @@ async function processCompany(
       timeoutMs: adapter?.requestTimeoutMs,
     });
     if (!res.ok) {
+      if (isTransportFailureStatus(res.status)) registerFetchFailure();
       // Don't bail if adapter has seed URLs — they may be on a different host (e.g., jobs.migros.ch vs migros.ch)
       if (!hasAdapterSeeds) return result;
       console.warn(`  ⚠️ Homepage ${company.website} returned ${res.status}, proceeding with ${adapterSeeds.length + adapterDetailUrls.length} adapter seed URLs`);
@@ -5476,6 +5528,7 @@ async function processCompany(
       homepageHtml = await res.text();
     }
   } catch (e) {
+    registerFetchFailure();
     if (!hasAdapterSeeds) return result;
     console.warn(`  ⚠️ Homepage ${company.website} unreachable (${e.message}), proceeding with ${adapterSeeds.length + adapterDetailUrls.length} adapter seed URLs`);
   }
@@ -5624,7 +5677,10 @@ async function processCompany(
         userAgent: adapter?.userAgent,
         timeoutMs: adapter?.requestTimeoutMs,
       });
-      if (!res.ok) continue;
+      if (!res.ok) {
+        if (isTransportFailureStatus(res.status)) registerFetchFailure();
+        continue;
+      }
       const html = await res.text();
       for (const wd of extractWorkdayListingUrls(html, pageUrl)) workdayListingUrls.add(wd);
       for (const gh of extractGreenhouseListingUrls(html, pageUrl)) greenhouseListingUrls.add(gh);
@@ -5647,6 +5703,7 @@ async function processCompany(
         }
       }
     } catch {
+      registerFetchFailure();
     }
   }
 
@@ -5662,6 +5719,7 @@ async function processCompany(
       } catch (err) {
         const outcome = err?.workdayFetchFailure ? 'connection_error' : 'feed_endpoint_unavailable';
         result.fetchOutcome = outcome;
+        registerFetchFailure();
         console.warn(`⚠️ Workday feed ${outcome} for ${company.name}: ${err?.message || err}`);
         wdJobs = [];
       }
@@ -5682,6 +5740,7 @@ async function processCompany(
         // eslint-disable-next-line no-await-in-loop
         ghJobs = await crawlGreenhouseJobs(company, source);
       } catch {
+        registerFetchFailure();
         ghJobs = [];
       }
       for (const j of ghJobs) maybeAcceptCandidate(j, 'greenhouse');
@@ -5698,6 +5757,7 @@ async function processCompany(
         // eslint-disable-next-line no-await-in-loop
         levJobs = await crawlLeverJobs(company, source);
       } catch {
+        registerFetchFailure();
         levJobs = [];
       }
       for (const j of levJobs) maybeAcceptCandidate(j, 'lever');
@@ -5714,6 +5774,7 @@ async function processCompany(
         // eslint-disable-next-line no-await-in-loop
         srJobs = await crawlSmartRecruitersJobs(company, source);
       } catch {
+        registerFetchFailure();
         srJobs = [];
       }
       for (const j of srJobs) maybeAcceptCandidate(j, 'smartrecruiters');
@@ -5736,6 +5797,7 @@ async function processCompany(
           timeoutMs: adapter?.requestTimeoutMs,
         });
       } catch {
+        registerFetchFailure();
         genericJobs = [];
       }
       for (const j of genericJobs) maybeAcceptCandidate(j, 'generic_ats');
@@ -5754,6 +5816,7 @@ async function processCompany(
         // eslint-disable-next-line no-await-in-loop
         apiJobs = await crawlTeaserApiJobs(company, apiUrl);
       } catch {
+        registerFetchFailure();
         apiJobs = [];
       }
       for (const j of apiJobs) maybeAcceptCandidate(j, 'teaser_api');
@@ -5804,7 +5867,10 @@ async function processCompany(
             userAgent: adapter?.userAgent,
             timeoutMs: adapter?.requestTimeoutMs,
           });
-          if (!res.ok) continue;
+          if (!res.ok) {
+            if (isTransportFailureStatus(res.status)) registerFetchFailure();
+            continue;
+          }
           html = await res.text();
         }
         const sourceTag = jobLinkSources.get(detailUrl) || 'detail_link';
@@ -5870,7 +5936,9 @@ async function processCompany(
         maybeAcceptCandidate(parsed.job, 'html');
         result.scrapedJobPages += 1;
       } catch {
-        // ignore
+        // An error while reading this detail page is a failed observation of
+        // it, not a page that proves the job is gone.
+        registerFetchFailure();
       }
     }
   }

@@ -1639,19 +1639,24 @@ export function mergeSbbJobsWithDiscoveryState(sbbPriorSnapshot, parsedJobs, opt
   // records as fresh identities so mergePreserveLocaleData keeps their exact
   // ID/slug/history and leaves the missing-run counter unchanged. A healthy
   // login.org snapshot does not enter this branch, so real removals still use
-  // the normal two-miss grace and disappear on the third confirmed miss.
+  // the normal grace (CRAWLER_GRACE_PERIOD_MAX_MISSES confirmed misses are
+  // retained, the next one retires the job).
   if (options.loginDegraded === true) {
     for (const retainedLoginJob of sbbExisting) {
       if (!isLoginSbbJob(retainedLoginJob)) continue;
       const key = normalizeDetailUrl(retainedLoginJob?.url || '');
       if (!key || byUrl.has(key)) continue;
-      const { crawlerMissStreak: _priorMissStreak, ...observedLoginJob } = retainedLoginJob;
+      const { crawlerMissStreak: _priorMissStreak, crawlerMissAt: _priorMissAt, ...observedLoginJob } = retainedLoginJob;
       deduped.push(observedLoginJob);
     }
   }
 
   // Preserve existing AI translations and slugs
-  const cleanSbbJobs = mergePreserveLocaleData(sbbExisting, deduped).sort(
+  const cleanSbbJobs = mergePreserveLocaleData(
+    sbbExisting,
+    deduped,
+    Number.isFinite(options.nowMs) ? { nowMs: options.nowMs } : {},
+  ).sort(
     (a, b) => String(b.postedDate || '').localeCompare(String(a.postedDate || ''))
   );
   const merged = [...nonSbb, ...cleanSbbJobs];

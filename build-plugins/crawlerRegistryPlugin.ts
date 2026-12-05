@@ -157,9 +157,9 @@ function scanWorkflows(root: string): CrawlerWorkflowEntry[] {
  context: 'jobs',
  summaryKey: null,
  description: 'Dispatcher centralizzato — avvia tutti i crawler-group in sequenza con ritardo configurabile.',
- details: `Dispatcha i ${groupFiles.length} workflow crawler-group (ognuno esegue in parallelo, come background steps, i crawler del proprio gruppo). Nessun crawler ha più uno schedule individuale. Runs 2×/day (09:00 + 21:00 UTC).`,
+ details: `Dispatcha i ${groupFiles.length} workflow crawler-group (ognuno esegue in parallelo, come background steps, i crawler del proprio gruppo). Nessun crawler ha più uno schedule individuale. Runs 1×/day (21:00 UTC).`,
  expectedDuration: '60-90 min',
- schedule: '09:00 / 21:00',
+ schedule: '21:00',
  defaultInputs: { group: 'all', delay_seconds: '60', dry_run: 'false' },
  });
  }
