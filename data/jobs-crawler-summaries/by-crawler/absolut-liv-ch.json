@@ -1,7 +1,7 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-05T10:10:10.862Z",
+  "generatedAt": "2026-12-05T22:33:09.609Z",
   "total": 1,
   "discovered": 116,
   "parsed": 8,
@@ -227,20 +227,22 @@
   "detailCandidates": 116,
   "detailGone": 0,
   "detailRejected": 9,
-  "resurrectedJobs": 1,
+  "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 181262,
-  "avgDurationMs": 181262,
+  "unchangedCount": 1,
+  "durationMs": 133555,
+  "avgDurationMs": 133555,
   "durationHistory": [
-    181262
+    133555
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "absolut-liv-ch-2472e9498cb1",
       "slug": "personalita-in-payroll-regione-del-baden-80-100-absolutliv-ag-baden",
@@ -253,7 +255,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100021-40-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:09:19.365Z",
+      "crawledAt": "2026-12-05T22:32:58.022Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -276,7 +278,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T10:09:19.365Z",
+      "validThrough": "2027-01-04T22:32:58.022Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -287,7 +289,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }
