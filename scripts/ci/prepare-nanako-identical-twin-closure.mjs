@@ -28,7 +28,7 @@ export const LOOP_SYNC_MANIFEST_PATH = 'scripts/ci/loop-sync-manifest.json';
 const ADAPTATION_ISSUE = 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/issues/2880';
 const MINT_APP_TOKEN_ADAPTATION_ISSUE = 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/issues/3041';
 const SHELL_CONTRACT_ADAPTATION_ISSUE = 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/issues/3078';
-const FOLLOWUP_ORPHAN_ADAPTATION_ISSUE = 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/issues/144';
+const FOLLOWUP_ORPHAN_ADAPTATION_ISSUE = 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/issues/144/';
 
 /**
  * Dependencies that are delivered byte-for-byte under `generator/` and must
