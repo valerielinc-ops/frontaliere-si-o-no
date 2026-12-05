@@ -1,22 +1,26 @@
 /**
  * stealth-browser.mjs — per-purpose CloakBrowser support. The crawler and the
- * assisted application runner may opt in with separate Remote Config flags
- * and license keys. CAPTCHA and anti-bot challenges are still handed to
- * Valerie; CloakBrowser is a browser transport, not a challenge solver.
+ * assisted application runner may opt in with separate Remote Config flags;
+ * both use ONE shared CloakBrowser license key. CAPTCHA and anti-bot
+ * challenges are still handed to Valerie; CloakBrowser is a browser transport,
+ * not a challenge solver.
  *
- * Each caller uses its own CloakBrowser license key (one concurrent session,
- * Remote Config):
- *
- *   purpose    flag (RC → env)           key (RC → env)
- *   crawler    STEALTH_BROWSER_CRAWLER   CLOAKBROWSER_LICENSE_KEY_CRAWLER
+ *   purpose    flag (RC → env)           key (RC → env, shared)
+ *   crawler    STEALTH_BROWSER_CRAWLER   CLOAKBROWSER_LICENSE_KEY_ASSISTED
  *   assisted   STEALTH_BROWSER_ASSISTED  CLOAKBROWSER_LICENSE_KEY_ASSISTED
  *
- * The crawler may borrow the assisted key, and only that: when CloakBrowser
- * refuses the crawler's own key as invalid or expired (a dead key, not a busy
- * seat), the launch is retried once with CLOAKBROWSER_LICENSE_KEY_ASSISTED.
- * The two then share one seat; whichever arrives second falls back to Chromium
- * as it always does, and a repaired crawler key is used again at once. The
- * assisted purpose never borrows the crawler's key.
+ * The key holds ONE concurrent session, so the seat has one turn order, with
+ * the assisted application (a paid service) first (owner decision 2026-12-05;
+ * the separate crawler key was refused as invalid and is no longer read):
+ *
+ *   - the crawler takes the seat only while no assisted run is queued or
+ *     running (scripts/lib/cloakbrowser-seat.mjs), asks again at every launch
+ *     (the escalation in playwright-runtime.mjs releases the seat after each
+ *     page) and gives the seat back, by closing its CloakBrowser, as soon as
+ *     an assisted run appears;
+ *   - the assisted runner retries a seat the vendor reports as taken for a few
+ *     seconds, then falls back to Chromium: it never waits long for a crawler
+ *     and never fails because of one.
  *
  * The flag's safe local default is off ('0'): without Remote Config nothing
  * changes. Activation is per run: the workflow's `node scripts/load-rc-env.mjs`
@@ -24,19 +28,21 @@
  *
  * When the key's only seat is taken (another run holds it, or a crashed one
  * has not released it yet — up to 4 min on a free key), when the key is
- * refused, or when the binary cannot start, the launch falls back to the
- * current Chromium (launchChromium) instead of failing: the run goes on as it
- * did before this file existed.
+ * refused, when the crawler must leave the seat to an assisted run, or when
+ * the binary cannot start, the launch falls back to the current Chromium
+ * (launchChromium) instead of failing: the run goes on as it did before this
+ * file existed.
  */
 import { ensureChromiumInstalled, launchChromium, __test as chromiumTest } from './ensure-chromium.mjs';
+import { assistedPriorityState, watchAssistedPriority } from './cloakbrowser-seat.mjs';
+
+// The one license key, shared by every purpose. Its name stays the assisted
+// one: that is the Remote Config parameter the owner kept.
+export const STEALTH_LICENSE_KEY_ENV = 'CLOAKBROWSER_LICENSE_KEY_ASSISTED';
 
 export const STEALTH_PURPOSES = Object.freeze({
-  crawler: Object.freeze({
-    flag: 'STEALTH_BROWSER_CRAWLER',
-    key: 'CLOAKBROWSER_LICENSE_KEY_CRAWLER',
-    fallbackKey: 'CLOAKBROWSER_LICENSE_KEY_ASSISTED',
-  }),
-  assisted: Object.freeze({ flag: 'STEALTH_BROWSER_ASSISTED', key: 'CLOAKBROWSER_LICENSE_KEY_ASSISTED' }),
+  crawler: Object.freeze({ flag: 'STEALTH_BROWSER_CRAWLER' }),
+  assisted: Object.freeze({ flag: 'STEALTH_BROWSER_ASSISTED' }),
 });
 
 // Optional upstream proxy for the stealth browser only (http://, socks5://).
@@ -48,6 +54,11 @@ export const STEALTH_PROXY_ENV = 'STEALTH_BROWSER_PROXY';
 const DENIAL_WAIT_MS = 2_500;
 const DENIAL_POLL_MS = 250;
 
+// The assisted application's patience for a seat a crawler still holds:
+// 2 retries 2 s apart, each costing up to DENIAL_WAIT_MS, so ~12 s in all.
+const ASSISTED_SEAT_RETRIES = 2;
+const ASSISTED_SEAT_RETRY_MS = 2_000;
+
 const ENGINE = Symbol.for('frontaliere.stealthBrowser.engine');
 
 /** Whether `purpose` should use CloakBrowser in this run, and with which key. */
@@ -55,11 +66,9 @@ export function stealthConfig(purpose, env = process.env) {
   const spec = STEALTH_PURPOSES[purpose];
   if (!spec) throw new Error(`stealth-browser: unknown purpose "${purpose}"`);
   const flagOn = String(env[spec.flag] ?? '0').trim() === '1';
-  const licenseKey = String(env[spec.key] ?? '').trim();
+  const licenseKey = String(env[STEALTH_LICENSE_KEY_ENV] ?? '').trim();
   const reason = !flagOn ? 'disabled' : !/^cb_\w+$/.test(licenseKey) ? 'no_license_key' : null;
-  const borrowed = spec.fallbackKey ? String(env[spec.fallbackKey] ?? '').trim() : '';
-  const fallbackLicenseKey = /^cb_\w+$/.test(borrowed) && borrowed !== licenseKey ? borrowed : '';
-  return { enabled: reason === null, reason, licenseKey, fallbackLicenseKey, proxy: String(env[STEALTH_PROXY_ENV] ?? '').trim() };
+  return { enabled: reason === null, reason, licenseKey, proxy: String(env[STEALTH_PROXY_ENV] ?? '').trim() };
 }
 
 /** Why a CloakBrowser launch did not give a usable browser (never the key). */
@@ -126,7 +135,7 @@ async function lateDenial(cloak, browser, waitMs) {
  * @param {object} [options.fallbackOptions] launchChromium options (default { headless })
  * @param {object} [options.env=process.env]
  * @param {(line: string) => void} [options.log]
- * @param {object} [options.deps] tests: { cloak, launchChromium, ensureChromiumInstalled, denialWaitMs }
+ * @param {object} [options.deps] tests: { cloak, launchChromium, ensureChromiumInstalled, denialWaitMs, assistedState, watchIntervalMs, seatRetries, seatRetryMs }
  */
 export async function launchStealthOrChromium({
   purpose,
@@ -147,6 +156,18 @@ export async function launchStealthOrChromium({
   };
   if (!config.enabled) return fallback(config.reason);
 
+  // The seat is the assisted application's first: the crawler asks before it
+  // takes it, and only an affirmative "no assisted run" lets it through.
+  const readAssistedState = () => (deps.assistedState || assistedPriorityState)({ env, log });
+  if (purpose === 'crawler') {
+    const state = await readAssistedState();
+    if (state !== 'idle') {
+      const why = state === 'active' ? 'assisted_priority' : 'seat_signal_unavailable';
+      log(`[stealth-browser] crawler: ${why} → Chromium`);
+      return fallback(why);
+    }
+  }
+
   let cloak;
   try {
     cloak = deps.cloak || (await import('cloakbrowser'));
@@ -164,8 +185,8 @@ export async function launchStealthOrChromium({
     ...(humanize ? { humanize: true } : {}),
     ...(config.proxy ? { proxy: config.proxy } : {}),
   };
-  const attempt = async (key = config.licenseKey) => {
-    const browser = await cloak.launch({ ...launchOptions, licenseKey: key });
+  const attempt = async () => {
+    const browser = await cloak.launch(launchOptions);
     const denial = await lateDenial(cloak, browser, deps.denialWaitMs ?? DENIAL_WAIT_MS);
     if (denial) {
       await browser.close().catch(() => {});
@@ -173,27 +194,37 @@ export async function launchStealthOrChromium({
     }
     return browser;
   };
+  const opened = (browser, note = '') => {
+    log(`[stealth-browser] ${purpose}: CloakBrowser${note}`);
+    if (purpose === 'crawler') {
+      watchAssistedPriority(browser, {
+        env,
+        log,
+        readState: readAssistedState,
+        intervalMs: deps.watchIntervalMs,
+      });
+    }
+    return mark(browser, 'cloakbrowser');
+  };
 
   let reason;
-  // The key the last launch used: a retry after installing system libraries
-  // must not fall back to the dedicated key the vendor already refused.
-  let activeKey = config.licenseKey;
   try {
-    const browser = await attempt();
-    log(`[stealth-browser] ${purpose}: CloakBrowser`);
-    return mark(browser, 'cloakbrowser');
+    return opened(await attempt());
   } catch (error) {
     reason = classifyStealthFailure(error);
-    // A dead dedicated key is not a busy seat: the shared key may still open.
-    if (reason === 'license_invalid' && config.fallbackLicenseKey) {
-      log(`[stealth-browser] ${purpose}: its own license key was refused (license_invalid) → trying the shared key`);
-      try {
-        activeKey = config.fallbackLicenseKey;
-        const browser = await attempt(activeKey);
-        log(`[stealth-browser] ${purpose}: CloakBrowser (shared key)`);
-        return mark(browser, 'cloakbrowser');
-      } catch (sharedError) {
-        reason = classifyStealthFailure(sharedError);
+    // The assisted application never waits long for a crawler that holds the
+    // seat: a few short retries (the crawler leaves as soon as it sees the
+    // assisted run), then Chromium as always.
+    if (purpose === 'assisted') {
+      const retries = deps.seatRetries ?? ASSISTED_SEAT_RETRIES;
+      const spacing = deps.seatRetryMs ?? ASSISTED_SEAT_RETRY_MS;
+      for (let n = 0; n < retries && reason === 'session_in_use'; n += 1) {
+        await sleep(spacing);
+        try {
+          return opened(await attempt(), ' (seat freed)');
+        } catch (retryError) {
+          reason = classifyStealthFailure(retryError);
+        }
       }
     }
     // A fresh runner may lack Chromium's system libraries: the same install
@@ -201,9 +232,7 @@ export async function launchStealthOrChromium({
     if (reason === 'missing_system_libs') {
       try {
         await (deps.ensureChromiumInstalled || ensureChromiumInstalled)();
-        const browser = await attempt(activeKey);
-        log(`[stealth-browser] ${purpose}: CloakBrowser (after installing system libraries)`);
-        return mark(browser, 'cloakbrowser');
+        return opened(await attempt(), ' (after installing system libraries)');
       } catch (retryError) {
         reason = classifyStealthFailure(retryError);
       }

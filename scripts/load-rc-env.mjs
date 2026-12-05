@@ -57,7 +57,6 @@ export const SITE_ONLY_RC_KEYS = new Set([
   // Stealth browser and crawler policy (owner decision 2026-11-09), read only
   // by site scripts: scripts/lib/stealth-browser.mjs, robots-policy.mjs.
   'CLOAKBROWSER_LICENSE_KEY_ASSISTED',
-  'CLOAKBROWSER_LICENSE_KEY_CRAWLER',
   'STEALTH_BROWSER_ASSISTED',
   'STEALTH_BROWSER_CRAWLER',
   'STEALTH_BROWSER_PROXY',
@@ -617,12 +616,12 @@ export const RC_TO_ENV = {
   ENABLE_OMNIROUTE_FALLBACK:      ['ENABLE_OMNIROUTE_FALLBACK'],
 
   // Stealth browser (owner decision 2026-11-09, scripts/lib/stealth-browser.mjs):
-  // one CloakBrowser license key per use (one concurrent session each), the
-  // per-use switches ('1' = on; unset or '0' = the usual Chromium), and an
-  // optional upstream proxy for the stealth browser only (may carry
-  // credentials, so it stays masked).
+  // ONE CloakBrowser license key shared by crawler and assisted runner (one
+  // concurrent session; the assisted application has the seat first, see
+  // scripts/lib/cloakbrowser-seat.mjs), the per-use switches ('1' = on; unset
+  // or '0' = the usual Chromium), and an optional upstream proxy for the
+  // stealth browser only (may carry credentials, so it stays masked).
   CLOAKBROWSER_LICENSE_KEY_ASSISTED: ['CLOAKBROWSER_LICENSE_KEY_ASSISTED'],
-  CLOAKBROWSER_LICENSE_KEY_CRAWLER:  ['CLOAKBROWSER_LICENSE_KEY_CRAWLER'],
   STEALTH_BROWSER_ASSISTED:       ['STEALTH_BROWSER_ASSISTED'],
   STEALTH_BROWSER_CRAWLER:        ['STEALTH_BROWSER_CRAWLER'],
   STEALTH_BROWSER_PROXY:          ['STEALTH_BROWSER_PROXY'],

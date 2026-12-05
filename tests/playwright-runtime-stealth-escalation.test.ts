@@ -2,8 +2,9 @@
  * Crawler anti-bot escalation (owner decision 2026-11-09). With
  * STEALTH_BROWSER_CRAWLER on, a page the vanilla Chromium could not get
  * (403/429/522 or a challenge title) is fetched once more in CloakBrowser on
- * the crawler's key, past the Cloudflare challenge; the context stays there.
- * With the flag off, or the key's only seat taken, the original
+ * the shared key, past the Cloudflare challenge. The seat goes back after each
+ * page (the assisted application has it first). With the flag off, or the
+ * seat not ours, the original
  * AntiBotBlockError surfaces exactly as before.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -16,7 +17,7 @@ import {
 } from '../scripts/lib/ats-clients/playwright-runtime.mjs';
 
 const KEY = 'cb_0123456789abcdef0123456789abcdef';
-const ON = { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_CRAWLER: KEY };
+const ON = { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_ASSISTED: KEY };
 const SESSION_LIMIT = 'CloakBrowser Pro: session limit reached for your plan.';
 
 const DIRECT_CRAWLER_BROWSER_FILES = [
@@ -90,6 +91,8 @@ function setup({ vanillaPages, stealthPages, launch }: {
   const stealthDeps = {
     cloak,
     denialWaitMs: 0,
+    assistedState: vi.fn(async () => 'idle'),
+    watchIntervalMs: 3_600_000,
     launchChromium: vi.fn(async () => ({ close: vi.fn(async () => {}) })),
   };
   return { vanillaBrowser, context, stealthContext, cloakBrowser, cloak, stealthDeps };
@@ -103,7 +106,7 @@ describe('fetchWithRateLimit stealth escalation', () => {
     expect(t.cloak.launch).not.toHaveBeenCalled();
   });
 
-  it('re-fetches a blocked page in CloakBrowser, past the interstitial, and stays there', async () => {
+  it('re-fetches a blocked page in CloakBrowser, past the interstitial, and keeps going there while a page is open', async () => {
     const first = stealthPage([{ title: 'Just a moment...', cfInterstitial: true }, { title: 'Jobs at Acme' }]);
     const second = stealthPage([{ title: 'Job 42 at Acme' }], 200);
     const t = setup({ vanillaPages: [blockedPage()], stealthPages: [first, second] });
@@ -123,14 +126,14 @@ describe('fetchWithRateLimit stealth escalation', () => {
 
     expect(await fetchWithRateLimit(t.context as never, 'https://acme.test/jobs/42', options)).toBe(second);
     expect(t.context.newPage).toHaveBeenCalledTimes(1); // the second fetch skipped the vanilla browser
-    expect(t.cloak.launch).toHaveBeenCalledTimes(1); // one CloakBrowser per vanilla browser
+    expect(t.cloak.launch).toHaveBeenCalledTimes(1); // the first page is still open: same seat
 
     await closeAll(t.vanillaBrowser as never);
     expect(t.cloakBrowser.close).toHaveBeenCalled(); // frees the key's seat
     expect(t.vanillaBrowser.close).toHaveBeenCalled();
   });
 
-  it('surfaces the original block when the crawler key is already in use', async () => {
+  it('surfaces the original block when the seat is already in use', async () => {
     const t = setup({
       vanillaPages: [blockedPage()],
       stealthPages: [],
@@ -173,6 +176,68 @@ describe('fetchWithRateLimit stealth escalation — review #17750', () => {
     expect(t.cloakBrowser.close).toHaveBeenCalledTimes(1);
     await closeAll(t.vanillaBrowser as never);
     expect(t.vanillaBrowser.close).toHaveBeenCalled();
+  });
+});
+
+describe('fetchWithRateLimit stealth escalation — one shared seat', () => {
+  function closablePage(states: Array<{ title: string; cfInterstitial?: boolean }>, status = 200) {
+    const page = stealthPage(states, status) as ReturnType<typeof stealthPage> & { once: (event: string, fn: () => void) => void; fireClose: () => void };
+    let onClose: () => void = () => {};
+    page.once = (_event, fn) => { onClose = fn; };
+    page.fireClose = () => onClose();
+    return page;
+  }
+
+  it('gives the seat back when the page closes and asks again for the next one', async () => {
+    const first = closablePage([{ title: 'Jobs at Acme' }], 200);
+    const second = closablePage([{ title: 'Job 42 at Acme' }], 200);
+    const t = setup({ vanillaPages: [blockedPage()], stealthPages: [first, second] });
+    const options = { minDelayMs: 0, env: ON, stealthDeps: t.stealthDeps, challengeTimeoutMs: 2_000 };
+
+    expect(await fetchWithRateLimit(t.context as never, 'https://acme.test/jobs', options)).toBe(first);
+    expect(t.stealthDeps.assistedState).toHaveBeenCalledTimes(1);
+    expect(t.cloakBrowser.close).not.toHaveBeenCalled();
+
+    first.fireClose();
+    await vi.waitFor(() => expect(t.cloakBrowser.close).toHaveBeenCalledTimes(1));
+
+    // Escalated context: the next page goes to CloakBrowser again, after a new look at the assisted runs.
+    expect(await fetchWithRateLimit(t.context as never, 'https://acme.test/jobs/42', options)).toBe(second);
+    expect(t.cloak.launch).toHaveBeenCalledTimes(2);
+    expect(t.stealthDeps.assistedState).toHaveBeenCalledTimes(2);
+    expect(t.context.newPage).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the seat while another page is still open', async () => {
+    const first = closablePage([{ title: 'Jobs at Acme' }], 200);
+    const second = closablePage([{ title: 'Job 42 at Acme' }], 200);
+    const t = setup({ vanillaPages: [blockedPage()], stealthPages: [first, second] });
+    const options = { minDelayMs: 0, env: ON, stealthDeps: t.stealthDeps, challengeTimeoutMs: 2_000 };
+    await fetchWithRateLimit(t.context as never, 'https://acme.test/jobs', options);
+    await fetchWithRateLimit(t.context as never, 'https://acme.test/jobs/42', options);
+    first.fireClose();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(t.cloakBrowser.close).not.toHaveBeenCalled();
+    second.fireClose();
+    await vi.waitFor(() => expect(t.cloakBrowser.close).toHaveBeenCalledTimes(1));
+  });
+
+  it('frees the seat at once when the escalated page is refused', async () => {
+    const hard = stealthPage([{ title: 'Forbidden' }], 403);
+    const t = setup({ vanillaPages: [blockedPage()], stealthPages: [hard] });
+    await expect(fetchWithRateLimit(t.context as never, 'https://acme.test/jobs', { minDelayMs: 0, env: ON, stealthDeps: t.stealthDeps, challengeTimeoutMs: 50 }))
+      .rejects.toBeInstanceOf(AntiBotBlockError);
+    expect(t.cloakBrowser.close).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['active', 'unknown'])('does not take the seat while the assisted state is %s: the original block surfaces', async (state) => {
+    const t = setup({ vanillaPages: [blockedPage()], stealthPages: [] });
+    t.stealthDeps.assistedState.mockResolvedValue(state);
+    const error = await fetchWithRateLimit(t.context as never, 'https://acme.test/jobs', { minDelayMs: 0, env: ON, stealthDeps: t.stealthDeps })
+      .catch((err: unknown) => err);
+    expect(error).toBeInstanceOf(AntiBotBlockError);
+    expect((error as Error).message).toMatch(/status=403/);
+    expect(t.cloak.launch).not.toHaveBeenCalled();
   });
 });
 
