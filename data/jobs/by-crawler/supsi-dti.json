@@ -984,8 +984,8 @@
       "slugByLocale": {
         "it": "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-dti-manno",
         "en": "dozentin-bzw-dozent-fur-deutschdidaktik-supsi-dti-manno",
-        "de": "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-dti-manno",
-        "fr": "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-dti-manno"
+        "de": "lehrer-forscher-lehrer-forscher-in-deutscher-didaktik-supsi-dti-manno",
+        "fr": "enseignant-chercheur-enseignant-chercheur-en-didactique-allemande-supsi-dti-manno"
       },
       "requirementsByLocale": {
         "it": [
@@ -1036,10 +1036,12 @@
           "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-manno-l4sv3k"
         ],
         "de": [
-          "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-manno-l4sv3k"
+          "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-manno-l4sv3k",
+          "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-dti-manno"
         ],
         "fr": [
-          "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-manno-l4sv3k"
+          "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-manno-l4sv3k",
+          "docente-ricercatrice-docente-ricercatore-in-didattica-del-tedesco-supsi-dti-manno"
         ]
       },
       "previousSlugs": [

@@ -2986,12 +2986,12 @@
     },
     {
       "id": "ikea-9245f22a6908",
-      "slug": "mitabeiter-in-logistik-picking-100-ikea-ch",
+      "slug": "addetto-a-alla-logistica-picking-100-ikea-rothenburg-luzern",
       "slugByLocale": {
         "de": "mitabeiter-in-logistik-picking-100-ikea-ch",
-        "it": "mitabeiter-in-logistik-picking-100-ikea-ch",
-        "en": "mitabeiter-in-logistik-picking-100-ikea-ch",
-        "fr": "mitabeiter-in-logistik-picking-100-ikea-ch"
+        "it": "addetto-a-alla-logistica-picking-100-ikea-rothenburg-luzern",
+        "en": "logistics-picking-associate-100-ikea-rothenburg-luzern",
+        "fr": "collaborateur-rice-logistique-preparation-de-commandes-a-100-ikea-rothenburg-luzern"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -3064,16 +3064,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-05T09:37:07.035Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T09:37:07.035Z"
+      "firstSeenAt": "2026-12-05T09:37:07.035Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitabeiter-in-logistik-picking-100-ikea-ch"
+        ],
+        "en": [
+          "mitabeiter-in-logistik-picking-100-ikea-ch"
+        ],
+        "fr": [
+          "mitabeiter-in-logistik-picking-100-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-8bd6f2e51a2b",
-      "slug": "mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00-ikea-ch",
+      "slug": "addetto-a-alla-logistica-picking-50-turno-mattutino-05-00-09-00-06-00-10-00-ikea-rothenburg-luzern",
       "slugByLocale": {
         "de": "mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00-ikea-ch",
-        "it": "mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00-ikea-ch",
-        "en": "mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00-ikea-ch",
-        "fr": "mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00-ikea-ch"
+        "it": "addetto-a-alla-logistica-picking-50-turno-mattutino-05-00-09-00-06-00-10-00-ikea-rothenburg-luzern",
+        "en": "logistics-picking-associate-50-early-shift-05-00-09-00-06-00-10-00-ikea-rothenburg-luzern",
+        "fr": "collaborateur-rice-logistique-preparation-de-commandes-a-50-equipe-du-matin-05-00-09-00-06-00-10-00-ikea-rothenburg"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -3146,7 +3157,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-05T09:37:07.032Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T09:37:07.032Z"
+      "firstSeenAt": "2026-12-05T09:37:07.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00-ikea-ch"
+        ],
+        "en": [
+          "mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00-ikea-ch"
+        ],
+        "fr": [
+          "mitabeiter-in-logistik-picking-50-fruhschicht-05-00-09-00-06-00-10-00-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-ba74636281ba",

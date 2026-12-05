@@ -1605,7 +1605,7 @@
     },
     {
       "title": "Köchin/Koch",
-      "slug": "kochin-koch-confederazione-liestal",
+      "slug": "cucina-confederazione-svizzera-liestal",
       "url": "https://jobs.admin.ch/posti-vacanti/koechin-koch/15505d09-f33d-4641-a542-e018c906c33e",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21076",
       "company": "Confederazione Svizzera",
@@ -1642,9 +1642,9 @@
       },
       "slugByLocale": {
         "de": "kochin-koch-confederazione-liestal",
-        "it": "kochin-koch-confederazione-liestal",
-        "en": "kochin-koch-confederazione-liestal",
-        "fr": "kochin-koch-confederazione-liestal"
+        "it": "cucina-confederazione-svizzera-liestal",
+        "en": "cook-confederazione-svizzera-liestal",
+        "fr": "cuire-confederazione-svizzera-liestal"
       },
       "id": "confederazione-ticino-782506e883f0",
       "salaryMin": 62000,
@@ -1667,7 +1667,18 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T10:19:15.642Z"
+      "firstSeenAt": "2026-12-05T10:19:15.642Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-confederazione-liestal"
+        ],
+        "en": [
+          "kochin-koch-confederazione-liestal"
+        ],
+        "fr": [
+          "kochin-koch-confederazione-liestal"
+        ]
+      }
     },
     {
       "title": "Ordentliche Richterin / Ordentlicher Richter mit Hauptsprache Französisch",
@@ -18324,19 +18335,21 @@
         "en": "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
         "de": "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
         "fr": "gestionnaire-bim-et-chef-de-projet-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
-        "it": "responsabile-bim-e-responsabile-di-progetto-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930"
+        "it": "bim-manager-in-e-projektleiter-in-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp"
       },
       "id": "confederazione-ticino-47ced81b7cdc",
       "previousSlugsByLocale": {
         "it": [
-          "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp"
+          "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
+          "responsabile-bim-e-responsabile-di-progetto-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930"
         ],
         "fr": [
           "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp"
         ]
       },
       "previousSlugs": [
-        "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp"
+        "bim-manager-in-und-projektleiter-in-confederazione-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930-visp",
+        "responsabile-bim-e-responsabile-di-progetto-confederazione-svizzera-uttigenstrasse-54-3600-thun-oder-bahnhofplatz-1-3930"
       ],
       "salaryMin": 105500,
       "salaryMax": 160000,

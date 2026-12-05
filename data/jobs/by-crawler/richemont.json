@@ -12815,7 +12815,7 @@
       "slugByLocale": {
         "en": "payment-accounting-process-analyst-richemont-villars-sur-glane",
         "it": "payment-accounting-process-analyst-richemont-villars-sur-glane",
-        "de": "payment-accounting-process-analyst-richemont-villars-sur-glane",
+        "de": "analyst-fur-zahlungs-und-buchhaltungsprozesse-richemont-villars-sur-glane",
         "fr": "payment-accounting-process-analyst-richemont-villars-sur-glane"
       },
       "company": "Richemont",
@@ -12879,7 +12879,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T09:47:22.833Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T09:47:22.833Z"
+      "firstSeenAt": "2026-12-05T09:47:22.833Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "payment-accounting-process-analyst-richemont-villars-sur-glane"
+        ]
+      }
     },
     {
       "id": "richemont-a4707066149e",
@@ -15339,12 +15344,12 @@
     },
     {
       "id": "richemont-39c62eede96d",
-      "slug": "client-advisor-richemont-zurich-2",
+      "slug": "client-consulente-vacheron-constantin-zurich",
       "slugByLocale": {
         "en": "client-advisor-richemont-zurich",
-        "it": "client-advisor-richemont-zurich-2",
-        "de": "client-advisor-richemont-zurich-2",
-        "fr": "client-advisor-richemont-zurich-2"
+        "it": "client-consulente-vacheron-constantin-zurich",
+        "de": "client-berater-vacheron-constantin-zurich",
+        "fr": "client-conseiller-vacheron-constantin-zurich"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -15408,7 +15413,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:47:22.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.172Z"
+      "firstSeenAt": "2026-12-03T09:33:12.172Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "client-advisor-richemont-zurich-2"
+        ],
+        "de": [
+          "client-advisor-richemont-zurich-2"
+        ],
+        "fr": [
+          "client-advisor-richemont-zurich-2"
+        ]
+      },
+      "previousSlugs": [
+        "client-advisor-richemont-zurich-2"
+      ]
     },
     {
       "id": "richemont-c55ce9cb600e",
@@ -15584,12 +15603,12 @@
     },
     {
       "id": "richemont-0a37148c8ddb",
-      "slug": "watch-designer-100-richemont-schaffhausen",
+      "slug": "designer-di-orologi-100-iwc-schaffhausen",
       "slugByLocale": {
         "en": "watch-designer-100-richemont-schaffhausen",
-        "it": "watch-designer-100-richemont-schaffhausen",
-        "de": "watch-designer-100-richemont-schaffhausen",
-        "fr": "watch-designer-100-richemont-schaffhausen"
+        "it": "designer-di-orologi-100-iwc-schaffhausen",
+        "de": "uhrendesigner-100-iwc-schaffhausen",
+        "fr": "designer-horloger-100-iwc-schaffhausen"
       },
       "company": "IWC",
       "companyKey": "richemont",
@@ -15652,7 +15671,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:47:22.758Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T09:47:22.758Z"
+      "firstSeenAt": "2026-12-05T09:47:22.758Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "watch-designer-100-richemont-schaffhausen"
+        ],
+        "de": [
+          "watch-designer-100-richemont-schaffhausen"
+        ],
+        "fr": [
+          "watch-designer-100-richemont-schaffhausen"
+        ]
+      }
     },
     {
       "id": "richemont-a1a03b96510c",
@@ -16243,10 +16273,10 @@
     },
     {
       "id": "richemont-f4ceeb5af356",
-      "slug": "etudiant-annualise-h-f-richemont-villars-sur-glane",
+      "slug": "studente-annuale-m-f-richemont-villars-sur-glane",
       "slugByLocale": {
         "fr": "etudiant-annualise-h-f-richemont-villars-sur-glane",
-        "it": "etudiant-annualise-h-f-richemont-villars-sur-glane",
+        "it": "studente-annuale-m-f-richemont-villars-sur-glane",
         "en": "etudiant-annualise-h-f-richemont-villars-sur-glane",
         "de": "etudiant-annualise-h-f-richemont-villars-sur-glane"
       },
@@ -16311,7 +16341,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T09:47:22.744Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-12T21:29:26.983Z"
+      "firstSeenAt": "2026-10-12T21:29:26.983Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "etudiant-annualise-h-f-richemont-villars-sur-glane"
+        ]
+      }
     },
     {
       "id": "richemont-42d6802ee8d9",
@@ -16572,12 +16607,12 @@
     },
     {
       "id": "richemont-98fafbf359fc",
-      "slug": "constructeur-mouvements-f-h-richemont-plan-les-ouates",
+      "slug": "movimenti-del-produttore-m-f-vacheron-constantin-plan-les-ouates",
       "slugByLocale": {
         "fr": "constructeur-mouvements-f-h-richemont-plan-les-ouates",
-        "it": "constructeur-mouvements-f-h-richemont-plan-les-ouates",
-        "en": "constructeur-mouvements-f-h-richemont-plan-les-ouates",
-        "de": "constructeur-mouvements-f-h-richemont-plan-les-ouates"
+        "it": "movimenti-del-produttore-m-f-vacheron-constantin-plan-les-ouates",
+        "en": "manufacturer-movements-m-f-vacheron-constantin-plan-les-ouates",
+        "de": "hersteller-uhrwerke-m-w-vacheron-constantin-plan-les-ouates"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -16640,7 +16675,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:47:22.736Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T09:47:22.736Z"
+      "firstSeenAt": "2026-12-05T09:47:22.736Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "constructeur-mouvements-f-h-richemont-plan-les-ouates"
+        ],
+        "en": [
+          "constructeur-mouvements-f-h-richemont-plan-les-ouates"
+        ],
+        "de": [
+          "constructeur-mouvements-f-h-richemont-plan-les-ouates"
+        ]
+      }
     },
     {
       "id": "richemont-3c716072e34f",
@@ -16732,8 +16778,8 @@
       "slugByLocale": {
         "en": "3d-designer-events-visual-merchandising-richemont-meyrin",
         "it": "3d-designer-events-visual-merchandising-richemont-meyrin",
-        "de": "3d-designer-events-visual-merchandising-richemont-meyrin",
-        "fr": "3d-designer-events-visual-merchandising-richemont-meyrin"
+        "de": "3d-designer-fur-veranstaltungen-und-visuelle-warenprasentation-jaeger-lecoultre-meyrin",
+        "fr": "designer-3d-evenements-marchandisation-visuelle-jaeger-lecoultre-meyrin"
       },
       "company": "Jaeger-LeCoultre",
       "companyKey": "richemont",
@@ -16796,7 +16842,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:47:22.733Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T09:47:22.733Z"
+      "firstSeenAt": "2026-12-05T09:47:22.733Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "3d-designer-events-visual-merchandising-richemont-meyrin"
+        ],
+        "fr": [
+          "3d-designer-events-visual-merchandising-richemont-meyrin"
+        ]
+      }
     },
     {
       "id": "richemont-c702301a2ccb",
@@ -16887,12 +16941,12 @@
     },
     {
       "id": "richemont-02d7427851c1",
-      "slug": "horloger-mission-temporaire-vacheron-constantin-plan-les-ouates",
+      "slug": "orologio-missione-temporanea-vacheron-constantin-plan-les-ouates",
       "slugByLocale": {
         "fr": "horloger-mission-temporaire-richemont-plan-les-ouates",
-        "it": "horloger-mission-temporaire-vacheron-constantin-plan-les-ouates",
-        "en": "horloger-mission-temporaire-richemont-plan-les-ouates",
-        "de": "horloger-mission-temporaire-richemont-plan-les-ouates"
+        "it": "orologio-missione-temporanea-vacheron-constantin-plan-les-ouates",
+        "en": "watch-temporary-mission-vacheron-constantin-plan-les-ouates",
+        "de": "watch-temporare-mission-vacheron-constantin-plan-les-ouates"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -16939,11 +16993,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "horloger-mission-temporaire-richemont-plan-les-ouates",
+          "horloger-mission-temporaire-vacheron-constantin-plan-les-ouates"
+        ],
+        "en": [
+          "horloger-mission-temporaire-richemont-plan-les-ouates"
+        ],
+        "de": [
           "horloger-mission-temporaire-richemont-plan-les-ouates"
         ]
       },
       "previousSlugs": [
-        "horloger-mission-temporaire-richemont-plan-les-ouates"
+        "horloger-mission-temporaire-richemont-plan-les-ouates",
+        "horloger-mission-temporaire-vacheron-constantin-plan-les-ouates"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -16967,12 +17029,12 @@
     },
     {
       "id": "richemont-f656448412ee",
-      "slug": "manufacturing-controller-watch-movement-richemont-plan-les-ouates",
+      "slug": "controllore-di-produzione-orologio-e-movimento-piaget-plan-les-ouates",
       "slugByLocale": {
         "en": "manufacturing-controller-watch-movement-richemont-plan-les-ouates",
-        "it": "manufacturing-controller-watch-movement-richemont-plan-les-ouates",
-        "de": "manufacturing-controller-watch-movement-richemont-plan-les-ouates",
-        "fr": "manufacturing-controller-watch-movement-richemont-plan-les-ouates"
+        "it": "controllore-di-produzione-orologio-e-movimento-piaget-plan-les-ouates",
+        "de": "manufacturing-controller-uhr-bewegung-piaget-plan-les-ouates",
+        "fr": "controleur-de-fabrication-watch-movement-piaget-plan-les-ouates"
       },
       "company": "Piaget",
       "companyKey": "richemont",
@@ -17035,7 +17097,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:47:22.698Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T09:47:22.698Z"
+      "firstSeenAt": "2026-12-05T09:47:22.698Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manufacturing-controller-watch-movement-richemont-plan-les-ouates"
+        ],
+        "de": [
+          "manufacturing-controller-watch-movement-richemont-plan-les-ouates"
+        ],
+        "fr": [
+          "manufacturing-controller-watch-movement-richemont-plan-les-ouates"
+        ]
+      }
     },
     {
       "id": "richemont-9c453920b034",

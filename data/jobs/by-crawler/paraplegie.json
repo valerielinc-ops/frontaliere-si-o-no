@@ -3197,7 +3197,7 @@
       "slugByLocale": {
         "it": "operatrice-operatore-sociosanitario-a-ips-schweizer-paraplegiker-gruppe-nottwil",
         "en": "healthcare-specialist-icu-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "fachfrau-mann-gesundheit-ips-paraplegie-nottwil",
+        "de": "fachfrau-mann-gesundheit-ips-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "assistant-e-en-soins-et-sante-communautaire-en-unite-de-soins-intensifs-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3257,6 +3257,9 @@
         ],
         "fr": [
           "fachfrau-mann-gesundheit-ips-paraplegie-nottwil"
+        ],
+        "de": [
+          "fachfrau-mann-gesundheit-ips-paraplegie-nottwil"
         ]
       },
       "firstSeenAt": "2026-11-21T21:32:20.306Z",
@@ -3279,12 +3282,12 @@
     },
     {
       "id": "paraplegie-199efb4040c2",
-      "slug": "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil",
+      "slug": "responsabile-delle-applicazioni-collaboration-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
         "de": "applikationsmanager-in-collaboration-paraplegie-nottwil",
-        "it": "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil",
-        "en": "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil",
-        "fr": "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil"
+        "it": "responsabile-delle-applicazioni-collaboration-schweizer-paraplegiker-gruppe-nottwil",
+        "en": "application-manager-collaboration-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "gestionnaire-d-applications-collaboration-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -3332,11 +3335,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "applikationsmanager-in-collaboration-paraplegie-nottwil"
+          "applikationsmanager-in-collaboration-paraplegie-nottwil",
+          "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "en": [
+          "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "fr": [
+          "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil"
         ]
       },
       "previousSlugs": [
-        "applikationsmanager-in-collaboration-paraplegie-nottwil"
+        "applikationsmanager-in-collaboration-paraplegie-nottwil",
+        "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,

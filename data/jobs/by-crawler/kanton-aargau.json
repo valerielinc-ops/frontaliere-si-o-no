@@ -94,8 +94,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-reinigung-55-kanton-aargau-ch",
         "it": "mitarbeiterin-collaboratore-trice-reinigung-55-kanton-aargau-schafisheim",
-        "en": "mitarbeiterin-mitarbeiter-reinigung-55-kanton-aargau-ch",
-        "fr": "mitarbeiterin-mitarbeiter-reinigung-55-kanton-aargau-ch"
+        "en": "employee-employee-cleaning-55-kanton-aargau-schafisheim",
+        "fr": "nettoyage-des-employes-55-kanton-aargau-schafisheim"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -144,6 +144,12 @@
       "department": "Kantonspolizei",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-reinigung-55-kanton-aargau-ch"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-reinigung-55-kanton-aargau-ch"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-reinigung-55-kanton-aargau-ch"
         ]
       },

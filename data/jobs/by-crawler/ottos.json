@@ -4584,7 +4584,7 @@
         "it": "manager-m-f-otto-s-ag-lausanne",
         "en": "manager-m-f-otto-s-ag-lausanne",
         "de": "manager-m-w-otto-s-ag-lausanne",
-        "fr": "gerant-h-f-otto-s-ag-lausanne"
+        "fr": "gerant-m-w-d-otto-s-ag-lausanne"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -4634,7 +4634,8 @@
       "pensum": "100%",
       "previousSlugs": [
         "gerant-h-f-ottos-lausanne",
-        "gerant-m-w-d-otto-s-ag-lausanne"
+        "gerant-m-w-d-otto-s-ag-lausanne",
+        "gerant-h-f-otto-s-ag-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4648,7 +4649,8 @@
           "gerant-h-f-ottos-lausanne"
         ],
         "fr": [
-          "gerant-h-f-ottos-lausanne"
+          "gerant-h-f-ottos-lausanne",
+          "gerant-h-f-otto-s-ag-lausanne"
         ]
       },
       "firstSeenAt": "2026-11-11T09:45:21.664Z",

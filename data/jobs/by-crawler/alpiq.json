@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "alpiq-f05066085344",
-      "slug": "senior-gas-prop-trader-alpiq-olten",
+      "slug": "trader-senior-del-gas-per-conto-proprio-alpiq-olten",
       "slugByLocale": {
         "it": "trader-senior-del-gas-per-conto-proprio-alpiq-olten",
         "en": "senior-gas-prop-trader-alpiq-olten",
@@ -78,11 +78,16 @@
           "maxValue": 198000,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-gas-prop-trader-alpiq-olten"
+        ]
       }
     },
     {
       "id": "alpiq-722140b8ffd5",
-      "slug": "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen",
+      "slug": "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
       "slugByLocale": {
         "it": "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
         "en": "technical-operations-employee-at-gosgen-hydroelectric-power-plant-alpiq-niedergosgen",
@@ -128,6 +133,7 @@
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "de",
       "crawledAt": "2026-12-05T10:09:33.473Z",
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
       "retranslationAttempts": 58,
@@ -148,11 +154,15 @@
           "unitText": "YEAR"
         }
       },
-      "needsRetranslation": true
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen"
+        ]
+      }
     },
     {
       "id": "alpiq-f196c2eca833",
-      "slug": "senior-application-operation-manager-alpiq-switzerland",
+      "slug": "gestione-delle-applicazioni-senior-alpiq-lausanne",
       "slugByLocale": {
         "it": "gestione-delle-applicazioni-senior-alpiq-lausanne",
         "en": "senior-application-operation-manager-alpiq-switzerland",
@@ -204,6 +214,9 @@
       "previousSlugsByLocale": {
         "fr": [
           "senior-application-operation-manager-alpiq-switzerland"
+        ],
+        "it": [
+          "senior-application-operation-manager-alpiq-switzerland"
         ]
       },
       "firstSeenAt": "2026-12-02T15:06:33.616Z",
@@ -226,7 +239,7 @@
     },
     {
       "id": "alpiq-d4b7d5a85b98",
-      "slug": "senior-option-trader-alpiq-lausanne",
+      "slug": "commercio-di-opzione-senior-alpiq-lausanne",
       "slugByLocale": {
         "it": "commercio-di-opzione-senior-alpiq-lausanne",
         "en": "senior-option-trader-alpiq-lausanne",
@@ -279,8 +292,12 @@
         ],
         "fr": [
           "senior-option-trader-alpiq-lausanne"
+        ],
+        "it": [
+          "senior-option-trader-alpiq-lausanne"
         ]
       },
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2216,
       "retranslationAttempts": 5,
@@ -300,8 +317,7 @@
           "maxValue": 179500,
           "unitText": "YEAR"
         }
-      },
-      "needsRetranslation": true
+      }
     },
     {
       "id": "alpiq-fb57e3fc766f",
@@ -447,7 +463,7 @@
     },
     {
       "id": "alpiq-dc5e43985fb9",
-      "slug": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+      "slug": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
       "slugByLocale": {
         "it": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
         "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
@@ -500,8 +516,12 @@
         ],
         "fr": [
           "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
+        ],
+        "it": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
         ]
       },
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2396,
       "retranslationAttempts": 5,
@@ -521,8 +541,7 @@
           "maxValue": 127000,
           "unitText": "YEAR"
         }
-      },
-      "needsRetranslation": true
+      }
     },
     {
       "id": "alpiq-7bbd67c3dfa0",

@@ -18492,12 +18492,12 @@
     },
     {
       "id": "anker-swiss-d4ee60523e1a",
-      "slug": "maler-100-anker-swiss-ticino-ag-thorishaus-d4ee6052",
+      "slug": "pittura-100-anker-swiss-ticino-ag-thorishaus-d4ee6052",
       "slugByLocale": {
         "de": "maler-100-anker-swiss-ticino-ag-thorishaus-d4ee6052",
-        "it": "maler-100-anker-swiss-ticino-ag-thorishaus-d4ee6052",
-        "en": "maler-100-anker-swiss-ticino-ag-thorishaus-d4ee6052",
-        "fr": "maler-100-anker-swiss-ticino-ag-thorishaus-d4ee6052"
+        "it": "pittura-100-anker-swiss-ticino-ag-thorishaus-d4ee6052",
+        "en": "painter-100-anker-swiss-ticino-ag-thorishaus-d4ee6052",
+        "fr": "peintre-100-anker-swiss-ticino-ag-thorishaus-d4ee6052"
       },
       "slugDisambiguator": "d4ee6052",
       "company": "Anker Swiss Ticino AG",
@@ -18558,7 +18558,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T09:48:16.571Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:52:19.774Z"
+      "firstSeenAt": "2026-11-06T21:52:19.774Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-100-anker-swiss-ticino-ag-thorishaus-d4ee6052"
+        ],
+        "en": [
+          "maler-100-anker-swiss-ticino-ag-thorishaus-d4ee6052"
+        ],
+        "fr": [
+          "maler-100-anker-swiss-ticino-ag-thorishaus-d4ee6052"
+        ]
+      }
     },
     {
       "id": "anker-swiss-b595ba40d6c0",

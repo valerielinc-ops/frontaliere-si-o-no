@@ -28109,8 +28109,8 @@
       "slugByLocale": {
         "fr": "vendeur-vendeuse-denner",
         "it": "vendeur-vendeuse-denner-renens",
-        "en": "vendeur-vendeuse-denner",
-        "de": "vendeur-vendeuse-denner"
+        "en": "seller-seller-denner-renens",
+        "de": "verkaufer-verkaufer-denner-renens"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28166,6 +28166,12 @@
       "postingDateSource": "unknown",
       "previousSlugsByLocale": {
         "it": [
+          "vendeur-vendeuse-denner"
+        ],
+        "en": [
+          "vendeur-vendeuse-denner"
+        ],
+        "de": [
           "vendeur-vendeuse-denner"
         ]
       },

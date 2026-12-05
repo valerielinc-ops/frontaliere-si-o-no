@@ -2874,8 +2874,8 @@
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-efz-spitex-ch-thalwil",
         "it": "fachfrau-mann-gesundheit-cfc-spitex-zimmerberg-ag-thalwil",
-        "en": "fachfrau-mann-gesundheit-efz-spitex-ch-thalwil",
-        "fr": "fachfrau-mann-gesundheit-efz-spitex-ch-thalwil"
+        "en": "healthcare-assistant-efz-spitex-zimmerberg-ag-thalwil",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-spitex-zimmerberg-ag-thalwil"
       },
       "company": "Spitex Zimmerberg AG",
       "companyKey": "spitex-ch",
@@ -2923,6 +2923,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-efz-spitex-ch-thalwil"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-efz-spitex-ch-thalwil"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-efz-spitex-ch-thalwil"
         ]
       },

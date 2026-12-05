@@ -185,7 +185,7 @@
         "de": "receptionistin-receptionist-merian-iselin-basel",
         "it": "receptionistin-receptionist-merian-iselin-basel",
         "en": "receptionistin-receptionist-merian-iselin-basel",
-        "fr": "receptionistin-receptionist-merian-iselin-basel"
+        "fr": "receptionniste-receptionniste-merian-iselin-klinik-basel"
       },
       "company": "Merian Iselin Klinik",
       "companyKey": "merian-iselin",
@@ -246,7 +246,12 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T09:16:42.151Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "fr": [
+          "receptionistin-receptionist-merian-iselin-basel"
+        ]
+      }
     },
     {
       "id": "merian-iselin-6b3821b07ce3",
