@@ -1,7 +1,7 @@
 {
   "key": "buersten-technik",
   "label": "buersten-technik",
-  "generatedAt": "2026-12-05T10:06:32.263Z",
+  "generatedAt": "2026-12-05T21:55:33.992Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 3391,
-  "avgDurationMs": 3391,
+  "durationMs": 2891,
+  "avgDurationMs": 2891,
   "durationHistory": [
-    3391
+    2891
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:06:19.784Z",
+      "crawledAt": "2026-12-05T21:55:23.896Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-09-19T23:08:27.837Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T10:06:19.784Z",
+      "validThrough": "2027-01-04T21:55:23.896Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }
