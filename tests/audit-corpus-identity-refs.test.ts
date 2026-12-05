@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ALLOWLISTED_FILES,
   ALLOWLISTED_LINES,
+  SKIPPED_PREFIXES,
   auditFile,
   auditFiles,
   collectWorkingTreeFiles,
@@ -58,7 +59,7 @@ describe('audit-corpus-identity-refs: classification', () => {
 
   it('skips corpus content and node_modules, and reports a readable summary', () => {
     const report = auditFiles([
-      { path: 'packages/articles/content/blog/x.ts', content: OLD },
+      { path: `${SKIPPED_PREFIXES.find((prefix) => prefix.endsWith('/content/'))}blog/x.ts`, content: OLD },
       { path: 'node_modules/x/index.js', content: OLD },
       { path: 'scripts/live.mjs', content: `x('${OLD}')` },
     ]);
