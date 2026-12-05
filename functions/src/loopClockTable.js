@@ -102,7 +102,7 @@ const entries = [
     repo: 'corpus',
     workflow: 'fast-publish-section-nightly.yml',
     everyMinutes: 60,
-    introducedAt: '2026-12-06T12:00:00Z',
+    introducedAt: '2026-12-06T00:00:00Z',
     inputs: { dry_run: 'false' },
   },
   { id: 'site-loop-clock-observer', repo: 'site', workflow: 'orchestrator-heartbeat.yml', everyMinutes: 30 },
