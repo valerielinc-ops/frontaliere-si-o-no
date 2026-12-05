@@ -1,7 +1,7 @@
 {
   "crawlerKey": "barry-callebaut",
-  "assembledAt": "2026-12-05T09:35:00.152Z",
-  "runId": "47503590606",
+  "assembledAt": "2026-12-05T22:25:11.874Z",
+  "runId": "47571871035",
   "jobs": [
     {
       "id": "barry-callebaut-07e0df5dcc89",
@@ -34,7 +34,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Cocoa-Derivatives-Trader-8005/1428373800/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:34:52.197Z",
+      "crawledAt": "2026-12-05T22:25:04.174Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -89,7 +89,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:34:52.197Z",
+      "validThrough": "2027-01-04T22:25:04.174Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Director%2C-Group-Accounting-&-Reporting-Accounting-Policies-8005/1430935500/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:34:52.195Z",
+      "crawledAt": "2026-12-05T22:25:04.171Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -171,7 +171,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:34:52.195Z",
+      "validThrough": "2027-01-04T22:25:04.171Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://jobs.barry-callebaut.com/job/Zurich-Senior-Legal-Counsel-8005/1441744700/",
       "source": "Barry Callebaut Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:34:52.190Z",
+      "crawledAt": "2026-12-05T22:25:04.164Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -254,7 +254,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T09:34:52.190Z",
+      "validThrough": "2027-01-18T22:25:04.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -339,7 +339,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T09:42:02.889Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T22:25:04.181Z"
     }
   ]
 }

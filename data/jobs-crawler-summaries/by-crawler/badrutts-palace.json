@@ -1,7 +1,7 @@
 {
   "key": "badrutts-palace",
   "label": "Badrutt's Palace Hotel",
-  "generatedAt": "2026-12-05T09:35:22.302Z",
+  "generatedAt": "2026-12-05T22:25:38.980Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -15,74 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 4023,
-  "avgDurationMs": 4023,
+  "durationMs": 3915,
+  "avgDurationMs": 3915,
   "durationHistory": [
-    4023
+    3915
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "badrutts-palace-0e84aa67051e",
-      "slug": "hairstylist-m-f-d-stagione-di-punta-badrutt-s-palace-hotel-st-moritz",
-      "company": "Badrutt's Palace Hotel",
-      "companyKey": "badrutts-palace",
-      "companyDomain": "badruttscareers.com",
-      "title": "Hairstylist (m/f/d) - peak season",
-      "location": "St. Moritz",
-      "canton": "GR",
-      "url": "https://jobs.badruttscareers.com/en-GB/jobs/8800996-hairstylist-m-f-d-peak-season",
-      "source": "Badrutt's Palace Hotel Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-03T21:42:06.506Z",
-      "addressLocality": "St. Moritz",
-      "postalCode": "7500",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Ospitalità / Hotellerie",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26T14:53:01+01:00",
-      "postedDate": "2026-11-26T14:53:01+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.badruttscareers.com/en-GB/jobs/8800996-hairstylist-m-f-d-peak-season",
-      "firstSeenAt": "2026-09-01T00:46:37.073Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
-      "salarySource": "estimated",
-      "addressRegion": "GR",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Badrutt's Palace Hotel",
-        "streetAddress": "Via Serlas 27",
-        "postalCode": "7500",
-        "addressLocality": "St. Moritz",
-        "addressRegion": "GR",
-        "checkedAt": "2026-10-31T20:48:00.724Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Via Serlas 27",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-24T21:42:06.506Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "_qualityScore": 85,
-      "_qualityBreakdown": {
-        "cleanliness": 17,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "badrutts-palace-2c4d5b5f4a63",
@@ -96,7 +38,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8107575-director-of-brand-marketing-m-f-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:34:54.685Z",
+      "crawledAt": "2026-12-05T22:25:21.452Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -130,7 +72,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T09:34:54.685Z",
+      "validThrough": "2027-01-04T22:25:21.452Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -152,7 +94,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8158231-assistant-head-of-technical-services-m-w-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:34:54.681Z",
+      "crawledAt": "2026-12-05T22:25:21.443Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -186,7 +128,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T09:34:54.681Z",
+      "validThrough": "2027-01-04T22:25:21.443Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -208,7 +150,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8537004-assistant-director-of-food-beverage-m-w-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:34:54.664Z",
+      "crawledAt": "2026-12-05T22:25:21.424Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -243,7 +185,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-11T09:34:54.664Z",
+      "validThrough": "2027-01-11T22:25:21.424Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -254,5 +196,5 @@
       }
     }
   ],
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }
