@@ -1,7 +1,7 @@
 {
   "key": "lonza",
   "label": "Lonza",
-  "generatedAt": "2026-12-05T09:33:02.921Z",
+  "generatedAt": "2026-12-05T22:06:24.482Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0",
   "workdayRateLimit": {
     "tenant": "https://lonza.wd3.myworkdayjobs.com/wday/cxs/lonza/Lonza_Careers",
     "firstRateLimitedAt": "2026-11-27T21:28:01.637Z",
-    "lastRateLimitedAt": "2026-12-04T21:22:17.493Z",
-    "consecutiveRuns": 5,
-    "nextAttemptAfter": "2026-12-05T21:22:17.493Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-05T22:06:24.488Z",
+    "consecutiveRuns": 6,
+    "nextAttemptAfter": "2026-12-06T22:06:24.488Z",
+    "outcome": "rate-limited"
   }
 }

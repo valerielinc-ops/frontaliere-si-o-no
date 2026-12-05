@@ -1,7 +1,7 @@
 {
   "key": "medtronic",
   "label": "Medtronic",
-  "generatedAt": "2026-12-05T09:33:01.972Z",
+  "generatedAt": "2026-12-05T22:02:22.539Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0",
   "workdayRateLimit": {
     "tenant": "https://medtronic.wd1.myworkdayjobs.com/wday/cxs/medtronic/MedtronicCareers",
     "firstRateLimitedAt": "2026-11-27T21:25:00.389Z",
-    "lastRateLimitedAt": "2026-12-04T21:21:17.323Z",
-    "consecutiveRuns": 5,
-    "nextAttemptAfter": "2026-12-05T21:21:17.323Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-05T22:02:22.544Z",
+    "consecutiveRuns": 6,
+    "nextAttemptAfter": "2026-12-06T22:02:22.544Z",
+    "outcome": "rate-limited"
   }
 }

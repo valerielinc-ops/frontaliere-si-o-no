@@ -1,7 +1,7 @@
 {
   "crawlerKey": "riveneuve",
-  "assembledAt": "2026-12-05T09:37:48.062Z",
-  "runId": "47502644318",
+  "assembledAt": "2026-12-05T21:59:25.097Z",
+  "runId": "47570858554",
   "jobs": [
     {
       "id": "riveneuve-6211b5c5e83a",
@@ -10,7 +10,7 @@
         "it": "infermiere-a-a-tempo-pieno-tasso-negoziabile-fondation-rive-neuve-blonay",
         "en": "full-time-nurse-negotiable-rate-fondation-rive-neuve-blonay",
         "de": "vollzeit-pflegekraft-verhandelbarer-satz-fondation-rive-neuve-blonay",
-        "fr": "un-e-infirmier-ere-a-100-taux-negociable-fondation-rive-neuve-blonay"
+        "fr": "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay"
       },
       "company": "Fondation Rive-Neuve",
       "companyKey": "riveneuve",
@@ -35,7 +35,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32273/fr/un-e-infirmier-ere-a-100-taux-negociable",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T09:37:10.255Z",
+      "crawledAt": "2026-12-05T21:59:20.802Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -82,17 +82,18 @@
           "Ausgezeichnete interpersonelle Fähigkeiten und Teamgeist"
         ]
       },
-      "previousSlugs": [
-        "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay"
-        ],
         "fr": [
+          "un-e-infirmier-ere-a-100-taux-negociable-fondation-rive-neuve-blonay"
+        ],
+        "it": [
           "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay"
         ]
       },
+      "previousSlugs": [
+        "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay",
+        "un-e-infirmier-ere-a-100-taux-negociable-fondation-rive-neuve-blonay"
+      ],
       "firstSeenAt": "2026-05-19T11:37:46.973Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -123,7 +124,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T09:37:10.255Z",
+      "validThrough": "2027-01-04T21:59:20.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -133,7 +134,7 @@
         "it": "assistente-a-in-cure-e-salute-comunitaria-all-80-fondation-rive-neuve-blonay",
         "en": "80-community-health-and-care-assistant-fondation-rive-neuve-blonay",
         "de": "80-assistent-in-fur-gesundheit-und-gemeindepflege-fondation-rive-neuve-blonay",
-        "fr": "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-fondation-rive-neuve-blonay"
+        "fr": "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay"
       },
       "company": "Fondation Rive-Neuve",
       "companyKey": "riveneuve",
@@ -157,7 +158,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32285/fr/un-e-assistant-e-en-soins-et-sante-communautaire-a-80",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T09:37:09.135Z",
+      "crawledAt": "2026-12-05T21:59:19.702Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -195,17 +196,18 @@
           "Beherrschung von Computerwerkzeugen (Microsoft Office, Soarian...)"
         ]
       },
-      "previousSlugs": [
-        "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay"
-        ],
         "fr": [
+          "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-fondation-rive-neuve-blonay"
+        ],
+        "it": [
           "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay"
         ]
       },
+      "previousSlugs": [
+        "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay",
+        "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-fondation-rive-neuve-blonay"
+      ],
       "firstSeenAt": "2026-05-19T11:37:46.266Z",
       "salaryMin": 69200,
       "salaryMax": 96400,
@@ -236,7 +238,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T09:37:09.135Z",
+      "validThrough": "2027-01-04T21:59:19.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -246,7 +248,7 @@
         "it": "assistente-a-in-cure-e-salute-comunitaria-a-tempo-pieno-fondation-rive-neuve-blonay",
         "en": "full-time-community-health-and-care-assistant-fondation-rive-neuve-blonay",
         "de": "vollzeit-assistent-in-fur-gemeindegesundheit-und-pflege-fondation-rive-neuve-blonay",
-        "fr": "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-fondation-rive-neuve-blonay"
+        "fr": "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay"
       },
       "company": "Fondation Rive-Neuve",
       "companyKey": "riveneuve",
@@ -270,7 +272,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32286/fr/un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T09:37:08.047Z",
+      "crawledAt": "2026-12-05T21:59:18.850Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -308,17 +310,18 @@
           "Kenntnisse der Computer-Tools (Microsoft Office, Soarian...)"
         ]
       },
-      "previousSlugs": [
-        "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay"
-        ],
         "fr": [
+          "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-fondation-rive-neuve-blonay"
+        ],
+        "it": [
           "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay"
         ]
       },
+      "previousSlugs": [
+        "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay",
+        "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-fondation-rive-neuve-blonay"
+      ],
       "firstSeenAt": "2026-05-19T11:37:45.530Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -349,7 +352,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T09:37:08.047Z",
+      "validThrough": "2027-01-04T21:59:18.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -359,7 +362,7 @@
         "it": "infermiere-a-diurno-fondation-rive-neuve-blonay",
         "en": "day-nurse-fondation-rive-neuve-blonay",
         "de": "pflegefachperson-tagdienst-fondation-rive-neuve-blonay",
-        "fr": "un-e-infirmier-ere-journalier-ere-fondation-rive-neuve-blonay"
+        "fr": "un-e-infirmier-ere-journalier-ere-riveneuve-blonay"
       },
       "company": "Fondation Rive-Neuve",
       "companyKey": "riveneuve",
@@ -384,7 +387,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32287/fr/un-e-infirmier-ere-journalier-ere",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T09:37:06.998Z",
+      "crawledAt": "2026-12-05T21:59:17.812Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -434,17 +437,18 @@
           "Perfekte Beherrschung der französischen Sprache"
         ]
       },
-      "previousSlugs": [
-        "un-e-infirmier-ere-journalier-ere-riveneuve-blonay"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "un-e-infirmier-ere-journalier-ere-riveneuve-blonay"
-        ],
         "fr": [
+          "un-e-infirmier-ere-journalier-ere-fondation-rive-neuve-blonay"
+        ],
+        "it": [
           "un-e-infirmier-ere-journalier-ere-riveneuve-blonay"
         ]
       },
+      "previousSlugs": [
+        "un-e-infirmier-ere-journalier-ere-riveneuve-blonay",
+        "un-e-infirmier-ere-journalier-ere-fondation-rive-neuve-blonay"
+      ],
       "firstSeenAt": "2026-05-19T11:37:44.377Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -475,7 +479,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T09:37:06.998Z",
+      "validThrough": "2027-01-04T21:59:17.812Z",
       "validThroughSource": "last-observed-window"
     }
   ]

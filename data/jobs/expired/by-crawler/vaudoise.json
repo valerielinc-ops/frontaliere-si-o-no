@@ -1960,7 +1960,6 @@
     "sector": "Assicurazioni",
     "expiredAt": "2026-11-16T09:22:14.298Z",
     "previousSlugs": [
-      "conseiller-conseillere-h-f-x-100-vaudoise-ch",
       "consigliere-consigliere-h-f-x-100-vaudoise-assurances-fribourg-d645898a",
       "conseiller-conseillere-h-f-x-100-vaudoise-ch-11b54b95",
       "conseiller-conseillere-h-f-x-100-vaudoise-ch-090114ff",
@@ -2035,7 +2034,8 @@
       "consigliere-consigliere-h-f-x-100-vaudoise-assurances-lausanne-0b4c4b",
       "counsellor-counsellor-h-f-x-100-vaudoise-assurances-lausanne-0b4c4b",
       "soutien-clientele-h-f-x-100-vaudoise-ch-4f6f7810",
-      "counsellor-advisor-m-f-x-100-vaudoise-assurances-geneve"
+      "counsellor-advisor-m-f-x-100-vaudoise-assurances-geneve",
+      "conseiller-conseillere-h-f-x-100-vaudoise-ch-c34fffc3"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2078,7 +2078,7 @@
         "consigliere-consigliere-h-f-x-100-vaudoise-assurances-fribourg-d645898a"
       ],
       "en": [
-        "conseiller-conseillere-h-f-x-100-vaudoise-ch",
+        "conseiller-conseillere-h-f-x-100-vaudoise-ch-c34fffc3",
         "counsellor-counsellor-h-f-x-100-vaudoise-assurances-lausanne",
         "soutien-clientele-h-f-x-100-vaudoise-ch-1fd70b1c",
         "soutien-clientele-h-f-x-100-vaudoise-ch-16cbd000",
@@ -2116,7 +2116,7 @@
         "counsellor-advisor-m-f-x-100-vaudoise-assurances-geneve"
       ],
       "de": [
-        "conseiller-conseillere-h-f-x-100-vaudoise-ch",
+        "conseiller-conseillere-h-f-x-100-vaudoise-ch-c34fffc3",
         "berater-berater-h-f-x-100-vaudoise-assurances-lausanne",
         "soutien-clientele-h-f-x-100-vaudoise-ch-1fd70b1c",
         "soutien-clientele-h-f-x-100-vaudoise-ch-16cbd000",
@@ -2187,7 +2187,8 @@
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-372c7cdb",
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-e66727f1",
         "consigliere-consigliere-m-f-x-100-vaudoise-assurances-geneve",
-        "berater-berater-m-w-x-100-vaudoise-assurances-geneve"
+        "berater-berater-m-w-x-100-vaudoise-assurances-geneve",
+        "conseiller-conseillere-h-f-x-100-vaudoise-ch"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2276,7 +2277,6 @@
         "adviser-advisor-m-f-x-100-vaudoise-assurances-geneve": "VD",
         "berater-berater-h-f-x-100-vaudoise-assurances-fribourg": "VD",
         "consigliere-consigliere-h-f-x-100-vaudoise-assurances-fribourg": "VD",
-        "conseiller-conseillere-h-f-x-100-vaudoise-ch": "GE",
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-1507598a": "VD",
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-55bd4dd7": "VD",
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-caab09a3": "VD",
@@ -2334,7 +2334,8 @@
         "counsellor-counsellor-h-f-x-100-vaudoise-assurances-lausanne-0b4c4b": "VD",
         "kundensupport-h-f-x-100-vaudoise-assurances-lausanne": "VD",
         "soutien-clientele-h-f-x-100-vaudoise-ch-4f6f7810": "VD",
-        "counsellor-advisor-m-f-x-100-vaudoise-assurances-geneve": "GE"
+        "counsellor-advisor-m-f-x-100-vaudoise-assurances-geneve": "GE",
+        "conseiller-conseillere-h-f-x-100-vaudoise-ch-c34fffc3": "GE"
       },
       "de": {
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-f20ff0db": "VD",
@@ -2347,7 +2348,6 @@
         "adviser-advisor-m-f-x-100-vaudoise-assurances-geneve": "VD",
         "berater-berater-h-f-x-100-vaudoise-assurances-fribourg": "VD",
         "consigliere-consigliere-h-f-x-100-vaudoise-assurances-fribourg": "VD",
-        "conseiller-conseillere-h-f-x-100-vaudoise-ch": "GE",
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-1507598a": "VD",
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-55bd4dd7": "VD",
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-caab09a3": "VD",
@@ -2404,7 +2404,8 @@
         "consigliere-consigliere-h-f-x-100-vaudoise-assurances-lausanne-0b4c4b": "VD",
         "counsellor-counsellor-h-f-x-100-vaudoise-assurances-lausanne-0b4c4b": "VD",
         "customer-support-h-f-x-100-vaudoise-assurances-lausanne": "VD",
-        "soutien-clientele-h-f-x-100-vaudoise-ch-4f6f7810": "VD"
+        "soutien-clientele-h-f-x-100-vaudoise-ch-4f6f7810": "VD",
+        "conseiller-conseillere-h-f-x-100-vaudoise-ch-c34fffc3": "GE"
       },
       "fr": {
         "conseiller-conseillere-h-f-x-100-vaudoise-ch-f20ff0db": "VD",
@@ -8301,7 +8302,7 @@
     "firstSeenAt": "2026-05-18T13:27:22.330Z"
   },
   {
-    "slug": "specialista-di-casi-complessi-francese-tedesco-laa-h-f-x-80-vaudoise-assurances-lausanne",
+    "slug": "specialista-di-casi-complessi-francese-tedesco-laa-h-f-x-80-vaudoise-assurances-lausanne-238d310d",
     "title": "Spécialiste prestations cas complexes LAA français/allemand (h/f/x) - 80%",
     "titleByLocale": {
       "it": "Specialista di casi complessi francese/tedesco LAA (h/f/x) - 80%",
@@ -8320,19 +8321,25 @@
       "fr": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Afin de renforcer notre Division Assurances de Personnes qui propose à nos clients des services de haut niveau dans la gestion des sinistres, nous recherchons un/e Spécialiste de cas complexes polyvalent, en charge de la gestion autonome et proactive des dossiers dans le traitement des sinistres complexes dans le domaine de l’assurance accidents (LAA). Les diverses missions qui vous attendent :\n• Conduire de manière complète les dossiers du portefeuille attribué\n• Règlement et contrôle des factures, rédaction de décisions, suivi des rentes\n• Collaborer avec les différentes équipes de la division afin de traiter de manière efficace les dossiers germanophones et francophones Ce qui vous rend unique :\n• Brevet fédéral en assurances ou d'un titre jugé équivalent\n• Expérience pratique de plusieurs années dans la gestion des prestations en assurances de personnes avec de bonnes connaissances techniques\n• Très bonnes connaissances des outils informatiques usuels (MS Office)\n• Parfaite maîtrise de l’allemand et du français, tant à l’oral qu’à l’écrit Si vous êtes également apte à travailler de manière autonome tout en aimant le travail en équipe, résistant au stress et à l’aise dans les contacts, alors vous êtes la personne qu'il nous faut ! Nous vous offrons :\n• Un environnement de travail sain dans une entreprise mutualiste certifiée \"Great Place to Work\"\n• Des avantages sociaux multiples, dont la flexibilité dans l'organisation du travail\n• Un soutien dans le développement et la formation\n• Des valeurs humaines centrées sur le bien-être des collaborateurs Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes)."
     },
     "slugByLocale": {
-      "it": "specialista-di-casi-complessi-francese-tedesco-laa-h-f-x-80-vaudoise-assurances-lausanne",
-      "en": "french-german-laa-complex-case-specialist-h-f-x-80-vaudoise-assurances-lausanne",
-      "de": "franzosisch-deutscher-laa-komplexkoffer-spezialist-h-f-x-80-vaudoise-assurances-lausanne",
-      "fr": "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch"
+      "it": "specialista-di-casi-complessi-francese-tedesco-laa-h-f-x-80-vaudoise-assurances-lausanne-238d310d",
+      "en": "french-german-laa-complex-case-specialist-h-f-x-80-vaudoise-assurances-lausanne-d0a2748a",
+      "de": "franzosisch-deutscher-laa-komplexkoffer-spezialist-h-f-x-80-vaudoise-assurances-lausanne-2f1f0c24",
+      "fr": "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch-bb95ad08"
     },
     "sector": "Assicurazioni",
     "expiredAt": "2026-10-04T21:14:43.479Z",
-    "previousSlugs": [
-      "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch-bb95ad08"
+      ],
+      "en": [
         "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch"
+      ],
+      "de": [
+        "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch"
+      ],
+      "fr": [
+        "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch-bb95ad08"
       ]
     },
     "salaryMin": 48400,
@@ -8357,6 +8364,9 @@
         "firstSeenAt": "2026-05-18T13:27:22.605Z",
         "title": "Spécialiste prestations cas complexes LAA français/allemand (h/f/x) - 80%"
       }
+    ],
+    "previousSlugs": [
+      "specialiste-prestations-cas-complexes-laa-francais-allemand-h-f-x-80-vaudoise-ch"
     ]
   },
   {
