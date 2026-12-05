@@ -539,7 +539,7 @@ describe('parser-supplied proof for jobs left on a retired source', () => {
   };
   const entry = (name: string, extra = {}) => ({
     job: { url: `https://retired.example.com/${name}` },
-    reason: 'official-sitemap-absent',
+    reason: 'official-detail-gone',
     definitive: true,
     ...extra,
   });
@@ -547,8 +547,8 @@ describe('parser-supplied proof for jobs left on a retired source', () => {
   it('passes proof that covers every removed job and keeps the strict path', async () => {
     const options = await run([entry('a'), entry('b')]);
     expect(options.housekeepingProof).toEqual([
-      expect.objectContaining({ job: expect.objectContaining({ slug: 'stored-a' }), reason: 'official-sitemap-absent', definitive: true }),
-      expect.objectContaining({ job: expect.objectContaining({ slug: 'stored-b' }), reason: 'official-sitemap-absent', definitive: true }),
+      expect.objectContaining({ job: expect.objectContaining({ slug: 'stored-a' }), reason: 'official-detail-gone', definitive: true }),
+      expect.objectContaining({ job: expect.objectContaining({ slug: 'stored-b' }), reason: 'official-detail-gone', definitive: true }),
     ]);
     expect(options).not.toHaveProperty('verifyUnprovenHousekeeping');
   });

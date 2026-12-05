@@ -53,11 +53,13 @@ const KALIBER_CAREERS_HOST = 'rituals-careers-prd.kaliber.io';
 const LEGACY_WORKDAY_HOST = 'rituals.wd3.myworkdayjobs.com';
 const RITUALS_SITEMAP_URL = 'https://careers.rituals.com/api/sitemap/';
 // The official site rate-limits bursts (429, then connection timeouts from the
-// same IP), so absence is proved by the sitemap and corroborated by a few
-// spaced detail probes, never by one request per stored job.
-const RETIRED_CANARY_COUNT = 3;
-const RETIRED_CANARY_PAUSE_MS = 2000;
-const RETIRED_PROOF_MAX = 1000;
+// same IP, measured at ~3 requests per second), so every stored req is probed
+// one at a time with a pause, a bounded backoff on throttling, and a stop after
+// a run of unanswered probes. The pause is the unit the backoff scales from.
+const RETIRED_PROBE_PAUSE_MS = 1200;
+const RETIRED_PROBE_BACKOFF_FACTORS = [4, 12, 36];
+const RETIRED_PROBE_MAX_UNANSWERED = 5;
+const RETIRED_PROOF_MAX = 400;
 const LISTING_PAGE_SIZE = 20;
 const MAX_LISTING_PAGES = 100;
 
@@ -540,23 +542,23 @@ function canonicalDetailUrl(reqId) {
  * surface this parser reads, so absence is proved there, and only when the run
  * is internally consistent:
  *   1. the listing was read completely (the caller passes only a complete
- *      listing) and the official sitemap, which publishes every job page of
- *      the site, lists every req the listing shows;
+ *      listing) and the official sitemap, which publishes the job pages of the
+ *      site, lists every req the listing shows;
  *   2. the canonical detail route is slug-agnostic: a control probe on a
  *      listed req answers 200;
- *   3. a few stored reqs spread over the candidates, absent from the sitemap,
- *      answer a definitive 404/410 on their canonical detail. The site
- *      throttles bursts, so one request per stored job is not an option; any
- *      other answer (200, 403, 429, 5xx, timeout) withholds all proof.
- * Every stored req absent from the sitemap is then proved gone. Any failed
- * precondition returns no proof and the guard falls back to its ordinary
- * source probe.
+ *   3. each stored req that is absent from the sitemap answers a definitive
+ *      404/410 on its own canonical detail. The sitemap only selects the
+ *      candidates; it is never the proof. A req whose probe is throttled
+ *      (retried with a bounded backoff), live, or unreadable gets no proof,
+ *      and the probing stops after a run of unanswered requests.
+ * Anything short of that returns less proof, never more, and the guard keeps
+ * its ordinary source probe for the rest.
  */
 export async function buildRitualsRetiredSourceProof({
   existingJobs = [],
   listings = [],
   fetchHtmlImpl = fetchHtml,
-  pauseMs = RETIRED_CANARY_PAUSE_MS,
+  pauseMs = RETIRED_PROBE_PAUSE_MS,
 } = {}) {
   const liveReqIds = new Set(listings.map((listing) => normalizeReqId(listing.jobReqId)).filter(Boolean));
   const liveUrls = new Set(listings.map((listing) => listing.url));
@@ -576,7 +578,7 @@ export async function buildRitualsRetiredSourceProof({
     headers: { Accept: 'text/html,application/xhtml+xml,application/xml' },
     validateRedirectUrl: isTrustedDomain,
   });
-  const pause = () => (pauseMs > 0 ? new Promise((resolve) => setTimeout(resolve, pauseMs)) : null);
+  const wait = (ms) => (ms > 0 ? new Promise((resolve) => setTimeout(resolve, ms)) : null);
 
   let sitemapReqIds;
   try {
@@ -589,26 +591,44 @@ export async function buildRitualsRetiredSourceProof({
   if (absent.length === 0) return [];
 
   try {
-    await pause();
+    await wait(pauseMs);
     await read(canonicalDetailUrl([...liveReqIds][0]));
   } catch {
     return [];
   }
 
-  const canaries = new Set();
-  for (let i = 0; i < Math.min(RETIRED_CANARY_COUNT, absent.length); i += 1) {
-    canaries.add(absent[Math.floor((i * (absent.length - 1)) / Math.max(1, RETIRED_CANARY_COUNT - 1))]);
-  }
-  for (const { reqId } of canaries) {
-    await pause();
-    try {
-      await read(canonicalDetailUrl(reqId));
-      return [];
-    } catch (error) {
-      if (error?.status !== 404 && error?.status !== 410) return [];
+  // 'gone' = definitive 404/410, 'live' = answered 200, 'unanswered' = anything else.
+  const probe = async (reqId) => {
+    for (let attempt = 0; attempt <= RETIRED_PROBE_BACKOFF_FACTORS.length; attempt += 1) {
+      try {
+        await read(canonicalDetailUrl(reqId));
+        return 'live';
+      } catch (error) {
+        if (error?.status === 404 || error?.status === 410) return 'gone';
+        if (attempt < RETIRED_PROBE_BACKOFF_FACTORS.length) {
+          await wait(pauseMs * RETIRED_PROBE_BACKOFF_FACTORS[attempt]);
+        }
+      }
+    }
+    return 'unanswered';
+  };
+
+  const proof = [];
+  let unanswered = 0;
+  for (const { job, reqId } of absent) {
+    await wait(pauseMs);
+    const verdict = await probe(reqId);
+    if (verdict === 'gone') {
+      unanswered = 0;
+      proof.push({ job, reason: 'official-detail-gone', definitive: true });
+    } else if (verdict === 'unanswered') {
+      unanswered += 1;
+      if (unanswered >= RETIRED_PROBE_MAX_UNANSWERED) break;
+    } else {
+      unanswered = 0;
     }
   }
-  return absent.map(({ job }) => ({ job, reason: 'official-sitemap-absent', definitive: true }));
+  return proof;
 }
 
 /**
@@ -621,7 +641,7 @@ export async function buildRitualsRetiredSourceProof({
 export async function fetchAllRitualsCosmeticsJobs({
   existingJobs = [],
   _fetchHtml = fetchHtml,
-  _retiredProofPauseMs = RETIRED_CANARY_PAUSE_MS,
+  _retiredProofPauseMs = RETIRED_PROBE_PAUSE_MS,
 } = {}) {
   const published = indexPublishedRitualsJobs(existingJobs);
   console.log(`🏭 Fetching ${RITUALS_COSMETICS_COMPANY_NAME} jobs`);
@@ -773,7 +793,7 @@ export async function fetchAllRitualsCosmeticsJobs({
     })
     : [];
   if (retiredSourceProof.length > 0) {
-    console.log(`  🧾 ${retiredSourceProof.length} stored req(s) are absent from the official sitemap, corroborated by 404 on the official site.`);
+    console.log(`  🧾 ${retiredSourceProof.length} stored req(s) answer 404 on the official site.`);
   }
   return attachFetchMetadata(jobs, { discoveredCount, fetchOutcome, retiredSourceProof });
 }

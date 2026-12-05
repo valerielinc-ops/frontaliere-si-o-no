@@ -320,23 +320,54 @@ describe('Rituals Cosmetics Switzerland crawler parser', () => {
       expect([...parseRitualsSitemapReqIds(sitemap([LIVE_URL, 'https://careers.rituals.com/de-AT/jobs/x/R1/']))]).toEqual(['R3505']);
     });
 
-    it('proves every stored req the sitemap lacks gone, once spaced canary probes answer 404', async () => {
-      const reqs = ['R2404', 'R2392', 'R2380', 'R2368', 'R2356'];
+    it('proves each stored req the sitemap lacks gone only with its own 404', async () => {
+      const reqs = ['R2404', 'R2392', 'R2380', 'R2368'];
+      const base = fetchWith(['R2404', 'R2392', 'R2368']);
+      const proof = await buildRitualsRetiredSourceProof({
+        existingJobs: reqs.map(workdayJob),
+        listings,
+        fetchHtmlImpl: async (url: string) => (url.endsWith('/R2380/') ? '<html>live</html>' : base(url)),
+        pauseMs: 0,
+      });
+      expect(proof.map((entry: any) => entry.job.jobReqId)).toEqual(['R2404', 'R2392', 'R2368']);
+      expect(proof[0]).toMatchObject({ reason: 'official-detail-gone', definitive: true });
+    });
+
+    it('retries a throttled probe with a bounded backoff and then gives up on that req', async () => {
       const requested: string[] = [];
-      const base = fetchWith(reqs);
+      let throttledOnce = false;
+      const base = fetchWith(['R2404', 'R2392']);
+      const proof = await buildRitualsRetiredSourceProof({
+        existingJobs: [workdayJob('R2404'), workdayJob('R2380'), workdayJob('R2392')],
+        listings,
+        fetchHtmlImpl: async (url: string) => {
+          requested.push(url);
+          if (url.endsWith('/R2404/') && !throttledOnce) { throttledOnce = true; throw httpError(429); }
+          return base(url);
+        },
+        pauseMs: 0,
+      });
+      // R2404 recovers on the retry, R2380 stays throttled (429 x4) and gets no proof.
+      expect(proof.map((entry: any) => entry.job.jobReqId)).toEqual(['R2404', 'R2392']);
+      expect(requested.filter((url) => url.endsWith('/R2380/'))).toHaveLength(4);
+    });
+
+    it('stops probing after a run of unanswered requests', async () => {
+      const reqs = Array.from({ length: 12 }, (_, index) => `R${2000 + index}`);
+      const requested: string[] = [];
+      const base = fetchWith([]);
       const proof = await buildRitualsRetiredSourceProof({
         existingJobs: reqs.map(workdayJob),
         listings,
         fetchHtmlImpl: async (url: string) => { requested.push(url); return base(url); },
         pauseMs: 0,
       });
-      expect(proof.map((entry: any) => entry.job.jobReqId)).toEqual(reqs);
-      expect(proof[0]).toMatchObject({ reason: 'official-sitemap-absent', definitive: true });
-      // sitemap + control + three canaries: never one request per stored job
-      expect(requested).toHaveLength(5);
+      expect(proof).toEqual([]);
+      // sitemap + control + 5 unanswered reqs x 4 attempts
+      expect(requested).toHaveLength(2 + 5 * 4);
     });
 
-    it('withholds all proof when a canary is throttled, live or unreadable', async () => {
+    it('withholds the proof of a req whose probe is blocked, live or unreadable', async () => {
       for (const answer of [429, 403, 503]) {
         const fetchHtml = fetchWith(['R2404'], {
           'https://careers.rituals.com/de-CH/jobs/posting/R2404/': () => { throw httpError(answer); },
@@ -391,7 +422,7 @@ describe('Rituals Cosmetics Switzerland crawler parser', () => {
 
     it('lets the pipeline admit only proof for jobs it is removing', () => {
       const removed = [workdayJob('R2404'), workdayJob('R2392')];
-      const entry = (job: any, over = {}) => ({ job, reason: 'official-sitemap-absent', definitive: true, ...over });
+      const entry = (job: any, over = {}) => ({ job, reason: 'official-detail-gone', definitive: true, ...over });
       const partial = selectRetiredSourceProof(removed, [
         entry(removed[0]),
         entry({ url: 'https://example.test/kept' }),
