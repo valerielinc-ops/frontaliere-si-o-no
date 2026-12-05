@@ -1,7 +1,7 @@
 {
   "crawlerKey": "apg-sga",
-  "assembledAt": "2026-12-05T09:30:03.253Z",
-  "runId": "47503404756",
+  "assembledAt": "2026-12-05T21:55:48.171Z",
+  "runId": "47571665559",
   "jobs": [
     {
       "id": "apg-sga-3f432eae69c5",
@@ -34,7 +34,7 @@
       "url": "https://jobs.apgsga.ch/publication/business-controller-zuerich/3lsx02be41yerdi7irbbhu8s3oxeh5u7j18a5e0pcsvv1eyyr6oc2mfwuwlnsdk3",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:29:37.390Z",
+      "crawledAt": "2026-12-05T21:55:09.561Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -69,7 +69,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:29:37.390Z",
+      "validThrough": "2027-01-04T21:55:09.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -103,7 +103,7 @@
       "url": "https://jobs.apgsga.ch/publication/key-account-manager-in-zuerich/yqbyamdibr2ofdtyu4hhivzweb0vjlvst4c1j2v9hdqkhs86jpvkcplx8pcxdcy5",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:29:36.929Z",
+      "crawledAt": "2026-12-05T21:55:09.105Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -146,7 +146,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T09:29:36.929Z",
+      "validThrough": "2027-01-19T21:55:09.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -180,7 +180,7 @@
       "url": "https://jobs.apgsga.ch/publication/verkaufsberatung-aussendienst-bern/vkwavwpoo2jxbr09jpnr1wnddc5q0xq0o50iijpdpbrwkmeviovet7cwt7xzih7x",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:29:36.474Z",
+      "crawledAt": "2026-12-05T21:55:08.658Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -229,7 +229,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:29:36.474Z",
+      "validThrough": "2027-02-02T21:55:08.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -263,7 +263,7 @@
       "url": "https://jobs.apgsga.ch/publication/mitarbeiter-in-verkaufsservice/wq0mtdnj3c1kdet65ba0xr6jwndkxr7zip0t3a2notopdtclrabzr588lixqpslw",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:29:36.020Z",
+      "crawledAt": "2026-12-05T21:55:08.212Z",
       "addressLocality": "8027 Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -316,7 +316,7 @@
       },
       "streetAddress": "8027 Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:29:36.020Z",
+      "validThrough": "2027-02-03T21:55:08.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -350,7 +350,7 @@
       "url": "https://jobs.apgsga.ch/publication/afficheur-in-wallisellen/30ecmz2t8ld0dkhr6t3qsqw6l64izdli2n63b2r3lc0tbiytas1xrhqez8dq78pa",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:29:35.555Z",
+      "crawledAt": "2026-12-05T21:55:07.757Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -396,7 +396,7 @@
       },
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:29:35.555Z",
+      "validThrough": "2027-02-21T21:55:07.757Z",
       "validThroughSource": "last-observed-window"
     }
   ]
