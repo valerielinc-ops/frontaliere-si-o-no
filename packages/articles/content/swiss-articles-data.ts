@@ -30776,7 +30776,7 @@ const RAW_SWISS_ARTICLES_CHUNK_12: Article[] = [
     id: 'uri-targhe-collaudo-auto',
     category: 'pratico',
     date: '2026-11-27T06:40:45.639Z',
-    image: '/images/blog/article-zurigo-targhe-immatricolazione-guida.webp',
+    image: '/images/blog/article-uri-targhe-collaudo-auto.webp',
     hasCalculator: true,
     articleType: 'evergreen',
     canton: ['UR'],

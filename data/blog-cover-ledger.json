@@ -15,10 +15,10 @@
       "2": 197,
       "3": 0,
       "4": 0,
-      "5": 1256,
+      "5": 1260,
       "6": 5062
     },
-    "publishedCovers": 7999,
+    "publishedCovers": 8003,
     "publishedWithExistingOrInheritedRecord": 1769,
     "publishedReplacements": 1,
     "inheritedRecordsMaterialized": 197,
@@ -221585,6 +221585,138 @@
         "provider": "openai-codex",
         "assetId": "article-treni-sempione-visp-2027",
         "imageUrl": "/images/blog/article-treni-sempione-visp-2027.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-brunnen-viabilita-stazione": {
+      "cover": "/images/blog/article-brunnen-viabilita-stazione.webp",
+      "hash": "089a58a5608936b855978ba0f81103718fb76e4fac106d0378cb76738f97d541",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-sz",
+          "id": "brunnen-viabilita-stazione",
+          "category": "novita",
+          "date": "2026-12-05T10:42:05.039Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-brunnen-viabilita-stazione.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-05",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-brunnen-viabilita-stazione",
+        "imageUrl": "/images/blog/article-brunnen-viabilita-stazione.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-uri-rincaro-statali-2027": {
+      "cover": "/images/blog/article-uri-rincaro-statali-2027.webp",
+      "hash": "ea83c6c8f2bd0cf0edda8eda9adb8525d714b0edc9bc91b7da2fc12cf89e0343",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ur",
+          "id": "uri-rincaro-statali-2027",
+          "category": "novita",
+          "date": "2026-12-05T10:46:39.918Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-uri-rincaro-statali-2027.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-05",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-uri-rincaro-statali-2027",
+        "imageUrl": "/images/blog/article-uri-rincaro-statali-2027.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-uri-targhe-collaudo-auto": {
+      "cover": "/images/blog/article-uri-targhe-collaudo-auto.webp",
+      "hash": "44458c5faf70efd13b7565bceba9afcc4edf97791627b70b2853cebf0d6a127f",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "svizzera",
+          "id": "uri-targhe-collaudo-auto",
+          "category": "pratico",
+          "date": "2026-11-27T06:40:45.639Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-uri-targhe-collaudo-auto.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-05",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-uri-targhe-collaudo-auto",
+        "imageUrl": "/images/blog/article-uri-targhe-collaudo-auto.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-voto-polizia-appenzello": {
+      "cover": "/images/blog/article-voto-polizia-appenzello.webp",
+      "hash": "41cbccde3dbdd3d7af1658e04cacc7f03c0fddc6785c9401d2a4825c9721143a",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-appenzello",
+          "id": "voto-polizia-appenzello",
+          "category": "novita",
+          "date": "2026-12-05T12:54:42.154Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-voto-polizia-appenzello.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-05",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-voto-polizia-appenzello",
+        "imageUrl": "/images/blog/article-voto-polizia-appenzello.webp",
         "evidence": "generated-engine-record"
       }
     }
