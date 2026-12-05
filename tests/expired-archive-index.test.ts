@@ -30,6 +30,8 @@ import {
   expiredArchiveLinkGraph,
   expiredArchiveMonthKey,
   expiredArchiveMonthWindow,
+  expiredArchiveEmittedPaths,
+  expiredArchiveGuaranteedDomain,
   expiredArchiveHandoffGaps,
   expiredArchiveSitemapPaths,
   expiredSitemapClusterLocales,
@@ -60,6 +62,7 @@ import {
 import { homeIndexPath, patchHomeArchiveLink } from '../build-plugins/homeNewJobsPlugin';
 import { parsePath } from '../services/router';
 import { resolveSearchConsoleCompatTarget } from '../build-plugins/searchConsoleCompat';
+import { ALL_CANTON_CODES } from '../build-plugins/shared/cantonSection';
 
 const NOW = Date.parse('2026-12-04T12:00:00Z');
 const daysAgo = (n: number) => new Date(NOW - n * 86_400_000).toISOString();
@@ -596,5 +599,106 @@ describe('the archive handoff is never silently empty', () => {
   it('closeBundle is quiet without producer rows and without a foreign loc in the expired sitemap', async () => {
     writeExpiredSitemap('/cerca-lavoro/job/');
     await expect(closeBundle()).resolves.toBeUndefined();
+  });
+});
+
+describe('every path the sitemap and the home promise is emitted', () => {
+  const CANTON_KEYS = ALL_CANTON_CODES.map((code) => code.toLowerCase());
+  const options = { cantonKeys: CANTON_KEYS, nowMs: NOW };
+  const FOO = row('en', 1, { path: '/en/jobs/foo/', canton: 'ZH', expiredAt: '2026-11-01T00:00:00Z' });
+
+  it('one EN row and no served page: an index file and a noindex,follow bridge at zh/2026-11', () => {
+    const { plan, full } = planExpiredArchiveServed('en', [FOO], new Set(), options);
+    const dist = fs.mkdtempSync(np.join(os.tmpdir(), 'expired-archive-unserved-'));
+    try {
+      const documents = renderExpiredArchivePlan(plan, dist);
+      const byPath = new Map(documents.map((d) => [d.path, d]));
+      expect(byPath.has('/en/expired-jobs-archive/')).toBe(true);
+      expect(byPath.get('/en/expired-jobs-archive/zh/2026-11/')?.robots).toBe('noindex,follow');
+      // The main build lists the full plan: every one of its URLs has a file here.
+      expect(expiredArchiveSitemapPaths(full).length).toBeGreaterThan(0);
+      for (const url of expiredArchiveSitemapPaths(full)) expect(byPath.has(url), url).toBe(true);
+      // Nothing is linked to a job that is not served.
+      expect(documents.map((d) => d.html).join('\n')).not.toContain('/en/jobs/foo/');
+    } finally {
+      fs.rmSync(dist, { recursive: true, force: true });
+    }
+  });
+
+  it('the plugin emits the index and the bridge, and every loc of its sitemap is a file', async () => {
+    const root = fs.mkdtempSync(np.join(os.tmpdir(), 'expired-archive-emit-'));
+    fs.mkdirSync(np.join(root, 'dist'), { recursive: true });
+    setExpiredArchiveRows({ en: [row('en', 1, { canton: 'ZH', expiredAt: daysAgo(10) })], de: [], fr: [] });
+    try {
+      await (expiredArchiveIndexPlugin(root) as unknown as { closeBundle: () => Promise<void> }).closeBundle();
+      const file = (urlPath: string) => np.join(root, 'dist', urlPath, 'index.html');
+      expect(fs.existsSync(file('/en/expired-jobs-archive/'))).toBe(true);
+      const sitemap = fs.readFileSync(np.join(root, 'dist', 'sitemap-expired-archive-en.xml'), 'utf-8');
+      const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((m) => new URL(m[1]).pathname);
+      expect(locs.length).toBeGreaterThan(1);
+      for (const loc of locs) expect(fs.existsSync(file(loc)), loc).toBe(true);
+      // the served-less group page is the bridge, not an indexable page
+      const month = expiredArchiveMonthKey(daysAgo(10), 'en');
+      expect(fs.readFileSync(file(expiredArchiveGroupPath('en', 'zh', month)), 'utf-8')).toMatch(/<meta name=robots content="?noindex, ?follow/u);
+      // no sitemap for a language without rows
+      expect(fs.existsSync(np.join(root, 'dist', 'sitemap-expired-archive-de.xml'))).toBe(false);
+    } finally {
+      setExpiredArchiveRows(null);
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('the home link of a language with jobs points at an emitted index', () => {
+    const { plan } = planExpiredArchiveServed('en', [FOO], new Set(), options);
+    const home = /href="([^"]+)"/u.exec(renderHomeExpiredArchiveLink('en'))![1];
+    expect(expiredArchiveEmittedPaths(plan)).toContain(home);
+  });
+
+  it('an empty plan still emits the index, as a noindex,follow page', () => {
+    const plan = planExpiredArchive('de', [], options);
+    const dist = fs.mkdtempSync(np.join(os.tmpdir(), 'expired-archive-empty-'));
+    try {
+      const index = renderExpiredArchivePlan(plan, dist).find((d) => d.path === plan.indexPath);
+      expect(index?.robots).toBe('noindex,follow');
+    } finally {
+      fs.rmSync(dist, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('Search Console compat self-maps exactly what the emitter guarantees', () => {
+  const CANTON_KEYS = ALL_CANTON_CODES.map((code) => code.toLowerCase());
+  const accepted = (url: string) => resolveSearchConsoleCompatTarget(url)?.canonicalPath === url;
+
+  it('one dated EN row and no undated group: the undated URL is refused', () => {
+    const undated = expiredArchiveMonthKey('', 'en');
+    expect(undated).not.toMatch(/^\d{4}-\d{2}$/u);
+    const p = planExpiredArchive('en', [row('en', 1, { canton: 'ZH', expiredAt: daysAgo(10) })], { cantonKeys: CANTON_KEYS, nowMs: Date.now() });
+    expect(p.groups.every((g) => g.month !== undated)).toBe(true);
+    const url = expiredArchiveGroupPath('en', 'zh', undated);
+    expect(isExpiredArchiveGuaranteedPath(url, new Set([...CANTON_KEYS, 'ch']))).toBe(false);
+    expect(accepted(url)).toBe(false);
+  });
+
+  it.each(EXPIRED_ARCHIVE_LOCALES)('%s, empty plan: every accepted index or dated group path has an emitted page', (locale) => {
+    const nowMs = Date.now();
+    const plan = planExpiredArchive(locale, [], { cantonKeys: CANTON_KEYS, nowMs });
+    const emitted = new Set(expiredArchiveEmittedPaths(plan));
+    // The domain the emitter guarantees is accepted by the compat and is emitted ...
+    const domain = expiredArchiveGuaranteedDomain(locale, CANTON_KEYS, nowMs);
+    expect(domain.length).toBeGreaterThan(1);
+    for (const url of domain) {
+      expect(accepted(url), url).toBe(true);
+      expect(emitted.has(url), url).toBe(true);
+    }
+    // ... and nothing outside it is: probe a wider universe of index, page-N, undated and out-of-window paths.
+    const months = [...expiredArchiveMonthWindow('2025-01', '2028-12'), expiredArchiveMonthKey('', locale)];
+    const universe = [
+      expiredArchiveIndexPath(locale),
+      ...[...CANTON_KEYS, 'ch', 'xx'].flatMap((canton) => months.flatMap((month) => [1, 2, 7].map((n) => expiredArchiveGroupPath(locale, canton, month, n)))),
+    ];
+    for (const url of universe) {
+      if (accepted(url)) expect(emitted.has(url), `${url} is self-mapped but not emitted`).toBe(true);
+    }
   });
 });

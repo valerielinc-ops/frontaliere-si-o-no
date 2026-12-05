@@ -184,11 +184,17 @@ export function isExpiredArchivePath(pathname: string): boolean {
 }
 
 /**
- * True for the URLs the archive guarantees at every build: the index and the
- * first page of every canton x month group of the bridge window (a full page or
- * a `noindex,follow` bridge). `page-N` is not guaranteed (the last page of a
- * group can disappear), so it is not part of this domain: a stale 404 on it must
- * stay unresolved. `cantonKeys` are lower-case URL keys, `ch` included.
+ * The guaranteed domain: the URLs the archive promises at EVERY build, that is
+ * the ones the emitter always writes and the Search Console compat self-maps.
+ * It is the index and page 1 of every (canton, dated month) of the bridge
+ * window `firstMonth`..current month, each a full page or a `noindex,follow`
+ * bridge. Not in it: `page-N` (the last page of a group can disappear) and the
+ * undated group (a bridge exists only for dated months, so an empty undated
+ * group has no page). `cantonKeys` are lower-case URL keys, `ch` included.
+ *
+ * `expiredArchiveGuaranteedDomain` enumerates it and
+ * `isExpiredArchiveGuaranteedPath` is its membership test: one definition for
+ * the emitter (which asserts it is emitted) and the compat (which self-maps it).
  */
 export function isExpiredArchiveGuaranteedPath(
   pathname: string,
@@ -200,9 +206,23 @@ export function isExpiredArchiveGuaranteedPath(
   if (!parsed) return false;
   if (parsed.kind === 'index') return true;
   if (!parsed.canton || !cantonKeys.has(parsed.canton) || parsed.page !== 1) return false;
-  if (parsed.month === UNDATED_SEGMENT[parsed.locale]) return true;
   const month = String(parsed.month);
+  if (!MONTH_KEY_RE.test(month)) return false;
   return month >= firstMonth && month <= new Date(nowMs).toISOString().slice(0, 7);
+}
+
+export function expiredArchiveGuaranteedDomain(
+  locale: ExpiredArchiveLocale,
+  cantonKeys: readonly string[],
+  nowMs: number = Date.now(),
+  firstMonth: string = EXPIRED_ARCHIVE_FIRST_MONTH,
+): string[] {
+  const cantons = [...new Set([...cantonKeys.map((key) => expiredArchiveCantonKey(key)), EXPIRED_ARCHIVE_OTHER_CANTON])].sort();
+  const months = expiredArchiveMonthWindow(firstMonth, new Date(nowMs).toISOString().slice(0, 7));
+  return [
+    expiredArchiveIndexPath(locale),
+    ...cantons.flatMap((canton) => months.map((month) => expiredArchiveGroupPath(locale, canton, month))),
+  ];
 }
 
 // ── Plan ──────────────────────────────────────────────────────────────────
@@ -378,6 +398,15 @@ export function expiredArchiveHandoffGaps(
 export function expiredArchiveSitemapPaths(plan: ExpiredArchivePlan): string[] {
   if (plan.pageCount === 0) return [];
   return [plan.indexPath, ...plan.groups.flatMap((group) => group.pages.map((page) => page.path))];
+}
+
+/** Every URL a plan emits as a file: the index, each real page and each bridge. */
+export function expiredArchiveEmittedPaths(plan: ExpiredArchivePlan): string[] {
+  return [
+    plan.indexPath,
+    ...plan.groups.flatMap((group) => group.pages.map((page) => page.path)),
+    ...plan.bridges.map((bridge) => bridge.path),
+  ];
 }
 
 export function renderExpiredArchiveSitemap(
@@ -655,7 +684,9 @@ export function renderExpiredArchiveIndex(
     title: c.indexTitle,
     h1: c.indexH1,
     description: c.indexLede(plan.rowCount).slice(0, 300),
-    robots: 'index,follow',
+    // An index with no page behind it (every job of the language is filtered out
+    // of this build) keeps its URL, but is not a page to index.
+    robots: plan.pageCount > 0 ? 'index,follow' : 'noindex,follow',
     path: plan.indexPath,
     bodyHtml,
     breadcrumb: [{ name: c.home, path: homePath }, { name: c.archive, path: plan.indexPath }],

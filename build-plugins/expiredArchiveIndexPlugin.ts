@@ -30,6 +30,8 @@ import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { dropOverwrittenLocs } from './relatedSearchClustersPlugin';
 import {
   EXPIRED_ARCHIVE_LOCALES,
+  expiredArchiveEmittedPaths,
+  expiredArchiveGuaranteedDomain,
   expiredArchiveHandoffGaps,
   planExpiredArchiveServed,
   type ExpiredArchiveRow,
@@ -138,7 +140,8 @@ export function renderExpiredArchivePlan(
 ): Array<{ path: string; html: string; robots: string }> {
   const liveJobsPath = SECTION_LEGACY_TI_PATH[plan.locale];
   const documents: ExpiredArchivePageMeta[] = [];
-  if (plan.pageCount > 0) documents.push(renderExpiredArchiveIndex(plan, cantonLabel, liveJobsPath));
+  // Always: the index URL is linked (home, sitemap) and self-mapped (compat) whenever the language has an archive.
+  documents.push(renderExpiredArchiveIndex(plan, cantonLabel, liveJobsPath));
   for (const group of plan.groups) {
     for (const page of group.pages) {
       documents.push(renderExpiredArchiveGroupPage(plan, group, page, cantonLabel, liveJobsPath));
@@ -192,17 +195,17 @@ export function expiredArchiveIndexPlugin(rootDir: string): Plugin {
         const rows = rowsByLocale[locale] ?? [];
         const options = { cantonKeys: BRIDGE_CANTON_KEYS, nowMs };
         const full = planExpiredArchive(locale, rows, options);
-        if (full.pageCount === 0) {
-          summary.push(`${locale}=0`);
-          continue;
-        }
         // Pages: only the language this build owns, and only the jobs whose page
         // this build serves self-canonical (the archive never links a redirect
         // or an alias). The main build cannot see those pages: its sitemap lists
         // the URLs of the full plan, and the owning build keeps each of them
-        // alive as a `noindex,follow` bridge when no real page is left there.
-        // A shard also writes its own sitemap so that its sitemap check sees the
-        // pages it published; the main build (which owns IT) writes the three.
+        // alive as a `noindex,follow` bridge when no real page is left on it.
+        // The owning build ALWAYS emits the index (a bridge-style one when no job
+        // is served) plus the bridge of every window group, even for a language
+        // with no row at all: that is the domain the Search Console compat
+        // self-maps. A shard also writes its own sitemap so that its sitemap
+        // check sees the pages it published; the main build (which owns IT)
+        // writes the three.
         let plan = full;
         let lost = 0;
         if (shouldEmitLocale(locale)) {
@@ -210,16 +213,21 @@ export function expiredArchiveIndexPlugin(rootDir: string): Plugin {
           const result = planExpiredArchiveServed(locale, rows, served, options);
           plan = result.plan;
           lost = result.lostPaths.length;
-          if (plan.pageCount === 0) {
-            console.warn(`\x1b[33m[expired-archive]\x1b[0m ${locale}: none of ${rows.length} jobs is served self-canonical here; index not emitted`);
-          } else {
-            for (const document of renderExpiredArchivePlan(plan, distDir)) {
-              collector.add(np.join(distDir, document.path, 'index.html'), document.html);
-              collector.add(np.join(distDir, `${document.path.replace(/\/+$/u, '')}.html`), document.html);
-            }
+          const emitted = new Set(expiredArchiveEmittedPaths(plan));
+          const unemitted = expiredArchiveGuaranteedDomain(locale, BRIDGE_CANTON_KEYS, nowMs).filter((url) => !emitted.has(url));
+          if (unemitted.length > 0) {
+            throw new Error(`[expired-archive] ${locale}: ${unemitted.length} guaranteed URL(s) have no page, e.g. ${unemitted[0]}`);
+          }
+          // The sitemap and the home link of the main build promise the full plan.
+          for (const url of expiredArchiveSitemapPaths(full)) {
+            if (!emitted.has(url)) throw new Error(`[expired-archive] ${locale}: ${url} is in the sitemap but has no page`);
+          }
+          for (const document of renderExpiredArchivePlan(plan, distDir)) {
+            collector.add(np.join(distDir, document.path, 'index.html'), document.html);
+            collector.add(np.join(distDir, `${document.path.replace(/\/+$/u, '')}.html`), document.html);
           }
         }
-        if (shouldEmitLocale(locale) || shouldEmitLocale('it')) {
+        if (full.pageCount > 0 && (shouldEmitLocale(locale) || shouldEmitLocale('it'))) {
           const listed = shouldEmitLocale('it') ? full : plan;
           fs.writeFileSync(
             np.join(distDir, expiredArchiveSitemapFile(locale)),
