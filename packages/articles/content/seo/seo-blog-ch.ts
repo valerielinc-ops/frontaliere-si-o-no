@@ -110909,6 +110909,123 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-sondaggio-preoccupazioni-impiego': {
+    title: 'In Svizzera, il 54% è preoccupato per l\'impiego',
+    description: 'Travail.Suisse rileva che il 54% dei lavoratori si dichiara preoccupato per l\'impiego; oltre quattro su dieci si sentono stressati.',
+    keywords: 'lavoro in Svizzera, Travail.Suisse, preoccupazioni lavoro, stress lavorativo, tempo libero, sondaggio lavoratori, mercato del lavoro',
+    ogTitle: 'Sondaggio lavoro: preoccupazione per il 54%',
+    ogDescription: 'Il dodicesimo sondaggio rappresentativo presentato da Travail.Suisse e dalla Scuola universitaria professionale di Berna ha coinvolto 1\'419 lavoratori tra 16 e 64 anni.',
+    canonicalPath: '/articoli-svizzera/sondaggio-preoccupazioni-impiego/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "In Svizzera, il 54% è preoccupato per l'impiego",
+      "description": "Travail.Suisse rileva che il 54% dei lavoratori si dichiara preoccupato per l'impiego; oltre quattro su dieci si sentono stressati.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-assunzioni-svizzera-cautela-2026.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-11-28T23:00:50+00:00",
+      "dateModified": "2026-11-28T23:00:50+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/sondaggio-preoccupazioni-impiego/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-ritiro-previdenza-casa-italia': {
+    title: 'Secondo pilastro per comprare casa in Italia: regole',
+    description: 'La PPA può finanziare la casa principale anche in Italia. Il prelievo minimo indicato è di 20’000 CHF.',
+    keywords: 'frontalieri, ticino, svizzera, italia, secondo, pilastro, comprare, casa',
+    ogTitle: 'Casa in Italia: prelievo PPA e imposte per frontalieri',
+    ogDescription: 'La PPA può finanziare la casa principale anche in Italia. Il prelievo minimo indicato è di 20’000 CHF.',
+    canonicalPath: '/articoli-svizzera/ritiro-previdenza-casa-italia/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Secondo pilastro per comprare casa in Italia: regole",
+      "description": "La PPA può finanziare la casa principale anche in Italia. Il prelievo minimo indicato è di 20’000 CHF.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-ritiro-previdenza-casa-italia.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-04T11:04:11+00:00",
+      "dateModified": "2026-12-04T11:04:11+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/laura-bianchi/#person",
+        "name": "Laura Bianchi",
+        "url": "https://frontaliereticino.ch/autori/laura-bianchi/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/ritiro-previdenza-casa-italia/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-mps-notifiche-contratti-ticino': {
+    title: 'MPS propone notifiche e controlli sul lavoro in Ticino',
+    description: 'L’iniziativa MPS propone la notifica obbligatoria dei contratti. Il testo fissa un ispettore ogni 5’000 persone attive.',
+    keywords: 'frontalieri, ticino, svizzera, italia, propone, notifiche, controlli, lavoro',
+    ogTitle: 'MPS propone notifiche e controlli sul lavoro in Ticino',
+    ogDescription: 'L’iniziativa MPS propone la notifica obbligatoria dei contratti.',
+    canonicalPath: '/articoli-svizzera/mps-notifiche-contratti-ticino/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "MPS propone notifiche e controlli sul lavoro in Ticino",
+      "description": "L’iniziativa MPS propone la notifica obbligatoria dei contratti. Il testo fissa un ispettore ogni 5’000 persone attive.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-mps-notifiche-contratti-ticino.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-04T15:44:03+00:00",
+      "dateModified": "2026-12-04T15:44:03+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/mps-notifiche-contratti-ticino/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_CH_SEO_METADATA;

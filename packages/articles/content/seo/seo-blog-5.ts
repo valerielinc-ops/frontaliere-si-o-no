@@ -115395,6 +115395,84 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-salario-non-basta-attirare-frontalieri': {
+    title: 'Non basta più un buon salario per attirare nuovi frontalieri in Ticino',
+    description: 'Nell\'aprile 2024, il salario da solo non bastava ad attirare personale. Adecco indicava formazione, benefit e crescita professionale.',
+    keywords: 'frontalieri, ticino, svizzera, italia, basta, buon, salario, attirare',
+    ogTitle: 'Non basta più un buon salario per attirare nuovi frontalieri in Ticino',
+    ogDescription: 'Nell\'aprile 2024, il salario da solo non bastava ad attirare personale.',
+    canonicalPath: '/articoli-frontaliere/salario-non-basta-attirare-frontalieri/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Non basta più un buon salario per attirare nuovi frontalieri in Ticino",
+      "description": "Nell'aprile 2024, il salario da solo non bastava ad attirare personale. Adecco indicava formazione, benefit e crescita professionale.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-salario-non-basta-attirare-frontalieri.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-11-28T20:28:57+00:00",
+      "dateModified": "2026-11-28T20:28:57+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/salario-non-basta-attirare-frontalieri/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-lpp-prelievo-frontalieri-2026': {
+    title: 'Come prelevare il secondo pilastro LPP per i frontalieri',
+    description: 'Uomini: età di riferimento a 65 anni. Per le donne il passaggio a 65 anni è previsto entro il 2028.',
+    keywords: 'frontalieri, ticino, svizzera, italia, prelevare, secondo, pilastro, uomini',
+    ogTitle: 'Prelievo LPP per i frontalieri: età e modalità',
+    ogDescription: 'Uomini: età di riferimento a 65 anni. Per le donne il passaggio a 65 anni è previsto entro il 2028.',
+    canonicalPath: '/articoli-frontaliere/lpp-prelievo-frontalieri-2026/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Come prelevare il secondo pilastro LPP per i frontalieri",
+      "description": "Uomini: età di riferimento a 65 anni. Per le donne il passaggio a 65 anni è previsto entro il 2028.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-lpp-prelievo-frontalieri-2026.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-03T19:51:44+00:00",
+      "dateModified": "2026-12-03T19:51:44+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/laura-bianchi/#person",
+        "name": "Laura Bianchi",
+        "url": "https://frontaliereticino.ch/autori/laura-bianchi/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/lpp-prelievo-frontalieri-2026/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_SEO_METADATA_5;
