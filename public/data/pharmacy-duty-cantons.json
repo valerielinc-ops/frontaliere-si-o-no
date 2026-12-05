@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T13:33:21.453Z",
+  "generatedAt": "2026-12-05T15:43:59.200Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-05T13:32:32.083Z",
+      "fetchedAt": "2026-12-05T15:43:09.639Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
@@ -129,7 +129,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-05T13:33:20.088Z",
+      "fetchedAt": "2026-12-05T15:43:57.703Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -213,7 +213,7 @@
         "JU"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-05T13:33:21.453Z",
+      "fetchedAt": "2026-12-05T15:43:59.200Z",
       "sourceUrl": "https://www.jura.ch/fr/Autorites/Administration/CHA/SIC/Urgences/Numeros-d-urgence-Urgence.html",
       "sourceType": "official",
       "duties": [
@@ -342,7 +342,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-05T13:33:21.453Z",
+      "fetchedAt": "2026-12-05T15:43:59.200Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -426,7 +426,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-05T13:33:21.453Z",
+      "fetchedAt": "2026-12-05T15:43:59.200Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
@@ -510,7 +510,7 @@
         "SO"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-05T13:33:21.453Z",
+      "fetchedAt": "2026-12-05T15:43:59.200Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
       "duties": [
