@@ -35,12 +35,66 @@ export function isChallengeRequest(url) {
     || (/(^|\.)(google\.com|recaptcha\.net)$/.test(location.host) && /^\/recaptcha\/(api2|enterprise)\/payload(\/|$)/.test(location.path));
 }
 
-/** A provider outage before the final click is technical, not an unanswered candidate question. */
+const UPLOAD_RATE_LIMITED_STOPS = new Set(['upload_failed', 'cv_upload_failed']);
+const XHR_RATE_LIMITED_STOPS = new Set([
+  'upload_failed', 'cv_upload_failed', 'portal_validation', 'refused', 'portal_needs_candidate',
+  'next_disabled', 'registration_incomplete', 'sign_in_incomplete', 'posting_mismatch',
+  'application_stage_unknown', 'posting_unbound', 'portal_reader_failed',
+  'portal_control_click_unresolved', 'cookie_preferences_unresolved', 'unclear_fields',
+]);
+
+function normalizeHostName(value) {
+  return String(value || '').trim().toLowerCase().replace(/:\d+$/u, '');
+}
+
+function sameSiteHost(hostA, hostB) {
+  const a = normalizeHostName(hostA);
+  const b = normalizeHostName(hostB);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const partsA = a.split('.').filter(Boolean);
+  const partsB = b.split('.').filter(Boolean);
+  if (partsA.length < 2 || partsB.length < 2) return false;
+  const sld = partsA.at(-2) || '';
+  if (sld.length <= 2 || /^(?:com?|org|net|gov|edu)$/iu.test(sld)) return false;
+  return `${partsA.at(-2)}.${partsA.at(-1)}` === `${partsB.at(-2)}.${partsB.at(-1)}`;
+}
+
+/** Find a same-attempt XHR or upload HTTP rate-limit response explaining a pre-click stop. */
+export function portalXhrRateLimit(reason, {
+  diagnostics,
+  attempt,
+  finalClickAttempt = null,
+  finalClickAttempted = false,
+  portalUrl = '',
+} = {}) {
+  const clickWasAttempted = Number.isSafeInteger(finalClickAttempt)
+    && Number.isSafeInteger(attempt)
+    && finalClickAttempt === attempt;
+  if (clickWasAttempted || finalClickAttempted || !XHR_RATE_LIMITED_STOPS.has(reason)) return null;
+  let portalHost = '';
+  try { portalHost = portalUrl ? new URL(String(portalUrl)).hostname : ''; } catch { portalHost = ''; }
+  const uploadStop = UPLOAD_RATE_LIMITED_STOPS.has(reason);
+  const responses = Array.isArray(diagnostics?.responses) ? diagnostics.responses : [];
+  return responses.find((entry) => {
+    if (entry?.attempt !== attempt) return false;
+    const host = normalizeHostName(entry?.host);
+    if (!host || /^api\.nopecha\.com$/iu.test(host)) return false;
+    const status = Number(entry?.status);
+    const rateLimited = entry?.rateLimited === true || status === 429 || isRateLimitStatus(status, entry?.retryAfter);
+    if (!rateLimited) return false;
+    if (uploadStop && /^(?:POST|PUT|PATCH)$/iu.test(String(entry?.method || ''))) return true;
+    return portalHost ? sameSiteHost(host, portalHost) : false;
+  }) || null;
+}
+
+/** A provider outage or portal XHR rate limit before the final click is technical, not a broken form. */
 export function portalHandoffReason(reason, {
   diagnostics,
   attempt,
   finalClickAttempt = null,
   finalClickAttempted = false,
+  portalUrl = '',
 } = {}) {
   // The click fence belongs to this portal attempt. A validation response can
   // start a fresh attempt in the same runner invocation; carrying a boolean
@@ -48,21 +102,26 @@ export function portalHandoffReason(reason, {
   const clickWasAttempted = Number.isSafeInteger(finalClickAttempt)
     && Number.isSafeInteger(attempt)
     && finalClickAttempt === attempt;
-  if (clickWasAttempted || finalClickAttempted || !['captcha', 'portal_needs_candidate'].includes(reason)) return reason;
-  const unavailable = (Array.isArray(diagnostics?.responses) ? diagnostics.responses : []).some(entry => {
-    if (entry?.attempt !== attempt) return false;
-    const host = String(entry?.host || '').toLowerCase();
-    const path = String(entry?.path || '');
-    const status = Number(entry?.status);
-    if (!/^api\.nopecha\.com(?::443)?$/.test(host)) return false;
-    // The free provider can reject a shared runner IP before a solve starts.
-    // This is not a candidate question, even without a later 5xx response.
-    if (path === '/v1/status' && status === 403 && Array.isArray(entry.errors)
-      && entry.errors.some(error => /^banned\s+ip$/i.test(String(error?.message || '').trim()))) return true;
-    return /^\/v1\/(?:recognition|token)\/(?:turnstile|recaptcha|hcaptcha)(?:\/|$)/.test(path)
-      && (status === 429 || (status >= 500 && status < 600));
-  });
-  return unavailable ? 'captcha_provider_unavailable' : reason;
+  if (clickWasAttempted || finalClickAttempted) return reason;
+  if (['captcha', 'portal_needs_candidate'].includes(reason)) {
+    const unavailable = (Array.isArray(diagnostics?.responses) ? diagnostics.responses : []).some(entry => {
+      if (entry?.attempt !== attempt) return false;
+      const host = String(entry?.host || '').toLowerCase();
+      const path = String(entry?.path || '');
+      const status = Number(entry?.status);
+      if (!/^api\.nopecha\.com(?::443)?$/.test(host)) return false;
+      // The free provider can reject a shared runner IP before a solve starts.
+      // This is not a candidate question, even without a later 5xx response.
+      if (path === '/v1/status' && status === 403 && Array.isArray(entry.errors)
+        && entry.errors.some(error => /^banned\s+ip$/i.test(String(error?.message || '').trim()))) return true;
+      return /^\/v1\/(?:recognition|token)\/(?:turnstile|recaptcha|hcaptcha)(?:\/|$)/.test(path)
+        && (status === 429 || (status >= 500 && status < 600));
+    });
+    if (unavailable) return 'captcha_provider_unavailable';
+  }
+  return portalXhrRateLimit(reason, { diagnostics, attempt, finalClickAttempt, finalClickAttempted, portalUrl })
+    ? 'portal_rate_limited'
+    : reason;
 }
 
 /** Read validity without checkValidity/reportValidity, which would change the page. */
@@ -164,7 +223,15 @@ export function startPortalDiagnostics(context, httpFailures = []) {
   listen(context, 'response', (response) => {
     const request = response.request();
     if (!tracked(request) || data.responses.length >= LIMIT || stopped) return;
-    const entry = { phase, ...metadata(request), status: response.status(), attempt: requestAttempts.get(request) };
+    const status = response.status();
+    const retryAfter = response.headers?.()?.['retry-after'];
+    const rateLimited = isRateLimitStatus(status, String(retryAfter ?? ''));
+    const retryAfterMs = rateLimited ? parseRetryAfterMs(retryAfter) : 0;
+    const entry = {
+      phase, ...metadata(request), status, attempt: requestAttempts.get(request),
+      ...(rateLimited ? { rateLimited: true } : {}),
+      ...(retryAfterMs ? { retryAfterMs } : {}),
+    };
     data.responses.push(entry);
     if (phase === 'submit' && response.status() >= 400 && /^(POST|PUT|PATCH)$/.test(request.method()) && httpFailures.length < 10) {
       httpFailures.push({ ...diagnosticLocation(response.url()), method: request.method(), status: response.status() });

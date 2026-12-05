@@ -2109,6 +2109,10 @@ describe('portal runner hardening (career-ops apply.md)', () => {
     expect(ownAccountForm(certificateWithPermitContext, 'employer_site')).toBe(true);
 
     expect(isNonCvDocumentLabel('Personalausweis')).toBe(true);
+    expect(isNonCvDocumentLabel('Zusätzliches Dokument 1')).toBe(true);
+    expect(isNonCvDocumentLabel('Weitere Dokumente')).toBe(true);
+    expect(isNonCvDocumentLabel('Sonstige Unterlagen')).toBe(true);
+    expect(isNonCvDocumentLabel('Lebenslauf')).toBe(false);
     const identityOnly = {
       ...snapshot,
       fields: snapshot.fields
