@@ -113,6 +113,7 @@ import {
   CDN_BASE,
   EDGE_PUSHED_CACHE_TTL,
 } from '../infra/cloudflare-worker/locale-router.js';
+import { MAX_TARGETED_FILES } from './lib/cf-purge-limits.mjs';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SCRIPT_DIR, '..');
@@ -277,19 +278,50 @@ function main(argv = process.argv) {
     return;
   }
 
-  console.log(`[publish-edge-files] purging ${purgeUrls.length} URL(s): ${purgeUrls.join(', ')}`);
-  const purge = spawnSync(
-    process.execPath,
-    [path.join(REPO_ROOT, 'scripts/cf-purge-cache.mjs'), `--files=${purgeUrls.join(',')}`],
-    { stdio: 'inherit' },
-  );
-  if (purge.status !== 0) {
-    if (strict) throw new Error('strict publish cache purge failed');
-    // cf-purge-cache.mjs already emits its own ::warning:: with the real
-    // staleness window on this path (targeted-purge failure) — no need to
-    // duplicate that message, just don't let it fail this step.
-    console.warn('[publish-edge-files] cf-purge-cache.mjs reported a non-zero exit — see its warning above.');
+  purgeUrlsInChunks(purgeUrls, { strict });
+}
+
+/**
+ * Purges `urls` with one cf-purge-cache.mjs call per block of at most
+ * MAX_TARGETED_FILES (Cloudflare's free-plan cap: over it the whole call is
+ * refused, which left every cdn copy stale until its TTL). A failed block
+ * throws in strict mode; otherwise it warns, names the block and the loop
+ * carries on with the rest. Returns { total, ok, failed } block counts.
+ */
+export function purgeUrlsInChunks(urls, { strict = false, run = defaultPurgeRun, log = console } = {}) {
+  const blocks = [];
+  for (let i = 0; i < urls.length; i += MAX_TARGETED_FILES) {
+    blocks.push(urls.slice(i, i + MAX_TARGETED_FILES));
   }
+  log.log(
+    `[publish-edge-files] purging ${urls.length} URL(s) in ${blocks.length} block(s) of at most ${MAX_TARGETED_FILES}: ${urls.join(', ')}`,
+  );
+  let ok = 0;
+  const failed = [];
+  blocks.forEach((block, index) => {
+    const label = `${index + 1}/${blocks.length}`;
+    if (run(block) === 0) {
+      ok += 1;
+      return;
+    }
+    if (strict) throw new Error(`strict publish cache purge failed (block ${label}, ${block.length} URL(s))`);
+    failed.push(label);
+    // cf-purge-cache.mjs already emits its own ::warning:: with the real
+    // staleness window on this path; this one only says which block failed.
+    log.warn(
+      `::warning::[publish-edge-files] purge block ${label} (${block.length} URL(s), first ${block[0]}) failed — see cf-purge-cache.mjs warning above; continuing with the other blocks.`,
+    );
+  });
+  log.log(`[publish-edge-files] purge: ${ok}/${blocks.length} block(s) succeeded${failed.length ? `, failed: ${failed.join(', ')}` : ''}`);
+  return { total: blocks.length, ok, failed: failed.length };
+}
+
+function defaultPurgeRun(block) {
+  return spawnSync(
+    process.execPath,
+    [path.join(REPO_ROOT, 'scripts/cf-purge-cache.mjs'), `--files=${block.join(',')}`],
+    { stdio: 'inherit' },
+  ).status;
 }
 
 // Run as standalone only if invoked directly (repo idiom — see
