@@ -2836,10 +2836,10 @@
       "collaboratore-scientifico-etat-de-fribourg-givisiez",
       "scientific-collaborator-etat-de-fribourg-givisiez",
       "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez",
-      "collaborateur-trice-scientifique-etat-de-fribourg-ch-2",
       "collaboratore-scientifico-etat-de-fribourg-givisiez-f5428dc2",
       "scientific-collaborator-etat-de-fribourg-givisiez-92a31a19",
-      "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez-0a795d1e"
+      "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez-0a795d1e",
+      "collaborateur-trice-scientifique-etat-de-fribourg-ch-2"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -12396,7 +12396,6 @@
       "employe-e-d-administration-etat-de-fribourg-ch-3",
       "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1",
       "administrative-staff-etat-de-fribourg-granges-paccot-488926",
-      "employe-e-d-administration-etat-de-fribourg-granges-paccot",
       "addetto-a-amministrazione-etat-de-fribourg-givisiez",
       "personale-amministrativo-etat-de-fribourg-givisiez",
       "personale-amministrativo-etat-de-fribourg-chatel-st-denis",
@@ -12425,7 +12424,9 @@
       "verwaltungspersonal-etat-de-fribourg-granges-paccot-f239f285",
       "registrazione-etat-de-fribourg-bulle",
       "employe-e-d-administration-etat-de-fribourg-ch-2",
-      "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6"
+      "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6",
+      "employe-e-d-administration-etat-de-fribourg-granges-paccot",
+      "employe-e-d-administration-etat-de-fribourg-granges-paccot-78a644b2"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -12465,7 +12466,8 @@
         "verwaltungspersonal-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
         "registrazione-etat-de-fribourg-bulle",
-        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6"
+        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ],
       "de": [
         "employe-e-d-administration-etat-de-fribourg-ch-3",
@@ -12478,20 +12480,22 @@
         "administrative-staff-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-bulle",
         "registrazione-etat-de-fribourg-bulle",
-        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6"
+        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ],
       "fr": [
         "greffier-ere-stagiaire-etat-de-fribourg-ch-1071e706",
         "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1",
         "employe-e-d-administration-etat-de-fribourg-ch-6ogjeq",
-        "employe-e-d-administration-etat-de-fribourg-granges-paccot",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot-78a644b2",
         "verwaltungspersonal-etat-de-fribourg-fribourg",
         "personale-amministrativo-etat-de-fribourg-fribourg",
         "administrative-staff-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
         "registrazione-etat-de-fribourg-bulle",
-        "employe-e-d-administration-etat-de-fribourg-ch-2"
+        "employe-e-d-administration-etat-de-fribourg-ch-2",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ]
     },
     "postalCode": "1700",
@@ -12627,14 +12631,14 @@
         "greffier-ere-stagiaire-etat-de-fribourg-ch-1071e706": "FR",
         "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1": "FR",
         "employe-e-d-administration-etat-de-fribourg-ch-6ogjeq": "FR",
-        "employe-e-d-administration-etat-de-fribourg-granges-paccot": "FR",
         "verwaltungspersonal-etat-de-fribourg-fribourg": "FR",
         "personale-amministrativo-etat-de-fribourg-fribourg": "FR",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot": "FR",
         "greffier-ere-stagiaire-etat-de-fribourg-ch-eaead965": "FR",
         "personale-amministrativo-etat-de-fribourg-granges-paccot-470c61": "FR",
         "registrazione-etat-de-fribourg-bulle-0f48c211": "FR",
-        "registrar-etat-de-fribourg-bulle-65112d89": "FR"
+        "registrar-etat-de-fribourg-bulle-65112d89": "FR",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot-78a644b2": "FR"
       }
     }
   },
@@ -14841,7 +14845,8 @@
         "registrar-e-stagiary-etat-de-fribourg-bulle-0eaf12db",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
         "registrazione-etat-de-fribourg-bulle-6c12399b",
-        "registrar-etat-de-fribourg-bulle-0c3fdb45"
+        "registrar-etat-de-fribourg-bulle-0c3fdb45",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ],
       "en": [
         "employe-e-d-administration-etat-de-fribourg-ch-3-235dc2b0",
@@ -14912,7 +14917,7 @@
         "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1",
         "administrative-staff-etat-de-fribourg-granges-paccot-488926",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
-        "employe-e-d-administration-etat-de-fribourg-granges-paccot",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot-f468ff9c",
         "addetto-a-amministrazione-etat-de-fribourg-givisiez",
         "personale-amministrativo-etat-de-fribourg-givisiez",
         "personale-amministrativo-etat-de-fribourg-chatel-st-denis",
@@ -14922,7 +14927,8 @@
         "personale-amministrativo-etat-de-fribourg-granges-paccot-488926-84570e3a",
         "employe-e-d-administration-etat-de-fribourg-ch-2-b85ca224",
         "greffier-ere-stagiaire-etat-de-fribourg-ch-de087803",
-        "registrazione-etat-de-fribourg-bulle"
+        "registrazione-etat-de-fribourg-bulle",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ]
     },
     "postalCode": "1700",
@@ -14965,7 +14971,6 @@
       "verwaltungsangestellter-in-etat-de-fribourg-givisiez",
       "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1",
       "administrative-staff-etat-de-fribourg-granges-paccot-488926",
-      "employe-e-d-administration-etat-de-fribourg-granges-paccot",
       "addetto-a-amministrazione-etat-de-fribourg-givisiez",
       "personale-amministrativo-etat-de-fribourg-givisiez",
       "personale-amministrativo-etat-de-fribourg-chatel-st-denis",
@@ -14981,7 +14986,9 @@
       "registrazione-etat-de-fribourg-bulle",
       "registrazione-etat-de-fribourg-bulle-6c12399b",
       "registrazione-etat-de-fribourg-bulle-51d0118d",
-      "registrar-etat-de-fribourg-bulle-0c3fdb45"
+      "registrar-etat-de-fribourg-bulle-0c3fdb45",
+      "employe-e-d-administration-etat-de-fribourg-granges-paccot",
+      "employe-e-d-administration-etat-de-fribourg-granges-paccot-f468ff9c"
     ],
     "sourceIdentityHistory": [
       {
@@ -16556,7 +16563,8 @@
         "greffier-ere-stagiaire-etat-de-fribourg-ch-185afe01",
         "registrar-e-stagiary-etat-de-fribourg-bulle-8a21a48c",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
-        "registrar-etat-de-fribourg-bulle-16afdb01"
+        "registrar-etat-de-fribourg-bulle-16afdb01",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ],
       "en": [
         "employe-e-d-administration-etat-de-fribourg-ch-3-8ddc07ca",
@@ -16629,7 +16637,7 @@
         "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1",
         "administrative-staff-etat-de-fribourg-granges-paccot-488926",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
-        "employe-e-d-administration-etat-de-fribourg-granges-paccot",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot-097d1361",
         "addetto-a-amministrazione-etat-de-fribourg-givisiez",
         "personale-amministrativo-etat-de-fribourg-givisiez",
         "personale-amministrativo-etat-de-fribourg-chatel-st-denis",
@@ -16640,7 +16648,8 @@
         "employe-e-d-administration-etat-de-fribourg-ch-2-ea35c450",
         "registrazione-etat-de-fribourg-bulle-6c12399b",
         "greffier-ere-stagiaire-etat-de-fribourg-ch-185afe01",
-        "registrazione-etat-de-fribourg-bulle"
+        "registrazione-etat-de-fribourg-bulle",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ]
     },
     "postalCode": "1700",
@@ -16683,7 +16692,6 @@
       "verwaltungsangestellter-in-etat-de-fribourg-givisiez",
       "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1",
       "administrative-staff-etat-de-fribourg-granges-paccot-488926",
-      "employe-e-d-administration-etat-de-fribourg-granges-paccot",
       "addetto-a-amministrazione-etat-de-fribourg-givisiez",
       "personale-amministrativo-etat-de-fribourg-givisiez",
       "personale-amministrativo-etat-de-fribourg-chatel-st-denis",
@@ -16700,7 +16708,9 @@
       "verwaltungspersonal-etat-de-fribourg-granges-paccot-d69edf48",
       "registrazione-etat-de-fribourg-bulle",
       "registrazione-etat-de-fribourg-bulle-6c12399b",
-      "registrar-etat-de-fribourg-bulle-16afdb01"
+      "registrar-etat-de-fribourg-bulle-16afdb01",
+      "employe-e-d-administration-etat-de-fribourg-granges-paccot",
+      "employe-e-d-administration-etat-de-fribourg-granges-paccot-097d1361"
     ],
     "sourceIdentityHistory": [
       {
@@ -47405,7 +47415,6 @@
       "verwaltungspersonal-etat-de-fribourg-chatel-st-denis",
       "personale-amministrativo-etat-de-fribourg-granges-paccot-488926",
       "administrative-staff-etat-de-fribourg-granges-paccot-488926",
-      "employe-e-d-administration-etat-de-fribourg-granges-paccot",
       "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1",
       "personale-amministrativo-etat-de-fribourg-bulle",
       "administrative-staff-etat-de-fribourg-bulle",
@@ -47418,7 +47427,9 @@
       "verwaltungspersonal-etat-de-fribourg-granges-paccot-289e5431",
       "registrazione-etat-de-fribourg-bulle",
       "employe-e-d-administration-etat-de-fribourg-ch-2-6db56958",
-      "employe-e-d-administration-etat-de-fribourg-ch-2"
+      "employe-e-d-administration-etat-de-fribourg-ch-2",
+      "employe-e-d-administration-etat-de-fribourg-granges-paccot",
+      "employe-e-d-administration-etat-de-fribourg-granges-paccot-7f9bee01"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -47434,7 +47445,8 @@
         "administrative-staff-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-bulle",
         "registrar-e-stagiary-etat-de-fribourg-bulle-ca9238d3",
-        "verwaltungspersonal-etat-de-fribourg-granges-paccot"
+        "verwaltungspersonal-etat-de-fribourg-granges-paccot",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ],
       "en": [
         "administrative-staff-etat-de-fribourg-givisiez",
@@ -47446,7 +47458,8 @@
         "greffier-ere-stagiaire-etat-de-fribourg-ch-1192e2bc",
         "administrative-staff-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
-        "registrazione-etat-de-fribourg-bulle"
+        "registrazione-etat-de-fribourg-bulle",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ],
       "de": [
         "verwaltungspersonal-etat-de-fribourg-givisiez",
@@ -47457,16 +47470,18 @@
         "registrar-e-stagiary-etat-de-fribourg-bulle-ca9238d3",
         "greffier-ere-stagiaire-etat-de-fribourg-ch-1192e2bc",
         "verwaltungspersonal-etat-de-fribourg-bulle",
-        "registrazione-etat-de-fribourg-bulle"
+        "registrazione-etat-de-fribourg-bulle",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ],
       "fr": [
-        "employe-e-d-administration-etat-de-fribourg-granges-paccot",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot-7f9bee01",
         "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1",
         "greffier-ere-stagiaire-etat-de-fribourg-ch-1192e2bc",
         "registrar-e-stagiary-etat-de-fribourg-bulle-ca9238d3",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
         "registrazione-etat-de-fribourg-bulle",
-        "employe-e-d-administration-etat-de-fribourg-ch-2"
+        "employe-e-d-administration-etat-de-fribourg-ch-2",
+        "employe-e-d-administration-etat-de-fribourg-granges-paccot"
       ]
     },
     "postalCode": "1762",
