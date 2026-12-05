@@ -51,27 +51,9 @@ import { realpathSync } from 'node:fs';
  *   node scripts/ci/identical-twin-import-gate.mjs --manifest <file>   # manifest locale, senza rete
  *
  * Env: `CORPUS_REPO` / `CORPUS_REF` come `corpus-ahead-check.mjs`.
- *
- * ## Ripiego TEMPORANEO (corpus in 404, account bloccato)
- *
- * Vale solo se TUTTE le condizioni sono vere, altrimenti resta rosso:
- * repo e ref di default; manifest 404 a ogni tentativo E, in una conferma SENZA
- * credenziali, 404 sul manifest e sul `README.md` dello stesso repo (un manifest
- * solo spostato non basta; raw risponde 404, non 401, anche a un token non valido
- * o senza accesso, quindi un 404 ottenuto con `GH_TOKEN` non prova niente); prima di
- * `SNAPSHOT_EXPIRES_AT`; istantanea con il digest fissato qui, letta dalla BASE
- * (da HEAD solo nella PR che la introduce); nessun file `identical` ne' file del
- * cancello toccato dalla PR. Il manifest vivo ha sempre la precedenza.
- *
- * Rinnovo: una PR che cambia SOLO la riga `SNAPSHOT_EXPIRES_AT` di questo file,
- * a non piu' di `SNAPSHOT_MAX_WINDOW_DAYS` da adesso. Anche dopo la scadenza.
- * Da rimuovere quando il corpus torna leggibile. Sono protezioni contro
- * l'errore, non contro una PR che riscrive il cancello: il job esegue lo script
- * della PR.
  */
 
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -214,126 +196,21 @@ function resolveBase(explicit) {
 
 const MANIFEST_FETCH_ATTEMPTS = 3;
 
-export const SNAPSHOT_PATH = 'scripts/ci/data/identical-twin-manifest-snapshot.json';
-/** `nanakokyobashi-rgb/frontaliere-articles@2b1e0538a45f`, blob a3bd553ab529. */
-export const SNAPSHOT_SHA256 = 'ac841b9c193c0872c373ca7586c22dfaee962a24c4b9a65f5212beb9f3c5f603';
-/** Scadenza dura: prorogarla richiede una PR di solo rinnovo, rivista. */
-export const SNAPSHOT_EXPIRES_AT = '2026-12-18T00:00:00Z';
-export const SNAPSHOT_MAX_WINDOW_DAYS = 14;
-const SNAPSHOT_REPO = 'nanakokyobashi-rgb/frontaliere-articles';
-const SNAPSHOT_REF = 'main';
-const REPO_SENTINEL = 'README.md';
-const GATE_PATH = 'scripts/ci/identical-twin-import-gate.mjs';
-const EXPIRY_LINE_RE = /^export const SNAPSHOT_EXPIRES_AT = '\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z';$/gm;
-
-/** I soli file del cancello che la PR introduttiva deve poter cambiare. */
-const BOOTSTRAP_PATHS = new Set([SNAPSHOT_PATH, GATE_PATH]);
-
-/** I file che decidono il verdetto: nel ripiego una PR non li cambia. */
-export const FALLBACK_PROTECTED_PATHS = [
-  SNAPSHOT_PATH,
-  GATE_PATH,
-  'scripts/ci/corpus-ahead-check.mjs',
-  TRANSPORT_MANIFEST,
-];
-
-/** Vero se fra i due sorgenti cambia solo il valore della riga di scadenza. */
-export function isExpiryOnlyChange(baseText, headText) {
-  const mask = (text) => ((text.match(EXPIRY_LINE_RE) || []).length === 1 ? text.replace(EXPIRY_LINE_RE, '<expiry>') : null);
-  const a = mask(baseText);
-  return a !== null && a === mask(headText) && baseText !== headText;
-}
-
-/**
- * I path della PR che il ripiego non puo' giudicare: ogni gemello `identical`
- * (anche cancellato o rinominato: il diff e' `--no-renames`) e i file che
- * decidono il verdetto. La PR che introduce l'istantanea puo' cambiare solo
- * `BOOTSTRAP_PATHS`.
- */
-export function snapshotBlockedPaths({ manifest, changed, bootstrap, renewal = false }) {
-  const blocked = new Set(identicalTwinEntries(manifest).map((e) => e.path));
-  for (const p of FALLBACK_PROTECTED_PATHS) if (!(bootstrap && BOOTSTRAP_PATHS.has(p))) blocked.add(p);
-  if (renewal && changed.size === 1) blocked.delete(GATE_PATH);
-  return [...changed].filter((p) => blocked.has(p)).sort();
-}
-
-/** Digest e scadenza. Lancia con il motivo; ritorna il manifest. */
-export function verifySnapshot({ text, now, sha256 = SNAPSHOT_SHA256, expiresAt = SNAPSHOT_EXPIRES_AT }) {
-  const deadline = Date.parse(expiresAt);
-  if (!Number.isFinite(deadline) || !(now < deadline)) throw new Error(`istantanea scaduta il ${expiresAt}`);
-  if (deadline - now > SNAPSHOT_MAX_WINDOW_DAYS * 86_400_000) {
-    throw new Error(`scadenza ${expiresAt} oltre la finestra massima di ${SNAPSHOT_MAX_WINDOW_DAYS} giorni`);
-  }
-  const actual = createHash('sha256').update(text, 'utf8').digest('hex');
-  if (actual !== sha256) throw new Error(`digest dell'istantanea diverso da quello fissato (${actual.slice(0, 12)})`);
-  return JSON.parse(text);
-}
-
-/**
- * La base del ripiego e' il primo genitore del merge commit quando c'e':
- * `pull_request.base.sha` puo' essere piu' vecchio della punta di main contenuta
- * in `refs/pull/N/merge`, e il diff attribuirebbe alla PR i commit di main.
- */
-function fallbackBaseOf(explicit) {
-  const parents = gitLines(['rev-list', '--parents', '-n', '1', 'HEAD']).trim().split(/\s+/).length - 1;
-  return parents >= 2 ? 'HEAD^1' : resolveBase(explicit);
-}
-
-function loadSnapshot({ explicitBase, now }) {
-  const base = fallbackBaseOf(explicitBase);
-  const changed = changedPaths(base);
-  // `ls-tree` distingue «assente alla base» (vuoto) da un errore git (lancia):
-  // un `show` fallito non deve far credere di essere nella PR introduttiva.
-  const bootstrap = gitLines(['ls-tree', '--name-only', base, '--', SNAPSHOT_PATH]).trim() === '';
-  const text = gitLines(['show', `${bootstrap ? 'HEAD' : base}:${SNAPSHOT_PATH}`]);
-  const manifest = verifySnapshot({ text, now });
-  if (!Array.isArray(manifest.files)) throw new Error('istantanea senza array `files`');
-  const renewal =
-    !bootstrap &&
-    changed.size === 1 &&
-    changed.has(GATE_PATH) &&
-    isExpiryOnlyChange(gitLines(['show', `${base}:${GATE_PATH}`]), gitLines(['show', `HEAD:${GATE_PATH}`]));
-  const blocked = snapshotBlockedPaths({ manifest, changed, bootstrap, renewal });
-  if (blocked.length) {
-    throw new Error(`la PR tocca file non verificabili senza il manifest vivo: ${blocked.join(', ')}`);
-  }
-  return { manifest, base, bootstrap };
-}
-
-/**
- * Conferma senza credenziali: manifest e README devono dare 404 anche a una
- * richiesta anonima. `fetchRaw` allega `GH_TOKEN` se c'e', e raw risponde 404
- * anche a un token non valido: qui gli header vengono sostituiti. Qualunque altro
- * esito (200, 401, 403, 429, 5xx, rete, timeout) non abilita il ripiego.
- */
-async function corpusAnswers404Anonymously(fetchImpl) {
-  const anonymous = (url, init) => fetchImpl(url, { ...init, headers: { 'User-Agent': 'corpus-ahead-check' } });
-  for (const rel of [MANIFEST_PATH_IN_CORPUS, REPO_SENTINEL]) {
-    if ((await fetchRaw(CORPUS_REPO, CORPUS_REF, rel, { fetchImpl: anonymous })) !== null) return false;
-  }
-  return true;
-}
-
-async function loadManifest(manifestFile, { fetchImpl, retryDelayMs }) {
+async function loadManifest(manifestFile) {
   if (manifestFile) return JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   // Tre tentativi: un blip di raw.githubusercontent.com non deve diventare un
   // rosso; un'indisponibilita' vera si'.
   let lastError;
-  let notFound = 0;
   for (let attempt = 1; attempt <= MANIFEST_FETCH_ATTEMPTS; attempt += 1) {
     try {
-      const buf = await fetchRaw(CORPUS_REPO, CORPUS_REF, MANIFEST_PATH_IN_CORPUS, { fetchImpl });
-      if (!buf) {
-        notFound += 1;
-        throw new Error(`manifest non trovato: ${CORPUS_REPO}@${CORPUS_REF}/${MANIFEST_PATH_IN_CORPUS}`);
-      }
+      const buf = await fetchRaw(CORPUS_REPO, CORPUS_REF, MANIFEST_PATH_IN_CORPUS);
+      if (!buf) throw new Error(`manifest non trovato: ${CORPUS_REPO}@${CORPUS_REF}/${MANIFEST_PATH_IN_CORPUS}`);
       return JSON.parse(buf.toString('utf8'));
     } catch (e) {
       lastError = e;
-      if (attempt < MANIFEST_FETCH_ATTEMPTS) await new Promise((r) => setTimeout(r, attempt * retryDelayMs));
+      if (attempt < MANIFEST_FETCH_ATTEMPTS) await new Promise((r) => setTimeout(r, attempt * 3000));
     }
   }
-  if (notFound === MANIFEST_FETCH_ATTEMPTS) lastError.allAttempts404 = true;
   throw lastError;
 }
 
@@ -341,10 +218,7 @@ function describe(h) {
   return `\`${h.from}\` e' \`identical\` e importa \`${h.spec}\` (${h.target}), che il manifest di sync del corpus non dichiara`;
 }
 
-export async function main(
-  argv = process.argv.slice(2),
-  { fetchImpl = globalThis.fetch, now = Date.now(), retryDelayMs = 3000 } = {},
-) {
+export async function main(argv = process.argv.slice(2)) {
   const valueOf = (flag) => {
     const i = argv.indexOf(flag);
     return i >= 0 ? argv[i + 1] : undefined;
@@ -354,34 +228,8 @@ export async function main(
   // cancello verde. Il rosso dice quale input manca, e un rerun basta se era
   // un'indisponibilita' passeggera.
   let manifest;
-  let snapshot = null;
-  const manifestFile = valueOf('--manifest');
   try {
-    try {
-      manifest = await loadManifest(manifestFile, { fetchImpl, retryDelayMs });
-    } catch (live) {
-      const candidate =
-        !manifestFile &&
-        live?.allAttempts404 === true &&
-        CORPUS_REPO === SNAPSHOT_REPO &&
-        CORPUS_REF === SNAPSHOT_REF;
-      let confirmed = false;
-      if (candidate) {
-        try {
-          confirmed = await corpusAnswers404Anonymously(fetchImpl);
-        } catch (e) {
-          throw new Error(`${live.message}; conferma anonima del 404 fallita: ${e instanceof Error ? e.message.split('\n')[0] : e}`);
-        }
-      }
-      if (!confirmed) throw live;
-      try {
-        snapshot = loadSnapshot({ explicitBase: valueOf('--base'), now });
-      } catch (e) {
-        throw new Error(`${live.message}; ripiego sull'istantanea rifiutato: ${e instanceof Error ? e.message.split('\n')[0] : e}`);
-      }
-      manifest = snapshot.manifest;
-      console.log(`::warning::identical-twin-import-gate: corpus in 404, uso l'istantanea ${SNAPSHOT_SHA256.slice(0, 12)} (scade ${SNAPSHOT_EXPIRES_AT}${snapshot.bootstrap ? ', PR introduttiva: letta da HEAD' : ''}). Verifica degradata.`);
-    }
+    manifest = await loadManifest(valueOf('--manifest'));
     if (!Array.isArray(manifest.files)) throw new Error('manifest senza array `files`');
   } catch (e) {
     console.log(`::error::identical-twin-import-gate: manifest del corpus illeggibile (${e instanceof Error ? e.message : e}); impossibile verificare gli import dei gemelli identical. Se e' un'indisponibilita' di rete, rilancia il job.`);
@@ -391,7 +239,7 @@ export async function main(
   let base;
   let changed;
   try {
-    base = snapshot ? snapshot.base : resolveBase(valueOf('--base'));
+    base = resolveBase(valueOf('--base'));
     changed = changedPaths(base);
   } catch (e) {
     console.log(`::error::identical-twin-import-gate: base del confronto non risolvibile (${e instanceof Error ? e.message.split('\n')[0] : e}).`);
@@ -423,7 +271,7 @@ export async function main(
   console.log(
     `identical-twin-import-gate: ${entries.length} gemelli identical, ${hazards.length} import non dichiarati ` +
       `(${introduced.length} introdotti da questa PR, ${preexisting.length} gia' presenti) — base ${base}, ` +
-      `manifest ${manifestFile || (snapshot ? `ISTANTANEA ${SNAPSHOT_PATH}` : `${CORPUS_REPO}@${CORPUS_REF}`)}.`,
+      `manifest ${valueOf('--manifest') || `${CORPUS_REPO}@${CORPUS_REF}`}.`,
   );
   if (introduced.length) {
     console.log(REMEDY);

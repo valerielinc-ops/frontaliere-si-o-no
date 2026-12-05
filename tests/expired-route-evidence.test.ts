@@ -293,11 +293,13 @@ describe('archive-owned expired route', () => {
       .toBe(buildCanonicalJobDetailPath('en', 'ZH', 'new'));
   });
 
-  it('owns no route without identity, canton, or outside Italian-excluded non-Ticino sections', () => {
+  it('owns no route without identity, canton, or outside non-Ticino sections', () => {
     expect(archiveOwnedRoutePath({ locale: 'de', slug: 'x', archive: { canton: 'LU' }, identityRecorded: false })).toBeNull();
     expect(archiveOwnedRoutePath({ locale: 'de', slug: 'x', archive: {}, identityRecorded: true })).toBeNull();
     expect(archiveOwnedRoutePath({ locale: 'de', slug: 'x', archive: { canton: 'TI' }, identityRecorded: true })).toBeNull();
-    expect(archiveOwnedRoutePath({ locale: 'it', slug: 'x', archive: { canton: 'LU' }, identityRecorded: true })).toBeNull();
+    expect(archiveOwnedRoutePath({ locale: 'it', slug: 'x', archive: { canton: 'LU' }, identityRecorded: true }))
+      .toBe(buildCanonicalJobDetailPath('it', 'LU', 'x'));
+    expect(archiveOwnedRoutePath({ locale: 'it', slug: 'x', archive: { canton: 'TI' }, identityRecorded: true })).toBeNull();
   });
 
   it('owns the route of a canton recorded as a truncated name, but not of an ambiguous or unknown one', () => {

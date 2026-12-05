@@ -1,4 +1,3 @@
-import { originQuarantineReason } from './lib/origin-quarantine';
 import { test, expect, type APIRequestContext, type APIResponse } from 'playwright/test';
 import { resolveActiveJobDetailPath } from './lib/live-jobs';
 import { getLiveWithRetry, liveRequestTimeoutMs } from './lib/live-request';
@@ -118,8 +117,6 @@ async function fetchHtml(
 for (const target of TARGETS) {
   test.describe(`live: ${target.label}`, () => {
     const url = `${LIVE_BASE_URL}${target.path}`;
-    const quarantine = originQuarantineReason(target.path);
-    test.skip(quarantine !== '', quarantine);
 
     test(`renders without redirect loop and includes SPA bundle (${target.path})`, async ({
       request,

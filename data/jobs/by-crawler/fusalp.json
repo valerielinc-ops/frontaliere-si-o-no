@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fusalp",
-  "assembledAt": "2026-12-04T21:20:58.035Z",
-  "runId": "47425924280",
+  "assembledAt": "2026-12-05T09:22:47.837Z",
+  "runId": "47502826740",
   "jobs": [
     {
       "id": "fusalp-0028e73f413e",
@@ -34,7 +34,7 @@
       "url": "https://fusalp.welcomekit.co/jobs/sales-associate-winter-season-80_aubonne",
       "source": "Fusalp Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:20:46.678Z",
+      "crawledAt": "2026-12-05T09:22:37.069Z",
       "addressLocality": "Aubonne",
       "addressCountry": "CH",
       "country": "CH",
@@ -83,7 +83,7 @@
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:20:46.678Z",
+      "validThrough": "2027-02-09T09:22:37.069Z",
       "validThroughSource": "last-observed-window"
     }
   ]

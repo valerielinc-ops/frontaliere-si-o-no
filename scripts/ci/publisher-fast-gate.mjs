@@ -542,18 +542,8 @@ export function validatePublisherFastGate({
     assertArtifactRef({ runId, name, digest: artifactMetadata.get(`${runId}:${name}`)?.digest }, runId, artifactMetadata, errors);
   }
 
-  // Origin quarantine: these shards are verified as artifacts like any other,
-  // but nothing was pushed. Name them so a green gate cannot read as published.
-  const quarantinedShards = sectionManifests.flatMap((manifest) => (manifest?.shards ?? [])
-    .filter((shard) => shard?.publication === 'quarantined-not-published')
-    .map((shard) => `${shard.section}-${manifest.locale}`)).sort();
-  if (quarantinedShards.length > 0) {
-    console.warn(`::warning title=Origin quarantine::publisher fast gate verified the artifacts of shards that were NOT published: ${quarantinedShards.join(', ')}`);
-  }
-
   return {
     audit: 'publisher-fast-gate',
-    quarantinedShards,
     passed: errors.length === 0,
     validatorVersion: FAST_GATE_VALIDATOR_VERSION,
     sourceRunId: String(sourceRunId),

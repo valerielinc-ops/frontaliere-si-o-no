@@ -2436,14 +2436,17 @@
     "slugByLocale": {
       "it": "gestore-ch-m-f-d-apple-retail-switzerland-glattzentrum",
       "en": "ch-manager-m-f-d-apple-retail-switzerland-ch-5eaf6b34",
-      "de": "ch-manager-m-f-d-apple-retail-switzerland-ch",
-      "fr": "ch-manager-m-f-d-apple-retail-switzerland-ch"
+      "de": "ch-manager-m-f-d-apple-retail-switzerland-ch-5eaf6b34",
+      "fr": "ch-manager-m-f-d-apple-retail-switzerland-ch-5eaf6b34"
     },
     "sector": "Retail",
     "expiredAt": "2026-09-21T15:58:43.218Z",
     "previousSlugsByLocale": {
       "it": [
         "ch-manager-m-f-d-apple-retail-switzerland-ch-5eaf6b34"
+      ],
+      "de": [
+        "ch-manager-m-f-d-apple-retail-switzerland-ch"
       ]
     },
     "salaryMin": 117000,
@@ -2459,8 +2462,17 @@
       },
       "en": {
         "ch-manager-m-f-d-apple-retail-switzerland-ch-5eaf6b34": "ZH"
+      },
+      "de": {
+        "ch-manager-m-f-d-apple-retail-switzerland-ch-5eaf6b34": "ZH"
+      },
+      "fr": {
+        "ch-manager-m-f-d-apple-retail-switzerland-ch-5eaf6b34": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "ch-manager-m-f-d-apple-retail-switzerland-ch"
+    ]
   },
   {
     "slug": "aiml-machine-learning-ricerca-multimodal-foundation-models-apple-retail-switzerland-zurich",

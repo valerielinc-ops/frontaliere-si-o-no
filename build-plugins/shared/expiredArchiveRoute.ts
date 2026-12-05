@@ -11,7 +11,9 @@
 // map sends it to the page that exists).
 //
 // Scope, deliberately narrow:
-//   - non-IT locales only (IT already emits at its route-aware path);
+//   - every locale, IT included: IT already emitted the real page at its
+//     route-aware path, but the registry-section stub kept answering 200
+//     noindex next to it because IT never entered the ledger (V2-G1-A);
 //   - the archive must carry a RECORDED identity (a real title) and a known,
 //     non-Ticino canton. A Ticino archive keeps the legacy-section behaviour
 //     (the Worker recovers a TI path when the registry has a native canton);
@@ -57,7 +59,7 @@ export function archiveOwnedRoutePath(input: {
   readonly identityRecorded: boolean;
 }): string | null {
   const { locale, slug, archive, identityRecorded } = input;
-  if (locale === 'it' || !identityRecorded || !archive || !slug) return null;
+  if (!identityRecorded || !archive || !slug) return null;
   const routeCanton = resolveArchiveRouteCanton(archive, locale, slug);
   if (!routeCanton) return null;
   // An unknown or conflicting canton is not evidence of a section.

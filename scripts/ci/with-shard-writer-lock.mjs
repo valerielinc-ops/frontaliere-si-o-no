@@ -85,35 +85,12 @@ function runChild(command, args, onSpawn = () => {}) {
   });
 }
 
-/**
- * True when EVERY scope is in origin quarantine
- * (scripts/lib/section-origin-quarantine.mjs). Such a child writes nothing
- * remote, and the lease would itself be a remote write.
- */
-function allScopesQuarantined(scopes, value = process.env.SECTION_ORIGIN_QUARANTINE) {
-  const pairs = new Set(String(value || "").split(",").filter(Boolean));
-  return scopes.every(({ section, locale }) => pairs.has(`${section}-${locale}`));
-}
-
 export async function runWithShardWriterLock(args = process.argv.slice(2)) {
   const parsed = parseArgs(args);
   const scopes = parsed.sections.map((section) => ({
     section,
     locale: parsed.locale,
   }));
-  if (allScopesQuarantined(scopes)) {
-    console.log(
-      `[with-shard-writer-lock] origin quarantine: no lease for sections=${parsed.sections.join(",")} locale=${parsed.locale}`,
-    );
-    const child = await runChild(parsed.child[0], parsed.child.slice(1));
-    if (child.error) {
-      console.error(
-        `[with-shard-writer-lock] child could not start: ${child.error.message}`,
-      );
-      return 1;
-    }
-    return child.code ?? 1;
-  }
   const leaseSet = await acquireShardWriterLeases(scopes, {
     policy: parsed.policy,
     timeoutMs: parsed.timeoutMs,

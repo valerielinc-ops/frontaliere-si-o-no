@@ -1,4 +1,3 @@
-import { originQuarantineReason } from './lib/origin-quarantine';
 import { test, expect, type Page } from 'playwright/test';
 import {
   installStaticHandoffProbe,
@@ -101,8 +100,6 @@ test.describe('static article → SPA handoff', () => {
       // Before the morning's generation today's edition may be a 404 or 503:
       // the publisher registry, not the edge status alone, decides whether
       // yesterday's edition is the available handoff subject.
-      const quarantine = originQuarantineReason(hub);
-      test.skip(quarantine !== '', quarantine);
       let url = `${BASE}${hub}${slug}-${editionDate(0)}/`;
       let status = await openWithProbe(page, url, ARTICLE_PROBE);
       let publicationState = status === 200
