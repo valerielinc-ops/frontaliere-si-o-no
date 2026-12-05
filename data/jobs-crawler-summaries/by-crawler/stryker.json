@@ -1,7 +1,7 @@
 {
   "key": "stryker",
   "label": "Stryker",
-  "generatedAt": "2026-12-04T21:27:14.269Z",
+  "generatedAt": "2026-12-05T10:10:39.661Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3",
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
   "workdayRateLimit": {
     "tenant": "https://stryker.wd1.myworkdayjobs.com/wday/cxs/stryker/StrykerCareers",
     "firstRateLimitedAt": "2026-11-27T21:36:48.357Z",
-    "lastRateLimitedAt": "2026-12-03T21:32:03.577Z",
-    "consecutiveRuns": 4,
-    "nextAttemptAfter": "2026-12-04T21:32:03.577Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-05T10:10:39.668Z",
+    "consecutiveRuns": 5,
+    "nextAttemptAfter": "2026-12-06T10:10:39.668Z",
+    "outcome": "rate-limited"
   }
 }

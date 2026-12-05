@@ -1,7 +1,7 @@
 {
   "key": "arxada",
   "label": "Arxada",
-  "generatedAt": "2026-12-04T21:27:16.239Z",
+  "generatedAt": "2026-12-05T10:15:41.887Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3",
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
   "workdayRateLimit": {
     "tenant": "https://lsi.wd3.myworkdayjobs.com/wday/cxs/lsi/Arxada_Careers",
     "firstRateLimitedAt": "2026-11-27T21:39:48.878Z",
-    "lastRateLimitedAt": "2026-12-03T21:36:06.339Z",
-    "consecutiveRuns": 4,
-    "nextAttemptAfter": "2026-12-04T21:36:06.339Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-05T10:15:41.892Z",
+    "consecutiveRuns": 5,
+    "nextAttemptAfter": "2026-12-06T10:15:41.892Z",
+    "outcome": "rate-limited"
   }
 }
