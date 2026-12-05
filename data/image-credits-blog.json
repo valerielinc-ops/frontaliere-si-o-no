@@ -101686,6 +101686,1264 @@
         "attributionRequired": true
       },
       "fetchedAt": "2026-10-04"
+    },
+    "generated:article-alloggi-chaux-de-fonds-2027": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T20:59:41.088Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-alloggi-chaux-de-fonds-2027",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "70377e56b36e9d12fe8a1f1b5ebbc17052ac4d961b79222a9bf28b617b686dc5",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "1c3468d7d1c88d7bd9f9ad5d9faf4fe8817fd3905d18ff90b11713436a87f8f7",
+        "bytes": 161458,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T20:59:41.088Z",
+        "verifiedAt": "2026-12-04T20:59:52.327Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-alloggi-chaux-de-fonds-2027.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic temporary campsite beside a Swiss-style city; no readable text, logos, or people."
+        }
+      }
+    },
+    "generated:article-atti-riservati-carta-svitto": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T10:40:36.046Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-atti-riservati-carta-svitto",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "045c1796ea8ec16d5ed230464e15262b1edbcd038dedbdf922c76dc4fde17c32",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "2981e04c93396518f5a2272edd940b212a5f7da0d657bf7357002ce5eb94ae58",
+        "bytes": 84248,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T10:40:36.046Z",
+        "verifiedAt": "2026-12-04T10:40:45.404Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-atti-riservati-carta-svitto.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic storage room with metal collection containers and stacks of paper folders; no people or readable text."
+        }
+      }
+    },
+    "generated:article-cambio-legge-fermate-autobus-san-gallo": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T03:46:56.821Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-cambio-legge-fermate-autobus-san-gallo",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "a72043df331e9e2e9ecdc7dc99c74cf147a03ff6666cc825f689398b4518df70",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "0278aaed07e2eee4168c8cd1ff95c25c91beb7dea62449bb534b94db5884b960",
+        "bytes": 147098,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T03:46:56.821Z",
+        "verifiedAt": "2026-12-04T03:47:05.453Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-cambio-legge-fermate-autobus-san-gallo.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic scene of a bus at a dedicated bay separated from traffic; no visible text, logos, or people."
+        }
+      }
+    },
+    "generated:article-fdp-berna-due-seggi-2027": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T00:30:50.897Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-fdp-berna-due-seggi-2027",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "cadf94425b5536b9dc9dc817313a2b3802143bf9741cb72b02a76f31670fc6db",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "d229b4fc33b6a0041592c01bbe02c7642b22b9385fcc70818366aa0c6f575954",
+        "bytes": 96708,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T00:30:50.897Z",
+        "verifiedAt": "2026-12-04T00:31:19.448Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-fdp-berna-due-seggi-2027.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic illustration of the Federal Palace in Bern; distant pedestrians are not individually recognizable."
+        }
+      }
+    },
+    "generated:article-gkb-garanzia-aumento-pagamento": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-11-28T14:22:45.603Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-11-28",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-gkb-garanzia-aumento-pagamento",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "dfdba910b78311959ad56a249321913253b43615e1811cdc60b35543b3c7b757",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "a3909dcc014b0bbe13e9ca779ebc36a0bd1a408c6a52d3c07f8538c6f6eb9ad8",
+        "bytes": 200044,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-11-28T14:22:45.603Z",
+        "verifiedAt": "2026-11-28T14:22:55.046Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-gkb-garanzia-aumento-pagamento.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic alpine institutional building in a Graubünden-like landscape; no visible text, logos, people, or specific event."
+        }
+      }
+    },
+    "generated:article-glarona-formazione-gwaerb-ruum": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T13:21:45.976Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-glarona-formazione-gwaerb-ruum",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "463313928caef891b7f7719c6df8b08b5c5a39ce8cdde1caaed2eb847ed84228",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "9676a131ccc74c00a0bdfae604434da0f83d5e91710496442b335ef6c58c9022",
+        "bytes": 95104,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T13:21:45.976Z",
+        "verifiedAt": "2026-12-04T13:21:54.359Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-glarona-formazione-gwaerb-ruum.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic vocational workshop scene with alpine scenery; no people, text, signage, or logos."
+        }
+      }
+    },
+    "generated:article-gran-consiglio-divieti-balneari": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T12:35:48.491Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-gran-consiglio-divieti-balneari",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "527272c279c833b95920570a3badc5ad995b5e64ea3c7958ebc5fb6b59a9b7b5",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "989ebb75a6639d33cd66340cbffeca68ee2b949bffc65c2e4db7352dec543271",
+        "bytes": 205986,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T12:35:48.491Z",
+        "verifiedAt": "2026-12-04T12:35:58.410Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-gran-consiglio-divieti-balneari.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic lakeside bathing scene with no text, signage, people, or event-specific details."
+        }
+      }
+    },
+    "generated:article-lpp-prelievo-frontalieri-2026": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-03T19:51:32.126Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-03",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-lpp-prelievo-frontalieri-2026",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "60fe28629c55fda2e74c341d4c1f5e5239fbef7d42036fe6f3701103cceef88c",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "04acb30cbcd4c7b72e593bfaea2f7e890fa698530383c6e4ec12ad8cef192769",
+        "bytes": 116440,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-03T19:51:32.126Z",
+        "verifiedAt": "2026-12-03T19:51:41.252Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-lpp-prelievo-frontalieri-2026.webp",
+        "area": "Ticino e pendolarismo transfrontaliero",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic sunset scene of a train by Lake Lugano, relevant to Ticino cross-border commuting."
+        }
+      }
+    },
+    "generated:article-mps-notifiche-contratti-ticino": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T15:43:51.579Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-mps-notifiche-contratti-ticino",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "a82c7f5c4aaeeca63b70730e2b38766878dc9f4ed8957a7faa529bcb8e7e6254",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "466c378804eaaa16ec6753db6bcb20b056314c9900a2bc98cb3826b14801ff5a",
+        "bytes": 157324,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T15:43:51.579Z",
+        "verifiedAt": "2026-12-04T15:44:01.695Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-mps-notifiche-contratti-ticino.webp",
+        "area": "Svizzera",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic editorial scene of an office facade with employment papers visible through the window."
+        }
+      }
+    },
+    "generated:article-orario-svitto-tuggen-siebnen": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T22:29:03.067Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-orario-svitto-tuggen-siebnen",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "a4da2f62c790a7510b75530fb9c3b4094915093df3672354815268aa0e6a71f2",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "9caf470c70dda3250e189db55260eeb1710c4eb4017b24cb911ec34c2a31b37a",
+        "bytes": 154526,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T22:29:03.067Z",
+        "verifiedAt": "2026-12-04T22:29:20.882Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-orario-svitto-tuggen-siebnen.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic photorealistic synthetic illustration of a regional bus at a stop with an Alpine landscape; no readable text, logos, or identifiable people."
+        }
+      }
+    },
+    "generated:article-qps-engineering-eiken-trasferimento": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-11-28T18:59:53.365Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-11-28",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-qps-engineering-eiken-trasferimento",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "f7896dc16a951c514d43bbce166918dce1ccff2eb39e8942cdf3ed22b48d6b9a",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "be2341ce7b741432851419a1f0d375b86cc6468de41e63fc180507e0eef3cbcd",
+        "bytes": 159872,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-11-28T18:59:53.365Z",
+        "verifiedAt": "2026-11-28T19:00:02.907Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-qps-engineering-eiken-trasferimento.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic photorealistic synthetic illustration of a modern engineering facility with visible industrial machinery; no readable text, logos, or people."
+        }
+      }
+    },
+    "generated:article-ritiro-previdenza-casa-italia": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T11:03:58.619Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-ritiro-previdenza-casa-italia",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "8f5fd092d63f0947c09eb83760d3d4a03b3af7d9be8c3a5639e2ed91a45e4a0f",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "c13b7b2104fcc2d0ae79b8a4106f9c651443072964a7ad4ce7c80618266d4661",
+        "bytes": 98428,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T11:03:58.619Z",
+        "verifiedAt": "2026-12-04T11:04:09.218Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-ritiro-previdenza-casa-italia.webp",
+        "area": "Svizzera",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic editorial scene relevant to home-purchase paperwork and the Swiss setting; the person is shown anonymously from behind."
+        }
+      }
+    },
+    "generated:article-salario-non-basta-attirare-frontalieri": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-11-28T20:28:27.665Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-11-28",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-salario-non-basta-attirare-frontalieri",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "fe2f4b1605423820c2dd9018d76d6042521671c35f49d683dd24a0430fadd04a",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "fb31e7a1094514a701b13b76962e4c9b9c87d14ffec46d46b1b4f489c38d971f",
+        "bytes": 163502,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-11-28T20:28:27.665Z",
+        "verifiedAt": "2026-11-28T20:28:53.608Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-salario-non-basta-attirare-frontalieri.webp",
+        "area": "Ticino e pendolarismo transfrontaliero",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic scene of cars passing through a border checkpoint in a hilly Ticino-like setting; no visible people, readable text, or identifiable logos."
+        }
+      }
+    },
+    "generated:article-software-aiuti-sociali-zurigo": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T23:17:15.605Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-software-aiuti-sociali-zurigo",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "1954b237cef25aad345ee89810cfeb1b96f378719897ae5a9a795390c5d746ef",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "a8ff397fc352fd858044f8232a2f625b4c7f29a9fe6ec48f0e6ab807a4d04a6a",
+        "bytes": 190072,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T23:17:15.605Z",
+        "verifiedAt": "2026-12-04T23:17:25.589Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-software-aiuti-sociali-zurigo.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic image of a municipal administrative building; no people, signage, text, or logos."
+        }
+      }
+    },
+    "generated:article-uri-portale-servizi-digitali": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T10:39:15.044Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-uri-portale-servizi-digitali",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "a5714aec8bae0f24e4c9e4d9ec105dd2b957add8d9066a40cdd896d904881718",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "f03905d4dccb096d710fa5d0f6217c863ddd4a58b3b1fc7f0ed3a66e16d86e3c",
+        "bytes": 182182,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T10:39:15.044Z",
+        "verifiedAt": "2026-12-04T10:39:26.674Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-uri-portale-servizi-digitali.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic editorial scene of an Alpine public building with an abstract digital-services display; no readable text, logos, or people."
+        }
+      }
+    },
+    "generated:article-vcs-riconoscimento-nidvaldo": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-11-28T20:24:02.416Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-11-28",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-vcs-riconoscimento-nidvaldo",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "88ce222f4bd68578713688434c853e81ca54182d25cda30365bcdd1c92d8dbdd",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "6cbf72ace153ce489299b986d1460094ea333c8b8a51a53a9f1f60ed563b7990",
+        "bytes": 163220,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-11-28T20:24:02.416Z",
+        "verifiedAt": "2026-11-28T20:24:17.684Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-vcs-riconoscimento-nidvaldo.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic cycle path integrated into a Swiss alpine landscape; a small distant cyclist is not recognizable as an individual."
+        }
+      }
+    },
+    "generated:article-vigilanza-stato-civile": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-04T13:02:27.593Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-04",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-vigilanza-stato-civile",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "3a9f1accd3510430903ea1dfc81e3b36d8abdbc49d0c4b6932f02402b1f027a2",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "8aa1a32f6444f6ff0e7fc9c45e127e6006cfc6f4bf3125936352a9cd047ddb9b",
+        "bytes": 105722,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-04T13:02:27.593Z",
+        "verifiedAt": "2026-12-04T13:02:37.893Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-vigilanza-stato-civile.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic administrative office scene with archival binders and a Swiss village view; no readable text, logos, people, or specific real event."
+        }
+      }
     }
   },
   "covers": {
@@ -111396,397 +112654,397 @@
     "bollettino-frontaliere-2026-08-08": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-09": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-10": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-11": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-12": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-13": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-14": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-16": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-17": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-18": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-19": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-20": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-21": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-22": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-23": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-24": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-25": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-26": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-27": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-28": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-29": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-30": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-08-31": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-01": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-02": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-03": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-05": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-06": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-07": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-08": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-10": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-11": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-12": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-13": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-14": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-15": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-16": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-17": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-18": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-19": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-20": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-21": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-22": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-23": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-24": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-25": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-26": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-27": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-28": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-29": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-09-30": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-01": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-02": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-03": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-04": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-05": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-06": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-08": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-10": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-11": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-13": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-14": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-15": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-16": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-17": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollettino-frontaliere-2026-10-18": {
       "evidence": "inferred",
       "provider": null,
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-05",
       "status": "no-credit"
     },
     "bollini-rossi-traffico-san-gottardo-2026": {
@@ -143526,6 +144784,74 @@
       "provider": null,
       "verifiedAt": "2026-12-01",
       "status": "no-credit"
+    },
+    "article-alloggi-chaux-de-fonds-2027": {
+      "file": "generated:article-alloggi-chaux-de-fonds-2027",
+      "modified": "resized"
+    },
+    "article-atti-riservati-carta-svitto": {
+      "file": "generated:article-atti-riservati-carta-svitto",
+      "modified": "resized"
+    },
+    "article-cambio-legge-fermate-autobus-san-gallo": {
+      "file": "generated:article-cambio-legge-fermate-autobus-san-gallo",
+      "modified": "resized"
+    },
+    "article-fdp-berna-due-seggi-2027": {
+      "file": "generated:article-fdp-berna-due-seggi-2027",
+      "modified": "resized"
+    },
+    "article-gkb-garanzia-aumento-pagamento": {
+      "file": "generated:article-gkb-garanzia-aumento-pagamento",
+      "modified": "resized"
+    },
+    "article-glarona-formazione-gwaerb-ruum": {
+      "file": "generated:article-glarona-formazione-gwaerb-ruum",
+      "modified": "resized"
+    },
+    "article-gran-consiglio-divieti-balneari": {
+      "file": "generated:article-gran-consiglio-divieti-balneari",
+      "modified": "resized"
+    },
+    "article-lpp-prelievo-frontalieri-2026": {
+      "file": "generated:article-lpp-prelievo-frontalieri-2026",
+      "modified": "resized"
+    },
+    "article-mps-notifiche-contratti-ticino": {
+      "file": "generated:article-mps-notifiche-contratti-ticino",
+      "modified": "resized"
+    },
+    "article-orario-svitto-tuggen-siebnen": {
+      "file": "generated:article-orario-svitto-tuggen-siebnen",
+      "modified": "resized"
+    },
+    "article-qps-engineering-eiken-trasferimento": {
+      "file": "generated:article-qps-engineering-eiken-trasferimento",
+      "modified": "resized"
+    },
+    "article-ritiro-previdenza-casa-italia": {
+      "file": "generated:article-ritiro-previdenza-casa-italia",
+      "modified": "resized"
+    },
+    "article-salario-non-basta-attirare-frontalieri": {
+      "file": "generated:article-salario-non-basta-attirare-frontalieri",
+      "modified": "resized"
+    },
+    "article-software-aiuti-sociali-zurigo": {
+      "file": "generated:article-software-aiuti-sociali-zurigo",
+      "modified": "resized"
+    },
+    "article-uri-portale-servizi-digitali": {
+      "file": "generated:article-uri-portale-servizi-digitali",
+      "modified": "resized"
+    },
+    "article-vcs-riconoscimento-nidvaldo": {
+      "file": "generated:article-vcs-riconoscimento-nidvaldo",
+      "modified": "resized"
+    },
+    "article-vigilanza-stato-civile": {
+      "file": "generated:article-vigilanza-stato-civile",
+      "modified": "resized"
     }
   }
 }

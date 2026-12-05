@@ -13776,6 +13776,12 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.bollettino-frontaliere-2026-11-28.imageAlt': 'Illustrative image relevant to the article topic',
     'blog.article.bollettino-frontaliere-2026-11-28.seoDescription': 'Cross-border daily brief for workers, November 28, 2026: latest waits, fuel prices, CHF/EUR rate and active jobs in Switzerland.',
     'blog.article.bollettino-frontaliere-2026-11-28.ogDescription': 'Daily figures for cross-border commuters, November 28, 2026: measured waits at each crossing, where fuel costs least, the latest franc-euro rate and active Swiss job listings on our board, with links to live pages.',
+    'blog.article.salario-non-basta-attirare-frontalieri.title': 'Pay no longer draws new cross-border commuters to Ticino',
+    'blog.article.salario-non-basta-attirare-frontalieri.excerpt': 'In April 2024, salary alone was not enough to attract staff.',
+    'blog.article.salario-non-basta-attirare-frontalieri.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.lpp-prelievo-frontalieri-2026.title': 'How to withdraw the second-pillar occupational pension for cross-border workers',
+    'blog.article.lpp-prelievo-frontalieri-2026.excerpt': 'Men: reference age of 65. For women, the transition to 65 is planned by 2028.',
+    'blog.article.lpp-prelievo-frontalieri-2026.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaEn;

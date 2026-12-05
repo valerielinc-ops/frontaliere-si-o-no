@@ -13777,6 +13777,12 @@ const blogMetaIt: Record<string, string> = {
     'blog.article.bollettino-frontaliere-2026-11-28.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
     'blog.article.bollettino-frontaliere-2026-11-28.seoDescription': 'Bollettino frontalieri 28 novembre 2026: attese ai valichi, prezzi benzina, cambio CHF/EUR e offerte attive di lavoro in Svizzera.',
     'blog.article.bollettino-frontaliere-2026-11-28.ogDescription': 'I numeri del 28 novembre 2026 per i frontalieri: quanto si aspetta a ogni valico, in quali comuni conviene fare il pieno, quanto vale il franco al cambio rilevato e quanti annunci di lavoro attivi sono presenti sul nostro job board in Svizzera.',
+    'blog.article.salario-non-basta-attirare-frontalieri.title': 'Non basta più un buon salario per attirare nuovi frontalieri in Ticino',
+    'blog.article.salario-non-basta-attirare-frontalieri.excerpt': 'Nell\'aprile 2024, il salario da solo non bastava ad attirare personale.',
+    'blog.article.salario-non-basta-attirare-frontalieri.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.lpp-prelievo-frontalieri-2026.title': 'Come prelevare il secondo pilastro LPP per i frontalieri',
+    'blog.article.lpp-prelievo-frontalieri-2026.excerpt': 'Uomini: età di riferimento a 65 anni. Per le donne il passaggio a 65 anni è previsto entro il 2028.',
+    'blog.article.lpp-prelievo-frontalieri-2026.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaIt;

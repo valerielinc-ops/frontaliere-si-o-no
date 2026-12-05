@@ -8771,6 +8771,15 @@ const blogMetaChFr: Record<string, string> = {
     'blog.article.minimo-obvaldo-contratti.title': 'Obwald sans salaire minimum cantonal général',
     'blog.article.minimo-obvaldo-contratti.excerpt': 'Obwald n’a pas de salaire minimum cantonal légal général. Des minima peuvent être prévus par les CCT ou GAV pertinents.',
     'blog.article.minimo-obvaldo-contratti.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.sondaggio-preoccupazioni-impiego.title': 'En Suisse, 54 % sont préoccupés par l\'emploi',
+    'blog.article.sondaggio-preoccupazioni-impiego.excerpt': '54 % des travailleurs interrogés se disent préoccupés par leur emploi : c\'est le résultat le plus net du sondage représentatif publié par Travail.Suisse.',
+    'blog.article.sondaggio-preoccupazioni-impiego.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.ritiro-previdenza-casa-italia.title': 'Deuxième pilier pour acheter un logement en Italie : règles',
+    'blog.article.ritiro-previdenza-casa-italia.excerpt': 'Le PPA peut financer le logement principal également en Italie.',
+    'blog.article.ritiro-previdenza-casa-italia.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.mps-notifiche-contratti-ticino.title': 'MPS propose des notifications et des contrôles du travail au Tessin',
+    'blog.article.mps-notifiche-contratti-ticino.excerpt': 'L’initiative MPS propose la notification obligatoire des contrats.',
+    'blog.article.mps-notifiche-contratti-ticino.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaChFr;

@@ -30858,6 +30858,37 @@ const RAW_SWISS_ARTICLES_CHUNK_12: Article[] = [
     authorSlug: 'redazione',
     authorName: 'Redazione Frontaliere Ticino',
    },
+   {
+    id: 'sondaggio-preoccupazioni-impiego',
+    category: 'novita',
+    date: '2026-11-28T23:00:50.057Z',
+    image: '/images/blog/article-assunzioni-svizzera-cautela-2026.webp',
+    hasCalculator: true,
+    articleType: 'news',
+    authorSlug: 'redazione',
+    authorName: 'Redazione Frontaliere Ticino',
+   },
+   {
+    id: 'ritiro-previdenza-casa-italia',
+    category: 'fiscale',
+    date: '2026-12-04T11:04:10.460Z',
+    image: '/images/blog/article-ritiro-previdenza-casa-italia.webp',
+    hasCalculator: true,
+    articleType: 'news',
+    authorSlug: 'laura-bianchi',
+    authorName: 'Laura Bianchi',
+   },
+   {
+    id: 'mps-notifiche-contratti-ticino',
+    category: 'novita',
+    date: '2026-12-04T15:44:02.520Z',
+    image: '/images/blog/article-mps-notifiche-contratti-ticino.webp',
+    hasCalculator: true,
+    articleType: 'news',
+    canton: ['TI'],
+    authorSlug: 'redazione',
+    authorName: 'Redazione Frontaliere Ticino',
+   },
 ];
 
 const RAW_SWISS_ARTICLES: Article[] = [
