@@ -39,6 +39,7 @@ export const PORTAL_STOP_CODES = Object.freeze({
   },
   application_stage_unknown: {
     hint: 'The runner cannot classify this portal page. Inspect it and continue toward the selected job application, using visible links, buttons, tabs, or the same-site job search as needed.',
+    recoverable: true,
   },
   posting_unbound: {
     hint: 'The final form is not yet proven to belong to the paid job. Return to the selected posting once and reopen its application. Never submit from a talent pool, spontaneous application, or job alert.',
@@ -193,7 +194,9 @@ const PORTAL_STOP_RECOVERY_CONTRACT = Object.freeze({
   'portal:captcha_provider_unavailable': CAPTCHA_STOP,
   'portal:cookie_preferences_unresolved': AMBIGUOUS_STOP,
   'portal:portal_control_click_unresolved': AMBIGUOUS_STOP,
-  'portal:application_stage_unknown': AMBIGUOUS_STOP,
+  // `application_stage_unknown` stops on a classified pre-send page or entry CTA
+  // miss; keep it SOURCE_RECOVERABLE so portalRecoveryDefinitelyUnsent allows
+  // pre-click (`!clickedAt`) code recovery while rejecting any post-click stop.
   'portal:account_application_already_applied': AMBIGUOUS_STOP,
   'portal:account_application_history_uncertain': AMBIGUOUS_STOP,
   'portal:account_recovery_rejected': AMBIGUOUS_STOP,
