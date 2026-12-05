@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04T06:25:49.724Z",
+  "updatedAt": "2026-12-05T14:46:28.695Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -334,149 +334,6 @@
             "label": "Cover letter",
             "type": "textarea",
             "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "By submitting this application, I agree that I have read the Privacy Policy and confirm that MKS PAMP store my personal details to be able to process my job application.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          },
-          {
-            "label": "Yes, MKS PAMP can contact me directly about specific future job opportunities.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          },
-          {
-            "label": "MKS PAMP can use my phone number for recruiting-related communication via SMS.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "teamtailor:mks-pamp-a1552294ce80:55703829be09": {
-      "provider": "teamtailor",
-      "jobId": "mks-pamp-a1552294ce80",
-      "jobSlug": "prezioso-responsabile-del-controllo-del-metallo-mks-pamp-castel-san-pietro",
-      "jobUrl": "https://careers.mkspamp.com/jobs/8241072-precious-metal-control-manager",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://careers.mkspamp.com/jobs/8241072-precious-metal-control-manager/applications/new",
-        "jobUrl": "https://careers.mkspamp.com/jobs/8241072-precious-metal-control-manager",
-        "checkedAt": "2026-11-15T20:46:42.506Z",
-        "stage": "This website uses cookies to ensure you get the best experience.",
-        "fields": [
-          {
-            "label": "Do you hold a Bachelor’s or Master’s degree in a technical field such as Engineering or Chemistry?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "Do you have a background in the precious metals industry and/or metallurgy?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "Do you have 10 years professional experience in a similar function?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "Have you implemented or improved operational processes or procedures in previous roles?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "How many years of experience do you have in inventory control or material management within a manufacturing environment?",
-            "type": "number",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Please describe yourself in one minute",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Swiss, EU citizen or holder of a swiss valid work permit",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Address",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Work history",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Education history",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": false,
             "kind": "question"
           },
           {
@@ -10325,135 +10182,6 @@
         "jobUrl": "https://jobs.lever.co/sonarsource/2f72a54b-d9cb-49e9-9a4d-f5e0c3b28e1c",
         "checkedAt": "2026-11-17T15:00:01.662Z",
         "stage": "Identity Product Manager",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your current notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Additional comments surrounding your application",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your age range?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "18-20",
-              "21-29",
-              "30-39",
-              "40-49",
-              "50-59",
-              "60 or older"
-            ]
-          },
-          {
-            "label": "I identify my ethnicity asSelect all that apply",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "What gender do you identify as?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Female",
-              "Male",
-              "Non-binary",
-              "Prefer not to say"
-            ]
-          },
-          {
-            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:sonarsource-c76270edb7a7:46d16ce2bd35": {
-      "provider": "lever",
-      "jobId": "sonarsource-c76270edb7a7",
-      "jobSlug": "full-stack-ingegnere-sonarsource-sonar-geneva",
-      "jobUrl": "https://jobs.lever.co/sonarsource/abcfa050-35f9-4545-87d2-cece138c588d",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/sonarsource/abcfa050-35f9-4545-87d2-cece138c588d/apply",
-        "jobUrl": "https://jobs.lever.co/sonarsource/abcfa050-35f9-4545-87d2-cece138c588d",
-        "checkedAt": "2026-11-17T15:00:04.086Z",
-        "stage": "Full Stack Engineer",
         "fields": [
           {
             "label": "Resume/CV",
@@ -29847,130 +29575,6 @@
         ]
       }
     },
-    "recruitee:climeworks-1d5d4c093735:84b7901809f4": {
-      "provider": "recruitee",
-      "jobId": "climeworks-1d5d4c093735",
-      "jobSlug": "development-specialist-sorbent-structures-80-100-climeworks-zurich",
-      "jobUrl": "https://climeworks.recruitee.com/o/development-specialist-sorbent-structures-80-100",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://climeworks.recruitee.com/o/development-specialist-sorbent-structures-80-100",
-        "jobUrl": "https://climeworks.recruitee.com/o/development-specialist-sorbent-structures-80-100",
-        "checkedAt": "2026-11-23T16:33:49.114Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Why do you think you are a good fit for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "As of when are you available / What is your notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What would be your salary expectations for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Degrees and Certificates",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Further documents (cover letter, work certificates, etc.)",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Through which channel did you first learn about our job opportunity?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Company website (climeworks.com)",
-              "LinkedIn",
-              "Google",
-              "Indeed",
-              "Jobs.ch",
-              "Jobscout",
-              "Stepstone",
-              "Job fair or similar",
-              "Referral",
-              "Your network",
-              "Other"
-            ]
-          },
-          {
-            "label": "I confirm to have read the Privacy Notice.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "greenhouse:proton-a30d2dfd8406:d5876e480332": {
       "provider": "greenhouse",
       "jobId": "proton-a30d2dfd8406",
@@ -32857,130 +32461,6 @@
         ]
       }
     },
-    "recruitee:climeworks-e0a512b8b849:dda610e0d7cc": {
-      "provider": "recruitee",
-      "jobId": "climeworks-e0a512b8b849",
-      "jobSlug": "business-operations-manager-commercial-100-climeworks-zurich",
-      "jobUrl": "https://climeworks.recruitee.com/o/business-operations-manager-commercial-100",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://climeworks.recruitee.com/o/business-operations-manager-commercial-100",
-        "jobUrl": "https://climeworks.recruitee.com/o/business-operations-manager-commercial-100",
-        "checkedAt": "2026-11-28T14:36:28.807Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Why do you think you are a good fit for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "As of when are you available / What is your notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What would be your salary expectations for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Degrees and Certificates",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Further documents (cover letter, work certificates, etc.)",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Through which channel did you first learn about our job opportunity?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Company website (climeworks.com)",
-              "LinkedIn",
-              "Google",
-              "Indeed",
-              "Jobs.ch",
-              "Jobscout",
-              "Stepstone",
-              "Job fair or similar",
-              "Referral",
-              "Your network",
-              "Other"
-            ]
-          },
-          {
-            "label": "I confirm to have read the Privacy Notice.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "workable:seco-jobroom-c921d91c-642d-4c95-8843-4ae4a8dace37:1eb297dd2197": {
       "provider": "workable",
       "jobId": "seco-jobroom-c921d91c-642d-4c95-8843-4ae4a8dace37",
@@ -35017,108 +34497,6 @@
         ]
       }
     },
-    "teamtailor:axpo-group-2415a58b5f92:1f3c77be504d": {
-      "provider": "teamtailor",
-      "jobId": "axpo-group-2415a58b5f92",
-      "jobSlug": "fachverantwortlicher-netzbetriebsfuhrung-w-m-d-ckw-emmen",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortlicher-netzbetriebsfuehrung-w-m-d",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortlicher-netzbetriebsfuehrung-w-m-d/applications/new",
-        "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortlicher-netzbetriebsfuehrung-w-m-d",
-        "checkedAt": "2026-12-04T06:25:46.749Z",
-        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
-        "fields": [
-          {
-            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Weiblich",
-              "Männlich",
-              "Divers"
-            ]
-          },
-          {
-            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "E-Mail der Person, die dich empfohlen hat:",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Nenne uns deine jährliche Salärerwartung in CHF für ein 100% Pensum inkl. allfälligen Bonuszahlungen",
-            "type": "number",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Vorname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nachname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Telefon",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Bewerbungsschreiben",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "greenhouse:proton-c13c54a8c803:5d660da171b3": {
       "provider": "greenhouse",
       "jobId": "proton-c13c54a8c803",
@@ -36036,6 +35414,516 @@
           }
         ]
       }
+    },
+    "greenhouse:proton-3a2ccc9e229d:2d91fe1b5b59": {
+      "provider": "greenhouse",
+      "jobId": "proton-3a2ccc9e229d",
+      "jobSlug": "senior-marketing-data-analista-proton-geneva",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
+        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
+        "checkedAt": "2026-12-05T14:46:26.554Z",
+        "stage": "Senior Marketing Data Analyst",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Preferred First Name",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Which Proton office are you applying for?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Geneva",
+              "Barcelona"
+            ]
+          },
+          {
+            "label": "Do you have a work permit or eligibility to work at the office location you're applying for? If yes, please specify.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Where are you currently located? Please state the country.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Anything else you want to share?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "teamtailor:axpo-group-3cc283de69f4:ae9417657226": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-3cc283de69f4",
+      "jobSlug": "responsabile-di-gruppo-acquisti-operativi-e-tattici-m-f-d-kernkraftwerk-leibstadt-ag-leibstadt",
+      "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8567198-gruppenleiter-operativer-und-taktischer-einkauf-m-w-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8567198-gruppenleiter-operativer-und-taktischer-einkauf-m-w-d/applications/new",
+        "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8567198-gruppenleiter-operativer-und-taktischer-einkauf-m-w-d",
+        "checkedAt": "2026-12-05T14:46:26.555Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Wie bist Du auf uns aufmerksam geworden?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wann kannst Du bei uns frühestens starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Relevante Arbeitserfahrung in Jahren",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Für diese Position ist eine Schweizer Arbeitsbewilligung erforderlich. Welche Staatsangehörigkeit(en) besitzt Du?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Jährliche Lohnvorstellungen (100% Arbeitspensum, Gesamtentschädigung)",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Mit dem Absenden meiner Bewerbung bestätige ich, dass ich die Datenschutzerklärung gelesen habe. Weiterhin bestätige ich, dass Kernkraftwerk Leibstadt AG meine personenbezogenen Daten zum Zweck der Bearbeitung meiner Bewerbung speichern dar",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ja, Kernkraftwerk Leibstadt AG kann mich direkt über bestimmte zukünftige Stellen informieren.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "teamtailor:axpo-group-2415a58b5f92:f1909c013b5a": {
+      "provider": "teamtailor",
+      "jobId": "axpo-group-2415a58b5f92",
+      "jobSlug": "gestione-delle-operazioni-di-rete-responsabile-m-f-d-ckw-emmen",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortliche-r-netzbetriebsfuehrung-w-m-d",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortliche-r-netzbetriebsfuehrung-w-m-d/applications/new",
+        "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortliche-r-netzbetriebsfuehrung-w-m-d",
+        "checkedAt": "2026-12-05T14:46:26.537Z",
+        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
+        "fields": [
+          {
+            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Weiblich",
+              "Männlich",
+              "Divers"
+            ]
+          },
+          {
+            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          },
+          {
+            "label": "E-Mail der Person, die dich empfohlen hat:",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Nenne uns deine jährliche Salärerwartung in CHF für ein 100% Pensum inkl. allfälligen Bonuszahlungen",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "E-Mail",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Telefon",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bewerbungsschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "teamtailor:mks-pamp-771b556fb69f:93be8e75534d": {
+      "provider": "teamtailor",
+      "jobId": "mks-pamp-771b556fb69f",
+      "jobSlug": "tecnico-di-campionatura-laboratorio-mks-pamp-castel-san-pietro",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8840636-tecnico-di-campionatura-laboratorio",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://careers.mkspamp.com/jobs/8840636-tecnico-di-campionatura-laboratorio/applications/new",
+        "jobUrl": "https://careers.mkspamp.com/jobs/8840636-tecnico-di-campionatura-laboratorio",
+        "checkedAt": "2026-12-05T14:46:26.556Z",
+        "stage": "This website uses cookies to ensure you get the best experience.",
+        "fields": [
+          {
+            "label": "Descriviti in un minuto",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Work history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Education history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "By submitting this application, I agree that I have read the Privacy Policy and confirm that MKS PAMP store my personal details to be able to process my job application.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Yes, MKS PAMP can contact me directly about specific future job opportunities.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          },
+          {
+            "label": "MKS PAMP can use my phone number for recruiting-related communication via SMS.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "teamtailor:mks-pamp-c9b5b6f1d748:74842f3cb6d2": {
+      "provider": "teamtailor",
+      "jobId": "mks-pamp-c9b5b6f1d748",
+      "jobSlug": "precious-metal-control-director-mks-pamp-castel-san-pietro",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8841754-precious-metal-control-director",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://careers.mkspamp.com/jobs/8841754-precious-metal-control-director/applications/new",
+        "jobUrl": "https://careers.mkspamp.com/jobs/8841754-precious-metal-control-director",
+        "checkedAt": "2026-12-05T14:46:26.627Z",
+        "stage": "This website uses cookies to ensure you get the best experience.",
+        "fields": [
+          {
+            "label": "How many years of experience do you have in inventory control or material management within a manufacturing environment?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Which ERP or inventory management systems have you had hands-on experience with (e.g., SAP, Oracle, others)?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Are you familiar with conducting physical inventory counts and reconciliations in an industrial setting?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "Please describe yourself in one minute in English",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What is your proficiency level in SQL and Power BI (or similar BI/reporting tools)?",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Do you have experience investigating inventory variances or losses to root cause in an industrial environment?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "yes",
+              "no"
+            ]
+          },
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Work history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Education history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "By submitting this application, I agree that I have read the Privacy Policy and confirm that MKS PAMP store my personal details to be able to process my job application.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Yes, MKS PAMP can contact me directly about specific future job opportunities.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          },
+          {
+            "label": "MKS PAMP can use my phone number for recruiting-related communication via SMS.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -36060,14 +35948,6 @@
       "jobUrl": "https://careers.mkspamp.com/jobs/7129880-specialista-tecnico-chimico-responsabile-conduzione-impianto",
       "attemptedAt": "2026-11-15T20:46:41.711Z",
       "nextAttemptAt": "2026-12-15T20:46:43.127Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "teamtailor:mks-pamp-a1552294ce80:55703829be09": {
-      "provider": "teamtailor",
-      "jobUrl": "https://careers.mkspamp.com/jobs/8241072-precious-metal-control-manager",
-      "attemptedAt": "2026-11-15T20:46:42.506Z",
-      "nextAttemptAt": "2026-12-15T20:46:43.931Z",
       "attemptCount": 2,
       "outcome": "captured"
     },
@@ -36840,14 +36720,6 @@
       "jobUrl": "https://jobs.lever.co/sonarsource/2f72a54b-d9cb-49e9-9a4d-f5e0c3b28e1c",
       "attemptedAt": "2026-11-17T15:00:01.662Z",
       "nextAttemptAt": "2026-12-17T15:00:11.193Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "lever:sonarsource-c76270edb7a7:46d16ce2bd35": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/sonarsource/abcfa050-35f9-4545-87d2-cece138c588d",
-      "attemptedAt": "2026-11-17T15:00:04.086Z",
-      "nextAttemptAt": "2026-12-17T15:00:13.550Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -38147,14 +38019,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "recruitee:climeworks-1d5d4c093735:84b7901809f4": {
-      "provider": "recruitee",
-      "jobUrl": "https://climeworks.recruitee.com/o/development-specialist-sorbent-structures-80-100",
-      "attemptedAt": "2026-11-23T16:33:49.114Z",
-      "nextAttemptAt": "2026-12-23T16:33:49.435Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "greenhouse:proton-a30d2dfd8406:d5876e480332": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5044916101",
@@ -38339,14 +38203,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "recruitee:climeworks-e0a512b8b849:dda610e0d7cc": {
-      "provider": "recruitee",
-      "jobUrl": "https://climeworks.recruitee.com/o/business-operations-manager-commercial-100",
-      "attemptedAt": "2026-11-28T14:36:28.807Z",
-      "nextAttemptAt": "2026-12-28T14:36:29.215Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "workable:seco-jobroom-c921d91c-642d-4c95-8843-4ae4a8dace37:1eb297dd2197": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/C796856137",
@@ -38491,14 +38347,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "teamtailor:axpo-group-2415a58b5f92:1f3c77be504d": {
-      "provider": "teamtailor",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortlicher-netzbetriebsfuehrung-w-m-d",
-      "attemptedAt": "2026-12-04T06:25:46.749Z",
-      "nextAttemptAt": "2027-01-03T06:25:47.247Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "greenhouse:proton-c13c54a8c803:5d660da171b3": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4996808101",
@@ -38584,6 +38432,46 @@
       "jobUrl": "https://careers.mkspamp.com/jobs/8820536-head-of-legal",
       "attemptedAt": "2026-12-04T06:25:47.878Z",
       "nextAttemptAt": "2027-01-03T06:25:49.722Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:proton-3a2ccc9e229d:2d91fe1b5b59": {
+      "provider": "greenhouse",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
+      "attemptedAt": "2026-12-05T14:46:26.554Z",
+      "nextAttemptAt": "2027-01-04T14:46:26.627Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-3cc283de69f4:ae9417657226": {
+      "provider": "teamtailor",
+      "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8567198-gruppenleiter-operativer-und-taktischer-einkauf-m-w-d",
+      "attemptedAt": "2026-12-05T14:46:26.555Z",
+      "nextAttemptAt": "2027-01-04T14:46:27.519Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:axpo-group-2415a58b5f92:f1909c013b5a": {
+      "provider": "teamtailor",
+      "jobUrl": "https://ckw.teamtailor.com/jobs/8832119-fachverantwortliche-r-netzbetriebsfuehrung-w-m-d",
+      "attemptedAt": "2026-12-05T14:46:26.537Z",
+      "nextAttemptAt": "2027-01-04T14:46:27.642Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:mks-pamp-771b556fb69f:93be8e75534d": {
+      "provider": "teamtailor",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8840636-tecnico-di-campionatura-laboratorio",
+      "attemptedAt": "2026-12-05T14:46:26.556Z",
+      "nextAttemptAt": "2027-01-04T14:46:28.598Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:mks-pamp-c9b5b6f1d748:74842f3cb6d2": {
+      "provider": "teamtailor",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8841754-precious-metal-control-director",
+      "attemptedAt": "2026-12-05T14:46:26.627Z",
+      "nextAttemptAt": "2027-01-04T14:46:28.692Z",
       "attemptCount": 1,
       "outcome": "captured"
     }
