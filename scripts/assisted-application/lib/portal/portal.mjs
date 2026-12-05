@@ -6789,6 +6789,73 @@ function formIdentityTextWithoutUrls(formText) {
   return String(formText || '').replace(/\bhttps?:\/\/[^\s"'<>]+/giu, '');
 }
 
+const APPLICATION_TARGET_LABEL_RE = /\b(?:apply|applying|bewerb\w*|candidatur\w*|candidature\w*|postul\w*)\s+(?:to|for|at|bei|beim|zur|zum|f(?:ü|ue)r|chez|aupr[eè]s\s+de|presso|con|da|a|aux|vers)\s+(?:(?:the|den|dem|der|die|das|il|lo|la|le|gli|i|les)\s+)?[\p{L}][\p{L}\p{M}\p{N}&.'’_-]{1,80}/iu;
+const NEGATED_APPLICATION_TARGET_LABEL_RE = /\b(?:do\s+not|don['’]t|never|not|nicht|kein\w*|non|mai|ne\s+pas|n['’]est\s+pas)\b.{0,48}\b(?:apply|applying|bewerb\w*|candidatur\w*|candidature\w*|postul\w*)\b/iu;
+const EMPLOYER_CONTROL_DESCRIPTOR_WORDS = new Set([
+  'partner', 'partners', 'partenaire', 'partenaires', 'partnerfirma', 'partnerfirmen', 'partnerunternehmen',
+  'agency', 'agencies', 'agentur', 'agenturen', 'agenzia', 'agenzie', 'agence', 'agences',
+]);
+
+/** A visible control label can contain identity evidence, but ordinary UI copy cannot create it. */
+function isEmployerIdentityEvidence(value, job = {}) {
+  const text = String(value || '').normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim();
+  if (!text) return false;
+  const negatedApplicationTarget = NEGATED_APPLICATION_TARGET_LABEL_RE.test(text);
+  if (APPLICATION_TARGET_LABEL_RE.test(text) && !negatedApplicationTarget) return true;
+  if (negatedApplicationTarget) return false;
+
+  const companyWords = new Set([
+    ...companyIdentityWords(job.company),
+    ...(sameEmployerFamily(job.organization, job.company) ? companyIdentityWords(job.organization) : []),
+  ]);
+  const textWords = new Set(nameWords(text));
+  const hasSelectedEmployer = [...companyWords].some((word) => textWords.has(word));
+  if (hasSelectedEmployer && normalizeWords(text).split(' ').some((word) => EMPLOYER_CONTROL_DESCRIPTOR_WORDS.has(word))) return true;
+
+  const ownIdentities = [
+    companyIdentityWords(job.company), companyLongFormWords(job.company), ...companyShortForms(job.company),
+    ...(sameEmployerFamily(job.organization, job.company) ? [companyIdentityWords(job.organization)] : []),
+  ].filter((identity) => identity.length > 0);
+  const ownSegment = (segment) => {
+    const words = new Set(nameWords(segment));
+    return ownIdentities.some((identity) => identity.every((word) => words.has(word)));
+  };
+  const neutral = new Set([
+    ...NOT_A_NAME, ...FORM_VOCABULARY, ...FILLER_WORDS, ...EMPLOYER_COPY_WORDS,
+    ...CORPORATE_DESCRIPTOR_WORDS, ...CORPORATE_GROUP_WORDS, ...companyWords,
+    ...jobTitleCandidates(job).flatMap(nameWords),
+  ]);
+  return Boolean(foreignEmployerEvidence(text, { neutral, job, ownSegment }));
+}
+
+function normalizedPortalControlLabel(value) {
+  return String(value || '').normalize('NFKC').replace(/\p{Cf}/gu, '')
+    .replace(/^[\s\p{Z}]*[•◦‣⁃·▪▫●○*＊–—-]+[\s\p{Z}]*/u, '')
+    .replace(/\s+/gu, ' ').trim();
+}
+
+/** Remove only observed, non-identity field/control labels from the text used by the employer conflict guard. */
+function withoutPortalControlLabels(value, labels = [], job = {}) {
+  let text = String(value || '').normalize('NFKC').replace(/\p{Cf}/gu, '');
+  const normalized = new Set();
+  for (const label of Array.isArray(labels) ? labels : []) {
+    const cleaned = normalizedPortalControlLabel(label);
+    if (!cleaned || cleaned.length > 180 || isEmployerIdentityEvidence(cleaned, job)) continue;
+    normalized.add(cleaned);
+  }
+  const ordered = [...normalized].sort((left, right) => right.length - left.length);
+  for (const label of ordered) {
+    const words = label.split(/[\s\p{Z}]+/u).filter(Boolean).map(escapeRegex);
+    if (!words.length) continue;
+    const pattern = new RegExp(
+      `(^|[^\\p{L}\\p{N}])(?:[\\s\\p{Z}]*[•◦‣⁃·▪▫●○*＊–—-]+[\\s\\p{Z}]*)?${words.join('[\\s\\p{Z}]+')}(?=$|[^\\p{L}\\p{N}])`,
+      'giu',
+    );
+    text = text.replace(pattern, '$1 ');
+  }
+  return text;
+}
+
 export function formPostingMatch(formText, job = {}, {
   postingMatched = false,
   postingEntry = false,
@@ -6801,6 +6868,7 @@ export function formPostingMatch(formText, job = {}, {
   pageHeadings = undefined,
   formSections = [],
   formFieldLabels = [],
+  formControlLabels = [],
   postingRouteProof = null,
   applyUrl = '',
   diagnostics = null,
@@ -6972,7 +7040,13 @@ export function formPostingMatch(formText, job = {}, {
   const withoutNativeQuestionLines = text => nativeQuestionLines.size
     ? String(text || '').split(/\r?\n/).filter(line => !nativeQuestionLines.has(normalizeFieldLine(line))).join('\n')
     : text;
-  const employerTextWithoutNativeQuestionLines = withoutNativeQuestionLines(employerText);
+  const observedControlLabels = [
+    ...(Array.isArray(formFieldLabels) ? formFieldLabels : []),
+    ...(Array.isArray(formControlLabels) ? formControlLabels : []),
+  ];
+  const employerTextWithoutNativeQuestionLines = withoutPortalControlLabels(
+    withoutNativeQuestionLines(employerText), observedControlLabels, job,
+  );
   const direct = postingMatch(withoutNativeQuestionLines(postingEvidenceText), job, pageUrl);
   const rawDirect = postingMatch(withoutNativeQuestionLines(formText), job, pageUrl);
   const formTitleLine = genericOnlyTitleLine ? '' : stripGenericStageTitleSegments(rawFormTitleLine);
@@ -13961,6 +14035,10 @@ export async function submitViaPortal(ctx) {
         pageHeadings,
         formSections: current.fields.map(field => field.section),
         formFieldLabels: current.fields.map(field => field.label),
+        formControlLabels: [...(current.buttons || []), ...(current.links || [])]
+          .filter(control => control?.ariaHidden !== true && control?.behindDialog !== true)
+          .flatMap(control => [control?.text, control?.label, control?.ariaLabel, control?.title])
+          .filter(Boolean),
         postingRouteProof: ctx.postingRouteProof,
         applyUrl: ctx.applyUrl,
         diagnostics: bindingDiag,

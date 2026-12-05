@@ -43,6 +43,74 @@ describe('application form posting identity', () => {
     })).toBe('unknown');
   });
 
+  it('does not read Adecco search and navigation controls as another employer', () => {
+    const postingUrl = 'https://www.adecco.com/de-ch/jobsuche/senior-engineer-bern-be/12345678-1234-1234-1234-123456789012';
+    const job = { company: 'Deloitte AG', title: 'Senior Engineer' };
+    const buttons = [
+      'language SWITZERLAND (DEUTSCH) expand_more',
+      'JOBS FINDEN expand_more',
+      'BERUFSGRUPPE expand_more',
+      'KARRIERE-SERVICES expand_more',
+      'search',
+      'more_horiz',
+      'JOBSUCHE',
+      'AUF DEN JOB BEWERBEN',
+      'JOB SPEICHERN',
+      'COOKIES SETTINGS',
+      'STRICTLY NECESSARY',
+      'ACCEPT ALL',
+      'Search jobs',
+      'Basic information',
+      'Business line',
+      'Geneva, Zurich',
+      'Experience level',
+      'Date published',
+      'Req #',
+      'Job description',
+    ];
+    const fieldLabels = ['Jobs suchen', 'Standort'];
+    const text = [
+      job.title,
+      job.company,
+      ...buttons.map(label => `${job.company} ${label}`),
+      `${job.company} • JOBS SUCHEN`,
+      `${job.company}\u00a0STANDORT`,
+    ].join('\n');
+    const context = {
+      pageUrl: postingUrl,
+      postingUrl,
+      postingMatched: true,
+      formFieldLabels: [...fieldLabels, 'JOBS SUCHEN', '\u2022 Standort'],
+    };
+    const rejectedDiagnostics: Record<string, unknown> = {};
+
+    expect(formPostingMatch(text, job, { ...context, diagnostics: rejectedDiagnostics })).toBe('mismatch');
+    expect(rejectedDiagnostics.guard).toBe('direct_match_employer_conflict');
+
+    expect(formPostingMatch(text, job, {
+      ...context,
+      formControlLabels: [...buttons, 'SEARCH', 'Search jobs'],
+    })).toBe('match');
+
+    // The control-label filter uses whole labels and leaves explicit employer evidence intact.
+    expect(formPostingMatch(`${text}\nBewerbung bei Siemens AG`, job, {
+      ...context,
+      formControlLabels: buttons,
+    })).toBe('mismatch');
+    expect(formPostingMatch(`${text}\n${job.company} Apply to Siemens AG`, job, {
+      ...context,
+      formControlLabels: [...buttons, 'Apply to Siemens AG'],
+    })).toBe('mismatch');
+    expect(formPostingMatch(`${job.title}\n${job.company} searchfulness`, job, {
+      ...context,
+      formControlLabels: ['search'],
+    })).toBe('mismatch');
+    expect(formPostingMatch(`${job.title}\n${job.company} Do not apply to Siemens`, job, {
+      ...context,
+      formControlLabels: ['Do not apply to Siemens'],
+    })).toBe('match');
+  });
+
   it('normalizes slash-in, workload and M/F/D variants', () => {
     expect(formPostingMatch('Sachbearbeiter Buchhaltung 80% (M/F/D) - Bewerbung', {
       title: 'Impiegata amministrativa',
