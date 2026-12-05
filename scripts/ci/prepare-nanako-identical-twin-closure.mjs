@@ -28,6 +28,7 @@ export const LOOP_SYNC_MANIFEST_PATH = 'scripts/ci/loop-sync-manifest.json';
 const ADAPTATION_ISSUE = 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/issues/2880';
 const MINT_APP_TOKEN_ADAPTATION_ISSUE = 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/issues/3041';
 const SHELL_CONTRACT_ADAPTATION_ISSUE = 'https://github.com/nanakokyobashi-rgb/frontaliere-articles/issues/3078';
+const FOLLOWUP_ORPHAN_ADAPTATION_ISSUE = 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/issues/144';
 
 /**
  * Dependencies that are delivered byte-for-byte under `generator/` and must
@@ -64,6 +65,20 @@ export const ADAPTED_TWIN_DISPOSITIONS = Object.freeze([
     adaptationIssue: ADAPTATION_ISSUE,
     reason:
       'adapted: the corpus harvester imports repository-specific close, follow-up, and CI constant contracts; pull-side copying the site file would mix incompatible graphs.',
+  },
+  {
+    sitePath: 'scripts/ci/followup-candidate-bullets.mjs',
+    corpusPath: 'scripts/ci/followup-candidate-bullets.mjs',
+    adaptationIssue: FOLLOWUP_ORPHAN_ADAPTATION_ISSUE,
+    reason:
+      'adapted: follow-up candidate classification imports the repository-specific followup-has-candidates contract; pull-side copying the site caller could mix incompatible APIs.',
+  },
+  {
+    sitePath: 'scripts/ci/orphan-pr-custodian.mjs',
+    corpusPath: 'scripts/ci/orphan-pr-custodian.mjs',
+    adaptationIssue: FOLLOWUP_ORPHAN_ADAPTATION_ISSUE,
+    reason:
+      'adapted: orphan-PR review classification imports repository-specific CI constants; pull-side copying the site caller could mix incompatible contracts.',
   },
   {
     sitePath: 'scripts/ci/mint-app-token.mjs',

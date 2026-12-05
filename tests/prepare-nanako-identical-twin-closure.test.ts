@@ -41,6 +41,18 @@ function manifestWithTransportedTwins() {
         baseline: { site: 'cccc', corpus: 'dddd', alignedAt: '2026-10-16' },
       },
       {
+        path: 'scripts/ci/followup-candidate-bullets.mjs',
+        sitePath: 'scripts/ci/followup-candidate-bullets.mjs',
+        mode: 'identical',
+        baseline: { site: 'iiii', corpus: 'jjjj', alignedAt: '2026-10-16' },
+      },
+      {
+        path: 'scripts/ci/orphan-pr-custodian.mjs',
+        sitePath: 'scripts/ci/orphan-pr-custodian.mjs',
+        mode: 'identical',
+        baseline: { site: 'kkkk', corpus: 'llll', alignedAt: '2026-10-16' },
+      },
+      {
         path: 'scripts/ci/mint-app-token.mjs',
         sitePath: 'scripts/ci/mint-app-token.mjs',
         mode: 'identical',
