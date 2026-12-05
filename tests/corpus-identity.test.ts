@@ -147,3 +147,63 @@ describe('parity for constants that cannot import the identity', () => {
     expect(read('scripts/lib/push-section-shard.sh')).not.toContain(identity.owner);
   });
 });
+
+describe('sparse checkouts that run a module depending on the identity also fetch the identity', () => {
+  const IDENTITY_FILES = ['scripts/lib/corpus-identity.mjs', 'scripts/lib/corpus-identity.json'];
+
+  function listScripts(dir: string): string[] {
+    return fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((entry) => {
+      const rel = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) return listScripts(rel);
+      return /\.(mjs|js)$/u.test(entry.name) ? [rel] : [];
+    });
+  }
+
+  /** Modules that import the identity directly or through another dependent module. */
+  function dependents(): Set<string> {
+    const files = listScripts('scripts');
+    const sources = new Map(files.map((file) => [file, read(file)]));
+    const found = new Set<string>();
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const [file, source] of sources) {
+        if (found.has(file) || IDENTITY_FILES.includes(file)) continue;
+        const imports = [...source.matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/gu)].map((m) => m[1]);
+        const hit = imports.some((spec) => {
+          const target = path.posix.normalize(path.posix.join(path.posix.dirname(file), spec));
+          return IDENTITY_FILES.includes(target) || found.has(target);
+        });
+        if (hit) {
+          found.add(file);
+          changed = true;
+        }
+      }
+    }
+    return found;
+  }
+
+  function sparseBlocks(text: string): string[][] {
+    return [...text.matchAll(/sparse-checkout:\s*\|?\s*\n((?:[ \t]+.*\n)+)/gu)].map((m) =>
+      m[1].split('\n').map((line) => line.trim().replace(/^\//u, '').replace(/\/$/u, '')).filter((line) => line && !line.startsWith('#')),
+    );
+  }
+
+  const covers = (patterns: string[], file: string) =>
+    patterns.some((pattern) => file === pattern || file.startsWith(`${pattern}/`));
+
+  it('lists the identity files wherever a dependent module is checked out', () => {
+    const deps = dependents();
+    expect(deps.size).toBeGreaterThan(10);
+    const missing: string[] = [];
+    const workflows = fs.readdirSync(path.join(ROOT, '.github/workflows')).filter((f) => f.endsWith('.yml'));
+    for (const workflow of workflows) {
+      const file = `.github/workflows/${workflow}`;
+      for (const patterns of sparseBlocks(read(file))) {
+        const used = [...deps].filter((dep) => covers(patterns, dep));
+        if (used.length && IDENTITY_FILES.some((id) => !covers(patterns, id))) missing.push(`${file} (${used[0]})`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+});
