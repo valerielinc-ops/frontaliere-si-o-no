@@ -119,17 +119,17 @@ describe('needs-human sweep: job failure_verdicts', () => {
     expect(String(sweepJob.if)).toContain("github.event.schedule == '37 5 * * *'");
   });
 
-  it('ha l\'ambiente del closer orario: Remote Config, CRAWLER_RUN_REPO, errore senza GITHUB_PAT_NANAKO', () => {
+  it('ha l\'ambiente del closer orario: Remote Config, CRAWLER_RUN_REPO, errore senza CORPUS_GITHUB_PAT', () => {
     const steps = verdictsJob.steps ?? [];
     const rcAt = steps.findIndex((s: any) => String(s?.run ?? '').includes('node scripts/load-rc-env.mjs'));
     const closer = closerStep();
     expect(rcAt).toBeGreaterThanOrEqual(0);
     expect(closer).toBeTruthy();
     expect(steps.indexOf(closer)).toBeGreaterThan(rcAt);
-    expect(closer.env?.CRAWLER_RUN_REPO).toBe('nanakokyobashi-rgb/frontaliere-articles');
+    expect(closer.env?.CRAWLER_RUN_REPO).toBe('${{ env.CORPUS_REPOSITORY }}');
     expect(closer.env?.CORPUS_ACCOUNT_PAUSED).toBe('${{ steps.corpus_pause.outputs.paused }}');
     expect(String(closer.if ?? '')).not.toContain('steps.corpus_pause.outputs.paused');
-    expect(String(closer.run)).toMatch(/if \[ "\$\{CORPUS_ACCOUNT_PAUSED:-false\}" != 'true' \] && \[ -z "\$\{GITHUB_PAT_NANAKO:-\}" \]; then[\s\S]*?exit 1/);
+    expect(String(closer.run)).toMatch(/if \[ "\$\{CORPUS_ACCOUNT_PAUSED:-false\}" != 'true' \] && \[ -z "\$\{CORPUS_GITHUB_PAT:-\}" \]; then[\s\S]*?exit 1/);
     expect(String(closer.run)).toMatch(/close-recovered-failure-issues\.mjs --dry-run --verdicts-out /);
   });
 
@@ -158,7 +158,7 @@ describe('needs-human sweep: job failure_verdicts', () => {
 
   it('il token del corpus non entra nel job dell\'agente', () => {
     const sweep = JSON.stringify(sweepJob);
-    expect(sweep).not.toContain('GITHUB_PAT_NANAKO');
+    expect(sweep).not.toContain('CORPUS_GITHUB_PAT');
     expect(sweep).not.toContain('load-rc-env.mjs');
     expect(sweep).not.toContain('FIREBASE_SERVICE_ACCOUNT_JSON');
   });

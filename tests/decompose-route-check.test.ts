@@ -340,16 +340,17 @@ describe('contratto di issue-decompose.yml', () => {
   it('il prompt instrada nel corpus e vieta le schede «ritargettare»; il bridge ha lo scope del corpus', () => {
     const agent = steps[idx((s) => s.id === 'codex_decompose')];
     expect(agent.with?.codex_corpus_github_token)
-      .toContain('env.GITHUB_PAT_NANAKO || env.GITHUB_PAT');
+      .toContain('env.CORPUS_GITHUB_PAT || env.GITHUB_PAT');
     expect(agent.with?.codex_corpus_github_token)
       .toContain("steps.corpus_pause.outputs.paused != 'true'");
     const prompt = String(agent.with?.prompt ?? '');
-    expect(prompt).toContain('gh issue create --repo nanakokyobashi-rgb/frontaliere-articles');
+    expect(prompt).toContain('gh issue create --repo ${{ env.CORPUS_REPOSITORY }}');
     expect(prompt).toContain('git ls-tree --name-only HEAD -- <path>');
     expect(prompt).toMatch(/MAI una scheda il cui FIX è «ritargettare»/);
     expect(prompt).toContain('NON ripiegare sul sito');
     // La credenziale del corpus (Remote Config) si carica prima dell'agente.
-    const load = idx((s) => s.run === 'node scripts/load-rc-env.mjs');
+    const load = idx((s) => String(s.run ?? '').startsWith('node scripts/load-rc-env.mjs'));
+    expect(idx((s) => String(s.run ?? '').includes('export-corpus-github-pat.mjs'))).toBe(load);
     expect(load).toBeGreaterThanOrEqual(0);
     expect(load).toBeLessThan(idx((s) => s.id === 'codex_decompose'));
   });
@@ -357,7 +358,7 @@ describe('contratto di issue-decompose.yml', () => {
   it('il prompt legge il corpus dalla fotografia locale, non da `gh api` (Codex è senza rete e il bridge resta nello scope del sito)', () => {
     const agentIdx = idx((s) => s.id === 'codex_decompose');
     const prompt = String(steps[agentIdx].with?.prompt ?? '');
-    expect(prompt).not.toMatch(/gh api "?repos\/nanakokyobashi-rgb\/frontaliere-articles/);
+    expect(prompt).not.toMatch(/gh api "?repos\/\$\{\{ env\.CORPUS_REPOSITORY/);
     expect(prompt).toContain('.decompose-corpus/.paths');
 
     const snapIdx = idx((s) => /Snapshot corpus for child routing/.test(s.name ?? ''));
@@ -368,7 +369,7 @@ describe('contratto di issue-decompose.yml', () => {
     expect(snap['timeout-minutes']).toBeLessThanOrEqual(2);
     expect(snap.env?.CORPUS_SNAPSHOT_DIR).toBe('.decompose-corpus');
     const run = String(snap.run ?? '');
-    expect(run).toContain('https://github.com/nanakokyobashi-rgb/frontaliere-articles.git');
+    expect(run).toContain('https://github.com/${CORPUS_REPOSITORY}.git');
     expect(run).toContain('--filter=blob:none');
     // Il manifest copre TUTTO main e alimenta lo stesso checkout completo.
     expect(run).toMatch(/ls-tree -r --name-only HEAD/);
@@ -387,7 +388,8 @@ describe('contratto di issue-decompose.yml', () => {
   });
 
   it('la chiave del service account non resta su disco durante Codex', () => {
-    const load = idx((s) => s.run === 'node scripts/load-rc-env.mjs');
+    const load = idx((s) => String(s.run ?? '').startsWith('node scripts/load-rc-env.mjs'));
+    expect(idx((s) => String(s.run ?? '').includes('export-corpus-github-pat.mjs'))).toBe(load);
     const cleanup = idx((s) => s.run === 'rm -f /tmp/firebase-sa.json');
     expect(cleanup).toBeGreaterThan(load);
     expect(cleanup).toBeLessThan(idx((s) => s.id === 'codex_decompose'));

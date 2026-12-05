@@ -50,9 +50,9 @@ describe('crawler workflow corpus transport', () => {
     expect(checkout.with['sparse-checkout']).toContain('/scripts/lib/corpus-github-pat.mjs');
     expect(workflowSource).toContain('FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}');
     expect(workflowSource).toContain('const token = await readCorpusGitHubPat()');
-    expect(workflowSource).toContain('ARTICLES_REPO_PAT: token');
+    expect(workflowSource).toContain('CORPUS_GITHUB_PAT: token');
     expect(workflow.permissions).toEqual({ contents: 'read' });
-    expect(workflowSource).not.toMatch(/GITHUB_PAT|APP_TOKEN/);
+    expect(workflowSource).not.toMatch(/(?<!CORPUS_)GITHUB_PAT|APP_TOKEN/);
   });
 
   it('materializza la closure degli import del gate body prima di aprire la PR corpus', () => {
@@ -423,7 +423,7 @@ fi
       const env = {
         ...process.env,
         PATH: `${bin}:${process.env.PATH}`,
-        ARTICLES_REPO_PAT: 'test-token-not-a-secret',
+        CORPUS_GITHUB_PAT: 'test-token-not-a-secret',
         GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
         GITHUB_WORKSPACE: ROOT,
         CRAWLER_SYNC_TARGET_URL: remote,
@@ -626,7 +626,7 @@ fi
       const env = {
         ...process.env,
         PATH: `${bin}:${process.env.PATH}`,
-        ARTICLES_REPO_PAT: 'test-token-not-a-secret',
+        CORPUS_GITHUB_PAT: 'test-token-not-a-secret',
         GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
         GITHUB_WORKSPACE: ROOT,
         CRAWLER_SYNC_TARGET_URL: remote,
@@ -787,7 +787,7 @@ fi
     const env = {
       ...process.env,
       PATH: `${bin}:${process.env.PATH}`,
-      ARTICLES_REPO_PAT: 'test-token-not-a-secret',
+      CORPUS_GITHUB_PAT: 'test-token-not-a-secret',
       GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
       GITHUB_WORKSPACE: siteRoot,
       CRAWLER_SYNC_TARGET_URL: remote,

@@ -227,7 +227,7 @@ const workflowContracts: WorkflowContract[] = [
   },
   {
     file: '.github/workflows/secret-scanning-sweep.yml',
-    corpus: { job: 'sweep', names: ['Sweep nanakokyobashi-rgb repositories'] },
+    corpus: { job: 'sweep', names: ['Sweep corpus owner repositories'] },
     site: [{ job: 'sweep', names: ['Sweep valerielinc-ops repositories'] }],
   },
   {
@@ -295,7 +295,7 @@ describe('corpus account pause switch', () => {
     expect(importedModules.length).toBeGreaterThan(0);
     expect(importedModules.every((specifier) => specifier.startsWith('node:') || specifier === '../../lib/corpus-identity.mjs')).toBe(true);
     expect((source.match(/CORPUS_ACCOUNT_PAUSED\s*=/gu) ?? [])).toHaveLength(1);
-    expect(CORPUS_ACCOUNT_PAUSED).toBe(true);
+    expect(CORPUS_ACCOUNT_PAUSED).toBe(false);
     expect(CORPUS_REPOSITORY).toBe(corpusIdentity.fullName);
     expect(filterCorpusTargets(`valerielinc-ops/frontaliere-si-o-no ${corpusIdentity.fullName}`, true))
       .toBe('valerielinc-ops/frontaliere-si-o-no');
@@ -304,7 +304,7 @@ describe('corpus account pause switch', () => {
 
     const cli = spawnSync(process.execPath, [SWITCH], { encoding: 'utf8' });
     expect(cli.status).toBe(0);
-    expect(cli.stdout.trim()).toBe('true');
+    expect(cli.stdout.trim()).toBe('false');
     expect(cli.stderr).toBe('');
   });
 
@@ -451,11 +451,11 @@ describe('corpus account pause switch', () => {
     const decompose = readWorkflow('.github/workflows/issue-decompose.yml').document.jobs?.decompose?.steps
       ?.find((candidate) => candidate.id === 'codex_decompose');
     expect(decompose?.with?.codex_corpus_github_token)
-      .toContain('env.GITHUB_PAT_NANAKO || env.GITHUB_PAT');
+      .toContain('env.CORPUS_GITHUB_PAT || env.GITHUB_PAT');
     const followup = readWorkflow('.github/workflows/post-merge-followup.yml').document.jobs?.followup?.steps
       ?.find((candidate) => candidate.id === 'followup');
     expect(followup?.with?.codex_corpus_github_token)
-      .toContain('env.GITHUB_PAT_NANAKO || env.GITHUB_PAT');
+      .toContain('env.CORPUS_GITHUB_PAT || env.GITHUB_PAT');
   });
 
   it('esegue il loader prima di azzerare il token corpus in ogni workflow interessato', () => {

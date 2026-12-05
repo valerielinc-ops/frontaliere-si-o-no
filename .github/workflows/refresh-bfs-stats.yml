@@ -11,7 +11,7 @@ name: Refresh BFS Stats
 #
 # That signal used to be `gh workflow run generate-article.yml`. It is an
 # ISSUE now (#5289). The cutover of 2026-08-02 (#4974 item 3) moved article
-# generation to nanakokyobashi-rgb/frontaliere-articles and commented out
+# generation to ${CORPUS_REPOSITORY} and commented out
 # generate-article.yml's `schedule:`, but nothing updated this dispatch — so
 # on 2026-08-06 at 09:51:54Z the 2026-Q1 → 2026-Q2 rollover re-lit the retired
 # producer here. Because that workflow's last step dispatches itself, one
@@ -21,12 +21,12 @@ name: Refresh BFS Stats
 # finally all five articles deleted by the first sync that got through.
 #
 # The cross-repo dispatch to nanako IS the shape, and it is wired below (#5341).
-# The comment that used to sit here said it was blocked on "GITHUB_PAT_NANAKO and
+# The comment that used to sit here said it was blocked on "CORPUS_GITHUB_PAT and
 # a receiving trigger on that side". Both already existed, and stating otherwise
 # cost two autonomous fixer runs that re-derived the same wrong conclusion — the
 # second of them looking for the PAT among the Actions secrets, where it is not
 # and was never meant to be. Verified before wiring it:
-#   - `GITHUB_PAT_NANAKO` is mapped in scripts/load-rc-env.mjs (RC_TO_ENV), and the
+#   - `CORPUS_GITHUB_PAT` is mapped in scripts/load-rc-env.mjs (RC_TO_ENV), and the
 #     `Load secrets from Remote Config` step below already runs that loader, which
 #     writes KEY=VALUE into $GITHUB_ENV for every later step. The PAT comes from
 #     Firebase Remote Config, NOT from Actions secrets.
@@ -88,6 +88,12 @@ jobs:
             !/data/evidence-index.json
             !/data/health-premiums/
             !/data/jobs-crawler-summaries/
+            /scripts/ci/export-corpus-github-pat.mjs
+            /scripts/lib/corpus-github-pat.mjs
+            /scripts/lib/google-service-account-token.mjs
+            /scripts/lib/remote-config-template-url.mjs
+            /scripts/lib/corpus-identity.mjs
+            /scripts/lib/corpus-identity.json
           sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
@@ -104,6 +110,8 @@ jobs:
         run: |
           paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+          echo "CORPUS_OWNER=$(node scripts/lib/corpus-identity.mjs owner)" >> "$GITHUB_ENV"
           if [ "$paused" = 'true' ]; then
             echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. BFS corpus probe, article dispatch and related issue mutations are skipped; Firestore refresh remains active.'
           fi
@@ -121,14 +129,16 @@ jobs:
 
       - name: Load secrets from Remote Config
         # Carica da Firebase Remote Config — NON dagli Actions secrets — sia
-        # `GITHUB_PAT` sia `GITHUB_PAT_NANAKO`, quest'ultima usata dal dispatch
+        # `GITHUB_PAT` sia `CORPUS_GITHUB_PAT`, quest'ultima usata dal dispatch
         # cross-repo verso il corpus (vedi header). Il loader scrive KEY=VALUE in
         # $GITHUB_ENV, quindi ogni step successivo le vede come variabili d'ambiente.
-        run: node scripts/load-rc-env.mjs
+        run: |
+          node scripts/load-rc-env.mjs
+          node scripts/ci/export-corpus-github-pat.mjs --optional
 
       - name: Clear corpus token while calls are paused
         if: steps.corpus_pause.outputs.paused == 'true'
-        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+        run: echo 'CORPUS_GITHUB_PAT=' >> "$GITHUB_ENV"
 
       # App installation token = primary dispatch identity (App tokens re-trigger
       # workflows like generate-article; GITHUB_TOKEN would not, anti-recursion).
@@ -185,7 +195,7 @@ jobs:
       # letto dal CSV differisce da quello in Firestore. Senza quel gate ogni run
       # (2/giorno) genererebbe un articolo.
       #
-      # `GITHUB_PAT_NANAKO` è referenziata per NOME dentro lo script, non
+      # `CORPUS_GITHUB_PAT` è referenziata per NOME dentro lo script, non
       # interpolata da Actions: il segreto non finisce mai nella command line
       # espansa né nel log del workflow.
       #
@@ -214,13 +224,13 @@ jobs:
           NEW_QUARTER: ${{ steps.refresh.outputs.new_quarter }}
         run: |
           set -uo pipefail
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "::error::GITHUB_PAT_NANAKO non presente nell'ambiente — Remote Config non l'ha caricata."
+          if [ -z "${CORPUS_GITHUB_PAT:-}" ]; then
+            echo "::error::CORPUS_GITHUB_PAT non presente nell'ambiente — Remote Config non l'ha caricata."
             echo "Il loader esce 0 anche quando non carica niente, quindi questo è l'unico punto in cui la sua assenza diventa visibile."
             exit 1
           fi
-          if ! corpus_workflow_yaml=$(GH_TOKEN="$GITHUB_PAT_NANAKO" gh workflow view generate-article.yml \
-            --repo nanakokyobashi-rgb/frontaliere-articles --ref main --yaml); then
+          if ! corpus_workflow_yaml=$(GH_TOKEN="$CORPUS_GITHUB_PAT" gh workflow view generate-article.yml \
+            --repo ${CORPUS_REPOSITORY} --ref main --yaml); then
             echo "::error::Impossibile leggere il contratto generate-article.yml del corpus."
             exit 1
           fi
@@ -241,7 +251,7 @@ jobs:
             dispatch_origin_note="senza dispatch_origin (receiver legacy)"
           fi
           echo "Contratto dispatch corpus: $origin_contract"
-          echo "Dispatch generate-article.yml → nanakokyobashi-rgb/frontaliere-articles (url=stats-bfs://${NEW_QUARTER})"
+          echo "Dispatch generate-article.yml → ${CORPUS_REPOSITORY} (url=stats-bfs://${NEW_QUARTER})"
           # A workflow_dispatch POST is side-effectful and a transient 5xx is
           # ambiguous: the receiver may already have queued the article. The
           # shared helper is at-most-once until the receiver proves a stable-URL
@@ -251,11 +261,11 @@ jobs:
           dispatch_corpus_article() {
             if [ "$origin_contract" = "supported" ]; then
               dispatch_workflow_once generate-article.yml \
-                nanakokyobashi-rgb/frontaliere-articles \
+                ${CORPUS_REPOSITORY} \
                 -f dispatch_origin=editorial_signal "$@"
             else
               dispatch_workflow_once generate-article.yml \
-                nanakokyobashi-rgb/frontaliere-articles "$@"
+                ${CORPUS_REPOSITORY} "$@"
             fi
           }
           source_key_args=()
@@ -275,7 +285,7 @@ jobs:
           {
             echo "## 🚀 Articolo di annuncio dispacciato"
             echo ""
-            echo "\`generate-article.yml\` avviato su \`nanakokyobashi-rgb/frontaliere-articles\`"
+            echo "\`generate-article.yml\` avviato su \`${CORPUS_REPOSITORY}\`"
             echo "$dispatch_origin_note e \`url=stats-bfs://${NEW_QUARTER}\`."
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -294,22 +304,22 @@ jobs:
         run: |
           node scripts/lib/github-issue-creator.mjs \
             --title "Dispatch articolo BFS al corpus fallito" \
-            --description "Il refresh BFS ha rilevato un nuovo trimestre (\`${NEW_QUARTER}\`) ma **non è riuscito a dispacciare** \`generate-article.yml\` su \`nanakokyobashi-rgb/frontaliere-articles\`.
+            --description "Il refresh BFS ha rilevato un nuovo trimestre (\`${NEW_QUARTER}\`) ma **non è riuscito a dispacciare** \`generate-article.yml\` su \`${CORPUS_REPOSITORY}\`.
 
           I valori su \`/statistiche/\` SONO aggiornati (Firestore riscritto): manca solo l'articolo di annuncio.
 
-          Causa più probabile: \`GITHUB_PAT_NANAKO\` ruotata, scaduta o revocata. Vive in **Firebase Remote Config** (progetto \`frontaliere-ticino\`), non negli Actions secrets — cercarla lì è la diagnosi sbagliata che ha già bloccato #5341 due volte.
+          Causa più probabile: \`CORPUS_GITHUB_PAT\` ruotata, scaduta o revocata. Vive in **Firebase Remote Config** (progetto \`frontaliere-ticino\`), non negli Actions secrets — cercarla lì è la diagnosi sbagliata che ha già bloccato #5341 due volte.
 
           Verifica il receiver e i suoi input (il ref di prova è inesistente, quindi non avvia una run):
           \`\`\`
-          gh workflow view generate-article.yml --repo nanakokyobashi-rgb/frontaliere-articles --ref main --yaml
-          gh api -X POST repos/nanakokyobashi-rgb/frontaliere-articles/actions/workflows/generate-article.yml/dispatches -f ref=__probe__
+          gh workflow view generate-article.yml --repo ${CORPUS_REPOSITORY} --ref main --yaml
+          gh api -X POST repos/${CORPUS_REPOSITORY}/actions/workflows/generate-article.yml/dispatches -f ref=__probe__
           \`\`\`
 
           Ripiego manuale: controlla prima il receiver con `gh workflow view`. Se dichiara l’input `dispatch_origin`, usa la seconda forma; sul receiver legacy usa la prima.
           \`\`\`
-          gh workflow run generate-article.yml --repo nanakokyobashi-rgb/frontaliere-articles -f url=stats-bfs://${NEW_QUARTER}
-          gh workflow run generate-article.yml --repo nanakokyobashi-rgb/frontaliere-articles -f dispatch_origin=manual -f url=stats-bfs://${NEW_QUARTER}
+          gh workflow run generate-article.yml --repo ${CORPUS_REPOSITORY} -f url=stats-bfs://${NEW_QUARTER}
+          gh workflow run generate-article.yml --repo ${CORPUS_REPOSITORY} -f dispatch_origin=manual -f url=stats-bfs://${NEW_QUARTER}
           \`\`\`
 
           Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
@@ -382,11 +392,11 @@ jobs:
 
           Il dataset BFS dei frontalieri e' passato a \`${NEW_QUARTER}\` — i valori su \`/statistiche/\` sono gia' aggiornati (Firestore riscritto da questo run).
 
-          Serve l'articolo che lo annuncia agli iscritti. **La generazione e' gia' stata avviata automaticamente** (#5341): questo run ha dispacciato \`generate-article.yml\` su \`nanakokyobashi-rgb/frontaliere-articles\` con origine \`editorial_signal\` e \`url=stats-bfs://${NEW_QUARTER}\`. Esito del dispatch in questo run: \`${DISPATCH_OUTCOME}\`. Questa issue resta come traccia editoriale — verifica che l'articolo sia effettivamente uscito e chiudila.
+          Serve l'articolo che lo annuncia agli iscritti. **La generazione e' gia' stata avviata automaticamente** (#5341): questo run ha dispacciato \`generate-article.yml\` su \`${CORPUS_REPOSITORY}\` con origine \`editorial_signal\` e \`url=stats-bfs://${NEW_QUARTER}\`. Esito del dispatch in questo run: \`${DISPATCH_OUTCOME}\`. Questa issue resta come traccia editoriale — verifica che l'articolo sia effettivamente uscito e chiudila.
 
-          **Si genera in \`nanakokyobashi-rgb/frontaliere-articles\`, mai qui**: dal cutover del 2026-08-02 (#4974 item 3) questo repo e' un consumatore puro e \`packages/articles/content/\` viene rifatto da \`scripts/pull-articles-corpus.mjs\` a ogni sync. Un articolo creato qui blocca il sync e viene poi cancellato — e' successo con cinque articoli il 2026-08-06/07 (#5289).
+          **Si genera in \`${CORPUS_REPOSITORY}\`, mai qui**: dal cutover del 2026-08-02 (#4974 item 3) questo repo e' un consumatore puro e \`packages/articles/content/\` viene rifatto da \`scripts/pull-articles-corpus.mjs\` a ogni sync. Un articolo creato qui blocca il sync e viene poi cancellato — e' successo con cinque articoli il 2026-08-06/07 (#5289).
 
-          Per rilanciare la generazione a mano, controlla prima \`gh workflow view generate-article.yml --repo nanakokyobashi-rgb/frontaliere-articles --ref main --yaml\`: se dichiara \`dispatch_origin\`, aggiungi \`-f dispatch_origin=manual\` al comando; sul receiver legacy ometti quel campo.
+          Per rilanciare la generazione a mano, controlla prima \`gh workflow view generate-article.yml --repo ${CORPUS_REPOSITORY} --ref main --yaml\`: se dichiara \`dispatch_origin\`, aggiungi \`-f dispatch_origin=manual\` al comando; sul receiver legacy ometti quel campo.
 
           Il titolo e' volutamente privo del trimestre (#5121): e' il corpo a portarlo. Se questa issue e' ancora aperta quando arriva il trimestre successivo, il segnale atterra come commento \`🔁 Recurrence\` qui sotto — **leggi l'ultimo commento per sapere quale trimestre e' in attesa di articolo**, non solo il testo di apertura.
 
@@ -397,7 +407,7 @@ jobs:
             echo "## 📰 Segnale editoriale nuovo trimestre"
             echo ""
             echo "Aperta una issue per l'articolo di annuncio di \`${NEW_QUARTER}\`."
-            echo "La generazione vive in \`nanakokyobashi-rgb/frontaliere-articles\` (#4974 item 3):"
+            echo "La generazione vive in \`${CORPUS_REPOSITORY}\` (#4974 item 3):"
             echo "questo workflow dispaccia **sul corpus**, mai il \`generate-article.yml\` locale (#5289)."
             echo "Esito del dispatch al corpus in questo run: \`${DISPATCH_OUTCOME}\`."
           } >> "$GITHUB_STEP_SUMMARY"

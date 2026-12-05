@@ -36,7 +36,9 @@ const allowedSubcommands = new Map([
   ['run', new Set(['list', 'view'])],
   ['search', new Set(['issues'])],
 ]);
-export const CORPUS_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+// Pinned to `scripts/lib/corpus-identity.json` (fullName) by tests/corpus-identity.test.ts: this
+// module is copied on its own into the bridge scratch directory, so it cannot import the identity.
+export const CORPUS_REPOSITORY = 'consolatoliechtenstein-art/frontaliere-articles';
 // The corpus triage prompt may need read-only repository API endpoints for
 // metadata that is not present in the prefetched bundle. Keep `api` available
 // for GETs only; validateOperation/apiMethodError and validateApiEndpoint

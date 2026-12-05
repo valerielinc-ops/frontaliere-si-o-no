@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${ARTICLES_REPO_PAT:?ARTICLES_REPO_PAT is required for the corpus transport}"
+: "${CORPUS_GITHUB_PAT:?CORPUS_GITHUB_PAT is required for the corpus transport}"
 : "${GITHUB_SHA:?GITHUB_SHA is required for a deduplicated transport branch}"
 
 site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
-target_repo=consolatoliechtenstein-art/frontaliere-articles
+target_repo=${CORPUS_REPOSITORY:-$(node "$site_root/scripts/lib/corpus-identity.mjs" fullName)}
 target_owner=${target_repo%%/*}
 target_name=${target_repo##*/}
 target_url=${CRAWLER_SYNC_TARGET_URL:-https://github.com/${target_repo}.git}
@@ -18,11 +18,11 @@ cat > "$askpass" <<'ASKPASS'
 #!/usr/bin/env bash
 case "$1" in
   *Username*) printf '%s\n' x-access-token ;;
-  *Password*) printf '%s\n' "$ARTICLES_REPO_PAT" ;;
+  *Password*) printf '%s\n' "$CORPUS_GITHUB_PAT" ;;
 esac
 ASKPASS
 chmod 700 "$askpass"
-export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 GH_TOKEN="$ARTICLES_REPO_PAT"
+export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 GH_TOKEN="$CORPUS_GITHUB_PAT"
 
 # Un'unica PR aperta e' il segnale di drift. Una run successiva continua quel
 # branch; senza PR usa un branch deterministico per il commit sito, rendendo il

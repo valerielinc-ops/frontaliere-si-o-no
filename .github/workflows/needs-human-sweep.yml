@@ -130,7 +130,7 @@ jobs:
   # giro, la 10319 era «D, nessuna run verde» con 17 run verdi alle spalle.
   #
   # Job SEPARATO dallo sweep perché il closer legge le run dei crawler dal
-  # corpus con `GITHUB_PAT_NANAKO` (Remote Config): quel token resta qui e non
+  # corpus con `CORPUS_GITHUB_PAT` (Remote Config): quel token resta qui e non
   # entra nel job dell'agente, che riceve solo il file dei verdetti.
   # Stesso ambiente del closer orario (close-recovered-failure-issues.yml):
   # senza il token del corpus il verdetto dei crawler sarebbe «not found, keep
@@ -170,6 +170,12 @@ jobs:
             !/data/evidence-index.json
             !/data/health-premiums/
             !/data/jobs-crawler-summaries/
+            /scripts/ci/export-corpus-github-pat.mjs
+            /scripts/lib/corpus-github-pat.mjs
+            /scripts/lib/google-service-account-token.mjs
+            /scripts/lib/remote-config-template-url.mjs
+            /scripts/lib/corpus-identity.mjs
+            /scripts/lib/corpus-identity.json
           sparse-checkout-cone-mode: false
         timeout-minutes: 10
 
@@ -183,6 +189,8 @@ jobs:
         run: |
           paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+          echo "CORPUS_OWNER=$(node scripts/lib/corpus-identity.mjs owner)" >> "$GITHUB_ENV"
           if [ "$paused" = 'true' ]; then
             echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Corpus-backed failure verdicts are non-determinable; site-run verdicts remain available.'
           fi
@@ -199,11 +207,13 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Load cross-repo token from Remote Config
-        run: node scripts/load-rc-env.mjs
+        run: |
+          node scripts/load-rc-env.mjs
+          node scripts/ci/export-corpus-github-pat.mjs --optional
 
       - name: Clear corpus token while calls are paused
         if: steps.corpus_pause.outputs.paused == 'true'
-        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+        run: echo 'CORPUS_GITHUB_PAT=' >> "$GITHUB_ENV"
 
       - name: Closer verdicts (dry-run, zero-Claude)
         env:
@@ -212,10 +222,10 @@ jobs:
           CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           # Le run dei crawler sono ospitate nel corpus dopo la migrazione
           # cross-repo, come nel closer orario.
-          CRAWLER_RUN_REPO: nanakokyobashi-rgb/frontaliere-articles
+          CRAWLER_RUN_REPO: ${{ env.CORPUS_REPOSITORY }}
         run: |
-          if [ "${CORPUS_ACCOUNT_PAUSED:-false}" != 'true' ] && [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "::error::GITHUB_PAT_NANAKO non caricato — il GITHUB_TOKEN del sito non puo' leggere le run del corpus."
+          if [ "${CORPUS_ACCOUNT_PAUSED:-false}" != 'true' ] && [ -z "${CORPUS_GITHUB_PAT:-}" ]; then
+            echo "::error::CORPUS_GITHUB_PAT non caricato — il GITHUB_TOKEN del sito non puo' leggere le run del corpus."
             exit 1
           fi
           node scripts/ci/close-recovered-failure-issues.mjs --dry-run --verdicts-out "$RUNNER_TEMP/failure-verdicts/failure-verdicts.json"

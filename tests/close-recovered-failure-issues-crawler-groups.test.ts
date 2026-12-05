@@ -281,9 +281,9 @@ describe('findCrawlerGroupWorkflowName — resolves a crawler slug to its CURREN
   it('wires the site reconciler to the repository that now hosts crawler runs', () => {
     const workflowPath = path.resolve(import.meta.dirname, '..', '.github', 'workflows', 'close-recovered-failure-issues.yml');
     const workflow = fs.readFileSync(workflowPath, 'utf8');
-    expect(workflow).toContain('CRAWLER_RUN_REPO: nanakokyobashi-rgb/frontaliere-articles');
+    expect(workflow).toContain('CRAWLER_RUN_REPO: ${{ env.CORPUS_REPOSITORY }}');
     expect(workflow).toContain('Load cross-repo token from Remote Config');
-    expect(workflow).toContain('GITHUB_PAT_NANAKO non caricato');
+    expect(workflow).toContain('CORPUS_GITHUB_PAT non caricato');
   });
 });
 
@@ -452,7 +452,7 @@ exit 99
         GITHUB_REPOSITORY: site,
         CRAWLER_RUN_REPO: corpus,
         CORPUS_ACCOUNT_PAUSED: 'true',
-        GITHUB_PAT_NANAKO: '',
+        CORPUS_GITHUB_PAT: '',
         GITHUB_STEP_SUMMARY: '',
       },
     });

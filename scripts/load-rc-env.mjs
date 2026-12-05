@@ -90,12 +90,9 @@ export const RC_TO_ENV = {
   FB_PAGE_ID:                     ['FB_PAGE_ID'],
   PHARMACY_FACEBOOK_PAGE_ID:      ['PHARMACY_FACEBOOK_PAGE_ID'],
   GITHUB_PAT:                     ['GITHUB_PAT', 'GH_MODELS_PAT'],
-  // Provisioned in Remote Config for the nanako-side pushes but never mapped
-  // here, which made it inert: this file is the ONLY Remote Config → env
-  // bridge, so an unmapped param stays `undefined` no matter what RC holds —
-  // exactly the trap the OMNIROUTE_PROVIDER_ALLOWLIST note below describes.
-  // Absent from RC on any project that has not created it: simply skipped.
-  GITHUB_PAT_NANAKO:              ['GITHUB_PAT_NANAKO'],
+  // The corpus PAT is NOT mapped here: it lives in the server Remote Config namespace and
+  // is exported as CORPUS_GITHUB_PAT by scripts/ci/export-corpus-github-pat.mjs
+  // (key and namespace in scripts/lib/corpus-identity.json).
   // Extra GitHub Models PATs from additional free accounts. GitHub Models'
   // free-tier rate limit is per-account, so each extra PAT multiplies the free
   // generation quota; ai-models.mjs rotates across them on daily-limit/429.

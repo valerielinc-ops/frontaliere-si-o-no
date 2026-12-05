@@ -691,9 +691,10 @@ describe('loop scripts go through loop-fleet-issue', () => {
     expect(workflows.length).toBeGreaterThan(0);
     for (const name of workflows) {
       const source = fs.readFileSync(path.join(workflowDir, name), 'utf8');
-      const sparse = source.match(/sparse-checkout: \|\n([\s\S]*?)\n\s+sparse-checkout-cone-mode:/u)?.[1] ?? '';
-      const lines = sparse.split('\n').map((line) => line.trim());
-      if (!lines.includes('/*')) expect(lines, `${name} sparse checkout`).toContain(`/${library}`);
+      // A status-only workflow (L8 since #20378) checks nothing out: it has no file list to complete.
+      const sparse = source.match(/sparse-checkout: \|\n([\s\S]*?)\n\s+sparse-checkout-cone-mode:/u)?.[1];
+      const lines = (sparse ?? '').split('\n').map((line) => line.trim());
+      if (sparse !== undefined && !lines.includes('/*')) expect(lines, `${name} sparse checkout`).toContain(`/${library}`);
       if (source.includes("- 'scripts/lib/github-issue-creator.mjs'")) {
         const pushPaths = source.match(/\n  push:\n([\s\S]*?)\n  pull_request:/u)?.[1] ?? '';
         const pullRequestPaths = source.match(/\n  pull_request:\n([\s\S]*?)\n  workflow_dispatch:/u)?.[1] ?? '';

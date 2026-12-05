@@ -45,7 +45,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_corpus_write:
-        description: 'CUTOVER GUARD (#5289) — the corpus is owned by nanakokyobashi-rgb/frontaliere-articles. Type "yes" to let this retired producer write packages/articles/content/ anyway. Anything else and the job is skipped. Automation must NOT set this.'
+        description: 'CUTOVER GUARD (#5289) — the corpus is owned by the corpus repository (scripts/lib/corpus-identity.json). Type "yes" to let this retired producer write packages/articles/content/ anyway. Anything else and the job is skipped. Automation must NOT set this.'
         required: false
         type: string
         default: ''
@@ -114,7 +114,7 @@ jobs:
           {
             echo "## 🚫 Generazione saltata — questo produttore e' in pensione (#4974 item 3)"
             echo ""
-            echo "Gli articoli **nascono in \`nanakokyobashi-rgb/frontaliere-articles\`** dal cutover"
+            echo "Gli articoli **nascono nel repository del corpus** (\`scripts/lib/corpus-identity.json\`) dal cutover"
             echo "del 2026-08-02. Questo workflow scrive \`packages/articles/content/\`, che a valle"
             echo "e' una **copia** rifatta da \`scripts/pull-articles-corpus.mjs\` a ogni sync: cio'"
             echo "che nasce qui non risale a monte, blocca il sync (guardia anti-shrink) e viene"
