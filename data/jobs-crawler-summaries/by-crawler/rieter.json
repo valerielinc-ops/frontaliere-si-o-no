@@ -1,7 +1,7 @@
 {
   "key": "rieter",
   "label": "Rieter",
-  "generatedAt": "2026-12-05T09:31:14.653Z",
+  "generatedAt": "2026-12-05T21:33:38.907Z",
   "total": 6,
   "discovered": null,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 39024,
-  "avgDurationMs": 39024,
+  "durationMs": 60943,
+  "avgDurationMs": 60943,
   "durationHistory": [
-    39024
+    60943
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Trainer-Customer-Training--4076949",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:30:23.152Z",
+      "crawledAt": "2026-12-05T21:32:21.446Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -62,7 +62,7 @@
       "salaryMax": 126000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T09:30:23.152Z",
+      "validThrough": "2027-02-19T21:32:21.446Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Sachbearbeiterin-Finanzen-50-100-wmd---4099420",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:30:22.563Z",
+      "crawledAt": "2026-12-05T21:32:20.778Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -108,7 +108,7 @@
       "salaryMax": 198500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T09:30:22.563Z",
+      "validThrough": "2027-01-04T21:32:20.778Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/SAP-Technical-Service-Delivery-Lead-100-fmd---4104835",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:30:21.947Z",
+      "crawledAt": "2026-12-05T21:32:20.074Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -153,7 +153,7 @@
       "salaryMax": 206500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T09:30:21.947Z",
+      "validThrough": "2027-01-19T21:32:20.074Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -175,7 +175,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/IT-Project-Manager--4099650",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:30:21.353Z",
+      "crawledAt": "2026-12-05T21:32:19.408Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -199,7 +199,7 @@
       "salaryMax": 206500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T09:30:21.353Z",
+      "validThrough": "2027-01-04T21:32:19.408Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -248,6 +248,7 @@
       "validThrough": "2027-01-03T21:22:13.721Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-05T21:32:21.709Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -295,6 +296,7 @@
       "validThrough": "2027-01-03T21:22:11.060Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-05T21:32:21.709Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -304,5 +306,5 @@
       }
     }
   ],
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }

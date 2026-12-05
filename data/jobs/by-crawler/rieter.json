@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rieter",
-  "assembledAt": "2026-12-05T09:31:03.150Z",
-  "runId": "47502735588",
+  "assembledAt": "2026-12-05T21:33:23.377Z",
+  "runId": "47570962363",
   "jobs": [
     {
       "id": "rieter-b1e3b5b7acde",
@@ -34,7 +34,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Trainer-Customer-Training--4076949",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:30:23.152Z",
+      "crawledAt": "2026-12-05T21:32:21.446Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T09:30:23.152Z",
+      "validThrough": "2027-02-19T21:32:21.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Sachbearbeiterin-Finanzen-50-100-wmd---4099420",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:30:22.563Z",
+      "crawledAt": "2026-12-05T21:32:20.778Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -167,7 +167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T09:30:22.563Z",
+      "validThrough": "2027-01-04T21:32:20.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/SAP-Technical-Service-Delivery-Lead-100-fmd---4104835",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:30:21.947Z",
+      "crawledAt": "2026-12-05T21:32:20.074Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -248,7 +248,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T09:30:21.947Z",
+      "validThrough": "2027-01-19T21:32:20.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -282,7 +282,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/IT-Project-Manager--4099650",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:30:21.353Z",
+      "crawledAt": "2026-12-05T21:32:19.408Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -347,7 +347,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T09:30:21.353Z",
+      "validThrough": "2027-01-04T21:32:19.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -419,7 +419,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-03T21:22:13.721Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-05T21:32:21.709Z"
     },
     {
       "id": "rieter-357232fec586",
@@ -498,7 +499,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-03T21:22:11.060Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-05T21:32:21.709Z"
     }
   ]
 }
