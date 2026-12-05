@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import YAML from 'yaml';
 import {
   collectSitemapManifest,
-  purgeBatches,
+  changedSitemapFiles,
+  nextPreviousManifest,
   purgeStaleSitemapEdge,
   readManifest,
 } from '../scripts/ci/purge-stale-sitemap-edge.mjs';
@@ -132,25 +133,69 @@ function fakeNetwork(origin: () => Served, edge: () => Served) {
 const silent = { log: () => undefined };
 const entry = (p: string, body: string) => ({ path: p, sha256: sha(body), bytes: body.length });
 
-describe('purgeStaleSitemapEdge', () => {
-  it('purges only the files whose edge copy differs from the new build', async () => {
-    const manifest = {
-      files: [entry('/sitemap-jobs-legacy-001.xml', 'new-1'), entry('/sitemap-jobs-legacy-002.xml', 'same-2')],
-    };
-    const net = fakeNetwork(
-      () => ({ '/sitemap-jobs-legacy-001.xml': 'new-1', '/sitemap-jobs-legacy-002.xml': 'same-2' }),
-      () => ({ '/sitemap-jobs-legacy-001.xml': 'old-1', '/sitemap-jobs-legacy-002.xml': 'same-2' }),
-    );
+describe('purgeStaleSitemapEdge: the manifest sha decides, not the runner edge copy', () => {
+  const old = (p: string) => entry(p, 'old');
+  const run = (opts: Record<string, unknown>) => {
     const purged: string[][] = [];
-    const summary = await purgeStaleSitemapEdge({
-      manifest: manifest as never,
+    const lines: string[] = [];
+    const promise = purgeStaleSitemapEdge({
       baseUrl: HOST,
-      fetchImpl: net.fetchImpl,
-      purgeBatch: (urls) => { purged.push(urls); return true; },
-      ...silent,
-    });
-    expect(purged).toEqual([[`${HOST}/sitemap-jobs-legacy-001.xml`]]);
-    expect(summary.fresh).toEqual(['/sitemap-jobs-legacy-002.xml']);
+      purgeBatch: (urls: string[]) => { purged.push(urls); return true; },
+      log: (line: string) => lines.push(line),
+      ...opts,
+    } as never);
+    return { purged, lines, promise };
+  };
+
+  it('purges a file whose sha changed even when the runner edge already serves the new bytes', async () => {
+    const manifest = { files: [entry('/sitemap-a.xml', 'new')] };
+    const net = fakeNetwork(() => ({ '/sitemap-a.xml': 'new' }), () => ({ '/sitemap-a.xml': 'new' }));
+    const r = run({ manifest, previousManifest: { files: [old('/sitemap-a.xml')] }, fetchImpl: net.fetchImpl });
+    const summary = await r.promise;
+    expect(r.purged).toEqual([[`${HOST}/sitemap-a.xml`]]);
+    expect(summary.runnerEdgeStale).toEqual([]);
+  });
+
+  it('does not purge a file whose sha is unchanged, even when the runner sees an old edge copy', async () => {
+    const manifest = { files: [entry('/sitemap-a.xml', 'same'), entry('/sitemap-b.xml', 'new')] };
+    const net = fakeNetwork(
+      () => ({ '/sitemap-a.xml': 'same', '/sitemap-b.xml': 'new' }),
+      () => ({ '/sitemap-a.xml': 'ancient', '/sitemap-b.xml': 'old' }),
+    );
+    const r = run({ manifest, previousManifest: { files: [entry('/sitemap-a.xml', 'same'), old('/sitemap-b.xml')] }, fetchImpl: net.fetchImpl });
+    const summary = await r.promise;
+    expect(r.purged).toEqual([[`${HOST}/sitemap-b.xml`]]);
+    expect(summary.unchanged).toEqual(['/sitemap-a.xml']);
+    expect(net.calls).not.toContain('origin /sitemap-a.xml');
+    expect(net.calls).not.toContain('edge /sitemap-a.xml');
+  });
+
+  it('purges a file the previous manifest does not list', async () => {
+    const manifest = { files: [entry('/sitemap-new-family.xml', 'new')] };
+    const net = fakeNetwork(() => ({ '/sitemap-new-family.xml': 'new' }), () => ({ '/sitemap-new-family.xml': 404 }));
+    const r = run({ manifest, previousManifest: { files: [old('/sitemap-a.xml')] }, fetchImpl: net.fetchImpl });
+    await r.promise;
+    expect(r.purged).toEqual([[`${HOST}/sitemap-new-family.xml`]]);
+  });
+
+  it('purges every file when the previous manifest is absent, in blocks of 30, and logs the contract line', async () => {
+    const files = Array.from({ length: 91 }, (_, i) => `/sitemap-${String(i + 1).padStart(3, '0')}.xml`);
+    const manifest = { files: files.map((p) => entry(p, 'new')) };
+    const net = fakeNetwork(() => Object.fromEntries(files.map((p) => [p, 'new'])), () => Object.fromEntries(files.map((p) => [p, 'new'])));
+    const r = run({ manifest, previousManifest: null, fetchImpl: net.fetchImpl });
+    const summary = await r.promise;
+    expect(r.purged.map((b) => b.length)).toEqual([30, 30, 30, 1]);
+    expect(r.purged.flat()).toEqual(files.map((p) => `${HOST}${p}`));
+    expect(summary.previousAvailable).toBe(false);
+    expect(r.lines).toContain('purge-stale-sitemap-edge: changed=91 unchanged=0 purged=91 in 4 block(s)');
+  });
+
+  it('logs changed / unchanged / purged / blocks', async () => {
+    const manifest = { files: [entry('/sitemap-a.xml', 'new'), entry('/sitemap-b.xml', 'same')] };
+    const net = fakeNetwork(() => ({ '/sitemap-a.xml': 'new' }), () => ({}));
+    const r = run({ manifest, previousManifest: { files: [old('/sitemap-a.xml'), entry('/sitemap-b.xml', 'same')] }, fetchImpl: net.fetchImpl });
+    await r.promise;
+    expect(r.lines).toContain('purge-stale-sitemap-edge: changed=1 unchanged=1 purged=1 in 1 block(s)');
   });
 
   it('does not purge anything while the origin still serves the previous build, then purges once it flips', async () => {
@@ -161,119 +206,109 @@ describe('purgeStaleSitemapEdge', () => {
       () => ({ '/sitemap-jobs-legacy-001.xml': originNew ? 'new' : 'old' }),
       () => ({ '/sitemap-jobs-legacy-001.xml': 'old' }),
     );
-    const purged: string[][] = [];
     const sleeps: number[] = [];
-    const run = (flipAfterSleeps: number) => purgeStaleSitemapEdge({
-      manifest: manifest as never,
-      baseUrl: HOST,
+    const go = (flipAfterSleeps: number) => run({
+      manifest,
+      previousManifest: { files: [old('/sitemap-jobs-legacy-001.xml')] },
       fetchImpl: net.fetchImpl,
-      purgeBatch: (urls) => { purged.push(urls); return true; },
       now: () => now,
-      sleep: async (ms) => { sleeps.push(ms); now += ms; if (sleeps.length >= flipAfterSleeps) originNew = true; },
+      sleep: async (ms: number) => { sleeps.push(ms); now += ms; if (sleeps.length >= flipAfterSleeps) originNew = true; },
       originWaitMs: 300_000,
       originPollMs: 30_000,
-      ...silent,
     });
 
-    // Pages never catches up inside the window: no purge at all, and the file is named.
-    const never = await run(Number.POSITIVE_INFINITY);
-    expect(purged).toEqual([]);
-    expect(never.originNotLive).toEqual(['/sitemap-jobs-legacy-001.xml']);
+    const never = go(Number.POSITIVE_INFINITY);
+    const neverSummary = await never.promise;
     expect(never.purged).toEqual([]);
-    // It waited and polled rather than purging straight away.
+    expect(neverSummary.originNotLive).toEqual(['/sitemap-jobs-legacy-001.xml']);
+    expect(neverSummary.unresolved).toEqual(['/sitemap-jobs-legacy-001.xml']);
     expect(sleeps.length).toBeGreaterThan(5);
 
-    // Pages catches up after two polls: now it purges.
     now = 0;
     sleeps.length = 0;
     originNew = false;
-    const eventually = await run(2);
-    expect(purged).toEqual([[`${HOST}/sitemap-jobs-legacy-001.xml`]]);
-    expect(eventually.originNotLive).toEqual([]);
+    const eventually = go(2);
+    const summary = await eventually.promise;
+    expect(eventually.purged).toEqual([[`${HOST}/sitemap-jobs-legacy-001.xml`]]);
+    expect(summary.originNotLive).toEqual([]);
   });
 
-  it('purges a file the edge still answers 404 or 5xx for once the origin serves the build', async () => {
-    const manifest = { files: [entry('/sitemap-new-family.xml', 'new'), entry('/sitemap-b.xml', 'new')] };
-    const net = fakeNetwork(
-      () => ({ '/sitemap-new-family.xml': 'new', '/sitemap-b.xml': 'new' }),
-      () => ({ '/sitemap-b.xml': 503 }),
-    );
-    const purged: string[][] = [];
-    const summary = await purgeStaleSitemapEdge({ manifest: manifest as never, baseUrl: HOST, fetchImpl: net.fetchImpl, purgeBatch: (u) => { purged.push(u); return true; }, ...silent });
-    expect(purged).toEqual([[`${HOST}/sitemap-new-family.xml`, `${HOST}/sitemap-b.xml`]]);
-    expect(summary.edgeErrorStatus).toEqual(['/sitemap-new-family.xml (404)', '/sitemap-b.xml (503)']);
-  });
-
-  it('does not purge a file the edge answers 404 for while the origin is not on the build', async () => {
-    const manifest = { files: [entry('/sitemap-new-family.xml', 'new')] };
-    let now = 0;
-    const net = fakeNetwork(() => ({ '/sitemap-new-family.xml': 'old' }), () => ({}));
-    const purged: string[][] = [];
-    const summary = await purgeStaleSitemapEdge({
-      manifest: manifest as never,
-      baseUrl: HOST,
-      fetchImpl: net.fetchImpl,
-      purgeBatch: (u) => { purged.push(u); return true; },
-      now: () => now,
-      sleep: async (ms) => { now += ms; },
-      originWaitMs: 60_000,
-      originPollMs: 30_000,
-      ...silent,
-    });
-    expect(purged).toEqual([]);
-    expect(summary.originNotLive).toEqual(['/sitemap-new-family.xml']);
-    // The edge is never even read for a file the origin has not confirmed.
-    expect(net.calls.filter((call) => call.startsWith('edge '))).toEqual([]);
-  });
-
-  it('counts and logs an edge network error, and purges the file because the origin is confirmed', async () => {
+  it('counts an edge network error as diagnostic and still purges the confirmed file', async () => {
     const manifest = { files: [entry('/sitemap-a.xml', 'new')] };
-    const lines: string[] = [];
     const fetchImpl = (async (input: string | URL) => {
       if (new URL(String(input)).search.startsWith('?v=')) return new Response('new', { status: 200 });
       throw new Error('socket hang up');
     }) as unknown as typeof fetch;
-    const purged: string[][] = [];
-    const summary = await purgeStaleSitemapEdge({ manifest: manifest as never, baseUrl: HOST, fetchImpl, purgeBatch: (u) => { purged.push(u); return true; }, log: (line: string) => lines.push(line) });
-    expect(purged).toEqual([[`${HOST}/sitemap-a.xml`]]);
+    const r = run({ manifest, previousManifest: null, fetchImpl });
+    const summary = await r.promise;
+    expect(r.purged).toEqual([[`${HOST}/sitemap-a.xml`]]);
     expect(summary.edgeErrors).toEqual(['/sitemap-a.xml (socket hang up)']);
-    expect(lines.some((line) => line.includes('Sitemap edge unreachable'))).toBe(true);
   });
 
-  it('batches by the Cloudflare cap and caps the run, reporting what it left', async () => {
+  it('caps the run and reports what it left as unresolved', async () => {
     const files = Array.from({ length: 70 }, (_, i) => `/sitemap-jobs-legacy-${String(i + 1).padStart(3, '0')}.xml`);
     const manifest = { files: files.map((p) => entry(p, 'new')) };
-    const net = fakeNetwork(
-      () => Object.fromEntries(files.map((p) => [p, 'new'])),
-      () => Object.fromEntries(files.map((p) => [p, 'old'])),
-    );
-    const batches: string[][] = [];
-    const lines: string[] = [];
-    const summary = await purgeStaleSitemapEdge({
-      manifest: manifest as never,
-      baseUrl: HOST,
-      fetchImpl: net.fetchImpl,
-      purgeBatch: (urls) => { batches.push(urls); return true; },
-      maxPurgeUrls: 65,
-      log: { log: (line: string) => lines.push(line) },
-    });
-    expect(batches.map((b) => b.length)).toEqual([30, 30, 5]);
+    const net = fakeNetwork(() => Object.fromEntries(files.map((p) => [p, 'new'])), () => ({}));
+    const r = run({ manifest, previousManifest: null, fetchImpl: net.fetchImpl, maxPurgeUrls: 65 });
+    const summary = await r.promise;
+    expect(r.purged.map((b) => b.length)).toEqual([30, 30, 5]);
     expect(summary.purged).toHaveLength(65);
     expect(summary.notPurged).toHaveLength(5);
-    expect(lines.some((line) => line.includes('Sitemap purge capped'))).toBe(true);
+    expect(summary.unresolved).toEqual(files.slice(65));
+    expect(r.lines.some((line) => line.includes('Sitemap purge capped'))).toBe(true);
   });
 
-  it('counts a failed batch so the step can surface it', async () => {
+  it('counts a failed block and keeps its files unresolved', async () => {
     const manifest = { files: [entry('/sitemap-a.xml', 'new')] };
-    const net = fakeNetwork(() => ({ '/sitemap-a.xml': 'new' }), () => ({ '/sitemap-a.xml': 'old' }));
-    const summary = await purgeStaleSitemapEdge({ manifest: manifest as never, baseUrl: HOST, fetchImpl: net.fetchImpl, purgeBatch: () => false, ...silent });
+    const net = fakeNetwork(() => ({ '/sitemap-a.xml': 'new' }), () => ({}));
+    const r = run({ manifest, previousManifest: null, fetchImpl: net.fetchImpl, purgeBatch: () => false });
+    const summary = await r.promise;
     expect(summary.failedBatches).toBe(1);
+    expect(summary.purged).toEqual([]);
+    expect(summary.unresolved).toEqual(['/sitemap-a.xml']);
+  });
+});
+
+describe('baseline invalidated before the purge (A -> B with a failed save -> A)', () => {
+  it('purges A again, because the marker, not the stale A record, is the baseline', async () => {
+    const A = entry('/sitemap-a.xml', 'bytes-A');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sitemap-marker-'));
+    tempDirs.push(dir);
+    // What the workflow writes and saves before the purge of B; B's final save then fails.
+    const markerFile = path.join(dir, 'sitemap-edge-manifest.json');
+    fs.writeFileSync(markerFile, '{"version":1,"invalidatedBy":"1-1","files":[]}\n');
+    const previousManifest = readManifest(markerFile);
+    expect(previousManifest).not.toBeNull();
+    // Publish A again; the edge still holds B's bytes.
+    const net = fakeNetwork(() => ({ '/sitemap-a.xml': 'bytes-A' }), () => ({ '/sitemap-a.xml': 'bytes-B' }));
+    const purged: string[][] = [];
+    const summary = await purgeStaleSitemapEdge({
+      manifest: { files: [A] } as never,
+      previousManifest,
+      baseUrl: HOST,
+      fetchImpl: net.fetchImpl,
+      purgeBatch: (urls) => { purged.push(urls); return true; },
+      log: () => undefined,
+    });
+    expect(purged).toEqual([[`${HOST}/sitemap-a.xml`]]);
+    expect(summary.unchanged).toEqual([]);
+  });
+});
+
+describe('previous-manifest bookkeeping', () => {
+  const m = (...e: Array<[string, string]>) => ({ files: e.map(([p, b]) => entry(p, b)) });
+
+  it('changedSitemapFiles compares shas and treats a missing previous manifest as all changed', () => {
+    const current = m(['/a.xml', 'x'], ['/b.xml', 'y']);
+    expect(changedSitemapFiles(current, m(['/a.xml', 'x'], ['/b.xml', 'old'])).changed.map((e: any) => e.path)).toEqual(['/b.xml']);
+    expect(changedSitemapFiles(current, null).changed).toHaveLength(2);
   });
 
-  it('purgeBatches never exceeds the cap and keeps order', () => {
-    const urls = Array.from({ length: 61 }, (_, i) => `u${i}`);
-    expect(purgeBatches(urls).map((b) => b.length)).toEqual([30, 30, 1]);
-    expect(purgeBatches(urls).flat()).toEqual(urls);
+  it('nextPreviousManifest sends an unpurged file back to its previous entry, or drops it', () => {
+    const current = m(['/a.xml', 'new'], ['/b.xml', 'new'], ['/c.xml', 'new']);
+    const previous = m(['/a.xml', 'old']);
+    const next = nextPreviousManifest({ manifest: current as never, previousManifest: previous as never, unresolved: ['/a.xml', '/b.xml'] });
+    expect(next.files.map((e: any) => [e.path, e.sha256])).toEqual([['/a.xml', sha('old')], ['/c.xml', sha('new')]]);
   });
 });
 
@@ -290,7 +325,26 @@ describe('workflow wiring', () => {
     expect(step['continue-on-error']).toBe(true);
     expect(step.run).toContain('scripts/ci/purge-stale-sitemap-edge.mjs --purge');
     expect(step.run).toContain('/tmp/sitemaps-bundle/sitemap-edge-manifest.json');
+    expect(step.run).toContain('--previous-manifest=/tmp/sitemap-edge-previous/sitemap-edge-manifest.json');
+    expect(step.run).toContain('--record-out=/tmp/sitemap-edge-next/sitemap-edge-manifest.json');
     expect(step.env.CF_ZONE_ID).toBeTruthy();
+    const invalidate = steps.find((s) => s.name === 'Invalidate the sitemap edge baseline before the purge');
+    const marker = steps.find((s) => s.name === 'Save the invalid-baseline marker');
+    expect(invalidate.run).toContain('"files":[]');
+    expect(marker.uses).toMatch(/^actions\/cache\/save@/);
+    expect(marker.key ?? marker.with.key).toContain('-0-pending');
+    expect(names.indexOf(marker.name)).toBeLessThan(names.indexOf(step.name));
+    expect(step.env.MARKER_SAVED).toContain('steps.sitemap-edge-marker.outcome');
+    expect(step.run).toContain('rm -rf /tmp/sitemap-edge-previous');
+    const restore = steps.find((s) => s.name === 'Restore previous sitemap edge manifest');
+    const save = steps.find((s) => s.name === 'Save sitemap edge manifest for the next publish');
+    expect(restore.uses).toMatch(/^actions\/cache\/restore@/);
+    expect(restore['continue-on-error']).toBe(true);
+    expect(names.indexOf(restore.name)).toBeLessThan(names.indexOf(step.name));
+    expect(save.uses).toMatch(/^actions\/cache\/save@/);
+    expect(save.with.key).toMatch(/-1$/);
+    expect(save.if).toContain("steps.sitemap-edge-purge.outcome == 'success'");
+    expect(names.indexOf(save.name)).toBeGreaterThan(names.indexOf(step.name));
     expect(names.indexOf(step.name)).toBeGreaterThan(names.indexOf('Wait for Pages propagation (our build-id or newer must be live)'));
     expect(names.indexOf(step.name)).toBeGreaterThan(names.indexOf('Load RC secrets (PageSpeed API key)'));
     expect(names.indexOf(step.name)).toBeGreaterThan(names.indexOf('Download sitemaps bundle (for build-id.txt)'));

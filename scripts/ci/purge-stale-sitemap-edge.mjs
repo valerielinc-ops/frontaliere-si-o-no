@@ -30,19 +30,32 @@
  * from elsewhere (R2, corpus release, shard origin) are recorded in `skipped`
  * and never purged here: publish-edge-files owns them.
  *
+ * WHAT GETS PURGED (V4b). The first criterion looked at the edge copy the
+ * RUNNER sees and purged only when that copy was old. A runner reads one Cloudflare
+ * data center; after publish 47549424482 it saw "82 already fresh, 9 stale" while
+ * the Rome edge still served the pre-build bytes of at least 8 more files, and the
+ * copies of the other data centers stay old for up to ~24 hours. A purge is global
+ * and cheap, so the criterion is now the manifest alone: a file is purged when its
+ * sha256 differs from the one in the PREVIOUS publish's manifest (`--previous-manifest`,
+ * restored by the workflow). A file the previous manifest does not list counts as
+ * changed. When the previous manifest is missing or unreadable EVERY file of the
+ * manifest is purged. The edge read of the runner stays as a diagnostic log only and
+ * never decides.
+ *
  * ORDER MATTERS (memory «fast-publish: purge prima della build Pages», 19/10).
  * A purge that fires before Pages serves the new build lets the edge re-cache
  * the OLD file with the full TTL. `--purge` therefore:
- *   1. reads each file from the ORIGIN with a cache-busting `?v=` and waits
- *      until its sha256 equals the manifest's (build live at origin). A file
- *      the origin never serves in the window is NOT purged (warning);
- *   2. reads the canonical URL from the edge; only a file whose edge bytes
- *      differ from the manifest is purged. That is "changed since the previous
- *      publish" without keeping any state: an unchanged file is never touched,
- *      and a re-run after success purges nothing;
- *   3. purges in batches of MAX_TARGETED_FILES through cf-purge-cache.mjs (the
- *      existing batching/variants/retry), capped at MAX_PURGE_URLS per run with
- *      a warning for the rest, never a silent truncation.
+ *   1. selects the changed files (sha differs from the previous manifest);
+ *   2. reads each from the ORIGIN with a cache-busting `?v=` and waits until its
+ *      sha256 equals the manifest's (build live at origin). A file the origin
+ *      never serves in the window is NOT purged (warning);
+ *   3. purges the changed, origin-confirmed files in blocks of MAX_TARGETED_FILES
+ *      through `purgeUrlsInChunks` (publish-edge-files.mjs, E2 #21115), capped at
+ *      MAX_PURGE_URLS per run with a warning for the rest, never a silent truncation;
+ *   4. with `--record-out`, writes the manifest the NEXT publish compares against.
+ *      A file that was changed but not purged (origin not live, failed block, cap)
+ *      keeps its previous entry there (or is dropped), so the next publish still
+ *      sees it as changed.
  *
  * Fail-open by design: a missing manifest or an unreachable origin is a notice
  * or warning and exit 0. Exit 1 only when stale files exist and the purge itself
@@ -50,7 +63,8 @@
  *
  * Usage:
  *   node scripts/ci/purge-stale-sitemap-edge.mjs --write-manifest --dist=dist --out=/tmp/sitemaps-bundle/sitemap-edge-manifest.json
- *   node scripts/ci/purge-stale-sitemap-edge.mjs --purge --manifest=/tmp/sitemaps-bundle/sitemap-edge-manifest.json
+ *   node scripts/ci/purge-stale-sitemap-edge.mjs --purge --manifest=/tmp/sitemaps-bundle/sitemap-edge-manifest.json \
+ *     [--previous-manifest=<file>] [--record-out=<file>]
  * Env (purge): LIVE_BASE_URL (default https://frontaliereticino.ch),
  *   SITEMAP_ORIGIN_WAIT_MS (default 600000), SITEMAP_ORIGIN_POLL_MS (30000),
  *   SITEMAP_MAX_PURGE_URLS (default 600); CF_API_TOKEN/CF_ZONE_ID are read by
@@ -62,9 +76,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
-import { MAX_TARGETED_FILES } from '../lib/cf-purge-limits.mjs';
 import { DEFAULT_LIVE_CHECK_USER_AGENT } from '../lib/live-link-check.mjs';
 import { decodeSitemapLoc } from '../lib/sitemap-loc.mjs';
+import { purgeUrlsInChunks } from '../publish-edge-files.mjs';
 import { shardOriginForApexUrl } from '../lib/cf-worker-routes.mjs';
 import {
   corpusEdgeFileForPath,
@@ -231,13 +245,6 @@ async function mapPool(items, worker, concurrency = FETCH_CONCURRENCY) {
   return results;
 }
 
-/** Batches of at most MAX_TARGETED_FILES, in order; the batching cf-purge-cache.mjs requires. */
-export function purgeBatches(urls, size = MAX_TARGETED_FILES) {
-  const batches = [];
-  for (let i = 0; i < urls.length; i += size) batches.push(urls.slice(i, i + size));
-  return batches;
-}
-
 function defaultPurgeBatch(urls) {
   const result = spawnSync(process.execPath, [PURGE_SCRIPT, `--files=${urls.join(',')}`], { stdio: 'inherit' });
   return result.status === 0;
@@ -257,13 +264,40 @@ export function normalizeLogger(logger) {
   return (line) => console.log(line);
 }
 
+/** Paths whose sha256 differs from the previous manifest; all of them when there is none. */
+export function changedSitemapFiles(manifest, previousManifest) {
+  if (!previousManifest) return { changed: [...manifest.files], unchanged: [], previousAvailable: false };
+  const previous = new Map(previousManifest.files.map((entry) => [entry.path, entry.sha256]));
+  const changed = [];
+  const unchanged = [];
+  for (const entry of manifest.files) (previous.get(entry.path) === entry.sha256 ? unchanged : changed).push(entry);
+  return { changed, unchanged, previousAvailable: true };
+}
+
+/**
+ * The manifest the next publish compares against: this one, except that a file
+ * which changed but was not purged goes back to its previous entry (or is
+ * dropped), so the next publish treats it as changed again.
+ */
+export function nextPreviousManifest({ manifest, previousManifest, unresolved }) {
+  const skip = new Set(unresolved);
+  const previous = new Map((previousManifest?.files ?? []).map((entry) => [entry.path, entry]));
+  const files = [];
+  for (const entry of manifest.files) {
+    if (!skip.has(entry.path)) files.push(entry);
+    else if (previous.has(entry.path)) files.push(previous.get(entry.path));
+  }
+  return { ...manifest, files };
+}
+
 /**
  * The purge pass. Dependencies are injectable so the contract (nothing is
- * purged before the origin serves the new bytes; only changed files are) is
- * testable without a network.
+ * purged before the origin serves the new bytes; only files whose manifest sha
+ * changed are) is testable without a network.
  */
 export async function purgeStaleSitemapEdge({
   manifest,
+  previousManifest = null,
   baseUrl = process.env.LIVE_BASE_URL || `https://${DEFAULT_HOST}`,
   fetchImpl = fetch,
   purgeBatch = defaultPurgeBatch,
@@ -276,13 +310,23 @@ export async function purgeStaleSitemapEdge({
 }) {
   const out = normalizeLogger(log);
   const origin = baseUrl.replace(/\/+$/u, '');
-  const summary = { total: manifest.files.length, originNotLive: [], fresh: [], stale: [], edgeErrors: [], edgeErrorStatus: [], purged: [], notPurged: [], failedBatches: 0 };
+  const { changed, unchanged, previousAvailable } = changedSitemapFiles(manifest, previousManifest);
+  const summary = {
+    total: manifest.files.length,
+    changed: changed.map((entry) => entry.path),
+    unchanged: unchanged.map((entry) => entry.path),
+    previousAvailable,
+    originNotLive: [], runnerEdgeStale: [], edgeErrors: [], purged: [], notPurged: [], failedBatches: 0, blocks: 0, unresolved: [],
+  };
+  if (!previousAvailable) {
+    out(`[sitemap-edge] no previous manifest: treating all ${summary.total} sitemap file(s) as changed`);
+  }
 
   // 1. Origin first: the new bytes must be served before any purge.
-  let pending = manifest.files;
+  let pending = changed;
   const live = [];
   const deadline = now() + originWaitMs;
-  for (;;) {
+  while (pending.length > 0) {
     const checked = await mapPool(pending, async (entry) => ({
       entry,
       result: await fetchSha256(`${origin}${entry.path}?v=${now()}`, { fetchImpl }),
@@ -299,44 +343,42 @@ export async function purgeStaleSitemapEdge({
     out(`::warning title=Sitemap origin not live::${pending.length} sitemap file(s) are not served by the origin with the build's bytes after ${Math.round(originWaitMs / 1000)}s, so they were NOT purged (a purge now would re-cache the old copy): ${summary.originNotLive.slice(0, 20).join(', ')}`);
   }
 
-  // 2. Edge: the origin has confirmed the build's bytes, so anything the edge
-  // answers other than those exact bytes is wrong and is purged: different
-  // bytes, and also a cached 4xx/5xx. A cached 404 is the case of a family
-  // requested before it existed (the expired archive): crawlers would never
-  // reach a sitemap the edge keeps answering 404 for. A network error toward
-  // the edge proves nothing about its copy, so it is counted and logged, and
-  // the file is purged anyway because the origin side is confirmed.
+  // 2. Diagnostic only: what the one data center this runner reaches serves.
+  // It never decides (V4b): other data centers keep their old copy up to ~24h
+  // even when this one is fresh.
   const edge = await mapPool(live, async (entry) => ({ entry, result: await fetchSha256(`${origin}${entry.path}`, { fetchImpl }) }));
   for (const { entry, result } of edge) {
-    if (result.sha256 === entry.sha256) {
-      summary.fresh.push(entry.path);
-      continue;
-    }
+    if (result.sha256 === entry.sha256) continue;
     if (result.status === null) summary.edgeErrors.push(`${entry.path} (${result.error ?? 'network error'})`);
-    else if (result.status !== 200) summary.edgeErrorStatus.push(`${entry.path} (${result.status})`);
-    summary.stale.push(entry.path);
+    summary.runnerEdgeStale.push(entry.path);
   }
-  if (summary.edgeErrors.length > 0) {
-    out(`::warning title=Sitemap edge unreachable::${summary.edgeErrors.length} edge read(s) failed; purging those files anyway because the origin serves the build: ${summary.edgeErrors.slice(0, 20).join(', ')}`);
-  }
-  if (summary.edgeErrorStatus.length > 0) {
-    out(`[sitemap-edge] edge answered a non-200 for ${summary.edgeErrorStatus.length} file(s), purged: ${summary.edgeErrorStatus.slice(0, 20).join(', ')}`);
-  }
-  out(`[sitemap-edge] ${summary.total} listed Pages-served sitemap file(s): ${summary.fresh.length} already fresh at the edge, ${summary.stale.length} stale, ${summary.originNotLive.length} origin not live`);
-  if (summary.stale.length === 0) return summary;
+  out(`[sitemap-edge] diagnostic only: this runner's edge copy is already fresh for ${live.length - summary.runnerEdgeStale.length} of ${live.length} changed file(s) and differs for ${summary.runnerEdgeStale.length}${summary.edgeErrors.length ? ` (${summary.edgeErrors.length} edge read error(s))` : ''}; the purge does not depend on it`);
 
-  // 3. Purge the stale ones, batched and capped.
-  const urls = summary.stale.map((p) => `${origin}${p}`);
+  // 3. Purge every changed, origin-confirmed file, in blocks, capped.
+  const urls = live.map((entry) => `${origin}${entry.path}`);
   const selected = urls.slice(0, maxPurgeUrls);
   summary.notPurged = urls.slice(maxPurgeUrls);
   if (summary.notPurged.length > 0) {
-    out(`::warning title=Sitemap purge capped::${urls.length} stale sitemap files exceed the cap of ${maxPurgeUrls}; ${summary.notPurged.length} were NOT purged: ${summary.notPurged.slice(0, 20).join(', ')}`);
+    out(`::warning title=Sitemap purge capped::${urls.length} changed sitemap files exceed the cap of ${maxPurgeUrls}; ${summary.notPurged.length} were NOT purged: ${summary.notPurged.slice(0, 20).join(', ')}`);
   }
-  for (const batch of purgeBatches(selected)) {
-    if (purgeBatch(batch)) summary.purged.push(...batch);
-    else summary.failedBatches += 1;
+  const failedUrls = [];
+  if (selected.length > 0) {
+    const result = purgeUrlsInChunks(selected, {
+      log: { log: out, warn: out },
+      run: (block) => {
+        if (purgeBatch(block)) return 0;
+        failedUrls.push(...block);
+        return 1;
+      },
+    });
+    summary.blocks = result.total;
+    summary.failedBatches = result.failed;
   }
-  out(`[sitemap-edge] purged ${summary.purged.length} URL(s) in ${purgeBatches(selected).length} batch(es), ${summary.failedBatches} batch(es) failed`);
+  const failed = new Set(failedUrls);
+  summary.purged = selected.filter((url) => !failed.has(url));
+  const toPath = (url) => url.slice(origin.length);
+  summary.unresolved = [...summary.originNotLive, ...summary.notPurged.map(toPath), ...failedUrls.map(toPath)];
+  out(`purge-stale-sitemap-edge: changed=${changed.length} unchanged=${unchanged.length} purged=${summary.purged.length} in ${summary.blocks} block(s)`);
   return summary;
 }
 
@@ -364,10 +406,20 @@ export async function main(argv = process.argv) {
       console.log(`::notice title=Sitemap edge purge skipped::no readable sitemap-edge manifest at ${file} (older build or artifact missing); nothing purged.`);
       return 0;
     }
-    const summary = await purgeStaleSitemapEdge({ manifest });
+    const previousFile = argValue(argv, 'previous-manifest');
+    const previousManifest = previousFile ? readManifest(previousFile) : null;
+    if (previousFile && !previousManifest) {
+      console.log(`::notice title=Sitemap previous manifest missing::no readable previous manifest at ${previousFile}; every sitemap file of this publish is purged.`);
+    }
+    const summary = await purgeStaleSitemapEdge({ manifest, previousManifest });
+    const recordOut = argValue(argv, 'record-out');
+    if (recordOut) {
+      mkdirSync(path.dirname(path.resolve(recordOut)), { recursive: true });
+      writeFileSync(recordOut, `${JSON.stringify(nextPreviousManifest({ manifest, previousManifest, unresolved: summary.unresolved }), null, 2)}\n`);
+    }
     return summary.failedBatches > 0 ? 1 : 0;
   }
-  throw new Error('usage: purge-stale-sitemap-edge.mjs --write-manifest --dist=<dir> --out=<file> | --purge --manifest=<file>');
+  throw new Error('usage: purge-stale-sitemap-edge.mjs --write-manifest --dist=<dir> --out=<file> | --purge --manifest=<file> [--previous-manifest=<file>] [--record-out=<file>]');
 }
 
 if (isInvokedDirectly(import.meta.url)) {
