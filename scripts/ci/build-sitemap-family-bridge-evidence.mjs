@@ -141,11 +141,29 @@ function createDirectoryDistReader(distDir) {
   };
 }
 
-export function buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnapshot, distDir, distReader, locale }) {
+/**
+ * Bridge receipt: the removed URLs of a data-driven family whose page is a live
+ * `noindex,follow` bridge at the same URL.
+ *
+ * A family may lose URLs for two reasons in the same deploy: pages that became
+ * bridges (this receipt) and pages the low-yield rule left out of the sitemap
+ * while they stay `index` (the retention receipt). The second kind is not a
+ * bridge and not an error here: when `leftOutDir` is given and the family is a
+ * retention family, a removed URL that the rule decided `left-out`, whose page
+ * is in dist and is NOT a `noindex,follow` bridge, belongs to the retention
+ * receipt and is skipped (`retainedByRule`), so it cannot make this receipt
+ * `complete: false` and discard the bridges that sit next to it. A left-out
+ * URL whose page is absent still goes to `missing`, and a left-out URL that IS
+ * a bridge stays an entry here (the retention builder refuses it as noindex),
+ * so every removed URL is covered by exactly one of the two receipts.
+ */
+export function buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnapshot, distDir, distReader, locale, leftOutDir }) {
   const reader = distReader ?? createDirectoryDistReader(distDir);
   const entries = [];
   const missing = [];
   const externallyServed = [];
+  const retainedByRule = [];
+  const leftOutReceipts = loadSitemapLeftOutReceipts(leftOutDir);
   for (const family of Object.keys(SITEMAP_FAMILY_CHURN_TOLERANCE)) {
     for (const url of familyRemovedUrls(previousSnapshot, currentSnapshot, family)) {
       if (locale && urlLocale(url) !== locale) continue;
@@ -163,6 +181,11 @@ export function buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnap
       }
       const html = reader.read(candidate);
       if (!hasNoindexFollow(html)) {
+        if (SITEMAP_FAMILY_RETENTION_FAMILIES.includes(family)
+          && leftOutReceipts.get(family)?.get(urlLocale(url))?.has(url)) {
+          retainedByRule.push({ family, url });
+          continue;
+        }
         missing.push({ family, url, reason: 'bridge file is not noindex,follow' });
         continue;
       }
@@ -186,6 +209,7 @@ export function buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnap
     entries,
     missing,
     externallyServed,
+    retainedByRule,
   };
 }
 

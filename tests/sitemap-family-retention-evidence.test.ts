@@ -12,6 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  buildSitemapFamilyBridgeEvidence,
   buildSitemapFamilyRetentionEvidence,
   hasNoindex,
   hasSelfCanonical,
@@ -607,5 +608,173 @@ describe('the validator checks every retention entry against the left-out receip
     expect(gate).toContain("loadSitemapLeftOutReceipts(args['left-out-dir'] ?? args['sitemaps-dir'])");
     // neither reads the receipt files itself: no second parser to diverge from the first
     for (const source of [builder, gate]) expect(source).not.toMatch(/SITEMAP_LEFT_OUT_RECEIPT_(KIND|VERSION)/u);
+  });
+});
+
+describe('fuel-italian-stations: bridges (price lost) and low-yield retention in the same decrease (F8c)', () => {
+  const roots: string[] = [];
+  afterEach(() => { for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true }); });
+  const NOW = Date.parse('2026-12-05T00:00:00Z');
+  const daysAgo = (n: number) => NOW - n * 86_400_000;
+  const FAMILY = 'fuel-italian-stations';
+  const SITEMAP = 'sitemap-fuel-italian-stations.xml';
+  const stationPath = (i: number) => `/prezzi-benzina/italia/como/stazioni/stazione-${String(i).padStart(3, '0')}/`;
+  const stationUrl = (i: number) => `${ORIGIN}${stationPath(i)}`;
+  const pageHtml = (url: string, robots: string) =>
+    `<!doctype html><html><head><meta name="robots" content="${robots}"><link rel="canonical" href="${url}"></head><body>ok</body></html>`;
+  const range = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => from + i);
+
+  /**
+   * 200 stations listed before. Stations in `bridged` lost their price: a
+   * noindex,follow bridge in dist that the rule never sees. The rule decides on
+   * `ruleSees` (impression on `impressed`, otherwise old: left out) and writes the
+   * real receipts. The sitemap after is what the rule listed, minus `dropped`
+   * (a bug that removes a URL the rule kept).
+   */
+  function build(opts: { bridged: number[]; ruleSees: number[]; impressed: number[]; dropped?: number[] }) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fuel-mixed-'));
+    roots.push(root);
+    const dist = path.join(root, 'dist');
+    const all = range(0, 200);
+    for (const i of all) {
+      const file = path.join(dist, stationPath(i).replace(/^\/+/, ''), 'index.html');
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, pageHtml(stationUrl(i), opts.bridged.includes(i) ? 'noindex,follow' : 'index,follow'));
+    }
+    const impressedPaths = opts.impressed.map(stationPath);
+    const rule = createLowYieldSitemapRule(FAMILY, {
+      demand: { active: true, hasImpressions: (paths) => paths.some((p) => impressedPaths.includes(p)) },
+      firstSeenMs: () => daysAgo(120),
+      nowMs: NOW,
+    });
+    const listedByRule = opts.ruleSees.filter((i) => rule.keeps([stationPath(i)]));
+    writeLowYieldLeftOutReceipts({ distDir: dist, family: FAMILY, leftOutPaths: rule.leftOutPaths });
+    const previous = snapshot({ [SITEMAP]: all.map(stationUrl) });
+    const current = snapshot({ [SITEMAP]: listedByRule.filter((i) => !(opts.dropped ?? []).includes(i)).map(stationUrl) });
+    const leftOutDir = path.join(dist, 'assets');
+    const retention = buildSitemapFamilyRetentionEvidence({ previousSnapshot: previous, currentSnapshot: current, distDir: dist, leftOutDir });
+    const bridge = buildSitemapFamilyBridgeEvidence({ previousSnapshot: previous, currentSnapshot: current, distDir: dist, leftOutDir });
+    const leftOut = loadSitemapLeftOutReceipts(leftOutDir);
+    return { rule, retention, bridge, result: evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, bridge, retention, leftOut) };
+  }
+
+  it('(c) a mixed decrease passes: 160 URLs left out by the rule plus 20 bridges, each covered once', () => {
+    // stations 0-19 stay (impression), 20-179 are left out, 180-199 are bridges
+    const { result, retention, bridge, rule } = build({
+      bridged: range(180, 200),
+      ruleSees: range(0, 180),
+      impressed: range(0, 20),
+    });
+    expect(rule.leftOut).toBe(160);
+    // 160 retention entries, none for a bridge (it is noindex, and the rule never decided on it)
+    expect(retention.entries).toHaveLength(160);
+    expect(retention.entries.map((entry: { url: string }) => entry.url)).not.toContain(stationUrl(185));
+    // the bridge builder leaves the 160 index pages to the retention receipt instead of
+    // reporting them as missing bridges, so its receipt stays complete and the 20 bridges count
+    expect(bridge.complete).toBe(true);
+    expect(bridge.missing).toEqual([]);
+    expect(bridge.retainedByRule).toHaveLength(160);
+    expect(bridge.entries).toHaveLength(20);
+    expect(result.regressions).toEqual([]);
+    expect(result.churn).toEqual([]);
+    expect(result.retained).toHaveLength(1);
+    expect(result.retained[0]).toMatchObject({
+      family: FAMILY, previousCount: 200, currentCount: 20, retainedCount: 160, bridgedCount: 20,
+    });
+    // every removed URL is counted exactly once
+    expect(result.retained[0].retainedCount + result.retained[0].bridgedCount).toBe(200 - 20);
+  });
+
+  it('(c) a URL with both a retention entry and a bridge entry counts once, as retained', () => {
+    const previous = snapshot({ [SITEMAP]: range(0, 200).map(stationUrl) });
+    const current = snapshot({ [SITEMAP]: range(0, 20).map(stationUrl) });
+    // hand-built: bridge entries for stations 20-199, including the 160 the rule left out
+    const everyBridge = {
+      schemaVersion: 1, kind: 'sitemap-family-bridge-evidence', complete: true,
+      entries: range(20, 200).map((i) => ({ family: FAMILY, url: stationUrl(i), path: 'x/index.html', sha256: 'a'.repeat(64), robots: 'noindex,follow' })),
+    };
+    const leftOutUrls = range(20, 180).map(stationUrl);
+    const result = evaluateSitemapFamilyCoverage(
+      previous, current, NO_DECLARATIONS, everyBridge, evidenceFor(FAMILY, leftOutUrls), leftOutOf(FAMILY, leftOutUrls),
+    );
+    expect(result.regressions).toEqual([]);
+    expect(result.retained[0]).toMatchObject({ retainedCount: 160, bridgedCount: 20 });
+  });
+
+  it('(c) a left-out URL whose page IS a bridge is covered by the bridge only, never by both', () => {
+    // station 30 sits in the receipt (rule decision) but its page is a bridge in dist
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fuel-bridge-and-receipt-'));
+    roots.push(root);
+    const dist = path.join(root, 'dist');
+    const file = path.join(dist, stationPath(30).replace(/^\/+/, ''), 'index.html');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, pageHtml(stationUrl(30), 'noindex,follow'));
+    writeLowYieldLeftOutReceipts({ distDir: dist, family: FAMILY, leftOutPaths: [stationPath(30)] });
+    const previous = snapshot({ [SITEMAP]: [stationUrl(30), stationUrl(31)] });
+    const current = snapshot({ [SITEMAP]: [stationUrl(31)] });
+    const leftOutDir = path.join(dist, 'assets');
+    const bridge = buildSitemapFamilyBridgeEvidence({ previousSnapshot: previous, currentSnapshot: current, distDir: dist, leftOutDir });
+    const retention = buildSitemapFamilyRetentionEvidence({ previousSnapshot: previous, currentSnapshot: current, distDir: dist, leftOutDir });
+    expect(bridge.entries.map((entry: { url: string }) => entry.url)).toEqual([stationUrl(30)]);
+    expect(retention.entries).toEqual([]);
+    expect(retention.notRetained).toEqual([{ family: FAMILY, url: stationUrl(30), reason: 'page file is noindex' }]);
+  });
+
+  it('(c) bridges alone inside the 10% bound keep the old path (churn); retention alone has no bound', () => {
+    const bridgesOnly = build({ bridged: range(190, 200), ruleSees: range(0, 190), impressed: range(0, 190) });
+    expect(bridgesOnly.result.regressions).toEqual([]);
+    expect(bridgesOnly.result.churn).toHaveLength(1);
+    expect(bridgesOnly.result.retained).toEqual([]);
+    const retentionOnly = build({ bridged: [], ruleSees: range(0, 200), impressed: range(0, 5) });
+    expect(retentionOnly.result.regressions).toEqual([]);
+    expect(retentionOnly.result.retained[0]).toMatchObject({ retainedCount: 195, bridgedCount: 0 });
+  });
+
+  it('(c) the bridges of a mixed decrease stay bounded by 10% of the previous count', () => {
+    // 60 bridges (30%) beside the pages the rule left out: the bridge share is above the bound
+    const { result } = build({ bridged: range(140, 200), ruleSees: range(0, 140), impressed: range(0, 20) });
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
+    expect(result.retentionEvidenceErrors.join('\n')).toContain('covered only by a noindex,follow bridge, above the 10% bound');
+  });
+
+  it('(d) a removed URL covered by neither a bridge nor the receipt is refused', () => {
+    // station 5 has an impression, the rule KEPT it, and a bug dropped it from the sitemap:
+    // its page is an intact index page, but it is not in the receipt and is not a bridge
+    const { result, retention, bridge } = build({
+      bridged: range(180, 200),
+      ruleSees: range(0, 180),
+      impressed: range(0, 20),
+      dropped: [5],
+    });
+    expect(retention.entries.map((entry: { url: string }) => entry.url)).not.toContain(stationUrl(5));
+    expect(retention.notRetained).toContainEqual({
+      family: FAMILY, url: stationUrl(5), reason: 'the low-yield rule did not leave this URL out',
+    });
+    // the bridge builder does not excuse it either: it is not in the receipt, so it is `missing`
+    expect(bridge.missing).toContainEqual({ family: FAMILY, url: stationUrl(5), reason: 'bridge file is not noindex,follow' });
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
+    // an incomplete bridge receipt covers nothing, so the 20 bridges are uncovered with it: 21 in all
+    expect(result.retentionEvidenceErrors.join('\n')).toContain('21 removed URL(s) have no retention evidence');
+    expect(result.retentionEvidenceErrors.join('\n')).toContain(stationUrl(5));
+  });
+
+  it('(d) no receipt at all (artifact missing) refuses the retained share: the bridges alone do not cover it', () => {
+    const previous = snapshot({ [SITEMAP]: range(0, 200).map(stationUrl) });
+    const current = snapshot({ [SITEMAP]: range(0, 20).map(stationUrl) });
+    const result = evaluateSitemapFamilyCoverage(
+      previous, current, NO_DECLARATIONS, null, evidenceFor(FAMILY, range(20, 200).map(stationUrl)), null,
+    );
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
+    expect(result.retentionEvidenceErrors.join('\n')).toContain('for lack of a valid receipt');
+  });
+
+  it('the family is a retention family: its receipts load', () => {
+    const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'fuel-receipt-family-'));
+    roots.push(dist);
+    writeLowYieldLeftOutReceipts({ distDir: dist, family: FAMILY, leftOutPaths: [stationPath(1)] });
+    expect([...loadSitemapLeftOutReceipts(path.join(dist, 'assets')).get(FAMILY)!.get('it')!]).toEqual([stationUrl(1)]);
   });
 });
