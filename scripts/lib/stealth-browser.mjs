@@ -11,6 +11,13 @@
  *   crawler    STEALTH_BROWSER_CRAWLER   CLOAKBROWSER_LICENSE_KEY_CRAWLER
  *   assisted   STEALTH_BROWSER_ASSISTED  CLOAKBROWSER_LICENSE_KEY_ASSISTED
  *
+ * The crawler may borrow the assisted key, and only that: when CloakBrowser
+ * refuses the crawler's own key as invalid or expired (a dead key, not a busy
+ * seat), the launch is retried once with CLOAKBROWSER_LICENSE_KEY_ASSISTED.
+ * The two then share one seat; whichever arrives second falls back to Chromium
+ * as it always does, and a repaired crawler key is used again at once. The
+ * assisted purpose never borrows the crawler's key.
+ *
  * The flag's safe local default is off ('0'): without Remote Config nothing
  * changes. Activation is per run: the workflow's `node scripts/load-rc-env.mjs`
  * step reads the template once, before the script starts.
@@ -24,7 +31,11 @@
 import { ensureChromiumInstalled, launchChromium, __test as chromiumTest } from './ensure-chromium.mjs';
 
 export const STEALTH_PURPOSES = Object.freeze({
-  crawler: Object.freeze({ flag: 'STEALTH_BROWSER_CRAWLER', key: 'CLOAKBROWSER_LICENSE_KEY_CRAWLER' }),
+  crawler: Object.freeze({
+    flag: 'STEALTH_BROWSER_CRAWLER',
+    key: 'CLOAKBROWSER_LICENSE_KEY_CRAWLER',
+    fallbackKey: 'CLOAKBROWSER_LICENSE_KEY_ASSISTED',
+  }),
   assisted: Object.freeze({ flag: 'STEALTH_BROWSER_ASSISTED', key: 'CLOAKBROWSER_LICENSE_KEY_ASSISTED' }),
 });
 
@@ -46,7 +57,9 @@ export function stealthConfig(purpose, env = process.env) {
   const flagOn = String(env[spec.flag] ?? '0').trim() === '1';
   const licenseKey = String(env[spec.key] ?? '').trim();
   const reason = !flagOn ? 'disabled' : !/^cb_\w+$/.test(licenseKey) ? 'no_license_key' : null;
-  return { enabled: reason === null, reason, licenseKey, proxy: String(env[STEALTH_PROXY_ENV] ?? '').trim() };
+  const borrowed = spec.fallbackKey ? String(env[spec.fallbackKey] ?? '').trim() : '';
+  const fallbackLicenseKey = /^cb_\w+$/.test(borrowed) && borrowed !== licenseKey ? borrowed : '';
+  return { enabled: reason === null, reason, licenseKey, fallbackLicenseKey, proxy: String(env[STEALTH_PROXY_ENV] ?? '').trim() };
 }
 
 /** Why a CloakBrowser launch did not give a usable browser (never the key). */
@@ -151,8 +164,8 @@ export async function launchStealthOrChromium({
     ...(humanize ? { humanize: true } : {}),
     ...(config.proxy ? { proxy: config.proxy } : {}),
   };
-  const attempt = async () => {
-    const browser = await cloak.launch(launchOptions);
+  const attempt = async (key = config.licenseKey) => {
+    const browser = await cloak.launch({ ...launchOptions, licenseKey: key });
     const denial = await lateDenial(cloak, browser, deps.denialWaitMs ?? DENIAL_WAIT_MS);
     if (denial) {
       await browser.close().catch(() => {});
@@ -168,6 +181,17 @@ export async function launchStealthOrChromium({
     return mark(browser, 'cloakbrowser');
   } catch (error) {
     reason = classifyStealthFailure(error);
+    // A dead dedicated key is not a busy seat: the shared key may still open.
+    if (reason === 'license_invalid' && config.fallbackLicenseKey) {
+      log(`[stealth-browser] ${purpose}: its own license key was refused (license_invalid) → trying the shared key`);
+      try {
+        const browser = await attempt(config.fallbackLicenseKey);
+        log(`[stealth-browser] ${purpose}: CloakBrowser (shared key)`);
+        return mark(browser, 'cloakbrowser');
+      } catch (sharedError) {
+        reason = classifyStealthFailure(sharedError);
+      }
+    }
     // A fresh runner may lack Chromium's system libraries: the same install
     // that heals launchChromium heals CloakBrowser, then one more try.
     if (reason === 'missing_system_libs') {

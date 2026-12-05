@@ -104,6 +104,54 @@ describe('launchStealthOrChromium', () => {
     expect(d.cloak.launch.mock.calls[0][0]).toMatchObject({ proxy: 'socks5://100.64.0.1:1080' });
   });
 
+  describe('the crawler borrowing the assisted key', () => {
+    const OTHER = 'cb_fedcba9876543210fedcba9876543210';
+    const INVALID = 'CloakBrowser Pro: license key is invalid, expired, or missing. Check CLOAKBROWSER_LICENSE_KEY.';
+    const both = { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_CRAWLER: KEY, CLOAKBROWSER_LICENSE_KEY_ASSISTED: OTHER };
+
+    it('exposes the shared key to the crawler only', () => {
+      expect(stealthConfig('crawler', both)).toMatchObject({ licenseKey: KEY, fallbackLicenseKey: OTHER });
+      expect(stealthConfig('assisted', { ...both, STEALTH_BROWSER_ASSISTED: '1' }).fallbackLicenseKey).toBe('');
+      expect(stealthConfig('crawler', { ...both, CLOAKBROWSER_LICENSE_KEY_ASSISTED: KEY }).fallbackLicenseKey).toBe('');
+      expect(stealthConfig('crawler', { ...both, CLOAKBROWSER_LICENSE_KEY_ASSISTED: 'nope' }).fallbackLicenseKey).toBe('');
+    });
+
+    it('retries once with the shared key when its own key is refused as invalid', async () => {
+      const { deps: d } = deps({ launch: async () => fakeBrowser('cloak') });
+      d.cloak.launch.mockImplementationOnce(async () => { throw new Error(INVALID); });
+      const lines: string[] = [];
+      const browser = await launchStealthOrChromium({ purpose: 'crawler', env: both, deps: d, log: (line: string) => lines.push(line) });
+      expect(browserEngine(browser).engine).toBe('cloakbrowser');
+      expect(d.cloak.launch.mock.calls.map((call: any[]) => call[0].licenseKey)).toEqual([KEY, OTHER]);
+      expect(lines.join('\n')).not.toContain(KEY);
+      expect(lines.join('\n')).not.toContain(OTHER);
+    });
+
+    it('does not borrow the shared key when its own seat is merely busy', async () => {
+      const { deps: d, vanilla } = deps({ launch: async () => { throw new Error(SESSION_LIMIT); } });
+      const browser = await launchStealthOrChromium({ purpose: 'crawler', env: both, deps: d, log: () => {} });
+      expect(browser).toBe(vanilla);
+      expect(d.cloak.launch).toHaveBeenCalledTimes(1);
+    });
+
+    it('falls back to Chromium when both keys are refused', async () => {
+      const { deps: d, vanilla } = deps({ launch: async () => { throw new Error(INVALID); } });
+      const browser = await launchStealthOrChromium({ purpose: 'crawler', env: both, deps: d, log: () => {} });
+      expect(browser).toBe(vanilla);
+      expect(d.cloak.launch).toHaveBeenCalledTimes(2);
+      expect(browserEngine(browser).reason).toBe('license_invalid');
+    });
+
+    it('never makes the assisted purpose borrow the crawler key', async () => {
+      const { deps: d, vanilla } = deps({ launch: async () => { throw new Error(INVALID); } });
+      const browser = await launchStealthOrChromium({
+        purpose: 'assisted', env: { ...both, STEALTH_BROWSER_ASSISTED: '1' }, deps: d, log: () => {},
+      });
+      expect(browser).toBe(vanilla);
+      expect(d.cloak.launch).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it('falls back to Chromium when the key\'s only seat is in use', async () => {
     const { deps: d, vanilla } = deps({ launch: async () => { throw new Error(SESSION_LIMIT); } });
     const lines: string[] = [];
