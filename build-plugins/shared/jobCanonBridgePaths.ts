@@ -554,6 +554,99 @@ function* localePreviousSlugs(
   }
 }
 
+export interface DemandedPreviousSlugExtension {
+  /** (job, locale, slug) triples added to `previousSlugsByLocale`. */
+  added: number;
+  /** `${jobIdentifier}\u0000${locale}\u0000${slug}` for every added triple, to match planned bridges later. */
+  addedKeys: Set<string>;
+}
+
+export function demandedPreviousSlugKey(jobIdentifier: string, locale: string, slug: string): string {
+  return `${jobIdentifier}\u0000${locale}\u0000${slug}`;
+}
+
+/**
+ * Give a previous slug of a non-TI active job a bridge in every locale whose
+ * canton-section path has Search Console demand, not only in the locale whose
+ * list names it.
+ *
+ * `previousSlugsByLocale` scopes a slug to the locales that list it, and the
+ * cross-locale pass writes only to the TI section, while the persisted
+ * registry tracks the same old slug in all four locales under the job's canton
+ * (`tracking[job.slug][locale]`). Without this, `/de/<canton>/<it-slug>` gets
+ * an "unverified job reference" stub instead of a bridge. Extending the same
+ * list the plan and the emitters already read keeps the winner election
+ * (`resolveWinner`, per canton + locale + slug), the Worker classification and
+ * the retained-bridge gate untouched: the added slug is an ordinary previous
+ * slug of that locale, so its bridge points at the job's current canonical
+ * page and cannot form a chain.
+ *
+ * Only paths with 90-day Search Console impressions are added; dormant evidence
+ * adds nothing. TI
+ * jobs are skipped: their canton section is the TI path the cross-locale pass
+ * already covers. Jobs are mutated in place with fresh arrays; iteration order
+ * is the jobs' own order, so the result is stable for the same input.
+ */
+export function extendPreviousSlugsForDemand(
+  jobs: readonly ActiveJobSlugMapRow[],
+  options: {
+    /** The 90-day Search Console evidence; `active === false` (dormant) adds nothing. */
+    demand: { readonly active: boolean; hasImpressions(paths: readonly string[]): boolean };
+    reservedHubSlugs: ReadonlySet<string>;
+  },
+): DemandedPreviousSlugExtension {
+  const addedKeys = new Set<string>();
+  if (!options.demand.active) return { added: 0, addedKeys };
+  for (const job of jobs) {
+    const canton = resolveJobCanton(job);
+    if (canton === 'TI') continue;
+    const universe = new Set<string>();
+    if (Array.isArray(job.previousSlugs)) {
+      for (const slug of job.previousSlugs) if (typeof slug === 'string' && slug) universe.add(slug);
+    }
+    const byLocale = job.previousSlugsByLocale;
+    if (byLocale && typeof byLocale === 'object') {
+      for (const locale of JOB_CANON_LOCALES) {
+        const values = byLocale[locale];
+        if (!Array.isArray(values)) continue;
+        for (const slug of values) if (typeof slug === 'string' && slug) universe.add(slug);
+      }
+    }
+    if (universe.size === 0) continue;
+
+    const visited = new Map<JobCanonLocale, Set<string>>();
+    forEachPreviousSlugByLocale(job, (locale, slug) => {
+      const set = visited.get(locale) ?? new Set<string>();
+      set.add(slug);
+      visited.set(locale, set);
+    });
+
+    const identifier = String(job.id || job.slug || '');
+    const additions = new Map<JobCanonLocale, string[]>();
+    for (const locale of JOB_CANON_LOCALES) {
+      const currentSlug = localizedActiveJobSlug(job, locale);
+      if (!currentSlug) continue;
+      const already = visited.get(locale);
+      for (const oldSlug of universe) {
+        if (already?.has(oldSlug) || oldSlug === currentSlug || options.reservedHubSlugs.has(oldSlug)) continue;
+        if (!options.demand.hasImpressions([buildCanonicalJobDetailPath(locale, job, oldSlug, canton)])) continue;
+        const list = additions.get(locale) ?? [];
+        list.push(oldSlug);
+        additions.set(locale, list);
+        addedKeys.add(demandedPreviousSlugKey(identifier, locale, oldSlug));
+      }
+    }
+    if (additions.size === 0) continue;
+    const merged: Partial<Record<JobCanonLocale, unknown>> = { ...(byLocale && typeof byLocale === 'object' ? byLocale : {}) };
+    for (const [locale, slugs] of additions) {
+      const existing = Array.isArray(merged[locale]) ? merged[locale] as string[] : [];
+      merged[locale] = [...existing, ...slugs];
+    }
+    job.previousSlugsByLocale = merged;
+  }
+  return { added: addedKeys.size, addedKeys };
+}
+
 /**
  * Recreate the active previous-slug, legacy-TI mirror, and cross-locale bridge
  * path set. `workerWouldRecover` mirrors the jobs SEO plugin's existing
