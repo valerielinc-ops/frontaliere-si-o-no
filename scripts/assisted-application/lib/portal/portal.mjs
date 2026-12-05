@@ -44,7 +44,7 @@ import { AGENT_MAX_RUNTIME_MS, AGENT_ROUNDS, advanceLocator, agentNavigationEnab
 import { avaturePostingJobKey, avatureProtocolMatches, readAvatureSignInRouteInPage, readPortalProtocolInPage } from './protocol.mjs';
 import { CREATE_ACCOUNT_RE, RESEND_VERIFICATION_RE, SIGN_IN_RE, VERIFY_PAGE_RE, accountResponseText, asksExistingPassword, authPageKind, codeField, hasExistingAccountPrompt, inlineAccountForm, isAccountVerificationResponse, isExplicitSignInNavigationLabel, loginFields, newPortalPassword, registrationOutcome, sameSite, successFactorsRegistrationTarget, successFactorsSignInTarget, usesOtpAccountCreation, verificationIsPending, verificationOutcome, verifiedSignInTarget } from './account.mjs';
 import { extractFields as extractFieldsRaw, registerPortalChannelType } from './fields.mjs';
-import { startPortalDiagnostics, portalHandoffReason } from './diagnostics.mjs';
+import { startPortalDiagnostics, portalHandoffReason, portalXhrRateLimit } from './diagnostics.mjs';
 import { applicationContractFromPreflight, applicationContractFromSubmission } from './application-contract.mjs';
 import { NO_PORTAL_KNOWLEDGE, labelsAt, learnedButton } from './knowledge.mjs';
 import { addressAnswerNeedsOwnership, candidateAnswerForField, expectedValueShape, holdsValue, isOpenEndedExperienceEnd, isPermitHistoricalQuestion, ownConsent, planPage, questionTopic, targetEmployerNoOption } from './plan.mjs';
@@ -13653,11 +13653,23 @@ export async function submitViaPortal(ctx) {
       if (!metadata.retryAfterMs && pageRateLimit.retryAfterMs) metadata = { ...metadata, retryAfterMs: pageRateLimit.retryAfterMs };
       evidence.rateLimit = { host: pageRateLimit.host, path: pageRateLimit.path, status: pageRateLimit.status };
     }
+    const portalUrl = page?.url?.() || ctx.applyUrl || '';
+    const xhrRateLimit = portalXhrRateLimit(reason, {
+      diagnostics: evidence.diagnostics,
+      attempt: diagnostics?.currentAttempt(),
+      finalClickAttempt,
+      portalUrl,
+    });
     reason = portalHandoffReason(reason, {
       diagnostics: evidence.diagnostics,
       attempt: diagnostics?.currentAttempt(),
       finalClickAttempt,
+      portalUrl,
     });
+    if (reason === 'portal_rate_limited' && xhrRateLimit && !evidence.rateLimit) {
+      if (!metadata.retryAfterMs && xhrRateLimit.retryAfterMs) metadata = { ...metadata, retryAfterMs: xhrRateLimit.retryAfterMs };
+      evidence.rateLimit = { host: xhrRateLimit.host, path: xhrRateLimit.path, status: xhrRateLimit.status };
+    }
     if (page) {
       if (ctx.portalReplay !== true) evidence.handoffScreenshot = (await page.screenshot({ fullPage: true }).catch(() => Buffer.from(''))).toString('base64');
       // What a fixer needs to teach the runner this page (level 3); a CAPTCHA
