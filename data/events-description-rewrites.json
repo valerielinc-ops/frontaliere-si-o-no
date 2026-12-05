@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-05T16:51:51.896Z",
+  "generatedAt": "2026-12-05T17:38:35.134Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -1308,6 +1308,34 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-13T23:24:43.326Z"
     },
+    "fr-agenda:la-chaumiere-sanime-10::9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e": {
+      "id": "fr-agenda:la-chaumiere-sanime-10",
+      "sourceDescriptionHash": "9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e",
+      "description": "L’incontro ruota attorno a una capanna dedicata ai pipistrelli nel bosco di Moncor, a Villars-sur-Glâne. Il Museo di storia naturale di Friburgo propone attività per conoscere l’ambiente forestale e le specie che lo popolano.",
+      "descriptionByLocale": {
+        "it": "L’incontro ruota attorno a una capanna dedicata ai pipistrelli nel bosco di Moncor, a Villars-sur-Glâne. Il Museo di storia naturale di Friburgo propone attività per conoscere l’ambiente forestale e le specie che lo popolano.",
+        "en": "The gathering centres on a bat-themed cabin in the Moncor woodland near Villars-sur-Glâne. The Natural History Museum Fribourg offers activities about the forest environment and the species that live there.",
+        "de": "Im Mittelpunkt steht eine Fledermaushütte im Waldgebiet von Moncor bei Villars-sur-Glâne. Das Naturhistorische Museum Freiburg bietet dort Aktivitäten zur Waldumgebung und ihren Tierarten an.",
+        "fr": "L’événement prend pour cadre la Chaumière consacrée aux chauves-souris, dans le secteur forestier de Moncor, à Villars-sur-Glâne. Le Musée d’histoire naturelle Fribourg y propose des activités autour de la forêt et des espèces qui y vivent."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:27:25.603Z"
+    },
+    "fr-agenda:la-chaumiere-sanime-11::9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e": {
+      "id": "fr-agenda:la-chaumiere-sanime-11",
+      "sourceDescriptionHash": "9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e",
+      "description": "A Villars-sur-Glâne, la manifestazione ruota attorno al rifugio dei pipistrelli nella foresta di Moncor. Il Museo di storia naturale di Friburgo propone attività dedicate al bosco e agli esseri viventi che lo abitano.",
+      "descriptionByLocale": {
+        "it": "A Villars-sur-Glâne, la manifestazione ruota attorno al rifugio dei pipistrelli nella foresta di Moncor. Il Museo di storia naturale di Friburgo propone attività dedicate al bosco e agli esseri viventi che lo abitano.",
+        "en": "In Villars-sur-Glâne, this event centers on the bat shelter in Moncor forest. The Natural History Museum Fribourg offers activities about the woodland and the range of life found there.",
+        "de": "In Villars-sur-Glâne steht die Fledermaushütte im Wald von Moncor im Mittelpunkt. Das Naturhistorische Museum Freiburg gestaltet Aktivitäten rund um den Wald und seine Bewohner.",
+        "fr": "À Villars-sur-Glâne, cette manifestation met en avant l’abri des chauves-souris situé dans la forêt de Moncor. Le Musée d’histoire naturelle Fribourg y propose des activités consacrées au milieu forestier et à ses espèces."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:31:59.893Z"
+    },
     "fr-agenda:la-chaumiere-sanime-2::9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e": {
       "id": "fr-agenda:la-chaumiere-sanime-2",
       "sourceDescriptionHash": "9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e",
@@ -1349,6 +1377,48 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T08:19:41.432Z"
+    },
+    "fr-agenda:la-chaumiere-sanime-7::9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e": {
+      "id": "fr-agenda:la-chaumiere-sanime-7",
+      "sourceDescriptionHash": "9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e",
+      "description": "L’appuntamento a Villars-sur-Glâne è dedicato a un rifugio per pipistrelli e all’ambiente forestale circostante. Il Musée d'histoire naturelle Fribourg propone attività sulla varietà del bosco e sugli esseri viventi che lo popolano.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento a Villars-sur-Glâne è dedicato a un rifugio per pipistrelli e all’ambiente forestale circostante. Il Musée d'histoire naturelle Fribourg propone attività sulla varietà del bosco e sugli esseri viventi che lo popolano.",
+        "en": "This event in Villars-sur-Glâne focuses on a shelter for bats and the surrounding forest environment. The Musée d'histoire naturelle Fribourg offers activities about forest diversity and the living things found there.",
+        "de": "Die Veranstaltung in Villars-sur-Glâne widmet sich einem Fledermausquartier und dem umliegenden Waldgebiet. Das Musée d'histoire naturelle Fribourg bietet Aktivitäten zur Vielfalt des Waldes und zu seinen Lebewesen an.",
+        "fr": "À Villars-sur-Glâne, cette activité porte sur un abri pour chauves-souris et le milieu forestier alentour. Le Musée d'histoire naturelle Fribourg propose des activités consacrées à la diversité de la forêt et aux espèces qui y vivent."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:29:40.457Z"
+    },
+    "fr-agenda:la-chaumiere-sanime-8::9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e": {
+      "id": "fr-agenda:la-chaumiere-sanime-8",
+      "sourceDescriptionHash": "9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e",
+      "description": "A Villars-sur-Glâne, l’iniziativa riguarda un rifugio dedicato ai pipistrelli nel bosco di Moncor. Il Musée d'histoire naturelle Fribourg organizza attività per esplorare la varietà dell’ambiente forestale e la fauna che lo popola.",
+      "descriptionByLocale": {
+        "it": "A Villars-sur-Glâne, l’iniziativa riguarda un rifugio dedicato ai pipistrelli nel bosco di Moncor. Il Musée d'histoire naturelle Fribourg organizza attività per esplorare la varietà dell’ambiente forestale e la fauna che lo popola.",
+        "en": "In Villars-sur-Glâne, the event centers on a cottage dedicated to bats in the Moncor woods. The Musée d'histoire naturelle Fribourg offers activities about forest diversity and the animals found there.",
+        "de": "In Villars-sur-Glâne steht bei der Veranstaltung ein Fledermaus-Häuschen im Waldgebiet von Moncor im Mittelpunkt. Das Musée d'histoire naturelle Fribourg bietet Aktivitäten zur Vielfalt des Waldes und zu den dort lebenden Tieren an.",
+        "fr": "À Villars-sur-Glâne, la manifestation s’articule autour d’un abri consacré aux chauves-souris, dans le secteur forestier de Moncor. Le Musée d'histoire naturelle Fribourg propose des activités pour explorer la richesse de la forêt et la faune qui y vit."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:32:46.628Z"
+    },
+    "fr-agenda:la-chaumiere-sanime-9::9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e": {
+      "id": "fr-agenda:la-chaumiere-sanime-9",
+      "sourceDescriptionHash": "9b299ff54f21607616222a34a2eec510126c840dd39b4811574d87439e400c6e",
+      "description": "A Villars-sur-Glâne, l’iniziativa riguarda un rifugio dedicato ai pipistrelli nel bosco di Moncor. Il Musée d'histoire naturelle Fribourg organizza attività per esplorare la varietà dell’ambiente forestale e la fauna che lo popola.",
+      "descriptionByLocale": {
+        "it": "A Villars-sur-Glâne, l’iniziativa riguarda un rifugio dedicato ai pipistrelli nel bosco di Moncor. Il Musée d'histoire naturelle Fribourg organizza attività per esplorare la varietà dell’ambiente forestale e la fauna che lo popola.",
+        "en": "In Villars-sur-Glâne, the event centers on a cottage dedicated to bats in the Moncor woods. The Musée d'histoire naturelle Fribourg offers activities about forest diversity and the animals found there.",
+        "de": "In Villars-sur-Glâne steht bei der Veranstaltung ein Fledermaus-Häuschen im Waldgebiet von Moncor im Mittelpunkt. Das Musée d'histoire naturelle Fribourg bietet Aktivitäten zur Vielfalt des Waldes und zu den dort lebenden Tieren an.",
+        "fr": "À Villars-sur-Glâne, la manifestation s’articule autour d’un abri consacré aux chauves-souris, dans le secteur forestier de Moncor. Le Musée d'histoire naturelle Fribourg propose des activités pour explorer la richesse de la forêt et la faune qui y vit."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:32:46.638Z"
     },
     "fr-agenda:la-mauvaise-foi-des-apprehensions-ordinaires-aux-definitions-academiques-conference::87411501d7e33f2c3a44aebde567362c9bc8f64964a38158044c943ee2fd6761": {
       "id": "fr-agenda:la-mauvaise-foi-des-apprehensions-ordinaires-aux-definitions-academiques-conference",
@@ -31226,6 +31296,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-25T23:39:18.872Z"
     },
+    "guidle:A4sCcWk::36b6833f4e15da662db7fc680d9ce34893fdcb5c16aeebf5c072292802174877": {
+      "id": "guidle:A4sCcWk",
+      "sourceDescriptionHash": "36b6833f4e15da662db7fc680d9ce34893fdcb5c16aeebf5c072292802174877",
+      "description": "L’incontro tratta la storia del lago ed è rivolto a persone con disabilità visiva. Fa parte del programma di visite guidate della città di Kreuzlingen e si tiene al Seemuseum.",
+      "descriptionByLocale": {
+        "it": "L’incontro tratta la storia del lago ed è rivolto a persone con disabilità visiva. Fa parte del programma di visite guidate della città di Kreuzlingen e si tiene al Seemuseum.",
+        "en": "The event explores the history of the lake for people with visual impairments. It is part of Kreuzlingen’s city tour program and takes place at the Seemuseum.",
+        "de": "Die Veranstaltung vermittelt Seegeschichte für Menschen mit Sehbehinderung. Sie gehört zum Stadtführungsprogramm von Kreuzlingen und findet im Seemuseum statt.",
+        "fr": "La rencontre aborde l’histoire du lac à destination des personnes en situation de handicap visuel. Elle s’inscrit dans le programme de visites guidées de Kreuzlingen et a lieu au Seemuseum."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:18:38.201Z"
+    },
     "guidle:A4shMrm::4ba759a89a24aa0e03202c9ae2244d8d3bb302ee6c2affa9ff60ac913e255669": {
       "id": "guidle:A4shMrm",
       "sourceDescriptionHash": "4ba759a89a24aa0e03202c9ae2244d8d3bb302ee6c2affa9ff60ac913e255669",
@@ -32009,6 +32093,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-02T06:26:28.190Z"
+    },
+    "guidle:A5mjSj6::5e9790752ca9bd5976614f64556abc98da9e08eba4dea95935b55fa455a8f8a0": {
+      "id": "guidle:A5mjSj6",
+      "sourceDescriptionHash": "5e9790752ca9bd5976614f64556abc98da9e08eba4dea95935b55fa455a8f8a0",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Haus zum Kreuz; comune: Weinfelden; cantone: TG; categoria: Fede evangelica riformata; data: 2027-02-10; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Haus zum Kreuz; comune: Weinfelden; cantone: TG; categoria: Fede evangelica riformata; data: 2027-02-10; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Haus zum Kreuz; municipality: Weinfelden; canton: TG; category: Fede evangelica riformata; date: 2027-02-10; time: 14:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Haus zum Kreuz; gemeinde: Weinfelden; kanton: TG; kategorie: Fede evangelica riformata; datum: 2027-02-10; uhrzeit: 14:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Haus zum Kreuz; commune: Weinfelden; canton: TG; catégorie: Fede evangelica riformata; date: 2027-02-10; heure: 14:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:17:07.642Z"
     },
     "guidle:A5nB826::b89e171eaa2609e5a47796c08ef44ee19c4ac5fe09b18f4deb2cea7ac6b9f99b": {
       "id": "guidle:A5nB826",
@@ -33606,6 +33704,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T07:17:20.627Z"
     },
+    "guidle:A7eMLpF::fcac95b87f57a2d753c2af6d21191d46d9ca43415c8554731536365c57665602": {
+      "id": "guidle:A7eMLpF",
+      "sourceDescriptionHash": "fcac95b87f57a2d753c2af6d21191d46d9ca43415c8554731536365c57665602",
+      "description": "Il percorso ICDL approfondisce l’uso di Windows e delle applicazioni Office, insieme alla gestione di file, posta elettronica, calendario e navigazione Internet. Include elaborazione di testi, calcoli in fogli elettronici e creazione di presentazioni; è richiesta una conoscenza di base del computer.",
+      "descriptionByLocale": {
+        "it": "Il percorso ICDL approfondisce l’uso di Windows e delle applicazioni Office, insieme alla gestione di file, posta elettronica, calendario e navigazione Internet. Include elaborazione di testi, calcoli in fogli elettronici e creazione di presentazioni; è richiesta una conoscenza di base del computer.",
+        "en": "The ICDL course covers Windows and Office applications as well as file organization, email, calendars and internet use. Topics include document formatting, spreadsheet calculations and presentations, and participants are expected to have basic computer experience.",
+        "de": "Der ICDL-Lehrgang behandelt den Umgang mit Windows und Office-Anwendungen sowie Dateiverwaltung, E-Mail, Kalender und Internet. Zum Stoff gehören Textgestaltung, Berechnungen in Tabellen und Präsentationen; vorausgesetzt werden grundlegende Computerkenntnisse.",
+        "fr": "La formation ICDL porte sur Windows et les applications Office, ainsi que sur la gestion des fichiers, des courriels, de l’agenda et de la navigation sur Internet. Elle inclut la mise en forme de documents, les calculs sur tableur et les présentations; des notions de base en informatique sont nécessaires."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:23:24.627Z"
+    },
     "guidle:A7eQXNs::87a846e78106975ffe9fd2e12c6665585d970f4c5cc0c2b3078d2fb85da75eb6": {
       "id": "guidle:A7eQXNs",
       "sourceDescriptionHash": "87a846e78106975ffe9fd2e12c6665585d970f4c5cc0c2b3078d2fb85da75eb6",
@@ -34067,6 +34179,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T08:21:53.336Z"
+    },
+    "guidle:A7vDwuh::91cd0a63557c57d5b6fed5412e09eff58375d6e4abc3dbdead0c17e709b974e8": {
+      "id": "guidle:A7vDwuh",
+      "sourceDescriptionHash": "91cd0a63557c57d5b6fed5412e09eff58375d6e4abc3dbdead0c17e709b974e8",
+      "description": "A Basilea, l’esame di un modulo ICDL Base si svolge su Windows e Office e serve a convalidare le competenze corrispondenti. All’iscrizione occorre precisare il modulo scelto; sono richieste una tessera ICDL, un documento d’identità e la conferma del pagamento.",
+      "descriptionByLocale": {
+        "it": "A Basilea, l’esame di un modulo ICDL Base si svolge su Windows e Office e serve a convalidare le competenze corrispondenti. All’iscrizione occorre precisare il modulo scelto; sono richieste una tessera ICDL, un documento d’identità e la conferma del pagamento.",
+        "en": "The ICDL Base module assessment in Basel is conducted using Windows and Office to verify the relevant skills. Registration must identify the module being taken, and candidates need an ICDL ID Card, proof of identity and proof of payment.",
+        "de": "In Basel wird eine ICDL-Base-Modulprüfung mit Windows und Office durchgeführt, um entsprechende Kenntnisse zu bestätigen. Bei der Anmeldung ist das ausgewählte Modul anzugeben; erforderlich sind eine ICDL-ID-Karte, ein Identitätsnachweis und ein Zahlungsbeleg.",
+        "fr": "À Bâle, l’épreuve d’un module ICDL Base se déroule sur Windows et Office afin de vérifier les connaissances correspondantes. L’inscription doit préciser le module choisi, et il faut disposer d’une carte ICDL, d’une pièce d’identité ainsi que d’une preuve de paiement."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:25:42.105Z"
     },
     "guidle:A7VdZRP::f833162c4be25863ced903da6fd6c0030f293d40d58c0e43e27356186d0195fd": {
       "id": "guidle:A7VdZRP",
@@ -36070,6 +36196,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T12:30:23.243Z"
     },
+    "guidle:A9vt8ip::e24d6c9bbf89d5dcff2176ceccc67886be7cf23c40e945c291e2ae342be80348": {
+      "id": "guidle:A9vt8ip",
+      "sourceDescriptionHash": "e24d6c9bbf89d5dcff2176ceccc67886be7cf23c40e945c291e2ae342be80348",
+      "description": "Il concerto a Bettmeralp propone un programma per chitarra con Britta Schmitt e il Duo Joncol. Il repertorio intreccia riferimenti al flamenco e alla tradizione chitarristica spagnola con brani contemporanei, inclusi lavori originali di Carles Guisado.",
+      "descriptionByLocale": {
+        "it": "Il concerto a Bettmeralp propone un programma per chitarra con Britta Schmitt e il Duo Joncol. Il repertorio intreccia riferimenti al flamenco e alla tradizione chitarristica spagnola con brani contemporanei, inclusi lavori originali di Carles Guisado.",
+        "en": "The Bettmeralp concert features a guitar program with Britta Schmitt and Duo Joncol. Its selections draw on flamenco and Spanish guitar traditions alongside contemporary Spanish works, including original pieces by Carles Guisado.",
+        "de": "Das Konzert in Bettmeralp umfasst ein Gitarrenprogramm mit Britta Schmitt und dem Duo Joncol. Zu den musikalischen Bezügen gehören Flamenco und spanische Gitarrentraditionen ebenso wie zeitgenössische spanische Werke, darunter Originalkompositionen von Carles Guisado.",
+        "fr": "Le concert à Bettmeralp met en avant un programme de guitare avec Britta Schmitt et le Duo Joncol. Il associe des influences du flamenco et du répertoire espagnol pour guitare à des œuvres espagnoles contemporaines, notamment des compositions de Carles Guisado."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:23:24.537Z"
+    },
     "guidle:A9wm765::f59f0864903f70576326aba0a4546b562c4d4e6bfbe6b23c180d52149dbe5774": {
       "id": "guidle:A9wm765",
       "sourceDescriptionHash": "f59f0864903f70576326aba0a4546b562c4d4e6bfbe6b23c180d52149dbe5774",
@@ -37287,6 +37427,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T23:15:18.124Z"
+    },
+    "guidle:AAPq7Nu::ca1402eabf479e096e30ca5ec29ac02e77806578db5ac4427976d9c7bc5834e1": {
+      "id": "guidle:AAPq7Nu",
+      "sourceDescriptionHash": "ca1402eabf479e096e30ca5ec29ac02e77806578db5ac4427976d9c7bc5834e1",
+      "description": "La visita per famiglie affronta le abitudini alimentari nel Medioevo e i banchetti dell’epoca. Include un pranzo al Château de Chillon ed è guidata da una persona in costume.",
+      "descriptionByLocale": {
+        "it": "La visita per famiglie affronta le abitudini alimentari nel Medioevo e i banchetti dell’epoca. Include un pranzo al Château de Chillon ed è guidata da una persona in costume.",
+        "en": "This family-oriented tour examines food and banquet traditions in the Middle Ages. It includes lunch at Château de Chillon and is led by a guide in costume.",
+        "de": "Die Führung für Familien behandelt Essgewohnheiten im Mittelalter und die Bankette jener Zeit. Sie umfasst ein Mittagessen im Château de Chillon und wird von einer Person in Kostüm geleitet.",
+        "fr": "Cette visite destinée aux familles porte sur l’alimentation au Moyen Âge et les banquets de cette période. Elle comprend un repas au Château de Chillon, sous la conduite d’un guide en costume."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:18:38.216Z"
     },
     "guidle:AaPRiG3::f024937956ab78a991af554cf638acdbb1faed6db76f26b1aa34f723e78fca7f": {
       "id": "guidle:AaPRiG3",
@@ -38688,6 +38842,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T16:15:54.001Z"
     },
+    "guidle:ABGjttp::d0e42a25396c5c02f39ee21c9b9fd2d5d5316bc416721db5e164fedc34730645": {
+      "id": "guidle:ABGjttp",
+      "sourceDescriptionHash": "d0e42a25396c5c02f39ee21c9b9fd2d5d5316bc416721db5e164fedc34730645",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Moods im Schiffbau; cantone: ZH; categoria: Altri eventi; data: 2027-02-14; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Moods im Schiffbau; cantone: ZH; categoria: Altri eventi; data: 2027-02-14; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Moods im Schiffbau; canton: ZH; category: Altri eventi; date: 2027-02-14; time: 19:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Moods im Schiffbau; kanton: ZH; kategorie: Altri eventi; datum: 2027-02-14; uhrzeit: 19:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Moods im Schiffbau; canton: ZH; catégorie: Altri eventi; date: 2027-02-14; heure: 19:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:17:41.015Z"
+    },
     "guidle:AbH4f3C::20c58b28859c67881f1a0d9c41a0281ab384a7e9f48517ca1f7cd39ca6d8f75f": {
       "id": "guidle:AbH4f3C",
       "sourceDescriptionHash": "20c58b28859c67881f1a0d9c41a0281ab384a7e9f48517ca1f7cd39ca6d8f75f",
@@ -39681,6 +39849,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T23:14:50.716Z"
+    },
+    "guidle:AbWpuDK::4d1c3a4d67d374ee48bead0e876f7eb7e0e4ecfb37ec10e75eeea7d5f57397b9": {
+      "id": "guidle:AbWpuDK",
+      "sourceDescriptionHash": "4d1c3a4d67d374ee48bead0e876f7eb7e0e4ecfb37ec10e75eeea7d5f57397b9",
+      "description": "L’incontro esamina da una prospettiva socio-etica l’iniziativa sul foie gras e l’estensione dell’obbligatorietà dei salari minimi. KulturLegi è indicata tra i nomi associati all’evento, che si svolge alla Paulus Akademie.",
+      "descriptionByLocale": {
+        "it": "L’incontro esamina da una prospettiva socio-etica l’iniziativa sul foie gras e l’estensione dell’obbligatorietà dei salari minimi. KulturLegi è indicata tra i nomi associati all’evento, che si svolge alla Paulus Akademie.",
+        "en": "The event considers the foie gras initiative and the extension of minimum-wage provisions as generally binding from a social-ethical perspective. KulturLegi is listed as a contributor, and the event is held at the Paulus Akademie.",
+        "de": "Die Veranstaltung betrachtet die Stopfleber-Initiative und die Allgemeinverbindlichkeit von Mindestlöhnen aus sozialethischer Sicht. KulturLegi ist als Mitwirkende aufgeführt; Veranstaltungsort ist die Paulus Akademie.",
+        "fr": "L’événement examine, sous un angle socio-éthique, l’initiative sur le foie gras ainsi que l’extension du caractère obligatoire des salaires minimaux. KulturLegi figure parmi les intervenants indiqués, et la rencontre a lieu à la Paulus Akademie."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:18:38.226Z"
     },
     "guidle:AbWPWsT::4cd42710bd8b55d5bba877e85709c5e11706c028abe4443d2fe10cb0c8f6e5e3": {
       "id": "guidle:AbWPWsT",
@@ -41348,6 +41530,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-21T13:19:28.913Z"
     },
+    "guidle:ACM34aN::3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42": {
+      "id": "guidle:ACM34aN",
+      "sourceDescriptionHash": "3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42",
+      "description": "A Berna, ICDL Base propone un percorso introduttivo sulle competenze digitali applicate alle attività d’ufficio e alla navigazione online. I contenuti includono la gestione di documenti e cartelle, la posta elettronica, il calendario, la formattazione in Word, le formule in Excel e la sicurezza in rete.",
+      "descriptionByLocale": {
+        "it": "A Berna, ICDL Base propone un percorso introduttivo sulle competenze digitali applicate alle attività d’ufficio e alla navigazione online. I contenuti includono la gestione di documenti e cartelle, la posta elettronica, il calendario, la formattazione in Word, le formule in Excel e la sicurezza in rete.",
+        "en": "In Bern, ICDL Basic provides an introduction to digital skills for office tasks and internet use. Topics include organizing documents, handling email and calendar functions, formatting text in Word, working with Excel formulas, and recognizing online risks.",
+        "de": "In Bern vermittelt ICDL Basic grundlegende digitale Fertigkeiten für Büroaufgaben und die Nutzung des Internets. Zum Stoff gehören die Organisation von Dokumenten, E-Mail und Kalender, Textgestaltung mit Word, Formeln in Excel sowie der sichere Umgang mit Online-Risiken.",
+        "fr": "À Berne, PCIE Base présente des compétences numériques de niveau initial pour les tâches de bureau et les usages d’Internet. Le contenu aborde le classement des documents, la messagerie et l’agenda, la mise en forme avec Word, les formules Excel et les risques en ligne."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:30:50.206Z"
+    },
     "guidle:ACM6e5R::b1fbd7a7b60aa838bb6dbe6be4c63c722ee0e783431a2687ea7f51ee430ec88f": {
       "id": "guidle:ACM6e5R",
       "sourceDescriptionHash": "b1fbd7a7b60aa838bb6dbe6be4c63c722ee0e783431a2687ea7f51ee430ec88f",
@@ -42538,6 +42734,20 @@
       "promptVersion": "event-description-rewrite-v1",
       "rewrittenAt": "2026-10-06T11:27:05.479Z"
     },
+    "guidle:AD8v1Ak::a7c760867c76fa1c658e54a9db366b2cbe09d612f12168e17d8ee13a997352d2": {
+      "id": "guidle:AD8v1Ak",
+      "sourceDescriptionHash": "a7c760867c76fa1c658e54a9db366b2cbe09d612f12168e17d8ee13a997352d2",
+      "description": "Il concerto del Trio Vivetta fa parte di una serie presentata a Bettmeralp. Gli appuntamenti si tengono il mercoledì sera durante la stagione invernale.",
+      "descriptionByLocale": {
+        "it": "Il concerto del Trio Vivetta fa parte di una serie presentata a Bettmeralp. Gli appuntamenti si tengono il mercoledì sera durante la stagione invernale.",
+        "en": "The Trio Vivetta concert is part of a series presented in Bettmeralp. Its concerts are held on Wednesday evenings within the winter period.",
+        "de": "Das Konzert mit Trio Vivetta gehört zu einer Reihe in Bettmeralp. Die Aufführungen finden während der Wintersaison jeweils am Mittwochabend statt.",
+        "fr": "Le concert de Trio Vivetta s’inscrit dans une série présentée à Bettmeralp. Les rendez-vous ont lieu le mercredi soir pendant la saison hivernale."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:19:55.535Z"
+    },
     "guidle:Ad9VuBK::00b8af036a214e3c5b218e1a24d8fabaca15d765faf256bb09b201e297fb1f31": {
       "id": "guidle:Ad9VuBK",
       "sourceDescriptionHash": "00b8af036a214e3c5b218e1a24d8fabaca15d765faf256bb09b201e297fb1f31",
@@ -42607,6 +42817,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T16:16:49.951Z"
+    },
+    "guidle:ADAWF4h::57311c0efd79e066fe001d8155cc95412f2e0349be018b3f23487b7d2d626f83": {
+      "id": "guidle:ADAWF4h",
+      "sourceDescriptionHash": "57311c0efd79e066fe001d8155cc95412f2e0349be018b3f23487b7d2d626f83",
+      "description": "L’incontro informativo online presenta un percorso pratico dedicato alle competenze digitali, dai fondamenti tecnici agli strumenti creativi. Illustra i contenuti e la struttura dell’offerta e lascia spazio alle domande individuali.",
+      "descriptionByLocale": {
+        "it": "L’incontro informativo online presenta un percorso pratico dedicato alle competenze digitali, dai fondamenti tecnici agli strumenti creativi. Illustra i contenuti e la struttura dell’offerta e lascia spazio alle domande individuali.",
+        "en": "This online information session presents a practical learning program focused on digital skills, including technical basics and creative tools. It outlines the program’s structure and main topics, with an opportunity for participants to ask questions.",
+        "de": "Die Online-Informationsveranstaltung stellt ein praxisorientiertes Lernangebot zu digitalen Kompetenzen vor, das technische Grundlagen und kreative Werkzeuge umfasst. Sie gibt Einblick in Aufbau und Themen des Angebots und bietet Gelegenheit, persönliche Fragen zu klären.",
+        "fr": "Cette rencontre d’information en ligne présente une formation pratique consacrée aux compétences numériques, des bases techniques aux outils créatifs. Elle expose les principaux contenus et la structure de la formation, et permet aux participant·e·s de poser leurs questions."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:23:55.129Z"
     },
     "guidle:Adb3Bmn::8dff30dd587e4bc437ee7a2de5b23d9975edfaa56ef399b60183129fa6774d5a": {
       "id": "guidle:Adb3Bmn",
@@ -44988,6 +45212,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T13:38:13.401Z"
     },
+    "guidle:AeDDEbm::3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42": {
+      "id": "guidle:AeDDEbm",
+      "sourceDescriptionHash": "3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42",
+      "description": "ICDL Base è un percorso di informatica ad Aarau che affronta le basi del computer e di Internet, oltre all’uso di Word ed Excel. Il programma comprende anche l’organizzazione dei file, la posta elettronica, il calendario e la ricerca sicura di informazioni online. Si rivolge a chi ha già una prima esperienza informatica e desidera usare Windows e le applicazioni Office in modo produttivo.",
+      "descriptionByLocale": {
+        "it": "ICDL Base è un percorso di informatica ad Aarau che affronta le basi del computer e di Internet, oltre all’uso di Word ed Excel. Il programma comprende anche l’organizzazione dei file, la posta elettronica, il calendario e la ricerca sicura di informazioni online. Si rivolge a chi ha già una prima esperienza informatica e desidera usare Windows e le applicazioni Office in modo produttivo.",
+        "en": "ICDL Basic in Aarau covers foundational computer and online skills, along with the use of Word and Excel. The program also addresses file organization, email, calendars, and safe online searches. It is intended for people with some computer experience who want to use Windows and Office applications productively.",
+        "de": "ICDL Basic in Aarau vermittelt Grundlagen für den Umgang mit Computer und Internet sowie Kenntnisse zu Word und Excel. Zum Lernstoff gehören auch Dateiorganisation, E-Mail und Kalender sowie die sichere Suche nach Informationen im Netz. Das Angebot richtet sich an Personen mit ersten Computererfahrungen, die Windows und Office-Anwendungen produktiv nutzen möchten.",
+        "fr": "À Aarau, PCIE Base aborde les notions essentielles de l’informatique et d’Internet, ainsi que l’utilisation de Word et d’Excel. Le programme traite également du classement des fichiers, des courriels, de l’agenda et de la recherche sécurisée d’informations en ligne. Il s’adresse aux personnes ayant déjà une première expérience de l’informatique et souhaitant utiliser Windows et les applications Office de façon productive."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:27:08.784Z"
+    },
     "guidle:AEdGNEQ::7278096d60e6d26a6253f70630b1fc6fe0f4ff2a03cba6d2e7949a012028ce8e": {
       "id": "guidle:AEdGNEQ",
       "sourceDescriptionHash": "7278096d60e6d26a6253f70630b1fc6fe0f4ff2a03cba6d2e7949a012028ce8e",
@@ -46724,6 +46962,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-19T16:18:00.226Z"
     },
+    "guidle:Af6nuxY::e6204efd3d4fb95831e7e739127484261f065588242157a96181a708a5bf8a01": {
+      "id": "guidle:Af6nuxY",
+      "sourceDescriptionHash": "e6204efd3d4fb95831e7e739127484261f065588242157a96181a708a5bf8a01",
+      "description": "La parte musicale dell’incontro è affidata al Trio Decurtins, originario di Naters. L’evento si tiene all’Hotel - Restaurant Bären di Gsteig.",
+      "descriptionByLocale": {
+        "it": "La parte musicale dell’incontro è affidata al Trio Decurtins, originario di Naters. L’evento si tiene all’Hotel - Restaurant Bären di Gsteig.",
+        "en": "Music at this gathering is provided by the Trio Decurtins from Naters. The event takes place at Hotel - Restaurant Bären in Gsteig.",
+        "de": "Das Trio Decurtins aus Naters gestaltet den musikalischen Teil des Anlasses. Die Veranstaltung findet im Hotel - Restaurant Bären in Gsteig statt.",
+        "fr": "Le Trio Decurtins, originaire de Naters, assure la partie musicale de ce rendez-vous. Celui-ci se déroule à l’Hotel - Restaurant Bären, à Gsteig."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:25:39.288Z"
+    },
     "guidle:Af6Z7r9::5c2b15d35d8d0e9cec21f57944e5275b945403e2f5354559dce5bc70e3d3cfbb": {
       "id": "guidle:Af6Z7r9",
       "sourceDescriptionHash": "5c2b15d35d8d0e9cec21f57944e5275b945403e2f5354559dce5bc70e3d3cfbb",
@@ -47591,6 +47843,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T12:15:31.324Z"
+    },
+    "guidle:AFJNLDN::07cd71e93356a8ad79dba64e12a281f66f1fba01b8f9d1a7f2d6f6bc81cd2d36": {
+      "id": "guidle:AFJNLDN",
+      "sourceDescriptionHash": "07cd71e93356a8ad79dba64e12a281f66f1fba01b8f9d1a7f2d6f6bc81cd2d36",
+      "description": "La visita guidata al Landesmuseum Zürich presenta in dettaglio gli spazi e gli oggetti del museo. Il percorso include anche elementi multisensoriali.",
+      "descriptionByLocale": {
+        "it": "La visita guidata al Landesmuseum Zürich presenta in dettaglio gli spazi e gli oggetti del museo. Il percorso include anche elementi multisensoriali.",
+        "en": "The guided tour at the Landesmuseum Zürich draws attention to the museum’s rooms and objects. It also incorporates multisensory elements.",
+        "de": "Bei einer Führung im Landesmuseum Zürich werden Räume und Objekte ausführlich vorgestellt. Ergänzend kommen multisensorische Elemente zum Einsatz.",
+        "fr": "La visite guidée au Landesmuseum Zürich présente les salles et les objets de manière détaillée. Le parcours comprend aussi des éléments multisensoriels."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:19:55.553Z"
     },
     "guidle:AfJq15k::c95e6e5c075f9f482ee426cda7bc5aa0ad744997645381592aa9522dc14c9be0": {
       "id": "guidle:AfJq15k",
@@ -51063,6 +51329,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-28T13:33:18.177Z"
+    },
+    "guidle:AHGKVDP::050f3e13ca6767dd4f406ffd86c5a1cf9e4eda675845bb5c70502f55cd5ff1ab": {
+      "id": "guidle:AHGKVDP",
+      "sourceDescriptionHash": "050f3e13ca6767dd4f406ffd86c5a1cf9e4eda675845bb5c70502f55cd5ff1ab",
+      "description": "Al Golmenegglift, a Riederalp, si disputa una gara notturna con slalom parallelo e turni a eliminazione. Il numero degli iscritti determina le categorie in programma, mentre i risultati vengono comunicati al termine della prova.",
+      "descriptionByLocale": {
+        "it": "Al Golmenegglift, a Riederalp, si disputa una gara notturna con slalom parallelo e turni a eliminazione. Il numero degli iscritti determina le categorie in programma, mentre i risultati vengono comunicati al termine della prova.",
+        "en": "A night race at the Golmenegglift in Riederalp uses parallel slalom runs and a knockout format. The number of registrations determines the categories, and results are announced after the competition.",
+        "de": "Auf der Riederalp findet am Golmenegglift ein Slalomrennen bei Nacht statt, bei dem die Teilnehmenden im Ausscheidungsmodus antreten. Die Zahl der Anmeldungen bestimmt die Rennkategorien, und die Rangverkündigung folgt nach dem Wettkampf.",
+        "fr": "Une épreuve nocturne de slalom parallèle se tient au Golmenegglift, à Riederalp, avec élimination directe. Le nombre de participants inscrits détermine les catégories, et les résultats sont annoncés après la course."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:19:36.302Z"
     },
     "guidle:AhH3MGZ::bc0b119548e130e2db508f7fb5d158f36cb5025dd852552889516b88b28b2b7b": {
       "id": "guidle:AhH3MGZ",
@@ -57364,6 +57644,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-26T05:05:56.318Z"
     },
+    "guidle:AL3A4Ru::6089e5fd2b06bd04488c6fe2df2cbd1b9e4352edc20714e9c184561541f2c27b": {
+      "id": "guidle:AL3A4Ru",
+      "sourceDescriptionHash": "6089e5fd2b06bd04488c6fe2df2cbd1b9e4352edc20714e9c184561541f2c27b",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kurtheater Baden; comune: Baden; cantone: AG; categoria: Altri eventi; partecipante: Instrument; data: 2027-02-12; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kurtheater Baden; comune: Baden; cantone: AG; categoria: Altri eventi; partecipante: Instrument; data: 2027-02-12; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Kurtheater Baden; municipality: Baden; canton: AG; category: Altri eventi; participant: Instrument; date: 2027-02-12; time: 18:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Kurtheater Baden; gemeinde: Baden; kanton: AG; kategorie: Altri eventi; mitwirkender: Instrument; datum: 2027-02-12; uhrzeit: 18:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Kurtheater Baden; commune: Baden; canton: AG; catégorie: Altri eventi; participant: Instrument; date: 2027-02-12; heure: 18:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:17:07.656Z"
+    },
     "guidle:AL5khXm::161bb3a377628ddb47f433d9292582db2b5ee3d32f410bec8a4d226887d27df2": {
       "id": "guidle:AL5khXm",
       "sourceDescriptionHash": "161bb3a377628ddb47f433d9292582db2b5ee3d32f410bec8a4d226887d27df2",
@@ -61326,6 +61620,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T04:58:01.725Z"
     },
+    "guidle:AnmhYAt::69269d7ce7a19c1532b1c69cdb55b9eca6f5422292569776159db65630fced3e": {
+      "id": "guidle:AnmhYAt",
+      "sourceDescriptionHash": "69269d7ce7a19c1532b1c69cdb55b9eca6f5422292569776159db65630fced3e",
+      "description": "Il bar della Jeunesse di Gryon si trova in quota, presso l’arrivo della cabinovia Les Chaux. Sono disponibili bevande e cibo, con musica e uno scivolo d’acqua nell’area.",
+      "descriptionByLocale": {
+        "it": "Il bar della Jeunesse di Gryon si trova in quota, presso l’arrivo della cabinovia Les Chaux. Sono disponibili bevande e cibo, con musica e uno scivolo d’acqua nell’area.",
+        "en": "The Gryon youth bar is located at the top of the slopes, near the arrival point of the Les Chaux gondola. The gathering includes drinks and food, as well as music and a waterslide.",
+        "de": "Die Jugendbar von Gryon befindet sich oben an den Pisten, nahe der Bergstation der Les-Chaux-Gondelbahn. Angeboten werden Getränke und Speisen; außerdem gibt es Musik und eine Wasserrutsche.",
+        "fr": "Le bar de la Jeunesse de Gryon se trouve en haut des pistes, près de l’arrivée de la télécabine des Chaux. On y propose des boissons et de quoi manger, ainsi que de la musique et un toboggan aquatique."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:26:07.300Z"
+    },
     "guidle:ANmig9K::3aafa23110f8202c88f2279617ac3ce8131e0e98debff15c38852445745f58ca": {
       "id": "guidle:ANmig9K",
       "sourceDescriptionHash": "3aafa23110f8202c88f2279617ac3ce8131e0e98debff15c38852445745f58ca",
@@ -62067,6 +62375,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-13T16:28:41.344Z"
+    },
+    "guidle:AP2PUtq::57311c0efd79e066fe001d8155cc95412f2e0349be018b3f23487b7d2d626f83": {
+      "id": "guidle:AP2PUtq",
+      "sourceDescriptionHash": "57311c0efd79e066fe001d8155cc95412f2e0349be018b3f23487b7d2d626f83",
+      "description": "L’incontro online presenta un percorso pratico dedicato allo sviluppo delle competenze digitali, dai fondamenti tecnici agli strumenti creativi. Illustra i contenuti, l’organizzazione e le opzioni per completare il percorso, con la possibilità di porre domande a persone esperte.",
+      "descriptionByLocale": {
+        "it": "L’incontro online presenta un percorso pratico dedicato allo sviluppo delle competenze digitali, dai fondamenti tecnici agli strumenti creativi. Illustra i contenuti, l’organizzazione e le opzioni per completare il percorso, con la possibilità di porre domande a persone esperte.",
+        "en": "This online session introduces a practical course for developing digital skills, covering technical basics as well as creative tools. It outlines the topics, structure and completion options, and gives participants a chance to ask specialists questions.",
+        "de": "Die Online-Veranstaltung stellt einen praxisorientierten Lehrgang zur Erweiterung digitaler Fähigkeiten vor, der technische Grundlagen und kreative Werkzeuge umfasst. Thematisiert werden Inhalte, Aufbau und mögliche Abschlüsse; zudem können Fragen an Fachpersonen gestellt werden.",
+        "fr": "Cette rencontre en ligne présente une formation pratique consacrée aux compétences numériques, des notions techniques élémentaires aux outils créatifs. Elle expose les thèmes abordés, le déroulement du cursus et les possibilités de fin de formation, tout en permettant aux participant·e·s de poser des questions aux spécialistes."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:23:03.033Z"
     },
     "guidle:Ap2SLwD::124aac798bdd56a6ce4a05c8aa00345e8244c0f278f9d5ff837278cfb80fc41b": {
       "id": "guidle:Ap2SLwD",
@@ -64658,6 +64980,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T20:17:39.440Z"
     },
+    "guidle:Aqgpwph::879e104503dd6b261e015256829a6bb859f8059bdc5f78e598a1380772be1629": {
+      "id": "guidle:Aqgpwph",
+      "sourceDescriptionHash": "879e104503dd6b261e015256829a6bb859f8059bdc5f78e598a1380772be1629",
+      "description": "Il laboratorio propone composizioni floreali primaverili realizzate con rami sottili e fiori di stagione. Si esplorano equilibrio, leggerezza e forme naturali con un’impostazione ispirata all’estetica giapponese; il ritrovo è al VitraHaus.",
+      "descriptionByLocale": {
+        "it": "Il laboratorio propone composizioni floreali primaverili realizzate con rami sottili e fiori di stagione. Si esplorano equilibrio, leggerezza e forme naturali con un’impostazione ispirata all’estetica giapponese; il ritrovo è al VitraHaus.",
+        "en": "This workshop explores spring-inspired floral design using delicate branches and seasonal blossoms. Participants create a contemporary arrangement influenced by Japanese aesthetics while considering balance, openness and natural forms; the meeting point is VitraHaus.",
+        "de": "Im Kurs entstehen florale Arbeiten aus feinen Zweigen und saisonalen Blüten, die den Frühling aufgreifen. Im Mittelpunkt stehen eine lockere Wirkung, ausgewogene Strukturen und ein von japanischer Gestaltung beeinflusster Stil; Treffpunkt ist das VitraHaus.",
+        "fr": "L’atelier aborde la création florale printanière à partir de branches fines et de fleurs de saison. Les participant·es réalisent une composition contemporaine inspirée de l’esthétique japonaise et explorent l’équilibre, la légèreté et les formes naturelles ; le rendez-vous est au VitraHaus."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:30:37.340Z"
+    },
     "guidle:AqHBqQq::81f69882837eb4658b72838067d55c7c3b8f4a83c5077572ba4e5b13db7c8da8": {
       "id": "guidle:AqHBqQq",
       "sourceDescriptionHash": "81f69882837eb4658b72838067d55c7c3b8f4a83c5077572ba4e5b13db7c8da8",
@@ -65315,6 +65651,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T10:16:40.375Z"
+    },
+    "guidle:AquTC6b::8be26572be2e046d0365686c7ae2433890f986a197c877d148d3e0523b015ea4": {
+      "id": "guidle:AquTC6b",
+      "sourceDescriptionHash": "8be26572be2e046d0365686c7ae2433890f986a197c877d148d3e0523b015ea4",
+      "description": "Questo seminario a Luzern affronta la pianificazione finanziaria della pensione in modo indipendente. Tra i temi figurano le diverse forme di rendita o prelievo di capitale, le imposte, la previdenza e le questioni successorie.",
+      "descriptionByLocale": {
+        "it": "Questo seminario a Luzern affronta la pianificazione finanziaria della pensione in modo indipendente. Tra i temi figurano le diverse forme di rendita o prelievo di capitale, le imposte, la previdenza e le questioni successorie.",
+        "en": "This seminar in Luzern addresses financial planning for retirement from an independent perspective. Topics include pension or lump-sum options, taxes, financial provision and estate matters.",
+        "de": "Das Seminar in Luzern behandelt die finanzielle Planung des Ruhestands aus unabhängiger Perspektive. Zu den Themen zählen Renten- oder Kapitalbezug, Steuern, Vorsorge und Nachlassfragen.",
+        "fr": "Ce séminaire à Luzern aborde la planification financière de la retraite dans une perspective indépendante. Les thèmes comprennent les options de rente ou de versement en capital, la fiscalité, la prévoyance et les questions successorales."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:30:13.501Z"
     },
     "guidle:AquTMM9::175fd643d4809827f2e9e5b8867175edb829b3f14c2ded776128223eeb9553b3": {
       "id": "guidle:AquTMM9",
@@ -68704,6 +69054,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T18:20:29.614Z"
     },
+    "guidle:AsJ75tB::44a2a063e42a62f6801d6d30e62c3d63ec41849d14e8b5b41ee39d60a461e3c4": {
+      "id": "guidle:AsJ75tB",
+      "sourceDescriptionHash": "44a2a063e42a62f6801d6d30e62c3d63ec41849d14e8b5b41ee39d60a461e3c4",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Turicum Distillery; cantone: ZH; categoria: Visita guidata ulteriore museo; data: 2027-02-13; ora: 13:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Turicum Distillery; cantone: ZH; categoria: Visita guidata ulteriore museo; data: 2027-02-13; ora: 13:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Turicum Distillery; canton: ZH; category: Visita guidata ulteriore museo; date: 2027-02-13; time: 13:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Turicum Distillery; kanton: ZH; kategorie: Visita guidata ulteriore museo; datum: 2027-02-13; uhrzeit: 13:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Turicum Distillery; canton: ZH; catégorie: Visita guidata ulteriore museo; date: 2027-02-13; heure: 13:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:17:07.666Z"
+    },
     "guidle:ASJ9RiG::904f5468b5262f3c00c5c5e9ad5497fc867154f09c119edc5cd2674339595c04": {
       "id": "guidle:ASJ9RiG",
       "sourceDescriptionHash": "904f5468b5262f3c00c5c5e9ad5497fc867154f09c119edc5cd2674339595c04",
@@ -71601,6 +71965,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T07:34:13.696Z"
+    },
+    "guidle:ATY5dsP::e513f27f9be73ed4d89dd0a2de003bc74d99ef89400c55143592d742c45b6183": {
+      "id": "guidle:ATY5dsP",
+      "sourceDescriptionHash": "e513f27f9be73ed4d89dd0a2de003bc74d99ef89400c55143592d742c45b6183",
+      "description": "A Chur, una sessione informativa tratta percorsi di apprendimento sulle applicazioni Office e sulle competenze digitali per il lavoro. Il programma mette a confronto ICDL e ICT Smart User SIZ e descrive le opzioni formative, i requisiti e le possibilità di certificazione.",
+      "descriptionByLocale": {
+        "it": "A Chur, una sessione informativa tratta percorsi di apprendimento sulle applicazioni Office e sulle competenze digitali per il lavoro. Il programma mette a confronto ICDL e ICT Smart User SIZ e descrive le opzioni formative, i requisiti e le possibilità di certificazione.",
+        "en": "The information session in Chur outlines learning options related to Office applications and digital workplace skills. It compares ICDL with ICT Smart User SIZ and covers course formats, prerequisites, and certification routes.",
+        "de": "In Chur informiert die Veranstaltung über Weiterbildung zu Office-Anwendungen und digitalen Kompetenzen im Berufsalltag. Sie stellt ICDL und ICT Smart User SIZ gegenüber und behandelt verschiedene Lernwege, Teilnahmevoraussetzungen sowie Zertifizierungen.",
+        "fr": "À Chur, cette séance présente des formations liées aux applications Office et aux compétences numériques utiles au travail. Elle compare ICDL et ICT Smart User SIZ et aborde les formats d’apprentissage, les conditions requises et les possibilités de certification."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:20:25.850Z"
     },
     "guidle:Aty5XZG::7f686f1719c9857ea907835d27dd812f15d498ca3aa9622129757c01d236ad1c": {
       "id": "guidle:Aty5XZG",
@@ -74500,6 +74878,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T08:31:08.109Z"
     },
+    "guidle:AvHCWS9::3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42": {
+      "id": "guidle:AvHCWS9",
+      "sourceDescriptionHash": "3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42",
+      "description": "ICDL Base è un percorso formativo sulle competenze informatiche essenziali, con contenuti dedicati a Word, Excel, Outlook e Internet. I partecipanti apprendono a organizzare file e documenti, gestire posta elettronica e calendario e svolgere attività con testi e fogli di calcolo, prestando attenzione alla sicurezza online.",
+      "descriptionByLocale": {
+        "it": "ICDL Base è un percorso formativo sulle competenze informatiche essenziali, con contenuti dedicati a Word, Excel, Outlook e Internet. I partecipanti apprendono a organizzare file e documenti, gestire posta elettronica e calendario e svolgere attività con testi e fogli di calcolo, prestando attenzione alla sicurezza online.",
+        "en": "ICDL Basic is a computer-skills course covering core use of Word, Excel, Outlook and online services. Topics include organizing files, working with email and calendars, formatting text, using spreadsheet functions and finding information online safely.",
+        "de": "ICDL Basic vermittelt grundlegende Computerkenntnisse mit Schwerpunkten auf Word, Excel, Outlook und der Internetnutzung. Dazu gehören der Umgang mit Dateien, E-Mail und Kalender, Textgestaltung, Berechnungen in Tabellen sowie ein sicherer Umgang mit Online-Informationen.",
+        "fr": "PCIE Base est une formation consacrée aux compétences informatiques essentielles, notamment l’utilisation de Word, Excel, Outlook et d’Internet. Elle aborde l’organisation des fichiers, les e-mails et l’agenda, la mise en forme de textes, les calculs sur tableur et la recherche d’informations en ligne en toute sécurité."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:27:30.459Z"
+    },
     "guidle:AVHfHd5::5476827761f184d2466a8beef9bce8a0c6922e0e7a56b082c225d1e5078d0997": {
       "id": "guidle:AVHfHd5",
       "sourceDescriptionHash": "5476827761f184d2466a8beef9bce8a0c6922e0e7a56b082c225d1e5078d0997",
@@ -74681,6 +75073,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-16T07:37:45.847Z"
+    },
+    "guidle:AvJuaVQ::9ece5a7297d2fce11a6e4704632b5adebc786da7a0d827b4d0b2355a07296da0": {
+      "id": "guidle:AvJuaVQ",
+      "sourceDescriptionHash": "9ece5a7297d2fce11a6e4704632b5adebc786da7a0d827b4d0b2355a07296da0",
+      "description": "La Mühle Hunziken di Rubigen ospiterà una nuova edizione della competizione. Sarà la settima volta che la sede accoglie l’evento.",
+      "descriptionByLocale": {
+        "it": "La Mühle Hunziken di Rubigen ospiterà una nuova edizione della competizione. Sarà la settima volta che la sede accoglie l’evento.",
+        "en": "Mühle Hunziken in Rubigen is set to host another edition of the contest. It will be the seventh time the event has taken place there.",
+        "de": "In der Mühle Hunziken in Rubigen wird eine weitere Ausgabe des Wettbewerbs ausgetragen. Die Veranstaltung findet dort zum siebten Mal statt.",
+        "fr": "La Mühle Hunziken, à Rubigen, accueillera une nouvelle édition du concours. Il s’agira de la septième fois que le lieu reçoit cette manifestation."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:22:11.324Z"
     },
     "guidle:AVk7yYB::780c899c78be011514fb888d90e1fef98e0d4c6c963a4d200ac2472bd1b8ff0f": {
       "id": "guidle:AVk7yYB",
@@ -78896,6 +79302,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T16:19:48.517Z"
     },
+    "guidle:Axsdp1q::f2d2cb17d1aca57f76360fddc8660f96db94898946e80cb9e201f70245de85f1": {
+      "id": "guidle:Axsdp1q",
+      "sourceDescriptionHash": "f2d2cb17d1aca57f76360fddc8660f96db94898946e80cb9e201f70245de85f1",
+      "description": "L’appuntamento accosta una pratica di yoga a melodie di handpan eseguite dal vivo. La sede è MOVAMIND Studio Valbella.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento accosta una pratica di yoga a melodie di handpan eseguite dal vivo. La sede è MOVAMIND Studio Valbella.",
+        "en": "The event combines a yoga session with live handpan music. It takes place at MOVAMIND Studio Valbella.",
+        "de": "Das Angebot verbindet Yoga mit live gespielten Handpan-Klängen. Veranstaltungsort ist das MOVAMIND Studio Valbella.",
+        "fr": "L’événement associe une séance de yoga à des sonorités de handpan jouées en direct. Il a lieu au MOVAMIND Studio Valbella."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:22:11.291Z"
+    },
     "guidle:AxSQW6Z::5a010163ca4274e145056c1cf6377f4883ea470d2c291ea638a07c973e2eab00": {
       "id": "guidle:AxSQW6Z",
       "sourceDescriptionHash": "5a010163ca4274e145056c1cf6377f4883ea470d2c291ea638a07c973e2eab00",
@@ -79666,6 +80086,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T10:23:03.276Z"
     },
+    "guidle:AY89vyx::c2336ecad9d187e8e5ef261d2ae15891e2169edfb678e9279131a340161efbb6": {
+      "id": "guidle:AY89vyx",
+      "sourceDescriptionHash": "c2336ecad9d187e8e5ef261d2ae15891e2169edfb678e9279131a340161efbb6",
+      "description": "Al Berner Generationenhaus, la visita all’esposizione avviene con illuminazione più tenue, meno rumori e un’affluenza ridotta. Questa modalità è rivolta a chi necessita di un ambiente con pochi stimoli per visitare la mostra con tranquillità.",
+      "descriptionByLocale": {
+        "it": "Al Berner Generationenhaus, la visita all’esposizione avviene con illuminazione più tenue, meno rumori e un’affluenza ridotta. Questa modalità è rivolta a chi necessita di un ambiente con pochi stimoli per visitare la mostra con tranquillità.",
+        "en": "At the Berner Generationenhaus, the exhibition can be visited with dimmer lighting, less sound and fewer people around. This arrangement is for visitors who need a lower-stimulation setting to experience an exhibition at ease.",
+        "de": "Im Berner Generationenhaus ist die Ausstellung bei gedämpfterem Licht, weniger Geräuschen und geringerem Besucheraufkommen zugänglich. Das Angebot richtet sich an Menschen, die für einen Ausstellungsbesuch eine reizarme Umgebung benötigen.",
+        "fr": "Au Berner Generationenhaus, l’exposition est proposée avec un éclairage plus doux, moins de bruit et une fréquentation réduite. Ce dispositif s’adresse aux personnes qui ont besoin d’un cadre peu stimulant pour visiter une exposition sereinement."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:25:42.117Z"
+    },
     "guidle:Ay8fZdS::9c5d7926339281043139a6c0d9f2f8820ef39c1baff96a05d2d8aa88c983ee37": {
       "id": "guidle:Ay8fZdS",
       "sourceDescriptionHash": "9c5d7926339281043139a6c0d9f2f8820ef39c1baff96a05d2d8aa88c983ee37",
@@ -80337,6 +80771,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T18:19:24.407Z"
+    },
+    "guidle:Ayie3Pw::56a7beab3330f96d93de73aed020426f7e5c299052cd20662675b699e3b9aa09": {
+      "id": "guidle:Ayie3Pw",
+      "sourceDescriptionHash": "56a7beab3330f96d93de73aed020426f7e5c299052cd20662675b699e3b9aa09",
+      "description": "Il corso affronta l’uso pratico e sicuro del cellulare, dalla digitazione e dai gesti sullo schermo alla ricerca, installazione e apertura delle app. I partecipanti imparano anche a modificare alcune impostazioni e a comprendere i servizi bancari telefonici; occorre portare il proprio telefono Android o iPhone e avere conoscenze elementari di tedesco.",
+      "descriptionByLocale": {
+        "it": "Il corso affronta l’uso pratico e sicuro del cellulare, dalla digitazione e dai gesti sullo schermo alla ricerca, installazione e apertura delle app. I partecipanti imparano anche a modificare alcune impostazioni e a comprendere i servizi bancari telefonici; occorre portare il proprio telefono Android o iPhone e avere conoscenze elementari di tedesco.",
+        "en": "The course covers practical, safer smartphone use, including screen gestures, finding and installing apps, and changing key settings. Participants also explore mobile banking and protection basics; they should bring their own Android phone or iPhone and have basic German skills.",
+        "de": "Der Kurs behandelt die sichere, selbstständige Handynutzung, darunter Eingaben auf dem Bildschirm sowie das Finden, Installieren und Öffnen von Apps. Auch wichtige Geräteeinstellungen und Telefonbanking werden aufgegriffen; mitzubringen ist das eigene Android-Handy oder iPhone, außerdem sind einfache Deutschkenntnisse erforderlich.",
+        "fr": "Le cours porte sur l’usage pratique et plus sûr du téléphone, notamment les gestes à l’écran, la recherche et l’installation d’applications ainsi que certains réglages. Il aborde aussi les services bancaires par téléphone et les moyens de se protéger; les participants doivent apporter leur appareil Android ou iPhone et disposer de notions élémentaires d’allemand."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:26:29.717Z"
     },
     "guidle:AYj3XNR::f54e03bd423118b45beb3c512969bb55cdf404cb7627f9e84fabc4f63b493e9e": {
       "id": "guidle:AYj3XNR",
@@ -81247,6 +81695,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-27T14:24:13.308Z"
+    },
+    "guidle:AYw76Lb::6b94170df2c28878ea4704167221b239f31df554ca15e25cd3819a68066ad904": {
+      "id": "guidle:AYw76Lb",
+      "sourceDescriptionHash": "6b94170df2c28878ea4704167221b239f31df554ca15e25cd3819a68066ad904",
+      "description": "Il corso ICDL Base sviluppa competenze di base in Word, Excel e Outlook, dalla gestione di file e messaggi alla formattazione dei documenti e ai calcoli. Include anche temi di navigazione sicura e organizzazione del calendario e si tiene a Neuchâtel.",
+      "descriptionByLocale": {
+        "it": "Il corso ICDL Base sviluppa competenze di base in Word, Excel e Outlook, dalla gestione di file e messaggi alla formattazione dei documenti e ai calcoli. Include anche temi di navigazione sicura e organizzazione del calendario e si tiene a Neuchâtel.",
+        "en": "The ICDL Basic course covers foundational use of Word, Excel, and Outlook, including file organization, document formatting, calculations, and email. It also addresses internet safety and calendar management, and takes place in Neuchâtel.",
+        "de": "Der ICDL-Basic-Kurs vermittelt Grundlagen zu Word, Excel und Outlook, etwa zur Ablage von Dateien, Gestaltung von Dokumenten und Durchführung von Berechnungen. Außerdem gehören sicheres Navigieren im Internet und die Kalenderverwaltung zu den Themen; der Kurs findet in Neuchâtel statt.",
+        "fr": "La formation PCIE Base aborde les fonctions élémentaires de Word, Excel et Outlook, notamment le classement des fichiers, la mise en forme des documents, les calculs et la messagerie. Elle traite aussi de l’usage prudent d’Internet et de la gestion d’un agenda, et se déroule à Neuchâtel."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:18:38.256Z"
     },
     "guidle:AYweXyQ::ce388d176924986eb91d6c3b446ede659101db5c11f7cea40f8613fc78b1e65c": {
       "id": "guidle:AYweXyQ",
@@ -82241,6 +82703,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T18:28:55.656Z"
+    },
+    "guidle:AZNVhCB::08afddd9c7080d81b9ab6d843504b321e08124565a2bf78a0f0a76f13b8c12f0": {
+      "id": "guidle:AZNVhCB",
+      "sourceDescriptionHash": "08afddd9c7080d81b9ab6d843504b321e08124565a2bf78a0f0a76f13b8c12f0",
+      "description": "A Davos si svolge una formazione alla guida invernale, con esercizi su superfici ghiacciate. L’attività affronta il controllo del veicolo e la sicurezza in condizioni invernali impegnative.",
+      "descriptionByLocale": {
+        "it": "A Davos si svolge una formazione alla guida invernale, con esercizi su superfici ghiacciate. L’attività affronta il controllo del veicolo e la sicurezza in condizioni invernali impegnative.",
+        "en": "In Davos, the event focuses on winter driving training, including vehicle handling on icy surfaces. It addresses control and safety in demanding winter conditions.",
+        "de": "In Davos steht ein Fahrtraining für winterliche Bedingungen im Mittelpunkt, mit Übungen auf vereisten Strecken. Dabei geht es um Fahrzeugkontrolle und Sicherheit bei anspruchsvollen Verhältnissen.",
+        "fr": "À Davos, l’activité porte sur la conduite hivernale et comprend des exercices sur des parcours glacés. Elle traite de la maîtrise du véhicule et de la sécurité dans des conditions difficiles."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:19:55.546Z"
     },
     "guidle:AZPFxUN::be38e222c54977f168e3401f12f94264ea1484e1a8bc43d96b99d0b09e3a737d": {
       "id": "guidle:AZPFxUN",
@@ -147384,6 +147860,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T00:21:37.697Z"
     },
+    "myswitzerland:8f23e07984f14eb2bb4f55c0533d0d16::a7487c706396fe50f19ccc5aa26e76ce9f7b07b953a6a44d084d7bcc0cf8e1f5": {
+      "id": "myswitzerland:8f23e07984f14eb2bb4f55c0533d0d16",
+      "sourceDescriptionHash": "a7487c706396fe50f19ccc5aa26e76ce9f7b07b953a6a44d084d7bcc0cf8e1f5",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ernen; cantone: VS; categoria: Event; partecipante: Schiff; data: 2027-07-11. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ernen; cantone: VS; categoria: Event; partecipante: Schiff; data: 2027-07-11. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Ernen; canton: VS; category: Event; participant: Schiff; date: 2027-07-11. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Ernen; kanton: VS; kategorie: Event; mitwirkender: Schiff; datum: 2027-07-11. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Ernen; canton: VS; catégorie: Event; participant: Schiff; date: 2027-07-11. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:17:41.027Z"
+    },
     "myswitzerland:8f2f7ef5bc994b1680ace130c0a816e1::4fccc55f17b4fc2f5e35b8a1d04de78793bab29c26dcd63e810bfe8a0d9a9a2e": {
       "id": "myswitzerland:8f2f7ef5bc994b1680ace130c0a816e1",
       "sourceDescriptionHash": "4fccc55f17b4fc2f5e35b8a1d04de78793bab29c26dcd63e810bfe8a0d9a9a2e",
@@ -148280,6 +148770,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T06:14:21.313Z"
     },
+    "myswitzerland:912cad6a3b6740d79be7494f13e434fa::992eed2922b6791b209c9fb9cb21d22221d4cecd5724f1cca84d2b6783c6f5af": {
+      "id": "myswitzerland:912cad6a3b6740d79be7494f13e434fa",
+      "sourceDescriptionHash": "992eed2922b6791b209c9fb9cb21d22221d4cecd5724f1cca84d2b6783c6f5af",
+      "description": "L’escursione si svolge a Elgg e prevede una visita alla WAK. Si concentra sulla creazione di luoghi d’incontro e sulle possibilità di evitare la scomparsa dei piccoli negozi.",
+      "descriptionByLocale": {
+        "it": "L’escursione si svolge a Elgg e prevede una visita alla WAK. Si concentra sulla creazione di luoghi d’incontro e sulle possibilità di evitare la scomparsa dei piccoli negozi.",
+        "en": "The excursion goes to Elgg and includes a visit to WAK. It explores how to create places for people to meet and prevent local shops from disappearing.",
+        "de": "Die Exkursion führt nach Elgg und schliesst einen Besuch bei der WAK ein. Thematisch geht es um Begegnungsorte und darum, wie kleine Läden erhalten werden können.",
+        "fr": "L’excursion passe par Elgg et comprend une visite à la WAK. Elle porte sur la création de lieux de rencontre et sur les moyens d’éviter la disparition des petits commerces."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:31:59.905Z"
+    },
     "myswitzerland:9150807cac66418b954ee92dad984699::75b7dcd6aed80e19d2db7f46b56e515a138fd1ca37136a2cb477646c18edff74": {
       "id": "myswitzerland:9150807cac66418b954ee92dad984699",
       "sourceDescriptionHash": "75b7dcd6aed80e19d2db7f46b56e515a138fd1ca37136a2cb477646c18edff74",
@@ -148378,6 +148882,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-16T10:49:39.081Z"
     },
+    "myswitzerland:9187b09272f54726894d17f3ce075133::63da04833f4891274eecee1f365fc878659b855c3156d24dde19b0067697d814": {
+      "id": "myswitzerland:9187b09272f54726894d17f3ce075133",
+      "sourceDescriptionHash": "63da04833f4891274eecee1f365fc878659b855c3156d24dde19b0067697d814",
+      "description": "Lo spettacolo a Wil osserva la vita con autoironia, attraverso situazioni assurde. Si ride di Chäller e poi si riconoscono aspetti di sé.",
+      "descriptionByLocale": {
+        "it": "Lo spettacolo a Wil osserva la vita con autoironia, attraverso situazioni assurde. Si ride di Chäller e poi si riconoscono aspetti di sé.",
+        "en": "The show in Wil takes a self-ironic look at life through absurd situations. It moves from laughing at Chäller to recognizing aspects of oneself.",
+        "de": "Die Veranstaltung in Wil betrachtet das Leben mit Selbstironie und nutzt dafür absurde Situationen. Zunächst steht das Lachen über Chäller im Vordergrund, bevor man eigene Züge darin erkennt.",
+        "fr": "Le spectacle à Wil aborde la vie avec autodérision à travers des situations absurdes. On rit d’abord de Chäller, puis on reconnaît certains aspects de soi-même."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:31:59.918Z"
+    },
     "myswitzerland:91901f68119d4ed38f02f5a2e95ecd96::19ba9eeeb68cc2732d7eabdf464a8aae0c45f16f7794616161dbcfb50053dab5": {
       "id": "myswitzerland:91901f68119d4ed38f02f5a2e95ecd96",
       "sourceDescriptionHash": "19ba9eeeb68cc2732d7eabdf464a8aae0c45f16f7794616161dbcfb50053dab5",
@@ -148419,6 +148937,48 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T19:18:16.649Z"
+    },
+    "myswitzerland:91be3fff67984d8c9e001abb92c8aac0::8eabcdc4072d93d33d222ac611a232ab5f9e04bdea63d05711d42817da072ab8": {
+      "id": "myswitzerland:91be3fff67984d8c9e001abb92c8aac0",
+      "sourceDescriptionHash": "8eabcdc4072d93d33d222ac611a232ab5f9e04bdea63d05711d42817da072ab8",
+      "description": "A Neuchâtel è previsto un intervento musicale di Calames. Il programma si colloca nell’ambito della musica arabo-persiana.",
+      "descriptionByLocale": {
+        "it": "A Neuchâtel è previsto un intervento musicale di Calames. Il programma si colloca nell’ambito della musica arabo-persiana.",
+        "en": "Calames performs music in Neuchâtel. The genre is Arab-Persian.",
+        "de": "Calames tritt in Neuchâtel auf. Das musikalische Angebot ist dem arabisch-persischen Genre zuzuordnen.",
+        "fr": "Neuchâtel accueille une prestation musicale de Calames. Le programme relève de la musique arabo-persane."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:28:43.401Z"
+    },
+    "myswitzerland:91c0ee1966f84a478e5a4b5ecf8582a5::57a1917e01514332a9cbbcbbded99b2e7e46c0cb099d433945fda806f4b2a8f9": {
+      "id": "myswitzerland:91c0ee1966f84a478e5a4b5ecf8582a5",
+      "sourceDescriptionHash": "57a1917e01514332a9cbbcbbded99b2e7e46c0cb099d433945fda806f4b2a8f9",
+      "description": "Il corso a Dietikon presenta le specie di uccelli locali, le loro caratteristiche, i modi di vivere e gli habitat. Il programma combina sessioni teoriche e uscite sul campo.",
+      "descriptionByLocale": {
+        "it": "Il corso a Dietikon presenta le specie di uccelli locali, le loro caratteristiche, i modi di vivere e gli habitat. Il programma combina sessioni teoriche e uscite sul campo.",
+        "en": "The course in Dietikon explores local bird species, their distinguishing features, ways of life and habitats. Its programme combines theory sessions with field excursions.",
+        "de": "Der Kurs in Dietikon behandelt heimische Vogelarten, ihre Erkennungsmerkmale, Lebensweisen und Lebensräume. Zum Programm gehören Theorieeinheiten und Exkursionen.",
+        "fr": "À Dietikon, le cours porte sur les espèces d’oiseaux locales, leurs caractéristiques, leurs modes de vie et leurs habitats. Il associe des séances théoriques à des excursions."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:22:14.400Z"
+    },
+    "myswitzerland:91cfba98737641c19cb76da542e820a0::fc8d8b94b842ae9366be9583c207a4d632241374b466c375c7e5d28e024a504b": {
+      "id": "myswitzerland:91cfba98737641c19cb76da542e820a0",
+      "sourceDescriptionHash": "fc8d8b94b842ae9366be9583c207a4d632241374b466c375c7e5d28e024a504b",
+      "description": "A Baden, Ak’chamel è presentato come un progetto pensato per la scena. Si è fatto conoscere per una proposta scenica capace di catturare l’attenzione.",
+      "descriptionByLocale": {
+        "it": "A Baden, Ak’chamel è presentato come un progetto pensato per la scena. Si è fatto conoscere per una proposta scenica capace di catturare l’attenzione.",
+        "en": "The event in Baden presents Ak’chamel as a stage project. It has gained recognition for its compelling stage presence.",
+        "de": "In Baden ist Ak’chamel als Bühnenprojekt angekündigt. Das Projekt ist für seine eindringliche Bühnenwirkung bekannt.",
+        "fr": "À Baden, Ak’chamel est présenté comme un projet destiné à la scène. Il s’est fait connaître par une approche scénique qui retient l’attention."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:28:16.966Z"
     },
     "myswitzerland:91d8e92fe40a4a4985e82e4e34d0124e::16979ff6f2fd6f2472817e158e5c60987e72420c7ec6a1898998f89f4f5a6eff": {
       "id": "myswitzerland:91d8e92fe40a4a4985e82e4e34d0124e",
@@ -149078,6 +149638,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T19:15:04.903Z"
     },
+    "myswitzerland:934b63d958714fd882dd9106f2bcaad0::520da24bdca8be6b15a55b609bca5bd23a6694010e61a774de7a0e46534d4b14": {
+      "id": "myswitzerland:934b63d958714fd882dd9106f2bcaad0",
+      "sourceDescriptionHash": "520da24bdca8be6b15a55b609bca5bd23a6694010e61a774de7a0e46534d4b14",
+      "description": "A Stans, i negozi legati all’associazione locale dei commercianti partecipano a un’apertura del sabato che si ripete. L’iniziativa è presentata come un appuntamento tradizionale con orario prolungato.",
+      "descriptionByLocale": {
+        "it": "A Stans, i negozi legati all’associazione locale dei commercianti partecipano a un’apertura del sabato che si ripete. L’iniziativa è presentata come un appuntamento tradizionale con orario prolungato.",
+        "en": "Shops in Stans associated with the local shopkeepers’ association take part in a recurring Saturday opening. The occasion is presented as a traditional event with extended hours.",
+        "de": "In Stans beteiligen sich die Geschäfte des lokalen Ladenbesitzervereins an einer wiederkehrenden Veranstaltung mit verlängerten Öffnungszeiten am Samstag. Der Anlass wird als traditionell beschrieben.",
+        "fr": "À Stans, les magasins liés à l’association locale des détaillants participent à une ouverture du samedi qui revient régulièrement. Cette formule est présentée comme un rendez-vous traditionnel avec des horaires prolongés."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:30:13.509Z"
+    },
     "myswitzerland:934ecbd20f524c82bebe292a59c6ddea::c275057ab47fa550ee4c7c13714f5abba6bf8e76a1eb850c78b030510e117772": {
       "id": "myswitzerland:934ecbd20f524c82bebe292a59c6ddea",
       "sourceDescriptionHash": "c275057ab47fa550ee4c7c13714f5abba6bf8e76a1eb850c78b030510e117772",
@@ -149525,6 +150099,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T02:27:29.192Z"
+    },
+    "myswitzerland:941c3dee6d934032810011575040f6c1::382374d899d096b71159e5fc609250a92c240443c85d395a6ec41adefa3ba1c7": {
+      "id": "myswitzerland:941c3dee6d934032810011575040f6c1",
+      "sourceDescriptionHash": "382374d899d096b71159e5fc609250a92c240443c85d395a6ec41adefa3ba1c7",
+      "description": "A Schüpfheim, l’uscita è dedicata all’osservazione della fauna selvatica nelle prime ore del giorno. Il Tannhorn è una zona federale di protezione della fauna dove gli animali trovano rifugio; le osservazioni si svolgono tra i ghiaioni del Brienzergrat.",
+      "descriptionByLocale": {
+        "it": "A Schüpfheim, l’uscita è dedicata all’osservazione della fauna selvatica nelle prime ore del giorno. Il Tannhorn è una zona federale di protezione della fauna dove gli animali trovano rifugio; le osservazioni si svolgono tra i ghiaioni del Brienzergrat.",
+        "en": "In Schüpfheim, this outing focuses on observing wildlife in the early morning. Tannhorn is a federal protected area that provides animals with shelter, and observations take place among the scree slopes of the Brienzergrat.",
+        "de": "In Schüpfheim steht bei der Exkursion die Beobachtung wild lebender Tiere am frühen Morgen im Mittelpunkt. Das eidgenössische Jagdbanngebiet Tannhorn bietet ihnen Schutz; beobachtet werden sie in den Schutthalden des Brienzergrats.",
+        "fr": "À Schüpfheim, cette sortie est consacrée à l’observation des animaux sauvages au petit matin. Le Tannhorn est une zone fédérale de protection de la faune qui leur sert de refuge, et les observations se font sur les éboulis du Brienzergrat."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T17:33:33.873Z"
     },
     "myswitzerland:942127e678514e3a9cca1304d9d5aadb::55d1591d7da9f5f22d2093e9bc902fa03bf8d8d1031b8b4f734b792f73a39404": {
       "id": "myswitzerland:942127e678514e3a9cca1304d9d5aadb",
@@ -219135,6 +219723,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:A4Vb6f5::3f5ef1caf700de679e69fa33d51307c9e3d59f4f9f4d6076ef2151a4b610ed02": {
+      "id": "guidle:A4Vb6f5",
+      "sourceDescriptionHash": "3f5ef1caf700de679e69fa33d51307c9e3d59f4f9f4d6076ef2151a4b610ed02",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:28:38.044Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:A4YMZCp::296c1d18accc5e5ae6e5c7e0738a536bd710bfeb95b59a73c807782b44c80a67": {
       "id": "guidle:A4YMZCp",
       "sourceDescriptionHash": "296c1d18accc5e5ae6e5c7e0738a536bd710bfeb95b59a73c807782b44c80a67",
@@ -219945,12 +220542,30 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AftEK2g::9f5d284a3ec3539ae2a5a15029f55b7464db71177cb72d6247f7160155235c24": {
+      "id": "guidle:AftEK2g",
+      "sourceDescriptionHash": "9f5d284a3ec3539ae2a5a15029f55b7464db71177cb72d6247f7160155235c24",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:31:37.897Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AfUwp9B::2db862997aca833499b7aa312a1c8475bbcdcb7b0cece15c5dce344f24ffec68": {
       "id": "guidle:AfUwp9B",
       "sourceDescriptionHash": "2db862997aca833499b7aa312a1c8475bbcdcb7b0cece15c5dce344f24ffec68",
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T14:25:25.206Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AfvAWXU::e5e5ddaf2a41bc26a49c6edc7e68500123c1314bdb0b05963a22ff6bb81ed8de": {
+      "id": "guidle:AfvAWXU",
+      "sourceDescriptionHash": "e5e5ddaf2a41bc26a49c6edc7e68500123c1314bdb0b05963a22ff6bb81ed8de",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:24:15.126Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220260,6 +220875,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AjF2TDK::3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42": {
+      "id": "guidle:AjF2TDK",
+      "sourceDescriptionHash": "3f9c497146a5f57bbe796a96c532adf4c51edab3a362b0f85e12cf2c8bd77f42",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:21:55.241Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AjFcWrv::2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869": {
       "id": "guidle:AjFcWrv",
       "sourceDescriptionHash": "2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869",
@@ -220311,6 +220935,15 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-26T09:51:11.569Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AjsbaXk::77a5f53e164960f0153818088c2500b8c8a11628721b14f954d25581be324fe8": {
+      "id": "guidle:AjsbaXk",
+      "sourceDescriptionHash": "77a5f53e164960f0153818088c2500b8c8a11628721b14f954d25581be324fe8",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:22:59.243Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220845,12 +221478,30 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:ANxMB8t::95be0bcbebd00b4cbaaccd7aeb2b66d336fcca7dfdcad3e11a147125a37aab36": {
+      "id": "guidle:ANxMB8t",
+      "sourceDescriptionHash": "95be0bcbebd00b4cbaaccd7aeb2b66d336fcca7dfdcad3e11a147125a37aab36",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:20:34.806Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AnXtsFW::16cd78a2e7dcfd148dc07ad709aa06e65d13346ad356565498b96b408de3c202": {
       "id": "guidle:AnXtsFW",
       "sourceDescriptionHash": "16cd78a2e7dcfd148dc07ad709aa06e65d13346ad356565498b96b408de3c202",
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-09T21:31:12.774Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:ANZbhub::3188a3859a4647b35fac81d3675ac34a76a95afe5b0fe31732b4f7af0d60f56c": {
+      "id": "guidle:ANZbhub",
+      "sourceDescriptionHash": "3188a3859a4647b35fac81d3675ac34a76a95afe5b0fe31732b4f7af0d60f56c",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:30:24.171Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220962,12 +221613,30 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:ApwFtBE::28fbdf84693de3d722b580b9e25f5cd105e6d4520184b4de3b68e34d6fa5879e": {
+      "id": "guidle:ApwFtBE",
+      "sourceDescriptionHash": "28fbdf84693de3d722b580b9e25f5cd105e6d4520184b4de3b68e34d6fa5879e",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:22:40.861Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:ApXgfFj::61da77176a27bd1b3de8ffc30b08ad2c6f61d1551c030d113d4c7adffe253bbc": {
       "id": "guidle:ApXgfFj",
       "sourceDescriptionHash": "61da77176a27bd1b3de8ffc30b08ad2c6f61d1551c030d113d4c7adffe253bbc",
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T14:29:18.717Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AQ6E4fv::e5e5ddaf2a41bc26a49c6edc7e68500123c1314bdb0b05963a22ff6bb81ed8de": {
+      "id": "guidle:AQ6E4fv",
+      "sourceDescriptionHash": "e5e5ddaf2a41bc26a49c6edc7e68500123c1314bdb0b05963a22ff6bb81ed8de",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:24:09.581Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221040,6 +221709,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T13:08:13.155Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AQN3fy2::adffc016ac66eb3dd03e845b485589d2fe0232d29fcb6685b60cc40dc86bacfb": {
+      "id": "guidle:AQN3fy2",
+      "sourceDescriptionHash": "adffc016ac66eb3dd03e845b485589d2fe0232d29fcb6685b60cc40dc86bacfb",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:29:16.509Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221160,6 +221838,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:ARvNviy::06f4c6619ae96aa0be12d56f474606f4754bc084246520fd198b49e6b441b692": {
+      "id": "guidle:ARvNviy",
+      "sourceDescriptionHash": "06f4c6619ae96aa0be12d56f474606f4754bc084246520fd198b49e6b441b692",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:21:26.261Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:ARw1Vb6::c0c96cb456d49744244d1e7d5c3b9679579799f917b5febec9358a34232abc3c": {
       "id": "guidle:ARw1Vb6",
       "sourceDescriptionHash": "c0c96cb456d49744244d1e7d5c3b9679579799f917b5febec9358a34232abc3c",
@@ -221220,6 +221907,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T16:46:14.329Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AsdvarB::086ec28c6c9b08e441148a29072872eba91f24cf528f8c12c31b19fe448bc0e6": {
+      "id": "guidle:AsdvarB",
+      "sourceDescriptionHash": "086ec28c6c9b08e441148a29072872eba91f24cf528f8c12c31b19fe448bc0e6",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:24:45.523Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224487,6 +225183,15 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T04:48:57.601Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "myswitzerland:8f34d01fd7f94f57a07fd18fbaef99cf::1b43b5f91ae6ddcacfd19689e26bbf5f251a26ce8f08e07f1c7006e722ec0e46": {
+      "id": "myswitzerland:8f34d01fd7f94f57a07fd18fbaef99cf",
+      "sourceDescriptionHash": "1b43b5f91ae6ddcacfd19689e26bbf5f251a26ce8f08e07f1c7006e722ec0e46",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-05T17:28:16.668Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
