@@ -1,7 +1,7 @@
 {
   "crawlerKey": "daler-hopital",
-  "assembledAt": "2026-12-04T21:31:57.704Z",
-  "runId": "47426829108",
+  "assembledAt": "2026-12-05T10:02:28.963Z",
+  "runId": "47503307234",
   "jobs": [
     {
       "id": "daler-hopital-f47975cfc241",
@@ -35,7 +35,7 @@
       "url": "https://daler.ch/emplois#offer/4529/apprentissage-cuisinierere-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:31:47.834Z",
+      "crawledAt": "2026-12-05T10:02:22.801Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:31:47.834Z",
+      "validThrough": "2027-01-04T10:02:22.801Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://daler.ch/emplois#offer/4528/apprentissage-gestionnaire-en-hotellerie-intendance-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:31:47.264Z",
+      "crawledAt": "2026-12-05T10:02:22.245Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -162,7 +162,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:31:47.264Z",
+      "validThrough": "2027-01-04T10:02:22.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +196,7 @@
       "url": "https://daler.ch/emplois#offer/4526/apprentissage-agente-dexploitation-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:31:46.710Z",
+      "crawledAt": "2026-12-05T10:02:21.703Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -242,7 +242,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:31:46.710Z",
+      "validThrough": "2027-01-04T10:02:21.703Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -276,7 +276,7 @@
       "url": "https://daler.ch/emplois#offer/4231/gestionnaire-en-intendance",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:31:46.139Z",
+      "crawledAt": "2026-12-05T10:02:21.157Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -328,7 +328,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:31:46.139Z",
+      "validThrough": "2027-01-04T10:02:21.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -363,7 +363,7 @@
       "url": "https://daler.ch/emplois#offer/4990/technicienne-en-salle-doperation-tso",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:31:45.570Z",
+      "crawledAt": "2026-12-05T10:02:20.559Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -413,41 +413,42 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:31:45.570Z",
+      "validThrough": "2027-03-03T10:02:20.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "daler-hopital-3a0f37c8204e",
       "slug": "hospital-logistician-unita-operativa-e-negozio-centrale-hopital-daler-fribourg",
       "slugByLocale": {
-        "fr": "logisticien-d-hopital-bloc-operatoire-et-magasin-central-daler-hopital-fribourg",
         "it": "hospital-logistician-unita-operativa-e-negozio-centrale-hopital-daler-fribourg",
         "en": "hospital-logistician-operational-unit-and-central-store-hopital-daler-fribourg",
-        "de": "krankenhauslogistiker-betriebseinheit-und-zentrallager-hopital-daler-fribourg"
+        "de": "krankenhauslogistiker-betriebseinheit-und-zentrallager-hopital-daler-fribourg",
+        "fr": "logisticien-d-hopital-bloc-operatoire-et-magasin-central-daler-hopital-fribourg"
       },
       "company": "Hôpital Daler",
       "companyKey": "daler-hopital",
       "companyDomain": "daler.ch",
       "title": "Logisticien d'hôpital (bloc opératoire et magasin central)",
       "titleByLocale": {
-        "fr": "Logisticien d'hôpital (bloc opératoire et magasin central)",
         "it": "Hospital Logistician (unità operativa e negozio centrale)",
         "en": "Hospital Logistician (operational unit and central store)",
-        "de": "Krankenhauslogistiker (Betriebseinheit und Zentrallager)"
+        "de": "Krankenhauslogistiker (Betriebseinheit und Zentrallager)",
+        "fr": "Logisticien d'hôpital (bloc opératoire et magasin central)"
       },
       "description": "Pour compléter notre équipe logistique, nous recherchons pour le 1er mars 2027 ou pour une date à convenir un·e\n\nVos tâches principales :\n • ·       Approvisionner et gérer le stock de matériel consommable du bloc opératoire\n • ·       Collaborer activement aux activités du magasin central\n • ·       Participer aux achats de matériel pour les différents services de l’hôpital\n • ·       Réceptionner et contrôler les marchandises livrées\n • ·       Ranger le stock dans le respect des règles d’hygiène (températures, emplacements, étiquetage)\n • ·       Soutenir les activités logistiques de la pharmacie\n • ·       Veiller à une utilisation respectueuse et économique du matériel\n\nVotre profil :\n • ·       Titulaire d’un CFC de logisticien·ne, formation idéalement apprise au sein d’un hôpital.\n • ·       Expérience de quelques années en milieu hospitalier, un réel atout.\n • ·       Maîtrise des outils informatiques, notamment OPALE Stock.\n • ·       Sens du service et facilité de contact avec le corps médical.\n • ·       Capacité d’organisation et goût pour le travail précis et soigné.\n\nNous vous offrons :\n • ·       Un travail varié et motivant au sein d'un hôpital multidisciplinaire.\n • ·       Les avantages liés à un établissement à taille humaine.\n • ·       Un environnement de travail dynamique favorisant la proximité et la collaboration.\n\nMonsieur Gérard Fischer, responsable administratif et du magasin central, est à votre disposition pour de plus amples renseignements au 026 429 92 06.\n\nNous nous réjouissons de recevoir votre dossier de candidature complet via notre plateforme de recrutement.",
       "descriptionByLocale": {
-        "fr": "Pour compléter notre équipe logistique, nous recherchons pour le 1er mars 2027 ou pour une date à convenir un·e\n\nVos tâches principales :\n • ·       Approvisionner et gérer le stock de matériel consommable du bloc opératoire\n • ·       Collaborer activement aux activités du magasin central\n • ·       Participer aux achats de matériel pour les différents services de l’hôpital\n • ·       Réceptionner et contrôler les marchandises livrées\n • ·       Ranger le stock dans le respect des règles d’hygiène (températures, emplacements, étiquetage)\n • ·       Soutenir les activités logistiques de la pharmacie\n • ·       Veiller à une utilisation respectueuse et économique du matériel\n\nVotre profil :\n • ·       Titulaire d’un CFC de logisticien·ne, formation idéalement apprise au sein d’un hôpital.\n • ·       Expérience de quelques années en milieu hospitalier, un réel atout.\n • ·       Maîtrise des outils informatiques, notamment OPALE Stock.\n • ·       Sens du service et facilité de contact avec le corps médical.\n • ·       Capacité d’organisation et goût pour le travail précis et soigné.\n\nNous vous offrons :\n • ·       Un travail varié et motivant au sein d'un hôpital multidisciplinaire.\n • ·       Les avantages liés à un établissement à taille humaine.\n • ·       Un environnement de travail dynamique favorisant la proximité et la collaboration.\n\nMonsieur Gérard Fischer, responsable administratif et du magasin central, est à votre disposition pour de plus amples renseignements au 026 429 92 06.\n\nNous nous réjouissons de recevoir votre dossier de candidature complet via notre plateforme de recrutement.",
-        "it": "Per completare il nostro team logistico, stiamo cercando il 1 marzo 2027 o per una data da concordare\n\nI vostri compiti principali:\n • · Approva e gestisci lo stock di consumo dell'unità operativa\n • · Collaborare attivamente con le attività del negozio centrale\n • · Partecipa all'acquisto di attrezzature per i vari servizi ospedalieri\n • · Ricevimento e controllo merci consegnate\n • · Conservare secondo le norme igieniche (temperature, posizioni, etichettatura)\n • · Supporto farmacia attività logistiche\n • · Assicurarsi che l'attrezzatura sia utilizzata in modo rispettoso ed economico\n\nIl tuo profilo:\n • · Titolare di un CFC Logisticista, idealmente insegnato in un ospedale.\n • · Esperienza di alcuni anni in ospedale, un bene reale.\n • · Mastery di strumenti informatici, tra cui OPALE Stock.\n • · Servizio senso e facilità di contatto con la professione medica.\n • · Capacità di organizzare e degustare per un lavoro preciso e pulito.\n\nVi offriamo:\n • · Un lavoro vario e motivante in un ospedale multidisciplinare.\n • · Vantaggi di una struttura di dimensioni umane.\n • · Un ambiente di lavoro dinamico che favorisce la prossimità e la collaborazione.\n\nGérard Fischer, Head of Administration e Central Store, è a vostra disposizione per ulteriori informazioni a 026 429 92 06.\n\nNon vediamo l'ora di ricevere la tua applicazione completa attraverso la nostra piattaforma di reclutamento.",
-        "en": "To complete our logistics team, we are looking for 1 March 2027 or for a date to be agreed\n\nYour main tasks:\n • · Approve and manage the operating unit's consumable stock\n • · Actively collaborate with central store activities\n • · Participate in the purchase of equipment for the various hospital services\n • · Receive and control goods delivered\n • · Store in accordance with hygiene rules (temperatures, locations, labelling)\n • · Support pharmacy logistics activities\n • · Ensure that equipment is used in a respectful and economical manner\n\nYour profile:\n • · Holder of a Logistician CFC, ideally taught in a hospital.\n • · Experience of a few years in hospital, a real asset.\n • · Mastery of computer tools, including OPALE Stock.\n • · Service sense and ease of contact with the medical profession.\n • · Ability to organize and taste for precise and neat work.\n\nWe offer you:\n • · A varied and motivating work in a multidisciplinary hospital.\n • · Benefits of a human-sized facility.\n • · A dynamic working environment conducive to proximity and collaboration.\n\nGérard Fischer, Head of Administration and Central Store, is at your disposal for further information at 026 429 92 06.\n\nWe look forward to receiving your full application through our recruitment platform.",
-        "de": "Um unser Logistikteam zu vervollständigen, suchen wir den 1. März 2027 oder einen noch zu vereinbarenden Termin\n\nIhre Hauptaufgaben:\n • · Genehmigung und Verwaltung des Verbrauchsmaterials der Betriebseinheit\n • · Aktiv mit Central Store Aktivitäten zusammenarbeiten\n • · Beteiligen Sie sich am Kauf von Ausrüstung für die verschiedenen Krankenhausdienstleistungen\n • · Empfang und Kontrolle der gelieferten Waren\n • · Lagerung in Übereinstimmung mit Hygienevorschriften (Temperaturen, Orte, Kennzeichnung)\n • · Unterstützung der Pharmalogistik\n • · Sicherstellen, dass die Ausrüstung respektvoll und wirtschaftlich verwendet wird\n\nIhr Profil:\n • · Inhaber eines Logistikers CFC, idealerweise in einem Krankenhaus unterrichtet.\n • · Erfahrung von ein paar Jahren im Krankenhaus, ein echtes Kapital.\n • · Beherrschung von Computer-Tools, einschließlich OPALE Stock.\n • · Service Sinn und Leichtigkeit des Kontakts mit der Ärzteschaft.\n • · Fähigkeit zu organisieren und Geschmack für präzise und ordentliche Arbeit.\n\nWir bieten Ihnen:\n • · Eine abwechslungsreiche und motivierende Arbeit in einem multidisziplinären Krankenhaus.\n • · Vorteile einer Einrichtung in menschlicher Größe.\n • · Ein dynamisches Arbeitsumfeld, das Nähe und Zusammenarbeit fördert.\n\nGérard Fischer, Leiter Verwaltung und Zentralgeschäft, steht Ihnen für weitere Informationen unter 026 429 92 06 zur Verfügung.\n\nWir freuen uns auf Ihre vollständige Bewerbung über unsere Rekrutierungsplattform."
+        "it": "Per completare il nostro team logistico, stiamo cercando il 1 marzo 2027 o per una data da concordare\n\nI vostri compiti principali:\n• · Approva e gestisci lo stock di consumo dell'unità operativa\n• · Collaborare attivamente con le attività del negozio centrale\n• · Partecipa all'acquisto di attrezzature per i vari servizi ospedalieri\n• · Ricevimento e controllo merci consegnate\n• · Conservare secondo le norme igieniche (temperature, posizioni, etichettatura)\n• · Supporto farmacia attività logistiche\n• · Assicurarsi che l'attrezzatura sia utilizzata in modo rispettoso ed economico\n\nIl tuo profilo:\n• · Titolare di un CFC Logisticista, idealmente insegnato in un ospedale.\n• · Esperienza di alcuni anni in ospedale, un bene reale.\n• · Mastery di strumenti informatici, tra cui OPALE Stock.\n• · Servizio senso e facilità di contatto con la professione medica.\n• · Capacità di organizzare e degustare per un lavoro preciso e pulito.\n\nVi offriamo:\n• · Un lavoro vario e motivante in un ospedale multidisciplinare.\n• · Vantaggi di una struttura di dimensioni umane.\n• · Un ambiente di lavoro dinamico che favorisce la prossimità e la collaborazione.\n\nGérard Fischer, Head of Administration e Central Store, è a vostra disposizione per ulteriori informazioni a 026 429 92 06.\n\nNon vediamo l'ora di ricevere la tua applicazione completa attraverso la nostra piattaforma di reclutamento.",
+        "en": "To complete our logistics team, we are looking for 1 March 2027 or for a date to be agreed\n\nYour main tasks:\n• · Approve and manage the operating unit's consumable stock\n• · Actively collaborate with central store activities\n• · Participate in the purchase of equipment for the various hospital services\n• · Receive and control goods delivered\n• · Store in accordance with hygiene rules (temperatures, locations, labelling)\n• · Support pharmacy logistics activities\n• · Ensure that equipment is used in a respectful and economical manner\n\nYour profile:\n• · Holder of a Logistician CFC, ideally taught in a hospital.\n• · Experience of a few years in hospital, a real asset.\n• · Mastery of computer tools, including OPALE Stock.\n• · Service sense and ease of contact with the medical profession.\n• · Ability to organize and taste for precise and neat work.\n\nWe offer you:\n• · A varied and motivating work in a multidisciplinary hospital.\n• · Benefits of a human-sized facility.\n• · A dynamic working environment conducive to proximity and collaboration.\n\nGérard Fischer, Head of Administration and Central Store, is at your disposal for further information at 026 429 92 06.\n\nWe look forward to receiving your full application through our recruitment platform.",
+        "de": "Um unser Logistikteam zu vervollständigen, suchen wir den 1. März 2027 oder einen noch zu vereinbarenden Termin\n\nIhre Hauptaufgaben:\n• · Genehmigung und Verwaltung des Verbrauchsmaterials der Betriebseinheit\n• · Aktiv mit Central Store Aktivitäten zusammenarbeiten\n• · Beteiligen Sie sich am Kauf von Ausrüstung für die verschiedenen Krankenhausdienstleistungen\n• · Empfang und Kontrolle der gelieferten Waren\n• · Lagerung in Übereinstimmung mit Hygienevorschriften (Temperaturen, Orte, Kennzeichnung)\n• · Unterstützung der Pharmalogistik\n• · Sicherstellen, dass die Ausrüstung respektvoll und wirtschaftlich verwendet wird\n\nIhr Profil:\n• · Inhaber eines Logistikers CFC, idealerweise in einem Krankenhaus unterrichtet.\n• · Erfahrung von ein paar Jahren im Krankenhaus, ein echtes Kapital.\n• · Beherrschung von Computer-Tools, einschließlich OPALE Stock.\n• · Service Sinn und Leichtigkeit des Kontakts mit der Ärzteschaft.\n• · Fähigkeit zu organisieren und Geschmack für präzise und ordentliche Arbeit.\n\nWir bieten Ihnen:\n• · Eine abwechslungsreiche und motivierende Arbeit in einem multidisziplinären Krankenhaus.\n• · Vorteile einer Einrichtung in menschlicher Größe.\n• · Ein dynamisches Arbeitsumfeld, das Nähe und Zusammenarbeit fördert.\n\nGérard Fischer, Leiter Verwaltung und Zentralgeschäft, steht Ihnen für weitere Informationen unter 026 429 92 06 zur Verfügung.\n\nWir freuen uns auf Ihre vollständige Bewerbung über unsere Rekrutierungsplattform.",
+        "fr": "Pour compléter notre équipe logistique, nous recherchons pour le 1er mars 2027 ou pour une date à convenir un·e\n\nVos tâches principales :\n• · Approvisionner et gérer le stock de matériel consommable du bloc opératoire\n• · Collaborer activement aux activités du magasin central\n• · Participer aux achats de matériel pour les différents services de l’hôpital\n• · Réceptionner et contrôler les marchandises livrées\n• · Ranger le stock dans le respect des règles d’hygiène (températures, emplacements, étiquetage)\n• · Soutenir les activités logistiques de la pharmacie\n• · Veiller à une utilisation respectueuse et économique du matériel\n\nVotre profil :\n• · Titulaire d’un CFC de logisticien·ne, formation idéalement apprise au sein d’un hôpital.\n• · Expérience de quelques années en milieu hospitalier, un réel atout.\n• · Maîtrise des outils informatiques, notamment OPALE Stock.\n• · Sens du service et facilité de contact avec le corps médical.\n• · Capacité d’organisation et goût pour le travail précis et soigné.\n\nNous vous offrons :\n• · Un travail varié et motivant au sein d'un hôpital multidisciplinaire.\n• · Les avantages liés à un établissement à taille humaine.\n• · Un environnement de travail dynamique favorisant la proximité et la collaboration.\n\nMonsieur Gérard Fischer, responsable administratif et du magasin central, est à votre disposition pour de plus amples renseignements au 026 429 92 06.\n\nNous nous réjouissons de recevoir votre dossier de candidature complet via notre plateforme de recrutement."
       },
+      "needsRetranslation": false,
       "location": "Fribourg",
       "canton": "FR",
       "url": "https://daler.ch/emplois#offer/4999/logisticien-dhopital-bloc-operatoire-et-magasin-central",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:31:44.967Z",
+      "crawledAt": "2026-12-05T10:02:19.994Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -465,10 +466,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://daler.ch/emplois#offer/4999/logisticien-dhopital-bloc-operatoire-et-magasin-central",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "externalId": "4999",
+      "previousSlugsByLocale": {
+        "it": [
+          "logisticien-d-hopital-bloc-operatoire-et-magasin-central-daler-hopital-fribourg"
+        ],
+        "en": [
+          "logisticien-d-hopital-bloc-operatoire-et-magasin-central-daler-hopital-fribourg"
+        ],
+        "de": [
+          "logisticien-d-hopital-bloc-operatoire-et-magasin-central-daler-hopital-fribourg"
+        ]
+      },
+      "previousSlugs": [
+        "logisticien-d-hopital-bloc-operatoire-et-magasin-central-daler-hopital-fribourg"
+      ],
+      "firstSeenAt": "2026-12-04T21:31:44.967Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -484,20 +498,8 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:31:44.967Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:31:44.967Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "logisticien-d-hopital-bloc-operatoire-et-magasin-central-daler-hopital-fribourg"
-        ],
-        "en": [
-          "logisticien-d-hopital-bloc-operatoire-et-magasin-central-daler-hopital-fribourg"
-        ],
-        "de": [
-          "logisticien-d-hopital-bloc-operatoire-et-magasin-central-daler-hopital-fribourg"
-        ]
-      }
+      "validThrough": "2027-03-04T10:02:19.994Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

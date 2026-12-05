@@ -1,7 +1,7 @@
 {
   "key": "somedia",
   "label": "Somedia AG",
-  "generatedAt": "2026-12-04T21:29:39.121Z",
+  "generatedAt": "2026-12-05T10:00:44.225Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 9268,
-  "avgDurationMs": 9268,
+  "durationMs": 7448,
+  "avgDurationMs": 7448,
   "durationHistory": [
-    9268
+    7448
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://jobs.somedia.ch/Head-of-Business-IT-80-100-de-j440.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:29:12.472Z",
+      "crawledAt": "2026-12-05T10:00:24.667Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -89,7 +89,7 @@
       "url": "https://jobs.somedia.ch/Projektleiterin-Marketing-Zeitungen-Kundenbindung-50-de-j434.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:29:11.661Z",
+      "crawledAt": "2026-12-05T10:00:23.866Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -139,7 +139,7 @@
       "url": "https://jobs.somedia.ch/Sales-Managerin-Aussendienst-80-100-de-j416.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:29:10.594Z",
+      "crawledAt": "2026-12-05T10:00:22.851Z",
       "addressLocality": "Glarus",
       "addressCountry": "CH",
       "country": "CH",
@@ -189,7 +189,7 @@
       "url": "https://jobs.somedia.ch/Senior-Product-Managerin-Abo-Retention-80100-de-j430.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:29:09.538Z",
+      "crawledAt": "2026-12-05T10:00:21.849Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -229,5 +229,5 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

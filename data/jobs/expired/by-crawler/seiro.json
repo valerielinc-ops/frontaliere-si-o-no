@@ -2995,18 +2995,22 @@
     "expiredAt": "2026-11-07T09:49:33.344Z",
     "previousSlugs": [
       "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch",
-      "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
+      "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
+      "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
     ],
     "previousSlugsByLocale": {
       "it": [
         "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch",
-        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
+        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
+        "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
       ],
       "en": [
-        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
+        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
+        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch"
       ],
       "fr": [
-        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon"
+        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-seiro-gmbh-bubikon",
+        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch"
       ]
     },
     "postalCode": "8608",
@@ -3016,7 +3020,18 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://seiro.ch/jobs/facharztin-facharzt-hausarztmedizin-wolfhausen-zh-4378-b",
-    "firstSeenAt": "2026-10-23T21:27:38.325Z"
+    "firstSeenAt": "2026-10-23T21:27:38.325Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "medico-specialista-medicina-familiare-specialistica-wolfhausen-zh-seiro-seiro-gmbh-bubikon": "ZH"
+      },
+      "en": {
+        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch": "ZH"
+      },
+      "fr": {
+        "facharztin-facharzt-hausarztmedizin-wolfhausen-zh-seiro-bubikon-zurich-seiro-ch": "ZH"
+      }
+    }
   },
   {
     "slug": "specialista-specialista-medicina-della-famiglia-olten-seiro-seiro-gmbh-olten-solothurn",
