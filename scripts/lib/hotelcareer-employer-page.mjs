@@ -1,7 +1,7 @@
 /**
- * Hotelcareer employer page (`https://www.hotelcareer.ch/jobs/<employer>-<id>`):
- * the source-proven zero of the crawlers that read their employer from it
- * (vereinaklosters, blatters-hotel).
+ * Hotelcareer employer page (`/jobs/<employer>-<id>` or its French
+ * `/emploi/<employer>-<id>` equivalent): the source-proven zero of crawlers
+ * that read their employer from it (vereinaklosters, blatters-hotel, Grace).
  *
  * The employer page lists every open vacancy as a link below its own path
  * (`/jobs/<employer>-<id>/<vacancy>-<id>`). When the employer has none,
@@ -11,6 +11,11 @@
  *   <div id="companyProfileJobsSmall" …> … Jobs …
  *     <div class="companyProfileContent">
  *       Dieses Unternehmen sucht aktuell nicht nach Verstärkung. …
+ *
+ * The French profile locale uses an explicit no-open-offer sentence in the
+ * same box. The sentence is only evidence when the requested canonical
+ * employer path matches and the box contains neither a result list nor any
+ * vacancy link below that path.
  *
  * (hotel-vereina-52746, verified live on 2026-10-01; Blatter's page serves a
  * `<ul class="resultlist">` with its one vacancy in the same box.) That page is
@@ -24,22 +29,27 @@
  * vacancy link below the employer path anywhere. A challenge page, another
  * employer, a page with any vacancy link or an unknown wording is NOT a zero.
  */
-import { readAttr, readMetaContent, scanStartTags } from './html-attr.mjs';
+import { readAttr, scanMarkupStartTags, scanMarkupStartTagGroups, scanMarkupTags } from './html-attr.mjs';
 import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
+import { stripScriptsAndStyles } from './strip-scripts-styles.mjs';
 
-/** Empty-state wording of the jobs box, as served on hotelcareer.ch (German). */
+/** Empty-state wording of the jobs box on Hotelcareer's German and French locales. */
 export const HOTELCAREER_NO_VACANCY_SENTENCES = Object.freeze([
   'Dieses Unternehmen sucht aktuell nicht nach Verstärkung',
+  'Nous n\'avons aucune offre d\'emploi qui corresponde à vos critères pour le moment',
 ]);
 
 const JOBS_BOX_ID = 'companyProfileJobsSmall';
-// The box is a heading plus one content div; the window only has to cover it.
-const JOBS_BOX_WINDOW = 2000;
 
 /** @param {string} value */
 function normalizeText(value = '') {
   return String(value || '')
     .replace(/&nbsp;/gi, ' ')
+    .replace(/&apos;|&#0*39;|&#x0*27;/gi, "'")
+    .replace(/&rsquo;|&#0*8217;|&#x0*2019;/gi, "'")
+    .replace(/&agrave;|&#0*224;|&#x0*e0;/gi, 'à')
+    .replace(/&egrave;|&#0*232;|&#x0*e8;/gi, 'è')
+    .replace(/[\u2018\u2019\u02bc]/g, "'")
     .replace(/&auml;/g, 'ä')
     .replace(/&ouml;/g, 'ö')
     .replace(/&uuml;/g, 'ü')
@@ -76,9 +86,25 @@ function hotelcareerUrl(rawUrl = '') {
  * @returns {string}
  */
 function canonicalUrl(html) {
-  const link = scanStartTags(html, 'link')
-    .find(({ raw }) => readAttr(raw, 'rel').toLowerCase().split(/\s+/).includes('canonical'));
-  return (link ? readAttr(link.raw, 'href') : '') || readMetaContent(html, 'og:url');
+  const { link: linkTags, meta: metaTags } = scanMarkupStartTagGroups(html, ['link', 'meta']);
+  const canonicalValues = linkTags
+    .filter(({ raw }) => readAttr(raw, 'rel').toLowerCase().split(/\s+/).includes('canonical'))
+    .map(({ raw }) => readAttr(raw, 'href').trim())
+    .filter(Boolean);
+  const uniqueCanonicalValues = [...new Set(canonicalValues)];
+  if (uniqueCanonicalValues.length > 1) return '';
+  if (uniqueCanonicalValues.length === 1) return uniqueCanonicalValues[0];
+
+  const ogUrlValues = metaTags
+    .filter(({ raw }) => {
+      const property = readAttr(raw, 'property').toLowerCase();
+      const name = readAttr(raw, 'name').toLowerCase();
+      return property === 'og:url' || name === 'og:url';
+    })
+    .map(({ raw }) => readAttr(raw, 'content').trim())
+    .filter(Boolean);
+  const uniqueOgUrlValues = [...new Set(ogUrlValues)];
+  return uniqueOgUrlValues.length === 1 ? uniqueOgUrlValues[0] : '';
 }
 
 /**
@@ -90,7 +116,7 @@ function canonicalUrl(html) {
  * @param {string} baseUrl
  */
 function hasVacancyLink(html, employerPath, baseUrl) {
-  return scanStartTags(html, 'a').some(({ raw }) => {
+  return scanMarkupStartTags(html, 'a').some(({ raw }) => {
     const href = readAttr(raw, 'href');
     if (!href) return false;
     let url;
@@ -116,12 +142,32 @@ export function hotelcareerEmptyEmployerPageEvidence(html = '', employerPath = '
   const canonical = hotelcareerUrl(canonicalUrl(source));
   if (!canonical || normalizePath(canonical.pathname) !== expectedPath) return null;
 
-  const boxStart = source.indexOf(`id="${JOBS_BOX_ID}"`);
-  if (boxStart < 0) return null;
-  const box = source.slice(boxStart, boxStart + JOBS_BOX_WINDOW);
+  const jobsBoxTags = scanMarkupTags(source, 'div');
+  const jobsBoxes = jobsBoxTags
+    .filter(({ raw, closing }) => !closing && readAttr(raw, 'id') === JOBS_BOX_ID);
+  if (jobsBoxes.length !== 1 || jobsBoxes[0].selfClosing) return null;
+  const jobsBoxStart = jobsBoxes[0];
+  let depth = 0;
+  let jobsBoxEnd = -1;
+  for (const tag of jobsBoxTags) {
+    if (tag.index < jobsBoxStart.index) continue;
+    if (tag.closing) {
+      depth -= 1;
+      if (depth < 0) return null;
+      if (depth === 0) {
+        jobsBoxEnd = tag.end;
+        break;
+      }
+    } else if (!tag.selfClosing) {
+      depth += 1;
+    }
+  }
+  if (jobsBoxEnd < 0) return null;
+  const box = source.slice(jobsBoxStart.index, jobsBoxEnd);
   // A result list in the box is a vacancy list, whatever else the box says.
   if (/class\s*=\s*["'][^"']*\bresultlist\b/i.test(box)) return null;
-  const boxText = normalizeText(box.replace(/<[^>]+>/g, ' '));
+  const visibleBox = stripScriptsAndStyles(box.replace(/<!--[\s\S]*?-->/g, ''));
+  const boxText = normalizeText(visibleBox.replace(/<[^>]+>/g, ' '));
   const sentence = HOTELCAREER_NO_VACANCY_SENTENCES
     .find((candidate) => boxText.includes(normalizeText(candidate)));
   if (!sentence) return null;
