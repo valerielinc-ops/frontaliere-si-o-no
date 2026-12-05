@@ -1,7 +1,7 @@
 {
   "key": "bossard",
   "label": "Bossard Group",
-  "generatedAt": "2026-12-05T09:49:27.625Z",
+  "generatedAt": "2026-12-05T22:08:56.060Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0",
   "workdayRateLimit": {
     "tenant": "https://bossard.wd103.myworkdayjobs.com/wday/cxs/bossard/BossardJobs",
     "firstRateLimitedAt": "2026-11-27T19:10:04.084Z",
     "lastRateLimitedAt": "2026-12-05T09:49:27.634Z",
     "consecutiveRuns": 6,
     "nextAttemptAfter": "2026-12-06T09:49:27.634Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }
