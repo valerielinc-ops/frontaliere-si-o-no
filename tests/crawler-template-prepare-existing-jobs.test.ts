@@ -504,3 +504,64 @@ describe('runStandardCrawlerPipeline prepareExistingJobs on a run that parses no
     expect(mocks.writeJobsCrawlerSliceVerified).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('parser-supplied proof for jobs left on a retired source', () => {
+  const stored = (name: string) => ({
+    id: `stored-${name}`,
+    slug: `stored-${name}`,
+    url: `https://retired.example.com/${name}`,
+    companyKey: COMPANY_KEY,
+    sourceLang: 'de',
+    description: SOURCE_BODY,
+    descriptionByLocale: { de: SOURCE_BODY },
+  });
+  const fresh = () => {
+    const jobs = [{
+      id: 'fresh-1',
+      slug: 'fresh-job',
+      url: 'https://example.com/fresh-job',
+      companyKey: COMPANY_KEY,
+      sourceLang: 'de',
+      description: SOURCE_BODY,
+      descriptionByLocale: { de: SOURCE_BODY },
+    }];
+    return jobs;
+  };
+  const withProof = (jobs: object[], proof: object[]) => Object.defineProperty(jobs, 'retiredSourceProof', {
+    value: proof,
+    enumerable: false,
+  });
+  const run = async (proof: object[]) => {
+    mocks.readExistingCrawlerJobs.mockReturnValueOnce([stored('a'), stored('b')]);
+    mocks.mergePreserveLocaleData.mockImplementationOnce((_existing: object[], freshJobs: object[]) => [...freshJobs]);
+    await runPipeline({ fetchJobs: async () => withProof(fresh(), proof) });
+    return mocks.writeJobsCrawlerSliceVerified.mock.calls[0][2];
+  };
+  const entry = (name: string, extra = {}) => ({
+    job: { url: `https://retired.example.com/${name}` },
+    reason: 'official-sitemap-absent',
+    definitive: true,
+    ...extra,
+  });
+
+  it('passes proof that covers every removed job and keeps the strict path', async () => {
+    const options = await run([entry('a'), entry('b')]);
+    expect(options.housekeepingProof).toEqual([
+      expect.objectContaining({ job: expect.objectContaining({ slug: 'stored-a' }), reason: 'official-sitemap-absent', definitive: true }),
+      expect.objectContaining({ job: expect.objectContaining({ slug: 'stored-b' }), reason: 'official-sitemap-absent', definitive: true }),
+    ]);
+    expect(options).not.toHaveProperty('verifyUnprovenHousekeeping');
+  });
+
+  it('keeps probing the removals the proof does not name', async () => {
+    const options = await run([entry('a'), entry('kept-by-merge'), entry('b', { definitive: false })]);
+    expect(options.housekeepingProof).toHaveLength(1);
+    expect(options.housekeepingProof[0].job.slug).toBe('stored-a');
+    expect(options.verifyUnprovenHousekeeping).toBe(true);
+  });
+
+  it('adds nothing when the parser supplies no proof', async () => {
+    const options = await run([]);
+    expect(options).not.toHaveProperty('housekeepingProof');
+  });
+});

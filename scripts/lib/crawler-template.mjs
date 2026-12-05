@@ -176,6 +176,7 @@ import {
 } from './dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { selectRetiredSourceProof } from './retired-source-proof.mjs';
 import {
   buildThinSourceHousekeepingProof,
   buildSourceBodyFailureHousekeepingProof,
@@ -1563,11 +1564,32 @@ export async function runStandardCrawlerPipeline(config) {
     Array.isArray(parsedJobs) ? parsedJobs.filter(hasSourceBodyFailure) : [],
     sourceBodyMatchKey,
   );
+  // Evidence the parser gathered on the surface it now reads, for stored jobs
+  // whose own URLs live on a surface it stopped reading (see
+  // retired-source-proof.mjs). Skipped when another proof already covers every
+  // removal, so a job is never named twice.
+  const retiredSource = selectRetiredSourceProof(
+    removedWithoutDetailProof,
+    fetchMetadata?.retiredSourceProof,
+  );
+  const alreadyProvenUrls = new Set([
+    ...(weisseArenaOmissionProof || []),
+    ...(thinHousekeepingProof || []),
+    ...(sourceFailureHousekeepingProof || []),
+  ].map(({ job }) => job?.url));
+  const retiredSourceProof = retiredSource.proof.filter(({ job }) => !alreadyProvenUrls.has(job.url));
   const housekeepingProof = [
     ...(weisseArenaOmissionProof || []),
     ...(thinHousekeepingProof || []),
     ...(sourceFailureHousekeepingProof || []),
+    ...retiredSourceProof,
   ];
+  if (retiredSourceProof.length > 0) {
+    console.log(
+      `  🧾 ${companyLabel}: the parser proved ${retiredSourceProof.length} stored job(s) `
+      + `gone from the source it reads (${[...new Set(retiredSourceProof.map(({ reason }) => reason))].join(', ')}).`,
+    );
+  }
 
   // Evidence-gated write (#5016/#5017). Identical to writeJobsCrawlerSlice
   // until the anti-shrink guard trips; then every disappearing job needs
@@ -1576,7 +1598,9 @@ export async function runStandardCrawlerPipeline(config) {
     isTargetJob: isCompanyJob,
     preserveExistingSlugs,
     ...(housekeepingProof.length > 0 ? { housekeepingProof } : {}),
-    ...(sourceFailureHousekeepingProof ? { verifyUnprovenHousekeeping: true } : {}),
+    ...(sourceFailureHousekeepingProof || (retiredSourceProof.length > 0 && !retiredSource.coversAll)
+      ? { verifyUnprovenHousekeeping: true }
+      : {}),
     // The source-specific validator has already proven that every attempted
     // detail became one rich, unique published row. If the central guard trips,
     // URL probes remain weaker for WordPress archives that keep retired detail

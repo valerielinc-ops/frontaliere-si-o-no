@@ -3,13 +3,16 @@ import {
   RITUALS_COSMETICS_KEY,
   RITUALS_COSMETICS_COMPANY_NAME,
   RITUALS_COSMETICS_CAREER_URL,
+  buildRitualsRetiredSourceProof,
   fetchAllRitualsCosmeticsJobs,
   isRitualsCosmeticsJob,
   isTrustedDomain,
   parseRitualsDetailPage,
   parseRitualsListingPage,
+  parseRitualsSitemapReqIds,
 } from '../scripts/lib/rituals-cosmetics-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+import { selectRetiredSourceProof } from '../scripts/lib/retired-source-proof.mjs';
 
 const DETAIL_URL = 'https://careers.rituals.com/de-CH/jobs/aushilfe-verkaufsberater-m-w-d/R3605/';
 const LISTING_HTML = `<main>
@@ -293,6 +296,115 @@ describe('Rituals Cosmetics Switzerland crawler parser', () => {
   });
 
   // ── slugify (imported from crawler-template) ──
+  describe('retired Workday rows', () => {
+    const SITEMAP_URL = 'https://careers.rituals.com/api/sitemap/';
+    const LIVE_URL = 'https://careers.rituals.com/de-CH/jobs/verkaufsberater-m-w-d/R3505/';
+    const sitemap = (urls: string[]) => `<urlset>${urls.map((u) => `<url><loc>${u}</loc></url>`).join('')}</urlset>`;
+    const workdayJob = (reqId: string) => ({
+      companyKey: RITUALS_COSMETICS_KEY,
+      jobReqId: reqId,
+      url: `https://rituals.wd3.myworkdayjobs.com/en-US/Rituals/job/Zug/Stockiste--h-f-_${reqId}`,
+    });
+    const listings = [{ jobReqId: 'R3505', url: LIVE_URL }];
+    const httpError = (status: number) => Object.assign(new Error(`HTTP ${status}`), { status });
+    const fetchWith = (gone: string[], extra: Record<string, () => string> = {}) => async (url: string) => {
+      if (extra[url]) return extra[url]();
+      if (url === SITEMAP_URL) return sitemap([LIVE_URL, 'https://careers.rituals.com/de-AT/jobs/x/R1/']);
+      const req = /\/(R\d+)\/$/.exec(url)?.[1] || '';
+      if (req === 'R3505') return '<html>ok</html>';
+      if (gone.includes(req)) throw httpError(404);
+      throw httpError(429);
+    };
+
+    it('reads only Swiss requisitions from the sitemap', () => {
+      expect([...parseRitualsSitemapReqIds(sitemap([LIVE_URL, 'https://careers.rituals.com/de-AT/jobs/x/R1/']))]).toEqual(['R3505']);
+    });
+
+    it('proves every stored req the sitemap lacks gone, once spaced canary probes answer 404', async () => {
+      const reqs = ['R2404', 'R2392', 'R2380', 'R2368', 'R2356'];
+      const requested: string[] = [];
+      const base = fetchWith(reqs);
+      const proof = await buildRitualsRetiredSourceProof({
+        existingJobs: reqs.map(workdayJob),
+        listings,
+        fetchHtmlImpl: async (url: string) => { requested.push(url); return base(url); },
+        pauseMs: 0,
+      });
+      expect(proof.map((entry: any) => entry.job.jobReqId)).toEqual(reqs);
+      expect(proof[0]).toMatchObject({ reason: 'official-sitemap-absent', definitive: true });
+      // sitemap + control + three canaries: never one request per stored job
+      expect(requested).toHaveLength(5);
+    });
+
+    it('withholds all proof when a canary is throttled, live or unreadable', async () => {
+      for (const answer of [429, 403, 503]) {
+        const fetchHtml = fetchWith(['R2404'], {
+          'https://careers.rituals.com/de-CH/jobs/posting/R2404/': () => { throw httpError(answer); },
+        });
+        expect(await buildRitualsRetiredSourceProof({
+          existingJobs: [workdayJob('R2404')], listings, fetchHtmlImpl: fetchHtml, pauseMs: 0,
+        })).toEqual([]);
+      }
+    });
+
+    it('gives no proof when the sitemap cannot be read or omits a listed req', async () => {
+      const base = { existingJobs: [workdayJob('R2404')], listings, pauseMs: 0 };
+      const unreadable = async (url: string) => { if (url === SITEMAP_URL) throw httpError(503); return ''; };
+      expect(await buildRitualsRetiredSourceProof({ ...base, fetchHtmlImpl: unreadable })).toEqual([]);
+      const incomplete = async (url: string) => (url === SITEMAP_URL ? sitemap([]) : '');
+      expect(await buildRitualsRetiredSourceProof({ ...base, fetchHtmlImpl: incomplete })).toEqual([]);
+    });
+
+    it('gives no proof when the control probe on a listed req fails', async () => {
+      const fetchHtml = fetchWith(['R2404'], {
+        'https://careers.rituals.com/de-CH/jobs/posting/R3505/': () => { throw httpError(404); },
+      });
+      expect(await buildRitualsRetiredSourceProof({
+        existingJobs: [workdayJob('R2404')], listings, fetchHtmlImpl: fetchHtml, pauseMs: 0,
+      })).toEqual([]);
+    });
+
+    it('gives no proof for a stored req the sitemap still lists', async () => {
+      const fetchHtml = fetchWith(['R2404'], {
+        'https://careers.rituals.com/api/sitemap/': () => sitemap([LIVE_URL, 'https://careers.rituals.com/de-CH/jobs/x/R2404/']),
+      });
+      expect(await buildRitualsRetiredSourceProof({
+        existingJobs: [workdayJob('R2404')], listings, fetchHtmlImpl: fetchHtml, pauseMs: 0,
+      })).toEqual([]);
+    });
+
+    it('attaches the proof to the fetch result of a complete listing', async () => {
+      const detailHtml = `<main><h1>Verkaufsberater (m/w/d)</h1><div>Zug Metalli</div><p>${SOURCE_BODY}</p></main>`;
+      const listingHtml = `<main><article><h2>Verkaufsberater (m/w/d)</h2>
+        <a href="${LIVE_URL}">Verkaufsberater (m/w/d)</a><span>Shop • Zug Metalli • 16-25 Stunden</span></article></main>`;
+      const fetchHtml = fetchWith(['R2404'], {
+        [RITUALS_COSMETICS_CAREER_URL]: () => listingHtml,
+        [LIVE_URL]: () => detailHtml,
+      });
+      const jobs: any = await fetchAllRitualsCosmeticsJobs({
+        existingJobs: [workdayJob('R2404')], _fetchHtml: fetchHtml, _retiredProofPauseMs: 0,
+      });
+      expect(jobs).toHaveLength(1);
+      expect(jobs.retiredSourceProof).toHaveLength(1);
+      expect(Object.keys(jobs)).toEqual(['0']);
+    });
+
+    it('lets the pipeline admit only proof for jobs it is removing', () => {
+      const removed = [workdayJob('R2404'), workdayJob('R2392')];
+      const entry = (job: any, over = {}) => ({ job, reason: 'official-sitemap-absent', definitive: true, ...over });
+      const partial = selectRetiredSourceProof(removed, [
+        entry(removed[0]),
+        entry({ url: 'https://example.test/kept' }),
+        entry(removed[1], { definitive: false }),
+      ]);
+      expect(partial.proof.map((e: any) => e.job.url)).toEqual([removed[0].url]);
+      expect(partial.coversAll).toBe(false);
+      expect(selectRetiredSourceProof(removed, [entry(removed[0]), entry(removed[1])]).coversAll).toBe(true);
+      expect(selectRetiredSourceProof(removed, [entry(removed[0], { reason: '' })]).proof).toEqual([]);
+      expect(selectRetiredSourceProof([], [entry(removed[0])]).proof).toEqual([]);
+    });
+  });
+
   describe('slugify', () => {
     it('converts title to URL-safe slug', () => {
       const slug = slugify('Software Engineer (m/f/d)');

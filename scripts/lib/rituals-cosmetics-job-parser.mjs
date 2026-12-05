@@ -51,6 +51,13 @@ const RITUALS_CAREER_ENTRY_URLS = [
 const RITUALS_CAREERS_HOST = 'careers.rituals.com';
 const KALIBER_CAREERS_HOST = 'rituals-careers-prd.kaliber.io';
 const LEGACY_WORKDAY_HOST = 'rituals.wd3.myworkdayjobs.com';
+const RITUALS_SITEMAP_URL = 'https://careers.rituals.com/api/sitemap/';
+// The official site rate-limits bursts (429, then connection timeouts from the
+// same IP), so absence is proved by the sitemap and corroborated by a few
+// spaced detail probes, never by one request per stored job.
+const RETIRED_CANARY_COUNT = 3;
+const RETIRED_CANARY_PAUSE_MS = 2000;
+const RETIRED_PROOF_MAX = 1000;
 const LISTING_PAGE_SIZE = 20;
 const MAX_LISTING_PAGES = 100;
 
@@ -158,10 +165,13 @@ function detectEmploymentType(timeType = '', title = '') {
 
 /* ── Official careers-site fetcher ────────────────────────── */
 
-function attachFetchMetadata(jobs, { discoveredCount = 0, fetchOutcome = 'selector_miss' } = {}) {
+function attachFetchMetadata(jobs, { discoveredCount = 0, fetchOutcome = 'selector_miss', retiredSourceProof = [] } = {}) {
   Object.defineProperties(jobs, {
     discoveredCount: { value: discoveredCount, enumerable: false },
     fetchOutcome: { value: fetchOutcome, enumerable: false },
+    ...(retiredSourceProof.length > 0
+      ? { retiredSourceProof: { value: retiredSourceProof, enumerable: false } }
+      : {}),
   });
   return jobs;
 }
@@ -499,6 +509,108 @@ function indexPublishedRitualsJobs(existingJobs = []) {
   return { byReqId, byId };
 }
 
+/** Requisition IDs of the Swiss postings the official sitemap publishes. */
+export function parseRitualsSitemapReqIds(xml = '') {
+  const reqIds = new Set();
+  for (const match of String(xml).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) {
+    const found = /^https:\/\/careers\.rituals\.com\/[a-z]{2}-CH\/jobs\/[^/]+\/(R\d+)\/?$/i.exec(match[1]);
+    if (found) reqIds.add(normalizeReqId(found[1]));
+  }
+  return reqIds;
+}
+
+function storedReqId(job) {
+  const own = normalizeReqId(job?.jobReqId);
+  if (own) return own;
+  const fromUrl = /_(R\d+)(?:[-/?#]|$)/i.exec(String(job?.url || ''))
+    || /\/(R\d+)\/?$/i.exec(String(job?.url || ''));
+  return fromUrl ? normalizeReqId(fromUrl[1]) : '';
+}
+
+function canonicalDetailUrl(reqId) {
+  return `https://${RITUALS_CAREERS_HOST}/de-CH/jobs/posting/${reqId}/`;
+}
+
+/**
+ * Evidence that stored jobs left the official careers site for good.
+ *
+ * The former Workday-sourced rows carry URLs on a host this crawler no longer
+ * reads and that answers datacenter egress with 429, so the central guard can
+ * never obtain a definitive verdict from them. The official site is the
+ * surface this parser reads, so absence is proved there, and only when the run
+ * is internally consistent:
+ *   1. the listing was read completely (the caller passes only a complete
+ *      listing) and the official sitemap, which publishes every job page of
+ *      the site, lists every req the listing shows;
+ *   2. the canonical detail route is slug-agnostic: a control probe on a
+ *      listed req answers 200;
+ *   3. a few stored reqs spread over the candidates, absent from the sitemap,
+ *      answer a definitive 404/410 on their canonical detail. The site
+ *      throttles bursts, so one request per stored job is not an option; any
+ *      other answer (200, 403, 429, 5xx, timeout) withholds all proof.
+ * Every stored req absent from the sitemap is then proved gone. Any failed
+ * precondition returns no proof and the guard falls back to its ordinary
+ * source probe.
+ */
+export async function buildRitualsRetiredSourceProof({
+  existingJobs = [],
+  listings = [],
+  fetchHtmlImpl = fetchHtml,
+  pauseMs = RETIRED_CANARY_PAUSE_MS,
+} = {}) {
+  const liveReqIds = new Set(listings.map((listing) => normalizeReqId(listing.jobReqId)).filter(Boolean));
+  const liveUrls = new Set(listings.map((listing) => listing.url));
+  if (liveReqIds.size === 0 || liveReqIds.size !== listings.length) return [];
+
+  const candidates = [];
+  for (const job of Array.isArray(existingJobs) ? existingJobs : []) {
+    if (!job || typeof job !== 'object' || !isRitualsCosmeticsJob(job)) continue;
+    if (typeof job.url !== 'string' || !job.url || liveUrls.has(job.url)) continue;
+    const reqId = storedReqId(job);
+    if (!reqId || liveReqIds.has(reqId)) continue;
+    candidates.push({ job, reqId });
+  }
+  if (candidates.length === 0 || candidates.length > RETIRED_PROOF_MAX) return [];
+
+  const read = (url) => fetchHtmlImpl(url, {
+    headers: { Accept: 'text/html,application/xhtml+xml,application/xml' },
+    validateRedirectUrl: isTrustedDomain,
+  });
+  const pause = () => (pauseMs > 0 ? new Promise((resolve) => setTimeout(resolve, pauseMs)) : null);
+
+  let sitemapReqIds;
+  try {
+    sitemapReqIds = parseRitualsSitemapReqIds(await read(RITUALS_SITEMAP_URL));
+  } catch {
+    return [];
+  }
+  for (const reqId of liveReqIds) if (!sitemapReqIds.has(reqId)) return [];
+  const absent = candidates.filter(({ reqId }) => !sitemapReqIds.has(reqId));
+  if (absent.length === 0) return [];
+
+  try {
+    await pause();
+    await read(canonicalDetailUrl([...liveReqIds][0]));
+  } catch {
+    return [];
+  }
+
+  const canaries = new Set();
+  for (let i = 0; i < Math.min(RETIRED_CANARY_COUNT, absent.length); i += 1) {
+    canaries.add(absent[Math.floor((i * (absent.length - 1)) / Math.max(1, RETIRED_CANARY_COUNT - 1))]);
+  }
+  for (const { reqId } of canaries) {
+    await pause();
+    try {
+      await read(canonicalDetailUrl(reqId));
+      return [];
+    } catch (error) {
+      if (error?.status !== 404 && error?.status !== 410) return [];
+    }
+  }
+  return absent.map(({ job }) => ({ job, reason: 'official-sitemap-absent', definitive: true }));
+}
+
 /**
  * @param {{ existingJobs?: object[] }} [options] `existingJobs` is the
  *   published slice: a req already in it keeps the route it is indexed under
@@ -506,7 +618,11 @@ function indexPublishedRitualsJobs(existingJobs = []) {
  *   a new `slugDisambiguator`, because a new suffix on a published job is an
  *   explicit route migration for the slug pipeline.
  */
-export async function fetchAllRitualsCosmeticsJobs({ existingJobs = [], _fetchHtml = fetchHtml } = {}) {
+export async function fetchAllRitualsCosmeticsJobs({
+  existingJobs = [],
+  _fetchHtml = fetchHtml,
+  _retiredProofPauseMs = RETIRED_CANARY_PAUSE_MS,
+} = {}) {
   const published = indexPublishedRitualsJobs(existingJobs);
   console.log(`🏭 Fetching ${RITUALS_COSMETICS_COMPANY_NAME} jobs`);
   console.log(`   Source: ${RITUALS_COSMETICS_CAREER_URL}\n`);
@@ -646,5 +762,18 @@ export async function fetchAllRitualsCosmeticsJobs({ existingJobs = [], _fetchHt
     console.log(`  ⏭️  ${withoutBody} req(s) without vacancy text in the Rituals detail — not published.`);
   }
   console.log(`\n📋 Total ${RITUALS_COSMETICS_COMPANY_NAME} jobs discovered: ${jobs.length}`);
-  return attachFetchMetadata(jobs, { discoveredCount, fetchOutcome });
+  // Stored rows from the retired Workday surface can only leave the slice
+  // with proof from the surface read here (see buildRitualsRetiredSourceProof).
+  const retiredSourceProof = fetchOutcome === 'ok'
+    ? await buildRitualsRetiredSourceProof({
+      existingJobs,
+      listings,
+      fetchHtmlImpl: _fetchHtml,
+      pauseMs: _retiredProofPauseMs,
+    })
+    : [];
+  if (retiredSourceProof.length > 0) {
+    console.log(`  🧾 ${retiredSourceProof.length} stored req(s) are absent from the official sitemap, corroborated by 404 on the official site.`);
+  }
+  return attachFetchMetadata(jobs, { discoveredCount, fetchOutcome, retiredSourceProof });
 }
