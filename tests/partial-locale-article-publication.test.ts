@@ -129,8 +129,8 @@ function walk(dir: string): string[] {
 }
 
 const read = (distDir: string, relative: string) => fs.readFileSync(path.join(distDir, relative), 'utf8');
-const hreflangs = (html: string) => Array.from(
-  new JSDOM(html).window.document.querySelectorAll('link[rel="alternate"][hreflang]'),
+const hreflangs = (html: string): Array<string | null> => (
+  Array.from(new JSDOM(html).window.document.querySelectorAll('link[rel="alternate"][hreflang]')) as Element[]
 ).map((el) => el.getAttribute('hreflang'));
 
 describe('partial publication · article pages (renderArticlePages)', () => {
@@ -267,9 +267,10 @@ describe('partial publication · hubs, archive, feeds, cards, ticker', () => {
     fs.writeFileSync(path.join(rootDir, 'seo', section.seoFiles[0]), rewritten);
     const { feeds } = buildSectionFeeds({
       fs, path, rootDir, section, repairSerpSnippet,
+      indexExclusions: new Set<string>(),
       layout: { seoDir: 'seo', localesDir: 'services/locales' },
     });
-    const byFile = new Map(feeds);
+    const byFile = new Map<string, string>(feeds as Array<[string, string]>);
     const items = (locale: Locale) => (byFile.get(section.feedFile(locale)) ?? '').match(/<item>/g)?.length ?? 0;
     expect(items('it')).toBe(2);
     expect(items('en')).toBe(2);

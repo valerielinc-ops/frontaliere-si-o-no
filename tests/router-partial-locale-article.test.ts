@@ -30,7 +30,7 @@ import {
   type AppRoute,
 } from '@/services/router';
 
-const article = (id: string): AppRoute => ({ activeTab: 'blog', blogArticle: id } as AppRoute);
+const article = (id: string): AppRoute => ({ activeTab: 'blog', blogArticle: id } as unknown as AppRoute);
 
 describe('router with an article that has no German translation', () => {
   it('accepts the module (a partial row used to make it be rejected as malformed)', async () => {
@@ -80,7 +80,7 @@ describe('router with an article that has no German translation', () => {
   it('treats every non-article route, and an unknown article, as available in every language', async () => {
     await preloadBlogData();
     for (const locale of ['it', 'en', 'de', 'fr'] as const) {
-      expect(isArticleRouteAvailableInLocale({ activeTab: 'dashboard' } as AppRoute, locale)).toBe(true);
+      expect(isArticleRouteAvailableInLocale({ activeTab: 'dashboard' } as unknown as AppRoute, locale)).toBe(true);
       expect(isArticleRouteAvailableInLocale(article('not-in-the-registry'), locale)).toBe(true);
     }
   });
