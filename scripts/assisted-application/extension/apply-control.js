@@ -80,7 +80,7 @@ function individualApplicationOriginQuestion(value) {
     // «Country/Region of Residence» (SuccessFactors, Damiani 2026-11-10) as «Land/Region des Wohnorts».
     const country = /^(?:country(?:\s*(?:\/|or)\s*region)?(?: of (?:residence|domicile))?|residence country|(?:paese|nazione)(?:\s*\/\s*regione)?(?: di (?:residenza|domicilio))?|stato di residenza|pays(?:\s*\/\s*region)?(?: de (?:residence|domicile))?|land(?:\s*\/\s*region)?(?: des wohnorts| des wohnsitzes)?|wohnland|wohnsitzland)$/;
     const postalCode = /^(?:zip(?: code)?|postal code|postalcode|post code|postcode|zip\s*(?:\/|or)\s*postal code|postal\s*\/\s*zip code|cap|codice (?:di avviamento )?postale|plz|postleitzahl|nap|npa|code postal)$/;
-    const streetNumber = /^(?:(?:street|address|via|indirizzo|rue|strasse|straße)\s+(?:and|e|et|und|&)\s+(?:(?:the|il|le|die)\s+)?(?:house number|number|numero(?: civico)?|hausnummer))$/;
+    const streetNumber = /^(?:(?:street|address|via|indirizzo|rue|strasse|straße)\s*(?:\/|\s+(?:and|e|et|und|&)\s+)\s*(?:(?:the|il|la|le|die)\s+)?(?:house number|street number|number|nr\.?|no\.?|n[°ºo]?|numero(?: civico)?|hausnummer|nummer))$/;
     const street = /^(?:street(?: address| name)?|road name|address(?: line 1)?|residential address|residence address|(?:via(?:\s*\/\s*(?:piazza|viale))?|indirizzo)(?: di residenza| stradale| completo)?|nome (?:della )?via|strasse|straße|strassenname|adresse|wohnadresse|rue|nom de (?:la )?rue|adresse (?:personnelle|de residence))$/;
     const number = /^(?:house number|street number|numero civico|civico|hausnummer|numero (?:civique|de la rue))$/;
     if (city.test(caption)) return 'city';

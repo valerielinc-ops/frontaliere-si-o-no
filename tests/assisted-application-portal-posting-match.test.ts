@@ -586,4 +586,86 @@ describe('PinpointHQ New Application title and route binding', () => {
       pageUrl: 'https://delapaix.ch/it/lavora-con-noi/',
     })).toBe('mismatch');
   });
+
+  it('allows German "Über <Employer>" navigation headings while still rejecting "Uber" without umlaut', () => {
+    const job = {
+      company: 'Examplebau GmbH',
+      title: 'Kranführer/in mit Chance auf Festanstellung',
+    };
+    expect(namesAnotherEmployer('Über Examplebau.ch\nKranführer/in mit Chance auf Festanstellung', job)).toBe(false);
+    expect(namesAnotherEmployer('Uber Examplebau.ch\nKranführer/in mit Chance auf Festanstellung', job)).toBe(true);
+    expect(formPostingMatch(
+      'Kranführer/in mit Chance auf Festanstellung - Examplebau\nStellenangebote\nÜber Examplebau\nKranführer/in mit Chance auf Festanstellung',
+      job,
+      {
+        postingMatched: true,
+        pageUrl: 'https://jobs.example.test/stellen/kranfuehrer-123/',
+        postingUrl: 'https://jobs.example.test/stellen/kranfuehrer-123/',
+        pageHeading: 'Kranführer/in mit Chance auf Festanstellung',
+        pageHeadings: ['Kranführer/in mit Chance auf Festanstellung'],
+      },
+    )).toBe('match');
+  });
+
+  it('ignores all-caps navigation chrome, dotted own domains, German compound topics, and parent-host group branding', () => {
+    const staffingUrl = 'https://www.agency-example.test/de-ch/jobsuche/operateur/123';
+    expect(formPostingMatch(
+      [
+        'Operateur de production',
+        'FÜR KANDIDAT:INNEN',
+        'AGENCY TRAINING ACADEMY',
+        'Operateur de production',
+        'Bei Agency AG',
+        staffingUrl,
+      ].join('\n'),
+      { company: 'Agency', title: 'Operateur de production' },
+      { postingMatched: true, postingEntry: true, pageUrl: staffingUrl, postingUrl: staffingUrl },
+    )).toBe('match');
+
+    const exampleUrl = 'https://www.examplebau.ch/stellen/kranfuehrer-123/';
+    expect(formPostingMatch(
+      [
+        'Kranführer/in - examplebau.ch',
+        'Über examplebau.ch',
+        'examplebau.ch Qualitätsstandards',
+        'Besuchen Sie examplebau.ch für weitere Stellen.',
+        'Kranführer/in',
+        exampleUrl,
+      ].join('\n'),
+      { company: 'examplebau.ch GmbH', title: 'Kranführer/in' },
+      { pageUrl: exampleUrl, postingUrl: exampleUrl, pageHeading: 'Kranführer/in', pageHeadings: ['Kranführer/in'] },
+    )).toBe('match');
+
+    const subsidiaryUrl = 'https://careers.parentcorp.test/job/Mendrisio-Marketing-Specialist/105306-en_US/';
+    const paidParentUrl = 'https://careers.parentcorp.test/job/Mendrisio-Marketing-Specialist/1454662233/?feedId=null';
+    expect(formPostingMatch(
+      [
+        'Marketing Specialist Job Details | Parentcorp',
+        'Job Description',
+        'Marketing Specialist',
+        'Parentcorp Subsidia, parte del gruppo internazionale Parentcorp, ricerca un profilo Marketing.',
+        subsidiaryUrl,
+      ].join('\n'),
+      { company: 'Subsidia Group', title: 'Marketing Specialist', url: paidParentUrl },
+      { pageUrl: subsidiaryUrl, postingUrl: paidParentUrl, paidPostingUrl: paidParentUrl },
+    )).toBe('match');
+
+    // Genuine third-party conflict behind a Job Details title still rejects.
+    expect(formPostingMatch(
+      [
+        'Marketing Specialist Job Details | Siemens AG',
+        'Job Description',
+        'Marketing Specialist',
+        'https://jobs.example.test/job/1',
+      ].join('\n'),
+      { company: 'Subsidia Group', title: 'Marketing Specialist' },
+      { pageUrl: 'https://jobs.example.test/job/1', postingUrl: 'https://jobs.example.test/job/1' },
+    )).toBe('mismatch');
+
+    // All-caps name beside a matched employer-kind word remains a conflict,
+    // while accented all-caps German navigation copy around the company does not.
+    expect(namesAnotherEmployer('MUSTER BANK CLER', { company: 'Bank Cler AG' })).toBe(true);
+    expect(namesAnotherEmployer('Welcome\nMUSTER BANK CLER', { company: 'Bank Cler AG' })).toBe(true);
+    expect(namesAnotherEmployer('Welcome\nÜBER EXAMPLEBAU', { company: 'Examplebau GmbH', title: 'Kranführer' })).toBe(false);
+  });
 });

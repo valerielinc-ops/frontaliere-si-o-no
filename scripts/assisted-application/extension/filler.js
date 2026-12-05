@@ -1214,7 +1214,10 @@
       ? [...nativeAddressContext.owners, nativeAddressContext.section] : entry.purposeScopes || [];
     const nativeOwner = nativeAddressContext ? [nativeAddressContext.section, ...nativeAddressContext.owners].join(' ') : '';
     const addressContext = normalize(`${labels.join(' ')} ${entry.section || ''} ${nativeOwner}`);
-    const addressRole = residenceFieldRole(primaryLabel);
+    const compoundPostalCity = /^\W*(?:(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa)\s*\/\s*(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)|(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)\s*\/\s*(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa))\W*$/i.test(primaryLabel);
+    const addressRole = residenceFieldRole(primaryLabel)
+      || (compoundPostalCity && auto === 'postal-code' ? 'postalCode' : '')
+      || (compoundPostalCity && auto === 'address-level2' ? 'city' : '');
     // Once the native reader has supplied an ownership contract, an address
     // role may use it only when that contract itself proves candidate
     // residence. Do not let flattened labels or entry.section rehabilitate an
