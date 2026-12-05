@@ -1,7 +1,7 @@
 {
   "crawlerKey": "citta-di-bellinzona",
-  "assembledAt": "2026-12-05T09:19:44.436Z",
-  "runId": "47502461434",
+  "assembledAt": "2026-12-05T21:29:12.605Z",
+  "runId": "47570651277",
   "jobs": [
     {
       "id": "citta-di-bellinzona-governante-presso-l-ente-autonomo-bellinzonaanziani-bellinzona",
@@ -51,7 +51,7 @@
       "applyUrl": "https://bellinz.pi-asp.de/bewerber-web/?company=*-FIRMA-ID&tenant=&lang=IS#position,id=c63f2847-2a77-4dfd-95e3-79a55833ca60,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Bellinzona Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T09:19:37.275Z",
+      "crawledAt": "2026-12-05T21:29:07.017Z",
       "previousSlugs": [
         "governante-presso-l-ente-autonomo-bellinzonaanziani-bellinzona"
       ],
@@ -68,7 +68,7 @@
       },
       "firstSeenAt": "2026-11-20T09:22:26.526Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T09:19:37.275Z",
+      "validThrough": "2027-02-18T21:29:07.017Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -164,7 +164,8 @@
           "unitText": "YEAR"
         }
       },
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-05T21:29:07.022Z"
     }
   ]
 }

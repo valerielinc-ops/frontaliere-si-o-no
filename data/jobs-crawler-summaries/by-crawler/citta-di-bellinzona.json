@@ -1,7 +1,7 @@
 {
   "key": "citta-di-bellinzona",
   "label": "Bellinzona",
-  "generatedAt": "2026-12-05T09:19:58.277Z",
+  "generatedAt": "2026-12-05T21:29:28.318Z",
   "total": 2,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 4199,
-  "avgDurationMs": 4199,
+  "durationMs": 3813,
+  "avgDurationMs": 3813,
   "durationHistory": [
-    4199
+    3813
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -45,10 +45,10 @@
       "applyUrl": "https://bellinz.pi-asp.de/bewerber-web/?company=*-FIRMA-ID&tenant=&lang=IS#position,id=c63f2847-2a77-4dfd-95e3-79a55833ca60,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Bellinzona Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T09:19:37.275Z",
+      "crawledAt": "2026-12-05T21:29:07.017Z",
       "firstSeenAt": "2026-11-20T09:22:26.526Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T09:19:37.275Z",
+      "validThrough": "2027-02-18T21:29:07.017Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -97,6 +97,7 @@
       "salaryMax": 75000,
       "salarySource": "estimated",
       "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-05T21:29:07.022Z",
       "_qualityScore": 99,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -106,5 +107,5 @@
       }
     }
   ],
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }

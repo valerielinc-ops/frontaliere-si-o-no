@@ -1,7 +1,7 @@
 {
   "crawlerKey": "faulhaber",
-  "assembledAt": "2026-12-05T09:22:48.193Z",
-  "runId": "47502461434",
+  "assembledAt": "2026-12-05T21:31:02.012Z",
+  "runId": "47570651277",
   "jobs": [
     {
       "id": "faulhaber-028f09a2a95b",
@@ -50,7 +50,7 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/59216/Stage",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T09:22:10.400Z",
+      "crawledAt": "2026-12-05T21:30:07.350Z",
       "previousSlugs": [
         "internship-faulhaber-croglio",
         "phase-faulhaber-croglio",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T09:22:10.400Z",
+      "validThrough": "2027-02-22T21:30:07.350Z",
       "validThroughSource": "last-observed-window"
     }
   ]
