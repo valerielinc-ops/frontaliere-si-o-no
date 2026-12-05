@@ -37,6 +37,7 @@ import {
   JOB_BOARD_COMPANY_HUB_PATH_RX,
 } from './jobBoardSections.mjs';
 import { DAILY_BUDGET } from './indexing-api-quota.mjs';
+import { ASCII_NAMED_REFS } from './html-ascii-named-refs.mjs';
 
 export const LEDGER_VERSION = 1;
 export { DAILY_BUDGET };
@@ -192,31 +193,39 @@ export function parseJobSitemapIndex(xml) {
   return locs.filter((l) => /\/sitemap-jobs(?:-[a-z0-9-]+)?\.xml$/.test(l) && !/sitemap-jobs-expired(?:-\d+)?\.xml$/.test(l));
 }
 
-const NAMED_ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
-
-/** Named references HTML decodes even without the closing `;` (the legacy set; `apos` is not one). */
-const LEGACY_ENTITIES = new Set(['amp', 'quot', 'lt', 'gt', 'nbsp']);
-
 /**
  * Character references of an HTML attribute value, per the WHATWG tokenizer
  * ("character reference state"). Numeric references take their digits greedily
- * and the `;` is optional (`no&#105ndex` is `noindex`). Named references
- * (case-sensitive) always decode with `;`; without it only the legacy names do,
- * and only when the next character is not `=` or an ASCII alphanumeric (the
- * name match is greedy, so an alphanumeric can only turn it into another name).
- * Code point 0, above U+10FFFF or a surrogate becomes U+FFFD. The C1 remap of
- * 0x80-0x9F is left out: it never yields ASCII letters, so it cannot change a
- * robots directive.
+ * and the `;` is optional (`no&#105ndex` is `noindex`); code point 0, above
+ * U+10FFFF or a surrogate becomes U+FFFD. Named references use the longest name
+ * of the spec table; without `;` a name decodes only if it is a legacy one and
+ * the next character is not `=` or an ASCII alphanumeric.
+ *
+ * Only names whose value is entirely ASCII are decoded (table vendored in
+ * html-ascii-named-refs.mjs); the C1 remap of 0x80-0x9F is left out too. This
+ * is equivalent for robots: directives are split on ASCII whitespace/commas and
+ * lower-cased on ASCII only, so a non-ASCII character and the literal `&name;`
+ * are both just a token that differs from `noindex`/`none`. The longest-match
+ * rule agrees as well: an ASCII legacy name that is a prefix of a longer
+ * non-ASCII one is always followed by an alphanumeric and stays literal.
  */
-function decodeHtmlText(s) {
-  return s.replace(/&(?:#([0-9]+)|#[xX]([0-9a-fA-F]+)|([A-Za-z][A-Za-z0-9]*))(;?)/g, (whole, dec, hex, name, semi, offset, str) => {
-    if (name) {
-      if (!Object.hasOwn(NAMED_ENTITIES, name)) return whole;
-      if (!semi && (!LEGACY_ENTITIES.has(name) || str[offset + whole.length] === '=')) return whole;
-      return NAMED_ENTITIES[name];
+export function decodeHtmlText(s) {
+  return s.replace(/&(?:#([0-9]+);?|#[xX]([0-9a-fA-F]+);?|([A-Za-z0-9]+)(;?))/g, (whole, dec, hex, run, semi, offset, str) => {
+    if (run === undefined) {
+      const cp = dec ? Number(dec) : parseInt(hex, 16);
+      return cp === 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff) ? '�' : String.fromCodePoint(cp);
     }
-    const cp = dec ? Number(dec) : parseInt(hex, 16);
-    return cp === 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff) ? '\uFFFD' : String.fromCodePoint(cp);
+    if (semi && Object.hasOwn(ASCII_NAMED_REFS, `${run};`)) return ASCII_NAMED_REFS[`${run};`];
+    for (let n = run.length; n > 0; n--) {
+      const name = run.slice(0, n);
+      if (!Object.hasOwn(ASCII_NAMED_REFS, name)) continue;
+      // Legacy name (no `;` in the table). Inside an attribute it is literal when an
+      // alphanumeric (a longer run) or `=` follows.
+      if (n < run.length) return whole;
+      const next = semi ? ';' : str[offset + whole.length];
+      return next === '=' ? whole : ASCII_NAMED_REFS[name] + semi;
+    }
+    return whole;
   });
 }
 
@@ -516,50 +525,116 @@ export function recordOutcome(ledger, item, outcome, today, { quotaReserved = fa
   }
 }
 
-const RAW_TEXT_TAGS = /^<(script|style|textarea|title|xmp|iframe|noembed|noframes|noscript)(?=[\s/>])/i;
 
-/** Index of the `>` ending the tag opened at `i`, skipping quoted attribute values (`a>b`); -1 if unclosed. */
-function tagEnd(html, i) {
+const isWs = (c) => c === ' ' || c === '\t' || c === '\n' || c === '\f' || c === '\r';
+/** ASCII-only lower-casing: `toLowerCase()` would map U+212A (Kelvin) to `k`. */
+const asciiLower = (s) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));
+
+/** Elements whose content is text, not markup, up to the matching end tag (`noscript` with scripting on). */
+const RAW_TEXT_TAGS = new Set(['style', 'textarea', 'title', 'xmp', 'iframe', 'noembed', 'noframes', 'noscript']);
+
+/**
+ * Tokenize the start/end tag opened at `html[i]` like the WHATWG tokenizer:
+ * the tag name ends at whitespace, `/` or `>`; an attribute name ends at
+ * whitespace, `/`, `>` or `=` (a leading `=` belongs to the name); an unquoted
+ * value ends ONLY at ASCII whitespace or `>` (so `noindex/` keeps its slash);
+ * the first occurrence of a repeated attribute wins. Values are returned raw.
+ * Returns null when the document ends inside the tag (a browser drops it).
+ * @returns {{name: string, closing: boolean, attrs: Map<string, string>, end: number, selfClosing: boolean} | null}
+ */
+function readTag(html, i) {
+  const n = html.length;
   let k = i + 1;
-  while (k < html.length) {
-    const c = html[k];
-    if (c === '>') return k;
-    if (c === '=') {
-      let q = k + 1;
-      while (q < html.length && /\s/.test(html[q])) q++;
-      if (html[q] === '"' || html[q] === "'") {
-        const close = html.indexOf(html[q], q + 1);
-        if (close === -1) return -1;
-        k = close + 1;
-        continue;
+  const closing = html[k] === '/';
+  if (closing) k++;
+  const nameStart = k;
+  while (k < n && !isWs(html[k]) && html[k] !== '/' && html[k] !== '>') k++;
+  const name = asciiLower(html.slice(nameStart, k));
+  const attrs = new Map();
+  let selfClosing = false;
+  for (;;) {
+    while (k < n && (isWs(html[k]) || html[k] === '/')) {
+      if (html[k] === '/' && html[k + 1] === '>') selfClosing = true;
+      k++;
+    }
+    if (k >= n) return null;
+    if (html[k] === '>') return { name, closing, attrs, end: k, selfClosing };
+    const nameFrom = k++;
+    while (k < n && !isWs(html[k]) && html[k] !== '/' && html[k] !== '>' && html[k] !== '=') k++;
+    const attrName = asciiLower(html.slice(nameFrom, k));
+    let q = k;
+    while (q < n && isWs(html[q])) q++;
+    let value = '';
+    if (html[q] === '=') {
+      q++;
+      while (q < n && isWs(html[q])) q++;
+      const c = html[q];
+      if (c === '"' || c === "'") {
+        const close = html.indexOf(c, q + 1);
+        if (close === -1) return null;
+        value = html.slice(q + 1, close);
+        q = close + 1;
+      } else {
+        const from = q;
+        while (q < n && !isWs(html[q]) && html[q] !== '>') q++;
+        if (q >= n) return null;
+        value = html.slice(from, q);
       }
     }
-    k++;
+    if (!attrs.has(attrName)) attrs.set(attrName, value);
+    k = q;
+  }
+}
+
+/**
+ * Index just after the end of a `<script>` element whose start tag ended at
+ * `from - 1`, or -1 if it never closes. Follows the script data states: after
+ * `<!--` the element is "escaped", and a `<script` inside it opens a "double
+ * escaped" section in which `</script>` does NOT close the element, until `-->`.
+ */
+function scriptEnd(html, from) {
+  const re = /<!--->|<!-->|<!--|-->|<(\/?)script(?=[\t\n\f\r />])/gi;
+  re.lastIndex = from;
+  let state = 0; // 0 plain, 1 escaped, 2 double escaped
+  for (let m = re.exec(html); m; m = re.exec(html)) {
+    if (m[0] === '<!--->' || m[0] === '<!-->' || m[0] === '-->') state = 0;
+    else if (m[0] === '<!--') { if (state === 0) state = 1; }
+    else if (!m[1]) { if (state === 1) state = 2; }
+    else if (state === 2) state = 1;
+    else {
+      const tag = readTag(html, m.index);
+      return tag ? tag.end + 1 : -1;
+    }
   }
   return -1;
 }
 
 /**
- * The real `<meta>` start tags of a document, as an HTML parser with scripting
- * enabled (Googlebot) sees them. The dangerous error is counting a `<meta>` the
- * parser would not treat as an element: it turns an indexable page into a
- * URL_DELETED. A missed meta costs at most an extra URL_UPDATED or a deferred
- * delete, so in doubt a meta is not counted, and an inert context that is never
- * closed swallows the rest of the document.
+ * The attributes of the real `<meta>` start tags of a document, as an HTML
+ * parser with scripting enabled (Googlebot) sees them. The dangerous error is
+ * counting a `<meta>` the parser would not treat as an element: it turns an
+ * indexable page into a URL_DELETED. A missed meta costs at most an extra
+ * URL_UPDATED or a deferred delete, so in doubt a meta is not counted, and an
+ * inert context that is never closed swallows the rest of the document.
  * Not markup: comments (also unclosed, `<!-->`, `<!--->`), bogus comments, the
  * contents of raw-text/RCDATA elements (script, style, textarea, title, xmp,
  * iframe, noembed, noframes, and `noscript`, which is raw text when scripting
- * is on), everything after `<plaintext>`, and metas inside `<template>`
- * (inert fragment) or `<select>` (the parser ignores a meta start tag there).
- * Template and select are tracked with a depth, so inner comments and raw-text
- * are still handled. SVG/MathML foreign content is left alone: it can only err
- * on the safe side. One linear pass, no dependencies.
+ * is on), everything after `<plaintext>`, a document with a `<frameset>` (the
+ * parser may drop the body built so far or ignore the tags after it, so nothing
+ * is counted), and metas inside `<template>`
+ * (inert fragment), `<select>` (the parser ignores a meta start tag there) or
+ * `<svg>`/`<math>` (foreign elements, not HTML). Template, select and foreign
+ * content are tracked with a depth, so inner comments and raw-text are still
+ * handled. Foreign content is coarser than the parser (an HTML integration
+ * point such as `foreignObject` is not re-entered), which only errs on the safe
+ * side. One linear pass, no dependencies.
  * @param {string} html
- * @returns {string[]}
+ * @returns {Map<string, string>[]} raw attribute values of each counted meta
  */
 function metaElements(html) {
   const metas = [];
   let template = 0;
+  let foreign = 0;
   let select = false;
   let i = html.indexOf('<');
   while (i !== -1 && i < html.length) {
@@ -582,26 +657,29 @@ function metaElements(html) {
         i = e + 1;
       }
     } else if (/^<\/?[a-zA-Z]/.test(html.slice(i, i + 3))) {
-      const end = tagEnd(html, i);
-      if (end === -1) break;
-      const closing = html[i + 1] === '/';
-      const name = /^<\/?([a-zA-Z][a-zA-Z0-9]*)/.exec(html.slice(i, i + 24))[1].toLowerCase();
-      if (name === 'plaintext' && !closing) break; // the rest of the document is text
+      const tag = readTag(html, i);
+      if (!tag) break;
+      const { name, closing } = tag;
+      i = tag.end + 1;
       if (name === 'template') template = closing ? Math.max(0, template - 1) : template + 1;
-      if (name === 'select') select = !closing;
-      const raw = closing ? null : RAW_TEXT_TAGS.exec(html.slice(i, i + 12));
-      if (raw) {
-        const closer = new RegExp(`</${raw[1]}(?=[\\s/>])`, 'ig');
-        closer.lastIndex = end + 1;
+      else if (name === 'select') select = !closing;
+      else if (name === 'svg' || name === 'math') foreign = closing ? Math.max(0, foreign - 1) : foreign + (tag.selfClosing ? 0 : 1);
+      else if (closing) { /* other end tags are not markup we track */ }
+      else if (name === 'plaintext') break; // the rest of the document is text
+      else if (name === 'frameset') return []; // the parser may drop the body, or ignore every meta after it: count nothing
+      else if (name === 'script') {
+        const e = scriptEnd(html, i);
+        if (e === -1) break;
+        i = e;
+      } else if (RAW_TEXT_TAGS.has(name)) {
+        const closer = new RegExp(`</${name}(?=[\\t\\n\\f\\r />])`, 'ig');
+        closer.lastIndex = i;
         const m = closer.exec(html);
         if (!m) break; // unclosed raw-text element swallows the rest
-        const e2 = tagEnd(html, m.index);
-        if (e2 === -1) break;
-        i = e2 + 1;
-      } else {
-        if (name === 'meta' && !closing && !template && !select) metas.push(html.slice(i, end + 1));
-        i = end + 1;
-      }
+        const end = readTag(html, m.index);
+        if (!end) break;
+        i = end.end + 1;
+      } else if (name === 'meta' && !template && !select && !foreign) metas.push(tag.attrs);
     } else {
       i += 1;
     }
@@ -612,24 +690,21 @@ function metaElements(html) {
 
 /**
  * True when a `<meta name=robots|googlebot>` tag of the document carries a
- * `noindex` (or `none`) directive. Reads each tag's attributes the way an
- * HTML parser does — double-quoted, single-quoted or UNQUOTED values, in any
+ * `noindex` (or `none`) directive. Reads each tag's attributes the way the
+ * HTML tokenizer does — double-quoted, single-quoted or UNQUOTED values, in any
  * attribute order — because the published HTML is minified and drops the
  * quotes (`<meta name=robots content=noindex,follow>`, seen live on
- * 2026-12-04). Directives are split on commas and whitespace and compared as
- * whole tokens, so `index, follow, max-snippet:-1` is not noindex.
+ * 2026-12-04). Directives are split on ASCII whitespace and commas and compared
+ * as whole ASCII-lower-cased tokens, so `index, follow, max-snippet:-1` is not
+ * noindex and neither is `noindex` with a trailing non-ASCII character.
  * @param {string} html
  */
 export function hasRobotsNoindex(html) {
-  for (const tag of metaElements(String(html))) {
-    const attrs = {};
-    for (const m of tag.slice(5).matchAll(/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
-      const name = m[1].toLowerCase();
-      if (name in attrs) continue; // the first occurrence wins, as in a browser
-      attrs[name] = decodeHtmlText(m[2] ?? m[3] ?? (m[4] ?? '').replace(/\/$/, '')).trim();
-    }
-    if (!/^(?:robots|googlebot)$/i.test(attrs.name || '')) continue;
-    if ((attrs.content || '').toLowerCase().split(/[\s,]+/).some((d) => d === 'noindex' || d === 'none')) return true;
+  for (const attrs of metaElements(String(html))) {
+    const name = asciiLower(decodeHtmlText(attrs.get('name') ?? ''));
+    if (name !== 'robots' && name !== 'googlebot') continue;
+    const content = asciiLower(decodeHtmlText(attrs.get('content') ?? ''));
+    if (content.split(/[\t\n\f\r ,]+/).some((d) => d === 'noindex' || d === 'none')) return true;
   }
   return false;
 }

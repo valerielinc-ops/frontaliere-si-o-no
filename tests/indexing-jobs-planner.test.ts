@@ -4,6 +4,8 @@
  * what is never sent (non-job pages, live pages as URL_DELETED, over budget).
  */
 import { describe, expect, it } from 'vitest';
+import { parse } from 'parse5';
+import { ASCII_NAMED_REFS } from '../scripts/lib/html-ascii-named-refs.mjs';
 import {
   quotaDayKey,
   isJobDetailCandidate,
@@ -22,6 +24,7 @@ import {
   reserveQuota,
   judgeLive,
   hasRobotsNoindex,
+  decodeHtmlText,
   spentOn,
   backlogRank,
   newRank,
@@ -42,6 +45,77 @@ import { DEFAULT_DAILY_QUOTA } from '../scripts/lib/indexing-api-quota.mjs';
 const S = 'https://frontaliereticino.ch';
 const testDay = '2026-10-24';
 const job = (p: string) => `${S}${p}`;
+
+const NOINDEX_TRUE = [
+  '<meta name=robots content=noindex,follow>',
+  '<meta name="robots" content="noindex, nofollow">',
+  "<meta name='robots' content='noindex'>",
+  '<meta content=noindex,follow name=robots>',
+  '<meta content="index, noindex" name="robots"/>',
+  '<meta name=googlebot content=none>',
+  '<meta name=robots content="no&#105;ndex,follow">',
+  '<meta name="robots" content="&#x6e;oindex">',
+  '<meta name=robots content="index,&#32;noindex">',
+  // The closing `;` is optional for numeric references: browsers and Googlebot decode these.
+  '<meta name=robots content="no&#105ndex,follow">',
+  '<meta name=robots content="&#x6eoindex">',
+  '<meta name=robots content="index,&#32noindex">',
+  '<!-- note --><meta name=robots content=noindex>',
+  '<script>x</script><meta name=robots content=noindex>',
+  '<!DOCTYPE html><meta name=robots content=noindex>',
+  '<template></template><meta name=robots content=noindex>',
+  '<noscript></noscript><meta name=robots content=noindex>',
+  '<meta name=robots data-x="a>b" content=noindex>',
+  // `&NewLine;` is a valid named reference (ASCII value): the token is still noindex.
+  '<meta name=robots content="noindex&NewLine;">',
+  '<meta name=robots content="index&comma;noindex">',
+  '<meta name=robots content="index&Tab;noindex">',
+  // Unquoted values end only at ASCII whitespace or `>`.
+  '<meta name=robots content=noindex data-x=a>',
+  '<meta name=ROBOTS content=NOINDEX>',
+];
+const NOINDEX_FALSE = [
+  // Entity-encoded quotes are not attribute delimiters: an HTML parser reads
+  // the unquoted value `"robots"` (quotes included), so neither a browser nor
+  // Googlebot sees a robots meta here. Calling it noindex would let a 200
+  // page count as a verified URL_DELETED.
+  '<meta name=&quot;robots&quot; content=&quot;noindex&quot;>',
+  '<meta name=robots content="&#105ndex,follow">',
+  // Only real elements count: comments and raw-text/RCDATA contents are not markup.
+  '<!-- <meta name=robots content=noindex> -->',
+  '<!-- <meta name=robots content=noindex>',
+  '<body><noscript><meta name=robots content=noindex></noscript><plaintext><meta name=robots content=noindex>',
+  '<template><meta name=robots content=noindex></template>',
+  '<template><template></template><meta name=robots content=noindex></template>',
+  '<select><meta name=robots content=noindex></select>',
+  '<plaintext></plaintext><meta name=robots content=noindex>',
+  '<?x <meta name=robots content=noindex>',
+  '<![CDATA[ <meta name=robots content=noindex> ]]>',
+  '</ <meta name=robots content=noindex>',
+  "<script>var s='<meta name=robots content=noindex>'</script>",
+  '<title><meta name=robots content=noindex></title>',
+  '<textarea><meta name=robots content=noindex></textarea>',
+  // `&nbspnoindex` has no `;` and an alphanumeric follows: it stays literal text, not a separator.
+  '<meta name=robots content="index,&nbspnoindex">',
+  '<meta name="robots" content="index, follow, max-snippet:-1">',
+  '<meta name=robots content=index,follow,max-snippet:-1,max-image-preview:large>',
+  '<meta name=description content="noindex tips">',
+  '<meta name=robots content="index,follow"><meta property=og:title content=noindex>',
+  // An unquoted value keeps its trailing slash: the directive is `noindex/`, not `noindex`.
+  '<meta name=robots content=noindex/>',
+  // Directives split on ASCII whitespace only; non-ASCII characters belong to the token.
+  '<meta name=robots content="noindex\u00a0">',
+  '<meta name=robots content="no\u212Aindex">',
+  '<meta name=robots content="index,&nbsp;noindex">',
+  // A legacy name without `;` followed by an alphanumeric or `=` stays literal.
+  '<meta name=robots content="index,&ampnoindex">',
+  '<meta name=robots content="index&lt=noindex">',
+  '<meta name=robots content="&amp;noindex">',
+  // After a frameset every meta start tag is ignored (and an earlier body may be dropped): nothing is counted.
+  '<frameset><meta name=robots content=noindex>',
+  // `</script>` inside a double-escaped script section does not close the element.
+  '<script><!--<script></script><meta name=robots content=noindex></script>',
+];
 
 describe('quotaDayKey', () => {
   it('uses the Pacific calendar day, which is when the quota resets', () => {
@@ -473,56 +547,10 @@ describe('judgeLive — never notify a non-job page, never delete a live one', (
   const jobHtml = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting"}</script>';
 
   it('reads noindex from quoted, single-quoted and unquoted minified meta tags, in any attribute order', () => {
-    for (const tag of [
-      '<meta name=robots content=noindex,follow>',
-      '<meta name="robots" content="noindex, nofollow">',
-      "<meta name='robots' content='noindex'>",
-      '<meta content=noindex,follow name=robots>',
-      '<meta content="index, noindex" name="robots"/>',
-      '<meta name=robots content=noindex/>',
-      '<meta name=googlebot content=none>',
-      '<meta name=robots content="no&#105;ndex,follow">',
-      '<meta name="robots" content="&#x6e;oindex">',
-      '<meta name=robots content="index,&#32;noindex">',
-      // The closing `;` is optional for numeric references: browsers and Googlebot decode these.
-      '<meta name=robots content="no&#105ndex,follow">',
-      '<meta name=robots content="&#x6eoindex">',
-      '<meta name=robots content="index,&#32noindex">',
-      '<!-- note --><meta name=robots content=noindex>',
-      '<script>x</script><meta name=robots content=noindex>',
-      '<!DOCTYPE html><meta name=robots content=noindex>',
-      '<template></template><meta name=robots content=noindex>',
-      '<noscript></noscript><meta name=robots content=noindex>',
-      '<meta name=robots data-x="a>b" content=noindex>',
-    ]) expect(hasRobotsNoindex(tag), tag).toBe(true);
-    for (const tag of [
-      // Entity-encoded quotes are not attribute delimiters: an HTML parser reads
-      // the unquoted value `"robots"` (quotes included), so neither a browser nor
-      // Googlebot sees a robots meta here. Calling it noindex would let a 200
-      // page count as a verified URL_DELETED.
-      '<meta name=&quot;robots&quot; content=&quot;noindex&quot;>',
-      '<meta name=robots content="&#105ndex,follow">',
-      // Only real elements count: comments and raw-text/RCDATA contents are not markup.
-      '<!-- <meta name=robots content=noindex> -->',
-      '<!-- <meta name=robots content=noindex>',
-      '<body><noscript><meta name=robots content=noindex></noscript><plaintext><meta name=robots content=noindex>',
-      '<template><meta name=robots content=noindex></template>',
-      '<template><template></template><meta name=robots content=noindex></template>',
-      '<select><meta name=robots content=noindex></select>',
-      '<plaintext></plaintext><meta name=robots content=noindex>',
-      '<?x <meta name=robots content=noindex>',
-      '<![CDATA[ <meta name=robots content=noindex> ]]>',
-      '</ <meta name=robots content=noindex>',
-      "<script>var s='<meta name=robots content=noindex>'</script>",
-      '<title><meta name=robots content=noindex></title>',
-      '<textarea><meta name=robots content=noindex></textarea>',
-      // `&nbspnoindex` has no `;` and an alphanumeric follows: it stays literal text, not a separator.
-      '<meta name=robots content="index,&nbspnoindex">',
-      '<meta name="robots" content="index, follow, max-snippet:-1">',
-      '<meta name=robots content=index,follow,max-snippet:-1,max-image-preview:large>',
-      '<meta name=description content="noindex tips">',
-      '<meta name=robots content="index,follow"><meta property=og:title content=noindex>',
-    ]) expect(hasRobotsNoindex(tag), tag).toBe(false);
+    for (const tag of NOINDEX_TRUE) expect(hasRobotsNoindex(tag), tag).toBe(true);
+    for (const tag of NOINDEX_FALSE) expect(hasRobotsNoindex(tag), tag).toBe(false);
+    expect(judgeLive('URL_DELETED', { status: 200, html: '<meta name=robots content=noindex/>' })).toBe('still-live');
+    expect(judgeLive('URL_UPDATED', { status: 200, html: '<meta name=robots content="noindex&NewLine;">' })).toBe('not-job');
   });
 
   it('the live minified noindex page (2026-12-04) is not a job to notify and is a verified delete', () => {
@@ -584,5 +612,119 @@ describe('submit-google-indexing-jobs CLI', () => {
     expect(r.line).toContain('skipped 143 for dedup');
     expect(r.line).toContain(`quota 70/${DAILY_BUDGET} used, ${DAILY_BUDGET - 70} left`);
     expect(r.table.join('\n')).toContain(`| 12 | 3 | 0 | 0 | 0 | 143 | 2 | 1 | 70/${DAILY_BUDGET} | ${DAILY_BUDGET - 70} |`);
+  });
+});
+
+/**
+ * Differential oracle: a spec-conformant parser (parse5, scripting enabled like
+ * Googlebot). `parse5` is a test-only devDependency: scripts/lib must not import
+ * it (the submitter job runs without `npm ci`).
+ */
+const asciiLower = (s: string) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));
+function oracleMetas(html: string): Array<Map<string, string>> {
+  const out: Array<Map<string, string>> = [];
+  const walk = (node: any) => {
+    // `template.content` is a separate fragment and is not in childNodes: never entered.
+    for (const child of node.childNodes ?? []) {
+      if (child.tagName === 'meta' && child.namespaceURI === 'http://www.w3.org/1999/xhtml') {
+        out.push(new Map<string, string>(child.attrs.map((a: any) => [a.name, a.value])));
+      }
+      walk(child);
+    }
+  };
+  walk(parse(html, { scriptingEnabled: true }));
+  return out;
+}
+function oracleNoindex(html: string): boolean {
+  return oracleMetas(html).some((attrs) => {
+    const name = asciiLower(attrs.get('name') ?? '');
+    if (name !== 'robots' && name !== 'googlebot') return false;
+    return asciiLower(attrs.get('content') ?? '').split(/[\t\n\f\r ,]+/).some((d) => d === 'noindex' || d === 'none');
+  });
+}
+
+const CONTAINERS: Array<[string, (p: string) => string]> = [
+  ['none', (p) => p],
+  ['comment', (p) => `<!-- ${p} -->`],
+  ['unclosed comment', (p) => `<!-- ${p}`],
+  ['script', (p) => `<script>${p}</script>`],
+  ['style', (p) => `<style>${p}</style>`],
+  ['textarea', (p) => `<textarea>${p}</textarea>`],
+  ['title', (p) => `<title>${p}</title>`],
+  ['noscript', (p) => `<body><noscript>${p}</noscript>`],
+  ['template', (p) => `<template>${p}</template>`],
+  ['select', (p) => `<select>${p}</select>`],
+  ['plaintext', (p) => `<plaintext>${p}`],
+  ['svg', (p) => `<svg>${p}</svg>`],
+  ['math', (p) => `<math>${p}</math>`],
+  ['bogus ?', (p) => `<?x ${p}`],
+  ['bogus !', (p) => `<!x ${p}`],
+  ['end tag', (p) => `</p x="${p.replace(/"/g, "'")}">`],
+];
+const ENCODINGS = [
+  'noindex', 'no&#105ndex', 'no&#105;ndex', 'no&#x69ndex', 'no&#x69;ndex', 'noindex&NewLine;',
+  'index&Tab;noindex', 'index&comma;noindex', 'index,&nbsp;noindex', 'index,&ampnoindex',
+];
+const FORMS: Array<[string, (v: string) => string]> = [
+  ['double quotes', (v) => `<meta name=robots content="${v}">`],
+  ['single quotes', (v) => `<meta name=robots content='${v}'>`],
+  ['unquoted', (v) => `<meta name=robots content=${v}>`],
+  ['trailing slash', (v) => `<meta name=robots content=${v}/>`],
+  ['repeated attribute (first wins)', (v) => `<meta name=robots content=index content="${v}">`],
+  ['repeated attribute, noindex first', (v) => `<meta content="${v}" name=robots content=index>`],
+  ['> inside quotes', (v) => `<meta name=robots data-x="a>b" content="${v}">`],
+];
+
+describe('hasRobotsNoindex against a spec-conformant parser (parse5)', () => {
+  it('agrees with parse5 on every fixture of the noindex lists', () => {
+    for (const html of [...NOINDEX_TRUE, ...NOINDEX_FALSE]) expect(hasRobotsNoindex(html), html).toBe(oracleNoindex(html));
+  });
+
+  it('agrees with parse5 on containers x value encodings x tag forms; foreign content may only err on the safe side', () => {
+    const divergences: string[] = [];
+    let total = 0;
+    let safeSide = 0;
+    for (const [container, wrap] of CONTAINERS) {
+      for (const encoding of ENCODINGS) {
+        for (const [form, build] of FORMS) {
+          const html = wrap(build(encoding));
+          const actual = hasRobotsNoindex(html);
+          const expected = oracleNoindex(html);
+          total++;
+          if (actual === expected) continue;
+          if ((container === 'svg' || container === 'math') && actual === false && expected === true) { safeSide++; continue; }
+          divergences.push(`${container} | ${form} | ${encoding}: impl=${actual} parse5=${expected} :: ${html}`);
+        }
+      }
+    }
+    expect(total).toBeGreaterThan(1000);
+    expect(total).toBeLessThan(4000);
+    expect(divergences).toEqual([]);
+    expect(safeSide).toBeGreaterThanOrEqual(0);
+  });
+
+  it('foreign content is the one declared divergence: an HTML integration point is a false negative, never a false positive', () => {
+    const html = '<svg><foreignObject><meta name=robots content=noindex></foreignObject></svg>';
+    expect(oracleNoindex(html)).toBe(true);
+    expect(hasRobotsNoindex(html)).toBe(false);
+  });
+
+  it('decodes every vendored ASCII named reference like parse5, with and without the semicolon', () => {
+    const value = (v: string) => oracleMetas(`<meta content="${v}">`)[0].get('content');
+    expect(Object.keys(ASCII_NAMED_REFS).length).toBeGreaterThan(40);
+    for (const [key, ascii] of Object.entries(ASCII_NAMED_REFS)) {
+      if (key.endsWith(';')) {
+        expect(decodeHtmlText(`&${key}`), key).toBe(ascii);
+        expect(value(`&${key}`), key).toBe(ascii);
+      } else {
+        // Legacy name: decoded without `;` unless an alphanumeric or `=` follows (inside an attribute).
+        expect(decodeHtmlText(`&${key} `), key).toBe(`${ascii} `);
+        expect(value(`&${key} `), key).toBe(`${ascii} `);
+        expect(decodeHtmlText(`&${key}x`), key).toBe(`&${key}x`);
+        expect(value(`&${key}x`), key).toBe(`&${key}x`);
+        expect(decodeHtmlText(`&${key}=`), key).toBe(`&${key}=`);
+        expect(value(`&${key}=`), key).toBe(`&${key}=`);
+      }
+    }
   });
 });
