@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-05T19:28:20.059Z",
+  "generatedAt": "2026-12-05T21:36:14.184Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -149456,6 +149456,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-18T00:15:31.424Z"
     },
+    "myswitzerland:92843ec8d1d5485fb4894593e895f81c::a4f70ec8b33b0dc767fdfcc5fd1b40a681009b79d426a1d0c67fe63d0a3c5df9": {
+      "id": "myswitzerland:92843ec8d1d5485fb4894593e895f81c",
+      "sourceDescriptionHash": "a4f70ec8b33b0dc767fdfcc5fd1b40a681009b79d426a1d0c67fe63d0a3c5df9",
+      "description": "A Coira si riunisce con regolarità un circolo dedicato alla letteratura. La Casa della Letteratura dei Grigioni (LIT) partecipa all’iniziativa in veste di partner.",
+      "descriptionByLocale": {
+        "it": "A Coira si riunisce con regolarità un circolo dedicato alla letteratura. La Casa della Letteratura dei Grigioni (LIT) partecipa all’iniziativa in veste di partner.",
+        "en": "A literary circle meets regularly in Chur. Casa della Letteratura dei Grigioni (LIT) is involved as a partner in the event.",
+        "de": "In Chur kommt regelmäßig ein literarischer Kreis zusammen. Casa della Letteratura dei Grigioni (LIT) wirkt als Partner an der Veranstaltung mit.",
+        "fr": "À Coire, un cercle consacré à la littérature se réunit régulièrement. La Casa della Letteratura dei Grigioni (LIT) contribue à l’initiative en tant que partenaire."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T21:20:29.058Z"
+    },
     "myswitzerland:928589a871f94587acc440a3458ed7a5::2e619097fe1493b233f3f5b5dfb99fc277cbaffbfdea9534a963c11c96b9b026": {
       "id": "myswitzerland:928589a871f94587acc440a3458ed7a5",
       "sourceDescriptionHash": "2e619097fe1493b233f3f5b5dfb99fc277cbaffbfdea9534a963c11c96b9b026",
@@ -149483,6 +149497,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T16:15:45.446Z"
+    },
+    "myswitzerland:9294bf45b8644deb88df4d8b602909c2::799234566ee9efd4c64e36320ab17e61e7ebf46ec6305e44f45f24aba1c93aa9": {
+      "id": "myswitzerland:9294bf45b8644deb88df4d8b602909c2",
+      "sourceDescriptionHash": "799234566ee9efd4c64e36320ab17e61e7ebf46ec6305e44f45f24aba1c93aa9",
+      "description": "Il concerto benefico di Natale è annunciato a Ginevra, nel Temple de la Madeleine, con Madeleine Ensemble tra gli interpreti. Il programma comprende canti natalizi e composizioni di Reichel, Zelenka e Vivaldi, tra cui un Magnificat e un Gloria.",
+      "descriptionByLocale": {
+        "it": "Il concerto benefico di Natale è annunciato a Ginevra, nel Temple de la Madeleine, con Madeleine Ensemble tra gli interpreti. Il programma comprende canti natalizi e composizioni di Reichel, Zelenka e Vivaldi, tra cui un Magnificat e un Gloria.",
+        "en": "A charity Christmas concert is scheduled in Geneva at the Temple de la Madeleine, with Madeleine Ensemble listed among the performers. The programme includes Christmas songs and works by Reichel, Zelenka and Vivaldi, including a Magnificat and a Gloria.",
+        "de": "In Genf ist ein Benefizkonzert zu Weihnachten im Temple de la Madeleine angekündigt; das Madeleine Ensemble ist als Mitwirkender genannt. Das Programm umfasst Weihnachtslieder und Werke von Reichel, Zelenka sowie Vivaldi, darunter ein Magnificat und ein Gloria.",
+        "fr": "Un concert de Noël caritatif est annoncé à Genève, au Temple de la Madeleine, avec Madeleine Ensemble parmi les interprètes. Le programme comprend des chants de Noël et des œuvres de Reichel, Zelenka et Vivaldi, dont un Magnificat et un Gloria."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T21:22:17.321Z"
     },
     "myswitzerland:92964d5905544f229360b925e8b1c824::432d82f313deef282ccd4b6091c7e2a347b61cb23a89f6e717db8d3c4afec519": {
       "id": "myswitzerland:92964d5905544f229360b925e8b1c824",
@@ -218896,6 +218924,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-05T18:21:04.101Z"
     },
+    "tio-agenda:65339::4536e503f03dd75ebfb7c641e91cf179de74c6a4e9fa9d5137b5bb74559b7c9d": {
+      "id": "tio-agenda:65339",
+      "sourceDescriptionHash": "4536e503f03dd75ebfb7c641e91cf179de74c6a4e9fa9d5137b5bb74559b7c9d",
+      "description": "Al Teatro Cambusa di Locarno è prevista una jam musicale a tema natalizio, realizzata insieme a Sofar Sounds Ticino. La serata si basa sull’improvvisazione aperta, con batteria, microfoni e amplificatori per chitarra e basso a disposizione di chi suona.",
+      "descriptionByLocale": {
+        "it": "Al Teatro Cambusa di Locarno è prevista una jam musicale a tema natalizio, realizzata insieme a Sofar Sounds Ticino. La serata si basa sull’improvvisazione aperta, con batteria, microfoni e amplificatori per chitarra e basso a disposizione di chi suona.",
+        "en": "Teatro Cambusa in Locarno will host a Christmas-themed music jam in collaboration with Sofar Sounds Ticino. The evening centers on open improvisation, with a drum kit, microphones, and guitar and bass amplifiers available for participants.",
+        "de": "Im Teatro Cambusa in Locarno findet gemeinsam mit Sofar Sounds Ticino eine weihnachtlich geprägte Musik-Jam statt. Im Mittelpunkt steht die offene Improvisation; Schlagzeug, Mikrofone sowie Verstärker für Gitarre und Bass stehen für Mitwirkende bereit.",
+        "fr": "Le Teatro Cambusa de Locarno accueille une jam musicale aux accents de Noël en collaboration avec Sofar Sounds Ticino. La soirée s’articule autour de l’improvisation ouverte, avec une batterie, des micros et des amplificateurs pour guitare et basse à disposition des musiciens."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-05T21:19:59.862Z"
+    },
     "tio-agenda:65340::20c20a8e4efa4297299dc449157e81ff7b0c90fd454fc1371b1df446272b0a58": {
       "id": "tio-agenda:65340",
       "sourceDescriptionHash": "20c20a8e4efa4297299dc449157e81ff7b0c90fd454fc1371b1df446272b0a58",
@@ -219717,8 +219759,8 @@
       "id": "guidle:A1DkJB4",
       "sourceDescriptionHash": "344c3be88716e16616f84676c02defb2c06df298a265e09c0f1297558322f73f",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:35:15.322Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:25:17.639Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -219996,8 +220038,8 @@
       "id": "guidle:A5qagfy",
       "sourceDescriptionHash": "4c0ed3e119685ed6f8bdc27990ff97e8ac59247bb1cd2bdc32840b17727dcac8",
       "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:25:36.490Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:26:38.458Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220311,8 +220353,8 @@
       "id": "guidle:ABWmNgt",
       "sourceDescriptionHash": "4c426189240844fac5d95f941ef958f84077505aed6bd25dd4b3e6b6b8972a75",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:25:23.757Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:20:10.555Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220716,8 +220758,8 @@
       "id": "guidle:AFNnZji",
       "sourceDescriptionHash": "ecae4e9bbfc66be0b85a554b73e481e35e522b64d1c718857a2065f25ca4a6e0",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:24:14.817Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:25:11.460Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -220932,8 +220974,8 @@
       "id": "guidle:AhpAJNy",
       "sourceDescriptionHash": "4bf8263f426c6e6bbc429dcae1779429d6eaf53ef92a71f1a2938699197a3d66",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:27:59.127Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:29:02.653Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221085,8 +221127,8 @@
       "id": "guidle:AJkCsfS",
       "sourceDescriptionHash": "f88a40ebfe3ef574982a48baebb673edcf27cfbbf26d6f93e230dc24e9209b92",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:26:53.469Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:27:32.701Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222057,8 +222099,8 @@
       "id": "guidle:AsfN35L",
       "sourceDescriptionHash": "3310321c34907eb8bf17dc4e41f8e11f26aa58583b99e6c2f6e0a6dd31148461",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:34:19.331Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:31:40.760Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222129,8 +222171,8 @@
       "id": "guidle:ASTxxmc",
       "sourceDescriptionHash": "690cc529269159682cfc2eef361e295f48df26370319354d75a2867ffd3bd443",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:19:37.704Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:21:37.752Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222848,9 +222890,9 @@
     "guidle:AXyfSqG::657e4ee2d3add820545a0942aa90e2a3ae8c69b2920c5bea08a35a00b6f3bb28": {
       "id": "guidle:AXyfSqG",
       "sourceDescriptionHash": "657e4ee2d3add820545a0942aa90e2a3ae8c69b2920c5bea08a35a00b6f3bb28",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:33:26.664Z",
+      "code": "new-number",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:30:41.455Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225308,24 +225350,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T04:48:57.601Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:92843ec8d1d5485fb4894593e895f81c::a4f70ec8b33b0dc767fdfcc5fd1b40a681009b79d426a1d0c67fe63d0a3c5df9": {
-      "id": "myswitzerland:92843ec8d1d5485fb4894593e895f81c",
-      "sourceDescriptionHash": "a4f70ec8b33b0dc767fdfcc5fd1b40a681009b79d426a1d0c67fe63d0a3c5df9",
-      "code": "source-ngram-8",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:29:47.484Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:9294bf45b8644deb88df4d8b602909c2::799234566ee9efd4c64e36320ab17e61e7ebf46ec6305e44f45f24aba1c93aa9": {
-      "id": "myswitzerland:9294bf45b8644deb88df4d8b602909c2",
-      "sourceDescriptionHash": "799234566ee9efd4c64e36320ab17e61e7ebf46ec6305e44f45f24aba1c93aa9",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:20:45.606Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227888,9 +227912,9 @@
     "tio-agenda:64219::68af9d24b76ac08555926e5b21f0181a32a777d0249b8740166b9fc200f256a8": {
       "id": "tio-agenda:64219",
       "sourceDescriptionHash": "68af9d24b76ac08555926e5b21f0181a32a777d0249b8740166b9fc200f256a8",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:26:28.363Z",
+      "code": "new-number",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:26:20.859Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228266,9 +228290,9 @@
     "tio-agenda:65305::6d2deda546407b6f1253b799278f283dd5bd94b2d131f1cdcb36017f828ad1af": {
       "id": "tio-agenda:65305",
       "sourceDescriptionHash": "6d2deda546407b6f1253b799278f283dd5bd94b2d131f1cdcb36017f828ad1af",
-      "code": "source-ngram-8",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:21:00.819Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:23:24.360Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228276,26 +228300,17 @@
       "id": "tio-agenda:65330",
       "sourceDescriptionHash": "06127d6f4020c34d817a5e978dd68505a9afb5eaa6db705f096f40d3b1ad80a6",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:19:09.565Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:21:24.105Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "tio-agenda:65335::f4d9b31e86245b431cc9efae6ca3719851b59abbaab7bc7eb77484ae4af0dc0a": {
       "id": "tio-agenda:65335",
       "sourceDescriptionHash": "f4d9b31e86245b431cc9efae6ca3719851b59abbaab7bc7eb77484ae4af0dc0a",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:21:42.582Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65339::4536e503f03dd75ebfb7c641e91cf179de74c6a4e9fa9d5137b5bb74559b7c9d": {
-      "id": "tio-agenda:65339",
-      "sourceDescriptionHash": "4536e503f03dd75ebfb7c641e91cf179de74c6a4e9fa9d5137b5bb74559b7c9d",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:27:26.892Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:21:04.710Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228303,8 +228318,8 @@
       "id": "tio-agenda:65341",
       "sourceDescriptionHash": "f690844d94213f273aa4e3b14d124b5310b081f6ff970b965615c05334129c41",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:21:58.461Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:23:09.253Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228312,8 +228327,8 @@
       "id": "tio-agenda:65342",
       "sourceDescriptionHash": "3c70f8ec211ce8acea2374e36999c0865049a61c2cc85721b76e2bd2e44a7928",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-05T18:19:53.693Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-05T21:22:19.042Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }

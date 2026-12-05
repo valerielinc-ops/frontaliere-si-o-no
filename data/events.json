@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T19:42:18.116Z",
+  "generatedAt": "2026-12-05T21:46:49.820Z",
   "totalEvents": 19718,
   "events": [
     {
@@ -629196,7 +629196,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Teatro Cambusa di Locarno è prevista una jam musicale a tema natalizio, realizzata insieme a Sofar Sounds Ticino. La serata si basa sull’improvvisazione aperta, con batteria, microfoni e amplificatori per chitarra e basso a disposizione di chi suona.",
+      "descriptionByLocale": {
+        "it": "Al Teatro Cambusa di Locarno è prevista una jam musicale a tema natalizio, realizzata insieme a Sofar Sounds Ticino. La serata si basa sull’improvvisazione aperta, con batteria, microfoni e amplificatori per chitarra e basso a disposizione di chi suona.",
+        "en": "Teatro Cambusa in Locarno will host a Christmas-themed music jam in collaboration with Sofar Sounds Ticino. The evening centers on open improvisation, with a drum kit, microphones, and guitar and bass amplifiers available for participants.",
+        "de": "Im Teatro Cambusa in Locarno findet gemeinsam mit Sofar Sounds Ticino eine weihnachtlich geprägte Musik-Jam statt. Im Mittelpunkt steht die offene Improvisation; Schlagzeug, Mikrofone sowie Verstärker für Gitarre und Bass stehen für Mitwirkende bereit.",
+        "fr": "Le Teatro Cambusa de Locarno accueille une jam musicale aux accents de Noël en collaboration avec Sofar Sounds Ticino. La soirée s’articule autour de l’improvisation ouverte, avec une batterie, des micros et des amplificateurs pour guitare et basse à disposition des musiciens."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AbD6QLR",
@@ -637486,7 +637494,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il concerto benefico di Natale è annunciato a Ginevra, nel Temple de la Madeleine, con Madeleine Ensemble tra gli interpreti. Il programma comprende canti natalizi e composizioni di Reichel, Zelenka e Vivaldi, tra cui un Magnificat e un Gloria.",
+      "descriptionByLocale": {
+        "it": "Il concerto benefico di Natale è annunciato a Ginevra, nel Temple de la Madeleine, con Madeleine Ensemble tra gli interpreti. Il programma comprende canti natalizi e composizioni di Reichel, Zelenka e Vivaldi, tra cui un Magnificat e un Gloria.",
+        "en": "A charity Christmas concert is scheduled in Geneva at the Temple de la Madeleine, with Madeleine Ensemble listed among the performers. The programme includes Christmas songs and works by Reichel, Zelenka and Vivaldi, including a Magnificat and a Gloria.",
+        "de": "In Genf ist ein Benefizkonzert zu Weihnachten im Temple de la Madeleine angekündigt; das Madeleine Ensemble ist als Mitwirkender genannt. Das Programm umfasst Weihnachtslieder und Werke von Reichel, Zelenka sowie Vivaldi, darunter ein Magnificat und ein Gloria.",
+        "fr": "Un concert de Noël caritatif est annoncé à Genève, au Temple de la Madeleine, avec Madeleine Ensemble parmi les interprètes. Le programme comprend des chants de Noël et des œuvres de Reichel, Zelenka et Vivaldi, dont un Magnificat et un Gloria."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "tio-agenda:65162",
