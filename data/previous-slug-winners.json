@@ -7514,6 +7514,15 @@
     "candidatesCount": 1,
     "canton": "BASILEA"
   },
+  "BASILEA::it::maestro-2a-classe-kantonale-verwaltung-basel-landschaft-therwil": {
+    "winnerJobIdentifier": "kanton-basel-landschaft-7d8b0677f810",
+    "winnerCanonical": "maestro-2a-classe-kantonale-verwaltung-basel-landschaft-therwil-e5614abfa6",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.8889,
+    "candidatesCount": 2,
+    "canton": "BASILEA"
+  },
   "BASILEA::it::magaziner-in-migros-sissach-genossenschaft-migros-basel-sissach": {
     "winnerJobIdentifier": "company-vms0xy",
     "winnerCanonical": "magazziniere-a-migros-sissach-genossenschaft-migros-basel-sissach",
@@ -10313,6 +10322,15 @@
     "candidatesCount": 2,
     "canton": "BE"
   },
+  "BE::en::seller-food-coop-genossenschaft-thun": {
+    "winnerJobIdentifier": "company-mx2x8c",
+    "winnerCanonical": "seller-food-coop-genossenschaft-thun-019aac",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.8333,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::en::seller-in-food-coop-genossenschaft-bern": {
     "winnerJobIdentifier": "company-pnz1sc",
     "winnerCanonical": "seller-food-coop-genossenschaft-bern-cf1067",
@@ -12941,6 +12959,15 @@
     "candidatesCount": 1,
     "canton": "BE"
   },
+  "BE::it::cyber-ingegnere-professional-cyber-electromagnetic-activities-swiss-armed-forces-vtg-bern-d7ak1y": {
+    "winnerJobIdentifier": "company-d7ak1y",
+    "winnerCanonical": "cyber-ingegnere-professional-cyber-electromagnetic-activities-swiss-armed-forces-vtg-bern-93ebddbbdf",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.8333,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::it::data-center-technician-switzerland-biel-on-site-reboot-monkey-biel": {
     "winnerJobIdentifier": "reboot-monkey-a13731368ba3",
     "winnerCanonical": "tecnico-data-center-svizzera-biel-on-site-reboot-monkey-biel",
@@ -13919,6 +13946,15 @@
     "decidedAt": "2026-10-26T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
     "score": 0.5,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
+  "BE::it::ict-controller-in-e-finanza-business-partner-in-swiss-armed-forces-vtg-bern-6rlh3a": {
+    "winnerJobIdentifier": "company-6rlh3a",
+    "winnerCanonical": "controller-ict-e-business-partner-finanziario-swiss-armed-forces-vtg-bern-c97d879290",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.6667,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -15112,10 +15148,10 @@
   },
   "BE::it::metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern": {
     "winnerJobIdentifier": "company-aduekj",
-    "winnerCanonical": "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-w-m-d-coop-genossenschaft-bern",
+    "winnerCanonical": "macellaio-a-specialista-della-carne-e-cuoco-a-m-f-d-coop-genossenschaft-bern",
     "decidedAt": "2026-12-04T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
-    "score": 0.7857,
+    "score": 0.1905,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -16686,12 +16722,12 @@
     "canton": "BE"
   },
   "BE::it::vendita-prodotti-alimentari-coop-genossenschaft-thun": {
-    "winnerJobIdentifier": "company-mx2x8c",
-    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-thun-019aac",
+    "winnerJobIdentifier": "company-3k8lfb",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-thun-edc4c2efb5",
     "decidedAt": "2026-12-04T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
     "score": 0.8571,
-    "candidatesCount": 1,
+    "candidatesCount": 3,
     "canton": "BE"
   },
   "BE::it::vendita-prodotti-freschi-coop-genossenschaft-interlaken": {
@@ -17469,11 +17505,11 @@
     "canton": "BE"
   },
   "BE::it::verkaufer-in-food-coop-thun-2": {
-    "winnerJobIdentifier": "company-zgrr6q",
-    "winnerCanonical": "verkaufer-in-food-coop-genossenschaft-thun-1f0286c8cd",
+    "winnerJobIdentifier": "company-g6e47k",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-thun-d81bec",
     "decidedAt": "2026-12-04T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
-    "score": 0.625,
+    "score": 0.1818,
     "candidatesCount": 3,
     "canton": "BE"
   },
@@ -18152,6 +18188,15 @@
     "candidatesCount": 1,
     "canton": "FR"
   },
+  "FR::en::wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch": {
+    "winnerJobIdentifier": "etat-de-fribourg-3e85b2cb6c37",
+    "winnerCanonical": "research-associate-etat-de-fribourg-givisiez",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.2727,
+    "candidatesCount": 2,
+    "canton": "FR"
+  },
   "FR::fr::anlagenfuhrer-w-m-process-operator-f-m-sika-ch": {
     "winnerJobIdentifier": "sika-a1eb943625a5",
     "winnerCanonical": "anlagenfuhrer-w-m-process-operateur-f-m-sika-dudingen",
@@ -18195,6 +18240,15 @@
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
     "score": 0.2857,
     "candidatesCount": 1,
+    "canton": "FR"
+  },
+  "FR::fr::wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch": {
+    "winnerJobIdentifier": "etat-de-fribourg-3e85b2cb6c37",
+    "winnerCanonical": "collaborateur-rice-scientifique-etat-de-fribourg-givisiez",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.25,
+    "candidatesCount": 2,
     "canton": "FR"
   },
   "FR::it::60-psicologo-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac": {
@@ -18746,6 +18800,15 @@
     "candidatesCount": 1,
     "canton": "FR"
   },
+  "FR::it::responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully": {
+    "winnerJobIdentifier": "etat-de-fribourg-93d0b70ca580",
+    "winnerCanonical": "responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully-d7d6aa764b",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.9,
+    "candidatesCount": 2,
+    "canton": "FR"
+  },
   "FR::it::sanitar-e-heizungsinstallateur-m-w-d-80-100-groupe-e-guin-dudingen": {
     "winnerJobIdentifier": "groupe-e-dba8406967b5",
     "winnerCanonical": "installatore-di-servizi-igienici-e-di-riscaldamento-m-f-80-100-groupe-e-guin-dudingen",
@@ -18865,10 +18928,10 @@
   },
   "FR::it::wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch": {
     "winnerJobIdentifier": "etat-de-fribourg-3e85b2cb6c37",
-    "winnerCanonical": "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2b21ad7c88",
+    "winnerCanonical": "collaboratore-trice-scientifico-a-etat-de-fribourg-givisiez",
     "decidedAt": "2026-12-04T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
-    "score": 0.4167,
+    "score": 0.2308,
     "candidatesCount": 2,
     "canton": "FR"
   },
@@ -23651,9 +23714,36 @@
     "candidatesCount": 2,
     "canton": "LU"
   },
+  "LU::de::fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-60-senevita-lu-luzern": {
+    "winnerJobIdentifier": "senevita-4068e8a43bb6",
+    "winnerCanonical": "fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-100-senevita-lu-luzern",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.8462,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::de::fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-60-senevita-ow-sarnen": {
     "winnerJobIdentifier": "senevita-d41e7386c248",
     "winnerCanonical": "fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-100-senevita-luzern",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.6429,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::de::fachfrau-mann-gesundheit-im-monats-oder-stundenlohnbis-100-senevita-casa-luzern-senevita": {
+    "winnerJobIdentifier": "senevita-4068e8a43bb6",
+    "winnerCanonical": "fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-100-senevita-lu-luzern",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.6429,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::de::fachfrau-mann-gesundheit-im-monats-oder-stundenlohnbis-100-senevita-ow-sarnen": {
+    "winnerJobIdentifier": "senevita-d41e7386c248",
+    "winnerCanonical": "fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-60-senevita-ow-sarnen",
     "decidedAt": "2026-12-04T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
     "score": 0.6429,
@@ -24668,6 +24758,15 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
+  "LU::en::fachfrau-mann-gesundheit-im-monats-oder-stundenlohnbis-100-senevita-casa-luzern-senevita": {
+    "winnerJobIdentifier": "senevita-4068e8a43bb6",
+    "winnerCanonical": "professional-health-in-monthly-or-hourly-wages-up-to-100-senevita-casa-luzern-senevita-casa-unterwalden",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.1905,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::en::fachmann-frau-betriebsunterhalt-fur-neuanlagenerstellung-und-gartenpflege-luzern-luzern": {
     "winnerJobIdentifier": "fachkraft-a3bd7deedf76",
     "winnerCanonical": "specialist-in-operational-maintenance-for-new-plant-construction-and-garden-maintenance-fachkraft-ch-gmbh-luzern-luzern",
@@ -24971,6 +25070,15 @@
     "decidedAt": "2026-10-26T00:00:00.000Z",
     "lastSeenAt": "2026-11-17T00:00:00.000Z",
     "score": 0.0588,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::en::mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-emmen-9d6hyq": {
+    "winnerJobIdentifier": "company-9d6hyq",
+    "winnerCanonical": "building-operations-employee-swiss-armed-forces-vtg-emmen",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.4167,
     "candidatesCount": 2,
     "canton": "LU"
   },
@@ -25802,6 +25910,15 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
+  "LU::fr::fachfrau-mann-gesundheit-im-monats-oder-stundenlohnbis-100-senevita-casa-luzern-senevita": {
+    "winnerJobIdentifier": "senevita-4068e8a43bb6",
+    "winnerCanonical": "sante-professionnelle-en-salaire-mensuel-ou-horaire-jusqu-a-100-senevita-casa-luzern-senevita-casa-unterwalden",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.1905,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::fr::fachmann-frau-betriebsunterhalt-fur-neuanlagenerstellung-und-gartenpflege-luzern-luzern": {
     "winnerJobIdentifier": "stellenpartner-9e6efbd5ff6f",
     "winnerCanonical": "agent-e-d-exploitation-pour-la-creation-de-nouveaux-amenagements-et-l-entretien-des-jardins-stellenpartner-ag-luzern",
@@ -26132,6 +26249,15 @@
     "decidedAt": "2026-10-26T00:00:00.000Z",
     "lastSeenAt": "2026-11-17T00:00:00.000Z",
     "score": 0.05,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::fr::mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-emmen-9d6hyq": {
+    "winnerJobIdentifier": "company-9d6hyq",
+    "winnerCanonical": "employe-e-d-exploitation-des-batiments-swiss-armed-forces-vtg-emmen",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.3333,
     "candidatesCount": 2,
     "canton": "LU"
   },
@@ -27179,6 +27305,15 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
+  "LU::it::collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-emmen-9d6hyq": {
+    "winnerJobIdentifier": "company-9d6hyq",
+    "winnerCanonical": "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-emmen-ca4c87bd8e",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.4667,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::it::collaboratore-trice-in-vendita-50-manor-ag-emmen": {
     "winnerJobIdentifier": "manor-6ef4c01396b3",
     "winnerCanonical": "impiegato-di-vendita-50-manor-ag-emmen",
@@ -27575,12 +27710,57 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
+  "LU::it::fachfrau-mann-gesundheit-im-monats-o-stundenlohnbis-100-senevita-casa-luzern-senevita-casa-unterwalden": {
+    "winnerJobIdentifier": "senevita-4068e8a43bb6",
+    "winnerCanonical": "salute-professionale-nel-salario-mensile-o-orario-40-60-senevita-lu-luzern",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.1429,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::it::fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-100-senevita-lu-luzern": {
+    "winnerJobIdentifier": "senevita-4068e8a43bb6",
+    "winnerCanonical": "salute-professionale-nel-salario-mensile-o-orario-40-60-senevita-lu-luzern",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.2,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::it::fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-60-senevita-lu-luzern": {
+    "winnerJobIdentifier": "senevita-4068e8a43bb6",
+    "winnerCanonical": "salute-professionale-nel-salario-mensile-o-orario-40-60-senevita-lu-luzern",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.2632,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::it::fachfrau-mann-gesundheit-im-monats-oder-stundenlohn-40-60-senevita-ow-sarnen": {
     "winnerJobIdentifier": "senevita-4068e8a43bb6",
     "winnerCanonical": "fachfrau-mann-gesundheit-im-monats-o-stundenlohnbis-100-senevita-casa-luzern-senevita-casa-unterwalden",
     "decidedAt": "2026-10-07T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
     "score": 0.3333,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::it::fachfrau-mann-gesundheit-im-monats-oder-stundenlohnbis-100-senevita-casa-luzern-senevita": {
+    "winnerJobIdentifier": "senevita-4068e8a43bb6",
+    "winnerCanonical": "salute-professionale-nel-salario-mensile-o-orario-40-60-senevita-lu-luzern",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.0952,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::it::fachfrau-mann-gesundheit-im-monats-oder-stundenlohnbis-100-senevita-ow-sarnen": {
+    "winnerJobIdentifier": "senevita-d41e7386c248",
+    "winnerCanonical": "salute-professionale-nel-salario-mensile-o-orario-40-60-senevita-ow-sarnen",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.15,
     "candidatesCount": 2,
     "canton": "LU"
   },
@@ -28395,20 +28575,20 @@
     "canton": "LU"
   },
   "LU::it::mitarbeiter-in-labor-emmi-ch": {
-    "winnerJobIdentifier": "emmi-63842e220a62",
-    "winnerCanonical": "laborant-in-emmi-ch",
+    "winnerJobIdentifier": "emmi-63842e220a62-ra94d9d53",
+    "winnerCanonical": "collaboratore-trice-labor-emmi-dagmersellen",
     "decidedAt": "2026-12-04T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
-    "score": 0.5,
+    "score": 0.25,
     "candidatesCount": 2,
     "canton": "LU"
   },
   "LU::it::mitarbeiter-in-labor-emmi-ch-2": {
-    "winnerJobIdentifier": "emmi-63842e220a62",
-    "winnerCanonical": "laborant-in-emmi-ch",
+    "winnerJobIdentifier": "emmi-63842e220a62-ra94d9d53",
+    "winnerCanonical": "collaboratore-trice-labor-emmi-dagmersellen",
     "decidedAt": "2026-12-04T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
-    "score": 0.4286,
+    "score": 0.2222,
     "candidatesCount": 2,
     "canton": "LU"
   },
@@ -64952,6 +65132,15 @@
     "candidatesCount": 1,
     "canton": "ZH"
   },
+  "ZH::it::integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64": {
+    "winnerJobIdentifier": "company-s4de64",
+    "winnerCanonical": "responsabile-delle-integrazioni-sap-swiss-armed-forces-vtg-dubendorf",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.4615,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::it::it-application-manager-in-stadt-zuerich-zurigo-50664": {
     "winnerJobIdentifier": "stadt-zuerich-ebe0e147c966",
     "winnerCanonical": "project-manager-80-100-stadt-zurich-zurich",
@@ -69474,6 +69663,15 @@
     "winnerJobIdentifier": "company-cb8l8j",
     "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-schwerzenbach-6229753320",
     "decidedAt": "2026-11-27T00:00:00.000Z",
+    "lastSeenAt": "2026-12-04T00:00:00.000Z",
+    "score": 0.8571,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::it::vendita-prodotti-alimentari-coop-genossenschaft-winterthur": {
+    "winnerJobIdentifier": "company-20q56g",
+    "winnerCanonical": "vendita-prodotti-alimentari-coop-genossenschaft-winterthur-281072b22f",
+    "decidedAt": "2026-12-04T00:00:00.000Z",
     "lastSeenAt": "2026-12-04T00:00:00.000Z",
     "score": 0.8571,
     "candidatesCount": 2,
