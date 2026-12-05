@@ -4,6 +4,7 @@ import { repairJobTranslationSemanticsInPlace } from './job-title-semantic-repai
 import { losslessSlugTitle, slugDropsSourceWords } from './job-title-identity.mjs';
 import { jobSlugsUnpublished, mayReplacePublishedSlug, slugWasServed } from './published-slug-stability.mjs';
 import { stripEntityArtifactTokens } from './entity-artifact-slug.mjs';
+import { introducesOffensiveTerm } from './offensive-term-guard.mjs';
 import { decode as decodeHTML } from 'html-entities';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -149,7 +150,25 @@ function freeTranslateObservedDetailed(ctx, options) {
   });
 }
 
-async function translateJobFieldWithFallback({
+/**
+ * A title translation that introduces an offensive term the employer's title
+ * does not carry ("Aiuto muratore" -> "Murder aid") is a failed translation,
+ * not a title: it is dropped, so the caller falls back to the source-language
+ * title instead of publishing an invented one (K7, scripts/lib/offensive-term-guard.mjs).
+ */
+function dropOffensiveTitleTranslation(translated, sourceText, targetLang) {
+  if (!translated || typeof translated !== 'string') return translated;
+  return introducesOffensiveTerm(translated, targetLang, sourceText) ? null : translated;
+}
+
+async function translateJobFieldWithFallback(args) {
+  const result = await translateJobFieldWithFallbackUnguarded(args);
+  return args.kind === 'title'
+    ? dropOffensiveTitleTranslation(result, args.text, args.targetLang)
+    : result;
+}
+
+async function translateJobFieldWithFallbackUnguarded({
   text,
   sourceLang,
   targetLang,
@@ -1553,6 +1572,9 @@ export function hardenJobLocaleFields({ dataJobsPath, fillEmptyWithSourceCopy = 
   }
   const keepsServedSlug = (job, locale, slug, identity) => !sharedLocaleSlugs.has(`${locale}|${slug}`)
     && !mayReplacePublishedSlug(slug, identity, { job, locale });
+  // Routes already owned by some job of this file (current slug or redirect):
+  // an offensive_repair slug must not take another job's route.
+  const offensiveRepairClaims = buildLocaleSlugClaims(raw);
 
   for (const job of raw) {
     let jobChanged = false;
@@ -1729,6 +1751,25 @@ export function hardenJobLocaleFields({ dataJobsPath, fillEmptyWithSourceCopy = 
       }
       if (String(job.slugByLocale.it || '').trim() !== repairedCoopGroupItSlug) {
         job.slugByLocale.it = repairedCoopGroupItSlug;
+        jobChanged = true;
+      }
+    }
+
+    // offensive_repair (K7): a translated title or slug that introduces an
+    // offensive term the employer's title lacks falls back to the source
+    // language, the old slug becomes a 301. Runs before every other slug writer
+    // and is NOT subject to published-slug stability or the registry pin: it is
+    // the one sanctioned exception to both (see repairOffensiveJobLocales).
+    {
+      const offensiveRepair = repairOffensiveJobLocales(job, {
+        sourceLang: titleSourceLang,
+        claims: offensiveRepairClaims,
+      });
+      if (offensiveRepair.titles + offensiveRepair.slugs > 0) {
+        if (offensiveRepair.slugs > 0) {
+          slugChangeCount.offensive_repair = (slugChangeCount.offensive_repair || 0) + offensiveRepair.slugs;
+          console.log(`  🔄 SLUG offensive_repair: ${job.companyKey || job.company} | ${offensiveRepair.slugs} slug(s), ${offensiveRepair.titles} title(s) reverted to the source language`);
+        }
         jobChanged = true;
       }
     }
@@ -2031,7 +2072,8 @@ export function hardenJobLocaleFields({ dataJobsPath, fillEmptyWithSourceCopy = 
       if (!shouldRepairTitle) continue;
 
       const heuristicallyLocalized = heuristicTranslateJobTitle(sourceTitleFallback, locale);
-      if (heuristicallyLocalized && normalize(heuristicallyLocalized) !== normalize(sourceTitleFallback)) {
+      if (heuristicallyLocalized && normalize(heuristicallyLocalized) !== normalize(sourceTitleFallback)
+          && !introducesOffensiveTerm(heuristicallyLocalized, locale, sourceTitleFallback)) {
         if (String(job.titleByLocale[locale] || '').trim() !== heuristicallyLocalized) {
           job.titleByLocale[locale] = heuristicallyLocalized;
           jobChanged = true;
@@ -2838,7 +2880,13 @@ function titleHasGermanWords(text, targetLocale) {
   return words.some(w => DE_TITLE_WORDS.has(w));
 }
 
-export async function aiTranslateJobTitleDCC({ title, locale, sourceLang = 'en' }, ctx = {}) {
+export async function aiTranslateJobTitleDCC(args, ctx = {}) {
+  const translated = await aiTranslateJobTitleUnguardedDCC(args, ctx);
+  const dropped = dropOffensiveTitleTranslation(translated, args?.title, args?.locale);
+  return dropped === null ? '' : dropped;
+}
+
+async function aiTranslateJobTitleUnguardedDCC({ title, locale, sourceLang = 'en' }, ctx = {}) {
   const {
     buildAiCacheKey, getCachedAiResponse, setCachedAiResponse,
     AI_CACHE_RAW_SENTINEL, callLLM,
@@ -6394,9 +6442,16 @@ export function slugify(input = '', maxLen = 140) {
 
 // ── Slug quality checks ──────────────────────────────────────
 
-export function isLowQualityLocalizedTitle(value = '') {
+/**
+ * @param {string} value
+ * @param {{ locale?: string, sourceText?: string }} [opts] when `locale` is
+ *   given, a title that introduces an offensive term `sourceText` (the
+ *   employer's title) lacks is low quality (K7).
+ */
+export function isLowQualityLocalizedTitle(value = '', opts = {}) {
   const t = normalizeSpace(value || '');
   if (!t) return true;
+  if (opts && opts.locale && introducesOffensiveTerm(t, opts.locale, opts.sourceText || '')) return true;
   if (t.length < 3) return true;
   if (/^(h|he|her|here|here is|title|job title)\b/i.test(t)) return true;
   if (/^[\W_]+$/.test(t)) return true;
@@ -6414,9 +6469,10 @@ const SLUG_BOILERPLATE_PATTERNS = [
   /approccio-locale-e-visione/,
 ];
 
-export function isLowQualityLocalizedSlug(value = '') {
+export function isLowQualityLocalizedSlug(value = '', opts = {}) {
   const s = normalizeSpace(value || '');
   if (!s) return true;
+  if (opts && opts.locale && introducesOffensiveTerm(s, opts.locale, opts.sourceText || '')) return true;
   if (s.length < 12) return true;
   if (/^(h|he|her|here)(-|$)/i.test(s)) return true;
   if (!/^[a-z0-9-]+$/i.test(s)) return true;
@@ -6763,6 +6819,13 @@ export function registryPinnedLocaleSlug(registered, locale, sourceLang, opts = 
   const regLoc = normalizeSpace(String(registered.slugByLocale[locale] || ''));
   if (!regLoc) return null;
   const src = sourceLang || null;
+  // offensive_repair exception (K7): the immutable registry must not re-pin a
+  // slug whose translated title carries a term the employer's title lacks. The
+  // source locale is never judged: it spells the employer's own words.
+  if (locale !== src) {
+    const employerTitle = String(opts?.sourceTitle || (src && opts?.titleByLocale?.[src]) || '').trim();
+    if (introducesOffensiveTerm(regLoc, locale, employerTitle)) return null;
+  }
   if (src && locale !== src) {
     const regSrc = normalizeSpace(String(registered.slugByLocale[src] || ''));
     // Source-copy guard: mirror mergeAndDeduplicate + post-AI backfill. A
@@ -8527,10 +8590,14 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
           // A disambiguator retrofit is an intentional identity migration.
           // The generic token-containment rule would otherwise call
           // `base-slug` and `base-slug-hash` stable and keep the collision.
-          const stable = !disambiguatorChanged && isSlugStable(oldSlug, newSlug, {
-            existingLocation: old.addressLocality || old.location || '',
-            newLocation: fresh.addressLocality || fresh.location || '',
-          });
+          // An offensive old slug is never "stable" (offensive_repair, K7):
+          // keeping it would undo the repair on the next crawl.
+          const stable = !disambiguatorChanged
+            && !slugIsOffensiveForJob(oldSlug, locale, fresh)
+            && isSlugStable(oldSlug, newSlug, {
+              existingLocation: old.addressLocality || old.location || '',
+              newLocation: fresh.addressLocality || fresh.location || '',
+            });
           if (stable) {
             fresh.slugByLocale[locale] = oldSlug;
           } else {
@@ -8788,6 +8855,215 @@ export function shouldReusePreviousLocalization(prev = {}, next = {}, cfg = {}) 
   if (deltaRatio > cfg.maxLengthDeltaRatio) return false;
 
   return true;
+}
+
+// ── Offensive machine translations (K7) ──────────────────────────────────────
+//
+// A translator can turn a harmless employer title into an offensive one
+// ("Aiuto muratore" -> "Murder aid"). The title is then shown, the slug is
+// derived from it, and the published-slug rule freezes that URL. This is the
+// repair for records that already carry such a title or slug.
+//
+// It is the ONE sanctioned exception to published-slug stability: the slug is
+// not merely title-derived, it is offensive, so keeping it "because it was
+// served" would keep the offence. The exception lives in three places that
+// all call `slugIsOffensiveForJob`: this repair, `mayReplacePublishedSlug`
+// (published-slug-stability.mjs) and `registryPinnedLocaleSlug` (the immutable
+// registry must not re-pin the offensive slug).
+//
+// Fallback is the employer's own title and slug (source language): the page
+// shows the original title, never an invented one. The offensive slug goes to
+// `previousSlugsByLocale`, so it answers with one 301 to the new slug; the new
+// slug leaves `previousSlugs` (`cleanPreviousSlugsPerLocale`), so there is
+// neither a 404 nor a chain nor a self-redirect.
+
+const offensiveRepairStats = { records: 0, slugs: 0, titles: 0 };
+
+export function getOffensiveRepairStats() {
+  return { ...offensiveRepairStats };
+}
+
+export function resetOffensiveRepairStats() {
+  offensiveRepairStats.records = 0;
+  offensiveRepairStats.slugs = 0;
+  offensiveRepairStats.titles = 0;
+}
+
+/** `offensive_repair: N records, M slugs` (the line assemble-jobs prints). */
+export function formatOffensiveRepairLog(stats = offensiveRepairStats) {
+  return `offensive_repair: ${stats.records} records, ${stats.slugs} slugs`;
+}
+
+function offensiveSourceText(job) {
+  const out = [job?.title];
+  const sourceLang = job?.sourceLang;
+  if (sourceLang && job?.titleByLocale && typeof job.titleByLocale === 'object') {
+    out.push(job.titleByLocale[sourceLang]);
+  }
+  return out.filter(Boolean).join(' ');
+}
+
+/**
+ * Does `slug` (the slug of `locale`) carry an offensive term the employer's
+ * own title does not? Source-locale slugs are never judged: they spell the
+ * employer's words.
+ *
+ * @param {string} slug
+ * @param {string} locale
+ * @param {object} job
+ * @returns {boolean}
+ */
+export function slugIsOffensiveForJob(slug, locale, job) {
+  const value = String(slug || '').trim();
+  if (!value || !job || typeof job !== 'object') return false;
+  if (locale && job.sourceLang && locale === job.sourceLang) return false;
+  return introducesOffensiveTerm(value, locale, offensiveSourceText(job));
+}
+
+/**
+ * `locale|slug` -> ids of the jobs that own it (current slug or redirect), for
+ * the collision check of the repair below.
+ *
+ * @param {object[]} jobs
+ * @returns {Map<string, Set<string>>}
+ */
+export function buildLocaleSlugClaims(jobs) {
+  const claims = new Map();
+  const add = (locale, slug, owner) => {
+    const value = String(slug || '').trim();
+    if (!value) return;
+    const key = `${locale}|${value}`;
+    if (!claims.has(key)) claims.set(key, new Set());
+    claims.get(key).add(owner);
+  };
+  for (const job of Array.isArray(jobs) ? jobs : []) {
+    if (!job || typeof job !== 'object') continue;
+    const owner = String(job.id || job.slug || '');
+    add('it', job.slug, owner);
+    for (const locale of DEFAULT_LOCALES) {
+      add(locale, job.slugByLocale?.[locale], owner);
+      const previous = job.previousSlugsByLocale?.[locale];
+      if (Array.isArray(previous)) for (const slug of previous) add(locale, slug, owner);
+    }
+  }
+  return claims;
+}
+
+function claimedByAnotherJob(claims, locale, slug, owner) {
+  if (!claims) return false;
+  const owners = claims.get(`${locale}|${slug}`);
+  if (!owners) return false;
+  for (const id of owners) if (id !== owner) return true;
+  return false;
+}
+
+function resolveOffensiveSourceLang(job, hint) {
+  const known = (value) => (DEFAULT_LOCALES.includes(value) ? value : '');
+  return known(hint) || known(pinnedTitleSourceLang(job)) || known(job?.sourceLang)
+    || detectLang(String(job?.title || ''), 'it');
+}
+
+/**
+ * Repair the offensive machine translations of one job, in place.
+ *
+ * @param {object} job
+ * @param {{ sourceLang?: string, claims?: Map<string, Set<string>>, count?: boolean }} [opts]
+ *   `claims` (buildLocaleSlugClaims) makes a new slug avoid another job's route
+ * @returns {{ titles: number, slugs: number }} locale slots repaired
+ */
+export function repairOffensiveJobLocales(job, { sourceLang, claims, count = true } = {}) {
+  const result = { titles: 0, slugs: 0 };
+  if (!job || typeof job !== 'object') return result;
+  const titles = job.titleByLocale && typeof job.titleByLocale === 'object' ? job.titleByLocale : null;
+  const slugs = job.slugByLocale && typeof job.slugByLocale === 'object' ? job.slugByLocale : null;
+  if (!titles && !slugs) return result;
+
+  const src = resolveOffensiveSourceLang(job, sourceLang);
+  const sourceTitle = String(titles?.[src] || job.title || '').trim();
+  const sourceText = [job.title, titles?.[src]].filter(Boolean).join(' ');
+  const sourceSlug = String(slugs?.[src] || '').trim();
+  const owner = String(job.id || job.slug || '');
+  const company = String(job.company || '').trim();
+  const location = String(job.addressLocality || job.location || '').trim();
+  const disambiguator = String(job.slugDisambiguator || '').trim();
+
+  for (const locale of DEFAULT_LOCALES) {
+    if (locale === src) continue;
+    const title = String(titles?.[locale] || '').trim();
+    const slug = String(slugs?.[locale] || '').trim();
+    const titleBad = Boolean(title) && sourceTitle && introducesOffensiveTerm(title, locale, sourceText);
+    const slugBad = Boolean(slug) && introducesOffensiveTerm(slug, locale, sourceText);
+    if (!titleBad && !slugBad) continue;
+
+    if (titleBad) {
+      // Source-language title until a clean translation exists; the retranslation
+      // queue retries, and every translation writer drops an offensive result.
+      titles[locale] = sourceTitle;
+      job.needsRetranslation = true;
+      result.titles += 1;
+    }
+    if (!slugs) continue;
+
+    const currentTitle = String(titles?.[locale] || '').trim();
+    const fromTitle = () => {
+      const base = slugifyLocalizedLabel([currentTitle, company, location].filter(Boolean).join(' '));
+      return disambiguator ? appendSlugDisambiguator(truncateSlugAtWordBoundary(base, 120), disambiguator) : base;
+    };
+    const clean = (candidate) => Boolean(candidate)
+      && !introducesOffensiveTerm(candidate, locale, sourceText);
+    let next = '';
+    if (!titleBad && clean(fromTitle())) next = fromTitle();
+    else if (clean(sourceSlug)) next = sourceSlug;
+    else if (clean(fromTitle())) next = fromTitle();
+    if (!next) continue;
+
+    if (claimedByAnotherJob(claims, locale, next, owner)) {
+      const hash = createHash('sha1').update(owner).digest('hex');
+      next = [8, 12, 16]
+        .map((n) => appendSlugDisambiguator(next, hash.slice(0, n)))
+        .find((candidate) => !claimedByAnotherJob(claims, locale, candidate, owner)) || next;
+    }
+    if (next === slug) continue;
+
+    addPreviousSlugForLocale(job, locale, slug, DEFAULT_PREV_SLUG_CAP, 'offensive_repair');
+    slugs[locale] = next;
+    if (locale === 'it' && String(job.slug || '').trim() === slug) job.slug = next;
+    if (claims) {
+      const key = `${locale}|${next}`;
+      if (!claims.has(key)) claims.set(key, new Set());
+      claims.get(key).add(owner);
+    }
+    result.slugs += 1;
+  }
+
+  if (result.titles + result.slugs > 0) {
+    cleanPreviousSlugsPerLocale(job);
+    if (count) {
+      offensiveRepairStats.records += 1;
+      offensiveRepairStats.slugs += result.slugs;
+      offensiveRepairStats.titles += result.titles;
+    }
+  }
+  return result;
+}
+
+/**
+ * @param {object[]} jobs
+ * @returns {{ records: number, slugs: number, titles: number }}
+ */
+export function repairOffensiveJobsInPlace(jobs) {
+  const total = { records: 0, slugs: 0, titles: 0 };
+  if (!Array.isArray(jobs) || jobs.length === 0) return total;
+  const claims = buildLocaleSlugClaims(jobs);
+  for (const job of jobs) {
+    const r = repairOffensiveJobLocales(job, { claims });
+    if (r.titles + r.slugs > 0) {
+      total.records += 1;
+      total.slugs += r.slugs;
+      total.titles += r.titles;
+    }
+  }
+  return total;
 }
 
 /**
