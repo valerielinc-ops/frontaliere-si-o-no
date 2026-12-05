@@ -445,3 +445,48 @@ describe('static rendering of the recency hubs', () => {
     expect(html).toContain('/cerca-lavoro-ticino/due/');
   });
 });
+
+describe('recency hub model: main list is scoped to the canton of the hub', () => {
+  const mixed = () => [
+    job('ti-1', 1),
+    job('ti-2', 5),
+    job('zh-1', 2, { canton: 'ZH', location: 'Zurigo' }),
+    job('ge-1', 3, { canton: 'GE', location: 'Ginevra' }),
+    job('ti-vecchio', 90),
+  ];
+
+  it.each(LOCALES)('%s: count, cards and compact list hold only Ticino; others are linked separately', (locale) => {
+    const model = buildJobRecencyLandingModel(modelOptions(mixed(), locale, {
+      maxJobs: 1, maxLinkedJobs: 10, scopeCanton: 'TI', maxOtherCantonJobs: 10,
+    }));
+    expect(model.totalJobs).toBe(2);
+    expect(model.heading).toContain('(2)');
+    expect(model.title).toContain('2');
+    const main = [...model.jobs, ...model.moreJobs];
+    expect(main.map((j) => j.href)).toEqual([
+      `${BASE}${PREFIX[locale]}/${SECTION[locale]}/ti-1/`,
+      `${BASE}${PREFIX[locale]}/${SECTION[locale]}/ti-2/`,
+    ]);
+    expect(model.jobs.every((j) => j.canton === 'TI')).toBe(true);
+    // Other cantons keep their own canton section in the URL.
+    expect(model.otherCantonJobs.map((j) => j.href.split('/').filter(Boolean).pop())).toEqual(['zh-1', 'ge-1']);
+    expect(model.otherCantonJobs.every((j) => !j.href.includes(`/${SECTION[locale]}/`))).toBe(true);
+  });
+
+  it('every href linked without scoping is still linked with scoping (no link lost)', () => {
+    const hrefs = (m: ReturnType<typeof buildJobRecencyLandingModel>) =>
+      [...m.jobs, ...m.moreJobs, ...m.otherCantonJobs].map((j) => j.href).sort();
+    const before = buildJobRecencyLandingModel(modelOptions(mixed(), 'it', { maxJobs: 2, maxLinkedJobs: 10 }));
+    const after = buildJobRecencyLandingModel(modelOptions(mixed(), 'it', {
+      maxJobs: 2, maxLinkedJobs: 10, scopeCanton: 'TI', maxOtherCantonJobs: 10,
+    }));
+    expect(before.totalJobs).toBe(4);
+    expect(hrefs(after)).toEqual(hrefs(before));
+  });
+
+  it('without scopeCanton nothing changes (router/legacy callers)', () => {
+    const model = buildJobRecencyLandingModel(modelOptions(mixed(), 'it', { maxJobs: 10 }));
+    expect(model.totalJobs).toBe(4);
+    expect(model.otherCantonJobs).toEqual([]);
+  });
+});

@@ -181,6 +181,26 @@ const ADDED_JOBS_COPY: Record<JobLandingLocale, { heading: string; note: string 
   },
 };
 
+/** Heading and note of the separate list of window jobs located outside Ticino. */
+const OTHER_CANTONS_COPY: Record<JobLandingLocale, { heading: string; note: string }> = {
+  it: {
+    heading: 'Annunci recenti in altri cantoni',
+    note: 'Offerte con luogo di lavoro fuori dal Ticino, pubblicate nello stesso periodo. Non sono comprese nel conteggio qui sopra.',
+  },
+  en: {
+    heading: 'Recent openings in other cantons',
+    note: 'Openings located outside Ticino, published in the same period. They are not included in the count above.',
+  },
+  de: {
+    heading: 'Aktuelle Stellen in anderen Kantonen',
+    note: 'Stellen mit Arbeitsort ausserhalb des Tessins, im selben Zeitraum veröffentlicht. Sie sind in der Zahl oben nicht enthalten.',
+  },
+  fr: {
+    heading: 'Offres récentes dans d’autres cantons',
+    note: 'Offres situées hors du Tessin, publiées pendant la même période. Elles ne sont pas comprises dans le nombre ci-dessus.',
+  },
+};
+
 /**
  * Link-only list of the window jobs that did not fit the rich cards. Hrefs are
  * site-relative (the page is on the canonical origin): a window can hold
@@ -330,6 +350,10 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             maxJobs: RECENCY_HUB_CARD_LIMIT,
             maxLinkedJobs: RECENCY_HUB_MAX_LINKED_JOBS,
             maxAddedJobs: isLinkable ? RECENCY_HUB_MAX_LINKED_JOBS : 0,
+            // The page, its count and its title speak about Ticino: only
+            // Ticino jobs form the main list; the rest is linked separately.
+            scopeCanton: 'TI',
+            maxOtherCantonJobs: RECENCY_HUB_MAX_LINKED_JOBS,
             isLinkable,
           });
 
@@ -374,6 +398,13 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             ADDED_JOBS_COPY[locale].heading,
             BASE_URL,
             { marker: 'data-recency-added-jobs', note: ADDED_JOBS_COPY[locale].note },
+          );
+
+          const otherCantonsHtml = renderRecencyCompactListHtml(
+            model.otherCantonJobs,
+            OTHER_CANTONS_COPY[locale].heading,
+            BASE_URL,
+            { marker: 'data-recency-other-cantons', note: OTHER_CANTONS_COPY[locale].note },
           );
 
           // SEO content gate (text-to-HTML ratio): the recency hubs were
@@ -465,7 +496,7 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
           // variant x locale combo emits regardless of job count, so the
           // robots tag must be computed per-render from the actual assembled
           // body content instead of assumed indexable.
-          const recencyBodyHtml = `${jobsHtml}${allJobsHtml}${addedJobsHtml}${proseHtml}${faqHtml}${commuterContextHtml}`;
+          const recencyBodyHtml = `${jobsHtml}${allJobsHtml}${addedJobsHtml}${otherCantonsHtml}${proseHtml}${faqHtml}${commuterContextHtml}`;
           const recencyRobotsTag = robotsMetaEnhancedForContent(recencyBodyHtml);
 
           const html = `<!doctype html>
@@ -538,6 +569,7 @@ ${alternates}
       </section>
       ${allJobsHtml}
       ${addedJobsHtml}
+      ${otherCantonsHtml}
       ${proseHtml}
       ${faqHtml}
       ${commuterContextHtml}

@@ -19,6 +19,7 @@ import { newJobFirstSeenIso } from '../scripts/lib/new-jobs-sitemap.mjs';
 import type { JobLandingLocale } from './jobEditorialLanding';
 import { buildRecencyHubTitle } from '../services/seo/job-board-titles';
 import { buildRecencyHubMeta } from '../services/seo/meta-descriptions';
+import { expandCantonGroup } from '../services/cantonList';
 import { buildCanonicalJobDetailPath, type CanonicalJobDetailJob } from './shared/jobDetailPath';
 
 export type JobRecencyVariant = 'last-3-days' | 'since-yesterday';
@@ -93,6 +94,13 @@ export interface JobRecencyLandingModel {
    * feeds `datePosted`, `totalJobs`, the title/description counts or JSON-LD.
    */
   addedJobs: RecencyCompactJobLink[];
+  /**
+   * Window jobs of OTHER cantons than the one the hub is about (only when the
+   * builder got `scopeCanton`). They are not part of `totalJobs`, the title,
+   * the cards or the JSON-LD: the page links them from a separate section so
+   * that no link disappears while the main list stays truthful.
+   */
+  otherCantonJobs: RecencyCompactJobLink[];
   faq: Array<{ question: string; answer: string }>;
 }
 
@@ -537,6 +545,16 @@ export function buildJobRecencyLandingModel(options: {
    * Requires `isLinkable`: without the gate the list is empty (fail closed).
    */
   maxAddedJobs?: number;
+  /**
+   * Canton code the hub is about (e.g. `TI`). When set, the main list, the
+   * count and everything derived from it contain only jobs of that canton
+   * (group membership as in `expandCantonGroup`); the window jobs of other
+   * cantons go to `otherCantonJobs`, capped by `maxOtherCantonJobs`.
+   * Omitted = no scoping (router/tests keep the old behaviour).
+   */
+  scopeCanton?: string;
+  /** Cap of `otherCantonJobs`. Default 0 = none. */
+  maxOtherCantonJobs?: number;
 }): JobRecencyLandingModel {
   const { locale, variant } = options;
   const copy = COPY[variant][locale];
@@ -561,10 +579,15 @@ export function buildJobRecencyLandingModel(options: {
     }
     return href;
   };
-  const matching = options.jobs.filter((job) => (
+  const scopeMembers = options.scopeCanton ? new Set(expandCantonGroup(options.scopeCanton)) : null;
+  const inScope = (job: JobLike): boolean => (
+    !scopeMembers || scopeMembers.has(String((job as { canton?: unknown }).canton || ''))
+  );
+  const windowAdmitted = options.jobs.filter((job) => (
     isWithinWindow(getJobFreshnessDate(job as JobLike, now), now, windowDays)
     && (!options.isLinkable || options.isLinkable(job as JobLike, hrefFor(job as JobLike)))
   ));
+  const matching = windowAdmitted.filter((job) => inScope(job as JobLike));
   // Two postings can share one canonical URL (the active emitter keeps the
   // first); link each URL once, keeping the freshest posting.
   const seenHrefs = new Set<string>();
@@ -660,6 +683,31 @@ export function buildJobRecencyLandingModel(options: {
     }
   }
 
+  // Other cantons of the same window: separate link-only list, after the
+  // scoped lists and disjoint from them (same admission gate, one link per URL).
+  const maxOtherCantonJobs = scopeMembers ? Math.max(0, options.maxOtherCantonJobs ?? 0) : 0;
+  const otherCantonJobs: RecencyCompactJobLink[] = [];
+  if (maxOtherCantonJobs > 0) {
+    const others = sortByFreshness(
+      windowAdmitted.filter((job) => !inScope(job as JobLike)) as JobLike[],
+      now,
+    );
+    for (const job of others) {
+      if (otherCantonJobs.length >= maxOtherCantonJobs) break;
+      const href = hrefFor(job);
+      if (seenHrefs.has(href)) continue;
+      seenHrefs.add(href);
+      const j = job as Record<string, unknown>;
+      const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
+      otherCantonJobs.push({
+        title: normalizeSpace(String(titleByLocale[locale] || j.title || 'Offerta lavoro')),
+        company: normalizeSpace(j.company),
+        location: normalizeSpace(j.location),
+        href,
+      });
+    }
+  }
+
   const sisterSlug = JOB_RECENCY_LANDING_SLUGS[otherVariant(variant)][locale];
   const sisterLinkHref = buildRecencyHref(baseUrl, options.localePrefix, options.sectionSlug, sisterSlug);
 
@@ -696,6 +744,7 @@ export function buildJobRecencyLandingModel(options: {
     jobs,
     moreJobs,
     addedJobs,
+    otherCantonJobs,
     faq: copy.faq,
   };
 }
