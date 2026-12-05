@@ -17,9 +17,7 @@
  * key.
  */
 import { describe, it, expect } from 'vitest';
-import fs from 'node:fs';
-import { fetchJobDetails, jobMatchKey } from '../scripts/update-grace-jobs.mjs';
-import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
+import { buildGraceHoteljobSnapshot, jobMatchKey } from '../scripts/update-grace-jobs.mjs';
 
 describe('Grace La Margna jobMatchKey', () => {
   it('produces a distinct key per hotelcareer job-id, not the shared company-page id', () => {
@@ -56,17 +54,29 @@ describe('Grace La Margna jobMatchKey', () => {
   it('falls back to the job slug when the URL is empty', () => {
     expect(jobMatchKey({ url: '', slug: 'My-Slug' })).toBe('my-slug');
   });
+});
 
-  it('preserves Hotelcareer zero evidence through details and the bespoke slice writer', async () => {
-    const sourceZero = markAuthoritativeEmptySnapshot([], 'Hotelcareer confirms zero Grace offers');
-    await expect(fetchJobDetails(sourceZero)).resolves.toBe(sourceZero);
-    expect(isAuthoritativeEmptySnapshot(sourceZero)).toBe(true);
-
-    const source = fs.readFileSync(new URL('../scripts/update-grace-jobs.mjs', import.meta.url), 'utf8');
-    expect(source).toContain('markAuthoritativeEmptySnapshot([], zeroEvidence)');
-    expect(source).toContain('authoritativeEmptyJobs: authoritativeEmptyEvidence ? targetExisting : []');
-    expect(source).toContain('failWhenNoJobs: !stats.authoritativeEmptyEvidence');
-    expect(source).toContain('housekeepingProof: sourceZeroHousekeepingProof');
-    expect(source).toContain('authoritativeEmptySnapshot: Boolean(stats.authoritativeEmptyEvidence)');
-  });
+it('preserves the published Grace URL when switching to Hoteljob', () => {
+  const companySlug = 'grace-la-margna-st-moritz';
+  const existingUrl = 'https://www.hotelcareer.com/jobs/grace-la-margna-st-moritz-120155/steward-3814645';
+  const entry = {
+    id: '3814645',
+    companySlug,
+    positionTitle: 'Steward',
+    url: 'https://www.hotelcareer.ch/popup.php?sei_id=8&id=3814645',
+    date: '2026-11-03T00:00:00.000Z',
+  };
+  function profile(entries: unknown[]) {
+    const payload = { props: { pageProps: { data: { companySlug, entries } } } };
+    return `<script id="__NEXT_DATA__">${JSON.stringify(payload)}</script>`;
+  }
+  const existing = [{ companyKey: 'grace-la-margna', url: existingUrl }];
+  const [job] = buildGraceHoteljobSnapshot(profile([entry]), existing);
+  expect(job.url).toBe(existingUrl);
+  expect(job.applyUrl).toBe('https://hoteljob.ch/job/3814645');
+  expect(job.datePosted).toBe('2026-11-03');
+  expect(jobMatchKey(job)).toBe(jobMatchKey({ url: job.applyUrl }));
+  expect(() => buildGraceHoteljobSnapshot(profile([]), existing)).toThrow();
+  expect(() => buildGraceHoteljobSnapshot(profile([entry, entry]), existing)).toThrow();
+  expect(() => buildGraceHoteljobSnapshot(profile([{ ...entry, id: '123' }]), existing)).toThrow();
 });

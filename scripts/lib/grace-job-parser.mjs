@@ -1,9 +1,6 @@
 import { STRONG_PHRASES } from './validate-job-url.mjs';
 import { assertExtractionComplete } from './extraction-completeness.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { hotelcareerEmptyEmployerPageEvidence } from './hotelcareer-employer-page.mjs';
-
-export const GRACE_HOTELCAREER_PROFILE_PATH = '/emploi/grace-la-margna-st-moritz-120155';
 
 function compact(text = '') {
   return String(text || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
@@ -90,51 +87,10 @@ export function selectGraceDescription({
 export function parseDeclaredJobTotal(tabText = '') {
   const text = compact(tabText);
   if (!text) return null;
-  const matches = [...text.matchAll(/\((\d{1,4})\)/g)];
-  if (matches.length !== 1) return null;
-  const value = Number(matches[0][1]);
+  const match = text.match(/\((\d{1,4})\)/);
+  if (!match) return null;
+  const value = Number(match[1]);
   return Number.isInteger(value) && value >= 0 ? value : null;
-}
-
-/**
- * Whether an empty listing with no parseable numeric signal may consult the
- * employer's own profile page for a positive empty-state statement.
- *
- * A malformed count containing digits is not treated as an absent count.
- * Likewise, rows or any parseable total leave no room for this fallback.
- */
-export function canUseGraceEmployerPageZero({ extracted = [], declaredTotal = null, declaredTotalRaw = '' } = {}) {
-  return Array.isArray(extracted)
-    && extracted.length === 0
-    && declaredTotal === null
-    && !/\p{N}/u.test(compact(declaredTotalRaw));
-}
-
-/**
- * Positive evidence for a complete Grace zero. The source-declared zero is
- * sufficient; when the listing tab has no numeric count, Hotelcareer must
- * affirm the empty state on Grace's canonical French employer profile.
- *
- * @param {object} input
- * @param {Array} input.extracted
- * @param {number|null} input.declaredTotal
- * @param {string} input.declaredTotalRaw
- * @param {string} input.employerPageHtml
- * @returns {string|null} evidence for `markAuthoritativeEmptySnapshot`
- */
-export function graceListingZeroEvidence({
-  extracted = [],
-  declaredTotal = null,
-  declaredTotalRaw = '',
-  employerPageHtml = '',
-} = {}) {
-  if (!Array.isArray(extracted) || extracted.length !== 0) return null;
-  if (declaredTotal === 0) {
-    if (parseDeclaredJobTotal(declaredTotalRaw) !== 0) return null;
-    return `Hotelcareer company profile tab declared zero active offers: "${compact(declaredTotalRaw)}"`;
-  }
-  if (!canUseGraceEmployerPageZero({ extracted, declaredTotal, declaredTotalRaw })) return null;
-  return hotelcareerEmptyEmployerPageEvidence(employerPageHtml, GRACE_HOTELCAREER_PROFILE_PATH);
 }
 
 /**
@@ -280,4 +236,30 @@ export function clearGraceInventedSlots(job) {
 export function parseGracePublicationLabel(raw = '') {
   const match = String(raw).trim().match(/^(?:Date posted|Posted on|Published on|Posted):?\s+(\d{2})\/(\d{2})\/(\d{4})$/i);
   return match ? `${match[3]}-${match[1]}-${match[2]}` : '';
+}
+
+export function parseGraceHoteljobEntries(html) {
+  const script = html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (!script) throw new Error('Grace Hoteljob profile has no structured data');
+
+  const data = JSON.parse(script[1])?.props?.pageProps?.data;
+  if (data?.companySlug !== 'grace-la-margna-st-moritz'
+      || !Array.isArray(data.entries) || !data.entries.length) {
+    throw new Error('Grace Hoteljob profile has no verified active entries');
+  }
+
+  const ids = new Set();
+  for (const entry of data.entries) {
+    const id = entry?.id;
+    const url = new URL(entry?.url);
+    if (typeof id !== 'string' || !/^\d+$/.test(id) || ids.has(id)
+        || entry.companySlug !== data.companySlug || !compact(entry.positionTitle)
+        || url.origin !== 'https://www.hotelcareer.ch' || url.pathname !== '/popup.php'
+        || url.searchParams.get('id') !== id) {
+      throw new Error('Grace Hoteljob profile has an invalid or duplicate job entry');
+    }
+    ids.add(id);
+  }
+
+  return data.entries;
 }

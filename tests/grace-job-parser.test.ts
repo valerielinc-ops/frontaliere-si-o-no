@@ -4,9 +4,6 @@ import {
   isGraceInventedText,
   resolveGraceJobBody,
   selectGraceDescription,
-  GRACE_HOTELCAREER_PROFILE_PATH,
-  canUseGraceEmployerPageZero,
-  graceListingZeroEvidence,
   parseDeclaredJobTotal,
   reconcileGraceListings,
   classifyGraceProbe,
@@ -38,12 +35,6 @@ const LIVE_OPEN_JOB =
 
 const DETAIL_URL =
   'https://www.hotelcareer.com/jobs/grace-la-margna-st-moritz-120155/sommelier-be-the-master-of-bottles-3694182';
-
-const GRACE_FR_ZERO_PAGE = `<html><head><link rel="canonical" href="https://fr.hotelcareer.ch${GRACE_HOTELCAREER_PROFILE_PATH}/"></head><body>
-  <ul id="companyProfileTabBar"><li data-js-tab="jobs">Offres</li></ul>
-  <div id="companyProfileJobsSmall"><div class="companyProfileHeading">Offres</div><div class="companyProfileContent">
-  Nous n'avons aucune offre d'emploi qui corresponde à vos critères pour le moment. Lorsque ce sera le cas, elles seront affichées ici.
-  </div></div></body></html>`;
 
 describe('grace-job-parser', () => {
   it('prefers the rich jobDesigner container over the short meta teaser', () => {
@@ -85,7 +76,6 @@ describe('grace listing completeness gate (#5200)', () => {
     expect(parseDeclaredJobTotal('')).toBeNull();
     expect(parseDeclaredJobTotal('Job offers')).toBeNull();
     expect(parseDeclaredJobTotal('Images & Video')).toBeNull();
-    expect(parseDeclaredJobTotal('Offres (0) Jobs (2)')).toBeNull();
   });
 
   // THE REGRESSION. Before the fix, `discoverListings()` rejected only a
@@ -132,56 +122,6 @@ describe('grace listing completeness gate (#5200)', () => {
     });
     expect(result.verified).toBe(false);
     expect(result.extractedCount).toBe(1);
-  });
-
-  it('accepts a source-attested French employer zero only when the listing count is absent', () => {
-    expect(canUseGraceEmployerPageZero({ extracted: [], declaredTotal: null, declaredTotalRaw: 'Offres' })).toBe(true);
-    expect(graceListingZeroEvidence({
-      extracted: [],
-      declaredTotal: null,
-      declaredTotalRaw: 'Offres',
-      employerPageHtml: GRACE_FR_ZERO_PAGE,
-    })).toContain('https://fr.hotelcareer.ch/emploi/grace-la-margna-st-moritz-120155');
-  });
-
-  it('accepts Hotelcareer-declared zero and rejects rows, positive counts, and malformed numeric counts', () => {
-    expect(graceListingZeroEvidence({ extracted: [], declaredTotal: 0, declaredTotalRaw: 'Offres (0)' }))
-      .toContain('declared zero active offers');
-    expect(graceListingZeroEvidence({ extracted: [], declaredTotal: 0, declaredTotalRaw: 'Offres (0) Jobs (2)' })).toBeNull();
-    expect(graceListingZeroEvidence({
-      extracted: [{ title: 'Receptionist' }],
-      declaredTotal: 0,
-      declaredTotalRaw: 'Offres (0)',
-      employerPageHtml: GRACE_FR_ZERO_PAGE,
-    })).toBeNull();
-    expect(graceListingZeroEvidence({
-      extracted: [],
-      declaredTotal: 1,
-      declaredTotalRaw: 'Offres (1)',
-      employerPageHtml: GRACE_FR_ZERO_PAGE,
-    })).toBeNull();
-    expect(canUseGraceEmployerPageZero({ extracted: [], declaredTotal: null, declaredTotalRaw: 'Offres (1x)' })).toBe(false);
-  });
-
-  it('keeps an absent total fail-closed when the profile page is wrong or lacks its exact empty statement', () => {
-    expect(graceListingZeroEvidence({ extracted: [], declaredTotal: null, declaredTotalRaw: 'Offres' })).toBeNull();
-    expect(graceListingZeroEvidence({
-      extracted: [],
-      declaredTotal: null,
-      declaredTotalRaw: 'Offres',
-      employerPageHtml: GRACE_FR_ZERO_PAGE.replace(GRACE_HOTELCAREER_PROFILE_PATH, '/emploi/other-hotel-120155'),
-    })).toBeNull();
-    expect(graceListingZeroEvidence({
-      extracted: [],
-      declaredTotal: null,
-      declaredTotalRaw: 'Offres',
-      employerPageHtml: GRACE_FR_ZERO_PAGE.replace(
-        "Nous n'avons aucune offre d'emploi qui corresponde à vos critères pour le moment",
-        'Les offres sont en cours de chargement',
-      ),
-    })).toBeNull();
-    expect(() => reconcileGraceListings({ extracted: [], declaredTotal: null, declaredTotalRaw: 'Offres' }))
-      .toThrow(/completeness unverifiable/);
   });
 });
 
