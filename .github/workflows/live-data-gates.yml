@@ -220,4 +220,4 @@ jobs:
             in `scripts/ci/live-data-test-guard.mjs`.
 
             Se il rosso arriva dal corpus articoli, la riparazione va nel corpus
-            (`nanakokyobashi-rgb/frontaliere-articles`), non nel gate.
+            (repository in `scripts/lib/corpus-identity.json`), non nel gate.

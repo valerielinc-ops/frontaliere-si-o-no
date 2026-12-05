@@ -63,6 +63,12 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             /.github/transport/
+            /scripts/lib/corpus-identity.mjs
+            /scripts/lib/corpus-identity.json
+            /scripts/lib/corpus-github-pat.mjs
+            /scripts/lib/google-service-account-token.mjs
+            /scripts/lib/remote-config-template-url.mjs
+            /scripts/ci/export-corpus-github-pat.mjs
           sparse-checkout-cone-mode: false
 
       - name: Guard - target branch must not be nanako's default branch
@@ -93,7 +99,7 @@ jobs:
           set -euo pipefail
           pf="${PF:-nanako-generator-rewire.patch}"
           # Basename only: this value is concatenated into a path in a job that
-          # holds ARTICLES_REPO_PAT, so no traversal and no absolute path.
+          # holds the corpus PAT, so no traversal and no absolute path.
           case "$pf" in
             */*|*..*|'') echo "::error::patch_file must be a bare filename, got '$pf'"; exit 1 ;;
             *.patch) ;;
@@ -101,16 +107,34 @@ jobs:
           esac
           echo "patch_file=$pf" >> "$GITHUB_OUTPUT"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Load the corpus credential and identity
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::FIREBASE_SERVICE_ACCOUNT_JSON assente — impossibile caricare il token del corpus."
+            exit 1
+          fi
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json"
+          echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json" node scripts/ci/export-corpus-github-pat.mjs
+
       - name: Apply patch and push
         env:
-          PAT: ${{ secrets.ARTICLES_REPO_PAT }}
+          PAT: ${{ env.CORPUS_GITHUB_PAT }}
           TARGET_BRANCH: ${{ steps.guard.outputs.target_branch }}
           DRY_RUN: ${{ inputs.dry_run }}
           PATCH_FILE: ${{ steps.guard-patch.outputs.patch_file }}
         run: |
           set -euo pipefail
           if [ -z "${PAT:-}" ]; then
-            echo "::error::ARTICLES_REPO_PAT is not set — cannot reach the articles repo"
+            echo "::error::CORPUS_GITHUB_PAT is not set — cannot reach the articles repo"
             exit 1
           fi
 
@@ -122,7 +146,7 @@ jobs:
 
           work=$(mktemp -d)
           git clone --depth 1 \
-            "https://x-access-token:${PAT}@github.com/nanakokyobashi-rgb/frontaliere-articles.git" \
+            "https://x-access-token:${PAT}@github.com/${CORPUS_REPOSITORY}.git" \
             "$work"
           cd "$work"
 

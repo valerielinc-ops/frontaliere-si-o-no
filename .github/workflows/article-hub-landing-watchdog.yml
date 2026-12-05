@@ -218,7 +218,7 @@ jobs:
             so a section that has stopped publishing stays on the old renderer
             indefinitely — every other check on this page keeps passing meanwhile.
             Re-render it: \`gh workflow run fast-publish-article.yml --repo
-            nanakokyobashi-rgb/frontaliere-articles --ref main -f article_id=<an id of
+            <corpus repository, see scripts/lib/corpus-identity.json> --ref main -f article_id=<an id of
             that section> -f section=<section> -f dry_run=false\` (\`dry_run\` defaults to
             true, and \`section\` is required whenever \`article_id\` is given).
           - **anchors the sitemap does not announce** → the opposite direction: the

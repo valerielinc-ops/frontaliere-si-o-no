@@ -40,6 +40,12 @@ jobs:
             !/data/jobs-ai-cache.json
             !/data/evidence-index.json
             !/data/jobs-snapshots-history/
+            /scripts/ci/export-corpus-github-pat.mjs
+            /scripts/lib/corpus-github-pat.mjs
+            /scripts/lib/google-service-account-token.mjs
+            /scripts/lib/remote-config-template-url.mjs
+            /scripts/lib/corpus-identity.mjs
+            /scripts/lib/corpus-identity.json
           sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
@@ -56,6 +62,8 @@ jobs:
         run: |
           paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
           echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+          echo "CORPUS_OWNER=$(node scripts/lib/corpus-identity.mjs owner)" >> "$GITHUB_ENV"
           if [ "$paused" = 'true' ]; then
             echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. ASTRA article dispatches are skipped; the site dataset refresh and summary remain active.'
           fi
@@ -72,11 +80,13 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Load secrets from Remote Config
-        run: node scripts/load-rc-env.mjs
+        run: |
+          node scripts/load-rc-env.mjs
+          node scripts/ci/export-corpus-github-pat.mjs --optional
 
       - name: Clear corpus token while calls are paused
         if: steps.corpus_pause.outputs.paused == 'true'
-        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+        run: echo 'CORPUS_GITHUB_PAT=' >> "$GITHUB_ENV"
 
       - name: Refresh ASTRA datasets
         id: refresh
@@ -92,15 +102,15 @@ jobs:
            steps.refresh.outputs.pending_month_ch != '' ||
            steps.refresh.outputs.pending_month_ti != '')
         env:
-          CORPUS_TOKEN: ${{ env.GITHUB_PAT_NANAKO }}
+          CORPUS_TOKEN: ${{ env.CORPUS_GITHUB_PAT }}
         run: |
           set -euo pipefail
           if [ -z "${CORPUS_TOKEN:-}" ]; then
-            echo "::error::GITHUB_PAT_NANAKO non presente nell'ambiente Remote Config."
+            echo "::error::CORPUS_GITHUB_PAT non presente nell'ambiente Remote Config."
             exit 1
           fi
           workflow_yaml=$(GH_TOKEN="$CORPUS_TOKEN" gh workflow view generate-article.yml \
-            --repo nanakokyobashi-rgb/frontaliere-articles --ref main --yaml)
+            --repo ${CORPUS_REPOSITORY} --ref main --yaml)
           origin_contract=$(printf '%s' "$workflow_yaml" | node functions/src/generationWorkflowContract.js)
           case "$origin_contract" in
             supported) echo "dispatch_origin_supported=true" >> "$GITHUB_OUTPUT" ;;
@@ -164,19 +174,19 @@ jobs:
           DISPATCH_ORIGIN_SUPPORTED: ${{ steps.corpus_origin.outputs.dispatch_origin_supported }}
           SOURCE_KEY_SUPPORTED: ${{ steps.corpus_origin.outputs.source_key_supported }}
         run: |
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "GITHUB_PAT_NANAKO non presente nell'ambiente Remote Config."
+          if [ -z "${CORPUS_GITHUB_PAT:-}" ]; then
+            echo "CORPUS_GITHUB_PAT non presente nell'ambiente Remote Config."
             exit 1
           fi
           source scripts/lib/github-workflow-dispatch-with-retry.sh
           dispatch_article() {
             if [ "${DISPATCH_ORIGIN_SUPPORTED:-false}" = "true" ]; then
               dispatch_workflow_once generate-article.yml \
-                nanakokyobashi-rgb/frontaliere-articles \
+                ${CORPUS_REPOSITORY} \
                 -f dispatch_origin=editorial_signal "$@"
             else
               dispatch_workflow_once generate-article.yml \
-                nanakokyobashi-rgb/frontaliere-articles "$@"
+                ${CORPUS_REPOSITORY} "$@"
             fi
           }
           failed=0
@@ -210,19 +220,19 @@ jobs:
           DISPATCH_ORIGIN_SUPPORTED: ${{ steps.corpus_origin.outputs.dispatch_origin_supported }}
           SOURCE_KEY_SUPPORTED: ${{ steps.corpus_origin.outputs.source_key_supported }}
         run: |
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "GITHUB_PAT_NANAKO non presente nell'ambiente Remote Config."
+          if [ -z "${CORPUS_GITHUB_PAT:-}" ]; then
+            echo "CORPUS_GITHUB_PAT non presente nell'ambiente Remote Config."
             exit 1
           fi
           source scripts/lib/github-workflow-dispatch-with-retry.sh
           dispatch_article() {
             if [ "${DISPATCH_ORIGIN_SUPPORTED:-false}" = "true" ]; then
               dispatch_workflow_once generate-article.yml \
-                nanakokyobashi-rgb/frontaliere-articles \
+                ${CORPUS_REPOSITORY} \
                 -f dispatch_origin=editorial_signal "$@"
             else
               dispatch_workflow_once generate-article.yml \
-                nanakokyobashi-rgb/frontaliere-articles "$@"
+                ${CORPUS_REPOSITORY} "$@"
             fi
           }
           failed=0
@@ -256,19 +266,19 @@ jobs:
           DISPATCH_ORIGIN_SUPPORTED: ${{ steps.corpus_origin.outputs.dispatch_origin_supported }}
           SOURCE_KEY_SUPPORTED: ${{ steps.corpus_origin.outputs.source_key_supported }}
         run: |
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "GITHUB_PAT_NANAKO non presente nell'ambiente Remote Config."
+          if [ -z "${CORPUS_GITHUB_PAT:-}" ]; then
+            echo "CORPUS_GITHUB_PAT non presente nell'ambiente Remote Config."
             exit 1
           fi
           source scripts/lib/github-workflow-dispatch-with-retry.sh
           dispatch_article() {
             if [ "${DISPATCH_ORIGIN_SUPPORTED:-false}" = "true" ]; then
               dispatch_workflow_once generate-article.yml \
-                nanakokyobashi-rgb/frontaliere-articles \
+                ${CORPUS_REPOSITORY} \
                 -f dispatch_origin=editorial_signal "$@"
             else
               dispatch_workflow_once generate-article.yml \
-                nanakokyobashi-rgb/frontaliere-articles "$@"
+                ${CORPUS_REPOSITORY} "$@"
             fi
           }
           failed=0

@@ -380,7 +380,7 @@ describe('every workflow PR body writer crosses the deterministic gate', () => {
 
       const env = {
         ...isolatedGitEnv,
-        ARTICLES_REPO_PAT: 'fixture-token',
+        CORPUS_GITHUB_PAT: 'fixture-token',
         GITHUB_SHA: 'fixture-sha',
         GITHUB_WORKSPACE: ROOT,
         LOOP_CLOCK_CORPUS_URL: bareRepo,

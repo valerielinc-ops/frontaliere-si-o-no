@@ -26,7 +26,7 @@ fi
 # Target repo: prefer the owner/repo already encoded in the CURRENT origin
 # URL over $GITHUB_REPOSITORY. A cross-repo `workflow_call` (e.g. the
 # crawler-group-NN-logic.yml reusable workflows physically hosted here but
-# invoked from nanakokyobashi-rgb/frontaliere-articles, #6537) sees
+# invoked from the corpus repo frontaliere-articles, #6537) sees
 # $GITHUB_REPOSITORY resolve to the CALLER's repo, not this one — callers
 # that explicitly pointed origin at a different repo (e.g. an earlier
 # "Bootstrap write auth" step targeting valerielinc-ops/frontaliere-si-o-no)

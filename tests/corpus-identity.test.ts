@@ -23,10 +23,31 @@ import { CORPUS_REPOSITORY } from '../scripts/ci/lib/corpus-account-pause.mjs';
 import { CORPUS_PAT_ENV, readCorpusGitHubPat, resolveCorpusGitHubPat } from '../scripts/lib/corpus-github-pat.mjs';
 import { LOOP_CLOCK_CORPUS_REPOSITORY } from '../functions/src/loopClockTable.js';
 import { CORPUS_GITHUB_PAT_KEY } from '../functions/src/remoteConfigSecrets.js';
+import { CORPUS_REMOTE } from '../scripts/lib/article-corpus-overlay.mjs';
+import { CORPUS_REPOSITORY as BRIDGE_CORPUS_REPOSITORY } from '../.github/actions/claude-codex-fallback/gh-bridge-server.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
 const read = (file: string) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const json = (file: string) => JSON.parse(read(file)) as Record<string, string>;
+
+/** Whether a no-cone sparse-checkout pattern list (gitignore style, `!` negates) fetches `file`. */
+function sparseCovers(patterns: string[], file: string): boolean {
+  const norm = (pattern: string) => pattern.replace(/^!/u, '').replace(/^\//u, '').replace(/\/$/u, '');
+  const hit = (pattern: string) => {
+    const p = norm(pattern);
+    return p === '*' || file === p || file.startsWith(`${p}/`);
+  };
+  let covered = false;
+  for (const pattern of patterns) {
+    if (!pattern || pattern.startsWith('#')) continue;
+    if (pattern.startsWith('!')) {
+      if (hit(pattern)) covered = false;
+    } else if (hit(pattern)) {
+      covered = true;
+    }
+  }
+  return covered;
+}
 
 describe('corpus identity: the one place that names the corpus account', () => {
   it('has the contract schema and is internally consistent', () => {
@@ -128,6 +149,33 @@ describe('parity for constants that cannot import the identity', () => {
     expect(CORPUS_GITHUB_PAT_KEY).toBe(identity.patRemoteConfig.key);
   });
 
+  it('the codex gh bridge, copied alone into a scratch dir, pins the same repository', () => {
+    expect(BRIDGE_CORPUS_REPOSITORY).toBe(identity.fullName);
+  });
+
+  it('the article overlay clones the identity, and ARTICLES_CORPUS_REMOTE stays the first choice', () => {
+    expect(CORPUS_REMOTE).toBe(`https://github.com/${identity.fullName}.git`);
+    expect(read('scripts/lib/article-corpus-overlay.mjs'))
+      .toContain('remote = process.env.ARTICLES_CORPUS_REMOTE || CORPUS_REMOTE');
+    for (const consumer of ['scripts/rerender-article-hubs.mjs', 'scripts/publish-article-fast.mjs']) {
+      expect(read(consumer), consumer).not.toMatch(/nanakokyobashi-rgb\/frontaliere-articles'/u);
+      expect(read(consumer), consumer).not.toContain('remote:');
+    }
+  });
+
+  it('both copies of the crawler generation observer selector name the corpus repository of the identity', () => {
+    // The selector ships byte-identical into the corpus layout, where ./lib/corpus-identity.mjs does not
+    // exist, so it keeps a literal and this test pins it to the identity.
+    const copies = [
+      'scripts/crawler-generation-observer-selector.mjs',
+      '.github/corpus-workflows/observers/scripts/crawler-generation-observer-selector.mjs',
+    ].map((file) => fs.readFileSync(path.join(ROOT, file), 'utf8'));
+    for (const source of copies) {
+      expect(source).toContain(`const CALLER_REPOSITORY = '${identity.fullName}';`);
+    }
+    expect(copies[0]).toBe(copies[1]);
+  });
+
   it('the Cloudflare Worker owns the corpus Pages owner and derives the injected Pages base from it', async () => {
     expect(read('infra/cloudflare-worker/locale-router.js'))
       .toContain(`export const CORPUS_PAGES_OWNER = '${identity.owner}';`);
@@ -199,12 +247,11 @@ describe('sparse checkouts that run a module depending on the identity also fetc
 
   function sparseBlocks(text: string): string[][] {
     return [...text.matchAll(/sparse-checkout:\s*\|?\s*\n((?:[ \t]+.*\n)+)/gu)].map((m) =>
-      m[1].split('\n').map((line) => line.trim().replace(/^\//u, '').replace(/\/$/u, '')).filter((line) => line && !line.startsWith('#')),
+      m[1].split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#')),
     );
   }
 
-  const covers = (patterns: string[], file: string) =>
-    patterns.some((pattern) => file === pattern || file.startsWith(`${pattern}/`));
+  const covers = sparseCovers;
 
   it('lists the identity files wherever a dependent module is checked out', () => {
     const deps = dependents();
@@ -219,5 +266,49 @@ describe('sparse checkouts that run a module depending on the identity also fetc
       }
     }
     expect(missing).toEqual([]);
+  });
+});
+
+describe('jobs that export the corpus PAT fetch everything the exporter needs', () => {
+  const EXPORTER_FILES = [
+    'scripts/ci/export-corpus-github-pat.mjs',
+    'scripts/lib/corpus-github-pat.mjs',
+    'scripts/lib/google-service-account-token.mjs',
+    'scripts/lib/remote-config-template-url.mjs',
+    'scripts/lib/corpus-identity.mjs',
+    'scripts/lib/corpus-identity.json',
+  ];
+
+  it('lists them in every sparse checkout of such a job', () => {
+    const missing: string[] = [];
+    for (const workflow of fs.readdirSync(path.join(ROOT, '.github/workflows')).filter((f) => f.endsWith('.yml'))) {
+      const lines = read(`.github/workflows/${workflow}`).split('\n');
+      const jobsAt = lines.indexOf('jobs:');
+      if (jobsAt < 0) continue;
+      const starts = lines.flatMap((line, index) => (index > jobsAt && /^ {2}[A-Za-z0-9_-]+:\s*$/u.test(line) ? [index] : []));
+      starts.push(lines.length);
+      for (let i = 0; i < starts.length - 1; i += 1) {
+        const job = lines.slice(starts[i], starts[i + 1]);
+        if (!job.some((line) => line.includes('export-corpus-github-pat'))) continue;
+        job.forEach((line, at) => {
+          if (!/^\s+sparse-checkout: \|\s*$/u.test(line)) return;
+          const patterns: string[] = [];
+          for (let j = at + 1; j < job.length && /^\s+\S/u.test(job[j]) && !/^\s+[a-z-]+:\s/u.test(job[j]); j += 1) {
+            patterns.push(job[j].trim());
+          }
+          for (const file of EXPORTER_FILES) {
+            if (!sparseCovers(patterns, file)) missing.push(`${workflow}: ${file}`);
+          }
+        });
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('no workflow carries the former per-account token names any more', () => {
+    for (const workflow of fs.readdirSync(path.join(ROOT, '.github/workflows')).filter((f) => f.endsWith('.yml'))) {
+      const text = read(`.github/workflows/${workflow}`);
+      expect(text, workflow).not.toMatch(/secrets\.ARTICLES_REPO_PAT|env\.GITHUB_PAT_NANAKO/u);
+    }
   });
 });

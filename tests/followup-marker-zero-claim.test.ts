@@ -386,6 +386,6 @@ describe('lo YAML invoca il predicato unico', () => {
     }
     // I due repository in cui puo' vivere un bucket devono raggiungere lo script.
     expect(yml).toContain('FOLLOWUP_SITE_REPO: valerielinc-ops/frontaliere-si-o-no');
-    expect(yml).toContain('FOLLOWUP_CORPUS_REPO: nanakokyobashi-rgb/frontaliere-articles');
+    expect(yml).toContain('FOLLOWUP_CORPUS_REPO: ${{ env.CORPUS_REPOSITORY }}');
   });
 });

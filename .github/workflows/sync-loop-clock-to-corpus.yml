@@ -67,7 +67,7 @@ jobs:
           import { readCorpusGitHubPat } from './scripts/lib/corpus-github-pat.mjs';
 
           const token = await readCorpusGitHubPat();
-          const childEnv = { ...process.env, ARTICLES_REPO_PAT: token };
+          const childEnv = { ...process.env, CORPUS_GITHUB_PAT: token };
           delete childEnv.FIREBASE_SERVICE_ACCOUNT_JSON;
           for (const attempt of [1, 2, 3]) {
             const result = spawnSync('bash', ['scripts/ci/sync-loop-clock-to-corpus.sh'], {

@@ -153,7 +153,7 @@ jobs:
 
           Bumping \`updatedAt\` without changing a word is not a refresh — it is a freshness signal for content that did not get fresher, which is exactly what Google's guidance on deceptive dates penalises, and it costs the article the ranking the audit was trying to protect. If the numbers in an article are still the current ones, **leave the date alone**: an accurate old date beats a false new one.
 
-          Refreshing means editing the article body in the corpus (\`nanakokyobashi-rgb/frontaliere-articles\`, \`content/blog-body/<locale>/<id>.ts\`, all four locales). Facts changed: set \`updatedAt\` in the registry in the same change. Facts verified and unchanged: leave \`updatedAt\` alone and set \`verifiedAt\` plus an entry with sources in \`data/evergreen-verifications.json\`. Per-slug requests live in the corpus: https://github.com/nanakokyobashi-rgb/frontaliere-articles/issues?q=is%3Aissue+label%3Aevergreen-refresh
+          Refreshing means editing the article body in the corpus repository (see \`scripts/lib/corpus-identity.json\`; \`content/blog-body/<locale>/<id>.ts\`, all four locales). Facts changed: set \`updatedAt\` in the registry in the same change. Facts verified and unchanged: leave \`updatedAt\` alone and set \`verifiedAt\` plus an entry with sources in \`data/evergreen-verifications.json\`. Per-slug requests live in the corpus: https://github.com/$(node scripts/lib/corpus-identity.mjs fullName)/issues?q=is%3Aissue+label%3Aevergreen-refresh
 
           **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --priority 4 \

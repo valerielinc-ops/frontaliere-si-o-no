@@ -102,7 +102,7 @@ jobs:
           # Via env, never `${{ }}` inside run:. A workflow_dispatch input is
           # attacker-controlled text as far as the shell is concerned, and
           # interpolating it directly would let a branch name like
-          # `x"; curl …; #` execute in a job that holds ARTICLES_REPO_PAT.
+          # `x"; curl …; #` execute in a job that holds the corpus PAT.
           # Dispatch requires write access, so this is defence in depth rather
           # than an open door — but the fix costs one line and the credential
           # this job carries reaches a second repository.
@@ -167,25 +167,43 @@ jobs:
           echo "entry_count=$entry_count" >> "$GITHUB_OUTPUT"
           echo "resolved_count=$resolved_count" >> "$GITHUB_OUTPUT"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Load the corpus credential and identity
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::FIREBASE_SERVICE_ACCOUNT_JSON assente — impossibile caricare il token del corpus."
+            exit 1
+          fi
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json"
+          echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json" node scripts/ci/export-corpus-github-pat.mjs
+
       - name: Stage into a nanako clone
         id: stage
         env:
-          PAT: ${{ secrets.ARTICLES_REPO_PAT }}
+          PAT: ${{ env.CORPUS_GITHUB_PAT }}
           TARGET_BRANCH: ${{ steps.guard-branch.outputs.target_branch }}
         run: |
           set -euo pipefail
           # No credential reachable outside Actions can write nanako (verified
           # this session — the Remote Config PATs are zero-scope). This is the
-          # only place ARTICLES_REPO_PAT is used, and it never leaves this step.
+          # only place the corpus PAT is used, and it never leaves this step.
           if [ -z "${PAT:-}" ]; then
-            echo "::error::ARTICLES_REPO_PAT is not set — cannot reach the articles repo"
+            echo "::error::CORPUS_GITHUB_PAT is not set — cannot reach the articles repo"
             exit 1
           fi
 
           work=$(mktemp -d)
           echo "work=$work" >> "$GITHUB_OUTPUT"
           git clone --depth 1 \
-            "https://x-access-token:${PAT}@github.com/nanakokyobashi-rgb/frontaliere-articles.git" \
+            "https://x-access-token:${PAT}@github.com/${CORPUS_REPOSITORY}.git" \
             "$work"
 
           cd "$work"
@@ -316,7 +334,7 @@ jobs:
           git push origin "HEAD:${TARGET_BRANCH}"
 
           echo "pushed to ${TARGET_BRANCH}:"
-          echo "https://github.com/nanakokyobashi-rgb/frontaliere-articles/compare/main...${TARGET_BRANCH}"
+          echo "https://github.com/${CORPUS_REPOSITORY}/compare/main...${TARGET_BRANCH}"
 
       - name: Job summary
         if: always()

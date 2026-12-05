@@ -22,7 +22,7 @@ describe('audit-corpus-identity-refs: classification', () => {
     const yaml = auditFile('.github/workflows/w.yml', '  PAT: ${{ secrets.ARTICLES_REPO_PAT }}\n  run: gh pr list --repo ' + OLD + '/x\n');
     expect(yaml.runtime.map((f) => f.pattern)).toEqual(['old-articles-pat', 'old-owner']);
     const renamed = auditFile('.github/workflows/w.yml', 'group: transport-generator-to-nanako\n');
-    expect(renamed.runtime.map((f) => f.pattern)).toEqual(['old-workflow-name']);
+    expect(renamed.runtime).toEqual([]);
   });
 
   it('lets comments, historical links and dated documents through', () => {
@@ -73,26 +73,10 @@ describe('audit-corpus-identity-refs: classification', () => {
   });
 });
 
-/**
- * Files that still carry a runtime reference while the migration lands in two
- * steps. The list may only shrink: S2b empties the workflow/token entries and
- * the shard-owner PRs (S1S4) empty the rest. A NEW runtime reference anywhere
- * else fails here, which is what stops the old account from creeping back.
- */
-const PENDING = [
-  // The twin gate message of the section-origin PR (S4, merged): S2b renames it.
-  'scripts/ci/identical-twin-import-gate.mjs',
-  // S2b: tokens and transport scripts.
-  'scripts/load-rc-env.mjs',
-  'scripts/ci/sync-crawler-workflows-to-corpus.sh',
-  'scripts/ci/sync-loop-clock-to-corpus.sh',
-];
-
 describe('audit-corpus-identity-refs: the repository', () => {
-  it('has no runtime reference to the former corpus account outside the pending list', () => {
+  it('has no runtime reference to the former corpus account', () => {
     const report = auditFiles(collectWorkingTreeFiles(ROOT));
     const offenders = report.runtime
-      .filter((finding) => !PENDING.includes(finding.path) && !finding.path.startsWith('.github/'))
       .map((finding) => `${finding.path}:${finding.line} ${finding.text}`);
     expect(offenders).toEqual([]);
   });

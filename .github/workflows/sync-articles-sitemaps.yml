@@ -264,10 +264,11 @@ jobs:
         run: |
           test -f scripts/load-rc-env.mjs
           node scripts/load-rc-env.mjs
+          node scripts/ci/export-corpus-github-pat.mjs --optional
 
       - name: Clear corpus token while calls are paused
         if: steps.corpus_pause.outputs.paused == 'true'
-        run: echo 'GITHUB_PAT_NANAKO=' >> "$GITHUB_ENV"
+        run: echo 'CORPUS_GITHUB_PAT=' >> "$GITHUB_ENV"
 
       # The corpus, not just the published surface. pull-articles-api.mjs brings
       # in the sitemaps, feeds and ticker — everything a MACHINE reads — and

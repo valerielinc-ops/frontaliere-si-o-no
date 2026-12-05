@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${ARTICLES_REPO_PAT:?ARTICLES_REPO_PAT is required for the loop-clock corpus transport}"
+: "${CORPUS_GITHUB_PAT:?CORPUS_GITHUB_PAT is required for the loop-clock corpus transport}"
 : "${GITHUB_SHA:?GITHUB_SHA is required for a deterministic transport branch}"
 
 site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
-target_repo=consolatoliechtenstein-art/frontaliere-articles
+target_repo=${CORPUS_REPOSITORY:-$(node "$site_root/scripts/lib/corpus-identity.mjs" fullName)}
 target_url=${LOOP_CLOCK_CORPUS_URL:-https://github.com/${target_repo}.git}
 target_branch=loop-clock-triage-sweep-contract-sync
 target_path=.github/workflows/issue-triage-sweep.yml
@@ -17,11 +17,11 @@ cat > "$askpass" <<'ASKPASS'
 #!/usr/bin/env bash
 case "$1" in
   *Username*) printf '%s\n' x-access-token ;;
-  *Password*) printf '%s\n' "$ARTICLES_REPO_PAT" ;;
+  *Password*) printf '%s\n' "$CORPUS_GITHUB_PAT" ;;
 esac
 ASKPASS
 chmod 700 "$askpass"
-export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 GH_TOKEN="$ARTICLES_REPO_PAT"
+export GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 GH_TOKEN="$CORPUS_GITHUB_PAT"
 
 # A transport branch is shared by retries. Refuse a PR that happens to use the
 # same branch name from a fork or a different actor, rather than mutating it.

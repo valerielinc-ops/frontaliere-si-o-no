@@ -114,11 +114,30 @@ jobs:
             !/data/jobs-crawler-summaries/
           sparse-checkout-cone-mode: false
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Load the corpus credential and identity
+        if: inputs.dry_run != true && inputs.dry_run != 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::FIREBASE_SERVICE_ACCOUNT_JSON assente — impossibile caricare il token del corpus."
+            exit 1
+          fi
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json"
+          echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json" node scripts/ci/export-corpus-github-pat.mjs
+
       - name: Push packages/articles to the articles repo
         if: inputs.dry_run != true && inputs.dry_run != 'true'
         timeout-minutes: 12
         env:
-          PAT: ${{ secrets.ARTICLES_REPO_PAT }}
+          PAT: ${{ env.CORPUS_GITHUB_PAT }}
           MIRROR_GIT_TIMEOUT_SECONDS: '120'
           MIRROR_GUARDED_PUSH_TIMEOUT_SECONDS: '180'
           # The checkout may consume its full 5-minute step ceiling from the
@@ -128,7 +147,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${PAT:-}" ]; then
-            echo "::error::ARTICLES_REPO_PAT is not set — cannot mirror"
+            echo "::error::CORPUS_GITHUB_PAT is not set — cannot mirror"
             exit 1
           fi
 
@@ -163,7 +182,7 @@ jobs:
           timeout_seconds="$(mirror_timeout_seconds "$MIRROR_GIT_TIMEOUT_SECONDS")" || exit 1
           work=$(mktemp -d)
           run_bounded "clone articles mirror target" "$timeout_seconds" git clone --depth 1 \
-            "https://x-access-token:${PAT}@github.com/nanakokyobashi-rgb/frontaliere-articles.git" \
+            "https://x-access-token:${PAT}@github.com/${CORPUS_REPOSITORY}.git" \
             "$work"
 
           # Replace the tracked corpus wholesale, but keep the files the articles

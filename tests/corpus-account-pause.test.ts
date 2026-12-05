@@ -227,7 +227,7 @@ const workflowContracts: WorkflowContract[] = [
   },
   {
     file: '.github/workflows/secret-scanning-sweep.yml',
-    corpus: { job: 'sweep', names: ['Sweep nanakokyobashi-rgb repositories'] },
+    corpus: { job: 'sweep', names: ['Sweep corpus owner repositories'] },
     site: [{ job: 'sweep', names: ['Sweep valerielinc-ops repositories'] }],
   },
   {
@@ -324,7 +324,7 @@ describe('corpus account pause switch', () => {
   it('resumes only the migrated Consolato synchronization workflows', () => {
     const cli = spawnSync(process.execPath, [SWITCH, '--consolato-sync'], { encoding: 'utf8' });
     expect(cli.status).toBe(0);
-    expect(cli.stdout.trim()).toBe('false');
+    expect(cli.stdout.trim()).toBe('true');
 
     for (const file of [
       'mirror-articles-engine',
@@ -451,11 +451,11 @@ describe('corpus account pause switch', () => {
     const decompose = readWorkflow('.github/workflows/issue-decompose.yml').document.jobs?.decompose?.steps
       ?.find((candidate) => candidate.id === 'codex_decompose');
     expect(decompose?.with?.codex_corpus_github_token)
-      .toContain('env.GITHUB_PAT_NANAKO || env.GITHUB_PAT');
+      .toContain('env.CORPUS_GITHUB_PAT || env.GITHUB_PAT');
     const followup = readWorkflow('.github/workflows/post-merge-followup.yml').document.jobs?.followup?.steps
       ?.find((candidate) => candidate.id === 'followup');
     expect(followup?.with?.codex_corpus_github_token)
-      .toContain('env.GITHUB_PAT_NANAKO || env.GITHUB_PAT');
+      .toContain('env.CORPUS_GITHUB_PAT || env.GITHUB_PAT');
   });
 
   it('esegue il loader prima di azzerare il token corpus in ogni workflow interessato', () => {

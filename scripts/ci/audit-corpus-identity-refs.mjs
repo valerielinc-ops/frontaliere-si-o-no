@@ -59,11 +59,12 @@ export const SKIPPED_PREFIXES = Object.freeze([
 ]);
 
 /** What counts as a reference to the former account or to its credentials. */
+// Workflow FILE names such as `transport-generator-to-nanako.yml` are identifiers kept because other
+// workflows and tests name them; they carry no account reference and are not matched.
 export const PATTERNS = Object.freeze([
   { id: 'old-owner', re: /nanakokyobashi-rgb/iu },
   { id: 'old-pat', re: /GITHUB_PAT_NANAKO/u },
   { id: 'old-articles-pat', re: /ARTICLES_REPO_PAT/u },
-  { id: 'old-workflow-name', re: /(?:transport-generator-to|apply-generator-rewire-to)-nanako/u },
 ]);
 
 /**
@@ -73,6 +74,7 @@ export const PATTERNS = Object.freeze([
 export const ALLOWLISTED_FILES = Object.freeze([
   { prefix: 'scripts/ci/audit-corpus-identity-refs.mjs', reason: 'this audit names the patterns it looks for' },
   { prefix: 'tests/', reason: 'tests and fixtures of historical cases assert the old name on purpose' },
+  { prefix: 'scripts/ci/data/identical-twin-manifest-snapshot.json', reason: 'frozen copy of the corpus loop-sync manifest: its `reason` strings are prose written by the corpus, not configuration' },
   { prefix: 'FOLLOWUP.md', reason: 'dated follow-up ledger' },
   { prefix: 'docs/AGENTS-HISTORY.md', reason: 'dated incident history' },
   { prefix: 'docs/articles-generator-migration.md', reason: 'dated migration record (2026-07/08)' },
