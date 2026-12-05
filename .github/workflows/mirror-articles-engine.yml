@@ -123,6 +123,8 @@ jobs:
             /scripts/ci/lib/corpus-account-pause.mjs
             /scripts/ci/run-corpus-gh-shell.mjs
             /scripts/lib/corpus-github-pat.mjs
+            /scripts/lib/corpus-identity.mjs
+            /scripts/lib/corpus-identity.json
             /scripts/lib/google-service-account-token.mjs
             /scripts/lib/remote-config-template-url.mjs
             /scripts/ci/pr-body-check-gate.mjs

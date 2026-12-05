@@ -119,7 +119,11 @@ export const LOOP_CLOCK_ENTRIES = Object.freeze(
   )),
 );
 
-/** Repository the `corpus` entries dispatch to and the observer reads. */
+/**
+ * Repository the `corpus` entries dispatch to and the observer reads. Mirrors `fullName` of
+ * scripts/lib/corpus-identity.json (`functions/` cannot import from `scripts/`;
+ * tests/corpus-identity.test.ts pins the two).
+ */
 export const LOOP_CLOCK_CORPUS_REPOSITORY = 'consolatoliechtenstein-art/frontaliere-articles';
 
 /**

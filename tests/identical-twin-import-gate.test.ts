@@ -180,6 +180,10 @@ describe('identical-twin-import-gate.mjs end-to-end', () => {
     for (const script of ['corpus-ahead-check.mjs', 'identical-twin-import-gate.mjs']) {
       write(root, `scripts/ci/${script}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/ci', script), 'utf8'));
     }
+    // corpus-ahead-check.mjs takes its default corpus repository from the corpus identity.
+    for (const file of ['corpus-identity.mjs', 'corpus-identity.json']) {
+      write(root, `scripts/lib/${file}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/lib', file), 'utf8'));
+    }
     git(root, 'init', '-q', '-b', 'main');
     git(root, 'config', 'user.email', 'test@example.com');
     git(root, 'config', 'user.name', 'test');
@@ -334,7 +338,9 @@ describe('identical-twin-import-gate.mjs end-to-end', () => {
         ...process.env,
         TWIN_TEST_PLAN: JSON.stringify({ manifest: 404, readme: 404, now: deadline - DAY, ...plan }),
       };
-      delete env.CORPUS_REPO;
+      // The snapshot fallback only applies to the repository it was taken from (the former
+      // corpus); the default of corpus-ahead-check is now the corpus identity, so name it here.
+      env.CORPUS_REPO = 'nanakokyobashi-rgb/frontaliere-articles';
       delete env.CORPUS_REF;
       delete env.GH_TOKEN;
       if (plan.token) env.GH_TOKEN = plan.token;

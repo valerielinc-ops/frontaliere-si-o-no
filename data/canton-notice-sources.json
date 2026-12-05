@@ -2,7 +2,7 @@
   "_comment": "Registro delle fonti istituzionali LENTE per il dataset canton-notices.json (D11/P9g). Derivato da generator/data/canton-sections.json del corpus con scripts/build-canton-notice-sources.mjs, che conserva la curatela (linkPattern, esclusioni motivate) per canton+URL. Non modificare a mano le voci derivate: correggi il profilo nel corpus o la curatela qui e rigenera.",
   "schemaVersion": 1,
   "derivedFrom": {
-    "repo": "nanakokyobashi-rgb/frontaliere-articles",
+    "repo": "consolatoliechtenstein-art/frontaliere-articles",
     "path": "generator/data/canton-sections.json",
     "schemaVersion": 1,
     "verifiedAt": "2026-10-05"

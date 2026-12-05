@@ -70,6 +70,7 @@ import path from 'node:path';
 import { BODY_DIRS, changedArticleIdsWorktree, newArticleIdsWorktree } from '../lib/blog-body-io.mjs';
 import { scanFabricationPatterns, extractTextContentFromSource } from '../lib/article-fabrication-patterns.mjs';
 import { createGithubIssue, resolveGithubIssue } from '../lib/github-issue-creator.mjs';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'];
 
@@ -180,7 +181,7 @@ export function buildFindingsIssue(report, runUrl) {
     '',
     `\`tests/article-fabrication-guard.test.ts\` (via \`scripts/lib/article-fabrication-patterns.mjs\`) `
     + `ha segnalato **${escalatable.length}** body-locale sui ${report.scanned} appena tirati dal `
-    + 'corpus (nanakokyobashi-rgb/frontaliere-articles) da `.github/workflows/sync-articles-sitemaps.yml`.',
+    + `corpus (${CORPUS_FULL_NAME}) da \`.github/workflows/sync-articles-sitemaps.yml\`.`,
     '',
     '**Nessuna pubblicazione è stata bloccata** a meno che la repository variable '
     + '`ARTICLE_FABRICATION_GUARD_BLOCKING` non sia impostata a `true` — vedi `scripts/ci/report-synced-article-fabrication.mjs`.',
@@ -198,7 +199,7 @@ export function buildFindingsIssue(report, runUrl) {
     '## Suggested action',
     '',
     '- Le correzioni al TESTO si fanno nel repo del corpus '
-    + '(`nanakokyobashi-rgb/frontaliere-articles`, `content/blog-body[-ch]/<locale>/<id>.ts`): '
+    + `(\`${CORPUS_FULL_NAME}\`, \`content/blog-body[-ch]/<locale>/<id>.ts\`): `
     + 'una modifica fatta qui verrebbe sovrascritta dal prossimo sync.',
     '- Se è un falso positivo, correggi il pattern in `scripts/lib/article-fabrication-patterns.mjs` '
     + '**su questo repo** (il file scende al corpus dal mirror, non risale) e dichiaralo esplicitamente nella PR.',

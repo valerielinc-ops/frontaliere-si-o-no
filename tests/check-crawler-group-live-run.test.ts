@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
+import corpusIdentity from '../scripts/lib/corpus-identity.json';
 import {
   CRAWLER_GROUP_LIVE_LEASE_TRANSIENT_ATTEMPTS,
   CRAWLER_GROUP_LIVE_LEASE_TRANSIENT_RETRY_MS,
@@ -17,12 +18,14 @@ import {
 } from '../scripts/check-crawler-group-live-run.mjs';
 import { firestoreDocumentName } from '../scripts/lib/global-data-pipeline-lease.mjs';
 
+const CORPUS = corpusIdentity.fullName;
+
 describe('cross-entry crawler live-run guard', () => {
   it('uses the corpus workflow and token defaults, with explicit overrides available', () => {
     expect(parseArgs(['crawler-group-19.yml'])).toEqual({
       groupFile: 'crawler-group-19.yml',
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
-      tokenEnv: 'GITHUB_PAT_NANAKO',
+      repo: CORPUS,
+      tokenEnv: 'CORPUS_GITHUB_PAT',
       action: 'acquire',
     });
     expect(parseArgs([
@@ -58,7 +61,7 @@ describe('cross-entry crawler live-run guard', () => {
     ]));
 
     expect(hasLiveRun('crawler-group-19.yml', {
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       gh,
     })).toBe(true);
@@ -68,7 +71,7 @@ describe('cross-entry crawler live-run guard', () => {
         'api',
         '--paginate',
         '--slurp',
-        'repos/nanakokyobashi-rgb/frontaliere-articles/actions/workflows/crawler-group-19.yml/runs?per_page=100',
+        `repos/${CORPUS}/actions/workflows/crawler-group-19.yml/runs?per_page=100`,
       ],
       expect.objectContaining({
         encoding: 'utf8',
@@ -87,7 +90,7 @@ describe('cross-entry crawler live-run guard', () => {
     ]));
 
     expect(hasLiveRun('crawler-group-19.yml', {
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       gh,
     })).toBe(false);
@@ -100,7 +103,7 @@ describe('cross-entry crawler live-run guard', () => {
     ]));
 
     expect(hasLiveRun('crawler-group-19.yml', {
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       gh,
     })).toBe(true);
@@ -126,7 +129,7 @@ describe('cross-entry crawler live-run guard', () => {
     ));
 
     expect(hasLiveRun('crawler-group-19.yml', {
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       gh: gh as any,
       logger: { warn, log: vi.fn(), error: vi.fn() },
@@ -141,21 +144,21 @@ describe('cross-entry crawler live-run guard', () => {
     });
 
     expect(hasLiveRun('crawler-group-19.yml', {
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: '',
       gh,
     })).toBe(false);
     expect(gh).not.toHaveBeenCalled();
 
     expect(hasLiveRun('crawler-group-19.yml', {
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       gh,
     })).toBe(false);
 
     const malformed = vi.fn().mockReturnValue('{not-json');
     expect(hasLiveRun('crawler-group-19.yml', {
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       gh: malformed,
     })).toBe(false);
@@ -168,7 +171,7 @@ describe('cross-entry crawler live-run guard', () => {
     });
 
     expect(hasLiveRun('crawler-group-19.yml', {
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       gh,
       logger,
@@ -205,7 +208,7 @@ describe('cross-entry crawler live-run guard', () => {
 
     await expect(runGuard({
       groupFile,
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       acquire,
       probe,
@@ -239,7 +242,7 @@ describe('cross-entry crawler live-run guard', () => {
     const release = vi.fn();
     await expect(runGuard({
       groupFile: 'crawler-group-19.yml',
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       acquire: vi.fn(async () => ({ acquired: false, busy: true })),
       probe,
@@ -253,8 +256,8 @@ describe('cross-entry crawler live-run guard', () => {
   it('names the lease holder and decision reason when it refuses a run', async () => {
     const logger = { error: vi.fn(), warn: vi.fn(), log: vi.fn() };
     const holder = {
-      owner: 'nanakokyobashi-rgb/frontaliere-articles:Crawler Group 19:987654:1',
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      owner: `${CORPUS}:Crawler Group 19:987654:1`,
+      repo: CORPUS,
       workflow: 'Crawler Group 19',
       runId: '987654',
       acquiredAt: '2026-10-09T10:00:00.000Z',
@@ -262,7 +265,7 @@ describe('cross-entry crawler live-run guard', () => {
     };
     await expect(runGuard({
       groupFile: 'crawler-group-19.yml',
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       acquire: vi.fn(async () => ({ acquired: false, busy: true, reason: 'active_owner', holder })),
       probe: vi.fn(),
@@ -274,7 +277,7 @@ describe('cross-entry crawler live-run guard', () => {
     expect(message).toContain('reason=active_owner');
     expect(message).toContain(`owner=${holder.owner}`);
     expect(message).toContain('runId=987654');
-    expect(message).toContain('run=https://github.com/nanakokyobashi-rgb/frontaliere-articles/actions/runs/987654');
+    expect(message).toContain(`run=https://github.com/${CORPUS}/actions/runs/987654`);
     expect(message).toContain(`expiresAt=${holder.expiresAt}`);
   });
 
@@ -286,7 +289,7 @@ describe('cross-entry crawler live-run guard', () => {
       .mockResolvedValueOnce({ acquired: true, busy: false });
     await expect(runGuard({
       groupFile: 'crawler-group-19.yml',
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       acquire,
       probe: vi.fn(async () => false),
@@ -313,7 +316,7 @@ describe('cross-entry crawler live-run guard', () => {
     }));
     await expect(runGuard({
       groupFile: 'crawler-group-19.yml',
-      repo: 'nanakokyobashi-rgb/frontaliere-articles',
+      repo: CORPUS,
       token: 'token-for-test',
       acquire,
       probe,

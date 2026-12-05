@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import corpusIdentity from '../scripts/lib/corpus-identity.json';
 import {
   TARGET_WORKFLOW_ID,
   TARGET_WORKFLOW_PATH,
@@ -62,7 +63,7 @@ describe('translate successor guard', () => {
     expect(result).toMatchObject({ allowed: true, required: true, state: 'claim_verified' });
     expect(result.claimKey).toBe(expected.claimKey);
     expect(calls).toHaveLength(2);
-    expect(calls[0]).toContain(`/repos/nanakokyobashi-rgb/frontaliere-articles/contents/${TARGET_WORKFLOW_PATH.replaceAll('/', '/')}`);
+    expect(calls[0]).toContain(`/repos/${corpusIdentity.fullName}/contents/${TARGET_WORKFLOW_PATH.replaceAll('/', '/')}`);
     expect(TARGET_WORKFLOW_ID).toBe(342441975);
   });
 

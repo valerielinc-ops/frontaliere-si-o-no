@@ -1,8 +1,24 @@
 import { readFile } from 'node:fs/promises';
 import { getServiceAccountAccessToken } from './google-service-account-token.mjs';
+import { CORPUS_PAT_REMOTE_CONFIG } from './corpus-identity.mjs';
 import { REMOTE_CONFIG_SCOPE, remoteConfigTemplateUrl } from './remote-config-template-url.mjs';
 
-const PARAMETER = 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART';
+// Namespace and key of the corpus PAT come from `corpus-identity.json`.
+const PARAMETER = CORPUS_PAT_REMOTE_CONFIG.key;
+
+/**
+ * Name of the environment variable that carries the corpus PAT inside a job once
+ * `scripts/ci/export-corpus-github-pat.mjs` (or a caller) has loaded it. It replaces
+ * the former per-account variable: the name no longer says whose token it is.
+ */
+export const CORPUS_PAT_ENV = 'CORPUS_GITHUB_PAT';
+
+/** The PAT already present in the environment, otherwise the one in server Remote Config. */
+export async function resolveCorpusGitHubPat(env = process.env, deps = {}) {
+  const present = env[CORPUS_PAT_ENV];
+  if (typeof present === 'string' && present.trim()) return present.trim();
+  return readCorpusGitHubPat(env, deps);
+}
 
 export async function readCorpusGitHubPat(env = process.env, {
   fetchImpl = fetch,
@@ -16,7 +32,7 @@ export async function readCorpusGitHubPat(env = process.env, {
     }
 
     const accessToken = await getAccessToken(credentials, REMOTE_CONFIG_SCOPE);
-    const endpoint = new URL(remoteConfigTemplateUrl(credentials.project_id, 'firebase-server'));
+    const endpoint = new URL(remoteConfigTemplateUrl(credentials.project_id, CORPUS_PAT_REMOTE_CONFIG.namespace));
     endpoint.searchParams.set('project', `projects/${credentials.project_id}`);
     const response = await fetchImpl(endpoint, {
       headers: { Authorization: `Bearer ${accessToken}` },

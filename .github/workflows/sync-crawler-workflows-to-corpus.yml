@@ -10,6 +10,8 @@ on:
       - 'scripts/ci/sync-crawler-workflows-to-corpus.sh'
       - 'scripts/lib/crawler-generation-group-ids.mjs'
       - 'scripts/lib/corpus-github-pat.mjs'
+      - 'scripts/lib/corpus-identity.mjs'
+      - 'scripts/lib/corpus-identity.json'
       - '.github/workflows/sync-crawler-workflows-to-corpus.yml'
   schedule:
     - cron: '37 */6 * * *'
@@ -36,6 +38,8 @@ jobs:
             /scripts/ci/translate-watchdog-pin.mjs
             /scripts/lib/canonical-json-digest.mjs
             /scripts/lib/corpus-github-pat.mjs
+            /scripts/lib/corpus-identity.mjs
+            /scripts/lib/corpus-identity.json
             /scripts/lib/google-service-account-token.mjs
             /scripts/lib/remote-config-template-url.mjs
             /scripts/lib/crawler-generation-group-ids.mjs

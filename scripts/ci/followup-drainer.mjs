@@ -53,6 +53,7 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { classifyIssue, isFixerExempt } from '../lib/classify-issue.mjs';
+import { CORPUS_OWNER, CORPUS_REPO } from '../lib/corpus-identity.mjs';
 import {
   CODE_PATH_RE,
   detectWorkflowScoped,
@@ -635,7 +636,12 @@ export const DECOMPOSE_STALL_THRESHOLD = 3;
 export const DECOMPOSE_STALLED_MARKER = '<!-- DECOMPOSE_STALLED -->';
 const DECOMPOSE_STALLED_RE = /<!--\s*DECOMPOSE_STALLED\s*-->/;
 const DECOMPOSE_LEASE_MARKER_RE = /<!--\s*QUOTA_LEASE(?:_EVENT)?\b([\s\S]*?)-->/gi;
-const DECOMPOSE_TRUSTED_ACTOR_RE = /^(?:github-actions(?:\[bot\])?|frontaliere-automation(?:\[bot\])?|claude(?:\[bot\])?|valerielinc-ops|nanakokyobashi-rgb)$/iu;
+// Corpus owner from the corpus identity; the former owner stays for the decompose events it posted.
+const LEGACY_CORPUS_ACTOR = 'nanakokyobashi-rgb';
+const DECOMPOSE_TRUSTED_ACTOR_RE = new RegExp(
+  `^(?:github-actions(?:\\[bot\\])?|frontaliere-automation(?:\\[bot\\])?|claude(?:\\[bot\\])?|valerielinc-ops|${CORPUS_OWNER}|${LEGACY_CORPUS_ACTOR})$`,
+  'iu',
+);
 
 function epochSec(value) {
   const numeric = Number(value);
@@ -1898,7 +1904,7 @@ export function detectCompressContractDocsRatchet(title) {
 // un secondo commento.
 export const SIBLING_SIDES = {
   site: { owner: 'valerielinc-ops', name: 'frontaliere-si-o-no', it: 'sito' },
-  corpus: { owner: 'nanakokyobashi-rgb', name: 'frontaliere-articles', it: 'corpus' },
+  corpus: { owner: CORPUS_OWNER, name: CORPUS_REPO, it: 'corpus' },
 };
 const LBL_SIBLING_DEBT = 'sibling-debt';
 // Cap per tick: ogni etichettatura costa un commento + un edit. 0 = kill-switch.
@@ -5414,7 +5420,7 @@ export function runDrain() {
       console.log(`SIBLING-DEBT #${iss.number} → \`${LBL_SIBLING_DEBT}\` (gemello su ${debt.repo}, file: ${fileList})`);
       attempted++;
       if (DRY) { succeeded++; console.log(`[dry] sibling-debt #${iss.number} (${debt.repo})`); continue; }
-      const note = `🔗 **Debito verso il gemello (drainer, zero-Claude)**: un item di questa follow-up dichiara che il file gemello su **\`${debt.repo}\`** non è ancora allineato.\n\n- **Repo gemello**: \`${debt.repo}\`\n- **File nominati**: ${fileList}\n- **Riferimenti cross-repo citati**: ${refList}\n- **Evidenza (verbatim dal body)**: «${debt.evidence}»\n\n**Perché una label locale e non una issue aperta di là**: \`followup-drainer.yml\` gira con un token dell'installazione del repo CORRENTE (\`APP_TOKEN || GITHUB_PAT\`). L'unica credenziale cross-repo del workspace è \`ARTICLES_REPO_PAT\` (usata da \`mirror-articles-engine.yml\`): esiste solo sul sito, va in una direzione sola (sito→corpus) e non è cablata in questo workflow. Questo script è \`mode: identical\` sui due repo — dev'essere byte-identico — quindi un apri-issue cross-repo funzionerebbe da un lato e tornerebbe 403 dall'altro, proprio il lato dove il segnale nasce (8 casi su 8 misurati sono sul corpus). La label \`${LBL_SIBLING_DEBT}\` è invece leggibile e scrivibile da entrambi con il token che ciascuno ha già.\n\n**Non parcheggio e non instrado**: la issue prosegue nel flusso normale — gli altri item restano lavorabili qui.`;
+      const note = `🔗 **Debito verso il gemello (drainer, zero-Claude)**: un item di questa follow-up dichiara che il file gemello su **\`${debt.repo}\`** non è ancora allineato.\n\n- **Repo gemello**: \`${debt.repo}\`\n- **File nominati**: ${fileList}\n- **Riferimenti cross-repo citati**: ${refList}\n- **Evidenza (verbatim dal body)**: «${debt.evidence}»\n\n**Perché una label locale e non una issue aperta di là**: \`followup-drainer.yml\` gira con un token dell'installazione del repo CORRENTE (\`APP_TOKEN || GITHUB_PAT\`). L'unica credenziale cross-repo del workspace è il PAT del corpus (Remote Config, \`scripts/lib/corpus-github-pat.mjs\`, usato da \`mirror-articles-engine.yml\`): esiste solo sul sito, va in una direzione sola (sito→corpus) e non è cablata in questo workflow. Questo script è \`mode: identical\` sui due repo — dev'essere byte-identico — quindi un apri-issue cross-repo funzionerebbe da un lato e tornerebbe 403 dall'altro, proprio il lato dove il segnale nasce (8 casi su 8 misurati sono sul corpus). La label \`${LBL_SIBLING_DEBT}\` è invece leggibile e scrivibile da entrambi con il token che ciascuno ha già.\n\n**Non parcheggio e non instrado**: la issue prosegue nel flusso normale — gli altri item restano lavorabili qui.`;
       if (!ensured) {
         const labelStatus = ensureLabel(LBL_SIBLING_DEBT, '1d76db', 'Un item dichiara un file gemello non allineato sull\'altro repo del workspace');
         if (labelStatus === 'failed') {

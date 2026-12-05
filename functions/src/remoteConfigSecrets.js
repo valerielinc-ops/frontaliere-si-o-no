@@ -128,6 +128,8 @@ function cachedRemoteConfigValue(key) {
  return '';
 }
 
+// Mirrors `patRemoteConfig.key` of scripts/lib/corpus-identity.json: `functions/` is deployed
+// on its own and cannot import from `scripts/`, so tests/corpus-identity.test.ts pins the two.
 export const CORPUS_GITHUB_PAT_KEY = 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART';
 
 async function readCorpusGitHubPat() {

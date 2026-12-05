@@ -1435,10 +1435,23 @@ shard_github_repo_owner() {
   esac
 }
 
+# Owner of the editorial (articoli*) shard repos: the single corpus identity,
+# scripts/lib/corpus-identity.json (field articleShardOwner), never a literal.
+shard_article_shard_owner() {
+  if [ -z "${CORPUS_ARTICLE_SHARD_OWNER:-}" ]; then
+    CORPUS_ARTICLE_SHARD_OWNER="$(node "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/corpus-identity.mjs" articleShardOwner)" || return 1
+  fi
+  [ -n "$CORPUS_ARTICLE_SHARD_OWNER" ] || return 1
+  printf '%s' "$CORPUS_ARTICLE_SHARD_OWNER"
+}
+
 shard_uses_editorial_server_auth() {
-  local url
+  local url owner path
   url="$(shard_https_push_url "$1")" || return 1
-  [[ "$url" =~ ^https://github[.]com/consolatoliechtenstein-art/frontaliere-articoli(frontaliere|svizzera)-(it|en|de|fr)([.]git)?$ ]]
+  owner="$(shard_article_shard_owner)" || return 1
+  path="${url#https://github.com/}"
+  [[ "${path%%/*}" == "$owner" ]] || return 1
+  [[ "${path#*/}" =~ ^frontaliere-articoli(frontaliere|svizzera)-(it|en|de|fr)([.]git)?$ ]]
 }
 
 shard_use_editorial_https_credentials() {
@@ -1462,23 +1475,15 @@ shard_git_editorial_https() (
 
 # shard_push_token_for_repo <shard_repo>
 # Selects the HTTPS fallback credential for the remote's canonical owner.
-# SHARD_PUSH_PAT remains an explicit operator override. Shards transferred to
-# nanakokyobashi-rgb need the owner-specific PAT loaded from Remote Config;
-# using the site's GITHUB_PAT there produces GitHub's "denied to
-# valerielinc-ops" refusal even though the PAT itself is healthy.
+# SHARD_PUSH_PAT remains an explicit operator override. Every shard that falls
+# back to an HTTPS token is owned by valerielinc-ops (the section/locale shards
+# decided in section-shard-owners.json); the editorial articoli* shards never
+# reach this function, they use the corpus PAT through
+# shard_uses_editorial_server_auth / editorial-shard-git-credential.mjs.
 shard_push_token_for_repo() {
-  local repo="$1" owner=''
   if [ -n "${SHARD_PUSH_PAT:-}" ]; then
     printf '%s' "$SHARD_PUSH_PAT"
     return 0
-  fi
-  if owner="$(shard_github_repo_owner "$repo")"; then
-    case "$owner" in
-      nanakokyobashi-rgb)
-        printf '%s' "${GITHUB_PAT_NANAKO:-}"
-        return 0
-        ;;
-    esac
   fi
   printf '%s' "${GITHUB_PAT:-}"
 }
@@ -1488,7 +1493,7 @@ shard_push_token_for_repo() {
 # caused — i.e. one that is NOT transient and that retrying the SAME credential
 # can never fix. Incident 2026-07-30 (run 30522223432): `uri-it` burned 3
 # retries + the orphan-flatten self-heal (6 pushes, 15s of sleeps) against
-# "ERROR: Permission to nanakokyobashi-rgb/frontaliere-uri-it.git denied to
+# "ERROR: Permission to <owner>/frontaliere-uri-it.git denied to
 # deploy key" on EVERY deploy for 3 days. Retrying a read-only/wrong deploy key
 # is pure waste; the useful move is to switch credential (shard_pat_push).
 # Deliberately does NOT match git's generic "Please make sure you have the
@@ -1679,7 +1684,7 @@ shard_pat_push() {
   else
     SHARD_PUSH_TOKEN="$(shard_push_token_for_repo "$repo")"
     if [ -z "$SHARD_PUSH_TOKEN" ]; then
-      echo "::warning::$label: no SHARD_PUSH_PAT/GITHUB_PAT in the environment (or GITHUB_PAT_NANAKO for nanakokyobashi-rgb) — cannot fall back to an HTTPS token push"
+      echo "::warning::$label: no SHARD_PUSH_PAT/GITHUB_PAT in the environment — cannot fall back to an HTTPS token push"
       return 1
     fi
   fi

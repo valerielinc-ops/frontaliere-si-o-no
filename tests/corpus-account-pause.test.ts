@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,7 @@ import {
   filterCorpusTargets,
 } from '../scripts/ci/lib/corpus-account-pause.mjs';
 import { bucketRepoToken } from '../scripts/ci/collect-followup-batch.mjs';
+import corpusIdentity from '../scripts/lib/corpus-identity.json';
 
 type Step = {
   name?: string;
@@ -288,22 +289,36 @@ const workflowContracts: WorkflowContract[] = [
 describe('corpus account pause switch', () => {
   it('has one dependency-free node and a true/false CLI', () => {
     const source = readFileSync(SWITCH, 'utf8');
-    // Only Node built-ins: no repository module has to be materialised next to it.
+    // Only Node built-ins plus the corpus identity (and the JSON it reads): a workflow with a
+    // sparse checkout must list those two files next to this one, checked below.
     const importedModules = [...source.matchAll(/^\s*import\s[^;]*?from\s+'([^']+)'/gmu)].map((match) => match[1]);
     expect(importedModules.length).toBeGreaterThan(0);
-    expect(importedModules.every((specifier) => specifier.startsWith('node:'))).toBe(true);
+    expect(importedModules.every((specifier) => specifier.startsWith('node:') || specifier === '../../lib/corpus-identity.mjs')).toBe(true);
     expect((source.match(/CORPUS_ACCOUNT_PAUSED\s*=/gu) ?? [])).toHaveLength(1);
     expect(CORPUS_ACCOUNT_PAUSED).toBe(true);
-    expect(CORPUS_REPOSITORY).toBe('nanakokyobashi-rgb/frontaliere-articles');
-    expect(filterCorpusTargets('valerielinc-ops/frontaliere-si-o-no nanakokyobashi-rgb/frontaliere-articles', true))
+    expect(CORPUS_REPOSITORY).toBe(corpusIdentity.fullName);
+    expect(filterCorpusTargets(`valerielinc-ops/frontaliere-si-o-no ${corpusIdentity.fullName}`, true))
       .toBe('valerielinc-ops/frontaliere-si-o-no');
-    expect(filterCorpusTargets('valerielinc-ops/frontaliere-si-o-no nanakokyobashi-rgb/frontaliere-articles', false))
-      .toBe('valerielinc-ops/frontaliere-si-o-no nanakokyobashi-rgb/frontaliere-articles');
+    expect(filterCorpusTargets(`valerielinc-ops/frontaliere-si-o-no ${corpusIdentity.fullName}`, false))
+      .toBe(`valerielinc-ops/frontaliere-si-o-no ${corpusIdentity.fullName}`);
 
     const cli = spawnSync(process.execPath, [SWITCH], { encoding: 'utf8' });
     expect(cli.status).toBe(0);
     expect(cli.stdout.trim()).toBe('true');
     expect(cli.stderr).toBe('');
+  });
+
+  it('every sparse checkout that runs the switch also materialises the corpus identity', () => {
+    const workflowDir = join(ROOT, '.github/workflows');
+    const withSwitch = readdirSync(workflowDir)
+      .filter((name) => name.endsWith('.yml'))
+      .filter((name) => /^\s+\/?scripts\/ci\/lib\/corpus-account-pause\.mjs\s*$/mu.test(readFileSync(join(workflowDir, name), 'utf8')));
+    expect(withSwitch.length).toBeGreaterThan(0);
+    for (const name of withSwitch) {
+      const source = readFileSync(join(workflowDir, name), 'utf8');
+      expect(source, name).toMatch(/^\s+\/?scripts\/lib\/corpus-identity\.mjs\s*$/mu);
+      expect(source, name).toMatch(/^\s+\/?scripts\/lib\/corpus-identity\.json\s*$/mu);
+    }
   });
 
   it('resumes only the migrated Consolato synchronization workflows', () => {
@@ -332,7 +347,7 @@ describe('corpus account pause switch', () => {
       FOLLOWUP_SITE_REPO: 'valerielinc-ops/frontaliere-si-o-no',
       FOLLOWUP_CORPUS_REPO: CORPUS_REPOSITORY,
       CORPUS_ACCOUNT_PAUSED: 'true',
-      GITHUB_PAT_NANAKO: 'nanako-test-token',
+      CORPUS_GITHUB_PAT: 'corpus-test-token',
       GITHUB_PAT: 'site-test-token',
       GH_TOKEN: 'github-test-token',
     };

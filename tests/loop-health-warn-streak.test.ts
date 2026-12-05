@@ -13,6 +13,7 @@
  * dimension: "new this report" vs "above threshold for 9 consecutive reports",
  * derived from the tracker's own prior comments so there is no extra state file.
  */
+import corpusIdentity from '../scripts/lib/corpus-identity.json';
 import { execFileSync } from 'node:child_process';
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -448,7 +449,7 @@ describe('warnStreaks — counts CONSECUTIVE prior reports', () => {
 
 describe('mergedPrStats — review identity and list completeness', () => {
   const SITE = 'valerielinc-ops/frontaliere-si-o-no';
-  const CORPUS = 'nanakokyobashi-rgb/frontaliere-articles';
+  const CORPUS = corpusIdentity.fullName;
 
   it('counts both human-style and bot-suffixed automation logins', () => {
     const reviews = [

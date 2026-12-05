@@ -15,6 +15,7 @@ import { join } from 'node:path';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — runtime-neutral Worker helper has no separate declarations.
 import { ticinoTreeBucket } from '../infra/cloudflare-worker/ticino-tree-bucket.js';
+import corpusIdentity from '../scripts/lib/corpus-identity.json';
 
 const HELPERS =
   process.env.SHARD_GIT_HELPERS_PATH || join(process.cwd(), 'scripts/lib/shard-git-helpers.sh');
@@ -699,18 +700,35 @@ describe('shard-git-helpers.sh (runtime, temp git fixtures)', () => {
       ]);
     });
 
-    it('selects the PAT for the canonical shard owner, with an explicit override first', () => {
+    it('selects GITHUB_PAT for the site-owned shards, with an explicit override first', () => {
       const out = runHelperScript(
-        'GITHUB_PAT=site-token; unset GITHUB_PAT_NANAKO; ' +
-          'token="$(shard_push_token_for_repo "git@github.com:nanakokyobashi-rgb/frontaliere-uri-en.git")"; ' +
-          '[ -z "$token" ] && echo empty; ' +
-          'GITHUB_PAT_NANAKO=nanako-token; ' +
-          'echo "$(shard_push_token_for_repo "git@github.com:nanakokyobashi-rgb/frontaliere-uri-en.git")"; ' +
-          'echo "$(shard_push_token_for_repo "https://github.com/valerielinc-ops/frontaliere-uri-en.git")"; ' +
+        'GITHUB_PAT=site-token; ' +
+          'echo "$(shard_push_token_for_repo "git@github.com:valerielinc-ops/frontaliere-uri-en.git")"; ' +
+          'echo "$(shard_push_token_for_repo "https://github.com/valerielinc-ops/frontaliere-vaud-de.git")"; ' +
           'SHARD_PUSH_PAT=explicit-token; ' +
-          'echo "$(shard_push_token_for_repo "git@github.com:nanakokyobashi-rgb/frontaliere-uri-en.git")"',
+          'echo "$(shard_push_token_for_repo "git@github.com:valerielinc-ops/frontaliere-uri-en.git")"',
       );
-      expect(out.split('\n')).toEqual(['empty', 'nanako-token', 'site-token', 'explicit-token']);
+      expect(out.split('\n')).toEqual(['site-token', 'site-token', 'explicit-token']);
+    });
+
+    it('never falls back to a per-account PAT of the former corpus owner', () => {
+      const out = runHelperScript(
+        'GITHUB_PAT=site-token; GITHUB_PAT_NANAKO=stale-token; ' +
+          'echo "$(shard_push_token_for_repo "git@github.com:valerielinc-ops/frontaliere-uri-en.git")"',
+      );
+      expect(out).toBe('site-token');
+    });
+
+    it('recognises the editorial shards of the corpus identity owner, and only those', () => {
+      const owner = corpusIdentity.articleShardOwner;
+      const out = runHelperScript(
+        `for r in git@github.com:${owner}/frontaliere-articolifrontaliere-it.git ` +
+          `https://github.com/${owner}/frontaliere-articolisvizzera-fr.git ` +
+          `git@github.com:${owner}/frontaliere-uri-it.git ` +
+          'git@github.com:valerielinc-ops/frontaliere-articolifrontaliere-it.git; do ' +
+          'if shard_uses_editorial_server_auth "$r"; then echo yes; else echo no; fi; done',
+      );
+      expect(out.split('\n')).toEqual(['yes', 'yes', 'no', 'no']);
     });
 
     it('classifies the real uri-it refusal as auth and a torn connection as transient', () => {
@@ -722,7 +740,7 @@ describe('shard-git-helpers.sh (runtime, temp git fixtures)', () => {
       const commitRefsRulesLog = join(root, 'classify-commit-refs-rules-transient.log');
       writeFileSync(
         authLog,
-        'ERROR: Permission to nanakokyobashi-rgb/frontaliere-uri-it.git denied to deploy key\n' +
+        'ERROR: Permission to owner/frontaliere-uri-it.git denied to deploy key\n' +
           'fatal: Could not read from remote repository.\n',
       );
       writeFileSync(transientLog, 'fatal: early EOF\nfatal: index-pack failed\n');

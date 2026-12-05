@@ -43,8 +43,9 @@ import { GH_EXEC_MAX_BUFFER } from '../lib/gh-exec-buffer.mjs';
 import { appendFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { decomposedChildNumbers } from './lib/parent-close-recurrence.mjs';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 
-export const CORPUS_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+export const CORPUS_REPOSITORY = CORPUS_FULL_NAME;
 /** Path che nel corpus esiste di certo (manifest del mirror): la sonda di leggibilità. */
 export const CORPUS_PROBE_PATH = 'scripts/ci/loop-sync-manifest.json';
 export const OWNER_DIGEST_TITLE = '🧭 Decisioni del proprietario — digest';

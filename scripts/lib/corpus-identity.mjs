@@ -1,0 +1,78 @@
+/**
+ * The single place where the site names the account/repository that hosts the
+ * article corpus (`frontaliere-articles`).
+ *
+ * Everything on the site that reads or writes the corpus derives from
+ * `corpus-identity.json`: the Pages base of the published API, the owner of the
+ * editorial shard repos, the Remote Config entry that holds the corpus PAT and
+ * every `owner/repo` slug used by scripts and workflows. If the corpus account
+ * ever has to be recreated elsewhere, change the JSON and run the tests: the
+ * parity tests (`tests/corpus-identity.test.ts`) list every constant that
+ * cannot import this module (the Cloudflare Worker, `functions/`, the files
+ * shared byte-for-byte with the corpus) and fail until they agree.
+ *
+ * Workflows read a field with the CLI, never with a literal:
+ *
+ *   echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+ *
+ * No network and no `process.env`. The browser bundle must NOT import this file
+ * (it uses `node:` modules for the CLI): `articles-api-default-base.mjs` reads
+ * the JSON directly.
+ */
+import { realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import identity from './corpus-identity.json' with { type: 'json' };
+
+export const CORPUS_IDENTITY = Object.freeze({
+  ...identity,
+  patRemoteConfig: Object.freeze({ ...identity.patRemoteConfig }),
+});
+
+export const CORPUS_OWNER = CORPUS_IDENTITY.owner;
+export const CORPUS_REPO = CORPUS_IDENTITY.repo;
+export const CORPUS_FULL_NAME = CORPUS_IDENTITY.fullName;
+export const CORPUS_PAGES_BASE = CORPUS_IDENTITY.pagesBase;
+export const CORPUS_ARTICLE_SHARD_OWNER = CORPUS_IDENTITY.articleShardOwner;
+export const CORPUS_PAT_REMOTE_CONFIG = CORPUS_IDENTITY.patRemoteConfig;
+
+export const CORPUS_IDENTITY_FIELDS = Object.freeze([
+  'owner',
+  'repo',
+  'fullName',
+  'pagesBase',
+  'articleShardOwner',
+  'patRemoteConfig.namespace',
+  'patRemoteConfig.key',
+]);
+
+/** Value of a dotted field (`owner`, `patRemoteConfig.key`); throws on an unknown field. */
+export function corpusIdentityField(field) {
+  const value = String(field).split('.').reduce((node, part) => (
+    node !== null && typeof node === 'object' && Object.hasOwn(node, part) ? node[part] : undefined
+  ), CORPUS_IDENTITY);
+  if (typeof value !== 'string' || !value) {
+    throw new Error(`unknown corpus identity field "${field}" (known: ${CORPUS_IDENTITY_FIELDS.join(', ')})`);
+  }
+  return value;
+}
+
+/** `https://github.com/<owner>/<repo>.git`, optionally for a sibling repo such as an article shard. */
+export function corpusCloneUrl(repo = CORPUS_REPO, owner = CORPUS_OWNER) {
+  return `https://github.com/${owner}/${repo}.git`;
+}
+
+function main(argv) {
+  try {
+    const [field] = argv;
+    process.stdout.write(field
+      ? `${corpusIdentityField(field)}\n`
+      : `${JSON.stringify(CORPUS_IDENTITY, null, 2)}\n`);
+  } catch (error) {
+    process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+    process.exitCode = 2;
+  }
+}
+
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) {
+  main(process.argv.slice(2));
+}

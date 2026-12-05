@@ -36,7 +36,7 @@ dispatch_workflow_once() {
   shift 2
 
   local output status
-  if output=$(GH_TOKEN="${GITHUB_PAT_NANAKO:-}" gh workflow run "$workflow_file" \
+  if output=$(GH_TOKEN="${CORPUS_GITHUB_PAT:-}" gh workflow run "$workflow_file" \
     --repo "$repository" "$@" 2>&1); then
     [ -z "$output" ] || printf '%s\n' "$output"
     return 0

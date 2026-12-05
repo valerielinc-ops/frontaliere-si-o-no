@@ -81,6 +81,7 @@ import { execFileSync } from 'node:child_process';
 import { FIX_OUTCOME_RE } from './close-recovered-failure-issues.mjs';
 import { PREPASS_VERDICT_BEATS_FAMILY, AGGREGATE_ITEMS_RE, isDecomposeEligible } from './followup-drainer.mjs';
 import { intFromEnv } from '../lib/int-from-env.mjs';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 import {
   AUTOMATION_DEFERRED_LABEL,
   classifyIssue,
@@ -347,7 +348,7 @@ export function parseDecisionRegistry(md = '') {
 /** I due repo del ciclo, per disambiguare la numerazione dei riferimenti. */
 export const REPO_SLUGS = {
   site: 'valerielinc-ops/frontaliere-si-o-no',
-  corpus: 'nanakokyobashi-rgb/frontaliere-articles',
+  corpus: CORPUS_FULL_NAME,
 };
 
 /**

@@ -26,6 +26,7 @@
 
 import { createHash } from 'node:crypto';
 import { NOTICE_CATEGORIES } from './canton-notices-classify.mjs';
+import { CORPUS_FULL_NAME } from './corpus-identity.mjs';
 
 export const SCHEMA_VERSION = 1;
 export const SOURCES_SCHEMA_VERSION = 1;
@@ -154,7 +155,7 @@ export function buildRegistry(profile, { previous = null, profileRef = {}, today
       'la curatela (linkPattern, esclusioni motivate) per canton+URL. Non modificare a mano le voci derivate: ' +
       'correggi il profilo nel corpus o la curatela qui e rigenera.',
     schemaVersion: SOURCES_SCHEMA_VERSION,
-    derivedFrom: { repo: 'nanakokyobashi-rgb/frontaliere-articles', path: 'generator/data/canton-sections.json', ...profileRef },
+    derivedFrom: { repo: CORPUS_FULL_NAME, path: 'generator/data/canton-sections.json', ...profileRef },
     curatedAt: today,
     aiInputAgents: profile.aiInputAgents ?? [],
     cantons,

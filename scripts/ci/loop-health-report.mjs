@@ -21,6 +21,7 @@ import { realpathSync } from 'node:fs';
  */
 import { execFileSync } from 'node:child_process';
 import { GH_EXEC_MAX_BUFFER } from '../lib/gh-exec-buffer.mjs';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 
 const REPO = process.env.GH_REPO || process.env.GITHUB_REPOSITORY || '';
 const argv = process.argv.slice(2);
@@ -73,7 +74,7 @@ const SITE_REVIEW_BOT = Object.freeze({
 });
 export const REVIEW_BOT_BY_REPO = Object.freeze({
   'valerielinc-ops/frontaliere-si-o-no': SITE_REVIEW_BOT,
-  'nanakokyobashi-rgb/frontaliere-articles': Object.freeze({
+  [CORPUS_FULL_NAME]: Object.freeze({
     login: /^github-actions(?:\[bot\])?$/i,
     marker: REVIEW_INPUT_MARKER,
   }),

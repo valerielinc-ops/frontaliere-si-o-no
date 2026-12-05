@@ -13,6 +13,7 @@
  * decisioni vere restavano tutte in `keep`.
  */
 
+import corpusIdentity from '../scripts/lib/corpus-identity.json';
 import { describe, it, expect } from 'vitest';
 import {
   prepassDecision,
@@ -573,7 +574,7 @@ describe('numerazione: due repo, un registro', () => {
 
     const corpusRow = { date: '2026-09-05', decision: 'x', source: '', refs: [832], scope: 'corpus', state: 'unconditional', why: [] };
     expect(matchRegistry('vedi #832', [corpusRow], { homeScope: 'site' }).refs).toEqual([]);
-    expect(matchRegistry('vedi nanakokyobashi-rgb/frontaliere-articles#832', [corpusRow], { homeScope: 'site' }).refs)
+    expect(matchRegistry(`vedi ${corpusIdentity.fullName}#832`, [corpusRow], { homeScope: 'site' }).refs)
       .toEqual([832]);
     expect(matchRegistry('vedi #832', [corpusRow], { homeScope: 'corpus' }).refs).toEqual([832]);
   });

@@ -50,10 +50,10 @@
 #                              an owner-aware PAT fallback for a complete full
 #                              publish; if no matching token is available, fail
 #                              closed.
-#   SHARD_PUSH_PAT/GITHUB_PAT  — HTTPS fallback token. For shards owned by
-#                                nanakokyobashi-rgb, GITHUB_PAT_NANAKO is
-#                                selected instead (all are hydrated from
-#                                Remote Config in the deploy workflow).
+#   SHARD_PUSH_PAT/GITHUB_PAT  — HTTPS fallback token (hydrated from Remote
+#                                Config in the deploy workflow). The editorial
+#                                articoli* shards use the corpus PAT instead,
+#                                through editorial-shard-git-credential.mjs.
 # Optional env:
 #   RUNNER_TEMP / SHARD_HISTORY_CAP / GITHUB_SHA / GITHUB_RUN_ID — as the locale shard.
 #   SHARD_PUSH_MODE — `full` (default, current byte-identical path) or `delta`.
@@ -159,8 +159,13 @@ if ! SHARD_OWNER="$(jq -ers --arg s "$section" '
 fi
 # The two editorial sections use public project Pages paths on the new owner.
 # Other shards keep their existing custom origins.
+# The owner of the editorial shards comes from the corpus identity, not a literal.
+ARTICLE_SHARD_OWNER="$(jq -er '.articleShardOwner | select(type == "string" and length > 0)' "$repo_root/scripts/lib/corpus-identity.json" 2>/dev/null)" || {
+  echo "::error::cannot resolve the editorial shard owner from scripts/lib/corpus-identity.json" >&2
+  exit 1
+}
 case "$SHARD_OWNER/$section" in
-  consolatoliechtenstein-art/articolifrontaliere|consolatoliechtenstein-art/articolisvizzera) ORIGIN_HOST='' ;;
+  "$ARTICLE_SHARD_OWNER"/articolifrontaliere|"$ARTICLE_SHARD_OWNER"/articolisvizzera) ORIGIN_HOST='' ;;
 esac
 SHARD_REPO="${SHARD_REPO_OVERRIDE:-git@github.com:$SHARD_OWNER/frontaliere-$section-$loc.git}"
 CDN_BASE_FIXED="https://cdn.frontaliereticino.ch"

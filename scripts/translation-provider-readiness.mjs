@@ -43,6 +43,7 @@ import { realpathSync } from 'node:fs';
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { getServiceAccountAccessToken } from './lib/google-service-account-token.mjs';
+import { CORPUS_FULL_NAME } from './lib/corpus-identity.mjs';
 
 const TIMEOUT_MS = 15_000;
 const GOOGLE_CLOUD_SCOPE = 'https://www.googleapis.com/auth/cloud-translation';
@@ -270,7 +271,7 @@ const CREDENTIAL_STORE = {
   },
   'google-cloud': {
     title: 'rotate the Actions service-account secret',
-    fix: 'grant the service account a role with `cloudtranslate.generalModels.predict`, or issue a new key for it, and update the GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT_JSON` of the repository that runs translate-pending (nanakokyobashi-rgb/frontaliere-articles); the workflow writes it to `GOOGLE_APPLICATION_CREDENTIALS`',
+    fix: 'grant the service account a role with `cloudtranslate.generalModels.predict`, or issue a new key for it, and update the GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT_JSON` of the repository that runs translate-pending (' + CORPUS_FULL_NAME + '); the workflow writes it to `GOOGLE_APPLICATION_CREDENTIALS`',
   },
 };
 
