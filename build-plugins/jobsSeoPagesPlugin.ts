@@ -446,6 +446,7 @@ import {
 import { registerJobsSeoPagesProducer, setExpiredRoutePrefixes } from './shared/buildSignals';
 import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRows, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
+import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
@@ -4406,7 +4407,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  {
   const tiPool = selectJobBoardInventory(validJobs, 'TI');
   const tiStats = summarizeTiHubInventory(tiPool);
-  const tiRecent = [...tiPool].sort((a, b) => _jobRecency(b) - _jobRecency(a));
+  const tiRecent = [...tiPool].sort(compareHubLatestJobs);
   const tiBlocks: Record<string, string> = {};
   for (const locale of localeList) {
    const visibleIds = fastLaneVisibleIdsByLocale?.get(locale);
@@ -6186,14 +6187,13 @@ ${staticAnalyticsHtml}
     const display = getCantonDisplayLabel(canton, locale);
     const cantonInventory = selectJobBoardInventory(validJobs, canton);
     const visibleIds = fastLaneVisibleIdsByLocale?.get(locale);
-    const latest = (visibleIds
-     ? filterFastLaneHubInventory(cantonInventory, visibleIds)
-     : cantonInventory)
-     .sort((a, b) => _jobRecency(b) - _jobRecency(a))
-     .slice(0, TI_HUB_LATEST_JOBS_LIMIT);
-    const linkable = latest
-     .map((job) => ({ job, href: activeCanonicalJobHref(job, locale) }))
-     .filter((item): item is { job: any; href: string } => item.href !== null);
+    const linkable = pickHubLatestJobs(
+     visibleIds
+      ? filterFastLaneHubInventory(cantonInventory, visibleIds)
+      : cantonInventory,
+     TI_HUB_LATEST_JOBS_LIMIT,
+     (job) => activeCanonicalJobHref(job, locale),
+    );
     const grid = renderCantonJobListingGrid({
      locale,
      canton,
@@ -13089,18 +13089,17 @@ ${staticAnalyticsHtml}
      // The list and its counters use the same canton membership as the SPA,
      // including half-canton groups and the complete national inventory.
      const cantonJobsAll = selectJobBoardInventory(validJobs, entry.key);
-     const cantonJobs = [...cantonJobsAll]
-       .sort((a, b) => _jobRecency(b) - _jobRecency(a))
-       .slice(0, TI_HUB_LATEST_JOBS_LIMIT);
      const realDataJobPool = cantonJobsAll;
-     const collectionListJobs = cantonJobs;
      const collectionListTotal = cantonCount;
-     const linkableCantonJobs = cantonJobs
-       .map((job) => ({ job, href: activeCanonicalJobHref(job, entry.locale) }))
-       .filter((item): item is { job: any; href: string } => item.href !== null);
-     const linkableCollectionJobs = collectionListJobs
-       .map((job) => ({ job, href: activeCanonicalJobHref(job, entry.locale) }))
-       .filter((item): item is { job: any; href: string } => item.href !== null);
+     // Cards AND ItemList JSON-LD come from this one selection: shown-date
+     // order, linkable only, filtered BEFORE the cut to 12 (the cut used to
+     // precede the filter: 7-10 cards, and the ItemList could differ).
+     const linkableCantonJobs = pickHubLatestJobs(
+       cantonJobsAll,
+       TI_HUB_LATEST_JOBS_LIMIT,
+       (job) => activeCanonicalJobHref(job, entry.locale),
+     );
+     const linkableCollectionJobs = linkableCantonJobs;
 
      // Aggregate stats for the tile grid.
      const totalJobs = cantonCount;
