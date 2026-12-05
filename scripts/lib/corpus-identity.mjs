@@ -23,6 +23,27 @@ import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import identity from './corpus-identity.json' with { type: 'json' };
 
+/**
+ * The slug and the Pages base must follow from owner + repo: a hand edit that changes one
+ * field and not the others would point half the site at a different account.
+ */
+export function assertCorpusIdentityCoherent(candidate) {
+  const { owner, repo, fullName, pagesBase } = candidate ?? {};
+  if (typeof owner !== 'string' || !owner || typeof repo !== 'string' || !repo) {
+    throw new Error('corpus-identity.json: owner and repo must be non-empty strings');
+  }
+  if (fullName !== `${owner}/${repo}`) {
+    throw new Error(`corpus-identity.json: fullName "${fullName}" must be "${owner}/${repo}" (owner/repo)`);
+  }
+  const expectedPagesBase = `https://${owner}.github.io/${repo}`;
+  if (pagesBase !== expectedPagesBase) {
+    throw new Error(`corpus-identity.json: pagesBase "${pagesBase}" must be "${expectedPagesBase}"`);
+  }
+  return candidate;
+}
+
+assertCorpusIdentityCoherent(identity);
+
 export const CORPUS_IDENTITY = Object.freeze({
   ...identity,
   patRemoteConfig: Object.freeze({ ...identity.patRemoteConfig }),

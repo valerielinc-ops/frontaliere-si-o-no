@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import identity from '../scripts/lib/corpus-identity.json';
 import {
+  assertCorpusIdentityCoherent,
   CORPUS_ARTICLE_SHARD_OWNER,
   CORPUS_FULL_NAME,
   CORPUS_IDENTITY,
@@ -36,6 +37,16 @@ describe('corpus identity: the one place that names the corpus account', () => {
     expect(identity.pagesBase).toBe(`https://${identity.owner}.github.io/${identity.repo}`);
     expect(identity.patRemoteConfig.namespace).toBe('firebase-server');
     expect(identity.patRemoteConfig.key).toBe(`GITHUB_PAT_${identity.owner.toUpperCase().replace(/-/gu, '_')}`);
+  });
+
+  it('refuses an identity whose slug or Pages base do not follow from owner and repo', () => {
+    expect(assertCorpusIdentityCoherent(identity)).toBe(identity);
+    expect(() => assertCorpusIdentityCoherent({ ...identity, fullName: `other/${identity.repo}` }))
+      .toThrow(/fullName .* must be/u);
+    expect(() => assertCorpusIdentityCoherent({ ...identity, pagesBase: 'https://other.github.io/frontaliere-articles' }))
+      .toThrow(/pagesBase .* must be/u);
+    expect(() => assertCorpusIdentityCoherent({ ...identity, repo: '' })).toThrow(/owner and repo/u);
+    expect(() => assertCorpusIdentityCoherent(null)).toThrow(/owner and repo/u);
   });
 
   it('exports every field and a clone URL', () => {
