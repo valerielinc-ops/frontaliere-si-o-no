@@ -13,6 +13,7 @@ import {
   SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
+  loadSitemapLeftOutReceipts,
 } from '../lib/sitemap-family-coverage.mjs';
 import { ownsSitemapUrl, sectionForUrl } from '../validate-sitemap-links.mjs';
 import { SHARD_VALIDATOR_VERSION } from './shard-content-manifest.mjs';
@@ -119,7 +120,7 @@ function isSupportedSnapshot(snapshot) {
 // snapshot, every page would otherwise be reported as "absent from the source
 // sitemap bundle" (200 345 cascading errors on publish 43692928043), burying
 // the single root cause reported here.
-function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEvidence, retentionEvidence, errors) {
+function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEvidence, retentionEvidence, leftOutReceipts, errors) {
   const urlSet = new Map();
   const familyChurn = [];
   const familyRetained = [];
@@ -182,6 +183,7 @@ function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEviden
       declarations,
       bridgeEvidence,
       retentionEvidence,
+      leftOutReceipts,
     );
     for (const entry of coverage.retained) {
       familyRetained.push({
@@ -288,6 +290,9 @@ export function validatePublisherFastGate({
   sitemapFamilyBridgeEvidenceFiles = [],
   sitemapFamilyRetentionEvidence = null,
   sitemapFamilyRetentionEvidenceFiles = [],
+  // `Map<family, Map<locale, Set<url>>>` from loadSitemapLeftOutReceipts: the
+  // URLs each low-yield rule decided `left-out`. Absent = nothing is retained.
+  sitemapFamilyLeftOutReceipts = null,
   sourceArtifacts,
   publisherArtifacts,
   manifestArtifactNames = [],
@@ -504,6 +509,7 @@ export function validatePublisherFastGate({
     sitemapCoverageDeclarations,
     sitemapFamilyBridgeEvidence,
     sitemapFamilyRetentionEvidence,
+    sitemapFamilyLeftOutReceipts,
     errors,
   );
   for (const [url, source] of urlSet) {
@@ -736,6 +742,10 @@ function main() {
     sitemapFamilyBridgeEvidenceFiles: bridgeEvidence.files,
     sitemapFamilyRetentionEvidence: retentionEvidence.evidence,
     sitemapFamilyRetentionEvidenceFiles: retentionEvidence.files,
+    // Same loader and same directory as the evidence builder's `--left-out-dir`
+    // (the sitemaps bundle holds the IT receipts, the non-IT artifacts are
+    // downloaded into it), so builder and validator read the receipts alike.
+    sitemapFamilyLeftOutReceipts: loadSitemapLeftOutReceipts(args['left-out-dir'] ?? args['sitemaps-dir']),
     pageManifests,
     sectionManifests,
     archiveEvidenceManifests,

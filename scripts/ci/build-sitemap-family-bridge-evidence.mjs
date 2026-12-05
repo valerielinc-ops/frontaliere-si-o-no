@@ -13,23 +13,17 @@ import {
   SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
   SITEMAP_FAMILY_RETENTION_FAMILIES,
   SITEMAP_FAMILY_RETENTION_REASON,
-  SITEMAP_LEFT_OUT_RECEIPT_KIND,
-  SITEMAP_LEFT_OUT_RECEIPT_VERSION,
+  loadSitemapLeftOutReceipts,
   sitemapFamilyUrlDifferences,
-  sitemapLeftOutReceiptName,
+  sitemapUrlLocale,
 } from '../lib/sitemap-family-coverage.mjs';
 import { readAttr, scanMarkupStartTags } from '../lib/html-attr.mjs';
 
 export const BRIDGE_EVIDENCE_KIND = 'sitemap-family-bridge-evidence';
 const LOCALES = new Set(['it', 'en', 'de', 'fr']);
 
-export function urlLocale(url) {
-  const pathname = new URL(url).pathname;
-  for (const locale of ['en', 'de', 'fr']) {
-    if (pathname.startsWith(`/${locale}/`)) return locale;
-  }
-  return 'it';
-}
+/** Same function the gate's validator uses to find a URL's receipt. */
+export const urlLocale = sitemapUrlLocale;
 
 function routeCandidates(url) {
   let parsed;
@@ -214,27 +208,9 @@ export function buildSitemapFamilyRetentionEvidence({ previousSnapshot, currentS
   const reader = distReader ?? createDirectoryDistReader(distDir);
   const entries = [];
   const notRetained = [];
-  const receipts = new Map();
-  const leftOutFor = (family, urlLocale_) => {
-    const key = `${family}\0${urlLocale_}`;
-    if (receipts.has(key)) return receipts.get(key);
-    let urls = null;
-    if (leftOutDir) {
-      try {
-        const receipt = JSON.parse(fs.readFileSync(path.join(leftOutDir, sitemapLeftOutReceiptName(family, urlLocale_)), 'utf8'));
-        if (receipt?.kind === SITEMAP_LEFT_OUT_RECEIPT_KIND
-          && receipt.schemaVersion === SITEMAP_LEFT_OUT_RECEIPT_VERSION
-          && receipt.complete === true
-          && receipt.family === family
-          && receipt.locale === urlLocale_
-          && Array.isArray(receipt.urls)) {
-          urls = new Set(receipt.urls.map(String));
-        }
-      } catch { /* absent or unreadable: no receipt */ }
-    }
-    receipts.set(key, urls);
-    return urls;
-  };
+  // The same loader the gate's validator calls: only valid receipts, per family and language.
+  const receipts = loadSitemapLeftOutReceipts(leftOutDir);
+  const leftOutFor = (family, urlLocale_) => receipts.get(family)?.get(urlLocale_) ?? null;
   for (const family of SITEMAP_FAMILY_RETENTION_FAMILIES) {
     for (const url of familyRemovedUrls(previousSnapshot, currentSnapshot, family)) {
       if (locale && urlLocale(url) !== locale) continue;

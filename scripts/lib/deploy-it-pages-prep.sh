@@ -2228,8 +2228,11 @@ step_build_sitemap_family_bridge_evidence() {
     --out "$out" \
     --retention-out "$retention_out" \
     --left-out-dir dist/assets
-  # The left-out receipts only feed the evidence above: they are not part of the
-  # published site, so they leave dist before it is packed.
+  # The IT receipts ride the sitemaps bundle: the publisher gate validates the
+  # retention entries against them (the non-IT ones arrive as artifacts). They
+  # are not part of the published site, so they leave dist before it is packed.
+  mkdir -p /tmp/sitemaps-bundle
+  cp -f dist/assets/sitemap-left-out-*-it.json /tmp/sitemaps-bundle/ 2>/dev/null || true
   rm -f dist/assets/sitemap-left-out-*.json
 }
 

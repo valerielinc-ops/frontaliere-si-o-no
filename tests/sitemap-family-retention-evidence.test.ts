@@ -21,7 +21,9 @@ import {
   SITEMAP_FAMILY_RETENTION_REASON,
   SITEMAP_LEFT_OUT_RECEIPT_KIND,
   evaluateSitemapFamilyCoverage,
+  loadSitemapLeftOutReceipts,
   sitemapLeftOutReceiptName,
+  sitemapUrlLocale,
 } from '../scripts/lib/sitemap-family-coverage.mjs';
 import { readSitemapFamilyRetentionEvidence } from '../scripts/ci/publisher-fast-gate.mjs';
 import {
@@ -63,6 +65,13 @@ function evidenceFor(
   };
 }
 
+/** In-memory left-out receipts, as loadSitemapLeftOutReceipts returns them: family -> locale -> URLs. */
+function leftOutOf(family: string, urlsLeftOut: string[]): Map<string, Map<string, Set<string>>> {
+  const byLocale = new Map<string, Set<string>>(['it', 'en', 'de', 'fr'].map((locale) => [locale, new Set<string>()]));
+  for (const url of urlsLeftOut) byLocale.get(sitemapUrlLocale(url))!.add(url);
+  return new Map([[family, byLocale]]);
+}
+
 const eventsBefore = () => snapshot({ 'sitemap-eventi-storici.xml': urls('eventi', 100) });
 const eventsAfter = (count: number) => snapshot({ 'sitemap-eventi-storici.xml': urls('eventi', count) });
 const removedEvents = (count: number) => urls('eventi', 100).slice(count);
@@ -71,6 +80,7 @@ describe('retention evidence in evaluateSitemapFamilyCoverage', () => {
   it('a large decrease with complete evidence for every removed URL passes, in `retained`, with no cap', () => {
     const result = evaluateSitemapFamilyCoverage(
       eventsBefore(), eventsAfter(20), NO_DECLARATIONS, null, evidenceFor('events', removedEvents(20)),
+      leftOutOf('events', removedEvents(20)),
     );
     expect(result.regressions).toEqual([]);
     expect(result.retained).toHaveLength(1);
@@ -82,6 +92,7 @@ describe('retention evidence in evaluateSitemapFamilyCoverage', () => {
   it('events with evidence pass (the family is not tolerant: it never had a bridge)', () => {
     const result = evaluateSitemapFamilyCoverage(
       eventsBefore(), eventsAfter(96), NO_DECLARATIONS, null, evidenceFor('events', removedEvents(96)),
+      leftOutOf('events', removedEvents(96)),
     );
     expect(result.regressions).toEqual([]);
     expect(result.retained.map((entry: { family: string }) => entry.family)).toEqual(['events']);
@@ -91,6 +102,7 @@ describe('retention evidence in evaluateSitemapFamilyCoverage', () => {
     const removed = removedEvents(90);
     const result = evaluateSitemapFamilyCoverage(
       eventsBefore(), eventsAfter(90), NO_DECLARATIONS, null, evidenceFor('events', removed.slice(1)),
+      leftOutOf('events', removed),
     );
     expect(result.retained).toEqual([]);
     expect(result.regressions).toHaveLength(1);
@@ -203,7 +215,9 @@ describe('retention evidence in evaluateSitemapFamilyCoverage', () => {
         family: 'profession-cantons', url, path: 'x/index.html', sha256: 'a'.repeat(64), robots: 'noindex,follow',
       })),
     };
-    const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, bridge, retention);
+    const result = evaluateSitemapFamilyCoverage(
+      previous, current, NO_DECLARATIONS, bridge, retention, leftOutOf('profession-cantons', all.slice(40, 95)),
+    );
     expect(result.regressions).toEqual([]);
     expect(result.retained[0]).toMatchObject({ retainedCount: 55, bridgedCount: 5 });
   });
@@ -391,7 +405,9 @@ describe('retention evidence is bound to the low-yield decision', () => {
     const retention = buildSitemapFamilyRetentionEvidence({
       previousSnapshot: previous, currentSnapshot: current, distDir: dist, leftOutDir: path.join(dist, 'assets'),
     });
-    return { kept, retention, result: evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, retention) };
+    // The gate loads the receipts with the SAME function the builder used.
+    const leftOut = loadSitemapLeftOutReceipts(path.join(dist, 'assets'));
+    return { kept, retention, result: evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, retention, leftOut) };
   }
 
   const urlOf = (slug: string) => `${ORIGIN}/eventi/${slug}/`;
@@ -507,5 +523,89 @@ describe('retention evidence is bound to the low-yield decision', () => {
     expect(read('en').urls).toEqual([`${ORIGIN}/en/events/b/`]);
     expect(read('de').urls).toEqual([`${ORIGIN}/de/x/`]);
     expect(read('fr')).toMatchObject({ kind: 'sitemap-left-out-receipt', complete: true, family: 'events', locale: 'fr', urls: [] });
+  });
+});
+
+describe('the validator checks every retention entry against the left-out receipts', () => {
+  // These tests feed the VALIDATOR directly (no builder), the way a different or
+  // faulty evidence producer would: every entry below is perfectly valid on its
+  // own (index, canonical on itself, hash, the constant reason).
+  const before = ['impressed', 'old-1', 'old-2', 'keep'].map((slug) => `${ORIGIN}/eventi/${slug}/`);
+  const after = [`${ORIGIN}/eventi/keep/`];
+  const previous = () => snapshot({ 'sitemap-eventi-storici.xml': before });
+  const current = () => snapshot({ 'sitemap-eventi-storici.xml': after });
+  const removed = before.slice(0, 3);
+  const entries = () => evidenceFor('events', removed);
+
+  it('a removed URL with an entry but NOT in the receipt (the rule kept it: it has impressions) is refused', () => {
+    // receipt: only old-1 and old-2 were decided left-out; `impressed` was kept by its impression
+    const receipts = leftOutOf('events', removed.slice(1));
+    const result = evaluateSitemapFamilyCoverage(previous(), current(), NO_DECLARATIONS, null, entries(), receipts);
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
+    expect(result.retentionEvidenceErrors.join('\n')).toContain('not backed by the left-out receipt');
+    expect(result.retentionEvidenceErrors.join('\n')).toContain(`${ORIGIN}/eventi/impressed/`);
+  });
+
+  it('a removed low-yield URL with an entry AND in the receipt is accepted', () => {
+    const receipts = leftOutOf('events', removed);
+    const result = evaluateSitemapFamilyCoverage(previous(), current(), NO_DECLARATIONS, null, entries(), receipts);
+    expect(result.regressions).toEqual([]);
+    expect(result.retained).toHaveLength(1);
+    expect(result.retained[0]).toMatchObject({ retainedCount: 3 });
+  });
+
+  it('no receipts at all (null, empty, or the family missing) refuses the decrease', () => {
+    for (const receipts of [null, undefined, new Map(), new Map([['events', new Map()]]), leftOutOf('profession-cantons', removed)]) {
+      const result = evaluateSitemapFamilyCoverage(previous(), current(), NO_DECLARATIONS, null, entries(), receipts as never);
+      expect(result.retained).toEqual([]);
+      expect(result.regressions).toHaveLength(1);
+      expect(result.retentionEvidenceErrors.join('\n')).toContain('for lack of a valid receipt');
+    }
+  });
+
+  it('the receipt of the URL\'s own language is the one that counts', () => {
+    const enBefore = [`${ORIGIN}/en/events/a/`, `${ORIGIN}/en/events/b/`, `${ORIGIN}/en/events/keep/`];
+    const prev = snapshot({ 'sitemap-eventi-storici.xml': enBefore });
+    const cur = snapshot({ 'sitemap-eventi-storici.xml': [enBefore[2]] });
+    const ev = evidenceFor('events', enBefore.slice(0, 2));
+    // the Italian receipt lists them, the English one does not
+    const wrongLocale = new Map([['events', new Map([['it', new Set(enBefore.slice(0, 2))], ['en', new Set<string>()]])]]);
+    expect(evaluateSitemapFamilyCoverage(prev, cur, NO_DECLARATIONS, null, ev, wrongLocale as never).regressions).toHaveLength(1);
+    const right = new Map([['events', new Map([['en', new Set(enBefore.slice(0, 2))]])]]);
+    expect(evaluateSitemapFamilyCoverage(prev, cur, NO_DECLARATIONS, null, ev, right as never).regressions).toEqual([]);
+  });
+
+  it('a receipt with the wrong schema, family or language is not loaded, so it covers nothing', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'receipt-loader-'));
+    try {
+      const write = (family: string, locale: string, body: Record<string, unknown>) => fs.writeFileSync(
+        path.join(dir, sitemapLeftOutReceiptName(family, locale)),
+        JSON.stringify({ schemaVersion: 1, kind: SITEMAP_LEFT_OUT_RECEIPT_KIND, complete: true, family, locale, urls: removed, ...body }),
+      );
+      write('events', 'it', {});                                       // valid
+      write('events', 'en', { schemaVersion: 2 });                     // wrong schema
+      write('events', 'de', { family: 'profession-cantons' });         // wrong family inside the file
+      write('events', 'fr', { locale: 'it' });                         // wrong language inside the file
+      write('profession-cantons', 'it', { complete: false });          // incomplete
+      write('profession-cantons', 'en', { kind: 'something-else' });   // wrong kind
+      fs.writeFileSync(path.join(dir, sitemapLeftOutReceiptName('profession-cantons', 'de')), '{not json');
+      const loaded = loadSitemapLeftOutReceipts(dir);
+      expect([...loaded.get('events')!.keys()]).toEqual(['it']);
+      expect([...loaded.get('profession-cantons')!.keys()]).toEqual([]);
+      expect(loaded.get('events')!.get('it')!.size).toBe(3);
+      // an absent directory loads nothing, and never throws
+      expect(loadSitemapLeftOutReceipts(path.join(dir, 'nope')).get('events')!.size).toBe(0);
+      expect(loadSitemapLeftOutReceipts(undefined).size).toBe(0);
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it('the builder and the gate load the receipts with the same function', () => {
+    const builder = fs.readFileSync(path.resolve(__dirname, '../scripts/ci/build-sitemap-family-bridge-evidence.mjs'), 'utf8');
+    const gate = fs.readFileSync(path.resolve(__dirname, '../scripts/ci/publisher-fast-gate.mjs'), 'utf8');
+    expect(builder).toContain('loadSitemapLeftOutReceipts(leftOutDir)');
+    expect(gate).toContain("loadSitemapLeftOutReceipts(args['left-out-dir'] ?? args['sitemaps-dir'])");
+    // neither reads the receipt files itself: no second parser to diverge from the first
+    for (const source of [builder, gate]) expect(source).not.toMatch(/SITEMAP_LEFT_OUT_RECEIPT_(KIND|VERSION)/u);
   });
 });

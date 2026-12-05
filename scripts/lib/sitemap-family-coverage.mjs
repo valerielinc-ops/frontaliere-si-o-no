@@ -3,6 +3,8 @@
  * Counts include each unique canonical loc and its listed hreflang URLs.
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
 import { isExternallyServedUrl } from './externally-served-paths.mjs';
 
 export const SITEMAP_FAMILY_COVERAGE_KEYS = Object.freeze([
@@ -103,6 +105,54 @@ export const SITEMAP_LEFT_OUT_RECEIPT_KIND = 'sitemap-left-out-receipt';
 export const SITEMAP_LEFT_OUT_RECEIPT_VERSION = 1;
 export function sitemapLeftOutReceiptName(family, locale) {
   return `sitemap-left-out-${family}-${locale}.json`;
+}
+
+const RECEIPT_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
+
+/** Language of a sitemap URL, from its path prefix (no prefix is Italian). */
+export function sitemapUrlLocale(url) {
+  const pathname = new URL(url).pathname;
+  for (const locale of ['en', 'de', 'fr']) {
+    if (pathname.startsWith(`/${locale}/`)) return locale;
+  }
+  return 'it';
+}
+
+/**
+ * The ONE loader of the left-out receipts, used by the evidence builder and by
+ * the gate's validator so the two cannot read them differently. Returns
+ * `Map<family, Map<locale, Set<url>>>` with only the receipts that are valid for
+ * their own slot: right kind, schema version, `complete: true`, and the family
+ * and locale of the file name they were read from. An absent, unreadable or
+ * mismatched file leaves its slot out, and a slot that is out covers nothing.
+ */
+export function loadSitemapLeftOutReceipts(dir, families = SITEMAP_FAMILY_RETENTION_FAMILIES) {
+  const receipts = new Map();
+  if (!dir) return receipts;
+  for (const family of families) {
+    const byLocale = new Map();
+    for (const locale of RECEIPT_LOCALES) {
+      try {
+        const receipt = JSON.parse(fs.readFileSync(path.join(dir, sitemapLeftOutReceiptName(family, locale)), 'utf8'));
+        if (receipt?.kind === SITEMAP_LEFT_OUT_RECEIPT_KIND
+          && receipt.schemaVersion === SITEMAP_LEFT_OUT_RECEIPT_VERSION
+          && receipt.complete === true
+          && receipt.family === family
+          && receipt.locale === locale
+          && Array.isArray(receipt.urls)) {
+          byLocale.set(locale, new Set(receipt.urls.map(String)));
+        }
+      } catch { /* absent or unreadable: no receipt for this slot */ }
+    }
+    receipts.set(family, byLocale);
+  }
+  return receipts;
+}
+
+function leftOutSetFor(leftOutReceipts, family, url) {
+  let locale;
+  try { locale = sitemapUrlLocale(url); } catch { return null; }
+  return leftOutReceipts?.get?.(family)?.get?.(locale) ?? null;
 }
 
 /**
@@ -297,6 +347,7 @@ export function validateSitemapFamilyRetentionEvidence(
   retentionEvidence,
   bridgeEvidence,
   family,
+  leftOutReceipts = null,
 ) {
   if (!SITEMAP_FAMILY_RETENTION_FAMILIES.includes(family)) {
     return { valid: false, errors: [`${family}: the family does not use the low-yield sitemap rule, retention evidence does not apply`], retainedCount: 0, bridgedCount: 0 };
@@ -358,6 +409,26 @@ export function validateSitemapFamilyRetentionEvidence(
     }
   }
 
+  // Defense in depth: an entry only counts if the URL is ALSO in the left-out
+  // receipt of its family and language, i.e. the rule decided `left-out`. An
+  // entry from a different or faulty builder cannot cover a URL the rule kept.
+  const unreceipted = [];
+  for (const url of [...retainedByUrl.keys()]) {
+    const leftOut = leftOutSetFor(leftOutReceipts, family, url);
+    if (!leftOut || !leftOut.has(url)) {
+      retainedByUrl.delete(url);
+      unreceipted.push({ url, missing: !leftOut });
+    }
+  }
+  if (unreceipted.length > 0) {
+    const noReceipt = unreceipted.filter((item) => item.missing).length;
+    errors.push(
+      `${family}: ${unreceipted.length} retention entr${unreceipted.length === 1 ? 'y is' : 'ies are'} not backed by the left-out receipt `
+      + `(${noReceipt} for lack of a valid receipt of its family and language; first ${Math.min(RETENTION_ERROR_SAMPLE, unreceipted.length)}: `
+      + `${unreceipted.slice(0, RETENTION_ERROR_SAMPLE).map((item) => item.url).join(' ')})`,
+    );
+  }
+
   const uncovered = [];
   let bridgedCount = 0;
   for (const url of removedUrls) {
@@ -402,7 +473,7 @@ function declarationsByFamily(declarations) {
 }
 
 /** Compare current family counts with the pre-deploy snapshot. */
-export function evaluateSitemapFamilyCoverage(previous, current, declarations, bridgeEvidence = null, retentionEvidence = null) {
+export function evaluateSitemapFamilyCoverage(previous, current, declarations, bridgeEvidence = null, retentionEvidence = null, leftOutReceipts = null) {
   const before = countSitemapFamilyUrls(previous);
   const after = countSitemapFamilyUrls(current);
   const { byFamily, invalid } = declarationsByFamily(declarations);
@@ -439,7 +510,7 @@ export function evaluateSitemapFamilyCoverage(previous, current, declarations, b
     // 2. retention evidence: the removed pages are still served, index, on their own URL.
     // A family left empty is a collapse and never takes this path.
     if (entry.currentCount > 0 && retentionEvidence) {
-      const retention = validateSitemapFamilyRetentionEvidence(previous, current, retentionEvidence, bridgeEvidence, entry.family);
+      const retention = validateSitemapFamilyRetentionEvidence(previous, current, retentionEvidence, bridgeEvidence, entry.family, leftOutReceipts);
       if (retention.valid) {
         retained.push({ ...entry, retainedCount: retention.retainedCount, bridgedCount: retention.bridgedCount });
         continue;

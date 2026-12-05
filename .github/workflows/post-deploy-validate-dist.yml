@@ -365,7 +365,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           pattern: sitemap-left-out-*-${{ inputs.deploy_run_id }}
-          path: ${{ runner.temp }}/publisher-fast-gate/left-out
+          path: ${{ runner.temp }}/publisher-fast-gate/sitemaps
           merge-multiple: true
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
@@ -388,7 +388,7 @@ jobs:
               --dist-tar "$tar_file" \
               --out "$evidence_file" \
               --retention-out "$retention_file" \
-              --left-out-dir "$RUNNER_TEMP/publisher-fast-gate/left-out"
+              --left-out-dir "$sitemaps_dir"
             rm -f "$tar_file"
           done
 
