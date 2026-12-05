@@ -22,6 +22,11 @@ const index = (names: string[]) =>
   `<?xml version="1.0"?><sitemapindex>${names.map((n) => `<sitemap><loc>${HOST}/${n}</loc></sitemap>`).join('')}</sitemapindex>`;
 
 const roots: string[] = [];
+// Audit reports go to a tmp dir: by default writeAuditReport writes under
+// <repo>/dist/audit-reports and so CREATES dist/, which flips every
+// dist-guarded suite from "skipped" to "asserting on an almost-empty dist".
+const reportsDir = mkdtempSync(join(tmpdir(), 'bfs2-reports-'));
+roots.push(reportsDir);
 function makeDist(files: Record<string, string>): string {
   const dist = mkdtempSync(join(tmpdir(), 'bfs2-dist-'));
   roots.push(dist);
@@ -34,7 +39,11 @@ function makeDist(files: Record<string, string>): string {
 afterAll(() => roots.forEach((r) => rmSync(r, { recursive: true, force: true })));
 
 const run = (script: string, args: string[]) =>
-  spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', timeout: 60_000 });
+  spawnSync(process.execPath, [script, ...args], {
+    encoding: 'utf8',
+    timeout: 60_000,
+    env: { ...process.env, AUDIT_REPORTS_DIR: reportsDir },
+  });
 const bfs = (dist: string) => run('scripts/audit-bfs-depth.mjs', [`--dist=${dist}`, '--json']);
 const complete = (dist: string) => run('scripts/ci/assert-dist-complete.mjs', [`--dist=${dist}`]);
 
