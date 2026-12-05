@@ -3,6 +3,7 @@
  * Fixtures are invented; they reproduce the SHAPE of the real cases (harmless
  * source title, offensive translation), not production records.
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,6 +19,7 @@ import { assessTranslationCandidateQualityV2 } from '../scripts/lib/translation-
 import {
   buildLocaleSlugClaims,
   fingerprintJob,
+  firstFreeLocaleSlug,
   formatOffensiveRepairLog,
   getOffensiveRepairStats,
   hardenJobLocaleFields,
@@ -285,6 +287,32 @@ describe('repairOffensiveJobLocales: records that already carry the translation'
     expect(a.slugByLocale.de).toBe('aiuto-muratore-sample-sa-bellinzona');
     expect(a.previousSlugsByLocale.en).toContain('murder-aid-sample-sa-bellinzona');
     expect(b.slugByLocale.en).toBe('aiuto-muratore-sample-sa-bellinzona');
+  });
+
+  it('collision: base and the 8/12/16-char hash suffixes all taken -> a free slug, stable across runs', () => {
+    const base = 'aiuto-muratore-sample-sa-bellinzona';
+    const hash = createHash('sha1').update('sample-aaaa00000001').digest('hex');
+    const taken = [base, ...[8, 12, 16].map((n) => `${base}-${hash.slice(0, n)}`)];
+    const squatters = taken.map((slug, i) => ({
+      id: `sample-squatter-${i}`,
+      slug: `squatter-${i}`,
+      slugByLocale: { en: slug },
+    }));
+    const run = () => {
+      const a: any = pemsaLikeJob({ previousSlugsByLocale: {}, previousSlugs: [] });
+      repairOffensiveJobLocales(a, { claims: buildLocaleSlugClaims([a, ...squatters]) });
+      return a.slugByLocale.en;
+    };
+    const first = run();
+    expect(taken).not.toContain(first);
+    expect(first).toBe(`${base}-${hash.slice(0, 16)}-2`);
+    expect(run()).toBe(first);
+    // the helper keeps going while the counter candidates are taken too
+    const claims = buildLocaleSlugClaims([
+      ...squatters,
+      { id: 'sample-squatter-9', slug: 's9', slugByLocale: { en: `${base}-${hash.slice(0, 16)}-2` } },
+    ]);
+    expect(firstFreeLocaleSlug(claims, 'en', base, 'sample-aaaa00000001')).toBe(`${base}-${hash.slice(0, 16)}-3`);
   });
 
   it('repairOffensiveJobsInPlace covers expired records without id or sourceLang', () => {

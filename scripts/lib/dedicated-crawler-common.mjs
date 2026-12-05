@@ -8957,6 +8957,25 @@ function claimedByAnotherJob(claims, locale, slug, owner) {
   return false;
 }
 
+/**
+ * First slug of `base`, `base-<sha1(owner)[0:8]>`, `-[0:12]`, `-[0:16]`, then
+ * `base-<hash16>-2`, `-3`, ... that no other job owns in `locale`. Deterministic
+ * (same inputs, same slug) and it always ends: the claims are finite. It never
+ * returns an occupied candidate.
+ */
+export function firstFreeLocaleSlug(claims, locale, base, owner) {
+  const hash = createHash('sha1').update(String(owner)).digest('hex');
+  const free = (candidate) => !claimedByAnotherJob(claims, locale, candidate, owner);
+  for (const n of [8, 12, 16]) {
+    const candidate = appendSlugDisambiguator(base, hash.slice(0, n));
+    if (free(candidate)) return candidate;
+  }
+  for (let counter = 2; ; counter += 1) {
+    const candidate = appendSlugDisambiguator(base, `${hash.slice(0, 16)}-${counter}`);
+    if (free(candidate)) return candidate;
+  }
+}
+
 function resolveOffensiveSourceLang(job, hint) {
   const known = (value) => (DEFAULT_LOCALES.includes(value) ? value : '');
   return known(hint) || known(pinnedTitleSourceLang(job)) || known(job?.sourceLang)
@@ -9018,10 +9037,7 @@ export function repairOffensiveJobLocales(job, { sourceLang, claims, count = tru
     if (!next) continue;
 
     if (claimedByAnotherJob(claims, locale, next, owner)) {
-      const hash = createHash('sha1').update(owner).digest('hex');
-      next = [8, 12, 16]
-        .map((n) => appendSlugDisambiguator(next, hash.slice(0, n)))
-        .find((candidate) => !claimedByAnotherJob(claims, locale, candidate, owner)) || next;
+      next = firstFreeLocaleSlug(claims, locale, next, owner);
     }
     if (next === slug) continue;
 
