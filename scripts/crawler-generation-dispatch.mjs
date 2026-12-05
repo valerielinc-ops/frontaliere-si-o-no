@@ -618,9 +618,16 @@ export async function waitForRateLimitBudget({
     response = null;
   }
   const core = response?.status === 200 ? response.body?.resources?.core : null;
-  const remaining = Number(core?.remaining);
-  const reset = Number(core?.reset);
-  if (!Number.isFinite(remaining) || core?.remaining === null) {
+  // `Number('')` and `Number(null)` are 0: validate the raw value first, or a
+  // malformed answer would read as an empty bucket resetting in 1970.
+  const numeric = (value) => (
+    typeof value === 'number' || (typeof value === 'string' && value.trim() !== '')
+      ? Number(value)
+      : Number.NaN
+  );
+  const remaining = numeric(core?.remaining);
+  const reset = numeric(core?.reset);
+  if (!Number.isFinite(remaining)) {
     waiter.log('::notice::GitHub rate limit pre-check unreadable; continuing without it');
     return { status: 'unknown', remaining: null };
   }

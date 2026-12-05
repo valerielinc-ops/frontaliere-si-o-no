@@ -2650,6 +2650,10 @@ describe('corpus PAT bucket exhausted before and during the wave', () => {
       ['a failed request', async () => { throw new Error('fetch failed'); }],
       ['a non-200 answer', async () => ({ status: 500, body: null })],
       ['a body without the core bucket', async () => ({ status: 200, body: { resources: {} } })],
+      ['an empty remaining that Number() would read as 0', async () => rateLimitBody('' as any, resetIn(45 * 60))],
+      ['a null remaining', async () => rateLimitBody(null as any, resetIn(45 * 60))],
+      ['a low bucket with a null reset (not 1970)', async () => rateLimitBody(0, null as any)],
+      ['a low bucket with an empty reset', async () => rateLimitBody(0, '' as any)],
     ])('never blocks the wave on %s', async (_label, request) => {
       const { waiter, sleeps } = harness();
       await expect(waitForRateLimitBudget({ request: vi.fn(request), waiter }))
