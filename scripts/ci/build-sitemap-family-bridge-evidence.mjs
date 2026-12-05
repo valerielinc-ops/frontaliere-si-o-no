@@ -87,6 +87,20 @@ export function hasSelfCanonical(html, url) {
   return own !== null && comparableUrl(hrefs[0], url) === own;
 }
 
+/**
+ * The ONE test of whether a removed page still counts as served for the
+ * retention receipt: no `noindex` and a single canonical on itself. Both
+ * builders call it, so the bridge receipt can leave a page to the retention
+ * receipt only if the retention builder will accept that very page.
+ * Returns `{ ok: true }` or `{ ok: false, reason }` with the retention
+ * builder's `notRetained` reason.
+ */
+export function retentionVerdict(html, url) {
+  if (hasNoindex(html)) return { ok: false, reason: 'page file is noindex' };
+  if (!hasSelfCanonical(html, url)) return { ok: false, reason: 'page canonical is not the page itself' };
+  return { ok: true };
+}
+
 function familyRemovedUrls(previousSnapshot, currentSnapshot, family) {
   return sitemapFamilyUrlDifferences(previousSnapshot, currentSnapshot, family).removedUrls;
 }
@@ -149,13 +163,15 @@ function createDirectoryDistReader(distDir) {
  * bridges (this receipt) and pages the low-yield rule left out of the sitemap
  * while they stay `index` (the retention receipt). The second kind is not a
  * bridge and not an error here: when `leftOutDir` is given and the family is a
- * retention family, a removed URL that the rule decided `left-out`, whose page
- * is in dist and is NOT a `noindex,follow` bridge, belongs to the retention
- * receipt and is skipped (`retainedByRule`), so it cannot make this receipt
- * `complete: false` and discard the bridges that sit next to it. A left-out
- * URL whose page is absent still goes to `missing`, and a left-out URL that IS
- * a bridge stays an entry here (the retention builder refuses it as noindex),
- * so every removed URL is covered by exactly one of the two receipts.
+ * retention family, a removed URL that the rule decided `left-out` and whose
+ * page qualifies for retention (`retentionVerdict`, the retention builder's own
+ * test: no `noindex`, canonical on itself) belongs to the retention receipt and
+ * is skipped (`retainedByRule`), so it cannot make this receipt `complete: false`
+ * and discard the bridges that sit next to it. Anything else stays as before: a
+ * page that is absent, or present but not qualifying (`noindex`, canonical
+ * elsewhere), is `missing`, and a left-out URL that IS a `noindex,follow` bridge
+ * stays an entry here. So every removed URL is covered by exactly one of the two
+ * receipts, or by none and the evidence is incomplete.
  */
 export function buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnapshot, distDir, distReader, locale, leftOutDir }) {
   const reader = distReader ?? createDirectoryDistReader(distDir);
@@ -182,7 +198,8 @@ export function buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnap
       const html = reader.read(candidate);
       if (!hasNoindexFollow(html)) {
         if (SITEMAP_FAMILY_RETENTION_FAMILIES.includes(family)
-          && leftOutReceipts.get(family)?.get(urlLocale(url))?.has(url)) {
+          && leftOutReceipts.get(family)?.get(urlLocale(url))?.has(url)
+          && retentionVerdict(html, url).ok) {
           retainedByRule.push({ family, url });
           continue;
         }
@@ -254,12 +271,9 @@ export function buildSitemapFamilyRetentionEvidence({ previousSnapshot, currentS
         continue;
       }
       const html = reader.read(candidate);
-      if (hasNoindex(html)) {
-        notRetained.push({ family, url, reason: 'page file is noindex' });
-        continue;
-      }
-      if (!hasSelfCanonical(html, url)) {
-        notRetained.push({ family, url, reason: 'page canonical is not the page itself' });
+      const verdict = retentionVerdict(html, url);
+      if (!verdict.ok) {
+        notRetained.push({ family, url, reason: verdict.reason });
         continue;
       }
       entries.push({
