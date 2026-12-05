@@ -1,0 +1,1 @@
+Frozen copy of the pre-F16 locale-router, kept only to prove once that the F16 memo refactor changed no response; when a later PR changes a 404-chain response on purpose, delete this directory and the old-versus-new block of `tests/locale-router-f16-memo-equivalence.test.ts` instead of updating them (the `fetch` ceilings and the memo tests keep protecting the Worker).

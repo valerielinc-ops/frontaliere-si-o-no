@@ -56,6 +56,9 @@ const LOG_MESSAGE = '$metadata.message';
 const STRUCTURED_EVENT = 'event';
 const ORIGIN_FAILURE_EVENT = 'origin_failure';
 const JOB_CANON_V2_SUCCESS_EVENT = 'job_canon_v2_success';
+// One line per invocation, emitted by the Worker itself (F16 phase 0). It is
+// telemetry ABOUT a request, not a request: it never enters `total` or any share.
+export const REQUEST_PROFILE_EVENT = 'request_profile';
 const JOB_CANON_V1_FALLBACK_EVENT = 'job_canon_v1_fallback';
 // Cloudflare aggregate sample intervals can drift slightly above the configured
 // full-sampling value because of floating-point serialization. Values below 1
@@ -89,6 +92,25 @@ function buildStructuredLogFilters(eventName, legacyMessageToken) {
       ],
     },
   ];
+}
+
+/**
+ * Counts for the share denominators. Workers Logs holds the invocation events
+ * plus, for each sampled invocation, one structured `request_profile` line the
+ * Worker logs about itself. `total` must stay what it was before that line
+ * existed (invocations and the other structured logs), otherwise every share
+ * (404s, internal crawler, version probes, unknown bots) is diluted by the new
+ * rows. The lines are recognised by their distinguishing structured field
+ * (`event eq request_profile`), the same exact match used for the other events;
+ * `count` is the query helper (filters -> number).
+ */
+export async function countInvocationEvents(count) {
+  const requestProfileEvents = await count(filter(STRUCTURED_EVENT, 'eq', REQUEST_PROFILE_EVENT));
+  const allEvents = await count();
+  return {
+    total: Math.max(0, allEvents - requestProfileEvents),
+    requestProfileEvents,
+  };
 }
 
 export function buildBlockedUaFilters(ua) {
@@ -412,7 +434,13 @@ export function evaluateJobCanonV1Retirement(snapshot) {
 export function evaluateChecks(s, now = new Date()) {
   const samplingKnown = Number.isFinite(s.samplingRate) && s.samplingRate > 0;
   const scale = samplingKnown ? 1 / s.samplingRate : 1;
-  const volume = estimateMonthlyLogVolume({ events: s.total, avgEventBytes: s.avgEventBytes });
+  // Ingest and storage are billed on every stored event, the profile lines
+  // included (the size sample is drawn from all of them), so the volume uses
+  // both counts while the shares below use `total` alone.
+  const volume = estimateMonthlyLogVolume({
+    events: s.total + (Number.isFinite(s.requestProfileEvents) ? s.requestProfileEvents : 0),
+    avgEventBytes: s.avgEventBytes,
+  });
   const blocked = Object.values(s.blockedRequests).reduce((sum, n) => sum + n, 0);
   const unknownBots = s.topUserAgents.filter(
     ({ ua, count }) => AUTOMATED_UA_RE.test(ua) && !WELCOMED_UA_RE.test(ua) && share(count, s.total) > 0.05,
@@ -944,8 +972,10 @@ export async function collectSnapshot(now = Date.now()) {
   if (!settingsRes.ok || settings.success === false) throw new Error(`script-settings HTTP ${settingsRes.status}`);
   const observability = settings.result?.observability ?? {};
 
+  const { total, requestProfileEvents } = await countInvocationEvents(count);
   return {
-    total: await count(),
+    total,
+    requestProfileEvents,
     count503: all503.aggregates?.[0]?.value ?? 0,
     max503PerBucket: Math.max(0, ...buckets),
     count404: await count(filter(STATUS, 'eq', 404, 'number')),

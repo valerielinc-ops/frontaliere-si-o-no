@@ -8,6 +8,18 @@
  * A second table pins the number of `fetch` subrequests per scenario with a
  * ceiling, before (frozen) and after. The shared harness is
  * tests/helpers/locale-router-equivalence.mjs.
+ *
+ * LIFETIME OF THE OLD-VERSUS-NEW COMPARISON. The snapshot proves ONCE that the F16
+ * refactor changed no response. It is not a standing contract. When a future PR
+ * changes a response of the 404 chain ON PURPOSE (a status, a header, a redirect
+ * target, the body), the first describe block below and the whole snapshot
+ * directory are expected to fail: DELETE them (this describe block, the
+ * `baseline` import, the directory tests/fixtures/locale-router-baseline-pre-f16
+ * and the old-Worker assertions of the budget table), do not update the snapshot
+ * to match the new behaviour. What stays in force afterwards is the `fetch`
+ * ceilings of the budget table (against the live Worker alone) and the memo and
+ * request-profile tests at the bottom of this file, which do not depend on the
+ * snapshot.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
