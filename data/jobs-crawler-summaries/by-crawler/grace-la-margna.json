@@ -1,19 +1,21 @@
 {
   "key": "grace-la-margna",
   "label": "grace",
-  "generatedAt": "2026-12-05T10:10:49.588Z",
+  "generatedAt": "2026-12-05T22:14:48.972Z",
   "total": 5,
   "newCount": 0,
-  "updatedCount": 5,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 1620,
-  "avgDurationMs": 1620,
+  "unchangedCount": 5,
+  "durationMs": 1374,
+  "avgDurationMs": 1374,
   "durationHistory": [
-    1620
+    1374
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Steward (m/w) - be the cleaning royal in the kitchen",
       "slug": "steward-m-f-sii-il-re-delle-pulizie-in-cucina-grace-la-margna-st-moritz-st-moritz",
@@ -37,9 +39,9 @@
       "datePosted": "2026-11-03",
       "postedDate": "2026-11-03",
       "postingDateSource": "reported",
-      "validThrough": "2027-02-01T10:10:34.279Z",
+      "validThrough": "2027-02-01T22:14:33.710Z",
       "source": "dedicated-crawler",
-      "crawledAt": "2026-12-05T10:10:34.279Z",
+      "crawledAt": "2026-12-05T22:14:33.710Z",
       "id": "grace-la-margna-9f797c453c9e",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -80,9 +82,9 @@
       "contractType": "permanent",
       "sourceLang": "en",
       "postedDate": "2026-09-30",
-      "validThrough": "2027-01-04T10:10:34.280Z",
+      "validThrough": "2027-01-04T22:14:33.711Z",
       "source": "dedicated-crawler",
-      "crawledAt": "2026-12-05T10:10:34.280Z",
+      "crawledAt": "2026-12-05T22:14:33.711Z",
       "id": "grace-la-margna-ed3bad146cb6",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -127,9 +129,9 @@
       "datePosted": "2026-11-03",
       "postedDate": "2026-11-03",
       "postingDateSource": "reported",
-      "validThrough": "2027-02-01T10:10:34.281Z",
+      "validThrough": "2027-02-01T22:14:33.712Z",
       "source": "dedicated-crawler",
-      "crawledAt": "2026-12-05T10:10:34.281Z",
+      "crawledAt": "2026-12-05T22:14:33.712Z",
       "id": "grace-la-margna-bbc2c160c4ea",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -170,9 +172,9 @@
       "contractType": "permanent",
       "sourceLang": "en",
       "postedDate": "2026-09-30",
-      "validThrough": "2027-01-04T10:10:34.282Z",
+      "validThrough": "2027-01-04T22:14:33.713Z",
       "source": "dedicated-crawler",
-      "crawledAt": "2026-12-05T10:10:34.282Z",
+      "crawledAt": "2026-12-05T22:14:33.713Z",
       "id": "grace-la-margna-ba221949eef3",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -215,9 +217,9 @@
       "contractType": "stage",
       "sourceLang": "en",
       "postedDate": "2026-09-30",
-      "validThrough": "2027-01-04T10:10:34.282Z",
+      "validThrough": "2027-01-04T22:14:33.713Z",
       "source": "dedicated-crawler",
-      "crawledAt": "2026-12-05T10:10:34.282Z",
+      "crawledAt": "2026-12-05T22:14:33.713Z",
       "id": "grace-la-margna-37be54b5c05d",
       "salaryMin": 48000,
       "salaryMax": 73000,
@@ -240,7 +242,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }

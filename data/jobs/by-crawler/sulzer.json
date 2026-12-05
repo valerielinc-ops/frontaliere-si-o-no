@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sulzer",
-  "assembledAt": "2026-12-05T10:08:02.008Z",
-  "runId": "47503776784",
+  "assembledAt": "2026-12-05T22:12:20.005Z",
+  "runId": "47572078650",
   "jobs": [
     {
       "id": "sulzer-c1a75473bb11",
@@ -35,7 +35,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/ICT-Supporter_JR105348",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:07:50.478Z",
+      "crawledAt": "2026-12-05T22:12:12.680Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -54,24 +54,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "JR105348",
+      "previousSlugs": [
+        "ict-supporter-sulzer-ch",
+        "ict-supporter-sulzer-winterthur"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "ict-supporter-sulzer-winterthur"
-        ],
         "it": [
           "ict-supporter-sulzer-ch"
         ],
         "en": [
           "ict-supporter-sulzer-ch"
         ],
+        "de": [
+          "ict-supporter-sulzer-winterthur"
+        ],
         "fr": [
           "ict-supporter-sulzer-ch"
         ]
       },
-      "previousSlugs": [
-        "ict-supporter-sulzer-ch",
-        "ict-supporter-sulzer-winterthur"
-      ],
       "firstSeenAt": "2026-10-26T21:57:24.270Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -89,7 +89,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:07:50.478Z",
+      "validThrough": "2027-01-24T22:12:12.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Portfolio-Strategy---Transformation-Lead_JR105742",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T10:07:49.689Z",
+      "crawledAt": "2026-12-05T22:12:11.839Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -173,7 +173,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T10:07:49.689Z",
+      "validThrough": "2027-02-15T22:12:11.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Senior-Legal-Counsel_JR103928",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T10:06:47.069Z",
+      "crawledAt": "2026-12-05T22:12:11.033Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -256,7 +256,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:06:47.069Z",
+      "validThrough": "2027-02-16T22:12:11.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -290,7 +290,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Global-Licensing-Dir-Sustainable-Fuels_JR105716-1",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T10:06:46.325Z",
+      "crawledAt": "2026-12-05T22:12:10.235Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -340,7 +340,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:06:46.325Z",
+      "validThrough": "2027-02-22T22:12:10.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -375,7 +375,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Machine-Diagnostics-Engineer_JR103447-1",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T10:06:45.571Z",
+      "crawledAt": "2026-12-05T22:12:09.425Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -419,7 +419,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T10:06:45.571Z",
+      "validThrough": "2027-01-21T22:12:09.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -454,7 +454,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Accounting-Manager_JR104998",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:06:44.814Z",
+      "crawledAt": "2026-12-05T22:11:08.486Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -473,26 +473,26 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "JR104998",
+      "previousSlugs": [
+        "accounting-manager-sulzer-ch",
+        "accounting-manager-sulzer-winterthur",
+        "rechnungsfuhrer-sulzer-winterthur"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "rechnungsfuhrer-sulzer-winterthur",
-          "accounting-manager-sulzer-winterthur"
-        ],
         "it": [
           "accounting-manager-sulzer-ch"
         ],
         "en": [
           "accounting-manager-sulzer-winterthur"
         ],
+        "de": [
+          "rechnungsfuhrer-sulzer-winterthur",
+          "accounting-manager-sulzer-winterthur"
+        ],
         "fr": [
           "accounting-manager-sulzer-ch"
         ]
       },
-      "previousSlugs": [
-        "accounting-manager-sulzer-ch",
-        "accounting-manager-sulzer-winterthur",
-        "rechnungsfuhrer-sulzer-winterthur"
-      ],
       "firstSeenAt": "2026-11-09T09:41:51.032Z",
       "salaryMin": 117000,
       "salaryMax": 180000,
@@ -510,7 +510,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T10:06:44.814Z",
+      "validThrough": "2027-02-07T22:11:08.486Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -597,7 +597,8 @@
       "validThrough": "2027-01-04T21:35:48.641Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://sulzer.wd502.myworkdayjobs.com/en-us/sulzerjobs/job/winterthur/digital-internal-communications-working-student--trainee-_jr105047",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T22:12:12.685Z"
     }
   ]
 }

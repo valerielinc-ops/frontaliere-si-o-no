@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-05T10:14:19.322Z",
-  "runId": "47503776784",
+  "assembledAt": "2026-12-05T22:11:28.497Z",
+  "runId": "47572078650",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:12.177Z",
+      "crawledAt": "2026-12-05T22:11:17.778Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:14:12.177Z",
+      "validThrough": "2027-01-27T22:11:17.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:11.612Z",
+      "crawledAt": "2026-12-05T22:11:17.208Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:14:11.612Z",
+      "validThrough": "2027-01-27T22:11:17.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:10.967Z",
+      "crawledAt": "2026-12-05T22:11:16.670Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -264,7 +264,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:14:10.967Z",
+      "validThrough": "2027-01-27T22:11:16.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:10.403Z",
+      "crawledAt": "2026-12-05T22:11:16.126Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -354,7 +354,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:14:10.403Z",
+      "validThrough": "2027-01-27T22:11:16.126Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,7 +389,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:09.398Z",
+      "crawledAt": "2026-12-05T22:11:15.336Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -440,7 +440,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:14:09.398Z",
+      "validThrough": "2027-01-27T22:11:15.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -474,7 +474,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:08.818Z",
+      "crawledAt": "2026-12-05T22:11:14.787Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -522,7 +522,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:14:08.818Z",
+      "validThrough": "2027-02-02T22:11:14.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -556,7 +556,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:08.260Z",
+      "crawledAt": "2026-12-05T22:11:13.967Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -607,7 +607,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:14:08.260Z",
+      "validThrough": "2027-02-02T22:11:13.967Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -642,7 +642,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:07.699Z",
+      "crawledAt": "2026-12-05T22:11:13.385Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -693,7 +693,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:14:07.699Z",
+      "validThrough": "2027-02-02T22:11:13.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +727,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:06.806Z",
+      "crawledAt": "2026-12-05T22:11:12.872Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -775,7 +775,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:14:06.806Z",
+      "validThrough": "2027-02-02T22:11:12.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -810,7 +810,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:06.225Z",
+      "crawledAt": "2026-12-05T22:11:12.366Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -861,7 +861,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:14:06.225Z",
+      "validThrough": "2027-02-03T22:11:12.366Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -895,7 +895,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:05.633Z",
+      "crawledAt": "2026-12-05T22:11:11.594Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -946,7 +946,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:14:05.633Z",
+      "validThrough": "2027-02-03T22:11:11.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -981,7 +981,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1591",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:04.647Z",
+      "crawledAt": "2026-12-05T22:11:11.060Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1032,7 +1032,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T10:14:04.647Z",
+      "validThrough": "2027-02-07T22:11:11.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1067,7 +1067,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:03.639Z",
+      "crawledAt": "2026-12-05T22:11:10.469Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -1118,7 +1118,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T10:14:03.639Z",
+      "validThrough": "2027-02-08T22:11:10.469Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1152,7 +1152,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:02.679Z",
+      "crawledAt": "2026-12-05T22:11:09.939Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1203,7 +1203,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T10:14:02.679Z",
+      "validThrough": "2027-02-11T22:11:09.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,7 +1238,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:02.073Z",
+      "crawledAt": "2026-12-05T22:11:09.419Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1299,7 +1299,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T10:14:02.073Z",
+      "validThrough": "2027-02-11T22:11:09.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1334,7 +1334,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:01.479Z",
+      "crawledAt": "2026-12-05T22:11:08.828Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1379,7 +1379,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:14:01.479Z",
+      "validThrough": "2027-02-15T22:11:08.828Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1413,7 +1413,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:14:00.580Z",
+      "crawledAt": "2026-12-05T22:11:08.216Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1464,7 +1464,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:14:00.580Z",
+      "validThrough": "2027-02-21T22:11:08.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1499,7 +1499,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1663",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:13:59.677Z",
+      "crawledAt": "2026-12-05T22:11:07.653Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1550,7 +1550,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:13:59.677Z",
+      "validThrough": "2027-02-25T22:11:07.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1585,7 +1585,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:13:58.744Z",
+      "crawledAt": "2026-12-05T22:11:07.102Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1636,7 +1636,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T10:13:58.744Z",
+      "validThrough": "2027-02-28T22:11:07.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1670,7 +1670,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:13:58.126Z",
+      "crawledAt": "2026-12-05T22:11:06.318Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1721,7 +1721,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T10:13:58.126Z",
+      "validThrough": "2027-02-28T22:11:06.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1756,7 +1756,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:13:57.517Z",
+      "crawledAt": "2026-12-05T22:11:05.775Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1807,7 +1807,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T10:13:57.517Z",
+      "validThrough": "2027-03-01T22:11:05.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1842,7 +1842,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:13:56.939Z",
+      "crawledAt": "2026-12-05T22:11:04.956Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1879,7 +1879,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:13:56.939Z",
+      "validThrough": "2027-03-02T22:11:04.956Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1914,7 +1914,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1622",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:13:56.335Z",
+      "crawledAt": "2026-12-05T22:11:04.208Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1967,7 +1967,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:13:56.335Z",
+      "validThrough": "2027-03-02T22:11:04.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2002,7 +2002,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:13:55.294Z",
+      "crawledAt": "2026-12-05T22:11:03.684Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2053,8 +2053,90 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:13:55.294Z",
+      "validThrough": "2027-03-03T22:11:03.684Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hfr-hopital-fribourgeois-887023040382",
+      "slug": "medecin-adjoint-e-hopital-fribourgeois-hfr-fribourg",
+      "slugByLocale": {
+        "fr": "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg",
+        "it": "medecin-adjoint-e-hopital-fribourgeois-hfr-fribourg",
+        "en": "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg",
+        "de": "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg"
+      },
+      "company": "Hôpital fribourgeois (HFR)",
+      "companyKey": "hfr-hopital-fribourgeois",
+      "companyDomain": "h-fr.ch",
+      "title": "Médecin adjoint-e",
+      "titleByLocale": {
+        "fr": "Médecin adjoint-e",
+        "it": "Médecin adjoint-e",
+        "en": "Médecin adjoint-e",
+        "de": "Médecin adjoint-e"
+      },
+      "description": "L’hôpital fribourgeois (HFR) s’engage au quotidien pour la santé de la population. Actif sur plusieurs sites, il offre une gamme complète de soins stationnaires et ambulatoires de haute qualité, en plaçant le bien-être des patients au cœur de ses préoccupations. Engagement, solidarité et respect constituent les valeurs essentielles de ses 3’800 collaboratrices et collaborateurs.\n\nLe Service de Chirurgie orthopédique dispose sur le site de l’HFR Fribourg – Hôpital cantonal de 56 lits et est aussi actif sur les sites de l’HFR Tafers et Riaz. Le Service de Chirurgie orthopédique offre des prises en charge globales, y compris lors de diagnostics complexes, grâce à un plateau technique large et moderne.\n\nDans le cadre du développement d’un parcours de soins innovant dédié aux patients âgés, une nouvelle unité d’orthogériatrie est créée au sein du Service de chirurgie orthopédique. Cette unité s’appuie sur un modèle de co-management entre orthopédistes, gériatres et médecins internistes, favorisant une prise en charge globale et multidisciplinaire.\n\nAfin de compléter son équipe, la Direction médicale recherche un-e\n\nMédecin-adjoint-e spécialiste en gériatrie\n\nen lien avec le  service d’orthopédie et traumatologie\n 80-100 %\n\nVous occuperez une fonction clé dans le développement d'une activité clinique innovante, à l'interface de la gériatrie, de la médecine interne périopératoire et de la chirurgie orthopédique. Vous exercez une activité clinique, académique et organisationnelle articulée autour de trois axes principaux.\n\n• Développement de l'unité d'orthogériatrie  :\n\n• Assurer la responsabilité médicale et contribuer au développement de l'unité d'orthogériatrie selon un modèle de co-management avec les équipes d'orthopédie.\n\n• Réaliser des évaluations gériatriques complètes et participer à l'élaboration de plans de soins individualisés.\n\n• Participer aux visites multidisciplinaires et aux colloques hebdomadaires avec les équipes médicales, soignantes et de réadaptation.\n\n• Développer des parcours de soins, des protocoles et des indicateurs de qualité spécifiques à l'orthogériatrie.\n\n• Médecine interne périopératoire\n\n• Assurer la prise en charge internistique des patients hospitalisés ou opérés en chirurgie orthopédique.\n\n• Optimiser l'évaluation préopératoire, la gestion des comorbidités et le suivi postopératoire.\n\n• Collaborer avec les équipes d'orthopédie au développement d'une médecine périopératoire intégrée.\n\n• Gériatrie de liaison\n\n• Assurer des consultations gériatriques de liaison pour les patients hospitalisés\n\n• Émettre des recommandations diagnostiques et thérapeutiques en collaboration avec les équipes médico-soignantes.\n\nMissions transversales : Vous participerez également à :\n\n• La supervision et la formation des chefs-fe-s de clinique, médecins assistants et médecins en formation ;\n\n• L'enseignement prégradué des étudiants Bachelor et Master en médecine de l'Université de Fribourg ;\n\n• L'enseignement postgradué et à la formation continue.\n\n• Des projets institutionnels, de recherche clinique et d'amélioration de la qualité dans les domaines de l'orthogériatrie, de la médecine périopératoire et de la gériatrie de liaison.\n\n• vous êtes au bénéfice d’un diplôme fédéral de médecin ou équivalent\n\n• vous êtes porteur-se d'un titre de spécialiste ISFM en médecine interne générale avec un titre de formation approfondie ISFM en gériatrie\n\n• vous êtes porteur-se d’un doctorat\n\n• vous avez au minimum trois ans d’expérience comme chef-fe de clinique/chef-fe de clinique adjoint-e\n\n• vous disposez d’un titre académique (maître d’enseignement et de recherche et/ou Privat-docent) qui est un atout\n\n• vous avez suivi un cours de management ou disposez d’une expérience dans la gestion d’un service, un atout\n\n• vous maîtrisez la langue française ou allemande avec de bonnes connaissances de l'autre langue\n\n• vous êtes motivé-e à contribuer à une bonne atmosphère de travail et appréciez l'échange collégial",
+      "descriptionByLocale": {
+        "fr": "L’hôpital fribourgeois (HFR) s’engage au quotidien pour la santé de la population. Actif sur plusieurs sites, il offre une gamme complète de soins stationnaires et ambulatoires de haute qualité, en plaçant le bien-être des patients au cœur de ses préoccupations. Engagement, solidarité et respect constituent les valeurs essentielles de ses 3’800 collaboratrices et collaborateurs.\n\nLe Service de Chirurgie orthopédique dispose sur le site de l’HFR Fribourg – Hôpital cantonal de 56 lits et est aussi actif sur les sites de l’HFR Tafers et Riaz. Le Service de Chirurgie orthopédique offre des prises en charge globales, y compris lors de diagnostics complexes, grâce à un plateau technique large et moderne.\n\nDans le cadre du développement d’un parcours de soins innovant dédié aux patients âgés, une nouvelle unité d’orthogériatrie est créée au sein du Service de chirurgie orthopédique. Cette unité s’appuie sur un modèle de co-management entre orthopédistes, gériatres et médecins internistes, favorisant une prise en charge globale et multidisciplinaire.\n\nAfin de compléter son équipe, la Direction médicale recherche un-e\n\nMédecin-adjoint-e spécialiste en gériatrie\n\nen lien avec le  service d’orthopédie et traumatologie\n 80-100 %\n\nVous occuperez une fonction clé dans le développement d'une activité clinique innovante, à l'interface de la gériatrie, de la médecine interne périopératoire et de la chirurgie orthopédique. Vous exercez une activité clinique, académique et organisationnelle articulée autour de trois axes principaux.\n\n• Développement de l'unité d'orthogériatrie  :\n\n• Assurer la responsabilité médicale et contribuer au développement de l'unité d'orthogériatrie selon un modèle de co-management avec les équipes d'orthopédie.\n\n• Réaliser des évaluations gériatriques complètes et participer à l'élaboration de plans de soins individualisés.\n\n• Participer aux visites multidisciplinaires et aux colloques hebdomadaires avec les équipes médicales, soignantes et de réadaptation.\n\n• Développer des parcours de soins, des protocoles et des indicateurs de qualité spécifiques à l'orthogériatrie.\n\n• Médecine interne périopératoire\n\n• Assurer la prise en charge internistique des patients hospitalisés ou opérés en chirurgie orthopédique.\n\n• Optimiser l'évaluation préopératoire, la gestion des comorbidités et le suivi postopératoire.\n\n• Collaborer avec les équipes d'orthopédie au développement d'une médecine périopératoire intégrée.\n\n• Gériatrie de liaison\n\n• Assurer des consultations gériatriques de liaison pour les patients hospitalisés\n\n• Émettre des recommandations diagnostiques et thérapeutiques en collaboration avec les équipes médico-soignantes.\n\nMissions transversales : Vous participerez également à :\n\n• La supervision et la formation des chefs-fe-s de clinique, médecins assistants et médecins en formation ;\n\n• L'enseignement prégradué des étudiants Bachelor et Master en médecine de l'Université de Fribourg ;\n\n• L'enseignement postgradué et à la formation continue.\n\n• Des projets institutionnels, de recherche clinique et d'amélioration de la qualité dans les domaines de l'orthogériatrie, de la médecine périopératoire et de la gériatrie de liaison.\n\n• vous êtes au bénéfice d’un diplôme fédéral de médecin ou équivalent\n\n• vous êtes porteur-se d'un titre de spécialiste ISFM en médecine interne générale avec un titre de formation approfondie ISFM en gériatrie\n\n• vous êtes porteur-se d’un doctorat\n\n• vous avez au minimum trois ans d’expérience comme chef-fe de clinique/chef-fe de clinique adjoint-e\n\n• vous disposez d’un titre académique (maître d’enseignement et de recherche et/ou Privat-docent) qui est un atout\n\n• vous avez suivi un cours de management ou disposez d’une expérience dans la gestion d’un service, un atout\n\n• vous maîtrisez la langue française ou allemande avec de bonnes connaissances de l'autre langue\n\n• vous êtes motivé-e à contribuer à une bonne atmosphère de travail et appréciez l'échange collégial",
+        "it": "L’hôpital fribourgeois (HFR) s’engage au quotidien pour la santé de la population. Actif sur plusieurs sites, il offre une gamme complète de soins stationnaires et ambulatoires de haute qualité, en plaçant le bien-être des patients au cœur de ses préoccupations. Engagement, solidarité et respect constituent les valeurs essentielles de ses 3’800 collaboratrices et collaborateurs.\n\nLe Service de Chirurgie orthopédique dispose sur le site de l’HFR Fribourg – Hôpital cantonal de 56 lits et est aussi actif sur les sites de l’HFR Tafers et Riaz. Le Service de Chirurgie orthopédique offre des prises en charge globales, y compris lors de diagnostics complexes, grâce à un plateau technique large et moderne.\n\nDans le cadre du développement d’un parcours de soins innovant dédié aux patients âgés, une nouvelle unité d’orthogériatrie est créée au sein du Service de chirurgie orthopédique. Cette unité s’appuie sur un modèle de co-management entre orthopédistes, gériatres et médecins internistes, favorisant une prise en charge globale et multidisciplinaire.\n\nAfin de compléter son équipe, la Direction médicale recherche un-e\n\nMédecin-adjoint-e spécialiste en gériatrie\n\nen lien avec le  service d’orthopédie et traumatologie\n 80-100 %\n\nVous occuperez une fonction clé dans le développement d'une activité clinique innovante, à l'interface de la gériatrie, de la médecine interne périopératoire et de la chirurgie orthopédique. Vous exercez une activité clinique, académique et organisationnelle articulée autour de trois axes principaux.\n\n• Développement de l'unité d'orthogériatrie  :\n\n• Assurer la responsabilité médicale et contribuer au développement de l'unité d'orthogériatrie selon un modèle de co-management avec les équipes d'orthopédie.\n\n• Réaliser des évaluations gériatriques complètes et participer à l'élaboration de plans de soins individualisés.\n\n• Participer aux visites multidisciplinaires et aux colloques hebdomadaires avec les équipes médicales, soignantes et de réadaptation.\n\n• Développer des parcours de soins, des protocoles et des indicateurs de qualité spécifiques à l'orthogériatrie.\n\n• Médecine interne périopératoire\n\n• Assurer la prise en charge internistique des patients hospitalisés ou opérés en chirurgie orthopédique.\n\n• Optimiser l'évaluation préopératoire, la gestion des comorbidités et le suivi postopératoire.\n\n• Collaborer avec les équipes d'orthopédie au développement d'une médecine périopératoire intégrée.\n\n• Gériatrie de liaison\n\n• Assurer des consultations gériatriques de liaison pour les patients hospitalisés\n\n• Émettre des recommandations diagnostiques et thérapeutiques en collaboration avec les équipes médico-soignantes.\n\nMissions transversales : Vous participerez également à :\n\n• La supervision et la formation des chefs-fe-s de clinique, médecins assistants et médecins en formation ;\n\n• L'enseignement prégradué des étudiants Bachelor et Master en médecine de l'Université de Fribourg ;\n\n• L'enseignement postgradué et à la formation continue.\n\n• Des projets institutionnels, de recherche clinique et d'amélioration de la qualité dans les domaines de l'orthogériatrie, de la médecine périopératoire et de la gériatrie de liaison.\n\n• vous êtes au bénéfice d’un diplôme fédéral de médecin ou équivalent\n\n• vous êtes porteur-se d'un titre de spécialiste ISFM en médecine interne générale avec un titre de formation approfondie ISFM en gériatrie\n\n• vous êtes porteur-se d’un doctorat\n\n• vous avez au minimum trois ans d’expérience comme chef-fe de clinique/chef-fe de clinique adjoint-e\n\n• vous disposez d’un titre académique (maître d’enseignement et de recherche et/ou Privat-docent) qui est un atout\n\n• vous avez suivi un cours de management ou disposez d’une expérience dans la gestion d’un service, un atout\n\n• vous maîtrisez la langue française ou allemande avec de bonnes connaissances de l'autre langue\n\n• vous êtes motivé-e à contribuer à une bonne atmosphère de travail et appréciez l'échange collégial",
+        "en": "L’hôpital fribourgeois (HFR) s’engage au quotidien pour la santé de la population. Actif sur plusieurs sites, il offre une gamme complète de soins stationnaires et ambulatoires de haute qualité, en plaçant le bien-être des patients au cœur de ses préoccupations. Engagement, solidarité et respect constituent les valeurs essentielles de ses 3’800 collaboratrices et collaborateurs.\n\nLe Service de Chirurgie orthopédique dispose sur le site de l’HFR Fribourg – Hôpital cantonal de 56 lits et est aussi actif sur les sites de l’HFR Tafers et Riaz. Le Service de Chirurgie orthopédique offre des prises en charge globales, y compris lors de diagnostics complexes, grâce à un plateau technique large et moderne.\n\nDans le cadre du développement d’un parcours de soins innovant dédié aux patients âgés, une nouvelle unité d’orthogériatrie est créée au sein du Service de chirurgie orthopédique. Cette unité s’appuie sur un modèle de co-management entre orthopédistes, gériatres et médecins internistes, favorisant une prise en charge globale et multidisciplinaire.\n\nAfin de compléter son équipe, la Direction médicale recherche un-e\n\nMédecin-adjoint-e spécialiste en gériatrie\n\nen lien avec le  service d’orthopédie et traumatologie\n 80-100 %\n\nVous occuperez une fonction clé dans le développement d'une activité clinique innovante, à l'interface de la gériatrie, de la médecine interne périopératoire et de la chirurgie orthopédique. Vous exercez une activité clinique, académique et organisationnelle articulée autour de trois axes principaux.\n\n• Développement de l'unité d'orthogériatrie  :\n\n• Assurer la responsabilité médicale et contribuer au développement de l'unité d'orthogériatrie selon un modèle de co-management avec les équipes d'orthopédie.\n\n• Réaliser des évaluations gériatriques complètes et participer à l'élaboration de plans de soins individualisés.\n\n• Participer aux visites multidisciplinaires et aux colloques hebdomadaires avec les équipes médicales, soignantes et de réadaptation.\n\n• Développer des parcours de soins, des protocoles et des indicateurs de qualité spécifiques à l'orthogériatrie.\n\n• Médecine interne périopératoire\n\n• Assurer la prise en charge internistique des patients hospitalisés ou opérés en chirurgie orthopédique.\n\n• Optimiser l'évaluation préopératoire, la gestion des comorbidités et le suivi postopératoire.\n\n• Collaborer avec les équipes d'orthopédie au développement d'une médecine périopératoire intégrée.\n\n• Gériatrie de liaison\n\n• Assurer des consultations gériatriques de liaison pour les patients hospitalisés\n\n• Émettre des recommandations diagnostiques et thérapeutiques en collaboration avec les équipes médico-soignantes.\n\nMissions transversales : Vous participerez également à :\n\n• La supervision et la formation des chefs-fe-s de clinique, médecins assistants et médecins en formation ;\n\n• L'enseignement prégradué des étudiants Bachelor et Master en médecine de l'Université de Fribourg ;\n\n• L'enseignement postgradué et à la formation continue.\n\n• Des projets institutionnels, de recherche clinique et d'amélioration de la qualité dans les domaines de l'orthogériatrie, de la médecine périopératoire et de la gériatrie de liaison.\n\n• vous êtes au bénéfice d’un diplôme fédéral de médecin ou équivalent\n\n• vous êtes porteur-se d'un titre de spécialiste ISFM en médecine interne générale avec un titre de formation approfondie ISFM en gériatrie\n\n• vous êtes porteur-se d’un doctorat\n\n• vous avez au minimum trois ans d’expérience comme chef-fe de clinique/chef-fe de clinique adjoint-e\n\n• vous disposez d’un titre académique (maître d’enseignement et de recherche et/ou Privat-docent) qui est un atout\n\n• vous avez suivi un cours de management ou disposez d’une expérience dans la gestion d’un service, un atout\n\n• vous maîtrisez la langue française ou allemande avec de bonnes connaissances de l'autre langue\n\n• vous êtes motivé-e à contribuer à une bonne atmosphère de travail et appréciez l'échange collégial",
+        "de": "L’hôpital fribourgeois (HFR) s’engage au quotidien pour la santé de la population. Actif sur plusieurs sites, il offre une gamme complète de soins stationnaires et ambulatoires de haute qualité, en plaçant le bien-être des patients au cœur de ses préoccupations. Engagement, solidarité et respect constituent les valeurs essentielles de ses 3’800 collaboratrices et collaborateurs.\n\nLe Service de Chirurgie orthopédique dispose sur le site de l’HFR Fribourg – Hôpital cantonal de 56 lits et est aussi actif sur les sites de l’HFR Tafers et Riaz. Le Service de Chirurgie orthopédique offre des prises en charge globales, y compris lors de diagnostics complexes, grâce à un plateau technique large et moderne.\n\nDans le cadre du développement d’un parcours de soins innovant dédié aux patients âgés, une nouvelle unité d’orthogériatrie est créée au sein du Service de chirurgie orthopédique. Cette unité s’appuie sur un modèle de co-management entre orthopédistes, gériatres et médecins internistes, favorisant une prise en charge globale et multidisciplinaire.\n\nAfin de compléter son équipe, la Direction médicale recherche un-e\n\nMédecin-adjoint-e spécialiste en gériatrie\n\nen lien avec le  service d’orthopédie et traumatologie\n 80-100 %\n\nVous occuperez une fonction clé dans le développement d'une activité clinique innovante, à l'interface de la gériatrie, de la médecine interne périopératoire et de la chirurgie orthopédique. Vous exercez une activité clinique, académique et organisationnelle articulée autour de trois axes principaux.\n\n• Développement de l'unité d'orthogériatrie  :\n\n• Assurer la responsabilité médicale et contribuer au développement de l'unité d'orthogériatrie selon un modèle de co-management avec les équipes d'orthopédie.\n\n• Réaliser des évaluations gériatriques complètes et participer à l'élaboration de plans de soins individualisés.\n\n• Participer aux visites multidisciplinaires et aux colloques hebdomadaires avec les équipes médicales, soignantes et de réadaptation.\n\n• Développer des parcours de soins, des protocoles et des indicateurs de qualité spécifiques à l'orthogériatrie.\n\n• Médecine interne périopératoire\n\n• Assurer la prise en charge internistique des patients hospitalisés ou opérés en chirurgie orthopédique.\n\n• Optimiser l'évaluation préopératoire, la gestion des comorbidités et le suivi postopératoire.\n\n• Collaborer avec les équipes d'orthopédie au développement d'une médecine périopératoire intégrée.\n\n• Gériatrie de liaison\n\n• Assurer des consultations gériatriques de liaison pour les patients hospitalisés\n\n• Émettre des recommandations diagnostiques et thérapeutiques en collaboration avec les équipes médico-soignantes.\n\nMissions transversales : Vous participerez également à :\n\n• La supervision et la formation des chefs-fe-s de clinique, médecins assistants et médecins en formation ;\n\n• L'enseignement prégradué des étudiants Bachelor et Master en médecine de l'Université de Fribourg ;\n\n• L'enseignement postgradué et à la formation continue.\n\n• Des projets institutionnels, de recherche clinique et d'amélioration de la qualité dans les domaines de l'orthogériatrie, de la médecine périopératoire et de la gériatrie de liaison.\n\n• vous êtes au bénéfice d’un diplôme fédéral de médecin ou équivalent\n\n• vous êtes porteur-se d'un titre de spécialiste ISFM en médecine interne générale avec un titre de formation approfondie ISFM en gériatrie\n\n• vous êtes porteur-se d’un doctorat\n\n• vous avez au minimum trois ans d’expérience comme chef-fe de clinique/chef-fe de clinique adjoint-e\n\n• vous disposez d’un titre académique (maître d’enseignement et de recherche et/ou Privat-docent) qui est un atout\n\n• vous avez suivi un cours de management ou disposez d’une expérience dans la gestion d’un service, un atout\n\n• vous maîtrisez la langue française ou allemande avec de bonnes connaissances de l'autre langue\n\n• vous êtes motivé-e à contribuer à une bonne atmosphère de travail et appréciez l'échange collégial"
+      },
+      "needsRetranslation": true,
+      "location": "Fribourg, Switzerland",
+      "canton": "FR",
+      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1487",
+      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-05T22:11:02.621Z",
+      "addressLocality": "Fribourg",
+      "addressRegion": "FR",
+      "streetAddress": "Fribourg",
+      "postalCode": "1700",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-05T11:27:50+00:00",
+      "postedDate": "2026-12-05T11:27:50+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1487",
+      "jobReqId": "1487",
+      "externalId": "1487",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg"
+        ]
+      },
+      "previousSlugs": [
+        "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg"
+      ],
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-05T22:11:02.621Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-05T22:11:02.621Z"
     }
   ]
 }
